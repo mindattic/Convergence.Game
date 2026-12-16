@@ -43,8 +43,8 @@ namespace Convergence.App
                 look.name = "hero-look";
                 Ui.Margin(look, top: Space.S24);
             }
-            var stats = Ui.El("col grow", top);
-            Ui.Margin(stats, left: Space.S24); stats.style.flexShrink = 1; stats.style.minWidth = 0;
+            var stats = Ui.ShrinkCol(top);
+            Ui.Margin(stats, left: Space.S24);
             int hp = h.Hp > 0 ? Math.Min(h.Hp, u.MaxHp) : u.MaxHp;
             Ui.RoleBadge(Ui.RoleOf(h, def), stats).style.alignSelf = Align.FlexStart;
             Ui.Para(Ui.RoleBlurb(Ui.RoleOf(h, def)), stats, "dim");

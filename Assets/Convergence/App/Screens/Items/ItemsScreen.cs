@@ -266,7 +266,7 @@ namespace Convergence.App
                 var b = RowIcon.IconButton(C.TryClass(id)?.Name ?? id, RowKind.Hero, () => { selected = it; Done(Camp.Use(C, S, it.Id, hero)); }, "btn--small", row);
                 var face = b.KindIcon(RowKind.Hero, id); // GG-T750 (§26.7): the hero's own thumbnail, else the Hero emblem
                 face.style.width = face.style.height = Size.IconS; Ui.Margin(face, right: Space.S8);
-                b.style.flexGrow = 1; b.style.flexShrink = 1; b.style.flexBasis = Length.Percent(25); b.style.minWidth = 0;
+                Ui.Shrink(b, grow: true).style.flexBasis = Length.Percent(25);
                 b.name = "use-on-" + id;
             }
         }

@@ -127,8 +127,7 @@ namespace Convergence.App
                 Text = UiText.Get("pioneer/frame-tip"),
             };
             Ui.TapTip(thumb, info);
-            var colm = Ui.El("col grow", row);
-            colm.style.flexShrink = 1; colm.style.minWidth = 0;
+            var colm = Ui.ShrinkCol(row);
             var name = Ui.Caption(UiText.Get("pioneer/yours"), colm, "gold");
             Ui.Marquee(name);
             Ui.TapTip(name, info);

@@ -53,8 +53,7 @@ namespace Convergence.App
             var row = Ui.El("row", card);
             row.style.alignItems = Align.Center;
             Ui.Margin(Preview(c, row), right: Space.S24);
-            var col = Ui.El("col grow", row);
-            col.style.flexShrink = 1; col.style.minWidth = 0;
+            var col = Ui.ShrinkCol(row);
             bool owned = CosmeticLooks.Owns(c), on = owned && Cosmetics.Equipped(St, c.Kind) == c.Id;
             if (on) Ui.Caption(UiText.Get("common/equipped"), col, "good").name = "cosmetic-equipped-" + c.Id;
             else if (!owned) Ui.Caption(CosmeticLooks.HowToGet(c), col, "dim").name = "cosmetic-source-" + c.Id;

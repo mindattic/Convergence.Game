@@ -384,7 +384,7 @@ namespace Convergence.App
         {
             var t = Ui.El("col", row);
             t.name = name;
-            t.style.flexGrow = 1; t.style.flexShrink = 1; t.style.flexBasis = 0; t.style.minWidth = 0;
+            Ui.Shrink(t, grow: true).style.flexBasis = 0;
             t.style.alignItems = Align.Center;
             var img = Ui.El("", t);
             img.style.width = img.style.height = Size.Icon;

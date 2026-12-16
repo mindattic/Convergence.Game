@@ -71,7 +71,7 @@ namespace Convergence.App
                     after?.Invoke(r);
                 }, "btn--small", row);
                 b.name = "teach-" + id;
-                b.style.flexGrow = 1; b.style.flexShrink = 1; b.style.flexBasis = Length.Percent(30); b.style.minWidth = 0;
+                Ui.Shrink(b, grow: true).style.flexBasis = Length.Percent(30);
                 Ui.SetEnabled(b, why == null);
                 if (why != null) b.tooltip = why;
             }

@@ -641,18 +641,32 @@ namespace Convergence.App
             return row;
         }
 
-        /// <summary>A list card (kit role): portrait (<see cref="Kit.Thumb"/>, or none for a null <paramref name="classId"/>),
-        /// then a column with the card's name. Returns the card; <paramref name="col"/> takes its other lines.</summary>
-        public static VisualElement Card(VisualElement parent, string classId, string name, out VisualElement col, string cardName = null)
+        /// <summary>A list card (kit role): portrait (<paramref name="thumb"/> wide, <see cref="Kit.Thumb"/> by default; none for
+        /// a null <paramref name="classId"/>), then a column with the card's name (none for a null <paramref name="name"/>).
+        /// Returns the card; <paramref name="col"/> takes its other lines. <paramref name="cls"/> adds classes to the card.</summary>
+        public static VisualElement Card(VisualElement parent, string classId, string name, out VisualElement col, string cardName = null,
+            float thumb = Kit.Thumb, string cls = null)
         {
-            var card = El("card kit-card", parent);
+            var card = El(cls == null ? "card kit-card" : "card kit-card " + cls, parent);
             if (cardName != null) card.name = cardName;
-            if (classId != null) Thumb(classId, card, Kit.Thumb);
-            col = El("col grow", card);
-            col.style.flexShrink = 1; col.style.minWidth = 0;
+            if (classId != null) Thumb(classId, card, thumb);
+            col = ShrinkCol(card);
             if (name != null) Name(name, col);
             return card;
         }
+
+        /// <summary>GG-T3333: lets <paramref name="e"/> shrink below its content's width inside a row (flex-shrink 1, min-width 0),
+        /// so a long line marquees or wraps instead of pushing its neighbours off the card; <paramref name="grow"/> also lets it
+        /// take the row's spare width. Returns <paramref name="e"/>.</summary>
+        public static T Shrink<T>(T e, bool grow = false) where T : VisualElement
+        {
+            if (grow) e.style.flexGrow = 1;
+            e.style.flexShrink = 1; e.style.minWidth = 0;
+            return e;
+        }
+
+        /// <summary>GG-T3333: the growing, shrinking column a card or row puts beside its picture (<see cref="Shrink"/>).</summary>
+        public static VisualElement ShrinkCol(VisualElement parent) => Shrink(El("col grow", parent));
 
         public static string Gold(int g) => Count(g) + " G";
         /// <summary>GG-T2409: the one gold readout (R1): the coin icon at the inline icon size, then the count as

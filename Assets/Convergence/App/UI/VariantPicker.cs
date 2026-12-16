@@ -158,7 +158,7 @@ namespace Convergence.App
                 var card = Ui.El("card", row);
                 card.style.flexDirection = FlexDirection.Column; // the kit card is a row; here the label sits under the art
                 card.name = "variant-" + v.ToString().ToLowerInvariant();
-                card.style.flexGrow = 1; card.style.flexShrink = 1; card.style.flexBasis = Length.Percent(0); card.style.minWidth = 0;
+                Ui.Shrink(card, grow: true).style.flexBasis = Length.Percent(0);
                 card.style.marginLeft = card.style.marginRight = Space.TargetHalfGap;
                 card.style.alignItems = Align.Center;
                 card.style.paddingTop = card.style.paddingBottom = Space.S16;

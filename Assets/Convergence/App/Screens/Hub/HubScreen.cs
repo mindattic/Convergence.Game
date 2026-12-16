@@ -130,7 +130,7 @@ namespace Convergence.App
             modeRow.style.alignItems = Align.Center;
             var mode = Ui.Para(ModeLine(s, wounded, inn != null && inn.Open, respec != null), modeRow);
             mode.name = "camp-travel";
-            mode.style.flexGrow = 1; mode.style.flexShrink = 1; mode.style.minWidth = 0;
+            Ui.Shrink(mode, grow: true);
             if (inn != null && inn.Open)
             {
                 // GG-T2771 (§34.5): camped at a settlement the rest is a night at its Inn, which leaves the party Well Rested.
@@ -405,8 +405,7 @@ namespace Convergence.App
                 thumb.style.marginRight = Space.S16;
                 var art = thumb.Q(Ui.ThumbArt);
                 if (!joined && art != null) art.style.unityBackgroundImageTintColor = Palette.Grey(0f);
-                var text = Ui.El("col", card);
-                text.style.flexGrow = 1; text.style.flexShrink = 1; text.style.minWidth = 0;
+                var text = Ui.Shrink(Ui.El("col", card), grow: true);
                 Ui.Heading(joined ? d.Label : "???", text);
                 if (joined)
                 {

@@ -41,8 +41,7 @@ namespace Convergence.App
             var info = Ui.Panel(body, null, false, "stage-confirm-stage");
             var top = Ui.El("row", info);
             top.style.alignItems = Align.Center;
-            var titles = Ui.El("col grow", top);
-            titles.style.flexShrink = 1; titles.style.minWidth = 0;
+            var titles = Ui.ShrinkCol(top);
             Ui.Heading(st.Name, titles, "gold").name = "stage-confirm-name";
             if (theme != null) Ui.Caption(theme.Name, titles, "dim");
             RowIcon.Badge(top.KindIcon(RowKind.Stage, theme?.Id), cleared ? RowKind.Cleared : RowKind.New, cleared ? "cleared" : "new"); // GG-T2767
@@ -88,8 +87,7 @@ namespace Convergence.App
         {
             var foot = Ui.Footer(body, "stage-confirm-footer");
             RowIcon.IconButton(UiText.Get("battle/back"), RowKind.Back, () => App.Router.Back(), "btn--small", foot).name = "stage-back";
-            var mid = Ui.El("col grow", foot);
-            mid.style.flexShrink = 1; mid.style.minWidth = 0;
+            var mid = Ui.ShrinkCol(foot);
             if (!can && !string.IsNullOrEmpty(why)) Ui.Para(why, mid, "bad").name = "stage-enter-why";
             var enter = RowIcon.IconButton(UiText.Get("stage/enter"), RowKind.Enter, () => StageLauncher.Launch(stageId, true), "btn--primary", foot);
             enter.name = "stage-enter";

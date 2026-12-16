@@ -198,7 +198,7 @@ namespace Convergence.App
                 top, shortBy > 0 ? "bad" : cart.IsEmpty ? "dim" : "gold");
             sum.name = "hex-cart-sum";
             sum.style.whiteSpace = WhiteSpace.NoWrap;
-            sum.style.flexGrow = 1; sum.style.flexShrink = 1; sum.style.minWidth = 0;
+            Ui.Shrink(sum, grow: true);
             Ui.Marquee(sum);
             Ui.TapTip(sum, CartCard, acts: false);
             Suggest(board, h, owned, cart, top, select);
@@ -246,7 +246,7 @@ namespace Convergence.App
                 int cost = SkillHexCart.Cost(board, g);
                 var label = Ui.Caption(UiText.Get(g.Nodes.Count == 1 ? "hex/cart-row-one" : "hex/cart-row", ("name", name), ("n", g.Nodes.Count), ("cost", cost)), row, target.Equals(selected) ? "gold" : null);
                 label.style.whiteSpace = WhiteSpace.NoWrap;
-                label.style.flexGrow = 1; label.style.flexShrink = 1; label.style.minWidth = 0;
+                Ui.Shrink(label, grow: true);
                 Ui.Marquee(label);
                 label.AddManipulator(new Clickable(() => select(target)));
                 Ui.TapTip(label, b => InspectCard.Explain(b, null, name, UiText.Get(g.Nodes.Count == 1 ? "hex/nodes-cost-one" : "hex/nodes-cost", ("n", g.Nodes.Count), ("cost", cost)), Palette.Gold,
@@ -286,8 +286,7 @@ namespace Convergence.App
             Ui.Margin(face, left: Space.S8, right: Space.S8);
             Ui.TapTip(face, b => HeroCard(b, h), acts: false);
 
-            var who = Ui.El("col", top);
-            who.style.flexGrow = 1; who.style.flexShrink = 1; who.style.minWidth = 0;
+            var who = Ui.Shrink(Ui.El("col", top), grow: true);
             var name = Ui.Heading(UiText.Get("hex/hero-name", ("name", NameOf(h)), ("level", Progression.Level(h))), who);
             name.name = "hex-hero-name";
             name.style.whiteSpace = WhiteSpace.NoWrap;
