@@ -7,6 +7,8 @@
 // uv.x carries a per-facet random (film thickness), uv.y the height up the sculpture (the inner light's gradient).
 // GG-T3143: a magic shard tints and thins its film, lets slow veins of a second light crawl up its facets, and passes
 // everything through a soft ceiling so its light never clips to white (_Ceiling 0 leaves a common shard as it was).
+// GG-T3145: veins are broader seams so they read at board size; _Halo 1 turns a material into a charge fragment's soft
+// additive halo (a camera-facing quad, blended One One with ZWrite off through _SrcBlend/_DstBlend/_ZWrite).
 Shader "Convergence/ShardCrystal"
 {
     Properties
@@ -25,6 +27,10 @@ Shader "Convergence/ShardCrystal"
         _VeinColor ("Vein light", Color) = (0.35, 0.75, 0.8, 1)
         _Veins ("Vein strength", Float) = 0
         _Ceiling ("Soft ceiling (0 off)", Float) = 0
+        _Halo ("Halo quad (0 off)", Float) = 0
+        [HideInInspector] _SrcBlend ("Src blend", Float) = 1
+        [HideInInspector] _DstBlend ("Dst blend", Float) = 0
+        [HideInInspector] _ZWrite ("ZWrite", Float) = 1
     }
     SubShader
     {
@@ -36,6 +42,8 @@ Shader "Convergence/ShardCrystal"
             Name "ForwardLit"
             Tags { "LightMode" = "UniversalForward" }
             Cull Off
+            Blend [_SrcBlend] [_DstBlend]
+            ZWrite [_ZWrite]
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -47,7 +55,7 @@ Shader "Convergence/ShardCrystal"
             CBUFFER_START(UnityPerMaterial)
                 half4 _DeepColor, _InnerColor, _RimColor, _FilmTint, _VeinColor;
                 float4 _KeyDir;
-                half _Glow, _Breathe, _Dissolve, _Film, _FilmMix, _Veins, _Ceiling;
+                half _Glow, _Breathe, _Dissolve, _Film, _FilmMix, _Veins, _Ceiling, _Halo;
                 float _Phase;
             CBUFFER_END
 
@@ -85,6 +93,13 @@ Shader "Convergence/ShardCrystal"
 
             half4 frag(Varyings i, bool front : SV_IsFrontFace) : SV_Target
             {
+                if (_Halo > 0.0)
+                {
+                    float r = length(i.uv - 0.5) * 2.0;
+                    float breathH = 0.8 + 0.2 * sin(_Phase * _Breathe * 6.28318);
+                    float3 h = _InnerColor.rgb * pow(saturate(1.0 - r), 2.2) * _Glow * breathH;
+                    return half4(h, saturate(max(h.r, max(h.g, h.b)))); // coverage as bright as the glow: no dark square in the texture
+                }
                 float3 cell = floor(i.positionOS * 16.0);
                 float grain = Hash(cell);
                 float cut = grain - _Dissolve * 1.08;
@@ -107,8 +122,8 @@ Shader "Convergence/ShardCrystal"
                 float3 inner = _InnerColor.rgb * pow(ndv, 1.5) * (0.25 + 0.75 * breath) * _Glow * (0.35 + 0.9 * i.uv.y);
 
                 // Veins: thin seams of a second light crawling slowly up the facets, each facet out of step.
-                float vein = pow(saturate(0.5 + 0.5 * sin(i.uv.y * 11.0 - _Phase * 0.5 + i.uv.x * 6.28318)), 8.0);
-                inner += _VeinColor.rgb * vein * _Veins * (0.4 + 0.6 * breath) * ndv;
+                float vein = smoothstep(0.78, 0.96, 0.5 + 0.5 * sin(i.uv.y * 6.5 - _Phase * 0.5 + i.uv.x * 6.28318));
+                inner += _VeinColor.rgb * vein * _Veins * (0.55 + 0.45 * breath) * (0.45 + 0.55 * ndv);
 
                 float3 c = lerp(_DeepColor.rgb, film, _FilmMix + 0.65 * fres) * wrap;
                 c += spec * film + inner + fres * _RimColor.rgb * 1.2;

@@ -42,6 +42,9 @@ namespace Convergence.Core.Battle
                 case DevCheat.DropMagicShard:
                     DevDropShard(magic: true);
                     break;
+                case DevCheat.ShardComboRig:
+                    DevShardComboRig();
+                    break;
             }
         }
     }

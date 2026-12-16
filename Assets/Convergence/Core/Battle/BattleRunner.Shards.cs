@@ -158,5 +158,71 @@ namespace Convergence.Core.Battle
             var free = Shards.Targets(S);
             if (free.Count > 0) TelegraphShard(new Rng(unchecked(S.Seed ^ 0x5A4DDE00 ^ S.NextShardId)), free[0], magic);
         }
+
+        /// <summary>Dev (GG-T3145): sets up a Shard Combo one move away, since autoplay never makes one. A foe stands on
+        /// <see cref="RigFoe"/>, a hero beside it on <see cref="RigEndA"/> level with a landed common shard on the left edge,
+        /// a supporter chained to that hero, and the hero who may act on <see cref="RigMover"/>: walking it up to
+        /// <see cref="RigEndB"/> closes the pincer with that end level with a landed magic shard on the right edge. Shards
+        /// already there are kept (their charges count down combo by combo) and their lifetimes refreshed; anyone else in
+        /// the way is moved aside. Does nothing without three heroes, a one-tile foe and open rig tiles.</summary>
+        private void DevShardComboRig()
+        {
+            var heroes = S.Units.FindAll(u => u.Alive && u.OnBoard && u.IsCommandable && !u.IsProne && u.W == 1 && u.H == 1);
+            var foe = S.Units.Find(u => u.Alive && u.OnBoard && !u.Burrowed && u.Team == Team.Enemy && !u.IsCorpse && !u.IsRemains && !u.IsEgg && u.W == 1 && u.H == 1);
+            if (heroes.Count < 3 || foe == null) return;
+            var mover = heroes.Find(h => TurnRules.MayAct(S, h)) ?? heroes[0];
+            heroes.Remove(mover);
+            var rig = new List<Coord> { RigFoe, RigEndA, RigSupporter, RigMover, RigCommon, RigMagic, RigEndB, new Coord(RigMover.X, RigEndB.Y + 1), new Coord(RigMagic.X - 1, RigMagic.Y) };
+            foreach (var c in rig) if (!S.WalkableFor(c, mover) || S.MovableAt(c) != null) return;
+            var cast = new List<(Unit Who, Coord To)> { (foe, RigFoe), (heroes[0], RigEndA), (heroes[1], RigSupporter), (mover, RigMover) };
+            foreach (var u in S.Units)
+            {
+                if (!u.Alive || !u.OnBoard || cast.Exists(x => x.Who == u) || !rig.Exists(c => u.Occupies(c))) continue;
+                if (u.W != 1 || u.H != 1) return;
+                var aside = DevAside(rig);
+                if (aside == null) return;
+                DevPlace(u, aside.Value);
+            }
+            foreach (var (who, to) in cast) DevPlace(who, to);
+            DevLandShard(RigCommon, magic: false);
+            DevLandShard(RigMagic, magic: true);
+        }
+
+        private static readonly Coord RigFoe = new Coord(2, 3), RigEndA = new Coord(1, 3), RigSupporter = new Coord(1, 4),
+            RigMover = new Coord(3, 5), RigEndB = new Coord(3, 3), RigCommon = new Coord(0, 3), RigMagic = new Coord(BattleConfig.Cols - 1, 3);
+
+        private void DevPlace(Unit u, Coord to)
+        {
+            if (u.Pos == to) return;
+            var from = u.Pos;
+            u.Pos = to;
+            Emit(new DisplacedEvent { UnitId = u.Id, From = from, To = to, ByUnitId = -1 });
+        }
+
+        private Coord? DevAside(List<Coord> rig)
+        {
+            for (int y = BattleConfig.Rows - 1; y >= 0; y--)
+                for (int x = 0; x < BattleConfig.Cols; x++)
+                {
+                    var c = new Coord(x, y);
+                    if (!rig.Contains(c) && S.FreeToEnter(c) && !S.Shards.Exists(sh => sh.At == c)) return c;
+                }
+            return null;
+        }
+
+        private void DevLandShard(Coord at, bool magic)
+        {
+            var sh = S.Shards.Find(x => x.At == at);
+            if (sh != null && sh.Magic != magic) { S.Shards.Remove(sh); Emit(new ShardExpiredEvent { ShardId = sh.Id, At = at }); sh = null; }
+            if (sh == null)
+            {
+                sh = new Shard { Id = S.NextShardId++, At = at, Seed = 0x5A4D0 + S.NextShardId, Magic = magic, Charges = Shards.Charges(magic) };
+                S.Shards.Add(sh);
+            }
+            sh.TurnsLeft = BattleConfig.ShardLifetime;
+            if (sh.Landed) return;
+            sh.Landed = true;
+            Emit(new ShardLandedEvent { ShardId = sh.Id, At = at, TurnsLeft = sh.TurnsLeft, Seed = sh.Seed, Magic = magic, Charges = sh.Charges });
+        }
     }
 }

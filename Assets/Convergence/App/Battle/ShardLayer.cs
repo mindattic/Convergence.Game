@@ -213,7 +213,13 @@ namespace Convergence.App
             At = at;
             var p = BoardView.PosOf(at);
             style.left = p.x; style.top = p.y;
+            Crystal.style.left = Tile * 0.5f + (Tile - CrystalW) * 0.5f + Inset(at);
         }
+
+        /// <summary>GG-T3145: how far the crystal leans in from an edge column so the sculpture, wider than its tile, stays
+        /// on the board (its slot's outer side flush with the tile's).</summary>
+        public static float Inset(Coord at) =>
+            at.X == 0 ? (CrystalW - Tile) * 0.5f : at.X == BattleConfig.Cols - 1 ? -(CrystalW - Tile) * 0.5f : 0f;
 
         /// <summary>GG-T3125: a common shard, or a magic one with <paramref name="charges"/> Shard Combos left: its light
         /// turns violet, its crystal deeper, and a fragment orbits it for each charge.</summary>

@@ -39,6 +39,20 @@ namespace Convergence.App
 
         private void SyncShards() => ShardViews.Sync(State, shardEndsToPlay);
 
+        /// <summary>GG-T3145: the overlay pieces a shard beat has out (beams, bloom, stream, ring, flash), so a playback the
+        /// watchdog stops never leaves one on screen.</summary>
+        private readonly System.Collections.Generic.List<VisualElement> shardFx = new System.Collections.Generic.List<VisualElement>();
+
+        private T ShardFx<T>(T e) where T : VisualElement { shardFx.Add(e); return e; }
+
+        /// <summary>A playback ended (or was stopped): no shard beat is still to play, and none of their pieces stays.</summary>
+        private void DropShardFx()
+        {
+            foreach (var e in shardFx) e.RemoveFromHierarchy();
+            shardFx.Clear();
+            shardEndsToPlay.Clear();
+        }
+
         private IEnumerator ShardTelegraphAnim(ShardTelegraphedEvent e)
         {
             var v = ShardViews.Ensure(e.ShardId, e.At, e.Seed);
@@ -172,7 +186,7 @@ namespace Convergence.App
         }
 
         /// <summary>The heart of the shard on <paramref name="at"/>, on the board, where its light leaves it.</summary>
-        private static Vector2 ShardHeart(Coord at) => BoardView.PosOf(at) + new Vector2(BoardView.Tile * 0.5f, ShardView.Heart);
+        private static Vector2 ShardHeart(Coord at) => BoardView.PosOf(at) + new Vector2(BoardView.Tile * 0.5f + ShardView.Inset(at), ShardView.Heart);
 
         /// <summary>The Shard Combo: the shard flares, beams of its light reach each empowered attacker and then its
         /// supporters, a bloom and the callout; then it settles, a fragment fewer for a magic shard. It never breaks here:
@@ -190,10 +204,10 @@ namespace Convergence.App
             var main = new System.Collections.Generic.List<VisualElement>();
             var support = new System.Collections.Generic.List<VisualElement>();
             foreach (int id in e.AttackerIds)
-                if (State.UnitById(id) is Unit a) main.Add(Beam(from, ViewCenter(a), light, 1f));
+                if (State.UnitById(id) is Unit a) main.Add(ShardFx(Beam(from, ViewCenter(a), light, 1f)));
             foreach (int id in e.SupporterIds)
-                if (State.UnitById(id) is Unit su) support.Add(Beam(from, ViewCenter(su), light, 0.6f));
-            var bloom = new VisualElement { pickingMode = PickingMode.Ignore };
+                if (State.UnitById(id) is Unit su) support.Add(ShardFx(Beam(from, ViewCenter(su), light, 0.6f)));
+            var bloom = ShardFx(new VisualElement { pickingMode = PickingMode.Ignore });
             bloom.style.position = Position.Absolute;
             bloom.style.backgroundImage = new StyleBackground(Art.Glow);
             bloom.style.unityBackgroundImageTintColor = light;
@@ -241,7 +255,7 @@ namespace Convergence.App
         /// stream's thickness (the attackers' share full, the supporters' trickle thinner).</summary>
         private IEnumerator ShardManaStream(Vector2 to, float width, float seconds)
         {
-            var stream = Beam(shardManaFrom.Value, to, shardManaLight, width, App.Overlay);
+            var stream = ShardFx(Beam(shardManaFrom.Value, to, shardManaLight, width, App.Overlay));
             yield return Tween.Run(seconds, k =>
             {
                 stream.style.scale = new Scale(new Vector2(Tween.EaseOut(Mathf.Clamp01(k * 2.5f)), 1f));
@@ -266,12 +280,12 @@ namespace Convergence.App
             Splinters(at, ReduceMotion ? 6 : e.Magic ? 30 : 22);
             Sparks(at, ReduceMotion ? 6 : 20, light);
             Sparks(at, ReduceMotion ? 3 : 10, Palette.White);
-            var ring = new VisualElement { pickingMode = PickingMode.Ignore };
+            var ring = ShardFx(new VisualElement { pickingMode = PickingMode.Ignore });
             ring.style.position = Position.Absolute;
             ring.style.backgroundImage = new StyleBackground(Art.Glow);
             ring.style.unityBackgroundImageTintColor = light;
             board.FxLayer.Add(ring);
-            var flash = Ui.El("fill", App.Overlay);
+            var flash = ShardFx(Ui.El("fill", App.Overlay));
             flash.style.backgroundColor = light;
             flash.pickingMode = PickingMode.Ignore;
             yield return Tween.Run(ReduceMotion ? Timing.Standard : Timing.Emphasis, k =>

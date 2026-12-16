@@ -488,8 +488,9 @@ namespace Convergence.App
                 return;
             }
             battleTime += dt;
-            // Watchdog: playback can never hold input hostage.
-            if (playing && battleTime - playStarted > 20f)
+            // Watchdog: playback can never hold input hostage. A slowed battle speed stretches every beat, so its limit
+            // stretches with it (GG-T3145: a Shard Combo at 0.25x was cut off mid-shatter).
+            if (playing && battleTime - playStarted > 20f / Mathf.Clamp(Tween.Speed, 0.1f, 1f))
             {
                 Debug.LogError("[Battle] playback watchdog fired; resyncing");
                 // Stop the stuck playback, or it would carry on beside the next command's Play (and route twice).
@@ -500,6 +501,7 @@ namespace Convergence.App
                 actingEntry = -1;
                 pendingItemUser = -1; pendingItemId = null;
                 ResetPincerBeats(); ResetRampage(); EndEnemyBeats(); // GG-T1233: tempo and trap drawing back to the state's own
+                DropShardFx(); // GG-T3145: a shard whose end beat never played goes with the sync, and no beam or stream stays
                 RefreshRecoverView();
                 playing = false;
                 SyncAll();

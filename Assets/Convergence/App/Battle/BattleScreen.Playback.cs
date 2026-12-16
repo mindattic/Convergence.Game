@@ -114,7 +114,7 @@ namespace Convergence.App
             board.Lines.ClearLines();
             PruneGhosts();
             unplayedCasts.Clear();
-            shardEndsToPlay.Clear();
+            DropShardFx();
             actingEntry = -1;
             pendingItemUser = -1; pendingItemId = null;
             // Before the safety-net snap: did playback leave every token where the state says it stands? A miss here

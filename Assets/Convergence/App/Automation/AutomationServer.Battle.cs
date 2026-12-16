@@ -188,6 +188,7 @@ namespace Convergence.App.Automation
                     switch (q["type"])
                     {
                         case "shield": cmd = new ShieldCommand(); break;
+                        case "dev": cmd = Enum.TryParse<DevCheat>(q["cheat"], true, out var dc) ? new DevCheatCommand { Cheat = dc } : null; break; // GG-T3145: cheat=<DevCheat>, e.g. ShardComboRig
                         case "move": cmd = new MoveCommand { HeroId = (int)F(q["hero"]), Path = ParseTiles(q["path"]) }; break;
                         case "order": cmd = new OrderCommand { OrderId = q["id"], Targets = (q["targets"] ?? "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries).Select(t => (int)F(t)).ToList() }; break; // GG-T1466: id=<order> targets=<unit>[,<unit>]
                         case "use": cmd = new UseSlotCommand { HeroId = (int)F(q["hero"]), Slot = (int)F(q["slot"]), Target = new Coord((int)F(q["x"]), (int)F(q["y"])), Targets = q["targets"] != null ? ParseTiles(q["targets"]) : new List<Coord>() }; break;

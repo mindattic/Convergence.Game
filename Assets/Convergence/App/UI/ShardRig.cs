@@ -25,16 +25,21 @@ namespace Convergence.App
         /// <summary>A common shard's crystal (the shader's defaults) and a magic one's (GG-T3125, GG-T3143): the same
         /// sculpture made deeper and stranger, an indigo-black body whose oily film (tinted, more banded, kept to the
         /// grazing facets) shifts teal and violet, a violet inner light breathing slower with pale veins crawling up it,
-        /// all under a soft ceiling so it never clips to white. Its charge fragments burn a warm white-gold.</summary>
+        /// all under a soft ceiling so it never clips to white. GG-T3145: the body near-black indigo (the violet kept to a
+        /// low inner light and a dim rim) and broad teal veins that read at board size.</summary>
         private static readonly Color CommonDeep = new Color(0.07f, 0.01f, 0.16f), CommonInner = new Color(0.55f, 0.75f, 1.3f);
-        private static readonly Color MagicDeep = new Color(0.03f, 0.01f, 0.1f), MagicInner = new Color(0.26f, 0.1f, 0.62f), MagicRim = new Color(0.42f, 0.3f, 0.8f);
-        private static readonly Color MagicFilm = new Color(0.55f, 0.85f, 1f), MagicVein = new Color(0.35f, 0.85f, 0.8f);
-        private const float CommonFilm = 2.4f, MagicFilmBands = 3.6f, CommonFilmMix = 0.25f, MagicFilmMix = 0.16f, MagicVeins = 1.3f, MagicCeiling = 0.9f;
+        private static readonly Color MagicDeep = new Color(0.018f, 0.012f, 0.05f), MagicInner = new Color(0.14f, 0.08f, 0.38f), MagicRim = new Color(0.2f, 0.22f, 0.48f);
+        private static readonly Color MagicFilm = new Color(0.16f, 0.3f, 0.4f), MagicVein = new Color(0.25f, 0.95f, 0.82f);
+        private const float CommonFilm = 2.4f, MagicFilmBands = 3.6f, CommonFilmMix = 0.25f, MagicFilmMix = 0.07f, MagicVeins = 1.5f, MagicCeiling = 0.9f;
         /// <summary>How much slower a magic shard's inner light breathes.</summary>
         private const float MagicBreath = 0.55f;
-        /// <summary>A magic shard's charge fragments: their ring's radius and height in the slot, and their size.</summary>
-        private const float ChargeRing = 0.36f, ChargeY = 0.12f, ChargeSize = 0.22f;
-        private static readonly Color ChargeInner = new Color(1.4f, 1f, 0.35f), ChargeRim = new Color(1f, 0.88f, 0.6f);
+        /// <summary>A magic shard's charge fragments: their ring's radius, tilt and height in the slot, and each one's
+        /// size (a slim faceted splinter) and soft halo's (GG-T3145).</summary>
+        private const float ChargeRing = 0.38f, ChargeTilt = 24f, ChargeY = 0.12f, ChargeHalo = 0.24f;
+        private static readonly Vector3 ChargeSize = new Vector3(0.06f, 0.15f, 0.06f);
+        private static readonly Color ChargeDeep = new Color(0.12f, 0.06f, 0.01f), ChargeInner = new Color(1.05f, 0.72f, 0.22f),
+            ChargeRim = new Color(1f, 0.86f, 0.5f), ChargeFilm = new Color(1f, 0.8f, 0.45f), HaloLight = new Color(0.85f, 0.55f, 0.16f);
+        private static Mesh haloQuad;
 
         private readonly Slot[] slots = new Slot[Slots];
         private static readonly Dictionary<int, Mesh[]> meshes = new Dictionary<int, Mesh[]>();
@@ -48,8 +53,8 @@ namespace Convergence.App
             public MeshFilter CoreMesh, BranchMesh;
             public readonly List<(Transform t, Vector3 axis, float speed, float radius, float phase, Vector3 spin)> Orbit =
                 new List<(Transform, Vector3, float, float, float, Vector3)>();
-            public readonly List<Transform> Charges = new List<Transform>();
-            public Material Mat, ChargeMat;
+            public readonly List<Transform> Charges = new List<Transform>(), Halos = new List<Transform>();
+            public Material Mat, ChargeMat, HaloMat;
             public int Seed = int.MinValue, ChargesShown;
             public bool Magic;
             public Vector3 Axis;
@@ -116,12 +121,19 @@ namespace Convergence.App
             s.Magic = magic;
             s.Mat.SetFloat("_Breathe", s.Hz);
             int n = magic ? Mathf.Max(0, charges) : 0;
-            while (s.Charges.Count < n) s.Charges.Add(instance.Part("Charge", s.Root, s.ChargeMat, out _));
+            while (s.Charges.Count < n)
+            {
+                s.Charges.Add(instance.Part("Charge", s.Root, s.ChargeMat, out _));
+                s.Halos.Add(instance.Part("ChargeHalo", s.Root, s.HaloMat, out var hf));
+                hf.sharedMesh = HaloQuad();
+            }
             for (int i = 0; i < s.Charges.Count; i++)
             {
-                s.Charges[i].GetComponent<MeshFilter>().sharedMesh = m[2];
-                s.Charges[i].localScale = Vector3.one * ChargeSize;
+                s.Charges[i].GetComponent<MeshFilter>().sharedMesh = m[m.Length - 1];
+                s.Charges[i].localScale = ChargeSize;
                 s.Charges[i].gameObject.SetActive(i < n);
+                s.Halos[i].localScale = Vector3.one * ChargeHalo;
+                s.Halos[i].gameObject.SetActive(i < n);
             }
             s.ChargesShown = n;
             instance.Pose(s);
@@ -154,11 +166,21 @@ namespace Convergence.App
                 s.Mat.SetColor("_RimColor", SomnolithRig.ManaBlue);
                 s.ChargeMat = new Material(sh);
                 s.ChargeMat.SetVector("_KeyDir", SomnolithRig.ViewToWorld(KeyFrom));
-                s.ChargeMat.SetColor("_DeepColor", MagicDeep);
+                s.ChargeMat.SetColor("_DeepColor", ChargeDeep);
                 s.ChargeMat.SetColor("_InnerColor", ChargeInner);
                 s.ChargeMat.SetColor("_RimColor", ChargeRim);
-                s.ChargeMat.SetFloat("_Glow", 2f);
-                s.ChargeMat.SetFloat("_Ceiling", 1.2f);
+                s.ChargeMat.SetColor("_FilmTint", ChargeFilm);
+                s.ChargeMat.SetFloat("_FilmMix", 0.3f);
+                s.ChargeMat.SetFloat("_Glow", 1.3f);
+                s.ChargeMat.SetFloat("_Ceiling", 1.15f);
+                s.HaloMat = new Material(sh) { renderQueue = 3000 };
+                s.HaloMat.SetFloat("_Halo", 1f);
+                s.HaloMat.SetColor("_InnerColor", HaloLight);
+                s.HaloMat.SetFloat("_Glow", 0.9f);
+                s.HaloMat.SetFloat("_Breathe", 0.6f);
+                s.HaloMat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.One);
+                s.HaloMat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
+                s.HaloMat.SetFloat("_ZWrite", 0f);
                 s.Core = Part("Core", s.Root, s.Mat, out s.CoreMesh);
                 s.Branches = Part("Branches", s.Core, s.Mat, out s.BranchMesh);
                 s.Root.gameObject.SetActive(false);
@@ -186,6 +208,7 @@ namespace Convergence.App
             foreach (var o in s.Orbit) Destroy(o.t.gameObject);
             s.Orbit.Clear();
             foreach (var c in s.Charges) c.gameObject.SetActive(false);
+            foreach (var h in s.Halos) h.gameObject.SetActive(false);
             s.ChargesShown = 0;
             var rng = new System.Random(seed);
             float R() => (float)rng.NextDouble();
@@ -216,6 +239,7 @@ namespace Convergence.App
         {
             s.Mat.SetFloat("_Phase", t);
             s.ChargeMat.SetFloat("_Phase", t);
+            s.HaloMat.SetFloat("_Phase", t);
             // A slow turn that stutters (it eases nearly to a stop and on again), the core one way and its branches the
             // other about a tilted axis, so the sculpture never quite turns as a solid would.
             float turn = t * 11f + Mathf.Sin(t * 0.43f + s.Wobble) * 28f;
@@ -233,15 +257,31 @@ namespace Convergence.App
                 o.t.localRotation = Quaternion.Euler(o.spin * t);
             }
             // A magic shard's charges: evenly spaced on a tilted ring round its heart, turning steadily (held still
-            // under Reduce Motion), each spinning on itself.
+            // under Reduce Motion), each spinning on itself, upright-ish, in a soft halo that always faces the camera.
             float ring = Tween.Calm ? 0f : t * 0.7f;
-            var tilt = Quaternion.Euler(16f, 0f, -8f);
+            var tilt = Quaternion.Euler(ChargeTilt, 0f, -8f);
             for (int i = 0; i < s.ChargesShown; i++)
             {
                 float a = ring + i * Mathf.PI * 2f / s.ChargesShown;
-                s.Charges[i].localPosition = tilt * new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * ChargeRing * breath + new Vector3(0f, ChargeY, 0f);
-                s.Charges[i].localRotation = Quaternion.Euler(30f * i + 40f * t, 70f * t, 20f * i);
+                var at = tilt * new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * ChargeRing * breath + new Vector3(0f, ChargeY, 0f);
+                s.Charges[i].localPosition = at;
+                s.Charges[i].localRotation = Quaternion.Euler(18f * Mathf.Sin(t * 0.8f + i), 60f * t + 40f * i, 12f);
+                s.Halos[i].localPosition = at;
+                s.Halos[i].rotation = cam.transform.rotation;
             }
+        }
+
+        /// <summary>A unit quad facing -z, uv 0..1 across it: a charge's halo, turned to the camera each frame.</summary>
+        private static Mesh HaloQuad()
+        {
+            if (haloQuad != null) return haloQuad;
+            haloQuad = new Mesh { name = "Shard charge halo" };
+            haloQuad.SetVertices(new List<Vector3> { new Vector3(-0.5f, -0.5f, 0f), new Vector3(0.5f, -0.5f, 0f), new Vector3(0.5f, 0.5f, 0f), new Vector3(-0.5f, 0.5f, 0f) });
+            haloQuad.SetUVs(0, new List<Vector2> { new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f) });
+            haloQuad.SetTriangles(new[] { 0, 2, 1, 0, 3, 2 }, 0);
+            haloQuad.RecalculateNormals();
+            haloQuad.RecalculateBounds();
+            return haloQuad;
         }
     }
 
