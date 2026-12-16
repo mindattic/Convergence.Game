@@ -77,7 +77,7 @@ namespace Convergence.App
                 if (t >= nextMote && !ReduceMotion)
                 {
                     nextMote = t + 0.09f;
-                    var centre = BoardView.CenterOf(v.Tile, v.W, v.H);
+                    var centre = v.Center();
                     var p = Particle(Random.Range(12f, 22f), Color.Lerp(c, Palette.White, Random.Range(0f, 0.4f)));
                     float ang = (motes++ * 0.9f) % 6.283f, r = BoardView.Tile * (0.42f + Random.Range(0f, 0.12f)) * v.W;
                     App.StartCoroutine(Tween.Run(Timing.Dramatic, k =>
@@ -154,7 +154,7 @@ namespace Convergence.App
             var u = State.UnitById(ba.UnitId);
             var def = App.Content.TryBuff(ba.BuffId);
             if (u == null || def == null || !board.Units.TryGetValue(u.Id, out var v) || v.Dead) { RefreshUnit(ba.UnitId); yield break; }
-            var at = BoardView.CenterOf(v.Tile, v.W, v.H);
+            var at = v.Center();
             var color = Palette.Hex(def.Color, def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
             if (!ReduceMotion) yield return StatusBurst(def.Id, at, color, v);
             else App.Audio.Sfx(def.Kind == BuffKind.Buff ? "battle.cast" : "status.debuff", 0.6f);
@@ -244,7 +244,7 @@ namespace Convergence.App
                 // A held tint (Frozen) survives the hit flash that resets the art between beats.
                 if (st.TintHolds == true && st.Tint != null) v.Art.style.unityBackgroundImageTintColor = Palette.Hex(st.Tint, Palette.White);
                 int every = st.LingerEvery ?? 0;
-                if (every > 0 && lingerBeat % every == 0 && !HasPrefabLoop(u, b.Def.Id)) Linger(st, BoardView.CenterOf(v.Tile, v.W, v.H));
+                if (every > 0 && lingerBeat % every == 0 && !HasPrefabLoop(u, b.Def.Id)) Linger(st, v.Center());
             }
         }
 
@@ -266,7 +266,7 @@ namespace Convergence.App
             if (!board.Units.TryGetValue(user.Id, out var uv)) yield break;
             var tex = Art.ItemIcon(itemId) ?? Art.AbilityIcon(a);
             var liquid = LiquidFor(a);
-            Vector2 from = BoardView.CenterOf(uv.Tile, uv.W, uv.H);
+            Vector2 from = uv.Center();
             bool thrown = targets.Count > 0 && targets.Any(t => t != user);
             var bottle = new VisualElement { pickingMode = PickingMode.Ignore };
             bottle.style.position = Position.Absolute;
@@ -353,7 +353,7 @@ namespace Convergence.App
 
         private Vector2 PlateEdge(UnitView v, Coord facing)
         {
-            var c = BoardView.CenterOf(v.Tile, v.W, v.H);
+            var c = v.Center();
             return c + new Vector2(facing.X * BoardView.Tile * 0.45f * v.W, facing.Y * BoardView.Tile * 0.45f * v.H);
         }
 

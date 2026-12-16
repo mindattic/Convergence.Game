@@ -59,7 +59,7 @@ namespace Convergence.App
             if (anchor != null && !float.IsNaN(anchor.worldBound.x) && anchor.worldBound.width > 0f)
                 return anchor.worldBound.center - App.Stage.worldBound.position;
             if (sourceId >= 0 && board.Units.TryGetValue(sourceId, out var v))
-                return new Vector2(BoardLeft, BoardTop) + BoardView.CenterOf(v.Tile, v.W, v.H);
+                return new Vector2(BoardLeft, BoardTop) + v.Center();
             return new Vector2(GameApp.StageWidth / 2f, BoardTop + BoardView.Tile * BattleConfig.Rows / 2f);
         }
 

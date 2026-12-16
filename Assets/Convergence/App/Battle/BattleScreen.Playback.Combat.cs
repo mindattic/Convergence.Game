@@ -15,6 +15,10 @@ namespace Convergence.App
 {
     public sealed partial class BattleScreen
     {
+        /// <summary>GG-T3418: how big a damage or heal number floats: <paramref name="amount"/> as a share of twice-over
+        /// <paramref name="t"/>'s max HP (half its health reads as a full-size number), 0 for a unit with none.</summary>
+        private static float HpShare(int amount, Unit t) => t.MaxHp > 0 ? amount * 2f / t.MaxHp : 0f;
+
         private IEnumerator RespiteAnim(RespiteEvent rs)
         {
             foreach (var id in new[] { rs.Attacker1, rs.Attacker2 })
@@ -49,7 +53,7 @@ namespace Convergence.App
             // GG-T836: inside a pincer the effect flies — Prep to the attacker it helps, Follow-up to the trapped foes.
             if (pincerBeatPhase == PincerPhase.Prep && PrepFlies(sa.Effect)) { yield return PrepBeat(sup, sa, label, what, color); yield break; }
             if (pincerBeatPhase == PincerPhase.FollowUp && FollowUpFlies(sa.Effect)) { yield return FollowUpBeat(sup, sa, label, what, color); yield break; }
-            var at = BoardView.CenterOf(sv.Tile, sv.W, sv.H);
+            var at = sv.Center();
             Text.Show(at, CombatTextKind.Support, what == null ? UiText.Get("support/float", ("label", label)) : UiText.Get("support/float-what", ("label", label), ("what", what)), 0f, color);
             yield return Tween.Wait(ReduceMotion ? 0.08f : 0.2f);
         }
@@ -198,7 +202,7 @@ namespace Convergence.App
         {
             var t = State.UnitById(d.TargetId);
             if (t == null || !board.Units.TryGetValue(t.Id, out var v)) yield break;
-            var at = BoardView.CenterOf(v.Tile, v.W, v.H);
+            var at = v.Center();
             if (d.Hit == HitKind.Miss)
             {
                 App.Audio.Sfx("battle.miss");
@@ -253,10 +257,10 @@ namespace Convergence.App
                 var dot = kind == CombatTextKind.StatusTick && note != null ? t.Buffs.Find(b => b.Def.Name == note)?.Def : null;
                 // GG-T933: a firewall's burn ticks with the mark's own glyph and colour.
                 if (burn != null && kind == CombatTextKind.StatusTick)
-                    Text.Tick(at, string.IsNullOrEmpty(burn.Glyph) ? "♨" : burn.Glyph, text, Palette.Hex(burn.Color, Palette.Bad), t.MaxHp > 0 ? d.Amount * 2f / t.MaxHp : 0f);
-                else if (dot != null) Text.Tick(at, StatusGlyph(dot), text, StatusColor(dot), t.MaxHp > 0 ? d.Amount * 2f / t.MaxHp : 0f);
+                    Text.Tick(at, string.IsNullOrEmpty(burn.Glyph) ? "♨" : burn.Glyph, text, Palette.Hex(burn.Color, Palette.Bad), HpShare(d.Amount, t));
+                else if (dot != null) Text.Tick(at, StatusGlyph(dot), text, StatusColor(dot), HpShare(d.Amount, t));
                 else if (kind == CombatTextKind.Immune || kind == CombatTextKind.StatusTick)
-                    Text.Show(at, kind, text, t.MaxHp > 0 ? d.Amount * 2f / t.MaxHp : 0f, kind == CombatTextKind.Immune ? color : (Color?)null);
+                    Text.Show(at, kind, text, HpShare(d.Amount, t), kind == CombatTextKind.Immune ? color : (Color?)null);
                 // GG-T827: a hit's number reads by its share of max HP in four sizes (chip, solid, heavy, massive), tagged
                 // WEAK / RESIST / IMMUNE by the target's elemental multiplier, with OVERKILL over a kill that overshot.
                 else Text.Damage(at, kind, text, d.Amount, t.MaxHp, d.Effectiveness, d.Overkill, kind == CombatTextKind.Damage ? color : (Color?)null);
@@ -293,10 +297,10 @@ namespace Convergence.App
             if (t == null || !board.Units.TryGetValue(t.Id, out var v)) yield break;
             Feed(UiText.Get("combat/feed-heal", ("name", t.Name), ("n", h.Amount)), Palette.Good);
             App.Audio.Sfx("battle.heal");
-            if (!ReduceMotion) App.StartCoroutine(HealBurst(BoardView.CenterOf(v.Tile, v.W, v.H)));
+            if (!ReduceMotion) App.StartCoroutine(HealBurst(v.Center()));
             v.SetHp(h.HpAfter, t.MaxHp);
             v.SetGlow(Palette.Vfx.HealGlow, 0.8f);
-            Text.Show(v, CombatTextKind.Heal, "+" + h.Amount, t.MaxHp > 0 ? h.Amount * 2f / t.MaxHp : 0f);
+            Text.Show(v, CombatTextKind.Heal, "+" + h.Amount, HpShare(h.Amount, t));
             yield return Tween.Wait(Timing.Standard);
             v.SetGlow(Palette.White, 0f);
         }
@@ -338,7 +342,7 @@ namespace Convergence.App
             float aspect = size.y > 0 ? size.x / size.y : 1f;
             float box = BoardView.Tile * (2f + Mathf.Max(v.W, v.H));
             float w = aspect >= 1f ? box : box * aspect, h = aspect >= 1f ? box / aspect : box;
-            var centre = BoardView.CenterOf(v.Tile, v.W, v.H);
+            var centre = v.Center();
             var el = new VisualElement { name = "dissolve-" + u.Id, pickingMode = PickingMode.Ignore };
             el.style.position = Position.Absolute;
             el.style.width = w; el.style.height = h;
@@ -548,7 +552,7 @@ namespace Convergence.App
         {
             App.Audio.Sfx("battle.clang", 0.55f, 0.45f);
             App.Audio.Sfx("battle.hit", 0.7f, 0.5f);
-            var at = v != null && !v.Dead ? BoardView.CenterOf(v.Tile, v.W, v.H) : tile.HasValue ? BoardView.CenterOf(tile.Value) : (Vector2?)null;
+            var at = v != null && !v.Dead ? v.Center() : tile.HasValue ? BoardView.CenterOf(tile.Value) : (Vector2?)null;
             if (at.HasValue) Text?.Show(at.Value, CombatTextKind.Callout, UiText.Get("callout/too-heavy"), 0.3f, HeavyTint);
             if (v == null || v.Dead || ReduceMotion) return;
             App.StartCoroutine(Tween.Shake(v.Root, 5f * Fx, Timing.Quick));
@@ -563,6 +567,6 @@ namespace Convergence.App
 
         /// <summary>Where a unit's float sits: its view's centre, else the board centre.</summary>
         private Vector2 FloatAt(int unitId) =>
-            State.UnitById(unitId) != null && board.Units.TryGetValue(unitId, out var v) ? BoardView.CenterOf(v.Tile, v.W, v.H) : new Vector2(BoardView.Tile * 3, BoardView.Tile * 4);
+            State.UnitById(unitId) != null && board.Units.TryGetValue(unitId, out var v) ? v.Center() : new Vector2(BoardView.Tile * 3, BoardView.Tile * 4);
     }
 }

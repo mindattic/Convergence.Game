@@ -97,7 +97,7 @@ namespace Convergence.App
         private void IntentPill(int foeId, OutcomeTarget top, Vector2 arrowMid, int nth)
         {
             if (!board.Units.TryGetValue(top.UnitId, out var tv)) return;
-            var c = BoardView.CenterOf(tv.Tile, tv.W, tv.H);
+            var c = tv.Center();
             float halfW = tv.W * BoardView.Tile / 2f, halfH = tv.H * BoardView.Tile / 2f;
             bool left = (arrowMid.x >= c.x) == (nth % 2 == 0);
             var pill = new VisualElement { name = "intent-badge-" + foeId, pickingMode = PickingMode.Ignore };
@@ -140,8 +140,8 @@ namespace Convergence.App
         {
             b0 = b1 = b2 = b3 = default;
             if (!board.Units.TryGetValue(fromId, out var fv) || fv.Dead || !board.Units.TryGetValue(toId, out var tv) || tv.Dead) return false;
-            var a = BoardView.CenterOf(fv.Tile, fv.W, fv.H);
-            var b = BoardView.CenterOf(tv.Tile, tv.W, tv.H);
+            var a = fv.Center();
+            var b = tv.Center();
             var span = b - a;
             if (span.sqrMagnitude < 1f) return false;
             var trim = span.normalized * (BoardView.Tile * IntentTrim);

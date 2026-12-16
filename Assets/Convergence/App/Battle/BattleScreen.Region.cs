@@ -171,7 +171,7 @@ namespace Convergence.App
             if (bombShown.TryGetValue(entryId, out int was) && was == secs) return;
             bombShown[entryId] = secs;
             if (secs <= 0) return; // the landing flashes its own name
-            Text.Countdown(BoardView.CenterOf(v.Tile, v.W, v.H), secs, HazardTint(eventId), "⏲");
+            Text.Countdown(v.Center(), secs, HazardTint(eventId), "⏲");
             App.Audio.Sfx("battle.trap", 0.45f, secs <= 1 ? 2f : 1.6f);
         }
 

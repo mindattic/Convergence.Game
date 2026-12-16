@@ -39,7 +39,7 @@ namespace Convergence.App
             var u = State.UnitById(ba.UnitId);
             var def = App.Content.TryBuff(ba.BuffId);
             if (u == null || def == null || !board.Units.TryGetValue(u.Id, out var v) || v.Dead) { RefreshUnit(ba.UnitId); yield break; }
-            var at = BoardView.CenterOf(v.Tile, v.W, v.H);
+            var at = v.Center();
             App.Audio.Sfx(SteamTrainCue, 0.9f);
             App.Audio.Sfx("battle.warcry", 0.8f, 0.7f);  // stand-in: the bull's bellow...
             App.Audio.Sfx("element.steam", 1f, 0.75f);   // ...and the hiss of steam (until minotaur.steamtrain has a file)
@@ -177,7 +177,7 @@ namespace Convergence.App
             App.Audio.Sfx(SteamTrainCue, 1f);
             App.Audio.Sfx("element.steam", 1f, 1.35f); // stand-in whistle until minotaur.steamtrain has a file
             if (!board.Units.TryGetValue(e.UnitId, out var v)) yield break;
-            var at = BoardView.CenterOf(v.Tile, v.W, v.H);
+            var at = v.Center();
             if (ReduceMotion) yield break;
             // A last snort before it goes: steam from both sides and a lurch back.
             App.StartCoroutine(Tween.Shake(shake, 5f, Timing.Quick));

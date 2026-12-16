@@ -401,7 +401,7 @@ namespace Convergence.App
                 || !board.Units.TryGetValue(tapArrowUnit, out var v) || v.Dead) { ClearTapArrow(); return; }
             var fb = tapArrowFrom.worldBound;
             var from = tapArrowLayer.WorldToLocal(new Vector2(fb.center.x, fb.yMin));
-            var to = tapArrowLayer.WorldToLocal(board.Root.LocalToWorld(BoardView.CenterOf(v.Tile, v.W, v.H)));
+            var to = tapArrowLayer.WorldToLocal(board.Root.LocalToWorld(v.Center()));
             float k = ReduceMotion ? 1f : Mathf.Clamp01((t - tapArrowAt) / Timing.Standard);
             tapArrowLayer.Show(from, to, Ease.Cubic(k));
         }

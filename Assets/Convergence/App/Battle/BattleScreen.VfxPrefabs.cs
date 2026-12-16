@@ -64,7 +64,7 @@ namespace Convergence.App
                         if (def == null || def.Mode != VfxMode.Loop) continue;
                         string key = LoopKey(u, b.Def.Id);
                         loopKeep.Add(key);
-                        var at = BoardView.CenterOf(v.Tile, v.W, v.H);
+                        var at = v.Center();
                         if (prefabFx.HasLoop(key)) prefabFx.MoveLoop(key, at);
                         else prefabFx.Play(def, at, CoreOf(StatusStyle(b.Def.Id)), key);
                     }

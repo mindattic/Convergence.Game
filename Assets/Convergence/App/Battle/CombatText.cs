@@ -157,7 +157,7 @@ namespace Convergence.App
 
         /// <summary>Shows a combat text over a unit (centred on its footprint).</summary>
         public Label Show(UnitView unit, CombatTextKind kind, string text, float magnitude = 0f, Color? tint = null) =>
-            Show(BoardView.CenterOf(unit.Tile, unit.W, unit.H), kind, text, magnitude, tint);
+            Show(unit.Center(), kind, text, magnitude, tint);
 
         /// <summary>Shows a combat text over a tile.</summary>
         public Label Show(Coord tile, CombatTextKind kind, string text, float magnitude = 0f, Color? tint = null) =>
@@ -249,7 +249,7 @@ namespace Convergence.App
         public VisualElement StatusGone(UnitView unit, string iconId, string letter, Color color)
         {
             const float size = Space.S64;
-            var corner = BoardView.CenterOf(unit.Tile, unit.W, unit.H)
+            var corner = unit.Center()
                 + new Vector2(BoardView.Tile * unit.W / 2f - Space.S8 - size / 2f, -BoardView.Tile * unit.H / 2f + Space.S8 + size / 2f);
             var pip = Ui.NoTip(Ui.StatusPip(iconId, letter, color, size), "a passing board effect: the unit hold card lists each status");
             pip.name = "status-gone-" + unit.Id;
