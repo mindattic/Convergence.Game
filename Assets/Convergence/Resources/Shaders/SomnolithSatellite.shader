@@ -7,8 +7,11 @@
 // (0.22 in this Gamma project, 0.04 in Linear): URP always uses 0.04, which left the body far darker than it was.
 // GG-T3152: off-by-default organic veins (_Veins 0 skips them, so MoonRig, which never sets them, is unchanged): F2-F1
 // cellular edges on the object-space position after one domain-warp step, raised as ridges by tilting the normal along
-// the field's screen-space slope (so the key light catches them through UniversalFragmentPBR), with a faint inner light
-// that breathes at _Pulse breaths a second on the rig's clock _Phase. ALU only, no textures.
+// the field's analytic object-space gradient (so the key light catches them through UniversalFragmentPBR), with a faint
+// inner light that breathes at _Pulse breaths a second on the rig's clock _Phase. ALU only, no textures. GG-T3154: the
+// slope was ddx/ddy of the ridge, which is constant per 2x2 quad and read as dotted outlines at phone size; the gradient
+// of F2-F1 is exact per pixel (the unit vectors to the two nearest seeds, through the warp's Jacobian), and the line is
+// widened by its own screen footprint so a sub-pixel vein fades instead of breaking into dots.
 Shader "Convergence/SomnolithSatellite"
 {
     Properties
@@ -83,11 +86,13 @@ Shader "Convergence/SomnolithSatellite"
 
             // x: the vein, 0 between cells .. 1 on a cell edge (F2 - F1 under width), the edges thinning out on a slow
             // field so the net reads as branching veins rather than a uniform mesh; y: its wider, rounded ridge.
-            half2 VeinField(float3 p)
+            // grad: the ridge's slope in p's units (analytic, so smooth per pixel; the width's slow field is left out).
+            half2 VeinField(float3 p, out float3 grad)
             {
-                p += 0.5 * sin(p.yzx * 1.7 + float3(1.3, 4.1, 2.7)); // one domain-warp step
-                float3 cell = floor(p), f = frac(p);
+                float3 q = p + 0.5 * sin(p.yzx * 1.7 + float3(1.3, 4.1, 2.7)); // one domain-warp step
+                float3 cell = floor(q), f = frac(q);
                 float f1 = 8, f2 = 8;
+                float3 d1 = 0, d2 = 0;
                 [unroll] for (int z = -1; z <= 1; z++)
                 [unroll] for (int y = -1; y <= 1; y++)
                 [unroll] for (int x = -1; x <= 1; x++)
@@ -95,12 +100,24 @@ Shader "Convergence/SomnolithSatellite"
                     float3 o = float3(x, y, z);
                     float3 d = o + VeinHash(cell + o) - f;
                     float dd = dot(d, d);
-                    f2 = dd < f1 ? f1 : min(f2, dd);
+                    bool first = dd < f1;
+                    d2 = first ? d1 : (dd < f2 ? d : d2);
+                    f2 = first ? f1 : min(f2, dd);
+                    d1 = first ? d : d1;
                     f1 = min(f1, dd);
                 }
-                half edge = (half)(sqrt(f2) - sqrt(f1));
-                half width = max(0.16h * saturate(0.25h + 0.9h * (half)sin(dot(p, float3(0.9, 1.3, 0.7)) + 0.5)), 0.001h);
-                return 1 - half2(smoothstep(0, width, edge), smoothstep(0, width * 2.5h, edge));
+                float e = sqrt(f2) - sqrt(f1);
+                float3 ge = d1 * rsqrt(max(f1, 1e-8)) - d2 * rsqrt(max(f2, 1e-8)); // d|q - seed|/dq = -d/|d|
+                float3 c = 0.85 * cos(p * 1.7 + float3(2.7, 1.3, 4.1)); // the warp's Jacobian, transposed
+                ge = ge + float3(ge.z * c.x, ge.x * c.y, ge.y * c.z);
+                float aa = fwidth(e);
+                half edge = (half)e;
+                half width = max(0.24h * saturate(0.25h + 0.9h * (half)sin(dot(q, float3(0.9, 1.3, 0.7)) + 0.5)), 0.001h);
+                half lw = width + (half)aa;
+                float wr = max(width * 3.0h, 0.2h), k = saturate(e / wr);
+                grad = -6.0 * k * (1.0 - k) / wr * ge; // d(1 - smoothstep(0, wr, e))
+                half vein = (1 - smoothstep(0, lw, edge)) * (0.5h + 0.5h * saturate(width / lw));
+                return half2(vein, 1 - smoothstep(0, (half)wr, edge));
             }
 
             Varyings vert (Attributes v)
@@ -127,15 +144,13 @@ Shader "Convergence/SomnolithSatellite"
                 half vein = 0;
                 [branch] if (_Veins > 0)
                 {
-                    half2 field = VeinField(i.positionOS * _VeinScale);
+                    float3 slope;
+                    half2 field = VeinField(i.positionOS * _VeinScale, slope);
                     vein = field.x;
-                    // Raised ridge: bump from the field's screen-space slope (surface gradient, no tangent frame needed).
-                    float h = field.y * _Veins * 0.004;
-                    float3 dpdx = ddx(i.positionWS), dpdy = ddy(i.positionWS);
-                    float3 r1 = cross(dpdy, normalWS), r2 = cross(normalWS, dpdx);
-                    float det = dot(dpdx, r1);
-                    float3 grad = sign(det) * (ddx(h) * r1 + ddy(h) * r2);
-                    normalWS = (half3)normalize(abs(det) * normalWS - grad);
+                    // Raised ridge: tilt the normal against the field's slope (in cell units, so it is scale-free),
+                    // carried to world space as a normal is, less its part along the normal (surface gradient).
+                    float3 grad = TransformObjectToWorldNormal(slope, false) * (_Veins * 0.1);
+                    normalWS = (half3)normalize(normalWS - (grad - dot(grad, normalWS) * normalWS));
                 }
                 half3 viewWS = GetWorldSpaceNormalizeViewDir(i.positionWS);
 

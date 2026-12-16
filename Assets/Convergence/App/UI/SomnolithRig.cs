@@ -33,19 +33,21 @@ namespace Convergence.App
         private const float CrustGlow = 1.8f, CrustVeins = 0.9f, CrustFilmMix = 0.45f, CrustCeiling = 1.6f;
 
         /// <summary>GG-T3152: the body's vein ridges (strength), their cells across the model's longest edge, and their faint
-        /// inner light, the flesh's red-violet dimmed so it glows in the creases without blooming.</summary>
-        private const float BodyVeins = 1f, VeinCells = 7f;
-        private static readonly Color VeinLight = FleshLit * 0.7f;
+        /// inner light, the flesh's red-violet dimmed so it glows in the creases without blooming (GG-T3154: 6 cells and 0.9,
+        /// up from 7 and 0.7, so the smoothed lines still read at phone size).</summary>
+        private const float BodyVeins = 1f, VeinCells = 6f;
+        private static readonly Color VeinLight = FleshLit * 0.9f;
 
         private static readonly Vector3 StartEuler = new Vector3(15f, 0f, 25f);
         private static readonly Vector3 TumbleRate = new Vector3(3f, 7f, 1.7f); // deg/s about local X, Y, Z
         private const float WobbleDegrees = 4f, WobbleSeconds = 40f;
         /// <summary>GG-T2190: the debris shed smaller and denser, with no discrete chunk bursts, so it reads as a soft
         /// continuous tail (still the Somnolith's disintegrating mass) rather than falling rocks.</summary>
-        private const float ShardsPerSecond = 16f, GlowShare = 0.2f, ShellRadius = 0.45f;
+        private const float ShardsPerSecond = 16f, ShellRadius = 0.45f;
         /// <summary>GG-T3153: the glowing share of the wake is crystal splinters on their own seed, a little larger than
-        /// the rock and lit harder than the crust so the film and inner light still read at a few pixels.</summary>
-        private const float SplinterMin = 0.005f, SplinterMax = 0.014f, SplinterGlow = 3f;
+        /// the rock and lit harder than the crust so the film and inner light still read at a few pixels.
+        /// GG-T3154: larger, half as many again and lit past the crust's ceiling, so they glint as a sparse trail.</summary>
+        private const float SplinterMin = 0.006f, SplinterMax = 0.016f, SplinterGlow = 4f, SplinterCeiling = 2.4f, SplinterShare = 0.3f;
         private const int SplinterSeed = 3153;
         private const float ShardMin = 0.003f, ShardMax = 0.012f;
         private const float Speed = 0.02f, SpeedSpread = 0.5f, Fall = 0.05f, SpinMin = 30f, SpinMax = 180f;
@@ -216,7 +218,7 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T3153: the crystal splinters, <see cref="ShardSculpture"/>'s orbiting fragments on a second
-        /// ShardCrystal instance (no flesh), shed at GlowShare of the shard rate. The opaque shader ignores particle alpha,
+        /// ShardCrystal instance (no flesh), shed at SplinterShare of the shard rate. The opaque shader ignores particle alpha,
         /// so each shrinks to nothing over its last FadeSeconds instead. Null when the shader is missing.</summary>
         private ParticleSystem Splinters()
         {
@@ -227,10 +229,11 @@ namespace Convergence.App
             System.Array.Copy(built, 2, fragments, 0, fragments.Length);
             splinterMat = CrystalMaterial(shader);
             splinterMat.SetFloat("_Glow", SplinterGlow);
+            splinterMat.SetFloat("_Ceiling", SplinterCeiling);
             var ps = Shards("Splinters", splinterMat, fragments, SplinterMin, SplinterMax, new ParticleSystem.MinMaxGradient(Palette.White));
             ps.randomSeed = SplinterSeed;
             var em = ps.emission;
-            em.rateOverTime = ShardsPerSecond * GlowShare;
+            em.rateOverTime = ShardsPerSecond * SplinterShare;
             var size = ps.sizeOverLifetime;
             size.enabled = true;
             size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 1f),
@@ -421,7 +424,7 @@ namespace Convergence.App
             if (rig.splinters != null)
             {
                 var sem = rig.splinters.emission;
-                sem.rateOverTime = ShardsPerSecond * GlowShare * shed;
+                sem.rateOverTime = ShardsPerSecond * SplinterShare * shed;
             }
             ApplyDust(rig.dust, approach, wakeAngle);
         }

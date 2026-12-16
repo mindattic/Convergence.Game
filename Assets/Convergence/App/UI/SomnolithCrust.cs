@@ -42,9 +42,10 @@ namespace Convergence.App
         private const float SeamGrowth = 0.5f;
         private const float WeldDistance = 1e-4f;
         /// <summary>GG-T3150: the share of a cluster's height (from the sculpture's base) sunk into the rock, the most a
-        /// cluster leans off its normal (none deeper in a seam than <see cref="SeamUpright"/>), and the crust's vertex budget.</summary>
+        /// cluster leans off its normal (none deeper in a seam than <see cref="SeamUpright"/>), and the crust's vertex budget
+        /// (GG-T3154: within 16-bit indices, which Android GPUs draw fastest).</summary>
         public const float RootSink = 0.18f, MaxLean = 18f, SeamUpright = 0.6f;
-        public const int MaxVertices = 90000;
+        public const int MaxVertices = 65535;
         /// <summary>GG-T3151: lumps in each root's flesh collar, and the sculpture's core radius at its base
         /// (<see cref="ShardSculpture.Cluster"/>'s main spire), which the collar rings.</summary>
         public const int LumpsMin = 5, LumpsMax = 8;
@@ -212,7 +213,6 @@ namespace Convergence.App
                 parts.Add(new CombineInstance { mesh = collar, transform = Matrix4x4.TRS(a.Point, upright, Vector3.one) });
             }
             var crust = new Mesh { name = "Somnolith crust" };
-            if (verts > 65535) crust.indexFormat = IndexFormat.UInt32;
             crust.CombineMeshes(parts.ToArray(), true, true);
             crust.RecalculateBounds();
             foreach (var p in parts) Discard(p.mesh);

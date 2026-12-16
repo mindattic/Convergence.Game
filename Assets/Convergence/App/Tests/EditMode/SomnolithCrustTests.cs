@@ -47,6 +47,7 @@ namespace Convergence.App.Tests
             Assert.That(cx, Is.GreaterThan(0));
             Assert.AreEqual(cx, cy);
             Assert.That(x.vertexCount, Is.LessThanOrEqualTo(SomnolithCrust.MaxVertices));
+            Assert.AreEqual(UnityEngine.Rendering.IndexFormat.UInt16, x.indexFormat);
             CollectionAssert.AreEqual(x.vertices, y.vertices);
             CollectionAssert.AreEqual(x.triangles, y.triangles);
         }
