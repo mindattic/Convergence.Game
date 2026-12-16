@@ -96,7 +96,7 @@ namespace Convergence.App
         }
 
         // ── GG-T2160: the vanished marker. Under PartyWindow (the default) heroes have no timeline entry to carry the
-        // Vanished pip, so a hero in the smoke shows here instead: a chip in the tray beside "+N resting", its thumbnail
+        // Vanished pip, so a hero in the smoke shows here instead: a chip in the tray beside the resting lattice, its thumbnail
         // under the smoke pip, until the next party window brings it back. It never moves, so Reduce Motion changes nothing. ──
         private VisualElement vanishedChip, vanishedFaces;
         /// <summary>Heroes the marker shows, in the order they vanished: added when the token leaves the board, dropped when
@@ -159,7 +159,7 @@ namespace Convergence.App
         }
 
         /// <summary>A tap on the marker: in Examine mode its card fills the panel; otherwise it opens as a tap card, as the
-        /// resting chip does.</summary>
+        /// resting tray does.</summary>
         private void TapVanishedMarker()
         {
             if (State == null) return;

@@ -52,7 +52,9 @@ namespace Convergence.App
         private const float ReadyBeatSlow = 1.6f;
         /// <summary>GG-T669: one beat at full strength.</summary>
         private const float ImminentBeat = Timing.Emphasis;
-        private const float ImminentHaloFloor = 0.55f, ImminentHaloSwell = 0.25f;
+        private const float ImminentHaloFloor = 0.55f, ImminentHaloSwell = 0.1f;
+        /// <summary>GG-T3117: a halo's side over its diamond's span: a rim glow hugging the diamond, not a blob around it.</summary>
+        private const float HaloSpan = 1.3f;
         private const float ImminentFillFloor = 0.22f, ImminentFillSwing = 0.38f;
         private const float ImminentBorder = 6f, ImminentBorderSwing = 4f;
         /// <summary>GG-T672: eased ramp (0..1] for each drawn enemy-owned icon past <see cref="ReadyRampStart"/>.</summary>
@@ -67,17 +69,18 @@ namespace Convergence.App
         /// <summary>x of the "acts now" end of the track (u = 0): an icon there touches the prominence slot.</summary>
         private static float TrackX0 => Fit.Edge + SlotSpan + Space.S16 + IconSpan / 2f;
         /// <summary>x of u = 1 (BarSeconds away): an icon there ends a gutter short of the recovery tray.</summary>
-        private static float TrackX1 => TrayX0 - 2 * Space.TargetHalfGap - IconSpan / 2f; // GG-T2403: R7's gap from the tray's chip
+        private static float TrackX1 => TrayX0 - 2 * Space.TargetHalfGap - IconSpan / 2f; // GG-T2403: R7's gap from the tray
 
         // ── The recovery tray (GG-T319): after acting, a turn icon spends its recovery OFF the bar, here, between the
-        // track's right end and the stage edge. GG-T1954 (UX review #12): the tray is one chip (faded faces and "Back in 2.4s", GG-T2428), not a lattice
-        // of dimmed diamonds; an icon flies into the chip, hides while it recovers, and flies back out onto the bar at its
-        // entry when its recovery runs out. A tap on the chip lists who rests and when each comes back. ──
-        /// <summary>The scale an icon shrinks to as it flies into the chip (and grows from as it leaves).</summary>
-        private const float TrayScale = 0.35f;
-        /// <summary>Width (design px) the tray keeps at the track's right end for the resting chip.</summary>
-        private const float RestingChipWidth = 240f;
-        private static float TrayW => RestingChipWidth;
+        // track's right end and the stage edge. Its diamonds sit in a diamond lattice (left = back on the bar soonest), each
+        // the same icon shrunk and traced by its countdown ring; when one runs out the icon flies back onto the bar at its
+        // entry. GG-T3117 brought it back after GG-T1954's chip of cropped faces and "Back in" caption (BattleScreen.Resting). ──
+        /// <summary>The scale an icon shrinks to as it flies into the tray (and grows from as it leaves).</summary>
+        private const float TrayScale = 0.58f;
+        /// <summary>The lattice step: two ringed tray diamonds a step apart along a diagonal sit edge to edge.</summary>
+        private const float TrayCell = 66f;
+        private static float TrayW => 2f * TrayCell;
+        private static float TraySocketSide => TrayW / Sqrt2 + Space.S8;
         /// <summary>Right edge of the tray: the stage's edge gutter (GUARD lives on the ability bar, GG-T1904).</summary>
         private static float TrayX1 => GameApp.StageWidth - Fit.Edge;
         private static float TrayX0 => TrayX1 - TrayW;
@@ -161,7 +164,7 @@ namespace Convergence.App
             timelineIcons.schedule.Execute(CycleBeat).Every(1200);
             timelineIcons.schedule.Execute(PulseTimeline).Every(33);
 
-            BuildRestingChip(frame);
+            BuildRestingTray(frame);
 
             BuildSlot(frame);
 
@@ -446,7 +449,8 @@ namespace Convergence.App
             timelineBar.style.width = Mathf.Max(0f, XOfU(1f) + IconSpan / 2f - start);
             float bar = Mathf.Max(0.0001f, BattleConfig.BarSeconds);
             foreach (var (d, side, s) in delimiters) d.style.left = XOfU(s / bar) - side / 2f;
-            if (trayHost != null) trayHost.style.left = TrayX0;
+            if (trayHost != null) trayHost.style.left = TrayX1 - VanishedRoom - TrayW;
+            if (traySocket != null) traySocket.style.left = TrayX0 + TrayW / 2f - TraySocketSide / 2f;
             if (lastAt != null) LayoutIcons(lastAt);
         }
 
@@ -467,7 +471,7 @@ namespace Convergence.App
         /// <summary>The soft glow behind a diamond (hidden until the approach window).</summary>
         private static VisualElement Halo(VisualElement host, float span)
         {
-            float size = span * 1.8f;
+            float size = span * HaloSpan;
             var h = new VisualElement { name = "tl-halo", pickingMode = PickingMode.Ignore };
             h.style.position = Position.Absolute;
             h.style.width = h.style.height = size;
@@ -804,8 +808,12 @@ namespace Convergence.App
             float now = Time.unscaledTime;
             foreach (var e in entries)
                 PlaceIcon(e, XOfU(SlideU(e.Id, at[e.Id])), TrackY, e.Id == nextActorEntry ? NextScale : 1f, 0f, now);
-            foreach (var e in tray) PlaceIcon(e, TrayX0 + TrayW / 2f, TrackY, TrayScale, 1f, now);
-            SyncRestingChip(tray);
+            for (int i = 0; i < tray.Count; i++)
+            {
+                var (cx, cy) = TraySlot(i);
+                PlaceIcon(tray[i], cx, cy, TrayScale, 1f, now, hidden: i >= TraySlots);
+            }
+            SyncRestingTray(tray);
             SyncVanishedMarker();
             var cluster = new List<TimelineEntry>();
             void Flush()
@@ -824,12 +832,14 @@ namespace Convergence.App
                 lastX = x;
             }
             Flush();
+            for (int i = tray.Count - 1; i >= 0; i--) timelineIconViews[tray[i].Id].BringToFront(); // the soonest back on top
             foreach (var id in trayFlights.Keys) if (timelineIconViews.TryGetValue(id, out var fv)) fv.BringToFront();
         }
 
         /// <summary>Puts one icon at its target centre and scale, or partway there (spinning, GG-T2438) while a tray flight runs, and draws its
-        /// recovery ring (shown as far as the icon is in the tray).</summary>
-        private void PlaceIcon(TimelineEntry e, float cx, float cy, float scale, float trayK, float now)
+        /// recovery ring (shown as far as the icon is in the tray). A <paramref name="hidden"/> one (past the tray's four slots)
+        /// shows only while it flies.</summary>
+        private void PlaceIcon(TimelineEntry e, float cx, float cy, float scale, float trayK, float now, bool hidden = false)
         {
             var icon = timelineIconViews[e.Id];
             float x = cx - IconSpan / 2f, y = cy - IconSpan / 2f, blend = trayK, spin = 0f;
@@ -848,9 +858,9 @@ namespace Convergence.App
                 }
             }
             icon.style.left = x; icon.style.top = y;
-            bool resting = trayK > 0f && !trayFlights.ContainsKey(e.Id); // GG-T1954: inside the chip, out of sight
-            icon.style.display = resting ? DisplayStyle.None : DisplayStyle.Flex;
-            if (resting && tapArrowFrom == icon) ClearTapArrow();
+            bool tucked = hidden && !trayFlights.ContainsKey(e.Id); // waiting under the lattice, counted by its "+N"
+            icon.style.display = tucked ? DisplayStyle.None : DisplayStyle.Flex;
+            if (tucked && tapArrowFrom == icon) ClearTapArrow();
             // GG-T1071: a pushback spins the diamond about its Y axis: its width follows |cos|, its back shows past 90°.
             float w = 1f;
             var back = icon.Q("tl-back");
@@ -969,7 +979,7 @@ namespace Convergence.App
                 var status = owner == null ? null : StatusOf(owner, e);
                 var art = icon.Q("tl-art");
                 bool tray = inTray.Contains(e.Id);
-                if (status == null || tray) { badge?.RemoveFromHierarchy(); if (art != null) art.style.opacity = 1f; continue; } // a resting icon hides in the chip
+                if (status == null || tray) { badge?.RemoveFromHierarchy(); if (art != null) art.style.opacity = 1f; continue; } // a resting icon in the tray wears no status badge
                 if (badge != null && badge.viewDataKey != status.Value.icon) { badge.RemoveFromHierarchy(); badge = null; }
                 if (badge == null)
                 {
@@ -1108,6 +1118,8 @@ namespace Convergence.App
     /// </summary>
     internal sealed class RecoverRing : VisualElement
     {
+        /// <summary>GG-T3117: a slim stroke just off the diamond's tips, so the ring hugs it.</summary>
+        private const float RingThick = 6f, RingOutset = 5f;
         private float frac = -1f;
         private Color color = Palette.White;
 
@@ -1135,16 +1147,16 @@ namespace Convergence.App
             var p = ctx.painter2D;
             var r = contentRect;
             var c = r.center;
-            float h = r.width / 2f + 7f; // just outside the diamond's tips (thick: it is read at tray scale)
+            float h = r.width / 2f + RingOutset; // just outside the diamond's tips, hugging them
             var v = new[] { c + new Vector2(0f, -h), c + new Vector2(h, 0f), c + new Vector2(0f, h), c + new Vector2(-h, 0f) };
             // GG-T737: Shapes strokes, ink-outlined: a dark closed track of the whole diamond, the lit run over it.
-            var track = ShapeStyle.Indicator.Thick(10f).Tint(Palette.Ink.WithA(0.8f));
+            var track = ShapeStyle.Indicator.Thick(RingThick).Tint(Palette.Ink.WithA(0.8f));
             Shapes.Line(p, v, track, closed: true);
             if (frac <= 0f) return;
             var run = new List<Vector2> { v[0] };
             float rem = frac * 4f;
             for (int i = 0; i < 4 && rem > 0f; i++, rem -= 1f) run.Add(Vector2.Lerp(v[i], v[(i + 1) % 4], Mathf.Min(1f, rem)));
-            Shapes.Line(p, run, ShapeStyle.Indicator.Thick(10f).Tint(color));
+            Shapes.Line(p, run, ShapeStyle.Indicator.Thick(RingThick).Tint(color));
         }
     }
 }

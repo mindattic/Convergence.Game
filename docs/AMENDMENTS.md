@@ -2207,3 +2207,13 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   shoved to the nearest free tile), and stays three party turns. A hero pincer with an attacker on it or level with it,
   with no actor or wall between (like a supporter, any distance), is a Shard Strike (each foe takes 50% of the blows again; the shard is spent); a hero's
   Skill or Spell cast from it gains +25% and keeps it. Foes ignore shards. Numbers are `BattleConfig` values.
+
+## 2026-12-15 — The GG-T319 recovery tray comes back; slimmer halos (owner direction, GG-T3117)
+
+- **Was:** a kit chip of cropped faces in a small lattice beside a "Back in 2.4s" (or "+N · back in") line (GG-T1954,
+  GG-T2428, GG-T2444), sitting off the track's centre line; halos 1.8x the diamond with a 0.25 swell, a 10 px recover ring.
+- **Now:** owner, 2026-12-15: "get rid of the 'Back in X seconds', make the diamond align with the other diamond, decrease
+  the width of the radials", "the portraits need to be perfect diamonds just like the 'Now' diamond just smaller ... it was
+  perfect the way it was". A resting turn icon flies into the old top timeline's tray as the same diamond at 0.58 scale,
+  in its four-slot lattice over one dark socket centred on the track; past four a "+N" pip counts the rest. Halos are 1.3x
+  with a 0.1 swell, the recover ring 6 px at a 5 px outset. BIBLE §9 (recovery tray).
