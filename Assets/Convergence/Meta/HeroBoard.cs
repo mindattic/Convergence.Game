@@ -47,8 +47,16 @@ namespace Convergence.Meta
             var ids = new List<string>();
             if (h == null) return ids;
             foreach (var id in h.Known) if (!string.IsNullOrEmpty(id) && !ids.Contains(id)) ids.Add(id);
+            foreach (var id in BoardAbilities(c, h)) if (!ids.Contains(id)) ids.Add(id);
+            return ids;
+        }
+
+        /// <summary>The abilities on the board nodes this hero owns, in node order (GG-T3228: the skill board source).</summary>
+        public static List<string> BoardAbilities(ContentDb c, HeroSave h)
+        {
+            var ids = new List<string>();
             var board = Board(c);
-            if (board == null) return ids;
+            if (board == null || h == null) return ids;
             foreach (var pt in Owned(c, h).Nodes)
             {
                 var n = board.Node(pt);

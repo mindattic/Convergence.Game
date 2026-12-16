@@ -14,7 +14,7 @@ namespace Convergence.Tests
     {
 
         public static IEnumerable<object[]> HeroAbilities() =>
-            Real.Abilities.Values.Where(Convergence.Meta.Abilities.IsHeroUsable).Select(a => new object[] { a.Id });
+            Real.Abilities.Values.Where(Convergence.Core.Rules.AbilitySources.IsHeroUsable).Select(a => new object[] { a.Id });
         [TestCaseSource(nameof(HeroAbilities))]
         public void Every_hero_ability_resolves_against_a_live_board(string abilityId)
         {

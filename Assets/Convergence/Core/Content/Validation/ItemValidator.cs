@@ -16,6 +16,11 @@ namespace Convergence.Core.Content
                 need.Ability(i.OnUseAbility, $"item {i.Id}");
                 if (!(i.EvasionBonus >= 0f && i.EvasionBonus <= 20f))
                     p.Add($"item {i.Id}: EvasionBonus {i.EvasionBonus} outside 0..20 (GG-T297)");
+                if (i.GrantsAbilities != null && i.GrantsAbilities.Count > 0)
+                {
+                    if (i.Type != ItemType.Equipment) p.Add($"item {i.Id}: only Equipment may set GrantsAbilities (GG-T3228)");
+                    foreach (var g in i.GrantsAbilities) Rules.AbilitySources.CheckGrant(db, g, $"item {i.Id}", p);
+                }
                 need.Buff(i.CuresBuff, $"item {i.Id} cures");
                 need.Buff(i.PincerApplyBuff, $"item {i.Id} pincer buff");
                 if (i.Type == ItemType.RecipeScroll)

@@ -52,8 +52,7 @@ namespace Convergence.Core.Content
                 if (kv.Value == null) { p.Add($"{w}: empty entry"); continue; }
                 if (!used.Contains(kv.Key)) p.Add($"{w}: no item has this weapon type");
                 if (kv.Value.Strikes < 1 || kv.Value.Strikes > MaxStrikes) p.Add($"{w}: Strikes {kv.Value.Strikes} out of range [1, {MaxStrikes}]");
-                foreach (var g in kv.Value.Grants ?? new List<string>())
-                    if (g == null || !db.Abilities.ContainsKey(g)) p.Add($"{w}: grants unknown ability '{g}'");
+                foreach (var g in kv.Value.Grants ?? new List<string>()) Rules.AbilitySources.CheckGrant(db, g, w, p);
                 // What the player sees is the pips that fall: the weapon's own hit look draws one stroke per strike.
                 var fx = db.HitFx?.ForWeapon(kv.Key);
                 if (fx != null && fx.Count != kv.Value.Strikes)

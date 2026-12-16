@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
 using static Convergence.Tests.TestKit;
@@ -81,8 +82,8 @@ namespace Convergence.Tests
             Assert.That(phase.PrefersCharge, Is.True);
             var pour = db.Abilities[phase.OnEnterAbility];
             Assert.That((pour.Shape, pour.BaseHeal > 0, pour.ApplyBuff, pour.HastenU > 0f), Is.EqualTo((TargetShape.Self, true, "empowered", true)));
-            Assert.That(Convergence.Meta.Abilities.IsHeroUsable(pour), Is.False, "a free boss-phase spell is never learnable");
-            Assert.That(Convergence.Meta.Abilities.IsHeroUsable(charge), Is.False);
+            Assert.That(AbilitySources.IsHeroUsable(pour), Is.False, "a free boss-phase spell is never learnable");
+            Assert.That(AbilitySources.IsHeroUsable(charge), Is.False);
             Assert.That(h.Abilities, Does.Contain("vampires_kiss"));
         }
 

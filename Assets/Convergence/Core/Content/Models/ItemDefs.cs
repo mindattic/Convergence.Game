@@ -77,6 +77,9 @@ namespace Convergence.Core.Content
         public float PincerDamageBonus;
         /// <summary>Gear passive (GG-T297): Evasion points while equipped, 0..20; lost when the piece breaks.</summary>
         public float EvasionBonus;
+        /// <summary>Equipment only (GG-T3228): Skills this piece grants while equipped, in any slot, on top of its weapon type's
+        /// grants (weapons.json). See <see cref="Rules.AbilitySources"/>.</summary>
+        public List<string> GrantsAbilities = new List<string>();
         /// <summary>Relic passive: HP restored each time control returns to the player.</summary>
         public int RegenPerTurn;
         /// <summary>Relic passive: start every battle with Protection.</summary>

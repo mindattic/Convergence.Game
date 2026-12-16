@@ -5,6 +5,7 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
 namespace Convergence.Meta
 {
@@ -112,7 +113,7 @@ namespace Convergence.Meta
         private static List<string> BuildBar(ContentDb db, ClassDef def, float band)
         {
             var usable = def.Abilities.Distinct(StringComparer.OrdinalIgnoreCase)
-                .Select(db.TryAbility).Where(a => a != null && Abilities.IsHeroUsable(a))
+                .Select(db.TryAbility).Where(a => a != null && AbilitySources.IsHeroUsable(a))
                 .OrderBy(Abilities.Price).ThenBy(a => a.Id, StringComparer.Ordinal).ToList();
 
             var bar = new List<string>();

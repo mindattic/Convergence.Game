@@ -1,5 +1,6 @@
 using System.Linq;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
 using static Convergence.Tests.TestKit;
@@ -419,12 +420,12 @@ namespace Convergence.Tests
         public void IsHeroUsable_excludes_passives_charge_abilities_and_enrage()
         {
             var c = Real;
-            Assert.That(Abilities.IsHeroUsable(c.Ability("double_attack")), Is.False); // Passive
-            Assert.That(Abilities.IsHeroUsable(c.Ability("charge_fireball")), Is.False); // charge_ prefix
-            Assert.That(Abilities.IsHeroUsable(c.Ability("enrage")), Is.False);
-            Assert.That(Abilities.IsHeroUsable(c.Ability("chrono_rewind")), Is.False); // the Chronomancer's free boss-phase Rewind
-            Assert.That(Abilities.IsHeroUsable(c.Ability("shield_bash")), Is.True);
-            Assert.That(Abilities.IsHeroUsable(c.Ability("fireball")), Is.True);
+            Assert.That(AbilitySources.IsHeroUsable(c.Ability("double_attack")), Is.False); // Passive
+            Assert.That(AbilitySources.IsHeroUsable(c.Ability("charge_fireball")), Is.False); // charge_ prefix
+            Assert.That(AbilitySources.IsHeroUsable(c.Ability("enrage")), Is.False);
+            Assert.That(AbilitySources.IsHeroUsable(c.Ability("chrono_rewind")), Is.False); // the Chronomancer's free boss-phase Rewind
+            Assert.That(AbilitySources.IsHeroUsable(c.Ability("shield_bash")), Is.True);
+            Assert.That(AbilitySources.IsHeroUsable(c.Ability("fireball")), Is.True);
         }
 
         // ── Abilities.Swap ──

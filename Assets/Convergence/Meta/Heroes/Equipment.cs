@@ -31,6 +31,20 @@ namespace Convergence.Meta
             return null;
         }
 
+        /// <summary>The pieces this hero carries into battle (GG-T3228): the weapon in hand, then worn armor and jewelry, in
+        /// <see cref="EquipmentSlot"/> order, the order <see cref="AbilitySources.GrantedBy"/> credits a grant.</summary>
+        public static List<ItemDef> Held(ContentDb c, HeroSave h)
+        {
+            var held = new List<ItemDef>();
+            if (h == null) return held;
+            foreach (EquipmentSlot slot in Enum.GetValues(typeof(EquipmentSlot)))
+                if (slot != EquipmentSlot.None && c.TryItem(Equipped(h, slot)) is ItemDef item) held.Add(item);
+            return held;
+        }
+
+        /// <summary>The abilities this hero's gear grants, one per ability, with the piece that grants it.</summary>
+        public static List<AbilityGrant> Granted(ContentDb c, HeroSave h) => AbilitySources.GrantedBy(c, Held(c, h));
+
         public static bool Fits(ItemDef item, EquipmentSlot slot)
         {
             if (item == null || item.Type != ItemType.Equipment) return false;

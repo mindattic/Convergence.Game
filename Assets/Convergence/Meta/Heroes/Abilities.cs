@@ -26,22 +26,16 @@ namespace Convergence.Meta
             foreach (var id in own)
             {
                 var a = c.TryAbility(id);
-                if (a != null && IsHeroUsable(a) && !h.Known.Contains(a.Id) && !set.Contains(a)) set.Add(a);
+                if (a != null && AbilitySources.IsHeroUsable(a) && !h.Known.Contains(a.Id) && !set.Contains(a)) set.Add(a);
             }
             foreach (var a in c.Abilities.Values)
-                if (IsHeroUsable(a) && !h.Known.Contains(a.Id) && !set.Contains(a) &&
+                if (AbilitySources.IsHeroUsable(a) && !h.Known.Contains(a.Id) && !set.Contains(a) &&
                     (a.Kind == AbilityKind.Spell || a.Universal))
                     set.Add(a);
             // GG-T388: the hero's own kit moves first (the cheapest, and what it was built to do), then by price.
             var kit = Progression.KitAbilities(def);
             return set.OrderBy(a => kit.Contains(a.Id) ? 0 : 1).ThenBy(a => Price(a)).ThenBy(a => a.Name).ToList();
         }
-
-        /// <summary>Boss-phase abilities only an enemy fires (an <c>OnEnterAbility</c>): free, so never learnable.</summary>
-        private static readonly HashSet<string> EnemyOnly = new HashSet<string> { "enrage", "chrono_rewind", "lich_soul_harvest", "stampede_rush", "hierarch_open_reservoir" };
-
-        public static bool IsHeroUsable(AbilityDef a) => a.Kind != AbilityKind.Passive &&
-            (a.Kind == AbilityKind.Spell || a.Kind == AbilityKind.Skill) && !a.Id.StartsWith("charge_") && !EnemyOnly.Contains(a.Id);
 
         /// <summary>GG-T215: priced off <see cref="BattleConfig"/>'s training constants — a spell by its mana cost (<see cref="AbilityDef.Cost"/>),
         /// a skill by its CooldownTurns (skills carry no mana cost, so cooldown is the power proxy), replacing the
@@ -68,7 +62,7 @@ namespace Convergence.Meta
                 if (cls.Team == Team.Hero)
                     foreach (var id in cls.Abilities) onHeroLists.Add(id);
             return c.Abilities.Values
-                .Where(a => IsHeroUsable(a) && (a.Kind == AbilityKind.Spell || a.Universal || onHeroLists.Contains(a.Id)))
+                .Where(a => AbilitySources.IsHeroUsable(a) && (a.Kind == AbilityKind.Spell || a.Universal || onHeroLists.Contains(a.Id)))
                 .OrderBy(a => a.Id).ToList();
         }
 
@@ -146,6 +140,34 @@ namespace Convergence.Meta
         {
             if (a == null || h == null || !a.HasRequires || RequiresWaived(c, s, h, a)) return new List<(string, string, float, float)>();
             return a.UnmetRequires(HeroBoard.BoardStats(c, h));
+        }
+
+        /// <summary>Where this hero's <paramref name="entry"/> (an ability id or an <c>item:</c> bar entry) comes from
+        /// (GG-T3228), or null when it has no such ability. Learned first: the skill board (its nodes and the class kit,
+        /// the guided first skill included), then a Tome that taught a known ability, then gear in hand or worn
+        /// (<see cref="Equipment.Granted"/>), then a consumable on the bar.</summary>
+        public static AbilityGrant SourceOf(ContentDb c, HeroSave h, string entry)
+        {
+            if (h == null || string.IsNullOrEmpty(entry)) return null;
+            if (entry.StartsWith("item:"))
+                return c.TryItem(entry.Substring(5)) is ItemDef used && used.Type == ItemType.Consumable
+                    ? new AbilityGrant { AbilityId = used.OnUseAbility, ItemId = used.Id, Source = AbilitySource.Consumable } : null;
+            var def = c.TryClass(h.ClassId);
+            if (HeroBoard.BoardAbilities(c, h).Contains(entry) || Progression.KitAbilities(def).Contains(entry))
+                return new AbilityGrant { AbilityId = entry, Source = AbilitySource.SkillBoard };
+            if (h.Known.Contains(entry))
+            {
+                var tome = c.Items.Values.Where(i => i.Type == ItemType.Tome && i.TeachesAbility == entry).OrderBy(i => i.Id).FirstOrDefault();
+                return tome != null
+                    ? new AbilityGrant { AbilityId = entry, ItemId = tome.Id, Source = AbilitySource.Tome }
+                    : new AbilityGrant { AbilityId = entry, Source = AbilitySource.SkillBoard };
+            }
+            var gear = Equipment.Granted(c, h).FirstOrDefault(g => g.AbilityId == entry);
+            if (gear != null) return gear;
+            foreach (var e in h.Bar)
+                if (e != null && e.StartsWith("item:") && c.TryItem(e.Substring(5)) is ItemDef item && item.Type == ItemType.Consumable && item.OnUseAbility == entry)
+                    return new AbilityGrant { AbilityId = entry, ItemId = item.Id, Source = AbilitySource.Consumable };
+            return null;
         }
 
         /// <summary>GG-T2576: fills a missing or short battle bar out to <see cref="Progression.MaxBarSlots"/> empty slots,

@@ -101,7 +101,7 @@ namespace Convergence.App
                 foreach (var id in HeroBoard.OwnedAbilities(C, h))
                 {
                     var a = C.TryAbility(id);
-                    if (a == null || !Abilities.IsHeroUsable(a)) continue;
+                    if (a == null || !AbilitySources.IsHeroUsable(a)) continue;
                     var row = Ui.MenuRow(a.Name, KindLabel(a), () => Done(Abilities.Assign(C, S, h, slot, a.Id)), list, null, slot < unlocked);
                     row.KindIcon(RowKind.Ability, Art.AbilityIcon(a));
                     if (a.Cost > 0) Ui.CostPips(a.Cost, row);
@@ -188,7 +188,7 @@ namespace Convergence.App
             foreach (var l in locked)
             {
                 var ab = l.Ability;
-                var row = Ui.MenuRow(ab.Name, l.Kit ? UiText.Get("abilities/own-kit") : Abilities.IsHeroUsable(ab) ? KindLabel(ab) : UiText.Get("abilities/passive"), null, list);
+                var row = Ui.MenuRow(ab.Name, l.Kit ? UiText.Get("abilities/own-kit") : AbilitySources.IsHeroUsable(ab) ? KindLabel(ab) : UiText.Get("abilities/passive"), null, list);
                 row.KindIcon(RowKind.Ability, Art.AbilityIcon(ab));
                 row.name = "locked-" + ab.Id;
                 if (l.Kit) row.Q<Label>("value")?.AddToClassList("gold");

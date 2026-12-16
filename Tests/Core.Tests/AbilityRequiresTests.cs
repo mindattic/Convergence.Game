@@ -1,5 +1,6 @@
 using System.Linq;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
 using static Convergence.Tests.TestKit;
@@ -13,14 +14,14 @@ namespace Convergence.Tests
         [Test]
         public void Every_learnable_hero_ability_has_a_requirement()
         {
-            var missing = Real.Abilities.Values.Where(a => Abilities.IsHeroUsable(a) && !a.HasRequires).Select(a => a.Id).ToList();
+            var missing = Real.Abilities.Values.Where(a => AbilitySources.IsHeroUsable(a) && !a.HasRequires).Select(a => a.Id).ToList();
             Assert.That(missing, Is.Empty, "hero-usable abilities with no Requires: " + string.Join(", ", missing));
         }
 
         [Test]
         public void Only_learnable_hero_abilities_carry_a_requirement()
         {
-            var stray = Real.Abilities.Values.Where(a => !Abilities.IsHeroUsable(a) && a.Requires != null).Select(a => a.Id).ToList();
+            var stray = Real.Abilities.Values.Where(a => !AbilitySources.IsHeroUsable(a) && a.Requires != null).Select(a => a.Id).ToList();
             Assert.That(stray, Is.Empty, "Requires on a passive, item or enemy ability: " + string.Join(", ", stray));
         }
 

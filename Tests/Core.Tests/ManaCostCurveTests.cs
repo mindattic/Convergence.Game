@@ -5,6 +5,7 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
 using static Convergence.Tests.TestKit;
@@ -25,7 +26,7 @@ namespace Convergence.Tests
             return File.Exists(p) ? File.ReadAllText(p) : null;
         });
 
-        private static bool HeroSpell(AbilityDef a) => Abilities.IsHeroUsable(a) && a.Kind == AbilityKind.Spell;
+        private static bool HeroSpell(AbilityDef a) => AbilitySources.IsHeroUsable(a) && a.Kind == AbilityKind.Spell;
 
         /// <summary>The curve's guide (BIBLE §3.1.1): effect points per target (10 damage = 1, 20 healing = 1, a status by
         /// its strength, 1.6 per second of Pushback, party tempo capped at the tempo floor) times the targets the shape

@@ -3,6 +3,7 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using NUnit.Framework;
 using static Convergence.Tests.TestKit;
 
@@ -108,7 +109,7 @@ namespace Convergence.Tests
                 Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains(cleave.Id) && p.Contains("DrainsMana100s")), Is.True, "a hero skill can't siphon");
             }
             finally { siphon.DrainsMana100s = keep; cleave.DrainsMana100s = 0; }
-            Assert.That(Convergence.Meta.Abilities.IsHeroUsable(siphon), Is.False, "charges are never learnable");
+            Assert.That(AbilitySources.IsHeroUsable(siphon), Is.False, "charges are never learnable");
         }
 
         [Test]

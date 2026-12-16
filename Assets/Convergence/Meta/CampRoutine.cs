@@ -4,6 +4,7 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
 namespace Convergence.Meta
 {
@@ -391,7 +392,7 @@ namespace Convergence.Meta
                     bool dead = IsDeadSlot(s, h.Bar[i]);
                     if (!dead && h.Bar[i] != stopgap) continue;
                     // Only an ability usable from the bar: a tree-granted passive (GG-T54) works from Known and would waste a slot.
-                    string entry = HeroBoard.OwnedAbilities(c, h).FirstOrDefault(k => !h.Bar.Contains(k) && c.TryAbility(k) is AbilityDef ka && Abilities.IsHeroUsable(ka));
+                    string entry = HeroBoard.OwnedAbilities(c, h).FirstOrDefault(k => !h.Bar.Contains(k) && c.TryAbility(k) is AbilityDef ka && AbilitySources.IsHeroUsable(ka));
                     if (entry == null && dead && s.Count(StopgapPotion) > 0 && !h.Bar.Contains(stopgap)) entry = stopgap;
                     if (entry == null) continue;
                     var assigned = Abilities.Assign(c, s, h, i, entry);

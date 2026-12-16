@@ -3,6 +3,7 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using NUnit.Framework;
 using static Convergence.Tests.TestKit;
 
@@ -38,7 +39,7 @@ namespace Convergence.Tests
             }
             Assert.That(Family.Select(id => db.Classes[id].Brain).Distinct().Count(), Is.EqualTo(4), "four roles");
             Assert.That(db.Classes["minotaur03"].ChargeShape, Is.EqualTo(ChargeShape.Line), "the gorer runs down a line");
-            Assert.That(Convergence.Meta.Abilities.IsHeroUsable(db.Abilities["stampede_rush"]), Is.False, "a free enemy-only rush is never learnable");
+            Assert.That(AbilitySources.IsHeroUsable(db.Abilities["stampede_rush"]), Is.False, "a free enemy-only rush is never learnable");
         }
 
         [Test]
