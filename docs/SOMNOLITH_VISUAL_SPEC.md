@@ -71,6 +71,9 @@ rocks, while still being the same disintegrating-mass particles.
 | Seed | 1337 for every random stream |
 | Simulation space | world: shards don't follow the tumble once they leave |
 
+Convergence only (GG-T3153): the 80% dark shards stay as above, and the glowing 20% leave as crystal splinters
+instead (see [Crystal crust](#crystal-crust-convergence-only-gg-t3114)). SpaceGod keeps the table as written.
+
 ## Lighting (where the engine controls it)
 
 - Key: a white directional light at intensity 1, from view-space direction (-0.5, 0.7, 0.5), i.e. upper left,
@@ -97,6 +100,102 @@ rocks, while still being the same disintegrating-mass particles.
   the same pixels.
 - Unity re-renders it with `tools/unity.ps1 -Method Convergence.EditorTools.ConvergenceBuild.SomnolithShot` (needs
   graphics, not `-nographics`). The log prints the live counts.
+
+## Crystal crust (Convergence only, GG-T3114)
+
+**Amended 2026-12-16 (GG-T3114; owner: "the Somnolith needs to be enhanced with this shard look; mix the organix and
+the crystaline"):** in Convergence the Geode is grown over with the battle shards' crystal (BIBLE 14.26), its roots
+wrapped in flesh, its rock laced with pulsing veins, and its wake sheds crystal splinters. SpaceGod's copy (US-T458)
+has **no crust**, so the cross-engine [reference frame](#reference-frame) compares the bare body: veins, crust and
+splinters off. Built in `App/UI/SomnolithCrust.cs` (anchors, clusters, collars) and `App/UI/SomnolithRig.cs`
+(materials, veins, splinters), on the battle shards' `ShardSculpture` and `ShardCrystal` shader; there is no second
+crystal system.
+
+Values below are the code consts by name. **Current values are tuned in GG-T3154** (crust tuning and device budget);
+if a value here disagrees with the const, the const wins and this table is stale.
+
+**Anchors** (`SomnolithCrust.Anchors`, GG-T3149, GG-T3194). Computed once when the rig is built, no per-frame cost.
+
+| Const | Behaviour | Value (GG-T3154 tunes) |
+|---|---|---|
+| `Seed` | the anchors' own stream, so every picture shows the same crust | `SomnolithRig.Seed + 1` = 1338 |
+| `Count`, `MaxTries` | anchors wanted; candidate points tried before giving up | 30, 4000 |
+| (sampling) | candidates are area-weighted points on the fitted model's triangles | |
+| `BaseKeep`, seams | a candidate on open rock is kept at `BaseKeep`; the deeper the concave seam, the likelier it is kept | 0.25 |
+| `MinSpacing` | the least distance between anchors (spatial hash) | 0.13 D |
+| `SizeMin`..`SizeMax` | each anchor's cluster size, pushed toward `SizeMax` by its seam depth (`SeamGrowth`) | 0.16..0.3 D (seam growth 0.5) |
+| `HeroCount`, `HeroSize` | the first anchors kept grow to hero size, so a few crystals read across the screen at phone size | 3 at 0.42 D |
+
+**Clusters** (`SomnolithCrust.BuildMesh`, GG-T3150). Each anchor grows one `ShardSculpture.Cluster(seed)`: a core
+spire, embedded root and branches as one mesh (no hanging spire or orbit fragments), scaled to the anchor's size and
+stood up its surface normal with a seeded twist.
+
+| Const | Behaviour | Value (GG-T3154 tunes) |
+|---|---|---|
+| `RootSink` | share of the cluster's height (from its base) sunk into the rock | 0.18 |
+| `MaxLean`, `SeamUpright` | the most a cluster leans off its normal; anchors deeper in a seam than `SeamUpright` stand straight | 18°, 0.6 |
+| `MaxVertices` | the crust's vertex budget: the mesh is UInt32-indexed only past 65,535 vertices, and the smallest clusters are dropped past the budget | 90,000 |
+
+**Flesh collars** (`SomnolithCrust.Collar`, GG-T3151). Each root is ringed with lumps of flesh, combined into the same
+crust mesh, so the whole crust stays one draw call.
+
+| Const | Behaviour | Value (GG-T3154 tunes) |
+|---|---|---|
+| `LumpsMin`..`LumpsMax` | lumps per collar | 5..8 |
+| lump shape | a jittered (each vertex ×0.85..1.12), squashed icosahedron with smooth normals, half sunk, overlapping the core | |
+| lump radius, ring | ×0.85..1.25 and ×1..1.45 the core radius (`CoreRadius` 0.2 of the cluster's scale) | |
+| collar UV | uv.y 0, so the flesh band covers it wholly | |
+
+**Crust material** (`SomnolithRig`, one `ShardCrystal` instance). The battle shards' common colours
+(`ShardRig.CommonDeep`, `CommonInner`, `CommonFilm`), rim MANA_BLUE, `_Phase` on the rig clock. The flesh band is a
+`ShardCrystal` feature that is off by default (`_Flesh` 0 skips it, so the battle shards are unchanged).
+
+| Const | Behaviour | Value (GG-T3154 tunes) |
+|---|---|---|
+| `FleshBand` (`_Flesh`) | how high up each cluster (uv.y) the flesh creeps, with a value-noise edge, a thin dark rim and the inner light leaking along it | 0.4 |
+| `FleshLit`, `FleshDeep` | the flesh's wrap-lit colour over its deep colour (plum between) | red-violet **#974B72** over **#2D346C** |
+| `CrustGlow`, `CrustVeins`, `CrustFilmMix`, `CrustCeiling` | the crystal's inner light, its own vein strength, thin-film mix and light ceiling (battle shard defaults untouched) | 1.8, 0.9, 0.45, 1.6 |
+| `_Breathe` | the crystal's breathing rate (the shader default; inner light 0.8 + 0.2 sin) | 0.35 breaths/s |
+
+**Veins and pulse** (`SomnolithSatellite` shader, GG-T3152). Off by default (`_Veins` 0 skips them, so `MoonRig` is
+unchanged). Cellular F2−F1 edges in object space after one domain-warp step, thinned on a slow field so the net
+branches; a wider rounded ridge tilts the normal-mapped normal by its slope, so the sun lights raised ridges. Emission
+is `_VeinColor * vein * (0.35 + 0.65 * pulse)`, stronger in dark creases; the rim reads the unbumped normal. ALU only,
+no textures and no draws.
+
+| Const | Behaviour | Value (GG-T3154 tunes) |
+|---|---|---|
+| `BodyVeins` (`_Veins`) | vein strength on the rock | 1 |
+| `VeinCells` (`_VeinScale`) | cells across the model's longest edge | 7 |
+| `VeinLight` (`_VeinColor`) | the veins' light | `FleshLit` × 0.7 |
+| `_Pulse` | the crust's `_Breathe`, so rock and crystal pulse together | 0.35/s |
+
+**Splinters** (`SomnolithRig.Splinters`, GG-T3153). The glowing share of the debris is shed as crystal: a second
+ParticleSystem built like the dark shards, emitting `ShardSculpture.Build(SplinterSeed)` fragments (all but the first
+two meshes) on a second `ShardCrystal` instance with the crust's colours, film, veins and ceiling but no flesh. The
+dark debris keeps only its rock.
+
+| Const | Behaviour | Value (GG-T3154 tunes) |
+|---|---|---|
+| rate | `ShardsPerSecond × GlowShare`, scaled by the approach like the debris | 16 × 0.2 = 3.2/s |
+| `SplinterMin`..`SplinterMax` | size across | 0.005..0.014 D |
+| `SplinterGlow` | the splinters' inner light | 3 |
+| `SplinterSeed` | the splinters' own stream (fragment shapes and particles) | 3153 |
+| fade | size shrinks to 0 over the last `FadeSeconds` of `Life` (the opaque shader ignores particle alpha) | the last 1.5 s of 6 s |
+
+**Reduce Motion.** One clock drives it all: `Pose` sets `_Phase` on the crust, the body and the splinters from the
+rig's `t`, so holding `t` holds the tumble, the crystals' breathing and the veins' pulse together, and `Hold` pauses
+the splinters with the debris and dust. The wake is pixel-still (GG-T3153).
+
+**Budget.** Two extra draw calls: the crust (one mesh: clusters and collars) and the splinters. Veins cost shader ALU
+only. Built once at rig start, about 265 ms. At 585×1266 (GG-T3194): 30 anchors, 30 clusters, 66,753 vertices,
+25,275 triangles, under the 90,000-vertex `MaxVertices` budget; the Geode itself stays 40k triangles. GG-T3154 checks
+the device budget at the smallest and largest framings.
+
+**Import.** The crust is grown from the Geode's mesh in the player, so the mesh must be readable. `ConvergenceBuild`'s
+`OnPreprocessModel` for `Resources/Somnolith/` sets `isReadable = true` (it had set it false, undoing the GG-T3149
+meta change on every import). If the mesh is still unreadable or the `ShardCrystal` shader is missing, the rig logs
+once and shows the bare Geode.
 
 ## The Moon (Convergence, GG-T2430)
 
