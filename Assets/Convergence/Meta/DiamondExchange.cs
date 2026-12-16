@@ -265,7 +265,7 @@ namespace Convergence.Meta
             if (r != null && r.Tickets > 0) parts.Add(c.Ui("store/gain-plus", ("amount", TicketText.Of(r.Tickets))));
             if (p?.Type == ProductType.NonConsumable) parts.Add(c.Ui("store/gain-unlocked", ("product", p.Name)));
             else if (r?.Cosmetics?.Length > 0) parts.Add(r.Cosmetics.Length == 1 ? c.Ui("store/gain-cosmetic") : c.Ui("store/gain-cosmetics", ("n", r.Cosmetics.Length)));
-            return parts.Count > 0 ? string.Join(", ", parts) : p?.Name != null ? c.Ui("store/gain-delivered", ("product", p.Name)) : c.Ui("store/gain-delivered-unnamed");
+            return parts.Count > 0 ? parts.Aggregate((a, b) => c.Ui("store/gain-join", ("a", a), ("b", b))) : p?.Name != null ? c.Ui("store/gain-delivered", ("product", p.Name)) : c.Ui("store/gain-delivered-unnamed");
         }
     }
 

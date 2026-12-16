@@ -234,17 +234,17 @@ namespace Convergence.App
             if (product == null) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, UiText.Get("iap/no-product"))); return; }
             if (!Connected) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, Status(c), product.Id)); return; }
             if (inFlightId != null && Time.realtimeSinceStartup - inFlightSince > InFlightTimeout) AbandonInFlight();
-            if (inFlightId != null) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, "A purchase is already in progress.", product.Id)); return; }
+            if (inFlightId != null) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, UiText.Get("iap/busy"), product.Id)); return; }
             if (DiamondStore.CantBuy(c, DiamondExchange.Wallet, product) is string no) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, no, product.Id)); return; }
             if (NeedsWallet(product.Id) && DiamondExchange.Wallet == null)
             {
-                done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, $"{product.Name} needs your store account, which isn't loaded yet. Nothing was charged.", product.Id));
+                done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, UiText.Get("iap/no-account", ("product", product.Name)), product.Id));
                 return;
             }
             var p = ProductOf(product);
             if (p == null || !p.availableToPurchase)
             {
-                done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, $"{product.Name} isn't on sale in this store right now.", product.Id));
+                done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, UiText.Get("iap/not-on-sale", ("product", product.Name)), product.Id));
                 return;
             }
             inFlightId = product.Id;
@@ -289,7 +289,7 @@ namespace Convergence.App
                 // frame, whether or not the app object existed when the order arrived.
                 if (!waiting.Contains(order)) waiting.Add(order);
                 if (inFlightId != null && id == inFlightId)
-                    ReleaseInFlight("Paid. It's delivered as soon as your store account is loaded.");
+                    ReleaseInFlight(UiText.Get("iap/paid-pending"));
                 return;
             }
             Fulfil(app, order);
@@ -427,7 +427,7 @@ namespace Convergence.App
             app.PersistWallet();
             Debug.Log($"[IAP] entitlement revoked for {productId}: took back {taken} Diamonds from the wallet");
             if (taken > 0)
-                Delivered?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, $"A refunded purchase was reversed: {ShardText.Of(taken)} removed.", productId));
+                Delivered?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, UiText.Get("iap/refund-reversed", ("amount", ShardText.Of(taken))), productId));
         }
 
         public bool CanRestore => Connected && Application.platform == RuntimePlatform.IPhonePlayer;

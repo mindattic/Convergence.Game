@@ -41527,6 +41527,20 @@
         "context": "In-app purchase message (microtransactions are off at launch)"
       }
     },
+    "ui:iap/busy": {
+      "key": "ui:iap/busy",
+      "id": "description-ui-iap-busy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8241759e5ade7e18e3f6a53e00ef994c98d3f63e92faac272c2bb7b2d090abd8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A purchase is already in progress.",
+        "context": "Store toast: the player tapped buy while another purchase is still waiting on the store"
+      }
+    },
     "ui:iap/cancelled": {
       "key": "ui:iap/cancelled",
       "id": "description-ui-iap-cancelled",
@@ -41625,6 +41639,20 @@
         "context": "In-app purchase toast when the wallet write failed"
       }
     },
+    "ui:iap/no-account": {
+      "key": "ui:iap/no-account",
+      "id": "description-ui-iap-no-account",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:59ba671dd758ed831f74a033204d213efb5e4e58cac46d670d9ae6c9c3e8b521",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{product} needs your store account, which isn't loaded yet. Nothing was charged.",
+        "context": "Store toast: an account-bound product can't be bought before the account wallet loads; {product} is the product name"
+      }
+    },
     "ui:iap/no-answer": {
       "key": "ui:iap/no-answer",
       "id": "description-ui-iap-no-answer",
@@ -41665,6 +41693,20 @@
       "payload": {
         "short": "No such product",
         "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/not-on-sale": {
+      "key": "ui:iap/not-on-sale",
+      "id": "description-ui-iap-not-on-sale",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ca9506feab7288c5e68b696cf11a5c46b8498f8b40bb472740f496fe66ce0797",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{product} isn't on sale in this store right now.",
+        "context": "Store toast: the platform store didn't list this product; {product} is the product name"
       }
     },
     "ui:iap/not-sold": {
@@ -41709,6 +41751,20 @@
         "context": "In-app purchase message (microtransactions are off at launch)"
       }
     },
+    "ui:iap/paid-pending": {
+      "key": "ui:iap/paid-pending",
+      "id": "description-ui-iap-paid-pending",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fcaebd4d75ab1ad9cac06a19fbf8dde4800ad514cc57a160d1da305fca8d81b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Paid. It's delivered as soon as your store account is loaded.",
+        "context": "Store toast: the payment went through but the account wallet isn't loaded yet, so the goods arrive later"
+      }
+    },
     "ui:iap/processing": {
       "key": "ui:iap/processing",
       "id": "description-ui-iap-processing",
@@ -41721,6 +41777,20 @@
       "payload": {
         "short": "The store is still processing the purchase. The {shards} arrive as soon as it clears.",
         "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/refund-reversed": {
+      "key": "ui:iap/refund-reversed",
+      "id": "description-ui-iap-refund-reversed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:66b83d6e8bcc4e6ddf917340b20528c5d1a9a9900224a30f77cc6ffaccdc7580",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A refunded purchase was reversed: {amount} removed.",
+        "context": "Store toast: the platform refunded a purchase and the game took the goods back; {amount} is a count with its noun, e.g. 300 Aura Shards"
       }
     },
     "ui:iap/restore-failed": {
@@ -42395,6 +42465,48 @@
         "context": "Ability card, what it does"
       }
     },
+    "ui:inspect/does/damage": {
+      "key": "ui:inspect/does/damage",
+      "id": "description-ui-inspect-does-damage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0c0a2c56b3c7b047023b9da3a2cbd36f89c42bfe57ee124180c55a88a828c081",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{damage} (before stats)",
+        "context": "Ability card, what it does: an item's damage line; {damage} is the coloured '18 Fire damage'"
+      }
+    },
+    "ui:inspect/does/damage-amount": {
+      "key": "ui:inspect/does/damage-amount",
+      "id": "description-ui-inspect-does-damage-amount",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3804047c2e2ec0ed08ef5400cebcaba3dd4a5e895c9e73e86c02ab8b5d448137",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} {type} damage",
+        "context": "Ability card, what it does: the base damage and its element, shown in the element's colour"
+      }
+    },
+    "ui:inspect/does/damage-stat": {
+      "key": "ui:inspect/does/damage-stat",
+      "id": "description-ui-inspect-does-damage-stat",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:69ea0dd3e4e5e10a95250800c2729d6ad208a0b9ee76e9b3748dd32de40bbb2d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{damage} (before stats); hits harder with {stat}",
+        "context": "Ability card, what it does: a skill's damage line; {damage} is the coloured '18 Fire damage', {stat} the stat that powers it"
+      }
+    },
     "ui:inspect/does/heals": {
       "key": "ui:inspect/does/heals",
       "id": "description-ui-inspect-does-heals",
@@ -42449,6 +42561,20 @@
       "payload": {
         "short": "Pulls {n} tiles toward the caster",
         "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/pushback": {
+      "key": "ui:inspect/does/pushback",
+      "id": "description-ui-inspect-does-pushback",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1fe6e42e85029cf6fa2449b9cf49e44f6c5f5c905012652a246b300f7583ef14",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pushback {secs}s: the foe acts later",
+        "context": "Ability card, what it does: how many seconds the hit sets the foe back on the timeline"
       }
     },
     "ui:inspect/does/redirect": {
@@ -60061,6 +60187,20 @@
       "payload": {
         "short": "Purchase delivered",
         "context": "Purchase toast when the product is unknown"
+      }
+    },
+    "ui:store/gain-join": {
+      "key": "ui:store/gain-join",
+      "id": "description-ui-store-gain-join",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2258c38b7c396534b1fde125973d957df5481c80d8ceb152d6743345f0bd5cad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{a}, {b}",
+        "context": "Purchase toast: joins two parts of what a purchase gave, e.g. +300 Aura Shards, +1 Summon Ticket"
       }
     },
     "ui:store/gain-plus": {

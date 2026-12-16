@@ -85,7 +85,7 @@ namespace Convergence.App
             var owner = State.UnitById(e.OwnerId);
             if (e.Kind == TimelineKind.Cast)
                 return InspectCard.Ability(body, App.Content.TryAbility(e.AbilityId)?.ForCaster(owner?.Def), // GG-T1134
-                    owner == null ? UiText.Get("inspect/spell-lands") : UiText.Get("inspect/foe-spell-lands", ("name", owner.Name)));
+                    owner == null ? UiText.Get("inspect/spell-lands") : UiText.Get("inspect/foe-spell-lands", ("name", owner.Name)), battle: State);
             return owner != null && InspectCard.Unit(body, State, owner, Knowledge(owner));
         }
 

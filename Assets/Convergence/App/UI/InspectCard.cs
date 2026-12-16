@@ -311,8 +311,12 @@ namespace Convergence.App
             if (meter != null) { var m = Line(head, meter, "t-caption", a.Kind == AbilityKind.Spell ? Palette.Mana : Palette.Gold); m.name = "ability-state"; }
 
             var does = new List<string>();
-            if (a.BaseDamage > 0) does.Add(Palette.Tag($"{a.BaseDamage} {a.DamageType} damage", Palette.ElementText(a.DamageType)) + " (before stats)"
-                + (a.Kind == AbilityKind.Item ? "" : $"; hits harder with {Convergence.Core.Rules.Formulas.PowerStatId(a)}")); // GG-T2968: its Skill Hex wedge's stat
+            if (a.BaseDamage > 0)
+            {
+                string dmg = Palette.Tag(UiText.Get("inspect/does/damage-amount", ("n", a.BaseDamage), ("type", a.DamageType)), Palette.ElementText(a.DamageType));
+                does.Add(a.Kind == AbilityKind.Item ? UiText.Get("inspect/does/damage", ("damage", dmg))
+                    : UiText.Get("inspect/does/damage-stat", ("damage", dmg), ("stat", Convergence.Core.Rules.Formulas.PowerStatId(a)))); // GG-T2968: its Skill Hex wedge's stat
+            }
             if (a.BaseHeal > 0) does.Add(UiText.Get(a.Revives ? "inspect/does/revives" : "inspect/does/heals", ("n", a.BaseHeal)));
             if (!string.IsNullOrEmpty(a.ApplyBuff) && GameApp.I?.Content?.TryBuff(a.ApplyBuff) is BuffDef bd)
                 does.Add(a.ApplyBuffChance < 1f ? UiText.Get("inspect/does/may-apply", ("pct", Mathf.RoundToInt(a.ApplyBuffChance * 100)), ("status", TermOf(bd.Name)), ("does", KeywordText.Buff(GameApp.I.Content, bd)))
@@ -327,7 +331,7 @@ namespace Convergence.App
                 int turns = a.TempoTurns > 0 ? a.TempoTurns : BattleConfig.DefaultTempoTurns;
                 does.Add(UiText.Get("inspect/does/tempo", ("n", pts), ("turns", turns)));
             }
-            if (a.Pushback > 0) does.Add(FormattableString.Invariant($"Pushback {a.Pushback:0.##}s: the foe acts later"));
+            if (a.Pushback > 0) does.Add(UiText.Get("inspect/does/pushback", ("secs", FormattableString.Invariant($"{a.Pushback:0.##}"))));
             if (a.RemovesDebuffs) does.Add(UiText.Get("inspect/does/cleanse"));
             if (a.Vaults) does.Add(UiText.Get("inspect/does/vault")); // GG-T868
             if (a.RedirectsDebuffs) does.Add(UiText.Get("inspect/does/redirect")); // GG-T887
