@@ -21,7 +21,7 @@ namespace Convergence.App
         private string popName;
 
         public override string Id => "season-pass";
-        protected override string Title => "Season Pass";
+        protected override string Title => UiText.Get("season/title");
         protected override string Backdrop => "cityruins";
 
         protected override void BuildBody(VisualElement body)
@@ -30,8 +30,8 @@ namespace Convergence.App
             var season = SeasonPass.Sync(C, S, utc);
             if (season == null)
             {
-                var none = Ui.Panel(body, "Season Pass", false, "pass-panel");
-                Ui.EmptyState(none, RowKind.Quest, "No season is running. The next one opens soon.", "pass-empty");
+                var none = Ui.Panel(body, UiText.Get("season/title"), false, "pass-panel");
+                Ui.EmptyState(none, RowKind.Quest, UiText.Get("season/none"), "pass-empty");
                 return;
             }
             var w = DiamondExchange.Wallet;
@@ -41,7 +41,7 @@ namespace Convergence.App
             int ready = SeasonPass.Claimable(C, S, w, utc);
             if (ready > 0)
             {
-                var all = RowIcon.IconButton($"Claim all ({ready})", RowKind.New, ClaimAll, "btn--primary", body);
+                var all = RowIcon.IconButton(UiText.Get("season/claim-all", ("n", ready)), RowKind.New, ClaimAll, "btn--primary", body);
                 all.name = "pass-claim-all";
                 Ui.Margin(all, bottom: Kit.Gap);
             }
@@ -56,51 +56,51 @@ namespace Convergence.App
         {
             var panel = Ui.Panel(body, season.Name, false, "pass-progress");
             int xp = S.Pass.Xp, tier = SeasonPass.Tier(season, xp), count = season.Tiers.Count;
-            Ui.Field("Tier", $"{tier}/{count}", panel, "gold", "pass-tier");
+            Ui.Field(UiText.Get("season/tier-label"), $"{tier}/{count}", panel, "gold", "pass-tier");
             int from = tier == 0 ? 0 : season.Tiers[tier - 1].Xp;
             float fill = 1f;
-            string label = "Every tier reached";
+            string label = UiText.Get("season/all-reached");
             if (tier < count)
             {
                 int to = season.Tiers[tier].Xp;
                 fill = (xp - from) / (float)Math.Max(1, to - from);
-                label = $"{Ui.Count(xp - from)}/{Ui.Count(to - from)} XP";
+                label = UiText.Get("season/xp-of", ("n", Ui.Count(xp - from)), ("of", Ui.Count(to - from)));
             }
             var bar = Ui.TapTip(Ui.ProgressBar(shownFill, panel, label, "pass-xp"), "pass-xp", acts: false); // GG-T2767
             float start = shownFill;
             shownFill = fill;
             if (!Mathf.Approximately(start, fill))
                 App.StartCoroutine(Tween.Run(Timing.Emphasis, t => Ui.SetProgress(bar, Mathf.Lerp(start, fill, t)), Ease.Out));
-            Ui.Caption($"+{season.XpPerWin} XP a battle won · +{season.XpFirstClear} on a first clear · +{season.XpPerCrucibleWave} a Crucible wave", panel, "dim").name = "pass-earn";
+            Ui.Caption(UiText.Get("season/earn", ("win", season.XpPerWin), ("first", season.XpFirstClear), ("wave", season.XpPerCrucibleWave)), panel, "dim").name = "pass-earn";
         }
 
         /// <summary>The premium unlock at both prices: the store product (its local price) and <see cref="SeasonDef.PremiumShards"/>.</summary>
         private void Premium(SeasonDef season, AccountWallet w, VisualElement body)
         {
-            var panel = Ui.Panel(body, "Premium Track", false, "pass-premium");
-            Ui.Para("Unlock the premium reward on every tier, including the ones you've already reached.", panel);
+            var panel = Ui.Panel(body, UiText.Get("season/premium-title"), false, "pass-premium");
+            Ui.Para(UiText.Get("season/premium-note"), panel);
             var product = StoreCatalog.Sells(C, season.ProductId) ? StoreCatalog.Of(season.ProductId) : null;
             var store = DiamondStores.Current;
             var act = Ui.Actions(panel);
             if (product != null)
             {
-                string price = DiamondStores.InFlight == product.Id ? "Processing" : store.PriceOf(product) ?? product.Price;
-                var buy = RowIcon.IconButton($"Buy {price}", RowKind.Diamond, () => BuyWithMoney(season), "btn--primary", act);
+                string price = DiamondStores.InFlight == product.Id ? UiText.Get("store/processing") : store.PriceOf(product) ?? product.Price;
+                var buy = RowIcon.IconButton(UiText.Get("season/buy", ("price", price)), RowKind.Diamond, () => BuyWithMoney(season), "btn--primary", act);
                 buy.name = "pass-buy";
                 Ui.SetEnabled(buy, store.Connected && DiamondStores.InFlight == null);
             }
-            var shards = RowIcon.IconButton($"Buy {ShardText.Of(season.PremiumShards)}", RowKind.Diamond, () => BuyWithShards(season), null, act);
+            var shards = RowIcon.IconButton(UiText.Get("season/buy", ("price", ShardText.Of(season.PremiumShards))), RowKind.Diamond, () => BuyWithShards(season), null, act);
             shards.name = "pass-buy-shards";
             Ui.SetEnabled(shards, SeasonPass.CanBuyPremiumWithShards(w, season));
             if (!AccountWallets.CanSpend(w, season.PremiumShards))
-                Ui.Note($"You need {Ui.Count(season.PremiumShards - (w?.Diamonds ?? 0))} more {ShardText.Plural}.", panel).name = "pass-shards-short";
+                Ui.Note(UiText.Get("season/short", ("n", Ui.Count(season.PremiumShards - (w?.Diamonds ?? 0))), ("shards", ShardText.Plural)), panel).name = "pass-shards-short";
         }
 
         /// <summary>One tier: the XP that reaches it and a row per track with its reward and Claim, Claimed or why not.</summary>
         private void TierCard(SeasonDef season, int tier, int reached, bool premium, AccountWallet w, VisualElement list)
         {
-            var card = Ui.Panel(list, $"Tier {tier}", false, "pass-tier-" + tier);
-            Ui.Caption(tier <= reached ? "Reached" : $"{Ui.Count(season.Tiers[tier - 1].Xp)} XP", card, tier <= reached ? "good" : "dim");
+            var card = Ui.Panel(list, UiText.Get("season/tier-n", ("n", tier)), false, "pass-tier-" + tier);
+            Ui.Caption(tier <= reached ? UiText.Get("season/reached") : UiText.Get("season/xp", ("n", Ui.Count(season.Tiers[tier - 1].Xp))), card, tier <= reached ? "good" : "dim");
             Track(season, tier, PassTrack.Free, reached, premium, w, card);
             Track(season, tier, PassTrack.Premium, reached, premium, w, card);
             if (card.name == popName)
@@ -120,16 +120,16 @@ namespace Convergence.App
             row.style.alignItems = Align.Center;
             var text = Ui.El("col grow", row);
             text.style.minWidth = 0;
-            Ui.Caption(track == PassTrack.Free ? "Free" : "Premium", text, track == PassTrack.Free ? "dim" : "gold");
+            Ui.Caption(UiText.Get(track == PassTrack.Free ? "season/free" : "season/premium"), text, track == PassTrack.Free ? "dim" : "gold");
             Ui.Para(Describe(r), text).name = "pass-reward-" + key;
-            if (SeasonPass.Claimed(S, tier, track)) { Ui.Caption("Claimed", row, "good").name = "pass-claimed-" + key; return; }
+            if (SeasonPass.Claimed(S, tier, track)) { Ui.Caption(UiText.Get("season/claimed"), row, "good").name = "pass-claimed-" + key; return; }
             if (track == PassTrack.Premium && !premium)
             {
                 Ui.El(null, row).KindIcon(RowKind.Locked).name = "pass-locked-" + key;
                 return;
             }
             if (tier > reached) return;
-            var claim = RowIcon.IconButton("Claim", RowKind.New, () => Claim(tier, track), "btn--small btn--primary", row);
+            var claim = RowIcon.IconButton(UiText.Get("season/claim"), RowKind.New, () => Claim(tier, track), "btn--small btn--primary", row);
             claim.name = "pass-claim-" + key;
             Ui.SetEnabled(claim, SeasonPass.CantClaim(C, S, w, tier, track, DateTime.UtcNow) == null);
         }
@@ -142,7 +142,7 @@ namespace Convergence.App
             if (!string.IsNullOrEmpty(r.Item) && r.Count > 0) parts.Add($"{C.TryItem(r.Item)?.Name ?? r.Item} ×{r.Count}");
             if (r.Tickets > 0) parts.Add(TicketText.Of(r.Tickets));
             if (r.Shards > 0) parts.Add(ShardText.Of(r.Shards));
-            if (!string.IsNullOrEmpty(r.Cosmetic)) parts.Add("1 cosmetic");
+            if (!string.IsNullOrEmpty(r.Cosmetic)) parts.Add(UiText.Get("shop/cosmetic"));
             return string.Join(" · ", parts);
         }
 
@@ -153,7 +153,7 @@ namespace Convergence.App
             var r = why == null ? SeasonPass.Claim(C, S, w, tier, track, DateTime.UtcNow) : null;
             if (r == null)
             {
-                App.Toast(why ?? "Can't claim that", 3f);
+                App.Toast(why ?? UiText.Get("season/cant-claim"), 3f);
                 App.Audio.Sfx("ui.error");
                 return;
             }
@@ -190,11 +190,11 @@ namespace Convergence.App
                 App.Audio.Sfx("ui.error");
                 return;
             }
-            Confirm.Show($"Unlock {season.Name}'s premium track for {ShardText.Of(season.PremiumShards)}?", "Buy", () =>
+            Confirm.Show(UiText.Get("season/unlock-ask", ("season", season.Name), ("shards", ShardText.Of(season.PremiumShards))), UiText.Get("common/buy"), () =>
             {
                 bool ok = SeasonPass.BuyPremiumWithShards(DiamondExchange.Wallet, season, DateTime.UtcNow);
                 if (ok) App.PersistWallet();
-                App.Toast(ok ? "Premium track unlocked" : $"Not enough {ShardText.Plural}.", ok ? 2.2f : 3f);
+                App.Toast(ok ? UiText.Get("season/unlocked") : UiText.Get("shop/short-any", ("shards", ShardText.Plural)), ok ? 2.2f : 3f);
                 App.Audio.Sfx(ok ? "ui.diamond" : "ui.error");
                 Refresh();
             });

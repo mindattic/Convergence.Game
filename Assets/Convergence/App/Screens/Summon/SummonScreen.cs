@@ -279,7 +279,7 @@ namespace Convergence.App
         private void Recruit(VisualElement body, bool busy)
         {
             int price = Summon.Price(C, S);
-            var tag = Paywall.Tag(PaywallKind.Summon, S);
+            var tag = Paywall.Tag(C, PaywallKind.Summon, S);
             var list = Ui.ListPanel(body, "Heroes who answer", "summon-pool");
             Ui.Para($"Summon a hero to your side ({tag}). The circle takes a moment to answer.", list, "dim");
             foreach (var d in Summon.Pool(C, S).Where(d => Features.Offers(d.Id)))

@@ -100,7 +100,7 @@ namespace Convergence.App
         /// next purchase.</summary>
         public static void AskAge(AccountWallet wallet, Action then)
         {
-            var (veil, w, cancel) = Veil("Before your first purchase: how old are you?", "age-question");
+            var (veil, w, cancel) = Veil(UiText.Get("store/age-ask"), "age-question");
             var row = Ui.El("col kit-gate", w);
             foreach (AgeBand band in Enum.GetValues(typeof(AgeBand)))
             {
@@ -115,7 +115,7 @@ namespace Convergence.App
                 }, "btn--primary", row).name = "age-" + b.ToString().ToLowerInvariant();
             }
             var foot = Ui.El("kit-footer kit-footer--end", w);
-            RowIcon.IconButton("Cancel", RowKind.Close, cancel, null, foot).name = "confirm-no";
+            RowIcon.IconButton(UiText.Get("common/cancel"), RowKind.Close, cancel, null, foot).name = "confirm-no";
         }
 
         /// <summary>The parental gate: a multiplication a young child can't easily answer. The right product runs
@@ -124,7 +124,7 @@ namespace Convergence.App
         {
             var options = SpendLimits.GateQuestion(Rng, out int a, out int b);
             int answer = a * b;
-            var (veil, w, cancel) = Veil($"Ask a grown-up. What is {a} × {b}?", "parental-gate");
+            var (veil, w, cancel) = Veil(UiText.Get("store/gate-ask", ("a", a), ("b", b)), "parental-gate");
             var row = Ui.El("kit-footer kit-gate", w);
             foreach (var o in options)
             {
@@ -138,7 +138,7 @@ namespace Convergence.App
                 }, null, row).name = "gate-answer-" + pick;
             }
             var foot = Ui.El("kit-footer kit-footer--end", w);
-            RowIcon.IconButton("Cancel", RowKind.Close, cancel, null, foot).name = "confirm-no";
+            RowIcon.IconButton(UiText.Get("common/cancel"), RowKind.Close, cancel, null, foot).name = "confirm-no";
         }
     }
 
@@ -176,10 +176,10 @@ namespace Convergence.App
             img.style.width = img.style.height = Size.Icon;
             img.AddToClassList("icon-gap");
             Ui.Heading(ShardText.Of(have), head, "gold").name = "diamond-count";
-            Ui.Caption($"1 {ShardText.Name} = {DiamondExchange.GoldPerDiamond} G · {ShardText.Of(DiamondExchange.DiamondsPerDollar)} = $1.00", bal, "dim");
-            Ui.Para($"{ShardText.Plural} pay for a random summon, an instant Stamina refill and a lucky craft. Anything priced in {ShardText.Plural} can also be paid in gold at the same rate.", bal, "dim");
+            Ui.Caption(UiText.Get("store/rate", ("shard", ShardText.Name), ("gold", DiamondExchange.GoldPerDiamond), ("dollar", ShardText.Of(DiamondExchange.DiamondsPerDollar))), bal, "dim");
+            Ui.Para(UiText.Get("store/about", ("shards", ShardText.Plural)), bal, "dim");
 
-            var ex = Ui.Panel(body, "Exchange gold", false, "diamond-exchange-panel");
+            var ex = Ui.Panel(body, UiText.Get("store/exchange-title"), false, "diamond-exchange-panel");
             var amt = Ui.Heading(Ui.Count(amount), ex, "gold diamond-amount-box");
             amt.name = "diamond-amount";
             var pick = Ui.Actions(ex);
@@ -190,17 +190,17 @@ namespace Convergence.App
                 string label = d < 0 ? $"−{-d}" : $"+{d}";
                 Ui.Button(label, () => { amount = Math.Max(1, amount + d); Refresh(); }, "btn--small diamond-step", pick).name = d < 0 ? $"diamond-amount-minus{-d}" : $"diamond-amount-plus{d}";
             }
-            var maxB = Ui.Button("Max", () => { amount = Math.Max(1, max); Refresh(); }, "btn--small diamond-step", pick);
+            var maxB = Ui.Button(UiText.Get("store/max"), () => { amount = Math.Max(1, max); Refresh(); }, "btn--small diamond-step", pick);
             maxB.name = "diamond-amount-max";
             Ui.SetEnabled(maxB, max > 0);
-            Ui.Field("Costs", Ui.Gold(DiamondExchange.GoldFor(amount)), ex, S.Gold >= DiamondExchange.GoldFor(amount) ? null : "bad", "diamond-quote");
-            Ui.Field("You can buy", ShardText.Of(max), ex, "dim");
+            Ui.Field(UiText.Get("store/costs"), Ui.Gold(DiamondExchange.GoldFor(amount)), ex, S.Gold >= DiamondExchange.GoldFor(amount) ? null : "bad", "diamond-quote");
+            Ui.Field(UiText.Get("store/can-buy"), ShardText.Of(max), ex, "dim");
 
             if (Features.DiamondStore)
             {
                 var store = DiamondStores.Current;
                 storeSig = Signature(store);
-                var packs = Ui.Panel(body, "Buy " + ShardText.Plural, false, "diamond-packs");
+                var packs = Ui.Panel(body, UiText.Get("store/buy-title", ("shards", ShardText.Plural)), false, "diamond-packs");
                 // GG-T470: one line says where the purchase stands: processing, the last answer (success, pending,
                 // cancelled, failed), or the store being unavailable.
                 var (state, text, tone) = StateLine(store);
@@ -215,24 +215,23 @@ namespace Convergence.App
                     var pack = p;
                     var local = store.PriceOf(pack);
                     localized |= local != null;
-                    var value = DiamondStores.InFlight == pack.ProductId ? "Processing" : local ?? pack.Price;
+                    var value = DiamondStores.InFlight == pack.ProductId ? UiText.Get("store/processing") : local ?? pack.Price;
                     var row = Ui.MenuRow(ShardText.Of(pack.Diamonds), value, () => Buy(store, pack), packs, null, open);
                     row.KindIcon(RowKind.Diamond);
                     row.name = "diamond-pack-" + pack.Diamonds;
                 }
                 if (store.CanRestore)
                 {
-                    var restore = Ui.MenuRow("Restore purchases", DiamondStores.InFlight == RestoreId ? "Checking" : "", () => Restore(store), packs, null, open);
+                    var restore = Ui.MenuRow(UiText.Get("store/restore"), DiamondStores.InFlight == RestoreId ? UiText.Get("store/checking") : "", () => Restore(store), packs, null, open);
                     restore.KindIcon(RowKind.NewGamePlus); // GG-T754 (§26.7)
                     restore.name = "diamond-restore";
                 }
-                Ui.Note(localized ? $"Prices are set by the store in your currency. Every pack is the same price per {ShardText.Name}."
-                    : $"A flat rate: every pack is the same price per {ShardText.Name}.", packs);
+                Ui.Note(UiText.Get(localized ? "store/note-local" : "store/note-flat", ("shard", ShardText.Name)), packs);
             }
 
             var foot = Ui.Footer(page, "diamond-footer");
-            Ui.Name($"{ShardText.Of(amount)} for {Ui.Gold(DiamondExchange.GoldFor(amount))}", foot, "grow");
-            var go = RowIcon.IconButton("Exchange", RowKind.Confirm, Exchange, "btn--primary", foot, confirmTap: false); // GG-T745
+            Ui.Name(UiText.Get("store/quote", ("shards", ShardText.Of(amount)), ("gold", Ui.Gold(DiamondExchange.GoldFor(amount)))), foot, "grow");
+            var go = RowIcon.IconButton(UiText.Get("store/exchange"), RowKind.Confirm, Exchange, "btn--primary", foot, confirmTap: false); // GG-T745
             go.name = "diamond-exchange";
             Ui.SetEnabled(go, amount <= max);
         }
@@ -240,10 +239,10 @@ namespace Convergence.App
         private void Exchange()
         {
             int n = amount;
-            Confirm.Show($"Exchange {Ui.Gold(DiamondExchange.GoldFor(n))} for {ShardText.Of(n)}?", "Exchange", () =>
+            Confirm.Show(UiText.Get("store/exchange-ask", ("gold", Ui.Gold(DiamondExchange.GoldFor(n))), ("shards", ShardText.Of(n))), UiText.Get("store/exchange"), () =>
             {
                 var r = DiamondExchange.Buy(C, S, n);
-                App.Toast(r.Message ?? (r.Ok ? "Done" : "Can't do that"));
+                App.Toast(r.Message ?? UiText.Get(r.Ok ? "common/done" : "common/cant"));
                 App.Audio.Sfx(r.Ok ? "ui.diamond" : "ui.error");
                 if (r.Ok) App.Persist();
                 Refresh();
@@ -263,8 +262,8 @@ namespace Convergence.App
 
         private (string state, string text, string tone) StateLine(IDiamondStore store)
         {
-            if (DiamondStores.InFlight == RestoreId) return ("processing", "Checking your purchases", "warn");
-            if (DiamondStores.InFlight != null) return ("processing", "Processing your purchase. The store will ask you to confirm. Keep the game open.", "warn");
+            if (DiamondStores.InFlight == RestoreId) return ("processing", UiText.Get("store/state/restoring"), "warn");
+            if (DiamondStores.InFlight != null) return ("processing", UiText.Get("store/state/processing"), "warn");
             if (last != null)
                 switch (last.Kind)
                 {
@@ -299,7 +298,7 @@ namespace Convergence.App
                 // The store's own in-flight purchase must go too, or every later Buy is refused as "already in progress".
                 (DiamondStores.Current as UnityIapDiamondStore)?.AbandonInFlight();
 #endif
-                Show(PurchaseResult.Of(PurchaseKind.Pending, $"The store hasn't answered yet. If the purchase went through, the {ShardText.Plural} arrive on their own."));
+                Show(PurchaseResult.Of(PurchaseKind.Pending, UiText.Get("store/no-answer", ("shards", ShardText.Plural))));
                 return;
             }
             var sig = Signature(DiamondStores.Current);

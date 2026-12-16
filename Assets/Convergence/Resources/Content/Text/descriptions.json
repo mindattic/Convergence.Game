@@ -36795,6 +36795,216 @@
         "context": "battle pause menu title"
       }
     },
+    "ui:paywall/fizzled": {
+      "key": "ui:paywall/fizzled",
+      "id": "description-ui-paywall-fizzled",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e67d9b149af09244f851d910511526803df07c6d8542446e68dc247724e76107",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The summon fizzled.",
+        "context": "summon refund reason"
+      }
+    },
+    "ui:paywall/next": {
+      "key": "ui:paywall/next",
+      "id": "description-ui-paywall-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ba127361d75e908a44d7eb33a1b3d3dd9423cb4387af43227ad2f492ef029d60",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+1 in {time}",
+        "context": "Stamina regen caption"
+      }
+    },
+    "ui:paywall/no-job": {
+      "key": "ui:paywall/no-job",
+      "id": "description-ui-paywall-no-job",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5f7ff10946708066857ccb310bd57eb1b9de6b67c1becc09c8fa746aa56003d7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No such job",
+        "context": "paid job problem"
+      }
+    },
+    "ui:paywall/not-done": {
+      "key": "ui:paywall/not-done",
+      "id": "description-ui-paywall-not-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93dc7c54a5a6c044555b3b70ff291c2d5ebbf298b1fa1d08ec04764ee040cb9d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not done yet",
+        "context": "paid job problem"
+      }
+    },
+    "ui:paywall/ready-h": {
+      "key": "ui:paywall/ready-h",
+      "id": "description-ui-paywall-ready-h",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:071fa1abf8e21ffe50903b69cca33a1bdc6304273f4b3ebd95aa82021d7c5e08",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ready in {n} h",
+        "context": "price tag wait"
+      }
+    },
+    "ui:paywall/ready-min": {
+      "key": "ui:paywall/ready-min",
+      "id": "description-ui-paywall-ready-min",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:12fca76f51ba9491ce000f73e2fa5d9fc24c37b1dd1194ac7711a8ec4607364f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ready in {n} min",
+        "context": "price tag wait"
+      }
+    },
+    "ui:paywall/ready-s": {
+      "key": "ui:paywall/ready-s",
+      "id": "description-ui-paywall-ready-s",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7a7c5363344d1bb70d0901528724ba1c2ba9b0b000417eeb508c99efccc567f6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ready in {n}s",
+        "context": "price tag wait"
+      }
+    },
+    "ui:paywall/refill": {
+      "key": "ui:paywall/refill",
+      "id": "description-ui-paywall-refill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c7bd35a2f056244f35d2529a3e7289af45104e4a6070595018983217d57122d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Refill",
+        "context": "Stamina refill button"
+      }
+    },
+    "ui:paywall/refill-ask": {
+      "key": "ui:paywall/refill-ask",
+      "id": "description-ui-paywall-refill-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:91a060b0245d652407a3e84e85f6a9175a123b0f001bdd9e773908e00aaf0872",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{why}\nRefill Stamina — {tag}?",
+        "context": "refill confirm; {why} is the reason, {tag} the price"
+      }
+    },
+    "ui:paywall/refunded": {
+      "key": "ui:paywall/refunded",
+      "id": "description-ui-paywall-refunded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:de4fd8cc6ac302630a2dbaa2142bb5ea396ce42ec60e98ce032d229efbed6270",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{why} Refunded {gold} G.",
+        "context": "summon refund; {why} is the reason"
+      }
+    },
+    "ui:paywall/rested": {
+      "key": "ui:paywall/rested",
+      "id": "description-ui-paywall-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f3eac8ac01b6b0c2195674d2b2a3f3ad021d90fb9fbd372f8c28c4a442c81755",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party is rested.",
+        "context": "refill done"
+      }
+    },
+    "ui:paywall/resting": {
+      "key": "ui:paywall/resting",
+      "id": "description-ui-paywall-resting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc1a2ec12347cca19df41d32947afcb9e55e85975f2219183762d67d4f3d6d8f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Resting the party",
+        "context": "refill job label"
+      }
+    },
+    "ui:paywall/secs": {
+      "key": "ui:paywall/secs",
+      "id": "description-ui-paywall-secs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd603ed48f922e3907c4014297b92586853920fc15656f37f58d19dea2ef7f25",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n}s",
+        "context": "paid job's seconds left"
+      }
+    },
+    "ui:paywall/stamina": {
+      "key": "ui:paywall/stamina",
+      "id": "description-ui-paywall-stamina",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ebf66a254c11116b8d8625253eee2e03442df320bea68f20cb0f8d6ee38f7b02",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stamina",
+        "context": "Stamina card caption"
+      }
+    },
+    "ui:paywall/unlimited": {
+      "key": "ui:paywall/unlimited",
+      "id": "description-ui-paywall-unlimited",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fe2e1c06c2aae1b1a51ff593d73b6c432d7eb9e39c7e40919a65075e95f6aaea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unlimited",
+        "context": "Stamina when exempt"
+      }
+    },
     "ui:pickup/hasten": {
       "key": "ui:pickup/hasten",
       "id": "description-ui-pickup-hasten",
@@ -38307,6 +38517,118 @@
         "context": "toast: Continue found an unreadable save"
       }
     },
+    "ui:season/all-reached": {
+      "key": "ui:season/all-reached",
+      "id": "description-ui-season-all-reached",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f81bc2cfbde1c44d70f2e2fd47fc6170f31ae03525d7f4ccf4aa04c8df6c371",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every tier reached",
+        "context": "Season Pass bar label"
+      }
+    },
+    "ui:season/buy": {
+      "key": "ui:season/buy",
+      "id": "description-ui-season-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:10253c5524a615d1f564e813f8596c3821a18252e5a7dd07e1f055c65bc7a4e0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy {price}",
+        "context": "premium track button; {price} is money or shards"
+      }
+    },
+    "ui:season/cant-claim": {
+      "key": "ui:season/cant-claim",
+      "id": "description-ui-season-cant-claim",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:14eaf7aa5b21aadae0d60f44f97f1ca01e98a1029657c03cf00b56361964e561",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't claim that",
+        "context": "claim toast"
+      }
+    },
+    "ui:season/claim": {
+      "key": "ui:season/claim",
+      "id": "description-ui-season-claim",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d9000af17cdd8adaee8c34f6a82afb92ce6b5ad9b1237e01164330cbad942d19",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Claim",
+        "context": "reward button"
+      }
+    },
+    "ui:season/claim-all": {
+      "key": "ui:season/claim-all",
+      "id": "description-ui-season-claim-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a6cff9f50396cf58712baa582d60e9c9fb8356b63b48d94b277afa35478e5e36",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Claim all ({n})",
+        "context": "Season Pass button; {n} is the rewards ready"
+      }
+    },
+    "ui:season/claimed": {
+      "key": "ui:season/claimed",
+      "id": "description-ui-season-claimed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c0cdde3b1656ec27603c8b32a7d828a24a95f963e61902eb9142bd12ce09329b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Claimed",
+        "context": "reward caption"
+      }
+    },
+    "ui:season/earn": {
+      "key": "ui:season/earn",
+      "id": "description-ui-season-earn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:90f03a34d290512f4181a2cc0e7927fb34145826460d3b389f8325c030cf5746",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{win} XP a battle won · +{first} on a first clear · +{wave} a Crucible wave",
+        "context": "Season Pass earn line"
+      }
+    },
+    "ui:season/free": {
+      "key": "ui:season/free",
+      "id": "description-ui-season-free",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc27789981321e6759fe7c941f8df91738c1bd02cdc9989a282710939c90ed0f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Free",
+        "context": "reward track"
+      }
+    },
     "ui:season/need-shards": {
       "key": "ui:season/need-shards",
       "id": "description-ui-season-need-shards",
@@ -38321,6 +38643,90 @@
         "context": "toast: not enough shards for the premium track"
       }
     },
+    "ui:season/none": {
+      "key": "ui:season/none",
+      "id": "description-ui-season-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eca41880e4bc7b0e12e5595645ed5ad642b74299a0da32de7ee9904f9dd253ed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No season is running. The next one opens soon.",
+        "context": "Season Pass empty state"
+      }
+    },
+    "ui:season/premium": {
+      "key": "ui:season/premium",
+      "id": "description-ui-season-premium",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:22674785c9c6ab6a9d1d20244109b2f7d85bcaccb596e33199108fe2dfcd11c1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Premium",
+        "context": "reward track"
+      }
+    },
+    "ui:season/premium-note": {
+      "key": "ui:season/premium-note",
+      "id": "description-ui-season-premium-note",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be16e71daa1facbea114f33c0d16aba53494e10ccbb945b5042edce4e2159b95",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unlock the premium reward on every tier, including the ones you've already reached.",
+        "context": "Season Pass premium note"
+      }
+    },
+    "ui:season/premium-title": {
+      "key": "ui:season/premium-title",
+      "id": "description-ui-season-premium-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3128b0deba0a76e1a9a8e6b1e534501858cef9e41b4d66900fa4774f81a3ec8c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Premium Track",
+        "context": "Season Pass panel"
+      }
+    },
+    "ui:season/reached": {
+      "key": "ui:season/reached",
+      "id": "description-ui-season-reached",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e8b5e788bc857afdfb7e52d27c039c170fb0371f329166e8b675f3e7612aa86",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reached",
+        "context": "tier card caption"
+      }
+    },
+    "ui:season/short": {
+      "key": "ui:season/short",
+      "id": "description-ui-season-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:38a00a3c0e6fa17dfa7ad3eb90d92dc974d13f82e9542f9fb41d88b0bc3b8a4f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You need {n} more {shards}.",
+        "context": "premium track note"
+      }
+    },
     "ui:season/tier": {
       "key": "ui:season/tier",
       "id": "description-ui-season-tier",
@@ -38333,6 +38739,104 @@
       "payload": {
         "short": "Tier {tier}: {reward}",
         "context": "toast: a season pass tier was claimed"
+      }
+    },
+    "ui:season/tier-label": {
+      "key": "ui:season/tier-label",
+      "id": "description-ui-season-tier-label",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:75682844fa72f623e097a5573693cbc0a5ac340cbc695871b7ad524077bc8638",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tier",
+        "context": "Season Pass field"
+      }
+    },
+    "ui:season/tier-n": {
+      "key": "ui:season/tier-n",
+      "id": "description-ui-season-tier-n",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fc11062deb2bcc3b0945850f646dab263193f427761ef2b09de6d690cde6f1d7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tier {n}",
+        "context": "tier card title"
+      }
+    },
+    "ui:season/title": {
+      "key": "ui:season/title",
+      "id": "description-ui-season-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c0c445d42493420f7386572378ebea3105412a8474d971bda20322ad67a0ba53",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Season Pass",
+        "context": "Season Pass title and panel"
+      }
+    },
+    "ui:season/unlock-ask": {
+      "key": "ui:season/unlock-ask",
+      "id": "description-ui-season-unlock-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1f7c8dd39db99bbdc0e5908150fc455983cebf3f51323ea9f463631362ceb3d6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unlock {season}'s premium track for {shards}?",
+        "context": "premium track confirm"
+      }
+    },
+    "ui:season/unlocked": {
+      "key": "ui:season/unlocked",
+      "id": "description-ui-season-unlocked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6fc273a2289c6235b2408a137af9875fabbe2ac1eba7eba8366b4afe3b8db119",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Premium track unlocked",
+        "context": "toast"
+      }
+    },
+    "ui:season/xp": {
+      "key": "ui:season/xp",
+      "id": "description-ui-season-xp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9e3afea768e66739378f4ae2b2b2c809b3bf5e87344296113b4cdbb6c3fdbd24",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} XP",
+        "context": "tier card caption"
+      }
+    },
+    "ui:season/xp-of": {
+      "key": "ui:season/xp-of",
+      "id": "description-ui-season-xp-of",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6352dc1ae513588c3b5998da4134ae725885dd8a9bc720b278fac6618a0fc14b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n}/{of} XP",
+        "context": "Season Pass bar label"
       }
     },
     "ui:settings-dev/cheats": {
@@ -39077,6 +39581,34 @@
         "context": "Bargain buy button"
       }
     },
+    "ui:shop/cosmetic": {
+      "key": "ui:shop/cosmetic",
+      "id": "description-ui-shop-cosmetic",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b5addb9a0ab3cce61fdc070b0593db39fcfcd0de9b478e816398c7d4e03b64b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "1 cosmetic",
+        "context": "offer and reward contents"
+      }
+    },
+    "ui:shop/cosmetics": {
+      "key": "ui:shop/cosmetics",
+      "id": "description-ui-shop-cosmetics",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:862800fd6a2417f4d333273a9ab25b17903083e517ec295f8e3b5df52aa74d7e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} cosmetics",
+        "context": "offer contents"
+      }
+    },
     "ui:shop/durability": {
       "key": "ui:shop/durability",
       "id": "description-ui-shop-durability",
@@ -39089,6 +39621,20 @@
       "payload": {
         "short": "Durability {n}/{max}",
         "context": "a Bargain offer's durability"
+      }
+    },
+    "ui:shop/got": {
+      "key": "ui:shop/got",
+      "id": "description-ui-shop-got",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:771ebb02580f006d98e5282dcd134d0ced4c743026a97e7366b82afae9809a40",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {what}",
+        "context": "toast after buying an offer"
       }
     },
     "ui:shop/item": {
@@ -39119,6 +39665,48 @@
         "context": "a mixed cart, inside the commit line"
       }
     },
+    "ui:shop/left": {
+      "key": "ui:shop/left",
+      "id": "description-ui-shop-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a6f93fe1086de46205028aaa8088e36eb6655ec939bec4224b163bfbadcaa1fa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Left",
+        "context": "offer field"
+      }
+    },
+    "ui:shop/no-offers": {
+      "key": "ui:shop/no-offers",
+      "id": "description-ui-shop-no-offers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:97a2ff9a402bda36aa7bb9bbc35513787d3eef22b4e4c65e80ff03bdbe519ad1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No offers right now. Check back soon.",
+        "context": "Offers empty state"
+      }
+    },
+    "ui:shop/no-offers-yet": {
+      "key": "ui:shop/no-offers-yet",
+      "id": "description-ui-shop-no-offers-yet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9f4acf1d160d14ab6829b9b26ee6f8259bed9613bbddc7a74343dd03fa008358",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No offers yet. {hint}.",
+        "context": "Offers empty state; {hint} is the milestone"
+      }
+    },
     "ui:shop/nothing-to-sell": {
       "key": "ui:shop/nothing-to-sell",
       "id": "description-ui-shop-nothing-to-sell",
@@ -39131,6 +39719,20 @@
       "payload": {
         "short": "Nothing to sell.",
         "context": "empty Sell list"
+      }
+    },
+    "ui:shop/offers": {
+      "key": "ui:shop/offers",
+      "id": "description-ui-shop-offers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:593a97f10d87ed79086c89c2d738875fd758a28a2cd9a9b24f43433783dfaf9b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Offers",
+        "context": "Shop tab and panel"
       }
     },
     "ui:shop/own": {
@@ -39189,6 +39791,20 @@
         "context": "Bargain detail before one is picked"
       }
     },
+    "ui:shop/price": {
+      "key": "ui:shop/price",
+      "id": "description-ui-shop-price",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a02c3cfd5b0e7b49cf7a858dbb4f208f3d40cd0d9bca668b55a329d419c65b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Price",
+        "context": "offer field"
+      }
+    },
     "ui:shop/receive": {
       "key": "ui:shop/receive",
       "id": "description-ui-shop-receive",
@@ -39245,6 +39861,20 @@
         "context": "toast; {shards} is the shard plural, {name} the thing"
       }
     },
+    "ui:shop/short-any": {
+      "key": "ui:shop/short-any",
+      "id": "description-ui-shop-short-any",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21b7cf3acc790487b38e821eaed5c0088cd547e1db283b6258da7ddac3d2ee0f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough {shards}.",
+        "context": "toast; {shards} is the shard plural"
+      }
+    },
     "ui:shop/sold": {
       "key": "ui:shop/sold",
       "id": "description-ui-shop-sold",
@@ -39271,6 +39901,48 @@
       "payload": {
         "short": "Sold out.",
         "context": "empty Buy list"
+      }
+    },
+    "ui:shop/tab/cosmetics": {
+      "key": "ui:shop/tab/cosmetics",
+      "id": "description-ui-shop-tab-cosmetics",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:25c1544c7c9c4bf4b20a82a5ab43d90cc2458b42f7ca255554ca3cdd1301fc6e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cosmetics",
+        "context": "Shop tab"
+      }
+    },
+    "ui:shop/tab/pass": {
+      "key": "ui:shop/tab/pass",
+      "id": "description-ui-shop-tab-pass",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d37eaca039deebdbe1545478e3f6478ced41589c6142a9cd85194eccc497a73",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pass",
+        "context": "Shop tab"
+      }
+    },
+    "ui:shop/title": {
+      "key": "ui:shop/title",
+      "id": "description-ui-shop-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:86382462fe8c69b3e379d8c6cf695260b2c4a6131d04cb339f52bfc4fc21072e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shop",
+        "context": "Shop title"
       }
     },
     "ui:shop/used-warn": {
@@ -39985,6 +40657,286 @@
       "payload": {
         "short": "Vanished",
         "context": "status name"
+      }
+    },
+    "ui:store/about": {
+      "key": "ui:store/about",
+      "id": "description-ui-store-about",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b074910788b15bf26dd93c7f030808955db037455b6f11e9ead82a0b569de9b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{shards} pay for a random summon, an instant Stamina refill and a lucky craft. Anything priced in {shards} can also be paid in gold at the same rate.",
+        "context": "Shard Store note; {shards} is the shard plural"
+      }
+    },
+    "ui:store/age-ask": {
+      "key": "ui:store/age-ask",
+      "id": "description-ui-store-age-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fdd760649efc14387bb8d2a1490b94a56904d2e32645087d680639467f25fd3a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Before your first purchase: how old are you?",
+        "context": "age question before the first purchase"
+      }
+    },
+    "ui:store/buy-title": {
+      "key": "ui:store/buy-title",
+      "id": "description-ui-store-buy-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:98ef8d5e6dfc132bdeda8d4f0262d969e6d18ec0b1817f2168a64626d22a6ffa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy {shards}",
+        "context": "pack panel; {shards} is the shard plural"
+      }
+    },
+    "ui:store/can-buy": {
+      "key": "ui:store/can-buy",
+      "id": "description-ui-store-can-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f60c352c6bb1ee7fb5b2f02f1a91ea75a022f009d8bde3b7340a17f2b92ac077",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You can buy",
+        "context": "exchange field"
+      }
+    },
+    "ui:store/checking": {
+      "key": "ui:store/checking",
+      "id": "description-ui-store-checking",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:19885c46f1aa14f7d156cdeeb50189d745f33d133f75521ae4d03b52a6e8818c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Checking",
+        "context": "restore row value while it runs"
+      }
+    },
+    "ui:store/costs": {
+      "key": "ui:store/costs",
+      "id": "description-ui-store-costs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8159edd6f422bcc55483cc394e9175d351167f13c825fc34e8ec93e97e38073d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Costs",
+        "context": "exchange field"
+      }
+    },
+    "ui:store/exchange": {
+      "key": "ui:store/exchange",
+      "id": "description-ui-store-exchange",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a0e85c690db0e0728e41d077ef8bfd7f3ecf6f83045f5fc6811cdfd93f8e09ef",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Exchange",
+        "context": "exchange button and confirm"
+      }
+    },
+    "ui:store/exchange-ask": {
+      "key": "ui:store/exchange-ask",
+      "id": "description-ui-store-exchange-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:239e2946a0c0513eccd41018e678f8023fdc65b599f8e5f8fb45cccbb009b7a8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Exchange {gold} for {shards}?",
+        "context": "exchange confirm"
+      }
+    },
+    "ui:store/exchange-title": {
+      "key": "ui:store/exchange-title",
+      "id": "description-ui-store-exchange-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9cef7ac78e661d5864b0da78305ebce314eaabc69954fd9c95c1140dc9029f5f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Exchange gold",
+        "context": "Shard Store panel"
+      }
+    },
+    "ui:store/gate-ask": {
+      "key": "ui:store/gate-ask",
+      "id": "description-ui-store-gate-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:09557226e6b3ae9714d5ec6e97af616218e8a1dccd9211a9e79ad9c03f1877ba",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ask a grown-up. What is {a} × {b}?",
+        "context": "parental gate question; {a} and {b} are numbers"
+      }
+    },
+    "ui:store/max": {
+      "key": "ui:store/max",
+      "id": "description-ui-store-max",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3587580e3e0e4ef3b30da4058590aa8e0db21ab1f72f4ebd388bd4988c943bec",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Max",
+        "context": "exchange amount button"
+      }
+    },
+    "ui:store/no-answer": {
+      "key": "ui:store/no-answer",
+      "id": "description-ui-store-no-answer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9bf0de408d020431ac6a23d1eabb12687d7ebd1d7580235311442615219af7b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The store hasn't answered yet. If the purchase went through, the {shards} arrive on their own.",
+        "context": "store status line; {shards} is the shard plural"
+      }
+    },
+    "ui:store/note-flat": {
+      "key": "ui:store/note-flat",
+      "id": "description-ui-store-note-flat",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:35d9370eb8fa9b5237e02409142794200766a5c0ea1a20b72e780a258d0086fd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A flat rate: every pack is the same price per {shard}.",
+        "context": "pack note; {shard} is the shard name"
+      }
+    },
+    "ui:store/note-local": {
+      "key": "ui:store/note-local",
+      "id": "description-ui-store-note-local",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8afcba06c6e37a47c713851e584221e95a66445ceb47cba0e963a0313cd27610",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Prices are set by the store in your currency. Every pack is the same price per {shard}.",
+        "context": "pack note; {shard} is the shard name"
+      }
+    },
+    "ui:store/processing": {
+      "key": "ui:store/processing",
+      "id": "description-ui-store-processing",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f979a3369a067c9a60d714c6b3b690fbb6fecb6bd80b5105a330ef131c29c751",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Processing",
+        "context": "price while a purchase is in flight"
+      }
+    },
+    "ui:store/quote": {
+      "key": "ui:store/quote",
+      "id": "description-ui-store-quote",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9109a9974aae718030dfc0eb20eeb4b44c9f8bb62df023113add4b2da8895282",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{shards} for {gold}",
+        "context": "exchange footer"
+      }
+    },
+    "ui:store/rate": {
+      "key": "ui:store/rate",
+      "id": "description-ui-store-rate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3dcffb7640ad4041e84de2f340c6ea1ed64f3ccc8ac4be62865d08ba8eea7327",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "1 {shard} = {gold} G · {dollar} = $1.00",
+        "context": "Shard Store rate line; {shard} is the shard name, {dollar} the shards a dollar buys"
+      }
+    },
+    "ui:store/restore": {
+      "key": "ui:store/restore",
+      "id": "description-ui-store-restore",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:170f9cf31d07cdd53bcdc402e30acf5b650c1fb0efd014891fa5a721d9b251f7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Restore purchases",
+        "context": "Shard Store row"
+      }
+    },
+    "ui:store/state/processing": {
+      "key": "ui:store/state/processing",
+      "id": "description-ui-store-state-processing",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bf1aaf6e97344b9e8df8653d807066f9e747566714ac553939c0fb829e7026d1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Processing your purchase. The store will ask you to confirm. Keep the game open.",
+        "context": "store status line"
+      }
+    },
+    "ui:store/state/restoring": {
+      "key": "ui:store/state/restoring",
+      "id": "description-ui-store-state-restoring",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:84d14d2c5f579d8997eb6e5e726176636fea42a37b7dc92d67e860af6adba5bc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Checking your purchases",
+        "context": "store status line"
       }
     },
     "ui:store/wrong-answer": {

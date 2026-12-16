@@ -15,7 +15,7 @@ namespace Convergence.App
     public sealed class ShopHubScreen : HubPage
     {
         private const int ShardsTab = 0, OffersTab = 1, PassTab = 2, CosmeticsTab = 3;
-        private static readonly string[] TabNames = { ShardText.Plural, "Offers", "Pass", "Cosmetics" };
+        private static string[] TabNames => new[] { ShardText.Plural, UiText.Get("shop/offers"), UiText.Get("shop/tab/pass"), UiText.Get("shop/tab/cosmetics") };
 
         internal readonly DiamondStoreScreen Shards = new DiamondStoreScreen();
         private readonly SeasonPassScreen pass = new SeasonPassScreen();
@@ -26,7 +26,7 @@ namespace Convergence.App
         internal static ShopHubScreen OnShards() => new ShopHubScreen { tab = ShardsTab };
 
         public override string Id => "shop-hub";
-        protected override string Title => "Shop";
+        protected override string Title => UiText.Get("shop/title");
         protected override string Backdrop => "cityruins";
         protected override string TipStation => tab == ShardsTab ? Shards.Id : Id;
         protected override Action ShardsTap => tab == ShardsTab ? null : () => Pick(ShardsTab);
@@ -54,7 +54,7 @@ namespace Convergence.App
             var offers = Offers.AvailableIn(C, w, S, DateTime.UtcNow);
             if (offers.Count == 0)
             {
-                var panel = Ui.Panel(body, "Offers", false, "offers-panel");
+                var panel = Ui.Panel(body, UiText.Get("shop/offers"), false, "offers-panel");
                 Ui.EmptyState(panel, RowKind.Diamond, EmptyLine(w), "offers-empty");
                 return;
             }
@@ -67,13 +67,13 @@ namespace Convergence.App
                 ContentChips(o, card);
                 var product = Offers.ForMoney(o) ? StoreCatalog.Of(o.ProductId) : null;
                 if (product != null)
-                    Ui.Field("Price", DiamondStores.InFlight == product.Id ? "Processing" : store.PriceOf(product) ?? product.Price, card, null, "offer-price-" + o.Id);
+                    Ui.Field(UiText.Get("shop/price"), DiamondStores.InFlight == product.Id ? UiText.Get("store/processing") : store.PriceOf(product) ?? product.Price, card, null, "offer-price-" + o.Id);
                 if (o.ShardPrice > 0)
-                    Ui.Field("Price", ShardText.Of(o.ShardPrice), card, AccountWallets.CanSpend(w, o.ShardPrice) ? null : "bad", "offer-shard-price-" + o.Id);
+                    Ui.Field(UiText.Get("shop/price"), ShardText.Of(o.ShardPrice), card, AccountWallets.CanSpend(w, o.ShardPrice) ? null : "bad", "offer-shard-price-" + o.Id);
                 int left = Offers.Remaining(w, o);
-                if (left != int.MaxValue) Ui.Field("Left", Ui.Count(left), card, "dim", "offer-left-" + o.Id);
+                if (left != int.MaxValue) Ui.Field(UiText.Get("shop/left"), Ui.Count(left), card, "dim", "offer-left-" + o.Id);
                 var act = Ui.Actions(card);
-                var buy = RowIcon.IconButton("Buy", RowKind.Diamond, () => BuyOffer(o), "btn--primary", act);
+                var buy = RowIcon.IconButton(UiText.Get("common/buy"), RowKind.Diamond, () => BuyOffer(o), "btn--primary", act);
                 buy.name = "offer-buy-" + o.Id;
                 Ui.SetEnabled(buy, product != null ? store.Connected && !busy : AccountWallets.CanSpend(w, o.ShardPrice));
             }
@@ -87,7 +87,7 @@ namespace Convergence.App
             if (o.Shards > 0) Ui.TapTip(Ui.Chip(ShardText.Of(o.Shards), chips, RowKind.Diamond, tone: "gold"), "aetherite_shard", acts: false); // GG-T2769
             if (o.Tickets > 0) Ui.TapTip(Ui.Chip(TicketText.Of(o.Tickets), chips, RowKind.Summon), "summon_ticket", acts: false);
             int looks = o.Cosmetics?.Count ?? 0;
-            if (looks > 0) Ui.TapTip(Ui.Chip(looks == 1 ? "1 cosmetic" : $"{looks} cosmetics", chips, RowKind.Item), "cosmetic", acts: false); // GG-T2789
+            if (looks > 0) Ui.TapTip(Ui.Chip(looks == 1 ? UiText.Get("shop/cosmetic") : UiText.Get("shop/cosmetics", ("n", looks)), chips, RowKind.Item), "cosmetic", acts: false); // GG-T2789
         }
 
         private static string Contents(OfferDef o)
@@ -96,7 +96,7 @@ namespace Convergence.App
             if (o.Shards > 0) parts.Add(ShardText.Of(o.Shards));
             if (o.Tickets > 0) parts.Add(TicketText.Of(o.Tickets));
             int looks = o.Cosmetics?.Count ?? 0;
-            if (looks > 0) parts.Add(looks == 1 ? "1 cosmetic" : $"{looks} cosmetics");
+            if (looks > 0) parts.Add(looks == 1 ? UiText.Get("shop/cosmetic") : UiText.Get("shop/cosmetics", ("n", looks)));
             return string.Join(" · ", parts);
         }
 
@@ -108,7 +108,7 @@ namespace Convergence.App
                 .Where(o => o != null && (o.EndUtc == null || utc < o.EndUtc.Value) && Offers.Remaining(w, o) > 0
                     && S.HighestClearedStage + 1 < o.ShowsAfter)
                 .OrderBy(o => o.ShowsAfter).FirstOrDefault();
-            return next == null ? "No offers right now. Check back soon." : $"No offers yet. {CampUnlocks.MilestoneHint(C, next.ShowsAfter)}.";
+            return next == null ? UiText.Get("shop/no-offers") : UiText.Get("shop/no-offers-yet", ("hint", CampUnlocks.MilestoneHint(C, next.ShowsAfter)));
         }
 
         private void BuyOffer(OfferDef o)
@@ -122,7 +122,7 @@ namespace Convergence.App
                     DiamondExchange.WalletDirty = true;
                     App.PersistWallet();
                 }
-                App.Toast(ok ? $"{o.Name}: {Contents(o)}" : $"Not enough {ShardText.Plural} for {o.Name}.", ok ? 2.2f : 3f);
+                App.Toast(ok ? UiText.Get("shop/got", ("name", o.Name), ("what", Contents(o))) : UiText.Get("shop/short", ("shards", ShardText.Plural), ("name", o.Name)), ok ? 2.2f : 3f);
                 App.Audio.Sfx(ok ? "ui.diamond" : "ui.error");
                 Refresh();
                 return;

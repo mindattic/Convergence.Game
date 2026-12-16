@@ -434,7 +434,20 @@ namespace Convergence.Core.Content
             "stage/change-party", "stage/locked", "stage/party-first", "stage/enter", "stage/bounty-clue",
             "stage/pick-region", "stage/region-cleared", "stage/region-cleared-rec", "stage/region-done", "stage/next",
             "stage/more-one", "stage/more", "stage/all-regions", "stage/completed", "stage/battles", "stage/row-open",
-            "stage/row-locked", "stage/scouts", "stage/drops"
+            "stage/row-locked", "stage/scouts", "stage/drops",
+            "store/age-ask", "store/gate-ask", "store/rate", "store/about", "store/exchange-title", "store/max",
+            "store/costs", "store/can-buy", "store/buy-title", "store/processing", "store/restore", "store/checking",
+            "store/note-local", "store/note-flat", "store/quote", "store/exchange", "store/exchange-ask",
+            "store/state/restoring", "store/state/processing", "store/no-answer", "season/title", "season/none",
+            "season/claim-all", "season/tier-label", "season/all-reached", "season/xp-of", "season/earn",
+            "season/premium-title", "season/premium-note", "season/buy", "season/short", "season/tier-n",
+            "season/reached", "season/xp", "season/free", "season/premium", "season/claimed", "season/claim",
+            "season/cant-claim", "season/unlock-ask", "season/unlocked", "shop/short-any", "shop/title", "shop/offers",
+            "shop/tab/pass", "shop/tab/cosmetics", "shop/price", "shop/left", "shop/cosmetic", "shop/cosmetics",
+            "shop/no-offers", "shop/no-offers-yet", "shop/got", "paywall/secs", "paywall/refill-ask", "paywall/refill",
+            "paywall/resting", "paywall/stamina", "paywall/unlimited", "paywall/next", "paywall/ready-s",
+            "paywall/ready-min", "paywall/ready-h", "paywall/no-job", "paywall/not-done", "paywall/fizzled",
+            "paywall/refunded", "paywall/rested"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

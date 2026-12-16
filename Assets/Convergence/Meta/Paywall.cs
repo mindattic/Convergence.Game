@@ -56,18 +56,18 @@ namespace Convergence.Meta
 
         /// <summary>"175 G" — the price tag every paywall button shows, plus "· ready in 2 min" when the job's wait is long
         /// enough to matter (GG-T519: a bare "· 1s" read as nothing a new player could decode).</summary>
-        public static string Tag(PaywallKind kind, SaveData s) => $"{Cost(kind, s):N0} G" + WaitSuffix(Duration(kind, s));
+        public static string Tag(ContentDb c, PaywallKind kind, SaveData s) => $"{Cost(kind, s):N0} G" + WaitSuffix(c, Duration(kind, s));
 
         /// <summary>Waits shorter than this play out as a brief progress bar and go unmentioned in the price tag.</summary>
         public const double NotableWaitSeconds = 5;
 
         /// <summary>" · ready in 30s" / " · ready in 2 min" / " · ready in 3 h", or "" for a wait under
         /// <see cref="NotableWaitSeconds"/>.</summary>
-        public static string WaitSuffix(double seconds) =>
+        public static string WaitSuffix(ContentDb c, double seconds) =>
             seconds < NotableWaitSeconds ? ""
-            : seconds < 60 ? $" · ready in {seconds:0}s"
-            : seconds < 3600 ? $" · ready in {Math.Ceiling(seconds / 60):0} min"
-            : $" · ready in {seconds / 3600:0.#} h";
+            : " · " + (seconds < 60 ? c.Ui("paywall/ready-s", ("n", seconds.ToString("0")))
+            : seconds < 3600 ? c.Ui("paywall/ready-min", ("n", Math.Ceiling(seconds / 60).ToString("0")))
+            : c.Ui("paywall/ready-h", ("n", (seconds / 3600).ToString("0.#"))));
 
         public static PaywallJob Pending(SaveData s, PaywallKind kind) => s?.Jobs.FirstOrDefault(j => j.Kind == kind);
 
@@ -98,8 +98,8 @@ namespace Convergence.Meta
         /// <summary>Lands a finished job's effect and removes it; refuses one still running.</summary>
         public static Result Finish(ContentDb c, SaveData s, PaywallJob job, DateTime now)
         {
-            if (job == null || !s.Jobs.Contains(job)) return Result.Fail("No such job");
-            if (!Ready(job, now)) return Result.Fail("Not done yet");
+            if (job == null || !s.Jobs.Contains(job)) return Result.Fail(c.Ui("paywall/no-job"));
+            if (!Ready(job, now)) return Result.Fail(c.Ui("paywall/not-done"));
             s.Jobs.Remove(job);
             switch (job.Kind)
             {
@@ -114,10 +114,10 @@ namespace Convergence.Meta
                     else if (!arrived.Ok && job.Paid > 0)
                     {
                         s.Gold += job.Paid;
-                        return Result.Fail($"{arrived.Message ?? "The summon fizzled."} Refunded {job.Paid:N0} G.");
+                        return Result.Fail(c.Ui("paywall/refunded", ("why", arrived.Message ?? c.Ui("paywall/fizzled")), ("gold", job.Paid.ToString("N0"))));
                     }
                     return arrived;
-                case PaywallKind.RestedRefill: RestedPool.Fill(s, now); return Result.Success("The party is rested.");
+                case PaywallKind.RestedRefill: RestedPool.Fill(s, now); return Result.Success(c.Ui("paywall/rested"));
                 default: return Result.Success();
             }
         }

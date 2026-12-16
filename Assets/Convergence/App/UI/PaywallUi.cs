@@ -19,7 +19,7 @@ namespace Convergence.App
             var (r, job) = start(DateTime.UtcNow);
             if (!r.Ok || job == null)
             {
-                app.Toast(r.Message ?? "Can't do that");
+                app.Toast(r.Message ?? UiText.Get("common/cant"));
                 app.Audio.Sfx("ui.error");
                 return;
             }
@@ -49,7 +49,7 @@ namespace Convergence.App
                 float p = (float)Paywall.Progress(job, now);
                 Ui.SetGauge(gauge, p);
                 double remaining = Math.Max(0, job.Seconds - (now - job.StartedUtc).TotalSeconds);
-                left.text = p < 1f ? FormattableString.Invariant($"{remaining:0.0}s") : "Done";
+                left.text = p < 1f ? UiText.Get("paywall/secs", ("n", FormattableString.Invariant($"{remaining:0.0}"))) : UiText.Get("common/done");
                 if (p < 1f) return;
                 finished = true;
                 var r = app.Save == null || !app.Save.Jobs.Contains(job) ? Result.Success() : Paywall.Finish(app.Content, app.Save, job, now);
@@ -84,7 +84,7 @@ namespace Convergence.App
             var s = app.Save;
             if (s == null || RestedPool.CanLaunch(s, DateTime.UtcNow, out var why)) return true;
             app.Audio.Sfx("ui.error");
-            Confirm.Show($"{why}\nRefill Stamina — {Paywall.Tag(PaywallKind.RestedRefill, s)}?", "Refill", () => Refill(retry));
+            Confirm.Show(UiText.Get("paywall/refill-ask", ("why", why), ("tag", Paywall.Tag(GameApp.I.Content, PaywallKind.RestedRefill, s))), UiText.Get("paywall/refill"), () => Refill(retry));
             return false;
         }
 
@@ -100,7 +100,7 @@ namespace Convergence.App
             // The follow-up (a launch retry, a page refresh) belongs to the screen the refill was started on: if the
             // player has left it by the time the job lands, the refill still applies but nothing launches from elsewhere.
             var from = GameApp.I.Router.Current;
-            TimedJobView.Begin(now => (RestedPool.BeginRefill(GameApp.I.Save, now, out var job), job), "Resting the party",
+            TimedJobView.Begin(now => (RestedPool.BeginRefill(GameApp.I.Save, now, out var job), job), UiText.Get("paywall/resting"),
                 r => { if (r.Ok && GameApp.I.Router.Current == from) then?.Invoke(); });
         }
 
@@ -136,16 +136,16 @@ namespace Convergence.App
             var now = DateTime.UtcNow;
             int pts = RestedPool.Points(s, now);
             w.name = "camp-rested";
-            Ui.Caption("Stamina", w, "dim");
+            Ui.Caption(UiText.Get("paywall/stamina"), w, "dim");
             // "Unlimited" is wider than "10/10": one step smaller, and it scrolls if the window is narrower still (GG-T395).
-            Ui.Marquee(Ui.Text(RestedPool.Exempt(s) ? "Unlimited" : $"{pts}/{RestedPool.Max}", "kit-name num", w), false);
+            Ui.Marquee(Ui.Text(RestedPool.Exempt(s) ? UiText.Get("paywall/unlimited") : $"{pts}/{RestedPool.Max}", "kit-name num", w), false);
             Ui.TapTip(Ui.Gauge(RestedPool.Exempt(s) ? 1f : pts / (float)RestedPool.Max, w), "rested", acts: false); // GG-T2767
             if (RestedPool.Exempt(s) || pts >= RestedPool.Max) return;
             var next = RestedPool.NextIn(s, now);
-            Ui.Caption($"+1 in {(int)next.TotalMinutes}:{next.Seconds:00}", w, "dim");
+            Ui.Caption(UiText.Get("paywall/next", ("time", $"{(int)next.TotalMinutes}:{next.Seconds:00}")), w, "dim");
             // The price has its own line: the side window is too narrow for "Refill · price" on one button (GG-T400).
-            Ui.Caption(Paywall.Tag(PaywallKind.RestedRefill, s), w, "dim").style.marginTop = Space.S8;
-            var b = RowIcon.IconButton("Refill", RowKind.Shop, () => Refill(refresh), "btn--small", w);
+            Ui.Caption(Paywall.Tag(GameApp.I.Content, PaywallKind.RestedRefill, s), w, "dim").style.marginTop = Space.S8;
+            var b = RowIcon.IconButton(UiText.Get("paywall/refill"), RowKind.Shop, () => Refill(refresh), "btn--small", w);
             b.name = "rested-refill";
             b.style.marginTop = Space.S8;
             Ui.SetEnabled(b, s.Gold >= Paywall.Cost(PaywallKind.RestedRefill, s));
@@ -157,7 +157,7 @@ namespace Convergence.App
             dp.name = "rested-refill-diamond-price";
             dp.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             dp.style.marginTop = Space.S16;
-            var db = RowIcon.IconButton("Refill", RowKind.Diamond, () => DiamondRefill(refresh), "btn--small", w);
+            var db = RowIcon.IconButton(UiText.Get("paywall/refill"), RowKind.Diamond, () => DiamondRefill(refresh), "btn--small", w);
             db.name = "rested-refill-diamond";
             db.style.marginTop = Space.S8;
         }

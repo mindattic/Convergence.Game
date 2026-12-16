@@ -29,10 +29,10 @@ namespace Convergence.Tests
             foreach (PaywallKind k in Enum.GetValues(typeof(PaywallKind)))
                 Assert.That(Paywall.Duration(k, s), Is.EqualTo(1.0), k.ToString());
             // GG-T519: a 1 s wait goes unmentioned; a wait that matters says what it is.
-            Assert.That(Paywall.Tag(PaywallKind.RestedRefill, s), Is.EqualTo($"{Paywall.RestedRefillGoldPrice:N0} G"));
-            Assert.That(Paywall.WaitSuffix(30), Is.EqualTo(" · ready in 30s"));
-            Assert.That(Paywall.WaitSuffix(90), Is.EqualTo(" · ready in 2 min"));
-            Assert.That(Paywall.WaitSuffix(7200), Is.EqualTo(" · ready in 2 h"));
+            Assert.That(Paywall.Tag(Real, PaywallKind.RestedRefill, s), Is.EqualTo($"{Paywall.RestedRefillGoldPrice:N0} G"));
+            Assert.That(Paywall.WaitSuffix(Real, 30), Is.EqualTo(" · ready in 30s"));
+            Assert.That(Paywall.WaitSuffix(Real, 90), Is.EqualTo(" · ready in 2 min"));
+            Assert.That(Paywall.WaitSuffix(Real, 7200), Is.EqualTo(" · ready in 2 h"));
         }
 
         [Test]
