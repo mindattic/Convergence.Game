@@ -43417,6 +43417,258 @@
         "context": "Damage note on a blow, battle feed"
       }
     },
+    "ui:objective/bridge": {
+      "key": "ui:objective/bridge",
+      "id": "description-ui-objective-bridge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b3d280e0e98e051fd7104dc4cfc97ec40f9a9fe9cd2478e8d0e4785a17a922a0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cross the Tithe Bridge",
+        "context": "Objective line (always visible) during the prologue"
+      }
+    },
+    "ui:objective/default-hint": {
+      "key": "ui:objective/default-hint",
+      "id": "description-ui-objective-default-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1a1f90bf78bdc3284df3d96afa86d7b74930eb631d1558bf1f92831023b96931",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your next step. Look for it on this screen.",
+        "context": "What a tap on the objective line says when it has no place to show and no hint of its own"
+      }
+    },
+    "ui:objective/equip": {
+      "key": "ui:objective/equip",
+      "id": "description-ui-objective-equip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5cb6d6d6613a21dae27333a642eb5ae118b148856bcaefe08a650e3e95163b0b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Equip the Healing Potion",
+        "context": "Objective line (always visible) during the prologue"
+      }
+    },
+    "ui:objective/equip-hint": {
+      "key": "ui:objective/equip-hint",
+      "id": "description-ui-objective-equip-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a4bfd37bf5d09777899a5567ddbaa52d2021fddd49e81b1262a60baea92d8edb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Open a hero and put the Healing Potion in an item slot.",
+        "context": "What a tap on the objective line says when it has no place to show"
+      }
+    },
+    "ui:objective/hamlet": {
+      "key": "ui:objective/hamlet",
+      "id": "description-ui-objective-hamlet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e504c250cb2d7ddbdb0f73ffd3a1c36be9540fd030079f88078b7da0bc06dacd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reach the hamlet",
+        "context": "Objective line (always visible) during the prologue"
+      }
+    },
+    "ui:objective/hamlet-hint": {
+      "key": "ui:objective/hamlet-hint",
+      "id": "description-ui-objective-hamlet-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3ed9595aea2c3b08e9335e01453927df913c303ea59f52ca5f72d5521016077c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Keep going: the hamlet of Tithe is the next stop.",
+        "context": "What a tap on the objective line says when it has no place to show"
+      }
+    },
+    "ui:objective/hand-in": {
+      "key": "ui:objective/hand-in",
+      "id": "description-ui-objective-hand-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f79d3ae4d7df2fb8dd17ac3ebc734050ea6e4614b452d712404a23bcb26e9c2b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hand in {quest}",
+        "context": "Objective line when the tracked quest is ready to hand in"
+      }
+    },
+    "ui:objective/learn-bolt": {
+      "key": "ui:objective/learn-bolt",
+      "id": "description-ui-objective-learn-bolt",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:80dc6622f855871da995c7b21efbd7e82e62bc4864a038aa3b1eab14d4222f16",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learn Bolt",
+        "context": "Objective line (always visible) during the prologue"
+      }
+    },
+    "ui:objective/learn-sunder": {
+      "key": "ui:objective/learn-sunder",
+      "id": "description-ui-objective-learn-sunder",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:148c655b4a151a9e2b4e6c3cd87ddb31bd3449ed9864df4bbe904d7443e48730",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learn Sunder",
+        "context": "Objective line (always visible) during the prologue"
+      }
+    },
+    "ui:objective/quest-progress": {
+      "key": "ui:objective/quest-progress",
+      "id": "description-ui-objective-quest-progress",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5fab1d736b70fe9e7177f83d957a6918f8aeb9276c932d109f8f406b4c22a8d9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{quest} ({n}/{goal})",
+        "context": "Objective line for a tracked quest that counts several things"
+      }
+    },
+    "ui:objective/reach": {
+      "key": "ui:objective/reach",
+      "id": "description-ui-objective-reach",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:65ce351557ff5b4095ae02d78f503437a6c7415ea852f3c26b48d60b547ac333",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reach {place}",
+        "context": "Objective line: the next settlement on the road"
+      }
+    },
+    "ui:objective/rematch": {
+      "key": "ui:objective/rematch",
+      "id": "description-ui-objective-rematch",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9e7fbb0a8d3011dd01b093b94085fa62f83c452661d9cfc15f0fd32fb8a3181f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Face the Collector at the bridge",
+        "context": "Objective line (always visible) during the prologue"
+      }
+    },
+    "ui:objective/shop": {
+      "key": "ui:objective/shop",
+      "id": "description-ui-objective-shop",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7988395dae70039d60cb00f5474280874a9f7bdd819f48932d93e378d7916b5b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy a Healing Potion",
+        "context": "Objective line (always visible) during the prologue"
+      }
+    },
+    "ui:objective/shop-hint": {
+      "key": "ui:objective/shop-hint",
+      "id": "description-ui-objective-shop-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:679c48a14a087c3fd99ea67d0e34fbc78ab43bad7de54626deee99515abf06c7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Open the hamlet's shop and buy one Healing Potion.",
+        "context": "What a tap on the objective line says when it has no place to show"
+      }
+    },
+    "ui:objective/stone": {
+      "key": "ui:objective/stone",
+      "id": "description-ui-objective-stone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c5efd2e21571f476d67187b3aa8944f339114e9d7d2191381c8fd04022fa0e8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wake the Sleeping Stone",
+        "context": "Objective line (always visible) during the prologue"
+      }
+    },
+    "ui:objective/vault": {
+      "key": "ui:objective/vault",
+      "id": "description-ui-objective-vault",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a2542b28b8b8efe60e14718369f0025ed89fc5ebf5892870828c0b96348de20",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wake in the vault",
+        "context": "Objective line (always visible) during the prologue"
+      }
+    },
+    "ui:objective/withdraw": {
+      "key": "ui:objective/withdraw",
+      "id": "description-ui-objective-withdraw",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b3d280e0e98e051fd7104dc4cfc97ec40f9a9fe9cd2478e8d0e4785a17a922a0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cross the Tithe Bridge",
+        "context": "Objective line (always visible) during the prologue"
+      }
+    },
+    "ui:objective/withdraw-hint": {
+      "key": "ui:objective/withdraw-hint",
+      "id": "description-ui-objective-withdraw-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:282e88fd31e8810156d25b9c165db08f7b6662ef93b9797ee396d6e743269b1b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Leave the hamlet and take the road to the Tithe Bridge.",
+        "context": "What a tap on the objective line says when it has no place to show"
+      }
+    },
     "ui:orders/aim-foe": {
       "key": "ui:orders/aim-foe",
       "id": "description-ui-orders-aim-foe",

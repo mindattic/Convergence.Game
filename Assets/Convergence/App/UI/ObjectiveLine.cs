@@ -43,7 +43,7 @@ namespace Convergence.App
             if (o.RegionId == null && o.QuestId != null) { app.Router.PushOrReturn(new QuestScreen()); return; }
             // GG-T2888: a prologue step played off the road (the hamlet, its shop) has no place to show: no dead map tap.
             // GG-T2890: every tap answers, so it says where and how instead.
-            if (o.RegionId == null) { Ui.Toast(o.Hint ?? Objective.DefaultHint, 3f); return; }
+            if (o.RegionId == null) { Ui.Toast(o.Hint ?? UiText.Get("objective/default-hint"), 3f); return; }
             app.Router.PushOrReturn(new RegionTravelScreen(o.RegionId)); // GG-T2632: the road, not the old map
         }
     }

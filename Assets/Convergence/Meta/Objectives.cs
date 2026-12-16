@@ -20,10 +20,8 @@ namespace Convergence.Meta
         /// <see cref="Quests.GoTo"/> (a ready quest's giver, else its target entry); null when the quest has no place on the road.</summary>
         public string RoadKey;
         /// <summary>GG-T2890: what a tap on a line with no place to show says instead (where and how to do it); null uses
-        /// <see cref="DefaultHint"/>.</summary>
+        /// ui:objective/default-hint.</summary>
         public string Hint;
-
-        public const string DefaultHint = "Your next step. Look for it on this screen.";
     }
 
     /// <summary>
@@ -61,7 +59,7 @@ namespace Convergence.Meta
                         : m.Kind == RoadNodeKind.Battle ? c.TryStage(m.Entry.Id)?.Name ?? m.Entry.Id : m.Entry.Id;
                     return new Objective
                     {
-                        Text = m.Kind == RoadNodeKind.Settlement ? "Reach " + name : name,
+                        Text = m.Kind == RoadNodeKind.Settlement ? c.Ui("objective/reach", ("place", name)) : name,
                         RegionId = region.Id, RoadKey = m.Key,
                     };
                 }
@@ -83,9 +81,9 @@ namespace Convergence.Meta
                 case OnboardingStep.HubIntro:
                 case OnboardingStep.Done:
                     return null;
-                case OnboardingStep.Shop: return new Objective { Text = "Buy a Healing Potion", Hint = "Open the hamlet's shop and buy one Healing Potion." };
-                case OnboardingStep.Equip: return new Objective { Text = "Equip the Healing Potion", Hint = "Open a hero and put the Healing Potion in an item slot." };
-                case OnboardingStep.Withdraw: return new Objective { Text = "Cross the Tithe Bridge", Hint = "Leave the hamlet and take the road to the Tithe Bridge." };
+                case OnboardingStep.Shop: return Line(c, "shop");
+                case OnboardingStep.Equip: return Line(c, "equip");
+                case OnboardingStep.Withdraw: return Line(c, "withdraw");
                 case OnboardingStep.FirstFight:
                 case OnboardingStep.Road:
                 case OnboardingStep.Bridge:
@@ -93,9 +91,12 @@ namespace Convergence.Meta
                 case OnboardingStep.Rematch:
                 case OnboardingStep.Stone:
                     return OnRoad(c, s, step);
-                default: return new Objective { Text = "Reach the hamlet", Hint = "Keep going: the hamlet of Tithe is the next stop." }; // Wake, Crawl, Hamlet
+                default: return Line(c, "hamlet"); // Wake, Crawl, Hamlet
             }
         }
+
+        /// <summary>GG-T3330: a prologue line and its tap hint, ui:objective/&lt;id&gt; and /&lt;id&gt;-hint.</summary>
+        private static Objective Line(ContentDb c, string id) => new Objective { Text = c?.Ui("objective/" + id), Hint = c?.Ui("objective/" + id + "-hint") };
 
         /// <summary>GG-T2888: a road step's line, pointing at its next unpassed stop on greenvalley's road. A battle with
         /// no authored line (the vault, the ambush) reads as its stage's name, as <see cref="NextStop"/> names a battle.</summary>
@@ -105,17 +106,17 @@ namespace Convergence.Meta
             string text;
             switch (step)
             {
-                case OnboardingStep.Bridge: text = "Cross the Tithe Bridge"; break;
-                case OnboardingStep.Learn: text = "Learn Sunder"; break;
-                case OnboardingStep.Rematch: text = "Face the Collector at the bridge"; break;
+                case OnboardingStep.Bridge: text = c?.Ui("objective/bridge"); break;
+                case OnboardingStep.Learn: text = c?.Ui("objective/learn-sunder"); break;
+                case OnboardingStep.Rematch: text = c?.Ui("objective/rematch"); break;
                 case OnboardingStep.Stone:
-                    text = key != null && key.Equals(LearnBoltKey, StringComparison.OrdinalIgnoreCase) ? "Learn Bolt" : "Wake the Sleeping Stone";
+                    text = key != null && key.Equals(LearnBoltKey, StringComparison.OrdinalIgnoreCase) ? c?.Ui("objective/learn-bolt") : c?.Ui("objective/stone");
                     break;
                 default:
                     const string stage = "Stage:";
                     string name = key != null && key.StartsWith(stage, StringComparison.OrdinalIgnoreCase)
                         ? c?.TryStage(key.Substring(stage.Length))?.Name : null;
-                    text = !string.IsNullOrWhiteSpace(name) ? name.Trim() : step == OnboardingStep.FirstFight ? "Wake in the vault" : "Reach the hamlet";
+                    text = !string.IsNullOrWhiteSpace(name) ? name.Trim() : c?.Ui(step == OnboardingStep.FirstFight ? "objective/vault" : "objective/hamlet");
                     break;
             }
             var o = new Objective { Text = text };
@@ -136,7 +137,7 @@ namespace Convergence.Meta
             if (q == null) return null;
             string name = string.IsNullOrWhiteSpace(q.Name) ? q.Id : q.Name.Trim();
             int goal = Quests.Goal(q);
-            string text = Quests.IsReady(c, s, q) ? $"Hand in {name}" : goal > 1 ? $"{name} ({Quests.Progress(s, q)}/{goal})" : name;
+            string text = Quests.IsReady(c, s, q) ? c.Ui("objective/hand-in", ("quest", name)) : goal > 1 ? c.Ui("objective/quest-progress", ("quest", name), ("n", Quests.Progress(s, q)), ("goal", goal)) : name;
             var o = new Objective { Text = text, QuestId = q.Id };
             if (Quests.GoTo(c, s, q) is var at && at != null) { o.RegionId = at.Value.themeId; o.RoadKey = at.Value.key; }
             if (q.Objective?.Kind == QuestObjectiveKind.ClearStage && q.Objective.Id != null)
