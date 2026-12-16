@@ -85,7 +85,7 @@ namespace Convergence.Tests
                 setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(3, 4) });
                 setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(6, 7) });
                 var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
-                BattleEngine.Apply(s, new ShieldCommand());
+                BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 return s;
             }
             Assert.That(Hero(Run(("wolf", 2, 4), ("wolf", 4, 4)), "knight").HasBuff("ward"), Is.True, "two adjacent foes: Shield Wall");

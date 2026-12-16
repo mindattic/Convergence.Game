@@ -7,9 +7,9 @@ namespace Convergence.Core.Content
 {
     /// <summary>
     /// GG-T3431: lore names. A game concept the player reads about has a technical name in code and a token in text
-    /// ({AbilityCurrency}, {GuardAction}); the word on screen is its friendly lore name, one Prose line
+    /// ({AbilityCurrency}, {ForfeitTurnForAbilityCurrency}); the word on screen is its friendly lore name, one Prose line
     /// (ui:lore/&lt;id&gt;). Renaming a mechanic is then one line in Prose, never a pass over every text.
-    /// Inflections are their own entries ({GuardActionGerund} "Focusing"), so code never inflects a friendly name.
+    /// Inflections are their own entries ({ForfeitTurnForAbilityCurrencyGerund} "Focusing"), so code never inflects a friendly name.
     /// Every content and text file is filled as it is read (<see cref="ContentLoader.Load"/>), so ability names,
     /// glossary terms and Prose lines all show the same word; code that needs a name reads <c>ui:lore/&lt;id&gt;</c>.
     /// </summary>
@@ -18,12 +18,12 @@ namespace Convergence.Core.Content
         /// <summary>Each token and the ui id of its friendly name.</summary>
         public static readonly (string Token, string Id)[] Terms =
         {
-            ("AbilityCurrency", "lore/ability-currency"),        // the shared bar spent on menu actions ("Essence")
-            ("GuardAction", "lore/guard-action"),                // the action that gives up a turn to fill it ("Focus")
-            ("GuardActionGerund", "lore/guard-action-gerund"),   // "Focusing"
-            ("GuardActionPast", "lore/guard-action-past"),       // "Focused"
-            ("GuardActionThird", "lore/guard-action-third"),     // "Focuses"
-            ("GuardActionCaps", "lore/guard-action-caps"),       // "FOCUS", the battle button and hints naming it
+            ("AbilityCurrency", "lore/ability-currency"),  // the shared bar spent on menu actions ("Essence")
+            ("ForfeitTurnForAbilityCurrency", "lore/forfeit-turn-for-ability-currency"),  // the action that gives up a turn to fill it ("Focus")
+            ("ForfeitTurnForAbilityCurrencyGerund", "lore/forfeit-turn-for-ability-currency-gerund"),  // "Focusing"
+            ("ForfeitTurnForAbilityCurrencyPast", "lore/forfeit-turn-for-ability-currency-past"),  // "Focused"
+            ("ForfeitTurnForAbilityCurrencyThird", "lore/forfeit-turn-for-ability-currency-third"),  // "Focuses"
+            ("ForfeitTurnForAbilityCurrencyCaps", "lore/forfeit-turn-for-ability-currency-caps"),  // "FOCUS", the battle button and hints naming it
         };
 
         /// <summary>The text file holding the friendly names (Content/Text/descriptions.json).</summary>
@@ -71,7 +71,7 @@ namespace Convergence.Core.Content
         }
 
         public const string AbilityCurrency = "AbilityCurrency";
-        public const string GuardAction = "GuardAction";
+        public const string ForfeitTurnForAbilityCurrency = "ForfeitTurnForAbilityCurrency";
 
         /// <summary>Wraps a content reader so every file it returns comes back filled (<see cref="ContentLoader.Load"/>).</summary>
         public static Func<string, string> Filling(Func<string, string> readText, out Dictionary<string, string> names)

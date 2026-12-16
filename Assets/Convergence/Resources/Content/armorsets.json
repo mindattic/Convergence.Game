@@ -202,7 +202,7 @@
         "Resistances": {
           "Lightning": 0.7
         },
-        "BattleStartMana100s": 1
+        "BattleStartAbilityCurrency100s": 1
       }
     ]
   },
@@ -266,7 +266,7 @@
         "Resistances": {
           "Dark": 0.75
         },
-        "BattleStartMana100s": 1
+        "BattleStartAbilityCurrency100s": 1
       }
     ]
   },
@@ -474,7 +474,7 @@
           "Intelligence": 6,
           "Wisdom": 3
         },
-        "BattleStartMana100s": 2
+        "BattleStartAbilityCurrency100s": 2
       }
     ]
   },

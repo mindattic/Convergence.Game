@@ -229,7 +229,7 @@ namespace Convergence.Tests
             Assert.That(gob.Facing, Is.EqualTo(new Coord(0, 1)));
             var m = Hero(s, "mage");
             m.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
-            GrantMana(s, 3);
+            GrantAbilityCurrency(s, 3);
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = m.Id, Slot = 0, Target = gob.Pos });
             var hit = ev.OfType<PlateHitEvent>().Single(p => p.AttackerId == m.Id);
             Assert.That(hit.Amount, Is.EqualTo(1));

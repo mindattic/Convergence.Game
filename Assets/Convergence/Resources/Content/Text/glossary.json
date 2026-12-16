@@ -1610,18 +1610,18 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7990fcb57dd7b8be7926741e8f0b38970d5b956264a3c09e026619197178559c",
+      "hash": "sha256:cb82a436a354b4d5b8efaafcb7008e6874747f3aea9d899c03680253a613c585",
       "about": [
         "concept-guard"
       ],
       "speakers": [],
       "payload": {
-        "term": "{GuardAction}",
+        "term": "{ForfeitTurnForAbilityCurrency}",
         "definition": "Defends and adds {AbilityCurrency}: ends your turn early with your heroes shielded, and the turn time you didn't use flows into the party's {AbilityCurrency} bar.",
         "aliases": [
-          "{GuardActionThird}",
-          "{GuardActionGerund}",
-          "{GuardActionPast}"
+          "{ForfeitTurnForAbilityCurrencyThird}",
+          "{ForfeitTurnForAbilityCurrencyGerund}",
+          "{ForfeitTurnForAbilityCurrencyPast}"
         ]
       }
     },

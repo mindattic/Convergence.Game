@@ -59,13 +59,13 @@ namespace Convergence.Meta
         public int PassXp;
         /// <summary>GG-T1927 (§3.1.0): the party mana pool's points when the battle ended (GG-T676 settles them at the end of
         /// a won stage).</summary>
-        public int ManaLeft;
-        /// <summary>GG-T676: the Mana Dust <see cref="ManaLeft"/> settled back into at the end of a won stage
-        /// (<see cref="DustEconomy.SettleMana"/>, already counted in <see cref="DustEarned"/>); 0 when the mana carried on
+        public int AbilityCurrencyLeft;
+        /// <summary>GG-T676: the Mana Dust <see cref="AbilityCurrencyLeft"/> settled back into at the end of a won stage
+        /// (<see cref="DustEconomy.SettleAbilityCurrency"/>, already counted in <see cref="DustEarned"/>); 0 when the mana carried on
         /// along the road or the stage was lost.</summary>
-        public int ManaDust;
+        public int AbilityCurrencyDust;
         /// <summary>GG-T1811: what the milestone and Halcyon-ruin rewards paid this victory, one line each (milestone Shards, a Halcyon
-        /// find's Dust; <see cref="ManaRewards.AfterVictory"/>).</summary>
+        /// find's Dust; <see cref="AbilityCurrencyRewards.AfterVictory"/>).</summary>
         public List<string> BonusRewards = new List<string>();
         /// <summary>§25.20 (GG-T1573): Trust and cohesion this victory moved, before and after; empty short of victory.</summary>
         public BattleBonds BondChanges = new BattleBonds();
@@ -76,7 +76,7 @@ namespace Convergence.Meta
         // Travel (§28, GG-T1786)
         /// <summary>GG-T1790, GG-T1927: mana points carried into the next battle on the road (<see cref="TravelRules.AfterBattle"/>);
         /// 0 at camp.</summary>
-        public int CarriedMana;
+        public int CarriedAbilityCurrency;
         /// <summary>GG-T2616: Camp Kits this battle paid (§34.3: a region entered, a milestone stage, a replay drop).</summary>
         public int CampKitsEarned;
         /// <summary>GG-T2680 (§34.5.3): stages of Well Rested left after this one; -1 when the party fought it not Well Rested.</summary>

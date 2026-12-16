@@ -126,8 +126,8 @@ namespace Convergence.App
                 if (report.AutoSold > 0) Ui.MenuRow(UiText.Get("results/auto-sold"), SoldCount(report.AutoSold), null, list).KindIcon(RowKind.Shop);
                 // GG-T623, GG-T676, GG-T1927: the mana left in the pool settles into Dust; the row says how much came from there.
                 if (report.DustEarned > 0)
-                    Ui.MenuRow(DustEconomy.DustName, report.ManaDust > 0
-                        ? UiText.Get("results/dust-mana", ("n", Ui.Count(report.DustEarned)), ("mana", Ui.Count(report.ManaDust)))
+                    Ui.MenuRow(DustEconomy.DustName, report.AbilityCurrencyDust > 0
+                        ? UiText.Get("results/dust-mana", ("n", Ui.Count(report.DustEarned)), ("mana", Ui.Count(report.AbilityCurrencyDust)))
                         : $"+{Ui.Count(report.DustEarned)}", null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(DustEconomy.DustId)).name = "results-dust";
                 TicketsRow(list);
                 // GG-T1811: what a milestone or a Halcyon find paid in place of the retired Mana Orb.
@@ -360,7 +360,7 @@ namespace Convergence.App
                 hp += h.Hp <= 0 ? m : Mathf.Min(h.Hp, m); // a full hero reads Hp 0 in the save
             }
             if (max > 0) Tile(row, Art.UiIcon("stat-hp"), $"{Ui.Count(hp)}/{Ui.Count(max)}", UiText.Get("results/party-hp"), hp < max ? "warn" : "good", "travel-hp");
-            Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedMana), UiText.Get("mint/mana"), report.CarriedMana > 0 ? null : "dim", "travel-mana");
+            Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedAbilityCurrency), UiText.Get("mint/mana"), report.CarriedAbilityCurrency > 0 ? null : "dim", "travel-mana");
             if (report.MedicHealed > 0) Tile(row, Art.UiIcon("station-caravan"), UiText.Get("results/hp-gain", ("n", report.MedicHealed)), UiText.Get("results/medic"), "good", "travel-medic");
             if (report.WellRestedLeft >= 0) // GG-T2680: this stage spent one; what's left of a night at an Inn
             {

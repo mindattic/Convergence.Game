@@ -67,7 +67,7 @@ namespace Convergence.Tests
             var all = new List<BattleEvent>();
             for (int i = 0; i < max && !s.IsOver && !done(); i++)
             {
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
                 AssertInvariants(s);
             }
             return all;

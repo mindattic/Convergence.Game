@@ -41,12 +41,12 @@ namespace Convergence.Core.Battle
 
     /// <summary>Raise shields (Guard): every hero gains Protection, the unused turn time is earned as mana on the party bar
     /// (GG-T189) and the clock runs to the next enemy turn (§2.5).</summary>
-    public sealed class ShieldCommand : BattleCommand
+    public sealed class ForfeitTurnForAbilityCurrencyCommand : BattleCommand
     {
         /// <summary>Real seconds of the turn already used before Guard (0 for a Guard pressed at the turn's start);
         /// only the rest of the turn window converts to mana charge.</summary>
         public float HeldSeconds;
-        public override string ToString() => "Shield";
+        public override string ToString() => "ForfeitTurnForAbilityCurrency";
     }
 
     /// <summary>GG-T542: the tutorial battle sets up a lesson's situation (a two-pincer chain, a charging foe, a plated

@@ -18,8 +18,8 @@ namespace Convergence.App
         private ShardLayer shardLayer;
         private static readonly Color ShardLight = new Color(0.72f, 0.86f, 1f);
         /// <summary>The last Shard Combo's shard (its heart, on the stage, and its light): its mana streams from there.</summary>
-        private Vector2? shardManaFrom;
-        private Color shardManaLight;
+        private Vector2? shardAbilityCurrencyFrom;
+        private Color shardAbilityCurrencyLight;
 
         /// <summary>The shard layer, over the units (made, or moved back, when the board is rebuilt).</summary>
         private ShardLayer ShardViews
@@ -197,8 +197,8 @@ namespace Convergence.App
             if (v != null) v.Busy = true;
             var light = v?.Light ?? (e.Magic ? ShardView.MagicLight : ShardLight);
             var from = ShardHeart(e.At);
-            shardManaFrom = new Vector2(BoardLeft, BoardTop) + from;
-            shardManaLight = light;
+            shardAbilityCurrencyFrom = new Vector2(BoardLeft, BoardTop) + from;
+            shardAbilityCurrencyLight = light;
             App.Audio.Sfx("battle.powerup", 1f, e.Magic ? 0.65f : 0.75f);
             App.Audio.Sfx("battle.cast", 0.7f, 0.6f);
             var main = new System.Collections.Generic.List<VisualElement>();
@@ -270,9 +270,9 @@ namespace Convergence.App
         /// <summary>A Shard Combo's mana leaving its shard: a stream of its light shoots from its heart straight into the
         /// party mana bar where the fill will end, holds while the bar fills, and fades. <paramref name="width"/> is the
         /// stream's thickness (the attackers' share full, the supporters' trickle thinner).</summary>
-        private IEnumerator ShardManaStream(Vector2 to, float width, float seconds)
+        private IEnumerator ShardAbilityCurrencyStream(Vector2 to, float width, float seconds)
         {
-            var stream = ShardFx(Beam(shardManaFrom.Value, to, shardManaLight, width, App.Overlay));
+            var stream = ShardFx(Beam(shardAbilityCurrencyFrom.Value, to, shardAbilityCurrencyLight, width, App.Overlay));
             yield return Tween.Run(seconds, k =>
             {
                 stream.style.scale = new Scale(new Vector2(Ease.Out(Mathf.Clamp01(k * 2.5f)), 1f));
@@ -290,7 +290,7 @@ namespace Convergence.App
             if (v != null) v.Busy = true;
             var light = v?.Light ?? (e.Magic ? ShardView.MagicLight : ShardLight);
             var at = ShardHeart(e.At);
-            shardManaFrom = null;
+            shardAbilityCurrencyFrom = null;
             App.Audio.Sfx("battle.shatter", 1f, e.Magic ? 0.7f : 0.85f);
             App.Audio.Sfx("battle.glass", 0.8f, 0.9f);
             App.StartCoroutine(Tween.Shake(shake, 10f * Fx, Timing.Standard));

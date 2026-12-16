@@ -36,7 +36,7 @@ namespace Convergence.Tests
             });
             var all = new List<BattleEvent>();
             for (int i = 0; i < 40 && !all.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_hook"); i++)
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             return all;
         }
 

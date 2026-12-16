@@ -77,7 +77,7 @@ namespace Convergence.Core.Rules
                 case TriggerEffectKind.CastAbility: return U(c, "trigger/effect/cast-ability", ("ability", c?.TryAbility(e.Ability)?.Name ?? e.Ability));
                 case TriggerEffectKind.Reflect: return U(c, "trigger/effect/reflect", ("pct", RulesText.Pct1(e.Amount)));
                 case TriggerEffectKind.Cleanse: return U(c, "trigger/effect/cleanse", ("who", Who(c, e, "itself")));
-                case TriggerEffectKind.ManaCharge: return U(c, "trigger/effect/mana-charge", ("n", Num(e.Amount, "0")));
+                case TriggerEffectKind.AbilityCurrencyCharge: return U(c, "trigger/effect/mana-charge", ("n", Num(e.Amount, "0")));
                 case TriggerEffectKind.Pushback: return U(c, "trigger/effect/pushback", ("who", Who(c, e, "the-attacker")), ("secs", Num(e.Amount, "0.#")));
                 case TriggerEffectKind.DamageMultiplier: return U(c, "trigger/effect/damage-multiplier", ("x", Num(e.Amount, "0.##")));
                 case TriggerEffectKind.ReductionMultiplier: return e.Amount <= 0f ? U(c, "trigger/effect/no-damage") : U(c, "trigger/effect/reduction-multiplier", ("x", Num(e.Amount, "0.##")));

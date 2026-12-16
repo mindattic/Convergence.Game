@@ -11,7 +11,7 @@ namespace Convergence.App
     }
 
     /// <summary>GG-T3159: an amount of mana as the player reads it.</summary>
-    public static class ManaText
+    public static class AbilityCurrencyText
     {
         public static string Points(int n) => UiText.Get("mana/points", ("n", n));
     }

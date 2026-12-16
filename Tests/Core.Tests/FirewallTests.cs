@@ -49,7 +49,7 @@ namespace Convergence.Tests
             setup.Party.Add(k);
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(cleric.x, cleric.y) });
             var s = BattleEngine.Create(Db(), setup, new List<BattleEvent>());
-            GrantMana(s, 4);
+            GrantAbilityCurrency(s, 4);
             return s;
         }
 
@@ -58,7 +58,7 @@ namespace Convergence.Tests
             var all = new List<BattleEvent>();
             for (int i = 0; i < max && !s.IsOver && !done(); i++)
             {
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
                 AssertInvariants(s);
             }
             return all;

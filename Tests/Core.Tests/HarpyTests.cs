@@ -44,7 +44,7 @@ namespace Convergence.Tests
             {
                 var (s, _) = Battle(Real, Stage(("harpy01", 2, 5)), ("paladin", 2, 6), ("cleric", 5, 7));
                 var paladin = Hero(s, "paladin");
-                for (int i = 0; i < 12 && !paladin.HasBuff("slowed") && !s.IsOver; i++) Turn(s, new ShieldCommand());
+                for (int i = 0; i < 12 && !paladin.HasBuff("slowed") && !s.IsOver; i++) Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
                 Assert.That(s.Units.Any(u => u.IsHero && u.HasBuff("slowed")), Is.True, "a landed rake Slows the hero it hits");
                 Assert.That(s.NetTempo, Is.LessThan(0), "a Slowed hero costs the party tempo, so every foe acts sooner");
             }
@@ -61,7 +61,7 @@ namespace Convergence.Tests
             Assert.That(gale.Shape, Is.EqualTo(TargetShape.Square), "it catches the heroes beside its target too");
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == gale.Id) && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var resolved = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == gale.Id);
             Assert.That(resolved, Is.Not.Null, "the shrieker charges and lands its gale");
             var drags = seen.OfType<DisplacedEvent>().Where(d => d.ByUnitId == harpy.Id).ToList();
@@ -82,7 +82,7 @@ namespace Convergence.Tests
                 var spotter = s.Units.Single(u => u.Def.Id == "harpy03");
                 Assert.That(spotter.IsRanged, Is.True);
                 Assert.That(spotter.Def.Targeting, Is.EqualTo(Targeting.Caster));
-                for (int i = 0; i < 12 && !s.Units.Any(u => u.IsHero && u.HasBuff("silenced")) && !s.IsOver; i++) Turn(s, new ShieldCommand());
+                for (int i = 0; i < 12 && !s.Units.Any(u => u.IsHero && u.HasBuff("silenced")) && !s.IsOver; i++) Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
                 Assert.That(s.Units.Any(u => u.IsHero && u.HasBuff("silenced")), Is.True, "a landed dart jams a hero's casting");
             }
             finally { darts.Trigger.Chance = keep; }

@@ -219,11 +219,11 @@
   },
   {
     "Id": "guard",
-    "Term": "{GuardAction}",
+    "Term": "{ForfeitTurnForAbilityCurrency}",
     "Aliases": [
-      "{GuardActionThird}",
-      "{GuardActionGerund}",
-      "{GuardActionPast}"
+      "{ForfeitTurnForAbilityCurrencyThird}",
+      "{ForfeitTurnForAbilityCurrencyGerund}",
+      "{ForfeitTurnForAbilityCurrencyPast}"
     ]
   },
   {

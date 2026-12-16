@@ -149,7 +149,7 @@ namespace Convergence.App
             if (inn != null && !inn.Open && !string.IsNullOrEmpty(inn.Hint)) Ui.Note(inn.Hint, banner).name = "locked-inn";
             MealLine(c, s, banner); // GG-T2983
             // GG-T2771: while Well Rested the banner says so; a tap opens the glossary:well-rested card.
-            bool wellRested = CampRestService.WellRestedMana(s) > 0;
+            bool wellRested = CampRestService.WellRestedAbilityCurrency(s) > 0;
             if (wellRested)
             {
                 var rested = Ui.Note(UiText.Get(s.WellRested == 1 ? "hub/well-rested-one" : "hub/well-rested", ("n", s.WellRested)), banner); // GG-T2680: counted per stage fought
@@ -325,8 +325,8 @@ namespace Convergence.App
         /// <summary>GG-T1786: "On the road · N mana carried": the caravan has set out and has not made camp.</summary>
         internal static string TravelLine(SaveData s)
         {
-            int n = TravelRules.StartMana(s);
-            return n == 0 ? UiText.Get("hub/road-no-mana") : UiText.Get("hub/road-mana", ("mana", ManaText.Points(n)));
+            int n = TravelRules.StartAbilityCurrency(s);
+            return n == 0 ? UiText.Get("hub/road-no-mana") : UiText.Get("hub/road-mana", ("mana", AbilityCurrencyText.Points(n)));
         }
 
         /// <summary>GG-T1962: the mode banner's line. On the road, wounds carry; once camped, the Inn is open and Respec waits
@@ -336,8 +336,8 @@ namespace Convergence.App
             // GG-T2618: camped names the visit's way out; existing callers read the "Camped" lead.
             if (!TravelRules.OnTheRoad(s)) return UiText.Get(respecOpen ? "hub/camped-respec" : "hub/camped");
             if (wounded > 0) return UiText.Get("hub/road-wounded" + (wounded == 1 ? "-one" : "") + (innOpen ? "-heal" : ""), ("n", wounded));
-            int n = TravelRules.StartMana(s);
-            return n == 0 ? UiText.Get("hub/road-wounds") : UiText.Get("hub/road-mana-wounds", ("mana", ManaText.Points(n)));
+            int n = TravelRules.StartAbilityCurrency(s);
+            return n == 0 ? UiText.Get("hub/road-wounds") : UiText.Get("hub/road-mana-wounds", ("mana", AbilityCurrencyText.Points(n)));
         }
 
         /// <summary>GG-T1962: the party strip's HP ring around a thumbnail: a pewter track and a run for the HP left,

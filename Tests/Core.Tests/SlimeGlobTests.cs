@@ -59,7 +59,7 @@ namespace Convergence.Tests
             var all = new List<BattleEvent>();
             for (int i = 0; i < max && !s.IsOver && !done(); i++)
             {
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
                 AssertInvariants(s);
             }
             return all;
@@ -91,7 +91,7 @@ namespace Convergence.Tests
             Assert.That(hatch.Level, Is.EqualTo(-1), "a level below its slime");
             var squish = glob.OnSquish.Single();
             Assert.That(squish.Kind, Is.EqualTo(RuleEffectKind.GrantCharge));
-            Assert.That(squish.Amount, Is.InRange(1, BattleConfig.ManaPointsPerCost / 2), "a little mana, not a whole spell cost");
+            Assert.That(squish.Amount, Is.InRange(1, BattleConfig.AbilityCurrencyPointsPerCost / 2), "a little mana, not a whole spell cost");
 
             var fire = Real.Elements.Of(DamageType.Fire);
             Assert.That(fire.Tiles.Any(t => t.On == "slime_glob" && t.Kind == TileReactionKind.Clear), Is.True, "fire burns it away");
@@ -170,21 +170,21 @@ namespace Convergence.Tests
             new RuleEffectDef { Kind = RuleEffectKind.MarkTiles, Area = RuleArea.Tiles, Tiles = { new Coord(x, y) }, State = "slime_glob" };
 
         [Test]
-        public void A_hero_squishing_a_glob_banks_a_little_mana_charge()
+        public void A_hero_squishing_a_glob_banks_a_little_ability_currency_charge()
         {
             var st = SlimeStage(1, ("tank", 5, 0));
             st.Rules.Add("painter");
             var s = Setup(Db(GlobOn(1, 6)), st, ("knight", 1, 7, "fireball"), ("cleric", 4, 7, null));
             Assert.That(s.Region.At(new Coord(1, 6))?.State, Is.EqualTo("slime_glob"));
             var knight = Hero(s, "knight");
-            int before = ManaIn(s);
+            int before = AbilityCurrencyIn(s);
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = knight.Id, Path = P((1, 6)) });
             Assert.That(ev.OfType<SquishedEvent>().Single().UnitId, Is.EqualTo(knight.Id));
             Assert.That(s.Region.At(new Coord(1, 6)), Is.Null, "squished");
-            var charged = ev.OfType<ManaGainedEvent>().Single(c => c.Kind == ManaGainKind.Earned && c.Reason == "rule:slime_glob");
+            var charged = ev.OfType<AbilityCurrencyGainedEvent>().Single(c => c.Kind == AbilityCurrencyGainKind.Earned && c.Reason == "rule:slime_glob");
             Assert.That(charged.Amount, Is.EqualTo(Real.TryTileState("slime_glob").OnSquish.Single().Amount));
             Assert.That(charged.SourceId, Is.EqualTo(knight.Id));
-            Assert.That(ManaIn(s), Is.GreaterThanOrEqualTo(before + charged.Amount), "the squish lands in the party pool");
+            Assert.That(AbilityCurrencyIn(s), Is.GreaterThanOrEqualTo(before + charged.Amount), "the squish lands in the party pool");
             var later = GuardUntil(s, () => false, 12);
             Assert.That(later.OfType<ReinforcementsArrivedEvent>().Any(), Is.False, "a squished glob never hatches");
             AssertInvariants(s);

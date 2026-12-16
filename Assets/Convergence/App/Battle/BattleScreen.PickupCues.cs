@@ -83,7 +83,7 @@ namespace Convergence.App
         {
             var parts = new List<string>();
             if (def.HealFraction > 0f) parts.Add(UiText.Get("pickup/heal", ("pct", Mathf.RoundToInt(def.HealFraction * 100f))));
-            if (def.Mana100s > 0) parts.Add(UiText.Get("mana/gain", ("mana", ManaText.Points(def.Mana100s * BattleConfig.ManaPointsPerCost))));
+            if (def.AbilityCurrency100s > 0) parts.Add(UiText.Get("mana/gain", ("mana", AbilityCurrencyText.Points(def.AbilityCurrency100s * BattleConfig.AbilityCurrencyPointsPerCost))));
             if (def.HastenU > 0f) parts.Add(UiText.Get("pickup/hasten"));
             if (State.Content.TryBuff(def.ApplyBuff) is BuffDef b) parts.Add(b.Name);
             return string.Join(" · ", parts);

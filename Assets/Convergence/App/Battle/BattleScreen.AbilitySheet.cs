@@ -526,14 +526,14 @@ namespace Convergence.App
         private float SpellFill(Unit hero, int slot)
         {
             int price = State.SpellPrice(hero, slot);
-            return price > 0 ? ShownMana(hero.Id, slot) / (float)price : -1f;
+            return price > 0 ? ShownAbilityCurrency(hero.Id, slot) / (float)price : -1f;
         }
 
         /// <summary>A spell's price against the bar for the sheet ("Costs 300 mana · bar 120").</summary>
         private string SpellReadyText(Unit hero, int slot)
         {
             int price = State.SpellPrice(hero, slot);
-            return price <= 0 ? UiText.Get("abilities/no-mana") : UiText.Get("abilities/spell-cost", ("mana", ManaText.Points(price)), ("pool", ShownPool));
+            return price <= 0 ? UiText.Get("abilities/no-mana") : UiText.Get("abilities/spell-cost", ("mana", AbilityCurrencyText.Points(price)), ("pool", ShownPool));
         }
     }
 }

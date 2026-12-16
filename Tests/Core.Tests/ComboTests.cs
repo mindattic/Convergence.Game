@@ -126,7 +126,7 @@ namespace Convergence.Tests
             var setup = new BattleSetup { Stage = Stage(("goblin", 1, 3), ("goblin", 3, 3), ("tank", 6, 6)), Seed = 7, UnlockedSlots = 5 };
             setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(2, 3) });
             var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
-            var ev = Turn(s, new ShieldCommand());
+            var ev = Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assume.That(ev.OfType<PincerFormedEvent>().Any(p => p.Team == Team.Enemy), "the foes pincer the knight on their turn");
             Assert.That(ev.OfType<ComboChangedEvent>().Any(), Is.False);
             Assert.That(ev.OfType<ComboEndedEvent>().Any(), Is.False);

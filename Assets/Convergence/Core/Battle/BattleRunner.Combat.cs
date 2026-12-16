@@ -245,7 +245,7 @@ namespace Convergence.Core.Battle
             try { ResolvePincerChain(pincers, team, dropped, mustInclude, heroMove, clutchAt); }
             finally { amplifierMult = outerAmp; pincerDepth--; }
             ResolvePlatePushes(); // GG-T3245: plates the chain broke shove their foes now, never mid-chain
-            if (amplified != null && amplified.Alive && !S.IsOver) EarnMana(BattleConfig.AmplifierCharge, amplified.Id, "amplifier");
+            if (amplified != null && amplified.Alive && !S.IsOver) EarnAbilityCurrency(BattleConfig.AmplifierCharge, amplified.Id, "amplifier");
         }
 
         /// <summary>
@@ -398,7 +398,7 @@ namespace Convergence.Core.Battle
                 float divisor = 1f + BattleConfig.ChargeParticipantPenalty * Math.Max(0, participants - 2);
                 float chainMult = 1f + BattleConfig.ChargeChainBonus * chainIndex;
                 if (share > 0f)
-                    EarnMana(Math.Max(BattleConfig.MinPincerCharge, (int)Math.Round(BattleConfig.PincerChargePerHp * share * chainMult / divisor)), p.A.Id, "pincer", participants, chainIndex + 1);
+                    EarnAbilityCurrency(Math.Max(BattleConfig.MinPincerCharge, (int)Math.Round(BattleConfig.PincerChargePerHp * share * chainMult / divisor)), p.A.Id, "pincer", participants, chainIndex + 1);
             }
             shardEmpowered = outerShardEmpowered;
             chainBonusDepth = 0;
@@ -472,7 +472,7 @@ namespace Convergence.Core.Battle
                 var taker = guardTook ?? target;
                 if (guardTook != null) before = guardTookHpBefore;
                 guardTook = null;
-                if (roll.Hit == HitKind.Critical && attacker.IsHero) EarnMana(BattleConfig.CritCharge, attacker.Id, "critical");
+                if (roll.Hit == HitKind.Critical && attacker.IsHero) EarnAbilityCurrency(BattleConfig.CritCharge, attacker.Id, "critical");
                 // A crit landed through Blind (its crit chance was cut with its accuracy) is a Clutch (GG-T566).
                 if (roll.Hit == HitKind.Critical && attacker.IsHero && attacker.IsBlinded) Clutch(attacker, ClutchKind.BlindCrit);
                 if (roll.Hit == HitKind.Miss)
@@ -814,7 +814,7 @@ namespace Convergence.Core.Battle
             clutchThisAction = true;
             Emit(new ClutchEvent { EntryId = entryId, CasterId = unit.Id, Kind = kind });
             Callout("clutch", unit.Id);
-            if (BattleConfig.ClutchCharge > 0) EarnMana(BattleConfig.ClutchCharge, unit.Id, "clutch");
+            if (BattleConfig.ClutchCharge > 0) EarnAbilityCurrency(BattleConfig.ClutchCharge, unit.Id, "clutch");
             return true;
         }
 
@@ -904,7 +904,7 @@ namespace Convergence.Core.Battle
                 Callout("interrupted", caster.Id);
                 if (cast.CasterTeam == Team.Enemy)
                 {
-                    EarnMana(BattleConfig.InterruptCharge, caster.Id, "interrupt");
+                    EarnAbilityCurrency(BattleConfig.InterruptCharge, caster.Id, "interrupt");
                     // GG-T571: cancelled within the last tick window of landing — a LastTickInterrupt Clutch for the hero.
                     float window = BattleConfig.ClutchLastTickSeconds;
                     if (window > 0f && attacker.IsHero && leftBefore <= Formulas.SecondsToTicks(window))

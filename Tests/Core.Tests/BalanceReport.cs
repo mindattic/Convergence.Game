@@ -82,7 +82,7 @@ namespace Convergence.Tests
                     Add(visit, "earned", s.Gold - goldBefore);
                     Add(visit, "#battles", 1);
                     Add(visit, "#dust", report.DustEarned); // GG-T676: all Mana Dust, of which #manadust came from unspent mana
-                    Add(visit, "#manadust", report.ManaDust);
+                    Add(visit, "#manadust", report.AbilityCurrencyDust);
                     foreach (var kv in visit)
                     {
                         Add(ledger, kv.Key, kv.Value);

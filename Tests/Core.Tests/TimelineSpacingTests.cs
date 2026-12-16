@@ -77,7 +77,7 @@ namespace Convergence.Tests
         {
             var (s, _) = Battle(Db(), Stage(("wolf", 0, 0)), ("knight", 5, 7), ("cleric", 4, 7));
             var wolf = Of(s, "wolf");
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<TurnStartedEvent>().Any(t => t.UnitId == wolf.Id), Is.True);
             var e = s.TurnEntryOf(wolf.Id);
             Assert.That(BattleEngine.InRecovery(e), Is.True);
@@ -92,7 +92,7 @@ namespace Convergence.Tests
         {
             var (s, _) = Battle(Db(), Stage(("wolf", 2, 3)), ("knight", 2, 4), ("cleric", 5, 7));
             var wolf = Of(s, "wolf");
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var e = s.TurnEntryOf(wolf.Id);
             int before = e.RecoverTicks;
             long clock = s.Clock;
@@ -129,7 +129,7 @@ namespace Convergence.Tests
             db.Abilities["charge_bolt"].RecoverSeconds = 1.5f;
             var (s, _) = Battle(db, Stage(("witch", 2, 0)), ("knight", 5, 7), ("cleric", 0, 7));
             var witch = Of(s, "witch");
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.Any(e => e is CastQueuedEvent q && q.IsCharge), Is.True, "the witch winds up its charge");
             Assert.That(s.TurnEntryOf(witch.Id).RecoverTicks, Is.EqualTo(BattleEngine.NeedTicks(BattleConfig.RecoverBaseSeconds + 1.5f)));
         }
@@ -182,7 +182,7 @@ namespace Convergence.Tests
             var a = Real(10, 11, "wolf", "wolf", "witch", "avg");
             var b = Real(10, 11, "wolf", "wolf", "witch", "avg");
             Assert.That(Snapshot(a), Is.EqualTo(Snapshot(b)));
-            for (int i = 0; i < 6 && !a.IsOver; i++) { BattleEngine.Apply(a, new ShieldCommand()); BattleEngine.Apply(b, new ShieldCommand()); }
+            for (int i = 0; i < 6 && !a.IsOver; i++) { BattleEngine.Apply(a, new ForfeitTurnForAbilityCurrencyCommand()); BattleEngine.Apply(b, new ForfeitTurnForAbilityCurrencyCommand()); }
             Assert.That(Snapshot(a), Is.EqualTo(Snapshot(b)));
         }
 

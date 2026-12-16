@@ -213,7 +213,7 @@ namespace Convergence.Core.Content
         /// cast is rushed; a hero's party also gains tempo). Seconds since GG-T298 (was a fraction of the bar).</summary>
         Haste,
         /// <summary>Add <see cref="SupportDef.Magnitude"/> points to the party mana bar (100 = one cost unit). Hero team only.</summary>
-        Mana,
+        AbilityCurrency,
         /// <summary>Strip every debuff from each target.</summary>
         Cleanse,
         /// <summary>GG-T298: the attacker the supporter is chained to gains +<see cref="SupportDef.Magnitude"/> crit chance

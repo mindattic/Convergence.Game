@@ -51,7 +51,7 @@ namespace Convergence.Tests
             var s = Setup(db, Stage(("witch", 2, 0)), (2, 6), (5, 7));
             var witch = s.Units.First(u => u.Def.Id == "witch" && u.Alive);
             s.TurnEntryOf(witch.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var q = ev.OfType<CastQueuedEvent>().FirstOrDefault(e => e.AbilityId == "charge_bull_rush");
             Assume.That(q, Is.Not.Null, "the bull rush is queued");
             Assume.That(q.LineTiles, Does.Contain(new Coord(2, 6)), "its line runs down column 2 past the knight");

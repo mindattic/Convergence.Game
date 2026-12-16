@@ -44,7 +44,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(Real, Stage(("wraithknight01", 2, 2)), ("paladin", 2, 7), ("cleric", 5, 7));
             var sentry = s.Units.Single(u => u.Def.Id == "wraithknight01");
             var post = sentry.Pos;
-            for (int i = 0; i < 8 && !s.IsOver; i++) Turn(s, new ShieldCommand());
+            for (int i = 0; i < 8 && !s.IsOver; i++) Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(sentry.Pos, Is.EqualTo(post));
         }
 
@@ -77,7 +77,7 @@ namespace Convergence.Tests
             var sentry = s.Units.Single(u => u.Def.Id == "wraithknight01");
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_ember_vigil") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var vigil = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_ember_vigil");
             Assert.That(vigil, Is.Not.Null, "the vigilant charges its vigil");
             Assert.That(vigil.Targets, Does.Contain(sentry.Id), "the sentry stands within 2 tiles");

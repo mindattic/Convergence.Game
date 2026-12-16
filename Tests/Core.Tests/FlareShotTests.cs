@@ -136,7 +136,7 @@ namespace Convergence.Tests
             var m = s.Region.At(Spot);
             Assert.That(m.State, Is.EqualTo("flare-light"));
             Assert.That(m.LifeTicks, Is.GreaterThan(0).And.LessThanOrEqualTo(10 * BattleConfig.TicksPerSecond));
-            for (int i = 0; i < 60 && !s.IsOver && s.Region.At(Spot) != null; i++) BattleEngine.Apply(s, new ShieldCommand());
+            for (int i = 0; i < 60 && !s.IsOver && s.Region.At(Spot) != null; i++) BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(StateAt(s, Spot), Is.Not.EqualTo("flare-light"), "the flare burns out");
         }
 

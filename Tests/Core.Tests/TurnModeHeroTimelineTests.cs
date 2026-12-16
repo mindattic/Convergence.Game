@@ -171,7 +171,7 @@ namespace Convergence.Tests
             Assert.That(s.ActiveHeroId, Is.Not.EqualTo(-1));
             var clock = s.Clock;
             int arrivedBefore = s.ActiveHeroId;
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(s.IsOver, Is.False);
             Assert.That(s.Clock, Is.GreaterThan(clock), "the clock ran on");
             Assert.That(s.ActiveHeroId, Is.Not.EqualTo(-1), "it stopped on a hero's own turn");
@@ -294,17 +294,17 @@ namespace Convergence.Tests
             var s = Create(Stage(("goblin", 5, 0)), ("sprinter", 0, 6), ("plodder", 4, 6));
             var fast = Hero(s, "sprinter");
             var slow = Hero(s, "plodder");
-            Assert.That(TurnRules.GuardProtects(s).Select(u => u.Id), Is.EqualTo(new[] { fast.Id }));
+            Assert.That(TurnRules.ForfeitTurnForAbilityCurrencyProtects(s).Select(u => u.Id), Is.EqualTo(new[] { fast.Id }));
             const float held = 0.25f;
-            int expected = BattleEngine.GuardChargeFor(BattleEngine.TurnWindowSeconds(s) - held);
+            int expected = BattleEngine.ForfeitTurnForAbilityCurrencyChargeFor(BattleEngine.TurnWindowSeconds(s) - held);
             Assert.That(expected, Is.GreaterThan(0));
-            Assert.That(TurnRules.GuardCharge(s, held), Is.EqualTo(expected));
+            Assert.That(TurnRules.ForfeitTurnForAbilityCurrencyCharge(s, held), Is.EqualTo(expected));
             int damped = BattleEngine.DampedCharge(s, expected);
-            var ev = BattleEngine.Apply(s, new ShieldCommand { HeldSeconds = held });
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand { HeldSeconds = held });
             var prot = ev.OfType<BuffAppliedEvent>().Where(b => b.BuffId == BattleConfig.ShieldBuffId).Select(b => b.UnitId).ToList();
             Assert.That(prot, Does.Contain(fast.Id));
             Assert.That(prot, Does.Not.Contain(slow.Id), "the waiting hero isn't covered");
-            Assert.That(ev.OfType<ManaGainedEvent>().First(m => m.Reason == "guard").Amount, Is.EqualTo(damped));
+            Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().First(m => m.Reason == "guard").Amount, Is.EqualTo(damped));
         }
 
         [Test]
@@ -317,7 +317,7 @@ namespace Convergence.Tests
             Assert.That(fast.Alive, Is.False);
             Assert.That(s.Timeline.Any(e => e.OwnerId == fast.Id), Is.False, "its icon left the timeline");
             Assert.That(s.ActiveHeroId, Is.EqualTo(-1));
-            Assert.That(TurnRules.GuardProtects(s), Is.Empty);
+            Assert.That(TurnRules.ForfeitTurnForAbilityCurrencyProtects(s), Is.Empty);
         }
 
         [Test]
@@ -342,7 +342,7 @@ namespace Convergence.Tests
             foreach (var u in s.Units.Where(u => u.Alive && u.Id != knight.Id && u.Id != fast.Id && s.TurnEntryOf(u.Id) != null))
                 Assert.That(Ticks(s, u), Is.GreaterThan(2), u.Def.Id + " arrives after the knight");
 
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<DiedEvent>().Select(d => d.UnitId), Does.Contain(knight.Id), "the knight fell as its turn opened");
             Assert.That(knight.Alive, Is.False);
             Assert.That(s.IsOver, Is.False);
@@ -441,7 +441,7 @@ namespace Convergence.Tests
             {
                 int starts = Runs(s, 1), ends = Runs(s, 2);
                 foreach (var h in heroes) h.Buffs.RemoveAll(b => b.Def.Id == "warm");
-                BattleEngine.Apply(s, new ShieldCommand()); // Guard: nobody leaves the water
+                BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()); // Guard: nobody leaves the water
                 Assert.That(s.ActiveHeroId, Is.GreaterThanOrEqualTo(0), $"turn {i}: a hero's own icon arrived");
                 Assert.That(Runs(s, 1), Is.EqualTo(starts + 1), $"turn {i}: one TurnStart, the arriving hero's, though both stand in the flood");
                 Assert.That(Runs(s, 2), Is.EqualTo(ends + 1), $"turn {i}: and one TurnEnd");
@@ -506,7 +506,7 @@ namespace Convergence.Tests
             int grew = 0;
             for (int i = 0; i < 6 && !s.IsOver; i++)
             {
-                var ev = BattleEngine.Apply(s, new ShieldCommand());
+                var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 grew += ev.OfType<BondGrewEvent>().Count(b => b.UnitId == wolf.Id);
                 foreach (var a in allies)
                 {
@@ -533,7 +533,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 30 && !s.IsOver; i++)
             {
                 long before = s.Clock;
-                var ev = BattleEngine.Apply(s, new ShieldCommand());
+                var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 turns++;
                 if (ev.OfType<HazardLandedEvent>().Any(h => h.EventId == "rise"))
                 {
@@ -591,7 +591,7 @@ namespace Convergence.Tests
             bool held = s.ActiveHeroId == mage.Id;
             for (int i = 0; i < 8 && !held && !s.IsOver; i++)
             {
-                BattleEngine.Apply(s, new ShieldCommand());
+                BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 held = s.ActiveHeroId == mage.Id;
             }
             Assert.That(held, Is.True, "the recruit's own icon arrived as a hero turn");
@@ -604,7 +604,7 @@ namespace Convergence.Tests
             var summoned = new HashSet<int>();
             for (int i = 0; i < 6 && !s.IsOver; i++)
             {
-                var ev = BattleEngine.Apply(s, new ShieldCommand());
+                var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 foreach (var id in ev.OfType<ReinforcementsArrivedEvent>().SelectMany(r => r.Spawned)) summoned.Add(id);
                 Assert.That(summoned, Does.Not.Contain(s.ActiveHeroId), $"turn {i}: a summon never becomes the active hero");
                 foreach (var id in summoned)
@@ -771,7 +771,7 @@ namespace Convergence.Tests
             Assert.That(Ticks(s, Foe(s)), Is.GreaterThan(3), "the plodder's icon arrives first");
             Assert.That(Ticks(s, fast), Is.GreaterThan(3));
 
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(s.ActiveHeroId, Is.EqualTo(slow.Id), "the plodder's own icon arrived");
             Assert.That(slowWard.Remaining, Is.EqualTo(4), "the active hero counts its own turn");
             Assert.That(slow.Cooldowns["x"], Is.EqualTo(2));
@@ -782,7 +782,7 @@ namespace Convergence.Tests
             var frozen = Give(s, fast, "frozen", 2);
             ArriveIn(s, slow, 3);
             Assert.That(Ticks(s, Foe(s)), Is.GreaterThan(3));
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(s.ActiveHeroId, Is.EqualTo(slow.Id));
             Assert.That(frozen.Remaining, Is.EqualTo(1), "Frozen ticked on the plodder's turn");
             Assert.That(fastWard.Remaining, Is.EqualTo(5), "the ward still held");

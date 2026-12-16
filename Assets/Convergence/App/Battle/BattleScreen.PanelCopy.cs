@@ -13,7 +13,7 @@ namespace Convergence.App
             NoHero, Trap, NoTrap, Acted,
             AimUnit, AimMulti, AimDirection, TapMove,
             Examine, ExamineCard,
-            HintUse, HintGuard, HintDrag, HintTrap, InfoTip,
+            HintUse, HintForfeitTurnForAbilityCurrency, HintDrag, HintTrap, InfoTip,
             Resting, RestingRow,
             Vanished, VanishedRow,
         }
@@ -35,7 +35,7 @@ namespace Convergence.App
                 case PanelState.Examine: return UiText.Get("panel/examine");
                 case PanelState.ExamineCard: return UiText.Get("panel/examine-card");
                 case PanelState.HintUse: return UiText.Get("panel/hint-use", ("hero", hero), ("ability", a.Name));
-                case PanelState.HintGuard: return UiText.Get("panel/hint-guard");
+                case PanelState.HintForfeitTurnForAbilityCurrency: return UiText.Get("panel/hint-guard");
                 case PanelState.HintDrag: return UiText.Get("panel/hint-drag", ("hero", hero));
                 case PanelState.HintTrap: return UiText.Get("panel/hint-trap");
                 case PanelState.InfoTip: return UiText.Get("panel/info-tip");

@@ -255,7 +255,7 @@ namespace Convergence.App
         private static Color LiquidFor(AbilityDef a)
         {
             if (a.BaseDamage > 0) return Palette.Element(a.DamageType);
-            if (a.GrantsMana100s > 0) return Art.Mana;
+            if (a.GrantsAbilityCurrency100s > 0) return Art.Mana;
             if (a.RemovesDebuffs || a.RemovesBuff != null) return Palette.Vfx.Purge;
             if (a.Revives) return Palette.Gold;
             return Palette.Vfx.Strip;
@@ -516,22 +516,22 @@ namespace Convergence.App
         //    far as its beats have filled or spent it; idle, the bar reads the state. ──
         private int shownPool = -1;
 
-        private int ShownPool => playing && shownPool >= 0 ? shownPool : State.PartyMana;
+        private int ShownPool => playing && shownPool >= 0 ? shownPool : State.PartyAbilityCurrency;
 
         /// <summary>The shown pool capped at the slot's price: how much of a spell's cost the bar holds.</summary>
-        private int ShownMana(int heroId, int slot) =>
+        private int ShownAbilityCurrency(int heroId, int slot) =>
             State.UnitById(heroId) is Unit h ? Mathf.Min(ShownPool, State.SlotPrice(h, slot)) : 0;
 
         /// <summary>The bar starts where the action found the pool: the final pool less its gains, plus its spends.</summary>
         private void BeginMeterPlayback(List<BattleEvent> events)
         {
-            int pool = State.PartyMana;
+            int pool = State.PartyAbilityCurrency;
             foreach (var ev in events)
             {
-                if (ev is ManaGainedEvent g) pool -= g.Amount;
-                else if (ev is SpellManaSpentEvent sp) pool += sp.Points;
+                if (ev is AbilityCurrencyGainedEvent g) pool -= g.Amount;
+                else if (ev is SpellAbilityCurrencySpentEvent sp) pool += sp.Points;
             }
-            shownPool = Mathf.Clamp(pool, 0, State.PartyManaCapacity);
+            shownPool = Mathf.Clamp(pool, 0, State.PartyAbilityCurrencyCapacity);
         }
 
         /// <summary>Any living hero's spell the shown pool can pay (the bar's glow).</summary>
@@ -550,27 +550,27 @@ namespace Convergence.App
             return false;
         }
 
-        private void SyncPartyMana()
+        private void SyncPartyAbilityCurrency()
         {
-            if (partyManaBar == null) return;
-            partyManaBar.Capacity = State.PartyManaCapacity;
-            partyManaBar.Points = ShownPool;
-            partyManaBar.Ready = AnySpellAffordable();
-            partyManaBar.Price = TargetingSlot >= 0 && State.UnitById(SelectedHeroId) is Unit h ? State.SlotPrice(h, TargetingSlot) : 0;
+            if (partyAbilityCurrencyBar == null) return;
+            partyAbilityCurrencyBar.Capacity = State.PartyAbilityCurrencyCapacity;
+            partyAbilityCurrencyBar.Points = ShownPool;
+            partyAbilityCurrencyBar.Ready = AnySpellAffordable();
+            partyAbilityCurrencyBar.Price = TargetingSlot >= 0 && State.UnitById(SelectedHeroId) is Unit h ? State.SlotPrice(h, TargetingSlot) : 0;
         }
 
         /// <summary>Where mana motes land, in Overlay (stage) coordinates: the party bar where the gain leaves its fill.</summary>
         private Vector2 PoolPoint(int points)
         {
-            var b = partyManaBar != null ? partyManaBar.worldBound : new Rect(float.NaN, 0, 0, 0);
+            var b = partyAbilityCurrencyBar != null ? partyAbilityCurrencyBar.worldBound : new Rect(float.NaN, 0, 0, 0);
             if (float.IsNaN(b.x) || b.width <= 0f) return BarCenter();
-            return partyManaBar.PointAt(points / (float)State.PartyManaCapacity) - App.Stage.worldBound.position;
+            return partyAbilityCurrencyBar.PointAt(points / (float)State.PartyAbilityCurrencyCapacity) - App.Stage.worldBound.position;
         }
 
         /// <summary>A gain reaches the pool: motes fly from its real source (MintFrom) into the party bar where the fill will
         /// end (Guard's start gold, its turn time poured into mana), and the bar eases up as they land; a siphon drains it.
         /// Time regen has no source on the board, and Reduce Motion skips the flight: the bar just fills.</summary>
-        private IEnumerator ManaGainAnim(ManaGainedEvent g)
+        private IEnumerator AbilityCurrencyGainAnim(AbilityCurrencyGainedEvent g)
         {
             if (g.Amount == 0) yield break;
             if (g.Amount > 0 && g.Reason != "regen" && !ReduceMotion)
@@ -578,15 +578,15 @@ namespace Convergence.App
                 var to = PoolPoint(g.After);
                 bool guard = g.Reason == "guard";
                 float seconds = guard ? Timing.Emphasis : Timing.Standard + Timing.Quick;
-                if ((g.Reason == "shard combo" || g.Reason == "shard trickle") && shardManaFrom.HasValue)
+                if ((g.Reason == "shard combo" || g.Reason == "shard trickle") && shardAbilityCurrencyFrom.HasValue)
                 {
                     // GG-T3125: a Shard Combo's mana streams out of the shard itself into the bar, thinner for the trickle.
-                    yield return ShardManaStream(to, g.Reason == "shard combo" ? 1.4f : 0.8f, seconds);
+                    yield return ShardAbilityCurrencyStream(to, g.Reason == "shard combo" ? 1.4f : 0.8f, seconds);
                 }
                 else
                 {
                     var from = MintFrom(g.Reason, g.SourceId);
-                    int motes = Mathf.Clamp(g.Amount / PartyManaBar.TickEvery, 1, 3);
+                    int motes = Mathf.Clamp(g.Amount / PartyAbilityCurrencyBar.TickEvery, 1, 3);
                     for (int m = 0; m < motes; m++)
                         App.StartCoroutine(MoteFlight(from, seconds, false, guard ? Palette.Gold : (Color?)null, 0.7f, to));
                     yield return Tween.Wait(seconds);
@@ -608,7 +608,7 @@ namespace Convergence.App
         }
 
         /// <summary>A cast pays its price from the pool: the party bar drains over time with a falling hum.</summary>
-        private void SpellManaSpent(SpellManaSpentEvent sp)
+        private void SpellAbilityCurrencySpent(SpellAbilityCurrencySpentEvent sp)
         {
             shownPool = Mathf.Max(0, ShownPool - sp.Points);
             App.Audio.Sfx("battle.channel", 0.4f, 0.7f);

@@ -32,51 +32,51 @@ namespace Convergence.Tests
             Assert.That(TravelRules.OnTheRoad(s), Is.False);
             TravelRules.SetOut(s);
             Assert.That(TravelRules.OnTheRoad(s), Is.True);
-            Assert.That(TravelRules.StartMana(s), Is.EqualTo(0));
+            Assert.That(TravelRules.StartAbilityCurrency(s), Is.EqualTo(0));
         }
 
         [Test]
-        public void A_win_on_the_road_carries_mana_and_wounds_into_the_next_battle()
+        public void A_win_on_the_road_carries_ability_currency_and_wounds_into_the_next_battle()
         {
             var s = Camped();
             TravelRules.SetOut(s);
             var h = Wound(s, 5);
-            int carried = TravelRules.AfterBattle(Real, s, victory: true, manaLeft: 340, out _);
+            int carried = TravelRules.AfterBattle(Real, s, victory: true, abilityCurrencyLeft: 340, out _);
             Assert.That(carried, Is.EqualTo(340));
-            Assert.That(s.CarriedMana, Is.EqualTo(340));
-            Assert.That(TravelRules.StartMana(s), Is.EqualTo(340));
+            Assert.That(s.CarriedAbilityCurrency, Is.EqualTo(340));
+            Assert.That(TravelRules.StartAbilityCurrency(s), Is.EqualTo(340));
             Assert.That(TravelRules.OnTheRoad(s), Is.True);
             Assert.That(h.Hp, Is.EqualTo(5), "no Medic Wagon: the wound stays");
         }
 
         [Test]
-        public void Carried_mana_arrives_as_points_in_the_party_pool()
+        public void Carried_ability_currency_arrives_as_points_in_the_party_pool()
         {
             // §3.1.0: carried mana is a whole grant of its points to the party pool, undamped.
-            const int points = BattleConfig.ManaPointsPerCost;
-            var setup = new BattleSetup { Stage = Stage(("tank", 2, 2)), Seed = 7, UnlockedSlots = 5, StartMana = points };
+            const int points = BattleConfig.AbilityCurrencyPointsPerCost;
+            var setup = new BattleSetup { Stage = Stage(("tank", 2, 2)), Seed = 7, UnlockedSlots = 5, StartAbilityCurrency = points };
             setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(2, 3), Bar = { "fireball", "heal" } });
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(5, 7), Bar = { "heal" } });
             var b = BattleEngine.Create(Mini(), setup, new List<BattleEvent>());
             var k = Hero(b, "knight");
             var c = Hero(b, "cleric");
-            Assert.That(b.PartyMana, Is.EqualTo(points));
-            Assert.That(b.SpellPrice(k, 0), Is.EqualTo(2 * BattleConfig.ManaPointsPerCost));
+            Assert.That(b.PartyAbilityCurrency, Is.EqualTo(points));
+            Assert.That(b.SpellPrice(k, 0), Is.EqualTo(2 * BattleConfig.AbilityCurrencyPointsPerCost));
             Assert.That(b.SpellReady(k, 0), Is.False, "a 2-cost Fireball can't be paid from one orb's points");
             Assert.That(b.SpellReady(c, 0), Is.True, "a 1-cost Heal is paid from one orb's points");
         }
 
         [Test]
-        public void A_defeat_on_the_road_falls_back_to_camp_with_no_mana()
+        public void A_defeat_on_the_road_falls_back_to_camp_with_no_ability_currency()
         {
             var s = Camped();
             TravelRules.SetOut(s);
             TravelRules.AfterBattle(Real, s, true, 400, out _);
-            int carried = TravelRules.AfterBattle(Real, s, victory: false, manaLeft: 200, out _);
+            int carried = TravelRules.AfterBattle(Real, s, victory: false, abilityCurrencyLeft: 200, out _);
             Assert.That(carried, Is.EqualTo(0));
             Assert.That(s.Camped, Is.True);
-            Assert.That(s.CarriedMana, Is.EqualTo(0));
-            Assert.That(TravelRules.StartMana(s), Is.EqualTo(0));
+            Assert.That(s.CarriedAbilityCurrency, Is.EqualTo(0));
+            Assert.That(TravelRules.StartAbilityCurrency(s), Is.EqualTo(0));
         }
 
         [Test]
@@ -85,7 +85,7 @@ namespace Convergence.Tests
             var s = Camped();
             Assert.That(TravelRules.AfterBattle(Real, s, true, 300, out _), Is.EqualTo(0));
             Assert.That(s.Camped, Is.True);
-            Assert.That(s.CarriedMana, Is.EqualTo(0));
+            Assert.That(s.CarriedAbilityCurrency, Is.EqualTo(0));
         }
 
         [Test]
@@ -100,7 +100,7 @@ namespace Convergence.Tests
             Assert.That(s.Gold, Is.EqualTo(gold));
             Assert.That(outcome.Ate, Is.True);
             Assert.That(outcome.WellRested, Is.False);
-            Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(0));
+            Assert.That(CampRestService.WellRestedAbilityCurrency(s), Is.EqualTo(0));
         }
 
         [Test]
@@ -132,7 +132,7 @@ namespace Convergence.Tests
             var s = Camped();
             s.Food = 0;
             Assert.That(CampRestService.InnNight(s), Is.True);
-            Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(100));
+            Assert.That(CampRestService.WellRestedAbilityCurrency(s), Is.EqualTo(100));
             Assert.That(s.Food, Is.EqualTo(0));
             int left = s.WellRested;
             Assert.That(CampRestService.Rest(Real, s, out var outcome).Ok, Is.True);

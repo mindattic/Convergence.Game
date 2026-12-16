@@ -29,7 +29,7 @@ namespace Convergence.Core.Battle
             };
             if (item.Escape) { a.Escape = true; a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
             if (item.Revives) { a.Revives = true; a.BaseHeal = Math.Max(1, item.BaseHealing); a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
-            if (item.GrantsMana100s > 0) { a.GrantsMana100s = item.GrantsMana100s; a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
+            if (item.GrantsAbilityCurrency100s > 0) { a.GrantsAbilityCurrency100s = item.GrantsAbilityCurrency100s; a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
             if (item.BaseDamage > 0)
             {
                 a.BaseDamage = item.BaseDamage; a.DamageType = item.DamageType; a.Filter = TargetFilter.EnemyOnly;
@@ -60,7 +60,7 @@ namespace Convergence.Core.Battle
             {
                 case SlotStatus.Ready: break;
                 case SlotStatus.Silenced: return Refuse(hero, "silenced");
-                case SlotStatus.Unaffordable: return Refuse(hero, TurnRules.UsesMomentum(S) ? "no-momentum" : "still-charging");
+                case SlotStatus.Unaffordable: return Refuse(hero, TurnRules.UsesAbilityCurrency(S) ? "no-momentum" : "still-charging");
                 case SlotStatus.CastCapReached: return Refuse(hero, "too-many-spells");
                 case SlotStatus.Cooldown: return Refuse(hero, "recharging");
                 case SlotStatus.OutOfCharges: return Refuse(hero, "none-left");
@@ -81,24 +81,24 @@ namespace Convergence.Core.Battle
             if (a.Revives && !S.Units.Exists(u => u.IsHero && !u.Alive && u.Hp <= 0 && !u.IsWildTamed)) return Refuse(hero, "nobody-to-revive");
             if (a.Revives && ReviveSpot(hero) == null) return Refuse(hero, "no-room");
             if (a.Vanishes && SmokeVanish.Landings(S, hero, hero.Pos).Count == 0) return Refuse(hero, "no-room"); // GG-T861
-            if (!a.IsTeleport && !a.Vanishes && !a.Revives && !a.Escape && a.GrantsMana100s <= 0 && TargetResolver.Collect(S, a, hero, anchor).Count == 0 && a.Mode == TargetMode.Auto)
+            if (!a.IsTeleport && !a.Vanishes && !a.Revives && !a.Escape && a.GrantsAbilityCurrency100s <= 0 && TargetResolver.Collect(S, a, hero, anchor).Count == 0 && a.Mode == TargetMode.Auto)
                 return Refuse(hero, "no-target");
             if (a.Echoes)
             {
                 // GG-T388: an Echo with nothing to repeat, or a copied spell the bank can't pay for, costs nothing.
                 var plan = Echo.For(S, hero, S.UnitAt(anchor));
                 if (plan == null) return Refuse(hero, "nothing-to-echo");
-                if (!TurnRules.UsesMomentum(S) && !Echo.CanPay(S, hero, plan.Value.Ability)) return Refuse(hero, "not-enough-mana"); // GG-T3340: the Echo's own price paid
+                if (!TurnRules.UsesAbilityCurrency(S) && !Echo.CanPay(S, hero, plan.Value.Ability)) return Refuse(hero, "not-enough-mana"); // GG-T3340: the Echo's own price paid
             }
 
             Emit(new ActionBeganEvent { ActorId = hero.Id, Label = a.Name });
             if (!slot.IsItem && !a.Echoes) Remember(hero, a, anchor); // what an Echo would copy (GG-T388)
             // §3.1.0: the price leaves the party pool as the action starts; an interrupted cast refunds nothing. Today only a
             // costed spell has one; Momentum (GG-T3340) prices every menu action.
-            int points = Math.Min(S.PartyMana, S.SlotPrice(hero, cmd.Slot));
-            S.SetPartyMana(S.PartyMana - points);
+            int points = Math.Min(S.PartyAbilityCurrency, S.SlotPrice(hero, cmd.Slot));
+            S.SetPartyAbilityCurrency(S.PartyAbilityCurrency - points);
             if (points > 0)
-                Emit(new SpellManaSpentEvent { UnitId = hero.Id, Slot = cmd.Slot, AbilityId = a.Id, Points = points });
+                Emit(new SpellAbilityCurrencySpentEvent { UnitId = hero.Id, Slot = cmd.Slot, AbilityId = a.Id, Points = points });
 
             if (slot.IsItem)
             {
@@ -292,10 +292,10 @@ namespace Convergence.Core.Battle
                 Revive(caster, a.BaseHeal);
                 return;
             }
-            if (a.GrantsMana100s > 0 && !a.PoursMana)
+            if (a.GrantsAbilityCurrency100s > 0 && !a.PoursAbilityCurrency)
             {
                 Emit(new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = caster.Pos, Targets = { caster.Id } });
-                GrantMana100s(a.GrantsMana100s, caster.Id, "item");
+                GrantAbilityCurrency100s(a.GrantsAbilityCurrency100s, caster.Id, "item");
                 return;
             }
 
@@ -335,11 +335,11 @@ namespace Convergence.Core.Battle
                     if (t.HasBuff("wet")) { RemoveBuffsWhere(t, b => b.Def.Id == "wet", "steam"); Callout("steam", t.Id); }
                 }
 
-                if (a.StealsMana)
+                if (a.StealsAbilityCurrency)
                 {
                     var cs = caster.Effective;
                     float chance = MathUtil.Clamp01((cs.Luck + 0.5f * cs.Agility) / BattleConfig.StealDivisor);
-                    if (S.Rng.Chance(chance)) { GrantMana100s(1, t.Id, "steal"); Callout("steal", t.Id); }
+                    if (S.Rng.Chance(chance)) { GrantAbilityCurrency100s(1, t.Id, "steal"); Callout("steal", t.Id); }
                     else Callout("missed", t.Id);
                     // Mug = Steal + its BaseDamage physical hit, handled by the damage step below.
                 }
@@ -372,8 +372,8 @@ namespace Convergence.Core.Battle
                     SkillWound(caster, a, t, hpBefore); // GG-T2686 (§34.7.1)
                     // GG-T673: a hero's skill striking a foe earns mana (spells don't, so mana never feeds itself).
                     if (dmg > 0 && caster.IsHero && t.Team == Team.Enemy && a.Kind == AbilityKind.Skill && BattleConfig.StrikeCharge > 0)
-                        EarnMana(BattleConfig.StrikeCharge, caster.Id, "strike");
-                    if (crit && caster.IsHero) EarnMana(BattleConfig.CritCharge, caster.Id, "critical");
+                        EarnAbilityCurrency(BattleConfig.StrikeCharge, caster.Id, "strike");
+                    if (crit && caster.IsHero) EarnAbilityCurrency(BattleConfig.CritCharge, caster.Id, "critical");
                     if (crit && caster.IsHero && caster.IsBlinded) Clutch(caster, ClutchKind.BlindCrit); // GG-T566
                     if (t.Alive && a.DamageType == DamageType.Lightning && S.Rng.Chance(BattleConfig.LightningBlindChance))
                     {
@@ -419,10 +419,10 @@ namespace Convergence.Core.Battle
                 if (a.Tame > 0f && t.Alive && !friend) TryTame(caster, t, a); // the Tame effect (GG-T303), last: it changes sides
             }
 
-            if (a.DrainsMana100s > 0 && targets.Exists(t => t.IsHero && t.Team != caster.Team)) DrainMana(caster, a);
+            if (a.DrainsAbilityCurrency100s > 0 && targets.Exists(t => t.IsHero && t.Team != caster.Team)) DrainAbilityCurrency(caster, a);
             if (a.LifeCost > 0f && caster.Alive && !S.IsOver) GiveEssence(caster, a);
             // GG-T337: Aether Pour (the Sister's since the Aetherist hero was retired, GG-T570) pours aether in — a mana grant riding a heal lands once it has reached someone.
-            if (a.PoursMana && !S.IsOver) GrantMana100s(a.GrantsMana100s, caster.Id, "aether");
+            if (a.PoursAbilityCurrency && !S.IsOver) GrantAbilityCurrency100s(a.GrantsAbilityCurrency100s, caster.Id, "aether");
             if (a.StepBack > 0 && caster.Alive && !S.IsOver) StepAway(caster, a.StepBack);
         }
 
@@ -452,13 +452,13 @@ namespace Convergence.Core.Battle
             Emit(new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = source?.Pos ?? caster.Pos, Targets = { source?.Id ?? caster.Id } });
             if (plan == null) { Callout("nothing-to-echo", caster.Id); return; }
             var copy = plan.Value.Ability;
-            int points = TurnRules.UsesMomentum(S) ? 0 : Echo.Price(caster, copy); // GG-T3340: the Echo paid its own Momentum
+            int points = TurnRules.UsesAbilityCurrency(S) ? 0 : Echo.Price(caster, copy); // GG-T3340: the Echo paid its own Momentum
             if (points > 0)
             {
                 if (!Echo.CanPay(S, caster, copy)) { Callout("not-enough-mana", caster.Id); return; }
                 int slot = Echo.PayingSlot(S, caster, copy);
-                S.SetPartyMana(S.PartyMana - points);
-                Emit(new SpellManaSpentEvent { UnitId = caster.Id, Slot = slot, AbilityId = copy.Id, Points = points });
+                S.SetPartyAbilityCurrency(S.PartyAbilityCurrency - points);
+                Emit(new SpellAbilityCurrencySpentEvent { UnitId = caster.Id, Slot = slot, AbilityId = copy.Id, Points = points });
             }
             Callout("echo", caster.Id, ("ability", copy.Name));
             Remember(caster, copy, plan.Value.Anchor);
@@ -495,15 +495,15 @@ namespace Convergence.Core.Battle
             Emit(new DamagedEvent { TargetId = caster.Id, SourceId = -1, Amount = cost, Hit = HitKind.Normal, Type = DamageType.Holy, HpAfter = caster.Hp, NoteId = "life-price" });
         }
 
-        /// <summary>GG-T332 (§14.15): a foe's siphon that touched a hero draws up to <see cref="AbilityDef.DrainsMana100s"/>
+        /// <summary>GG-T332 (§14.15): a foe's siphon that touched a hero draws up to <see cref="AbilityDef.DrainsAbilityCurrency100s"/>
         /// hundreds of points out of the party's mana — the Bulwark's aether pack is a portable Still. Under the party pool (§3.1.0) it takes
-        /// N x <see cref="BattleConfig.ManaPointsPerCost"/> points from the pool, floored at 0. Spend them first, or interrupt it.</summary>
-        private void DrainMana(Unit caster, AbilityDef a)
+        /// N x <see cref="BattleConfig.AbilityCurrencyPointsPerCost"/> points from the pool, floored at 0. Spend them first, or interrupt it.</summary>
+        private void DrainAbilityCurrency(Unit caster, AbilityDef a)
         {
             if (S.IsOver || caster.Team != Team.Enemy) return;
-            int n = a.DrainsMana100s;
-            if (n <= 0 || !GainMana(-n * BattleConfig.ManaPointsPerCost, caster.Id, "siphon", e => e.Mana100s = n)) { Callout("no-mana-to-take", caster.Id); return; }
-            Callout("siphoned", caster.Id, ("mana", n * BattleConfig.ManaPointsPerCost));
+            int n = a.DrainsAbilityCurrency100s;
+            if (n <= 0 || !GainAbilityCurrency(-n * BattleConfig.AbilityCurrencyPointsPerCost, caster.Id, "siphon", e => e.AbilityCurrency100s = n)) { Callout("no-mana-to-take", caster.Id); return; }
+            Callout("siphoned", caster.Id, ("mana", n * BattleConfig.AbilityCurrencyPointsPerCost));
         }
 
         /// <summary>Movers an ability may shove about: one-tile, living, not a snake segment or remains.</summary>
@@ -716,7 +716,7 @@ namespace Convergence.Core.Battle
                 // Heavy ("Too heavy!") and Floating (crosses a hole), so a direct charge no longer just damages.
                 if (a.Pull > 0 && v.Alive && v != caster && roll.Hit != HitKind.Miss) Pull(caster, v, a.Pull);
             }
-            if (landed && a.DrainsMana100s > 0) DrainMana(caster, a); // GG-T332: the Bulwark's siphon
+            if (landed && a.DrainsAbilityCurrency100s > 0) DrainAbilityCurrency(caster, a); // GG-T332: the Bulwark's siphon
         }
 
         /// <summary>GG-T934 (§14.23): a line charge runs into the wall at <paramref name="at"/>: "Blocked!", and the wall

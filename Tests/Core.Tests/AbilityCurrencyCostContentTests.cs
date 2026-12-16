@@ -10,7 +10,7 @@ namespace Convergence.Tests
 {
     /// <summary>GG-T3341: every hero action carries a Momentum price in segments (1 for skills, items, innates and gear moves,
     /// 2 for heavy moves, 2 or 3 for spells by Cost); abilities no hero uses carry 0.</summary>
-    public class MomentumCostContentTests
+    public class AbilityCurrencyCostContentTests
     {
         private static bool HeroAction(AbilityDef a) => AbilitySources.IsHeroUsable(a) || a.Kind == AbilityKind.Item;
 
@@ -18,16 +18,16 @@ namespace Convergence.Tests
         public void Every_hero_ability_costs_1_to_3()
         {
             foreach (var a in Real.Abilities.Values.Where(HeroAction))
-                Assert.That(a.Momentum, Is.InRange(1, BattleConfig.MaxMomentumCost), a.Id);
+                Assert.That(a.AbilityCurrencyCost, Is.InRange(1, BattleConfig.MaxAbilityCurrencyCost), a.Id);
         }
 
         [Test]
-        public void Spells_cost_2_or_more_by_mana_cost()
+        public void Spells_cost_2_or_more_by_ability_currency_cost()
         {
             foreach (var a in Real.Abilities.Values.Where(a => a.Kind == AbilityKind.Spell && AbilitySources.IsHeroUsable(a)))
             {
-                Assert.That(a.Momentum, Is.GreaterThanOrEqualTo(2), a.Id);
-                Assert.That(a.Momentum, Is.EqualTo(a.Cost <= 2 ? 2 : 3), a.Id);
+                Assert.That(a.AbilityCurrencyCost, Is.GreaterThanOrEqualTo(2), a.Id);
+                Assert.That(a.AbilityCurrencyCost, Is.EqualTo(a.Cost <= 2 ? 2 : 3), a.Id);
             }
         }
 
@@ -35,9 +35,9 @@ namespace Convergence.Tests
         public void Foe_only_abilities_cost_0()
         {
             foreach (var a in Real.Abilities.Values.Where(a => !HeroAction(a)))
-                Assert.That(a.Momentum, Is.EqualTo(0), a.Id);
-            Assert.That(Real.Ability("enrage").Momentum, Is.EqualTo(0));
-            Assert.That(Real.Ability("charge_fireball").Momentum, Is.EqualTo(0));
+                Assert.That(a.AbilityCurrencyCost, Is.EqualTo(0), a.Id);
+            Assert.That(Real.Ability("enrage").AbilityCurrencyCost, Is.EqualTo(0));
+            Assert.That(Real.Ability("charge_fireball").AbilityCurrencyCost, Is.EqualTo(0));
         }
 
         [TestCase("shield_bash", 1)]
@@ -51,7 +51,7 @@ namespace Convergence.Tests
         [TestCase("grenade_blast", 1)]
         public void Seeded_prices_follow_the_rule(string id, int segments)
         {
-            Assert.That(Real.Ability(id).Momentum, Is.EqualTo(segments));
+            Assert.That(Real.Ability(id).AbilityCurrencyCost, Is.EqualTo(segments));
         }
 
         [Test]
@@ -62,24 +62,24 @@ namespace Convergence.Tests
             var enrage = Real.Ability("enrage");
             try
             {
-                bash.Momentum = BattleConfig.MaxMomentumCost + 1; // 0 is allowed: it is the unset default and prices 1
-                enrage.Momentum = 1;
+                bash.AbilityCurrencyCost = BattleConfig.MaxAbilityCurrencyCost + 1; // 0 is allowed: it is the unset default and prices 1
+                enrage.AbilityCurrencyCost = 1;
                 var problems = ContentLoader.Validate(Real).Where(p => p.Contains("GG-T3341")).ToList();
                 Assert.That(problems.Any(p => p.Contains("shield_bash")), Is.True);
                 Assert.That(problems.Any(p => p.Contains("enrage")), Is.True);
             }
             finally
             {
-                bash.Momentum = 1;
-                enrage.Momentum = 0;
+                bash.AbilityCurrencyCost = 1;
+                enrage.AbilityCurrencyCost = 0;
             }
         }
 
         [Test]
         public void A_skill_trains_for_its_segments()
         {
-            Assert.That(Abilities.Price(Real.Ability("shield_bash")), Is.EqualTo(BattleConfig.SkillTrainBasePrice + BattleConfig.SkillTrainPricePerMomentum));
-            Assert.That(Abilities.Price(Real.Ability("ninja_fang")), Is.EqualTo(BattleConfig.SkillTrainBasePrice + 2 * BattleConfig.SkillTrainPricePerMomentum));
+            Assert.That(Abilities.Price(Real.Ability("shield_bash")), Is.EqualTo(BattleConfig.SkillTrainBasePrice + BattleConfig.SkillTrainPricePerAbilityCurrency));
+            Assert.That(Abilities.Price(Real.Ability("ninja_fang")), Is.EqualTo(BattleConfig.SkillTrainBasePrice + 2 * BattleConfig.SkillTrainPricePerAbilityCurrency));
         }
     }
 }

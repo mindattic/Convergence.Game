@@ -65,7 +65,7 @@ namespace Convergence.Tests
                 for (int i = 0; i < 6 && !all.Any(e => e is DamagedEvent d && d.TargetId == k.Id && d.Hit != HitKind.Miss); i++)
                 {
                     s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-                    all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                    all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
                 }
                 var hit = all.OfType<DamagedEvent>().FirstOrDefault(d => d.TargetId == k.Id && d.Hit != HitKind.Miss);
                 if (hit == null) continue;

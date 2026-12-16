@@ -19,7 +19,7 @@ namespace Convergence.Tests
                 Assert.That(db.LoreNames[token], Does.Not.Contain("{"), token);
             }
             Assert.That(Lore.Name(db, Lore.AbilityCurrency), Is.EqualTo("Essence"));
-            Assert.That(Lore.Name(db, Lore.GuardAction), Is.EqualTo("Focus"));
+            Assert.That(Lore.Name(db, Lore.ForfeitTurnForAbilityCurrency), Is.EqualTo("Focus"));
         }
 
         [Test]

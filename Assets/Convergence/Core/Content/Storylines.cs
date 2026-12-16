@@ -40,7 +40,7 @@ namespace Convergence.Core.Content
         /// <summary>The party's HP as a percent of max; 100 unless the chapter starts hurt.</summary>
         public int HpPercent = 100;
         /// <summary>The party mana bar starts full.</summary>
-        public bool FullMana;
+        public bool FullAbilityCurrency;
         /// <summary>Every ability slot is filled so the late kit shows.</summary>
         public bool FullBar;
     }

@@ -55,11 +55,11 @@ namespace Convergence.Tests
             return !LegacyFits(s, Math.Min(BattleEngine.MinDragSeconds, BattleConfig.HeroActionSeconds));
         }
 
-        private static int LegacyGuardCharge(BattleState s)
+        private static int LegacyForfeitTurnForAbilityCurrencyCharge(BattleState s)
         {
             int t = LegacyTurnTicks(s);
             float w = t < 0 ? BattleConfig.ActionTicks / (float)BattleConfig.TicksPerSecond : t / (float)BattleConfig.TicksPerSecond;
-            return BattleEngine.GuardChargeFor(w);
+            return BattleEngine.ForfeitTurnForAbilityCurrencyChargeFor(w);
         }
 
         private static void AssertSeamMatchesLegacy(BattleState s)
@@ -67,7 +67,7 @@ namespace Convergence.Tests
             Assert.That(BattleEngine.TurnTicks(s), Is.EqualTo(LegacyTurnTicks(s)), "TurnTicks");
             Assert.That(BattleEngine.HeroesLeftToAct(s).Select(u => u.Id), Is.EqualTo(LegacyLeftToAct(s)), "HeroesLeftToAct");
             Assert.That(BattleEngine.TooLittleTime(s), Is.EqualTo(LegacyTooLittleTime(s)), "TooLittleTime");
-            Assert.That(BattleEngine.GuardCharge(s), Is.EqualTo(LegacyGuardCharge(s)), "GuardCharge");
+            Assert.That(BattleEngine.ForfeitTurnForAbilityCurrencyCharge(s), Is.EqualTo(LegacyForfeitTurnForAbilityCurrencyCharge(s)), "ForfeitTurnForAbilityCurrencyCharge");
             foreach (var h in s.Units.Where(u => u.IsHero))
             {
                 Assert.That(BattleEngine.CanMove(s, h.Id), Is.EqualTo(LegacyCanMove(s, h)), $"CanMove {h.Id}");
@@ -75,7 +75,7 @@ namespace Convergence.Tests
             }
             var use = new UseSlotCommand { HeroId = -1, Slot = 0 };
             Assert.That(BattleEngine.CommandTicks(s, use), Is.EqualTo(Math.Max(1, Convergence.Core.Rules.Formulas.SecondsToTicks(BattleConfig.HeroActionSeconds))), "CommandTicks use");
-            Assert.That(BattleEngine.CommandTicks(s, new ShieldCommand()), Is.EqualTo(0), "CommandTicks guard");
+            Assert.That(BattleEngine.CommandTicks(s, new ForfeitTurnForAbilityCurrencyCommand()), Is.EqualTo(0), "CommandTicks guard");
         }
 
         private static BattleSetup Setup(ContentDb db, TurnMode mode) => new BattleSetup

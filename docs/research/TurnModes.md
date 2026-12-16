@@ -195,7 +195,7 @@ plays more seeds. The run is the owner's, one soak at a time; the A/B report tas
 The paired A/B of [TURN_MODES.md](../TURN_MODES.md#the-ab-today-vs-momentum-gg-t3344), on Mode A. The command:
 
 ```
-python tools/turn_modes.py --ab Today,Momentum --label ab
+python tools/turn_modes.py --ab Today,SharedBar --label ab
 ```
 
 It plays the fixed stages with seeds 1-30, both bots, difficulty 5 and 10, in both arms with

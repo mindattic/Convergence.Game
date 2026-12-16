@@ -47,7 +47,7 @@ namespace Convergence.Tests
             var pincer = ev.OfType<PincerFormedEvent>().Single();
             Assert.That(new[] { knight.Id, Hero(s, "cleric").Id }, Does.Contain(pincer.Attacker1));
             Assert.That(pincer.Opponents, Has.Exactly(1).Items);
-            var charge = ev.OfType<ManaGainedEvent>().Single(c => c.Reason == "pincer");
+            var charge = ev.OfType<AbilityCurrencyGainedEvent>().Single(c => c.Reason == "pincer");
             Assert.That(charge.Participants, Is.EqualTo(2)); // §3.1.9: a lean two-hero pincer charges at full rate
             Assert.That(charge.Amount > 0, Is.True);
             Assert.That(ev.Any(e => e is DisplacedEvent d && d.To == new Coord(5, 3)), Is.True);
@@ -177,7 +177,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Supporters_join_but_dilute_the_mana_charge()
+        public void Supporters_join_but_dilute_the_ability_currency_charge()
         {
             var db = Mini();
             db.Classes["tank"].BaseStats.Vitality = 30; // a foe the pincer can dent but not kill
@@ -186,12 +186,12 @@ namespace Convergence.Tests
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 3)) });
             var p = ev.OfType<PincerFormedEvent>().Single();
             Assert.That(p.Supporters, Does.Contain(Hero(s, "mage").Id));
-            var charge = ev.OfType<ManaGainedEvent>().Single(c => c.Reason == "pincer");
+            var charge = ev.OfType<AbilityCurrencyGainedEvent>().Single(c => c.Reason == "pincer");
             Assert.That(charge.Participants, Is.EqualTo(3));
             var tank = s.Units.Single(u => u.Def.Id == "tank");
             float share = (tank.MaxHp - tank.Hp) / (float)tank.MaxHp;
             Assert.That(charge.Amount, Is.EqualTo(System.Math.Max(BattleConfig.MinPincerCharge, (int)System.Math.Round(BattleConfig.PincerChargePerHp * share / 1.5f)))); // ×1.5 divisor for 3 heroes
-            Assert.That(ev.Any(e => e is ManaGainedEvent o && o.Kind == ManaGainKind.Grant && o.Reason == "support"), Is.False);
+            Assert.That(ev.Any(e => e is AbilityCurrencyGainedEvent o && o.Kind == AbilityCurrencyGainKind.Grant && o.Reason == "support"), Is.False);
             Assert.That(ev.Any(e => e is AttackEvent a && a.IsSupport), Is.True);
         }
 
@@ -293,8 +293,8 @@ namespace Convergence.Tests
                         foreach (var t in act.Targets) Assert.That(ev.Any(e => e is BuffAppliedEvent b && b.UnitId == t && b.BuffId == def.Buff), Is.True, why); break;
                     case SupportEffect.Haste:
                         if (act.Targets.Any(hadTurn.Contains)) Assert.That(ev.Any(e => e is HastenedEvent h && act.Targets.Contains(h.UnitId)), Is.True, why); break;
-                    case SupportEffect.Mana:
-                        Assert.That(ev.Any(e => e is ManaGainedEvent m && m.Reason == "support" && m.SourceId == mage.Id), Is.True, why); break;
+                    case SupportEffect.AbilityCurrency:
+                        Assert.That(ev.Any(e => e is AbilityCurrencyGainedEvent m && m.Reason == "support" && m.SourceId == mage.Id), Is.True, why); break;
                     case SupportEffect.Cleanse:
                         if (act.Targets.Contains(knight.Id)) Assert.That(ev.Any(e => e is BuffRemovedEvent r && r.UnitId == knight.Id && r.Reason == "cleansed"), Is.True, why); break;
                     case SupportEffect.Crit:
@@ -469,7 +469,7 @@ namespace Convergence.Tests
                 var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
                 for (int i = 0; i < 6 && !s.IsOver; i++)
                 {
-                    BattleEngine.Apply(s, new ShieldCommand());
+                    BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                     foreach (var u in s.Units.Where(u => u.Alive)) Assert.That(s.IsBlock(u.Pos), Is.False, $"{u.Name} on a block at {u.Pos}");
                 }
             }

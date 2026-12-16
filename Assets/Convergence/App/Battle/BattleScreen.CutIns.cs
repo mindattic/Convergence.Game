@@ -309,11 +309,11 @@ namespace Convergence.App
         }
 
         // ── Mana gain lines (§3.1.0): an earned gain's arithmetic, in the points it adds to every spell meter; a whole
-        //    grant's Log line; a siphon's cast sound. The bars themselves fill in ManaGainAnim. ──
-        private void ManaLines(ManaGainedEvent mc)
+        //    grant's Log line; a siphon's cast sound. The bars themselves fill in AbilityCurrencyGainAnim. ──
+        private void AbilityCurrencyLines(AbilityCurrencyGainedEvent mc)
         {
-            if (mc.Kind == ManaGainKind.Grant) { GrantLine(mc); return; }
-            if (mc.Kind == ManaGainKind.Siphon) { App.Audio.Sfx("battle.cast", 0.6f); return; }
+            if (mc.Kind == AbilityCurrencyGainKind.Grant) { GrantLine(mc); return; }
+            if (mc.Kind == AbilityCurrencyGainKind.Siphon) { App.Audio.Sfx("battle.cast", 0.6f); return; }
             if (mc.Reason == "pincer")
             {
                 string why = mc.Participants > 2 ? " · " + UiText.Get("pincer-mana/heroes", ("n", mc.Participants), ("div", (1f + BattleConfig.ChargeParticipantPenalty * (mc.Participants - 2)).ToString("0.#"))) : " · " + UiText.Get("pincer-mana/clean");
@@ -322,9 +322,9 @@ namespace Convergence.App
             }
             else if (mc.Reason == "guard") // GG-T189: the unused turn time Guard gave up, banked into the party bar
             {
-                float secs = mc.Amount / (float)BattleConfig.GuardChargePerSecond;
+                float secs = mc.Amount / (float)BattleConfig.ForfeitTurnForAbilityCurrencyChargePerSecond;
                 Billboard(UiText.Get("battle/guard-banked", ("n", mc.Amount), ("secs", secs.ToString("0.#"))), null, Palette.Mana); // §2.5
-                Feed(UiText.Get("battle/guard-log", ("secs", secs.ToString("0.#")), ("mana", ManaText.Points(mc.Amount))), Palette.Mana);
+                Feed(UiText.Get("battle/guard-log", ("secs", secs.ToString("0.#")), ("mana", AbilityCurrencyText.Points(mc.Amount))), Palette.Mana);
             }
         }
     }

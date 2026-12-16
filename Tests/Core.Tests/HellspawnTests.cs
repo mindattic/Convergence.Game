@@ -77,7 +77,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(Real, Stage(("hellspawn03", 2, 0)), ("paladin", 1, 6), ("cleric", 4, 6), ("barbarian", 3, 7));
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_red_tide") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var tide = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_red_tide");
             Assert.That(tide, Is.Not.Null, "the emberheart charges and lands its tide");
             var caught = s.Units.Where(u => u.IsHero && tide.Targets.Contains(u.Id)).ToList();

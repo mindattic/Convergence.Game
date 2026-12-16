@@ -222,13 +222,13 @@ namespace Convergence.Tests
             var cleric = Hero(s, "cleric");
             var mage = Hero(s, "mage");
 
-            var opening = BattleEngine.Apply(s, new ShieldCommand());
+            var opening = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(NewTurn(opening), Is.True, "Guard gives the turn up");
             Assert.That(Rounds(opening), Is.Empty);
             Assert.That(s.Units.Any(u => u.ActedThisRound), Is.False, "nobody's place was used");
 
             Acts(s, knight);
-            var guard = BattleEngine.Apply(s, new ShieldCommand());
+            var guard = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(NewTurn(guard), Is.True);
             Assert.That(Rounds(guard), Is.Empty);
             Assert.That(s.Round, Is.EqualTo(1));
@@ -364,7 +364,7 @@ namespace Convergence.Tests
         // ── GG-T798: bots plan the round and never strand it ────────────────────────────────────────
 
         /// <summary>Plays the first campaign stage in UnmovedThisRound with <paramref name="bot"/> to the end (no round is
-        /// stranded: mid-round the bot Guards at most <see cref="HeroBot.RoundGuardLimit"/> times by choice), then replays it.</summary>
+        /// stranded: mid-round the bot Guards at most <see cref="HeroBot.RoundForfeitTurnForAbilityCurrencyLimit"/> times by choice), then replays it.</summary>
         private static BattleState PlayRoundStage(ContentDb db, int seed, HeroBot bot)
         {
             var save = Convergence.Meta.Progression.NewGame(db, "ModeB");
@@ -534,10 +534,10 @@ namespace Convergence.Tests
             var (s, _) = Battle(Mini(), Stage(("wolf", 0, 0)), ("knight", 5, 7), ("cleric", 4, 7));
             var wolf = s.Units.First(u => u.Def.Id == "wolf");
             s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - BattleEngine.TurnRatePerTick(s, wolf) * 10; // a 1 s gap, room for a drag
-            Assert.That(TurnRules.MaxTimeBankMana100s(s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankMana100s));
+            Assert.That(TurnRules.MaxTimeBankAbilityCurrency100s(s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankAbilityCurrency100s));
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "knight").Id, Path = P((5, 6)), TimeLeftSeconds = 3.9f, HeldSeconds = BattleEngine.MinDragSeconds });
             Assert.That(ev.OfType<AbilityRefusedEvent>(), Is.Empty);
-            Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.Mana100s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankMana100s));
+            Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.AbilityCurrency100s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankAbilityCurrency100s));
         }
 
         [Test]
@@ -578,9 +578,9 @@ namespace Convergence.Tests
         {
             var (s, _) = Trio();
             var goblin = s.Units.First(u => u.Def.Id == "goblin");
-            int charge = TurnRules.GuardCharge(s, 0f);
-            Assert.That(charge, Is.EqualTo(BattleEngine.GuardChargeFor(BattleEngine.TurnWindowSeconds(s))), "the bank is the whole window, as in PartyWindow");
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            int charge = TurnRules.ForfeitTurnForAbilityCurrencyCharge(s, 0f);
+            Assert.That(charge, Is.EqualTo(BattleEngine.ForfeitTurnForAbilityCurrencyChargeFor(BattleEngine.TurnWindowSeconds(s))), "the bank is the whole window, as in PartyWindow");
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<BuffAppliedEvent>().Count(b => b.BuffId == "protection"), Is.EqualTo(3), "every hero is protected");
             int turn = ev.FindIndex(e => e is TurnStartedEvent t && t.UnitId == goblin.Id);
             int expired = ev.FindIndex(e => e is BuffRemovedEvent r && r.BuffId == "protection" && r.Reason == "expired");

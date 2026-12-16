@@ -77,7 +77,7 @@ namespace Convergence.Core.Content
         /// <summary>Remove every debuff from Who (default Self).</summary>
         Cleanse,
         /// <summary>Add Amount charge to the party's mana meter (hero owners only).</summary>
-        ManaCharge,
+        AbilityCurrencyCharge,
         /// <summary>The Pushback keyword on Who (default the attacker, else the target): Amount seconds, foes only.</summary>
         Pushback,
         /// <summary>Always-on: the owner's weapon blows deal ×Amount (while the condition holds).</summary>
@@ -219,12 +219,12 @@ namespace Convergence.Core.Content
         public string Name;
         public string Description;
         public AbilityKind Kind;
-        /// <summary>Mana cost in cost units of BattleConfig.ManaPointsPerCost points (0 for skills/items).</summary>
+        /// <summary>Mana cost in cost units of BattleConfig.AbilityCurrencyPointsPerCost points (0 for skills/items).</summary>
         public int Cost;
-        /// <summary>GG-T3340: Momentum price in segments under <c>ActionEconomy.Momentum</c> (<c>TurnRules.MomentumPrice</c>).
-        /// GG-T3341: 1..<see cref="Battle.BattleConfig.MaxMomentumCost"/> on every shipped hero action, 0 on abilities no hero
+        /// <summary>GG-T3340: Momentum price in segments under <c>ActionEconomy.SharedBar</c> (<c>TurnRules.AbilityCurrencyPrice</c>).
+        /// GG-T3341: 1..<see cref="Battle.BattleConfig.MaxAbilityCurrencyCost"/> on every shipped hero action, 0 on abilities no hero
         /// uses; an unset 0 on a hero action prices 1 (abilities built in code).</summary>
-        public int Momentum;
+        public int AbilityCurrencyCost;
         public float CastTime;
         public int CooldownTurns;
         public TargetShape Shape = TargetShape.SingleActor;
@@ -238,7 +238,7 @@ namespace Convergence.Core.Content
         public string ApplyBuff;
         public float ApplyBuffChance = 1f;
         public bool RemovesDebuffs;
-        public bool StealsMana;
+        public bool StealsAbilityCurrency;
         public float HastenU;
         /// <summary>Party turns a hero haste from this ability keeps the party's tempo up (GG-T268); 0 = BattleConfig.DefaultTempoTurns.</summary>
         public int TempoTurns;
@@ -273,9 +273,9 @@ namespace Convergence.Core.Content
         public float RecoverSeconds;
         /// <summary>GG-T332: a foe's siphon draws aether out of the party — when it lands on at least one hero, up to this
         /// many hundreds of points leave the party's mana (the Bulwark's aether pack, a portable Still). Enemy charges only (`charge_`),
-        /// 0..<see cref="MaxDrainsMana100s"/>.</summary>
-        public int DrainsMana100s;
-        public const int MaxDrainsMana100s = 3;
+        /// 0..<see cref="MaxDrainsAbilityCurrency100s"/>.</summary>
+        public int DrainsAbilityCurrency100s;
+        public const int MaxDrainsAbilityCurrency100s = 3;
         /// <summary>Movement (GG-T183): each target is dragged up to this many tiles straight toward the caster, stopping
         /// beside it or at the first thing in the way. Bosses and snakes don't budge.</summary>
         public int Pull;
@@ -304,8 +304,8 @@ namespace Convergence.Core.Content
         /// nearest foe (Disengage, Hit and Run).</summary>
         public int StepBack;
         /// <summary>Mana added to the party pool on resolve (ethers), in hundreds of points.</summary>
-        public int GrantsMana100s;
-        /// <summary>GG-T3419: under <see cref="ActionEconomy.Momentum"/> this costs no Momentum and spends the hero's action
+        public int GrantsAbilityCurrency100s;
+        /// <summary>GG-T3419: under <see cref="ActionEconomy.SharedBar"/> this costs no Momentum and spends the hero's action
         /// (ending the turn like a move or Guard) instead of keeping the turn open. Meditate: a full segment for the action,
         /// where Guard banks under half of one but adds Protection. Today ignores it.</summary>
         public bool SpendsTurn;
@@ -378,8 +378,8 @@ namespace Convergence.Core.Content
         public const float MaxLifeCost = 0.5f;
         /// <summary>GG-T337 (Aether Pour, the Sister's since GG-T570): a mana grant that rides a per-target effect (a heal, a hit, a buff) instead of
         /// being the whole ability (Meditate, an ether). It resolves on its targets first, then pours
-        /// <see cref="GrantsMana100s"/> into the party pool.</summary>
-        public bool PoursMana => GrantsMana100s > 0 && (BaseHeal > 0 || BaseDamage > 0 || ApplyBuff != null);
+        /// <see cref="GrantsAbilityCurrency100s"/> into the party pool.</summary>
+        public bool PoursAbilityCurrency => GrantsAbilityCurrency100s > 0 && (BaseHeal > 0 || BaseDamage > 0 || ApplyBuff != null);
         /// <summary>Countermarch (GG-T336, the Tactician): the picked foe's turn icon trades places on the timeline with the
         /// foe whose turn is furthest off (<see cref="Battle.Countermarch"/>). A picked single foe from a Skill or Spell.</summary>
         public bool SwapsTurns;

@@ -33,15 +33,15 @@ namespace Convergence.Tests
             var (s, _) = Battle(Mini(), Stage(("goblin", 2, 2)), ("knight", 2, 3), ("cleric", 2, 0));
             var k = s.Units.First(u => u.Def.Id == "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
-            s.SetPartyMana(1);
+            s.SetPartyAbilityCurrency(1);
             var before = s.Units.Select(u => (u.Id, u.Hp, u.Pos)).ToList();
             long clock = s.Clock;
-            int pool = s.PartyMana;
+            int pool = s.PartyAbilityCurrency;
             var rng = s.Rng.Clone();
             OutcomePreviewer.Preview(s, Pincer(s));
             Assert.That(s.Units.Select(u => (u.Id, u.Hp, u.Pos)).ToList(), Is.EqualTo(before));
             Assert.That(s.Clock, Is.EqualTo(clock));
-            Assert.That(s.PartyMana, Is.EqualTo(pool), "the party pool doesn't move");
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(pool), "the party pool doesn't move");
             Assert.That(s.Rng.NextUInt(), Is.EqualTo(rng.NextUInt()), "the real dice are untouched");
         }
 
@@ -68,17 +68,17 @@ namespace Convergence.Tests
             var c = s.Units.First(u => u.Def.Id == "cleric");
             k.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
             c.Bar[0] = new AbilitySlot { AbilityId = "heal" };
-            s.SetPartyMana(s.SpellPrice(c, 0) - 1); // any gain makes the Heal affordable
+            s.SetPartyAbilityCurrency(s.SpellPrice(c, 0) - 1); // any gain makes the Heal affordable
 
             var p = OutcomePreviewer.Preview(s, Pincer(s));
             var ev = BattleEngine.Apply(s, Pincer(s));
             var mine = ev.TakeWhile(e => !(e is TurnStartedEvent)).ToList();
-            int gained = mine.OfType<ManaGainedEvent>().Where(g => g.Amount > 0).Sum(g => g.Amount);
+            int gained = mine.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Amount > 0).Sum(g => g.Amount);
             int filled = mine.OfType<SpellReadyEvent>().Count();
 
-            Assert.That(p.ManaMax, Is.GreaterThan(0), "a pincer earns mana");
-            Assert.That(gained, Is.InRange(p.ManaMin, p.ManaMax), "points into the pool, as the command then adds them");
-            Assert.That(p.ManaMax, Is.LessThan(s.SpellPrice(k, 0) - s.SpellPrice(c, 0)), "no pincer reaches the Fireball's price");
+            Assert.That(p.AbilityCurrencyMax, Is.GreaterThan(0), "a pincer earns mana");
+            Assert.That(gained, Is.InRange(p.AbilityCurrencyMin, p.AbilityCurrencyMax), "points into the pool, as the command then adds them");
+            Assert.That(p.AbilityCurrencyMax, Is.LessThan(s.SpellPrice(k, 0) - s.SpellPrice(c, 0)), "no pincer reaches the Fireball's price");
             Assert.That(filled, Is.InRange(p.FillsMin, p.FillsMax));
             Assert.That(p.FillsMax, Is.EqualTo(1), "only the Heal becomes affordable; the Fireball is still out of reach");
         }

@@ -144,16 +144,16 @@ namespace Convergence.Tests
         public void Aether_pour_heals_an_ally_and_pours_an_orb_into_the_bank()
         {
             var db = WithReal("aetherist_aetherpour");
-            Assert.That(db.Abilities["aetherist_aetherpour"].PoursMana, Is.True);
+            Assert.That(db.Abilities["aetherist_aetherpour"].PoursAbilityCurrency, Is.True);
             var s = Board(db, "aetherist_aetherpour", "fireball");
             var caster = Hero(s, "knight");
             var cleric = Hero(s, "cleric");
             cleric.Hp = 5;
-            int points = ManaIn(s);
+            int points = AbilityCurrencyIn(s);
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = caster.Id, Slot = 0, Target = cleric.Pos });
             Assert.That(cleric.Hp, Is.GreaterThan(5), "the ally is mended");
-            Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "aether").Sum(g => g.Mana100s), Is.EqualTo(1));
-            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, points + BattleConfig.ManaPointsPerCost)));
+            Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Reason == "aether").Sum(g => g.AbilityCurrency100s), Is.EqualTo(1));
+            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyAbilityCurrencyCapacity, points + BattleConfig.AbilityCurrencyPointsPerCost)));
             Assert.That(caster.Cooldowns["aetherist_aetherpour"], Is.GreaterThan(0), "a Skill on a cooldown, not a free orb every action");
             AssertEventInvariants(ev);
         }
@@ -162,14 +162,14 @@ namespace Convergence.Tests
         public void A_bare_orb_grant_still_resolves_on_its_own()
         {
             var meditate = Real.Abilities["meditate"];
-            Assert.That(meditate.PoursMana, Is.False, "Meditate is the whole ability: no target needed");
+            Assert.That(meditate.PoursAbilityCurrency, Is.False, "Meditate is the whole ability: no target needed");
             var db = WithReal("meditate");
             var s = Board(db, "meditate", "fireball");
             var knight = Hero(s, "knight");
-            int points = ManaIn(s);
+            int points = AbilityCurrencyIn(s);
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = knight.Id, Slot = 0, Target = knight.Pos });
-            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, points + BattleConfig.ManaPointsPerCost)));
-            Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Kind == ManaGainKind.Grant).Sum(g => g.Mana100s), Is.EqualTo(1));
+            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyAbilityCurrencyCapacity, points + BattleConfig.AbilityCurrencyPointsPerCost)));
+            Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Kind == AbilityCurrencyGainKind.Grant).Sum(g => g.AbilityCurrency100s), Is.EqualTo(1));
         }
 
         // ── GG-T336 the Tactician ───────────────────────────────────────────────────

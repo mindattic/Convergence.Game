@@ -56,7 +56,7 @@ namespace Convergence.Tests
             Assert.That(mover.Pos, Is.EqualTo(new Coord(3, 2)), "the planner only looks: every unit is back where it was");
             Assert.That(wolf.Pos, Is.EqualTo(new Coord(3, 3)));
 
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == wolf.Id && d.ByUnitId == mover.Id && d.To == new Coord(3, 2)), Is.True, "the wolf swapped into the tile it left");
             var pincer = ev.OfType<PincerFormedEvent>().FirstOrDefault(p => p.Team == Team.Enemy);
             Assert.That(pincer, Is.Not.Null, "it closed the pincer on its own turn");
@@ -74,7 +74,7 @@ namespace Convergence.Tests
             var mover = At(s, 3, 2); var wolf = At(s, 3, 3);
             Assert.That(mover.CanPincer, Is.False);
             Assert.That(EnemyPlanner.PlanPincer(s, mover), Is.Null);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.ByUnitId == mover.Id), Is.False, "no swap");
             Assert.That(ev.OfType<PincerFormedEvent>().Any(p => p.Team == Team.Enemy), Is.False);
             Assert.That(wolf.Pos, Is.EqualTo(new Coord(3, 3)));
@@ -96,7 +96,7 @@ namespace Convergence.Tests
             Assert.That(plan.Kind, Is.EqualTo(PincerPlanKind.Setup), plan.ToString());
             Assert.That(plan.End, Is.EqualTo(new Coord(1, 3)));
 
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(mover.Pos, Is.EqualTo(new Coord(1, 3)), "it took the end of the knight's row");
             Assert.That(wolf.Pos, Is.EqualTo(new Coord(1, 2)), "by swapping the wolf out of it");
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == wolf.Id && d.ByUnitId == mover.Id), Is.True);
@@ -116,7 +116,7 @@ namespace Convergence.Tests
             wolf.Team = Team.Hero; wolf.Tamed = true; wolf.TameTurnsLeft = 3; wolf.BondNeeded = 3;
             ActsFirst(s, wolf);
 
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<SteppedEvent>().Any(e => e.UnitId == wolf.Id && e.To == new Coord(3, 3)), Is.True, "it stepped to the open end");
             var pincer = ev.OfType<PincerFormedEvent>().FirstOrDefault(p => p.Team == Team.Hero);
             Assert.That(pincer, Is.Not.Null, "it closed the hero pincer");
@@ -147,7 +147,7 @@ namespace Convergence.Tests
                 var s = SwapBoard("soldier", seed);
                 var log = new List<string> { PincerPlanner.Plan(s, At(s, 3, 2), 1).ToString() };
                 for (int i = 0; i < 6 && !s.IsOver; i++)
-                    log.AddRange(BattleEngine.Apply(s, new ShieldCommand()).Select(e => e.ToString()));
+                    log.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()).Select(e => e.ToString()));
                 return string.Join("\n", log);
             }
             Assert.That(Run(11), Is.EqualTo(Run(11)));

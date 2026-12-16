@@ -118,7 +118,7 @@ namespace Convergence.Core.Content
                 if (string.IsNullOrEmpty(s.Buff)) p.Add($"{who}: a Buff support needs a Buff id");
                 else new ValidationRefs(db, p).Buff(s.Buff, $"{who} support");
             }
-            if ((s.Effect == SupportEffect.Heal || s.Effect == SupportEffect.Haste || s.Effect == SupportEffect.Mana) && s.Magnitude <= 0f)
+            if ((s.Effect == SupportEffect.Heal || s.Effect == SupportEffect.Haste || s.Effect == SupportEffect.AbilityCurrency) && s.Magnitude <= 0f)
                 p.Add($"{who}: a {s.Effect} support needs a positive magnitude");
             float m = s.Magnitude;
             string w = $"{who} support";
@@ -160,7 +160,7 @@ namespace Convergence.Core.Content
                 case SupportEffect.Pushback:
                     if (!(m > 0f && m <= Battle.BattleConfig.PushbackMaxSeconds)) p.Add($"{w}: Pushback {m}s outside (0, {Battle.BattleConfig.PushbackMaxSeconds}]s");
                     break;
-                case SupportEffect.Mana:
+                case SupportEffect.AbilityCurrency:
                     // GG-T307: the mana meter is the party's; an enemy supporter would charge nothing.
                     if (team != Team.Hero) p.Add($"{w}: a Mana support is hero-only (an enemy would do nothing)");
                     break;

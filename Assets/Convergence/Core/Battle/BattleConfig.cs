@@ -96,9 +96,9 @@ namespace Convergence.Core.Battle
         // 1 tick per 0.1 s, and a gap too short for any action is a forced Guard instead. The bot driver's drag time is
         // the human model DragPickupSeconds + DragSecondsPerTile × tiles (+ its think time, HeroBot.ThinkSeconds).
         /// <summary>Bot driver (GG-T191): a best move scoring under this is not worth a turn; the bot may Guard instead.</summary>
-        public const float BotGuardBelowScore = 0.5f;
+        public const float BotForfeitTurnForAbilityCurrencyBelowScore = 0.5f;
         /// <summary>Bot driver (GG-T191): chance of Guarding on such a turn (a lone hero always does).</summary>
-        public const float BotGuardChance = 0.2f;
+        public const float BotForfeitTurnForAbilityCurrencyChance = 0.2f;
 
         // ── Pushback (§2.3, GG-T286): only an ability/item carrying the Pushback keyword (seconds) moves an icon, anywhere
         //    on the bar; plain hits never push. One push per foe per action, capped. ──
@@ -172,19 +172,19 @@ namespace Convergence.Core.Battle
 
         // ── Time bank (§3.1.8, act-advanced amendment: drag-timer remainder) ────────
         public const float DragTimerSeconds = 4f;
-        public const float SecondsPerTimeBankMana100 = 1.25f;
-        public const int MaxTimeBankMana100s = 3;
+        public const float SecondsPerTimeBankAbilityCurrency100 = 1.25f;
+        public const int MaxTimeBankAbilityCurrency100s = 3;
         /// <summary>GG-T782 (§2.13.1): the time bank's cap under AnyHeroEveryTurn. There every drop is the turn's only
-        /// action and is always followed by an enemy turn, so each one would mint the full <see cref="MaxTimeBankMana100s"/>;
+        /// action and is always followed by an enemy turn, so each one would mint the full <see cref="MaxTimeBankAbilityCurrency100s"/>;
         /// PartyWindow mints that once per window, shared by every hero's action in it (about 100 points per action).</summary>
-        public const int AnyHeroMaxTimeBankMana100s = 1;
+        public const int AnyHeroMaxTimeBankAbilityCurrency100s = 1;
 
         // ── Guard bank (§2.5 / §3.1.9, GG-T189, owner 2026-10-21): Guard ends the turn early and the turn time it
         //    gives up is earned as mana points on the party bar, proportional to the time left ──
         /// <summary>Mana points per real second of turn left when Guard is pressed (damped like any earned gain).</summary>
-        public const float GuardChargePerSecond = 10f;
+        public const float ForfeitTurnForAbilityCurrencyChargePerSecond = 10f;
         /// <summary>Most charge one Guard can bank — Guard ends the turn, so this is also the per-turn limit.</summary>
-        public const int GuardMaxCharge = 40;
+        public const int ForfeitTurnForAbilityCurrencyMaxCharge = 40;
 
         // ── Wall facing (§13.5, GG-T3289): PlateFacing weighs each hero's threat on a plated foe's walls ──
         /// <summary>Threat of a hero touching the foe's footprint: the blows that are coming next.</summary>
@@ -288,16 +288,16 @@ namespace Convergence.Core.Battle
         /// <summary>…and its chained supporters support at x(1 + this).</summary>
         public const float ShardMagicSupportBonus = 0.75f;
         /// <summary>A Shard Combo charges the party pool this many points (earned, §3.1.9) for each empowered attacker…</summary>
-        public const int ShardComboMana = 50;
+        public const int ShardComboAbilityCurrency = 50;
         /// <summary>…plus this trickle for each supporter chained to it…</summary>
-        public const int ShardSupporterMana = 15;
+        public const int ShardSupporterAbilityCurrency = 15;
         /// <summary>…both times this from a magic shard.</summary>
-        public const int ShardMagicManaFactor = 2;
+        public const int ShardMagicAbilityCurrencyFactor = 2;
         /// <summary>HeroBot: the worth of each pincer end a Shard Combo empowers, on top of the pincer's own worth (a magic
         /// shard's scaled by its stronger bonus).</summary>
         public const float ShardComboValue = 6f;
         /// <summary>HeroBot: the worth of each 100 mana points a Shard Combo would add to the party pool.</summary>
-        public const float ShardManaValuePer100 = 4f;
+        public const float ShardAbilityCurrencyValuePer100 = 4f;
         /// <summary>HeroBot: the worth of each charge a magic shard keeps after a combo (it can empower again).</summary>
         public const float ShardChargeKeepValue = 1.5f;
         /// <summary>HeroBot: the cost of leaving a hero under a telegraphed shard (a heavy penalty)…</summary>
@@ -328,16 +328,16 @@ namespace Convergence.Core.Battle
         //    participants in the attack increases the multiplier needed to earn mana") ──────────────────────────────
         /// <summary>Mana points per point of spell cost (§3.1.0): a spell's price from the party bar is Cost x this, and a
         /// whole grant (a Mana Potion, a battle-start bonus, the time bank) adds this much per unit to the bar.</summary>
-        public const int ManaPointsPerCost = 100;
+        public const int AbilityCurrencyPointsPerCost = 100;
         /// <summary>The party mana pool's capacity in points (§3.1.0, GG-T1915), fixed for the battle. Pending owner.</summary>
-        public const int PartyManaCapacity = 1000;
+        public const int PartyAbilityCurrencyCapacity = 1000;
         /// <summary>Charge for a pincer that takes away a whole enemy's worth of HP (scaled by the share removed).
         /// GG-T247: 120 → 105 (the bar sat full on 17% of a skilled player's turns and ~half of all mana faded at the cap).</summary>
         public const float PincerChargePerHp = 105f;
         /// <summary>GG-T247: earned charge × (1 − this × pool / capacity): an empty pool fills at full rate, a nearly full one at 30%.</summary>
         public const float ChargeFullnessDamping = 0.7f;
         /// <summary>GG-T247: scales the Mana pincer-support action (Red Mage, Ritualist, …) — the second-biggest source.</summary>
-        public const float SupportManaFactor = 0.5f;
+        public const float SupportAbilityCurrencyFactor = 0.5f;
         /// <summary>Each participant beyond the two attackers raises the divisor by this much (2 heroes ×1, 4 heroes ×2).</summary>
         public const float ChargeParticipantPenalty = 0.5f;
         /// <summary>Each link deeper in a chain earns this much more (chain ×2 → ×1.25, ×3 → ×1.5).</summary>
@@ -349,7 +349,7 @@ namespace Convergence.Core.Battle
         public const int AmplifierCharge = 30;
         // ── Mana income (GG-T673, owner 2026-11-22: mana regenerates "with time and more so with actions"; it is earned
         //    "by striking enemies, killing enemies, doing 'clutch' things") ────────────────────────────────────────────
-        /// <summary>The highest spell Cost (x <see cref="ManaPointsPerCost"/> points), few enough to show as pips on the slot.</summary>
+        /// <summary>The highest spell Cost (x <see cref="AbilityCurrencyPointsPerCost"/> points), few enough to show as pips on the slot.</summary>
         public const int MaxSpellCost = 4;
         /// <summary>Charge for a hero felling a real foe (not remains, eggs, corpses, snake segments or a revived foe).</summary>
         public const int KillCharge = 15;
@@ -361,19 +361,19 @@ namespace Convergence.Core.Battle
         public const int RegenCharge = 10;
         public const int RegenIntervalSeconds = 5;
 
-        // ── Momentum arm (GG-T3340, epic GG-T3335 decisions 3-4; ActionEconomy.Momentum only, feel dials for the Turn Lab) ──
+        // ── Momentum arm (GG-T3340, epic GG-T3335 decisions 3-4; ActionEconomy.SharedBar only, feel dials for the Turn Lab) ──
         /// <summary>Segments in the Momentum bar: 8 reads at a glance and fits two or three actions a turn (dial 6-10).</summary>
-        public const int MomentumSegments = 8;
+        public const int AbilityCurrencySegments = 8;
         /// <summary>Points per segment: the same 100 a spell cost unit and a whole grant use, so Ether and the like still fill one.</summary>
-        public const int MomentumSegmentPoints = 100;
+        public const int AbilityCurrencySegmentPoints = 100;
         /// <summary>Segments the bar opens with before battle-start grants: one, so the first turn can already act.</summary>
-        public const int MomentumStartSegments = 1;
+        public const int AbilityCurrencyStartSegments = 1;
         /// <summary>Points a hero's blow on a weakness earns: half a segment, so exploiting a weakness feeds the bar.</summary>
         public const int WeakHitCharge = 50;
-        /// <summary>GG-T3341: the most segments one ability may cost (<see cref="Content.AbilityDef.Momentum"/>). The pricing
+        /// <summary>GG-T3341: the most segments one ability may cost (<see cref="Content.AbilityDef.AbilityCurrencyCost"/>). The pricing
         /// rule: 1 for a skill, item, innate or gear move; 2 for a heavy move (Hits 3+, a Square, Diamond or whole-party area,
         /// base damage 21+, a revive, or CooldownTurns 5+); 2 for a spell of Cost 1-2 and 3 for Cost 3-4.</summary>
-        public const int MaxMomentumCost = 3;
+        public const int MaxAbilityCurrencyCost = 3;
 
         /// <summary>Global weight on enemy physical strikes (difficulty knob; tuned with BalanceReport after the brains, §14.6).</summary>
         public static float EnemyStrikeMultiplier = 1.2f;
@@ -441,7 +441,7 @@ namespace Convergence.Core.Battle
         /// cost to price by; GG-T3341 prices them by their Momentum segments (cooldowns are leaving): a 1-segment skill
         /// trains for 300G (the old flat price, and most skills), a 2-segment heavy move for 400G.</summary>
         public const int SkillTrainBasePrice = 200;
-        public const int SkillTrainPricePerMomentum = 100;
+        public const int SkillTrainPricePerAbilityCurrency = 100;
 
         // ── The Crucible horde ramp (§22.10, GG-T430): every wave number in one place ─────────
         /// <summary>Waves generated per run. Effectively endless: levels, counts and elites climb every wave, so a

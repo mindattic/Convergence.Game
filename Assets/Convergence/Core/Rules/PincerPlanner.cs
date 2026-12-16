@@ -175,7 +175,7 @@ namespace Convergence.Core.Rules
                 case SupportEffect.Heal: return 2f + 10f * m;             // 0.12 → 3.2
                 case SupportEffect.Buff: return 3f;
                 case SupportEffect.Haste: return 2f + m;                  // 1 s → 3
-                case SupportEffect.Mana: return 2f + m / 25f;
+                case SupportEffect.AbilityCurrency: return 2f + m / 25f;
                 case SupportEffect.Cleanse: return 2f;
                 case SupportEffect.Crit: return 2f + 6f * m;              // +25% → 3.5
                 case SupportEffect.Cast: return 2f + 4f * m;

@@ -797,26 +797,26 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"Reinforcements wave {Wave + 1} [{string.Join(",", Spawned)}]";
     }
 
-    /// <summary>Where a <see cref="ManaGainedEvent"/> came from (§3.1.0): an earned gain is damped, a whole grant is not, a
+    /// <summary>Where a <see cref="AbilityCurrencyGainedEvent"/> came from (§3.1.0): an earned gain is damped, a whole grant is not, a
     /// foe's siphon takes points away.</summary>
-    public enum ManaGainKind { Grant, Earned, Siphon }
+    public enum AbilityCurrencyGainKind { Grant, Earned, Siphon }
 
     /// <summary>A mana gain (after damping) or siphon reached the party pool (§3.1.0). <see cref="Amount"/> is the points
     /// that landed (negative for a siphon), <see cref="Wasted"/> the points of a gain lost past capacity.</summary>
-    public sealed class ManaGainedEvent : BattleEvent
+    public sealed class AbilityCurrencyGainedEvent : BattleEvent
     {
         public int SourceId = -1; public int Amount; public string Reason;
-        public ManaGainKind Kind;
+        public AbilityCurrencyGainKind Kind;
         /// <summary>The pool before and after, and its capacity.</summary>
         public int Before, After, Capacity;
         /// <summary>Points of a gain that didn't fit under <see cref="Capacity"/>.</summary>
         public int Wasted;
-        /// <summary>A <see cref="ManaGainKind.Grant"/>'s hundreds of points, or the hundreds a <see cref="ManaGainKind.Siphon"/> took.
+        /// <summary>A <see cref="AbilityCurrencyGainKind.Grant"/>'s hundreds of points, or the hundreds a <see cref="AbilityCurrencyGainKind.Siphon"/> took.
         /// A grant that found the pool full still reports them, with <see cref="Amount"/> 0 and all of it wasted.</summary>
-        public int Mana100s;
+        public int AbilityCurrency100s;
         /// <summary>An earned pincer gain's hero count and chain link (the Billboard shows the arithmetic).</summary>
         public int Participants; public int Chain;
-        public override string ToString() => $"ManaGained {Amount:+0;-0} ({Reason}) {Before}->{After}/{Capacity}" + (Wasted > 0 ? $" wasted {Wasted}" : "");
+        public override string ToString() => $"AbilityCurrencyGained {Amount:+0;-0} ({Reason}) {Before}->{After}/{Capacity}" + (Wasted > 0 ? $" wasted {Wasted}" : "");
     }
 
     /// <summary>A spell became affordable: the pool now holds at least its price (§3.1.0).</summary>
@@ -827,10 +827,10 @@ namespace Convergence.Core.Battle
     }
 
     /// <summary>A cast paid its price from the party pool at cast start (§3.1.0).</summary>
-    public sealed class SpellManaSpentEvent : BattleEvent
+    public sealed class SpellAbilityCurrencySpentEvent : BattleEvent
     {
         public int UnitId; public int Slot; public string AbilityId; public int Points;
-        public override string ToString() => $"SpellManaSpent {UnitId}#{Slot} {AbilityId} -{Points}";
+        public override string ToString() => $"SpellAbilityCurrencySpent {UnitId}#{Slot} {AbilityId} -{Points}";
     }
 
     /// <summary>What took pips off a plate (GG-T3225): a hit from the plated side, Shredded's bite, a sundering move, or a
@@ -1058,15 +1058,15 @@ namespace Convergence.Core.Battle
     /// pincer's Prep phase: the <see cref="AttackerIds"/> it empowered strike +<see cref="Percent"/>% and the
     /// <see cref="SupporterIds"/> chained to them support at +<see cref="SupportPercent"/>%. It spends one of the shard's
     /// charges (GG-T3124): <see cref="ChargesLeft"/> 0 and a <see cref="ShardShatteredEvent"/> follows. It charges the party
-    /// pool (<see cref="ManaGainedEvent"/>s follow): <see cref="Mana"/> is the points that landed, the attackers' share and
+    /// pool (<see cref="AbilityCurrencyGainedEvent"/>s follow): <see cref="AbilityCurrency"/> is the points that landed, the attackers' share and
     /// the supporters' trickle together, after damping and capacity (filled in as they land).</summary>
     public sealed class ShardComboEvent : BattleEvent
     {
         public int ShardId; public Coord At; public int Percent; public int SupportPercent;
         public List<int> AttackerIds = new List<int>();
         public List<int> SupporterIds = new List<int>();
-        public bool Magic; public int ChargesLeft; public int Mana;
-        public override string ToString() => $"ShardCombo #{ShardId} {string.Join("+", AttackerIds)} +{Percent}% sup {SupporterIds.Count} +{SupportPercent}% mana +{Mana} left {ChargesLeft}{(Magic ? " magic" : "")}";
+        public bool Magic; public int ChargesLeft; public int AbilityCurrency;
+        public override string ToString() => $"ShardCombo #{ShardId} {string.Join("+", AttackerIds)} +{Percent}% sup {SupporterIds.Count} +{SupportPercent}% mana +{AbilityCurrency} left {ChargesLeft}{(Magic ? " magic" : "")}";
     }
 
     /// <summary>§14.26 (GG-T3124): the shard on <see cref="At"/> spent its last charge on a Shard Combo and shattered.</summary>

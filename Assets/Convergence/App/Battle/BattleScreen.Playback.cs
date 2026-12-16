@@ -203,9 +203,9 @@ namespace Convergence.App
                 case AmplifierMovedEvent am: return AmpMoveAnim(am);
                 case PickupMovedEvent pm: return PickupMoveAnim(pm);
                 case AmplifierUsedEvent au: return AmpUsedAnim(au);
-                case ManaGainedEvent mg: ManaLines(mg); return ManaGainAnim(mg);
+                case AbilityCurrencyGainedEvent mg: AbilityCurrencyLines(mg); return AbilityCurrencyGainAnim(mg);
                 case SpellReadyEvent sr: return SpellReadyAnim(sr);
-                case SpellManaSpentEvent sms: App.Audio.Sfx("battle.cast", 0.6f); SpellManaSpent(sms); return null;
+                case SpellAbilityCurrencySpentEvent sms: App.Audio.Sfx("battle.cast", 0.6f); SpellAbilityCurrencySpent(sms); return null;
 
                 case TimelineAdvancedEvent ta: FlushTallies(); return TimelineAnim(ta);
                 case PushedBackEvent pb: return PushAnim(pb);

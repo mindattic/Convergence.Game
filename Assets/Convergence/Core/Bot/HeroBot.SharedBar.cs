@@ -7,51 +7,51 @@ using Convergence.Core.Rules;
 namespace Convergence.Core.Bot
 {
     /// <summary>
-    /// GG-T3342 (epic GG-T3335 decision 5): HeroBot under <see cref="ActionEconomy.Momentum"/>. An ability spends the bar,
+    /// GG-T3342 (epic GG-T3335 decision 5): HeroBot under <see cref="ActionEconomy.SharedBar"/>. An ability spends the bar,
     /// not the turn, so the party turn is zero or more abilities, then a move (or Guard). The bot plays that one command at a
     /// time: each ability is scored as itself plus the move or Guard that still follows it, less what its segments are worth
     /// held, and the smart bot looks one ability ahead for setups (a strip or debuff that makes the next pincer land). A heal
-    /// the party may need is kept in reserve. Only <see cref="TurnRules.UsesMomentum"/> calls in here, so Today decides as
+    /// the party may need is kept in reserve. Only <see cref="TurnRules.UsesAbilityCurrency"/> calls in here, so Today decides as
     /// before. Weights are hand-tuned feel (GOLDEN RULE).
     /// </summary>
     public sealed partial class HeroBot
     {
         /// <summary>A segment held is worth about a third of a pincer: a cheap ability that beats that is not left unspent.</summary>
-        public const float MomentumSegmentWorth = 3f;
+        public const float AbilityCurrencySegmentWorth = 3f;
         /// <summary>The share of the better pincer an ability sets up that the ability is credited with (the rest is the move's).</summary>
-        public const float MomentumSetupShare = 1f;
+        public const float AbilityCurrencySetupShare = 1f;
         /// <summary>The smart bot looks ahead from this many of its best abilities (plus every one aimed at a walled or armored
         /// foe): each look is a state clone and a full drag scan.</summary>
-        public const int MomentumLookahead = 2;
+        public const int AbilityCurrencyLookahead = 2;
         /// <summary>A hero below this share of its HP makes the party keep Momentum for a heal.</summary>
-        public const float MomentumReserveHp = 0.5f;
+        public const float AbilityCurrencyReserveHp = 0.5f;
         /// <summary>Spending into the heal's reserve costs a downed hero (<see cref="KoHarm"/> without a substitute): only a swing
         /// that big is worth it.</summary>
-        public const float MomentumReserveBreak = 12f;
+        public const float AbilityCurrencyReserveBreak = 12f;
 
         /// <summary>Rescores the ability candidates for the Momentum arm (see the class summary). Moves keep their scores.</summary>
-        private void PlanMomentum(BattleState s, List<(BattleCommand cmd, float score)> candidates)
+        private void PlanAbilityCurrency(BattleState s, List<(BattleCommand cmd, float score)> candidates)
         {
             float plainMove = float.NegativeInfinity;
             foreach (var (cmd, score) in candidates)
                 if (cmd is MoveCommand) plainMove = Math.Max(plainMove, score);
-            float followUp = Math.Max(0f, Math.Max(plainMove, ReadsBar ? GuardValue(s) : 0f));
-            int reserve = MomentumReserve(s);
-            float segmentCost = MomentumSegmentWorth * PoolHeadroom(s) / BattleConfig.MomentumSegmentPoints;
+            float followUp = Math.Max(0f, Math.Max(plainMove, ReadsBar ? ForfeitTurnForAbilityCurrencyValue(s) : 0f));
+            int reserve = AbilityCurrencyReserve(s);
+            float segmentCost = AbilityCurrencySegmentWorth * PoolHeadroom(s) / BattleConfig.AbilityCurrencySegmentPoints;
             var setups = TimelineAware ? SetupGains(s, candidates) : null;
             for (int i = 0; i < candidates.Count; i++)
             {
                 if (!(candidates[i].cmd is UseSlotCommand u) || !(s.UnitById(u.HeroId) is Unit h)) continue;
                 int price = s.SlotPrice(h, u.Slot);
                 float score = candidates[i].score;
-                if (reserve > 0 && !IsHeal(BattleEngine.SlotAbility(s, h, u.Slot)) && s.PartyMana - price < reserve) score -= MomentumReserveBreak;
+                if (reserve > 0 && !IsHeal(BattleEngine.SlotAbility(s, h, u.Slot)) && s.PartyAbilityCurrency - price < reserve) score -= AbilityCurrencyReserveBreak;
                 else score += (TurnRules.KeepsTurnOpen(s, u) ? followUp : 0f) - segmentCost * price + (setups != null && setups.TryGetValue(i, out var gain) ? gain : 0f);
                 candidates[i] = (u, score);
             }
         }
 
         /// <summary>The smart bot's look-ahead: for its best abilities and those aimed at a walled or armored foe, how much
-        /// better the best drag is once the ability has landed (a clone plays it), times <see cref="MomentumSetupShare"/>.</summary>
+        /// better the best drag is once the ability has landed (a clone plays it), times <see cref="AbilityCurrencySetupShare"/>.</summary>
         private Dictionary<int, float> SetupGains(BattleState s, List<(BattleCommand cmd, float score)> candidates)
         {
             var picks = new List<int>();
@@ -69,7 +69,7 @@ namespace Convergence.Core.Bot
                 var u = (UseSlotCommand)candidates[picks[k]].cmd;
                 var t = s.UnitAt(u.Target);
                 bool walled = t != null && t.Team == Team.Enemy && (t.HasPlate || BattleEngine.IsArmored(s, t));
-                if (k >= MomentumLookahead && !walled) continue;
+                if (k >= AbilityCurrencyLookahead && !walled) continue;
                 var copy = s.Clone();
                 List<BattleEvent> ev;
                 try { ev = BattleEngine.Apply(copy, u); }
@@ -77,7 +77,7 @@ namespace Convergence.Core.Bot
                 if (copy.IsOver || ev.Exists(e => e is AbilityRefusedEvent)) continue;
                 before ??= BestDragScore(s);
                 float gain = BestDragScore(copy) - before.Value;
-                if (gain > 0f) gains[picks[k]] = gain * MomentumSetupShare;
+                if (gain > 0f) gains[picks[k]] = gain * AbilityCurrencySetupShare;
             }
             return gains;
         }
@@ -109,12 +109,12 @@ namespace Convergence.Core.Bot
             return float.IsNegativeInfinity(best) ? 0f : best;
         }
 
-        /// <summary>The points to keep for a heal: with a hero under <see cref="MomentumReserveHp"/>, the dearest heal on a bar
+        /// <summary>The points to keep for a heal: with a hero under <see cref="AbilityCurrencyReserveHp"/>, the dearest heal on a bar
         /// that is ready or only short of Momentum; 0 otherwise.</summary>
-        private static int MomentumReserve(BattleState s)
+        private static int AbilityCurrencyReserve(BattleState s)
         {
             var heroes = s.LivingList(Team.Hero);
-            if (!heroes.Exists(h => h.HpFraction < MomentumReserveHp)) return 0;
+            if (!heroes.Exists(h => h.HpFraction < AbilityCurrencyReserveHp)) return 0;
             int reserve = 0;
             foreach (var h in heroes)
                 for (int slot = 0; slot < h.Bar.Count; slot++)

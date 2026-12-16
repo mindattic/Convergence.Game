@@ -17,7 +17,7 @@ namespace Convergence.Core.Battle
     /// (or cleared wave), the same span of enemy time whoever acts in it — so Turns buffs and Protection, skill cooldowns,
     /// Frozen/Sleep and the other Turns statuses, party tempo, Rally, TurnStart/TurnEnd and the enemy support extra turn
     /// all run unchanged off <see cref="ResetTurn"/>'s boundary. Mana is spent and earned per action (a spell, a pincer),
-    /// so only income measured per turn rather than per action needs a mode answer: <see cref="MaxTimeBankMana100s"/>.</para>
+    /// so only income measured per turn rather than per action needs a mode answer: <see cref="MaxTimeBankAbilityCurrency100s"/>.</para>
     /// <para>GG-T783 (§2.13.1): nothing else counts hero actions either, so nothing else asks the mode. Region rules'
     /// timed events (rising water, the anchor heave) follow the clock; a hero's region TurnStart/TurnEnd hooks and
     /// TurnStart/TurnEnd triggers fire for every commanded hero at each boundary (ActionEnd only for the actor); rule
@@ -36,13 +36,13 @@ namespace Convergence.Core.Battle
     /// <para>GG-T795 (§2.13.2) per-turn systems under rounds, decided: a round is only who may act, never a unit of time.
     /// A party turn still spans one enemy arrival (or a cleared wave), so everything GG-T782 kept on party turns stays
     /// there and nothing counts rounds. Guard spends no hero's place (default no): it gives the turn up and the round waits.
-    /// Guard's Protection (1 Turn, through the enemy turn it skips) and bank (<see cref="GuardCharge"/> on the whole window,
+    /// Guard's Protection (1 Turn, through the enemy turn it skips) and bank (<see cref="ForfeitTurnForAbilityCurrencyCharge"/> on the whole window,
     /// capped) are unchanged. Mana: pincer and Guard charge and regen are unchanged; the time bank keeps AnyHeroEveryTurn's
-    /// per-action cap (<see cref="MaxTimeBankMana100s"/>), every drop being the turn's only action. Turns buffs, Protection,
+    /// per-action cap (<see cref="MaxTimeBankAbilityCurrency100s"/>), every drop being the turn's only action. Turns buffs, Protection,
     /// skill cooldowns, Frozen/Sleep/Stun and party tempo tick at each party turn's boundary, for a hero waiting out the
     /// round too (a cooldown no longer than the party is ready by its next place: the round is the cadence). Rally: a forced
     /// Guard stacks it, uses no place, and any hero action resets it. The support extra turn is enemy-side and unchanged.
-    /// So no code path asks the mode beyond <see cref="MaxTimeBankMana100s"/>; TurnModeRoundTests pin each answer.</para>
+    /// So no code path asks the mode beyond <see cref="MaxTimeBankAbilityCurrency100s"/>; TurnModeRoundTests pin each answer.</para>
     /// <para>GG-T796 (§2.13.2) rounds and the GG-T783 rules, decided: none of them counts rounds, so none asks the mode.
     /// A hero's region TurnStart/TurnEnd hooks and TurnStart/TurnEnd triggers fire for every commanded hero once per party
     /// turn, whether or not it has its place yet (ActionEnd only for the actor); RoundStart is the one per-round hook
@@ -64,8 +64,8 @@ namespace Convergence.Core.Battle
     /// (<c>Pushback</c> has no hero skip): content's enemy users are the Spire Shover's Shove and an Echo of a hero's
     /// pushback skill; every enemy Hasten (Enrage, Chrono Rewind, Open Reservoir: Self; Charge Howl, Feed the Herd:
     /// AllyOnly) lands on foes. Mana: pincer charge and spells are per action, regen follows the clock, Guard's bank is
-    /// unchanged, and the time bank keeps the per-action cap (<see cref="MaxTimeBankMana100s"/> =
-    /// <c>AnyHeroMaxTimeBankMana100s</c>), one hero turn being one action. The support extra turn (<c>supportTurnOwner</c>,
+    /// unchanged, and the time bank keeps the per-action cap (<see cref="MaxTimeBankAbilityCurrency100s"/> =
+    /// <c>AnyHeroMaxTimeBankAbilityCurrency100s</c>), one hero turn being one action. The support extra turn (<c>supportTurnOwner</c>,
     /// GG-T307) stays enemy-side and unchanged: a hero's Turns buff gained on its own turn already lasts until its own
     /// next arrival, so no hero needs one.</para>
     /// <para>GG-T1104 (§2.13.3) HeroTimeline and the GG-T783 rules, decided. A hero's region TurnStart/TurnEnd hooks and
@@ -168,37 +168,37 @@ namespace Convergence.Core.Battle
         public static ActionEconomy Economy(BattleState s) => s.ActionEconomy;
 
         /// <summary>Does this battle play the Momentum arm (GG-T3340)? Every Momentum rule asks this; Today never changes.</summary>
-        public static bool UsesMomentum(BattleState s) => s.ActionEconomy == ActionEconomy.Momentum;
+        public static bool UsesAbilityCurrency(BattleState s) => s.ActionEconomy == ActionEconomy.SharedBar;
 
-        /// <summary>GG-T3340: the party pool's capacity in points. Momentum: <see cref="BattleConfig.MomentumSegments"/> x
-        /// <see cref="BattleConfig.MomentumSegmentPoints"/>; Today: <see cref="BattleConfig.PartyManaCapacity"/>.</summary>
+        /// <summary>GG-T3340: the party pool's capacity in points. Momentum: <see cref="BattleConfig.AbilityCurrencySegments"/> x
+        /// <see cref="BattleConfig.AbilityCurrencySegmentPoints"/>; Today: <see cref="BattleConfig.PartyAbilityCurrencyCapacity"/>.</summary>
         public static int PoolCapacity(BattleState s) =>
-            UsesMomentum(s) ? BattleConfig.MomentumSegments * BattleConfig.MomentumSegmentPoints : BattleConfig.PartyManaCapacity;
+            UsesAbilityCurrency(s) ? BattleConfig.AbilityCurrencySegments * BattleConfig.AbilityCurrencySegmentPoints : BattleConfig.PartyAbilityCurrencyCapacity;
 
         /// <summary>GG-T3340: what a menu action (gear move, innate, skill, spell or item) costs in Momentum segments: its
-        /// <see cref="AbilityDef.Momentum"/>, 0 reading as 1 until content seeds it, so an item's synthesized ability prices 1;
+        /// <see cref="AbilityDef.AbilityCurrencyCost"/>, 0 reading as 1 until content seeds it, so an item's synthesized ability prices 1;
         /// an <see cref="AbilityDef.SpendsTurn"/> action (Meditate) is free, paid for with the hero's action (GG-T3419).</summary>
-        public static int MomentumPrice(BattleState s, AbilityDef a) => a == null || a.SpendsTurn ? 0 : Math.Max(1, a.Momentum);
+        public static int AbilityCurrencyPrice(BattleState s, AbilityDef a) => a == null || a.SpendsTurn ? 0 : Math.Max(1, a.AbilityCurrencyCost);
 
         /// <summary>GG-T3340: under Momentum an ability command spends Momentum, not the hero's action, so it neither marks
         /// the hero acted nor ends the party's turn; a move, Guard, Talk and an <see cref="AbilityDef.SpendsTurn"/> action do as in Today.</summary>
         public static bool KeepsTurnOpen(BattleState s, BattleCommand cmd)
         {
-            if (!UsesMomentum(s) || !(cmd is UseSlotCommand use)) return false;
+            if (!UsesAbilityCurrency(s) || !(cmd is UseSlotCommand use)) return false;
             var hero = s.UnitById(use.HeroId);
             return hero == null || !(BattleEngine.SlotAbility(s, hero, use.Slot)?.SpendsTurn ?? false);
         }
 
         /// <summary>GG-T3340: hero skill cooldowns are neither set nor read under Momentum (foes keep theirs).</summary>
-        public static bool HeroCooldowns(BattleState s) => !UsesMomentum(s);
+        public static bool HeroCooldowns(BattleState s) => !UsesAbilityCurrency(s);
 
         /// <summary>GG-T3340: does an earned charge of this <paramref name="reason"/> feed the pool? Today every one does.
         /// Momentum: only pincer, kill, weak hit and Guard; regen, strike, crit, clutch, interrupt, amplifier, support,
         /// shard, passive and rule earnings are 0. Whole grants (Ether, pickups, battle start) are not earned and stay.</summary>
         public static bool Earns(BattleState s, string reason) =>
-            !UsesMomentum(s) || reason == "pincer" || reason == "kill" || reason == WeakHitReason || reason == "guard";
+            !UsesAbilityCurrency(s) || reason == "pincer" || reason == "kill" || reason == WeakHitReason || reason == "guard";
 
-        /// <summary>The ManaGainedEvent reason of <see cref="BattleConfig.WeakHitCharge"/>.</summary>
+        /// <summary>The AbilityCurrencyGainedEvent reason of <see cref="BattleConfig.WeakHitCharge"/>.</summary>
         public const string WeakHitReason = "weak hit";
 
         // ── Countdown badge (GG-T918, §2.10) ───────────────────────────────────────────────────────
@@ -333,12 +333,12 @@ namespace Convergence.Core.Battle
         /// runs on to the next enemy turn? PartyWindow: Guard gives the window up, or every able hero has acted.
         /// AnyHeroEveryTurn: always — Guard or any one hero's action is the whole turn. The seconds a hero's action leaves
         /// in the gap are <b>lost</b>, not banked (§2.13.1): the same as the last hero's leftover in PartyWindow, so only
-        /// Guard turns unused time into mana charge (<see cref="GuardCharge"/>) and stays a real choice.</summary>
+        /// Guard turns unused time into mana charge (<see cref="ForfeitTurnForAbilityCurrencyCharge"/>) and stays a real choice.</summary>
         public static bool EndsPartyTurn(BattleState s, BattleCommand cmd)
         {
             Require(s);
             if (KeepsTurnOpen(s, cmd)) return false; // GG-T3340: Momentum spends the bar, not the turn
-            return OneActionPerTurn(s) || cmd is ShieldCommand || HeroesLeftToAct(s).Count == 0;
+            return OneActionPerTurn(s) || cmd is ForfeitTurnForAbilityCurrencyCommand || HeroesLeftToAct(s).Count == 0;
         }
 
         // ── 3. What an action spends ───────────────────────────────────────────────────────────────
@@ -404,7 +404,7 @@ namespace Convergence.Core.Battle
         {
             Require(s);
             if (HeroesOnTimeline(s)) return false;
-            return !(cmd is ShieldCommand);
+            return !(cmd is ForfeitTurnForAbilityCurrencyCommand);
         }
 
         // ── 4. What Guard gives up and banks ───────────────────────────────────────────────────────
@@ -423,16 +423,16 @@ namespace Convergence.Core.Battle
 
         /// <summary>Is this command a forced Guard — a sacrifice, not a choice — that rallies the party (GG-T311)?
         /// Measured before the command resolves.</summary>
-        public static bool IsForcedGuard(BattleState s, BattleCommand cmd)
+        public static bool IsForcedForfeitTurnForAbilityCurrency(BattleState s, BattleCommand cmd)
         {
             Require(s);
-            return cmd is ShieldCommand && TooLittleTime(s);
+            return cmd is ForfeitTurnForAbilityCurrencyCommand && TooLittleTime(s);
         }
 
         /// <summary>Who Guard's Protection covers (§2.5). Every living hero, except under HeroTimeline (GG-T1075, §2.13.3),
         /// where Guard is the active hero's own turn: only that hero, banking the rest of its window
-        /// (<see cref="GuardCharge"/>: time to the next other icon minus the time held).</summary>
-        public static List<Unit> GuardProtects(BattleState s)
+        /// (<see cref="ForfeitTurnForAbilityCurrencyCharge"/>: time to the next other icon minus the time held).</summary>
+        public static List<Unit> ForfeitTurnForAbilityCurrencyProtects(BattleState s)
         {
             Require(s);
             if (!HeroesOnTimeline(s)) return s.LivingList(Convergence.Core.Content.Team.Hero);
@@ -443,31 +443,31 @@ namespace Convergence.Core.Battle
 
         /// <summary>
         /// Guard bank (GG-T189, §2.5): the mana charge a Guard pressed after <paramref name="heldSeconds"/> earns.
-        /// PartyWindow: the window minus the time already used, at <see cref="BattleConfig.GuardChargePerSecond"/>, capped
-        /// at <see cref="BattleConfig.GuardMaxCharge"/>; with no enemy icon able to arrive the window is the fixed
+        /// PartyWindow: the window minus the time already used, at <see cref="BattleConfig.ForfeitTurnForAbilityCurrencyChargePerSecond"/>, capped
+        /// at <see cref="BattleConfig.ForfeitTurnForAbilityCurrencyMaxCharge"/>; with no enemy icon able to arrive the window is the fixed
         /// <see cref="BattleConfig.ActionTicks"/> it would spend.
         /// </summary>
-        public static int GuardCharge(BattleState s, float heldSeconds)
+        public static int ForfeitTurnForAbilityCurrencyCharge(BattleState s, float heldSeconds)
         {
             Require(s);
             float w = BattleEngine.TurnWindowSeconds(s);
             if (w < 0f) w = BattleConfig.ActionTicks / (float)BattleConfig.TicksPerSecond;
-            return BattleEngine.GuardChargeFor(w - Math.Max(0f, heldSeconds));
+            return BattleEngine.ForfeitTurnForAbilityCurrencyChargeFor(w - Math.Max(0f, heldSeconds));
         }
 
         /// <summary>
         /// Time bank (§3.1.8): the most hundreds of points a drop's drag-timer remainder mints at the enemy handoff. PartyWindow:
-        /// <see cref="BattleConfig.MaxTimeBankMana100s"/> (3), at most once per window, so shared by every hero's action in it.
+        /// <see cref="BattleConfig.MaxTimeBankAbilityCurrency100s"/> (3), at most once per window, so shared by every hero's action in it.
         /// AnyHeroEveryTurn (GG-T782): every drop is the turn's only action and an enemy turn always follows it, so the
-        /// same cap would pay 300 points on every action. It mints at most <see cref="BattleConfig.AnyHeroMaxTimeBankMana100s"/>
+        /// same cap would pay 300 points on every action. It mints at most <see cref="BattleConfig.AnyHeroMaxTimeBankAbilityCurrency100s"/>
         /// (1), about PartyWindow's per-action share. Pincer, Guard and regen charge stay as they are: pincer charge and
         /// spells are both per action, Guard's cap already bounds the one turn it gives up, and regen follows the clock.
         /// UnmovedThisRound (GG-T795) takes the same per-action cap: one action per party turn there too.
         /// </summary>
-        public static int MaxTimeBankMana100s(BattleState s)
+        public static int MaxTimeBankAbilityCurrency100s(BattleState s)
         {
             Require(s);
-            return OneActionPerTurn(s) ? BattleConfig.AnyHeroMaxTimeBankMana100s : BattleConfig.MaxTimeBankMana100s;
+            return OneActionPerTurn(s) ? BattleConfig.AnyHeroMaxTimeBankAbilityCurrency100s : BattleConfig.MaxTimeBankAbilityCurrency100s;
         }
 
         // ── 5. What a turn boundary resets ─────────────────────────────────────────────────────────

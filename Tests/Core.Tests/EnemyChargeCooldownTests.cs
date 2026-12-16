@@ -28,7 +28,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(Real, Stage(("templar00", 5, 0)), ("paladin", 0, 7), ("cleric", 2, 7));
             var templar = s.Units.Single(u => u.Def.Id == "templar00");
             for (int i = 0; i < 12 && !s.IsOver && !s.Timeline.Any(e => e.IsCharge && e.OwnerId == templar.Id); i++)
-                BattleEngine.Apply(s, new ShieldCommand());
+                BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(s.Timeline.Any(e => e.IsCharge && e.OwnerId == templar.Id), "the templar charged Smite");
             Assert.That(templar.Cooldowns.TryGetValue("charge_smite", out var cd) && cd > 0, "and Smite is now recharging");
         }

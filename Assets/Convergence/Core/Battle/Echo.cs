@@ -42,7 +42,7 @@ namespace Convergence.Core.Battle
             if (a.Mode == TargetMode.Auto)
             {
                 var self = TargetResolver.AutoAnchor(caster);
-                if (a.GrantsMana100s <= 0 && TargetResolver.Collect(s, a, caster, self).Count == 0) return null;
+                if (a.GrantsAbilityCurrency100s <= 0 && TargetResolver.Collect(s, a, caster, self).Count == 0) return null;
                 return new Plan(a, self);
             }
             var last = source.LastTargetUnitId >= 0 ? s.UnitById(source.LastTargetUnitId) : null;
@@ -55,10 +55,10 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>What casting <paramref name="copy"/> as an echo costs from the party pool (§3.1.0, GG-T1810): a hero's
-        /// copied spell costs its full price, Cost x <see cref="BattleConfig.ManaPointsPerCost"/> points; a foe's copy, a
+        /// copied spell costs its full price, Cost x <see cref="BattleConfig.AbilityCurrencyPointsPerCost"/> points; a foe's copy, a
         /// skill and a free spell cost nothing.</summary>
         public static int Price(Unit caster, AbilityDef copy) =>
-            !caster.IsHero || copy.Kind != AbilityKind.Spell || copy.Cost <= 0 ? 0 : copy.Cost * BattleConfig.ManaPointsPerCost;
+            !caster.IsHero || copy.Kind != AbilityKind.Spell || copy.Cost <= 0 ? 0 : copy.Cost * BattleConfig.AbilityCurrencyPointsPerCost;
 
         /// <summary>The echoer's bar slot the spend is shown against: its first costed spell slot, -1 when it has none or
         /// the copy is free. The price itself comes from the party pool, never from a slot.</summary>
@@ -72,7 +72,7 @@ namespace Convergence.Core.Battle
 
         /// <summary>Can <paramref name="caster"/> pay for casting <paramref name="copy"/> as an echo? The pool covers its
         /// <see cref="Price"/>.</summary>
-        public static bool CanPay(BattleState s, Unit caster, AbilityDef copy) => s.PartyMana >= Price(caster, copy);
+        public static bool CanPay(BattleState s, Unit caster, AbilityDef copy) => s.PartyAbilityCurrency >= Price(caster, copy);
 
         /// <summary>A legal pick that also reaches somebody (a tile pick must catch a unit).</summary>
         private static bool Valid(BattleState s, AbilityDef a, Unit caster, Coord c) =>

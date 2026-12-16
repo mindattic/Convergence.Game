@@ -950,7 +950,7 @@ namespace Convergence.App
         /// <summary>Most pips a cost draws (GG-T372, GG-T673): spells cost at most BattleConfig.MaxSpellCost, so every cost shows as pips.</summary>
         public const int MaxCostPips = Convergence.Core.Battle.BattleConfig.MaxSpellCost;
 
-        /// <summary>Mana cost as pips, one per <see cref="Convergence.Core.Battle.BattleConfig.ManaPointsPerCost"/> points: 3 → three
+        /// <summary>Mana cost as pips, one per <see cref="Convergence.Core.Battle.BattleConfig.AbilityCurrencyPointsPerCost"/> points: 3 → three
         /// pips; above <see cref="MaxCostPips"/> one pip and "×N" (out of space). <paramref name="have"/> (GG-T673): whole costs the
         /// party bar holds; pips past it dim, so an unaffordable spell reads at a glance.</summary>
         public static VisualElement CostPips(int cost, VisualElement parent, float size = 34, int have = int.MaxValue)
@@ -1102,7 +1102,7 @@ namespace Convergence.App
         /// corner badge; a Silenced slot the silenced pip; Locked/Empty a short state word. No ability name is ever drawn
         /// here (the description panel has it), so nothing in the bar is cut or ellipsized. Fill it with
         /// <see cref="SetAbilitySlot"/>. A spell slot shows a soft glow behind the icon while the party pool can pay it
-        /// (<c>"ready"</c>); the pool itself is the one <see cref="PartyManaBar"/> above the action row (GG-T1928, §3.1.0).</summary>
+        /// (<c>"ready"</c>); the pool itself is the one <see cref="PartyAbilityCurrencyBar"/> above the action row (GG-T1928, §3.1.0).</summary>
         public static void AbilitySlot(VisualElement slot)
         {
             var glow = El(null, slot); glow.name = "ready";
@@ -1180,7 +1180,7 @@ namespace Convergence.App
     /// fill up, a spend drains it over <see cref="DrainSeconds"/>, and while any spell is affordable (<see cref="Ready"/>)
     /// the fill brightens and a glow pulses around it. Aiming a spell sets <see cref="Price"/>: the share it would spend
     /// lights up, or the share the pool is short shows red. Under Reduce Motion the fill jumps and the glow holds still.</summary>
-    public sealed class PartyManaBar : VisualElement
+    public sealed class PartyAbilityCurrencyBar : VisualElement
     {
         private static readonly Color Charging = Palette.Mana, Full = Color.Lerp(Palette.Mana, Palette.White, 0.45f);
         /// <summary>Points between two ticks (a 1-cost spell's price).</summary>
@@ -1271,7 +1271,7 @@ namespace Convergence.App
             return new Vector2(b.xMin + b.width * Mathf.Clamp01(fraction), b.center.y);
         }
 
-        public PartyManaBar()
+        public PartyAbilityCurrencyBar()
         {
             pickingMode = PickingMode.Ignore;
             float r = Size.Bar / 2f;

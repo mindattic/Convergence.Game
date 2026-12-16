@@ -28,12 +28,12 @@ namespace Convergence.Tests
         {
             var (s, _) = Battle(WithOrders(), Stage(("wolf", 0, 0)), ("knight", 2, 5), ("cleric", 4, 7));
             long clock = s.Clock;
-            int orbs = s.PartyMana;
+            int orbs = s.PartyAbilityCurrency;
             var ev = BattleEngine.Apply(s, new OrderCommand { OrderId = "hold" });
             Assert.That(ev.OfType<OrderIssuedEvent>().Single().ChargesLeft, Is.EqualTo(BattleConfig.OrderChargesPerWave - 1));
             Assert.That(s.OrderCharges, Is.EqualTo(BattleConfig.OrderChargesPerWave - 1));
             Assert.That(s.Clock, Is.EqualTo(clock));
-            Assert.That(s.PartyMana, Is.EqualTo(orbs));
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(orbs));
             Assert.That(s.LivingList(Team.Hero).All(h => h.HasBuff("protection")), Is.True);
         }
 

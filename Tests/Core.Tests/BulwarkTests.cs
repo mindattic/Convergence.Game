@@ -10,7 +10,7 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>The Bulwark (GG-T332, BIBLE §14.15): four Pale Concord power-armour soldiers. Their aether packs are portable
-    /// Stills, so the Siphoner's charge drains orbs from the party's bank — the new <see cref="AbilityDef.DrainsMana100s"/>.</summary>
+    /// Stills, so the Siphoner's charge drains orbs from the party's bank — the new <see cref="AbilityDef.DrainsAbilityCurrency100s"/>.</summary>
     public class BulwarkTests
     {
         private static readonly string[] Family = { "heavytrooper01", "heavytrooper02", "heavytrooper03", "heavytrooper04" };
@@ -44,18 +44,18 @@ namespace Convergence.Tests
         {
             var (s, _) = Battle(Real, Stage(("heavytrooper03", 2, 0)), ("paladin", 2, 6), ("redmage", 4, 7));
             var siphoner = s.Units.Single(u => u.Def.Id == "heavytrooper03");
-            GrantMana(s, 4);
+            GrantAbilityCurrency(s, 4);
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_aether_siphon") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var hit = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_aether_siphon");
             Assert.That(hit, Is.Not.Null, "the siphoner charges and lands its siphon");
             Assert.That(Hero(s, "redmage").Id, Is.EqualTo(hit.Targets.Single()), "it hunts the caster");
-            var drained = seen.OfType<ManaGainedEvent>().Where(e => e.Kind == ManaGainKind.Siphon).ToList();
+            var drained = seen.OfType<AbilityCurrencyGainedEvent>().Where(e => e.Kind == AbilityCurrencyGainKind.Siphon).ToList();
             Assert.That(drained.Count, Is.EqualTo(1));
-            Assert.That(drained[0].Mana100s, Is.EqualTo(1));
-            Assert.That(drained[0].Amount, Is.EqualTo(-BattleConfig.ManaPointsPerCost), "an orb's worth of points leaves the pool");
-            Assert.That(drained[0].After, Is.EqualTo(drained[0].Before - BattleConfig.ManaPointsPerCost));
+            Assert.That(drained[0].AbilityCurrency100s, Is.EqualTo(1));
+            Assert.That(drained[0].Amount, Is.EqualTo(-BattleConfig.AbilityCurrencyPointsPerCost), "an orb's worth of points leaves the pool");
+            Assert.That(drained[0].After, Is.EqualTo(drained[0].Before - BattleConfig.AbilityCurrencyPointsPerCost));
             Assert.That(drained[0].SourceId, Is.EqualTo(siphoner.Id));
             Assert.That(seen.OfType<AnnounceEvent>().Any(a => a.Id == "siphoned"), Is.True);
         }
@@ -71,16 +71,16 @@ namespace Convergence.Tests
             List<BattleEvent> turn = null;
             for (int i = 0; i < 16 && !s.IsOver; i++)
             {
-                s.SetPartyMana(0);
-                turn = Turn(s, new ShieldCommand { HeldSeconds = 999f });
+                s.SetPartyAbilityCurrency(0);
+                turn = Turn(s, new ForfeitTurnForAbilityCurrencyCommand { HeldSeconds = 999f });
                 if (turn.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_aether_siphon")) break;
                 turn = null;
             }
             Assert.That(turn, Is.Not.Null, "the siphoner charges and lands its siphon");
             int landed = turn.FindIndex(e => e is AnnounceEvent a && a.UnitId == siphoner.Id && (a.Id == "no-mana-to-take" || a.Text?.StartsWith("Siphoned") == true));
             Assert.That(landed, Is.GreaterThanOrEqualTo(0));
-            var siphon = turn.OfType<ManaGainedEvent>().Where(e => e.Kind == ManaGainKind.Siphon).ToList();
-            int held = turn.Take(landed).OfType<ManaGainedEvent>().Where(e => e.Kind != ManaGainKind.Siphon).Sum(e => e.Amount);
+            var siphon = turn.OfType<AbilityCurrencyGainedEvent>().Where(e => e.Kind == AbilityCurrencyGainKind.Siphon).ToList();
+            int held = turn.Take(landed).OfType<AbilityCurrencyGainedEvent>().Where(e => e.Kind != AbilityCurrencyGainKind.Siphon).Sum(e => e.Amount);
             if (held == 0)
             {
                 Assert.That(siphon, Is.Empty);
@@ -89,8 +89,8 @@ namespace Convergence.Tests
             else
             {
                 Assert.That(siphon.Count, Is.EqualTo(1));
-                Assert.That(siphon[0].Amount, Is.EqualTo(-System.Math.Min(held, BattleConfig.ManaPointsPerCost)));
-                Assert.That(siphon[0].After, Is.EqualTo(System.Math.Max(0, held - BattleConfig.ManaPointsPerCost)), "floored at 0");
+                Assert.That(siphon[0].Amount, Is.EqualTo(-System.Math.Min(held, BattleConfig.AbilityCurrencyPointsPerCost)));
+                Assert.That(siphon[0].After, Is.EqualTo(System.Math.Max(0, held - BattleConfig.AbilityCurrencyPointsPerCost)), "floored at 0");
             }
         }
 
@@ -99,16 +99,16 @@ namespace Convergence.Tests
         {
             var siphon = Real.Abilities["charge_aether_siphon"];
             var cleave = Real.Abilities.Values.First(a => a.Kind == AbilityKind.Skill && !a.Id.StartsWith("charge_"));
-            int keep = siphon.DrainsMana100s;
+            int keep = siphon.DrainsAbilityCurrency100s;
             try
             {
-                siphon.DrainsMana100s = AbilityDef.MaxDrainsMana100s + 1;
-                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains("charge_aether_siphon") && p.Contains("DrainsMana100s")), Is.True);
-                siphon.DrainsMana100s = keep;
-                cleave.DrainsMana100s = 1;
-                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains(cleave.Id) && p.Contains("DrainsMana100s")), Is.True, "a hero skill can't siphon");
+                siphon.DrainsAbilityCurrency100s = AbilityDef.MaxDrainsAbilityCurrency100s + 1;
+                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains("charge_aether_siphon") && p.Contains("DrainsAbilityCurrency100s")), Is.True);
+                siphon.DrainsAbilityCurrency100s = keep;
+                cleave.DrainsAbilityCurrency100s = 1;
+                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains(cleave.Id) && p.Contains("DrainsAbilityCurrency100s")), Is.True, "a hero skill can't siphon");
             }
-            finally { siphon.DrainsMana100s = keep; cleave.DrainsMana100s = 0; }
+            finally { siphon.DrainsAbilityCurrency100s = keep; cleave.DrainsAbilityCurrency100s = 0; }
             Assert.That(AbilitySources.IsHeroUsable(siphon), Is.False, "charges are never learnable");
         }
 
@@ -121,7 +121,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_aegis_field") && !s.IsOver; i++)
             {
                 rifle.Pos = new Coord(4, 0); // hold the rifleman inside the field's 2 tiles
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             }
             var field = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_aegis_field");
             Assert.That(field, Is.Not.Null, "the shieldbearer charges its field");
@@ -135,7 +135,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(Real, Stage(("heavytrooper04", 2, 0)), ("paladin", 2, 6), ("cleric", 5, 7));
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<CastQueuedEvent>().Any(e => e.AbilityId == "charge_siege_shot") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var queued = seen.OfType<CastQueuedEvent>().FirstOrDefault(e => e.AbilityId == "charge_siege_shot");
             Assert.That(queued, Is.Not.Null, "the gunner braces and charges");
             Assert.That(queued.LineTiles, Is.Not.Empty);

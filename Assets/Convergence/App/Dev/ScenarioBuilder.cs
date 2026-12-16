@@ -58,7 +58,7 @@ namespace Convergence.App.Dev
             food = Save.Food,
             camped = Save.Camped,
             campSupplies = CampKits.Count(Save),
-            carriedMana = Save.CarriedMana,
+            carriedAbilityCurrency = Save.CarriedAbilityCurrency,
             checkpoints = Save.RegionCheckpoint, // GG-T2689
             trueWounds = Save.Roster.Where(h => h.TrueWounds > 0).ToDictionary(h => h.ClassId, h => h.TrueWounds),
             wellRested = Save.WellRested,
@@ -294,7 +294,7 @@ namespace Convergence.App.Dev
             else if (!(def.Camped ?? false))
             {
                 TravelRules.SetOut(s);
-                s.CarriedMana = Math.Max(0, def.CarriedMana100s ?? 0) * BattleConfig.ManaPointsPerCost;
+                s.CarriedAbilityCurrency = Math.Max(0, def.CarriedAbilityCurrency100s ?? 0) * BattleConfig.AbilityCurrencyPointsPerCost;
             }
             else TravelRules.MakeCamp(s);
             if (def.CampSupplies is int kits) s.CampKitCount = Math.Max(0, Math.Min(CampKits.Cap, kits));

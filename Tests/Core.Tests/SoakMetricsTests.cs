@@ -31,8 +31,8 @@ namespace Convergence.Tests
                 new DamagedEvent { TargetId = gob1.Id, SourceId = knight.Id, Amount = 6, HpAfter = 4 },
                 new DamagedEvent { TargetId = gob1.Id, SourceId = cleric.Id, Amount = 4, HpAfter = 0 },
                 new DiedEvent { UnitId = gob1.Id, Team = Team.Enemy },
-                new ManaGainedEvent { Kind = ManaGainKind.Earned, Reason = "pincer", Amount = 30 },
-                new ManaGainedEvent { Kind = ManaGainKind.Earned, Reason = "kill", Amount = 10 },
+                new AbilityCurrencyGainedEvent { Kind = AbilityCurrencyGainKind.Earned, Reason = "pincer", Amount = 30 },
+                new AbilityCurrencyGainedEvent { Kind = AbilityCurrencyGainKind.Earned, Reason = "kill", Amount = 10 },
                 new ComboEndedEvent { Rank = ComboRank.C, Score = 40, Hits = 2 },
                 new PlayerControlEvent { NewWindow = true },
             }, s, null);
@@ -43,7 +43,7 @@ namespace Convergence.Tests
                 new AbilityResolvedEvent { CasterId = knight.Id, AbilityId = "fireball", Targets = { gob2.Id } },
                 new DamagedEvent { TargetId = gob2.Id, SourceId = knight.Id, Amount = 12, HpAfter = 0, Effectiveness = HitEffectiveness.Weak, Type = DamageType.Fire },
                 new DiedEvent { UnitId = gob2.Id, Team = Team.Enemy },
-                new ManaGainedEvent { Kind = ManaGainKind.Earned, Reason = "kill", Amount = 10 },
+                new AbilityCurrencyGainedEvent { Kind = AbilityCurrencyGainKind.Earned, Reason = "kill", Amount = 10 },
                 new TurnStartedEvent { UnitId = gob2.Id },
                 new DamagedEvent { TargetId = cleric.Id, SourceId = gob2.Id, Amount = 3, HpAfter = 20 },
                 new BattleEndedEvent(),
@@ -89,11 +89,11 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Mana_and_combo_ranks_go_to_their_buckets()
+        public void Ability_currency_and_combo_ranks_go_to_their_buckets()
         {
             var m = Scripted();
-            Assert.That(m.Of(m.ManaBySource, "pincer"), Is.EqualTo(30));
-            Assert.That(m.Of(m.ManaBySource, "kill"), Is.EqualTo(20));
+            Assert.That(m.Of(m.AbilityCurrencyBySource, "pincer"), Is.EqualTo(30));
+            Assert.That(m.Of(m.AbilityCurrencyBySource, "kill"), Is.EqualTo(20));
             Assert.That(m.Of(m.ComboRanks, "C"), Is.EqualTo(1));
         }
 
@@ -136,7 +136,7 @@ namespace Convergence.Tests
             var json = Scripted().JsonMembers();
             foreach (var key in new[] { "partyTurns", "partyTurnsPerBattle", "usesByKind", "abilityUses", "abilitiesPerPartyTurn", "usesPerPartyTurn",
                          "abilitiesWithMove", "foeDamage", "foeDamagePincerPct", "foeDamageAbilityPct", "foeKills", "pipsStripped", "wallsBroken",
-                         "weakHits", "resistHits", "immuneHits", "comboRanks", "manaBySource" })
+                         "weakHits", "resistHits", "immuneHits", "comboRanks", "abilityCurrencyBySource" })
                 Assert.That(json, Does.Contain($"\"{key}\":"), key);
         }
     }

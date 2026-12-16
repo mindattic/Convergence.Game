@@ -61,8 +61,8 @@ namespace Convergence.App
             if (price > 0)
             {
                 int pool = ShownPool;
-                parts.Add(pool >= price ? UiText.Get("inspect/spell-cost", ("mana", ManaText.Points(price)), ("pool", pool))
-                    : UiText.Get("inspect/spell-cost-short", ("mana", ManaText.Points(price)), ("pool", pool), ("short", price - pool)));
+                parts.Add(pool >= price ? UiText.Get("inspect/spell-cost", ("mana", AbilityCurrencyText.Points(price)), ("pool", pool))
+                    : UiText.Get("inspect/spell-cost-short", ("mana", AbilityCurrencyText.Points(price)), ("pool", pool), ("short", price - pool)));
             }
             var status = BattleEngine.GetSlotStatus(State, hero.Id, slot);
             if (status == SlotStatus.Ready) { if (TargetingSlot != slot) parts.Add(UiText.Get("inspect/tap-to-aim", ("name", hero.Name))); }
@@ -152,7 +152,7 @@ namespace Convergence.App
                 int price = a.Kind == AbilityKind.Spell ? State.SpellPrice(u, i) : 0;
                 string when = sl.IsItem ? UiText.Get("inspect/row-item", ("n", sl.Charges), ("max", sl.MaxCharges))
                     : a.Kind == AbilityKind.Skill ? (cd > 0 ? UiText.Get("inspect/row-skill-cd", ("n", cd)) : UiText.Get("inspect/row-skill"))
-                    : price > 0 ? UiText.Get("inspect/spell-row", ("mana", ManaText.Points(price)), ("pool", ShownPool)) : UiText.Get("inspect/row-spell");
+                    : price > 0 ? UiText.Get("inspect/spell-row", ("mana", AbilityCurrencyText.Points(price)), ("pool", ShownPool)) : UiText.Get("inspect/row-spell");
                 var t = Ui.Text(UiText.Get("inspect/row", ("name", name), ("when", when)), "t-caption", row);
                 t.style.flexShrink = 1;
                 t.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
@@ -395,9 +395,9 @@ namespace Convergence.App
                 l.name = "confirm-outcome";
                 l.style.whiteSpace = WhiteSpace.Normal;
             }
-            if (p.ManaMax > 0)
+            if (p.AbilityCurrencyMax > 0)
             {
-                var m = Ui.Text(UiText.Get("outcome/mana", ("range", $"<nobr>+{Range(p.ManaMin, p.ManaMax)}</nobr>")) + (p.FillsMax > 0 ? " · <nobr>" + UiText.Get(p.FillsMax == 1 ? "outcome/fills-one" : "outcome/fills", ("range", Range(p.FillsMin, p.FillsMax))) + "</nobr>" : ""), "t-caption", parent);
+                var m = Ui.Text(UiText.Get("outcome/mana", ("range", $"<nobr>+{Range(p.AbilityCurrencyMin, p.AbilityCurrencyMax)}</nobr>")) + (p.FillsMax > 0 ? " · <nobr>" + UiText.Get(p.FillsMax == 1 ? "outcome/fills-one" : "outcome/fills", ("range", Range(p.FillsMin, p.FillsMax))) + "</nobr>" : ""), "t-caption", parent);
                 m.style.color = Palette.Mana;
                 m.style.whiteSpace = WhiteSpace.Normal;
             }

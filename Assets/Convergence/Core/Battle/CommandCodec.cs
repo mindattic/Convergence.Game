@@ -31,7 +31,7 @@ namespace Convergence.Core.Battle
                     o = new JObject { ["type"] = "use", ["hero"] = u.HeroId, ["slot"] = u.Slot, ["target"] = new JArray(u.Target.X, u.Target.Y) };
                     WriteTargets(o, u);
                     break;
-                case ShieldCommand sh:
+                case ForfeitTurnForAbilityCurrencyCommand sh:
                     o = new JObject { ["type"] = "guard", ["held"] = sh.HeldSeconds }; // GG-T189: Guard's mana charge depends on it
                     break;
                 case TalkCommand t:
@@ -70,7 +70,7 @@ namespace Convergence.Core.Battle
                     cmd = new UseSlotCommand { HeroId = (int)o["hero"], Slot = (int)o["slot"], Target = new Coord((int)target[0], (int)target[1]), Targets = ReadTargets(o) };
                     break;
                 case "guard":
-                    cmd = new ShieldCommand { HeldSeconds = (float?)o["held"] ?? 0f };
+                    cmd = new ForfeitTurnForAbilityCurrencyCommand { HeldSeconds = (float?)o["held"] ?? 0f };
                     break;
                 case "talk":
                     cmd = new TalkCommand { HeroId = (int)o["hero"], TargetId = (int)o["target"] };

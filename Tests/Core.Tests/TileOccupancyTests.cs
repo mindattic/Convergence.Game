@@ -62,7 +62,7 @@ namespace Convergence.Tests
             var db = Mini();
             var (s, _) = Battle(db, Stage(("tank", 3, 3)), ("knight", 0, 0), ("cleric", 5, 7));
             Enemy(s, "tank").Pos = new Coord(0, 0); // corrupt the board by hand: something the engine itself never does
-            Assert.Throws<TileConflictException>(() => BattleEngine.Apply(s, new ShieldCommand()));
+            Assert.Throws<TileConflictException>(() => BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
         }
 
         [Test]
@@ -73,7 +73,7 @@ namespace Convergence.Tests
             s.StrictTilesOverride = false;
             var tank = Enemy(s, "tank");
             tank.Pos = new Coord(0, 0);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var conflict = ev.OfType<TileConflictEvent>().Single();
             Assert.That(conflict.UnitId, Is.EqualTo(tank.Id), "the newer unit is the one nudged");
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == tank.Id && d.From == new Coord(0, 0)), Is.True);
@@ -87,7 +87,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("tank", 3, 3)), ("knight", 0, 0), ("cleric", 5, 7));
             s.StrictTilesOverride = false;
             s.Amplifier = new Coord(0, 0);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<TileConflictEvent>().Single().OtherUnitId, Is.EqualTo(-1));
             AssertBoardClean(s);
         }
@@ -164,7 +164,7 @@ namespace Convergence.Tests
             if (ampInLane) s.Amplifier = new Coord(2, 1);
             var boss = Enemy(s, "boss");
             s.TurnEntryOf(boss.Id).Ip = BattleConfig.BarLength - 1;
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             AssertBoardClean(s);
             Assert.That(boss.Pos, Is.EqualTo(new Coord(1, 0)));
             Assert.That(Hero(s, "knight").Pos, Is.EqualTo(new Coord(0, 0)));
@@ -182,7 +182,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, st, ("knight", 2, 0), ("cleric", 5, 7));
             var boss = Enemy(s, "boss");
             s.TurnEntryOf(boss.Id).Ip = BattleConfig.BarLength - 1;
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             AssertBoardClean(s);
             Assert.That(boss.Pos, Is.EqualTo(new Coord(0, 0)), "a tank in the entered lane blocks the step");
         }
@@ -200,7 +200,7 @@ namespace Convergence.Tests
             var tailBefore = tail.Pos;
             s.Amplifier = new Coord(2, 4);
             s.TurnEntryOf(head.Id).Ip = BattleConfig.BarLength - 1;
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             AssertBoardClean(s);
             Assert.That(head.Pos, Is.EqualTo(new Coord(2, 4)));
             Assert.That(s.Amplifier, Is.EqualTo(tailBefore));
@@ -216,7 +216,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("tank", 0, 0)), ("mage", 5, 7), ("knight", 4, 7));
             var mage = Hero(s, "mage");
             mage.Bar[0] = new AbilitySlot { AbilityId = "warp" };
-            GrantMana(s, 3);
+            GrantAbilityCurrency(s, 3);
             BattleEngine.Apply(s, new UseSlotCommand { HeroId = mage.Id, Slot = 0, Target = new Coord(3, 3) });
             Assert.That(s.CastEntryOf(mage.Id), Is.Not.Null);
             // Meanwhile the knight walks onto the landing tile.
@@ -224,7 +224,7 @@ namespace Convergence.Tests
             // GG-T311: the knight is the window's last hero, so the clock may run on far enough for the warp to land now.
             List<BattleEvent> ev = BattleEngine.Apply(s, new MoveCommand { HeroId = knight.Id, Path = P((4, 6), (4, 5), (4, 4), (4, 3), (3, 3)) });
             Assert.That(knight.Pos, Is.EqualTo(new Coord(3, 3)));
-            for (int i = 0; i < 200 && s.CastEntryOf(mage.Id) != null && !s.IsOver; i++) ev = BattleEngine.Apply(s, new ShieldCommand());
+            for (int i = 0; i < 200 && s.CastEntryOf(mage.Id) != null && !s.IsOver; i++) ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(s.CastEntryOf(mage.Id), Is.Null, "the warp resolved");
             Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "blocked"), Is.True);
             AssertBoardClean(s);
@@ -242,7 +242,7 @@ namespace Convergence.Tests
             var imp = Enemy(s, "imp");
             imp.TurnsTaken = 1; // its next turn is a blink turn
             s.TurnEntryOf(imp.Id).Ip = BattleConfig.BarLength - 1;
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             AssertBoardClean(s);
             Assert.That(imp.Pos, Is.Not.EqualTo(new Coord(3, 3)), "never onto the amplifier boxed in beside its prey");
         }
@@ -305,7 +305,7 @@ namespace Convergence.Tests
             var db = Mini();
             var (s, _) = Battle(db, DelayedStage(5), ("knight", 3, 6), ("cleric", 5, 7));
             List<BattleEvent> ev = null;
-            for (int i = 0; i < 5 && !s.IsOver; i++) { ev = BattleEngine.Apply(s, new ShieldCommand()); if (ev.OfType<ReinforcementsArrivedEvent>().Any()) break; }
+            for (int i = 0; i < 5 && !s.IsOver; i++) { ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()); if (ev.OfType<ReinforcementsArrivedEvent>().Any()) break; }
             var arrived = ev.OfType<ReinforcementsArrivedEvent>().Single();
             var wolf = s.UnitById(arrived.Spawned.Single());
             Assert.That(arrived.SpawnedAt.Single(f => f.UnitId == wolf.Id).At, Is.Not.EqualTo(new Coord(0, 0)), "(0,0) is the tank's");
@@ -319,13 +319,13 @@ namespace Convergence.Tests
             // Three open tiles: the tank and two heroes fill them all.
             var (s, _) = Battle(db, DelayedStage(3, (0, 0), (1, 0), (2, 0)), ("knight", 1, 0), ("cleric", 2, 0));
             var tank = Enemy(s, "tank");
-            for (int i = 0; i < 3; i++) BattleEngine.Apply(s, new ShieldCommand());
+            for (int i = 0; i < 3; i++) BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             AssertBoardClean(s);
             Assert.That(s.Units.Any(u => u.Def.Id == "wolf"), Is.False, "nowhere to stand yet");
             Assert.That(s.PendingSpawns.Count(p => !p.Consumed), Is.EqualTo(1), "it waits, still queued");
             // The tank falls: its tile frees, and the wolf arrives there on the next tick.
             tank.Hp = 0; tank.OnBoard = false; s.Timeline.RemoveAll(e => e.OwnerId == tank.Id);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var arrived = ev.OfType<ReinforcementsArrivedEvent>().Single();
             Assert.That(arrived.SpawnedAt.Single().At, Is.EqualTo(new Coord(0, 0)));
             AssertBoardClean(s);
@@ -341,7 +341,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("naga", 3, 3), ("tank", 2, 3), ("tank", 4, 3)), ("knight", 3, 4), ("cleric", 5, 7));
             var naga = Enemy(s, "naga");
             s.TurnEntryOf(naga.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var laid = ev.OfType<EggLaidEvent>().Single();
             Assert.That(laid.At, Is.EqualTo(new Coord(3, 2)));
             Assert.That(s.UnitById(laid.EggId).Pos, Is.EqualTo(laid.At));
@@ -359,7 +359,7 @@ namespace Convergence.Tests
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "knight").Id, Path = P((5, 3), (4, 3)) });
             Assert.That(ev.OfType<RemainsLeftEvent>().Single().At, Is.EqualTo(new Coord(3, 3)));
             AssertBoardClean(s);
-            for (int i = 0; i < 6 && !s.IsOver; i++) { BattleEngine.Apply(s, new ShieldCommand()); AssertBoardClean(s); }
+            for (int i = 0; i < 6 && !s.IsOver; i++) { BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()); AssertBoardClean(s); }
         }
 
         // ── Revival Charm ──
@@ -421,7 +421,7 @@ namespace Convergence.Tests
             {
                 foreach (var h in s.Units.Where(u => u.IsHero && u.Alive)) h.Hp = h.MaxHp;
                 foreach (var p in s.Pickups) p.ActionsLeft = 999;
-                var ev = BattleEngine.Apply(s, new ShieldCommand());
+                var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 AssertBoardClean(s);
                 if (ev.OfType<AmplifierSpawnedEvent>().Any())
                 {
@@ -437,7 +437,7 @@ namespace Convergence.Tests
             {
                 foreach (var h in s.Units.Where(u => u.IsHero && u.Alive)) h.Hp = h.MaxHp;
                 foreach (var p in s.Pickups) p.ActionsLeft = 999;
-                BattleEngine.Apply(s, new ShieldCommand());
+                BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 AssertBoardClean(s);
                 Assert.That(s.Amplifier, Is.Null);
             }
@@ -453,7 +453,7 @@ namespace Convergence.Tests
             var wolf = Enemy(s, "wolf");
             var p = Drop(s, 2, 4); // right in the wolf's path to the knight
             s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             AssertBoardClean(s);
             AssertNobodyOnAPickup(s);
             Assert.That(wolf.Pos, Is.EqualTo(new Coord(2, 4)));
@@ -473,7 +473,7 @@ namespace Convergence.Tests
             var p = Drop(s, 2, 1);
             var boss = Enemy(s, "boss");
             s.TurnEntryOf(boss.Id).Ip = BattleConfig.BarLength - 1;
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             AssertBoardClean(s);
             AssertNobodyOnAPickup(s);
             Assert.That(boss.Pos, Is.EqualTo(new Coord(1, 0)));
@@ -491,7 +491,7 @@ namespace Convergence.Tests
             var tailBefore = s.Units.Where(u => u.SnakeHeadId == head.Id).OrderBy(u => u.SnakeIndex).Last().Pos;
             var p = Drop(s, 2, 4);
             s.TurnEntryOf(head.Id).Ip = BattleConfig.BarLength - 1;
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             AssertBoardClean(s);
             AssertNobodyOnAPickup(s);
             Assert.That(head.Pos, Is.EqualTo(new Coord(2, 4)));
@@ -526,7 +526,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, st, ("knight", 1, 0));
             s.StrictTilesOverride = false;
             var p = Drop(s, 0, 0); // under the tank, on a board with no open tile left
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<PickupExpiredEvent>().Any(e => e.PickupEntryId == p.Id), Is.True);
             Assert.That(s.Pickups, Does.Not.Contain(p));
             AssertBoardClean(s);
@@ -538,7 +538,7 @@ namespace Convergence.Tests
             var db = Mini();
             var (s, _) = Battle(db, Stage(("tank", 2, 2)), ("knight", 3, 6), ("cleric", 5, 7));
             Drop(s, 2, 2);
-            Assert.Throws<TileConflictException>(() => BattleEngine.Apply(s, new ShieldCommand()));
+            Assert.Throws<TileConflictException>(() => BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
         }
 
         [Test]
@@ -548,7 +548,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("tank", 2, 2)), ("knight", 3, 6), ("cleric", 5, 7));
             s.StrictTilesOverride = false;
             var p = Drop(s, 2, 2);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<TileConflictEvent>().Count(), Is.EqualTo(1));
             Assert.That(ev.OfType<PickupMovedEvent>().Single().To, Is.EqualTo(p.At));
             Assert.That(p.At.Manhattan(new Coord(2, 2)), Is.EqualTo(1));
@@ -579,7 +579,7 @@ namespace Convergence.Tests
             s.StrictTilesOverride = false;
             var older = Drop(s, 2, 2);
             var newer = Drop(s, 2, 2);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<TileConflictEvent>().Count(), Is.EqualTo(1));
             Assert.That(ev.OfType<PickupExpiredEvent>().Any(e => e.PickupEntryId == newer.Id), Is.True, "the view drops its token");
             Assert.That(s.Pickups, Does.Contain(older));
@@ -593,7 +593,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("tank", 0, 0)), ("knight", 3, 6), ("cleric", 5, 7));
             s.Amplifier = new Coord(2, 2);
             Drop(s, 2, 2);
-            Assert.Throws<TileConflictException>(() => BattleEngine.Apply(s, new ShieldCommand()));
+            Assert.Throws<TileConflictException>(() => BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
         }
 
         // ── GG-T227: nothing appears on a tile holding a pickup (owner 2026-11-03: "make sure nothing spawns on a tile
@@ -623,7 +623,7 @@ namespace Convergence.Tests
             var onTank = Drop(s, 3, 3);
             var underBoss = Drop(s, 2, 2); // inside the 2×2's authored footprint (1,1)-(2,2)
             ClearWave(s);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var started = ev.OfType<WaveStartedEvent>().Single(w => w.Wave == 1);
             Assert.That(started.Spawned.Count, Is.EqualTo(2), "both still spawn, each on a free footprint");
             AssertBoardClean(s);
@@ -640,7 +640,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, st, ("knight", 3, 6), ("cleric", 5, 7));
             Drop(s, 3, 3);
             List<BattleEvent> ev = null;
-            for (int i = 0; i < 10 && !s.IsOver; i++) { ev = BattleEngine.Apply(s, new ShieldCommand()); if (ev.OfType<ReinforcementsArrivedEvent>().Any()) break; }
+            for (int i = 0; i < 10 && !s.IsOver; i++) { ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()); if (ev.OfType<ReinforcementsArrivedEvent>().Any()) break; }
             var arrived = ev.OfType<ReinforcementsArrivedEvent>().Single();
             Assert.That(arrived.SpawnedAt.Single().At, Is.Not.EqualTo(new Coord(3, 3)));
             AssertBoardClean(s);
@@ -658,7 +658,7 @@ namespace Convergence.Tests
             Drop(s, 3, 2);
             var naga = Enemy(s, "naga");
             s.TurnEntryOf(naga.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<EggLaidEvent>().Any(), Is.False);
             AssertBoardClean(s);
             AssertNobodyOnAPickup(s);
@@ -678,7 +678,7 @@ namespace Convergence.Tests
             Drop(s, 4, 5); Drop(s, 1, 5);
             Drop(s, 2, 1); // the first tile a snake segment asks for (Up of the head)
             ClearWave(s);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<GuestJoinedEvent>().Single().At, Is.Not.EqualTo(new Coord(4, 5)));
             Assert.That(ev.OfType<RecruitableAppearedEvent>().Single().At, Is.Not.EqualTo(new Coord(1, 5)));
             Assert.That(s.Units.Count(u => u.Alive && u.Def.Id == "naga"), Is.EqualTo(4), "head and three segments, around the pickup");
@@ -697,7 +697,7 @@ namespace Convergence.Tests
             var imp = Enemy(s, "imp");
             imp.TurnsTaken = 1; // its next turn is a blink turn
             s.TurnEntryOf(imp.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<TeleportedEvent>().Any(t => t.UnitId == imp.Id), Is.False, "nowhere free to surface");
             AssertBoardClean(s);
             AssertNobodyOnAPickup(s);

@@ -32,11 +32,11 @@ namespace Convergence.Tests
         {
             var s = Save();
             s.Food = 0;
-            Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(0));
+            Assert.That(CampRestService.WellRestedAbilityCurrency(s), Is.EqualTo(0));
             Assert.That(CampRestService.InnNight(s), Is.True);
             Assert.That(s.WellRested, Is.EqualTo(new CampRestConfig().WellRestedStages));
             Assert.That(s.WellRested, Is.GreaterThan(0));
-            Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(new CampRestConfig().WellRestedMana));
+            Assert.That(CampRestService.WellRestedAbilityCurrency(s), Is.EqualTo(new CampRestConfig().WellRestedAbilityCurrency));
             Assert.That(s.Food, Is.EqualTo(0), "the Inn serves the meal");
             Assert.That(CampRestService.InnNight(s, config: new CampRestConfig { WellRestedStages = 2 }), Is.True);
             Assert.That(s.WellRested, Is.EqualTo(2), "a new night resets the count, never adds to it");
@@ -48,9 +48,9 @@ namespace Convergence.Tests
             var s = Save();
             CampRestService.InnNight(s, config: new CampRestConfig { WellRestedStages = 2 });
             Assert.That(CampRestService.AfterStage(s), Is.EqualTo(1));
-            Assert.That(CampRestService.WellRestedMana(s), Is.GreaterThan(0));
+            Assert.That(CampRestService.WellRestedAbilityCurrency(s), Is.GreaterThan(0));
             Assert.That(CampRestService.AfterStage(s), Is.EqualTo(0));
-            Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(0), "spent after the last stage");
+            Assert.That(CampRestService.WellRestedAbilityCurrency(s), Is.EqualTo(0), "spent after the last stage");
             Assert.That(CampRestService.AfterStage(s), Is.EqualTo(0), "never below zero");
             Assert.That(s.WellRested, Is.EqualTo(0));
         }
@@ -65,7 +65,7 @@ namespace Convergence.Tests
             Assert.That(CampRestService.Rest(TestKit.Real, s, out var outcome).Ok, Is.True);
             Assert.That(outcome.WellRested, Is.False);
             Assert.That(s.WellRested, Is.EqualTo(0));
-            Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(0));
+            Assert.That(CampRestService.WellRestedAbilityCurrency(s), Is.EqualTo(0));
         }
     }
 }

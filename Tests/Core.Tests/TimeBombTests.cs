@@ -41,7 +41,7 @@ namespace Convergence.Tests
 
         private static List<BattleEvent> Cast(BattleState s, Unit caster, int slot, Unit target)
         {
-            GrantMana(s, 2);
+            GrantAbilityCurrency(s, 2);
             caster.ActedThisWindow = false; // one cast a window (GG-T308)
             return BattleEngine.Apply(s, new UseSlotCommand { HeroId = caster.Id, Slot = slot, Target = target.Pos });
         }
@@ -51,7 +51,7 @@ namespace Convergence.Tests
             var all = new List<BattleEvent>();
             for (int i = 0; i < max && !s.IsOver && !done(); i++)
             {
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
                 AssertInvariants(s);
             }
             return all;
@@ -112,7 +112,7 @@ namespace Convergence.Tests
             var (s, m, a, _) = Board();
             Cast(s, m, 0, a);
             a.Pos = new Coord(3, 4); // shoved
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var bomb = Bomb(s);
             Assume.That(bomb, Is.Not.Null, "still ticking");
             Assert.That(bomb.HazardTiles, Is.EquivalentTo(Round(a)), "its tiles moved with the carrier");

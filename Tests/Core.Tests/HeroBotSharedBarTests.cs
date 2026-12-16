@@ -14,11 +14,11 @@ namespace Convergence.Tests
     /// the party turn (a strip that sets up the pincer), keeps Momentum for a heal when a hero is low, and plays a scripted
     /// stage with no refused command.
     /// </summary>
-    public class HeroBotMomentumTests
+    public class HeroBotSharedBarTests
     {
         private static BattleState Create(ContentDb db, StageDef stage, params (string cls, int x, int y)[] heroes)
         {
-            var setup = new BattleSetup { Stage = stage, Seed = 7, UnlockedSlots = 5, ActionEconomy = ActionEconomy.Momentum };
+            var setup = new BattleSetup { Stage = stage, Seed = 7, UnlockedSlots = 5, ActionEconomy = ActionEconomy.SharedBar };
             foreach (var h in heroes) setup.Party.Add(new HeroSpec { ClassId = h.cls, Start = new Coord(h.x, h.y) });
             return BattleEngine.Create(db, setup, new List<BattleEvent>());
         }
@@ -35,7 +35,7 @@ namespace Convergence.Tests
             gob.DropTable = null;
             db.Abilities["sundering_blow"] = new AbilityDef
             {
-                Id = "sundering_blow", Name = "Sundering Blow", Kind = AbilityKind.Skill, Momentum = 1, BaseDamage = 6, SunderPips = 5, AdjacentOnly = true,
+                Id = "sundering_blow", Name = "Sundering Blow", Kind = AbilityKind.Skill, AbilityCurrencyCost = 1, BaseDamage = 6, SunderPips = 5, AdjacentOnly = true,
                 DamageType = DamageType.Physical, Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly,
             };
             var s = Create(db, Stage(("goblin", 2, 3)), ("knight", 2, 4), ("cleric", 0, 2));
@@ -65,22 +65,22 @@ namespace Convergence.Tests
         private static (BattleState s, Unit knight) ReserveBoard()
         {
             var db = Mini();
-            db.Abilities["heal"].Momentum = 2;
+            db.Abilities["heal"].AbilityCurrencyCost = 2;
             db.Abilities["scorch"] = new AbilityDef
             {
-                Id = "scorch", Name = "Scorch", Kind = AbilityKind.Skill, Momentum = 1, BaseDamage = 8, DamageType = DamageType.Fire,
+                Id = "scorch", Name = "Scorch", Kind = AbilityKind.Skill, AbilityCurrencyCost = 1, BaseDamage = 8, DamageType = DamageType.Fire,
                 Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly,
             };
             var s = Create(db, Stage(("goblin", 2, 2)), ("knight", 0, 7), ("cleric", 4, 7));
             var knight = Hero(s, "knight");
             knight.Bar[0] = new AbilitySlot { AbilityId = "scorch" };
             Hero(s, "cleric").Bar[0] = new AbilitySlot { AbilityId = "heal" };
-            s.SetPartyMana(BattleConfig.MomentumSegmentPoints);
+            s.SetPartyAbilityCurrency(BattleConfig.AbilityCurrencySegmentPoints);
             return (s, knight);
         }
 
         [Test]
-        public void It_holds_Momentum_for_a_heal_when_a_hero_is_low()
+        public void It_holds_Ability_currency_for_a_heal_when_a_hero_is_low()
         {
             var (healthy, hk) = ReserveBoard();
             var spent = new HeroBot(1).Decide(healthy);
@@ -91,7 +91,7 @@ namespace Convergence.Tests
             Assert.That(BattleEngine.GetSlotStatus(s, Hero(s, "cleric").Id, 0), Is.EqualTo(SlotStatus.Unaffordable), "the heal needs 2 segments");
             var held = new HeroBot(1).Decide(s);
             Assert.That(held, Is.Not.TypeOf<UseSlotCommand>(), "a low knight: the segment is kept towards the heal");
-            Assert.That(s.PartyMana, Is.EqualTo(BattleConfig.MomentumSegmentPoints));
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(BattleConfig.AbilityCurrencySegmentPoints));
         }
 
         [TestCase(0f)]
@@ -101,7 +101,7 @@ namespace Convergence.Tests
             var db = Real;
             var save = Convergence.Meta.Progression.NewGame(db, "Momentum");
             var setup = Convergence.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, 11);
-            setup.ActionEconomy = ActionEconomy.Momentum;
+            setup.ActionEconomy = ActionEconomy.SharedBar;
             int refusals = 0;
             var final = BotRunner.Play(db, setup, new HeroBot(11, randomness), 3000, (cmd, ev, st) =>
             {
@@ -109,7 +109,7 @@ namespace Convergence.Tests
                 bool acted = ev.Exists(e => e is PlayerControlEvent || e is BattleEndedEvent);
                 if (!acted || ev.OfType<AbilityRefusedEvent>().Any()) refusals++;
             });
-            Assert.That(final.ActionEconomy, Is.EqualTo(ActionEconomy.Momentum));
+            Assert.That(final.ActionEconomy, Is.EqualTo(ActionEconomy.SharedBar));
             Assert.That(final.IsOver, Is.True, "the bot finished the stage");
             Assert.That(refusals, Is.EqualTo(0), "no command the bot sent was refused");
         }

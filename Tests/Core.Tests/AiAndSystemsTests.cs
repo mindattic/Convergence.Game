@@ -69,7 +69,7 @@ namespace Convergence.Tests
             var knight = Hero(s, "knight");
             // Force the boss to step right into the knight's lane.
             s.TurnEntryOf(boss.Id).Ip = BattleConfig.BarLength - 1;
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             AssertInvariants(s);
             if (boss.Pos == new Coord(1, 0)) Assert.That(knight.Pos, Is.EqualTo(new Coord(0, 1)));
         }
@@ -82,12 +82,12 @@ namespace Convergence.Tests
             db.Abilities["charge_bolt"].BaseDamage = 5;
             var (s, _) = Battle(db, Stage(("witch", 0, 0)), ("knight", 4, 0), ("cleric", 5, 7));
             s.TurnEntryOf(Enemy(s, "witch").Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var q = ev.OfType<CastQueuedEvent>().Single();
             Assert.That(q.LineTiles, Is.Not.Null);
             Assert.That(q.LineTiles, Does.Contain(new Coord(4, 0)));
             var all = new List<BattleEvent>();
-            for (int i = 0; i < 6 && !all.Any(e => e is AbilityResolvedEvent); i++) all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+            for (int i = 0; i < 6 && !all.Any(e => e is AbilityResolvedEvent); i++) all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             Assert.That(all.Any(e => e is DamagedEvent d && d.TargetId == Hero(s, "knight").Id), Is.True);
         }
 
@@ -103,13 +103,13 @@ namespace Convergence.Tests
                 setup.Party.Add(new HeroSpec { ClassId = "mage", Start = new Coord(3, 7), Bar = new List<string> { "meteor" } });
                 setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(0, 0) });
                 var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
-                GrantMana(s, 2);
+                GrantAbilityCurrency(s, 2);
                 var mage = Hero(s, "mage");
                 BattleEngine.Apply(s, new UseSlotCommand { HeroId = mage.Id, Slot = 0, Target = new Coord(3, 5) });
                 if (s.CastEntryOf(mage.Id) == null) continue;
                 var wolf = Enemy(s, "wolf");
                 s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-                var ev = BattleEngine.Apply(s, new ShieldCommand());
+                var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 sawClutch = ev.Any(e => e is ClutchEvent);
             }
             Assert.That(sawClutch, Is.True, "a 20% clutch should proc within 80 seeded hits");
@@ -123,20 +123,20 @@ namespace Convergence.Tests
             s.TurnEntryOf(Enemy(s, "wolf").Id).Ip = BattleConfig.BarLength - BattleEngine.TurnRatePerTick(s, Enemy(s, "wolf")) * 10; // GG-T311: a 1 s gap, room for a drag
             var k = Hero(s, "knight");
             var ev = Turn(s, new MoveCommand { HeroId = k.Id, Path = P((5, 6)), TimeLeftSeconds = 3.9f });
-            Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.Mana100s), Is.EqualTo(3));
+            Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.AbilityCurrency100s), Is.EqualTo(3));
         }
 
         [Test]
         public void Mage_robe_seeds_battle_start_orbs_and_gear_resistance_applies()
         {
             var db = Mini();
-            db.Items["robe"] = new ItemDef { Id = "robe", Name = "Mage Robe", Type = ItemType.Equipment, Slot = EquipmentSlot.Torso, BattleStartMana100s = 2, Resistances = { [DamageType.Fire] = 0.5f } };
+            db.Items["robe"] = new ItemDef { Id = "robe", Name = "Mage Robe", Type = ItemType.Equipment, Slot = EquipmentSlot.Torso, BattleStartAbilityCurrency100s = 2, Resistances = { [DamageType.Fire] = 0.5f } };
             var setup = new BattleSetup { Stage = Stage(("tank", 0, 0)), Seed = 3, UnlockedSlots = 2 };
             setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(5, 7), EquippedItemIds = { "robe" } });
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(4, 7) });
             setup.Party[0].Bar.Add("fireball");
             var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
-            Assert.That(ManaIn(s), Is.EqualTo(2 * BattleConfig.ManaPointsPerCost), "each start orb is 100 points in the party pool");
+            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(2 * BattleConfig.AbilityCurrencyPointsPerCost), "each start orb is 100 points in the party pool");
             Assert.That(Hero(s, "knight").ResistanceMultiplier(DamageType.Fire), Is.EqualTo(0.5f).Within(1e-3));
         }
 
@@ -164,7 +164,7 @@ namespace Convergence.Tests
             var tank = Enemy(s, "tank");
             tank.Hp = tank.MaxHp / 3;
             var all = new List<BattleEvent>();
-            for (int i = 0; i < 30; i++) all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+            for (int i = 0; i < 30; i++) all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             Assert.That(all.OfType<BossPhaseEvent>(), Has.Exactly(1).Items);
             Assert.That(all.Any(e => e is HastenedEvent h && h.UnitId == tank.Id), Is.True);
         }
@@ -182,7 +182,7 @@ namespace Convergence.Tests
             Assert.That(BattleEngine.IsArmored(s, segs.Last()), Is.False);
             var headBefore = head.Pos;
             s.TurnEntryOf(head.Id).Ip = BattleConfig.BarLength - 1;
-            BattleEngine.Apply(s, new ShieldCommand());
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             if (head.Pos != headBefore) Assert.That(segs[0].Pos, Is.EqualTo(headBefore));
             AssertInvariants(s);
         }
@@ -196,7 +196,7 @@ namespace Convergence.Tests
             db.Classes["wolf"].MoveRange = 0;
             var (s, _) = Battle(db, Stage(("wolf", 2, 2)), ("knight", 2, 7), ("cleric", 5, 7));
             s.TurnEntryOf(Enemy(s, "wolf").Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var placed = ev.OfType<TrapPlacedEvent>().Single();
             var k = Hero(s, "knight");
             k.Pos = placed.At + (placed.At.Y < 7 ? Coord.Down : Coord.Up);
@@ -210,7 +210,7 @@ namespace Convergence.Tests
         public void Mug_steals_and_hits_exactly_once_per_target()
         {
             var db = Mini();
-            db.Abilities["mug"] = new AbilityDef { Id = "mug", Name = "Mug", Kind = AbilityKind.Skill, StealsMana = true, BaseDamage = 10, DamageType = DamageType.Physical, Shape = TargetShape.Cross, Radius = 1, Mode = TargetMode.Auto, Filter = TargetFilter.EnemyOnly };
+            db.Abilities["mug"] = new AbilityDef { Id = "mug", Name = "Mug", Kind = AbilityKind.Skill, StealsAbilityCurrency = true, BaseDamage = 10, DamageType = DamageType.Physical, Shape = TargetShape.Cross, Radius = 1, Mode = TargetMode.Auto, Filter = TargetFilter.EnemyOnly };
             var (s, _) = Battle(db, Stage(("tank", 2, 2)), ("knight", 2, 3), ("cleric", 5, 7));
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "mug" };
@@ -237,7 +237,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("tank", 2, 2)), ("knight", 5, 7), ("mage", 4, 7));
             var m = Hero(s, "mage");
             m.Bar[0] = new AbilitySlot { AbilityId = "frost" };
-            GrantMana(s, 2);
+            GrantAbilityCurrency(s, 2);
             var tank = Enemy(s, "tank");
             Turn(s, new UseSlotCommand { HeroId = m.Id, Slot = 0, Target = new Coord(2, 2) });
             Assert.That(tank.HasBuff("frozen"), Is.True, "still frozen after the casting action");
@@ -264,7 +264,7 @@ namespace Convergence.Tests
             c.Bar[0] = new AbilitySlot { ItemId = "potion", Charges = 3, MaxCharges = 9 };
             var second = BattleEngine.Apply(s, new UseSlotCommand { HeroId = c.Id, Slot = 0, Target = c.Pos });
             Assert.That(second.Any(e => e is TurnStartedEvent), Is.True);
-            Assert.That(second.OfType<ManaGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.Mana100s), Is.EqualTo(2));
+            Assert.That(second.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.AbilityCurrency100s), Is.EqualTo(2));
         }
 
 
@@ -360,7 +360,7 @@ namespace Convergence.Tests
             var tank = Enemy(s, "tank");
             for (int i = 0; i < 4; i++)
             {
-                GrantMana(s, 2);
+                GrantAbilityCurrency(s, 2);
                 m.ActedThisWindow = false; // GG-T308: one cast a window — this test is about stacking, not the window
                 BattleEngine.Apply(s, new UseSlotCommand { HeroId = m.Id, Slot = 0, Target = tank.Pos });
             }
@@ -380,7 +380,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void An_attacker_on_the_amplifier_strikes_harder_adds_mana_charge_and_uses_it_up()
+        public void An_attacker_on_the_amplifier_strikes_harder_adds_ability_currency_charge_and_uses_it_up()
         {
             int Hit(bool amp)
             {
@@ -392,7 +392,7 @@ namespace Convergence.Tests
                 if (amp)
                 {
                     Assert.That(ev.OfType<AmplifierUsedEvent>(), Has.Exactly(1).Items);
-                    Assert.That(ev.Any(e => e is ManaGainedEvent o && o.Reason == "amplifier" && ManaEconomyTests.IsDampedFrom(o.Amount, BattleConfig.AmplifierCharge)), Is.True);
+                    Assert.That(ev.Any(e => e is AbilityCurrencyGainedEvent o && o.Reason == "amplifier" && AbilityCurrencyEconomyTests.IsDampedFrom(o.Amount, BattleConfig.AmplifierCharge)), Is.True);
                     Assert.That(s.Amplifier == null || ev.OfType<AmplifierSpawnedEvent>().Any(), Is.True);
                 }
                 return ev.OfType<DamagedEvent>().Where(d => d.SourceId == knight.Id).Sum(d => d.Amount);
@@ -458,7 +458,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("wolf", 2, 2)), ("knight", 2, 5), ("cleric", 5, 7));
             var wolf = Enemy(s, "wolf");
             s.Amplifier = new Coord(2, 3); // on the wolf's path to the knight
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var moved = ev.OfType<AmplifierMovedEvent>().FirstOrDefault();
             Assert.That(moved, Is.Not.Null);
             Assert.That(moved.From, Is.EqualTo(new Coord(2, 3)));
@@ -564,7 +564,7 @@ namespace Convergence.Tests
             remains.LevelStats = Formulas.StatsAtLevel(remains.Def, 1); remains.MaxHp = remains.Hp = 10;
             s.Units.Add(remains);
             s.Timeline.Add(new TimelineEntry { Id = s.NextEntryId++, Kind = TimelineKind.Turn, OwnerId = remains.Id, Ip = 990 });
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var rose = ev.OfType<RoseAgainEvent>().SingleOrDefault();
             Assert.That(rose, Is.Not.Null);
             var risen = s.UnitById(rose.UnitId);
@@ -603,7 +603,7 @@ namespace Convergence.Tests
             egg.LevelStats = Formulas.StatsAtLevel(egg.Def, 3); egg.MaxHp = egg.Hp = 5;
             s.Units.Add(egg);
             s.Timeline.Add(new TimelineEntry { Id = s.NextEntryId++, Kind = TimelineKind.Turn, OwnerId = egg.Id, Ip = 990 });
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var hatched = ev.OfType<EggHatchedEvent>().SingleOrDefault();
             Assert.That(hatched, Is.Not.Null);
             var u = s.UnitById(hatched.UnitId);

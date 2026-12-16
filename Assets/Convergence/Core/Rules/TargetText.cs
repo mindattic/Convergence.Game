@@ -68,7 +68,7 @@ namespace Convergence.Core.Rules
             var upTo = ("tiles", (object)Cells(a.Shape, a.Radius));
             if (a.Shape == TargetShape.AllEnemies) return c.Ui("aim/who/every-foe", only);
             if (a.Shape == TargetShape.AllAllies) return c.Ui("aim/who/every-ally", only);
-            if (a.GrantsMana100s > 0 && a.BaseDamage <= 0 && a.BaseHeal <= 0 && string.IsNullOrEmpty(a.ApplyBuff)) return c.Ui("aim/who/mana");
+            if (a.GrantsAbilityCurrency100s > 0 && a.BaseDamage <= 0 && a.BaseHeal <= 0 && string.IsNullOrEmpty(a.ApplyBuff)) return c.Ui("aim/who/mana");
             if (a.Tame > 0f) return c.Ui("aim/who/tame");
             if (a.StealsBoon) return c.Ui("aim/who/steals-boon");
             if (a.RedirectsDebuffs) return c.Ui("aim/who/redirects-debuff");

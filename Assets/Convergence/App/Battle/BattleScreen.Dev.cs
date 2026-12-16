@@ -8,14 +8,14 @@ namespace Convergence.App
     /// <summary>
     /// GG-T1938: the pause menu's Developer cheats, shown only while Settings &gt; Developer &gt; Cheats is on. Kill all enemies
     /// and Full heal go through the battle engine (<see cref="DevCheatCommand"/>) and play out like any command, so the
-    /// last foe's fall runs the normal victory flow; Win battle is <see cref="DevWin"/>; Fill mana is <see cref="DevGiveMana"/>.
+    /// last foe's fall runs the normal victory flow; Win battle is <see cref="DevWin"/>; Fill mana is <see cref="DevGiveAbilityCurrency"/>.
     /// Instant turns (GG-T1967) sets <see cref="Tween.Instant"/> for each playback beat (see Play): only the visuals skip, the
     /// engine's events are the same and the end-of-playback SyncAll draws the true state.
     /// </summary>
     public sealed partial class BattleScreen
     {
         /// <summary>Hundreds of points Fill mana pours in: more than any meter holds, so every spell meter tops out.</summary>
-        private const int DevFillMana100s = 999;
+        private const int DevFillAbilityCurrency100s = 999;
 
         /// <summary>GG-T2758 (scenario <c>open: "win:trust"</c>): fills the standing wanderer's trust gauge. False while no
         /// wanderer stands on the board yet.</summary>
@@ -62,7 +62,7 @@ namespace Convergence.App
             Row(UiText.Get("pause-dev/shard"), "", "pause-dev-shard", () => Engine(DevCheat.DropShard)); // GG-T3111
             Row(UiText.Get("pause-dev/magic-shard"), "", "pause-dev-magic-shard", () => Engine(DevCheat.DropMagicShard)); // GG-T3125
             Row(UiText.Get("pause-dev/shard-combo"), "", "pause-dev-shard-combo", () => Engine(DevCheat.ShardComboRig)); // GG-T3145
-            Row(UiText.Get("pause-dev/mana"), "", "pause-dev-mana", () => DevGiveMana(DevFillMana100s));
+            Row(UiText.Get("pause-dev/mana"), "", "pause-dev-mana", () => DevGiveAbilityCurrency(DevFillAbilityCurrency100s));
             float speed = Tween.Speed;
             int at = Array.FindIndex(DevOptions.CheatSpeeds, v => Math.Abs(v - speed) < 0.01f);
             float next = DevOptions.CheatSpeeds[(at + 1) % DevOptions.CheatSpeeds.Length];

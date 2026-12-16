@@ -18,7 +18,7 @@ namespace Convergence.Meta
     /// <item>Broken Mana Orbs no longer drop and the Manasmith no longer restores them.</item>
     /// </list>
     /// </summary>
-    public static class ManaRewards
+    public static class AbilityCurrencyRewards
     {
         /// <summary>Mana Shards a milestone theme's first full clear pays in place of its orb.</summary>
         public const int MilestoneShards = 3;

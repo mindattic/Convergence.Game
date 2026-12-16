@@ -67,7 +67,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("wolf", 2, 2), ("tank", 4, 5)), ("knight", 0, 0), ("mage", 5, 7));
             var mage = Hero(s, "mage");
             mage.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
-            s.SetPartyMana(s.SpellPrice(mage, 0)); // §3.1.0: the pool holds its price, so the bot may cast it
+            s.SetPartyAbilityCurrency(s.SpellPrice(mage, 0)); // §3.1.0: the pool holds its price, so the bot may cast it
 
             var bot1 = new HeroBot(12345, randomness: 0f) { SkillLevel = 50f };
             var bot2 = new HeroBot(12345, randomness: 0f) { SkillLevel = 50f };
@@ -107,7 +107,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("wolf", 2, 2), ("tank", 3, 5)), ("knight", 0, 0), ("mage", 5, 7));
             var mage = Hero(s, "mage");
             mage.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
-            s.SetPartyMana(s.SpellPrice(mage, 0) - pointsShort);
+            s.SetPartyAbilityCurrency(s.SpellPrice(mage, 0) - pointsShort);
 
             for (int seed = 1; seed <= 40; seed++)
             {
@@ -135,7 +135,7 @@ namespace Convergence.Tests
                     if (ability.Mode != TargetMode.Auto)
                         Assert.That(BattleEngine.ValidTargets(s, uc.HeroId, uc.Slot), Does.Contain(uc.Target));
                     break;
-                case ShieldCommand _:
+                case ForfeitTurnForAbilityCurrencyCommand _:
                     break;
                 default:
                     Assert.Fail($"Unexpected command type {cmd?.GetType()}");
@@ -157,7 +157,7 @@ namespace Convergence.Tests
                     Assert.That(ub.Slot, Is.EqualTo(ua.Slot));
                     Assert.That(ub.Target, Is.EqualTo(ua.Target));
                     break;
-                case ShieldCommand _ when b is ShieldCommand _:
+                case ForfeitTurnForAbilityCurrencyCommand _ when b is ForfeitTurnForAbilityCurrencyCommand _:
                     break;
                 default:
                     Assert.Fail($"Mismatched commands {a} vs {b}");
@@ -205,7 +205,7 @@ namespace Convergence.Tests
         {
             // Same end, same pincer: one L-path crosses a pickup, the other doesn't.
             var db = Mini();
-            db.Pickups["pk"] = new PickupDef { Id = "pk", Name = "Charm", Weight = 1, Mana100s = 1 };
+            db.Pickups["pk"] = new PickupDef { Id = "pk", Name = "Charm", Weight = 1, AbilityCurrency100s = 1 };
             var (s, _) = Battle(db, Stage(("goblin", 3, 3)), ("cleric", 2, 3), ("knight", 5, 4));
             s.Pickups.Add(new Pickup { Id = s.NextPickupId++, PickupId = "pk", At = new Coord(4, 4), ActionsLeft = 99 });
             var knight = Hero(s, "knight");

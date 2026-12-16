@@ -10,10 +10,10 @@ table (the docs/TURN_MODES.md metrics, all listed stages pooled), plus a per-sta
     python tools/turn_modes.py                              # AnyHeroEveryTurn (Mode A), both bots, difficulty 5 and 10
     python tools/turn_modes.py --modes AnyHeroEveryTurn --per-stage --label baseline   # the Mode A re-baseline (GG-T3337)
     python tools/turn_modes.py --modes PartyWindow,AnyHeroEveryTurn --bots smart --seeds 1-30
-    python tools/turn_modes.py --economies Today,Momentum   # both action-economy arms (GG-T3339)
+    python tools/turn_modes.py --economies Today,SharedBar   # both action-economy arms (GG-T3339)
     python tools/turn_modes.py --dry-run                    # print the dotnet commands and env, run nothing
     python tools/turn_modes.py --table artifacts/turn-modes/2026-11-24   # re-print the table from gathered JSONs
-    python tools/turn_modes.py --ab Today,Momentum --label ab   # the paired A/B and its pass bands (GG-T3344)
+    python tools/turn_modes.py --ab Today,SharedBar --label ab   # the paired A/B and its pass bands (GG-T3344)
     python tools/turn_modes.py --table artifacts/turn-modes/2026-12-17-ab  # re-print the table and the A/B bands
 
 The soak knobs it sets (HeldTurnSoakReport): CONVERGENCE_TURN_MODE, CONVERGENCE_ACTION_ECONOMY, CONVERGENCE_DIFFICULTY, CONVERGENCE_SOAK_STAGES (the
@@ -48,7 +48,7 @@ PROJ = os.path.join(ROOT, "Tests", "Core.Tests", "Core.Tests.csproj")
 CAMPAIGN = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "campaign.json")
 
 MODES = ("PartyWindow", "AnyHeroEveryTurn", "UnmovedThisRound", "HeroTimeline")
-ECONOMIES = ("Today", "Momentum")
+ECONOMIES = ("Today", "SharedBar")
 # The soak's own test-case labels: "smart" is the greedy HeroBot (randomness 0).
 BOTS = {"smart": "greedy", "casual": "casual"}
 DIFFICULTIES = (5, 10)
@@ -63,7 +63,7 @@ SEEDS = (1, 2, 3)
 AB_SEEDS = "1-30"
 
 # GG-T3344 (epic GG-T3335 decision 6): the A/B pass bands, as data. "base" is the first --ab arm (Today), "arm" the
-# second (Momentum). Each band is judged per mode x bot x difficulty and passes only when every one of its checks does.
+# second (SharedBar). Each band is judged per mode x bot x difficulty and passes only when every one of its checks does.
 AB_BANDS = (
     {"id": "a", "name": "Ability use goes up", "check": "uses_up",
      "rule": "arm's ability uses per party turn (all stages): 95% CI low end above base's mean"},
@@ -190,7 +190,7 @@ def parse_args(argv):
     p.add_argument("--per-stage", action="store_true", help="also print a per-stage win-rate table")
     p.add_argument("--dry-run", action="store_true", help="print each dotnet command and its env, run nothing")
     p.add_argument("--table", metavar="DIR", help="only print the table (and the A/B bands) from the JSONs already gathered in DIR")
-    p.add_argument("--ab", metavar="BASE,ARM", help="paired A/B of two economies, e.g. Today,Momentum, with the pass bands (GG-T3344)")
+    p.add_argument("--ab", metavar="BASE,ARM", help="paired A/B of two economies, e.g. Today,SharedBar, with the pass bands (GG-T3344)")
     a = p.parse_args(argv)
     a.modes = csv(a.modes)
     a.economies = csv(a.economies)
@@ -200,7 +200,7 @@ def parse_args(argv):
     if a.ab is not None:
         a.ab = csv(a.ab)
         if len(a.ab) != 2 or a.ab[0] == a.ab[1]:
-            p.error("--ab takes two different economies, base first (e.g. Today,Momentum)")
+            p.error("--ab takes two different economies, base first (e.g. Today,SharedBar)")
         a.economies = list(a.ab)
     try:
         a.seeds = seeds(a.seeds or (AB_SEEDS if a.ab else ",".join(map(str, SEEDS))))
@@ -287,7 +287,7 @@ def load(out, paths=None):
 
 def cell(row, key, fmt, column):
     if column == "guard forced/chosen":
-        return f"{row.get('guardsForced', 0)}/{row.get('guardsChosen', 0)}"
+        return f"{row.get('forfeitTurnForAbilityCurrencyForced', 0)}/{row.get('forfeitTurnForAbilityCurrencyChosen', 0)}"
     if column == "skill/spell/item":
         u = row.get("uses", {})
         return f"{u.get('Skill', 0)}/{u.get('Spell', 0)}/{u.get('Item', 0)}"
@@ -312,7 +312,7 @@ def cell(row, key, fmt, column):
         ranks = row.get("comboRanks")
         return "-" if ranks is None else " ".join(f"{k}:{v}" for k, v in ranks.items()) or "0"
     if column == "mana pincer/kill/guard/weak/other":
-        m = row.get("manaBySource")
+        m = row.get("abilityCurrencyBySource")
         return "-" if m is None else "/".join(str(m.get(k, 0)) for k in ("pincer", "kill", "guard", "weak", "other"))
     v = row.get(key)
     return "-" if v is None else fmt.format(v)

@@ -45,7 +45,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 4 && wolf.Alive && k.Alive; i++)
             {
                 s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             }
             return (k, wolf, all);
         }

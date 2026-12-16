@@ -274,10 +274,10 @@ namespace Convergence.Core.Battle
                     foreach (var u in RuleUnitsOf(e, ctx)) if (u.Alive) ApplyBuff(u, buff, buff.Duration);
                     break;
                 }
-                case RuleEffectKind.GrantMana100s:
+                case RuleEffectKind.GrantAbilityCurrency100s:
                     foreach (var u in RuleUnitsOf(e, ctx))
                         if (u.Alive && u.IsHero)
-                            GrantMana100s(e.Amount, u.Id, "rule:" + (ctx.Rule ?? ctx.Event ?? ctx.Ability));
+                            GrantAbilityCurrency100s(e.Amount, u.Id, "rule:" + (ctx.Rule ?? ctx.Event ?? ctx.Ability));
                     break;
                 case RuleEffectKind.MoveUnits: MoveUnits(e, ctx); break;
                 case RuleEffectKind.Schedule: ScheduleRuleEvent(e, ctx); break;
@@ -301,7 +301,7 @@ namespace Convergence.Core.Battle
                 {
                     Unit hero = null;
                     foreach (var u in RuleUnitsOf(e, ctx)) if (u.Alive && u.IsHero) { hero = u; break; }
-                    if (hero != null && e.Amount > 0) EarnMana(e.Amount, hero.Id, "rule:" + (ctx.State ?? ctx.Rule ?? ctx.Event ?? ctx.Ability));
+                    if (hero != null && e.Amount > 0) EarnAbilityCurrency(e.Amount, hero.Id, "rule:" + (ctx.State ?? ctx.Rule ?? ctx.Event ?? ctx.Ability));
                     break;
                 }
                 case RuleEffectKind.SetFlag:

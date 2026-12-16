@@ -15,7 +15,7 @@ namespace Convergence.Tests
     /// spending it does not end the turn, heroes have no cooldowns, and only pincers, kills, weak hits and Guard fill it.
     /// The Today arm is unchanged.
     /// </summary>
-    public class MomentumArmTests
+    public class SharedBarArmTests
     {
         /// <summary>Mini content plus Weaken Armor (a 1-segment skill with a cooldown Today) and Scorch (a fire skill).</summary>
         private static ContentDb Db()
@@ -23,7 +23,7 @@ namespace Convergence.Tests
             var db = Mini();
             db.Abilities["weaken_armor"] = new AbilityDef
             {
-                Id = "weaken_armor", Name = "Weaken Armor", Kind = AbilityKind.Skill, CooldownTurns = 3, Momentum = 1, BaseDamage = 1,
+                Id = "weaken_armor", Name = "Weaken Armor", Kind = AbilityKind.Skill, CooldownTurns = 3, AbilityCurrencyCost = 1, BaseDamage = 1,
                 DamageType = DamageType.Physical, Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly,
             };
             db.Abilities["scorch"] = new AbilityDef
@@ -54,23 +54,23 @@ namespace Convergence.Tests
         [Test]
         public void The_bar_opens_with_its_start_segments_and_holds_its_segments()
         {
-            var s = Create(Db(), ActionEconomy.Momentum);
-            Assert.That(s.PartyMana, Is.EqualTo(BattleConfig.MomentumStartSegments * BattleConfig.MomentumSegmentPoints));
-            Assert.That(s.PartyManaCapacity, Is.EqualTo(BattleConfig.MomentumSegments * BattleConfig.MomentumSegmentPoints));
-            Assert.That(Create(Db(), ActionEconomy.Today).PartyManaCapacity, Is.EqualTo(BattleConfig.PartyManaCapacity));
+            var s = Create(Db(), ActionEconomy.SharedBar);
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(BattleConfig.AbilityCurrencyStartSegments * BattleConfig.AbilityCurrencySegmentPoints));
+            Assert.That(s.PartyAbilityCurrencyCapacity, Is.EqualTo(BattleConfig.AbilityCurrencySegments * BattleConfig.AbilityCurrencySegmentPoints));
+            Assert.That(Create(Db(), ActionEconomy.Today).PartyAbilityCurrencyCapacity, Is.EqualTo(BattleConfig.PartyAbilityCurrencyCapacity));
         }
 
         [Test]
         public void An_ability_then_a_move_on_the_same_turn()
         {
-            var s = Create(Db(), ActionEconomy.Momentum);
+            var s = Create(Db(), ActionEconomy.SharedBar);
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "weaken_armor" };
             int turns = s.Results.TurnsEnded;
 
             var used = BattleEngine.Apply(s, Weaken(s, k));
             Assert.That(Refused(used), Is.False);
-            Assert.That(used.OfType<SpellManaSpentEvent>().Sum(e => e.Points), Is.EqualTo(BattleConfig.MomentumSegmentPoints), "1 segment");
+            Assert.That(used.OfType<SpellAbilityCurrencySpentEvent>().Sum(e => e.Points), Is.EqualTo(BattleConfig.AbilityCurrencySegmentPoints), "1 segment");
             Assert.That(TurnRules.HasActed(s, k), Is.False, "spending Momentum is not the hero's action");
             Assert.That(used.OfType<PlayerControlEvent>().Any(p => p.NewWindow), Is.False, "the party turn stays open");
 
@@ -88,63 +88,63 @@ namespace Convergence.Tests
             var db = Db();
             db.Abilities["meditate"] = new AbilityDef
             {
-                Id = "meditate", Name = "Meditate", Kind = AbilityKind.Skill, Momentum = 1, GrantsMana100s = 1, SpendsTurn = true,
+                Id = "meditate", Name = "Meditate", Kind = AbilityKind.Skill, AbilityCurrencyCost = 1, GrantsAbilityCurrency100s = 1, SpendsTurn = true,
                 Shape = TargetShape.Self, Mode = TargetMode.Auto, Filter = TargetFilter.Any,
             };
-            var s = Create(db, ActionEconomy.Momentum);
+            var s = Create(db, ActionEconomy.SharedBar);
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "meditate" };
-            int before = s.PartyMana;
+            int before = s.PartyAbilityCurrency;
 
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = k.Pos });
             Assert.That(Refused(ev), Is.False);
-            Assert.That(ev.OfType<SpellManaSpentEvent>().Sum(e => e.Points), Is.EqualTo(0), "costs no Momentum");
-            Assert.That(s.PartyMana, Is.EqualTo(before + BattleConfig.MomentumSegmentPoints), "a full segment");
+            Assert.That(ev.OfType<SpellAbilityCurrencySpentEvent>().Sum(e => e.Points), Is.EqualTo(0), "costs no Momentum");
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(before + BattleConfig.AbilityCurrencySegmentPoints), "a full segment");
             Assert.That(TurnRules.HasActed(s, k), Is.True, "it is the hero's action");
         }
 
         [Test]
         public void Two_abilities_then_a_move()
         {
-            var s = Create(Db(), ActionEconomy.Momentum);
+            var s = Create(Db(), ActionEconomy.SharedBar);
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "weaken_armor" };
-            GrantMana(s, 1);
+            GrantAbilityCurrency(s, 1);
 
             Assert.That(Refused(BattleEngine.Apply(s, Weaken(s, k))), Is.False);
             Assert.That(Refused(BattleEngine.Apply(s, Weaken(s, k))), Is.False, "no cooldown stops the second use");
-            Assert.That(s.PartyMana, Is.EqualTo(0));
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(0));
             Assert.That(Refused(BattleEngine.Apply(s, new MoveCommand { HeroId = k.Id, Path = P((0, 6)) })), Is.False);
             Assert.That(k.Pos, Is.EqualTo(new Coord(0, 6)));
         }
 
         [Test]
-        public void Refused_when_short_of_momentum()
+        public void Refused_when_short_of_ability_currency()
         {
-            var s = Create(Db(), ActionEconomy.Momentum);
+            var s = Create(Db(), ActionEconomy.SharedBar);
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "weaken_armor" };
-            s.SetPartyMana(BattleConfig.MomentumSegmentPoints - 1);
+            s.SetPartyAbilityCurrency(BattleConfig.AbilityCurrencySegmentPoints - 1);
 
             Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.Unaffordable));
             var ev = BattleEngine.Apply(s, Weaken(s, k));
             Assert.That(ev.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("no-momentum"));
-            Assert.That(s.PartyMana, Is.EqualTo(BattleConfig.MomentumSegmentPoints - 1), "nothing spent");
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(BattleConfig.AbilityCurrencySegmentPoints - 1), "nothing spent");
             Assert.That(ProseText.UiIds, Does.Contain("refuse/no-momentum"));
         }
 
         [Test]
         public void An_unseeded_price_reads_as_one_segment()
         {
-            var s = Create(Db(), ActionEconomy.Momentum);
-            Assert.That(TurnRules.MomentumPrice(s, new AbilityDef { Momentum = 0 }), Is.EqualTo(1));
-            Assert.That(TurnRules.MomentumPrice(s, new AbilityDef { Momentum = 3 }), Is.EqualTo(3));
+            var s = Create(Db(), ActionEconomy.SharedBar);
+            Assert.That(TurnRules.AbilityCurrencyPrice(s, new AbilityDef { AbilityCurrencyCost = 0 }), Is.EqualTo(1));
+            Assert.That(TurnRules.AbilityCurrencyPrice(s, new AbilityDef { AbilityCurrencyCost = 3 }), Is.EqualTo(3));
         }
 
         [Test]
         public void No_hero_cooldown_is_set()
         {
-            var m = Create(Db(), ActionEconomy.Momentum);
+            var m = Create(Db(), ActionEconomy.SharedBar);
             var k = Hero(m, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "weaken_armor" };
             BattleEngine.Apply(m, Weaken(m, k));
@@ -162,25 +162,25 @@ namespace Convergence.Tests
         [Test]
         public void An_item_still_spends_a_stack()
         {
-            var s = Create(Db(), ActionEconomy.Momentum);
+            var s = Create(Db(), ActionEconomy.SharedBar);
             var c = Hero(s, "cleric");
             c.Bar[0] = new AbilitySlot { ItemId = "potion", Charges = 3, MaxCharges = 9 };
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = c.Id, Slot = 0, Target = c.Pos });
             Assert.That(Refused(ev), Is.False);
             Assert.That(c.Bar[0].Charges, Is.EqualTo(2), "a stack used");
-            Assert.That(s.PartyMana, Is.EqualTo(0), "and its synthesized ability priced 1 segment");
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(0), "and its synthesized ability priced 1 segment");
         }
 
         [Test]
         public void Foe_cooldowns_are_unchanged()
         {
-            var setup = new BattleSetup { Stage = Stage(("templar00", 5, 0)), Seed = 7, UnlockedSlots = 5, ActionEconomy = ActionEconomy.Momentum };
+            var setup = new BattleSetup { Stage = Stage(("templar00", 5, 0)), Seed = 7, UnlockedSlots = 5, ActionEconomy = ActionEconomy.SharedBar };
             setup.Party.Add(new HeroSpec { ClassId = "paladin", Start = new Coord(0, 7) });
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(2, 7) });
             var s = BattleEngine.Create(Real, setup, new List<BattleEvent>());
             var templar = s.Units.Single(u => u.Def.Id == "templar00");
             for (int i = 0; i < 12 && !s.IsOver && !s.Timeline.Any(e => e.IsCharge && e.OwnerId == templar.Id); i++)
-                BattleEngine.Apply(s, new ShieldCommand());
+                BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(s.Timeline.Any(e => e.IsCharge && e.OwnerId == templar.Id), "the templar charged Smite");
             Assert.That(templar.Cooldowns.TryGetValue("charge_smite", out var cd) && cd > 0, "and Smite is recharging");
         }
@@ -190,16 +190,16 @@ namespace Convergence.Tests
         {
             var db = Db();
             db.Classes["tank"].Resistances[DamageType.Fire] = 1.5f;
-            var s = Create(db, ActionEconomy.Momentum);
+            var s = Create(db, ActionEconomy.SharedBar);
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "scorch" };
             k.Bar[1] = new AbilitySlot { AbilityId = "weaken_armor" };
-            GrantMana(s, 1);
+            GrantAbilityCurrency(s, 1);
 
             var weak = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = Tank(s).Pos });
-            Assert.That(weak.OfType<ManaGainedEvent>().Any(g => g.Reason == TurnRules.WeakHitReason && g.Amount > 0), Is.True);
+            Assert.That(weak.OfType<AbilityCurrencyGainedEvent>().Any(g => g.Reason == TurnRules.WeakHitReason && g.Amount > 0), Is.True);
             var plain = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 1, Target = Tank(s).Pos });
-            Assert.That(plain.OfType<ManaGainedEvent>().Any(g => g.Amount > 0), Is.False, "strike charge is 0 in this arm");
+            Assert.That(plain.OfType<AbilityCurrencyGainedEvent>().Any(g => g.Amount > 0), Is.False, "strike charge is 0 in this arm");
         }
 
         /// <summary>The scripted turn: the knight's skill, then both heroes move, then Guard until the battle has run a while.</summary>
@@ -214,14 +214,14 @@ namespace Convergence.Tests
                 Weaken(s, k),
                 new MoveCommand { HeroId = k.Id, Path = P((0, 6)) },
                 new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 6)) },
-                new ShieldCommand(), new ShieldCommand(), new ShieldCommand(),
+                new ForfeitTurnForAbilityCurrencyCommand(), new ForfeitTurnForAbilityCurrencyCommand(), new ForfeitTurnForAbilityCurrencyCommand(),
             };
             foreach (var cmd in commands)
             {
                 if (s.IsOver) break;
                 foreach (var e in BattleEngine.Apply(s, cmd)) log.AppendLine(e.ToString());
             }
-            log.Append(s.Clock).Append('|').Append(s.PartyMana);
+            log.Append(s.Clock).Append('|').Append(s.PartyAbilityCurrency);
             return log.ToString();
         }
 
@@ -231,7 +231,7 @@ namespace Convergence.Tests
             string first = Play(Db(), ActionEconomy.Today, out var a);
             string again = Play(Db(), ActionEconomy.Today, out _);
             Assert.That(again, Is.EqualTo(first));
-            Assert.That(a.PartyManaCapacity, Is.EqualTo(BattleConfig.PartyManaCapacity));
+            Assert.That(a.PartyAbilityCurrencyCapacity, Is.EqualTo(BattleConfig.PartyAbilityCurrencyCapacity));
 
             // Today's rules held: the skill was the knight's action (its move refused) and set its cooldown.
             var t = Create(Db(), ActionEconomy.Today);
@@ -243,22 +243,22 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_momentum_battle_replays_deterministically()
+        public void A_shared_bar_battle_replays_deterministically()
         {
-            string first = Play(Db(), ActionEconomy.Momentum, out _);
-            string again = Play(Db(), ActionEconomy.Momentum, out _);
+            string first = Play(Db(), ActionEconomy.SharedBar, out _);
+            string again = Play(Db(), ActionEconomy.SharedBar, out _);
             Assert.That(again, Is.EqualTo(first));
         }
 
         [Test]
         public void The_preview_reports_what_an_action_spends()
         {
-            var s = Create(Db(), ActionEconomy.Momentum);
+            var s = Create(Db(), ActionEconomy.SharedBar);
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "weaken_armor" };
             var p = OutcomePreviewer.Preview(s, Weaken(s, k));
-            Assert.That(p.MomentumSpent, Is.EqualTo(BattleConfig.MomentumSegmentPoints));
-            Assert.That(s.PartyMana, Is.EqualTo(BattleConfig.MomentumSegmentPoints), "the preview never touches the battle");
+            Assert.That(p.AbilityCurrencySpent, Is.EqualTo(BattleConfig.AbilityCurrencySegmentPoints));
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(BattleConfig.AbilityCurrencySegmentPoints), "the preview never touches the battle");
         }
     }
 }

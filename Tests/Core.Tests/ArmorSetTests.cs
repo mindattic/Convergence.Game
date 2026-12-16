@@ -47,7 +47,7 @@ namespace Convergence.Tests
                 Assert.That(set.Bonuses.Select(b => b.Pieces), Is.EquivalentTo(new[] { 2, 5 }), set.Id);
                 var five = set.Bonuses.First(b => b.Pieces == 5);
                 Assert.That(ArmorSets.Describe(five), Is.Not.Empty, set.Id);
-                bool special = five.Resistances.Count > 0 || five.PincerDamageBonus > 0 || five.RegenPerTurn > 0 || five.BattleStartMana100s > 0 || five.StartsProtected;
+                bool special = five.Resistances.Count > 0 || five.PincerDamageBonus > 0 || five.RegenPerTurn > 0 || five.BattleStartAbilityCurrency100s > 0 || five.StartsProtected;
                 Assert.That(special, $"{set.Id}'s 5-piece bonus should do more than add stats");
             }
         }
@@ -145,7 +145,7 @@ namespace Convergence.Tests
         [Test]
         public void Describe_names_every_part_of_a_bonus()
         {
-            var b = new SetBonusDef { Pieces = 5, Stats = new Stats { Strength = 3 }, Resistances = { [DamageType.Fire] = 0.6f }, PincerDamageBonus = 0.1f, RegenPerTurn = 2, BattleStartMana100s = 1, StartsProtected = true };
+            var b = new SetBonusDef { Pieces = 5, Stats = new Stats { Strength = 3 }, Resistances = { [DamageType.Fire] = 0.6f }, PincerDamageBonus = 0.1f, RegenPerTurn = 2, BattleStartAbilityCurrency100s = 1, StartsProtected = true };
             var text = ArmorSets.Describe(b, TestKit.Real);
             foreach (var part in new[] { "STR +3", "Fire ×0.6", "Pincer +10%", "Regen 2/turn", "+100 Essence at battle start", "Starts battles Protected" })
                 Assert.That(text, Does.Contain(part));
@@ -191,12 +191,12 @@ namespace Convergence.Tests
         [Test]
         public void A_full_set_with_battle_start_perks_seeds_orbs_and_protection()
         {
-            var db = WithSet(new SetBonusDef { Pieces = 5, BattleStartMana100s = 2, StartsProtected = true });
+            var db = WithSet(new SetBonusDef { Pieces = 5, BattleStartAbilityCurrency100s = 2, StartsProtected = true });
             var bare = BattleWith(db);
             var s = BattleWith(db, Pieces(5));
             Assert.That(Hero(s, "knight").HasBuff("protection"), Is.True);
             Assert.That(Hero(bare, "knight").HasBuff("protection"), Is.False);
-            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, ManaIn(bare) + 2 * BattleConfig.ManaPointsPerCost)));
+            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyAbilityCurrencyCapacity, AbilityCurrencyIn(bare) + 2 * BattleConfig.AbilityCurrencyPointsPerCost)));
         }
 
         [Test]
@@ -213,7 +213,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 6 && k.Gear.ContainsKey(EquipmentSlot.Head); i++)
             {
                 s.TurnEntryOf(s.Units.First(u => u.Def.Id == "wolf" && u.Alive).Id).Ip = BattleConfig.BarLength - 1;
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             }
             Assert.That(k.Gear.ContainsKey(EquipmentSlot.Head), Is.False, "the head piece should have broken");
             Assert.That(k.SetBonuses, Is.Empty);

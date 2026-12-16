@@ -128,11 +128,11 @@ namespace Convergence.Tests
             var (s, _) = Battle(Db(), Stage(("wolf", 0, 0)), ("knight", 5, 7), ("cleric", 3, 7), ("mage", 1, 7));
             WolfIn(s, 30);
             Step(s, Hero(s, "knight"), 1f); // 10 of 30 ticks spent: 2 s left
-            Assert.That(BattleEngine.GuardCharge(s), Is.EqualTo(BattleEngine.GuardChargeFor(2f)));
-            int expected = BattleEngine.DampedCharge(s, BattleEngine.GuardChargeFor(2f));
+            Assert.That(BattleEngine.ForfeitTurnForAbilityCurrencyCharge(s), Is.EqualTo(BattleEngine.ForfeitTurnForAbilityCurrencyChargeFor(2f)));
+            int expected = BattleEngine.DampedCharge(s, BattleEngine.ForfeitTurnForAbilityCurrencyChargeFor(2f));
 
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
-            Assert.That(ev.OfType<ManaGainedEvent>().Single(c => c.Reason == "guard").Amount, Is.EqualTo(expected));
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
+            Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Single(c => c.Reason == "guard").Amount, Is.EqualTo(expected));
             Assert.That(ev.OfType<TurnStartedEvent>().Any(), Is.True, "the cleric and mage gave up their actions: the wolf acts");
             Assert.That(ev.Last() is PlayerControlEvent pc && pc.NewWindow, Is.True);
             Assert.That(s.Units.Any(u => u.IsHero && u.ActedThisWindow), Is.False);
@@ -167,7 +167,7 @@ namespace Convergence.Tests
             Assert.That(BattleEngine.HoldTicks(s, 3f), Is.EqualTo(30), "a forced drop spends it all");
             Assert.That(BattleEngine.HoldTicks(s, 0f), Is.EqualTo(1), "a drag always costs a tick");
             Assert.That(BattleEngine.CommandTicks(s, new UseSlotCommand()), Is.EqualTo((int)System.Math.Round(BattleConfig.HeroActionSeconds * BattleConfig.TicksPerSecond)));
-            Assert.That(BattleEngine.CommandTicks(s, new ShieldCommand()), Is.EqualTo(0));
+            Assert.That(BattleEngine.CommandTicks(s, new ForfeitTurnForAbilityCurrencyCommand()), Is.EqualTo(0));
 
             // GG-T311: no real-time floor — a 0.4 s gap is 0.4 s of hold; a drag never spends less than pickup + a tile.
             WolfIn(s, 4);

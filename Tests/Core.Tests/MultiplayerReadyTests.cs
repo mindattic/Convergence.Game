@@ -57,12 +57,12 @@ namespace Convergence.Tests
             Assert.That(raised.OfType<AbilityRefusedEvent>().Any(r => r.CasterId == knight.Id), Is.True);
 
             // A seat nobody holds cannot even enter the pipeline.
-            session.Submit(new ShieldCommand { Player = new PlayerId(5) });
+            session.Submit(new ForfeitTurnForAbilityCurrencyCommand { Player = new PlayerId(5) });
             session.Step();
             Assert.That(session.State.Results.ActionsTaken, Is.EqualTo(2));
 
             // Party-wide Guard is open to either seat.
-            session.Submit(new ShieldCommand { Player = bob });
+            session.Submit(new ForfeitTurnForAbilityCurrencyCommand { Player = bob });
             session.Step();
             Assert.That(session.State.Results.ActionsTaken, Is.EqualTo(3));
         }
@@ -82,7 +82,7 @@ namespace Convergence.Tests
                 new MoveCommand { Player = bob, HeroId = cleric, Path = P((1, 4)) },
                 new UseSlotCommand { Player = bob, HeroId = cleric, Slot = 0, Target = new Coord(1, 4) },
                 new MoveCommand { Player = ann, HeroId = cleric, Path = P((2, 4)) }, // refused: not ann's hero
-                new ShieldCommand { Player = ann },
+                new ForfeitTurnForAbilityCurrencyCommand { Player = ann },
             };
             foreach (var c in commands)
             {

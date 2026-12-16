@@ -132,9 +132,9 @@ namespace Convergence.App
         public bool CanCommand() => !playing && !ended && !State.IsOver && !dragging && !Paused && !examining;
 
         /// <summary>Dev/automation helper: add n x 100 points to the party mana bar (cheat — development builds only call this).</summary>
-        public void DevGiveMana(int n)
+        public void DevGiveAbilityCurrency(int n)
         {
-            BattleEngine.GainMana(State, n * BattleConfig.ManaPointsPerCost, "dev");
+            BattleEngine.GainAbilityCurrency(State, n * BattleConfig.AbilityCurrencyPointsPerCost, "dev");
             SyncBar();
         }
 
@@ -297,7 +297,7 @@ namespace Convergence.App
         {
             switch (s)
             {
-                case SlotStatus.Unaffordable: return UiText.Get(State != null && TurnRules.UsesMomentum(State) ? "refuse/no-momentum" : "refuse/still-charging");
+                case SlotStatus.Unaffordable: return UiText.Get(State != null && TurnRules.UsesAbilityCurrency(State) ? "refuse/no-momentum" : "refuse/still-charging");
                 case SlotStatus.Cooldown: return UiText.Get("refuse/recharging");
                 case SlotStatus.OutOfCharges: return UiText.Get("refuse/none-left");
                 case SlotStatus.Silenced: return UiText.Get("refuse/silenced");
@@ -666,7 +666,7 @@ namespace Convergence.App
                 }
                 return;
             }
-            if (decision is ShieldCommand) { Advise(CommanderLine("guard", PanelCopy(PanelState.HintGuard))); return; }
+            if (decision is ForfeitTurnForAbilityCurrencyCommand) { Advise(CommanderLine("guard", PanelCopy(PanelState.HintForfeitTurnForAbilityCurrency))); return; }
             var cmd = decision as MoveCommand;
             if (cmd == null || cmd.Path.Count == 0) return;
             var pv = BattleEngine.PreviewMove(State, cmd.HeroId, cmd.Path);

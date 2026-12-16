@@ -92,7 +92,7 @@ namespace Convergence.Core.Battle
             ticksSinceReport++;
             // GG-T673: the mana bar refills slowly with time on the battle clock (a few points every few clock seconds).
             if (BattleConfig.RegenCharge > 0 && S.Clock % (BattleConfig.RegenIntervalSeconds * BattleConfig.TicksPerSecond) == 0)
-                EarnMana(BattleConfig.RegenCharge, -1, "regen");
+                EarnAbilityCurrency(BattleConfig.RegenCharge, -1, "regen");
 
             if (S.PendingSpawns.Count > 0) { BringReinforcementsForward(); ResolvePendingSpawns(); CheckTilesStrict("reinforcements"); }
             if (S.IsOver) return;
@@ -328,11 +328,11 @@ namespace Convergence.Core.Battle
         private void MintTimeBank()
         {
             if (S.PendingTimeBankSeconds <= 0f) return;
-            int n = Math.Min(TurnRules.MaxTimeBankMana100s(S), (int)(S.PendingTimeBankSeconds / BattleConfig.SecondsPerTimeBankMana100)); // §2.13: the mode's cap
+            int n = Math.Min(TurnRules.MaxTimeBankAbilityCurrency100s(S), (int)(S.PendingTimeBankSeconds / BattleConfig.SecondsPerTimeBankAbilityCurrency100)); // §2.13: the mode's cap
             S.PendingTimeBankSeconds = 0f;
             if (n <= 0) return;
-            GrantMana100s(n, -1, "time bank");
-            Callout("banked", -1, ("mana", n * BattleConfig.ManaPointsPerCost));
+            GrantAbilityCurrency100s(n, -1, "time bank");
+            Callout("banked", -1, ("mana", n * BattleConfig.AbilityCurrencyPointsPerCost));
         }
     }
 }

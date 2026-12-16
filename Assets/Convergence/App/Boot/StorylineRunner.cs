@@ -216,10 +216,10 @@ namespace Convergence.App
             foreach (var r in p.Recipes ?? new List<string>()) if (!string.IsNullOrWhiteSpace(r)) s.DiscoveredRecipes.Add(r);
             if (p.CampKits > 0) CampKits.Earn(s, p.CampKits);
             if (p.Food > 0) s.Food = p.Food;
-            if (p.FullMana)
+            if (p.FullAbilityCurrency)
             {
                 TravelRules.SetOut(s);
-                s.CarriedMana = Convergence.Core.Battle.BattleConfig.PartyManaCapacity;
+                s.CarriedAbilityCurrency = Convergence.Core.Battle.BattleConfig.PartyAbilityCurrencyCapacity;
             }
             Codex.Sync(c, s);
             (s.CodexRead ??= new HashSet<string>()).UnionWith(s.Codex);

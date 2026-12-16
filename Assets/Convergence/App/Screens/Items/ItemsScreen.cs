@@ -42,12 +42,12 @@ namespace Convergence.App
             if (i.BaseDamage > 0) parts.Add(UiText.Get("items/atk", ("n", i.BaseDamage)));
             if (i.BaseHealing > 0) parts.Add(UiText.Get("items/heals", ("n", i.BaseHealing)));
             if (i.Durability > 0) parts.Add(UiText.Get("items/durability", ("n", i.Durability)));
-            if (i.BattleStartMana100s > 0) parts.Add(UiText.Get("items/battle-start-mana", ("mana", ManaText.Points(i.BattleStartMana100s * 100))));
+            if (i.BattleStartAbilityCurrency100s > 0) parts.Add(UiText.Get("items/battle-start-mana", ("mana", AbilityCurrencyText.Points(i.BattleStartAbilityCurrency100s * 100))));
             if (i.PincerDamageBonus > 0) parts.Add(UiText.Get("items/pincer", ("pct", FormattableString.Invariant($"{i.PincerDamageBonus:0%}"))));
             if (i.EvasionBonus > 0) parts.Add(UiText.Get("items/evasion", ("n", i.EvasionBonus.ToString("0")))); // GG-T297
             if (i.RegenPerTurn > 0) parts.Add(UiText.Get("items/regen", ("n", i.RegenPerTurn)));
             if (i.StartsProtected) parts.Add(UiText.Get("items/protected"));
-            if (i.GrantsMana100s > 0) parts.Add(UiText.Get("mana/gain", ("mana", ManaText.Points(i.GrantsMana100s * 100))));
+            if (i.GrantsAbilityCurrency100s > 0) parts.Add(UiText.Get("mana/gain", ("mana", AbilityCurrencyText.Points(i.GrantsAbilityCurrency100s * 100))));
             if (i.Revives) parts.Add(UiText.Get("items/revives"));
             if (i.Escape) parts.Add(UiText.Get("items/escape"));
             if (i.CuresAll) parts.Add(UiText.Get("items/cures-all"));

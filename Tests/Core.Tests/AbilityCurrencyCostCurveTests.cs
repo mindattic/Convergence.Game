@@ -13,9 +13,9 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>GG-T373: spell prices on the 1–12 curve (BIBLE §3.1.1), folded onto the 1..4 costs (GG-T673); a cost of N
-    /// costs N x <see cref="BattleConfig.ManaPointsPerCost"/> points from the party pool (§3.1.0). Owner 2026-11-08: "with 12 mana
+    /// costs N x <see cref="BattleConfig.AbilityCurrencyPointsPerCost"/> points from the party pool (§3.1.0). Owner 2026-11-08: "with 12 mana
     /// slots that means some of these spells need to get much more expensive, need to consider balance."</summary>
-    public class ManaCostCurveTests
+    public class AbilityCurrencyCostCurveTests
     {
         /// <summary>The top of the §3.1.1 guide curve before <see cref="OrbTier"/> folds it.</summary>
         private const int CurveTop = 12;
@@ -104,10 +104,10 @@ namespace Convergence.Tests
         public void Every_hero_spell_price_fits_the_party_pool()
         {
             var over = Real.Abilities.Values.Where(HeroSpell)
-                .Where(a => a.Cost * BattleConfig.ManaPointsPerCost > BattleConfig.PartyManaCapacity)
-                .Select(a => $"{a.Id} costs {a.Cost * BattleConfig.ManaPointsPerCost} points").ToList();
+                .Where(a => a.Cost * BattleConfig.AbilityCurrencyPointsPerCost > BattleConfig.PartyAbilityCurrencyCapacity)
+                .Select(a => $"{a.Id} costs {a.Cost * BattleConfig.AbilityCurrencyPointsPerCost} points").ToList();
             Assert.That(over, Is.Empty, "a full pool pays any spell (§3.1.0)");
-            Assert.That(BattleConfig.MaxSpellCost * BattleConfig.ManaPointsPerCost, Is.LessThanOrEqualTo(BattleConfig.PartyManaCapacity),
+            Assert.That(BattleConfig.MaxSpellCost * BattleConfig.AbilityCurrencyPointsPerCost, Is.LessThanOrEqualTo(BattleConfig.PartyAbilityCurrencyCapacity),
                 "the top cost tier fits the pool");
         }
 

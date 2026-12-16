@@ -140,7 +140,7 @@ namespace Convergence.Tests
             var (s, _) = Tamed(Db());
             var wolf = Wolf(s);
             WolfActsNext(s);
-            var ev = Turn(s, new ShieldCommand());
+            var ev = Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
             int turn = ev.FindIndex(e => e is TurnStartedEvent t && t.UnitId == wolf.Id);
             Assert.That(turn, Is.GreaterThanOrEqualTo(0), "the tamed wolf took its own turn");
             var after = ev.Skip(turn).ToList();
@@ -162,7 +162,7 @@ namespace Convergence.Tests
             s.Timeline.RemoveAll(e => e.OwnerId == near.Id);
             var before = wolf.Pos.Manhattan(new Coord(5, 0));
             WolfActsNext(s);
-            var ev = Turn(s, new ShieldCommand());
+            var ev = Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<SteppedEvent>().Any(e => e.UnitId == wolf.Id), Is.True);
             Assert.That(wolf.Pos.Manhattan(new Coord(5, 0)), Is.LessThan(before));
         }
@@ -174,7 +174,7 @@ namespace Convergence.Tests
             var (s, _) = Tamed(db);
             var wolf = Wolf(s);
             WolfActsNext(s);
-            var ev = Turn(s, new ShieldCommand());
+            var ev = Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<TameEndedEvent>().Any(e => e.UnitId == wolf.Id), Is.True);
             Assert.That(wolf.Team, Is.EqualTo(Team.Enemy));
             Assert.That(wolf.Tamed || wolf.IsIndependent || wolf.HasPincerKeyword, Is.False);
@@ -190,7 +190,7 @@ namespace Convergence.Tests
             var wolf = Wolf(s);
             Assert.That(wolf.BondNeeded, Is.EqualTo(1));
             WolfActsNext(s);
-            var ev = Turn(s, new ShieldCommand());
+            var ev = Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<BondGrewEvent>().Any(b => b.Full), Is.True);
             Assert.That(wolf.Bonded && wolf.Team == Team.Hero, Is.True, "a full bond outlasts the tame's turns");
 
@@ -225,7 +225,7 @@ namespace Convergence.Tests
             Assert.That(Wolf(s).IsIndependent, Is.True);
             // Every hero falls: the party is beaten even with the wolf still standing.
             foreach (var h in s.Units.Where(u => u.IsCommandable)) { h.Hp = 0; h.OnBoard = false; }
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(s.Phase == BattlePhase.Defeat || ev.Any(e => e is BattleEndedEvent b && !b.Victory), Is.True);
         }
 

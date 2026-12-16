@@ -67,9 +67,9 @@ namespace Convergence.Tests
             var db = Mini();
             var (s, _) = Battle(db, Stage(("goblin", 0, 3), ("goblin", 2, 3)), ("knight", 1, 3), ("cleric", 5, 7));
             s.TurnEntryOf(s.Units.First(u => u.Def.Id == "goblin").Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.Any(e => e is PincerFormedEvent p && p.Team == Team.Enemy), Is.True);
-            Assert.That(ev.Any(e => e is ManaGainedEvent o && (o.Reason == "pincer" || o.Reason == "support")), Is.False);
+            Assert.That(ev.Any(e => e is AbilityCurrencyGainedEvent o && (o.Reason == "pincer" || o.Reason == "support")), Is.False);
         }
 
         [Test] // US-016 / US-017
@@ -80,7 +80,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("boss", 0, 0)), ("knight", 2, 0), ("cleric", 5, 0));
             var boss = Enemy(s, "boss");
             s.TurnEntryOf(boss.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(boss.Pos, Is.EqualTo(new Coord(1, 0)));
             Assert.That(Hero(s, "knight").Pos, Is.EqualTo(new Coord(0, 0)));
             Assert.That(ev.Any(e => e is DisplacedEvent d && d.ByUnitId == boss.Id), Is.True);
@@ -113,7 +113,7 @@ namespace Convergence.Tests
             db.Classes["wolf"].MoveRange = 0;
             Hero(s, "cleric").Hp = 5;
             s.TurnEntryOf(Enemy(s, "wolf").Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var melee = ev.OfType<AttackEvent>().First(a => a.IsMelee);
             Assert.That(melee.TargetId, Is.EqualTo(Hero(s, "cleric").Id));
         }
@@ -125,7 +125,7 @@ namespace Convergence.Tests
             db.Classes["wolf"].MoveRange = 2;
             var (s, _) = Battle(db, Stage(("wolf", 0, 0)), ("knight", 0, 7), ("cleric", 5, 7));
             s.TurnEntryOf(Enemy(s, "wolf").Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<SteppedEvent>().Count(st => st.UnitId == Enemy(s, "wolf").Id), Is.EqualTo(2));
         }
 
@@ -216,7 +216,7 @@ namespace Convergence.Tests
             s.Timeline.Add(new TimelineEntry { Id = 500, Kind = TimelineKind.Cast, OwnerId = m.Id, CasterTeam = Team.Hero, AbilityId = "meteor", RemainingTicks = 200, TotalCastTicks = 200, TargetTile = new Coord(2, 0) });
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "quicken" };
-            GrantMana(s, 1);
+            GrantAbilityCurrency(s, 1);
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = m.Pos });
             Assert.That(ev.Any(e => e is HastenedEvent h && h.EntryId == 500), Is.True);
         }
@@ -230,7 +230,7 @@ namespace Convergence.Tests
             var wolf = Enemy(s, "wolf");
             s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
             s.Timeline.Add(new TimelineEntry { Id = 501, Kind = TimelineKind.Cast, OwnerId = Hero(s, "mage").Id, CasterTeam = Team.Hero, AbilityId = "zap", RemainingTicks = 1, TotalCastTicks = 10, TargetUnitId = wolf.Id, TargetTile = wolf.Pos });
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             int cast = ev.FindIndex(e => e is AbilityResolvedEvent r && r.AbilityId == "zap");
             int turn = ev.FindIndex(e => e is TurnStartedEvent);
             Assert.That(cast >= 0 && turn >= 0 && cast < turn, Is.True);
@@ -251,7 +251,7 @@ namespace Convergence.Tests
         // ── Mana ────────────────────────────────────────────────────────────────
 
         [Test] // US-075
-        public void Hero_crit_adds_mana_charge()
+        public void Hero_crit_adds_ability_currency_charge()
         {
             var db = Mini();
             db.Classes["knight"].BaseStats.Luck = 200; // crit% caps at 50: some strikes crit
@@ -264,7 +264,7 @@ namespace Convergence.Tests
                 var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
                 var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 3)) });
                 int crits = ev.OfType<DamagedEvent>().Count(d => d.Hit == HitKind.Critical && d.SourceId == Hero(s, "knight").Id);
-                int wild = ev.OfType<ManaGainedEvent>().Count(o => o.Reason == "critical" && ManaEconomyTests.IsDampedFrom(o.Amount, BattleConfig.CritCharge));
+                int wild = ev.OfType<AbilityCurrencyGainedEvent>().Count(o => o.Reason == "critical" && AbilityCurrencyEconomyTests.IsDampedFrom(o.Amount, BattleConfig.CritCharge));
                 if (crits > 0) { Assert.That(wild, Is.EqualTo(crits)); saw = true; }
             }
             Assert.That(saw, Is.True);
@@ -279,7 +279,7 @@ namespace Convergence.Tests
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "steal" };
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = k.Pos });
-            Assert.That(ev.Any(e => e is ManaGainedEvent o && o.Kind == ManaGainKind.Grant && o.Reason == "steal"), Is.True);
+            Assert.That(ev.Any(e => e is AbilityCurrencyGainedEvent o && o.Kind == AbilityCurrencyGainKind.Grant && o.Reason == "steal"), Is.True);
         }
 
         [Test] // US-077 / US-096
@@ -298,7 +298,7 @@ namespace Convergence.Tests
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 0)) });
             Assert.That(ev.Any(e => e is CastStaggeredEvent st && st.DelayTicks > 0), Is.True);
             Assert.That(ev.Any(e => e is CastCancelledEvent c && c.Reason == "interrupted"), Is.True);
-            Assert.That(ev.Any(e => e is ManaGainedEvent o && o.Reason == "interrupt" && ManaEconomyTests.IsDampedFrom(o.Amount, BattleConfig.InterruptCharge)), Is.True);
+            Assert.That(ev.Any(e => e is AbilityCurrencyGainedEvent o && o.Reason == "interrupt" && AbilityCurrencyEconomyTests.IsDampedFrom(o.Amount, BattleConfig.InterruptCharge)), Is.True);
         }
 
         [Test] // US-091
@@ -318,7 +318,7 @@ namespace Convergence.Tests
             Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 4), Is.EqualTo(SlotStatus.Locked));
             k.Cooldowns["teleport"] = 2;
             Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 1), Is.EqualTo(SlotStatus.Cooldown));
-            GrantMana(s, 2);
+            GrantAbilityCurrency(s, 2);
             k.Buffs.Add(new BuffInstance { Def = db.Buffs["silenced"], Remaining = 2 });
             Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.Silenced));
             k.Buffs.Add(new BuffInstance { Def = db.Buffs["sleep"], Remaining = 2 });
@@ -348,7 +348,7 @@ namespace Convergence.Tests
             var m = Hero(s, "mage");
             m.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
             var tank = Enemy(s, "tank");
-            GrantMana(s, 4);
+            GrantAbilityCurrency(s, 4);
             // An action runs the clock until the next enemy turn (GG-T188); the Speed-1 tank would take ~350
             // ticks to arrive and Burning would expire inside the first cast, so its turn is put on the next tick.
             ActsAfterAction(s, tank); // GG-T311: as close as a cast still fits
@@ -398,7 +398,7 @@ namespace Convergence.Tests
             tank.Buffs.Add(new BuffInstance { Def = db.Buffs["frozen"], Remaining = 1 });
             var m = Hero(s, "mage");
             m.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
-            GrantMana(s, 2);
+            GrantAbilityCurrency(s, 2);
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = m.Id, Slot = 0, Target = tank.Pos });
             Assert.That(ev.Any(e => e is BuffRemovedEvent r && r.BuffId == "frozen"), Is.True);
             Assert.That(ev.Any(e => e is BuffRemovedEvent r && r.BuffId == "wet" && r.Reason == "steam"), Is.True);
@@ -428,7 +428,7 @@ namespace Convergence.Tests
             var wolf = Enemy(s, "wolf");
             wolf.Buffs.Add(new BuffInstance { Def = db.Buffs["sleep"], Remaining = 3 });
             s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.Any(e => e is TurnSkippedEvent t && t.UnitId == wolf.Id && t.Reason == "asleep"), Is.True);
         }
 
@@ -628,12 +628,12 @@ namespace Convergence.Tests
                 setup.Party.Add(new HeroSpec { ClassId = "mage", Start = new Coord(4, 7), Bar = new List<string> { "fireball" } });
                 setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(5, 7) });
                 var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
-                GrantMana(s, 2);
+                GrantAbilityCurrency(s, 2);
                 var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = Hero(s, "mage").Id, Slot = 0, Target = new Coord(2, 2) });
                 var d = ev.OfType<DamagedEvent>().First(x => x.SourceId == Hero(s, "mage").Id);
                 if (d.Hit == HitKind.Miss) misses++;
                 int power = (int)System.Math.Round(18 * Formulas.CasterPower(db.Abilities["fireball"], Hero(s, "mage")));
-                if (d.Hit == HitKind.Critical) { crits++; Assert.That(d.Amount, Is.EqualTo((int)System.Math.Round(power * 1.6))); Assert.That(ev.Any(e => e is ManaGainedEvent o && o.Reason == "critical"), Is.True); }
+                if (d.Hit == HitKind.Critical) { crits++; Assert.That(d.Amount, Is.EqualTo((int)System.Math.Round(power * 1.6))); Assert.That(ev.Any(e => e is AbilityCurrencyGainedEvent o && o.Reason == "critical"), Is.True); }
             }
             Assert.That(misses, Is.EqualTo(0));
             Assert.That(crits, Is.InRange(5, 30)); // 50% physical crit cap × 0.5 → ~25%
@@ -655,14 +655,14 @@ namespace Convergence.Tests
                 setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(5, 7) });
                 var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
                 var mage = Hero(s, "mage");
-                GrantMana(s, 2);
-                int pool = s.PartyMana;
+                GrantAbilityCurrency(s, 2);
+                int pool = s.PartyAbilityCurrency;
                 var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = mage.Id, Slot = 0, Target = new Coord(2, 2) });
-                int spentIndex = ev.FindIndex(e => e is SpellManaSpentEvent);
+                int spentIndex = ev.FindIndex(e => e is SpellAbilityCurrencySpentEvent);
                 if (spentIndex < 0) continue;
-                int spent = ((SpellManaSpentEvent)ev[spentIndex]).Points;
+                int spent = ((SpellAbilityCurrencySpentEvent)ev[spentIndex]).Points;
                 Assert.That(spent, Is.EqualTo(s.SpellPrice(mage, 0)));
-                var later = ev.Skip(spentIndex + 1).OfType<ManaGainedEvent>().ToList();
+                var later = ev.Skip(spentIndex + 1).OfType<AbilityCurrencyGainedEvent>().ToList();
                 if (later.Count == 0) continue;
                 sawGainAfterSpend = true;
                 Assert.That(later[0].Before, Is.EqualTo(pool - spent), "the gain starts from the pool as the spend left it");
@@ -685,17 +685,17 @@ namespace Convergence.Tests
                 var s = BattleEngine.Create(db, setup, initial);
                 var telemetry = new EncounterTelemetry(db, setup, s, initial, null, 0);
                 var mage = Hero(s, "mage");
-                GrantMana(s, 2);
+                GrantAbilityCurrency(s, 2);
                 var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = mage.Id, Slot = 0, Target = new Coord(2, 2) });
-                if (!ev.OfType<SpellManaSpentEvent>().Any()) continue;
+                if (!ev.OfType<SpellAbilityCurrencySpentEvent>().Any()) continue;
                 sawSpend = true;
                 telemetry.Observe(ev, s, 1);
                 var record = telemetry.Build(s, 2);
-                var gains = initial.Concat(ev).OfType<ManaGainedEvent>().ToList();
-                Assert.That(record.ManaSpent, Is.EqualTo(s.SpellPrice(mage, 0)), "the cast's price, paid from the pool");
-                Assert.That(record.ManaGained, Is.EqualTo(gains.Where(g => g.Amount > 0).Sum(g => g.Amount)));
-                Assert.That(record.ManaCharged, Is.EqualTo(gains.Where(g => g.Amount > 0 && g.Kind == ManaGainKind.Earned).Sum(g => g.Amount)));
-                Assert.That(record.ManaWasted, Is.EqualTo(gains.Sum(g => g.Wasted)));
+                var gains = initial.Concat(ev).OfType<AbilityCurrencyGainedEvent>().ToList();
+                Assert.That(record.AbilityCurrencySpent, Is.EqualTo(s.SpellPrice(mage, 0)), "the cast's price, paid from the pool");
+                Assert.That(record.AbilityCurrencyGained, Is.EqualTo(gains.Where(g => g.Amount > 0).Sum(g => g.Amount)));
+                Assert.That(record.AbilityCurrencyCharged, Is.EqualTo(gains.Where(g => g.Amount > 0 && g.Kind == AbilityCurrencyGainKind.Earned).Sum(g => g.Amount)));
+                Assert.That(record.AbilityCurrencyWasted, Is.EqualTo(gains.Sum(g => g.Wasted)));
             }
             Assert.That(sawSpend, Is.True, "the mage never got to cast; widen the seed range");
         }
@@ -871,7 +871,7 @@ namespace Convergence.Tests
             var witch = Enemy(s, "witch");
             Assert.That(EnemyPlanner.PlanCast(s, witch, false), Is.Null); // adjacent: normally melee
             s.TurnEntryOf(witch.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.Any(e => e is CastQueuedEvent q && q.IsCharge), Is.True);
         }
 

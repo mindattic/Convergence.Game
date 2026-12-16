@@ -14,8 +14,8 @@ namespace Convergence.Tests
     /// the party pool runs — share of player turns at capacity, grant points lost past capacity, average pool, when the bar
     /// first fills, where granted points come from and which spells spend them. Explicit: run on purpose, it is the tuning dashboard.
     /// </summary>
-    [Explicit("measurement instrument (GG-T247); run with --filter ManaEconomyReport")]
-    public class ManaEconomyReport
+    [Explicit("measurement instrument (GG-T247); run with --filter AbilityCurrencyEconomyReport")]
+    public class AbilityCurrencyEconomyReport
     {
         private sealed class Tally
         {
@@ -27,22 +27,22 @@ namespace Convergence.Tests
         }
 
         /// <summary>The price of a 2-cost spell: the pool can pay for a mid spell.</summary>
-        private const int Afford2 = 2 * BattleConfig.ManaPointsPerCost;
+        private const int Afford2 = 2 * BattleConfig.AbilityCurrencyPointsPerCost;
 
         [Test]
-        public void Mana_economy_table()
+        public void Ability_currency_economy_table()
         {
             var c = Real;
             var sb = new StringBuilder();
             foreach (var (label, randomness) in new[] { ("greedy", 0f), ("casual", 0.5f) })
             {
                 var t = new Tally();
-                int seeds = int.TryParse(TestKit.Env("CONVERGENCE_MANA_SEEDS"), out var ns) ? ns : 3;
+                int seeds = int.TryParse(TestKit.Env("CONVERGENCE_ABILITY_CURRENCY_SEEDS"), out var ns) ? ns : 3;
                 for (int seed = 1; seed <= seeds; seed++) PlayCampaign(c, randomness, seed, t);
                 int n = System.Math.Max(1, t.Turns), b = System.Math.Max(1, t.Battles);
                 sb.AppendLine($"── {label}: {t.Battles} battles, {t.Wins} won, every stage played once per seed, {t.Turns} player turns");
                 sb.AppendLine($"   per battle: pool at capacity {100f * t.AtCapShareSum / b:0.0}% of its turns · ≥{Afford2} points {100f * t.Afford2ShareSum / b:0.0}%");
-                sb.AppendLine($"   pool at capacity {100f * t.TurnsAtCap / n:0.0}% of turns · ≥{Afford2} points {100f * t.TurnsAfford2 / n:0.0}% · avg pool {(float)t.PoolSum / n:0.0}/{BattleConfig.PartyManaCapacity}");
+                sb.AppendLine($"   pool at capacity {100f * t.TurnsAtCap / n:0.0}% of turns · ≥{Afford2} points {100f * t.TurnsAfford2 / n:0.0}% · avg pool {(float)t.PoolSum / n:0.0}/{BattleConfig.PartyAbilityCurrencyCapacity}");
                 sb.AppendLine($"   grant points landed {t.Landed} · lost past capacity {t.Wasted} ({100f * t.Wasted / System.Math.Max(1, t.Landed + t.Wasted):0.0}%) · {t.Casts} casts spent {t.Spent}");
                 sb.AppendLine($"   battles that filled the bar {100f * t.BattlesFull / System.Math.Max(1, t.Battles):0.0}% · first full at turn {(t.BattlesFull > 0 ? (float)t.FirstFullTurnSum / t.BattlesFull : 0):0.0} (avg)");
                 sb.AppendLine("   sources: " + string.Join(", ", t.BySource.OrderByDescending(kv => kv.Value).Select(kv => $"{kv.Key} {kv.Value}")));
@@ -70,11 +70,11 @@ namespace Convergence.Tests
                         {
                             switch (ev[i])
                             {
-                                case ManaGainedEvent o when o.Kind == ManaGainKind.Grant:
+                                case AbilityCurrencyGainedEvent o when o.Kind == AbilityCurrencyGainKind.Grant:
                                     t.Landed += o.Amount; t.Wasted += o.Wasted;
                                     t.BySource[o.Reason] = (t.BySource.TryGetValue(o.Reason, out var v) ? v : 0) + o.Amount;
                                     break;
-                                case SpellManaSpentEvent sp:
+                                case SpellAbilityCurrencySpentEvent sp:
                                     // A spell pays at command time, before its CastQueued/AbilityResolved in the same list.
                                     t.Casts++; t.Spent += sp.Points;
                                     var key = SpellAfter(ev, i) ?? "?";
@@ -82,9 +82,9 @@ namespace Convergence.Tests
                                     break;
                                 case PlayerControlEvent _:
                                     turn++; t.Turns++;
-                                    t.PoolSum += state.PartyMana;
-                                    if (state.PartyManaFull) { t.TurnsAtCap++; atCap++; if (firstFull < 0) firstFull = turn; }
-                                    if (state.PartyMana >= Afford2) { t.TurnsAfford2++; afford2++; }
+                                    t.PoolSum += state.PartyAbilityCurrency;
+                                    if (state.PartyAbilityCurrencyFull) { t.TurnsAtCap++; atCap++; if (firstFull < 0) firstFull = turn; }
+                                    if (state.PartyAbilityCurrency >= Afford2) { t.TurnsAfford2++; afford2++; }
                                     break;
                             }
                         }

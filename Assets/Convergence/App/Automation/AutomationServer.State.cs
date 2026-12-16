@@ -318,7 +318,7 @@ namespace Convergence.App.Automation
                 dump["wellRested"] = app.Save.WellRested;
             }
             if (app.Save != null)
-                dump["save"] = new { app.Save.Gold, app.Save.HighestClearedStage, party = app.Save.Party, inventory = app.Save.Inventory, levels = app.Save.Roster.ToDictionary(h => h.ClassId, Progression.Level), xp = app.Save.Roster.ToDictionary(h => h.ClassId, h => h.TotalXp), hp = app.Save.Roster.ToDictionary(h => h.ClassId, h => h.Hp), crucible = new { app.Save.Crucible.Best, app.Save.Crucible.Runs, app.Save.Crucible.TotalWaves }, onTheRoad = TravelRules.OnTheRoad(app.Save), carriedMana = TravelRules.StartMana(app.Save),
+                dump["save"] = new { app.Save.Gold, app.Save.HighestClearedStage, party = app.Save.Party, inventory = app.Save.Inventory, levels = app.Save.Roster.ToDictionary(h => h.ClassId, Progression.Level), xp = app.Save.Roster.ToDictionary(h => h.ClassId, h => h.TotalXp), hp = app.Save.Roster.ToDictionary(h => h.ClassId, h => h.Hp), crucible = new { app.Save.Crucible.Best, app.Save.Crucible.Runs, app.Save.Crucible.TotalWaves }, onTheRoad = TravelRules.OnTheRoad(app.Save), carriedAbilityCurrency = TravelRules.StartAbilityCurrency(app.Save),
                     // GG-T241: story arc checks (seen beats, the ending flag, Rested, the roster, mercenary contracts).
                     seen = app.Save.SeenDialogues, flags = app.Save.Flags, rested = app.Save.Rested.Points,
                     roster = app.Save.Roster.Select(h => h.ClassId).ToList(), mercs = app.Save.Mercenaries.Contracts.Select(k => k.ClassId).ToList(),
@@ -335,7 +335,7 @@ namespace Convergence.App.Automation
                 {
                     phase = s.Phase.ToString(), turn_mode = s.TurnMode.ToString(), wave = s.Wave, clock = s.Clock, busy = b.Busy, selected = b.SelectedHeroId, targeting = b.TargetingSlot, confirming = b.Confirming, record = b.LastRecordPath,
                     orders = new { charges = s.OrderCharges, offered = TurnRules.OrdersOffered(s.Stage), aiming = b.OrderAimId, focus = s.FocusId, focus_turns = s.FocusTurnsLeft }, // GG-T1466 (§9.2.2)
-                    mana = ManaDump(s), cutins = b.CutInsShown, coinsShown = b.CoinsShown, tallies = b.TalliesBurst, billboard = b.BillboardLines, paused = b.Paused, pauseOnTop = b.PauseOnTop, beats = b.PlaybackBeats, beatsWhilePaused = b.BeatsWhilePaused, lines = b.LineStrokes, chain = b.ChainCount, amplifier = s.Amplifier.HasValue ? new[] { s.Amplifier.Value.X, s.Amplifier.Value.Y } : null,
+                    abilityCurrency = AbilityCurrencyDump(s), cutins = b.CutInsShown, coinsShown = b.CoinsShown, tallies = b.TalliesBurst, billboard = b.BillboardLines, paused = b.Paused, pauseOnTop = b.PauseOnTop, beats = b.PlaybackBeats, beatsWhilePaused = b.BeatsWhilePaused, lines = b.LineStrokes, chain = b.ChainCount, amplifier = s.Amplifier.HasValue ? new[] { s.Amplifier.Value.X, s.Amplifier.Value.Y } : null,
                     units = s.Units.Where(u => u.Alive).Select(u => new
                     {
                         u.Id, cls = u.Def.Id, team = u.Team.ToString(), x = u.Pos.X, y = u.Pos.Y, u.W, u.H, u.Hp, u.MaxHp, u.Level,

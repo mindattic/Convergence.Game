@@ -33,9 +33,9 @@ namespace Convergence.App.Dev
         /// <summary>GG-T2635: Camp Kits held (<see cref="Convergence.Meta.SaveData.CampKitCount"/>, capped by
         /// <see cref="Convergence.Meta.CampKits.Cap"/>); left out, the save holds what its progress earned.</summary>
         public int? CampSupplies;
-        /// <summary>Mana carried on the road, in hundreds of points; each is <see cref="Convergence.Core.Battle.BattleConfig.ManaPointsPerCost"/>
-        /// points of <see cref="Convergence.Meta.SaveData.CarriedMana"/> (GG-T1927).</summary>
-        public int? CarriedMana100s;
+        /// <summary>Mana carried on the road, in hundreds of points; each is <see cref="Convergence.Core.Battle.BattleConfig.AbilityCurrencyPointsPerCost"/>
+        /// points of <see cref="Convergence.Meta.SaveData.CarriedAbilityCurrency"/> (GG-T1927).</summary>
+        public int? CarriedAbilityCurrency100s;
         /// <summary>Every Camp NPC joined, so every station is open.</summary>
         public bool AllFeatures;
         /// <summary>Battle items put on a hero's bar (GG-T2076), as class id → item id → how many: each stack goes into the bag and

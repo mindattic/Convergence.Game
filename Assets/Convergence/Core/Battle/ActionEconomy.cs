@@ -11,7 +11,7 @@ namespace Convergence.Core.Battle
     {
         /// <summary>Today's rules and the default.</summary>
         Today = 0,
-        /// <summary>The one shared Momentum bar arm. Until its rules land (GG-T3340) it plays exactly like Today.</summary>
-        Momentum = 1,
+        /// <summary>The one shared ability-currency bar arm ({AbilityCurrency} on screen). Until its rules land (GG-T3340) it plays exactly like Today.</summary>
+        SharedBar = 1,
     }
 }

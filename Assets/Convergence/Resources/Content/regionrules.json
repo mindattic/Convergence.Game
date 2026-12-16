@@ -631,7 +631,7 @@
             "Buff": "ward"
           },
           {
-            "Kind": "GrantMana100s",
+            "Kind": "GrantAbilityCurrency100s",
             "Units": "Subject",
             "Team": "Hero",
             "Amount": 1

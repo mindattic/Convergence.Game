@@ -218,7 +218,7 @@ namespace Convergence.Tests
             var cleric = Hero(s, "cleric");
             knight.Hp = knight.MaxHp / 2;
             cleric.Bar[0] = new AbilitySlot { AbilityId = "heal" };
-            GrantMana(s, 1);
+            GrantAbilityCurrency(s, 1);
             BattleEngine.Apply(s, new UseSlotCommand { HeroId = cleric.Id, Slot = 0, Target = knight.Pos });
             Assert.That(knight.Hp, Is.GreaterThan(knight.MaxHp / 2));
             Assert.That(s.Results.PairCredits.TryGetValue("cleric|knight", out int n) ? n : 0, Is.EqualTo(1));
@@ -264,7 +264,7 @@ namespace Convergence.Tests
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(5, 7) });
             var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
             s.TurnEntryOf(At(s, 0, 3).Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var formed = ev.OfType<PincerFormedEvent>().Where(p => p.Team == Team.Enemy).ToList();
             Assert.That(formed, Is.Not.Empty);
             Assert.That(formed.All(p => p.BondTier == 0), Is.True);

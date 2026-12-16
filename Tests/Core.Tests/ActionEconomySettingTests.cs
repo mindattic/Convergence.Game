@@ -29,21 +29,21 @@ namespace Convergence.Tests
             Assert.That(new BattleSetup().ActionEconomy, Is.EqualTo(ActionEconomy.Today));
             var s = BattleEngine.Create(Mini(), Setup(), new List<BattleEvent>());
             Assert.That(TurnRules.Economy(s), Is.EqualTo(ActionEconomy.Today));
-            Assert.That(TurnRules.UsesMomentum(s), Is.False);
+            Assert.That(TurnRules.UsesAbilityCurrency(s), Is.False);
         }
 
         [TestCase(ActionEconomy.Today)]
-        [TestCase(ActionEconomy.Momentum)]
+        [TestCase(ActionEconomy.SharedBar)]
         public void Setup_economy_reaches_the_state_and_the_clone_keeps_it(ActionEconomy economy)
         {
             var s = BattleEngine.Create(Mini(), Setup(economy), new List<BattleEvent>());
             Assert.That(TurnRules.Economy(s), Is.EqualTo(economy));
             Assert.That(TurnRules.Economy(s.Clone()), Is.EqualTo(economy));
-            Assert.That(TurnRules.UsesMomentum(s.Clone()), Is.EqualTo(economy == ActionEconomy.Momentum));
+            Assert.That(TurnRules.UsesAbilityCurrency(s.Clone()), Is.EqualTo(economy == ActionEconomy.SharedBar));
         }
 
         [TestCase(ActionEconomy.Today)]
-        [TestCase(ActionEconomy.Momentum)]
+        [TestCase(ActionEconomy.SharedBar)]
         public void Recorded_economy_round_trips(ActionEconomy economy)
         {
             var setup = Setup(economy);
@@ -64,7 +64,7 @@ namespace Convergence.Tests
         [Test]
         public void An_older_record_is_legacy_and_reads_as_today()
         {
-            var setup = Setup(ActionEconomy.Momentum);
+            var setup = Setup(ActionEconomy.SharedBar);
             var opening = new List<BattleEvent>();
             var s = BattleEngine.Create(Mini(), setup, opening);
             var doc = JObject.Parse(new BattleRecorder(s, setup, "test", opening).ToJson());

@@ -123,7 +123,7 @@ namespace Convergence.Tests
         {
             var (s, w) = MiniWanderer();
             ActsNext(s, w);
-            var ev = Turn(s, new ShieldCommand());
+            var ev = Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
             int turn = ev.FindIndex(e => e is TurnStartedEvent t && t.UnitId == w.Id);
             Assert.That(turn, Is.GreaterThanOrEqualTo(0), "the wanderer took its own turn");
             var mine = ev.Skip(turn).OfType<AttackEvent>().Where(a => a.AttackerId == w.Id).ToList();
@@ -147,7 +147,7 @@ namespace Convergence.Tests
         public void A_heal_from_a_hero_earns_trust_and_trust_stops_at_full()
         {
             var (s, w) = MiniWanderer();
-            GrantMana(s, 6);
+            GrantAbilityCurrency(s, 6);
             w.Hp = w.MaxHp / 3;
             var cleric = Hero(s, "cleric");
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = cleric.Id, Slot = 0, Target = w.Pos });
@@ -170,7 +170,7 @@ namespace Convergence.Tests
             var (s, w) = MiniWanderer();
             foreach (var h in s.Units.Where(u => u.IsCommandable)) { h.Hp = 0; h.OnBoard = false; }
             Assert.That(w.Alive, Is.True);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(s.Phase == BattlePhase.Defeat || ev.Any(e => e is BattleEndedEvent b && !b.Victory), Is.True);
         }
 

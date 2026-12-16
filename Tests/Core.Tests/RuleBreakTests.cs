@@ -27,7 +27,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 60 && !s.IsOver; i++)
             {
                 int before = u.TurnsTaken;
-                var ev = BattleEngine.Apply(s, new ShieldCommand());
+                var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 if (before < turns && u.TurnsTaken >= turns) return ev;
             }
             Assert.Fail($"{u} never reached turn {turns}");

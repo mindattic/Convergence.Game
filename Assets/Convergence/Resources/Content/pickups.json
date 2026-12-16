@@ -13,7 +13,7 @@
     "Name": "{AbilityCurrency} Mote",
     "Description": "+100 {AbilityCurrency} to the party bar.",
     "Weight": 4,
-    "Mana100s": 1,
+    "AbilityCurrency100s": 1,
     "Color": "#5AB4FF",
     "Icon": "pk_mana"
   },

@@ -73,8 +73,8 @@ namespace Convergence.Tests
                 {
                     var k = Hero(s, "knight");
                     var foe = s.LivingList(Team.Enemy).First();
-                    var ev = BattleEngine.TooLittleTime(s) ? BattleEngine.Apply(s, new ShieldCommand())
-                        : k.ActedThisWindow ? BattleEngine.Apply(s, new ShieldCommand()) : Use(s, k, "jab", foe);
+                    var ev = BattleEngine.TooLittleTime(s) ? BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand())
+                        : k.ActedThisWindow ? BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()) : Use(s, k, "jab", foe);
                     if (s.Wave == 1)
                     {
                         Assert.That(ev.OfType<WaveStartedEvent>().Any(), Is.True);
@@ -110,8 +110,8 @@ namespace Convergence.Tests
             Assert.That(drag.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("too-little-time"));
             Assert.That(s.Clock, Is.EqualTo(clock), "a refused action costs nothing");
             Assert.That(s.Results.ActionsTaken, Is.EqualTo(0));
-            Assert.That(new HeroBot(3).Decide(s), Is.InstanceOf<ShieldCommand>(), "the smart bot Guards");
-            Assert.That(new HeroBot(3, 0.5f).Decide(s), Is.InstanceOf<ShieldCommand>(), "so does the casual bot");
+            Assert.That(new HeroBot(3).Decide(s), Is.InstanceOf<ForfeitTurnForAbilityCurrencyCommand>(), "the smart bot Guards");
+            Assert.That(new HeroBot(3, 0.5f).Decide(s), Is.InstanceOf<ForfeitTurnForAbilityCurrencyCommand>(), "so does the casual bot");
 
             // A drag spends at least its minimum, however fast the hand.
             In(s, wolf, 30);
@@ -128,10 +128,10 @@ namespace Convergence.Tests
             Assert.That(BattleEngine.TooLittleTime(s), Is.True);
 
             // The forced Guard still shields everyone and banks the sliver of time it gave up.
-            int expected = BattleEngine.DampedCharge(s, BattleEngine.GuardChargeFor(0.5f));
-            var first = BattleEngine.Apply(s, new ShieldCommand());
+            int expected = BattleEngine.DampedCharge(s, BattleEngine.ForfeitTurnForAbilityCurrencyChargeFor(0.5f));
+            var first = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(first.OfType<TurnStartedEvent>().Select(t => t.UnitId), Is.EqualTo(new[] { w[0].Id }));
-            Assert.That(first.OfType<ManaGainedEvent>().Single(c => c.Reason == "guard").Amount, Is.EqualTo(expected));
+            Assert.That(first.OfType<AbilityCurrencyGainedEvent>().Single(c => c.Reason == "guard").Amount, Is.EqualTo(expected));
             var shielded = first.OfType<BuffAppliedEvent>().Where(b => b.BuffId == BattleConfig.ShieldBuffId).Select(b => b.UnitId).ToList();
             Assert.That(s.LivingList(Team.Hero).All(h => shielded.Contains(h.Id)), Is.True, "Protection covered the enemy's blow");
             Assert.That(first.Last() is PlayerControlEvent pc && pc.NewWindow, Is.True);
@@ -139,7 +139,7 @@ namespace Convergence.Tests
             // The next gap is 0.3 s: too short again — a second enemy acts before any hero has.
             Assert.That(BattleEngine.TurnTicks(s), Is.EqualTo(3));
             Assert.That(BattleEngine.TooLittleTime(s), Is.True);
-            var second = BattleEngine.Apply(s, new ShieldCommand());
+            var second = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(second.OfType<TurnStartedEvent>().Select(t => t.UnitId), Is.EqualTo(new[] { w[1].Id }));
             Assert.That(s.Results.ActionsTaken, Is.EqualTo(2), "two Guards, no hero action");
 
@@ -162,7 +162,7 @@ namespace Convergence.Tests
             Assert.That(lap / w.Count, Is.LessThan(BattleEngine.NeedTicks(BattleEngine.MinDragSeconds)), "every gap is too short");
             Assert.That(BattleEngine.TooLittleTime(s), Is.True);
             int guards = 0;
-            while (BattleEngine.TooLittleTime(s) && guards < 12 && !s.IsOver) { BattleEngine.Apply(s, new ShieldCommand()); guards++; }
+            while (BattleEngine.TooLittleTime(s) && guards < 12 && !s.IsOver) { BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()); guards++; }
             Assert.That(BattleEngine.TooLittleTime(s), Is.False, "the rally opened a gap");
             Assert.That(s.Rally, Is.InRange(1, BattleConfig.RallyMaxStacks));
             Assert.That(guards, Is.GreaterThanOrEqualTo(1), "an enemy turn went by first");
@@ -214,8 +214,8 @@ namespace Convergence.Tests
                 {
                     bool tight = BattleEngine.TooLittleTime(s);
                     var cmd = bot.Decide(s);
-                    if (tight) Assert.That(cmd, Is.InstanceOf<ShieldCommand>(), "a gap with no room is a forced Guard");
-                    if (cmd is ShieldCommand) guards++;
+                    if (tight) Assert.That(cmd, Is.InstanceOf<ForfeitTurnForAbilityCurrencyCommand>(), "a gap with no room is a forced Guard");
+                    if (cmd is ForfeitTurnForAbilityCurrencyCommand) guards++;
                     float need = BattleEngine.MinActionSeconds(cmd);
                     Assert.That(BattleEngine.ActionFits(s, need), Is.True, $"{cmd} in a {BattleEngine.TurnTicks(s)}-tick gap");
                     if (cmd is MoveCommand m && m.Path.Count > 0)

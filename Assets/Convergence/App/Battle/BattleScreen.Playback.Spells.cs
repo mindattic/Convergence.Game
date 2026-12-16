@@ -54,7 +54,7 @@ namespace Convergence.App
         /// pickup, the rule's unit, the caster).</summary>
         private Vector2 MintFrom(string reason, int sourceId)
         {
-            VisualElement anchor = reason == "guard" ? guardButton : reason == "time bank" ? timerLabel
+            VisualElement anchor = reason == "guard" ? forfeitTurnForAbilityCurrencyButton : reason == "time bank" ? timerLabel
                 : reason == "battle start" || reason == "carried" ? waveLabel : null;
             if (anchor != null && !float.IsNaN(anchor.worldBound.x) && anchor.worldBound.width > 0f)
                 return anchor.worldBound.center - App.Stage.worldBound.position;
@@ -63,7 +63,7 @@ namespace Convergence.App
             return new Vector2(GameApp.StageWidth / 2f, BoardTop + BoardView.Tile * BattleConfig.Rows / 2f);
         }
 
-        /// <summary>The player-facing name of a mana gain's source (ManaGainedEvent.Reason).</summary>
+        /// <summary>The player-facing name of a mana gain's source (AbilityCurrencyGainedEvent.Reason).</summary>
         private static string MintLabel(string reason)
         {
             switch (reason)
@@ -142,11 +142,11 @@ namespace Convergence.App
         }
 
         /// <summary>A whole grant (§3.1.0: points into the party bar) goes in the Log under the action that gave it (a Mana
-        /// Potion, Meditate, Mana Pour) or its source; the party bar fills from the same ManaGainedEvent.</summary>
-        private void GrantLine(ManaGainedEvent g)
+        /// Potion, Meditate, Mana Pour) or its source; the party bar fills from the same AbilityCurrencyGainedEvent.</summary>
+        private void GrantLine(AbilityCurrencyGainedEvent g)
         {
             string label = (g.Reason == "item" || g.Reason == "aether") && !string.IsNullOrEmpty(lastActionLabel) ? lastActionLabel : MintLabel(g.Reason);
-            if (g.Amount > 0) Feed(UiText.Get("battle/mana-grant-log", ("label", label), ("mana", ManaText.Points(g.Amount + g.Wasted))), Palette.Mana);
+            if (g.Amount > 0) Feed(UiText.Get("battle/mana-grant-log", ("label", label), ("mana", AbilityCurrencyText.Points(g.Amount + g.Wasted))), Palette.Mana);
             else Feed(UiText.Get("battle/mana-full-log", ("label", label)), Palette.Gold);
         }
 

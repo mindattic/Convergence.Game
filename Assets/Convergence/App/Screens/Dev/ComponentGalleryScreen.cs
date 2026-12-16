@@ -156,7 +156,7 @@ namespace Convergence.App
             Ui.Section("Momentum bar: empty, part, priced, short", page);
             foreach (var (points, price) in new[] { (0, 0), (60, 0), (60, 40), (30, 50) })
             {
-                var bar = new PartyManaBar { Capacity = 100, Points = points, Price = price };
+                var bar = new PartyAbilityCurrencyBar { Capacity = 100, Points = points, Price = price };
                 bar.style.height = Size.Gauge;
                 Ui.Margin(bar, bottom: Space.S24);
                 page.Add(bar);

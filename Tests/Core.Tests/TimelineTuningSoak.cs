@@ -27,7 +27,7 @@ namespace Convergence.Tests
     {
         private sealed class Tally
         {
-            public int Battles, Wins, HeroActions, ForcedGuards, Guards, Windows;
+            public int Battles, Wins, HeroActions, ForcedForfeitTurnForAbilityCurrency, Guards, Windows;
             public readonly List<int> Gaps = new List<int>();
         }
 
@@ -114,12 +114,12 @@ namespace Convergence.Tests
             for (int i = 0; i < 3000 && !s.IsOver; i++)
             {
                 var cmd = bot.Decide(s);
-                bool forced = cmd is ShieldCommand && BattleEngine.TooLittleTime(s);
+                bool forced = cmd is ForfeitTurnForAbilityCurrencyCommand && BattleEngine.TooLittleTime(s);
                 var ev = BattleEngine.Apply(s, cmd);
                 bool accepted = !ev.Exists(e => e is AbilityRefusedEvent);
                 if (accepted)
                 {
-                    if (cmd is ShieldCommand) { t.Guards++; if (forced) t.ForcedGuards++; }
+                    if (cmd is ForfeitTurnForAbilityCurrencyCommand) { t.Guards++; if (forced) t.ForcedForfeitTurnForAbilityCurrency++; }
                     else t.HeroActions++;
                 }
                 foreach (var e in ev)
@@ -140,7 +140,7 @@ namespace Convergence.Tests
 
         private static void Merge(Tally into, Tally t)
         {
-            into.Battles += t.Battles; into.Wins += t.Wins; into.HeroActions += t.HeroActions; into.ForcedGuards += t.ForcedGuards;
+            into.Battles += t.Battles; into.Wins += t.Wins; into.HeroActions += t.HeroActions; into.ForcedForfeitTurnForAbilityCurrency += t.ForcedForfeitTurnForAbilityCurrency;
             into.Guards += t.Guards; into.Windows += t.Windows; into.Gaps.AddRange(t.Gaps);
         }
 
@@ -150,7 +150,7 @@ namespace Convergence.Tests
             string median = g.Count == 0 ? "-" : (g[g.Count / 2] / 10f).ToString("0.0", CultureInfo.InvariantCulture);
             int need = BattleEngine.NeedTicks(BattleEngine.MinDragSeconds);
             string clusters = g.Count == 0 ? "-" : Pct(g.Count(x => x < need), g.Count);
-            string forced = Pct(t.ForcedGuards, t.HeroActions + t.ForcedGuards);
+            string forced = Pct(t.ForcedForfeitTurnForAbilityCurrency, t.HeroActions + t.ForcedForfeitTurnForAbilityCurrency);
             string apw = t.Windows == 0 ? "-" : (t.HeroActions / (float)t.Windows).ToString("0.00", CultureInfo.InvariantCulture);
             return $"| {stage} | {party} | {bot} | {t.Wins}/{t.Battles} ({Pct(t.Wins, t.Battles)}) | {median} | {clusters} | {forced} | {apw} |";
         }

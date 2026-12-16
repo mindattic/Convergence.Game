@@ -629,7 +629,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:eb68e34a8c6ca36aa21860f84051e3bfa9c42c8c7dd38c8fb90f78732c2005d5",
+      "hash": "sha256:123aac6804fe2e26d811896afc64a3b72c37edf55853ca73ad1c18bde427e37a",
       "about": [
         "character-commander"
       ],
@@ -638,9 +638,9 @@
         "speaker": "character-commander",
         "context": "battle advice: nothing helps, guard",
         "lines": [
-          "Nothing good here. {GuardAction} and wait.",
-          "Hold. Press {GuardActionCaps} this turn.",
-          "No opening yet. {GuardAction}."
+          "Nothing good here. {ForfeitTurnForAbilityCurrency} and wait.",
+          "Hold. Press {ForfeitTurnForAbilityCurrencyCaps} this turn.",
+          "No opening yet. {ForfeitTurnForAbilityCurrency}."
         ]
       }
     },

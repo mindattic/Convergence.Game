@@ -59,8 +59,8 @@ namespace Convergence.App
         private static float BoardBottom => BoardTop + BoardView.Tile * BattleConfig.Rows;
         private static float BarTop => TimelineBottom + Space.S24; // 24 px from the timeline's diamonds, also targets (GG-T656, POL-C3)
         /// <summary>The thin party mana strip (GG-T1921) sits in the gap between the timeline and the action row, full width.</summary>
-        private static float ManaStripTop => TimelineBottom + Space.S8;
-        private const float ManaStripHeight = Size.Bar;
+        private static float AbilityCurrencyStripTop => TimelineBottom + Space.S8;
+        private const float AbilityCurrencyStripHeight = Size.Bar;
         // GG-T706 (owner 2026-11-23): the ability bar is always the row under the board. GG-T523's side columns beside the
         // board on a 2:3 / 3:4 stage are gone: those shapes are now letterboxed at 9:16 (bible §26.3), so no stage is wide
         // enough for them.
@@ -223,9 +223,9 @@ namespace Convergence.App
         /// <summary>The action row (named "abilitybar") under the board: Abilities, Info, GUARD (§9.0, GG-T1921).</summary>
         private VisualElement abilityBar;
         /// <summary>The host of the party mana bar (GG-T1928): a thin full-width strip above the action row.</summary>
-        private VisualElement partyManaHost;
-        /// <summary>The party's one mana bar (§3.1.0), filled by <see cref="SyncPartyMana"/>.</summary>
-        private PartyManaBar partyManaBar;
+        private VisualElement partyAbilityCurrencyHost;
+        /// <summary>The party's one mana bar (§3.1.0), filled by <see cref="SyncPartyAbilityCurrency"/>.</summary>
+        private PartyAbilityCurrencyBar partyAbilityCurrencyBar;
         /// <summary>A hero's bar slots, which the tutorial and automation still address by index (<see cref="TapSlot"/>).</summary>
         private const int BarSlots = Progression.MaxBarSlots;
 
@@ -234,10 +234,10 @@ namespace Convergence.App
         private void LayoutAbilityBar(float inset)
         {
             if (abilityBar == null) return;
-            if (partyManaHost != null)
+            if (partyAbilityCurrencyHost != null)
             {
-                partyManaHost.style.top = ManaStripTop; partyManaHost.style.height = ManaStripHeight;
-                partyManaHost.style.left = partyManaHost.style.right = inset + Fit.Edge;
+                partyAbilityCurrencyHost.style.top = AbilityCurrencyStripTop; partyAbilityCurrencyHost.style.height = AbilityCurrencyStripHeight;
+                partyAbilityCurrencyHost.style.left = partyAbilityCurrencyHost.style.right = inset + Fit.Edge;
             }
             var bar = abilityBar;
             bar.style.top = BarTop; bar.style.height = BarHeight;
@@ -260,17 +260,17 @@ namespace Convergence.App
 
         private void BuildAbilityBar(VisualElement root)
         {
-            var strip = partyManaHost = Ui.El(null, root);
+            var strip = partyAbilityCurrencyHost = Ui.El(null, root);
             strip.name = "party-mana";
             strip.pickingMode = PickingMode.Ignore;
             strip.style.position = Position.Absolute;
-            strip.style.top = ManaStripTop; strip.style.height = ManaStripHeight; // left/right: ApplyStageLayout
-            partyManaBar = new PartyManaBar { name = "party-mana-bar" };
-            partyManaBar.style.position = Position.Absolute;
-            partyManaBar.style.left = partyManaBar.style.right = partyManaBar.style.top = partyManaBar.style.bottom = Space.S0;
-            strip.Add(partyManaBar);
+            strip.style.top = AbilityCurrencyStripTop; strip.style.height = AbilityCurrencyStripHeight; // left/right: ApplyStageLayout
+            partyAbilityCurrencyBar = new PartyAbilityCurrencyBar { name = "party-mana-bar" };
+            partyAbilityCurrencyBar.style.position = Position.Absolute;
+            partyAbilityCurrencyBar.style.left = partyAbilityCurrencyBar.style.right = partyAbilityCurrencyBar.style.top = partyAbilityCurrencyBar.style.bottom = Space.S0;
+            strip.Add(partyAbilityCurrencyBar);
             // GG-T2787: a tap on the bar reads its term with the pool it holds now.
-            Ui.TapTip(partyManaBar, () => Ui.WithLive(App.Content.TryTerm("mana_bar"), UiText.Get("battle/now", ("n", ShownPool), ("max", State.PartyManaCapacity))));
+            Ui.TapTip(partyAbilityCurrencyBar, () => Ui.WithLive(App.Content.TryTerm("mana_bar"), UiText.Get("battle/now", ("n", ShownPool), ("max", State.PartyAbilityCurrencyCapacity))));
             var bar = abilityBar = Ui.El("row", root);
             bar.name = "abilitybar";
             bar.style.position = Position.Absolute;
@@ -281,7 +281,7 @@ namespace Convergence.App
             bar.style.justifyContent = Justify.FlexStart;
             BuildAbilitiesCell(bar);
             BuildInfoCell(bar);
-            BuildGuardCell(bar);
+            BuildForfeitTurnForAbilityCurrencyCell(bar);
         }
 
         /// <summary>The Info cell (GG-T1918): a tap toggles Examine mode (<see cref="ToggleExamine"/>); gold-edged while on.</summary>
@@ -294,26 +294,26 @@ namespace Convergence.App
             cell.RegisterCallback<ClickEvent>(_ => ToggleExamine());
         }
 
-        /// <summary>The GUARD cell for <see cref="SyncGuardCall"/>'s gold call and Guard's mana motes (<see cref="MintFrom"/>).</summary>
-        private VisualElement guardButton;
+        /// <summary>The GUARD cell for <see cref="SyncForfeitTurnForAbilityCurrencyCall"/>'s gold call and Guard's mana motes (<see cref="MintFrom"/>).</summary>
+        private VisualElement forfeitTurnForAbilityCurrencyButton;
         /// <summary>The GUARD cell's resting edge: pewter on the dark window, apart from the skills' plain frames.</summary>
         private static readonly Color GuardEdge = Palette.PewterLight;
 
         /// <summary>GG-T1904 (owner 2026-11-28, §9.0): GUARD at the right end of the bottom action row, in thumb reach, built
         /// apart from the other cells (GG-T1914). Its checked shield (battle-guard, GG-T2052) fills the cell above the GUARD
         /// caption, laid out as every cell is (<see cref="CellFace"/>).</summary>
-        private void BuildGuardCell(VisualElement bar)
+        private void BuildForfeitTurnForAbilityCurrencyCell(VisualElement bar)
         {
-            var cell = guardButton = HudCell(bar);
+            var cell = forfeitTurnForAbilityCurrencyButton = HudCell(bar);
             cell.name = "shield";
             cell.AddToClassList("guard");
             cell.style.backgroundImage = new StyleBackground(Art.WindowDark);
             cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = GuardEdge;
             Ui.Pressable(cell);
-            cell.RegisterCallback<ClickEvent>(_ => { ExitExamine(); if (CanCommand()) Commit(new ShieldCommand()); });
+            cell.RegisterCallback<ClickEvent>(_ => { ExitExamine(); if (CanCommand()) Commit(new ForfeitTurnForAbilityCurrencyCommand()); });
             var icon = new VisualElement { name = "icon" };
             icon.style.backgroundImage = new StyleBackground(Art.UiIcon("battle-guard"));
-            CellFace(cell, icon, UiText.Get("lore/guard-action-caps")).name = "guard-label"; // GG-T3431
+            CellFace(cell, icon, UiText.Get("lore/forfeit-turn-for-ability-currency-caps")).name = "guard-label"; // GG-T3431
         }
 
         /// <summary>GG-T2403: the one layout of an action-row cell: <paramref name="icon"/> centred in the room above one
@@ -504,7 +504,7 @@ namespace Convergence.App
             e.style.borderTopColor = e.style.borderBottomColor = e.style.borderLeftColor = e.style.borderRightColor = c;
         }
 
-        private void SyncBar() { SyncAbilitiesButton(); SyncPartyMana(); }
+        private void SyncBar() { SyncAbilitiesButton(); SyncPartyAbilityCurrency(); }
 
         /// <summary>Fills one move's <see cref="Ui.AbilitySlot"/> face (an Abilities sheet row's or detail page's icon): the
         /// recharge sweep for a skill, the spell's readiness fill (<see cref="SpellFill"/>), an item's stack. Returns whether
@@ -522,7 +522,7 @@ namespace Convergence.App
                 return false;
             }
             if (a == null) { Ui.SetAbilitySlot(v, null, silenced: silenced); return false; }
-            float sweep = 0f, mana = -1f; int left = 0;
+            float sweep = 0f, abilityCurrency = -1f; int left = 0;
             if (a.Kind == AbilityKind.Skill)
             {
                 border = Palette.Vfx.Helpful;
@@ -532,10 +532,10 @@ namespace Convergence.App
             else
             {
                 border = Palette.Mana;
-                mana = SpellFill(hero, i);
+                abilityCurrency = SpellFill(hero, i);
             }
-            Ui.SetAbilitySlot(v, Art.AbilityIcon(a) ?? Art.Orb, sweep, left, silenced: silenced, ready: mana >= 1f && !silenced);
-            return mana >= 0f && mana < 1f;
+            Ui.SetAbilitySlot(v, Art.AbilityIcon(a) ?? Art.Orb, sweep, left, silenced: silenced, ready: abilityCurrency >= 1f && !silenced);
+            return abilityCurrency >= 0f && abilityCurrency < 1f;
         }
 
         private int panelUnitId = -1;
@@ -618,7 +618,7 @@ namespace Convergence.App
                     spells++;
                     if (State.SpellReady(u, i)) payable++;
                 }
-                Ui.Text($"{State.PartyMana}/{State.PartyManaCapacity}{(spells == 0 ? "" : " · " + UiText.Get("hud/spells-ready", ("n", payable), ("total", spells)))}", "small", aetherRow);
+                Ui.Text($"{State.PartyAbilityCurrency}/{State.PartyAbilityCurrencyCapacity}{(spells == 0 ? "" : " · " + UiText.Get("hud/spells-ready", ("n", payable), ("total", spells)))}", "small", aetherRow);
             }
             if (know >= BestiaryKnowledge.Stats) Ui.Text(Ui.StatLine(u.Effective) + "  ·  " + UiText.Get("hud/evasion", ("pct", Convergence.Core.Rules.Formulas.Evasion(u).ToString("0"))), "tiny dim", col); // GG-T297
             else if (know >= BestiaryKnowledge.Speed) Ui.Text(UiText.Get("hud/speed-only", ("speed", u.Effective.Speed.ToString("0"))), "tiny dim", col);
@@ -820,10 +820,10 @@ namespace Convergence.App
                 nm.style.flexShrink = 1;
                 if (a.Kind != AbilityKind.Skill && a.Cost > 0)
                 {
-                    var mana = Ui.Text(ManaText.Points(a.Cost * BattleConfig.ManaPointsPerCost), "small", line);
-                    mana.style.color = Palette.OnWindow(Palette.Mana);
-                    mana.style.marginLeft = Space.S8;
-                    mana.style.flexShrink = 0;
+                    var abilityCurrency = Ui.Text(AbilityCurrencyText.Points(a.Cost * BattleConfig.AbilityCurrencyPointsPerCost), "small", line);
+                    abilityCurrency.style.color = Palette.OnWindow(Palette.Mana);
+                    abilityCurrency.style.marginLeft = Space.S8;
+                    abilityCurrency.style.flexShrink = 0;
                 }
                 int cd = hero.Cooldowns.TryGetValue(a.Id, out var c) ? c : 0;
                 string when = sl.IsItem ? UiText.Get("hud/item-left", ("n", sl.Charges), ("max", sl.MaxCharges))

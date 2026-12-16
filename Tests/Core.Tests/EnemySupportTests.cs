@@ -38,7 +38,7 @@ namespace Convergence.Tests
             var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
             s.TurnEntryOf(FrogA(s).Id).Ip = BattleConfig.BarLength - 1;
             before?.Invoke(s);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.Any(e => e is PincerFormedEvent p && p.Team == Team.Enemy && p.Supporters.Contains(Helper(s).Id)), Is.True, Trace(ev));
             return (s, ev);
         }
@@ -147,7 +147,7 @@ namespace Convergence.Tests
             {
                 Assert.That(c.Support, Is.Not.Null, c.Id);
                 Assert.That(c.Support.Effect, Is.Not.EqualTo(SupportEffect.Strike), $"{c.Id}: not the default strike");
-                Assert.That(c.Support.Effect, Is.Not.EqualTo(SupportEffect.Mana), $"{c.Id}: Mana is hero-only");
+                Assert.That(c.Support.Effect, Is.Not.EqualTo(SupportEffect.AbilityCurrency), $"{c.Id}: Mana is hero-only");
                 Assert.That(c.Support.Label, Is.Not.Null.And.Not.Empty, c.Id);
                 var text = SupportText.Describe(db, c.Support, named: true);
                 Assert.That(text, Does.StartWith("As a [Supporter]").And.Contain(c.Support.Label), c.Id);
@@ -183,12 +183,12 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Validation_rejects_an_enemy_mana_support()
+        public void Validation_rejects_an_enemy_ability_currency_support()
         {
             var db = Real;
             var probe = db.Classes.Values.First(c => c.Team == Team.Enemy);
             var keep = probe.Support;
-            probe.Support = new SupportDef { Effect = SupportEffect.Mana, Magnitude = 20f };
+            probe.Support = new SupportDef { Effect = SupportEffect.AbilityCurrency, Magnitude = 20f };
             try { Assert.That(ContentLoader.Validate(db).Any(p => p.Contains(probe.Id + " support") && p.Contains("hero-only")), Is.True); }
             finally { probe.Support = keep; }
         }

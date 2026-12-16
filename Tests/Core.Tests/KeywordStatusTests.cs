@@ -24,7 +24,7 @@ namespace Convergence.Tests
 
         private static System.Collections.Generic.List<BattleEvent> Shred(BattleState s, Unit caster, Unit target)
         {
-            GrantMana(s, 1);
+            GrantAbilityCurrency(s, 1);
             caster.ActedThisWindow = false; // one cast a window (GG-T308); these tests are about the status
             return BattleEngine.Apply(s, new UseSlotCommand { HeroId = caster.Id, Slot = 0, Target = target.Pos });
         }
@@ -222,7 +222,7 @@ namespace Convergence.Tests
             var wolf = s.Units.First(u => u.Def.Id == "wolf");
             Root(wolf);
             s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(wolf.Pos, Is.EqualTo(new Coord(0, 0)));
             Assert.That(ev.OfType<SteppedEvent>().Any(e => e.UnitId == wolf.Id), Is.False);
         }
@@ -265,7 +265,7 @@ namespace Convergence.Tests
             var tankAt = tank.Pos;
             var gobAt = gob.Pos;
             RootLong(tank);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(tank.Pos, Is.EqualTo(tankAt), "the rule drag can't tear a rooted unit loose");
             Assert.That(ev.OfType<StepBlockedEvent>().Any(b => b.UnitId == tank.Id && b.Reason == "rooted"), Is.True);
             Assert.That(gob.Pos, Is.Not.EqualTo(gobAt), "a free one is dragged");
@@ -315,7 +315,7 @@ namespace Convergence.Tests
             RootLong(cleric);
             var all = new System.Collections.Generic.List<BattleEvent>();
             for (int i = 0; i < 40 && !s.IsOver && s.Timeline.Any(e => e.Kind == TimelineKind.Hazard); i++)
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var fell = all.OfType<FellEvent>().Single();
             Assert.That(fell.SwappedId, Is.Not.EqualTo(cleric.Id), "the rooted cleric is passed over");
             Assert.That(cleric.Pos, Is.EqualTo(new Coord(1, 7)));
@@ -331,7 +331,7 @@ namespace Convergence.Tests
 
         private static void GuardTurns(BattleState s, Unit u, int turns)
         {
-            for (int i = 0; i < 60 && !s.IsOver && u.TurnsTaken < turns; i++) BattleEngine.Apply(s, new ShieldCommand());
+            for (int i = 0; i < 60 && !s.IsOver && u.TurnsTaken < turns; i++) BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(u.TurnsTaken, Is.GreaterThanOrEqualTo(turns), $"{u} never reached turn {turns}");
         }
 
@@ -381,7 +381,7 @@ namespace Convergence.Tests
         {
             var (s, mover, wolf) = SwapBoard();
             RootLong(wolf);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == wolf.Id), Is.False, "the rooted wolf is not swapped");
             Assert.That(wolf.Pos, Is.EqualTo(new Coord(3, 3)));
             Assert.That(mover.Pos, Is.Not.EqualTo(new Coord(3, 3)));
@@ -398,7 +398,7 @@ namespace Convergence.Tests
             RootLong(mover);
             var plan = EnemyPlanner.PlanPincer(s, mover);
             Assert.That(plan == null || plan.Path.Count == 0, Is.True, "rooted, it pincers from where it stands: " + plan);
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(mover.Pos, Is.EqualTo(new Coord(3, 2)));
             Assert.That(wolf.Pos, Is.EqualTo(new Coord(3, 3)));
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.ByUnitId == mover.Id), Is.False);
@@ -417,7 +417,7 @@ namespace Convergence.Tests
             RootLong(w);
             Assert.That(EnemyPlanner.PlanStep(s, w), Is.EqualTo(w.Pos));
             s.TurnEntryOf(w.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(w.Pos, Is.EqualTo(new Coord(2, 0)));
             Assert.That(ev.OfType<SteppedEvent>().Any(e => e.UnitId == w.Id), Is.False);
         }
@@ -436,7 +436,7 @@ namespace Convergence.Tests
             RootLong(w);
             w.TurnsTaken = turnsTaken; // its next turn is a blink / burrow turn
             s.TurnEntryOf(w.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<TeleportedEvent>().Any(t => t.UnitId == w.Id), Is.False);
             Assert.That(RootedBlock(ev), Is.True);
             Assert.That(w.Pos, Is.EqualTo(new Coord(0, 0)));
@@ -454,7 +454,7 @@ namespace Convergence.Tests
             var knight = Hero(s, "knight");
             RootLong(knight);
             s.TurnEntryOf(boss.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(knight.Pos, Is.EqualTo(new Coord(2, 1)), "a rooted hero holds the body off");
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == knight.Id), Is.False);
             Assert.That(boss.Occupies(new Coord(2, 1)), Is.False);
@@ -509,7 +509,7 @@ namespace Convergence.Tests
 
         private static System.Collections.Generic.List<BattleEvent> Scare(BattleState s, Unit caster, Unit target)
         {
-            GrantMana(s, 1);
+            GrantAbilityCurrency(s, 1);
             caster.ActedThisWindow = false;
             caster.Bar[0] = new AbilitySlot { AbilityId = "scare" };
             return BattleEngine.Apply(s, new UseSlotCommand { HeroId = caster.Id, Slot = 0, Target = target.Pos });
@@ -554,7 +554,7 @@ namespace Convergence.Tests
             Assert.That(wolf.FearSourceId, Is.EqualTo(k.Id));
             int hp = k.Hp;
             s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
 
             Assert.That(wolf.Pos, Is.EqualTo(new Coord(2, 0)), "two steps straight up, away from the knight below");
             Assert.That(ev.OfType<SteppedEvent>().Count(e => e.UnitId == wolf.Id), Is.EqualTo(2));
@@ -578,7 +578,7 @@ namespace Convergence.Tests
             Frighten(wolf, Hero(s, "knight"));
             int hp = wolf.Hp;
             s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
 
             Assert.That(ev.OfType<SteppedEvent>().Any(e => e.UnitId == wolf.Id && e.To == new Coord(2, 1)), Is.True, "panic doesn't pick its footing");
             Assert.That(wolf.Hp, Is.LessThan(hp), "and the fire bites");
@@ -693,14 +693,14 @@ namespace Convergence.Tests
             m.Bar[0] = new AbilitySlot { AbilityId = "root_dart" };
             var tank = Enemy(s, "tank");
             Float(tank);
-            GrantMana(s, 1);
+            GrantAbilityCurrency(s, 1);
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = m.Id, Slot = 0, Target = tank.Pos });
             Assert.That(tank.HasBuff("rooted"), Is.False, "no ground for roots to grip");
             Assert.That(ev.OfType<BuffAppliedEvent>().Any(b => b.UnitId == tank.Id && b.BuffId == "rooted"), Is.False);
             Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.UnitId == tank.Id && a.Id == "floating"), Is.True);
 
             var gob = Enemy(s, "goblin");
-            GrantMana(s, 1);
+            GrantAbilityCurrency(s, 1);
             m.ActedThisWindow = false;
             BattleEngine.Apply(s, new UseSlotCommand { HeroId = m.Id, Slot = 0, Target = gob.Pos });
             Assert.That(gob.IsRooted, Is.True, "a grounded foe is rooted");
@@ -841,7 +841,7 @@ namespace Convergence.Tests
             Assert.That(knight.Pos, Is.EqualTo(new Coord(2, 5)), "it stops over the hole");
             AssertInvariants(s);
             var all = new System.Collections.Generic.List<BattleEvent>();
-            for (int i = 0; i < 12 && knight.IsFloating && !s.IsOver; i++) all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+            for (int i = 0; i < 12 && knight.IsFloating && !s.IsOver; i++) all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             Assert.That(knight.IsFloating, Is.False);
             Assert.That(all.OfType<FellEvent>().Any(f => f.UnitId == knight.Id), Is.True, "Floating ran out over the hole: it drops in");
             Assert.That(knight.Pos, Is.Not.EqualTo(new Coord(2, 5)));
@@ -894,7 +894,7 @@ namespace Convergence.Tests
             Assert.That(RegionBoard.DangerAt(s, new Coord(5, 7), cleric), Is.GreaterThan(0f));
             int kHp = knight.Hp, cHp = cleric.Hp;
             var all = new System.Collections.Generic.List<BattleEvent>();
-            for (int i = 0; i < 6 && s.Timeline.Any(e => e.Kind == TimelineKind.Hazard) && !s.IsOver; i++) all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+            for (int i = 0; i < 6 && s.Timeline.Any(e => e.Kind == TimelineKind.Hazard) && !s.IsOver; i++) all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             Assert.That(all.OfType<HazardLandedEvent>().Any(h => h.EventId == "quake"), Is.True);
             Assert.That(knight.Hp, Is.EqualTo(kHp), "the floater rides it out");
             Assert.That(cleric.Hp, Is.LessThan(cHp), "the grounded cleric is shaken");

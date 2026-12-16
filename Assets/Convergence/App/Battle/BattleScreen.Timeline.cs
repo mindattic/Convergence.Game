@@ -656,7 +656,7 @@ namespace Convergence.App
             SyncTray(created);
             lastAt = at;
             SyncGap(at, uOverride != null);
-            SyncGuardCall();
+            SyncForfeitTurnForAbilityCurrencyCall();
             MarkNextAttacker(at);
             LayoutIcons(at);
             SyncTimelineStatus();

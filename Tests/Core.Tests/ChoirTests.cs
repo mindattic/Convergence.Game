@@ -43,7 +43,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(Real, Stage(("cultist01", 2, 0)), ("paladin", 0, 7), ("cleric", 5, 7), ("redmage", 3, 6));
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_tithe_hymn") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var hymn = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_tithe_hymn");
             Assert.That(hymn, Is.Not.Null, "the cantor charges its hymn");
             foreach (var h in s.Units.Where(u => u.IsHero)) Assert.That(hymn.Targets, Does.Contain(h.Id), h.Def.Id);
@@ -60,7 +60,7 @@ namespace Convergence.Tests
             int before = cantor.Hp;
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_absolution") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var rite = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_absolution");
             Assert.That(rite, Is.Not.Null, "the confessor charges absolution on a wounded ally");
             Assert.That(rite.Targets, Does.Contain(cantor.Id));
@@ -79,7 +79,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_psalm_of_certainty") && !s.IsOver; i++)
             {
                 confessor.Pos = new Convergence.Core.Coord(psalmist.Pos.X + (psalmist.Pos.X < 5 ? 1 : -1), psalmist.Pos.Y); // keep it beside the singer
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             }
             var psalm = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_psalm_of_certainty");
             Assert.That(psalm, Is.Not.Null, "the psalmist charges its psalm");
@@ -117,7 +117,7 @@ namespace Convergence.Tests
             var all = new List<BattleEvent>();
             for (int i = 0; i < max && !s.IsOver && !done(); i++)
             {
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
                 AssertInvariants(s);
             }
             return all;

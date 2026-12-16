@@ -21,7 +21,7 @@ is the most fun, I can see all of them being viable game modes."
 
 - **Headless only.** The comparison runs on bot soaks, not game players. `tools/turn_modes.py` (GG-T778) runs the soak
   (`HeldTurnSoakReport` via `dotnet test --filter`) once per mode, with `CONVERGENCE_TURN_MODE` set to that mode, and
-  once per action economy (`--economies Today,Momentum`, `CONVERGENCE_ACTION_ECONOMY`, GG-T3339). It gathers the
+  once per action economy (`--economies Today,SharedBar`, `CONVERGENCE_ACTION_ECONOMY`, GG-T3339). It gathers the
   per-arm JSONs (`turn-mode-<mode>-<economy>-<bot>.json`) into `artifacts/turn-modes/<date>/` as
   `turn-mode-<mode>-<economy>-<bot>-d<n>.json` and prints one markdown table with an economy column.
 - **Equal terms.** Every mode gets the same inputs:
@@ -74,8 +74,8 @@ Kept by `SoakMetrics` (Tests/Core.Tests/SoakMetrics.cs) beside the metrics above
 Epic GG-T3335 decision 6. The owner runs it (agents never run soaks); the report task GG-T3345 reads it.
 
 ```
-python tools/turn_modes.py --ab Today,Momentum --label ab               # the paired runs, the report and the bands
-python tools/turn_modes.py --ab Today,Momentum --dry-run                # lists the paired dotnet commands, runs nothing
+python tools/turn_modes.py --ab Today,SharedBar --label ab               # the paired runs, the report and the bands
+python tools/turn_modes.py --ab Today,SharedBar --dry-run                # lists the paired dotnet commands, runs nothing
 python tools/turn_modes.py --table artifacts/turn-modes/<date>-ab       # re-prints the table and the bands
 ```
 

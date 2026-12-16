@@ -27,7 +27,7 @@ namespace Convergence.Tests
             setup.Party.Add(new HeroSpec { ClassId = hero.Id, Level = 5, Start = new Coord(2, 3), Bar = new List<string> { a.Id } });
             setup.Party.Add(new HeroSpec { ClassId = hero.Id == "cleric" ? "paladin" : "cleric", Level = 5, Start = new Coord(4, 4) });
             var s = BattleEngine.Create(c, setup, new List<BattleEvent>());
-            GrantMana(s, 12); // wilds pay any colored cost
+            GrantAbilityCurrency(s, 12); // wilds pay any colored cost
             var h = s.Units.First(u => u.IsHero);
             h.Hp = h.MaxHp / 2; // so heals have something to do
             var status = BattleEngine.GetSlotStatus(s, h.Id, 0);
@@ -48,7 +48,7 @@ namespace Convergence.Tests
             bool queued = ev.Any(e => e is CastQueuedEvent q && q.AbilityId == a.Id);
             Assert.That(resolvedNow || queued, Is.True, $"{a.Id} neither resolved nor queued: {string.Join(" | ", ev)}");
             for (int i = 0; i < 6 && queued && !resolvedNow && !s.IsOver; i++)
-                resolvedNow = BattleEngine.Apply(s, new ShieldCommand()).Any(e => e is AbilityResolvedEvent r && r.AbilityId == a.Id);
+                resolvedNow = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()).Any(e => e is AbilityResolvedEvent r && r.AbilityId == a.Id);
             Assert.That(resolvedNow || s.IsOver, Is.True, $"{a.Id}: cast never resolved");
             AssertInvariants(s);
         }
@@ -75,7 +75,7 @@ namespace Convergence.Tests
             // A mirror (Mockery, GG-T388) turns a hero's last move back on them: give the heroes one to mirror (GG-T414).
             if (ab.Echoes) foreach (var hu in s.Units.Where(u => u.IsHero)) { hu.LastAbilityId = "fireball"; hu.LastAnchor = hu.Pos; }
             var all = new List<BattleEvent>();
-            for (int i = 0; i < 12 && !s.IsOver; i++) all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+            for (int i = 0; i < 12 && !s.IsOver; i++) all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             Assert.That(all.Any(e => e is CastQueuedEvent q && q.IsCharge), Is.True);
             Assert.That(all.Any(e => e is AbilityResolvedEvent r && r.AbilityId == abilityId), Is.True);
             AssertInvariants(s);
@@ -106,7 +106,7 @@ namespace Convergence.Tests
                 if (targets.Count == 0) { problems.Add($"{item.Id}: no target"); continue; }
                 var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = h.Id, Slot = 0, Target = targets.Contains(h.Pos) ? h.Pos : targets[0] });
                 if (!ev.Any(e => e is ItemUsedEvent)) { problems.Add($"{item.Id}: refused {string.Join(" | ", ev.OfType<AbilityRefusedEvent>())}"); continue; }
-                bool effect = ev.Any(e => e is HealedEvent || e is DamagedEvent || e is RevivedEvent || e is BattleEndedEvent || (e is ManaGainedEvent g && g.Kind == ManaGainKind.Grant) || (e is BuffRemovedEvent r && (r.Reason == "cured" || r.Reason == "cleansed")));
+                bool effect = ev.Any(e => e is HealedEvent || e is DamagedEvent || e is RevivedEvent || e is BattleEndedEvent || (e is AbilityCurrencyGainedEvent g && g.Kind == AbilityCurrencyGainKind.Grant) || (e is BuffRemovedEvent r && (r.Reason == "cured" || r.Reason == "cleansed")));
                 if (!effect) problems.Add($"{item.Id}: used but nothing happened");
                 AssertInvariants(s);
             }

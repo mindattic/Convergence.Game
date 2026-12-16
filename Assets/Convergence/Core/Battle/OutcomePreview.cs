@@ -21,10 +21,10 @@ namespace Convergence.Core.Battle
         public List<OutcomeTarget> Targets = new List<OutcomeTarget>();
         /// <summary>Mana points the action would add to the party bar, after damping and the capacity cap (§3.1.0; min/max
         /// over samples).</summary>
-        public int ManaMin, ManaMax;
+        public int AbilityCurrencyMin, AbilityCurrencyMax;
         /// <summary>GG-T3340: Momentum points the action spends as it starts (a Momentum battle; 0 under Today). What it
-        /// earns is <see cref="ManaMin"/>..<see cref="ManaMax"/>.</summary>
-        public int MomentumSpent;
+        /// earns is <see cref="AbilityCurrencyMin"/>..<see cref="AbilityCurrencyMax"/>.</summary>
+        public int AbilityCurrencySpent;
         /// <summary>Spells the action would newly make affordable from the pool (min/max over samples).</summary>
         public int FillsMin, FillsMax;
         public int Samples;
@@ -61,7 +61,7 @@ namespace Convergence.Core.Battle
             var result = new OutcomePreview { Samples = samples };
             int actor = BattleEngine.CommandHeroId(cmd);
             var perSample = new List<Dictionary<int, Sample>>(samples);
-            var mana = new List<int>(samples);
+            var abilityCurrency = new List<int>(samples);
             var fills = new List<int>(samples);
             for (int i = 0; i < samples; i++)
             {
@@ -89,18 +89,18 @@ namespace Convergence.Core.Battle
                         case DiedEvent dd: Get(hits, dd.UnitId).Died = true; break;
                         case PushedBackEvent pb: Get(hits, pb.UnitId).PushTicks += pb.Ticks; break;
                         case BuffAppliedEvent b: Get(hits, b.UnitId).Buffs.Add(b.BuffId); break;
-                        case ManaGainedEvent mg when mg.Amount > 0: gained += mg.Amount; break;
-                        case SpellManaSpentEvent sp when i == 0 && sp.UnitId == actor && TurnRules.UsesMomentum(s): result.MomentumSpent += sp.Points; break;
+                        case AbilityCurrencyGainedEvent mg when mg.Amount > 0: gained += mg.Amount; break;
+                        case SpellAbilityCurrencySpentEvent sp when i == 0 && sp.UnitId == actor && TurnRules.UsesAbilityCurrency(s): result.AbilityCurrencySpent += sp.Points; break;
                         case SpellReadyEvent _: filled++; break;
                     }
                 }
                 perSample.Add(hits);
-                mana.Add(gained);
+                abilityCurrency.Add(gained);
                 fills.Add(filled);
             }
 
             result.Targets = Aggregate(perSample, samples);
-            Span(mana, out result.ManaMin, out result.ManaMax);
+            Span(abilityCurrency, out result.AbilityCurrencyMin, out result.AbilityCurrencyMax);
             Span(fills, out result.FillsMin, out result.FillsMax);
             return result;
         }

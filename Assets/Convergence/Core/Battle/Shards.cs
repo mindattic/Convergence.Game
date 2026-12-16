@@ -66,10 +66,10 @@ namespace Convergence.Core.Battle
 
         /// <summary>The points a Shard Combo from <paramref name="sh"/> charges the party pool for each empowered attacker,
         /// before damping.</summary>
-        public static int ComboMana(Shard sh) => BattleConfig.ShardComboMana * (sh.Magic ? BattleConfig.ShardMagicManaFactor : 1);
+        public static int ComboAbilityCurrency(Shard sh) => BattleConfig.ShardComboAbilityCurrency * (sh.Magic ? BattleConfig.ShardMagicAbilityCurrencyFactor : 1);
 
         /// <summary>The trickle each supporter chained to an empowered attacker adds, before damping.</summary>
-        public static int SupporterMana(Shard sh) => BattleConfig.ShardSupporterMana * (sh.Magic ? BattleConfig.ShardMagicManaFactor : 1);
+        public static int SupporterAbilityCurrency(Shard sh) => BattleConfig.ShardSupporterAbilityCurrency * (sh.Magic ? BattleConfig.ShardMagicAbilityCurrencyFactor : 1);
 
         /// <summary>A tile a shard may be telegraphed on: walkable, with no board item, trap, painted region tile or other
         /// shard (telegraphed or landed). A unit may stand there: the telegraph is the warning, and the shard crushes it.</summary>

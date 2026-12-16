@@ -22,7 +22,7 @@ namespace Convergence.Core.Battle
         /// </summary>
         public static bool IsPrepSupport(SupportDef def) =>
             def.Effect == SupportEffect.Crit || def.Effect == SupportEffect.Heal || def.Effect == SupportEffect.Haste
-            || def.Effect == SupportEffect.Cleanse || def.Effect == SupportEffect.Mana
+            || def.Effect == SupportEffect.Cleanse || def.Effect == SupportEffect.AbilityCurrency
             || (def.Effect == SupportEffect.Buff && def.Target != SupportTarget.Self);
 
         /// <summary>
@@ -124,8 +124,8 @@ namespace Convergence.Core.Battle
                 case SupportEffect.Haste:
                     foreach (var t in targets) if (t.Alive) HastenSeconds(t, mag, "support:" + sup.Id);
                     break;
-                case SupportEffect.Mana:
-                    if (team == Team.Hero) EarnMana(Math.Max(1, (int)Math.Round(mag * BattleConfig.SupportManaFactor)), sup.Id, "support");
+                case SupportEffect.AbilityCurrency:
+                    if (team == Team.Hero) EarnAbilityCurrency(Math.Max(1, (int)Math.Round(mag * BattleConfig.SupportAbilityCurrencyFactor)), sup.Id, "support");
                     break;
                 case SupportEffect.Cleanse:
                     foreach (var t in targets) RemoveBuffsWhere(t, b => b.Def.Kind == BuffKind.Debuff, "cleansed");

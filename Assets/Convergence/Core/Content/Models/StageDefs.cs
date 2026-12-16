@@ -156,8 +156,8 @@ namespace Convergence.Core.Content
         public int Weight = 1;
         /// <summary>Heals the collector by this fraction of its max HP.</summary>
         public float HealFraction;
-        /// <summary>Mana granted to the party pool, in hundreds of points (x BattleConfig.ManaPointsPerCost).</summary>
-        public int Mana100s;
+        /// <summary>Mana granted to the party pool, in hundreds of points (x BattleConfig.AbilityCurrencyPointsPerCost).</summary>
+        public int AbilityCurrency100s;
         /// <summary>Timeline hasten for the collector (u).</summary>
         public float HastenU;
         /// <summary>Buff applied to the collector.</summary>

@@ -95,7 +95,7 @@ namespace Convergence.App
                 Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Exists(p => p.A.IsHero && p.SupportersA.Count + p.SupportersB.Count > 0)), "tutorial/support/hint") },
             new Lesson { Id = "spell", FocusSlot = 0, Waits = true, Scene = "spell",
                 Done = (b, c, e) => e.Exists(x => x is CastQueuedEvent q && !q.IsCharge),
-                Marks = b => b.ManaBarMarks(b.SlotMarks(a => a.Kind == AbilityKind.Spell, preferHeal: true)) },
+                Marks = b => b.AbilityCurrencyBarMarks(b.SlotMarks(a => a.Kind == AbilityKind.Spell, preferHeal: true)) },
             new Lesson { Id = "buffs", Patience = 3, Waits = true, Scene = "buffs",
                 Done = (b, c, e) => e.Exists(x => x is BuffAppliedEvent),
                 Marks = b => b.BuffMarks() },
@@ -106,7 +106,7 @@ namespace Convergence.App
                 Done = (b, c, e) => e.Exists(x => x is BuffAppliedEvent a && a.BuffId == "taunting"),
                 Marks = b => b.SlotMarks(a => (a.Id ?? "").Contains("taunt")) },
             new Lesson { Id = "guard", Patience = 2,
-                Done = (b, c, e) => c is ShieldCommand,
+                Done = (b, c, e) => c is ForfeitTurnForAbilityCurrencyCommand,
                 Marks = b => b.GuardMarks() },
             new Lesson { Id = "pickup", Waits = true, Scene = "pickup",
                 Done = (b, c, e) => e.Exists(x => x is PickupCollectedEvent),
@@ -123,7 +123,7 @@ namespace Convergence.App
                 Marks = b => b.ImmuneMarks() },
             new Lesson { Id = "bolt", FocusSlot = 0, Waits = true, Scene = "spell",
                 Done = (b, c, e) => e.Exists(x => x is CastQueuedEvent q && !q.IsCharge),
-                Marks = b => b.ManaBarMarks(b.SlotMarks(a => a.Id == "bolt")) },
+                Marks = b => b.AbilityCurrencyBarMarks(b.SlotMarks(a => a.Id == "bolt")) },
         };
 
         /// <summary>GG-T190: did this command's drag shove an enemy into a line that its drop then pincered?</summary>
@@ -1021,19 +1021,19 @@ namespace Convergence.App
             return marks;
         }
 
-        private List<CoachStep> GuardMarks() => guardButton == null ? null : new List<CoachStep>
+        private List<CoachStep> GuardMarks() => forfeitTurnForAbilityCurrencyButton == null ? null : new List<CoachStep>
         {
-            new CoachStep { Caption = UiText.Get("coach/guard-mana"), Element = () => partyManaHost, Info = true },
-            new CoachStep { Caption = UiText.Get("coach/tap-guard"), Element = () => guardButton, Done = () => coachCommitted },
+            new CoachStep { Caption = UiText.Get("coach/guard-mana"), Element = () => partyAbilityCurrencyHost, Info = true },
+            new CoachStep { Caption = UiText.Get("coach/tap-guard"), Element = () => forfeitTurnForAbilityCurrencyButton, Done = () => coachCommitted },
         };
 
         /// <summary>GG-T1934: the spell lesson opens on the party mana bar and the action row before the cast's own marks.</summary>
-        private List<CoachStep> ManaBarMarks(List<CoachStep> cast)
+        private List<CoachStep> AbilityCurrencyBarMarks(List<CoachStep> cast)
         {
-            if (cast == null || partyManaHost == null) return cast;
+            if (cast == null || partyAbilityCurrencyHost == null) return cast;
             cast.InsertRange(0, new[]
             {
-                new CoachStep { Caption = UiText.Get("coach/mana-bar"), Element = () => partyManaHost, Info = true },
+                new CoachStep { Caption = UiText.Get("coach/mana-bar"), Element = () => partyAbilityCurrencyHost, Info = true },
                 new CoachStep { Caption = UiText.Get("coach/ability-bar"), Element = () => abilityBar, Info = true },
             });
             return cast;

@@ -125,7 +125,7 @@ namespace Convergence.Tests
             db.Abilities["heal"] = new AbilityDef { Id = "heal", Name = "Heal", Kind = AbilityKind.Spell, Cost = 1, BaseHeal = 25, Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.AllyOnly };
             db.Abilities["frost"] = new AbilityDef { Id = "frost", Name = "Frost", Kind = AbilityKind.Spell, Cost = 2, BaseDamage = 10, DamageType = DamageType.Ice, ApplyBuff = "frozen", Shape = TargetShape.Square, Radius = 1, Mode = TargetMode.PickTile, Filter = TargetFilter.EnemyOnly };
             db.Abilities["teleport"] = new AbilityDef { Id = "teleport", Name = "Teleport", Kind = AbilityKind.Skill, CooldownTurns = 3, IsTeleport = true, Shape = TargetShape.SingleTile, Mode = TargetMode.PickTile, Filter = TargetFilter.EmptyOnly };
-            db.Abilities["steal"] = new AbilityDef { Id = "steal", Name = "Steal", Kind = AbilityKind.Skill, CooldownTurns = 3, StealsMana = true, Shape = TargetShape.Cross, Radius = 1, Mode = TargetMode.Auto, Filter = TargetFilter.EnemyOnly };
+            db.Abilities["steal"] = new AbilityDef { Id = "steal", Name = "Steal", Kind = AbilityKind.Skill, CooldownTurns = 3, StealsAbilityCurrency = true, Shape = TargetShape.Cross, Radius = 1, Mode = TargetMode.Auto, Filter = TargetFilter.EnemyOnly };
             db.Abilities["quicken"] = new AbilityDef { Id = "quicken", Name = "Quicken", Kind = AbilityKind.Spell, Cost = 1, HastenU = 0.3f, Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.Any };
             db.Abilities["charge_bolt"] = new AbilityDef { Id = "charge_bolt", Name = "Dark Bolt", Kind = AbilityKind.Spell, CastTime = 2.5f, DamageType = DamageType.Dark, Shape = TargetShape.SingleActor };
             db.Abilities["shield_bash"] = new AbilityDef { Id = "shield_bash", Name = "Shield Bash", Kind = AbilityKind.Skill, CooldownTurns = 2, BaseDamage = 12, Knockback = 2, AdjacentOnly = true, DamageType = DamageType.Physical, Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly };
@@ -163,14 +163,14 @@ namespace Convergence.Tests
 
         public static Unit At(BattleState s, int x, int y) => s.UnitAt(new Coord(x, y));
 
-        /// <summary>A whole mana grant of <paramref name="orbs"/> x <see cref="BattleConfig.ManaPointsPerCost"/> points into the party pool (§3.1.0), undamped, capped at its capacity.</summary>
-        public static void GrantMana(BattleState s, int orbs) => BattleEngine.GainMana(s, orbs * BattleConfig.ManaPointsPerCost, "test");
+        /// <summary>A whole mana grant of <paramref name="orbs"/> x <see cref="BattleConfig.AbilityCurrencyPointsPerCost"/> points into the party pool (§3.1.0), undamped, capped at its capacity.</summary>
+        public static void GrantAbilityCurrency(BattleState s, int orbs) => BattleEngine.GainAbilityCurrency(s, orbs * BattleConfig.AbilityCurrencyPointsPerCost, "test");
 
         /// <summary>The party pool's points (§3.1.0).</summary>
-        public static int ManaIn(BattleState s) => s.PartyMana;
+        public static int AbilityCurrencyIn(BattleState s) => s.PartyAbilityCurrency;
 
-        /// <summary>Fills the party pool to <see cref="BattleConfig.PartyManaCapacity"/> (§3.1.0).</summary>
-        public static void ManaFull(BattleState s) => s.SetPartyMana(BattleConfig.PartyManaCapacity);
+        /// <summary>Fills the party pool to <see cref="BattleConfig.PartyAbilityCurrencyCapacity"/> (§3.1.0).</summary>
+        public static void AbilityCurrencyFull(BattleState s) => s.SetPartyAbilityCurrency(BattleConfig.PartyAbilityCurrencyCapacity);
 
         public static Unit Hero(BattleState s, string cls) => s.Units.First(u => u.IsHero && u.Def.Id == cls);
 
@@ -258,7 +258,7 @@ namespace Convergence.Tests
             foreach (var p in s.Pickups)
                 Assert.That(seen.ContainsKey(p.At), Is.False, $"Pickup {p.Id} at {p.At} under unit {(seen.ContainsKey(p.At) ? seen[p.At] : -1)}");
             AssertItemsApart(s);
-            Assert.That(s.PartyMana, Is.InRange(0, BattleConfig.PartyManaCapacity), "the party pool stays within 0..capacity");
+            Assert.That(s.PartyAbilityCurrency, Is.InRange(0, BattleConfig.PartyAbilityCurrencyCapacity), "the party pool stays within 0..capacity");
             foreach (var e in s.Timeline)
             {
                 if (e.Kind == TimelineKind.Hazard) { Assert.That(e.RemainingTicks, Is.GreaterThan(0), $"rule event {e.Id} sits at the edge unresolved"); continue; } // GG-T359: no owner

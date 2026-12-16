@@ -35,7 +35,7 @@ namespace Convergence.Tests
             var all = new List<BattleEvent>();
             int turns = s.Results.TurnsEnded;
             for (int i = 0; i < 8 && !s.IsOver && s.Results.TurnsEnded == turns; i++)
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             Assert.That(s.Results.TurnsEnded, Is.GreaterThan(turns), "a party turn passed");
             return all;
         }
@@ -547,9 +547,9 @@ namespace Convergence.Tests
             var pv = BattleEngine.PreviewMove(s, knight.Id, P((4, 3)));
             Assert.That(Shards.PreviewEmpowered(s, pv).Select(e => e.End), Is.EqualTo(new[] { knight }));
             Assert.That(HeroBot.ShardValue(s, pv, knight), Is.GreaterThan(BattleConfig.ShardComboValue), "the combo and its mana");
-            s.SetPartyMana(BattleConfig.PartyManaCapacity);
+            s.SetPartyAbilityCurrency(BattleConfig.PartyAbilityCurrencyCapacity);
             Assert.That(HeroBot.ShardValue(s, pv, knight), Is.EqualTo(BattleConfig.ShardComboValue).Within(1e-4f), "a full pool takes no mana");
-            s.SetPartyMana(0);
+            s.SetPartyAbilityCurrency(0);
             float common = HeroBot.ShardValue(s, pv, knight);
             s.Shards[0].Magic = true; s.Shards[0].Charges = Shards.Charges(true);
             Assert.That(HeroBot.ShardValue(s, pv, knight), Is.GreaterThan(common), "a magic shard is worth more, and keeps charges");
@@ -581,7 +581,7 @@ namespace Convergence.Tests
             var db = Mini();
             var (s, _) = Battle(db, Stage(("tank", 3, 3), ("goblin", 0, 0)), ("cleric", 2, 3), ("knight", 5, 3));
             Landed(s, 4, 1, magic).Charges = charges;
-            s.SetPartyMana(0);
+            s.SetPartyAbilityCurrency(0);
             var tank = Enemy(s, "tank");
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "knight").Id, Path = P((4, 3)) });
             return (s, ev, tank);
@@ -594,20 +594,20 @@ namespace Convergence.Tests
             {
                 var (_, ev, _) = PincerOn(magic, Shards.Charges(magic));
                 combo = ev.OfType<ShardComboEvent>().Single();
-                var gains = ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "shard combo").ToList();
+                var gains = ev.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Reason == "shard combo").ToList();
                 Assert.That(gains.Count, Is.EqualTo(1), "one gain for the one empowered attacker");
-                Assert.That(gains[0].Kind, Is.EqualTo(ManaGainKind.Earned), "the earned mana-charge path");
-                Assert.That(combo.Mana, Is.EqualTo(ev.OfType<ManaGainedEvent>().Where(g => g.Reason.StartsWith("shard")).Sum(g => g.Amount)));
+                Assert.That(gains[0].Kind, Is.EqualTo(AbilityCurrencyGainKind.Earned), "the earned mana-charge path");
+                Assert.That(combo.AbilityCurrency, Is.EqualTo(ev.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Reason.StartsWith("shard")).Sum(g => g.Amount)));
                 return gains[0].Amount;
             }
             int common = Charged(false, out var c1), magic = Charged(true, out var c2);
-            Assert.That(common, Is.EqualTo(BattleConfig.ShardComboMana).Within(BattleConfig.ShardComboMana / 10), "about half an orb (damped)");
-            Assert.That(magic, Is.EqualTo(BattleConfig.ShardComboMana * BattleConfig.ShardMagicManaFactor).Within(BattleConfig.ShardComboMana / 5));
-            Assert.That(c1.Mana, Is.GreaterThan(0));
+            Assert.That(common, Is.EqualTo(BattleConfig.ShardComboAbilityCurrency).Within(BattleConfig.ShardComboAbilityCurrency / 10), "about half an orb (damped)");
+            Assert.That(magic, Is.EqualTo(BattleConfig.ShardComboAbilityCurrency * BattleConfig.ShardMagicAbilityCurrencyFactor).Within(BattleConfig.ShardComboAbilityCurrency / 5));
+            Assert.That(c1.AbilityCurrency, Is.GreaterThan(0));
         }
 
         [Test]
-        public void An_empowered_attackers_supporters_add_a_mana_trickle()
+        public void An_empowered_attackers_supporters_add_a_ability_currency_trickle()
         {
             var db = Mini();
             db.Classes["mage"].Support = new SupportDef { Effect = SupportEffect.Crit, Magnitude = 0.3f, Range = 1 };
@@ -617,25 +617,25 @@ namespace Convergence.Tests
             setup.Party.Add(new HeroSpec { ClassId = "mage", Start = new Coord(1, 4) });
             var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
             Landed(s, 0, 3);
-            s.SetPartyMana(0);
+            s.SetPartyAbilityCurrency(0);
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 3)) });
             var combo = ev.OfType<ShardComboEvent>().Single();
             Assert.That(combo.SupporterIds, Does.Contain(Hero(s, "mage").Id));
-            var trickle = ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "shard trickle").ToList();
+            var trickle = ev.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Reason == "shard trickle").ToList();
             Assert.That(trickle.Count, Is.EqualTo(combo.SupporterIds.Count), "one trickle a chained supporter");
             Assert.That(trickle.Single(g => g.SourceId == Hero(s, "mage").Id).Amount,
-                Is.EqualTo(BattleConfig.ShardSupporterMana).Within(BattleConfig.ShardSupporterMana / 5 + 1));
+                Is.EqualTo(BattleConfig.ShardSupporterAbilityCurrency).Within(BattleConfig.ShardSupporterAbilityCurrency / 5 + 1));
         }
 
         [Test]
-        public void A_full_pool_takes_no_shard_mana_but_the_combo_still_empowers()
+        public void A_full_pool_takes_no_shard_ability_currency_but_the_combo_still_empowers()
         {
             var (s, _) = Battle(Mini(), Stage(("tank", 3, 3), ("goblin", 0, 0)), ("cleric", 2, 3), ("knight", 5, 3));
             Landed(s, 4, 1);
-            s.SetPartyMana(BattleConfig.PartyManaCapacity);
+            s.SetPartyAbilityCurrency(BattleConfig.PartyAbilityCurrencyCapacity);
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "knight").Id, Path = P((4, 3)) });
             var combo = ev.OfType<ShardComboEvent>().Single();
-            Assert.That(combo.Mana, Is.EqualTo(0));
+            Assert.That(combo.AbilityCurrency, Is.EqualTo(0));
             Assert.That(combo.Percent, Is.EqualTo(50));
         }
 

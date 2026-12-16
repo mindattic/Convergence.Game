@@ -24,7 +24,7 @@ namespace Convergence.Tests
         public readonly Dictionary<string, int> FoeKills = new Dictionary<string, int>();
         public int PipsStripped, WallsBroken, WeakHits, ResistHits, ImmuneHits;
         public readonly Dictionary<string, int> ComboRanks = new Dictionary<string, int>();
-        public readonly Dictionary<string, int> ManaBySource = new Dictionary<string, int>();
+        public readonly Dictionary<string, int> AbilityCurrencyBySource = new Dictionary<string, int>();
 
         // The battle in play: the open party turn and who is dealing the damage now.
         private bool turnMoved;
@@ -92,8 +92,8 @@ namespace Convergence.Tests
                     case ComboEndedEvent ce:
                         Bump(ComboRanks, ce.Rank.ToString(), 1);
                         break;
-                    case ManaGainedEvent m:
-                        if (m.Kind != ManaGainKind.Siphon && m.Amount > 0) Bump(ManaBySource, ManaSource(m.Reason), m.Amount);
+                    case AbilityCurrencyGainedEvent m:
+                        if (m.Kind != AbilityCurrencyGainKind.Siphon && m.Amount > 0) Bump(AbilityCurrencyBySource, AbilityCurrencySource(m.Reason), m.Amount);
                         break;
                     case PlayerControlEvent pc:
                         credit = Other;
@@ -121,7 +121,7 @@ namespace Convergence.Tests
         }
 
         /// <summary>The mana buckets of the A/B: pincer, kill, Guard, weak hit, and everything else.</summary>
-        public static string ManaSource(string reason)
+        public static string AbilityCurrencySource(string reason)
         {
             switch (reason)
             {
@@ -145,7 +145,7 @@ namespace Convergence.Tests
             Battles += o.Battles; PartyTurns += o.PartyTurns; AbilityUses += o.AbilityUses; AbilitiesWithMove += o.AbilitiesWithMove;
             PipsStripped += o.PipsStripped; WallsBroken += o.WallsBroken;
             WeakHits += o.WeakHits; ResistHits += o.ResistHits; ImmuneHits += o.ImmuneHits;
-            foreach (var (into, from) in new[] { (UsesByKind, o.UsesByKind), (FoeDamage, o.FoeDamage), (FoeKills, o.FoeKills), (ComboRanks, o.ComboRanks), (ManaBySource, o.ManaBySource) })
+            foreach (var (into, from) in new[] { (UsesByKind, o.UsesByKind), (FoeDamage, o.FoeDamage), (FoeKills, o.FoeKills), (ComboRanks, o.ComboRanks), (AbilityCurrencyBySource, o.AbilityCurrencyBySource) })
                 foreach (var kv in from) Bump(into, kv.Key, kv.Value);
         }
 
@@ -168,7 +168,7 @@ namespace Convergence.Tests
                    $"\"foeDamage\":{Obj(FoeDamage)},\"foeDamagePincerPct\":{F(FoeDamageShare(Pincer))},\"foeDamageAbilityPct\":{F(FoeDamageShare(Ability))}," +
                    $"\"foeKills\":{Obj(FoeKills)},\"pipsStripped\":{PipsStripped},\"wallsBroken\":{WallsBroken}," +
                    $"\"weakHits\":{WeakHits},\"resistHits\":{ResistHits},\"immuneHits\":{ImmuneHits}," +
-                   $"\"comboRanks\":{Obj(ComboRanks)},\"manaBySource\":{Obj(ManaBySource)}";
+                   $"\"comboRanks\":{Obj(ComboRanks)},\"abilityCurrencyBySource\":{Obj(AbilityCurrencyBySource)}";
         }
 
         private static string F(float v) => v.ToString("0.###", CultureInfo.InvariantCulture);

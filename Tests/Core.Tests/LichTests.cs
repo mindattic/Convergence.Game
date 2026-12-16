@@ -34,7 +34,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(Real, Stage(("lich", 2, 0)), ("paladin", 2, 6), ("cleric", 3, 6), ("barbarian", 5, 2));
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_soulfire") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var fire = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_soulfire");
             Assert.That(fire, Is.Not.Null, "the lich charges and lands its Soulfire");
             var caught = s.Units.Where(u => u.IsHero && fire.Targets.Contains(u.Id)).ToList();
@@ -52,13 +52,13 @@ namespace Convergence.Tests
             var heroHp = s.Units.Where(u => u.IsHero).ToDictionary(u => u.Id, u => u.Hp);
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 12 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "lich_soul_harvest") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var harvest = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "lich_soul_harvest");
             Assert.That(harvest, Is.Not.Null, "crossing half HP enters the harvest phase");
             Assert.That(harvest.Targets.Count, Is.EqualTo(2), "every hero is touched");
             Assert.That(lich.Hp, Is.GreaterThan(before), "it heals from what it drains");
             Assert.That(s.Units.Where(u => u.IsHero).All(h => h.Hp < heroHp[h.Id]), Is.True, "every hero loses HP");
-            for (int i = 0; i < 6 && !s.IsOver; i++) seen.AddRange(Turn(s, new ShieldCommand()));
+            for (int i = 0; i < 6 && !s.IsOver; i++) seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             Assert.That(seen.OfType<AbilityResolvedEvent>().Count(e => e.AbilityId == "lich_soul_harvest"), Is.EqualTo(1), "only once");
         }
 

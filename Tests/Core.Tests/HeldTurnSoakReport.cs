@@ -36,10 +36,10 @@ namespace Convergence.Tests
         {
             public int Runs, Wins, Capped, Moves, Guards, Forced;
             public float HeldSeconds, WindowSeconds;
-            public readonly Dictionary<string, int> Mana = new Dictionary<string, int>();
+            public readonly Dictionary<string, int> AbilityCurrency = new Dictionary<string, int>();
             public int HealFromSupport, HealTotal, SupportBuffs, SupportHaste, SupportCleanse, SupportActions;
             // GG-T913 turn-mode metrics.
-            public int HeroActions, EnemyTurns, Refusals, Pincers, Chains, GuardsForced, GuardsChosen;
+            public int HeroActions, EnemyTurns, Refusals, Pincers, Chains, ForfeitTurnForAbilityCurrencyForced, ForfeitTurnForAbilityCurrencyChosen;
             public long BattleTicks, EnemyOnlyTicks;
             public int EnemyStretches, DowntimeMax, DowntimeSum;
             public int DecisionSamples; public long HeroesSum, LegalActionsSum;
@@ -53,11 +53,11 @@ namespace Convergence.Tests
             {
                 Runs += o.Runs; Wins += o.Wins; Capped += o.Capped; Moves += o.Moves; Guards += o.Guards; Forced += o.Forced;
                 HeldSeconds += o.HeldSeconds; WindowSeconds += o.WindowSeconds;
-                foreach (var kv in o.Mana) Mana[kv.Key] = (Mana.TryGetValue(kv.Key, out var v) ? v : 0) + kv.Value;
+                foreach (var kv in o.AbilityCurrency) AbilityCurrency[kv.Key] = (AbilityCurrency.TryGetValue(kv.Key, out var v) ? v : 0) + kv.Value;
                 HealFromSupport += o.HealFromSupport; HealTotal += o.HealTotal; SupportBuffs += o.SupportBuffs;
                 SupportHaste += o.SupportHaste; SupportCleanse += o.SupportCleanse; SupportActions += o.SupportActions;
                 HeroActions += o.HeroActions; EnemyTurns += o.EnemyTurns; Refusals += o.Refusals; Pincers += o.Pincers; Chains += o.Chains;
-                GuardsForced += o.GuardsForced; GuardsChosen += o.GuardsChosen; BattleTicks += o.BattleTicks; EnemyOnlyTicks += o.EnemyOnlyTicks;
+                ForfeitTurnForAbilityCurrencyForced += o.ForfeitTurnForAbilityCurrencyForced; ForfeitTurnForAbilityCurrencyChosen += o.ForfeitTurnForAbilityCurrencyChosen; BattleTicks += o.BattleTicks; EnemyOnlyTicks += o.EnemyOnlyTicks;
                 EnemyStretches += o.EnemyStretches; DowntimeMax = System.Math.Max(DowntimeMax, o.DowntimeMax); DowntimeSum += o.DowntimeSum;
                 DecisionSamples += o.DecisionSamples; HeroesSum += o.HeroesSum; LegalActionsSum += o.LegalActionsSum;
                 Bump(Uses, o.Uses); Bump(ComboAttacker, o.ComboAttacker); Bump(ComboSupporter, o.ComboSupporter);
@@ -86,8 +86,8 @@ namespace Convergence.Tests
             public float AvgHeldSeconds => Moves > 0 ? HeldSeconds / Moves : 0f;
             public float GuardPct => 100f * Guards / Turns;
             public float ForcedPct => 100f * Forced / Turns;
-            public int ManaOf(string reason) => Mana.TryGetValue(reason, out var v) ? v : 0;
-            public int ManaOther => Mana.Where(m => m.Key != "guard" && m.Key != "pincer").Sum(m => m.Value);
+            public int AbilityCurrencyOf(string reason) => AbilityCurrency.TryGetValue(reason, out var v) ? v : 0;
+            public int AbilityCurrencyOther => AbilityCurrency.Where(m => m.Key != "guard" && m.Key != "pincer").Sum(m => m.Value);
         }
 
         /// <summary>Counts hero-side play only: the events of one command include the enemy turns that follow it, and a
@@ -102,7 +102,7 @@ namespace Convergence.Tests
                 row.HeldSeconds += window < 0f ? mv.HeldSeconds : System.Math.Min(mv.HeldSeconds, window);
                 row.WindowSeconds += window < 0f ? mv.HeldSeconds : window;
             }
-            else if (cmd is ShieldCommand) row.Guards++;
+            else if (cmd is ForfeitTurnForAbilityCurrencyCommand) row.Guards++;
             var heroes = new HashSet<int>(state.Units.Where(u => u.IsHero).Select(u => u.Id));
             int supportHealer = -1;
             foreach (var e in events)
@@ -111,7 +111,7 @@ namespace Convergence.Tests
                 {
                     case TurnTimeUpEvent _: row.Forced++; supportHealer = -1; break;
                     case PincerFormedEvent _: supportHealer = -1; break;
-                    case ManaGainedEvent mc when mc.Kind == ManaGainKind.Earned: row.Mana[mc.Reason ?? "?"] = row.ManaOf(mc.Reason ?? "?") + mc.Amount; break;
+                    case AbilityCurrencyGainedEvent mc when mc.Kind == AbilityCurrencyGainKind.Earned: row.AbilityCurrency[mc.Reason ?? "?"] = row.AbilityCurrencyOf(mc.Reason ?? "?") + mc.Amount; break;
                     case SupportActionEvent sa:
                         supportHealer = -1;
                         if (!heroes.Contains(sa.SupporterId)) break;
@@ -159,9 +159,9 @@ namespace Convergence.Tests
                 kind = t.SlotKinds.TryGetValue((use.HeroId, use.Slot), out var k) ? k : "?";
                 row.Uses[kind] = (row.Uses.TryGetValue(kind, out var n) ? n : 0) + 1;
             }
-            else if (cmd is ShieldCommand)
+            else if (cmd is ForfeitTurnForAbilityCurrencyCommand)
             {
-                if (t.TooLittleTime) row.GuardsForced++; else row.GuardsChosen++;
+                if (t.TooLittleTime) row.ForfeitTurnForAbilityCurrencyForced++; else row.ForfeitTurnForAbilityCurrencyChosen++;
             }
             bool enemyStretch = false;
             foreach (var e in events)
@@ -391,10 +391,10 @@ namespace Convergence.Tests
         }
 
         private static string Line(string name, Row r) =>
-            $"{name,-22} {r.WinPct,4:F0}%  {r.UsedPct,9:F0}%  {r.AvgHeldSeconds,6:F2}  {r.GuardPct,5:F0}%  {r.ForcedPct,6:F0}%  {r.ManaOf("guard"),7}/{r.ManaOf("pincer")}/{r.ManaOther}  {r.HealFromSupport,6}/{r.HealTotal}  {r.SupportBuffs,5} {r.SupportHaste,5} {r.SupportCleanse,7}";
+            $"{name,-22} {r.WinPct,4:F0}%  {r.UsedPct,9:F0}%  {r.AvgHeldSeconds,6:F2}  {r.GuardPct,5:F0}%  {r.ForcedPct,6:F0}%  {r.AbilityCurrencyOf("guard"),7}/{r.AbilityCurrencyOf("pincer")}/{r.AbilityCurrencyOther}  {r.HealFromSupport,6}/{r.HealTotal}  {r.SupportBuffs,5} {r.SupportHaste,5} {r.SupportCleanse,7}";
 
         private static string ModeLine(string name, Row r) =>
-            $"{name,-22} {r.WinPct,4:F0}%  {r.Capped,6}  {r.PerRun(r.HeroActions),13:F1} {r.PerRun(r.EnemyTurns),15:F1}  {r.PerRun(r.BattleSeconds),8:F1}  {r.HeroesPerTurn,6:F2} x {r.LegalActionsPerTurn,10:F1}  {r.HeroActionsPerEnemyTurn,10:F2}  {r.DowntimeMax,8}/{r.PerRun(r.DowntimeSum),-7:F1} {r.EnemyOnlySecondsPerStretch,15:F2}  {r.Pincers,7} {r.Chains,6}  {r.GuardsForced,10}/{r.GuardsChosen,-9}  {r.UsesOf(AbilityKind.Skill),5}/{r.UsesOf(AbilityKind.Spell)}/{r.UsesOf(AbilityKind.Item)}  {r.Refusals,8}  {r.ComboBestRank}/{r.PerRun(r.ComboScoreSum):F0}";
+            $"{name,-22} {r.WinPct,4:F0}%  {r.Capped,6}  {r.PerRun(r.HeroActions),13:F1} {r.PerRun(r.EnemyTurns),15:F1}  {r.PerRun(r.BattleSeconds),8:F1}  {r.HeroesPerTurn,6:F2} x {r.LegalActionsPerTurn,10:F1}  {r.HeroActionsPerEnemyTurn,10:F2}  {r.DowntimeMax,8}/{r.PerRun(r.DowntimeSum),-7:F1} {r.EnemyOnlySecondsPerStretch,15:F2}  {r.Pincers,7} {r.Chains,6}  {r.ForfeitTurnForAbilityCurrencyForced,10}/{r.ForfeitTurnForAbilityCurrencyChosen,-9}  {r.UsesOf(AbilityKind.Skill),5}/{r.UsesOf(AbilityKind.Spell)}/{r.UsesOf(AbilityKind.Item)}  {r.Refusals,8}  {r.ComboBestRank}/{r.PerRun(r.ComboScoreSum):F0}";
 
         private static string Obj(Dictionary<string, int> d) =>
             "{" + string.Join(",", d.OrderBy(kv => kv.Key).Select(kv => $"\"{kv.Key}\":{kv.Value}")) + "}";
@@ -409,8 +409,8 @@ namespace Convergence.Tests
             $"\"heroActionsPerEnemyTurn\":{F(r.HeroActionsPerEnemyTurn)}," +
             $"\"downtimeMax\":{r.DowntimeMax},\"downtimeAvg\":{F(r.PerRun(r.DowntimeSum))},\"enemyOnlySeconds\":{F(r.EnemyOnlySeconds)}," +
             $"\"enemyStretches\":{r.EnemyStretches},\"enemyOnlySecondsPerStretch\":{F(r.EnemyOnlySecondsPerStretch)}," +
-            $"\"pincers\":{r.Pincers},\"chains\":{r.Chains},\"guardsForced\":{r.GuardsForced},\"guardsChosen\":{r.GuardsChosen}," +
-            $"\"uses\":{Obj(r.Uses)},\"mana\":{Obj(r.Mana)},\"refusals\":{r.Refusals}," +
+            $"\"pincers\":{r.Pincers},\"chains\":{r.Chains},\"forfeitTurnForAbilityCurrencyForced\":{r.ForfeitTurnForAbilityCurrencyForced},\"forfeitTurnForAbilityCurrencyChosen\":{r.ForfeitTurnForAbilityCurrencyChosen}," +
+            $"\"uses\":{Obj(r.Uses)},\"mana\":{Obj(r.AbilityCurrency)},\"refusals\":{r.Refusals}," +
             $"\"comboBestRank\":\"{r.ComboBestRank}\",\"comboBestScore\":{r.ComboBestScore},\"comboScoreAvg\":{F(r.PerRun(r.ComboScoreSum))}," +
             $"\"comboAttackerPoints\":{Obj(r.ComboAttacker)},\"comboSupporterPoints\":{Obj(r.ComboSupporter)}," + r.Metrics.JsonMembers() + "}";
 
@@ -420,7 +420,7 @@ namespace Convergence.Tests
             "{" + $"\"runs\":{r.Runs},\"wins\":{r.Wins},\"moves\":{r.Moves},\"guards\":{r.Guards},\"forced\":{r.Forced}," +
             $"\"heldSeconds\":{F(r.HeldSeconds)},\"windowSeconds\":{F(r.WindowSeconds)}," +
             $"\"winPct\":{F(r.WinPct)},\"turnUsedPct\":{F(r.UsedPct)},\"avgHeldSeconds\":{F(r.AvgHeldSeconds)},\"guardPct\":{F(r.GuardPct)},\"forcedPct\":{F(r.ForcedPct)}," +
-            $"\"mana\":{{{string.Join(",", r.Mana.OrderBy(kv => kv.Key).Select(kv => $"\"{kv.Key}\":{kv.Value}"))}}}," +
+            $"\"mana\":{{{string.Join(",", r.AbilityCurrency.OrderBy(kv => kv.Key).Select(kv => $"\"{kv.Key}\":{kv.Value}"))}}}," +
             $"\"supportActions\":{r.SupportActions},\"healFromSupport\":{r.HealFromSupport},\"healTotal\":{r.HealTotal}," +
             $"\"supportBuffs\":{r.SupportBuffs},\"supportHaste\":{r.SupportHaste},\"supportCleanse\":{r.SupportCleanse}" + "}";
     }

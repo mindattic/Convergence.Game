@@ -41,7 +41,7 @@ namespace Convergence.Meta
         /// a skill by its Momentum segments (GG-T3341; skills carry no mana cost), replacing the
         /// old flat 300G-for-every-skill price the RELEASE_SCOPE watch-list flagged.</summary>
         public static int Price(AbilityDef a) => a.Kind == AbilityKind.Skill
-            ? BattleConfig.SkillTrainBasePrice + BattleConfig.SkillTrainPricePerMomentum * a.Momentum
+            ? BattleConfig.SkillTrainBasePrice + BattleConfig.SkillTrainPricePerAbilityCurrency * a.AbilityCurrencyCost
             : BattleConfig.SpellTrainBasePrice + BattleConfig.SpellTrainPricePerCost * a.Cost;
 
         /// <summary>Is <paramref name="a"/> one of this hero's own kit moves (its class's default loadout)? Kit moves are waived
@@ -95,10 +95,10 @@ namespace Convergence.Meta
             if (a.ApplyBuff != null) k.Add("buff:" + a.ApplyBuff);
             if (a.RemovesDebuffs) k.Add("cleanse");
             if (a.RemovesBuff != null) k.Add("cure:" + a.RemovesBuff);
-            if (a.StealsMana) k.Add("steal");
-            if (a.DrainsMana100s > 0) k.Add("siphon"); // GG-T332
+            if (a.StealsAbilityCurrency) k.Add("steal");
+            if (a.DrainsAbilityCurrency100s > 0) k.Add("siphon"); // GG-T332
             if (a.Tame > 0f) k.Add("tame"); // GG-T303
-            if (a.GrantsMana100s > 0) k.Add("mana");
+            if (a.GrantsAbilityCurrency100s > 0) k.Add("mana");
             if (a.Revives) k.Add("revive");
             if (a.Escape) k.Add("escape");
             if (a.BonusVsTag != null) k.Add("vs:" + a.BonusVsTag);
@@ -122,8 +122,8 @@ namespace Convergence.Meta
 
         /// <summary>Does the ability do anything at all when it resolves? (GG-T183 found four that did nothing.)</summary>
         public static bool HasEffect(AbilityDef a) =>
-            a.BaseDamage > 0 || a.BaseHeal > 0 || a.ApplyBuff != null || a.RemovesDebuffs || a.RemovesBuff != null || a.StealsMana || a.DrainsMana100s > 0 ||
-            a.GrantsMana100s > 0 || a.Revives || a.Escape || a.IsTeleport || a.Knockback > 0 || a.Pull > 0 || a.Magnetizes > 0 || a.Vanishes || a.SwapsPlaces ||
+            a.BaseDamage > 0 || a.BaseHeal > 0 || a.ApplyBuff != null || a.RemovesDebuffs || a.RemovesBuff != null || a.StealsAbilityCurrency || a.DrainsAbilityCurrency100s > 0 ||
+            a.GrantsAbilityCurrency100s > 0 || a.Revives || a.Escape || a.IsTeleport || a.Knockback > 0 || a.Pull > 0 || a.Magnetizes > 0 || a.Vanishes || a.SwapsPlaces ||
             a.StepBack > 0 || a.HastenU > 0f || a.Pushback > 0f || a.Tame > 0f || a.SwapsTurns || a.Echoes || a.RedirectsDebuffs || a.StealsBoon || a.Afterimage > 0; // GG-T867: an Afterimage dashes; GG-T866: a Swipe Boon steals a boon; GG-T887: a Redirect Flow moves debuffs; GG-T388: an Echo repeats a move; GG-T303: a Tame turns a monster; GG-T336: a Countermarch reorders the foes
 
         /// <summary>GG-T592 (§25.6.5): is <paramref name="a"/> waived from its <see cref="AbilityDef.Requires"/> for this hero?

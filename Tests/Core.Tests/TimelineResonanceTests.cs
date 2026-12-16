@@ -57,7 +57,7 @@ namespace Convergence.Tests
             // A real cast: the entry the engine creates is placed by its cast time and then runs down with the clock.
             Wolf(s).Buffs.Add(new BuffInstance { Def = s.Content.Buffs["frozen"], Remaining = 1 }); // keep the wolf from acting
             mage.Bar[0] = new AbilitySlot { AbilityId = "meteor" };
-            GrantMana(s, 2);
+            GrantAbilityCurrency(s, 2);
             long c0 = s.Clock;
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = mage.Id, Slot = 0, Target = new Coord(2, 0) });
             var queued = ev.OfType<CastQueuedEvent>().Single();
@@ -81,7 +81,7 @@ namespace Convergence.Tests
                 var turnEntry = s.TurnEntryOf(wolf.Id);
                 var castEntry = s.Timeline.Single(e => e.Id == 700);
                 Assert.That(BattleEngine.SecondsUntilAct(s, castEntry) < BattleEngine.SecondsUntilAct(s, turnEntry), Is.EqualTo(slow));
-                var ev = BattleEngine.Apply(s, new ShieldCommand());
+                var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 int cast = ev.FindIndex(e => e is AbilityResolvedEvent r && r.AbilityId == "zap");
                 int turn = ev.FindIndex(e => e is TurnStartedEvent);
                 Assert.That(turn, Is.GreaterThanOrEqualTo(0));
@@ -148,7 +148,7 @@ namespace Convergence.Tests
             int rate = BattleEngine.TurnRatePerTick(s, Wolf(s));
             float window = (BattleConfig.BarLength + rate - 1) / rate / (float)BattleConfig.TicksPerSecond;
             Assert.That(BattleEngine.TurnWindowSeconds(s), Is.EqualTo(window).Within(1e-4));
-            Assert.That(BattleEngine.GuardCharge(s, 1f), Is.EqualTo(BattleEngine.GuardChargeFor(window - 1f)));
+            Assert.That(BattleEngine.ForfeitTurnForAbilityCurrencyCharge(s, 1f), Is.EqualTo(BattleEngine.ForfeitTurnForAbilityCurrencyChargeFor(window - 1f)));
         }
     }
 }

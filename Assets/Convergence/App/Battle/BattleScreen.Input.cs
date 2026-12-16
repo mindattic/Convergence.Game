@@ -302,7 +302,7 @@ namespace Convergence.App
         /// </summary>
         private void WindowContinues(bool newWindow)
         {
-            SyncGuardCall();
+            SyncForfeitTurnForAbilityCurrencyCall();
             if (State.IsOver) return;
             if (BattleEngine.TooLittleTime(State)) { TooLittleTimeCue(); return; } // GG-T311: the gap fits no action
             if (TurnRules.OneHeroPerTurn(State)) { AnyHeroTurn(); return; } // GG-T787 (§2.13.1): every control return is a new one-action turn
@@ -332,7 +332,7 @@ namespace Convergence.App
 
         /// <summary>
         /// GG-T311 (§2.0): the gap until the next enemy reaches the left is shorter than any hero's action (a minimum drag,
-        /// a skill's use time) — say so plainly with the gap's seconds; GUARD is the lit choice (<see cref="SyncGuardCall"/>).
+        /// a skill's use time) — say so plainly with the gap's seconds; GUARD is the lit choice (<see cref="SyncForfeitTurnForAbilityCurrencyCall"/>).
         /// </summary>
         private void TooLittleTimeCue()
         {
@@ -341,13 +341,13 @@ namespace Convergence.App
             string anyone = TurnRules.OneHeroPerTurn(State) ? " " + UiText.Get("input/for-any-hero") : ""; // GG-T787: the one action fits nobody
             ShowBanner(UiText.Get("input/too-little", ("anyone", anyone), ("gap", gap.ToString("0.0")), ("need", BattleEngine.MinDragSeconds.ToString("0.0#")), ("rally", rally)));
             App.Audio.Sfx("ui.error", 0.5f);
-            SyncGuardCall();
+            SyncForfeitTurnForAbilityCurrencyCall();
         }
 
         /// <summary>GG-T311: GUARD glows gold while it is the party's only choice (a gap too short for any action).</summary>
-        private void SyncGuardCall()
+        private void SyncForfeitTurnForAbilityCurrencyCall()
         {
-            var guard = guardButton;
+            var guard = forfeitTurnForAbilityCurrencyButton;
             if (guard == null || State == null) return;
             bool forced = BattleEngine.TooLittleTime(State);
             guard.EnableInClassList("guard--forced", forced);
@@ -434,7 +434,7 @@ namespace Convergence.App
                 heroTurnHero = -1;
                 App.Audio.Sfx("ui.error");
                 ShowBanner(UiText.Get("input/times-up"));
-                Commit(new ShieldCommand());
+                Commit(new ForfeitTurnForAbilityCurrencyCommand());
                 return;
             }
             SyncGap(null, false);

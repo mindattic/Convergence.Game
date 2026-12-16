@@ -58,7 +58,7 @@ namespace Convergence.Tests
             {
                 if (all.OfType<SubstitutedEvent>().Any() || Landed(all, wolf, k)) return;
                 s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
                 AssertInvariants(s);
             }
         }
@@ -116,7 +116,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 8 && k.Alive && !s.IsOver; i++)
             {
                 s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-                ev.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                ev.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             }
             Assume.That(ev.Skip(before).OfType<DamagedEvent>().Any(d => d.SourceId == wolf.Id && d.TargetId == k.Id && d.Hit != HitKind.Miss), Is.True);
             Assert.That(ev.OfType<SubstitutedEvent>().Count(), Is.EqualTo(1), "Substitution never fires twice");
@@ -168,7 +168,7 @@ namespace Convergence.Tests
             Assume.That(ev.OfType<SubstitutedEvent>().Any(), Is.True);
             for (int i = 0; i < 30 && s.Region.At(new Coord(2, 3)) != null && !s.IsOver; i++)
             {
-                ev.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                ev.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
                 AssertInvariants(s);
             }
             Assert.That(s.Region.At(new Coord(2, 3)), Is.Null, "the log is gone");

@@ -145,7 +145,7 @@ namespace Convergence.App.Automation
                     app.Router.Push(new BreedGalleryScreen());
                     return new { ok = true };
                 case "givemana":
-                    if (InBattle(app, out var gm)) { gm.DevGiveMana(I(q, "n", 6)); return new { ok = true, mana = ManaDump(gm.State) }; }
+                    if (InBattle(app, out var gm)) { gm.DevGiveAbilityCurrency(I(q, "n", 6)); return new { ok = true, abilityCurrency = AbilityCurrencyDump(gm.State) }; }
                     return NotInBattle;
                 case "devcast":
                     if (InBattle(app, out var dcs)) { int caster = dcs.DevQueueCast(I(q, "target"), q["ability"], I(q, "ticks", 30)); return new { ok = caster >= 0, caster }; }

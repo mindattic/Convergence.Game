@@ -106,7 +106,7 @@ namespace Convergence.Tests
             Assert.That(wolf.IsFrightened, Is.True);
             int hp = wolf.Hp, lionHp = lion.Hp;
             s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
 
             Assert.That(ev.OfType<SteppedEvent>().Any(e => e.UnitId == wolf.Id && e.To == new Coord(2, 1)), Is.True);
             Assert.That(wolf.Hp, Is.LessThan(hp), "the fire bites");

@@ -95,10 +95,10 @@ namespace Convergence.Core.Content
         /// <summary>Campaign milestone (GG-T301): an item granted once, the first time the theme's last stage is won
         /// (a Tome, so a story beat can teach a passive). Null = none.</summary>
         public string MilestoneReward;
-        /// <summary>GG-T677/GG-T1811: the theme's first full clear also pays <c>ManaRewards.MilestoneShards</c> Mana Shards.</summary>
+        /// <summary>GG-T677/GG-T1811: the theme's first full clear also pays <c>AbilityCurrencyRewards.MilestoneShards</c> Mana Shards.</summary>
         public bool MilestoneShards;
         /// <summary>GG-T677: a Halcyon ruin. Each of its stages holds one find, made on a victory with this chance (0 = none)
-        /// until found; every stage's find is collected at most once. It pays <c>ManaRewards.HalcyonFindDust</c> Mana Dust
+        /// until found; every stage's find is collected at most once. It pays <c>AbilityCurrencyRewards.HalcyonFindDust</c> Mana Dust
         /// (GG-T1811).</summary>
         public float RuinFindChance;
         /// <summary>GG-T344: the theme's background set, <c>Backgrounds/&lt;set&gt;-00..NN</c> (owner rule: named after the

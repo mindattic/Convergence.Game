@@ -26,7 +26,7 @@ namespace Convergence.Core.Battle
             S.Permadeath = setup.Permadeath;
             S.Cohesion = setup.Cohesion == null ? new Dictionary<string, int>() : new Dictionary<string, int>(setup.Cohesion); // GG-T1308
             S.UnlockedSlots = setup.UnlockedSlots;
-            startMana = Math.Max(0, setup.StartMana);
+            startAbilityCurrency = Math.Max(0, setup.StartAbilityCurrency);
             S.Purse = Math.Max(0, setup.Purse);
             S.WandererSpec = setup.Wanderer;
             S.Bounties = setup.Bounties == null ? new List<BountyMark>() : setup.Bounties.ConvertAll(b => b.Clone()); // GG-T431
@@ -44,7 +44,7 @@ namespace Convergence.Core.Battle
                 if (spec.Domesticated) Domesticate(hero); // a domesticated monster fights on its own AI (GG-T303)
                 i++;
             }
-            ApplyBattleStartMana();
+            ApplyBattleStartAbilityCurrency();
             var prot = C.TryBuff(BattleConfig.ShieldBuffId);
             if (prot != null)
                 foreach (var id in startProtected) { var h = S.UnitById(id); if (h != null) ApplyBuff(h, prot, prot.Duration); }
@@ -109,7 +109,7 @@ namespace Convergence.Core.Battle
                 if (item == null) continue;
                 float mastery = masteryById.TryGetValue(itemId, out var m) ? m : 1f;
                 u.GearStats = u.GearStats + item.Stats * mastery;
-                pendingStartMana100s += Math.Max(0, item.BattleStartMana100s);
+                pendingStartAbilityCurrency100s += Math.Max(0, item.BattleStartAbilityCurrency100s);
                 u.PincerDamageBonus += item.PincerDamageBonus;
                 u.GearEvasion += item.EvasionBonus;
                 u.RegenPerTurn += item.RegenPerTurn;
@@ -159,7 +159,7 @@ namespace Convergence.Core.Battle
             ResolveSetBonuses(u);
             foreach (var b in u.SetBonuses)
             {
-                pendingStartMana100s += Math.Max(0, b.BattleStartMana100s);
+                pendingStartAbilityCurrency100s += Math.Max(0, b.BattleStartAbilityCurrency100s);
                 if (b.StartsProtected && !startProtected.Contains(u.Id)) startProtected.Add(u.Id);
             }
             u.MaxHp = Formulas.MaxHp(u.Effective, u.Level);
@@ -275,19 +275,19 @@ namespace Convergence.Core.Battle
             return lost;
         }
 
-        private int pendingStartMana100s;
-        private int startMana;
+        private int pendingStartAbilityCurrency100s;
+        private int startAbilityCurrency;
         private readonly List<int> startProtected = new List<int>();
 
-        /// <summary>Gear with BattleStartMana100s (Mage/Wizard Robe) seeds the pool in hundreds of points, capped by its capacity (§24.8).</summary>
-        private void ApplyBattleStartMana()
+        /// <summary>Gear with BattleStartAbilityCurrency100s (Mage/Wizard Robe) seeds the pool in hundreds of points, capped by its capacity (§24.8).</summary>
+        private void ApplyBattleStartAbilityCurrency()
         {
             // GG-T3340: the Momentum bar opens with its start segments, then the grants on top.
-            if (TurnRules.UsesMomentum(S)) GrantMana(BattleConfig.MomentumStartSegments * BattleConfig.MomentumSegmentPoints, -1, "momentum start");
-            GrantMana100s(pendingStartMana100s, -1, "battle start");
-            pendingStartMana100s = 0;
-            GrantMana(startMana, -1, "carried");
-            startMana = 0;
+            if (TurnRules.UsesAbilityCurrency(S)) GrantAbilityCurrency(BattleConfig.AbilityCurrencyStartSegments * BattleConfig.AbilityCurrencySegmentPoints, -1, "momentum start");
+            GrantAbilityCurrency100s(pendingStartAbilityCurrency100s, -1, "battle start");
+            pendingStartAbilityCurrency100s = 0;
+            GrantAbilityCurrency(startAbilityCurrency, -1, "carried");
+            startAbilityCurrency = 0;
         }
 
         // ─────────────────────────────────────────────────────────────────────────────

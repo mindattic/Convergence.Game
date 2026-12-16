@@ -90,7 +90,7 @@ namespace Convergence.Core.Battle
             // GG-T308 (§2.0): what this hero's action spends of the party's window, measured before it resolves (a drag's
             // hold is a share of the window as it stood at pickup).
             int spend = BattleEngine.CommandTicks(S, cmd);
-            bool forcedGuard = TurnRules.IsForcedGuard(S, cmd); // GG-T311: a sacrifice, not a choice
+            bool forcedForfeitTurnForAbilityCurrency = TurnRules.IsForcedForfeitTurnForAbilityCurrency(S, cmd); // GG-T311: a sacrifice, not a choice
             // GG-T1111 (§2.13.3): whose hero turn this is, read before the action resolves (a hero that falls in its own
             // action clears ActiveHeroId, but its turn was still taken).
             int activeHeroBefore = TurnRules.HeroesOnTimeline(S) ? S.ActiveHeroId : -1;
@@ -103,14 +103,14 @@ namespace Convergence.Core.Battle
             {
                 case MoveCommand m: acted = DoMove(m); break;
                 case UseSlotCommand u: acted = DoUseSlot(u); break;
-                case ShieldCommand sh: acted = DoShield(sh); break;
+                case ForfeitTurnForAbilityCurrencyCommand sh: acted = DoForfeitTurnForAbilityCurrency(sh); break;
                 case TalkCommand t: acted = DoTalk(t); break;
                 default: acted = false; break;
             }
             if (!acted) { RestoreStances(stanceBearer, stances); return; }
             // GG-T311 (§2.0): a forced Guard (no action fitted the gap) rallies the party — enemy icons slow a tempo step,
             // stacking to RallyMaxStacks — so a run of too-short gaps always opens; any hero action resets it.
-            if (forcedGuard) S.Rally = Math.Min(BattleConfig.RallyMaxStacks, S.Rally + 1);
+            if (forcedForfeitTurnForAbilityCurrency) S.Rally = Math.Min(BattleConfig.RallyMaxStacks, S.Rally + 1);
             else if (S.UnitById(BattleEngine.CommandHeroId(cmd)) is Unit rallied && rallied.IsHero) S.Rally = 0;
             CheckTilesStrict(cmd.GetType().Name);
 
@@ -425,17 +425,17 @@ namespace Convergence.Core.Battle
         // Shield (§2.5)
         // ─────────────────────────────────────────────────────────────────────────────
 
-        private bool DoShield(ShieldCommand cmd)
+        private bool DoForfeitTurnForAbilityCurrency(ForfeitTurnForAbilityCurrencyCommand cmd)
         {
             Emit(new ActionBeganEvent { ActorId = -1, Id = "shield" });
             var prot = C.TryBuff(BattleConfig.ShieldBuffId);
             if (prot != null)
-                foreach (var h in TurnRules.GuardProtects(S)) ApplyBuff(h, prot, prot.Duration); // GG-T1075: the mode's
+                foreach (var h in TurnRules.ForfeitTurnForAbilityCurrencyProtects(S)) ApplyBuff(h, prot, prot.Duration); // GG-T1075: the mode's
             // GG-T189: Guard ends the turn early and banks the turn time it gives up as mana points on the party bar
             // (§3.1.9), measured before the clock runs. It replaces the drag-timer time bank (§3.1.8), which only a
             // move feeds, so a pending drag remainder is dropped rather than stacked on top.
             S.PendingTimeBankSeconds = 0f;
-            EarnMana(TurnRules.GuardCharge(S, cmd.HeldSeconds), -1, "guard"); // §2.13: what Guard banks is the mode's
+            EarnAbilityCurrency(TurnRules.ForfeitTurnForAbilityCurrencyCharge(S, cmd.HeldSeconds), -1, "guard"); // §2.13: what Guard banks is the mode's
             return true;
         }
 
@@ -597,42 +597,42 @@ namespace Convergence.Core.Battle
         // ─────────────────────────────────────────────────────────────────────────────
 
         /// <summary>An earned mana gain (§3.1.0): damped by how full the party pool is, then added to it. Every caller is an
-        /// earned source; whole grants (items, pickups, steal, gear) call GrantMana100s. Earning stops while the pool is full.</summary>
-        private void EarnMana(int amount, int sourceId, string reason, int participants = 0, int chain = 0)
+        /// earned source; whole grants (items, pickups, steal, gear) call GrantAbilityCurrency100s. Earning stops while the pool is full.</summary>
+        private void EarnAbilityCurrency(int amount, int sourceId, string reason, int participants = 0, int chain = 0)
         {
-            if (S.PartyManaFull || !TurnRules.Earns(S, reason)) return; // GG-T3340: Momentum fills only from its four sources
+            if (S.PartyAbilityCurrencyFull || !TurnRules.Earns(S, reason)) return; // GG-T3340: Momentum fills only from its four sources
             amount = BattleEngine.DampedCharge(S, amount);
             if (amount <= 0) return;
-            GainMana(amount, sourceId, reason, e => { e.Kind = ManaGainKind.Earned; e.Participants = participants; e.Chain = chain; });
+            GainAbilityCurrency(amount, sourceId, reason, e => { e.Kind = AbilityCurrencyGainKind.Earned; e.Participants = participants; e.Chain = chain; });
         }
 
-        /// <summary>A whole grant (§3.1.0): <paramref name="hundreds"/> x <see cref="BattleConfig.ManaPointsPerCost"/> points into
+        /// <summary>A whole grant (§3.1.0): <paramref name="hundreds"/> x <see cref="BattleConfig.AbilityCurrencyPointsPerCost"/> points into
         /// the pool as one undamped gain; points past capacity are lost and reported. One that finds the pool full is still
         /// reported (Amount 0, all wasted), so the Log can say so.</summary>
-        private void GrantMana100s(int hundreds, int sourceId, string reason)
+        private void GrantAbilityCurrency100s(int hundreds, int sourceId, string reason)
         {
             if (hundreds <= 0) return;
-            GrantMana(hundreds * BattleConfig.ManaPointsPerCost, sourceId, reason, hundreds);
+            GrantAbilityCurrency(hundreds * BattleConfig.AbilityCurrencyPointsPerCost, sourceId, reason, hundreds);
         }
 
-        /// <summary>A whole grant of <paramref name="points"/> (§3.1.0), the same way as <see cref="GrantMana100s"/>; a grant made
+        /// <summary>A whole grant of <paramref name="points"/> (§3.1.0), the same way as <see cref="GrantAbilityCurrency100s"/>; a grant made
         /// in points (mana carried on the road, Mana Casks, Well Rested) reports 0 <paramref name="hundreds"/>.</summary>
-        private void GrantMana(int points, int sourceId, string reason, int hundreds = 0)
+        private void GrantAbilityCurrency(int points, int sourceId, string reason, int hundreds = 0)
         {
             if (points <= 0) return;
-            if (!GainMana(points, sourceId, reason, e => e.Mana100s = hundreds))
-                Emit(new ManaGainedEvent
+            if (!GainAbilityCurrency(points, sourceId, reason, e => e.AbilityCurrency100s = hundreds))
+                Emit(new AbilityCurrencyGainedEvent
                 {
-                    SourceId = sourceId, Reason = reason, Kind = ManaGainKind.Grant, Mana100s = hundreds,
-                    Before = S.PartyMana, After = S.PartyMana, Capacity = S.PartyManaCapacity, Wasted = points,
+                    SourceId = sourceId, Reason = reason, Kind = AbilityCurrencyGainKind.Grant, AbilityCurrency100s = hundreds,
+                    Before = S.PartyAbilityCurrency, After = S.PartyAbilityCurrency, Capacity = S.PartyAbilityCurrencyCapacity, Wasted = points,
                 });
         }
 
         /// <summary>Applies a gain (or a negative siphon) to the party pool and reports it, then a SpellReadyEvent for each
         /// spell it made affordable; false when the pool didn't move.</summary>
-        private bool GainMana(int points, int sourceId, string reason, Action<ManaGainedEvent> tag = null)
+        private bool GainAbilityCurrency(int points, int sourceId, string reason, Action<AbilityCurrencyGainedEvent> tag = null)
         {
-            var e = BattleEngine.GainMana(S, points, reason, sourceId);
+            var e = BattleEngine.GainAbilityCurrency(S, points, reason, sourceId);
             if (e == null) return false;
             tag?.Invoke(e);
             Emit(e);
@@ -733,9 +733,9 @@ namespace Convergence.Core.Battle
                 Overkill = HitRead.Overkill(amount, hpBeforeBlow), Effectiveness = hit == HitKind.Miss ? HitEffectiveness.Normal : HitRead.Of(target, type), // GG-T827
             });
             // GG-T3340: under Momentum a hero's blow on a foe's weakness fills the bar.
-            if (TurnRules.UsesMomentum(S) && hit != HitKind.Miss && amount > 0 && source != null && source.IsHero && target.Team == Team.Enemy
+            if (TurnRules.UsesAbilityCurrency(S) && hit != HitKind.Miss && amount > 0 && source != null && source.IsHero && target.Team == Team.Enemy
                 && HitRead.Of(target, type) == HitEffectiveness.Weak)
-                EarnMana(BattleConfig.WeakHitCharge, source.Id, TurnRules.WeakHitReason);
+                EarnAbilityCurrency(BattleConfig.WeakHitCharge, source.Id, TurnRules.WeakHitReason);
             if (resolve)
             {
                 Emit(new ResolveEvent { UnitId = target.Id, SourceId = source?.Id ?? -1, HpAfter = target.Hp });
@@ -863,7 +863,7 @@ namespace Convergence.Core.Battle
             // GG-T673: felling a real foe earns mana.
             if (BattleConfig.KillCharge > 0 && u.Team == Team.Enemy && killer != null && killer.IsHero
                 && !u.IsCorpse && !u.IsSnakeSegment && !u.IsRemains && !u.IsEgg && !u.AlreadyLooted)
-                EarnMana(BattleConfig.KillCharge, killer.Id, "kill");
+                EarnAbilityCurrency(BattleConfig.KillCharge, killer.Id, "kill");
             if (u.IsCorpse) { Callout("cleared-away", u.Id); return; }
             if (u.IsRemains) { Callout("laid-to-rest", u.Id); return; }
             // A fallen guest is down, not gone (GG-T114): revive them and they can still be recruited.
@@ -925,7 +925,7 @@ namespace Convergence.Core.Battle
                 Emit(new PickupCollectedEvent { PickupEntryId = p.Id, PickupId = p.PickupId, At = p.At, UnitId = hero.Id });
                 if (def == null) continue;
                 if (def.HealFraction > 0f) Heal(hero, Math.Max(1, (int)Math.Round(hero.MaxHp * def.HealFraction)), hero);
-                GrantMana100s(def.Mana100s, hero.Id, "pickup");
+                GrantAbilityCurrency100s(def.AbilityCurrency100s, hero.Id, "pickup");
                 if (def.HastenU > 0f) Hasten(hero, def.HastenU, "pickup:" + def.Id);
                 var buff = C.TryBuff(def.ApplyBuff);
                 if (buff != null) ApplyBuff(hero, buff, buff.Duration);

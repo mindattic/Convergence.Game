@@ -58,7 +58,7 @@ namespace Convergence.Tests
         {
             var s = Flank("frog");
             s.TurnEntryOf(s.Units.First(u => u.Def.Id == "frog").Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.Any(e => e is PincerFormedEvent p && p.Team == Team.Enemy), Is.True);
         }
 
@@ -67,7 +67,7 @@ namespace Convergence.Tests
         {
             var s = Flank("yeti");
             s.TurnEntryOf(s.Units.First(u => u.Def.Id == "yeti").Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.Any(e => e is PincerFormedEvent), Is.False);
         }
 

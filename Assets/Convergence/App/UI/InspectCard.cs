@@ -322,16 +322,16 @@ namespace Convergence.App
         /// points or <paramref name="state"/>, the slot's live line), what it does (its numbers and effects), how it works (its
         /// trigger and description), how it targets and who it targets. An ability that takes its caster's element (GG-T1134)
         /// reads in <paramref name="wearer"/>'s element when one is given. In a <paramref name="battle"/> played under
-        /// ActionEconomy.Momentum the kind line gives its Momentum price instead of a cooldown or a cast time.</summary>
+        /// ActionEconomy.SharedBar the kind line gives its Momentum price instead of a cooldown or a cast time.</summary>
         public static bool Ability(VisualElement body, AbilityDef a, string note = null, ClassDef wearer = null, string state = null, BattleState battle = null)
         {
             if (a == null) return false;
             a = a.ForCaster(wearer);
             var itemTex = a.Id != null && a.Id.StartsWith("item:") ? Art.ItemIcon(a.Id.Substring(5)) : null;
-            bool momentum = battle != null && TurnRules.UsesMomentum(battle) && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive;
-            string kind = momentum && a.SpendsTurn ? UiText.Get("inspect/kind/skill-spends-turn")
-                : momentum ? UiText.Get(a.Kind == AbilityKind.Item ? "inspect/kind/item-momentum" : a.Kind == AbilityKind.Skill ? "inspect/kind/skill-momentum" : "inspect/kind/spell-momentum",
-                    ("n", TurnRules.MomentumPrice(battle, a)))
+            bool abilityCurrency = battle != null && TurnRules.UsesAbilityCurrency(battle) && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive;
+            string kind = abilityCurrency && a.SpendsTurn ? UiText.Get("inspect/kind/skill-spends-turn")
+                : abilityCurrency ? UiText.Get(a.Kind == AbilityKind.Item ? "inspect/kind/item-momentum" : a.Kind == AbilityKind.Skill ? "inspect/kind/skill-momentum" : "inspect/kind/spell-momentum",
+                    ("n", TurnRules.AbilityCurrencyPrice(battle, a)))
                 : a.Kind == AbilityKind.Item ? UiText.Get("inspect/kind/item")
                 : a.Kind == AbilityKind.Passive ? UiText.Get("inspect/kind/passive")
                 : a.Kind == AbilityKind.Reactive ? UiText.Get("inspect/kind/reactive")
@@ -340,7 +340,7 @@ namespace Convergence.App
             var head = Header(body, itemTex ?? Art.AbilityIcon(a), a.Name, kind, Palette.Gold);
             // Mana in points (§3.1.0): the live meter when the slot gives one, else how many points fill it.
             string meter = !string.IsNullOrEmpty(state) ? state
-                : a.Cost > 0 && a.Kind == AbilityKind.Spell ? UiText.Get("mana/from-bar", ("mana", ManaText.Points(a.Cost * BattleConfig.ManaPointsPerCost))) : null;
+                : a.Cost > 0 && a.Kind == AbilityKind.Spell ? UiText.Get("mana/from-bar", ("mana", AbilityCurrencyText.Points(a.Cost * BattleConfig.AbilityCurrencyPointsPerCost))) : null;
             if (meter != null) { var m = Line(head, meter, "t-caption", a.Kind == AbilityKind.Spell ? Palette.Mana : Palette.Gold); m.name = "ability-state"; }
 
             var does = new List<string>();
@@ -370,7 +370,7 @@ namespace Convergence.App
             if (a.RedirectsDebuffs) does.Add(UiText.Get("inspect/does/redirect")); // GG-T887
             if (a.Afterimage > 0) does.Add(UiText.Get("inspect/does/afterimage", ("n", a.Afterimage))); // GG-T867
             if (a.StealsBoon) does.Add(UiText.Get("inspect/does/steal-boon")); // GG-T866
-            if (a.GrantsMana100s > 0) does.Add(UiText.Get("mana/fills", ("n", a.GrantsMana100s * BattleConfig.ManaPointsPerCost)));
+            if (a.GrantsAbilityCurrency100s > 0) does.Add(UiText.Get("mana/fills", ("n", a.GrantsAbilityCurrency100s * BattleConfig.AbilityCurrencyPointsPerCost)));
             Bullets(body, does);
 
             // A Passive/Reactive works by its trigger, generated from the data (GG-T296, §4.1). A description that only restates

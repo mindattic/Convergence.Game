@@ -28849,11 +28849,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:79936af44540a864df4e851450cb8184bd29344fb7756a9a6b4e14b498bbcee6",
+      "hash": "sha256:3e2e3a8e85766d39cbf84978257aaeec02b6c4acbd59de15c18f2eb8f2afdb5e",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{GuardAction}",
+        "short": "{ForfeitTurnForAbilityCurrency}",
         "context": "Battle: the name of the party raising its shield as an action"
       }
     },
@@ -31425,11 +31425,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:94f024eb91f24802a6371f618b0be96aeb65b648fed4db0b25f92f1cab921ca6",
+      "hash": "sha256:1534d958c5c601278a03f13f767a2f8e79d2c51a1d335814f0af87b4d5c4e378",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{GuardAction} · {AbilityCurrency} +{n} · {secs}s banked",
+        "short": "{ForfeitTurnForAbilityCurrency} · {AbilityCurrency} +{n} · {secs}s banked",
         "context": "battle billboard: GUARD banked its unused turn time as {AbilityCurrency}"
       }
     },
@@ -31439,11 +31439,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:85c535bbea359243de6e645b38840f230dbefc37d1525b4c94c83f137f746582",
+      "hash": "sha256:0d22179c3fe8614557b954a26d472877a3bcffc406d6ac816786b90923f4d059",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{GuardAction}: {secs}s of turn time → +{mana}",
+        "short": "{ForfeitTurnForAbilityCurrency}: {secs}s of turn time → +{mana}",
         "context": "battle log: GUARD banked its unused turn time as {AbilityCurrency}"
       }
     },
@@ -36325,11 +36325,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bb71a54088c149802479235267f671f30b90f38393af1ae2732ac1cebab2caea",
+      "hash": "sha256:c89099b7a252da5feee7ffd3968b993fa9be05b16e1c43232661318ad218224a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Abilities holds every spell, skill and item; Info reads the field; {GuardActionCaps} defends and adds {AbilityCurrency} (tap the row).",
+        "short": "Abilities holds every spell, skill and item; Info reads the field; {ForfeitTurnForAbilityCurrencyCaps} defends and adds {AbilityCurrency} (tap the row).",
         "context": "battle coach caption on the ability bar"
       }
     },
@@ -36451,11 +36451,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:56a6f0af781a8903321f74008af8eece530e3402c4135346de30f0a9397344e9",
+      "hash": "sha256:2e365dda9bb89ee3cf543d62a8ef359fc21fddbf7bfecbd4f1f906cf93c4ebf0",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "This thin bar is the party's {AbilityCurrency}. {GuardActionCaps} adds the time you leave to it (tap it).",
+        "short": "This thin bar is the party's {AbilityCurrency}. {ForfeitTurnForAbilityCurrencyCaps} adds the time you leave to it (tap it).",
         "context": "battle coach caption on the {AbilityCurrency} bar"
       }
     },
@@ -36787,11 +36787,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b56b419b7dbc831bf32d5a1d770943d434a22ce4d5d7445f3abd62eba1090839",
+      "hash": "sha256:fe9b692b907225c376539bce8f30c3401fce3bce4c95651faaeda00e7c5d3cb1",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tap {GuardActionCaps}: it shields and adds {AbilityCurrency}.",
+        "short": "Tap {ForfeitTurnForAbilityCurrencyCaps}: it shields and adds {AbilityCurrency}.",
         "context": "battle coach caption on the GUARD button"
       }
     },
@@ -42331,11 +42331,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:750cc7369db881d8026420c154874b3107cc6deb3f69eca342059cfa47ddacd9",
+      "hash": "sha256:4be8585dbdff8b2ad02a8405b390250c8142f6554cb38a788bb89146862ae482",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Too little time{anyone} — {GuardAction} ({gap}s gap, a move needs {need}s){rally}",
+        "short": "Too little time{anyone} — {ForfeitTurnForAbilityCurrency} ({gap}s gap, a move needs {need}s){rally}",
         "context": "banner; {anyone} is a space then input/for-any-hero or empty, {rally} ' · ' then input/rally or empty"
       }
     },
@@ -44467,74 +44467,74 @@
         "context": "LORE NAME of the one shared battle bar every skill, spell, gear move and item is paid from (technical name AbilityCurrency; texts write {AbilityCurrency}). Essence comes down from the Somnolith and is part of a person; the Choir greedily harvests it. A mass noun: \"costs 2 Essence\""
       }
     },
-    "ui:lore/guard-action": {
-      "key": "ui:lore/guard-action",
-      "id": "description-ui-lore-guard-action",
+    "ui:lore/forfeit-turn-for-ability-currency": {
+      "key": "ui:lore/forfeit-turn-for-ability-currency",
+      "id": "description-ui-lore-forfeit-turn-for-ability-currency",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:27083918ee8ba3ae3c815e561fd95f8298d4b4c7677b967ac1d6d8b9a1645bb3",
+      "hash": "sha256:78587f5c97a79be8bcf8135e39eb61fe947b4afe980aa58097dbd497b4751516",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Focus",
-        "context": "LORE NAME of the battle action that gives up the rest of a hero's turn to gather the bar and brace (technical name GuardAction; texts write {GuardAction}). Used as a command and a noun: \"Focus\", \"a Focus\""
+        "context": "LORE NAME of the battle action that gives up the rest of a hero's turn to gather the bar and brace (technical name ForfeitTurnForAbilityCurrency; texts write {ForfeitTurnForAbilityCurrency}). Used as a command and a noun: \"Focus\", \"a Focus\""
       }
     },
-    "ui:lore/guard-action-caps": {
-      "key": "ui:lore/guard-action-caps",
-      "id": "description-ui-lore-guard-action-caps",
+    "ui:lore/forfeit-turn-for-ability-currency-caps": {
+      "key": "ui:lore/forfeit-turn-for-ability-currency-caps",
+      "id": "description-ui-lore-forfeit-turn-for-ability-currency-caps",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4c8a8c370aaa3aed8919625a72f206c422de57e837d3c3f3cee75ed5050e7ee3",
+      "hash": "sha256:876c26f2c4bca13836d5d9065fbaff28cddc7bbd0aad9dcfc562f497a53d5737",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "FOCUS",
-        "context": "LORE NAME of {GuardAction} in capitals, as on the battle button and where a hint names that button (texts write {GuardActionCaps})"
+        "context": "LORE NAME of {ForfeitTurnForAbilityCurrency} in capitals, as on the battle button and where a hint names that button (texts write {ForfeitTurnForAbilityCurrencyCaps})"
       }
     },
-    "ui:lore/guard-action-gerund": {
-      "key": "ui:lore/guard-action-gerund",
-      "id": "description-ui-lore-guard-action-gerund",
+    "ui:lore/forfeit-turn-for-ability-currency-gerund": {
+      "key": "ui:lore/forfeit-turn-for-ability-currency-gerund",
+      "id": "description-ui-lore-forfeit-turn-for-ability-currency-gerund",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:541f8d507bf3dc181a2f11e4b565afd9d0c5b61d5345d24aa6ec625bb10c176e",
+      "hash": "sha256:e5969f21a825e63b7ea689991179b6d7e0a114415186625e9468c005a627b112",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Focusing",
-        "context": "LORE NAME, -ing form of {GuardAction} (texts write {GuardActionGerund})"
+        "context": "LORE NAME, -ing form of {ForfeitTurnForAbilityCurrency} (texts write {ForfeitTurnForAbilityCurrencyGerund})"
       }
     },
-    "ui:lore/guard-action-past": {
-      "key": "ui:lore/guard-action-past",
-      "id": "description-ui-lore-guard-action-past",
+    "ui:lore/forfeit-turn-for-ability-currency-past": {
+      "key": "ui:lore/forfeit-turn-for-ability-currency-past",
+      "id": "description-ui-lore-forfeit-turn-for-ability-currency-past",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7c5e595d7306f01e9ed79bc2d8dce8e442113efb5b20e92c30c86d253b61c1cf",
+      "hash": "sha256:14fd9b8c9188a27b4d8e39f3c81ce9b067c92952e3a11a1c9cc70f548f61adb0",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Focused",
-        "context": "LORE NAME, past form of {GuardAction} (texts write {GuardActionPast})"
+        "context": "LORE NAME, past form of {ForfeitTurnForAbilityCurrency} (texts write {ForfeitTurnForAbilityCurrencyPast})"
       }
     },
-    "ui:lore/guard-action-third": {
-      "key": "ui:lore/guard-action-third",
-      "id": "description-ui-lore-guard-action-third",
+    "ui:lore/forfeit-turn-for-ability-currency-third": {
+      "key": "ui:lore/forfeit-turn-for-ability-currency-third",
+      "id": "description-ui-lore-forfeit-turn-for-ability-currency-third",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9fbe845628b868c5f0003e1d142547092c1195360abaa49eca946cbb0f829276",
+      "hash": "sha256:72bc4c5a00628c6a71e4c201a3910b99db3490063075906e695647a677df69b5",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Focuses",
-        "context": "LORE NAME, he/she/it form of {GuardAction} (texts write {GuardActionThird})"
+        "context": "LORE NAME, he/she/it form of {ForfeitTurnForAbilityCurrency} (texts write {ForfeitTurnForAbilityCurrencyThird})"
       }
     },
     "ui:lucky/button": {
@@ -45145,11 +45145,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:49cec39a04687610b786b155500b8801c6f8931f48bee2cbf1e31e359a89fee4",
+      "hash": "sha256:666c217e9593752803bc6a97e12694a2a217709540d89bb99b35212eac964520",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{GuardAction}",
+        "short": "{ForfeitTurnForAbilityCurrency}",
         "context": "{AbilityCurrency} gain source label"
       }
     },
@@ -46237,11 +46237,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:636948072c2ade0203949d0e4a88a0642fae2a92b726407fc8dbe29e46695c8f",
+      "hash": "sha256:1ba7c7a78efb37174827a1842e74a7a1b2cff053ed5783ba10d65102a4013423",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Press {GuardActionCaps} when no move helps",
+        "short": "Press {ForfeitTurnForAbilityCurrencyCaps} when no move helps",
         "context": "battle description panel hint"
       }
     },
@@ -57941,11 +57941,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e9b7d6a4ae49f433ad043893ecf95f2129138e9fb1b1a379b7e63bd31b0cfefb",
+      "hash": "sha256:13edcc19229157c7fe93c07898d7a3486e473398c294f36a356b8e058a5c43ea",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "• Drag a hero tile by tile. Anyone in the way swaps into the tile you left.\n• Trap enemies in a straight line between two heroes to PINCER them. Allies next to the attackers join in.\n• Moving never hurts. Only pincers and spells deal damage.\n• Time moves only when you act. Icons flow left; whoever reaches the left edge acts, and speed decides who gets there first.\n• Pincer an enemy to push its icon back on the timeline.\n• Your party shares one thin {AbilityCurrency} bar, just above Abilities, Info and {GuardActionCaps}. Every action fills it: pincers, chain links, kills, breaking a cast and {GuardActionCaps}.\n• Spells cost {AbilityCurrency} from that bar, 100 for each point of cost. Skills cost no {AbilityCurrency} and recharge over a few turns. Items come in stacks, and each use spends one.\n• Tap a hero, then Abilities, a move and a target, then Cast. Spells charge on the timeline before they land.\n• Roles need each other: Tanks Taunt so enemies leave your casters alone, Healers mend (WIS), Mages hit hardest with spells (INT), Strikers swing Cleave and War Cry (STR).\n• Fallen enemies sometimes drop a pickup. Walk a hero over it before it fades.\n• {GuardActionCaps} defends and adds {AbilityCurrency}: it skips to the next enemy turn, shields everyone and pours the unused time into the {AbilityCurrency} bar.",
+        "short": "• Drag a hero tile by tile. Anyone in the way swaps into the tile you left.\n• Trap enemies in a straight line between two heroes to PINCER them. Allies next to the attackers join in.\n• Moving never hurts. Only pincers and spells deal damage.\n• Time moves only when you act. Icons flow left; whoever reaches the left edge acts, and speed decides who gets there first.\n• Pincer an enemy to push its icon back on the timeline.\n• Your party shares one thin {AbilityCurrency} bar, just above Abilities, Info and {ForfeitTurnForAbilityCurrencyCaps}. Every action fills it: pincers, chain links, kills, breaking a cast and {ForfeitTurnForAbilityCurrencyCaps}.\n• Spells cost {AbilityCurrency} from that bar, 100 for each point of cost. Skills cost no {AbilityCurrency} and recharge over a few turns. Items come in stacks, and each use spends one.\n• Tap a hero, then Abilities, a move and a target, then Cast. Spells charge on the timeline before they land.\n• Roles need each other: Tanks Taunt so enemies leave your casters alone, Healers mend (WIS), Mages hit hardest with spells (INT), Strikers swing Cleave and War Cry (STR).\n• Fallen enemies sometimes drop a pickup. Walk a hero over it before it fades.\n• {ForfeitTurnForAbilityCurrencyCaps} defends and adds {AbilityCurrency}: it skips to the next enemy turn, shields everyone and pours the unused time into the {AbilityCurrency} bar.",
         "context": "Settings: How to play, the rules in short (GUARD help)"
       }
     },
@@ -62057,11 +62057,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1554aa7bfd605ae0523f72192b7f30c51a521cd9c2c6eb134014eb0acf1b429e",
+      "hash": "sha256:4044e1586ac84a7f32bd241d473398eb3b3ec66039f49dc4433e3fada57a9514",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{GuardAction}",
+        "short": "{ForfeitTurnForAbilityCurrency}",
         "context": "timeline gap label: nothing fits"
       }
     },
@@ -64423,11 +64423,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2262f3ac6a0907dc01106378c7229ce7ad7ad43d0020ef22606cdb4a3701c710",
+      "hash": "sha256:ddd45b6ed66118fb512f6cc5e476d703865bf2f8b915b968fc456dcc9f088ba1",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Example: tap {GuardActionCaps} at the bottom right.",
+        "short": "Example: tap {ForfeitTurnForAbilityCurrencyCaps} at the bottom right.",
         "context": "battle tutorial, the guard lesson: its example line"
       }
     },
@@ -64437,11 +64437,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bd433d3845ccdee8486bc58e2a88c2c6d78c5d966e7aa49fdba6c7810cc3d2cc",
+      "hash": "sha256:524e4be077a7fb68b34e3590e16fcac28a46788aa398aa2b58a0ed354f9304c0",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, {GuardActionCaps} defends and adds {AbilityCurrency}: time skips to the next enemy with all of us shielded, and the time we don't use fills our {AbilityCurrency} bar. Call it when there's no good move or no time.",
+        "short": "Commander, {ForfeitTurnForAbilityCurrencyCaps} defends and adds {AbilityCurrency}: time skips to the next enemy with all of us shielded, and the time we don't use fills our {AbilityCurrency} bar. Call it when there's no good move or no time.",
         "context": "battle tutorial, the guard lesson: the popup's one or two lines"
       }
     },
@@ -64451,11 +64451,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d703fe4ad4c6926e9164d6dff65e8dfb2eca3b509a3e5fcf3427cf7f12cf36f3",
+      "hash": "sha256:8060c255bbbc9d2733079ebd91e0dcd55da8fab4da1baf0692b5023c5e2ee8e5",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, {GuardActionCaps} gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded. Call it when there is no good move, or when the gap before the next enemy is too short for any action. The turn time we leave unused flows into our {AbilityCurrency} bar.",
+        "short": "Commander, {ForfeitTurnForAbilityCurrencyCaps} gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded. Call it when there is no good move, or when the gap before the next enemy is too short for any action. The turn time we leave unused flows into our {AbilityCurrency} bar.",
         "context": "battle tutorial, the guard lesson: the description panel's full text"
       }
     },
@@ -64465,11 +64465,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2c79eaa52468232fa40fc2a748f336fd2aa30dbb842a0168e9d3526ab20f13a6",
+      "hash": "sha256:2fac58b9e1924735c8dbe554a018b4ca01a6ef65dd8835aca2c19d1c0224f729",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Time to {GuardAction}",
+        "short": "Time to {ForfeitTurnForAbilityCurrency}",
         "context": "battle tutorial, the guard lesson: its title"
       }
     },
@@ -65109,11 +65109,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f1f93dce2dd790a87c09dd6f07d6f15c05228e8a2906f5289a7543abfb6b3ceb",
+      "hash": "sha256:389515e673e29c6ddef25dfa8c3a1e8da2d16e8e8085fc4966c75b20250607d9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, the thin bar above Abilities, Info and {GuardActionCaps} is the whole party's {AbilityCurrency}. Every action fills it: pincers, chain links, kills, breaking a cast, {GuardActionCaps}. A spell lights once the bar holds its cost, and casting spends that cost from the bar. To call one, tap one of us, Abilities, the spell, a target, then Cast; it charges on the timeline, then lands. Skills cost no {AbilityCurrency} and recharge after use, and items come in stacks.",
+        "short": "Commander, the thin bar above Abilities, Info and {ForfeitTurnForAbilityCurrencyCaps} is the whole party's {AbilityCurrency}. Every action fills it: pincers, chain links, kills, breaking a cast, {ForfeitTurnForAbilityCurrencyCaps}. A spell lights once the bar holds its cost, and casting spends that cost from the bar. To call one, tap one of us, Abilities, the spell, a target, then Cast; it charges on the timeline, then lands. Skills cost no {AbilityCurrency} and recharge after use, and items come in stacks.",
         "context": "battle tutorial, the spell lesson: the description panel's full text"
       }
     },
@@ -65249,11 +65249,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:791d48143ae7db6e03c3dd94546752d5353910c70d864a250fc91aa6fce383a8",
+      "hash": "sha256:95e0ac4e4c9546bedc3b01f029dc412911d009e4b16b0057c8a8210ecde1f5a9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Too little time for any hero to act before the next enemy. {GuardActionCaps} gives the turn up with every hero shielded, and the time left fills the {AbilityCurrency} bar.",
+        "short": "Too little time for any hero to act before the next enemy. {ForfeitTurnForAbilityCurrencyCaps} gives the turn up with every hero shielded, and the time left fills the {AbilityCurrency} bar.",
         "context": "battle system popup: GUARD, when no hero has time to act"
       }
     },
@@ -65263,11 +65263,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c6fbc116a492f25b2501b01dae05daaea661b0d2b6df626377a725c538ff6ee2",
+      "hash": "sha256:9f65852360c19f0e1560b36201a403981f4cbb700f873965655e54663c35547e",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{GuardAction}",
+        "short": "{ForfeitTurnForAbilityCurrency}",
         "context": "battle system popup title"
       }
     },
@@ -65571,11 +65571,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b91603f312ac02a6e185b90bb1fb5355e3aba40da94ea8733185ac8eb0df0eb8",
+      "hash": "sha256:8ebf83a8be9354929a1d01be3b2af02adf95ebd6f1eef84e81e106f7be67fa89",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, time moves only when you give an order. Icons flow left; whoever reaches the left edge acts. The big diamond on the left shows who is next, ringed gold on the bar and on the board, and a foe glows (icon and tile alike) in its last 3 seconds. Spells ride the bar from their cast time. Pincers and Pushback skills shove a foe back anywhere on the bar. {GuardActionCaps} skips ahead with all of us shielded.",
+        "short": "Commander, time moves only when you give an order. Icons flow left; whoever reaches the left edge acts. The big diamond on the left shows who is next, ringed gold on the bar and on the board, and a foe glows (icon and tile alike) in its last 3 seconds. Spells ride the bar from their cast time. Pincers and Pushback skills shove a foe back anywhere on the bar. {ForfeitTurnForAbilityCurrencyCaps} skips ahead with all of us shielded.",
         "context": "battle tutorial, the timeline lesson: the description panel's full text"
       }
     },

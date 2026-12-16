@@ -100,8 +100,8 @@ namespace Convergence.Core.Battle
         /// end's pincer blows deal +<see cref="Shards.AttackBonus"/> and every supporter chained to it supports at
         /// x(1+<see cref="Shards.SupportBonus"/>) (<see cref="SupportScale"/>); a magic shard's are stronger. Each shard used
         /// spends one charge (both ends on one shard spend one, on two one each) and shatters at 0 (GG-T3124). Each combo
-        /// charges the party pool through the earned path (<see cref="EarnMana"/>): <see cref="Shards.ComboMana"/> for each
-        /// empowered attacker and the <see cref="Shards.SupporterMana"/> trickle for each supporter chained to one. Returns
+        /// charges the party pool through the earned path (<see cref="EarnAbilityCurrency"/>): <see cref="Shards.ComboAbilityCurrency"/> for each
+        /// empowered attacker and the <see cref="Shards.SupporterAbilityCurrency"/> trickle for each supporter chained to one. Returns
         /// the empowered ends, or null.</summary>
         private Dictionary<Unit, Shard> ShardCombo(Pincer p, Team team, List<Unit> supporters)
         {
@@ -131,10 +131,10 @@ namespace Convergence.Core.Battle
                         if (su.Alive && p.AttackerOf(su) == end && !ev.SupporterIds.Contains(su.Id)) ev.SupporterIds.Add(su.Id);
                 }
                 Emit(ev);
-                int before = S.PartyMana;
-                foreach (int id in ev.AttackerIds) EarnMana(Shards.ComboMana(shard), id, "shard combo");
-                foreach (int id in ev.SupporterIds) EarnMana(Shards.SupporterMana(shard), id, "shard trickle");
-                ev.Mana = S.PartyMana - before;
+                int before = S.PartyAbilityCurrency;
+                foreach (int id in ev.AttackerIds) EarnAbilityCurrency(Shards.ComboAbilityCurrency(shard), id, "shard combo");
+                foreach (int id in ev.SupporterIds) EarnAbilityCurrency(Shards.SupporterAbilityCurrency(shard), id, "shard trickle");
+                ev.AbilityCurrency = S.PartyAbilityCurrency - before;
                 if (shard.Charges > 0) continue;
                 S.Shards.Remove(shard);
                 Emit(new ShardShatteredEvent { ShardId = shard.Id, At = shard.At, Magic = shard.Magic });

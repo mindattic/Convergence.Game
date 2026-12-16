@@ -77,7 +77,7 @@ namespace Convergence.Meta
                 Difficulty = difficulty <= DifficultyTable.Neutral ? DifficultyTable.Neutral : DifficultyTable.Clamp(difficulty),
                 // §3.1.0 (GG-T1927): points granted to the party mana pool before wave 1: mana carried on the road, Well
                 // Rested and the Mana Casks.
-                StartMana = (crucible || drill ? 0 : TravelRules.StartMana(s) + CampRestService.WellRestedMana(s)) + (int)CaravanUpgrades.Value(c, s, "mana_casks"),
+                StartAbilityCurrency = (crucible || drill ? 0 : TravelRules.StartAbilityCurrency(s) + CampRestService.WellRestedAbilityCurrency(s)) + (int)CaravanUpgrades.Value(c, s, "mana_casks"),
                 TurnMode = TurnModeSetting.Resolve(s, profileTurnMode), // §2.13 (GG-T773): the save's lock, else the profile's
                 ShardRegion = crucible || drill ? 0 : ShardRegion(c, stage), // §14.26 (GG-T3111): Somnolith shards fall by region
             };
@@ -169,7 +169,7 @@ namespace Convergence.Meta
                 StageName = battle.Stage.Name,
                 StageTheme = battle.Stage.Theme,
                 Difficulty = battle.Difficulty,
-                ManaLeft = battle.PartyMana,
+                AbilityCurrencyLeft = battle.PartyAbilityCurrency,
                 BestComboRank = r.BestComboRank,
                 BestComboScore = r.BestComboScore,
                 ComboAttackerPoints = new Dictionary<string, int>(r.ComboAttackerPoints),
@@ -245,7 +245,7 @@ namespace Convergence.Meta
                     RegionRoad.State(s, wonIn.Id).Quelled.Add(Progression.EntryKey(wonAt)); // GG-T2980: beaten here, rare until a rest
                 rep.CampKitsEarned = CampKits.AfterVictory(c, s, battle.Stage.Id, rep.FirstClear); // GG-T2616 (§34.3)
                 var milestone = Milestones.Pay(c, s, rep, battle.Stage.Id); // a theme's first full clear teaches (GG-T301)
-                ManaRewards.AfterVictory(c, s, rep, battle.Stage.Id, milestone); // GG-T1811: milestone Shards, Halcyon find Dust
+                AbilityCurrencyRewards.AfterVictory(c, s, rep, battle.Stage.Id, milestone); // GG-T1811: milestone Shards, Halcyon find Dust
                 rep.TameOffers.AddRange(Domestication.Offers(c, s, battle)); // a fully bonded tamed monster asks to join (GG-T303)
             }
             else if (rep.Withdrawn)
@@ -312,15 +312,15 @@ namespace Convergence.Meta
             rep.BountyProgress = Bounties.RecordBattle(c, s, battle); // GG-T431: a marked target that fell is slain, whatever the ending
             // GG-T1790 (§28): on the road a win carries the party mana pool's points on and the Medic Wagon patches wounds; a
             // loss camps.
-            if (!rep.Withdrawn) rep.CarriedMana = TravelRules.AfterBattle(c, s, rep.Victory, rep.ManaLeft, out rep.MedicHealed); // GG-T2070: a withdrawal doesn't make camp
+            if (!rep.Withdrawn) rep.CarriedAbilityCurrency = TravelRules.AfterBattle(c, s, rep.Victory, rep.AbilityCurrencyLeft, out rep.MedicHealed); // GG-T2070: a withdrawal doesn't make camp
             // GG-T676, GG-T1927 (§3.1.0): the points left at the end of a won stage settle into Mana Dust, floor(points / 100)
-            // x DustPer100ManaLeft. Points travel carries to its next battle settle at the battle that finally keeps them; a lost
+            // x DustPer100AbilityCurrencyLeft. Points travel carries to its next battle settle at the battle that finally keeps them; a lost
             // stage's mana simply discharges (no Dust, like every other reward of a loss).
-            if (rep.Victory && rep.CarriedMana == 0) rep.ManaDust = DustEconomy.SettleMana(rep.ManaLeft);
-            if (rep.ManaDust > 0)
+            if (rep.Victory && rep.CarriedAbilityCurrency == 0) rep.AbilityCurrencyDust = DustEconomy.SettleAbilityCurrency(rep.AbilityCurrencyLeft);
+            if (rep.AbilityCurrencyDust > 0)
             {
-                s.AddItem(DustEconomy.DustId, rep.ManaDust);
-                rep.DustEarned += rep.ManaDust;
+                s.AddItem(DustEconomy.DustId, rep.AbilityCurrencyDust);
+                rep.DustEarned += rep.AbilityCurrencyDust;
             }
             rep.NewSlots = Progression.UnlockedSlots(s) - slotsBefore;
             s.LastStage = battle.Stage.Id;

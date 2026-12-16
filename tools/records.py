@@ -77,11 +77,11 @@ def analyse(recs):
                             roles[role_of.get(src["id"], "?")]["healing"] += e["Amount"]
                     elif ty == "Died":
                         c["heroDeaths" if e["Team"] == "Hero" else "kills"] += 1
-                    elif ty == "ManaGained" and e["Amount"] > 0:
+                    elif ty == "AbilityCurrencyGained" and e["Amount"] > 0:
                         c["gained"] += e["Amount"]
                         c["readied"] += len(e.get("Readied", []))
-                    elif ty == "SpellManaSpent":
-                        c["manaSpent"] += e["Points"]
+                    elif ty == "SpellAbilityCurrencySpent":
+                        c["abilityCurrencySpent"] += e["Points"]
                     elif ty == "PincerFormed" and e["Team"] == "Hero":
                         c["pincers"] += 1
                         c["chains"] += 1 if e["ChainIndex"] > 0 else 0
@@ -94,7 +94,7 @@ def analyse(recs):
         for w in sorted(wave):
             c = wave[w]
             print(f"{w:4} {c['turns'] / n:6.1f} {c['heroDmgTaken'] / n:9.0f} {c['heroDeaths'] / n:7.2f} {c['potions'] / n:8.2f} "
-                  f"{c['pincers'] / n:8.1f} {c['chains'] / n:6.1f} {c['gained'] / n:5.0f} {c['readied'] / n:8.1f} {c['manaSpent'] / n:6.0f} "
+                  f"{c['pincers'] / n:8.1f} {c['chains'] / n:6.1f} {c['gained'] / n:5.0f} {c['readied'] / n:8.1f} {c['abilityCurrencySpent'] / n:6.0f} "
                   f"{c['pickups'] / n:8.2f} {c['taunts'] / n:6.2f} {c['guards'] / n:6.1f}")
         print("role contribution per battle:", {k: {kk: round(vv / n) for kk, vv in v.items()} for k, v in roles.items()})
         print("damage taken by enemy brain per battle:", {k: round(v / n) for k, v in brains.most_common()})
@@ -139,10 +139,10 @@ def ability_usage(recs, known=None):
                 ty = e["type"]
                 credit_utility(e, ty, team, active, buffs, stats, enemy_turn, hero_action, ticked)
                 ticked = (e["UnitId"], e["BuffId"]) if ty == "BuffTicked" else None
-                if ty == "ManaGained" and e["Amount"] > 0:
+                if ty == "AbilityCurrencyGained" and e["Amount"] > 0:
                     mana["gained"] += e["Amount"]
                     mana["readied"] += len(e.get("Readied", []))
-                elif ty == "SpellManaSpent":
+                elif ty == "SpellAbilityCurrencySpent":
                     mana["spent"] += e.get("Points", 0)
                 if ty in BOUNDARY:
                     if ty == "ItemUsed":
@@ -180,7 +180,7 @@ def ability_usage(recs, known=None):
                     c["traps"] += 1
                 elif ty == "Revived":
                     c["revives"] += 1
-                elif ty == "ManaGained" and e["Amount"] > 0 and team.get(e.get("SourceId")) == "Hero":
+                elif ty == "AbilityCurrencyGained" and e["Amount"] > 0 and team.get(e.get("SourceId")) == "Hero":
                     c["orbs"] += e["Amount"] / 100
     return stats, mana
 

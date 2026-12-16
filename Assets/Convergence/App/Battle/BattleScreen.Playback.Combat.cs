@@ -64,7 +64,7 @@ namespace Convergence.App
             switch (e)
             {
                 case SupportEffect.Heal: return "battle.heal";
-                case SupportEffect.Mana: return "battle.orb";
+                case SupportEffect.AbilityCurrency: return "battle.orb";
                 case SupportEffect.Crit: return "battle.crit";
                 case SupportEffect.Status: return "status.debuff";
                 case SupportEffect.Pushback: return "battle.whoosh";
@@ -81,7 +81,7 @@ namespace Convergence.App
                 case SupportEffect.Heal: return Palette.Good;
                 case SupportEffect.Buff: return Palette.Buff;
                 case SupportEffect.Haste: return Palette.Haste;
-                case SupportEffect.Mana: return Palette.Mana;
+                case SupportEffect.AbilityCurrency: return Palette.Mana;
                 case SupportEffect.Cleanse: return Palette.Cleanse;
                 case SupportEffect.Crit: return Palette.Gold;
                 case SupportEffect.Cast: return Palette.CastHero;

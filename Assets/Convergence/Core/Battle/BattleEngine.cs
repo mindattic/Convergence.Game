@@ -239,7 +239,7 @@ namespace Convergence.Core.Battle
             if (sl.IsItem)
             {
                 if (sl.Charges <= 0) return SlotStatus.OutOfCharges;
-                if (s.PartyMana < s.SlotPrice(h, slot)) return SlotStatus.Unaffordable; // GG-T3340: Momentum prices items too
+                if (s.PartyAbilityCurrency < s.SlotPrice(h, slot)) return SlotStatus.Unaffordable; // GG-T3340: Momentum prices items too
                 return SlotStatus.Ready;
             }
             var a = s.Content.TryAbility(sl.AbilityId);
@@ -252,10 +252,10 @@ namespace Convergence.Core.Battle
             if (a.Kind == AbilityKind.Spell)
             {
                 if (h.IsSilenced) return SlotStatus.Silenced;
-                if (!TurnRules.UsesMomentum(s) && !s.SpellReady(h, slot)) return SlotStatus.Unaffordable; // §3.1.0: its own meter is still charging
+                if (!TurnRules.UsesAbilityCurrency(s) && !s.SpellReady(h, slot)) return SlotStatus.Unaffordable; // §3.1.0: its own meter is still charging
                 if (a.CastTime > 0f && s.HeroCastsInFlight >= BattleConfig.MaxHeroCastsInFlight) return SlotStatus.CastCapReached;
             }
-            if (TurnRules.UsesMomentum(s) && s.PartyMana < s.SlotPrice(h, slot)) return SlotStatus.Unaffordable; // GG-T3340
+            if (TurnRules.UsesAbilityCurrency(s) && s.PartyAbilityCurrency < s.SlotPrice(h, slot)) return SlotStatus.Unaffordable; // GG-T3340
             return SlotStatus.Ready;
         }
 
@@ -438,15 +438,15 @@ namespace Convergence.Core.Battle
 
         /// <summary>
         /// Guard bank (GG-T189, §2.5): the mana charge a Guard pressed after <paramref name="heldSeconds"/> of the turn
-        /// earns — the turn's window minus the time already used, at <see cref="BattleConfig.GuardChargePerSecond"/>,
-        /// capped at <see cref="BattleConfig.GuardMaxCharge"/>. With no enemy icon able to arrive the turn is the fixed
+        /// earns — the turn's window minus the time already used, at <see cref="BattleConfig.ForfeitTurnForAbilityCurrencyChargePerSecond"/>,
+        /// capped at <see cref="BattleConfig.ForfeitTurnForAbilityCurrencyMaxCharge"/>. With no enemy icon able to arrive the turn is the fixed
         /// <see cref="BattleConfig.ActionTicks"/> it would spend.
         /// </summary>
-        public static int GuardCharge(BattleState s, float heldSeconds = 0f) => TurnRules.GuardCharge(s, heldSeconds); // §2.13 seam
+        public static int ForfeitTurnForAbilityCurrencyCharge(BattleState s, float heldSeconds = 0f) => TurnRules.ForfeitTurnForAbilityCurrencyCharge(s, heldSeconds); // §2.13 seam
 
         /// <summary>Fullness damping (§3.1.0, GG-T247): earned mana is scaled down by how full the party pool is.</summary>
         public static float ChargeDamping(BattleState s) =>
-            1f - BattleConfig.ChargeFullnessDamping * (s.PartyMana / (float)s.PartyManaCapacity);
+            1f - BattleConfig.ChargeFullnessDamping * (s.PartyAbilityCurrency / (float)s.PartyAbilityCurrencyCapacity);
 
         /// <summary>An earned charge after fullness damping; a positive amount never rounds to nothing.</summary>
         public static int DampedCharge(BattleState s, int amount) =>
@@ -454,30 +454,30 @@ namespace Convergence.Core.Battle
 
         /// <summary>
         /// A mana gain (§3.1.0, GG-LAW-6): <paramref name="points"/> go into the party pool, capped at
-        /// <see cref="BattleConfig.PartyManaCapacity"/> (a negative amount is a siphon, floored at 0). Callers damp earned
+        /// <see cref="BattleConfig.PartyAbilityCurrencyCapacity"/> (a negative amount is a siphon, floored at 0). Callers damp earned
         /// gains first (<see cref="DampedCharge"/>). Returns the change, or null when the pool didn't move. No RNG.
         /// </summary>
-        public static ManaGainedEvent GainMana(BattleState s, int points, string reason, int sourceId = -1)
+        public static AbilityCurrencyGainedEvent GainAbilityCurrency(BattleState s, int points, string reason, int sourceId = -1)
         {
             if (points == 0) return null;
-            int before = s.PartyMana;
-            s.SetPartyMana(before + points);
-            int after = s.PartyMana;
+            int before = s.PartyAbilityCurrency;
+            s.SetPartyAbilityCurrency(before + points);
+            int after = s.PartyAbilityCurrency;
             if (after == before) return null;
-            var e = new ManaGainedEvent
+            var e = new AbilityCurrencyGainedEvent
             {
-                SourceId = sourceId, Amount = after - before, Reason = reason, Kind = points < 0 ? ManaGainKind.Siphon : ManaGainKind.Grant,
-                Before = before, After = after, Capacity = s.PartyManaCapacity, Wasted = points > 0 ? points - (after - before) : 0,
+                SourceId = sourceId, Amount = after - before, Reason = reason, Kind = points < 0 ? AbilityCurrencyGainKind.Siphon : AbilityCurrencyGainKind.Grant,
+                Before = before, After = after, Capacity = s.PartyAbilityCurrencyCapacity, Wasted = points > 0 ? points - (after - before) : 0,
             };
             return e;
         }
 
-        /// <summary>The conversion maths alone: <paramref name="secondsLeft"/> of unused turn → mana charge (0..GuardMaxCharge).</summary>
-        public static int GuardChargeFor(float secondsLeft)
+        /// <summary>The conversion maths alone: <paramref name="secondsLeft"/> of unused turn → mana charge (0..ForfeitTurnForAbilityCurrencyMaxCharge).</summary>
+        public static int ForfeitTurnForAbilityCurrencyChargeFor(float secondsLeft)
         {
             if (!(secondsLeft > 0f)) return 0;
-            double raw = System.Math.Round(secondsLeft * (double)BattleConfig.GuardChargePerSecond);
-            return (int)System.Math.Min(BattleConfig.GuardMaxCharge, raw);
+            double raw = System.Math.Round(secondsLeft * (double)BattleConfig.ForfeitTurnForAbilityCurrencyChargePerSecond);
+            return (int)System.Math.Min(BattleConfig.ForfeitTurnForAbilityCurrencyMaxCharge, raw);
         }
 
         /// <summary>Did a hold of <paramref name="heldSeconds"/> run out the turn (a forced drop)?</summary>

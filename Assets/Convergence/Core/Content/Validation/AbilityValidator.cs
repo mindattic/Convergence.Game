@@ -39,12 +39,12 @@ namespace Convergence.Core.Content
                 if (a.Hits < 1 || a.Hits > 6) p.Add($"ability {a.Id}: Hits must be in [1, 6] (GG-T3225)");
                 if (Rules.AbilitySources.IsHeroUsable(a) || a.Kind == AbilityKind.Item)
                 {
-                    // 0 is the unset default and prices 1 (TurnRules.MomentumPrice), so an ability made in code stays valid;
-                    // MomentumCostContentTests pins every shipped hero action to an explicit 1..3.
-                    if (a.Momentum < 0 || a.Momentum > Battle.BattleConfig.MaxMomentumCost)
-                        p.Add($"ability {a.Id}: a hero's action costs Momentum 1..{Battle.BattleConfig.MaxMomentumCost} (0 reads as 1), not {a.Momentum} (GG-T3341)");
+                    // 0 is the unset default and prices 1 (TurnRules.AbilityCurrencyPrice), so an ability made in code stays valid;
+                    // AbilityCurrencyCostContentTests pins every shipped hero action to an explicit 1..3.
+                    if (a.AbilityCurrencyCost < 0 || a.AbilityCurrencyCost > Battle.BattleConfig.MaxAbilityCurrencyCost)
+                        p.Add($"ability {a.Id}: a hero's action costs Momentum 1..{Battle.BattleConfig.MaxAbilityCurrencyCost} (0 reads as 1), not {a.AbilityCurrencyCost} (GG-T3341)");
                 }
-                else if (a.Momentum != 0) p.Add($"ability {a.Id}: Momentum {a.Momentum} on an ability no hero uses; it must be 0 (GG-T3341)");
+                else if (a.AbilityCurrencyCost != 0) p.Add($"ability {a.Id}: Momentum {a.AbilityCurrencyCost} on an ability no hero uses; it must be 0 (GG-T3341)");
                 if (a.ShattersPlate && (a.Kind == AbilityKind.Passive || a.Kind == AbilityKind.Reactive || a.Filter == TargetFilter.AllyOnly || a.Filter == TargetFilter.EmptyOnly))
                     p.Add($"ability {a.Id}: ShattersPlate is a Skill, Spell or Item that can pick a foe (GG-T2069)");
                 if (a.SunderPips < 0 || a.SunderPips > 6) p.Add($"ability {a.Id}: SunderPips must be in [0, 6] (GG-T3230)");
@@ -55,10 +55,10 @@ namespace Convergence.Core.Content
                     p.Add($"ability {a.Id}: OnlyVsTag '{a.OnlyVsTag}' is carried by no foe (GG-T879)");
                 if (!(a.RecoverSeconds >= 0f) || a.RecoverSeconds > Battle.BattleConfig.RecoverMaxSeconds)
                     p.Add($"ability {a.Id}: RecoverSeconds {a.RecoverSeconds}s outside 0..{Battle.BattleConfig.RecoverMaxSeconds}s (GG-T318)");
-                if (a.DrainsMana100s < 0 || a.DrainsMana100s > AbilityDef.MaxDrainsMana100s)
-                    p.Add($"ability {a.Id}: DrainsMana100s {a.DrainsMana100s} outside 0..{AbilityDef.MaxDrainsMana100s} (GG-T332)");
-                else if (a.DrainsMana100s > 0 && (a.Id == null || !a.Id.StartsWith("charge_")))
-                    p.Add($"ability {a.Id}: DrainsMana100s is an enemy charge's siphon; name it charge_… (GG-T332)");
+                if (a.DrainsAbilityCurrency100s < 0 || a.DrainsAbilityCurrency100s > AbilityDef.MaxDrainsAbilityCurrency100s)
+                    p.Add($"ability {a.Id}: DrainsAbilityCurrency100s {a.DrainsAbilityCurrency100s} outside 0..{AbilityDef.MaxDrainsAbilityCurrency100s} (GG-T332)");
+                else if (a.DrainsAbilityCurrency100s > 0 && (a.Id == null || !a.Id.StartsWith("charge_")))
+                    p.Add($"ability {a.Id}: DrainsAbilityCurrency100s is an enemy charge's siphon; name it charge_… (GG-T332)");
                 // GG-T373: a spell has to be payable from a full base bank (bank gear only adds headroom), and skills,
                 // passives and items never spend mana.
                 // GG-T673: a spell costs at most MaxSpellCost, few enough to show as pips on its slot.
@@ -124,7 +124,7 @@ namespace Convergence.Core.Content
                 if (a.Echoes && (a.Shape != TargetShape.SingleActor || a.Mode != TargetMode.PickActor || a.Filter == TargetFilter.EmptyOnly
                                  || (a.Kind != AbilityKind.Skill && a.Kind != AbilityKind.Spell)))
                     p.Add($"ability {a.Id}: an Echo is a Skill or Spell that picks one unit (SingleActor, PickActor)");
-                if (a.Echoes && (a.BaseDamage > 0 || a.BaseHeal > 0 || a.ApplyBuff != null || a.GrantsMana100s > 0 || a.Revives || a.IsTeleport || a.SwapsTurns
+                if (a.Echoes && (a.BaseDamage > 0 || a.BaseHeal > 0 || a.ApplyBuff != null || a.GrantsAbilityCurrency100s > 0 || a.Revives || a.IsTeleport || a.SwapsTurns
                                  || a.Knockback > 0 || a.Pull > 0 || a.SwapsPlaces || a.Pushback > 0f || a.HastenU > 0f || a.Cost > 0))
                     p.Add($"ability {a.Id}: an Echo carries no effect or cost of its own (the move it repeats does)");
                 // GG-T1134: an ability that takes its caster's element, and its per-element rows.
@@ -224,7 +224,7 @@ namespace Convergence.Core.Content
                     case TriggerEffectKind.ReductionMultiplier:
                         if (!(e.Amount >= 0f && e.Amount <= 1f)) p.Add($"{we}: Amount must be in 0..1");
                         break;
-                    case TriggerEffectKind.ManaCharge:
+                    case TriggerEffectKind.AbilityCurrencyCharge:
                         if (!(e.Amount >= 1f && e.Amount <= 100f) || e.Amount != (float)Math.Floor(e.Amount)) p.Add($"{we}: Amount must be a whole 1..100");
                         break;
                     case TriggerEffectKind.Pushback:

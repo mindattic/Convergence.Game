@@ -9304,7 +9304,7 @@
     "SnakeSegments": 0,
     "Role": "Support",
     "Support": {
-      "Effect": "Mana",
+      "Effect": "AbilityCurrency",
       "Magnitude": 30,
       "Target": "Attacker",
       "Range": 2,
@@ -13296,7 +13296,7 @@
     "SnakeSegments": 0,
     "Role": "Mage",
     "Support": {
-      "Effect": "Mana",
+      "Effect": "AbilityCurrency",
       "Magnitude": 30,
       "Target": "Attacker",
       "Range": 2,
@@ -13718,7 +13718,7 @@
     "SnakeSegments": 0,
     "Role": "Mage",
     "Support": {
-      "Effect": "Mana",
+      "Effect": "AbilityCurrency",
       "Magnitude": 40,
       "Target": "Attacker",
       "Range": 2,
@@ -18960,7 +18960,7 @@
     "SnakeSegments": 0,
     "Role": "Support",
     "Support": {
-      "Effect": "Mana",
+      "Effect": "AbilityCurrency",
       "Magnitude": 25,
       "Target": "Attacker",
       "Range": 2,

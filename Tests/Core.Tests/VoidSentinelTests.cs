@@ -38,7 +38,7 @@ namespace Convergence.Tests
             var paladin = Hero(s, "paladin"); var cleric = Hero(s, "cleric");
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_void_beam") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var queued = seen.OfType<CastQueuedEvent>().FirstOrDefault(e => e.AbilityId == "charge_void_beam");
             Assert.That(queued, Is.Not.Null, "the sentinel charges its beam");
             Assert.That(queued.LineTiles, Does.Contain(paladin.Pos), "the beam's line is marked through the hero it aims at");
@@ -54,12 +54,12 @@ namespace Convergence.Tests
             var paladin = Hero(s, "paladin");
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<CastQueuedEvent>().Any(e => e.AbilityId == "charge_void_beam") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             Assert.That(seen.OfType<CastQueuedEvent>().Any(e => e.AbilityId == "charge_void_beam"), Is.True);
             paladin.Pos = new Coord(4, 5); // the hero steps off the marked column
             var after = new List<BattleEvent>();
             for (int i = 0; i < 8 && !after.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_void_beam") && !s.IsOver; i++)
-                after.AddRange(Turn(s, new ShieldCommand()));
+                after.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var resolved = after.OfType<AbilityResolvedEvent>().First(e => e.AbilityId == "charge_void_beam");
             Assert.That(resolved.Targets, Is.Empty, "nobody stands on the line any more");
             Assert.That(paladin.HasBuff("silenced"), Is.False);

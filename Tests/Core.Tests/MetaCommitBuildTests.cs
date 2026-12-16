@@ -275,55 +275,55 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Build_adds_mana_casks_to_start_mana()
+        public void Build_adds_ability_currency_casks_to_start_ability_currency()
         {
             var c = Real; var s = Progression.NewGame(c, "MC");
             s.Gold = 10000;
             var stageId = c.CampaignStages()[0].Id;
-            int before = BattleFactory.Build(c, s, stageId, 1).StartMana;
+            int before = BattleFactory.Build(c, s, stageId, 1).StartAbilityCurrency;
             Assert.That(CaravanUpgrades.Buy(c, s, "mana_casks").Ok, Is.True);
-            Assert.That(BattleFactory.Build(c, s, stageId, 1).StartMana, Is.EqualTo(before + 100));
+            Assert.That(BattleFactory.Build(c, s, stageId, 1).StartAbilityCurrency, Is.EqualTo(before + 100));
         }
 
         // ── Travel (GG-T1790) ──
 
         [Test]
-        public void StartMana_is_zero_at_camp_even_with_mana_recorded()
+        public void StartAbilityCurrency_is_zero_at_camp_even_with_ability_currency_recorded()
         {
             var c = Real; var s = Progression.NewGame(c, "OT");
             var stage = c.Campaign.Themes[0].Stages[0];
-            s.CarriedMana = 450; // a stale count at camp never seeds a battle
-            Assert.That(BattleFactory.Build(c, s, stage, 1).StartMana, Is.EqualTo(0));
+            s.CarriedAbilityCurrency = 450; // a stale count at camp never seeds a battle
+            Assert.That(BattleFactory.Build(c, s, stage, 1).StartAbilityCurrency, Is.EqualTo(0));
             TravelRules.SetOut(s);
-            s.CarriedMana = 450;
-            Assert.That(BattleFactory.Build(c, s, stage, 1).StartMana, Is.EqualTo(450));
+            s.CarriedAbilityCurrency = 450;
+            Assert.That(BattleFactory.Build(c, s, stage, 1).StartAbilityCurrency, Is.EqualTo(450));
         }
 
         [Test]
-        public void Making_camp_on_the_road_lets_the_carried_mana_go()
+        public void Making_camp_on_the_road_lets_the_carried_ability_currency_go()
         {
             // GG-T1786: the results screen's To Camp (and the Rest row) make camp through TravelRules.MakeCamp.
             var c = Real; var s = Progression.NewGame(c, "AB");
             TravelRules.SetOut(s);
-            s.CarriedMana = 300;
+            s.CarriedAbilityCurrency = 300;
             TravelRules.MakeCamp(s);
             Assert.That(s.Camped, Is.True);
-            Assert.That(TravelRules.StartMana(s), Is.EqualTo(0));
-            Assert.That(s.CarriedMana, Is.EqualTo(0));
+            Assert.That(TravelRules.StartAbilityCurrency(s), Is.EqualTo(0));
+            Assert.That(s.CarriedAbilityCurrency, Is.EqualTo(0));
         }
 
         [Test]
-        public void A_win_on_the_road_reports_the_carried_mana_and_the_medic_heal()
+        public void A_win_on_the_road_reports_the_carried_ability_currency_and_the_medic_heal()
         {
             var c = Real; var s = Progression.NewGame(c, "MW");
             s.Gold = 10000;
             Assert.That(CaravanUpgrades.Buy(c, s, "medic_wagon").Ok, Is.True);
             var st = FightWithCoins(c, s, c.Campaign.Themes[0].Stages[0], 10);
-            GrantMana(st, 3);
+            GrantAbilityCurrency(st, 3);
             var rep = BattleFactory.Commit(c, s, st);
-            Assert.That(rep.ManaLeft, Is.EqualTo(st.PartyMana));
-            Assert.That(rep.CarriedMana, Is.EqualTo(st.PartyMana));
-            Assert.That(s.CarriedMana, Is.EqualTo(st.PartyMana));
+            Assert.That(rep.AbilityCurrencyLeft, Is.EqualTo(st.PartyAbilityCurrency));
+            Assert.That(rep.CarriedAbilityCurrency, Is.EqualTo(st.PartyAbilityCurrency));
+            Assert.That(s.CarriedAbilityCurrency, Is.EqualTo(st.PartyAbilityCurrency));
             Assert.That(rep.MedicHealed, Is.GreaterThanOrEqualTo(0));
         }
 

@@ -32,7 +32,7 @@ namespace Convergence.Core.Battle
                 case "pickup": StagePickup(); break;
                 case "plate": StagePlate(); break;
                 case "taunt": StageTaunt(); break;
-                case "spell": StageMana(); break;
+                case "spell": StageAbilityCurrency(); break;
                 case "buffs": StageBuff(); break;
                 default: Emit(new AbilityRefusedEvent { CasterId = -1, Reason = "no-such-scene" }); break;
             }
@@ -355,7 +355,7 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>Spells: enough mana on the party bar for the cheapest spell on a hero's bar.</summary>
-        private void StageMana()
+        private void StageAbilityCurrency()
         {
             int cost = int.MaxValue;
             foreach (var h in S.LivingList(Team.Hero))
@@ -368,7 +368,7 @@ namespace Convergence.Core.Battle
                 }
             }
             if (cost == int.MaxValue) return;
-            if (S.PartyMana < cost * BattleConfig.ManaPointsPerCost) GrantMana100s(cost, -1, "lesson");
+            if (S.PartyAbilityCurrency < cost * BattleConfig.AbilityCurrencyPointsPerCost) GrantAbilityCurrency100s(cost, -1, "lesson");
         }
 
         /// <summary>Buffs &amp; debuffs: a pip to read: the Tank (or the first hero) is shielded, unless someone already wears one.</summary>

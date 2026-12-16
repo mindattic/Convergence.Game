@@ -101,7 +101,7 @@ namespace Convergence.Core.Battle
             Emit(new CastCancelledEvent { EntryId = cast.Id, CasterId = t.Id, AbilityId = cast.AbilityId, Reason = "interrupted" });
             Callout("interrupted", t.Id);
             if (cast.CasterTeam != Team.Enemy) return;
-            EarnMana(BattleConfig.InterruptCharge, t.Id, "interrupt");
+            EarnAbilityCurrency(BattleConfig.InterruptCharge, t.Id, "interrupt");
             float window = BattleConfig.ClutchLastTickSeconds;
             if (window > 0f && caster.IsHero && leftBefore <= Formulas.SecondsToTicks(window))
                 Clutch(caster, ClutchKind.LastTickInterrupt, cast.Id);

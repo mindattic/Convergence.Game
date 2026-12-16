@@ -38,7 +38,7 @@ namespace Convergence.Tests
             setup.Party.Add(k);
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(cleric.x, cleric.y) });
             var s = BattleEngine.Create(Db(), setup, new List<BattleEvent>());
-            GrantMana(s, 4);
+            GrantAbilityCurrency(s, 4);
             return s;
         }
 

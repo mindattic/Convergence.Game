@@ -92,7 +92,7 @@ namespace Convergence.Tests
             BattleEngine.Apply(s, new OrderCommand { OrderId = "focus", Targets = { tank.Id } });
             bool cleared = false;
             for (int i = 0; i < 30 && !cleared && !s.IsOver; i++)
-                cleared = BattleEngine.Apply(s, new ShieldCommand()).OfType<FocusClearedEvent>().Any(c => c.UnitId == tank.Id);
+                cleared = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()).OfType<FocusClearedEvent>().Any(c => c.UnitId == tank.Id);
             Assert.That(cleared, Is.True);
             Assert.That((s.FocusId, s.FocusTurnsLeft), Is.EqualTo((-1, 0)));
         }

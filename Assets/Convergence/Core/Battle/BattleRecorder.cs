@@ -20,9 +20,9 @@ namespace Convergence.Core.Battle
         /// <summary>The record format's version, written as "schema"; bump it when a field is added.</summary>
         public const int SchemaVersion = 9;
 
-        /// <summary>The battle rules a record was made under. 6 (GG-T3339): the action economy is recorded. 5 (GG-T3111): Somnolith shards replace the power sites. 4 (GG-T2141): multi-pick and direction aims. 3 (GG-T1926): one party mana pool (§3.1.0). 2 (GG-T1812):
+        /// <summary>The battle rules a record was made under. 7 (GG-T3363): the shared-bar economy, its events and fields carry technical names (SharedBar, AbilityCurrency*). 6 (GG-T3339): the action economy is recorded. 5 (GG-T3111): Somnolith shards replace the power sites. 4 (GG-T2141): multi-pick and direction aims. 3 (GG-T1926): one party mana pool (§3.1.0). 2 (GG-T1812):
         /// per-spell mana meters. A record without it was made under the first shared spell bank (1).</summary>
-        public const int RulesVersion = 6;
+        public const int RulesVersion = 7;
         public const string RulesVersionKey = "rulesVersion";
 
         /// <summary>A record made under older rules: shown as it was, never re-simulated (§3.1.0).</summary>
@@ -57,7 +57,7 @@ namespace Convergence.Core.Battle
                 ["difficulty"] = setup?.Difficulty ?? 0, // the dial (GG-T309); 0 = unscaled
                 [CommandCodec.TurnModeKey] = CommandCodec.EncodeTurnMode(s.TurnMode), // §2.13 (GG-T767): a replay reproduces it
                 [CommandCodec.ActionEconomyKey] = CommandCodec.EncodeActionEconomy(s.ActionEconomy), // GG-T3339: a replay reproduces it
-                ["startMana"] = setup?.StartMana ?? 0,
+                ["startAbilityCurrency"] = setup?.StartAbilityCurrency ?? 0,
                 ["shardRegion"] = setup?.ShardRegion ?? 0, // §14.26 (GG-T3111): a replay drops the same shards
                 ["party"] = new JArray(s.Units.Where(u => u.IsHero).Select(u => new JObject
                 {
@@ -101,7 +101,7 @@ namespace Convergence.Core.Battle
                 ["after"] = new JObject
                 {
                     ["phase"] = after.Phase.ToString(), ["wave"] = after.Wave, ["clock"] = after.Clock,
-                    ["mana"] = Mana(after),
+                    ["mana"] = AbilityCurrency(after),
                     ["heroHp"] = new JArray(after.Units.Where(u => u.IsHero).Select(u => u.Alive ? u.Hp : 0)),
                     ["enemiesAlive"] = after.Units.Count(u => u.Alive && u.Team == Team.Enemy && !u.IsRemains),
                 },
@@ -202,7 +202,7 @@ namespace Convergence.Core.Battle
             ["phase"] = s.Phase.ToString(),
             ["wave"] = s.Wave,
             ["clock"] = s.Clock,
-            ["mana"] = Mana(s),
+            ["mana"] = AbilityCurrency(s),
             ["units"] = new JArray(s.Units.Where(u => u.Alive).Select(u =>
             {
                 var turn = s.TurnEntryOf(u.Id);
@@ -243,8 +243,8 @@ namespace Convergence.Core.Battle
         };
 
         /// <summary>The party mana pool (§3.1.0): its points and capacity.</summary>
-        public static JObject Mana(BattleState s) =>
-            new JObject { ["points"] = s.PartyMana, ["capacity"] = s.PartyManaCapacity };
+        public static JObject AbilityCurrency(BattleState s) =>
+            new JObject { ["points"] = s.PartyAbilityCurrency, ["capacity"] = s.PartyAbilityCurrencyCapacity };
 
         private static JArray Bar(Unit u) => new JArray(u.Bar.Select(sl =>
             sl == null || sl.IsEmpty ? (JToken)JValue.CreateNull()
@@ -267,7 +267,7 @@ namespace Convergence.Core.Battle
                     var use = new JObject { ["type"] = "use", ["hero"] = u.HeroId, ["slot"] = u.Slot, ["target"] = new JArray(u.Target.X, u.Target.Y) };
                     CommandCodec.WriteTargets(use, u); // GG-T2141: a multi-pick's picks
                     return use;
-                case ShieldCommand sh: return new JObject { ["type"] = "guard", ["held"] = sh.HeldSeconds }; // as CommandCodec keeps it
+                case ForfeitTurnForAbilityCurrencyCommand sh: return new JObject { ["type"] = "guard", ["held"] = sh.HeldSeconds }; // as CommandCodec keeps it
                 case TalkCommand t: return new JObject { ["type"] = "talk", ["hero"] = t.HeroId, ["target"] = t.TargetId };
                 case TutorialSceneCommand sc: return new JObject { ["type"] = "scene", ["scene"] = sc.Scene };
                 case DevCheatCommand dc: return new JObject { ["type"] = "dev", ["cheat"] = dc.Cheat.ToString() };

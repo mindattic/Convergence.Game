@@ -84,8 +84,8 @@ namespace Convergence.Core.Battle
         /// <summary>Dev (GG-T3111): telegraph a shard on the first turn whatever the odds, for screenshots and checks.</summary>
         public bool ForceShard;
         /// <summary>Points granted to the party mana pool before wave 1 (§3.1.0): mana carried on the road, Mana Casks and
-        /// Well Rested; past <see cref="BattleConfig.PartyManaCapacity"/> they are lost.</summary>
-        public int StartMana;
+        /// Well Rested; past <see cref="BattleConfig.PartyAbilityCurrencyCapacity"/> they are lost.</summary>
+        public int StartAbilityCurrency;
         /// <summary>Guest classes that must not appear (already recruited, or — only with permadeath on — lost).</summary>
         public HashSet<string> ExcludedGuests = new HashSet<string>();
         /// <summary>Permadeath for this battle — set only from the meta layer's single rule (<c>Permadeath.Enabled</c>,
@@ -365,9 +365,9 @@ namespace Convergence.Core.Battle
         /// <summary>Free for a new board item to appear (a pickup drop, the Power Amplifier): walkable, nobody standing
         /// there, no trap, and no other item (§1.1.3, GG-T129). Every item placement goes through this one check.</summary>
         public bool FreeForItem(Coord c) => Walkable(c) && UnitAt(c) == null && TrapAt(c) == null && ItemFree(c);
-        /// <summary>The party mana pool (§3.1.0, GG-LAW-6): one integer of points, 0..<see cref="BattleConfig.PartyManaCapacity"/>,
+        /// <summary>The party mana pool (§3.1.0, GG-LAW-6): one integer of points, 0..<see cref="BattleConfig.PartyAbilityCurrencyCapacity"/>,
         /// belonging to the party rather than a hero or a spell.</summary>
-        public int PartyMana;
+        public int PartyAbilityCurrency;
         public int Wave;
         /// <summary>Delayed mid-wave spawns (§14.8) queued by <c>SpawnWave</c>, resolved as the clock reaches their trigger tick.</summary>
         public List<PendingSpawn> PendingSpawns = new List<PendingSpawn>();
@@ -542,35 +542,35 @@ namespace Convergence.Core.Battle
             return a != null && a.Kind == AbilityKind.Spell && a.Cost > 0 ? a : null;
         }
 
-        /// <summary>The slot's price from the party pool: the spell's cost x <see cref="BattleConfig.ManaPointsPerCost"/>; 0
+        /// <summary>The slot's price from the party pool: the spell's cost x <see cref="BattleConfig.AbilityCurrencyPointsPerCost"/>; 0
         /// for a slot that isn't a costed spell.</summary>
         public int SpellPrice(Unit h, int slot)
         {
             var a = MeteredSpell(h, slot);
-            return a == null ? 0 : a.Cost * BattleConfig.ManaPointsPerCost;
+            return a == null ? 0 : a.Cost * BattleConfig.AbilityCurrencyPointsPerCost;
         }
 
         /// <summary>The slot's spell can be paid: the pool holds at least its price (§3.1.0).</summary>
-        public bool SpellReady(Unit h, int slot) => PartyMana >= SpellPrice(h, slot);
+        public bool SpellReady(Unit h, int slot) => PartyAbilityCurrency >= SpellPrice(h, slot);
 
         /// <summary>GG-T3340: what using the slot takes from the pool. Momentum: every live menu action (gear move, innate,
-        /// skill, spell or item) costs <see cref="TurnRules.MomentumPrice"/> segments; Today: <see cref="SpellPrice"/>.</summary>
+        /// skill, spell or item) costs <see cref="TurnRules.AbilityCurrencyPrice"/> segments; Today: <see cref="SpellPrice"/>.</summary>
         public int SlotPrice(Unit h, int slot)
         {
-            if (!TurnRules.UsesMomentum(this)) return SpellPrice(h, slot);
+            if (!TurnRules.UsesAbilityCurrency(this)) return SpellPrice(h, slot);
             if (h == null || slot < 0 || slot >= h.Bar.Count || h.Bar[slot].IsEmpty || Content == null) return 0;
-            return TurnRules.MomentumPrice(this, BattleRunner.AbilityForSlot(Content, h.Bar[slot], h)) * BattleConfig.MomentumSegmentPoints;
+            return TurnRules.AbilityCurrencyPrice(this, BattleRunner.AbilityForSlot(Content, h.Bar[slot], h)) * BattleConfig.AbilityCurrencySegmentPoints;
         }
 
         /// <summary>The pool's capacity in points (<see cref="TurnRules.PoolCapacity"/>).</summary>
-        public int PartyManaCapacity => TurnRules.PoolCapacity(this);
+        public int PartyAbilityCurrencyCapacity => TurnRules.PoolCapacity(this);
 
         /// <summary>The pool is at capacity: earning stops (§3.1.0).</summary>
-        public bool PartyManaFull => PartyMana >= PartyManaCapacity;
+        public bool PartyAbilityCurrencyFull => PartyAbilityCurrency >= PartyAbilityCurrencyCapacity;
 
         /// <summary>Sets the pool, clamped to 0..capacity.</summary>
-        public void SetPartyMana(int points) =>
-            PartyMana = System.Math.Max(0, System.Math.Min(PartyManaCapacity, points));
+        public void SetPartyAbilityCurrency(int points) =>
+            PartyAbilityCurrency = System.Math.Max(0, System.Math.Min(PartyAbilityCurrencyCapacity, points));
 
         public BattleState Clone()
         {

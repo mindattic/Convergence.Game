@@ -9,7 +9,7 @@ namespace Convergence.Tests
 {
     /// <summary>Mana Orbs retired as progression (GG-T1811, BIBLE §3.1.0) and the unspent party pool settling into Mana Dust
     /// (GG-T676, §3.1.4.2).</summary>
-    public class ManaRewardsTests
+    public class AbilityCurrencyRewardsTests
     {
         [Test]
         public void A_halcyon_find_pays_dust_and_one_wearable_piece_of_gear_a_tier_above_the_ruins_shelf()
@@ -20,28 +20,28 @@ namespace Convergence.Tests
             var stage = theme.Stages[0];
             var rep = new BattleReport();
             int dust = DustEconomy.Have(s);
-            for (int i = 0; i < 200 && !s.RuinFinds.Contains(stage); i++) ManaRewards.AfterVictory(c, s, rep, stage, null);
+            for (int i = 0; i < 200 && !s.RuinFinds.Contains(stage); i++) AbilityCurrencyRewards.AfterVictory(c, s, rep, stage, null);
             Assert.That(s.RuinFinds, Does.Contain(stage), "a find turns up within 200 victories");
-            Assert.That(DustEconomy.Have(s) - dust, Is.EqualTo(ManaRewards.HalcyonFindDust));
+            Assert.That(DustEconomy.Have(s) - dust, Is.EqualTo(AbilityCurrencyRewards.HalcyonFindDust));
             var gear = rep.Items.Keys.Select(c.TryItem).Single(i => i.Type == ItemType.Equipment);
-            int tier = System.Math.Min(VendorTiers.Count, VendorTiers.RegionTier(c, theme.Id) + ManaRewards.HalcyonGearTiersAbove);
+            int tier = System.Math.Min(VendorTiers.Count, VendorTiers.RegionTier(c, theme.Id) + AbilityCurrencyRewards.HalcyonGearTiersAbove);
             Assert.That(VendorTiers.RarityTier(gear.Rarity), Is.LessThanOrEqualTo(tier));
             Assert.That(s.Party.Select(s.Hero).Any(h => Equipment.ProficiencyGate(c, h, gear) == null), "someone in the party can wear it");
             Assert.That(rep.BonusRewards.Single(), Does.Contain(gear.Name), "the Bonus row names it");
 
             var again = Progression.NewGame(c, "T");
             again.RuinRolls = 7;
-            var a = ManaRewards.HalcyonGear(c, again, theme, new Convergence.Core.Rng(42));
-            Assert.That(ManaRewards.HalcyonGear(c, again, theme, new Convergence.Core.Rng(42)), Is.SameAs(a), "seeded: the same roll picks the same piece");
+            var a = AbilityCurrencyRewards.HalcyonGear(c, again, theme, new Convergence.Core.Rng(42));
+            Assert.That(AbilityCurrencyRewards.HalcyonGear(c, again, theme, new Convergence.Core.Rng(42)), Is.SameAs(a), "seeded: the same roll picks the same piece");
         }
 
         [Test]
-        public void Unspent_mana_settles_into_one_dust_per_whole_100_points()
+        public void Unspent_ability_currency_settles_into_one_dust_per_whole_100_points()
         {
-            Assert.That(DustEconomy.SettleMana(500), Is.EqualTo(5 * DustEconomy.DustPer100ManaLeft));
-            Assert.That(DustEconomy.SettleMana(599), Is.EqualTo(5 * DustEconomy.DustPer100ManaLeft), "a part-100 remainder pays nothing");
-            Assert.That(DustEconomy.SettleMana(99), Is.EqualTo(0));
-            Assert.That(DustEconomy.SettleMana(-1), Is.EqualTo(0));
+            Assert.That(DustEconomy.SettleAbilityCurrency(500), Is.EqualTo(5 * DustEconomy.DustPer100AbilityCurrencyLeft));
+            Assert.That(DustEconomy.SettleAbilityCurrency(599), Is.EqualTo(5 * DustEconomy.DustPer100AbilityCurrencyLeft), "a part-100 remainder pays nothing");
+            Assert.That(DustEconomy.SettleAbilityCurrency(99), Is.EqualTo(0));
+            Assert.That(DustEconomy.SettleAbilityCurrency(-1), Is.EqualTo(0));
         }
     }
 }

@@ -16,7 +16,7 @@ namespace Convergence.Tests
     /// the clock runs on to the next enemy arrival and the seconds it left are lost (only Guard banks time). The minimum
     /// action gap, forced Guard and Rally still apply, and a battle replays identically from its commands. GG-T782: the
     /// per-turn systems (cooldowns, Turns buffs, tempo, Protection, Frozen) count party turns, and the drag-timer time bank
-    /// mints at most <see cref="BattleConfig.AnyHeroMaxTimeBankMana100s"/> per drop. GG-T783: pickups, corpses, region turn hooks
+    /// mints at most <see cref="BattleConfig.AnyHeroMaxTimeBankAbilityCurrency100s"/> per drop. GG-T783: pickups, corpses, region turn hooks
     /// and timed rule events, turn triggers, foes', tamed allies' and wanderers' own turns, recruits and the countdown badge
     /// count party turns, own turns or the clock, never hero actions.
     /// </summary>
@@ -118,9 +118,9 @@ namespace Convergence.Tests
         public void Guard_banks_the_unused_turn_like_party_window()
         {
             var (s, _) = Trio();
-            Assert.That(BattleEngine.GuardCharge(s), Is.EqualTo(BattleEngine.GuardChargeFor(BattleEngine.TurnWindowSeconds(s))));
-            Assert.That(BattleEngine.GuardCharge(s, 1f), Is.EqualTo(BattleEngine.GuardChargeFor(BattleEngine.TurnWindowSeconds(s) - 1f)));
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            Assert.That(BattleEngine.ForfeitTurnForAbilityCurrencyCharge(s), Is.EqualTo(BattleEngine.ForfeitTurnForAbilityCurrencyChargeFor(BattleEngine.TurnWindowSeconds(s))));
+            Assert.That(BattleEngine.ForfeitTurnForAbilityCurrencyCharge(s, 1f), Is.EqualTo(BattleEngine.ForfeitTurnForAbilityCurrencyChargeFor(BattleEngine.TurnWindowSeconds(s) - 1f)));
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(NewTurn(ev), Is.True, "Guard gives the turn up");
         }
 
@@ -138,10 +138,10 @@ namespace Convergence.Tests
             var k = Hero(s, "knight");
             var refused = Step(s, k, -1);
             Assert.That(refused.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("too-little-time"));
-            Assert.That(TurnRules.IsForcedGuard(s, new ShieldCommand()), Is.True);
+            Assert.That(TurnRules.IsForcedForfeitTurnForAbilityCurrency(s, new ForfeitTurnForAbilityCurrencyCommand()), Is.True);
 
             int guards = 0;
-            while (BattleEngine.TooLittleTime(s) && guards < 12 && !s.IsOver) { BattleEngine.Apply(s, new ShieldCommand()); guards++; }
+            while (BattleEngine.TooLittleTime(s) && guards < 12 && !s.IsOver) { BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()); guards++; }
             Assert.That(BattleEngine.TooLittleTime(s), Is.False, "the rally opened a gap");
             Assert.That(s.Rally, Is.InRange(1, BattleConfig.RallyMaxStacks));
 
@@ -172,14 +172,14 @@ namespace Convergence.Tests
         public void A_drop_banks_at_most_one_time_bank_orb()
         {
             // AiAndSystemsTests' PartyWindow case mints 3 for the same drop; here every drop is the turn's only action and
-            // an enemy turn always follows, so the cap is the per-action share (§2.13.1, AnyHeroMaxTimeBankMana100s).
+            // an enemy turn always follows, so the cap is the per-action share (§2.13.1, AnyHeroMaxTimeBankAbilityCurrency100s).
             var (s, _) = Battle(Mini(), Stage(("wolf", 0, 0)), ("knight", 5, 7), ("cleric", 4, 7));
             var wolf = s.Units.First(u => u.Def.Id == "wolf");
             s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - BattleEngine.TurnRatePerTick(s, wolf) * 10; // a 1 s gap, room for a drag
-            Assert.That(TurnRules.MaxTimeBankMana100s(s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankMana100s));
+            Assert.That(TurnRules.MaxTimeBankAbilityCurrency100s(s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankAbilityCurrency100s));
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "knight").Id, Path = P((5, 6)), TimeLeftSeconds = 3.9f, HeldSeconds = BattleEngine.MinDragSeconds });
             Assert.That(ev.OfType<AbilityRefusedEvent>(), Is.Empty);
-            Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.Mana100s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankMana100s));
+            Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.AbilityCurrency100s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankAbilityCurrency100s));
             Assert.That(s.PendingTimeBankSeconds, Is.EqualTo(0f), "the remainder is used up at the handoff");
         }
 
@@ -188,7 +188,7 @@ namespace Convergence.Tests
         {
             var (s, _) = TestKit.Battle(Mini(), Stage(("wolf", 0, 0)), ("knight", 5, 7));
             Assert.That(s.TurnMode, Is.EqualTo(TurnMode.PartyWindow));
-            Assert.That(TurnRules.MaxTimeBankMana100s(s), Is.EqualTo(BattleConfig.MaxTimeBankMana100s));
+            Assert.That(TurnRules.MaxTimeBankAbilityCurrency100s(s), Is.EqualTo(BattleConfig.MaxTimeBankAbilityCurrency100s));
         }
 
         [Test]
@@ -228,7 +228,7 @@ namespace Convergence.Tests
         {
             var (s, _) = Trio();
             var goblin = s.Units.First(u => u.Def.Id == "goblin");
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.OfType<BuffAppliedEvent>().Count(b => b.BuffId == "protection"), Is.EqualTo(3), "every hero is protected");
             int turn = ev.FindIndex(e => e is TurnStartedEvent t && t.UnitId == goblin.Id);
             int expired = ev.FindIndex(e => e is BuffRemovedEvent r && r.BuffId == "protection" && r.Reason == "expired");

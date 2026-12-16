@@ -77,7 +77,7 @@ namespace Convergence.Tests
         private static List<BattleEvent> GuardUntil(BattleState s, System.Func<bool> done, int max = 40)
         {
             var all = new List<BattleEvent>();
-            for (int i = 0; i < max && !s.IsOver && !done(); i++) all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+            for (int i = 0; i < max && !s.IsOver && !done(); i++) all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             return all;
         }
 

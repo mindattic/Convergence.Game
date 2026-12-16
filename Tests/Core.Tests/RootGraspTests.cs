@@ -64,7 +64,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 4 && wolf.Alive && k.Alive && !all.OfType<BuffAppliedEvent>().Any(b => b.BuffId == "rooted"); i++)
             {
                 s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             }
             return (k, all.OfType<BuffAppliedEvent>().Where(b => b.BuffId == "rooted").ToList());
         }

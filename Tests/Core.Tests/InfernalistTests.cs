@@ -63,7 +63,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(Real, Stage(("infernalist02", 2, 0)), ("paladin", 2, 6), ("cleric", 3, 6), ("barbarian", 5, 3));
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_hellfire") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var fire = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_hellfire");
             Assert.That(fire, Is.Not.Null, "the pyromancer charges and lands its Hellfire");
             var caught = s.Units.Where(u => u.IsHero && fire.Targets.Contains(u.Id)).ToList();
@@ -81,7 +81,7 @@ namespace Convergence.Tests
             int before = exec.Hp;
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_blood_rite") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var rite = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_blood_rite");
             Assert.That(rite, Is.Not.Null, "the binder charges its rite on a wounded ally");
             Assert.That(rite.Targets, Does.Contain(exec.Id));

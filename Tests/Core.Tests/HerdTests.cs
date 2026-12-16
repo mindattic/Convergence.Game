@@ -64,7 +64,7 @@ namespace Convergence.Tests
             var paladin = Hero(s, "paladin"); var cleric = Hero(s, "cleric");
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_bull_rush") && !s.IsOver; i++)
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             var queued = seen.OfType<CastQueuedEvent>().FirstOrDefault(e => e.AbilityId == "charge_bull_rush");
             Assert.That(queued, Is.Not.Null, "the gorer lowers its horns");
             Assert.That(queued.LineTiles, Is.Not.Empty, "its line is marked");
@@ -87,7 +87,7 @@ namespace Convergence.Tests
             {
                 var beside = new Coord(boss.Pos.X + (boss.Pos.X < 5 ? 1 : -1), boss.Pos.Y);
                 if (s.UnitAt(beside) == null) bouncer.Pos = beside; // keep the crew within the boss's reach
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
             }
             var feed = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_feed_the_herd");
             Assert.That(feed, Is.Not.Null, "the boss pays its wounded crew");
@@ -118,7 +118,7 @@ namespace Convergence.Tests
             bool queued = false;
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_bull_rush") && !s.IsOver; i++)
             {
-                seen.AddRange(Turn(s, new ShieldCommand()));
+                seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
                 var q = seen.OfType<CastQueuedEvent>().FirstOrDefault(e => e.AbilityId == "charge_bull_rush");
                 if (q != null && !queued && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_bull_rush"))
                 {

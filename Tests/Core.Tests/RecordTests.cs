@@ -55,7 +55,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void The_same_seed_and_commands_give_the_same_mana_on_replay()
+        public void The_same_seed_and_commands_give_the_same_ability_currency_on_replay()
         {
             var (_, rec) = PlayRecorded(5, 0f, "bot:greedy", 80);
             Assert.That(BattleRecorder.IsLegacy(rec), Is.False);
@@ -66,16 +66,16 @@ namespace Convergence.Tests
             var c = Real;
             var setup = BattleFactory.Build(c, Progression.NewGame(c, "Rec"), c.CampaignStages()[0].Id, 5);
             var s = BattleEngine.Create(c, setup, new System.Collections.Generic.List<BattleEvent>());
-            Assert.That(BattleRecorder.Mana(s).ToString(), Is.EqualTo(rec["opening"]["state"]["mana"].ToString()));
+            Assert.That(BattleRecorder.AbilityCurrency(s).ToString(), Is.EqualTo(rec["opening"]["state"]["mana"].ToString()));
             var turns = (JArray)rec["turns"];
             Assert.That(turns.Count, Is.GreaterThan(10));
             bool moved = false;
             foreach (var t in turns)
             {
                 BattleEngine.Apply(s, CommandCodec.FromJObject((JObject)t["command"]));
-                var mana = BattleRecorder.Mana(s);
-                Assert.That(mana.ToString(), Is.EqualTo(t["after"]["mana"].ToString()), $"turn {t["index"]}");
-                moved |= (int)mana["points"] > 0;
+                var abilityCurrency = BattleRecorder.AbilityCurrency(s);
+                Assert.That(abilityCurrency.ToString(), Is.EqualTo(t["after"]["mana"].ToString()), $"turn {t["index"]}");
+                moved |= (int)abilityCurrency["points"] > 0;
             }
             Assert.That(moved, Is.True, "the pool gained mana");
         }

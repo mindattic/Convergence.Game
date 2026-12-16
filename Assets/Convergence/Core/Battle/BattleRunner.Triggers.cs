@@ -201,9 +201,9 @@ namespace Convergence.Core.Battle
                     RemoveBuffsWhere(who, b => b.Def.Kind == BuffKind.Debuff, "cleansed");
                     return who.Buffs.Count < before;
                 }
-                case TriggerEffectKind.ManaCharge:
+                case TriggerEffectKind.AbilityCurrencyCharge:
                     if (!owner.IsHero) return false;
-                    EarnMana((int)e.Amount, owner.Id, "passive");
+                    EarnAbilityCurrency((int)e.Amount, owner.Id, "passive");
                     return true;
                 case TriggerEffectKind.Pushback:
                 {

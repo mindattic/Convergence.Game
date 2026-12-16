@@ -108,7 +108,7 @@ namespace Convergence.Core.Bot
         {
             var cmd = Decide(s, false);
             if (cmd is MoveCommand m && s.UnitById(m.HeroId) is Unit mover) cameFrom[m.HeroId] = mover.Pos;
-            lockouts = lockedOut ? lockouts + 1 : cmd is ShieldCommand || cmd is OrderCommand ? lockouts : 0;
+            lockouts = lockedOut ? lockouts + 1 : cmd is ForfeitTurnForAbilityCurrencyCommand || cmd is OrderCommand ? lockouts : 0;
             return cmd;
         }
 
@@ -141,7 +141,7 @@ namespace Convergence.Core.Bot
             if (BattleEngine.TooLittleTime(s))
             {
                 if (movesOnly) return null;
-                return (BattleCommand)PickOrder(s, null, 0) ?? new ShieldCommand();
+                return (BattleCommand)PickOrder(s, null, 0) ?? new ForfeitTurnForAbilityCurrencyCommand();
             }
             var heroes = s.LivingList(Team.Hero);
             bool lone = EnemyPlanner.LoneHero(s);
@@ -246,10 +246,10 @@ namespace Convergence.Core.Bot
             if (!movesOnly && PickOrder(s, pincerFoes, lone ? 0 : maxSteps) is OrderCommand order) return order;
 
             if (TimelineAware && !lone) SaveForPincers(s, candidates, realPincers);
-            if (!movesOnly && TurnRules.UsesMomentum(s)) PlanMomentum(s, candidates); // GG-T3342: abilities, then the move
+            if (!movesOnly && TurnRules.UsesAbilityCurrency(s)) PlanAbilityCurrency(s, candidates); // GG-T3342: abilities, then the move
 
             lockedOut = candidates.Count == 0 && !movesOnly;
-            if (candidates.Count == 0) return movesOnly ? null : new ShieldCommand();
+            if (candidates.Count == 0) return movesOnly ? null : new ForfeitTurnForAbilityCurrencyCommand();
             if (Randomness > 0f && rng.Chance(Randomness)) return candidates[rng.Range(0, candidates.Count)].cmd;
 
             float best = float.NegativeInfinity;
@@ -262,10 +262,10 @@ namespace Convergence.Core.Bot
             // A lone hero (GG-T123, §22.10) can't pincer: with no damage, pickup or heal worth taking it guards rather
             // than wandering — foes no longer flee a lone hero (EnemyPlanner.LoneHero), so they come to its bar.
             // GG-T798 (§2.13.2): Guard uses no place, so mid-round a voluntary Guard keeps every hero who has moved locked
-            // out; the bot gives a round at most RoundGuardLimit of them, then spends an unmoved hero (never strands it).
-            bool mayGuard = movesOnly || !MidRound(s) || GuardsThisRound(s) < RoundGuardLimit;
-            if (!movesOnly && mayGuard && ReadsBar && !lone && best < GuardValue(s)) return RoundGuard(s);
-            if (!movesOnly && mayGuard && best < BattleConfig.BotGuardBelowScore && (lone || rng.Chance(BattleConfig.BotGuardChance))) return RoundGuard(s);
+            // out; the bot gives a round at most RoundForfeitTurnForAbilityCurrencyLimit of them, then spends an unmoved hero (never strands it).
+            bool mayForfeitTurnForAbilityCurrency = movesOnly || !MidRound(s) || ForfeitTurnForAbilityCurrencyThisRound(s) < RoundForfeitTurnForAbilityCurrencyLimit;
+            if (!movesOnly && mayForfeitTurnForAbilityCurrency && ReadsBar && !lone && best < ForfeitTurnForAbilityCurrencyValue(s)) return RoundForfeitTurnForAbilityCurrency(s);
+            if (!movesOnly && mayForfeitTurnForAbilityCurrency && best < BattleConfig.BotForfeitTurnForAbilityCurrencyBelowScore && (lone || rng.Chance(BattleConfig.BotForfeitTurnForAbilityCurrencyChance))) return RoundForfeitTurnForAbilityCurrency(s);
             if (SkillLevel < 99.9f) return SkillWeightedPick(candidates, best);
             return bestList[rng.Range(0, bestList.Count)];
         }
@@ -339,7 +339,7 @@ namespace Convergence.Core.Bot
         }
 
         /// <summary>GG-T798: voluntary Guards the bot takes mid-round before it must spend an unmoved hero.</summary>
-        public const int RoundGuardLimit = 1;
+        public const int RoundForfeitTurnForAbilityCurrencyLimit = 1;
         private int roundGuards;
         private StageDef roundGuardStage;
         private int roundGuardWave = -1, roundGuardRound = -1;
@@ -382,18 +382,18 @@ namespace Convergence.Core.Bot
         }
 
         /// <summary>Voluntary Guards already taken in the current round (battle, wave and round).</summary>
-        private int GuardsThisRound(BattleState s) =>
+        private int ForfeitTurnForAbilityCurrencyThisRound(BattleState s) =>
             s.Stage == roundGuardStage && s.Wave == roundGuardWave && s.Round == roundGuardRound ? roundGuards : 0;
 
         /// <summary>A voluntary Guard, counted against the round when one is under way.</summary>
-        private ShieldCommand RoundGuard(BattleState s)
+        private ForfeitTurnForAbilityCurrencyCommand RoundForfeitTurnForAbilityCurrency(BattleState s)
         {
             if (MidRound(s))
             {
-                roundGuards = GuardsThisRound(s) + 1;
+                roundGuards = ForfeitTurnForAbilityCurrencyThisRound(s) + 1;
                 roundGuardStage = s.Stage; roundGuardWave = s.Wave; roundGuardRound = s.Round;
             }
-            return new ShieldCommand();
+            return new ForfeitTurnForAbilityCurrencyCommand();
         }
 
         /// <summary>
@@ -560,7 +560,7 @@ namespace Convergence.Core.Bot
         /// <summary>§14.26 (GG-T3111): what a move does with the Somnolith shards: each pincer end a Shard Combo of it would
         /// empower (<see cref="Shards.PreviewEmpowered"/>) is worth <see cref="BattleConfig.ShardComboValue"/> more than
         /// the plain pincer (scaled by its shard's attack bonus, so a magic shard's more), plus each 100 points its mana would add
-        /// to the pool (<see cref="Shards.ComboMana"/>, damped, x <see cref="BattleConfig.ShardManaValuePer100"/>), and each charge
+        /// to the pool (<see cref="Shards.ComboAbilityCurrency"/>, damped, x <see cref="BattleConfig.ShardAbilityCurrencyValuePer100"/>), and each charge
         /// a magic shard keeps after the move <see cref="BattleConfig.ShardChargeKeepValue"/> (GG-T3124); a party member ending under a telegraphed shard (or leaving one) loses (or regains)
         /// <see cref="Shards.StandValue"/> (<see cref="BattleConfig.ShardCrushAvoidValue"/>); a foe swapped or shoved under a telegraphed shard is worth
         /// <see cref="BattleConfig.ShardCrushShoveValue"/>.</summary>
@@ -571,7 +571,7 @@ namespace Convergence.Core.Bot
             float v = 0f;
             foreach (var (_, sh) in Shards.PreviewEmpowered(s, pv, left))
                 v += BattleConfig.ShardComboValue * Shards.AttackBonus(sh) / BattleConfig.ShardAttackBonus
-                    + PoolFill(s, BattleEngine.DampedCharge(s, Shards.ComboMana(sh))) / (float)BattleConfig.ManaPointsPerCost * BattleConfig.ShardManaValuePer100;
+                    + PoolFill(s, BattleEngine.DampedCharge(s, Shards.ComboAbilityCurrency(sh))) / (float)BattleConfig.AbilityCurrencyPointsPerCost * BattleConfig.ShardAbilityCurrencyValuePer100;
             foreach (var kept in left.Values) v += Math.Max(0, kept) * BattleConfig.ShardChargeKeepValue;
             foreach (var u in s.Units)
             {
@@ -695,7 +695,7 @@ namespace Convergence.Core.Bot
             {
                 if (e.Kind != TimelineKind.Cast || !e.IsCharge || e.OwnerId != o.Id) continue;
                 var ability = s.Content.TryAbility(e.AbilityId);
-                if (ability != null && ability.DrainsMana100s > 0 && AnyMana(s)) return true;
+                if (ability != null && ability.DrainsAbilityCurrency100s > 0 && AnyAbilityCurrency(s)) return true;
                 var buff = s.Content.TryBuff(ability?.ApplyBuff);
                 if (buff != null && buff.Tempo < 0) return true;
             }
@@ -783,7 +783,7 @@ namespace Convergence.Core.Bot
             {
                 foreach (var u in s.Units) if (u.Team == Team.Hero && !u.Alive && !u.IsCorpse) { score += 40f; break; }
             }
-            if (a.GrantsMana100s > 0) score += PoolFill(s, a.GrantsMana100s * BattleConfig.ManaPointsPerCost) / (float)BattleConfig.ManaPointsPerCost * 3f - (s.PartyManaFull ? 6f : 0f);
+            if (a.GrantsAbilityCurrency100s > 0) score += PoolFill(s, a.GrantsAbilityCurrency100s * BattleConfig.AbilityCurrencyPointsPerCost) / (float)BattleConfig.AbilityCurrencyPointsPerCost * 3f - (s.PartyAbilityCurrencyFull ? 6f : 0f);
             if (a.StepBack > 0 && caster.HpFraction < 0.6f)
                 foreach (var e in s.LivingList(Team.Enemy)) if (e.IsAdjacentTo(caster)) { score += 3f; break; }
             foreach (var t in targets)
@@ -808,7 +808,7 @@ namespace Convergence.Core.Bot
                     else if (curse != null && curse.Roots) score += BrambleSnare.Value(s, t) * Math.Max(0.25f, a.ApplyBuffChance); // GG-T881: root a Kiter, a fleeing foe, a Line charger or a hooker
                     else if (curse != null && !t.HasBuff(curse.Id)) score += DebuffValue(curse) * Math.Max(0.25f, a.ApplyBuffChance);
                     if (curse != null) score += PlateValue.Shred(t, curse, side) * Math.Max(0.25f, a.ApplyBuffChance); // GG-T864: Flay a plated or tough foe
-                    if (a.StealsMana) score += 3f * PoolHeadroom(s);
+                    if (a.StealsAbilityCurrency) score += 3f * PoolHeadroom(s);
                     if (a.HastenU > 0) score -= 5f;
                     if (!ReadsBar) { if (a.Pushback > 0f) score += 3f; } // GG-T183: shoving a foe back on the timeline buys the party a turn
                     else if (!kills)
@@ -1545,10 +1545,10 @@ namespace Convergence.Core.Bot
         /// GG-T292: what Guarding is worth now — the 15% guard on every hero when a threatening foe acts next, plus the
         /// mana its unspent turn banks. Never while the party has stalled (Guarding must not stall a fight further).
         /// </summary>
-        private float GuardValue(BattleState s)
+        private float ForfeitTurnForAbilityCurrencyValue(BattleState s)
         {
             if (stalled >= 3) return float.NegativeInfinity;
-            float v = PoolFill(s, BattleEngine.DampedCharge(s, BattleEngine.GuardCharge(s))) / (float)BattleConfig.ManaPointsPerCost * 4f; // §3.1.0: the cost units' worth of mana it adds to the bar
+            float v = PoolFill(s, BattleEngine.DampedCharge(s, BattleEngine.ForfeitTurnForAbilityCurrencyCharge(s))) / (float)BattleConfig.AbilityCurrencyPointsPerCost * 4f; // §3.1.0: the cost units' worth of mana it adds to the bar
             foreach (var f in s.LivingList(Team.Enemy))
                 if (EnemyActTicks(s, f) == TurnRules.NextFoeTicks(s) && Threatens(s, f)) { v += 1f; break; }
             return v;
@@ -1557,14 +1557,14 @@ namespace Convergence.Core.Bot
         /// <summary>§3.1.0: the points a gain of <paramref name="points"/> would actually add to the party pool, up to its
         /// capacity; 0 when the pool is full.</summary>
         internal static int PoolFill(BattleState s, int points) =>
-            points <= 0 ? 0 : Math.Min(points, Math.Max(0, s.PartyManaCapacity - s.PartyMana));
+            points <= 0 ? 0 : Math.Min(points, Math.Max(0, s.PartyAbilityCurrencyCapacity - s.PartyAbilityCurrency));
 
         /// <summary>§3.1.0: the pool's free share, 0 (full) .. 1 (empty).</summary>
         private static float PoolHeadroom(BattleState s) =>
-            Math.Max(0, s.PartyManaCapacity - s.PartyMana) / (float)s.PartyManaCapacity;
+            Math.Max(0, s.PartyAbilityCurrencyCapacity - s.PartyAbilityCurrency) / (float)s.PartyAbilityCurrencyCapacity;
 
         /// <summary>§3.1.0: the party pool holds points (what a foe's siphon would take).</summary>
-        private static bool AnyMana(BattleState s) => s.PartyMana > 0;
+        private static bool AnyAbilityCurrency(BattleState s) => s.PartyAbilityCurrency > 0;
 
         private static bool FightIsClose(BattleState s)
         {

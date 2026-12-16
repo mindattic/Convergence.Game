@@ -27,7 +27,7 @@ namespace Convergence.Tests
         public void Temporal_drag_on_the_whole_party_costs_one_tempo_point_not_one_per_hero()
         {
             var (s, _) = Battle(Real, Stage(("chronomancer", 5, 0)), ("paladin", 1, 7), ("cleric", 3, 7));
-            for (int i = 0; i < 12 && s.NetTempo == 0 && !s.IsOver; i++) BattleEngine.Apply(s, new ShieldCommand());
+            for (int i = 0; i < 12 && s.NetTempo == 0 && !s.IsOver; i++) BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(s.NetTempo, Is.EqualTo(-1), "the charge landed once for the party");
             Assert.That(s.Units.Where(u => u.IsHero && u.Alive).All(h => h.HasBuff("slowed")), "every hero is Slowed");
         }

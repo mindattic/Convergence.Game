@@ -196,14 +196,14 @@ namespace Convergence.Core.Battle
                     case RevivedEvent rv:
                         if (heroes.TryGetValue(rv.UnitId, out var revived)) revived.Revives++;
                         break;
-                    case SpellManaSpentEvent sp: record.ManaSpent += sp.Points; break; // §3.1.0: points a cast paid from the pool (a siphon isn't spending)
-                    case ManaGainedEvent mg:
+                    case SpellAbilityCurrencySpentEvent sp: record.AbilityCurrencySpent += sp.Points; break; // §3.1.0: points a cast paid from the pool (a siphon isn't spending)
+                    case AbilityCurrencyGainedEvent mg:
                         if (mg.Amount > 0)
                         {
-                            record.ManaGained += mg.Amount;
-                            if (mg.Kind == ManaGainKind.Earned) record.ManaCharged += mg.Amount;
+                            record.AbilityCurrencyGained += mg.Amount;
+                            if (mg.Kind == AbilityCurrencyGainKind.Earned) record.AbilityCurrencyCharged += mg.Amount;
                         }
-                        record.ManaWasted += mg.Wasted;
+                        record.AbilityCurrencyWasted += mg.Wasted;
                         break;
                     case WeaponShatteredEvent ws:
                         context = "shatter";
@@ -344,13 +344,13 @@ namespace Convergence.Core.Battle
         public Dictionary<string, AbilityTally> ByAbility = new Dictionary<string, AbilityTally>();
         public PincerTally Pincers = new PincerTally();
         /// <summary>Mana points casts paid from the party pool (§3.1.0).</summary>
-        public int ManaSpent;
+        public int AbilityCurrencySpent;
         /// <summary>Earned mana points that landed in the pool, after damping.</summary>
-        public int ManaCharged;
+        public int AbilityCurrencyCharged;
         /// <summary>Every mana point that landed in the pool (earned and whole grants).</summary>
-        public int ManaGained;
+        public int AbilityCurrencyGained;
         /// <summary>Mana points of gains lost past the pool's capacity.</summary>
-        public int ManaWasted;
+        public int AbilityCurrencyWasted;
         public List<WeaponShatter> WeaponShatters = new List<WeaponShatter>();
         public Dictionary<string, int> ItemsUsed = new Dictionary<string, int>();
     }

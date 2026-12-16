@@ -39,7 +39,7 @@
     "Id": "cleric-redmage",
     "Pair": ["cleric", "redmage"],
     "Tier": 5,
-    "Support": { "Effect": "Mana", "Magnitude": 60, "Target": "Attacker", "Range": 3, "Projectile": "BlueGlow", "Motion": "Arc", "Sfx": "battle.orb" }
+    "Support": { "Effect": "AbilityCurrency", "Magnitude": 60, "Target": "Attacker", "Range": 3, "Projectile": "BlueGlow", "Motion": "Arc", "Sfx": "battle.orb" }
   },
   {
     "Id": "cleric-engineer",

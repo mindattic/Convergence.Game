@@ -197,7 +197,7 @@ namespace Convergence.App.Automation
                     BattleCommand cmd = null;
                     switch (q["type"])
                     {
-                        case "shield": cmd = new ShieldCommand(); break;
+                        case "shield": cmd = new ForfeitTurnForAbilityCurrencyCommand(); break;
                         case "dev": cmd = Enum.TryParse<DevCheat>(q["cheat"], true, out var dc) ? new DevCheatCommand { Cheat = dc } : null; break; // GG-T3145: cheat=<DevCheat>, e.g. ShardComboRig
                         case "move": cmd = new MoveCommand { HeroId = I(q, "hero"), Path = ParseTiles(q["path"]) }; break;
                         case "order": cmd = new OrderCommand { OrderId = q["id"], Targets = (q["targets"] ?? "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries).Select(t => (int)F(t)).ToList() }; break; // GG-T1466: id=<order> targets=<unit>[,<unit>]
@@ -233,9 +233,9 @@ namespace Convergence.App.Automation
         }
 
         /// <summary>The party mana pool (§3.1.0): its points, its capacity, and the living heroes' costed spells it can pay for now.</summary>
-        private static object ManaDump(BattleState s) => new
+        private static object AbilityCurrencyDump(BattleState s) => new
         {
-            points = s.PartyMana, capacity = BattleConfig.PartyManaCapacity,
+            points = s.PartyAbilityCurrency, capacity = BattleConfig.PartyAbilityCurrencyCapacity,
             affordable = s.Units.Where(u => u.IsHero && u.Alive).SelectMany(u => Enumerable.Range(0, u.Bar.Count).Where(i => s.SpellPrice(u, i) > 0 && s.SpellReady(u, i)).Select(i => new { hero = u.Id, slot = i, ability = u.Bar[i].AbilityId, price = s.SpellPrice(u, i) })).ToList()
         };
     }

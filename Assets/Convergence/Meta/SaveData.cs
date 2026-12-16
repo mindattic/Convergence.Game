@@ -177,7 +177,7 @@ namespace Convergence.Meta
         public int ChestsOpened;
         /// <summary>Themes whose campaign milestone reward has been paid (GG-T301, <see cref="ThemeDef.MilestoneReward"/>).</summary>
         public HashSet<string> Milestones = new HashSet<string>();
-        /// <summary>GG-T677: Halcyon-ruin stages whose find has been made (each holds one; <see cref="ManaRewards.AfterVictory"/>).</summary>
+        /// <summary>GG-T677: Halcyon-ruin stages whose find has been made (each holds one; <see cref="AbilityCurrencyRewards.AfterVictory"/>).</summary>
         public HashSet<string> RuinFinds = new HashSet<string>();
         /// <summary>GG-T677: Halcyon-ruin rolls made so far: seeds each find/drop roll, so a save replays its rolls identically.</summary>
         public int RuinRolls;
@@ -253,8 +253,8 @@ namespace Convergence.Meta
         /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.</summary>
         public bool Camped = true;
         /// <summary>GG-T1785, GG-T1927: the party mana pool's points after the last battle won on the road (§3.1.0); they start
-        /// the next battle while the caravan stays on the road (<see cref="TravelRules.StartMana"/>). 0 at camp.</summary>
-        public int CarriedMana;
+        /// the next battle while the caravan stays on the road (<see cref="TravelRules.StartAbilityCurrency"/>). 0 at camp.</summary>
+        public int CarriedAbilityCurrency;
         /// <summary>GG-T2616 (§34.3): Camp Kits held, 0..<see cref="CampKits.Cap"/>. Placing a new camp spends one
         /// (<see cref="CampKits.MakeCamp"/>).</summary>
         public int CampKitCount;

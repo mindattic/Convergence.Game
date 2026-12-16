@@ -33,7 +33,7 @@ namespace Convergence.Tests
             for (int i = 0; i < turns && wolf.Alive && k.Alive && !s.IsOver; i++)
             {
                 s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             }
             return (s, k, wolf, all);
         }
@@ -122,7 +122,7 @@ namespace Convergence.Tests
                 setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(3, 4), Passives = { "last_stand" } });
                 setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(6, 7) });
                 var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
-                BattleEngine.Apply(s, new ShieldCommand());
+                BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
                 Assert.That(s.IsOver, Is.False);
                 return s;
             }
@@ -182,7 +182,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 4 && !all.OfType<DamagedEvent>().Any(d => d.SourceId == wolf.Id && d.Amount > 0); i++)
             {
                 s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - 1;
-                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
             }
             var bite = all.OfType<DamagedEvent>().FirstOrDefault(d => d.SourceId == wolf.Id && d.TargetId == k.Id && d.Amount > 0);
             Assume.That(bite, Is.Not.Null);
@@ -228,7 +228,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Mana_siphon_charges_the_meter_from_a_landed_blow()
+        public void Ability_currency_siphon_charges_the_meter_from_a_landed_blow()
         {
             var db = Mini();
             db.Abilities["mana_siphon"] = Real.Ability("mana_siphon");
@@ -237,7 +237,7 @@ namespace Convergence.Tests
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(3, 4) });
             var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 3)) });
-            Assert.That(ev.OfType<TriggeredEvent>().Any(t => t.AbilityId == "mana_siphon" && t.Effect == TriggerEffectKind.ManaCharge), Is.True);
+            Assert.That(ev.OfType<TriggeredEvent>().Any(t => t.AbilityId == "mana_siphon" && t.Effect == TriggerEffectKind.AbilityCurrencyCharge), Is.True);
         }
 
         [Test]

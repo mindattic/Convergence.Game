@@ -97,7 +97,7 @@ namespace Convergence.Tests
         private static ContentDb WithPickups(float heal = 0.5f, int orbs = 0)
         {
             var db = WithRoleKit();
-            db.Pickups["pk"] = new PickupDef { Id = "pk", Name = "Tonic", Weight = 1, HealFraction = heal, Mana100s = orbs };
+            db.Pickups["pk"] = new PickupDef { Id = "pk", Name = "Tonic", Weight = 1, HealFraction = heal, AbilityCurrency100s = orbs };
             return db;
         }
 
@@ -123,10 +123,10 @@ namespace Convergence.Tests
             var k = Hero(s, "knight");
             s.Pickups.Add(new Pickup { Id = 1, PickupId = "pk", At = new Coord(3, 5), ActionsLeft = 4 });
             k.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
-            int before = ManaIn(s);
+            int before = AbilityCurrencyIn(s);
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = k.Id, Path = P((3, 5), (3, 6)) });
             Assert.That(ev.Any(e => e is AbilityRefusedEvent), Is.False);
-            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, before + 2 * BattleConfig.ManaPointsPerCost)));
+            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyAbilityCurrencyCapacity, before + 2 * BattleConfig.AbilityCurrencyPointsPerCost)));
         }
 
         [Test]
@@ -203,7 +203,7 @@ namespace Convergence.Tests
         // ── Mana charge (§3.1.9) ──
 
         [Test]
-        public void More_heroes_in_a_pincer_earn_less_mana_per_hp_taken()
+        public void More_heroes_in_a_pincer_earn_less_ability_currency_per_hp_taken()
         {
             var db = Mini();
             db.Classes["tank"].BaseStats.Vitality = 30;
@@ -214,7 +214,7 @@ namespace Convergence.Tests
                 var (s, _) = Battle(db, Stage(("tank", 2, 3)), heroes.ToArray());
                 var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 3)) });
                 var tank = s.Units.Single(u => u.Def.Id == "tank");
-                return (ev.OfType<ManaGainedEvent>().Single(c => c.Reason == "pincer").Amount, (tank.MaxHp - tank.Hp) / (float)tank.MaxHp);
+                return (ev.OfType<AbilityCurrencyGainedEvent>().Single(c => c.Reason == "pincer").Amount, (tank.MaxHp - tank.Hp) / (float)tank.MaxHp);
             }
             var lean = Run(false); var crowd = Run(true);
             Assert.That(crowd.share >= lean.share, Is.True, "the supporter adds damage…");
@@ -227,25 +227,25 @@ namespace Convergence.Tests
             var db = Mini();
             var (s, _) = Battle(db, Stage(("goblin", 2, 3)), ("knight", 1, 3), ("cleric", 3, 4));
             Hero(s, "knight").Bar[0] = new AbilitySlot { AbilityId = "fireball" };
-            int before = ManaIn(s);
+            int before = AbilityCurrencyIn(s);
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 3)) });
-            int earned = ev.OfType<ManaGainedEvent>().Where(x => x.Reason == "pincer").Sum(x => x.Amount);
+            int earned = ev.OfType<AbilityCurrencyGainedEvent>().Where(x => x.Reason == "pincer").Sum(x => x.Amount);
             Assert.That(earned, Is.GreaterThan(0));
-            Assert.That(ev.OfType<ManaGainedEvent>().Any(g => g.Reason == "pincer"), Is.True);
-            Assert.That(ManaIn(s), Is.EqualTo(before + earned));
+            Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Any(g => g.Reason == "pincer"), Is.True);
+            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(before + earned));
         }
 
         [Test]
-        public void A_killing_pincer_earns_mana_by_hp_taken_not_per_hero()
+        public void A_killing_pincer_earns_ability_currency_by_hp_taken_not_per_hero()
         {
             var db = Mini();
             var (s, _) = Battle(db, Stage(("goblin", 2, 3)), ("knight", 1, 3), ("cleric", 3, 4));
             Hero(s, "knight").Bar[0] = new AbilitySlot { AbilityId = "fireball" };
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 3)) });
             Assert.That(ev.Any(e => e is DiedEvent), Is.True);
-            var charge = ev.OfType<ManaGainedEvent>().Single(c => c.Reason == "pincer");
+            var charge = ev.OfType<AbilityCurrencyGainedEvent>().Single(c => c.Reason == "pincer");
             Assert.That(charge.Amount, Is.EqualTo((int)System.Math.Round(BattleConfig.PincerChargePerHp))); // the whole foe: share 1, two heroes ×1
-            Assert.That(ev.OfType<ManaGainedEvent>().Count(g => g.Reason == "pincer"), Is.EqualTo(1)); // one gain, not one per hero
+            Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Count(g => g.Reason == "pincer"), Is.EqualTo(1)); // one gain, not one per hero
         }
 
         [Test] // §3.1.0: one gain lands once in the shared party pool, whoever's spells it pays for
@@ -257,9 +257,9 @@ namespace Convergence.Tests
             Hero(s, "knight").Bar[0] = new AbilitySlot { AbilityId = "fireball" };
             c.Bar[1] = new AbilitySlot { AbilityId = "heal" };
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = c.Id, Path = P((3, 3)) });
-            var gain = ev.OfType<ManaGainedEvent>().First(g => g.Reason == "pincer");
+            var gain = ev.OfType<AbilityCurrencyGainedEvent>().First(g => g.Reason == "pincer");
             Assert.That(gain.After - gain.Before, Is.EqualTo(gain.Amount));
-            Assert.That(gain.Capacity, Is.EqualTo(BattleConfig.PartyManaCapacity));
+            Assert.That(gain.Capacity, Is.EqualTo(BattleConfig.PartyAbilityCurrencyCapacity));
         }
 
         [Test] // a whole grant stops at the pool's capacity
@@ -267,18 +267,18 @@ namespace Convergence.Tests
         {
             var db = Mini();
             // Two whole orbs at once. An explicit grant, so fullness damping (§3.1.9, GG-T247) can't shrink it.
-            db.Abilities["test_two_orbs"] = new AbilityDef { Id = "test_two_orbs", Name = "Two Orbs", Kind = AbilityKind.Skill, Shape = TargetShape.Self, Mode = TargetMode.Auto, Filter = TargetFilter.AllyOnly, GrantsMana100s = 2 };
+            db.Abilities["test_two_orbs"] = new AbilityDef { Id = "test_two_orbs", Name = "Two Orbs", Kind = AbilityKind.Skill, Shape = TargetShape.Self, Mode = TargetMode.Auto, Filter = TargetFilter.AllyOnly, GrantsAbilityCurrency100s = 2 };
             var (s, _) = Battle(db, Stage(("goblin", 2, 3)), ("knight", 1, 3), ("cleric", 3, 4));
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "test_two_orbs" };
             k.Bar[1] = new AbilitySlot { AbilityId = "fireball" };
             const int shortBy = 50;
-            s.SetPartyMana(BattleConfig.PartyManaCapacity - shortBy);
+            s.SetPartyAbilityCurrency(BattleConfig.PartyAbilityCurrencyCapacity - shortBy);
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = k.Pos });
-            Assert.That(ManaIn(s), Is.EqualTo(BattleConfig.PartyManaCapacity));
-            var grant = ev.OfType<ManaGainedEvent>().First(g => g.Kind == ManaGainKind.Grant);
+            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(BattleConfig.PartyAbilityCurrencyCapacity));
+            var grant = ev.OfType<AbilityCurrencyGainedEvent>().First(g => g.Kind == AbilityCurrencyGainKind.Grant);
             Assert.That(grant.Amount, Is.EqualTo(shortBy));
-            Assert.That(grant.Wasted, Is.EqualTo(2 * BattleConfig.ManaPointsPerCost - shortBy));
+            Assert.That(grant.Wasted, Is.EqualTo(2 * BattleConfig.AbilityCurrencyPointsPerCost - shortBy));
         }
 
         [Test] // owner direction 2026-10-11: "more combos more xp and mana get generated" — chain depth already paid mana, now XP too
@@ -392,7 +392,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(db, Stage(("wolf", 2, 2)), ("knight", 2, 3), ("cleric", 5, 7));
             var w = s.Units.Single(u => u.Def.Id == "wolf");
             s.TurnEntryOf(w.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.Any(e => e is AttackEvent a && a.AttackerId == w.Id), Is.True);
             Assert.That(w.DistanceTo(Hero(s, "knight")) >= 2, Is.True, "it backed off after the strike");
         }
@@ -406,7 +406,7 @@ namespace Convergence.Tests
             var w = s.Units.Single(u => u.Def.Id == "wolf");
             w.TurnsTaken = 2; // its next turn is the third: it burrows
             s.TurnEntryOf(w.Id).Ip = BattleConfig.BarLength - 1;
-            var ev = BattleEngine.Apply(s, new ShieldCommand());
+            var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(ev.Any(e => e is TeleportedEvent t && t.UnitId == w.Id), Is.True);
             Assert.That(s.Units.Where(u => u.IsHero).Any(h => w.IsAdjacentTo(h)), Is.True);
         }
@@ -470,7 +470,7 @@ namespace Convergence.Tests
             var gob = s.Units.Single(u => u.Def.Id == "goblin");
             var m = Hero(s, "mage");
             m.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
-            GrantMana(s, 3);
+            GrantAbilityCurrency(s, 3);
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = m.Id, Slot = 0, Target = gob.Pos });
             // GG-T3225 (owner 2026-12-16): spells no longer go around the plate; from the caster's side one pip comes off.
             Assert.That(ev.Any(e => e is PlateHitEvent ph && ph.AttackerId == m.Id && ph.Amount == 1), Is.True);
@@ -511,7 +511,7 @@ namespace Convergence.Tests
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = k.Id, Path = P((2, 3)) });
             Assert.That(ev.Any(e => e is StepBlockedEvent), Is.True);
             for (int i = 0; i < BattleConfig.CorpseDecayActions + 1 && corpse.Alive; i++)
-                BattleEngine.Apply(s, new ShieldCommand());
+                BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             Assert.That(corpse.Alive, Is.False, "it rotted away");
         }
     }

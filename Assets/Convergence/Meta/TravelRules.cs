@@ -21,7 +21,7 @@ namespace Convergence.Meta
         {
             if (s == null || !s.Camped) return;
             s.Camped = false;
-            s.CarriedMana = 0;
+            s.CarriedAbilityCurrency = 0;
         }
 
         /// <summary>Makes camp: off the road, nothing carried.</summary>
@@ -29,7 +29,7 @@ namespace Convergence.Meta
         {
             if (s == null) return;
             s.Camped = true;
-            s.CarriedMana = 0;
+            s.CarriedAbilityCurrency = 0;
         }
 
         /// <summary>GG-T2675 (§34.4): makes camp on a region's list after content entry <paramref name="entry"/> (the one the
@@ -45,15 +45,15 @@ namespace Convergence.Meta
 
         /// <summary>Points of mana the next battle starts with: the party pool the last win on the road ended with (§3.1.0);
         /// none at camp.</summary>
-        public static int StartMana(SaveData s) => OnTheRoad(s) ? Math.Max(0, s.CarriedMana) : 0;
+        public static int StartAbilityCurrency(SaveData s) => OnTheRoad(s) ? Math.Max(0, s.CarriedAbilityCurrency) : 0;
 
         /// <summary>After a battle (wounds are already written by the commit): a win has the Medic Wagon patch the party,
         /// camped or not (GG-T2058). GG-T2617 (§34.3.2): nothing here heals to full; wounds carry from stage to stage until a
         /// camp or settlement rest (<see cref="Checkpoints"/>, <see cref="CampKits.MakeCamp"/>). On the road a
-        /// win also carries the pool's <paramref name="manaLeft"/> points on, and any other ending falls back to camp with no
+        /// win also carries the pool's <paramref name="abilityCurrencyLeft"/> points on, and any other ending falls back to camp with no
         /// mana. Returns the points now carried (0 at camp) and, through <paramref name="medicHealed"/>, the HP the wagon
         /// gave.</summary>
-        public static int AfterBattle(ContentDb c, SaveData s, bool victory, int manaLeft, out int medicHealed)
+        public static int AfterBattle(ContentDb c, SaveData s, bool victory, int abilityCurrencyLeft, out int medicHealed)
         {
             medicHealed = victory ? MedicWagon.Patch(c, s) : 0;
             if (!OnTheRoad(s)) return 0;
@@ -62,8 +62,8 @@ namespace Convergence.Meta
                 MakeCamp(s);
                 return 0;
             }
-            s.CarriedMana = Math.Max(0, manaLeft);
-            return s.CarriedMana;
+            s.CarriedAbilityCurrency = Math.Max(0, abilityCurrencyLeft);
+            return s.CarriedAbilityCurrency;
         }
     }
 
@@ -118,9 +118,9 @@ namespace Convergence.Meta
         }
 
         /// <summary>Points Well Rested adds to a battle's opening grant to the party mana pool (§3.1.0) while the party is
-        /// Well Rested (<see cref="CampRestConfig.WellRestedMana"/>), else 0.</summary>
-        public static int WellRestedMana(SaveData s, CampRestConfig config = null) =>
-            s != null && s.WellRested > 0 ? Math.Max(0, (config ?? new CampRestConfig()).WellRestedMana) : 0;
+        /// Well Rested (<see cref="CampRestConfig.WellRestedAbilityCurrency"/>), else 0.</summary>
+        public static int WellRestedAbilityCurrency(SaveData s, CampRestConfig config = null) =>
+            s != null && s.WellRested > 0 ? Math.Max(0, (config ?? new CampRestConfig()).WellRestedAbilityCurrency) : 0;
 
         /// <summary>GG-T2680 (§34.5.3): a stage was fought (any outcome) while Well Rested: one stage of it is spent. Returns
         /// the stages left (0 once it runs out, or when the party was not Well Rested).</summary>
