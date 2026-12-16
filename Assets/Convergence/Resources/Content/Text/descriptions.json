@@ -41009,6 +41009,342 @@
         "context": "toast: Keep hunting found nothing huntable"
       }
     },
+    "ui:iap/already-delivered": {
+      "key": "ui:iap/already-delivered",
+      "id": "description-ui-iap-already-delivered",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:02dca1fa3e38a6774077547b077b2d9a0deab345dabcfb7d8b939b0049140674",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That purchase was already delivered.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/awaiting-approval": {
+      "key": "ui:iap/awaiting-approval",
+      "id": "description-ui-iap-awaiting-approval",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:843afc9734cfa8c9e355dda83da051e264c10d4ce801ade6a1064e5424eee67c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Waiting for approval. The {shards} arrive as soon as the purchase goes through.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/cancelled": {
+      "key": "ui:iap/cancelled",
+      "id": "description-ui-iap-cancelled",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6eafab22d6f81dea3a3ab6dcde6ee68732054ee541ac944fbe5fc2220a2a361c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Purchase cancelled. Nothing was charged.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/declined": {
+      "key": "ui:iap/declined",
+      "id": "description-ui-iap-declined",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:651818c69d51055ef6b6edf84dff25022fe86ef0749316577325f28af8dbbb47",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The payment was declined. Nothing was charged.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/dropped": {
+      "key": "ui:iap/dropped",
+      "id": "description-ui-iap-dropped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f331721bbfaff8f275701cb3969db2d1064a10dbcbb4ace03e3ab717991f2586",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The connection to the store dropped. If the purchase went through, the {shards} arrive on their own.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/earlier-pending": {
+      "key": "ui:iap/earlier-pending",
+      "id": "description-ui-iap-earlier-pending",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f4ca341f016e32fe938f79a3a31a6ac17c4c4b853c3342c01cae8f63f4fdf0cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "An earlier purchase is still going through. Its {shards} arrive when it clears.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/failed": {
+      "key": "ui:iap/failed",
+      "id": "description-ui-iap-failed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d4e7be445f7781a00fe9346d9a440a9fc3654e6dac2402768e50e240aacdc45",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The purchase didn't go through ({reason}). Nothing was charged.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/no-answer": {
+      "key": "ui:iap/no-answer",
+      "id": "description-ui-iap-no-answer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:95f845ceb25a3f8d84a0f0ac7094beab136f55fe8fb0e8b8828b110a9ffc62e9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The store hasn't answered. Check your connection and try again.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/no-answer-yet": {
+      "key": "ui:iap/no-answer-yet",
+      "id": "description-ui-iap-no-answer-yet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d92ca3499f615a4900cd8c45182330806ae693afd623a655fcae7aad06b8ffca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The store hasn't answered yet. If the purchase went through, the {shards} arrive on their own.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/no-product": {
+      "key": "ui:iap/no-product",
+      "id": "description-ui-iap-no-product",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f71efc4e7c277e52ad397549cbe2ea9becc76c9b5a8821a49c65742c0a5015e5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No such product",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/not-sold": {
+      "key": "ui:iap/not-sold",
+      "id": "description-ui-iap-not-sold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b7bef1034cf6b8dad402ca5d3b80f5ecd1d5acb7a665d4fb70ebcf0588d348ef",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That product isn't sold any more.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/owned": {
+      "key": "ui:iap/owned",
+      "id": "description-ui-iap-owned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9fa66b5ab6010fbbec2ec58342a515857afe7948670efd767b4bed8be97cd176",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{product} is already yours.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/owned-unnamed": {
+      "key": "ui:iap/owned-unnamed",
+      "id": "description-ui-iap-owned-unnamed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:34b52a9bd7f9e1d05ce5d8b3577fb9e1d28d33d4442a7954418361e035e1e63e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That purchase is already yours.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/processing": {
+      "key": "ui:iap/processing",
+      "id": "description-ui-iap-processing",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:026ffb6cafc0fe1fb41d364b0145940548014ad5964354425b8b2c137462bfb8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The store is still processing the purchase. The {shards} arrive as soon as it clears.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/restore-failed": {
+      "key": "ui:iap/restore-failed",
+      "id": "description-ui-iap-restore-failed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0eadea57ac723f6099a4730a8c8c01c6ff1b454cb2c5d471479ee4161735009d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Couldn't check purchases.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/restore-failed-why": {
+      "key": "ui:iap/restore-failed-why",
+      "id": "description-ui-iap-restore-failed-why",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5ddc6bd707541b86ea4b68603e8d4314c6022d01df63abbdfe26fcaf7b3fca34",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Couldn't check purchases: {error}",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/restored": {
+      "key": "ui:iap/restored",
+      "id": "description-ui-iap-restored",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b01dd54d7ec58a3b78d7741fb11fdf9a26bf0d2e62189d18d1186d13657393ca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Purchases checked. Anything unfinished or owned has been delivered.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/status/connected": {
+      "key": "ui:iap/status/connected",
+      "id": "description-ui-iap-status-connected",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b079f9ed803f308b53d38812b6336cca7958da11a8c87c2de5490e4e725ed73f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Purchases go through {store}.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/status/connecting": {
+      "key": "ui:iap/status/connecting",
+      "id": "description-ui-iap-status-connecting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6133f5c1016ca1e410f96906a9b386ee59bef36ad908a9861b56e595703e9327",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Connecting to {store}",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/status/unavailable": {
+      "key": "ui:iap/status/unavailable",
+      "id": "description-ui-iap-status-unavailable",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7989c526115637aa4198be4f9f01bda554925eaa5dd87d34f8fd6b1ec0b28b98",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Store unavailable. {shards} can still be exchanged for gold.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/status/unavailable-why": {
+      "key": "ui:iap/status/unavailable-why",
+      "id": "description-ui-iap-status-unavailable-why",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ee0ecad849b18510c58d4086b4c2b95c6a8516fab52eef4326f869924356c507",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Store unavailable: {problem}. {shards} can still be exchanged for gold.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/store/app-store": {
+      "key": "ui:iap/store/app-store",
+      "id": "description-ui-iap-store-app-store",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1791687f2e47f453e43eee98f8d008ff8347559b67ca270b2c7b66ae5eb4f72c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the App Store",
+        "context": "Store name inside a purchase message"
+      }
+    },
+    "ui:iap/store/google-play": {
+      "key": "ui:iap/store/google-play",
+      "id": "description-ui-iap-store-google-play",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b5b529baa9e8fef4ede4abb540ffff3646f8b7cd31ef9c67c806eb45c4ea8c72",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Google Play",
+        "context": "Store name inside a purchase message"
+      }
+    },
+    "ui:iap/unavailable": {
+      "key": "ui:iap/unavailable",
+      "id": "description-ui-iap-unavailable",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1b76d541a1cc7cabd5d11788f8f8257391968c05561704273022ef328910dd64",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The store isn't available right now. Nothing was charged.",
+        "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
     "ui:input/can-act": {
       "key": "ui:input/can-act",
       "id": "description-ui-input-can-act",

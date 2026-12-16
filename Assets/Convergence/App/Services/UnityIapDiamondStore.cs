@@ -96,10 +96,10 @@ namespace Convergence.App
             {
                 var d = restoreDone;
                 restoreDone = null;
-                d(PurchaseResult.Of(PurchaseKind.Failed, "The store hasn't answered. Check your connection and try again."));
+                d(PurchaseResult.Of(PurchaseKind.Failed, UiText.Get("iap/no-answer")));
             }
             if (inFlightId != null && Time.realtimeSinceStartup - inFlightSince > InFlightTimeout)
-                ReleaseInFlight($"The store hasn't answered yet. If the purchase went through, the {ShardText.Plural} arrive on their own.");
+                ReleaseInFlight(UiText.Get("iap/no-answer-yet", ("shards", ShardText.Plural)));
 
             if (waiting.Count > 0) DrainWaiting();
             if (restored.Count > 0) DrainRestored();
@@ -127,11 +127,12 @@ namespace Convergence.App
         }
 
         public string Status =>
-            Connected ? "Purchases go through " + StoreName + "."
-            : link == Link.Connecting ? "Connecting to " + StoreName
-            : "Store unavailable" + (string.IsNullOrEmpty(problem) ? "" : ": " + problem) + ". " + ShardText.Plural + " can still be exchanged for gold.";
+            Connected ? UiText.Get("iap/status/connected", ("store", StoreName))
+            : link == Link.Connecting ? UiText.Get("iap/status/connecting", ("store", StoreName))
+            : string.IsNullOrEmpty(problem) ? UiText.Get("iap/status/unavailable", ("shards", ShardText.Plural))
+            : UiText.Get("iap/status/unavailable-why", ("problem", problem), ("shards", ShardText.Plural));
 
-        private static string StoreName => Application.platform == RuntimePlatform.IPhonePlayer ? "the App Store" : "Google Play";
+        private static string StoreName => UiText.Get(Application.platform == RuntimePlatform.IPhonePlayer ? "iap/store/app-store" : "iap/store/google-play");
 
         /// <summary>Connects (or, after a failure or a disconnect, reconnects: the controller and its handlers are made once).</summary>
         private async void Connect()
@@ -177,7 +178,7 @@ namespace Convergence.App
             Debug.LogWarning("[IAP] store disconnected (will retry): " + d?.Message);
             // The sheet's answer may never come now: free the packs. A purchase that did go through comes back as an
             // unfinished order once the store reconnects.
-            ReleaseInFlight($"The connection to the store dropped. If the purchase went through, the {ShardText.Plural} arrive on their own.");
+            ReleaseInFlight(UiText.Get("iap/dropped", ("shards", ShardText.Plural)));
         }
 
         private void FetchProducts()
@@ -230,7 +231,7 @@ namespace Convergence.App
 
         public void Purchase(ContentDb c, SaveData s, StoreProduct product, Action<PurchaseResult> done)
         {
-            if (product == null) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, "No such product")); return; }
+            if (product == null) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, UiText.Get("iap/no-product"))); return; }
             if (!Connected) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, Status, product.Id)); return; }
             if (inFlightId != null && Time.realtimeSinceStartup - inFlightSince > InFlightTimeout) AbandonInFlight();
             if (inFlightId != null) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, "A purchase is already in progress.", product.Id)); return; }
@@ -357,7 +358,7 @@ namespace Convergence.App
                 Debug.LogWarning("[IAP] pending order without a transaction id, left unfinished: " + id);
                 NeedRefetch(); // it comes back with its id on a later fetch
                 if (inFlightId != null && id == inFlightId)
-                    ReleaseInFlight($"The store is still processing the purchase. The {ShardText.Plural} arrive as soon as it clears.");
+                    ReleaseInFlight(UiText.Get("iap/processing", ("shards", ShardText.Plural)));
                 return;
             }
             var w = DiamondExchange.Wallet;
@@ -371,7 +372,7 @@ namespace Convergence.App
                 }
                 Debug.Log($"[IAP] {tx} re-delivered; already in the wallet, finishing it");
                 store.ConfirmPurchase(order);
-                Answer(id, PurchaseResult.Of(PurchaseKind.Granted, "That purchase was already delivered.", id));
+                Answer(id, PurchaseResult.Of(PurchaseKind.Granted, UiText.Get("iap/already-delivered"), id));
                 return;
             }
             var outcome = AccountWallets.Grant(w, tx, id, DateTime.UtcNow, LedgerStore, out int diamonds);
@@ -379,7 +380,7 @@ namespace Convergence.App
             {
                 Debug.LogWarning("[IAP] unknown product in a pending order: " + id);
                 store.ConfirmPurchase(order);
-                Answer(id, PurchaseResult.Of(PurchaseKind.Failed, "That product isn't sold any more.", id));
+                Answer(id, PurchaseResult.Of(PurchaseKind.Failed, UiText.Get("iap/not-sold"), id));
                 return;
             }
             if (outcome == GrantOutcome.AlreadyGranted)
@@ -394,7 +395,7 @@ namespace Convergence.App
                     return;
                 }
                 store.ConfirmPurchase(order);
-                Answer(id, PurchaseResult.Of(PurchaseKind.Granted, $"{StoreCatalog.Of(id)?.Name ?? "That purchase"} is already yours.", id));
+                Answer(id, PurchaseResult.Of(PurchaseKind.Granted, StoreCatalog.Of(id)?.Name is string owned ? UiText.Get("iap/owned", ("product", owned)) : UiText.Get("iap/owned-unnamed"), id));
                 return;
             }
             if (outcome != GrantOutcome.Granted) return;
@@ -446,8 +447,8 @@ namespace Convergence.App
                 if (restoreDone != done) return; // already answered by the timeout
                 restoreDone = null;
                 done?.Invoke(ok
-                    ? PurchaseResult.Of(PurchaseKind.Granted, "Purchases checked. Anything unfinished or owned has been delivered.")
-                    : PurchaseResult.Of(PurchaseKind.Failed, "Couldn't check purchases" + (string.IsNullOrEmpty(error) ? "." : ": " + error)));
+                    ? PurchaseResult.Of(PurchaseKind.Granted, UiText.Get("iap/restored"))
+                    : PurchaseResult.Of(PurchaseKind.Failed, string.IsNullOrEmpty(error) ? UiText.Get("iap/restore-failed") : UiText.Get("iap/restore-failed-why", ("error", error))));
             });
         }
 
@@ -473,7 +474,7 @@ namespace Convergence.App
         private void OnPurchaseDeferred(DeferredOrder order)
         {
             var id = ProductIdOf(order);
-            Answer(id, PurchaseResult.Of(PurchaseKind.Pending, $"Waiting for approval. The {ShardText.Plural} arrive as soon as the purchase goes through.", id));
+            Answer(id, PurchaseResult.Of(PurchaseKind.Pending, UiText.Get("iap/awaiting-approval", ("shards", ShardText.Plural)), id));
         }
 
         internal static PurchaseResult FailureOf(PurchaseFailureReason reason, string id)
@@ -481,19 +482,19 @@ namespace Convergence.App
             switch (reason)
             {
                 case PurchaseFailureReason.UserCancelled:
-                    return PurchaseResult.Of(PurchaseKind.Cancelled, "Purchase cancelled. Nothing was charged.", id);
+                    return PurchaseResult.Of(PurchaseKind.Cancelled, UiText.Get("iap/cancelled"), id);
                 case PurchaseFailureReason.PurchasingUnavailable:
                 case PurchaseFailureReason.StoreNotConnected:
                 case PurchaseFailureReason.ProductUnavailable:
                 case PurchaseFailureReason.NotSupported:
                 case PurchaseFailureReason.UserNotAuthenticated:
-                    return PurchaseResult.Of(PurchaseKind.Unavailable, "The store isn't available right now. Nothing was charged.", id);
+                    return PurchaseResult.Of(PurchaseKind.Unavailable, UiText.Get("iap/unavailable"), id);
                 case PurchaseFailureReason.ExistingPurchasePending:
-                    return PurchaseResult.Of(PurchaseKind.Pending, $"An earlier purchase is still going through. Its {ShardText.Plural} arrive when it clears.", id);
+                    return PurchaseResult.Of(PurchaseKind.Pending, UiText.Get("iap/earlier-pending", ("shards", ShardText.Plural)), id);
                 case PurchaseFailureReason.PaymentDeclined:
-                    return PurchaseResult.Of(PurchaseKind.Failed, "The payment was declined. Nothing was charged.", id);
+                    return PurchaseResult.Of(PurchaseKind.Failed, UiText.Get("iap/declined"), id);
                 default:
-                    return PurchaseResult.Of(PurchaseKind.Failed, $"The purchase didn't go through ({reason}). Nothing was charged.", id);
+                    return PurchaseResult.Of(PurchaseKind.Failed, UiText.Get("iap/failed", ("reason", reason)), id);
             }
         }
     }
