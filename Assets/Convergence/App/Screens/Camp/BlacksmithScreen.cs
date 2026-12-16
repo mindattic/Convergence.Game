@@ -415,7 +415,7 @@ namespace Convergence.App
             // the tab says so, Repair all mends only pieces worn below the threshold, and the rest say "Cheaper to wait".
             Ui.Para(UiText.Get("vendor/blacksmith/repair-help", ("threshold", threshold))
                     + (salvage ? " " + UiText.Get("vendor/blacksmith/repair-help-salvage") : ""), detail, "dim");
-            if (!Repair.CanRepairHere(C, S)) Ui.Note(Repair.NotHereMessage, detail).name = "smith-repair-not-here"; // GG-T2352
+            if (!Repair.CanRepairHere(C, S)) Ui.Note(UiText.Get("repair/not-here"), detail).name = "smith-repair-not-here"; // GG-T2352
             var due = Repair.DuePieces(C, S);
             int dueCost = due.Sum(p => Repair.Cost(C, S, p));
             var all = RowIcon.IconButton(due.Count == 0 ? UiText.Get("vendor/blacksmith/repair-none") : UiText.Get("vendor/blacksmith/repair-all", ("n", due.Count), ("gold", Ui.Gold(dueCost))), RowKind.Confirm,

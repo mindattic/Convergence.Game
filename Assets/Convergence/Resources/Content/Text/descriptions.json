@@ -35885,6 +35885,20 @@
         "context": "battle coach caption: cancel a lift"
       }
     },
+    "ui:coach/loop-line": {
+      "key": "ui:coach/loop-line",
+      "id": "description-ui-coach-loop-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1bb0d74ea58d81abb627710ff6d25b5e743944ff429e8b6c059703c1a7da1a10",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your turn lasts until the next enemy reaches the left. Every hero acts once. Trap a foe between two heroes to hit it, and the trap pushes it back, which buys your team more time.",
+        "context": "The battle loop in one sentence: first drill card, How to play, the Examine empty state"
+      }
+    },
     "ui:coach/mana-bar": {
       "key": "ui:coach/mana-bar",
       "id": "description-ui-coach-mana-bar",
@@ -37481,6 +37495,20 @@
         "context": "demo buy page title, Title menu row and tip term"
       }
     },
+    "ui:demo/not-in-demo": {
+      "key": "ui:demo/not-in-demo",
+      "id": "description-ui-demo-not-in-demo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:86b398bfc4f329e57cd4af216ac191e9037fbeb8823881f58b7058ea2ac9c5a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not in the demo",
+        "context": "Toast on a destination the free demo keeps shut"
+      }
+    },
     "ui:demo/pledge": {
       "key": "ui:demo/pledge",
       "id": "description-ui-demo-pledge",
@@ -38039,6 +38067,20 @@
       "payload": {
         "short": "Type a comment first.",
         "context": "toast: sending an empty feedback note"
+      }
+    },
+    "ui:forge/armor-locked": {
+      "key": "ui:forge/armor-locked",
+      "id": "description-ui-forge-armor-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a68d37cb4ee59ebb273926717f302e71b9a07e9b516a23c0072be8a8cead3b38",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor recipes open after your first forge",
+        "context": "Why a set piece cannot be forged yet"
       }
     },
     "ui:goal/blows": {
@@ -47769,6 +47811,20 @@
       "payload": {
         "short": "{name}: {text}",
         "context": "banner when a region rule starts"
+      }
+    },
+    "ui:repair/not-here": {
+      "key": "ui:repair/not-here",
+      "id": "description-ui-repair-not-here",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ae0c8245fd20b620dbe0aa0583092209abe950c78dd6549c44a197612f7ba1b4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Repair only while camped or at a settlement",
+        "context": "Why gear cannot be repaired right now"
       }
     },
     "ui:respec/ask": {

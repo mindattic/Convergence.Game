@@ -15,8 +15,6 @@ namespace Convergence.Meta
     /// </summary>
     public static class DemoGate
     {
-        /// <summary>The hint and toast of a destination the demo keeps shut.</summary>
-        public const string Hint = "Not in the demo";
 
         /// <summary>The running chapter's rule, or null outside the demo (everything open).</summary>
         public static Func<StorySystem, bool> Allows;
@@ -46,16 +44,16 @@ namespace Convergence.Meta
             }
         }
 
-        /// <summary>Closes, in place, every destination the running chapter keeps shut: dimmed with <see cref="Hint"/>,
+        /// <summary>Closes, in place, every destination the running chapter keeps shut: dimmed with ui:demo/not-in-demo,
         /// no badge. A no-op outside the demo.</summary>
-        public static void Apply(List<CampDestination> menu)
+        public static void Apply(ContentDb c, List<CampDestination> menu)
         {
             if (Allows == null || menu == null) return;
             foreach (var d in menu)
             {
                 if (d == null || !d.Open || DestinationOpen(d.Id)) continue;
                 d.Open = false;
-                d.Hint = Hint;
+                d.Hint = c.Ui("demo/not-in-demo");
                 d.Badge = false;
                 d.Value = "";
             }

@@ -75,7 +75,7 @@ namespace Convergence.Meta
         /// worn first, and leaves pieces above the threshold for later (they can still be repaired by hand).</summary>
         public static Result RepairAll(ContentDb c, SaveData s)
         {
-            if (!CanRepairHere(c, s)) return Result.Fail(NotHereMessage);
+            if (!CanRepairHere(c, s)) return Result.Fail(c.Ui("repair/not-here"));
             var due = DuePieces(c, s);
             if (due.Count == 0) return Result.Fail(c.Ui("vendor/blacksmith/repair-none"));
             int done = 0, spent = 0;
@@ -127,7 +127,6 @@ namespace Convergence.Meta
         /// <summary>The most worn equipped piece (lowest durability fraction), or null when nobody wears gear that wears.</summary>
         public static WornPiece MostWorn(ContentDb c, SaveData s) => Pieces(c, s).OrderBy(p => p.Fraction).FirstOrDefault();
 
-        public const string NotHereMessage = "Repair only while camped or at a settlement";
 
         /// <summary>GG-T2352: gear is mended only while camped (GG-T2949: no save stands at a map node any more); no save
         /// counts as camped.</summary>
@@ -139,7 +138,7 @@ namespace Convergence.Meta
             if (item == null || item.Durability <= 0) return Result.Fail(c.Ui("result/nothing-to-repair"));
             int cost = Cost(c, s, item, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery);
             if (cost == 0) return Result.Fail(c.Ui("result/already-in-top-shape"));
-            if (!CanRepairHere(c, s)) return Result.Fail(NotHereMessage);
+            if (!CanRepairHere(c, s)) return Result.Fail(c.Ui("repair/not-here"));
             if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= cost;
             h.WeaponRepairs++;
@@ -157,7 +156,7 @@ namespace Convergence.Meta
             if (item == null || item.Durability <= 0) return Result.Fail(c.Ui("result/nothing-to-repair"));
             int cost = Cost(c, s, item, piece.Durability, piece.Repairs, piece.Mastery);
             if (cost == 0) return Result.Fail(c.Ui("result/already-in-top-shape"));
-            if (!CanRepairHere(c, s)) return Result.Fail(NotHereMessage);
+            if (!CanRepairHere(c, s)) return Result.Fail(c.Ui("repair/not-here"));
             if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= cost;
             piece.Repairs++;

@@ -139,7 +139,7 @@ namespace Convergence.App
         private static bool DemoRefused(GameScreen s)
         {
             if (!Demo.Refuses(s)) return false;
-            Ui.Toast(DemoGate.Hint);
+            Ui.Toast(UiText.Get("demo/not-in-demo"));
             return true;
         }
         public void ResetTo(GameScreen s) => Go(() => { while (stack.Count > 0) Leave(stack.Pop()); stack.Push(s); });

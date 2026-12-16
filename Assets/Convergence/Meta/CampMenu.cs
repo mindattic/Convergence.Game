@@ -141,7 +141,7 @@ namespace Convergence.Meta
             Add(Settings, c.Ui("camp/tile/settings"), CampGroup.System);
             if (Progression.CanStartNewGamePlus(c, s)) Add(NewGamePlus, c.Ui("camp/tile/new-game-plus", ("n", s.NewGamePlus + 1)), CampGroup.System);
             Add(Quit, c.Ui("camp/tile/quit"), CampGroup.System);
-            DemoGate.Apply(list); // GG-T2920: the demo shuts the rows its running segment does not open
+            DemoGate.Apply(c, list); // GG-T2920: the demo shuts the rows its running segment does not open
             return list;
         }
 

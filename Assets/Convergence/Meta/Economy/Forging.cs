@@ -108,8 +108,6 @@ namespace Convergence.Meta
         public const string FirstArmorFlag = "onboard:first-armor";
         /// <summary>The camp-tip key of the Forge tab once the first weapon is made and the first armor is still ahead.</summary>
         public const string ArmorTipStation = "blacksmith-armor";
-        /// <summary>Why a set piece can't be forged yet.</summary>
-        public const string ArmorLockedHint = "Armor recipes open after your first forge";
 
         /// <summary>A Forge recipe for a piece of a named armor set (GG-T182).</summary>
         public static bool IsSetArmor(ContentDb c, RecipeDef r) =>
