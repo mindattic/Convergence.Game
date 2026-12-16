@@ -1,9 +1,11 @@
+using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
 namespace Convergence.App
 {
     /// <summary>GG-T3131: the battle's hit-FX renderer (<see cref="HitFxPlayer"/>), made on first use in the board's fx layer.
-    /// Combat does not call it yet (GG-T3134); <see cref="DevHitFx"/> plays a profile on a foe for the capture sheet.</summary>
+    /// GG-T3134: every unit-dealt hit plays its resolved profile through it (DamageAnim); <see cref="DevHitFx"/> plays a
+    /// profile on a foe for the capture sheet.</summary>
     public sealed partial class BattleScreen
     {
         private HitFxPlayer hitFx;
@@ -16,6 +18,18 @@ namespace Convergence.App
                 board.FxLayer.Add(hitFx);
             }
             return hitFx;
+        }
+
+        /// <summary>GG-T3134: one hit's sound and hit-fx profile, resolved together from the attacker's class, its weapon's
+        /// type, the ability playing (<see cref="hitAbility"/>) and the hit's note, so the two always agree. The cue is
+        /// battle.hit while attacktypes.json has no types (Audio falls back to the generic hits while a type has no files).</summary>
+        private (string Cue, HitFxProfile Fx) ResolveHit(Unit src, string note)
+        {
+            var types = App.Content.AttackTypes;
+            string classId = src?.Def?.Id;
+            string weaponType = src?.WeaponId != null ? App.Content.TryItem(src.WeaponId)?.WeaponType : null;
+            string cue = types == null || types.Types.Count == 0 ? "battle.hit" : Audio.HitPrefix + types.ForHit(classId, weaponType, hitAbility, note);
+            return (cue, App.Content.HitFx?.ForHit(types, classId, weaponType, hitAbility, note));
         }
 
         /// <summary>Plays <paramref name="p"/> from <paramref name="from"/> onto <paramref name="to"/>. A profile naming a vfx.json

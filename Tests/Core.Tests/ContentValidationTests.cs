@@ -252,15 +252,16 @@ namespace Convergence.Tests
             Assert.That(OneProblem(db), Does.Contain("Sfx 'battle.kaboom'"));
         }
 
-        /// <summary>GG-T837: every hero class's support reads as its own move — a projectile and a sound authored, and no
-        /// two heroes sharing the same projectile, motion and sound.</summary>
+        /// <summary>GG-T837: every hero class's support reads as its own move — a sound authored, and no two heroes sharing
+        /// the same projectile, motion and sound. GG-T3134: a support with no projectile lands as the supporter's own blow
+        /// (its weapon's or natural attack's hit-fx profile), so its look is its weapon's.</summary>
         [Test]
         public void Every_hero_support_has_its_own_presentation()
         {
             var heroes = TestKit.Real.Classes.Values.Where(c => c.Team == Team.Hero).ToList();
-            var bare = heroes.Where(c => c.Support == null || string.IsNullOrEmpty(c.Support.Projectile) || string.IsNullOrEmpty(c.Support.Sfx)).Select(c => c.Id);
+            var bare = heroes.Where(c => c.Support == null || string.IsNullOrEmpty(c.Support.Sfx)).Select(c => c.Id);
             Assert.That(bare, Is.Empty);
-            var twins = heroes.GroupBy(c => c.Support.Projectile + "|" + c.Support.Motion + "|" + c.Support.Sfx).Where(g => g.Count() > 1).Select(g => string.Join("+", g.Select(c => c.Id)));
+            var twins = heroes.Where(c => !string.IsNullOrEmpty(c.Support.Projectile)).GroupBy(c => c.Support.Projectile + "|" + c.Support.Motion + "|" + c.Support.Sfx).Where(g => g.Count() > 1).Select(g => string.Join("+", g.Select(c => c.Id)));
             Assert.That(twins, Is.Empty);
             Assert.That(ContentLoader.Validate(TestKit.Real).Where(p => p.Contains("Projectile") || p.Contains("Sfx")), Is.Empty);
         }
@@ -286,14 +287,14 @@ namespace Convergence.Tests
             Assert.That(ContentLoader.Validate(Fixture("Heavy")), Has.Some.Contains("keyword line Heavy: unknown glossary term [Heavy]"));
         }
 
-        /// <summary>GG-T838: every enemy class's support names its family's projectile, motion and sound (BIBLE 1.2.3
-        /// enemy supports), all of them ids that exist.</summary>
+        /// <summary>GG-T838: every enemy class's support names its family's sound (BIBLE 1.2.3 enemy supports), and its
+        /// projectile unless it lands as the supporter's own blow (GG-T3134).</summary>
         [Test]
         public void Every_enemy_support_has_a_presentation()
         {
             var enemies = TestKit.Real.Classes.Values.Where(c => c.Team == Team.Enemy).ToList();
             Assert.That(enemies, Is.Not.Empty);
-            var bare = enemies.Where(c => c.Support == null || string.IsNullOrEmpty(c.Support.Projectile) || string.IsNullOrEmpty(c.Support.Sfx)).Select(c => c.Id);
+            var bare = enemies.Where(c => c.Support == null || string.IsNullOrEmpty(c.Support.Sfx)).Select(c => c.Id);
             Assert.That(bare, Is.Empty);
         }
     }

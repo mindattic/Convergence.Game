@@ -59,6 +59,20 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void A_physical_hit_has_no_prefab_since_each_weapon_draws_its_own_hit_fx()
+        {
+            // GG-T3134: the red slash prefab no longer stands in for every physical hit; hitfx.json draws each weapon's.
+            var c = FreshReal();
+            var physical = c.Vfx.Element(DamageType.Physical);
+            Assert.That(physical.Prefab, Is.Null);
+            Assert.That(physical.TierPrefabs, Is.Null);
+            foreach (VfxTier tier in System.Enum.GetValues(typeof(VfxTier)))
+                Assert.That(VfxCatalog.PrefabFor(c.Vfx, physical, tier), Is.Null, $"{tier} physical hit");
+            Assert.That(c.VfxPrefabs.Effects.Exists(e => e.Id.StartsWith("RedSlash2X")), Is.False);
+            Assert.That(c.Classes.Values.Where(k => k.Support?.Projectile != null && k.Support.Projectile.StartsWith("RedSlash2X")).Select(k => k.Id), Is.Empty, "a supporter's strike draws its own hit-fx");
+        }
+
+        [Test]
         public void Tiers_scale_up_and_an_ability_tier_comes_from_its_price_unless_set()
         {
             var c = FreshReal();

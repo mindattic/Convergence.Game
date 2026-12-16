@@ -234,7 +234,8 @@ namespace Convergence.App
         /// The Follow-up beat for one supporter that hits the trapped line (called from <see cref="SupportAnim"/>): its
         /// class's <c>SupportDef.Projectile</c> prefab (else a code-drawn shuriken, dagger or mote by <c>Motion</c>) flies
         /// to every target at once — a Cast first echoes a ring off the supporter — the projectile's (or spell's)
-        /// VfxLibrary family flourishes on impact, then the status text lands on each foe. The effect's own events
+        /// VfxLibrary family flourishes on impact, then the status text lands on each foe. A support with no projectile
+        /// lands as the supporter's own blow instead (its hit-fx profile, GG-T3134). The effect's own events
         /// (the spell's hits, the status, the push) follow.
         /// </summary>
         private IEnumerator FollowUpBeat(Unit sup, SupportActionEvent sa, string label, string what, Color c)
@@ -269,6 +270,23 @@ namespace Convergence.App
             }
             App.Audio.Sfx(SupportCue(sup, sa.Effect), 0.7f, 1.15f);
             var tos = targets.Select(ViewCenter).ToList();
+            // GG-T3134: a support with no projectile of its own lands as the supporter's own blow, its weapon's (or natural
+            // attack's) hit-fx profile drawn smaller onto every target.
+            var blow = ability == null && string.IsNullOrEmpty(def.Projectile) ? ResolveHit(sup, null).Fx : null;
+            if (blow != null)
+            {
+                float impact = 0f;
+                foreach (var to in tos) impact = Mathf.Max(impact, PlayHitFx(blow, from, to, DamageType.Physical, Vfx.TierDef(hitTier).Size * 0.8f).Impact);
+                yield return Tween.Wait(impact);
+                foreach (var t in targets)
+                {
+                    var v = board.Units[t.Id];
+                    App.StartCoroutine(Tween.Pop(v.Root, 1.08f, 0.14f));
+                    Text.Show(v, kind, text, 0f, c);
+                }
+                yield return Tween.Wait(ReduceMotion ? 0.06f : Timing.Quick);
+                yield break;
+            }
             var fx = prefabFx != null && !ReduceMotion && !string.IsNullOrEmpty(def.Projectile) ? App.Content.VfxPrefabs.Find(def.Projectile) : null;
             var keys = new List<string>();
             if (fx != null && fx.Mode == VfxMode.Loop)

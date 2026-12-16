@@ -105,8 +105,12 @@ namespace Convergence.App
             return string.IsNullOrEmpty(own) ? SupportSfx(e) : own;
         }
 
+        /// <summary>GG-T3134: the strike now playing, so its hit draws a supporter's blow smaller.</summary>
+        private AttackEvent playingStrike;
+
         private IEnumerator AttackAnim(AttackEvent at)
         {
+            playingStrike = at;
             var a = State.UnitById(at.AttackerId); var t = State.UnitById(at.TargetId);
             if (a == null || t == null || !board.Units.TryGetValue(a.Id, out var av)) yield break;
             if (at.IsThrown) { yield return ThrownAnim(a, t); yield break; }
@@ -133,9 +137,10 @@ namespace Convergence.App
 
         /// <summary>
         /// GG-T915 (§1.2.3): a Volley hit (<c>AttackEvent.IsThrown</c>) is thrown from the supporter to the target, as its
-        /// class's <c>SupportDef</c> says: a Loop <c>Projectile</c> prefab flies the path (a Once one bursts at impact, and
-        /// none draws a dot), <c>Motion</c> Arc curves it, Straight and Spin fly flat, Spin with a spinning cross, and
-        /// <c>Sfx</c> (else battle.whoosh) sounds the throw. Reduce Motion flattens every throw and keeps it code-drawn.
+        /// class's <c>SupportDef</c> says: a Loop <c>Projectile</c> prefab flies the path (else a code-drawn dot), <c>Motion</c>
+        /// Arc curves it, Straight and Spin fly flat, Spin with a spinning cross, and <c>Sfx</c> (else battle.whoosh) sounds
+        /// the throw. Reduce Motion flattens every throw and keeps it code-drawn. The impact is the thrower's own hit-fx
+        /// profile, which its hit plays (GG-T3134).
         /// </summary>
         private IEnumerator ThrownAnim(Unit a, Unit t)
         {
@@ -178,23 +183,10 @@ namespace Convergence.App
             });
             board.Lines.ClearLines();
             if (key != null) thrownLoops.Remove(key); // TickPrefabFx ends the loop next frame
-            if (fx != null && fx.Mode == VfxMode.Once) prefabFx.Play(fx, to);
         }
 
         /// <summary>The ability whose hits are playing (GG-T556), or null for weapon strikes.</summary>
         private string hitAbility;
-
-        /// <summary>A physical hit's sound by attack type (GG-T556, Content/attacktypes.json): the resolving ability's,
-        /// else the attacker's weapon's, else its natural attack; Audio falls back to the generic hits while a type
-        /// has no files.</summary>
-        private string AttackHitCue(Unit src, string note)
-        {
-            var sheet = App.Content.AttackTypes;
-            if (sheet == null || sheet.Types.Count == 0) return "battle.hit";
-            string weaponType = src?.WeaponId != null ? App.Content.TryItem(src.WeaponId)?.WeaponType : null;
-            string type = sheet.ForHit(src?.Def?.Id, weaponType, hitAbility, note);
-            return Audio.HitPrefix + type;
-        }
 
         private IEnumerator DamageAnim(DamagedEvent d)
         {
@@ -213,14 +205,28 @@ namespace Convergence.App
             // A crit or a quarter of the target's HP hits one tier harder than the action's own (POL-E5).
             var tier = Vfx.TierDef(crit || d.Amount >= t.MaxHp * 0.25f ? Bump(hitTier) : hitTier);
             var src = State.UnitById(d.SourceId);
+            // GG-T3134: a unit-dealt hit draws its weapon's (or natural attack's) hit-fx profile from the attacker, and its
+            // physical sound comes from the same resolve; a magic weapon's elemental strike draws its Burst in the hit's
+            // element. Spells, other elemental hits and damage-over-time ticks keep their element's burst.
+            var hit = d.SourceId >= 0 ? ResolveHit(src, d.Note) : default;
+            bool blow = hit.Fx != null && d.Amount > 0 && (d.Type == DamageType.Physical || hitAbility == null && hit.Fx.Motion == HitFxMotion.Burst);
+            var beat = default(HitFxBeat);
+            if (blow)
+            {
+                bool support = playingStrike != null && playingStrike.IsSupport && playingStrike.AttackerId == d.SourceId && playingStrike.TargetId == d.TargetId;
+                beat = PlayHitFx(hit.Fx, src != null ? ViewCenter(src) : at, at, d.Type, tier.Size * (support ? 0.8f : 1f));
+                // The number, sound and shake land with the blow; the target's brace fills the last moment before it.
+                float lead = beat.Impact - (ReduceMotion ? 0f : Timing.Instant);
+                if (lead > 0f) yield return Tween.Wait(lead);
+            }
             string cue = d.SourceId < 0 ? "status.debuff" : crit ? "battle.crit" : style.Cue;
-            if (cue == "battle.hit") cue = AttackHitCue(src, d.Note);
+            if (cue == "battle.hit") cue = hit.Cue ?? cue;
             var burn = d.Amount > 0 ? FireTileBurn(d, v.Tile) : null; // GG-T933: scorched by a firewall
             if (burn != null) FireCrackle(0.9f); else App.Audio.Sfx(cue);
             Feed($"{(d.SourceId < 0 ? "☠" : "†")} {(src != null ? src.Name + " → " : "")}{t.Name}: {d.Amount}{(crit ? " CRIT" : "")}{(d.Note != null ? " (" + d.Note + ")" : "")}", t.IsHero ? Palette.Vfx.HeroHurtFeed : Palette.White.WithA(0.9f));
             // Anticipation (POL-E6): the target braces for a beat before the hit lands.
             if (!ReduceMotion) yield return Tween.Run(Timing.Instant, k => v.Root.style.scale = new Scale(Vector2.one * (1f - 0.06f * Ease.Out(k))));
-            if (d.Amount > 0 && !ReduceMotion)
+            if (d.Amount > 0 && !ReduceMotion && !blow)
             {
                 if (d.SourceId < 0) Emit(style, at, 0.5f, quiet: true); // a damage-over-time tick: a small puff of its element
                 else App.StartCoroutine(ElementBurst(at, style, tier));
@@ -254,10 +260,12 @@ namespace Convergence.App
             App.StartCoroutine(Tween.Shake(v.Root, (crit ? Impact.CritTileShake : Impact.HitTileShake) * Fx, crit ? Timing.Standard : Timing.Quick));
             if (crit) App.StartCoroutine(Tween.Shake(shake, Impact.CritIconShake * Fx, Timing.Quick)); // GG-T827: a crit jolts the screen
             if (crit) ShakeTurnIcon(t.Id); // GG-T668: a crit jolts the target's timeline icon too
-            if (tier.Shake > 0f) App.StartCoroutine(Tween.Shake(shake, tier.Shake * Fx, Timing.Standard));
+            // GG-T3134: a drawn blow scales its tier's shake and hit-stop by its profile's (a hammer lands harder than a dart).
+            float shakeBy = blow ? beat.Shake : 1f, stopBy = blow ? beat.HitStop : 1f;
+            if (tier.Shake * shakeBy > 0f) App.StartCoroutine(Tween.Shake(shake, tier.Shake * shakeBy * Fx, Timing.Standard));
             // Impact: the hit-stop holds the frame, longer for heavier tiers (POL-E5/E6); Reduce Motion skips it.
             // GG-T827: a crit slams: it holds the frame a beat longer than its tier alone would.
-            yield return Tween.Wait(Timing.Instant + (ReduceMotion ? 0f : tier.HitStop + (crit ? CombatText.CritHitStop : 0f)));
+            yield return Tween.Wait(Timing.Instant + (ReduceMotion ? 0f : tier.HitStop * stopBy + (crit ? CombatText.CritHitStop : 0f)));
             // Follow-through: the target recoils back past rest and settles.
             if (!ReduceMotion) App.StartCoroutine(Tween.Run(Timing.Quick, k => v.Root.style.scale = new Scale(Vector2.one * Mathf.LerpUnclamped(0.94f, 1f, Ease.Back(k)))));
             v.Art.style.unityBackgroundImageTintColor = Palette.White;

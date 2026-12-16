@@ -2309,3 +2309,15 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   is hidden (visibility, so the time-bank mint still flies from its place). *Why a badge, not stronger text:* the pip is
   the same mark the unit wore while the status held, so its slash says "that one ended" at a glance, without covering the
   portrait; the hold card still names it. BIBLE §2.9, §9.1, the Ashfells rule.
+
+## 2026-12-16 — No red slash: every hit and supporter strike draws its own weapon's hit (owner, GG-T3134)
+
+- **Was:** every physical hit played the same red slash prefab (`RedSlash2X.Physical.*` as vfxstyle Physical's
+  `Prefab`/`TierPrefabs`), a Volley throw burst its Once projectile prefab at impact, and five supporters (barbarian,
+  prizefighter, soldier02, soldier03, minotaur04) named `RedSlash2X` as their `SupportDef.Projectile`.
+- **Now:** owner (GG-T3128): "every weapon type needs its own 'slash' animation, I keep seeing the same red slash". One
+  resolve (`ResolveHit`) picks a hit's sound and hit-fx profile together; pincer blows, supporter strikes (0.8 scale),
+  Volley impacts (the thrower's profile) and enemy attacks (their natural type) draw it, and its HitStop/Shake scale the
+  tier's. A support with no `Projectile` lands its follow-up as the supporter's own blow. The red slash entries are
+  deleted from `vfx.json`, `vfxstyle.json` and `classes.json`; `Projectile` is now optional for a support's look.
+  *Why delete, not keep as a fallback:* any fallback that reaches it is the bug the owner reported. BIBLE §6.2.
