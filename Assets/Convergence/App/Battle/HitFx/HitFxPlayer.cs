@@ -655,7 +655,7 @@ namespace Convergence.App
                         {
                         // The head drops away the moment it lands, so the face under it reads.
                         float landed = 1f - Mathf.Clamp01((ti - h.Impact) / 0.12f);
-                        float size = p.Motion == HitFxMotion.Pummel ? Mathf.Max(p.Thickness * Px * 0.9f, BoardView.Tile * 0.14f) : p.Thickness * Px * 1.15f;
+                        float size = p.Motion == HitFxMotion.Pummel ? Mathf.Max(p.Thickness * Px * 0.9f, BoardView.Tile * 0.14f) : Mathf.Max(p.Thickness * Px * 1.7f, BoardView.Tile * 0.16f);
                         Head(h, c.At(head), size * h.Scale, Mathf.Min(1f - fade, landed));
                     }
                 }
@@ -674,9 +674,11 @@ namespace Convergence.App
             var lit = Color.Lerp(tint, Color.white, 0.55f);
             mesh.Disc(at, r * 1.7f, new Color(Shade.r, Shade.g, Shade.b, 0.55f * alpha), new Color(Shade.r, Shade.g, Shade.b, 0f));
             mesh.Disc(at, r * 1.9f, new Color(h.Accent.r, h.Accent.g, h.Accent.b, 0.3f * alpha), new Color(h.Accent.r, h.Accent.g, h.Accent.b, 0f));
-            mesh.Disc(at, r, new Color(tint.r, tint.g, tint.b, alpha), new Color(tint.r * 0.7f, tint.g * 0.7f, tint.b * 0.7f, alpha));
+            // A forged body: the tint darkened toward its edge so the head reads as weight, not a pale bubble.
+            mesh.Disc(at, r, new Color(tint.r * 0.8f, tint.g * 0.8f, tint.b * 0.8f, alpha), new Color(tint.r * 0.35f, tint.g * 0.35f, tint.b * 0.35f, alpha));
             mesh.Disc(at - new Vector2(r * 0.3f, r * 0.35f), r * 0.45f, new Color(lit.r, lit.g, lit.b, alpha), new Color(lit.r, lit.g, lit.b, 0f));
-            mesh.Ring(at, r, 1.8f * h.Scale, new Color(1f, 1f, 1f, alpha));
+            mesh.Ring(at, r, 2.6f * h.Scale, new Color(h.Accent.r, h.Accent.g, h.Accent.b, alpha));
+            mesh.Ring(at, r - 2.6f * h.Scale, 1.2f * h.Scale, new Color(1f, 1f, 1f, 0.8f * alpha));
         }
 
         /// <summary>A flail's chain from the hand at the swing's pivot out to the ball: dark-backed links.</summary>
@@ -881,7 +883,7 @@ namespace Convergence.App
             var at = h.To;
             mesh.Ring(at, Hole + 4f + R * 0.18f * e, (4f + h.P.Thickness * 1.1f * (1f - k)) * h.Scale, new Color(h.Tint.r, h.Tint.g, h.Tint.b, fade));
             var ground = at + new Vector2(0f, Hole * 0.95f);
-            mesh.Ring(ground, R * (0.2f + 0.8f * e), (14f * (1f - k) + 2f) * h.Scale, new Color(Shade.r, Shade.g, Shade.b, 0.5f * fade), 0.32f);
+            mesh.Ring(ground, R * (0.2f + 0.9f * e), (22f * (1f - k) + 3f) * h.Scale, new Color(Shade.r, Shade.g, Shade.b, 0.7f * fade), 0.32f);
             mesh.Ring(ground, R * (0.35f + 1.3f * e), (8f * (1f - k) + 2f) * h.Scale, new Color(hot.r, hot.g, hot.b, 0.9f * fade), 0.32f);
             float L = R * 0.75f * Mathf.Min(1f, k * 5f);
             for (int n = 0; n < 6; n++)
@@ -894,10 +896,10 @@ namespace Convergence.App
                 pts[1] = pts[0] + d * (L * 0.4f) + nr * jag;
                 pts[2] = pts[1] + d * (L * 0.35f) - nr * (jag * 1.3f);
                 pts[3] = pts[2] + d * (L * 0.25f) + nr * (jag * 0.6f);
-                for (int m = 0; m < 4; m++) { wid[m] = (8f - 1.8f * m) * h.Scale; alp[m] = fade; }
+                for (int m = 0; m < 4; m++) { wid[m] = (13f - 2.8f * m) * h.Scale; alp[m] = fade; }
                 mesh.Ribbon(pts, wid, alp, 4, Shade, new Color(Shade.r, Shade.g, Shade.b, 0.9f), 1.6f);
-                for (int m = 0; m < 4; m++) wid[m] *= 0.4f;
-                mesh.Ribbon(pts, wid, alp, 4, Color.white, new Color(hot.r, hot.g, hot.b, 1f), 1.4f);
+                for (int m = 0; m < 4; m++) wid[m] *= 0.45f;
+                mesh.Ribbon(pts, wid, alp, 4, Color.white, new Color(h.Accent.r, h.Accent.g, h.Accent.b, 1f), 1.4f);
             }
         }
 
