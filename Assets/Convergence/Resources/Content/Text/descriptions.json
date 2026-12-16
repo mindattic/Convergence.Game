@@ -48611,6 +48611,20 @@
         "context": "Battle refusal, banner and panel line: the slot is locked"
       }
     },
+    "ui:refuse/no-momentum": {
+      "key": "ui:refuse/no-momentum",
+      "id": "description-ui-refuse-no-momentum",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7a222b85d3d6ba369f9c9a8b397423328eac596f551a212c0cbb1c094df7e357",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough Momentum",
+        "context": "Battle refusal, banner and panel line: the Momentum bar can't pay this action yet"
+      }
+    },
     "ui:refuse/no-move": {
       "key": "ui:refuse/no-move",
       "id": "description-ui-refuse-no-move",

@@ -270,7 +270,7 @@ namespace Convergence.App
             partyManaBar.style.left = partyManaBar.style.right = partyManaBar.style.top = partyManaBar.style.bottom = Space.S0;
             strip.Add(partyManaBar);
             // GG-T2787: a tap on the bar reads its term with the pool it holds now.
-            Ui.TapTip(partyManaBar, () => Ui.WithLive(App.Content.TryTerm("mana_bar"), UiText.Get("battle/now", ("n", ShownPool), ("max", BattleConfig.PartyManaCapacity))));
+            Ui.TapTip(partyManaBar, () => Ui.WithLive(App.Content.TryTerm("mana_bar"), UiText.Get("battle/now", ("n", ShownPool), ("max", State.PartyManaCapacity))));
             var bar = abilityBar = Ui.El("row", root);
             bar.name = "abilitybar";
             bar.style.position = Position.Absolute;
@@ -618,7 +618,7 @@ namespace Convergence.App
                     spells++;
                     if (State.SpellReady(u, i)) payable++;
                 }
-                Ui.Text($"{State.PartyMana}/{BattleConfig.PartyManaCapacity}{(spells == 0 ? "" : " · " + UiText.Get("hud/spells-ready", ("n", payable), ("total", spells)))}", "small", aetherRow);
+                Ui.Text($"{State.PartyMana}/{State.PartyManaCapacity}{(spells == 0 ? "" : " · " + UiText.Get("hud/spells-ready", ("n", payable), ("total", spells)))}", "small", aetherRow);
             }
             if (know >= BestiaryKnowledge.Stats) Ui.Text(Ui.StatLine(u.Effective) + "  ·  " + UiText.Get("hud/evasion", ("pct", Convergence.Core.Rules.Formulas.Evasion(u).ToString("0"))), "tiny dim", col); // GG-T297
             else if (know >= BestiaryKnowledge.Speed) Ui.Text(UiText.Get("hud/speed-only", ("speed", u.Effective.Speed.ToString("0"))), "tiny dim", col);

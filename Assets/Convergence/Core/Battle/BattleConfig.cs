@@ -361,6 +361,16 @@ namespace Convergence.Core.Battle
         public const int RegenCharge = 10;
         public const int RegenIntervalSeconds = 5;
 
+        // ── Momentum arm (GG-T3340, epic GG-T3335 decisions 3-4; ActionEconomy.Momentum only, feel dials for the Turn Lab) ──
+        /// <summary>Segments in the Momentum bar: 8 reads at a glance and fits two or three actions a turn (dial 6-10).</summary>
+        public const int MomentumSegments = 8;
+        /// <summary>Points per segment: the same 100 a spell cost unit and a whole grant use, so Ether and the like still fill one.</summary>
+        public const int MomentumSegmentPoints = 100;
+        /// <summary>Segments the bar opens with before battle-start grants: one, so the first turn can already act.</summary>
+        public const int MomentumStartSegments = 1;
+        /// <summary>Points a hero's blow on a weakness earns: half a segment, so exploiting a weakness feeds the bar.</summary>
+        public const int WeakHitCharge = 50;
+
         /// <summary>Global weight on enemy physical strikes (difficulty knob; tuned with BalanceReport after the brains, §14.6).</summary>
         public static float EnemyStrikeMultiplier = 1.2f;
         /// <summary>Enemy MaxHP at spawn, as a share of the stat formula (GG-T262: waves ran a median 34 player actions

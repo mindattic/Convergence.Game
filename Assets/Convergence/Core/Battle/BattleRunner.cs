@@ -130,12 +130,15 @@ namespace Convergence.Core.Battle
             // someone hasn't acted; when the time runs out the enemy acts, when everyone has acted the clock runs on to
             // the next enemy turn, and Guard gives the rest of the window up. Clearing a wave opens a fresh window.
             windowOver = false;
+            // GG-T3340: under Momentum an ability spends the bar, not the hero's action, so the party's turn stays open.
+            bool keepsTurn = TurnRules.KeepsTurnOpen(S, cmd);
+            bool heroTurnHeld = keepsTurn && TurnRules.HeroesOnTimeline(S) && S.Wave == waveBefore; // the active hero acts on
             if (TurnRules.HeroesOnTimeline(S))
             {
                 // GG-T1083 (§2.13.3): the action is the active hero's whole turn. The turn is frozen (GG-T1171): its time
                 // never runs the clock, so once it resolves the clock runs on to the next hero's own icon; enemy turns and
                 // wave changes resolve on the way. IsTurnBoundary is always true here.
-                if (!S.IsOver)
+                if (!S.IsOver && !heroTurnHeld)
                 {
                     if (S.Wave == waveBefore)
                     {
@@ -148,14 +151,14 @@ namespace Convergence.Core.Battle
             else if (!S.IsOver && S.Wave == waveBefore)
             {
                 // §2.13 (GG-T768): the turn mode decides what the action marks, spends and whether it ends the turn.
-                if (S.UnitById(BattleEngine.CommandHeroId(cmd)) is Unit hero && hero.IsHero) TurnRules.MarkActed(S, hero);
+                if (!keepsTurn && S.UnitById(BattleEngine.CommandHeroId(cmd)) is Unit hero && hero.IsHero) TurnRules.MarkActed(S, hero);
                 if (TurnRules.SpendsClock(S, cmd)) AdvanceClock(spend, stopAtEnemyTurn: true);
                 bool spent = TurnRules.EndsPartyTurn(S, cmd);
                 if (!S.IsOver && S.Wave == waveBefore && !windowOver && spent) SpendWindow();
             }
             ResolvePlatePushes(); // GG-T3245: a backstop; each attack shoves its broken plates' foes as it ends
             if (!S.IsOver) CheckEnd();
-            bool newWindow = TurnRules.IsTurnBoundary(S, windowOver, S.Wave != waveBefore);
+            bool newWindow = !heroTurnHeld && TurnRules.IsTurnBoundary(S, windowOver, S.Wave != waveBefore);
             bool roundStarted = false;
             if (newWindow)
             {
@@ -611,7 +614,7 @@ namespace Convergence.Core.Battle
         /// earned source; whole grants (items, pickups, steal, gear) call GrantMana100s. Earning stops while the pool is full.</summary>
         private void EarnMana(int amount, int sourceId, string reason, int participants = 0, int chain = 0)
         {
-            if (S.PartyManaFull) return;
+            if (S.PartyManaFull || !TurnRules.Earns(S, reason)) return; // GG-T3340: Momentum fills only from its four sources
             amount = BattleEngine.DampedCharge(S, amount);
             if (amount <= 0) return;
             GainMana(amount, sourceId, reason, e => { e.Kind = ManaGainKind.Earned; e.Participants = participants; e.Chain = chain; });
@@ -635,7 +638,7 @@ namespace Convergence.Core.Battle
                 Emit(new ManaGainedEvent
                 {
                     SourceId = sourceId, Reason = reason, Kind = ManaGainKind.Grant, Mana100s = hundreds,
-                    Before = S.PartyMana, After = S.PartyMana, Capacity = BattleConfig.PartyManaCapacity, Wasted = points,
+                    Before = S.PartyMana, After = S.PartyMana, Capacity = S.PartyManaCapacity, Wasted = points,
                 });
         }
 
@@ -652,7 +655,7 @@ namespace Convergence.Core.Battle
                 if (!u.IsHero || !u.Alive) continue;
                 for (int i = 0; i < u.Bar.Count; i++)
                 {
-                    int price = S.SpellPrice(u, i);
+                    int price = S.SlotPrice(u, i);
                     if (price > e.Before && price <= e.After) Emit(new SpellReadyEvent { UnitId = u.Id, Slot = i, AbilityId = u.Bar[i].AbilityId });
                 }
             }
@@ -743,6 +746,10 @@ namespace Convergence.Core.Battle
                 TargetId = target.Id, SourceId = source?.Id ?? -1, Amount = amount, Hit = hit, Type = type, HpAfter = target.Hp, Note = note, NoteId = noteId,
                 Overkill = HitRead.Overkill(amount, hpBeforeBlow), Effectiveness = hit == HitKind.Miss ? HitEffectiveness.Normal : HitRead.Of(target, type), // GG-T827
             });
+            // GG-T3340: under Momentum a hero's blow on a foe's weakness fills the bar.
+            if (TurnRules.UsesMomentum(S) && hit != HitKind.Miss && amount > 0 && source != null && source.IsHero && target.Team == Team.Enemy
+                && HitRead.Of(target, type) == HitEffectiveness.Weak)
+                EarnMana(BattleConfig.WeakHitCharge, source.Id, TurnRules.WeakHitReason);
             if (resolve)
             {
                 Emit(new ResolveEvent { UnitId = target.Id, SourceId = source?.Id ?? -1, HpAfter = target.Hp });

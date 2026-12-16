@@ -244,7 +244,7 @@ namespace Convergence.Core.Battle
 
         /// <summary>The party mana pool (§3.1.0): its points and capacity.</summary>
         public static JObject Mana(BattleState s) =>
-            new JObject { ["points"] = s.PartyMana, ["capacity"] = BattleConfig.PartyManaCapacity };
+            new JObject { ["points"] = s.PartyMana, ["capacity"] = s.PartyManaCapacity };
 
         private static JArray Bar(Unit u) => new JArray(u.Bar.Select(sl =>
             sl == null || sl.IsEmpty ? (JToken)JValue.CreateNull()

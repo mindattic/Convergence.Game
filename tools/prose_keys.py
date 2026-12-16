@@ -2725,6 +2725,7 @@ UI_LINES = (
     "refuse/no-such-hero",
     "refuse/silenced",
     "refuse/still-charging",
+    "refuse/no-momentum",
     "refuse/too-many-spells",
     "refuse/recharging",
     "refuse/none-left",

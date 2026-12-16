@@ -221,6 +221,9 @@ namespace Convergence.Core.Content
         public AbilityKind Kind;
         /// <summary>Mana cost in cost units of BattleConfig.ManaPointsPerCost points (0 for skills/items).</summary>
         public int Cost;
+        /// <summary>GG-T3340: Momentum price in segments under <c>ActionEconomy.Momentum</c>; 0 reads as 1 until content
+        /// seeds it (<c>TurnRules.MomentumPrice</c>).</summary>
+        public int Momentum;
         public float CastTime;
         public int CooldownTurns;
         public TargetShape Shape = TargetShape.SingleActor;

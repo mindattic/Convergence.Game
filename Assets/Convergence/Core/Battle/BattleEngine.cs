@@ -239,11 +239,12 @@ namespace Convergence.Core.Battle
             if (sl.IsItem)
             {
                 if (sl.Charges <= 0) return SlotStatus.OutOfCharges;
+                if (s.PartyMana < s.SlotPrice(h, slot)) return SlotStatus.Unaffordable; // GG-T3340: Momentum prices items too
                 return SlotStatus.Ready;
             }
             var a = s.Content.TryAbility(sl.AbilityId);
             if (a == null) return SlotStatus.Empty;
-            if (a.Kind == AbilityKind.Skill && h.Cooldowns.TryGetValue(a.Id, out var cd) && cd > 0) return SlotStatus.Cooldown;
+            if (a.Kind == AbilityKind.Skill && TurnRules.HeroCooldowns(s) && h.Cooldowns.TryGetValue(a.Id, out var cd) && cd > 0) return SlotStatus.Cooldown;
             // GG-T413: a move that needs something on the board says so up front, so the bar greys it instead of offering a
             // tap the engine then refuses: a revive with nobody fallen, an Encore with no ally move it could copy.
             if (a.Revives && !s.Units.Exists(u => u.IsHero && !u.Alive && u.Hp <= 0 && !u.IsWildTamed)) return SlotStatus.NoTargets;
@@ -251,9 +252,10 @@ namespace Convergence.Core.Battle
             if (a.Kind == AbilityKind.Spell)
             {
                 if (h.IsSilenced) return SlotStatus.Silenced;
-                if (!s.SpellReady(h, slot)) return SlotStatus.Unaffordable; // §3.1.0: its own meter is still charging
+                if (!TurnRules.UsesMomentum(s) && !s.SpellReady(h, slot)) return SlotStatus.Unaffordable; // §3.1.0: its own meter is still charging
                 if (a.CastTime > 0f && s.HeroCastsInFlight >= BattleConfig.MaxHeroCastsInFlight) return SlotStatus.CastCapReached;
             }
+            if (TurnRules.UsesMomentum(s) && s.PartyMana < s.SlotPrice(h, slot)) return SlotStatus.Unaffordable; // GG-T3340
             return SlotStatus.Ready;
         }
 
@@ -444,7 +446,7 @@ namespace Convergence.Core.Battle
 
         /// <summary>Fullness damping (§3.1.0, GG-T247): earned mana is scaled down by how full the party pool is.</summary>
         public static float ChargeDamping(BattleState s) =>
-            1f - BattleConfig.ChargeFullnessDamping * (s.PartyMana / (float)BattleConfig.PartyManaCapacity);
+            1f - BattleConfig.ChargeFullnessDamping * (s.PartyMana / (float)s.PartyManaCapacity);
 
         /// <summary>An earned charge after fullness damping; a positive amount never rounds to nothing.</summary>
         public static int DampedCharge(BattleState s, int amount) =>
@@ -465,7 +467,7 @@ namespace Convergence.Core.Battle
             var e = new ManaGainedEvent
             {
                 SourceId = sourceId, Amount = after - before, Reason = reason, Kind = points < 0 ? ManaGainKind.Siphon : ManaGainKind.Grant,
-                Before = before, After = after, Capacity = BattleConfig.PartyManaCapacity, Wasted = points > 0 ? points - (after - before) : 0,
+                Before = before, After = after, Capacity = s.PartyManaCapacity, Wasted = points > 0 ? points - (after - before) : 0,
             };
             return e;
         }

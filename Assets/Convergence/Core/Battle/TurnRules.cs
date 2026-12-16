@@ -167,9 +167,33 @@ namespace Convergence.Core.Battle
         /// <summary>The battle's action economy. Nothing else reads <see cref="BattleState.ActionEconomy"/>.</summary>
         public static ActionEconomy Economy(BattleState s) => s.ActionEconomy;
 
-        /// <summary>Does this battle play the Momentum arm? No rule asks it yet (GG-T3340), so a Momentum battle still
-        /// plays exactly like Today.</summary>
+        /// <summary>Does this battle play the Momentum arm (GG-T3340)? Every Momentum rule asks this; Today never changes.</summary>
         public static bool UsesMomentum(BattleState s) => s.ActionEconomy == ActionEconomy.Momentum;
+
+        /// <summary>GG-T3340: the party pool's capacity in points. Momentum: <see cref="BattleConfig.MomentumSegments"/> x
+        /// <see cref="BattleConfig.MomentumSegmentPoints"/>; Today: <see cref="BattleConfig.PartyManaCapacity"/>.</summary>
+        public static int PoolCapacity(BattleState s) =>
+            UsesMomentum(s) ? BattleConfig.MomentumSegments * BattleConfig.MomentumSegmentPoints : BattleConfig.PartyManaCapacity;
+
+        /// <summary>GG-T3340: what a menu action (gear move, innate, skill, spell or item) costs in Momentum segments: its
+        /// <see cref="AbilityDef.Momentum"/>, 0 reading as 1 until content seeds it, so an item's synthesized ability prices 1.</summary>
+        public static int MomentumPrice(BattleState s, AbilityDef a) => a == null ? 0 : Math.Max(1, a.Momentum);
+
+        /// <summary>GG-T3340: under Momentum an ability command spends Momentum, not the hero's action, so it neither marks
+        /// the hero acted nor ends the party's turn; a move, Guard and Talk do as in Today.</summary>
+        public static bool KeepsTurnOpen(BattleState s, BattleCommand cmd) => UsesMomentum(s) && cmd is UseSlotCommand;
+
+        /// <summary>GG-T3340: hero skill cooldowns are neither set nor read under Momentum (foes keep theirs).</summary>
+        public static bool HeroCooldowns(BattleState s) => !UsesMomentum(s);
+
+        /// <summary>GG-T3340: does an earned charge of this <paramref name="reason"/> feed the pool? Today every one does.
+        /// Momentum: only pincer, kill, weak hit and Guard; regen, strike, crit, clutch, interrupt, amplifier, support,
+        /// shard, passive and rule earnings are 0. Whole grants (Ether, pickups, battle start) are not earned and stay.</summary>
+        public static bool Earns(BattleState s, string reason) =>
+            !UsesMomentum(s) || reason == "pincer" || reason == "kill" || reason == WeakHitReason || reason == "guard";
+
+        /// <summary>The ManaGainedEvent reason of <see cref="BattleConfig.WeakHitCharge"/>.</summary>
+        public const string WeakHitReason = "weak hit";
 
         // ── Countdown badge (GG-T918, §2.10) ───────────────────────────────────────────────────────
 
@@ -307,6 +331,7 @@ namespace Convergence.Core.Battle
         public static bool EndsPartyTurn(BattleState s, BattleCommand cmd)
         {
             Require(s);
+            if (KeepsTurnOpen(s, cmd)) return false; // GG-T3340: Momentum spends the bar, not the turn
             return OneActionPerTurn(s) || cmd is ShieldCommand || HeroesLeftToAct(s).Count == 0;
         }
 

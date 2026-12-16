@@ -22,6 +22,9 @@ namespace Convergence.Core.Battle
         /// <summary>Mana points the action would add to the party bar, after damping and the capacity cap (§3.1.0; min/max
         /// over samples).</summary>
         public int ManaMin, ManaMax;
+        /// <summary>GG-T3340: Momentum points the action spends as it starts (a Momentum battle; 0 under Today). What it
+        /// earns is <see cref="ManaMin"/>..<see cref="ManaMax"/>.</summary>
+        public int MomentumSpent;
         /// <summary>Spells the action would newly make affordable from the pool (min/max over samples).</summary>
         public int FillsMin, FillsMax;
         public int Samples;
@@ -87,6 +90,7 @@ namespace Convergence.Core.Battle
                         case PushedBackEvent pb: Get(hits, pb.UnitId).PushTicks += pb.Ticks; break;
                         case BuffAppliedEvent b: Get(hits, b.UnitId).Buffs.Add(b.BuffId); break;
                         case ManaGainedEvent mg when mg.Amount > 0: gained += mg.Amount; break;
+                        case SpellManaSpentEvent sp when i == 0 && sp.UnitId == actor && TurnRules.UsesMomentum(s): result.MomentumSpent += sp.Points; break;
                         case SpellReadyEvent _: filled++; break;
                     }
                 }

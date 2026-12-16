@@ -293,11 +293,11 @@ namespace Convergence.App
             SyncPanel();
         }
 
-        private static string StatusText(SlotStatus s)
+        private string StatusText(SlotStatus s)
         {
             switch (s)
             {
-                case SlotStatus.Unaffordable: return UiText.Get("refuse/still-charging");
+                case SlotStatus.Unaffordable: return UiText.Get(State != null && TurnRules.UsesMomentum(State) ? "refuse/no-momentum" : "refuse/still-charging");
                 case SlotStatus.Cooldown: return UiText.Get("refuse/recharging");
                 case SlotStatus.OutOfCharges: return UiText.Get("refuse/none-left");
                 case SlotStatus.Silenced: return UiText.Get("refuse/silenced");

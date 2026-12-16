@@ -60,7 +60,7 @@ namespace Convergence.Core.Battle
             {
                 case SlotStatus.Ready: break;
                 case SlotStatus.Silenced: return Refuse(hero, "silenced");
-                case SlotStatus.Unaffordable: return Refuse(hero, "still-charging");
+                case SlotStatus.Unaffordable: return Refuse(hero, TurnRules.UsesMomentum(S) ? "no-momentum" : "still-charging");
                 case SlotStatus.CastCapReached: return Refuse(hero, "too-many-spells");
                 case SlotStatus.Cooldown: return Refuse(hero, "recharging");
                 case SlotStatus.OutOfCharges: return Refuse(hero, "none-left");
@@ -88,11 +88,17 @@ namespace Convergence.Core.Battle
                 // GG-T388: an Echo with nothing to repeat, or a copied spell the bank can't pay for, costs nothing.
                 var plan = Echo.For(S, hero, S.UnitAt(anchor));
                 if (plan == null) return Refuse(hero, "nothing-to-echo");
-                if (!Echo.CanPay(S, hero, plan.Value.Ability)) return Refuse(hero, "not-enough-mana");
+                if (!TurnRules.UsesMomentum(S) && !Echo.CanPay(S, hero, plan.Value.Ability)) return Refuse(hero, "not-enough-mana"); // GG-T3340: the Echo's own price paid
             }
 
             Emit(new ActionBeganEvent { ActorId = hero.Id, Label = a.Name });
             if (!slot.IsItem && !a.Echoes) Remember(hero, a, anchor); // what an Echo would copy (GG-T388)
+            // §3.1.0: the price leaves the party pool as the action starts; an interrupted cast refunds nothing. Today only a
+            // costed spell has one; Momentum (GG-T3340) prices every menu action.
+            int points = Math.Min(S.PartyMana, S.SlotPrice(hero, cmd.Slot));
+            S.SetPartyMana(S.PartyMana - points);
+            if (points > 0)
+                Emit(new SpellManaSpentEvent { UnitId = hero.Id, Slot = cmd.Slot, AbilityId = a.Id, Points = points });
 
             if (slot.IsItem)
             {
@@ -103,16 +109,11 @@ namespace Convergence.Core.Battle
             }
             else if (a.Kind == AbilityKind.Skill)
             {
-                if (a.CooldownTurns > 0) hero.Cooldowns[a.Id] = a.CooldownTurns;
+                if (a.CooldownTurns > 0 && TurnRules.HeroCooldowns(S)) hero.Cooldowns[a.Id] = a.CooldownTurns;
                 ResolvePicks(hero, a, anchor, picks);
             }
             else
             {
-                // §3.1.0: the cast pays its price from the party pool at cast start; an interrupt refunds nothing.
-                int points = Math.Min(S.PartyMana, S.SpellPrice(hero, cmd.Slot));
-                S.SetPartyMana(S.PartyMana - points);
-                if (points > 0)
-                    Emit(new SpellManaSpentEvent { UnitId = hero.Id, Slot = cmd.Slot, AbilityId = a.Id, Points = points });
                 if (a.CastTime > 0f)
                 {
                     int ticks = Formulas.SecondsToTicks(Formulas.CastTime(a.CastTime, hero.Effective));
@@ -451,7 +452,7 @@ namespace Convergence.Core.Battle
             Emit(new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = source?.Pos ?? caster.Pos, Targets = { source?.Id ?? caster.Id } });
             if (plan == null) { Callout("nothing-to-echo", caster.Id); return; }
             var copy = plan.Value.Ability;
-            int points = Echo.Price(caster, copy);
+            int points = TurnRules.UsesMomentum(S) ? 0 : Echo.Price(caster, copy); // GG-T3340: the Echo paid its own Momentum
             if (points > 0)
             {
                 if (!Echo.CanPay(S, caster, copy)) { Callout("not-enough-mana", caster.Id); return; }

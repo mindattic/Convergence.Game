@@ -282,6 +282,8 @@ namespace Convergence.Core.Battle
         /// <summary>Gear with BattleStartMana100s (Mage/Wizard Robe) seeds the pool in hundreds of points, capped by its capacity (§24.8).</summary>
         private void ApplyBattleStartMana()
         {
+            // GG-T3340: the Momentum bar opens with its start segments, then the grants on top.
+            if (TurnRules.UsesMomentum(S)) GrantMana(BattleConfig.MomentumStartSegments * BattleConfig.MomentumSegmentPoints, -1, "momentum start");
             GrantMana100s(pendingStartMana100s, -1, "battle start");
             pendingStartMana100s = 0;
             GrantMana(startMana, -1, "carried");

@@ -520,7 +520,7 @@ namespace Convergence.App
 
         /// <summary>The shown pool capped at the slot's price: how much of a spell's cost the bar holds.</summary>
         private int ShownMana(int heroId, int slot) =>
-            State.UnitById(heroId) is Unit h ? Mathf.Min(ShownPool, State.SpellPrice(h, slot)) : 0;
+            State.UnitById(heroId) is Unit h ? Mathf.Min(ShownPool, State.SlotPrice(h, slot)) : 0;
 
         /// <summary>The bar starts where the action found the pool: the final pool less its gains, plus its spends.</summary>
         private void BeginMeterPlayback(List<BattleEvent> events)
@@ -531,7 +531,7 @@ namespace Convergence.App
                 if (ev is ManaGainedEvent g) pool -= g.Amount;
                 else if (ev is SpellManaSpentEvent sp) pool += sp.Points;
             }
-            shownPool = Mathf.Clamp(pool, 0, BattleConfig.PartyManaCapacity);
+            shownPool = Mathf.Clamp(pool, 0, State.PartyManaCapacity);
         }
 
         /// <summary>Any living hero's spell the shown pool can pay (the bar's glow).</summary>
@@ -543,7 +543,7 @@ namespace Convergence.App
                 if (!u.IsHero || !u.Alive) continue;
                 for (int i = 0; i < u.Bar.Count && i < u.UnlockedSlots; i++)
                 {
-                    int price = State.SpellPrice(u, i);
+                    int price = State.SlotPrice(u, i);
                     if (price > 0 && price <= pool) return true;
                 }
             }
@@ -553,10 +553,10 @@ namespace Convergence.App
         private void SyncPartyMana()
         {
             if (partyManaBar == null) return;
-            partyManaBar.Capacity = BattleConfig.PartyManaCapacity;
+            partyManaBar.Capacity = State.PartyManaCapacity;
             partyManaBar.Points = ShownPool;
             partyManaBar.Ready = AnySpellAffordable();
-            partyManaBar.Price = TargetingSlot >= 0 && State.UnitById(SelectedHeroId) is Unit h ? State.SpellPrice(h, TargetingSlot) : 0;
+            partyManaBar.Price = TargetingSlot >= 0 && State.UnitById(SelectedHeroId) is Unit h ? State.SlotPrice(h, TargetingSlot) : 0;
         }
 
         /// <summary>Where mana motes land, in Overlay (stage) coordinates: the party bar where the gain leaves its fill.</summary>
@@ -564,7 +564,7 @@ namespace Convergence.App
         {
             var b = partyManaBar != null ? partyManaBar.worldBound : new Rect(float.NaN, 0, 0, 0);
             if (float.IsNaN(b.x) || b.width <= 0f) return BarCenter();
-            return partyManaBar.PointAt(points / (float)BattleConfig.PartyManaCapacity) - App.Stage.worldBound.position;
+            return partyManaBar.PointAt(points / (float)State.PartyManaCapacity) - App.Stage.worldBound.position;
         }
 
         /// <summary>A gain reaches the pool: motes fly from its real source (MintFrom) into the party bar where the fill will

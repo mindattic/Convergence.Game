@@ -518,12 +518,24 @@ namespace Convergence.Core.Battle
         /// <summary>The slot's spell can be paid: the pool holds at least its price (§3.1.0).</summary>
         public bool SpellReady(Unit h, int slot) => PartyMana >= SpellPrice(h, slot);
 
+        /// <summary>GG-T3340: what using the slot takes from the pool. Momentum: every live menu action (gear move, innate,
+        /// skill, spell or item) costs <see cref="TurnRules.MomentumPrice"/> segments; Today: <see cref="SpellPrice"/>.</summary>
+        public int SlotPrice(Unit h, int slot)
+        {
+            if (!TurnRules.UsesMomentum(this)) return SpellPrice(h, slot);
+            if (h == null || slot < 0 || slot >= h.Bar.Count || h.Bar[slot].IsEmpty || Content == null) return 0;
+            return TurnRules.MomentumPrice(this, BattleRunner.AbilityForSlot(Content, h.Bar[slot], h)) * BattleConfig.MomentumSegmentPoints;
+        }
+
+        /// <summary>The pool's capacity in points (<see cref="TurnRules.PoolCapacity"/>).</summary>
+        public int PartyManaCapacity => TurnRules.PoolCapacity(this);
+
         /// <summary>The pool is at capacity: earning stops (§3.1.0).</summary>
-        public bool PartyManaFull => PartyMana >= BattleConfig.PartyManaCapacity;
+        public bool PartyManaFull => PartyMana >= PartyManaCapacity;
 
         /// <summary>Sets the pool, clamped to 0..capacity.</summary>
         public void SetPartyMana(int points) =>
-            PartyMana = System.Math.Max(0, System.Math.Min(BattleConfig.PartyManaCapacity, points));
+            PartyMana = System.Math.Max(0, System.Math.Min(PartyManaCapacity, points));
 
         public BattleState Clone()
         {
