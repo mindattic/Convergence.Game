@@ -57,7 +57,7 @@
   },
   {
     "Id": "ae_mana_siphon",
-    "Name": "Mana Siphon",
+    "Name": "Momentum Siphon",
     "Passive": "mana_siphon",
     "Inputs": [
       { "Item": "mat_arcane_dust", "Count": 2 },

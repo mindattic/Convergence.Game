@@ -35,7 +35,7 @@ namespace Convergence.Core.Rules
                 case SupportEffect.Heal: return $"heals {who} {RulesText.Pct(d.Magnitude)} of max HP";
                 case SupportEffect.Buff: return $"gives {who} {Term(c, BuffName(c, d.Buff))}";
                 case SupportEffect.Haste: return $"[Hastens] {who} {Sec(d.Magnitude)}";
-                case SupportEffect.Mana: return $"adds {Math.Max(1, (int)Math.Round(d.Magnitude * BattleConfig.SupportManaFactor))} mana charge";
+                case SupportEffect.Mana: return $"adds {Math.Max(1, (int)Math.Round(d.Magnitude * BattleConfig.SupportManaFactor))} Momentum charge";
                 case SupportEffect.Cleanse: return $"[Cleanses] every debuff from {who}";
                 case SupportEffect.Crit: return $"gives the attacker +{RulesText.Pct(d.Magnitude)} [Crit] chance on its pincer blows";
                 case SupportEffect.Cast: return $"casts a random spell from its kit on each trapped foe at {RulesText.Pct(d.Magnitude)} power";

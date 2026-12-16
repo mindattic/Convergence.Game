@@ -25029,7 +25029,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges [Mana Siphon] on your casters, and when it lands the party bar loses 100 mana: spend it first, or [Interrupt] it.",
+    "Card": "Charges [Momentum Siphon] on your casters, and when it lands the party bar loses 100 Momentum: spend it first, or [Interrupt] it.",
     "Portrait": "bulwark-siphoner",
     "ArtSource": "heavytrooper03",
     "Thumbnail": {
@@ -25052,7 +25052,7 @@
       "Magnitude": 1.0,
       "Target": "Attacker",
       "Range": 2,
-      "Label": "Vent Mana",
+      "Label": "Vent Momentum",
       "Projectile": "BlueGlow",
       "Motion": "Straight",
       "Sfx": "element.steam"

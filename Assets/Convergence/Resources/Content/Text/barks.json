@@ -537,7 +537,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ce390fde3088a2967af32bf8001ba74ca067c9126e7f27c5996d1387e1052e42",
+      "hash": "sha256:3220b9e6142c97d004debe3dde8e9f894d21826764187a92c6ac5efe32ce96cb",
       "about": [
         "character-brannoc"
       ],
@@ -546,7 +546,7 @@
       ],
       "payload": {
         "speaker": "character-brannoc",
-        "context": "caravan: Mana Casks",
+        "context": "caravan: Aura Casks",
         "lines": [
           "Casks sloshing fine today. Mind you don't sit on the blue one.",
           "These casks came off a Choir wagon. Still stamped 'Property of the Still'. I painted a duck over it.",

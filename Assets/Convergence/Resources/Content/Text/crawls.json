@@ -143,7 +143,7 @@
       "guid": "01a1e747-75d3-772b-9841-8377390a6096",
       "version": 6,
       "source": "prose",
-      "hash": "sha256:5ab380ab1e6961ece630e68716aefae2476dfa1048589e9a2b52722230b10623",
+      "hash": "sha256:3ef315d0e80a2feba408d602ca943c245b441d784dd466dbc839795d147b6a85",
       "about": [
         "place-morrowsshadow",
         "place-morrowsshadow-03"
@@ -152,8 +152,8 @@
       "payload": {
         "title": "The Anchors Hold",
         "paragraphs": [
-          "The Demon Lord falls under the Manalith he tried to call down. It doesn't come.",
-          "The Anchors hold. Their chains still hum in the cold, and the arches still stand over the snow. The Manalith stays in the sky, as close as it has ever been and no closer.",
+          "The Demon Lord falls under the Somnolith he tried to call down. It doesn't come.",
+          "The Anchors hold. Their chains still hum in the cold, and the arches still stand over the snow. The Somnolith stays in the sky, as close as it has ever been and no closer.",
           "Nobody can say for how long. Keep it asleep, cut the lines, or let it come: that question is yours now, and it isn't answered today.",
           "Which leaves the caravan. It was the Choir's, white from axle to awning, and you stole it on tithe day. It has been a home, a battlefield and a rumour on every road since.",
           "Now you decide what it becomes."
@@ -230,7 +230,7 @@
       "guid": "01a22a2a-8c83-7ca9-b5e9-22f651eba91a",
       "version": 1,
       "source": "prose",
-      "hash": "sha256:a9a79fd77f6171c2af8ecfd3e14f1b19e30c52716e8e969b24477c9728378898",
+      "hash": "sha256:beaa94df437b2db81fc7df3f6995e9405f4744141143b186ffbe7e4a16e672a4",
       "about": [
         "place-greenvalley2"
       ],
@@ -238,7 +238,7 @@
       "payload": {
         "title": "Tithe Day",
         "paragraphs": [
-          "Its mana lights the lamps, turns the mills and beats in every living heart. This age lives on the power of the thing about to fall on it.",
+          "Its Aura lights the lamps, turns the mills and beats in every living heart. This age lives on the power of the thing about to fall on it.",
           "Every lamp that burns pulls it a little closer."
         ]
       }

@@ -17,11 +17,11 @@ namespace Convergence.Meta
     {
         /// <summary>The currency's stable wiki/glossary id.</summary>
         public const string Id = "aetherite_shard";
-        public const string Name = "Mana Shard", Plural = "Mana Shards";
-        /// <summary>The real-money store's name (Camp row, screen title, every "not enough Mana Shards" offer).</summary>
-        public const string Store = "Mana Shard Store";
+        public const string Name = "Aura Shard", Plural = "Aura Shards";
+        /// <summary>The real-money store's name (Camp row, screen title, every "not enough Aura Shards" offer).</summary>
+        public const string Store = "Aura Shard Store";
 
-        /// <summary>"1 Mana Shard", "250 Mana Shards".</summary>
+        /// <summary>"1 Aura Shard", "250 Aura Shards".</summary>
         public static string Of(int n) => CountText.Of(n, Name, Plural);
     }
 

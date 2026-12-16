@@ -423,7 +423,7 @@
  {
   "Id": "steal",
   "Name": "Steal",
-  "Description": "LCK+AGI roll per adjacent enemy -> fills the party mana by 100",
+  "Description": "LCK+AGI roll per adjacent enemy -> fills the party's Momentum by 100",
   "Kind": "Skill",
   "Requires": { "Agility": 2 },
   "Cost": 0,
@@ -1676,7 +1676,7 @@
  {
   "Id": "arcane_harvest",
   "Name": "Arcane Harvest",
-  "Description": "Felling a foe adds 10 [mana charge] to the party mana bar.",
+  "Description": "Felling a foe adds 10 [Momentum charge] to the party's Momentum bar.",
   "Kind": "Passive",
   "Cost": 0,
   "CastTime": 0.0,
@@ -1715,7 +1715,7 @@
  {
   "Id": "blood_price",
   "Name": "Blood Price",
-  "Description": "When it takes damage, its pain feeds the rite: 4 [mana charge], once per action.",
+  "Description": "When it takes damage, its pain feeds the rite: 4 [Momentum charge], once per action.",
   "Kind": "Reactive",
   "Cost": 0,
   "CastTime": 0.0,
@@ -1755,7 +1755,7 @@
  {
   "Id": "arcane_insight",
   "Name": "Arcane Insight",
-  "Description": "After it backs a [pincer] as a [Supporter], it adds 5 [mana charge].",
+  "Description": "After it backs a [pincer] as a [Supporter], it adds 5 [Momentum charge].",
   "Kind": "Passive",
   "Cost": 0,
   "CastTime": 0.0,
@@ -2342,7 +2342,7 @@
  {
   "Id": "charge_slime_glob",
   "Name": "Vomit Glob",
-  "Description": "Lobs a [glob] of itself onto a free tile near the party. Left alone for 8 seconds it hatches into a slime a level below; a hero who steps on it squishes it for a little mana charge, and fire burns it away.",
+  "Description": "Lobs a [glob] of itself onto a free tile near the party. Left alone for 8 seconds it hatches into a slime a level below; a hero who steps on it squishes it for a little Momentum charge, and fire burns it away.",
   "Kind": "Skill",
   "Cost": 0,
   "CastTime": 0.0,
@@ -3078,8 +3078,8 @@
  },
  {
   "Id": "mana_siphon",
-  "Name": "Mana Siphon",
-  "Description": "Every hit it lands adds a little mana to the party bar.",
+  "Name": "Momentum Siphon",
+  "Description": "Every hit it lands adds a little Momentum to the party bar.",
   "Kind": "Passive",
   "Cost": 0,
   "CastTime": 0.0,
@@ -4437,7 +4437,7 @@
  {
   "Id": "raider_plunder",
   "Name": "Plunder Strike",
-  "Description": "A strike that loots a sliver of mana along with the blow.",
+  "Description": "A strike that loots a sliver of Momentum along with the blow.",
   "Kind": "Skill",
   "Requires": { "Strength": 3 },
   "Cost": 0,
@@ -4805,7 +4805,7 @@
  },
  {
   "Id": "deathguard_mana_siphon",
-  "Name": "Mana Siphon",
+  "Name": "Momentum Siphon",
   "Description": "Drain the arcane strength from a foe, stealing their focus and choking off their next spell.",
   "Kind": "Skill",
   "Requires": { "Vitality": 2, "Intelligence": 3 },
@@ -4986,7 +4986,7 @@
  {
   "Id": "warden_spellshield",
   "Name": "Spellshield",
-  "Description": "Folds a mirrored shell of mana around one ally: it unpicks every hex and toxin on them and wards them against the next hit.",
+  "Description": "Folds a mirrored shell of Aura around one ally: it unpicks every hex and toxin on them and wards them against the next hit.",
   "Kind": "Spell",
   "Requires": { "Intelligence": 2, "Wisdom": 2 },
   "Cost": 2,
@@ -5016,7 +5016,7 @@
  {
   "Id": "warden_barrier",
   "Name": "Barrier",
-  "Description": "Raises a dome of solid mana over the whole party: every ally is warded against the next blow. No mending, just a wall - the mage's answer to a cleric's Sanctuary Rite.",
+  "Description": "Raises a dome of solid Aura over the whole party: every ally is warded against the next blow. No mending, just a wall - the mage's answer to a cleric's Sanctuary Rite.",
   "Kind": "Spell",
   "Requires": { "Intelligence": 5, "Wisdom": 4 },
   "Cost": 4,
@@ -7726,7 +7726,7 @@
  {
   "Id": "meditate",
   "Name": "Meditate",
-  "Description": "Still the breath and gather the field's scattered mana: +100 mana to the party bar.",
+  "Description": "Still the breath and gather the field's scattered Aura: +100 Momentum to the party bar.",
   "Kind": "Skill",
   "Requires": { "Vitality": 4, "Wisdom": 5 },
   "Cost": 0,
@@ -8192,7 +8192,7 @@
  {
   "Id": "charge_void_beam",
   "Name": "Void Beam",
-  "Description": "Charges, then fires a beam of leaking mana straight down a line to the board's edge: a Dark spell on every hero still on the marked line, and each one hit is [Silenced]. Step off the line, or [Interrupt] the charge.",
+  "Description": "Charges, then fires a beam of leaking Aura straight down a line to the board's edge: a Dark spell on every hero still on the marked line, and each one hit is [Silenced]. Step off the line, or [Interrupt] the charge.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,
@@ -8540,8 +8540,8 @@
  },
  {
   "Id": "charge_aether_siphon",
-  "Name": "Mana Siphon",
-  "Description": "Charges, then draws the mana out of one hero: 4 Arcane, and the party bar loses 100 mana. Spend it before it lands, or [Interrupt] it.",
+  "Name": "Momentum Siphon",
+  "Description": "Charges, then draws the Aura out of one hero: 4 Arcane, and the party bar loses 100 Momentum. Spend it before it lands, or [Interrupt] it.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,
@@ -8723,7 +8723,7 @@
  {
   "Id": "charge_tithe_hymn",
   "Name": "Tithe Hymn",
-  "Description": "Charges, then sings the mana out of the whole party: 3 Arcane to every hero, each with a [good] chance to be [Silenced]. Cast before it lands, or [Interrupt] it.",
+  "Description": "Charges, then sings the Aura out of the whole party: 3 Arcane to every hero, each with a [good] chance to be [Silenced]. Cast before it lands, or [Interrupt] it.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,
@@ -9205,7 +9205,7 @@
   "Sfx": null,
   "Id": "herald_lifegift",
   "Name": "Lifegift",
-  "Description": "Gives their own mana: an ally mends 30 HP, and the Herald pays 12% of their max HP for it ([Life Price]).",
+  "Description": "Gives their own Aura: an ally mends 30 HP, and the Herald pays 12% of their max HP for it ([Life Price]).",
   "LifeCost": 0.12
  },
  {
@@ -9235,8 +9235,8 @@
   "LingerVfx": "BuffLife",
   "Sfx": null,
   "Id": "aetherist_aetherpour",
-  "Name": "Mana Pour",
-  "Description": "Pours mana in instead of drawing it out: an ally mends 15 HP and the party bar gains 100 mana.",
+  "Name": "Momentum Pour",
+  "Description": "Pours Aura in instead of drawing it out: an ally mends 15 HP and the party bar gains 100 Momentum.",
   "GrantsMana100s": 1
  },
  {
@@ -9447,7 +9447,7 @@
  },
  {
   "Id": "flask_arcane_burst",
-  "Name": "Mana Flask",
+  "Name": "Aura Flask",
   "Description": "Shatter a flask: 20 arcane damage to every foe in a plus and a [fair] chance of [Silenced].",
   "Kind": "Item",
   "Cost": 0,
@@ -9859,7 +9859,7 @@
  {
   "Id": "echo_encore",
   "Name": "Encore",
-  "Description": "Repeats the last skill or spell an ally used this battle, cast from where you stand: at the same target when you can reach it, else the nearest one. A copied spell still costs its mana from the party bar.",
+  "Description": "Repeats the last skill or spell an ally used this battle, cast from where you stand: at the same target when you can reach it, else the nearest one. A copied spell still costs its Momentum from the party bar.",
   "Kind": "Skill",
   "Requires": { "Intelligence": 4, "Wisdom": 2 },
   "Cost": 0,

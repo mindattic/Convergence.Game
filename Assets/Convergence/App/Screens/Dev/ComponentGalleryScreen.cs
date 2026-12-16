@@ -153,7 +153,7 @@ namespace Convergence.App
             Ui.ProgressBar(1f, page, "20 / 20");
             Ui.Section("Gauges", page);
             foreach (var frac in new[] { 0.15f, 0.5f, 0.9f }) Ui.Margin(Ui.Gauge(frac, page), bottom: Space.S16);
-            Ui.Section("Party mana bar: empty, part, priced, short", page);
+            Ui.Section("Momentum bar: empty, part, priced, short", page);
             foreach (var (points, price) in new[] { (0, 0), (60, 0), (60, 40), (30, 50) })
             {
                 var bar = new PartyManaBar { Capacity = 100, Points = points, Price = price };

@@ -24,14 +24,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8894596dd4c8e0e83b4a34486a4dc78e622e40e0e4753053417b15bbbe1598b5",
+      "hash": "sha256:bea70ddcb460caaa6a06dc07f250076113def6f2890466b68ad79247b6bde1b4",
       "about": [
         "concept-active"
       ],
       "speakers": [],
       "payload": {
         "term": "Active",
-        "definition": "Used from Abilities on your turn. A spell spends its cost from the party mana bar; a skill costs no mana and recharges over a few turns; an item spends one from its stack.",
+        "definition": "Used from Abilities on your turn. A spell spends its cost from the party's Momentum bar; a skill costs no Momentum and recharges over a few turns; an item spends one from its stack.",
         "aliases": [
           "Actives"
         ]
@@ -79,12 +79,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8d1d46fc5b6b27ec3a2e02884802e634d47aa92de7b65dcff0e9d580a656dda0",
+      "hash": "sha256:be52969c6fdf72e97125401d71df75c37e2600e301494f624c0252d29a0f1f29",
       "about": [],
       "speakers": [],
       "payload": {
-        "term": "Mana",
-        "definition": "The Somnolith's energy and the life in every person: one thing. Every spell, a healer's touch and Halcyon's old machines all run on it. In battle it fills the party's one mana bar.",
+        "term": "Aura",
+        "definition": "The Somnolith gives off Aura, and it imbues people and monsters alike. The Choir's collectors tithe it from every hold, sung up by the Lullaby. Aura is what casts magic; pay too much and you come back Hollow. It is never the battle bar: that is [Momentum].",
         "aliases": []
       }
     },
@@ -94,14 +94,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:974de8b0fdd0964d9660b1a553a87495b43c099ab297c47d2934273d59ff7d53",
+      "hash": "sha256:03e5da68fdc85b682e26893c7ac43dbb01e79b34a0b9120e0fc1a6872a8be78c",
       "about": [
         "concept-aether-siphon"
       ],
       "speakers": [],
       "payload": {
-        "term": "Mana Siphon",
-        "definition": "A Bulwark Siphoner's charge: it hits one hero, and mana drains out of the party bar when it lands. Spend your mana on spells first, or [Interrupt] it."
+        "term": "Momentum Siphon",
+        "definition": "A Bulwark Siphoner's charge: it hits one hero, and Momentum drains out of the party bar when it lands. Spend your Momentum on spells first, or [Interrupt] it."
       }
     },
     "glossary:aetherain": {
@@ -110,12 +110,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0048ef544fc330081ecd595646df1ea866586af83e154a47bfa0c44885d49cbb",
+      "hash": "sha256:055ceee652773d0441ebcdb932f0d981d9de7b28702199a89fa9d931cbf421f9",
       "about": [],
       "speakers": [],
       "payload": {
-        "term": "Manafall",
-        "definition": "When the Somnolith's wake lets go and its Mana Dust comes down heavily: slow, glinting blue motes drifting out of the sky. It comes more often, and thicker, the closer the Somnolith draws.",
+        "term": "Aurafall",
+        "definition": "When the Somnolith's wake lets go and its Aura Dust comes down heavily: slow, glinting blue motes drifting out of the sky. It comes more often, and thicker, the closer the Somnolith draws.",
         "aliases": []
       }
     },
@@ -125,14 +125,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ee078c782689f0c99bed1b3cf01b9199fc67a97f859ca13528b9f1aedcdd0c16",
+      "hash": "sha256:061349df49803082fea66c7f2b2faab1bf7aa0d20200d079f4516cddd72ed22b",
       "about": [],
       "speakers": [],
       "payload": {
-        "term": "Mana Shard",
-        "definition": "Mana made stable. The Manasmith refines Mana Dust into these crystals, which hold their mana instead of dissipating. The premium currency, bought in the Mana Shard Store; it pays for a random summon, an instant Stamina refill and a lucky craft.",
+        "term": "Aura Shard",
+        "definition": "Aura made stable. The Aurasmith refines Aura Dust into these crystals, which hold their Aura instead of dissipating. The premium currency, bought in the Aura Shard Store; it pays for a random summon, an instant Stamina refill and a lucky craft.",
         "aliases": [
-          "Mana Shards",
+          "Aura Shards",
           "Shard",
           "Shards"
         ]
@@ -609,12 +609,12 @@
       "guid": "01a200eb-72ff-7fee-a810-2bf3d980e6c3",
       "version": 1,
       "source": "prose",
-      "hash": "sha256:5d5c00e199b4e63f1b6eea21d7fda4100985795b334d3413077e5c7079212a95",
+      "hash": "sha256:fee4096bb26ea9bc3af8f89f17af2fa8c2d20c718b8239d532d5db400939ef07",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch",
-        "definition": "A Clutch! is a hero's reward for a really cool moment in battle: a white flash, a \"Clutch!\" call and a burst of bonus mana charge, earned at most once per action.",
+        "definition": "A Clutch! is a hero's reward for a really cool moment in battle: a white flash, a \"Clutch!\" call and a burst of bonus Momentum charge, earned at most once per action.",
         "aliases": [
           "Clutch!"
         ]
@@ -1338,14 +1338,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:829619202f68ca097a315425c93fa146815eeff35635fb6d58a56f4b8d5aae04",
+      "hash": "sha256:ad1a931a5845a69ac0b75d7739050858af0d6b61646b2a5a816b7b53ce1e90a2",
       "about": [
         "concept-essence"
       ],
       "speakers": [],
       "payload": {
         "term": "Life Price",
-        "definition": "Healing paid for in the healer's own HP instead of mana: they give the mana that is their own life. It never costs the last HP."
+        "definition": "Healing paid for in the healer's own HP instead of Momentum: they give the Aura that is their own life. It never costs the last HP."
       }
     },
     "glossary:evasion": {
@@ -1579,12 +1579,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d11816c5f8e7dbfaa3f94317ab978bc76186e7f198e0e6f15b106c6bbb5807f5",
+      "hash": "sha256:c7ef9e77420bac38001f2a92d9acd72c6a66d13d407172e3eb7c5346ba9edea8",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Gold",
-        "definition": "The everyday coin of the road. Every battle pays it, and the Merchant, the Blacksmith's repairs, the Camp's facilities, the Summon Circle, Stamina refills and the Manasmith's Dust all take it.",
+        "definition": "The everyday coin of the road. Every battle pays it, and the Merchant, the Blacksmith's repairs, the Camp's facilities, the Summon Circle, Stamina refills and the Aurasmith's Dust all take it.",
         "aliases": []
       }
     },
@@ -1610,14 +1610,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:09df6291c7aa1867b010c746e67d0b4d647cb0cfb6196fb2db5ec0a7d0e61e59",
+      "hash": "sha256:58890a5fe183b7948dff4d1866d58dbec8f2bffb428a1a3784c4c4f9c5e00a45",
       "about": [
         "concept-guard"
       ],
       "speakers": [],
       "payload": {
         "term": "Guard",
-        "definition": "Defends and adds mana: ends your turn early with your heroes shielded, and the turn time you didn't use flows into the party mana bar.",
+        "definition": "Defends and adds Momentum: ends your turn early with your heroes shielded, and the turn time you didn't use flows into the party's Momentum bar.",
         "aliases": [
           "Guards",
           "Guarding"
@@ -1944,12 +1944,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6f7f6c835a696ef98597118ff63a4bdc52d09c734f6aac5e16d0be63f495fba3",
+      "hash": "sha256:bda0999cb08a08fe752c0cdd57c39dd3f8a761524a531237ebf1e45952043d97",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Magic",
-        "definition": "Mana made to act: mana dust gathered, concentrated and channelled into a phenomenon or a change in a living body, such as fire, ice, lightning, sleep or poison. Every spell, hymn and enchantment works this way, and all of it comes from the Somnolith; without it there would be no magic.",
+        "definition": "Aura made to act: Aura Dust gathered, concentrated and channelled into a phenomenon or a change in a living body, such as fire, ice, lightning, sleep or poison. Every spell, hymn and enchantment works this way, and all of it comes from the Somnolith; without it there would be no magic.",
         "aliases": []
       }
     },
@@ -1959,14 +1959,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b7a5c894bd64c931e12221e5ebc35ca3193729bbaa8c281a13c0ee31c630fdfd",
+      "hash": "sha256:a12a01474e5678a3d6f290ac5a1975e9e22d6a2de4bd14ae37d1f3fbe7192dc2",
       "about": [],
       "speakers": [],
       "payload": {
-        "term": "Mana bar",
-        "definition": "The one thin bar the whole party shares, just above Abilities, Info and GUARD. Every action fills it, GUARD adds the turn time you leave, and a spell spends its cost from it: 100 mana for each point of cost. Skills recharge instead, and items come in stacks.",
+        "term": "Momentum",
+        "definition": "The one thin bar the whole party shares, just above Abilities, Info and GUARD. Every action fills it, GUARD adds the turn time you leave, and a spell spends its cost from it: 100 Momentum for each point of cost. Skills recharge instead, and items come in stacks.",
         "aliases": [
-          "Party mana bar",
+          "Momentum bar",
           "Party bar"
         ]
       }
@@ -1977,14 +1977,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:07f426549b8f8c983ec2291a773554abc0f78b7eefdbdf6193f5b2ff4cde2287",
+      "hash": "sha256:211b2281fd46d63155ff7f7543afa2bfba20aea0a473799bb52dfe1e6605d1d2",
       "about": [
         "concept-mana-charge"
       ],
       "speakers": [],
       "payload": {
-        "term": "mana charge",
-        "definition": "The mana your actions earn: pincers, chain links, kills, breaking a cast, GUARD and more. It fills the party mana bar, a little less as the bar nears full, and stops when the bar is full."
+        "term": "Momentum charge",
+        "definition": "The Momentum your actions earn: pincers, chain links, kills, breaking a cast, GUARD and more. It fills the party's Momentum bar, a little less as the bar nears full, and stops when the bar is full."
       }
     },
     "glossary:mana_dust": {
@@ -1993,12 +1993,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4db5540b94d126aac28a9c160fce53b179b7a4752011cd1e9724fff097e4f08c",
+      "hash": "sha256:a0c3031920156f991e72a47b18187340bb44b54dd801f57d951d4e2c7ec435b2",
       "about": [],
       "speakers": [],
       "payload": {
-        "term": "Mana Dust",
-        "definition": "The Somnolith breaking up: its debris burns and grinds apart high in the air and settles across the world as a blue sparkle, thicker in every region as the Somnolith draws closer. Raw mana that dissipates if nothing holds it. The Manasmith refines it into Mana Shards.",
+        "term": "Aura Dust",
+        "definition": "The Somnolith breaking up: its debris burns and grinds apart high in the air and settles across the world as a blue sparkle, thicker in every region as the Somnolith draws closer. Raw Aura that dissipates if nothing holds it. The Aurasmith refines it into Aura Shards.",
         "aliases": []
       }
     },
@@ -2008,14 +2008,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:793eab83f9c0fe1bb274baf9f2dadc32c893d8aeba554edc6b94fc9d55bde4a6",
+      "hash": "sha256:27f52968dce12ffc6a2165bebd5b0ed6f77ab2cd03b454d9de2b3b6e754442c3",
       "about": [],
       "speakers": [],
       "payload": {
-        "term": "Mana Orb",
-        "definition": "Halcyon's old batteries, retired as something to collect. In battle the party shares one thin mana bar, counted in mana points: every action fills it and spells spend from it.",
+        "term": "Aura Orb",
+        "definition": "Halcyon's old batteries, retired as something to collect. In battle the party shares one thin Momentum bar, counted in points: every action fills it and spells spend from it.",
         "aliases": [
-          "Mana Orbs"
+          "Aura Orbs"
         ]
       }
     },
@@ -2175,14 +2175,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:eca53167dce4ffe1fcf1ef30d6f54034bcbdb6dd036e33b109675d3267c98393",
+      "hash": "sha256:d10cfe18054b0444335df8b41202899ade58d18977bc3201fef44557108703a8",
       "about": [
         "concept-passive"
       ],
       "speakers": [],
       "payload": {
         "term": "Passive",
-        "definition": "Always on. A passive never takes a slot, mana or a turn.",
+        "definition": "Always on. A passive never takes a slot, Momentum or a turn.",
         "aliases": [
           "Passives"
         ]
@@ -2316,12 +2316,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8674ec07565800d4afc416d5eb337f82d89ea4771654fcbc3e58fc3633e49dd3",
+      "hash": "sha256:541358e2ff6f96e6ad75cfa32d0c8b63ad8fea8084f3a0962c536d03eb9b4b7e",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Waystone",
-        "definition": "A Mana Waystone only you can see. Wake it for a safe circle to rest in."
+        "definition": "An Aura Waystone only you can see. Wake it for a safe circle to rest in."
       }
     },
     "glossary:plate": {
@@ -2510,14 +2510,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8f50c07b1c82912607bebcfbc9cc598222174d65d4453078f3650553e07b0e1c",
+      "hash": "sha256:8b258783b611b92e27e91f418f6ea6a7b8204dcc3f45b8ea3244f45f5e0e1f98",
       "about": [
         "concept-reactive"
       ],
       "speakers": [],
       "payload": {
         "term": "Reactive",
-        "definition": "Goes off by itself when something happens (being hit, an ally falling): no slot, no mana, no turn."
+        "definition": "Goes off by itself when something happens (being hit, an ally falling): no slot, no Momentum, no turn."
       }
     },
     "glossary:recipe-ready": {
@@ -2575,12 +2575,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:33dabc944bfc0ae5303c4f0cf3c7e6fc9809a7d04aa7ebe3457f4a1b3f3044cb",
+      "hash": "sha256:eae61b3f62cbb0dc909c6023b764517c4559fda793aaed8964aa7fac45e2a519",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Refinery",
-        "definition": "The Manasmith's counter at Camp. Mana Dust, earned in battle or bought with gold, is refined there into Mana Shards, a counted measure at a time.",
+        "definition": "The Aurasmith's counter at Camp. Aura Dust, earned in battle or bought with gold, is refined there into Aura Shards, a counted measure at a time.",
         "aliases": []
       }
     },
@@ -2657,12 +2657,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f85f4bdcf6a49806b7619843879486e75c3ed6b8de0b18942f2023dcbbaa14fb",
+      "hash": "sha256:7e8c903030815c59635176cb7045572fc1c6907c2ab8299268cd42c554250613",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Stamina",
-        "definition": "The party's shared energy. Each stage launch spends one point from a pool of ten, and one point comes back every ten minutes. Gold or Mana Shards refill it at once.",
+        "definition": "The party's shared energy. Each stage launch spends one point from a pool of ten, and one point comes back every ten minutes. Gold or Aura Shards refill it at once.",
         "aliases": []
       }
     },
@@ -2884,12 +2884,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8f484fbda6124c627359a5771e2e296f2aa313d09cb8e9f8524624e5d400f8e8",
+      "hash": "sha256:74e7e817d8974900cf08d65df76fe6b41ca551c5e377520ba8ac40894c15ce94",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Slime Glob",
-        "definition": "A glob a slime lobs onto a free tile. Left alone it hatches into a slime; a hero who steps on it squishes it for a little [mana charge], and fire burns it away.",
+        "definition": "A glob a slime lobs onto a free tile. Left alone it hatches into a slime; a hero who steps on it squishes it for a little [Momentum charge], and fire burns it away.",
         "aliases": [
           "Glob",
           "Globs",
@@ -2940,7 +2940,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4b4a53f46486c230dcac1b185d32a2f4a00c0aa7c2e32862d8e9ba7b4e3b2e11",
+      "hash": "sha256:b6470631888319c0c3f98661868186ed3e430104148b349c31e06a0bcc722ddd",
       "about": [],
       "speakers": [],
       "payload": {
@@ -2949,7 +2949,7 @@
           "Shard Combo",
           "Magic shard"
         ],
-        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. It stands like a wall: nobody can step onto it, be pushed onto it or see past it. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the combo fills the mana bar by half an orb, with a trickle more for each of those supporters. Most shards hold one combo and shatter. A rarer magic shard, commoner deeper in the journey, holds three, empowers harder (75%) and gives twice the mana."
+        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. It stands like a wall: nobody can step onto it, be pushed onto it or see past it. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the combo fills the Momentum bar by half an orb, with a trickle more for each of those supporters. Most shards hold one combo and shatter. A rarer magic shard, commoner deeper in the journey, holds three, empowers harder (75%) and gives twice the Momentum."
       }
     },
     "glossary:soulfire": {
@@ -3084,12 +3084,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ba5958d97c184fde377aa5495f53479f231f9a52447418b9762fabbd26dfe930",
+      "hash": "sha256:e27a643010c1688404a834fc8878dfbab49684a4c9cfc910bffc0c7657036d26",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Summon Circle",
-        "definition": "The Camp's circle for calling a hero to the party: a chosen hero for gold, or a random draw paid in Mana Shards. A summoned hero arrives at the roster's average experience.",
+        "definition": "The Camp's circle for calling a hero to the party: a chosen hero for gold, or a random draw paid in Aura Shards. A summoned hero arrives at the roster's average experience.",
         "aliases": []
       }
     },
@@ -3099,12 +3099,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c99550a7d8d08ab581572f62c0e341b0185df5c18c9ebd6a7828980abfc077b1",
+      "hash": "sha256:6a5431720fa3ed748fea63fd00b86bebb43cecace71da19c834832eca6ee1b86",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Summon Ticket",
-        "definition": "A pass the Summon Circle honours in place of Mana Shards: one Ticket pays for one random summon, and a draw spends a Ticket before any Shards. Earned in play, never sold on its own: ten on the first visit to the Summon Circle, one for each campaign stage first cleared, five more for each chapter finished, one for every five battles won, and from Ticket fragments.",
+        "definition": "A pass the Summon Circle honours in place of Aura Shards: one Ticket pays for one random summon, and a draw spends a Ticket before any Shards. Earned in play, never sold on its own: ten on the first visit to the Summon Circle, one for each campaign stage first cleared, five more for each chapter finished, one for every five battles won, and from Ticket fragments.",
         "aliases": [
           "Summon Tickets",
           "Ticket",
@@ -3483,14 +3483,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4664e03d8183c7b343089c294c3fe60a2ec6a3c0b210409ff6e142f46e45f4f3",
+      "hash": "sha256:2fc9a65d7c2acee07812db99f482e841dbdd25bb15197e3b42def6db55abceb4",
       "about": [
         "concept-well-rested"
       ],
       "speakers": [],
       "payload": {
         "term": "Well Rested",
-        "definition": "What a night at a settlement's Inn gives the party, until the next nightfall: every battle starts with 100 extra mana in the party pool. Resting at a camp heals but never leaves the party Well Rested.",
+        "definition": "What a night at a settlement's Inn gives the party, until the next nightfall: every battle starts with 100 extra Momentum in the party pool. Resting at a camp heals but never leaves the party Well Rested.",
         "aliases": []
       }
     },

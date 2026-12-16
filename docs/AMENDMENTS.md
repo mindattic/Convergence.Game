@@ -2375,3 +2375,26 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 **Why:** it makes what you carry in a real decision. Weapon moves (Sundering Blow, a dagger's three pip-stripping strikes, GG-T3210) are chosen in the loadout, informed by a previous loss (GG-T3236), not patched mid-fight.
 
 *(Tests: `A_weapon_cannot_be_put_on_the_bar`, `A_shattered_weapon_leaves_the_hero_bare_handed_for_the_rest_of_the_battle`, `Assign_rejects_a_weapon_entry_since_gear_is_fixed_at_battle_start`; written, not run.)*
+
+## 2026-12-16 — Player text: the bar is Momentum, Aura is lore (owner, GG-T3241)
+
+**Owner:** the one shared battle bar is called **Momentum**; "Aura" is the lore word for the Somnolith's power, which the Choir tithes. No player-facing "mana" survives.
+
+**Before:** player text called the bar, its costs and gains "mana", and the Somnolith's power was "mana" too (GG-T675).
+
+**Now (words only; ids, keys and code identifiers stay until GG-T3242):**
+- **Momentum** is a proper name, capitalised in running text ("+300 Momentum", "Not enough Momentum", "the party's Momentum bar", "Momentum charge"); the unit-card label is MOMENTUM. It is never Aura.
+- **Aura** is the lore sense only: the Somnolith gives off Aura, which imbues people and monsters; the Choir's collectors tithe it from every hold, sung up by the Lullaby; Aura is what casts magic; pay too much and you come back Hollow. Story, dialogue, codex, crawl and item lore that meant that power now say Aura ("Imbued with Flame Aura", "the tithe of Aura"). A siphon or drain foe takes Aura in its lore line and Momentum in its battle effect ("draws the Aura out of one hero ... the party bar loses 100 Momentum").
+- The glossary term **Aura** (`aether`) carries the lore sense; the term **Momentum** (`mana_bar`, alias Momentum bar) the battle sense.
+
+**Renames:**
+- Mana Potion → **Second Wind**; Ether → **Rally Draught**; Hi-Ether → **Greater Rally Draught** (their "MP" lines now restore Momentum to the party bar).
+- Mana Siphon (three abilities, the armor enchant, its tome and glossary term) → **Momentum Siphon**; Mana Pour → **Momentum Pour**; Vent Mana (a boss phase) → **Vent Momentum**; mana charge → **Momentum charge**.
+- Mana Shard (the battle pickup) → **Momentum Mote**.
+- Mana Shard / Mana Shards / Mana Shard Store (the premium currency) → **Aura Shard / Aura Shards / Aura Shard Store**; Mana Dust → **Aura Dust**; the Manasmith → **the Aurasmith**; Manafall → **Aurafall**; Mana Orb(s) and Broken Mana Orb → **Aura Orb(s)**, **Broken Aura Orb**; Mana Casks (caravan) → **Aura Casks**; Mana Waystone → **Aura Waystone**; Mana Flask → **Aura Flask**.
+- Flame / Frost / Spark / Shadow / Poison / Holy Mana (essences, and "Imbued with ... mana" on enchanted gear) → **Flame / Frost / Spark / Shadow / Poison / Holy Aura**; the quest Holy Mana for the Still → **Holy Aura for the Still**.
+- The stray old name Manalith (chapter 8 crawl) → **the Somnolith**.
+
+**Deliberate exceptions:** `{mana}` fill tokens, `ui:` key names (`mana/points`, `pincer-mana/*`, `hud/mana`, ...) and author-only context notes that cite them; every id and code identifier (`mana_potion_basic`, `ManaText`, `PartyMana`, ...), which GG-T3242 renames; developer-only validator messages (`AbilityValidator`, `ClassValidator`); "manage" and "managed" in dialogue. The design docs keep "mana" as the mechanic's working name until GG-T3242.
+
+*(Texts reworded in place with Prose drafts for each; prose_text check clean. `ArmorSetTests` asserts "+100 Momentum at battle start"; written, not run.)*

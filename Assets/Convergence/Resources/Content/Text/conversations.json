@@ -345,7 +345,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6492517b66f1206b4c0fed202673a7af2d7152e5c50422102c99f96391c199d4",
+      "hash": "sha256:5a3477e406bdede58135119901d4117ed01a8874724c5c68fcd1b70b77002d80",
       "about": [
         "class-chronomancer",
         "place-still-03"
@@ -367,7 +367,7 @@
           {
             "id": "b",
             "speaker": "$commander",
-            "line": "A glow, cyan, tank after tank. That's mana, and far more than the Lullaby needs. Where does the rest go?",
+            "line": "A glow, cyan, tank after tank. That's Aura, and far more than the Lullaby needs. Where does the rest go?",
             "next": "c"
           },
           {
@@ -435,7 +435,7 @@
       "guid": "01a20266-75fc-730b-b48c-598a1549a9b2",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:8df9939b01e91c4bb1471a7223eb2f1e2471f7cb97eacac8c93e791a6fcb63b7",
+      "hash": "sha256:d939a29531f4ee9d9e0538a626bfc96b8bafab8c9c94c536137b26d56b145b1f",
       "about": [
         "character-aetherist"
       ],
@@ -443,7 +443,7 @@
         "character-aetherist"
       ],
       "payload": {
-        "title": "Chat with the manasmith",
+        "title": "Chat with the Aurasmith",
         "start": "greet",
         "nodes": [
           {
@@ -468,7 +468,7 @@
           {
             "id": "dust",
             "speaker": "character-aetherist",
-            "line": "Crust off the Somnolith. Most of it's dead stone. A little still holds mana, and left alone it drifts home. I don't leave it alone.",
+            "line": "Crust off the Somnolith. Most of it's dead stone. A little still holds Aura, and left alone it drifts home. I don't leave it alone.",
             "next": "greet"
           },
           {
@@ -880,7 +880,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:02ac332932acb9eb88b917b8a21195909dd52a1b7eaf20d68be45f5e5a52c776",
+      "hash": "sha256:9c937ea59e63f16964db1c5bd8604bb11edcae492430532f2ca32a455a6054db",
       "about": [
         "character-blacksmith",
         "place-cave2"
@@ -902,7 +902,7 @@
           {
             "id": "b",
             "speaker": "character-blacksmith",
-            "line": "Because only Halcyon's mana opens or closes them, and yours is the last of it. He held his post twelve hundred years for someone to hand them to. Every way this ends runs through you now. I'll forge whatever you need. You choose."
+            "line": "Because only Halcyon's Aura opens or closes them, and yours is the last of it. He held his post twelve hundred years for someone to hand them to. Every way this ends runs through you now. I'll forge whatever you need. You choose."
           }
         ]
       }
@@ -913,7 +913,7 @@
       "guid": "01a1b972-6cb6-78a9-8564-56a348b37f93",
       "version": 5,
       "source": "prose",
-      "hash": "sha256:acc019981b9ff6b1b0a59cd8b2e361b2725392618c650a87e6efa47a0eb8ca7d",
+      "hash": "sha256:b5480e5e88385aeb5b112c5355dd910f3c65d99c8937cebc8e7a64ab11b7123f",
       "about": [
         "character-aetherist",
         "place-cave"
@@ -935,7 +935,7 @@
           {
             "id": "b",
             "speaker": "character-aetherist",
-            "line": "Nothing. I've weighed enough Choir mana to know a tap when I see one. It's not a support. It draws the Somnolith's mana down, and the drawing is the pull that brings it closer. The Watch knew you for one of Halcyon's. They saluted their own.",
+            "line": "Nothing. I've weighed enough Choir Aura to know a tap when I see one. It's not a support. It draws the Somnolith's Aura down, and the drawing is the pull that brings it closer. The Watch knew you for one of Halcyon's. They saluted their own.",
             "choices": [
               {
                 "text": "You looked at me differently when the Watch saluted. Tell me why.",
@@ -1221,7 +1221,7 @@
       "guid": "01a1b972-6ccc-716a-b277-9a8c297a5997",
       "version": 5,
       "source": "prose",
-      "hash": "sha256:bf19ff2dd5cdaea7ca27069be8b29fe4f64a063bc368d0976141a33ade5aff2f",
+      "hash": "sha256:6920851e7b6ef085dcce1c44bc4634cb17e87aaa13a1b7c1d5eb60e0177d46bf",
       "about": [
         "character-enchantress",
         "place-cityruins"
@@ -1243,7 +1243,7 @@
           {
             "id": "b",
             "speaker": "character-enchantress",
-            "line": "I read it while you stared. Halcyon couldn't stop the Somnolith, so it fed it to sleep and drank what spilled. Every scrap of mana in us is the Somnolith's. And you were in that room. I'm still deciding what I think of that.",
+            "line": "I read it while you stared. Halcyon couldn't stop the Somnolith, so it fed it to sleep and drank what spilled. Every scrap of Aura in us is the Somnolith's. And you were in that room. I'm still deciding what I think of that.",
             "choices": [
               {
                 "text": "And you? You saw that face as well.",
@@ -1297,7 +1297,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:01faefc298712caff56a78f07d5ebc3e8088b7a52a118f16e173134dbed2d1ae",
+      "hash": "sha256:d8c13d8ee124a928fd90cc038d304554c12b7c5107573fd6481a289174845bfc",
       "about": [
         "character-commander",
         "place-cityruins"
@@ -1372,7 +1372,7 @@
           {
             "id": "lantern",
             "speaker": "$recruit",
-            "line": "You know the road. Then you know the lanterns burn on mana, same as the neon up there. I came to see what the city does with it.",
+            "line": "You know the road. Then you know the lanterns burn on Aura, same as the neon up there. I came to see what the city does with it.",
             "next": "stair"
           },
           {
@@ -5618,7 +5618,7 @@
       "guid": "01a1b972-6ce8-73a9-9eab-6b80bd2b99b0",
       "version": 6,
       "source": "prose",
-      "hash": "sha256:f2b84bcf4cc0d3bb465ba41c0d7a6484fee166c1a37d3071df94440a864f7065",
+      "hash": "sha256:5673edf8ab15fd1f2ffafc96fdd5b50491de1de81c1372fd5e8d8bd9ecc8361a",
       "about": [
         "character-alchemist",
         "place-desert"
@@ -5640,7 +5640,7 @@
           {
             "id": "b",
             "speaker": "character-alchemist",
-            "line": "Your hand aches near them, doesn't it? That's your mana answering. Everyone's runs thin. Yours is whole. I've never seen that.",
+            "line": "Your hand aches near them, doesn't it? That's your Aura answering. Everyone's runs thin. Yours is whole. I've never seen that.",
             "choices": [
               {
                 "text": "You've watched my hand all morning. Say it.",
@@ -8096,7 +8096,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b2c6a8f2bccd2ab4cd5a41282f076f8ae3d50a149834282d3c0205f8882249b5",
+      "hash": "sha256:b73eaef0f5456a1d4f301fcd6030de480771e9fbee0aadbde120f41437754ef7",
       "about": [],
       "speakers": [
         "$commander",
@@ -8111,7 +8111,7 @@
           {
             "id": "look",
             "speaker": "$commander",
-            "line": "Three Moorfolk stand in the broken doorway, slime on their boots and dead Mana Orbs at their belts. All three orbs are glowing.",
+            "line": "Three Moorfolk stand in the broken doorway, slime on their boots and dead Aura Orbs at their belts. All three orbs are glowing.",
             "next": "knight"
           },
           {
@@ -8904,7 +8904,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f7caf79dce60a028e84dc34ecd216df846731d87e46f5b4657eb7006ae517151",
+      "hash": "sha256:75745cde8e41c5af4a2780e27bed95b04ec0e137c6f28c17d524da8c63eba6a3",
       "about": [
         "character-alchemist"
       ],
@@ -8918,7 +8918,7 @@
           {
             "id": "ask",
             "speaker": "character-alchemist",
-            "line": "The fen hags were Choir once. Now they sing mana into curses and bind them into their own claws. Three claws, and I might learn how they hold.",
+            "line": "The fen hags were Choir once. Now they sing Aura into curses and bind them into their own claws. Three claws, and I might learn how they hold.",
             "choices": [
               {
                 "text": "We'll get them.",
@@ -9039,7 +9039,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7357185e84fa5276a5590851b58d84915a223deea8775d1037c1994954290e9c",
+      "hash": "sha256:ff6838c1e252bbf087be63d8aee8bfa64bf3edc1e191cc81412bded28a81a04f",
       "about": [
         "character-alchemist"
       ],
@@ -9047,13 +9047,13 @@
         "character-alchemist"
       ],
       "payload": {
-        "title": "Holy mana",
+        "title": "Holy Aura",
         "start": "ask",
         "nodes": [
           {
             "id": "ask",
             "speaker": "character-alchemist",
-            "line": "The Still's tanks are full of tithe, and some of it's turned holy. Three vials of holy mana and I can brew something that brings people back.",
+            "line": "The Still's tanks are full of tithe, and some of it's turned holy. Three vials of holy Aura and I can brew something that brings people back.",
             "choices": [
               {
                 "text": "We'll fetch it.",
@@ -10719,7 +10719,7 @@
       "guid": "01a22a2a-8319-7272-9455-2aa9b7d4f1c9",
       "version": 1,
       "source": "prose",
-      "hash": "sha256:d2f1e974dec9d364fff317c33b640ada5f27f92062dafec5d7941801d73a455f",
+      "hash": "sha256:8df3934c0632b4536621adc10699d19ec9137df893a6177522cf9572887f50c5",
       "about": [
         "character-aetherist"
       ],
@@ -10752,7 +10752,7 @@
           {
             "id": "work",
             "speaker": "character-aetherist",
-            "line": "Weighed. Every cart of mana that came out, every cart that went up the spire. Twenty years of carts.",
+            "line": "Weighed. Every cart of Aura that came out, every cart that went up the spire. Twenty years of carts.",
             "next": "more"
           },
           {
@@ -11550,7 +11550,7 @@
       "guid": "01a22a2a-87f3-7331-8853-290afbc85733",
       "version": 1,
       "source": "prose",
-      "hash": "sha256:e1838a04222da1a185fffae81ec5224024e7f78c3f24dcaecd565616fe385d09",
+      "hash": "sha256:bfd17765b27d05b944071bb6d788b7fe31f1b33da966bbb8229d0afef2ca458d",
       "about": [
         "character-merchant"
       ],
@@ -11589,7 +11589,7 @@
           {
             "id": "lamp",
             "speaker": "character-merchant",
-            "line": "Same as everything: the Somnolith's mana. Lamps, mills, forges, all of it drinks from the thing up there, and every lamp lit pulls it a hair closer. Business is booming.",
+            "line": "Same as everything: the Somnolith's Aura. Lamps, mills, forges, all of it drinks from the thing up there, and every lamp lit pulls it a hair closer. Business is booming.",
             "next": "more"
           },
           {
@@ -13472,7 +13472,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:637ba36d05db74a7290d8622adca2c1a25949329d7a1d142c1295a647838f32d",
+      "hash": "sha256:476adc2cd1671e9a20f62ac6a405c5101b914070c9c0b5d3894a1c08b0fd3a93",
       "about": [
         "class-machinist"
       ],
@@ -13486,10 +13486,10 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Dynamo charges mana when I back a strike. Why does that matter?",
+            "line": "My Dynamo charges Momentum when I back a strike. Why does that matter?",
             "choices": [
               {
-                "text": "Because mana heals people.",
+                "text": "Because Momentum heals people.",
                 "next": "wrong"
               },
               {
@@ -13497,7 +13497,7 @@
                 "next": "wrong"
               },
               {
-                "text": "Because more mana means stronger moves sooner.",
+                "text": "Because more Momentum means stronger moves sooner.",
                 "next": "right",
                 "tags": [
                   "right-answer"
@@ -13508,12 +13508,12 @@
           {
             "id": "right",
             "speaker": "$with",
-            "line": "Right. Mana is how the big moves come out."
+            "line": "Right. Momentum is how the big moves come out."
           },
           {
             "id": "wrong",
             "speaker": "$with",
-            "line": "It matters. Mana feeds every big move we have."
+            "line": "It matters. Momentum feeds every big move we have."
           }
         ]
       }
@@ -14148,7 +14148,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5e1adc41696b4407f69cbd2df49f2353f9d917df1a712c5305e5c9a92c9a8cd8",
+      "hash": "sha256:533a3ce1df5f48a20b30cf6a36fc359d9d5babba514a556270a606c378a39a4b",
       "about": [
         "class-redmage"
       ],
@@ -14162,17 +14162,17 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Focus charges mana when I back an attack. Why should you care?",
+            "line": "My Focus charges Momentum when I back an attack. Why should you care?",
             "choices": [
               {
-                "text": "Because mana brings the strongest moves out sooner.",
+                "text": "Because Momentum brings the strongest moves out sooner.",
                 "next": "right",
                 "tags": [
                   "right-answer"
                 ]
               },
               {
-                "text": "Because mana heals.",
+                "text": "Because Momentum heals.",
                 "next": "wrong"
               },
               {
@@ -14189,7 +14189,7 @@
           {
             "id": "wrong",
             "speaker": "$with",
-            "line": "You should. Every big move runs on mana."
+            "line": "You should. Every big move runs on Momentum."
           }
         ]
       }
@@ -14304,7 +14304,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:73fe480bfbd6cf156c40c89f1b2ee12a64117c2d8a8e311910cba1137a870fd4",
+      "hash": "sha256:644b256f9cbde4f75054dbb0401d14d25035094249279d9d621dec94a8acd4f3",
       "about": [
         "class-ritualist"
       ],
@@ -14318,7 +14318,7 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Rite charges mana when I back an attack. How close must I be?",
+            "line": "My Rite charges Momentum when I back an attack. How close must I be?",
             "choices": [
               {
                 "text": "Anywhere at all.",
@@ -15084,7 +15084,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:258c2849318cbc75731a3ac4d6f7d24e6ce1d2402b69a9785a8091ae699a8666",
+      "hash": "sha256:1cdd3b4ad86b8bd07e36020f8ad8d63009c45dbe8ca8c5cf7ca537f80a96db30",
       "about": [
         "class-tinkerer"
       ],
@@ -15098,14 +15098,14 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Gadget charges mana when I back an attack. Why does that help?",
+            "line": "My Gadget charges Momentum when I back an attack. Why does that help?",
             "choices": [
               {
                 "text": "Gadgets heal people.",
                 "next": "wrong"
               },
               {
-                "text": "More mana means stronger moves, sooner.",
+                "text": "More Momentum means stronger moves, sooner.",
                 "next": "right",
                 "tags": [
                   "right-answer"
@@ -15125,7 +15125,7 @@
           {
             "id": "wrong",
             "speaker": "$with",
-            "line": "It does. Mana is how the big moves happen."
+            "line": "It does. Momentum is how the big moves happen."
           }
         ]
       }
@@ -16373,7 +16373,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3827a7bae76496c6455241e9d7888256a80abcd26d2dbbbc2ab0261d540c01c7",
+      "hash": "sha256:ee3948b72c1cead5ebad1a7b283122e60285a98a50ad32c0a38958f3e2417797",
       "about": [],
       "speakers": [
         "$vix"
@@ -16410,7 +16410,7 @@
           {
             "id": "taps",
             "speaker": "$vix",
-            "line": "Old Halcyon pipes that still run mana if you know how to open them. Neon, heat, light. The city lives on them, and we fight over every one.",
+            "line": "Old Halcyon pipes that still run Aura if you know how to open them. Neon, heat, light. The city lives on them, and we fight over every one.",
             "next": "open"
           },
           {
@@ -19111,7 +19111,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:14c9b28f42c1c8b7a60ddf2179ece67bca7eef8d4dd17c77884abfce5cb51e23",
+      "hash": "sha256:05327c6bc2dcdb99bcd38abb9bbf1f38de35cac25d0b69f69e6ade7d692a650d",
       "about": [
         "character-commander"
       ],
@@ -19169,7 +19169,7 @@
           {
             "id": "wick",
             "speaker": "$with",
-            "line": "This one's Wick. My apprentice, off the Lantern Road. Wick came to the city with me to learn what the neon does with mana. Quick hands. Better at the salves than I ever was.",
+            "line": "This one's Wick. My apprentice, off the Lantern Road. Wick came to the city with me to learn what the neon does with Aura. Quick hands. Better at the salves than I ever was.",
             "next": "thin"
           },
           {

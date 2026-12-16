@@ -58,7 +58,7 @@
   },
   {
     "Id": "mana_potion_basic",
-    "Name": "Mana Potion",
+    "Name": "Second Wind",
     "Type": "Consumable",
     "Rarity": "Common",
     "Slot": "None",
@@ -205,7 +205,7 @@
   },
   {
     "Id": "ether",
-    "Name": "Ether",
+    "Name": "Rally Draught",
     "Type": "Consumable",
     "Rarity": "Common",
     "Slot": "None",
@@ -234,7 +234,7 @@
   },
   {
     "Id": "hi_ether",
-    "Name": "Hi-Ether",
+    "Name": "Greater Rally Draught",
     "Type": "Consumable",
     "Rarity": "Uncommon",
     "Slot": "None",
@@ -1990,7 +1990,7 @@
   },
   {
     "Id": "mat_aetherite_dust",
-    "Name": "Mana Dust",
+    "Name": "Aura Dust",
     "Type": "CraftingMaterial",
     "Rarity": "Uncommon",
     "Slot": "None",
@@ -2018,7 +2018,7 @@
   },
   {
     "Id": "mat_broken_mana_orb",
-    "Name": "Broken Mana Orb",
+    "Name": "Broken Aura Orb",
     "Type": "CraftingMaterial",
     "Rarity": "Rare",
     "Slot": "None",
@@ -2046,7 +2046,7 @@
   },
   {
     "Id": "mat_diamond",
-    "Name": "Mana Shard",
+    "Name": "Aura Shard",
     "Type": "CraftingMaterial",
     "Rarity": "Epic",
     "Slot": "None",
@@ -2355,7 +2355,7 @@
   },
   {
     "Id": "mat_essence_flame",
-    "Name": "Flame Mana",
+    "Name": "Flame Aura",
     "Type": "CraftingMaterial",
     "Rarity": "Uncommon",
     "Slot": "None",
@@ -2383,7 +2383,7 @@
   },
   {
     "Id": "mat_essence_frost",
-    "Name": "Frost Mana",
+    "Name": "Frost Aura",
     "Type": "CraftingMaterial",
     "Rarity": "Uncommon",
     "Slot": "None",
@@ -2411,7 +2411,7 @@
   },
   {
     "Id": "mat_essence_spark",
-    "Name": "Spark Mana",
+    "Name": "Spark Aura",
     "Type": "CraftingMaterial",
     "Rarity": "Rare",
     "Slot": "None",
@@ -2439,7 +2439,7 @@
   },
   {
     "Id": "mat_essence_shadow",
-    "Name": "Shadow Mana",
+    "Name": "Shadow Aura",
     "Type": "CraftingMaterial",
     "Rarity": "Rare",
     "Slot": "None",
@@ -6103,7 +6103,7 @@
   },
   {
     "Id": "mat_essence_poison",
-    "Name": "Poison Mana",
+    "Name": "Poison Aura",
     "Type": "CraftingMaterial",
     "Rarity": "Uncommon",
     "Slot": "None",
@@ -6131,7 +6131,7 @@
   },
   {
     "Id": "mat_essence_holy",
-    "Name": "Holy Mana",
+    "Name": "Holy Aura",
     "Type": "CraftingMaterial",
     "Rarity": "Uncommon",
     "Slot": "None",
@@ -38232,7 +38232,7 @@
   },
   {
     "Id": "tome_mana_siphon",
-    "Name": "Tome of Mana Siphon",
+    "Name": "Tome of Momentum Siphon",
     "Type": "Tome",
     "Rarity": "Rare",
     "Slot": "None",
@@ -38525,7 +38525,7 @@
   },
   {
     "Id": "flask_arcane",
-    "Name": "Mana Flask",
+    "Name": "Aura Flask",
     "Type": "Consumable",
     "Rarity": "Common",
     "Slot": "None",

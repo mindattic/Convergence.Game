@@ -85,7 +85,7 @@
   {"Key": "character:blacksmith", "Title": "Blacksmith", "Related": []},
   {"Key": "character:enchantress", "Title": "Enchantress", "Related": []},
   {"Key": "character:merchant", "Title": "Lantern Merchant", "Related": []},
-  {"Key": "character:aetherist", "Title": "Manasmith", "Related": []},
+  {"Key": "character:aetherist", "Title": "Aurasmith", "Related": []},
   {"Key": "character:brannoc", "Related": []},
   {"Key": "character:sister-ilsabet", "Related": []},
   {"Key": "character:old-hask", "Related": []},

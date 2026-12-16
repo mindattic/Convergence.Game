@@ -632,7 +632,7 @@
   },
   {
     "Id": "mana_charge",
-    "Term": "mana charge"
+    "Term": "Momentum charge"
   },
   {
     "Id": "tamed",
@@ -700,7 +700,7 @@
   },
   {
     "Id": "aether_siphon",
-    "Term": "Mana Siphon",
+    "Term": "Momentum Siphon",
     "LinkKind": "Ability",
     "LinkId": "charge_aether_siphon"
   },
@@ -841,7 +841,7 @@
   },
   {
     "Id": "aetherite_shard",
-    "Term": "Mana Shard",
+    "Term": "Aura Shard",
     "Aliases": [
       "Mana Shards",
       "Shard",
@@ -882,11 +882,11 @@
   },
   {
     "Id": "aetherain",
-    "Term": "Manafall"
+    "Term": "Aurafall"
   },
   {
     "Id": "aether",
-    "Term": "Mana"
+    "Term": "Aura"
   },
   {
     "Id": "magic",
@@ -894,12 +894,12 @@
   },
   {
     "Id": "mana_dust",
-    "Term": "Mana Dust"
+    "Term": "Aura Dust"
   },
   {
     "Id": "mana_orb",
-    "Term": "Mana Orb",
-    "Aliases": ["Mana Orbs"]
+    "Term": "Aura Orb",
+    "Aliases": ["Aura Orbs"]
   },
   {
     "Id": "somnolith_shard",
@@ -912,8 +912,8 @@
   },
   {
     "Id": "mana_bar",
-    "Term": "Mana bar",
-    "Aliases": ["Party mana bar", "Party bar"]
+    "Term": "Momentum",
+    "Aliases": ["Momentum bar", "Party bar"]
   },
   {
     "Id": "turn_mode_any_hero_every_turn",

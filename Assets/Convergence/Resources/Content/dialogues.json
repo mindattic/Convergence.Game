@@ -29,7 +29,7 @@
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
     ],
@@ -53,7 +53,7 @@
     "Title": "Under the arches",
     "Trigger": { "Kind": "StageCleared", "Id": "cave-03" },
     "Speakers": [
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
@@ -100,7 +100,7 @@
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
@@ -123,7 +123,7 @@
     "Title": "The bottom of the drains",
     "Trigger": { "Kind": "StageCleared", "Id": "cityruins-05" },
     "Speakers": [
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
@@ -146,7 +146,7 @@
     "Trigger": { "Kind": "StageCleared", "Id": "desert-03" },
     "Speakers": [
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
@@ -243,7 +243,7 @@
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "merchant", "Next": "n2" },
@@ -267,7 +267,7 @@
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
@@ -291,7 +291,7 @@
     "Trigger": { "Kind": "StageCleared", "Id": "swamp-05" },
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
@@ -632,7 +632,7 @@
     "Title": "The dust-sifter",
     "Trigger": { "Kind": "StageCleared", "Id": "desert-02" },
     "Speakers": [
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
     ],
     "Nodes": [
@@ -789,7 +789,7 @@
     "Trigger": { "Kind": "ThemeStart", "Id": "cave" },
     "Speakers": [
       { "Id": "trusted", "Class": "$trusted" },
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "aetherist", "Next": "b" },
@@ -995,7 +995,7 @@
     "Title": "Marching north",
     "Trigger": { "Kind": "StageStart", "Id": "desert-04" },
     "Speakers": [
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "aetherist", "Next": "b" },
@@ -1059,7 +1059,7 @@
     "Trigger": { "Kind": "StageCleared", "Id": "swamp-01" },
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
       { "Id": "hail", "Speaker": "enchantress", "Next": "know" },
@@ -1207,10 +1207,10 @@
   },
   {
     "Id": "camp_aetherist_chat",
-    "Title": "Chat with the manasmith",
+    "Title": "Chat with the Aurasmith",
     "Trigger": { "Kind": "Talk", "Id": "npc:aetherist" },
     "Speakers": [
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
       {
@@ -3334,7 +3334,7 @@
   },
   {
     "Id": "quest_offer_holy_essence",
-    "Title": "Holy mana",
+    "Title": "Holy Aura",
     "Trigger": { "Kind": "Talk", "Id": "npc:alchemist" },
     "Conditions": [ { "Type": "QuestAvailable", "Id": "q_holy_essence" } ],
     "Speakers": [ { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" } ],
@@ -6056,7 +6056,7 @@
     "Trigger": { "Kind": "Talk", "Id": "npc:aetherist" },
     "Once": true,
     "Speakers": [
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
       {
@@ -6086,7 +6086,7 @@
     "Trigger": { "Kind": "Talk", "Id": "npc:aetherist" },
     "Once": true,
     "Speakers": [
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
       {
@@ -6116,7 +6116,7 @@
     "Trigger": { "Kind": "Talk", "Id": "npc:aetherist" },
     "Once": true,
     "Speakers": [
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
       {
@@ -6330,7 +6330,7 @@
     "Speakers": [
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }

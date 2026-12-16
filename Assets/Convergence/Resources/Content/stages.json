@@ -6546,7 +6546,7 @@
     "Music": "Battle",
     "IsTest": false,
     "Seed": 13153,
-    "Intro": "Commander, everything we do fills our one mana bar. Spend it on spells, and tap anything to read it.",
+    "Intro": "Commander, everything we do fills our one Momentum bar. Spend it on spells, and tap anything to read it.",
     "Lessons": [
       { "Id": "spell", "Wave": 0, "FocusRole": "Healer" },
       { "Id": "read", "Wave": 1 }
@@ -6593,7 +6593,7 @@
     "Music": "Battle",
     "IsTest": false,
     "Seed": 13161,
-    "Intro": "Commander, the slimes want the mana leaking off you. Trap one between two of us and we both strike.",
+    "Intro": "Commander, the slimes want the Aura leaking off you. Trap one between two of us and we both strike.",
     "PartySize": 2,
     "Lessons": [
       { "Id": "pincer", "Wave": 0 },

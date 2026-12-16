@@ -161,12 +161,12 @@ rows `ui:pause-dev/*` (GG-T3162). The camp coach is `ui:camp-coach/*` (station, 
 Skill points, repair, potion, Codex, equip, Sunder and tome lessons, their captions and the camp station tips;
 `camp-coach/station/<id>/title|text`), with the default lesson kicker `ui:coach/lesson` (GG-T3163).
 The camp vendors (GG-T3165): each vendor page's name, service rows, captions and Talk line `ui:vendor/<vendor>/*`
-(`aetherist`, `alchemist`, `blacksmith`, `enchantress`, `merchant`; the Manasmith's Buy and Refine pages too), shared
+(`aetherist`, `alchemist`, `blacksmith`, `enchantress`, `merchant`; the Aurasmith's Buy and Refine pages too), shared
 vendor labels `ui:vendor/max|costs|needs`, the station verbs `ui:camp/verb/brew|enchant|craft|learn` (row labels,
 recipe chips and buttons, camp tip captions), the Summon Circle tile `ui:camp/tile/summon-circle` and the Craft and
 Journal buttons `ui:camp/group/craft|journal`; tile and button names stay in code, and the coach's Tap captions read
 the same keys as the tiles.
-The rest of the camp vendor screens (GG-T3170): shared vendor lines `ui:vendor/*` (`build`, `build-name`, `build-cost`, `spend`, `verb-what`, `need-ingredients|materials`, `coming-later`, `opens`, `needs-rank`, `requires-rank`, `needs-facility`, `have-line`, `missing`, `pick-recipe`), the Blacksmith's salvage and repair lines `ui:vendor/blacksmith/*`, the Enchantress screen `ui:vendor/enchantress/*`, the Manasmith's rate note `ui:vendor/aetherist/rate|rate-shards`, the shop `ui:shop/*`, and the shared vendor rows `ui:vendor/row/buy|sell|talk|exit` (also the Buy and Sell page titles and commits), looked up by row id; singular and plural lines are separate keys.
+The rest of the camp vendor screens (GG-T3170): shared vendor lines `ui:vendor/*` (`build`, `build-name`, `build-cost`, `spend`, `verb-what`, `need-ingredients|materials`, `coming-later`, `opens`, `needs-rank`, `requires-rank`, `needs-facility`, `have-line`, `missing`, `pick-recipe`), the Blacksmith's salvage and repair lines `ui:vendor/blacksmith/*`, the Enchantress screen `ui:vendor/enchantress/*`, the Aurasmith's rate note `ui:vendor/aetherist/rate|rate-shards`, the shop `ui:shop/*`, and the shared vendor rows `ui:vendor/row/buy|sell|talk|exit` (also the Buy and Sell page titles and commits), looked up by row id; singular and plural lines are separate keys.
 The camp journal screens and tile labels (GG-T3173): the bounty board `ui:bounty/*`, the Crucible `ui:crucible/*`, the Bestiary `ui:bestiary/*`, the Caravan `ui:caravan/*`, the camp tiles `ui:camp/tile/*` (also the Bounties, Crucible, Bestiary and Caravan titles; the keeper tiles read `ui:vendor/<vendor>/name`) and their values `ui:camp/value/*`, read by Meta's CampMenu through `ContentDb.Ui`, and the vendor captions `ui:vendor/nothing-to-say|talk-to|exit-camp|exit-settlement`, filled by the App's VendorPage where Meta leaves them null; ids stay in code.
 The front door (GG-T3166): shared buttons `ui:common/*` (`cancel`, `skip`, `continue`, `play`, `equip`, `equipped`; `common/open` as before), Character select `ui:charselect/*`, the Credits `ui:credits/*`, the demo's full-game page and chapter list `ui:demo/*` (what the demo skipped `demo/skipped/<id>` and `/tip`, read by id), the Pioneer card `ui:pioneer/*`, save slots `ui:saves/*`, the new-game question `ui:newgame/*`, the Title menu `ui:title/*`, About `ui:about/*` and Create Profile `ui:profile/create*`; tip and element ids stay in code.
 The hub (GG-T3180): shared `ui:common/done|cant|level|begin`; the Camp page, banner, menu, caravan cast (`hub/cast/<dest>/role|service`, read by destination id) and meals `ui:hub/*`; the settlement section `ui:settlement/*`; RegionScreen's rest toasts `ui:region/cant-rest|rested`; the stage card and Journey list `ui:stage/*`. Reuses `camp/tile/*`, `camp/value/set-up-camp` and `battle/back`.
@@ -199,9 +199,9 @@ status names `ui:status/*`, Abilities sheet slot states `ui:abilities/ready*|non
 pause menu `ui:pause/*`. Counts that read differently for one keep a `-one` twin (`panel/tap-move-one`).
 The battle callouts and floats (GG-T3168): board callouts `ui:callout/*`, the Choir `ui:choir/*`, combo rank
 `ui:combo/rank`, taming `ui:tame/*`, wanderers `ui:wanderer/*`, tempo `ui:tempo/*`, neutrals `ui:recruit/*`, region
-rules and hazards `ui:region/*`, wave banners and floats `ui:wave/*`, mana gain sources `ui:mint/*`, turn lines
+rules and hazards `ui:region/*`, wave banners and floats `ui:wave/*`, Momentum gain sources `ui:mint/*`, turn lines
 `ui:turn/*` and foe casts `ui:cast/*`.
-Its second part (GG-T3172): pincer cards, callouts, feed and mana lines `ui:pincer/*` and `ui:pincer-mana/*`, foe
+Its second part (GG-T3172): pincer cards, callouts, feed and Momentum lines `ui:pincer/*` and `ui:pincer-mana/*`, foe
 action labels `ui:beat/*`, the intent line `ui:intent/*`, drag and turn banners `ui:input/*`, sheet, card and
 examine lines `ui:inspect/*`, outcome tags `ui:outcome/*` and the amplifier's lines `ui:amp/*`.
 Its third part (GG-T3174): bounty lines `ui:bounty/*`, support lines `ui:support/*`, shard lines `ui:shard/*`,
@@ -248,7 +248,9 @@ owner's canon, "the Somnolith" (2026-11-21, amended GG-T577), which retires "Und
 canon itself is Prose's UniverseCanon sections for `gridgame` (preamble, GG-SOMNOLITH, GG-ONE-LIGHT, GG-WHY-NOW,
 GG-PEOPLES, GG-ARC), written with `prose --set-canon-section` (no approval step); `Data/Prose/canon/` is the staging copy.
 
-**Canon is Prose-authored.** The Somnolith, mana, the Choir and its orders (the Red Seal, the Bulwark, the Kiln Guard),
+**Momentum and Aura (GG-T3241, owner 2026-12-16).** Player text names the one shared battle bar **Momentum**, a proper name capitalised in running text ("+300 Momentum", "Not enough Momentum"), and never calls it mana or Aura. **Aura** is lore only: the Somnolith gives off Aura, which imbues people and monsters; the Choir's collectors tithe it from every hold, sung up by the Lullaby; Aura is what casts magic; pay too much and you come back Hollow. Story, dialogue, codex and item lore say Aura; battle effects say Momentum. Keys and `{mana}` tokens keep their old names until the code rename (GG-T3242). The renamed items and terms are listed in [AMENDMENTS.md](AMENDMENTS.md).
+
+**Canon is Prose-authored.** The Somnolith, Aura (once mana), the Choir and its orders (the Red Seal, the Bulwark, the Kiln Guard),
 the Watch, the Infernalists, the tithe, the Hollow, the Anchors, the Arks, the reservoir, the Bloom, the Hierarch (the
 Choir's human leader, the villain), the party ("the Crew") and Saltmoss were created in Prose with its own authoring
 tools, not the interchange file, so a pruning push never retires them. They are tagged `DECIDED`; the Hierarch

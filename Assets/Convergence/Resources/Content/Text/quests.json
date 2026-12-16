@@ -270,7 +270,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ad3f3e257684f8832605749637c3e902aac110497dae514b9038f9050d101bf9",
+      "hash": "sha256:d89ba4a6c5a68f58a317ed0f55d2522e3f5a869b090e3cee7ea5e3625c6f33e6",
       "about": [
         "character-alchemist",
         "place-swamp"
@@ -278,7 +278,7 @@
       "speakers": [],
       "payload": {
         "title": "The Hag's Hand",
-        "brief": "The fen hags were Choir once. Now they sing mana into curses and bind them into their own claws, where they hold. Three claws, and the alchemist might learn how.",
+        "brief": "The fen hags were Choir once. Now they sing Aura into curses and bind them into their own claws, where they hold. Three claws, and the alchemist might learn how.",
         "giver": "character-alchemist",
         "complete": "Bound in the bone itself. Ugly, but it holds. Here -- the first thing I've made that'll survive the worst the fen can sing."
       }
@@ -327,15 +327,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:402e8398d7eb255b25eca8788b13d2eefb70ef37fcf6dc36646c4d232921ac3e",
+      "hash": "sha256:8fae45c4aa2b37a64f46beda4b6e77b8dbd24b2d9df42e22aeb6d0ab1201601d",
       "about": [
         "character-alchemist",
         "place-cave"
       ],
       "speakers": [],
       "payload": {
-        "title": "Holy Mana for the Still",
-        "brief": "Some of the tithe in the Still's tanks has turned holy. The alchemist needs two vials of holy mana to brew something that brings people back.",
+        "title": "Holy Aura for the Still",
+        "brief": "Some of the tithe in the Still's tanks has turned holy. The alchemist needs two vials of holy Aura to brew something that brings people back.",
         "giver": "character-alchemist",
         "complete": "Two vials. Handle them gently; they remember who they were."
       }
