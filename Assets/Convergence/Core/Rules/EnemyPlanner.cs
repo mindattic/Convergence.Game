@@ -25,18 +25,9 @@ namespace Convergence.Core.Rules
             return enemy.CanPincer ? Targeting.Threat : Targeting.Closest;
         }
 
-        public static string Describe(Targeting t)
-        {
-            switch (t)
-            {
-                case Targeting.Weakest: return "Hunts the weakest hero";
-                case Targeting.Threat: return "Goes after your hardest hitter";
-                case Targeting.Squishy: return "Targets the most fragile hero";
-                case Targeting.Erratic: return "Attacks at random";
-                case Targeting.Caster: return "Hunts your spellcasters";
-                default: return "Attacks whoever is closest";
-            }
-        }
+        /// <summary>Who the enemy goes for, worded ui:planner/targeting/&lt;targeting&gt; (Auto reads as Closest, GG-T3200).</summary>
+        public static string Describe(ContentDb c, Targeting t) =>
+            c.Ui("planner/targeting/" + (t == Targeting.Auto ? Targeting.Closest : t).ToString().ToLowerInvariant());
 
         /// <summary>The hero this enemy wants, among all living heroes.</summary>
         public static Unit PickTarget(BattleState s, Unit enemy) => PickFrom(s, enemy, s.LivingList(Team.Hero));
@@ -96,34 +87,8 @@ namespace Convergence.Core.Rules
             }
         }
 
-        /// <summary>The brain in a few words (§14.6) — shown on the enemy card and in the bestiary.</summary>
-        public static string DescribeBrain(Brain b)
-        {
-            switch (b)
-            {
-                case Brain.Pack: return "Hunts in packs, keeping close to its kin";
-                case Brain.Ambusher: return "Lies in wait until a hero comes within 2 tiles";
-                case Brain.Skirmisher: return "Strikes, then darts away";
-                case Brain.Kiter: return "Keeps its distance to cast or shoot";
-                case Brain.Guardian: return "Guards its most valuable ally";
-                case Brain.Berserker: return "Charges headlong, fearing no flank";
-                case Brain.Scavenger: return "Picks off the wounded and flees when hurt";
-                case Brain.Trapper: return "Hangs back to mine the approach";
-                case Brain.Sluggish: return "Moves only every other turn";
-                case Brain.Hopper: return "Leaps two tiles at a time, over anything";
-                case Brain.Blinker: return "Blinks beside its prey every other turn";
-                case Brain.Burrower: return "Tunnels under the board and surfaces beside its target";
-                case Brain.Bomber: return "Dives into crowds of heroes";
-                case Brain.Medic: return "Stays by its wounded allies";
-                case Brain.Commander: return "Directs from behind its line";
-                case Brain.Duelist: return "Seeks one-on-one fights, avoids being outnumbered";
-                case Brain.Stalker: return "Slips past the front line to reach your casters";
-                case Brain.Sentinel: return "Never moves";
-                case Brain.Relentless: return "Never retreats, whatever its wounds";
-                case Brain.Flee: return "Bolts from every hero, never cornered by choice";
-                default: return "Closes in on its prey";
-            }
-        }
+        /// <summary>The brain in a few words (§14.6) — shown on the enemy card and in the bestiary; ui:planner/brain/&lt;brain&gt; (GG-T3200).</summary>
+        public static string DescribeBrain(ContentDb c, Brain b) => c.Ui("planner/brain/" + b.ToString().ToLowerInvariant());
 
         private static bool Evasive(Brain b) => b == Brain.Commander || b == Brain.Trapper || b == Brain.Kiter || b == Brain.Medic;
 

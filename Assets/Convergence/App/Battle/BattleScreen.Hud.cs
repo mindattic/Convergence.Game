@@ -151,7 +151,7 @@ namespace Convergence.App
             coinLabel = Ui.GoldReadout(currencies, 0); // GG-T2409: the one gold readout; SyncCoins writes the live count
         }
 
-        private string GoalText => InCrucible ? UiText.Get("hud/crucible-goal") : State.Stage.GoalText();
+        private string GoalText => InCrucible ? UiText.Get("hud/crucible-goal") : State.Stage.GoalText(App.Content);
 
         /// <summary>GG-T2402 (owner): whether this fight's goal is its own (a scripted withdrawal, the Crucible); the default,
         /// "Defeat every foe", is never shown on the stage line or the first wave's billboard.</summary>
@@ -636,7 +636,7 @@ namespace Convergence.App
                 Ui.Text(cast != null ? UiText.Get("hud/charging", ("ability", App.Content.TryAbility(cast.AbilityId)?.Name)) : n < 0 ? UiText.Get("hud/frozen") : n == 0 ? UiText.Get("hud/acts-next") : UiText.Get("hud/acts-in", ("n", n)), "small warn", col);
                 if (know >= BestiaryKnowledge.Abilities)
                 {
-                    var mind = Ui.Text($"{EnemyPlanner.DescribeBrain(u.Def.Brain)} · {EnemyPlanner.Describe(EnemyPlanner.TargetingOf(u)).ToLowerInvariant()}", "tiny dim", col);
+                    var mind = Ui.Text($"{EnemyPlanner.DescribeBrain(App.Content, u.Def.Brain)} · {EnemyPlanner.Describe(App.Content, EnemyPlanner.TargetingOf(u)).ToLowerInvariant()}", "tiny dim", col);
                     mind.name = "enemy-brain";
                     mind.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
                 }

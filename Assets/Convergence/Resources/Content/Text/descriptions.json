@@ -28801,6 +28801,48 @@
         "context": "Abilities sheet arranger button"
       }
     },
+    "ui:action/move": {
+      "key": "ui:action/move",
+      "id": "description-ui-action-move",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1f8d83891359b8c6b964a4db19491f336d0582c37cad5957501cc7ff563c47a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move",
+        "context": "Battle: the name of a hero's move as an action"
+      }
+    },
+    "ui:action/shield": {
+      "key": "ui:action/shield",
+      "id": "description-ui-action-shield",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:720ff7183dcc62d0db757e7d07a171bd3991156f8dfcd5300ee55c913175e483",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shield",
+        "context": "Battle: the name of the party raising its shield as an action"
+      }
+    },
+    "ui:action/talk": {
+      "key": "ui:action/talk",
+      "id": "description-ui-action-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ea62a72f202dd8793ddc2cd0f11e1ec861775e41e69fa684a1d12fb413f0edac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Talk",
+        "context": "Battle banner after a hero's name: the hero talks to a recruitable foe"
+      }
+    },
     "ui:aim/allies": {
       "key": "ui:aim/allies",
       "id": "description-ui-aim-allies",
@@ -35675,6 +35717,34 @@
         "context": "dialogue bond chip, one hero's Trust"
       }
     },
+    "ui:domesticate/why/already-with-you": {
+      "key": "ui:domesticate/why/already-with-you",
+      "id": "description-ui-domesticate-why-already-with-you",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f1539c3df32a2828a96a7a91127580e6649cf49400bc95f531a0fa7e5dcd5cf8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already with you",
+        "context": "Taming offer refused: that monster already travels with you"
+      }
+    },
+    "ui:domesticate/why/no-such-monster": {
+      "key": "ui:domesticate/why/no-such-monster",
+      "id": "description-ui-domesticate-why-no-such-monster",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:266509f62cf5884a820855a3415cb1c284e9590776296f536c2cc01e9f98088f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No such monster",
+        "context": "Taming offer refused: the monster isn't in the content"
+      }
+    },
     "ui:drill/empty": {
       "key": "ui:drill/empty",
       "id": "description-ui-drill-empty",
@@ -35883,6 +35953,118 @@
       "payload": {
         "short": "Type a comment first.",
         "context": "toast: sending an empty feedback note"
+      }
+    },
+    "ui:goal/blows": {
+      "key": "ui:goal/blows",
+      "id": "description-ui-goal-blows",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:412ff2b1a0fb441649817a70f610d73d01629aef3ffd994f814be659e4203e9a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} blows",
+        "context": "Count in a battle goal: {n} blows against the plate"
+      }
+    },
+    "ui:goal/defeat-every-foe": {
+      "key": "ui:goal/defeat-every-foe",
+      "id": "description-ui-goal-defeat-every-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c09d64ca518e2ab80fe93d30c9efe20d7eb73d235ef4bb2fdceae0837eceffc0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Defeat every foe",
+        "context": "Battle top bar and first wave billboard: the goal of an ordinary battle"
+      }
+    },
+    "ui:goal/hold-out": {
+      "key": "ui:goal/hold-out",
+      "id": "description-ui-goal-hold-out",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:84e30d342d93110b354ffaa8c96171e7bfaaba587da4b650b28a6bc8ac4c411b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hold out {turns}",
+        "context": "Battle goal of a scripted withdrawal after some turns; {turns} is goal/one-turn or goal/turns"
+      }
+    },
+    "ui:goal/one-blow": {
+      "key": "ui:goal/one-blow",
+      "id": "description-ui-goal-one-blow",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ddbe15ec94994f245cadc00f78cec8d64b00c93239ca6b8dfd767f4bef1a8768",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "1 blow",
+        "context": "Count in a battle goal: one blow against the plate"
+      }
+    },
+    "ui:goal/one-turn": {
+      "key": "ui:goal/one-turn",
+      "id": "description-ui-goal-one-turn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:57392e86f05f61164947148947cd2712fde61334b405203d4294cc22c08f48f1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "1 turn",
+        "context": "Count in a battle goal: one turn to hold out"
+      }
+    },
+    "ui:goal/test-plate": {
+      "key": "ui:goal/test-plate",
+      "id": "description-ui-goal-test-plate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f1bef1674c7a66dea21b2d0775440bcb092e145487c9601913f3bfb82108e0f2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Test the plate: {blows}",
+        "context": "Battle goal of a scripted withdrawal after blows clang off unyielding plate; {blows} is goal/one-blow or goal/blows"
+      }
+    },
+    "ui:goal/test-plate-or-hold": {
+      "key": "ui:goal/test-plate-or-hold",
+      "id": "description-ui-goal-test-plate-or-hold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b5521196ad495b110e84359cb44d2aa10f214b06de8221a2b91ab8cd9beba9b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Test the plate: {blows} or {turns}",
+        "context": "Battle goal of a scripted withdrawal with both triggers; {blows} is goal/one-blow or goal/blows, {turns} goal/one-turn or goal/turns"
+      }
+    },
+    "ui:goal/turns": {
+      "key": "ui:goal/turns",
+      "id": "description-ui-goal-turns",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03045d5ba75fed7cae43704cc4046527d830cac084a37a1c35926a5df1cc011c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} turns",
+        "context": "Count in a battle goal: {n} turns to hold out"
       }
     },
     "ui:guest/guest": {
@@ -42449,6 +42631,384 @@
       "payload": {
         "short": "Yours to wear",
         "context": "Pioneer frame caption"
+      }
+    },
+    "ui:planner/brain/ambusher": {
+      "key": "ui:planner/brain/ambusher",
+      "id": "description-ui-planner-brain-ambusher",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:523fb551fd34e25f84d13469b4729ab71f9c14faa349c1eb1fc385cdb4a9898a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lies in wait until a hero comes within 2 tiles",
+        "context": "Enemy card and bestiary: how a Ambusher-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/berserker": {
+      "key": "ui:planner/brain/berserker",
+      "id": "description-ui-planner-brain-berserker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5438ed4679e6065a3365d5ae12b2f46f8c86bf15db907b083ee4ac1597d83f66",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Charges headlong, fearing no flank",
+        "context": "Enemy card and bestiary: how a Berserker-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/blinker": {
+      "key": "ui:planner/brain/blinker",
+      "id": "description-ui-planner-brain-blinker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4feccf730d206a0b2a26c8394758d1efe4102ca7973f5e1fcaecdb1e52bb99fb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Blinks beside its prey every other turn",
+        "context": "Enemy card and bestiary: how a Blinker-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/bomber": {
+      "key": "ui:planner/brain/bomber",
+      "id": "description-ui-planner-brain-bomber",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c7bd23574a38825b020db6e7f4eeb2d029923694b2980ab8aeff340b6707d390",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Dives into crowds of heroes",
+        "context": "Enemy card and bestiary: how a Bomber-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/burrower": {
+      "key": "ui:planner/brain/burrower",
+      "id": "description-ui-planner-brain-burrower",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9dbbf063b0b7a044218b5e4af0fe452a83abd77c7a98469dc4c8427189ab3f8f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tunnels under the board and surfaces beside its target",
+        "context": "Enemy card and bestiary: how a Burrower-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/commander": {
+      "key": "ui:planner/brain/commander",
+      "id": "description-ui-planner-brain-commander",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:20a7f674f5586cd77432fc1a6eed5c08d4f9933dca38e070502dfc27cf3ef454",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Directs from behind its line",
+        "context": "Enemy card and bestiary: how a Commander-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/duelist": {
+      "key": "ui:planner/brain/duelist",
+      "id": "description-ui-planner-brain-duelist",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:12cb9e379ad63279a587c57644bd5456f9297de0a61bbaa880bbafb955cc3382",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Seeks one-on-one fights, avoids being outnumbered",
+        "context": "Enemy card and bestiary: how a Duelist-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/flee": {
+      "key": "ui:planner/brain/flee",
+      "id": "description-ui-planner-brain-flee",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f071d106d1b628b49233a12f3068fb51b8e589a5a8c138ad0c596afe59e31df5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bolts from every hero, never cornered by choice",
+        "context": "Enemy card and bestiary: how a Flee-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/guardian": {
+      "key": "ui:planner/brain/guardian",
+      "id": "description-ui-planner-brain-guardian",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:88928956657374bf9cd43e5e6a866bce3a9fb53e3f11d7f621cdf77a1064c661",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Guards its most valuable ally",
+        "context": "Enemy card and bestiary: how a Guardian-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/hopper": {
+      "key": "ui:planner/brain/hopper",
+      "id": "description-ui-planner-brain-hopper",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:473a5340131684cac55faf25731a1ec307d827ba0089839e87e4ee09813790a1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Leaps two tiles at a time, over anything",
+        "context": "Enemy card and bestiary: how a Hopper-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/hunter": {
+      "key": "ui:planner/brain/hunter",
+      "id": "description-ui-planner-brain-hunter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f3d6e18672d1c30185b3814b3333df595ef7b8302bd31b67e8955a2d5fa9f2e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Closes in on its prey",
+        "context": "Enemy card and bestiary: how a Hunter-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/kiter": {
+      "key": "ui:planner/brain/kiter",
+      "id": "description-ui-planner-brain-kiter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7a8223abc3784444b777a495c7a3c237a27ddd8c2cc58d1c9d72924e69b4e76f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Keeps its distance to cast or shoot",
+        "context": "Enemy card and bestiary: how a Kiter-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/medic": {
+      "key": "ui:planner/brain/medic",
+      "id": "description-ui-planner-brain-medic",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e39ba7cd33695145fb750f2680c48bbe8caaa9c07dd424325e1935dba250288",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stays by its wounded allies",
+        "context": "Enemy card and bestiary: how a Medic-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/pack": {
+      "key": "ui:planner/brain/pack",
+      "id": "description-ui-planner-brain-pack",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fff4586094e77d6d9772c6d5c0539029b3a4f665cba8a4835d0b8989eb2ea2e2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hunts in packs, keeping close to its kin",
+        "context": "Enemy card and bestiary: how a Pack-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/relentless": {
+      "key": "ui:planner/brain/relentless",
+      "id": "description-ui-planner-brain-relentless",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b6286369dd6e6df4bbc3a6e334837df70504977c27b4ba0b261e2f084d9ba39",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Never retreats, whatever its wounds",
+        "context": "Enemy card and bestiary: how a Relentless-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/scavenger": {
+      "key": "ui:planner/brain/scavenger",
+      "id": "description-ui-planner-brain-scavenger",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7ff8535650e0ba5dd17e48e656816dbf31a9e8b1bdf22015a3d466c0889b0cee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Picks off the wounded and flees when hurt",
+        "context": "Enemy card and bestiary: how a Scavenger-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/sentinel": {
+      "key": "ui:planner/brain/sentinel",
+      "id": "description-ui-planner-brain-sentinel",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8b646a5b2d7c855585db65fd685b577057a74a5aa492e7db07c13ffc8b1e17c9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Never moves",
+        "context": "Enemy card and bestiary: how a Sentinel-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/skirmisher": {
+      "key": "ui:planner/brain/skirmisher",
+      "id": "description-ui-planner-brain-skirmisher",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2428345cbfc59f7ca822fdfe02670508817dba73ffbcb16d6182f81586c9c10b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Strikes, then darts away",
+        "context": "Enemy card and bestiary: how a Skirmisher-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/sluggish": {
+      "key": "ui:planner/brain/sluggish",
+      "id": "description-ui-planner-brain-sluggish",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d2368df53924b86625545fd042cdbd8a4abd4366510e865fa0d08ef86256d801",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Moves only every other turn",
+        "context": "Enemy card and bestiary: how a Sluggish-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/stalker": {
+      "key": "ui:planner/brain/stalker",
+      "id": "description-ui-planner-brain-stalker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1f8ae5e8dc35cb6cf8a946f6e11449f68403b2655c8e8d8d062b14f3ea293b9a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slips past the front line to reach your casters",
+        "context": "Enemy card and bestiary: how a Stalker-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/brain/trapper": {
+      "key": "ui:planner/brain/trapper",
+      "id": "description-ui-planner-brain-trapper",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:63c9264ec945c89cfa7e5446da2f30397e36314d8466ebc1c8df6be0cd6861c8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hangs back to mine the approach",
+        "context": "Enemy card and bestiary: how a Trapper-brained enemy moves and decides"
+      }
+    },
+    "ui:planner/targeting/caster": {
+      "key": "ui:planner/targeting/caster",
+      "id": "description-ui-planner-targeting-caster",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5f39fc8a05d547551bda56fe63b9c2056f25cda4216318e2425f7c5dd4e41ea7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hunts your spellcasters",
+        "context": "Enemy card and bestiary: who this enemy goes for (Caster targeting)"
+      }
+    },
+    "ui:planner/targeting/closest": {
+      "key": "ui:planner/targeting/closest",
+      "id": "description-ui-planner-targeting-closest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03fb4a0fd4089f1b6a9a66df462d3e70f1f3ad8bfed2af05245d12b2ddd52544",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Attacks whoever is closest",
+        "context": "Enemy card and bestiary: who this enemy goes for (Closest targeting)"
+      }
+    },
+    "ui:planner/targeting/erratic": {
+      "key": "ui:planner/targeting/erratic",
+      "id": "description-ui-planner-targeting-erratic",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:25908fd00e89fc6ca5fa61d4ad6748092107182e4e0eaaaf939946cec2136a42",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Attacks at random",
+        "context": "Enemy card and bestiary: who this enemy goes for (Erratic targeting)"
+      }
+    },
+    "ui:planner/targeting/squishy": {
+      "key": "ui:planner/targeting/squishy",
+      "id": "description-ui-planner-targeting-squishy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b6d56ebc9c29a112b059de2f63fde32bfbd346d029802d1b23f33a85bbb8c954",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Targets the most fragile hero",
+        "context": "Enemy card and bestiary: who this enemy goes for (Squishy targeting)"
+      }
+    },
+    "ui:planner/targeting/threat": {
+      "key": "ui:planner/targeting/threat",
+      "id": "description-ui-planner-targeting-threat",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93709b594c58521d95daa4dc3358376c15489c3be493214800c2b31937334479",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Goes after your hardest hitter",
+        "context": "Enemy card and bestiary: who this enemy goes for (Threat targeting)"
+      }
+    },
+    "ui:planner/targeting/weakest": {
+      "key": "ui:planner/targeting/weakest",
+      "id": "description-ui-planner-targeting-weakest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:775d890f87cfed9e542397fe6ed3f11d6c92e3e6244db3d6f85074a6d6c36aba",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hunts the weakest hero",
+        "context": "Enemy card and bestiary: who this enemy goes for (Weakest targeting)"
       }
     },
     "ui:profile/choose": {
@@ -54335,6 +54895,90 @@
       "payload": {
         "short": "v{version}",
         "context": "Title corner tag"
+      }
+    },
+    "ui:tome/why/already-knows": {
+      "key": "ui:tome/why/already-knows",
+      "id": "description-ui-tome-why-already-knows",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:15211520fb381dc1459eb33b51618186604cb79ed1fa421687db374a59332009",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already knows it",
+        "context": "Tome refused: the hero already knows the ability"
+      }
+    },
+    "ui:tome/why/cant-cast": {
+      "key": "ui:tome/why/cant-cast",
+      "id": "description-ui-tome-why-cant-cast",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1a78e2a4524bc4b6cd4803236a3da1692bb3c77a477eef74347cd6bcb9769dbb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{class} can't cast {name}",
+        "context": "Tome refused: the hero's class can't cast this spell; {class} the class name, {name} the spell"
+      }
+    },
+    "ui:tome/why/no-such-hero": {
+      "key": "ui:tome/why/no-such-hero",
+      "id": "description-ui-tome-why-no-such-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ab878746537d59cb510f40db5ff43e6e1b860f765470f081ea1b8038e1268597",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No such hero",
+        "context": "Tome refused: the hero isn't in the roster"
+      }
+    },
+    "ui:tome/why/not-a-tome": {
+      "key": "ui:tome/why/not-a-tome",
+      "id": "description-ui-tome-why-not-a-tome",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a845a2cbd28c359eaf02dab7d2929b402bcfdbfc98a351678560d83d7d9cfc92",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not a tome",
+        "context": "Tome refused: the item isn't a Tome"
+      }
+    },
+    "ui:tome/why/only-for": {
+      "key": "ui:tome/why/only-for",
+      "id": "description-ui-tome-why-only-for",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7a4ec37005722c26fb97a2851fc2d99f52247ff60ed86226040069801fa4b6f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Only {classes} can learn it",
+        "context": "Tome refused: only these classes or roles may learn it; {classes} joined with /"
+      }
+    },
+    "ui:tome/why/tamed-cant-read": {
+      "key": "ui:tome/why/tamed-cant-read",
+      "id": "description-ui-tome-why-tamed-cant-read",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:281127f68cceb080b1e7c6136e5f707a2f2ed4ee63f484bc140fec7289574318",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A tamed monster can't read",
+        "context": "Tome refused: a tamed monster can't learn from a Tome"
       }
     },
     "ui:travel/ahead": {

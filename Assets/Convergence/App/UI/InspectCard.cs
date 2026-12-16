@@ -415,7 +415,7 @@ namespace Convergence.App
                 }
                 if (knowledge >= BestiaryKnowledge.Abilities)
                 {
-                    var mind = Line(body, $"{EnemyPlanner.DescribeBrain(u.Def.Brain)} · {EnemyPlanner.Describe(EnemyPlanner.TargetingOf(u)).ToLowerInvariant()}", "t-caption", Palette.TextDim);
+                    var mind = Line(body, $"{EnemyPlanner.DescribeBrain(GameApp.I.Content, u.Def.Brain)} · {EnemyPlanner.Describe(GameApp.I.Content, EnemyPlanner.TargetingOf(u)).ToLowerInvariant()}", "t-caption", Palette.TextDim);
                     mind.style.marginTop = Space.S8;
                 }
                 if (u.HasPlate) Line(body, $"Armor plate {u.PlateHp}/{u.PlateMax} — strike from the sides, or break it head-on", "t-caption", Palette.Info);

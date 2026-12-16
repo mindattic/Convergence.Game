@@ -89,13 +89,14 @@ namespace Convergence.Meta
         {
             var item = c.TryItem(itemId);
             var a = RewardCatalog.TaughtBy(c, item);
-            if (a == null) return "Not a tome";
+            if (a == null) return c.Ui("tome/why/not-a-tome");
             var h = s.Hero(heroId);
             var cls = c.TryClass(heroId);
-            if (h == null || cls == null) return "No such hero";
-            if (h.Domesticated) return "A tamed monster can't read"; // GG-T303
-            if (PassiveLoadout.IsInnate(c, h, a.Id) || h.Known.Contains(a.Id)) return "Already knows it";
-            if (!RewardCatalog.AllowedFor(a, cls)) return a.Kind == AbilityKind.Spell ? $"{cls.Name} can't cast {a.Name}" : $"Only {string.Join("/", a.LearnableBy)} can learn it";
+            if (h == null || cls == null) return c.Ui("tome/why/no-such-hero");
+            if (h.Domesticated) return c.Ui("tome/why/tamed-cant-read"); // GG-T303
+            if (PassiveLoadout.IsInnate(c, h, a.Id) || h.Known.Contains(a.Id)) return c.Ui("tome/why/already-knows");
+            if (!RewardCatalog.AllowedFor(a, cls)) return a.Kind == AbilityKind.Spell ? c.Ui("tome/why/cant-cast", ("class", cls.Name), ("name", a.Name))
+                : c.Ui("tome/why/only-for", ("classes", string.Join("/", a.LearnableBy)));
             return null;
         }
 

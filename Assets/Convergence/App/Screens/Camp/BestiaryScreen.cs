@@ -186,8 +186,8 @@ namespace Convergence.App
                     Ui.Name(ab.Name, chip);
                     InspectCard.Attach(chip, b => InspectCard.Ability(b, ab), tap: true); // GG-T450: chips have no other tap
                 }
-                Ui.Para(Convergence.Core.Rules.EnemyPlanner.Describe(d.Targeting != Targeting.Auto ? d.Targeting : d.BaseStats.Intelligence >= 14 ? Targeting.Weakest : d.Tags.Contains("Sentient") ? Targeting.Threat : Targeting.Closest), w, "warn");
-                Ui.Para(Convergence.Core.Rules.EnemyPlanner.DescribeBrain(d.Brain), w);
+                Ui.Para(Convergence.Core.Rules.EnemyPlanner.Describe(C, d.Targeting != Targeting.Auto ? d.Targeting : d.BaseStats.Intelligence >= 14 ? Targeting.Weakest : d.Tags.Contains("Sentient") ? Targeting.Threat : Targeting.Closest), w, "warn");
+                Ui.Para(Convergence.Core.Rules.EnemyPlanner.DescribeBrain(C, d.Brain), w);
             }
             var hint = BestiaryKnowledge.Hint(e);
             if (hint != null) Ui.Para(hint, w, "dim").name = "beast-hint";

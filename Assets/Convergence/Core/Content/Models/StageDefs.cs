@@ -99,17 +99,18 @@ namespace Convergence.Core.Content
         public WithdrawDef Withdraw;
 
         /// <summary>GG-T1951 (§9.0): what ends this fight, in the Commander's words, for the top bar and the first wave's
-        /// billboard. A scripted withdrawal names its own triggers; every other stage is won by clearing its waves.</summary>
-        public string GoalText()
+        /// billboard. A scripted withdrawal names its own triggers; every other stage is won by clearing its waves. Worded ui:goal/* (GG-T3200).</summary>
+        public string GoalText(ContentDb c)
         {
             var w = Withdraw;
-            if (w == null) return "Defeat every foe";
-            if (w.AfterPlateClangs > 0 && w.AfterTurns > 0) return $"Test the plate: {Blows(w.AfterPlateClangs)} or {Turns(w.AfterTurns)}";
-            return w.AfterPlateClangs > 0 ? $"Test the plate: {Blows(w.AfterPlateClangs)}" : $"Hold out {Turns(w.AfterTurns)}";
+            if (w == null) return c.Ui("goal/defeat-every-foe");
+            if (w.AfterPlateClangs > 0 && w.AfterTurns > 0)
+                return c.Ui("goal/test-plate-or-hold", ("blows", Blows(c, w.AfterPlateClangs)), ("turns", Turns(c, w.AfterTurns)));
+            return w.AfterPlateClangs > 0 ? c.Ui("goal/test-plate", ("blows", Blows(c, w.AfterPlateClangs))) : c.Ui("goal/hold-out", ("turns", Turns(c, w.AfterTurns)));
         }
 
-        private static string Blows(int n) => n == 1 ? "1 blow" : $"{n} blows";
-        private static string Turns(int n) => n == 1 ? "1 turn" : $"{n} turns";
+        private static string Blows(ContentDb c, int n) => n == 1 ? c.Ui("goal/one-blow") : c.Ui("goal/blows", ("n", n));
+        private static string Turns(ContentDb c, int n) => n == 1 ? c.Ui("goal/one-turn") : c.Ui("goal/turns", ("n", n));
     }
 
     /// <summary>GG-T2070: when a stage's scripted withdrawal comes, and the line the party says to the Commander as it falls

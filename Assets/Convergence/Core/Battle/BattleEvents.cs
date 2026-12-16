@@ -36,8 +36,10 @@ namespace Convergence.Core.Battle
 
     public sealed class ActionBeganEvent : BattleEvent
     {
-        public int ActorId; public string Label;
-        public override string ToString() => $"ActionBegan {ActorId} '{Label}'";
+        /// <summary>Label is the ability's name; a move, shield or talk has no ability and sets Id instead ("move", "shield",
+        /// "talk"), worded ui:action/&lt;id&gt; (GG-T3200).</summary>
+        public int ActorId; public string Label; public string Id;
+        public override string ToString() => $"ActionBegan {ActorId} '{Label ?? Id}'";
     }
 
     /// <summary>GG-T188 (§2.0): the held hero's turn ran out — the next enemy icon reached ACT, so the hero was dropped

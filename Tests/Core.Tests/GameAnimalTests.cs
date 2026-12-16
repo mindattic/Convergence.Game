@@ -39,7 +39,7 @@ namespace Convergence.Tests
             Assert.That(db.Classes.Values.Count(c => c.HasTag("GameAnimal")), Is.EqualTo(50), "an even 50 game animals");
             var problems = ContentLoader.Validate(db).Where(p => Animals.Any(a => p.Contains($"class {a}:") || p.Contains($"droptable {a}"))).ToList();
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
-            Assert.That(EnemyPlanner.DescribeBrain(Brain.Flee), Is.Not.EqualTo(EnemyPlanner.DescribeBrain(Brain.Hunter)));
+            Assert.That(EnemyPlanner.DescribeBrain(db, Brain.Flee), Is.Not.EqualTo(EnemyPlanner.DescribeBrain(db, Brain.Hunter)));
         }
 
         [Test]

@@ -33,7 +33,7 @@ namespace Convergence.Core.Battle
             int waveBefore = S.Wave;
             // GG-T188 (§2.0): a hold that ran the whole turn window was a forced drop — the turn ends either way.
             bool timeUp = BattleEngine.IsTimeUp(S, m.HeldSeconds);
-            Emit(new ActionBeganEvent { ActorId = hero.Id, Label = "Move" });
+            Emit(new ActionBeganEvent { ActorId = hero.Id, Id = "move" });
             if (timeUp) Emit(new TurnTimeUpEvent { HeroId = hero.Id, HeldSeconds = m.HeldSeconds });
             var taken = new List<Coord>();
             WalkPath(hero, m.Path, taken);

@@ -47,8 +47,8 @@ namespace Convergence.Meta
         public static string WhyNot(ContentDb c, SaveData s, Offer o)
         {
             var def = o == null ? null : c.TryClass(o.ClassId);
-            if (def == null || def.Team != Team.Enemy) return "No such monster";
-            if (s.Hero(o.ClassId) != null) return "Already with you";
+            if (def == null || def.Team != Team.Enemy) return c.Ui("domesticate/why/no-such-monster");
+            if (s.Hero(o.ClassId) != null) return c.Ui("domesticate/why/already-with-you");
             return null;
         }
 

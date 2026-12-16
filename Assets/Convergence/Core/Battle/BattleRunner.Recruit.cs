@@ -78,7 +78,7 @@ namespace Convergence.Core.Battle
                 return false;
             }
 
-            Emit(new ActionBeganEvent { ActorId = hero.Id, Label = "Talk" });
+            Emit(new ActionBeganEvent { ActorId = hero.Id, Id = "talk" });
             int gold = target.Recruitable.GoldAsked;
             if (gold > 0) S.Results.CoinsSpent += gold;
             target.Team = Team.Hero;

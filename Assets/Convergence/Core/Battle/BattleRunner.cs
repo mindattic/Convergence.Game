@@ -437,7 +437,7 @@ namespace Convergence.Core.Battle
 
         private bool DoShield(ShieldCommand cmd)
         {
-            Emit(new ActionBeganEvent { ActorId = -1, Label = "Shield" });
+            Emit(new ActionBeganEvent { ActorId = -1, Id = "shield" });
             var prot = C.TryBuff(BattleConfig.ShieldBuffId);
             if (prot != null)
                 foreach (var h in TurnRules.GuardProtects(S)) ApplyBuff(h, prot, prot.Duration); // GG-T1075: the mode's

@@ -158,13 +158,13 @@ namespace Convergence.App
 
         private IEnumerator Animate(BattleEvent e)
         {
-            if (e is ActionBeganEvent began) lastActionLabel = began.Label; // what granted the mana (GG-T405)
+            if (e is ActionBeganEvent began) lastActionLabel = began.Id != null ? UiText.Get("action/" + began.Id) : began.Label; // what granted the mana (GG-T405)
             switch (e)
             {
-                case ActionBeganEvent a when a.ActorId >= 0 && a.Label != "Move":
-                    ShowBanner(UiText.Get("battle/actor-action", ("name", State.UnitById(a.ActorId)?.Name), ("action", a.Label)));
+                case ActionBeganEvent a when a.ActorId >= 0 && a.Id != "move":
+                    ShowBanner(UiText.Get("battle/actor-action", ("name", State.UnitById(a.ActorId)?.Name), ("action", lastActionLabel)));
                     return Tween.Wait(Timing.Quick);
-                case ActionBeganEvent a when a.Label == "Shield":
+                case ActionBeganEvent a when a.Id == "shield":
                     ShowBanner(UiText.Get("battle/shields-up"));
                     App.Audio.Sfx("battle.cast");
                     return Tween.Wait(Timing.Standard);
