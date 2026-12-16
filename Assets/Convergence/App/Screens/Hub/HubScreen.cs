@@ -44,7 +44,7 @@ namespace Convergence.App
             SyncTravelLoop();
             // Paywall jobs left running when the app closed land now (§25.18), unless one is playing out on screen.
             if (App.Overlay.Q(TimedJobView.VeilName) == null)
-                foreach (var done in Paywall.FinishReady(c, s, DateTime.UtcNow)) { App.Toast(done.Message ?? "Done"); App.Persist(); }
+                foreach (var done in Paywall.FinishReady(c, s, DateTime.UtcNow)) { App.Toast(done.Message ?? UiText.Get("common/done")); App.Persist(); }
             var bg = Ui.El("fill", root);
             // GG-T2469: a theme with road plates shows the road going by (moving only on the road); any other keeps its backdrop.
             string theme = ThemeFor(c, s);
@@ -94,7 +94,7 @@ namespace Convergence.App
                 thumb.style.position = Position.Absolute;
                 thumb.style.left = thumb.style.top = Space.S16;
                 ring.Add(new HpRing(hp / (float)u.MaxHp, thumb, Space.S16));
-                Ui.Caption($"Lv {u.Level}", slot, "gold");
+                Ui.Caption(UiText.Get("common/level", ("n", u.Level)), slot, "gold");
                 MercenaryCamp.Tag(s, id, slot);
                 Ui.Tappable(slot, () => App.Router.Push(new StatusScreen(id)), "ui.select");
             }
@@ -135,7 +135,7 @@ namespace Convergence.App
             {
                 // GG-T2771 (§34.5): camped at a settlement the rest is a night at its Inn, which leaves the party Well Rested.
                 bool innHere = !road && SettlementHere(c, s) != null;
-                var rest = RowIcon.IconButton(road ? "Set up camp" : innHere ? "Rest at the Inn" : "Rest", RowKind.Station, Rest, "btn--small", modeRow, true, Art.UiIcon("hub-inn"));
+                var rest = RowIcon.IconButton(road ? UiText.Get("camp/value/set-up-camp") : innHere ? UiText.Get("hub/rest-inn") : UiText.Get("camp/tile/rest"), RowKind.Station, Rest, "btn--small", modeRow, true, Art.UiIcon("hub-inn"));
                 rest.name = "camp-inn";
                 rest.style.marginLeft = Space.S16;
                 // GG-T2740 (§34.3): setting up camp on the road spends a Camp Kit; with none the button is dimmed (no tap,
@@ -152,7 +152,7 @@ namespace Convergence.App
             bool wellRested = CampRestService.WellRestedMana(s) > 0;
             if (wellRested)
             {
-                var rested = Ui.Note($"Well Rested: {s.WellRested} stage{(s.WellRested == 1 ? "" : "s")} left", banner); // GG-T2680: counted per stage fought
+                var rested = Ui.Note(UiText.Get(s.WellRested == 1 ? "hub/well-rested-one" : "hub/well-rested", ("n", s.WellRested)), banner); // GG-T2680: counted per stage fought
                 rested.name = "camp-well-rested";
                 TermTip(rested, "well-rested");
             }
@@ -165,7 +165,7 @@ namespace Convergence.App
             // GG-T2618 (§34.3.1): camped, the visit ends with Break camp: the caravan takes the road and the region list opens.
             if (!road && RegionScreen.NextRegion(c, s) != null)
             {
-                var brk = RowIcon.IconButton("Break camp", RowKind.Place, BreakCamp, "btn--small", modeRow, true, Art.UiIcon("hub-stage-select"));
+                var brk = RowIcon.IconButton(UiText.Get("hub/break-camp"), RowKind.Place, BreakCamp, "btn--small", modeRow, true, Art.UiIcon("hub-stage-select"));
                 brk.name = "camp-break";
                 brk.style.marginLeft = Space.S16;
             }
@@ -175,7 +175,7 @@ namespace Convergence.App
             if (Features.Caravan && CampUnlocks.CaravanOpen(s))
             {
                 var gossip = Ui.Panel(page, null, false, "camp-gossip");
-                Ui.Caption("Around the wagons", gossip, "dim");
+                Ui.Caption(UiText.Get("hub/gossip"), gossip, "dim");
                 CaravanScreen.BarkLine(c, s, gossip);
             }
 
@@ -189,7 +189,7 @@ namespace Convergence.App
                 int ready = SeasonPass.Claimable(c, s, DiamondExchange.Wallet, DateTime.UtcNow);
                 int tier = s.Pass != null && string.Equals(s.Pass.Season, season.Id, StringComparison.OrdinalIgnoreCase) ? SeasonPass.Tier(season, s.Pass.Xp) : 0;
                 var card = Ui.Window(null, page);
-                var row = Ui.MenuRow("Season Pass", ready > 0 ? $"! {ready} to claim" : $"Tier {tier}/{season.Tiers.Count}", () => App.Router.Push(new SeasonPassScreen()), card);
+                var row = Ui.MenuRow(UiText.Get("hub/season-pass"), ready > 0 ? UiText.Get("hub/season-claim", ("n", ready)) : UiText.Get("hub/season-tier", ("n", tier), ("max", season.Tiers.Count)), () => App.Router.Push(new SeasonPassScreen()), card);
                 row.name = "camp-season-pass";
                 var icon = row.KindIcon(RowKind.Quest);
                 if (ready > 0) RowIcon.Badge(icon, RowKind.New, "camp-new"); // GG-T2767
@@ -213,19 +213,19 @@ namespace Convergence.App
             string next = NextStage(c, s);
             var adv = Dest(CampMenu.Campaign);
             var st = next != null ? c.TryStage(next) : null;
-            Ui.Section("Next", campaign);
+            Ui.Section(UiText.Get("hub/next"), campaign);
             if (st != null)
             {
                 var title = Ui.Heading(st.Name, campaign);
                 title.name = "camp-next";
-                Ui.Caption($"Recommended Lv {Progression.StageRecommendedLevel(c, s, st)}", campaign, "dim");
+                Ui.Caption(UiText.Get("hub/recommended", ("n", Progression.StageRecommendedLevel(c, s, st))), campaign, "dim");
             }
-            Ui.Caption($"{TimeSpan.FromSeconds(s.PlaySeconds):h\\:mm\\:ss} · Cleared {s.ClearedStages.Count(id => c.Stages.ContainsKey(id) && !c.Stage(id).IsTest)}/{c.CampaignStages().Count}", campaign, "dim");
-            if (s.NewGamePlus > 0) Ui.Caption($"New Game+ {s.NewGamePlus}", campaign, "gold");
+            Ui.Caption(UiText.Get("hub/progress", ("time", TimeSpan.FromSeconds(s.PlaySeconds).ToString(@"h\:mm\:ss")), ("n", s.ClearedStages.Count(id => c.Stages.ContainsKey(id) && !c.Stage(id).IsTest)), ("max", c.CampaignStages().Count)), campaign, "dim");
+            if (s.NewGamePlus > 0) Ui.Caption(UiText.Get("camp/tile/new-game-plus", ("n", s.NewGamePlus)), campaign, "gold");
             var ngp = Dest(CampMenu.NewGamePlus);
             if (ngp != null)
             {
-                var ngpRow = Ui.MenuRow(ngp.Label, "", () => Confirm.Show("Start New Game+? Keep your heroes, gear and gold; the campaign restarts with enemies 10 levels stronger.", "Begin", () =>
+                var ngpRow = Ui.MenuRow(ngp.Label, "", () => Confirm.Show(UiText.Get("hub/ngp-ask"), UiText.Get("common/begin"), () =>
                 {
                     var r = Progression.StartNewGamePlus(App.Content, App.Save);
                     App.Toast(r.Message);
@@ -239,7 +239,7 @@ namespace Convergence.App
             // The card's one filled button closes it, lowest on the body, so it sits in the thumb zone (GG-T2085).
             // GG-T1739: while a region map places the next stage, Continue opens that map (its node card enters the stage).
             bool fight = next != null && RegionScreen.NextRegion(c, s) == null; // GG-T2608: Continue opens the region list
-            var cont = RowIcon.IconButton(fight ? "Fight" : adv?.Label ?? "Journey", fight ? RowKind.Enter : RowKind.Place, () =>
+            var cont = RowIcon.IconButton(fight ? UiText.Get("hub/fight") : adv?.Label ?? UiText.Get("camp/tile/journey"), fight ? RowKind.Enter : RowKind.Place, () =>
             {
                 if (fight) StageLauncher.Launch(next, false);
                 else App.Router.Push(Ui.CampaignPage(App.Content, App.Save));
@@ -247,7 +247,7 @@ namespace Convergence.App
             cont.name = "camp-continue";
             cont.style.marginTop = Space.S16;
             if (fight && !RestedPool.Exempt(s))
-                Ui.Caption($"Costs {RestedPool.LaunchCost} Stamina", campaign, "dim").name = "camp-fight-cost";
+                Ui.Caption(UiText.Get("hub/fight-cost", ("n", RestedPool.LaunchCost)), campaign, "dim").name = "camp-fight-cost";
 
             // The tiles are the two groups the nav has no tab for (GG-T1963): Craft and Journal, each opening a CampGroupScreen of
             // its members (GG-T1613). Every destination keeps its old Camp row name as a hidden full-size marker, so camp tips,
@@ -299,16 +299,16 @@ namespace Convergence.App
             veil.name = "camp-menu-veil";
             veil.pickingMode = PickingMode.Position;
             Ui.SafeArea(veil); // GG-T2835
-            var w = Ui.Window("Menu", veil);
+            var w = Ui.Window(UiText.Get("hub/menu"), veil);
             w.style.width = Length.Percent(72);
             void Close() => veil.RemoveFromHierarchy();
-            var settings = Ui.MenuRow("Settings", "", () => { Close(); App.Router.Push(new SettingsScreen()); }, w);
+            var settings = Ui.MenuRow(UiText.Get("camp/tile/settings"), "", () => { Close(); App.Router.Push(new SettingsScreen()); }, w);
             settings.name = "camp-settings";
             settings.KindIcon(RowKind.Settings);
-            var quit = Ui.MenuRow("Save & Quit", "", () => { Close(); Confirm.Show("Save and return to the title?", "Quit", ToTitle); }, w);
+            var quit = Ui.MenuRow(UiText.Get("camp/tile/quit"), "", () => { Close(); Confirm.Show(UiText.Get("hub/quit-ask"), UiText.Get("hub/quit"), ToTitle); }, w);
             quit.name = "camp-save-&-quit";
             quit.KindIcon(RowKind.Quit);
-            Ui.MenuRow("Resume", "", Close, w).KindIcon(RowKind.Enter);
+            Ui.MenuRow(UiText.Get("hub/resume"), "", Close, w).KindIcon(RowKind.Enter);
             Ui.Select(settings);
         }
 
@@ -334,8 +334,8 @@ namespace Convergence.App
         internal static string ModeLine(SaveData s, int wounded, bool innOpen, bool respecOpen)
         {
             // GG-T2618: camped names the visit's way out; existing callers read the "Camped" lead.
-            if (!TravelRules.OnTheRoad(s)) return respecOpen ? "Camped · Respec heroes on Talents" : "Camped · Break camp to take the road";
-            if (wounded > 0) return $"On the road · {wounded} {(wounded == 1 ? "hero" : "heroes")} wounded" + (innOpen ? " · Set up camp to heal" : "");
+            if (!TravelRules.OnTheRoad(s)) return UiText.Get(respecOpen ? "hub/camped-respec" : "hub/camped");
+            if (wounded > 0) return UiText.Get("hub/road-wounded" + (wounded == 1 ? "-one" : "") + (innOpen ? "-heal" : ""), ("n", wounded));
             int n = TravelRules.StartMana(s);
             return n == 0 ? UiText.Get("hub/road-wounds") : UiText.Get("hub/road-mana-wounds", ("mana", ManaText.Points(n)));
         }
@@ -373,16 +373,10 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>GG-T2684: the vendors who travel with the caravan, in hub order: (destination id, role, the service
-        /// they unlock). A UI label each; the keeper's own blurb (Prose <c>npc:&lt;id&gt;</c>) is the card's long-press.</summary>
-        internal static readonly (string Dest, string Role, string Service)[] Cast =
-        {
-            (CampMenu.Shop, "Lantern Road trader", "Buy and sell"),
-            (CampMenu.Blacksmith, "Free Hold armourer", "Forge and mend"),
-            (CampMenu.Alchemist, "Splice-cutter", "Brew potions"),
-            (CampMenu.Aetherist, "Choir defector", "Refine shards"),
-            (CampMenu.Enchantress, "Choir runaway", "Enchant gear"),
-        };
+        /// <summary>GG-T2684: the vendors who travel with the caravan, in hub order, by destination id; each reads its role
+        /// and the service it unlocks from <c>ui:hub/cast/&lt;id&gt;/role|service</c>. The keeper's own blurb (Prose
+        /// <c>npc:&lt;id&gt;</c>) is the card's long-press.</summary>
+        internal static readonly string[] Cast = { CampMenu.Shop, CampMenu.Blacksmith, CampMenu.Alchemist, CampMenu.Aetherist, CampMenu.Enchantress };
 
         /// <summary>GG-T2684: the camped hub's caravan window: a cast card per vendor (portrait, name, role, service) that
         /// opens their page once joined; a vendor not yet met is a dark silhouette reading "Joins at &lt;entry&gt;".</summary>
@@ -392,11 +386,12 @@ namespace Convergence.App
             var w = Ui.Window(null, page);
             w.name = "camp-cast";
             w.style.flexShrink = 0;
-            Ui.Section("The caravan", w);
+            Ui.Section(UiText.Get("hub/caravan"), w);
             var grid = Ui.El("row", w);
             grid.style.flexWrap = Wrap.Wrap;
-            foreach (var (destId, role, service) in Cast)
+            foreach (var destId in Cast)
             {
+                string role = UiText.Get("hub/cast/" + destId + "/role"), service = UiText.Get("hub/cast/" + destId + "/service");
                 var d = dests.FirstOrDefault(x => x.Id == destId);
                 if (d == null || d.Npc == null) continue;
                 bool joined = CampUnlocks.NpcOpen(App.Save, d.Npc);
@@ -515,8 +510,7 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T2740: why Set up camp is refused on the road with no Camp Kit, in plain words.</summary>
-        internal const string NoKitLine = "No Camp Kit, so you can't set up camp out here. You get one the first time you enter a region, " +
-            "one for clearing every 5th stage of a region, and sometimes one from replaying a stage you've cleared.";
+        internal static string NoKitLine => UiText.Get("hub/no-kit");
 
         /// <summary>GG-T2771: the Settlement entry the party is camped at in the region it travels, else null.</summary>
         private static EntryDef SettlementHere(ContentDb c, SaveData s)
@@ -551,10 +545,10 @@ namespace Convergence.App
                 : CampRestService.Rest(s, out _);
             // GG-T2687: the Inn's lead keeps what the rest said after it (the true wounds healed, what was restocked)
             if (settlement != null && r.Ok)
-                r = Result.Success("A night at the Inn: the party is fully rested and Well Rested"
+                r = Result.Success(UiText.Get("hub/inn-rested")
                     + (r.Message != null && r.Message.StartsWith(Checkpoints.RestedLine) ? r.Message.Substring(Checkpoints.RestedLine.Length) : ""));
             int left = CampKits.Count(s);
-            App.Toast(placing && r.Ok ? $"Camp made ({left} Camp Kit{(left == 1 ? "" : "s")} left). {r.Message}" : r.Message);
+            App.Toast(placing && r.Ok ? UiText.Get(left == 1 ? "hub/camp-made-one" : "hub/camp-made", ("n", left), ("message", r.Message)) : r.Message);
             App.Audio.Sfx(r.Ok ? "battle.heal" : "ui.error");
             if (r.Ok) { App.Persist(); Refresh(); }
         }
@@ -573,7 +567,7 @@ namespace Convergence.App
         /// <summary>GG-T1335: Back at the hub root asks before it saves and goes to the Title; a second Back answers Cancel.</summary>
         public override bool OnBack()
         {
-            Confirm.Show("Return to the title? Your progress is saved.", "Title", ToTitle);
+            Confirm.Show(UiText.Get("hub/title-ask"), UiText.Get("hub/title"), ToTitle);
             return false;
         }
 
@@ -604,19 +598,19 @@ namespace Convergence.App
             line.AddToClassList("btn");
             if (Meals.Malnourished(s)) line.AddToClassList("warn");
             banner.Add(line);
-            Ui.TapTip(line, new GlossaryEntry { Id = "meal", Term = "Meals", Text = $"The party eats its chosen meal at each rest with Food (an Inn feeds it free). A meal's edge lasts {Meals.FedBattles} battles; {Meals.MalnourishedAfter} battles without one leaves the party Malnourished (-2 to every stat). Tap to choose the next meal." }, true);
+            Ui.TapTip(line, new GlossaryEntry { Id = "meal", Term = UiText.Get("hub/meals"), Text = UiText.Get("hub/meals-tip", ("n", Meals.FedBattles), ("after", Meals.MalnourishedAfter)) }, true);
         }
 
         /// <summary>GG-T2983: picks the meal for the next rest.</summary>
         private void MealSheet(ContentDb c, SaveData s)
         {
             var sheet = Ui.Sheet("camp-meal-sheet");
-            Ui.Para("Choose the next meal", sheet, "heading");
+            Ui.Para(UiText.Get("hub/meal-choose"), sheet, "heading");
             foreach (var m in c.MealOrder)
             {
                 string id = m.Id;
                 bool picked = string.Equals(Meals.Chosen(c, s)?.Id, id, System.StringComparison.OrdinalIgnoreCase);
-                var row = Ui.MenuRow(m.Name, picked ? "Chosen" : m.Effect, () =>
+                var row = Ui.MenuRow(m.Name, picked ? UiText.Get("hub/meal-chosen") : m.Effect, () =>
                 {
                     Meals.Choose(s, id);
                     App.Persist();
@@ -624,7 +618,7 @@ namespace Convergence.App
                     App.Router.Replace(new HubScreen());
                 }, sheet);
                 row.name = "camp-meal-" + id;
-                Ui.TapTip(row, new GlossaryEntry { Id = "meal-" + id, Term = m.Name, Text = m.Effect + $". Eaten at the next rest; lasts {Meals.FedBattles} battles." }, true);
+                Ui.TapTip(row, new GlossaryEntry { Id = "meal-" + id, Term = m.Name, Text = UiText.Get("hub/meal-tip", ("effect", m.Effect), ("n", Meals.FedBattles)) }, true);
             }
         }
 }

@@ -24,13 +24,13 @@ namespace Convergence.App
         public StageConfirmScreen(string stageId) { this.stageId = stageId; }
 
         public override string Id => "stage-confirm";
-        protected override string Title => "Battle";
+        protected override string Title => UiText.Get("stage/battle");
         protected override string Backdrop => C.ThemeOf(stageId)?.Id ?? HubScreen.ThemeFor(C, S);
 
         protected override void BuildBody(VisualElement body)
         {
             var st = C.TryStage(stageId);
-            if (st == null) { Ui.Empty("That stage is gone.", Ui.Panel(body)); Foot(body, false, "That stage is gone."); return; }
+            if (st == null) { Ui.Empty(UiText.Get("stage/gone"), Ui.Panel(body)); Foot(body, false, UiText.Get("stage/gone")); return; }
             var theme = C.ThemeOf(stageId);
             var stages = C.CampaignStages();
             int index = stages.FindIndex(x => x.Id == stageId);
@@ -46,21 +46,21 @@ namespace Convergence.App
             Ui.Heading(st.Name, titles, "gold").name = "stage-confirm-name";
             if (theme != null) Ui.Caption(theme.Name, titles, "dim");
             RowIcon.Badge(top.KindIcon(RowKind.Stage, theme?.Id), cleared ? RowKind.Cleared : RowKind.New, cleared ? "cleared" : "new"); // GG-T2767
-            if (theme != null && k >= 0) Ui.Field("Battle", $"{k + 1} of {theme.Stages.Count}", info);
-            Ui.Field("Waves", st.Waves.Count.ToString(), info);
+            if (theme != null && k >= 0) Ui.Field(UiText.Get("stage/battle"), UiText.Get("stage/battle-n", ("n", k + 1), ("max", theme.Stages.Count)), info);
+            Ui.Field(UiText.Get("stage/waves"), st.Waves.Count.ToString(), info);
             // The level BattleFactory.Build fights it at (a postgame stage's LevelOverride, else the curve; GG-T70).
-            Ui.Field("Enemy level", $"Lv {st.LevelOverride ?? Progression.RecommendedLevel(Math.Max(0, index))}", info);
-            Ui.Field("State", cleared ? (k > 0 ? "Cleared · hunt" : "Cleared") : "New", info, cleared ? null : "gold", "stage-confirm-state");
-            if (theme != null) Ui.Field("Travel", TravelRules.OnTheRoad(S) ? HubScreen.TravelLine(S) : "Sets out from camp", info, null, "stage-confirm-travel"); // GG-T1786
-            if (!RestedPool.Exempt(S)) Ui.Field("Stamina", $"Costs {RestedPool.LaunchCost} (have {S.Rested.Points}/{RestedPool.Max})", info, null, "stage-confirm-rested");
+            Ui.Field(UiText.Get("stage/enemy-level"), UiText.Get("common/level", ("n", st.LevelOverride ?? Progression.RecommendedLevel(Math.Max(0, index)))), info);
+            Ui.Field(UiText.Get("stage/state"), cleared ? (k > 0 ? UiText.Get("stage/cleared-hunt") : UiText.Get("stage/cleared")) : UiText.Get("stage/new"), info, cleared ? null : "gold", "stage-confirm-state");
+            if (theme != null) Ui.Field(UiText.Get("stage/travel"), TravelRules.OnTheRoad(S) ? HubScreen.TravelLine(S) : UiText.Get("stage/sets-out"), info, null, "stage-confirm-travel"); // GG-T1786
+            if (!RestedPool.Exempt(S)) Ui.Field(UiText.Get("stage/stamina"), UiText.Get("stage/stamina-cost", ("n", RestedPool.LaunchCost), ("have", S.Rested.Points), ("max", RestedPool.Max)), info, null, "stage-confirm-rested");
             if (Features.Bounties)
             {
                 var bounties = Bounties.OnStage(C, S, stageId);
-                if (bounties.Count > 0) Ui.Field("Bounty", string.Join(", ", bounties.Select(b => b.Name)), info, "gold", "stage-confirm-bounty");
+                if (bounties.Count > 0) Ui.Field(UiText.Get("stage/bounty"), string.Join(", ", bounties.Select(b => b.Name)), info, "gold", "stage-confirm-bounty");
             }
 
             // Who is going into battle: the active party, each with face, name, role, level and HP.
-            var party = Ui.ListPanel(body, $"Into battle {S.Party.Count}/{Progression.MaxPartySize}", "stage-confirm-party");
+            var party = Ui.ListPanel(body, UiText.Get("stage/party", ("n", S.Party.Count), ("max", Progression.MaxPartySize)), "stage-confirm-party");
             foreach (var id in S.Party)
             {
                 var h = S.Hero(id);
@@ -72,14 +72,14 @@ namespace Convergence.App
                 var meta = Ui.El("row", col);
                 meta.style.alignItems = Align.Center;
                 Ui.Margin(Ui.RoleBadge(Ui.RoleOf(h, def), meta), left: Space.S0);
-                Ui.Margin(Ui.Caption($"Lv {u.Level}  HP {hp}/{u.MaxHp}", meta, hp < u.MaxHp ? "warn" : "dim"), left: Space.S8);
+                Ui.Margin(Ui.Caption(UiText.Get("stage/hero-line", ("level", u.Level), ("hp", hp), ("max", u.MaxHp)), meta, hp < u.MaxHp ? "warn" : "dim"), left: Space.S8);
             }
-            if (S.Party.Count == 0) Ui.Empty("No one is in the party.", party);
-            RowIcon.IconButton("Change party", RowKind.Hero, () => App.Router.Push(new PartyScreen()), "btn--small", Ui.Actions(party)).name = "stage-party-change";
+            if (S.Party.Count == 0) Ui.Empty(UiText.Get("stage/no-party"), party);
+            RowIcon.IconButton(UiText.Get("stage/change-party"), RowKind.Hero, () => App.Router.Push(new PartyScreen()), "btn--small", Ui.Actions(party)).name = "stage-party-change";
 
             bool can = index < 0 || Progression.IsStageUnlocked(C, S, index);
-            string why = can ? null : "Locked";
-            if (can && S.Party.Count == 0) { can = false; why = "Put someone in the party first."; }
+            string why = can ? null : UiText.Get("stage/locked");
+            if (can && S.Party.Count == 0) { can = false; why = UiText.Get("stage/party-first"); }
             Foot(body, can, why);
         }
 
@@ -87,11 +87,11 @@ namespace Convergence.App
         private void Foot(VisualElement body, bool can, string why)
         {
             var foot = Ui.Footer(body, "stage-confirm-footer");
-            RowIcon.IconButton("Back", RowKind.Back, () => App.Router.Back(), "btn--small", foot).name = "stage-back";
+            RowIcon.IconButton(UiText.Get("battle/back"), RowKind.Back, () => App.Router.Back(), "btn--small", foot).name = "stage-back";
             var mid = Ui.El("col grow", foot);
             mid.style.flexShrink = 1; mid.style.minWidth = 0;
             if (!can && !string.IsNullOrEmpty(why)) Ui.Para(why, mid, "bad").name = "stage-enter-why";
-            var enter = RowIcon.IconButton("Enter", RowKind.Enter, () => StageLauncher.Launch(stageId, true), "btn--primary", foot);
+            var enter = RowIcon.IconButton(UiText.Get("stage/enter"), RowKind.Enter, () => StageLauncher.Launch(stageId, true), "btn--primary", foot);
             enter.name = "stage-enter";
             Ui.SetEnabled(enter, can);
         }

@@ -14,7 +14,7 @@ namespace Convergence.App
     public sealed class StageSelectScreen : HubPage
     {
         public override string Id => "stages";
-        protected override string Title => "Journey";
+        protected override string Title => UiText.Get("camp/tile/journey");
         protected override string Backdrop => HubScreen.ThemeFor(C, S);
 
         /// <summary>GG-T388 (owner 2026-11-16: "a simple stage select which allows you to travel to and from previous battles
@@ -33,7 +33,7 @@ namespace Convergence.App
                 {
                     var line = Ui.El("row", b);
                     line.style.alignItems = Align.Center;
-                    Ui.Para($"{h.Name}: {Bounties.Clue(C, h)}", line, "gold").style.flexShrink = 1;
+                    Ui.Para(UiText.Get("stage/bounty-clue", ("name", h.Name), ("clue", Bounties.Clue(C, h))), line, "gold").style.flexShrink = 1;
                     line.KindIcon(RowKind.Bounty); // the bounty skull leads each hunted target's clue (GG-T715)
                 }
             }
@@ -72,7 +72,7 @@ namespace Convergence.App
         /// (GG-T1973). Travel (GG-T1786) shows no per-region progress: the road is one journey, not a region's run.</summary>
         private void Regions(List<ThemeDef> regions, List<StageDef> stages, int locked, VisualElement list)
         {
-            Ui.Para("Pick a region. Cleared stages stay open: hunt them for XP, loot and wanderers.", list, "dim");
+            Ui.Para(UiText.Get("stage/pick-region"), list, "dim");
             foreach (var theme in regions)
             {
                 var t = theme;
@@ -95,8 +95,8 @@ namespace Convergence.App
                 strip.style.backgroundImage = new StyleBackground(Art.Background(theme.Id));
                 strip.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
                 string status = cleared < theme.Stages.Count
-                    ? $"{cleared}/{theme.Stages.Count} cleared" + (next != null ? $" · Rec. Lv {Recommended(next, nextIndex)}" : "")
-                    : $"Cleared {cleared}/{theme.Stages.Count}";
+                    ? (next != null ? UiText.Get("stage/region-cleared-rec", ("n", cleared), ("max", theme.Stages.Count), ("level", Recommended(next, nextIndex))) : UiText.Get("stage/region-cleared", ("n", cleared), ("max", theme.Stages.Count)))
+                    : UiText.Get("stage/region-done", ("n", cleared), ("max", theme.Stages.Count));
                 bool hunted = Features.Bounties && theme.Stages.Any(id => Bounties.OnStage(C, S, id).Count > 0); // a hunted target roams here (GG-T431)
                 var row = Ui.MenuRow(theme.Name, status, () => { region = t.Id; Refresh(); }, list, null, true);
                 row.name = "expedition-" + theme.Id;
@@ -105,9 +105,9 @@ namespace Convergence.App
                 bool all = cleared == theme.Stages.Count;
                 RowIcon.Badge(row.KindIcon(RowKind.Place, theme.Id), all ? RowKind.Cleared : RowKind.New, all ? "region-cleared" : "region-new"); // GG-T2767
                 if (cleared < theme.Stages.Count) row.Q<Label>("value")?.AddToClassList("gold");
-                if (next != null) Ui.Note($"Next: {next.Name}", list).name = "region-next-" + theme.Id;
+                if (next != null) Ui.Note(UiText.Get("stage/next", ("name", next.Name)), list).name = "region-next-" + theme.Id;
             }
-            if (locked > 0) Ui.MenuRow($"{locked} more stage{(locked == 1 ? "" : "s")} ahead", "Locked", null, list, null, false).KindIcon(RowKind.Locked);
+            if (locked > 0) Ui.MenuRow(UiText.Get(locked == 1 ? "stage/more-one" : "stage/more", ("n", locked)), UiText.Get("stage/locked"), null, list, null, false).KindIcon(RowKind.Locked);
         }
 
         /// <summary>Step two: one region's stages, each Cleared or New (a cleared one can be fought again as a hunt). Any
@@ -116,12 +116,12 @@ namespace Convergence.App
         {
             if (canGoBack)
             {
-                var back = Ui.MenuRow("All regions", "", () => { region = null; Refresh(); }, list);
+                var back = Ui.MenuRow(UiText.Get("stage/all-regions"), "", () => { region = null; Refresh(); }, list);
                 back.name = "regions-back";
                 back.KindIcon(RowKind.Back);
             }
             bool done = theme.Stages.All(id => S.ClearedStages.Contains(id));
-            string status = done ? "Completed" : $"{theme.Stages.Count} battles";
+            string status = done ? UiText.Get("stage/completed") : UiText.Get("stage/battles", ("n", theme.Stages.Count));
             var head = Ui.MenuRow(theme.Name, status, null, list, null, true);
             var headIcon = head.KindIcon(RowKind.Place, theme.Id);
             if (done) RowIcon.Badge(headIcon, RowKind.Cleared, "region-cleared"); // GG-T2767
@@ -141,9 +141,9 @@ namespace Convergence.App
                 bool cleared = S.ClearedStages.Contains(st.Id);
                 bool can = Progression.IsStageUnlocked(C, S, index);
                 int recommended = Recommended(st, index);
-                string state = cleared ? (k > 0 ? "Cleared · hunt" : "Cleared") : "New";
+                string state = cleared ? (k > 0 ? UiText.Get("stage/cleared-hunt") : UiText.Get("stage/cleared")) : UiText.Get("stage/new");
                 bool hunted = Features.Bounties && Bounties.OnStage(C, S, st.Id).Count > 0; // a hunted target roams here (GG-T431)
-                var row = Ui.MenuRow(st.Name, can ? $"{state} · Lv {recommended} · {RestedPool.LaunchCost} Stamina" : $"{state} · Locked", () => Launch(st, index), list, null, can);
+                var row = Ui.MenuRow(st.Name, can ? UiText.Get("stage/row-open", ("state", state), ("level", recommended), ("n", RestedPool.LaunchCost)) : UiText.Get("stage/row-locked", ("state", state)), () => Launch(st, index), list, null, can);
                 row.name = "stage-" + st.Id;
                 if (hunted) RowIcon.Prefix(row.Q<Label>("value"), "map-bounty");
                 // GG-T715: the region's tile leads every stage, badged Cleared / New / Locked (was a star, open star or
@@ -155,12 +155,12 @@ namespace Convergence.App
                 if (CaravanUpgrades.Level(S, "scouts") > 0)
                 {
                     var foes = st.Waves.SelectMany(wv => wv.Enemies).Select(e => C.TryClass(e.Class)?.Name).Where(n => n != null).Distinct().Take(5);
-                    Ui.Note("Scouts: " + string.Join(", ", foes), list, "warn");
+                    Ui.Note(UiText.Get("stage/scouts", ("foes", string.Join(", ", foes))), list, "warn");
                 }
                 var drops = DropsHint(st);
                 if (can && drops.Length > 0)
                 {
-                    Ui.Note($"Drops: {drops}", list);
+                    Ui.Note(UiText.Get("stage/drops", ("drops", drops)), list);
                 }
             }
         }

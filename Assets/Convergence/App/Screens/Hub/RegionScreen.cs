@@ -45,9 +45,9 @@ namespace Convergence.App
         /// the road back; <paramref name="back"/> is what replaces the page when there is no hub to go home to.</summary>
         internal static void Rested(Result r, System.Func<GameScreen> back)
         {
-            if (!r.Ok) { App.Toast(r.Message ?? "Can't rest here"); App.Audio.Sfx("ui.error"); return; }
+            if (!r.Ok) { App.Toast(r.Message ?? UiText.Get("region/cant-rest")); App.Audio.Sfx("ui.error"); return; }
             App.Persist();
-            App.Toast(r.Message ?? "The party is fully rested");
+            App.Toast(r.Message ?? UiText.Get("region/rested"));
             if (!App.Router.Home()) App.Router.Replace(back());
         }
 

@@ -43,7 +43,7 @@ namespace Convergence.App
             var topic = Npc != null && CampNpcs.Joined(S, Npc) ? DialogueRunner.TalkTopic(C, S, ContentLoader.NpcFlagPrefix + Npc) : null;
             if (topic != null)
             {
-                talk = RowIcon.IconButton(S.SeenDialogues.Contains(topic.Id) ? "Talk" : "Talk!", RowKind.Talk, () => App.Router.Push(new DialogueScreen(topic, (string)null, (GameScreen)null)), "btn--small", null);
+                talk = RowIcon.IconButton(UiText.Get(S.SeenDialogues.Contains(topic.Id) ? "camp/tile/talk" : "hub/talk-new"), RowKind.Talk, () => App.Router.Push(new DialogueScreen(topic, (string)null, (GameScreen)null)), "btn--small", null);
                 talk.name = "npc-talk";
             }
             // GG-T454 (the menu kit): the kit's page body, the centred column with the kit's gutters (GG-T398).
@@ -86,7 +86,7 @@ namespace Convergence.App
         /// and caravan pass their own, GG-T465), <c>ui.error</c> on a refusal.</summary>
         protected void Done(Result r, bool persist = true, string cue = "ui.buy")
         {
-            App.Toast(r.Message ?? (r.Ok ? "Done" : "Can't do that"));
+            App.Toast(r.Message ?? UiText.Get(r.Ok ? "common/done" : "common/cant"));
             App.Audio.Sfx(r.Ok ? cue : "ui.error");
             if (r.Ok && persist) App.Persist();
             Refresh();

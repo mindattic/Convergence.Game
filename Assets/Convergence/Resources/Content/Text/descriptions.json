@@ -32245,6 +32245,20 @@
         "context": "Back button"
       }
     },
+    "ui:common/begin": {
+      "key": "ui:common/begin",
+      "id": "description-ui-common-begin",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4dbf6c27afc44147b8171df49ddb82fdd42fc06a17f4c64ef46592e1d1e163b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Begin",
+        "context": "confirm button"
+      }
+    },
     "ui:common/buy": {
       "key": "ui:common/buy",
       "id": "description-ui-common-buy",
@@ -32271,6 +32285,20 @@
       "payload": {
         "short": "Cancel",
         "context": "Cancel button"
+      }
+    },
+    "ui:common/cant": {
+      "key": "ui:common/cant",
+      "id": "description-ui-common-cant",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2c82a36728427666cbe3e502c7277619ec756df91a2cc479537549c9483b6abc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't do that",
+        "context": "fallback toast when an action is refused"
       }
     },
     "ui:common/continue": {
@@ -32315,6 +32343,20 @@
         "context": "toast: a profile or window theme was deleted"
       }
     },
+    "ui:common/done": {
+      "key": "ui:common/done",
+      "id": "description-ui-common-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:962918faf59d1168861c8006e407485c6a2caee05962f2e63b6a25606aaeaeb4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Done",
+        "context": "fallback toast when an action succeeds silently"
+      }
+    },
     "ui:common/equip": {
       "key": "ui:common/equip",
       "id": "description-ui-common-equip",
@@ -32341,6 +32383,20 @@
       "payload": {
         "short": "Equipped",
         "context": "status caption"
+      }
+    },
+    "ui:common/level": {
+      "key": "ui:common/level",
+      "id": "description-ui-common-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:279c99eb9d6c487b984aa26749e0b177689647d6afd6eae059ab0ed3b5ec5749",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lv {n}",
+        "context": "level tag"
       }
     },
     "ui:common/off": {
@@ -33253,6 +33309,314 @@
         "context": "tag over a wanderer"
       }
     },
+    "ui:hub/break-camp": {
+      "key": "ui:hub/break-camp",
+      "id": "description-ui-hub-break-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:42b917d4d955d158d225192cf928028f145d638d3317a09635704b22e9845d59",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Break camp",
+        "context": "Camp banner button"
+      }
+    },
+    "ui:hub/camp-made": {
+      "key": "ui:hub/camp-made",
+      "id": "description-ui-hub-camp-made",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:542ec14a7d161e3dd2eac30ea7121262f7ae32a2a42d81cbd8afb32212d9c8bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp made ({n} Camp Kits left). {message}",
+        "context": "toast"
+      }
+    },
+    "ui:hub/camp-made-one": {
+      "key": "ui:hub/camp-made-one",
+      "id": "description-ui-hub-camp-made-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6d044391f4ad838555602792cc412072598fe2f697254d89d2b08729aa914110",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp made ({n} Camp Kit left). {message}",
+        "context": "toast"
+      }
+    },
+    "ui:hub/camped": {
+      "key": "ui:hub/camped",
+      "id": "description-ui-hub-camped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:83257320c060481b8cb5d91f54cee10d40e3ac354a60c1b6b2c7d2930506846b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camped · Break camp to take the road",
+        "context": "Camp mode banner"
+      }
+    },
+    "ui:hub/camped-respec": {
+      "key": "ui:hub/camped-respec",
+      "id": "description-ui-hub-camped-respec",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b50c3a1b99abe35d4fc709b6976770d1399b03a63f0566a23de4ce7b808be5e6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camped · Respec heroes on Talents",
+        "context": "Camp mode banner"
+      }
+    },
+    "ui:hub/caravan": {
+      "key": "ui:hub/caravan",
+      "id": "description-ui-hub-caravan",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:32f85160a1dfd36331d3999fe9712b6c033a45a2b3baededb183fc167b69e26b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The caravan",
+        "context": "Camp caravan section"
+      }
+    },
+    "ui:hub/cast/aetherist/role": {
+      "key": "ui:hub/cast/aetherist/role",
+      "id": "description-ui-hub-cast-aetherist-role",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9eebdae1e136c447a002b3420a0e5adc2a7135cb6d24ebb3e893228a27472112",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Choir defector",
+        "context": "caravan card role"
+      }
+    },
+    "ui:hub/cast/aetherist/service": {
+      "key": "ui:hub/cast/aetherist/service",
+      "id": "description-ui-hub-cast-aetherist-service",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a03eb70d21afad9b0486fec65ddaf19e157398a8461aeeefc7d783dbc6f1ad6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Refine shards",
+        "context": "caravan card service"
+      }
+    },
+    "ui:hub/cast/alchemist/role": {
+      "key": "ui:hub/cast/alchemist/role",
+      "id": "description-ui-hub-cast-alchemist-role",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:310ba7c697703a5e749c4bf81d9d4f9555810bc5c8e1017d202cd39f746fd943",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Splice-cutter",
+        "context": "caravan card role"
+      }
+    },
+    "ui:hub/cast/alchemist/service": {
+      "key": "ui:hub/cast/alchemist/service",
+      "id": "description-ui-hub-cast-alchemist-service",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2789360dd7207bf6194e475df1a2124ecd06df5bdb815fc44f93a5db44b33724",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Brew potions",
+        "context": "caravan card service"
+      }
+    },
+    "ui:hub/cast/blacksmith/role": {
+      "key": "ui:hub/cast/blacksmith/role",
+      "id": "description-ui-hub-cast-blacksmith-role",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:490e5fd2590c8133c35696cea5fa093c8c077757ec97decfd8715bff06fb4edd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Free Hold armourer",
+        "context": "caravan card role"
+      }
+    },
+    "ui:hub/cast/blacksmith/service": {
+      "key": "ui:hub/cast/blacksmith/service",
+      "id": "description-ui-hub-cast-blacksmith-service",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a32c86fabea261358a32535a0afbff7d7cfe6bc26aee5494d9f846ee79e5513",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Forge and mend",
+        "context": "caravan card service"
+      }
+    },
+    "ui:hub/cast/enchantress/role": {
+      "key": "ui:hub/cast/enchantress/role",
+      "id": "description-ui-hub-cast-enchantress-role",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eb0bbb91c66ddc8c58b51dd1049da86a36874302a22c9caac1616d81a48117dc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Choir runaway",
+        "context": "caravan card role"
+      }
+    },
+    "ui:hub/cast/enchantress/service": {
+      "key": "ui:hub/cast/enchantress/service",
+      "id": "description-ui-hub-cast-enchantress-service",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c93a5cbcac6af87e6c693cffadda5d33c9d34f18fb8503cf7c40ea84fc98b5c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enchant gear",
+        "context": "caravan card service"
+      }
+    },
+    "ui:hub/cast/shop/role": {
+      "key": "ui:hub/cast/shop/role",
+      "id": "description-ui-hub-cast-shop-role",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef0e08115f6b616b93ed16ced6b82be9cf77b949d6cfc73384f71191818d1b65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lantern Road trader",
+        "context": "caravan card role"
+      }
+    },
+    "ui:hub/cast/shop/service": {
+      "key": "ui:hub/cast/shop/service",
+      "id": "description-ui-hub-cast-shop-service",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ca0e9ef3c882a6287e2399adff3987e11783453ea812e4b9fe687992cf523c4c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy and sell",
+        "context": "caravan card service"
+      }
+    },
+    "ui:hub/fight": {
+      "key": "ui:hub/fight",
+      "id": "description-ui-hub-fight",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a6b79e238de3db5f9ea4072f2229cb7a918483fcf3b12eee475ad227b443bb6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fight",
+        "context": "Camp Continue button"
+      }
+    },
+    "ui:hub/fight-cost": {
+      "key": "ui:hub/fight-cost",
+      "id": "description-ui-hub-fight-cost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5bdbde5a7725a5ac8bbb55762b6fdb324da5af95816e8e369a5cf514c9026f65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Costs {n} Stamina",
+        "context": "caption under the Fight button"
+      }
+    },
+    "ui:hub/gossip": {
+      "key": "ui:hub/gossip",
+      "id": "description-ui-hub-gossip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bebf0c174521f1186a09e8ec226d87fc65dd8a2e0b7bd13565551f3aee546889",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Around the wagons",
+        "context": "Camp gossip caption"
+      }
+    },
+    "ui:hub/inn-rested": {
+      "key": "ui:hub/inn-rested",
+      "id": "description-ui-hub-inn-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f526702568a8634ba82daf7895056b47b1f612746882e3ae14bfd02aa87f3a8c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A night at the Inn: the party is fully rested and Well Rested",
+        "context": "toast; the rest's own line follows"
+      }
+    },
+    "ui:hub/meal-choose": {
+      "key": "ui:hub/meal-choose",
+      "id": "description-ui-hub-meal-choose",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0085f6c5e32227b4d7e73e854dc6359c3f84f030cd697c41841740330400beb5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Choose the next meal",
+        "context": "meal sheet heading"
+      }
+    },
+    "ui:hub/meal-chosen": {
+      "key": "ui:hub/meal-chosen",
+      "id": "description-ui-hub-meal-chosen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:41476a0402fc15033ca1b87e917aefb9adb12f23f2a03e9798207536298d6632",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Chosen",
+        "context": "meal sheet row value"
+      }
+    },
     "ui:hub/meal-fed-many": {
       "key": "ui:hub/meal-fed-many",
       "id": "description-ui-hub-meal-fed-many",
@@ -33309,6 +33673,188 @@
         "context": "Hub banner: the next meal"
       }
     },
+    "ui:hub/meal-tip": {
+      "key": "ui:hub/meal-tip",
+      "id": "description-ui-hub-meal-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:144ed02eba113e9f8d3c33e359c2df2c0bdc9d265df88aef0858cbe684130008",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{effect}. Eaten at the next rest; lasts {n} battles.",
+        "context": "tap tip"
+      }
+    },
+    "ui:hub/meals": {
+      "key": "ui:hub/meals",
+      "id": "description-ui-hub-meals",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a9c47bea5a83941ac0a678b1d6fd3548a075cac86e71917b6077522fc558937a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Meals",
+        "context": "tip term"
+      }
+    },
+    "ui:hub/meals-tip": {
+      "key": "ui:hub/meals-tip",
+      "id": "description-ui-hub-meals-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a831ae1ea1af5801ce10fda99e7d7e161232e9a0bb896dcb1cf2e4d29b13372",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party eats its chosen meal at each rest with Food (an Inn feeds it free). A meal's edge lasts {n} battles; {after} battles without one leaves the party Malnourished (-2 to every stat). Tap to choose the next meal.",
+        "context": "tap tip"
+      }
+    },
+    "ui:hub/menu": {
+      "key": "ui:hub/menu",
+      "id": "description-ui-hub-menu",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c1fcea048ae9da5fdf84603df1fd1e766e190f8a24a6718daabb17beb4ab7978",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Menu",
+        "context": "Camp menu title"
+      }
+    },
+    "ui:hub/next": {
+      "key": "ui:hub/next",
+      "id": "description-ui-hub-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:400e8bf855b1127472d25d41f2f7cb7d0bf62696eada8db38f0bb04439e9c3f2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next",
+        "context": "Camp campaign card section"
+      }
+    },
+    "ui:hub/ngp-ask": {
+      "key": "ui:hub/ngp-ask",
+      "id": "description-ui-hub-ngp-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f1c6e0704937a711082a134a28579f9e1cbda3f02eedce0de6b2fa7d79243c05",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Start New Game+? Keep your heroes, gear and gold; the campaign restarts with enemies 10 levels stronger.",
+        "context": "confirm"
+      }
+    },
+    "ui:hub/no-kit": {
+      "key": "ui:hub/no-kit",
+      "id": "description-ui-hub-no-kit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:759d184aab13dc3610ec838c9c6554b79e0a48c2693bbcad8d0f0130b2c13804",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No Camp Kit, so you can't set up camp out here. You get one the first time you enter a region, one for clearing every 5th stage of a region, and sometimes one from replaying a stage you've cleared.",
+        "context": "Camp note and toast"
+      }
+    },
+    "ui:hub/progress": {
+      "key": "ui:hub/progress",
+      "id": "description-ui-hub-progress",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f3ea8a97c8f8819b625378a0bbb5d60245ca21b1ea968f84074652c1f95af2f2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{time} · Cleared {n}/{max}",
+        "context": "Camp campaign card caption"
+      }
+    },
+    "ui:hub/quit": {
+      "key": "ui:hub/quit",
+      "id": "description-ui-hub-quit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:db39a927b7cc054f2df708ef4cf1ca6461223e38d2790dbe0a02d7274f8ef380",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quit",
+        "context": "confirm button"
+      }
+    },
+    "ui:hub/quit-ask": {
+      "key": "ui:hub/quit-ask",
+      "id": "description-ui-hub-quit-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8e4134a348c67310d41d9bc90605b5334d9ec94a8fd78469b4e641d4f4cf99d9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Save and return to the title?",
+        "context": "confirm"
+      }
+    },
+    "ui:hub/recommended": {
+      "key": "ui:hub/recommended",
+      "id": "description-ui-hub-recommended",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:48b8c6fcb2e6b0544faeb7b4474709395734b96a09270854a162b2c2b7162510",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Recommended Lv {n}",
+        "context": "Camp campaign card caption"
+      }
+    },
+    "ui:hub/rest-inn": {
+      "key": "ui:hub/rest-inn",
+      "id": "description-ui-hub-rest-inn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d01bcb0439e68a4f7fbdf8f0d0d37ab18c9b94788bee08a373b8762a52d7e98d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest at the Inn",
+        "context": "Camp banner button in a settlement"
+      }
+    },
+    "ui:hub/resume": {
+      "key": "ui:hub/resume",
+      "id": "description-ui-hub-resume",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fcac82b62815e2ef200590b2908bcae1d2ca785c41547c15529ca3fe4e8fc2b8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Resume",
+        "context": "Camp menu row"
+      }
+    },
     "ui:hub/road-mana": {
       "key": "ui:hub/road-mana",
       "id": "description-ui-hub-road-mana",
@@ -33351,6 +33897,62 @@
         "context": "Hub: the caravan is on the road with no mana"
       }
     },
+    "ui:hub/road-wounded": {
+      "key": "ui:hub/road-wounded",
+      "id": "description-ui-hub-road-wounded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:005646937b585c1fff5bb0f531b8e6ee146d769d457118a26a5feb868fab4657",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the road · {n} heroes wounded",
+        "context": "Camp mode banner"
+      }
+    },
+    "ui:hub/road-wounded-heal": {
+      "key": "ui:hub/road-wounded-heal",
+      "id": "description-ui-hub-road-wounded-heal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4ff746f4c6cb8383195e6677cd804eca6f072f814f721c234e7489fb5db57ec8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the road · {n} heroes wounded · Set up camp to heal",
+        "context": "Camp mode banner"
+      }
+    },
+    "ui:hub/road-wounded-one": {
+      "key": "ui:hub/road-wounded-one",
+      "id": "description-ui-hub-road-wounded-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5e746130e8f7211a8e3e3afc9d8746eb50102351c67c26c9462931eafee859c9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the road · {n} hero wounded",
+        "context": "Camp mode banner"
+      }
+    },
+    "ui:hub/road-wounded-one-heal": {
+      "key": "ui:hub/road-wounded-one-heal",
+      "id": "description-ui-hub-road-wounded-one-heal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4cf33d1f79f960076e763f7c830d0cf93f4aab9ffec9e016856556177794e2f8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the road · {n} hero wounded · Set up camp to heal",
+        "context": "Camp mode banner"
+      }
+    },
     "ui:hub/road-wounds": {
       "key": "ui:hub/road-wounds",
       "id": "description-ui-hub-road-wounds",
@@ -33363,6 +33965,118 @@
       "payload": {
         "short": "On the road · wounds carry",
         "context": "Hub: on the road with no mana; wounds carry between battles"
+      }
+    },
+    "ui:hub/season-claim": {
+      "key": "ui:hub/season-claim",
+      "id": "description-ui-hub-season-claim",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e304b3bbe9bee5e544810cc589616b53eae0d194544fc6383e4d39f61d2bfc3a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "! {n} to claim",
+        "context": "Season Pass row value"
+      }
+    },
+    "ui:hub/season-pass": {
+      "key": "ui:hub/season-pass",
+      "id": "description-ui-hub-season-pass",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:46edc205f60e8f3920a746842a7baec216fbab1c22c0148bfaf7850e431b7893",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Season Pass",
+        "context": "Camp row"
+      }
+    },
+    "ui:hub/season-tier": {
+      "key": "ui:hub/season-tier",
+      "id": "description-ui-hub-season-tier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:22206475073f99afc0159dfa3190ee0d70e6f045d69c7c311f24530297ca2b84",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tier {n}/{max}",
+        "context": "Season Pass row value"
+      }
+    },
+    "ui:hub/talk-new": {
+      "key": "ui:hub/talk-new",
+      "id": "description-ui-hub-talk-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5e77ebf6c77be5aaea0290e3189df056becbfc23b922c6d5f792a609a01f7b87",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Talk!",
+        "context": "Camp page Talk button with something new"
+      }
+    },
+    "ui:hub/title": {
+      "key": "ui:hub/title",
+      "id": "description-ui-hub-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6efa758fea20c965e4f842cd13b757f8842053a830e52568a06572cfe3af02af",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Title",
+        "context": "confirm button"
+      }
+    },
+    "ui:hub/title-ask": {
+      "key": "ui:hub/title-ask",
+      "id": "description-ui-hub-title-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f2b83f82e4aa2d7e5aab597ee699dc5d2c124a8f78c2863775b0070f7dc478c5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Return to the title? Your progress is saved.",
+        "context": "confirm"
+      }
+    },
+    "ui:hub/well-rested": {
+      "key": "ui:hub/well-rested",
+      "id": "description-ui-hub-well-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:23cd5e8b0ac08af5816c57f7c6c626e26954f22f71bbf6a6202b49a9f5b60a17",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Well Rested: {n} stages left",
+        "context": "Camp banner"
+      }
+    },
+    "ui:hub/well-rested-one": {
+      "key": "ui:hub/well-rested-one",
+      "id": "description-ui-hub-well-rested-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1c644bded8ba103a4de8920bdbb5de4d13eb6728a3256d8c19ac8d1b92a24239",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Well Rested: {n} stage left",
+        "context": "Camp banner"
       }
     },
     "ui:hud/acts-in": {
@@ -36949,6 +37663,20 @@
         "context": "a neutral's wants, cut to two"
       }
     },
+    "ui:region/cant-rest": {
+      "key": "ui:region/cant-rest",
+      "id": "description-ui-region-cant-rest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9defeb9502a2a38292b5b6bde179410caf96f8a9d19fa9982c9ae9fa30c413b4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't rest here",
+        "context": "toast"
+      }
+    },
     "ui:region/hazard": {
       "key": "ui:region/hazard",
       "id": "description-ui-region-hazard",
@@ -37017,6 +37745,20 @@
       "payload": {
         "short": "Lands in {secs}s on {n} marked tile — step off before it reaches the left edge.",
         "context": "hazard card, one tile"
+      }
+    },
+    "ui:region/rested": {
+      "key": "ui:region/rested",
+      "id": "description-ui-region-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ab97e36940b35293f50425c446d0537561eeb23c399472d9ff12d6c57ee6c789",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party is fully rested",
+        "context": "toast"
       }
     },
     "ui:region/rule": {
@@ -37999,6 +38741,258 @@
         "context": "toast: writing settings failed"
       }
     },
+    "ui:settlement/crawl-term": {
+      "key": "ui:settlement/crawl-term",
+      "id": "description-ui-settlement-crawl-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5d292ec5dc8569ceb5026e1d4327786bf50e468776c6f202925a890ea3683db8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Arrival story",
+        "context": "tip term"
+      }
+    },
+    "ui:settlement/crawl-tip": {
+      "key": "ui:settlement/crawl-tip",
+      "id": "description-ui-settlement-crawl-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d9d3baeceacb0acff31d521573d8bd42ef261210cf225778079094de4ae804fa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The story told when the party first reached this settlement. Tap to hear it again.",
+        "context": "tap tip"
+      }
+    },
+    "ui:settlement/name": {
+      "key": "ui:settlement/name",
+      "id": "description-ui-settlement-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6ce97968414262bb0d7568d305e252f0ac83116ebacb6930a66fca691f5392ce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Settlement",
+        "context": "a settlement with no name"
+      }
+    },
+    "ui:settlement/new": {
+      "key": "ui:settlement/new",
+      "id": "description-ui-settlement-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:de3b4286a05507a7fcc75998b49d396809d07511439ec515e902881527dfb09d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New!",
+        "context": "settlement talk row value"
+      }
+    },
+    "ui:settlement/nothing-new": {
+      "key": "ui:settlement/nothing-new",
+      "id": "description-ui-settlement-nothing-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:51746713e9808f6e155b6d19f12980f18146ce8fcf1c55a68ba0f2a2936a7ce7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing new",
+        "context": "settlement talk row value"
+      }
+    },
+    "ui:settlement/offer": {
+      "key": "ui:settlement/offer",
+      "id": "description-ui-settlement-offer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82c7bc0fc0aec2757948e48858561de8aa600325fc623c8026fa53289d9b8c93",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Offer",
+        "context": "settlement quest row value"
+      }
+    },
+    "ui:settlement/quest-term": {
+      "key": "ui:settlement/quest-term",
+      "id": "description-ui-settlement-quest-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:186a617d733f00ee07b2de65b7440f2a125e29fa37829edfaff0052b72e4acb9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quest offer",
+        "context": "tip term"
+      }
+    },
+    "ui:settlement/quest-tip": {
+      "key": "ui:settlement/quest-tip",
+      "id": "description-ui-settlement-quest-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d35ff768c6b558b8a0ee3616a5d9864b5a6798a3f269a0460f9a6072411c6d54",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Someone here has work for the party. Talk to them to hear the offer.",
+        "context": "tap tip"
+      }
+    },
+    "ui:settlement/quiet": {
+      "key": "ui:settlement/quiet",
+      "id": "description-ui-settlement-quiet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:692bf6b36622978a98b86d8a199cd8e36fe6a9f66c96518f994035a8813f9077",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one here has anything to say right now.",
+        "context": "settlement note"
+      }
+    },
+    "ui:settlement/replay": {
+      "key": "ui:settlement/replay",
+      "id": "description-ui-settlement-replay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4af7f13249690a278b193e3eae2324d4fe4f143afc528d15124d53d28ea6a7a3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Replay",
+        "context": "settlement crawl row value"
+      }
+    },
+    "ui:settlement/restock-term": {
+      "key": "ui:settlement/restock-term",
+      "id": "description-ui-settlement-restock-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0d8c0dd7a158bbb14b335dbc6a17254a60a81d062d85cae9801e5426367defe1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Restocked",
+        "context": "tip term"
+      }
+    },
+    "ui:settlement/restock-tip": {
+      "key": "ui:settlement/restock-tip",
+      "id": "description-ui-settlement-restock-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b2216ea4290030ff5973eb0ff1b9f0944381076cd0f4dee730033b484f82609a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} restocked the {vendor} with {wares}. The caravan keeps that stock when it moves on: buy it from the {vendor}'s Buy row.",
+        "context": "tap tip"
+      }
+    },
+    "ui:settlement/talk-tip": {
+      "key": "ui:settlement/talk-tip",
+      "id": "description-ui-settlement-talk-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c6a0412320fb7b01d75083993cb7080002a558a74d60d4bc0f7ec92287c3f1b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Talk with {name}.",
+        "context": "tap tip"
+      }
+    },
+    "ui:settlement/townsfolk": {
+      "key": "ui:settlement/townsfolk",
+      "id": "description-ui-settlement-townsfolk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9de9e1b81d9e1d5b1dc80ccc89e511eeb2cb32875d8070ba0e83513e68be7ee6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Townsfolk",
+        "context": "settlement talk row"
+      }
+    },
+    "ui:settlement/vendor-term": {
+      "key": "ui:settlement/vendor-term",
+      "id": "description-ui-settlement-vendor-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:336de4de67f25b6de784e4722c8c2c699e6251fc18c82e9083ef06ef4532d35c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Settlement vendor",
+        "context": "tip term"
+      }
+    },
+    "ui:settlement/vendor-tip": {
+      "key": "ui:settlement/vendor-tip",
+      "id": "description-ui-settlement-vendor-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3cc8e7702a538b03a6fd2ddb66af8064a8485b980bf8a4ddfb3c90ecf07ca2ab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{vendor} trades only in {name}: what they sell is found nowhere else on the road. They stay here when the caravan moves on.",
+        "context": "tap tip"
+      }
+    },
+    "ui:settlement/ware-one": {
+      "key": "ui:settlement/ware-one",
+      "id": "description-ui-settlement-ware-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:89bba97787b89e4f4c07fc1d99195cc4d7cf75e5371b3993f42bd8d51095f751",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} ware",
+        "context": "settlement vendor row value"
+      }
+    },
+    "ui:settlement/wares": {
+      "key": "ui:settlement/wares",
+      "id": "description-ui-settlement-wares",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8461d45cabc196cc9e49b948bc7df95e482257808cb11bbe34f91fe2e7982ec5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} wares",
+        "context": "settlement vendor row value"
+      }
+    },
     "ui:shard/combo": {
       "key": "ui:shard/combo",
       "id": "description-ui-shard-combo",
@@ -38433,6 +39427,286 @@
         "context": "ability slot state"
       }
     },
+    "ui:stage/all-regions": {
+      "key": "ui:stage/all-regions",
+      "id": "description-ui-stage-all-regions",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9054b16de57149491cfbcba032e7e95b3f504c0977d2a5e23ca4e18ed7645f99",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "All regions",
+        "context": "Journey row"
+      }
+    },
+    "ui:stage/battle": {
+      "key": "ui:stage/battle",
+      "id": "description-ui-stage-battle",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2d2d7717a610c816aed457503c0891451219a6848849d411644b081c07b3a613",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Battle",
+        "context": "stage card title and field"
+      }
+    },
+    "ui:stage/battle-n": {
+      "key": "ui:stage/battle-n",
+      "id": "description-ui-stage-battle-n",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:27a6c087f8d001c585503eaaca2a662941454abb5783d0f1639b6a94b5fabeb4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} of {max}",
+        "context": "stage card field"
+      }
+    },
+    "ui:stage/battles": {
+      "key": "ui:stage/battles",
+      "id": "description-ui-stage-battles",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a9b93a991653bfba1034d424053ae458b50eaa9a7bdb6bc3279c28ad474779fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} battles",
+        "context": "region status"
+      }
+    },
+    "ui:stage/bounty": {
+      "key": "ui:stage/bounty",
+      "id": "description-ui-stage-bounty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a4f943eb1ed7cb07613de60320d00932785f84e6be872b9579663113a468c05",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bounty",
+        "context": "stage card field"
+      }
+    },
+    "ui:stage/bounty-clue": {
+      "key": "ui:stage/bounty-clue",
+      "id": "description-ui-stage-bounty-clue",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d04631facd44e06aaa06e5c6a1e2db3b96119fb4a030b7fa37208a75210c9c9c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {clue}",
+        "context": "Journey bounty line"
+      }
+    },
+    "ui:stage/change-party": {
+      "key": "ui:stage/change-party",
+      "id": "description-ui-stage-change-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c16d49b4154c394eb5c9153df5b0c68f77a49b306fdb1323f2dec825a1db9d26",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Change party",
+        "context": "stage card button"
+      }
+    },
+    "ui:stage/cleared": {
+      "key": "ui:stage/cleared",
+      "id": "description-ui-stage-cleared",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e48f866aa851345aa7debf4989d1eb3feb6cc4938518895cf014594854858fbb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cleared",
+        "context": "stage state"
+      }
+    },
+    "ui:stage/cleared-hunt": {
+      "key": "ui:stage/cleared-hunt",
+      "id": "description-ui-stage-cleared-hunt",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c95ef58693584b8459c612fa4c89aa7f8feed37297c6b7fc14aef883db3314da",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cleared · hunt",
+        "context": "stage state"
+      }
+    },
+    "ui:stage/completed": {
+      "key": "ui:stage/completed",
+      "id": "description-ui-stage-completed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ce8aa255e2cebab7a687c1eb3e30284ceb7e884971d8b194ff3209c22963fa14",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Completed",
+        "context": "region status"
+      }
+    },
+    "ui:stage/drops": {
+      "key": "ui:stage/drops",
+      "id": "description-ui-stage-drops",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:776caf5e28f94da8a2e903374556920a908b3748de5e4a2ecce0b5ea17dabd2b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drops: {drops}",
+        "context": "stage note"
+      }
+    },
+    "ui:stage/enemy-level": {
+      "key": "ui:stage/enemy-level",
+      "id": "description-ui-stage-enemy-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc485654ace18ff2ba2f536e83cdffab162a81733aed269a2b5eb84d391da48a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enemy level",
+        "context": "stage card field"
+      }
+    },
+    "ui:stage/enter": {
+      "key": "ui:stage/enter",
+      "id": "description-ui-stage-enter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:33fe7460edc97bdb4878f0c56202042d04ef1e42cd69ac9b51537263e0a607c9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enter",
+        "context": "stage card button"
+      }
+    },
+    "ui:stage/gone": {
+      "key": "ui:stage/gone",
+      "id": "description-ui-stage-gone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be1658e1c94a3da4c194efc0be0e20724ac023c2426d3e38530c82ee91d137e7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That stage is gone.",
+        "context": "stage card note"
+      }
+    },
+    "ui:stage/hero-line": {
+      "key": "ui:stage/hero-line",
+      "id": "description-ui-stage-hero-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:65f8c7635ea5c149698b3802f13f282440277ce3af05f633e3aa2029ffa2bbec",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lv {level}  HP {hp}/{max}",
+        "context": "stage card hero line"
+      }
+    },
+    "ui:stage/locked": {
+      "key": "ui:stage/locked",
+      "id": "description-ui-stage-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cb74a012864f87fe42dca714313cac950c1c616c0dc95f382ba3816d9965cecb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Locked",
+        "context": "why a stage can't be entered; row value"
+      }
+    },
+    "ui:stage/more": {
+      "key": "ui:stage/more",
+      "id": "description-ui-stage-more",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a2140ef6ddc54ec6a2e0c5add3e25789b6e326bc93bf11a607b2ffed91faa6af",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} more stages ahead",
+        "context": "Journey row"
+      }
+    },
+    "ui:stage/more-one": {
+      "key": "ui:stage/more-one",
+      "id": "description-ui-stage-more-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b60718ba57f29caa169c8bc942650323dfea98d7998b0e610d66ecd8f61f3f74",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} more stage ahead",
+        "context": "Journey row"
+      }
+    },
+    "ui:stage/new": {
+      "key": "ui:stage/new",
+      "id": "description-ui-stage-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:006a52728a0499ce76697c02747b7af6d496bb9f048a9f7e5ceb31184f287d7f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New",
+        "context": "stage state"
+      }
+    },
+    "ui:stage/next": {
+      "key": "ui:stage/next",
+      "id": "description-ui-stage-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:65d5b4d32db92e31bdfc9a768db904f3760e936c3a3c8bc93fec6e1fa6964576",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next: {name}",
+        "context": "region note"
+      }
+    },
     "ui:stage/no-battle": {
       "key": "ui:stage/no-battle",
       "id": "description-ui-stage-no-battle",
@@ -38445,6 +39719,230 @@
       "payload": {
         "short": "No battle waits here yet.",
         "context": "toast: a stage launch found no stage"
+      }
+    },
+    "ui:stage/no-party": {
+      "key": "ui:stage/no-party",
+      "id": "description-ui-stage-no-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dfd58a7753adf02ded110685967e00310e1af9b448a65d2a782f93c41b1238bb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one is in the party.",
+        "context": "stage card note"
+      }
+    },
+    "ui:stage/party": {
+      "key": "ui:stage/party",
+      "id": "description-ui-stage-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6196e3e5bb99d78e721392203ae447743b23c6782477d68ee31f98af58719ab1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Into battle {n}/{max}",
+        "context": "stage card party title"
+      }
+    },
+    "ui:stage/party-first": {
+      "key": "ui:stage/party-first",
+      "id": "description-ui-stage-party-first",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:df4ff0fa0a05dc33d658845ec2d3a2dedf6a84d9024fc7b2901cd8a9f45200c7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Put someone in the party first.",
+        "context": "why a stage can't be entered"
+      }
+    },
+    "ui:stage/pick-region": {
+      "key": "ui:stage/pick-region",
+      "id": "description-ui-stage-pick-region",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:97cac14aabfeeece3f8e5912719d959013cb546e028bd0d71c69743e3313944d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a region. Cleared stages stay open: hunt them for XP, loot and wanderers.",
+        "context": "Journey hint"
+      }
+    },
+    "ui:stage/region-cleared": {
+      "key": "ui:stage/region-cleared",
+      "id": "description-ui-stage-region-cleared",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d3c5ed48ddef3e831d6a71ada3b50e65a047ec9fd122a3f500e69618b413cd2b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n}/{max} cleared",
+        "context": "region row status"
+      }
+    },
+    "ui:stage/region-cleared-rec": {
+      "key": "ui:stage/region-cleared-rec",
+      "id": "description-ui-stage-region-cleared-rec",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a4d71ec39e9ae01e4e42f6f8043749c61ce0a746b10d04cc33426b1b2a6a4f56",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n}/{max} cleared · Rec. Lv {level}",
+        "context": "region row status"
+      }
+    },
+    "ui:stage/region-done": {
+      "key": "ui:stage/region-done",
+      "id": "description-ui-stage-region-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:960569fb7dcbe684344f836ed4a1d24387850c05678368b12f8567ef1df2962b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cleared {n}/{max}",
+        "context": "region row status"
+      }
+    },
+    "ui:stage/row-locked": {
+      "key": "ui:stage/row-locked",
+      "id": "description-ui-stage-row-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c80095b584fefdb77fe18708da2da26259cb48efbdba360833405162a41c5298",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{state} · Locked",
+        "context": "stage row value"
+      }
+    },
+    "ui:stage/row-open": {
+      "key": "ui:stage/row-open",
+      "id": "description-ui-stage-row-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7004ba84afd76f90cc3d9ed848e18ede0230803c1db883107ab0237c2bcfca71",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{state} · Lv {level} · {n} Stamina",
+        "context": "stage row value"
+      }
+    },
+    "ui:stage/scouts": {
+      "key": "ui:stage/scouts",
+      "id": "description-ui-stage-scouts",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a50bafdcd69dbaf8f6cde711e4eca4aedd60303057fc776a24a7ef3ee6160590",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Scouts: {foes}",
+        "context": "stage note"
+      }
+    },
+    "ui:stage/sets-out": {
+      "key": "ui:stage/sets-out",
+      "id": "description-ui-stage-sets-out",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3a40b5c3d42cbb54b144c8df35a6a7dd84c35378d61f119a79935c1aa4740b8c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sets out from camp",
+        "context": "stage card field value"
+      }
+    },
+    "ui:stage/stamina": {
+      "key": "ui:stage/stamina",
+      "id": "description-ui-stage-stamina",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:adb3a338940d2e16c897b7c523ea35ae03cff479d25552c6a36acd1f52d91d65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stamina",
+        "context": "stage card field"
+      }
+    },
+    "ui:stage/stamina-cost": {
+      "key": "ui:stage/stamina-cost",
+      "id": "description-ui-stage-stamina-cost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:39c442f843b4c0e0d22b411fe3945f2cddd63391b8200d46287015e5a20392ca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Costs {n} (have {have}/{max})",
+        "context": "stage card field value"
+      }
+    },
+    "ui:stage/state": {
+      "key": "ui:stage/state",
+      "id": "description-ui-stage-state",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ad559401c0fb09c9573ad685e3faefa56bc0cabaac99a6e91949d976cbd3fcf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "State",
+        "context": "stage card field"
+      }
+    },
+    "ui:stage/travel": {
+      "key": "ui:stage/travel",
+      "id": "description-ui-stage-travel",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b98bdca959e8bd5ca6852556fa631e11b5d22c957a743f9aa5364635e1152eaa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Travel",
+        "context": "stage card field"
+      }
+    },
+    "ui:stage/waves": {
+      "key": "ui:stage/waves",
+      "id": "description-ui-stage-waves",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:87f2605a2d763b5ff27d6c986b5ac1f7451ac04209009152d24fe5fd15d57313",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Waves",
+        "context": "stage card field"
       }
     },
     "ui:status/stunned": {

@@ -34,13 +34,13 @@ namespace Convergence.App
                 bool npc = partner != null && partner.StartsWith(ContentLoader.NpcFlagPrefix);
                 bool townsfolk = partner != null && partner.StartsWith(ContentLoader.TownTalkPrefix); // GG-T2999
                 string who = npc ? DialogueRunner.Npc(partner.Substring(ContentLoader.NpcFlagPrefix.Length))
-                    : townsfolk ? d.Title ?? "Townsfolk" : c.TryClass(partner)?.Name ?? d.Title ?? partner;
+                    : townsfolk ? d.Title ?? UiText.Get("settlement/townsfolk") : c.TryClass(partner)?.Name ?? d.Title ?? partner;
                 bool open = !(d.Once && s.SeenDialogues.Contains(d.Id)) && DialogueRunner.All(c, s, d.Conditions);
-                string value = !open ? "Nothing new" : s.SeenDialogues.Contains(d.Id) ? d.Title ?? "Talk" : "New!";
+                string value = !open ? UiText.Get("settlement/nothing-new") : s.SeenDialogues.Contains(d.Id) ? d.Title ?? UiText.Get("camp/tile/talk") : UiText.Get("settlement/new");
                 var row = Ui.MenuRow(who, value, open ? (Action)(() => App.Router.Push(new DialogueScreen(d, npc || townsfolk ? null : partner, null))) : null, w, null, open);
                 row.name = "settlement-talk-" + id;
                 row.AddToClassList("menu-row--compact");
-                Ui.TapTip(row.KindIcon(RowKind.Talk), new GlossaryEntry { Id = "settlement-talk", Term = "Talk", Text = $"Talk with {who}." }, acts: false);
+                Ui.TapTip(row.KindIcon(RowKind.Talk), new GlossaryEntry { Id = "settlement-talk", Term = UiText.Get("camp/tile/talk"), Text = UiText.Get("settlement/talk-tip", ("name", who)) }, acts: false);
                 rows++;
             }
             foreach (var qid in town.QuestGivers)
@@ -49,24 +49,24 @@ namespace Convergence.App
                 if (q == null || Quests.State(c, s, q) != QuestState.Available) continue;
                 var offer = DialogueRunner.QuestOffer(c, s, ContentLoader.TownTalkPrefix + town.Id, q.Id) ?? QuestOfferIn(c, s, q); // GG-T2999: a townsperson's offer first
                 if (offer == null) continue;
-                var row = Ui.MenuRow(q.Name ?? q.Id, "Offer", () => App.Router.Push(new DialogueScreen(offer, (string)null, (GameScreen)null)), w);
+                var row = Ui.MenuRow(q.Name ?? q.Id, UiText.Get("settlement/offer"), () => App.Router.Push(new DialogueScreen(offer, (string)null, (GameScreen)null)), w);
                 row.name = "settlement-quest-" + q.Id;
                 row.AddToClassList("menu-row--compact");
-                Ui.TapTip(row.KindIcon(RowKind.Quest), new GlossaryEntry { Id = "settlement-quest", Term = "Quest offer",
-                    Text = "Someone here has work for the party. Talk to them to hear the offer." }, acts: false);
+                Ui.TapTip(row.KindIcon(RowKind.Quest), new GlossaryEntry { Id = "settlement-quest", Term = UiText.Get("settlement/quest-term"),
+                    Text = UiText.Get("settlement/quest-tip") }, acts: false);
                 rows++;
             }
-            if (rows == 0) Ui.Note("No one here has anything to say right now.", w).name = "settlement-quiet";
+            if (rows == 0) Ui.Note(UiText.Get("settlement/quiet"), w).name = "settlement-quiet";
 
             // GG-T2962: replay the settlement's arrival crawl
             var crawl = SettlementCrawl(c, town, out var mark);
             if (crawl != null)
             {
-                var replay = Ui.MenuRow(crawl.Title ?? name, "Replay", () => PlaySettlementCrawl(crawl, mark, false), w);
+                var replay = Ui.MenuRow(crawl.Title ?? name, UiText.Get("settlement/replay"), () => PlaySettlementCrawl(crawl, mark, false), w);
                 replay.name = "settlement-crawl";
                 replay.AddToClassList("menu-row--compact");
-                Ui.TapTip(replay.KindIcon(RowKind.Lore), new GlossaryEntry { Id = "settlement-crawl", Term = "Arrival story",
-                    Text = "The story told when the party first reached this settlement. Tap to hear it again." }, acts: false);
+                Ui.TapTip(replay.KindIcon(RowKind.Lore), new GlossaryEntry { Id = "settlement-crawl", Term = UiText.Get("settlement/crawl-term"),
+                    Text = UiText.Get("settlement/crawl-tip") }, acts: false);
             }
 
             // The Inn and the settlement's own vendors fill this. GG-T2682: each vendor sells wares found only here; the
@@ -79,11 +79,11 @@ namespace Convergence.App
                 var vendor = v;
                 string label = SettlementShop.Name(vendor);
                 int wares = SettlementShop.Stock(c, vendor).Count;
-                var row = Ui.MenuRow(label, wares == 1 ? "1 ware" : $"{wares} wares", () => App.Router.Push(new SettlementVendorPage(town, vendor)), services);
+                var row = Ui.MenuRow(label, UiText.Get(wares == 1 ? "settlement/ware-one" : "settlement/wares", ("n", wares)), () => App.Router.Push(new SettlementVendorPage(town, vendor)), services);
                 row.name = "settlement-vendor-" + vendor.Id;
                 row.AddToClassList("menu-row--compact");
-                Ui.TapTip(row.KindIcon(RowKind.Shop), new GlossaryEntry { Id = "settlement-vendor", Term = "Settlement vendor",
-                    Text = $"{label} trades only in {name}: what they sell is found nowhere else on the road. They stay here when the caravan moves on." }, acts: false);
+                Ui.TapTip(row.KindIcon(RowKind.Shop), new GlossaryEntry { Id = "settlement-vendor", Term = UiText.Get("settlement/vendor-term"),
+                    Text = UiText.Get("settlement/vendor-tip", ("vendor", label), ("name", name)) }, acts: false);
             }
 
             // GG-T2965: what this settlement restocked, per caravan vendor (Restock.From); the row opens that vendor's
@@ -96,8 +96,8 @@ namespace Convergence.App
                 var row = Ui.MenuRow(vendorName, wares, () => App.Router.Push(new ShopScreen(st)), services);
                 row.name = "settlement-restock-" + st.ToString().ToLowerInvariant();
                 row.AddToClassList("menu-row--compact");
-                Ui.TapTip(row.KindIcon(RowKind.Shop), new GlossaryEntry { Id = "settlement-restock", Term = "Restocked",
-                    Text = $"{name} restocked the {vendorName} with {wares}. The caravan keeps that stock when it moves on: buy it from the {vendorName}'s Buy row." }, acts: false);
+                Ui.TapTip(row.KindIcon(RowKind.Shop), new GlossaryEntry { Id = "settlement-restock", Term = UiText.Get("settlement/restock-term"),
+                    Text = UiText.Get("settlement/restock-tip", ("name", name), ("vendor", vendorName), ("wares", wares)) }, acts: false);
             }
         }
 
@@ -138,7 +138,7 @@ namespace Convergence.App
             if (!string.IsNullOrEmpty(entry?.Name)) return entry.Name;
             if (!string.IsNullOrEmpty(town?.Title)) return town.Title;
             string id = town?.Id ?? entry?.Id ?? "";
-            if (id.Length == 0) return "Settlement";
+            if (id.Length == 0) return UiText.Get("settlement/name");
             var t = id.Replace('-', ' ').Replace('_', ' ');
             return char.ToUpperInvariant(t[0]) + t.Substring(1);
         }
