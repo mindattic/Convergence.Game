@@ -144,4 +144,14 @@ namespace Convergence.App
             done();
         }
     }
+
+    /// <summary>Shared flight paths for things thrown across the board.</summary>
+    public static class Arcs
+    {
+        /// <summary>A lob from <paramref name="from"/> to <paramref name="to"/> at <paramref name="k"/> (0..1): a straight
+        /// run lifted <paramref name="height"/> px at its middle on the <see cref="Ease.Arc"/> curve. <paramref name="along"/>,
+        /// when given, is the eased share of the run covered (the lift still follows <paramref name="k"/>).</summary>
+        public static Vector2 Lob(Vector2 from, Vector2 to, float k, float height, float? along = null) =>
+            Vector2.Lerp(from, to, along ?? k) + Vector2.up * (-height * Ease.Arc(k));
+    }
 }

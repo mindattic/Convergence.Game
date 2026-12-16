@@ -261,7 +261,7 @@ namespace Convergence.App
             yield return Tween.Run(Timing.Emphasis, k =>
             {
                 float e = k * k;
-                var p = Vector2.Lerp(start, to, e) + Vector2.up * (-80f * Ease.Arc(k));
+                var p = Arcs.Lob(start, to, k, 80f, along: e);
                 coin.style.left = p.x - 17; coin.style.top = p.y - 17;
                 coin.style.scale = new Scale(Vector2.one * (1f - 0.35f * k));
             });

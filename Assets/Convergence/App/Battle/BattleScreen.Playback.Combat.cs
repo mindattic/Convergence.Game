@@ -125,9 +125,15 @@ namespace Convergence.App
                 yield break;
             }
             if (at.IsSupport) SupporterPop(a, a.Team);
-            float lunge = (at.IsSupport ? 18f : 34f) * Fx + 6f;
-            yield return Tween.Run(Timing.Instant, k => av.Root.style.translate = new Translate(dir.x * lunge * k, dir.y * lunge * k));
-            App.StartCoroutine(Tween.Run(Timing.Quick, k => av.Root.style.translate = new Translate(dir.x * lunge * (1 - k), dir.y * lunge * (1 - k))));
+            yield return Lunge(av, dir, (at.IsSupport ? 18f : 34f) * Fx + 6f);
+        }
+
+        /// <summary>Snaps <paramref name="view"/> <paramref name="dist"/> px along <paramref name="dir"/>, then lets it drift
+        /// back while the caller carries on.</summary>
+        private IEnumerator Lunge(UnitView view, Vector2 dir, float dist)
+        {
+            yield return Tween.Run(Timing.Instant, k => view.Root.style.translate = new Translate(dir.x * dist * k, dir.y * dist * k));
+            App.StartCoroutine(Tween.Run(Timing.Quick, k => view.Root.style.translate = new Translate(dir.x * dist * (1 - k), dir.y * dist * (1 - k))));
         }
 
         /// <summary>Volley projectiles in flight as looping prefabs (GG-T915); TickPrefabFx keeps their loops alive.</summary>
@@ -162,7 +168,7 @@ namespace Convergence.App
             yield return Tween.Run(travel, k =>
             {
                 Vector2 p = motion == SupportMotion.Arc
-                    ? Vector2.Lerp(from, to, k) + Vector2.up * (-140f * Ease.Arc(k))
+                    ? Arcs.Lob(from, to, k, 140f)
                     : Vector2.Lerp(from, to, k);
                 board.Lines.ClearLines();
                 if (key != null) { prefabFx.MoveLoop(key, p); return; }

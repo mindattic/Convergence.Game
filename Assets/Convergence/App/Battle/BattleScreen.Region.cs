@@ -566,7 +566,7 @@ namespace Convergence.App
             float dist = Vector2.Distance(from, to);
             float travel = calm ? 0.2f : Mathf.Clamp(dist / 1400f, 0.3f, 0.5f);
             float height = Mathf.Max(200f, dist * 0.5f);
-            Vector2 P(float kk) => Vector2.Lerp(from, to, kk) + (calm ? Vector2.zero : Vector2.up * (-height * 4f * kk * (1f - kk)));
+            Vector2 P(float kk) => Arcs.Lob(from, to, kk, calm ? 0f : height);
             yield return Tween.Run(travel, k =>
             {
                 board.Lines.ClearLines();
@@ -633,7 +633,7 @@ namespace Convergence.App
             float travel = calm ? 0.2f : Mathf.Clamp(dist / 1400f, 0.32f, 0.55f);
             float height = Mathf.Max(220f, dist * 0.55f);
             var drip = col.WithA(0.55f);
-            Vector2 P(float kk) => Vector2.Lerp(from, to, kk) + (calm ? Vector2.zero : Vector2.up * (-height * 4f * kk * (1f - kk)));
+            Vector2 P(float kk) => Arcs.Lob(from, to, kk, calm ? 0f : height);
             yield return Tween.Run(travel, k =>
             {
                 board.Lines.ClearLines();

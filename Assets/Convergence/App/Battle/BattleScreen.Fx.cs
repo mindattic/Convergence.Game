@@ -308,7 +308,7 @@ namespace Convergence.App
             float travel = Mathf.Clamp(Vector2.Distance(above, to) / 1500f, 0.28f, 0.5f);
             yield return Tween.Run(travel, k =>
             {
-                var p = Vector2.Lerp(above, to, k) + Vector2.up * (-200f * Ease.Arc(k));
+                var p = Arcs.Lob(above, to, k, 200f);
                 Put(p);
                 bottle.style.rotate = new Rotate(540f * k);
             });

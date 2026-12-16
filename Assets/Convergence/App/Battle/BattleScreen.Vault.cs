@@ -32,7 +32,7 @@ namespace Convergence.App
             float lift = BoardView.Tile * 0.9f;
             yield return Tween.Run(Timing.Standard, k =>
             {
-                var p = Vector2.Lerp(from, to, Ease.InOut(k)) + Vector2.up * (-lift * Ease.Arc(k));
+                var p = Arcs.Lob(from, to, k, lift, along: Ease.InOut(k));
                 v.Root.style.left = p.x;
                 v.Root.style.top = p.y;
                 v.Root.style.scale = new Scale(Vector2.one * (1f + 0.15f * Ease.Arc(k)));

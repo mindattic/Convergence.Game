@@ -192,7 +192,7 @@ namespace Convergence.App
                 }
                 case SupportEffect.Heal:
                 {
-                    var p = Vector2.Lerp(from, to, Ease.InOut(k)) + Vector2.up * (-60f * Ease.Arc(k));
+                    var p = Arcs.Lob(from, to, k, 60f, along: Ease.InOut(k));
                     board.Lines.Dot(p, 14f, c);
                     for (int i = 0; i < 4; i++)
                     {
@@ -306,7 +306,7 @@ namespace Convergence.App
                 for (int i = 0; i < tos.Count; i++)
                 {
                     var to = tos[i];
-                    Vector2 P(float u) => motion == SupportMotion.Arc ? Vector2.Lerp(from, to, u) + Vector2.up * (-150f * Ease.Arc(u)) : Vector2.Lerp(from, to, u);
+                    Vector2 P(float u) => motion == SupportMotion.Arc ? Arcs.Lob(from, to, u, 150f) : Vector2.Lerp(from, to, u);
                     var p = P(k);
                     if (i < keys.Count) { prefabFx.MoveLoop(keys[i], p); continue; }
                     if (motion == SupportMotion.Spin)
