@@ -299,6 +299,96 @@ namespace Convergence.Tests
             Assert.That(Problems(s), Has.Some.Contains("attack type 'slam' has no profile"));
         }
 
+        // GG-T3211: a monster's own bite or claw variant, mapped by class id or family.
+        private static HitFxSheet Variants()
+        {
+            var s = Sheet();
+            s.Profiles.Add(new HitFxProfile { Id = "bite-snap", Motion = HitFxMotion.Bite, ArcDegrees = 150, Variant = "bite" });
+            s.Profiles.Add(new HitFxProfile { Id = "bite-gnaw", Motion = HitFxMotion.Bite, ArcDegrees = 140, Count = 6, Variant = "bite" });
+            s.Enemies["wolf"] = "bite-snap";
+            s.Enemies["rat02"] = "bite-gnaw";
+            return s;
+        }
+
+        private static List<string> VariantProblems(HitFxSheet fx, params string[] enemyIds)
+        {
+            var types = Types();
+            types.Enemies["rat"] = "bite";
+            var db = new ContentDb { HitFx = fx, AttackTypes = types, VfxPrefabs = new VfxCatalog() };
+            foreach (var id in enemyIds) db.Classes[id] = new ClassDef { Id = id, Team = Team.Enemy };
+            var p = new List<string>();
+            HitFxSheet.Validate(db, p);
+            return p;
+        }
+
+        [Test]
+        public void A_monster_draws_its_own_variant_by_id_or_family()
+        {
+            var types = Types();
+            types.Enemies["rat"] = "bite";
+            Assert.That(Variants().ForHit(types, "wolf03", null, null, null).Id, Is.EqualTo("bite-snap"));
+            Assert.That(Variants().ForHit(types, "rat02", null, null, null).Id, Is.EqualTo("bite-gnaw"));
+            Assert.That(Variants().ForHit(types, "rat01", null, null, null).Id, Is.EqualTo("bite"), "an unmapped id keeps its type's profile");
+        }
+
+        [Test]
+        public void A_collision_note_or_a_skill_of_another_type_overrides_the_variant()
+        {
+            Assert.That(Variants().ForHit(Types(), "wolf03", null, null, "Slam!").Id, Is.EqualTo("slam"));
+            Assert.That(Variants().ForHit(Types(), "wolf03", null, "cleave", null).Id, Is.EqualTo("slash"));
+        }
+
+        [Test]
+        public void Mapped_variants_validate_clean()
+        {
+            Assert.That(VariantProblems(Variants(), "wolf00", "wolf01", "rat02"), Is.Empty);
+        }
+
+        [Test]
+        public void Every_monster_of_a_type_with_variants_must_draw_one()
+        {
+            var p = VariantProblems(Variants(), "wolf00", "rat02", "rat05");
+            Assert.That(p, Has.Some.Contains("enemy class 'rat05' attacks 'bite' but draws no bite variant"));
+        }
+
+        [Test]
+        public void Every_variant_must_be_drawn_by_some_monster()
+        {
+            var p = VariantProblems(Variants(), "wolf00");
+            Assert.That(p, Has.Some.Contains("bite-gnaw: no monster draws this variant"));
+            Assert.That(p, Has.Some.Contains("enemy 'rat02' is no class id or family"));
+        }
+
+        [Test]
+        public void A_variant_must_match_the_monsters_attack_type()
+        {
+            var s = Variants();
+            s.Profile("bite-gnaw").Variant = "slash";
+            s.Enemies["boar"] = "slash";
+            var p = VariantProblems(s, "wolf00", "rat02", "boar");
+            Assert.That(p, Has.Some.Contains("class 'rat02' attacks 'bite' but draws 'bite-gnaw', a slash variant"));
+            Assert.That(p, Has.Some.Contains("enemy boar: 'slash' is no monster variant"));
+        }
+
+        [Test]
+        public void Every_real_claw_and_bite_monster_draws_a_variant_and_every_variant_is_drawn()
+        {
+            var fx = Real.HitFx;
+            var variants = fx.Profiles.Where(f => f.Variant != null).ToList();
+            Assert.That(variants.Count(f => f.Variant == "claw"), Is.GreaterThanOrEqualTo(5));
+            Assert.That(variants.Count(f => f.Variant == "bite"), Is.GreaterThanOrEqualTo(5));
+            foreach (var c in Real.Classes.Values.Where(c => c.Team == Team.Enemy))
+            {
+                string natural = Real.AttackTypes.ForClass(c.Id);
+                if (natural != "claw" && natural != "bite") continue;
+                var drawn = fx.ForHit(Real.AttackTypes, c.Id, null, null, null);
+                Assert.That(drawn.Variant, Is.EqualTo(natural), c.Id);
+            }
+            var drawnIds = new HashSet<string>(Real.Classes.Values.Select(c => fx.ForEnemy(c.Id)?.Id).Where(id => id != null));
+            foreach (var f in variants) Assert.That(drawnIds, Does.Contain(f.Id), f.Id);
+            foreach (var f in variants) Assert.That(f.ParticleCount * 4, Is.LessThanOrEqualTo(fx.ParticleCap), f.Id);
+        }
+
         [Test]
         public void A_prefab_must_be_in_the_vfx_catalog()
         {

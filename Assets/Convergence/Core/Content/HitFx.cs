@@ -25,6 +25,11 @@ namespace Convergence.Core.Content
         /// <summary>Strokes drawn (a Dagger's stabs, a claw's three rakes), <see cref="Stagger"/> seconds apart.</summary>
         public int Count = 1;
         public float Stagger;
+        /// <summary>How far apart repeated strokes land, as a share of their usual gap: a Rake's claw marks, a Bite's
+        /// successive bites walking across the target (GG-T3211). 0 stacks them.</summary>
+        public float Spread = 1f;
+        /// <summary>Alternate strokes lean the other way, so two rakes cross in an X (GG-T3211).</summary>
+        public bool Cross;
         /// <summary>A timing token (<see cref="VfxStyleSheet.Times"/>) and an easing token (<see cref="HitFxSheet.Eases"/>).</summary>
         public string Duration = "Quick";
         public string Ease = "Out";
@@ -43,6 +48,9 @@ namespace Convergence.Core.Content
         public string Accent;
         /// <summary>A vfx.json effect id layered on the drawn stroke, or null.</summary>
         public string Prefab;
+        /// <summary>The attack type this is a monster's own variant of (a wolf's snap, a rat's gnaw: GG-T3211), drawn
+        /// for a class <see cref="HitFxSheet.Enemies"/> maps to it; null for any other profile.</summary>
+        public string Variant;
     }
 
     /// <summary>
@@ -53,7 +61,7 @@ namespace Convergence.Core.Content
     public sealed class HitFxSheet
     {
         public static readonly string[] Eases = { "Out", "InOut", "Smooth", "Back", "Snap", "Arc" };
-        public static readonly string[] ParticleKinds = { "none", "sparks", "chips", "dust", "embers", "motes", "splinters" };
+        public static readonly string[] ParticleKinds = { "none", "sparks", "chips", "dust", "embers", "motes", "splinters", "drips" };
         public static readonly string[] Marks = { "none", "split", "glint", "snap", "shockwave", "crescent" };
         public static readonly string[] Tints = { "steel", "white", "element" };
 
@@ -65,11 +73,14 @@ namespace Convergence.Core.Content
         public List<HitFxProfile> Profiles = new List<HitFxProfile>();
         public Dictionary<string, string> Weapons = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         public Dictionary<string, string> Types = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>A monster's own look for its natural attack (GG-T3211), by class id or family like
+        /// <see cref="AttackTypeSheet.Enemies"/>: a <see cref="HitFxProfile.Variant"/> of that attack type.</summary>
+        public Dictionary<string, string> Enemies = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         [System.Runtime.Serialization.OnDeserialized]
         private void IgnoreKeyCase(System.Runtime.Serialization.StreamingContext _)
         {
-            Weapons = AttackTypeSheet.IgnoreCase(Weapons); Types = AttackTypeSheet.IgnoreCase(Types);
+            Weapons = AttackTypeSheet.IgnoreCase(Weapons); Types = AttackTypeSheet.IgnoreCase(Types); Enemies = AttackTypeSheet.IgnoreCase(Enemies);
         }
 
         public HitFxProfile Profile(string id) => id == null ? null : Profiles.FirstOrDefault(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
@@ -80,10 +91,20 @@ namespace Convergence.Core.Content
 
         public HitFxProfile ForType(string attackType) => attackType != null && Types.TryGetValue(attackType, out var id) ? Profile(id) : null;
 
+        /// <summary>The class's own variant (exact id first, then its family), or null.</summary>
+        public HitFxProfile ForEnemy(string classId)
+        {
+            if (classId == null) return null;
+            if (Enemies.TryGetValue(classId, out var id)) return Profile(id);
+            var fam = AttackTypeSheet.Family(classId);
+            return fam != classId && fam.Length > 0 && Enemies.TryGetValue(fam, out id) ? Profile(id) : null;
+        }
+
         /// <summary>The look of one physical hit. A collision note's type wins; a skill's type comes next, but when it is
         /// the attacker's own weapon's type the weapon's profile draws it (Cleave with a Katana still looks like the
-        /// Katana); with neither, the weapon's profile, else the type <see cref="AttackTypeSheet.ForHit"/> resolves (the
-        /// weapon's, the class's natural one); else <see cref="Default"/>.</summary>
+        /// Katana); with neither, the weapon's profile; a hit of the class's natural type draws the class's own variant
+        /// (<see cref="Enemies"/>), a skill of that type too; else the type <see cref="AttackTypeSheet.ForHit"/> resolves
+        /// (the weapon's, the class's natural one); else <see cref="Default"/>.</summary>
         public HitFxProfile ForHit(AttackTypeSheet types, string classId, string weaponType, string abilityId, string note)
         {
             string type = types?.ForHit(classId, weaponType, abilityId, note);
@@ -92,6 +113,8 @@ namespace Convergence.Core.Content
             var weapon = noted ? null : ForWeapon(weaponType);
             if (weapon != null && (!skilled || string.Equals(type, types.ForWeapon(weaponType), StringComparison.OrdinalIgnoreCase)))
                 return weapon;
+            var own = noted ? null : ForEnemy(classId);
+            if (own != null && types != null && string.Equals(type, types.ForClass(classId), StringComparison.OrdinalIgnoreCase)) return own;
             return ForType(type) ?? DefaultProfile;
         }
 
@@ -113,6 +136,7 @@ namespace Convergence.Core.Content
                 if (!(f.Thickness > 0f && f.Thickness <= 48f)) p.Add($"{w}: Thickness {f.Thickness} out of range (0, 48]");
                 if (f.Count < 1 || f.Count > 6) p.Add($"{w}: Count {f.Count} out of range [1, 6]");
                 Range(f.Stagger, 0f, 0.5f, "Stagger");
+                Range(f.Spread, 0f, 3f, "Spread");
                 Range(f.Trail, 0f, 1f, "Trail");
                 Range(f.Flash, 0f, 1f, "Flash");
                 Range(f.HitStop, 0f, 3f, "HitStop");
@@ -145,6 +169,35 @@ namespace Convergence.Core.Content
             // Every monster, skill and note resolves to an attack type, so a profile per type covers them all.
             foreach (var t in types.Types)
                 if (t.Id != null && !s.Types.ContainsKey(t.Id)) p.Add($"hitfx: attack type '{t.Id}' has no profile");
+            // Monster variants (GG-T3211): each is of a real attack type and drawn by some monster; a monster maps only
+            // to a variant of its own natural type, and every monster of a type that has variants maps to one.
+            var variants = s.Profiles.Where(f => f?.Variant != null).ToList();
+            var withVariants = new HashSet<string>(variants.Select(f => f.Variant), StringComparer.OrdinalIgnoreCase);
+            foreach (var f in variants)
+                if (types.Type(f.Variant) == null) p.Add($"hitfx {f.Id}: Variant '{f.Variant}' is no attack type in attacktypes.json");
+            var families = new HashSet<string>(db.Classes.Keys.Select(AttackTypeSheet.Family), StringComparer.OrdinalIgnoreCase);
+            foreach (var kv in s.Enemies)
+            {
+                Need(kv.Value, $"enemy {kv.Key}");
+                if (!db.Classes.ContainsKey(kv.Key) && !families.Contains(kv.Key)) p.Add($"hitfx: enemy '{kv.Key}' is no class id or family");
+                if (s.Profile(kv.Value) is HitFxProfile v && v.Variant == null) p.Add($"hitfx enemy {kv.Key}: '{kv.Value}' is no monster variant");
+            }
+            var drawn = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var c in db.Classes.Values)
+            {
+                string natural = types.ForClass(c.Id);
+                var own = s.ForEnemy(c.Id);
+                if (own?.Variant != null)
+                {
+                    drawn.Add(own.Id);
+                    if (!string.Equals(own.Variant, natural, StringComparison.OrdinalIgnoreCase))
+                        p.Add($"hitfx: class '{c.Id}' attacks '{natural ?? "nothing"}' but draws '{own.Id}', a {own.Variant} variant");
+                }
+                else if (c.Team == Team.Enemy && natural != null && withVariants.Contains(natural))
+                    p.Add($"hitfx: enemy class '{c.Id}' attacks '{natural}' but draws no {natural} variant");
+            }
+            foreach (var f in variants)
+                if (!drawn.Contains(f.Id)) p.Add($"hitfx {f.Id}: no monster draws this variant");
         }
 
         private static bool IsTint(string t) =>

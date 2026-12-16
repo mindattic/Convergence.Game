@@ -55,7 +55,7 @@ namespace Convergence.App
             public bool Bare;
         }
 
-        private enum Bit : byte { Spark, Chip, Splinter, Dust, Ember, Mote }
+        private enum Bit : byte { Spark, Chip, Splinter, Dust, Ember, Mote, Drip }
 
         private struct Particle
         {
@@ -424,13 +424,13 @@ namespace Convergence.App
                 }
                 case HitFxMotion.Rake:
                 {
-                    // Claws raked down across the target: Count parallel gouges side by side, each a chord bowed by
-                    // ArcDegrees, leaning away from the attacker.
-                    float ss = h.Dir.x >= 0f ? 1f : -1f;
-                    var d = Turn(new Vector2(0f, 1f), -ss * 0.45f);
+                    // Claws raked down across the target: Count parallel gouges side by side, Spread apart, each a chord
+                    // bowed by ArcDegrees, leaning away from the attacker; a Cross rake leans alternate ones back (an X).
+                    float ss = (h.Dir.x >= 0f ? 1f : -1f) * (p.Cross && i % 2 == 1 ? -1f : 1f);
+                    var d = Turn(new Vector2(0f, 1f), -ss * (p.Cross ? 0.7f : 0.45f));
                     var across = new Vector2(-d.y, d.x);
                     float len = R * 2.1f, half = Mathf.Max(8f, p.ArcDegrees) * 0.5f * Mathf.Deg2Rad, rr = len * 0.5f / Mathf.Sin(half);
-                    float gap = Mathf.Max(p.Thickness * Px * h.Scale * 2.6f, R * 0.26f);
+                    float gap = Mathf.Max(p.Thickness * Px * h.Scale * 2.6f, R * 0.26f) * p.Spread;
                     var mid = h.To + across * ((i - (p.Count - 1) * 0.5f) * gap);
                     c.C = mid + across * (rr * Mathf.Cos(half));
                     float a = Mathf.Atan2(-across.y, -across.x);
@@ -443,8 +443,10 @@ namespace Convergence.App
                 case HitFxMotion.Bite:
                 {
                     // Jaws round the target, closed: strike 0 the upper crescent, strike 1 the lower; DrawHit opens them.
-                    float r = Mathf.Max(R * 0.95f, BoardView.Tile * 0.62f * h.Scale), up = i % 2 == 0 ? -1f : 1f;
-                    c.C = h.To + new Vector2(0f, -up * r * 0.45f);
+                    // More strikes are more bites, Spread walking each pair across the target (a gnaw).
+                    float r = Mathf.Max(R * 0.95f, BoardView.Tile * 0.4f * h.Scale), up = i % 2 == 0 ? -1f : 1f;
+                    float walk = (i / 2 - ((p.Count + 1) / 2 - 1) * 0.5f) * r * 0.9f * p.Spread;
+                    c.C = h.To + new Vector2(walk, -up * r * 0.45f);
                     c.Rx = r; c.Ry = r * 0.7f;
                     c.A0 = up * Mathf.PI * 0.5f - A * 0.5f;
                     c.A1 = up * Mathf.PI * 0.5f + A * 0.5f;
@@ -504,6 +506,7 @@ namespace Convergence.App
                 case "embers": kind = Bit.Ember; break;
                 case "motes": kind = Bit.Mote; break;
                 case "sparks": kind = Bit.Spark; break;
+                case "drips": kind = Bit.Drip; break;
                 default: return;
             }
             for (int n = 0; n < count; n++)
@@ -518,6 +521,7 @@ namespace Convergence.App
                 float spread = kind == Bit.Spark ? 0.6f : 1.3f, ang = Mathf.Atan2(tan.y, tan.x) + Rand(-spread, spread);
                 // A blunt blow throws its debris up and out of the crater; magic bursts every way.
                 if (Blunt(p.Motion)) ang = -Mathf.PI * 0.5f + Rand(-1.35f, 1.35f);
+                else if (kind == Bit.Drip) ang = Mathf.PI * 0.5f + Rand(-1.1f, 1.1f);
                 else if (p.Motion == HitFxMotion.Burst) ang = Rand(0f, Mathf.PI * 2f);
                 var d = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang));
                 var b = new Particle
@@ -539,6 +543,10 @@ namespace Convergence.App
                     case Bit.Dust:
                         b.V0 = d * Rand(80f, 220f); b.Life = Rand(0.45f, 0.6f); b.Size = Rand(18f, 30f); b.Drag = 3f;
                         b.Col = Palette.Vfx.Dust; break;
+                    case Bit.Drip:
+                        // Venom: heavy drops shaken off the blow that run down and fall in the hit's accent.
+                        b.V0 = d * Rand(60f, 180f); b.Life = Rand(0.55f, 0.75f); b.Size = Rand(7f, 11f); b.Drag = 3f;
+                        b.Col = Color.Lerp(h.Accent, h.Tint, Rand(0f, 0.3f)); break;
                     case Bit.Ember:
                         b.V0 = d * Rand(150f, 380f) + Vector2.up * -200f; b.Life = Rand(0.45f, 0.6f); b.Size = Rand(5f, 8f); b.Drag = 2f;
                         b.Col = Color.Lerp(Palette.Vfx.Fire, Palette.Vfx.Spark, Rand(0f, 0.5f)); break;
@@ -577,6 +585,17 @@ namespace Convergence.App
                     c.a = fade;
                     mesh.Chip(pos, b.Size, b.Kind == Bit.Splinter ? 0.18f : 0.6f, b.Rot0 + b.Spin * t, c);
                     break;
+                case Bit.Drip:
+                {
+                    // A teardrop: a dark keel and the drop's colour stretched along its fall, a bright bead at its foot.
+                    var v = b.V0 * Mathf.Exp(-b.Drag * t) + new Vector2(0f, Gravity * t);
+                    var dir = v.sqrMagnitude > 1f ? v.normalized : Vector2.up;
+                    float len = Mathf.Clamp(v.magnitude * 0.05f, b.Size * 1.2f, b.Size * 4f);
+                    mesh.Streak(pos, dir, len * 1.1f, b.Size * 1.6f, new Color(Shade.r, Shade.g, Shade.b, 0.45f * fade));
+                    mesh.Streak(pos, dir, len, b.Size * 1.2f, new Color(c.r, c.g, c.b, fade));
+                    mesh.Disc(pos, b.Size * 0.6f, new Color(1f, 1f, 1f, fade), new Color(c.r, c.g, c.b, 0f));
+                    break;
+                }
                 case Bit.Dust:
                 {
                     float r = b.Size * (0.6f + 1.2f * k);
