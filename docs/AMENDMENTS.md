@@ -2341,6 +2341,15 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   text, `codex.json` row) are deleted, along with the `TravelRules` owner TODO (GG-T1705). *Why delete, not repurpose:*
   a new effect would be new design for a crew member with no story role; the caravan keeps seven upgrades. BIBLE §25.12.
 
+## 2026-12-16 — The hurt flash stops painting every hit red (GG-T3206)
+
+- **Was:** a hit tinted the target's frame `Palette.Bad` and its portrait pink-red (`Palette.Vfx.HurtTint`, 1, .55, .55), so
+  every blow flashed red whatever dealt it.
+- **Now:** a drawn blow tints the frame the accent of its resolved hit-fx profile (`HitFxBeat.Accent`) and dims the
+  portrait to a neutral grey `HurtTint`; hits with no profile (spells, DoT ticks) tint frame and art with `HurtTint`.
+  There is no red hue per hit. *Why:* the "was hit" cue now reads by brightness, with the tile jolt, brace and recoil and
+  the number, so it holds under Colorblind. One helper, `HurtFlash`, sets and clears it. BIBLE §6.2.
+
 ## 2026-12-16 — Shard rain behind the board (owner, GG-T3126)
 
 - **Was:** the battle backdrop's shards only drifted across the sky; nothing fell between the landscape and the board.
