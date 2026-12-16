@@ -39,8 +39,10 @@ namespace Convergence.Core.Content
                 if (a.Hits < 1 || a.Hits > 6) p.Add($"ability {a.Id}: Hits must be in [1, 6] (GG-T3225)");
                 if (Rules.AbilitySources.IsHeroUsable(a) || a.Kind == AbilityKind.Item)
                 {
-                    if (a.Momentum < 1 || a.Momentum > Battle.BattleConfig.MaxMomentumCost)
-                        p.Add($"ability {a.Id}: a hero's action costs Momentum 1..{Battle.BattleConfig.MaxMomentumCost}, not {a.Momentum} (GG-T3341)");
+                    // 0 is the unset default and prices 1 (TurnRules.MomentumPrice), so an ability made in code stays valid;
+                    // MomentumCostContentTests pins every shipped hero action to an explicit 1..3.
+                    if (a.Momentum < 0 || a.Momentum > Battle.BattleConfig.MaxMomentumCost)
+                        p.Add($"ability {a.Id}: a hero's action costs Momentum 1..{Battle.BattleConfig.MaxMomentumCost} (0 reads as 1), not {a.Momentum} (GG-T3341)");
                 }
                 else if (a.Momentum != 0) p.Add($"ability {a.Id}: Momentum {a.Momentum} on an ability no hero uses; it must be 0 (GG-T3341)");
                 if (a.ShattersPlate && (a.Kind == AbilityKind.Passive || a.Kind == AbilityKind.Reactive || a.Filter == TargetFilter.AllyOnly || a.Filter == TargetFilter.EmptyOnly))

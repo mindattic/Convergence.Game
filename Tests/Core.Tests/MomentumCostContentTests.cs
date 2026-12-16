@@ -62,7 +62,7 @@ namespace Convergence.Tests
             var enrage = Real.Ability("enrage");
             try
             {
-                bash.Momentum = 0;
+                bash.Momentum = BattleConfig.MaxMomentumCost + 1; // 0 is allowed: it is the unset default and prices 1
                 enrage.Momentum = 1;
                 var problems = ContentLoader.Validate(Real).Where(p => p.Contains("GG-T3341")).ToList();
                 Assert.That(problems.Any(p => p.Contains("shield_bash")), Is.True);
