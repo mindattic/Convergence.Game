@@ -340,12 +340,7 @@ namespace Convergence.Meta
             var h = Progression.NewHero(c, classId);
             Progression.RaiseTo(c, h, level); // a hero met on the road arrives trained to their level (GG-T388)
             h.Hp = hp >= maxHp ? 0 : hp;
-            s.Roster.Add(h);
-            Codex.UnlockHero(s, h); // GG-T929
-            bool party = s.Party.Count < Progression.MaxPartySize;
-            if (party) s.Party.Add(h.ClassId);
-            Bonds.Joined(s, h.ClassId, route);
-            return party;
+            return Progression.Admit(s, h, route);
         }
 
         /// <summary>Writes one hero's end-of-battle gear back into the save: current weapon/armor wear and gear

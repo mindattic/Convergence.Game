@@ -71,6 +71,18 @@ namespace Convergence.Meta
         /// trainer is gone).
         /// GG-T1032: a class with a skill-hexagon Start path joins on it instead and knows the abilities on that path.
         /// </summary>
+        /// <summary>A new hero joins: onto the roster, into the Codex (GG-T929), into the party when there's room, and, given a
+        /// <paramref name="route"/>, with its Trust (a domesticated monster has none). Returns whether it took a party slot.</summary>
+        public static bool Admit(SaveData s, HeroSave h, JoinRoute? route)
+        {
+            s.Roster.Add(h);
+            Codex.UnlockHero(s, h);
+            bool party = s.Party.Count < MaxPartySize;
+            if (party) s.Party.Add(h.ClassId);
+            if (route is JoinRoute r) Bonds.Joined(s, h.ClassId, r);
+            return party;
+        }
+
         public static HeroSave NewHero(ContentDb c, string classId)
         {
             var def = c.Class(classId);

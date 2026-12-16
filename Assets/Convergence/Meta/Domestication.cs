@@ -59,11 +59,7 @@ namespace Convergence.Meta
             if (why != null) return Result.Fail(why);
             var def = c.Class(o.ClassId);
             var h = new HeroSave { ClassId = def.Id, Domesticated = true, TotalXp = Formulas.TotalXpForLevel(Math.Max(1, Math.Min(LevelCap, o.Level))) };
-            h.Bar = new List<string> { null, null, null, null, null };
-            s.Roster.Add(h);
-            Codex.UnlockHero(s, h); // GG-T2586: as Summon.Join and BattleFactory.JoinRoster do
-            bool party = s.Party.Count < Progression.MaxPartySize;
-            if (party) s.Party.Add(h.ClassId);
+            bool party = Progression.Admit(s, h, null);
             return Result.Success(c.Ui(party ? "result/joins-the-party" : "result/joins-reserve", ("name", def.Name)));
         }
 

@@ -68,10 +68,7 @@ namespace Convergence.Meta
             h.TotalXp = avg; // recruits arrive at the roster's average experience
             h.SkillPoints += Formulas.SkillPointsForLevelUp(1, Progression.Level(h));
             Progression.TrainTo(c, h); // trained to the level they arrive at (GG-T388)
-            s.Roster.Add(h);
-            Codex.UnlockHero(s, h); // GG-T929
-            if (s.Party.Count < Progression.MaxPartySize) s.Party.Add(h.ClassId);
-            Bonds.Joined(s, h.ClassId, route);
+            Progression.Admit(s, h, route);
             return h;
         }
 
