@@ -22,7 +22,7 @@ namespace Convergence.Meta
         /// more than a repeat hunt.</summary>
         public const int FirstClearDustBonus = 4;
 
-        /// <summary>Mana Dust each whole <see cref="BattleConfig.ManaPointsPerOrb"/> points left in the party mana pool at the
+        /// <summary>Mana Dust each whole <see cref="BattleConfig.ManaPointsPerCost"/> points left in the party mana pool at the
         /// end of a won stage settle back into (GG-T676, GG-T1927 §3.1.0). 1 per 100 matches <see cref="DustPerVictory"/>'s scale, so a
         /// player who ends a stage with a full pool earns a little more than a first clear's bonus, a real choice against
         /// casting, while staying far from a Shard's worth (<see cref="DustPerShard"/>) per battle.</summary>
@@ -30,7 +30,7 @@ namespace Convergence.Meta
 
         /// <summary>Mana Dust <paramref name="manaLeft"/> leftover pool points settle into: floor(manaLeft / 100) x
         /// <see cref="DustPerOrbLeft"/>; a part-100 remainder pays nothing.</summary>
-        public static int SettleMana(int manaLeft) => Math.Max(0, manaLeft) / BattleConfig.ManaPointsPerOrb * DustPerOrbLeft;
+        public static int SettleMana(int manaLeft) => Math.Max(0, manaLeft) / BattleConfig.ManaPointsPerCost * DustPerOrbLeft;
 
         /// <summary>Gold for one Dust at the Aetherist's counter (GG-T623).</summary>
         public const int GoldPerDust = 2;

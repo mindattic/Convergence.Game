@@ -125,8 +125,8 @@ namespace Convergence.Tests
 
         public static Unit At(BattleState s, int x, int y) => s.UnitAt(new Coord(x, y));
 
-        /// <summary>A whole mana grant of <paramref name="orbs"/> x <see cref="BattleConfig.ManaPointsPerOrb"/> points into the party pool (§3.1.0), undamped, capped at its capacity.</summary>
-        public static void GrantMana(BattleState s, int orbs) => BattleEngine.GainMana(s, orbs * BattleConfig.ManaPointsPerOrb, "test");
+        /// <summary>A whole mana grant of <paramref name="orbs"/> x <see cref="BattleConfig.ManaPointsPerCost"/> points into the party pool (§3.1.0), undamped, capped at its capacity.</summary>
+        public static void GrantMana(BattleState s, int orbs) => BattleEngine.GainMana(s, orbs * BattleConfig.ManaPointsPerCost, "test");
 
         /// <summary>The party pool's points (§3.1.0).</summary>
         public static int ManaIn(BattleState s) => s.PartyMana;

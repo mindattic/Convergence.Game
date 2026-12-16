@@ -39,7 +39,7 @@ namespace Convergence.Core.Battle
         public override string ToString() => Targets.Count > 0 ? $"Use {HeroId} slot{Slot} @[{string.Join(" ", Targets)}]" : $"Use {HeroId} slot{Slot} @{Target}";
     }
 
-    /// <summary>Raise shields (Guard): every hero gains Protection, the unused turn time fills the mana bubble
+    /// <summary>Raise shields (Guard): every hero gains Protection, the unused turn time is earned as mana on the party bar
     /// (GG-T189) and the clock runs to the next enemy turn (§2.5).</summary>
     public sealed class ShieldCommand : BattleCommand
     {

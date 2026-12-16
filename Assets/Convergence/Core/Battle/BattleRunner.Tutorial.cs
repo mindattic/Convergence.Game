@@ -10,7 +10,7 @@ namespace Convergence.Core.Battle
     /// chain, a foe charging a cast, a plated foe ...); when the lesson opens and its situation isn't there, the battle
     /// screen sends a <see cref="TutorialSceneCommand"/> and the situation is set up here: a foe from the stage's
     /// <see cref="StageDef.Scenes"/> walks on at the one tile that makes the lesson's move possible (found by previewing the
-    /// party's moves against every free tile), a charger starts its charge, an orb or a pickup appears. Only a tutorial
+    /// party's moves against every free tile), a charger starts its charge, mana or a pickup appears. Only a tutorial
     /// battle accepts it; it takes no time and no hero's turn, and a scene whose situation is already on the board does
     /// nothing. Deterministic like every other command.
     /// </summary>
@@ -32,7 +32,7 @@ namespace Convergence.Core.Battle
                 case "pickup": StagePickup(); break;
                 case "plate": StagePlate(); break;
                 case "taunt": StageTaunt(); break;
-                case "spell": StageOrbs(); break;
+                case "spell": StageMana(); break;
                 case "buffs": StageBuff(); break;
                 default: Emit(new AbilityRefusedEvent { CasterId = -1, Reason = "No such scene" }); break;
             }
@@ -354,8 +354,8 @@ namespace Convergence.Core.Battle
                 if (t.Manhattan(near.Pos) == 1) { SceneSpawn(def, SceneLevel(sc), t); return; }
         }
 
-        /// <summary>Spells: enough orbs in the bank for the cheapest spell on a hero's bar.</summary>
-        private void StageOrbs()
+        /// <summary>Spells: enough mana on the party bar for the cheapest spell on a hero's bar.</summary>
+        private void StageMana()
         {
             int cost = int.MaxValue;
             foreach (var h in S.LivingList(Team.Hero))
@@ -368,7 +368,7 @@ namespace Convergence.Core.Battle
                 }
             }
             if (cost == int.MaxValue) return;
-            if (S.PartyMana < cost * BattleConfig.ManaPointsPerOrb) GrantOrbs(cost, -1, "lesson");
+            if (S.PartyMana < cost * BattleConfig.ManaPointsPerCost) GrantOrbs(cost, -1, "lesson");
         }
 
         /// <summary>Buffs &amp; debuffs: a pip to read: the Tank (or the first hero) is shielded, unless someone already wears one.</summary>

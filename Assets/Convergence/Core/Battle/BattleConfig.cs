@@ -180,8 +180,8 @@ namespace Convergence.Core.Battle
         public const int AnyHeroMaxTimeBankOrbs = 1;
 
         // ── Guard bank (§2.5 / §3.1.9, GG-T189, owner 2026-10-21): Guard ends the turn early and the turn time it
-        //    gives up fills the forming mana bubble (charge toward the next orb), proportional to the time left ──
-        /// <summary>Mana charge per real second of turn left when Guard is pressed (100 charge = one orb).</summary>
+        //    gives up is earned as mana points on the party bar, proportional to the time left ──
+        /// <summary>Mana points per real second of turn left when Guard is pressed (damped like any earned gain).</summary>
         public const float GuardChargePerSecond = 10f;
         /// <summary>Most charge one Guard can bank — Guard ends the turn, so this is also the per-turn limit.</summary>
         public const int GuardMaxCharge = 40;
@@ -288,8 +288,8 @@ namespace Convergence.Core.Battle
         /// <summary>HeroBot: the worth of each pincer end a Shard Combo empowers, on top of the pincer's own worth (a magic
         /// shard's scaled by its stronger bonus).</summary>
         public const float ShardComboValue = 6f;
-        /// <summary>HeroBot: the worth of an orb (100 points) a Shard Combo would add to the party pool.</summary>
-        public const float ShardManaOrbValue = 4f;
+        /// <summary>HeroBot: the worth of each 100 mana points a Shard Combo would add to the party pool.</summary>
+        public const float ShardManaValuePer100 = 4f;
         /// <summary>HeroBot: the worth of each charge a magic shard keeps after a combo (it can empower again).</summary>
         public const float ShardChargeKeepValue = 1.5f;
         /// <summary>HeroBot: the cost of leaving a hero under a telegraphed shard (a heavy penalty)…</summary>
@@ -317,12 +317,10 @@ namespace Convergence.Core.Battle
         public const int ResolveHp = 1;
 
         // ── Mana charge (§3.1.9, owner direction 2026-10-11: "mana needs to be a more rare resource … the number of
-        //    participants in the attack increases the multiplier needed to earn a mana bubble") ─────────────────────
-        /// <summary>Charge that makes one orb ("mana bubble").</summary>
-        public const int ManaChargePerOrb = 100;
-        /// <summary>Mana points per orb of spell cost (§3.1.0): a spell's price from the party pool is Cost x this, and a
-        /// whole-orb grant adds this much per orb to the pool.</summary>
-        public const int ManaPointsPerOrb = 100;
+        //    participants in the attack increases the multiplier needed to earn mana") ──────────────────────────────
+        /// <summary>Mana points per point of spell cost (§3.1.0): a spell's price from the party bar is Cost x this, and a
+        /// whole grant (a Mana Potion, a battle-start bonus, the time bank) adds this much per unit to the bar.</summary>
+        public const int ManaPointsPerCost = 100;
         /// <summary>The party mana pool's capacity in points (§3.1.0, GG-T1915), fixed for the battle. Pending owner.</summary>
         public const int PartyManaCapacity = 1000;
         /// <summary>Charge for a pincer that takes away a whole enemy's worth of HP (scaled by the share removed).
@@ -341,17 +339,17 @@ namespace Convergence.Core.Battle
         public const int CritCharge = 10;
         public const int InterruptCharge = 25;
         public const int AmplifierCharge = 30;
-        // ── Mana orbs (GG-T673, owner 2026-11-22: "make spells cost mana orbs that you regenerate with time and more so with
-        //    actions"; "you accumulate mana orbs by striking enemies, killing enemies, doing 'clutch' things") ─────────
-        /// <summary>The most orbs a spell may cost: "just enough to show as orbs on the icon itself" (the slot's pips).</summary>
-        public const int MaxSpellOrbCost = 4;
+        // ── Mana income (GG-T673, owner 2026-11-22: mana regenerates "with time and more so with actions"; it is earned
+        //    "by striking enemies, killing enemies, doing 'clutch' things") ────────────────────────────────────────────
+        /// <summary>The highest spell Cost (x <see cref="ManaPointsPerCost"/> points), few enough to show as pips on the slot.</summary>
+        public const int MaxSpellCost = 4;
         /// <summary>Charge for a hero felling a real foe (not remains, eggs, corpses, snake segments or a revived foe).</summary>
         public const int KillCharge = 15;
         /// <summary>Charge per foe a hero's skill (not a spell, so mana never feeds itself) strikes for damage. Pincers keep
         /// their own HP-scaled charge.</summary>
         public const int StrikeCharge = 5;
-        /// <summary>Time regen: this much charge every <see cref="RegenIntervalSeconds"/> of the battle clock, about one orb
-        /// per 50 clock seconds at an empty bank (the fullness damping slows it as the row fills).</summary>
+        /// <summary>Time regen: this many points every <see cref="RegenIntervalSeconds"/> of the battle clock, about 100 points
+        /// per 50 clock seconds at an empty bar (the fullness damping slows it as the bar fills).</summary>
         public const int RegenCharge = 10;
         public const int RegenIntervalSeconds = 5;
 
@@ -415,11 +413,11 @@ namespace Convergence.Core.Battle
         public const int KnockbackSlamDamage = 18;
 
         // ── Training prices (GG-T215, §25.6, MetaServices.Abilities.Price) ──────────
-        /// <summary>A spell's trainer price is this plus <see cref="SpellTrainPricePerOrb"/> × its orb cost, so a
+        /// <summary>A spell's trainer price is this plus <see cref="SpellTrainPricePerCost"/> × its Cost, so a
         /// cheap spell and a bank-emptying one are priced apart (Fireball 240G, Meteor 920G at cost 10).</summary>
         public const int SpellTrainBasePrice = 120;
-        public const int SpellTrainPricePerOrb = 80;
-        /// <summary>GG-T215: a skill used to be a flat 300G regardless of what it did. Skills don't carry an orb
+        public const int SpellTrainPricePerCost = 80;
+        /// <summary>GG-T215: a skill used to be a flat 300G regardless of what it did. Skills don't carry a mana
         /// cost to price by, but <c>CooldownTurns</c> is the next best power proxy (the owner's note on the
         /// RELEASE_SCOPE watch-list: "a skill is a flat 300 G whatever it does") — a 1-turn jab (CooldownTurns 1)
         /// trains for 200G, a 6-turn revive or ultimate for 450G. The base+slope is picked so the weighted average

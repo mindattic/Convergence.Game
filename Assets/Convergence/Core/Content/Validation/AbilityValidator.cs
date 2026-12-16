@@ -47,10 +47,10 @@ namespace Convergence.Core.Content
                 else if (a.DrainsOrbs > 0 && (a.Id == null || !a.Id.StartsWith("charge_")))
                     p.Add($"ability {a.Id}: DrainsOrbs is an enemy charge's siphon; name it charge_… (GG-T332)");
                 // GG-T373: a spell has to be payable from a full base bank (bank gear only adds headroom), and skills,
-                // passives and items never spend orbs.
-                // GG-T673: a spell costs at most MaxSpellOrbCost orbs, few enough to show as pips on its slot.
-                if (a.Cost < 0 || a.Cost > Battle.BattleConfig.MaxSpellOrbCost)
-                    p.Add($"ability {a.Id}: Cost {a.Cost} outside 0..{Battle.BattleConfig.MaxSpellOrbCost} orbs (GG-T373, GG-T673)");
+                // passives and items never spend mana.
+                // GG-T673: a spell costs at most MaxSpellCost, few enough to show as pips on its slot.
+                if (a.Cost < 0 || a.Cost > Battle.BattleConfig.MaxSpellCost)
+                    p.Add($"ability {a.Id}: Cost {a.Cost} outside 0..{Battle.BattleConfig.MaxSpellCost} (GG-T373, GG-T673)");
                 else if (a.Cost > 0 && a.Kind != AbilityKind.Spell)
                     p.Add($"ability {a.Id}: only a Spell spends orbs; a {a.Kind} has Cost 0 (GG-T373)");
                 ValidateTrigger(db, a, p);

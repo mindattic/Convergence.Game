@@ -126,7 +126,7 @@ namespace Convergence.Tests
             int before = ManaIn(s);
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = k.Id, Path = P((3, 5), (3, 6)) });
             Assert.That(ev.Any(e => e is AbilityRefusedEvent), Is.False);
-            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, before + 2 * BattleConfig.ManaPointsPerOrb)));
+            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, before + 2 * BattleConfig.ManaPointsPerCost)));
         }
 
         [Test]
@@ -278,7 +278,7 @@ namespace Convergence.Tests
             Assert.That(ManaIn(s), Is.EqualTo(BattleConfig.PartyManaCapacity));
             var grant = ev.OfType<ManaGainedEvent>().First(g => g.Kind == ManaGainKind.Grant);
             Assert.That(grant.Amount, Is.EqualTo(shortBy));
-            Assert.That(grant.Wasted, Is.EqualTo(2 * BattleConfig.ManaPointsPerOrb - shortBy));
+            Assert.That(grant.Wasted, Is.EqualTo(2 * BattleConfig.ManaPointsPerCost - shortBy));
         }
 
         [Test] // owner direction 2026-10-11: "more combos more xp and mana get generated" — chain depth already paid mana, now XP too

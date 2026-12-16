@@ -374,7 +374,7 @@ namespace Convergence.Core.Battle
         public int NextUnitId = 1;
         public int NextEntryId = 1;
         public long Clock;
-        /// <summary>Seconds of drag timer left at the last hero drop (time-banked orbs, §3.1.8).</summary>
+        /// <summary>Seconds of drag timer left at the last hero drop (the time bank, §3.1.8).</summary>
         public float PendingTimeBankSeconds;
         public BattleResults Results = new BattleResults();
         /// <summary>The hero combo of the current window (§1.2.8, GG-T849).</summary>
@@ -511,12 +511,12 @@ namespace Convergence.Core.Battle
             return a != null && a.Kind == AbilityKind.Spell && a.Cost > 0 ? a : null;
         }
 
-        /// <summary>The slot's price from the party pool: the spell's cost x <see cref="BattleConfig.ManaPointsPerOrb"/>; 0
+        /// <summary>The slot's price from the party pool: the spell's cost x <see cref="BattleConfig.ManaPointsPerCost"/>; 0
         /// for a slot that isn't a costed spell.</summary>
         public int SpellPrice(Unit h, int slot)
         {
             var a = MeteredSpell(h, slot);
-            return a == null ? 0 : a.Cost * BattleConfig.ManaPointsPerOrb;
+            return a == null ? 0 : a.Cost * BattleConfig.ManaPointsPerCost;
         }
 
         /// <summary>The slot's spell can be paid: the pool holds at least its price (§3.1.0).</summary>

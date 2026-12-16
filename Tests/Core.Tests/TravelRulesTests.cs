@@ -53,7 +53,7 @@ namespace Convergence.Tests
         public void Carried_mana_arrives_as_points_in_the_party_pool()
         {
             // §3.1.0: carried mana is a whole grant of its points to the party pool, undamped.
-            const int points = BattleConfig.ManaPointsPerOrb;
+            const int points = BattleConfig.ManaPointsPerCost;
             var setup = new BattleSetup { Stage = Stage(("tank", 2, 2)), Seed = 7, UnlockedSlots = 5, StartMana = points };
             setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(2, 3), Bar = { "fireball", "heal" } });
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(5, 7), Bar = { "heal" } });
@@ -61,7 +61,7 @@ namespace Convergence.Tests
             var k = Hero(b, "knight");
             var c = Hero(b, "cleric");
             Assert.That(b.PartyMana, Is.EqualTo(points));
-            Assert.That(b.SpellPrice(k, 0), Is.EqualTo(2 * BattleConfig.ManaPointsPerOrb));
+            Assert.That(b.SpellPrice(k, 0), Is.EqualTo(2 * BattleConfig.ManaPointsPerCost));
             Assert.That(b.SpellReady(k, 0), Is.False, "a 2-cost Fireball can't be paid from one orb's points");
             Assert.That(b.SpellReady(c, 0), Is.True, "a 1-cost Heal is paid from one orb's points");
         }

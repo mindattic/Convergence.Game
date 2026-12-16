@@ -27,7 +27,7 @@ namespace Convergence.Tests
         }
 
         /// <summary>The price of a 2-cost spell: the pool can pay for a mid spell.</summary>
-        private const int Afford2 = 2 * BattleConfig.ManaPointsPerOrb;
+        private const int Afford2 = 2 * BattleConfig.ManaPointsPerCost;
 
         [Test]
         public void Mana_economy_table()

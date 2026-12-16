@@ -55,10 +55,10 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>What casting <paramref name="copy"/> as an echo costs from the party pool (§3.1.0, GG-T1810): a hero's
-        /// copied spell costs its full price, Cost x <see cref="BattleConfig.ManaPointsPerOrb"/> points; a foe's copy, a
+        /// copied spell costs its full price, Cost x <see cref="BattleConfig.ManaPointsPerCost"/> points; a foe's copy, a
         /// skill and a free spell cost nothing.</summary>
         public static int Price(Unit caster, AbilityDef copy) =>
-            !caster.IsHero || copy.Kind != AbilityKind.Spell || copy.Cost <= 0 ? 0 : copy.Cost * BattleConfig.ManaPointsPerOrb;
+            !caster.IsHero || copy.Kind != AbilityKind.Spell || copy.Cost <= 0 ? 0 : copy.Cost * BattleConfig.ManaPointsPerCost;
 
         /// <summary>The echoer's bar slot the spend is shown against: its first costed spell slot, -1 when it has none or
         /// the copy is free. The price itself comes from the party pool, never from a slot.</summary>

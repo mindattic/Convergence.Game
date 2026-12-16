@@ -438,8 +438,8 @@ namespace Convergence.Core.Battle
             var prot = C.TryBuff(BattleConfig.ShieldBuffId);
             if (prot != null)
                 foreach (var h in TurnRules.GuardProtects(S)) ApplyBuff(h, prot, prot.Duration); // GG-T1075: the mode's
-            // GG-T189: Guard ends the turn early and banks the turn time it gives up as mana charge (the forming bubble,
-            // §3.1.9) — measured before the clock runs. It replaces the drag-timer time bank (§3.1.8), which only a
+            // GG-T189: Guard ends the turn early and banks the turn time it gives up as mana points on the party bar
+            // (§3.1.9), measured before the clock runs. It replaces the drag-timer time bank (§3.1.8), which only a
             // move feeds, so a pending drag remainder is dropped rather than stacked on top.
             S.PendingTimeBankSeconds = 0f;
             EarnMana(TurnRules.GuardCharge(S, cmd.HeldSeconds), -1, "guard"); // §2.13: what Guard banks is the mode's
@@ -614,13 +614,13 @@ namespace Convergence.Core.Battle
             GainMana(amount, sourceId, reason, e => { e.Kind = ManaGainKind.Earned; e.Participants = participants; e.Chain = chain; });
         }
 
-        /// <summary>A whole grant (§3.1.0): <paramref name="orbs"/> x <see cref="BattleConfig.ManaPointsPerOrb"/> points into
+        /// <summary>A whole grant (§3.1.0): <paramref name="orbs"/> x <see cref="BattleConfig.ManaPointsPerCost"/> points into
         /// the pool as one undamped gain; points past capacity are lost and reported. One that finds the pool full is still
         /// reported (Amount 0, all wasted), so the Log can say so.</summary>
         private void GrantOrbs(int orbs, int sourceId, string reason)
         {
             if (orbs <= 0) return;
-            GrantMana(orbs * BattleConfig.ManaPointsPerOrb, sourceId, reason, orbs);
+            GrantMana(orbs * BattleConfig.ManaPointsPerCost, sourceId, reason, orbs);
         }
 
         /// <summary>A whole grant of <paramref name="points"/> (§3.1.0), the same way as <see cref="GrantOrbs"/>; a grant made

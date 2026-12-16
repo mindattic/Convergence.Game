@@ -560,8 +560,8 @@ namespace Convergence.Core.Bot
 
         /// <summary>§14.26 (GG-T3111): what a move does with the Somnolith shards: each pincer end a Shard Combo of it would
         /// empower (<see cref="Shards.PreviewEmpowered"/>) is worth <see cref="BattleConfig.ShardComboValue"/> more than
-        /// the plain pincer (scaled by its shard's attack bonus, so a magic shard's more), plus the orbs its mana would add
-        /// to the pool (<see cref="Shards.ComboMana"/>, damped, x <see cref="BattleConfig.ShardManaOrbValue"/>), and each charge
+        /// the plain pincer (scaled by its shard's attack bonus, so a magic shard's more), plus each 100 points its mana would add
+        /// to the pool (<see cref="Shards.ComboMana"/>, damped, x <see cref="BattleConfig.ShardManaValuePer100"/>), and each charge
         /// a magic shard keeps after the move <see cref="BattleConfig.ShardChargeKeepValue"/> (GG-T3124); a party member ending under a telegraphed shard (or leaving one) loses (or regains)
         /// <see cref="Shards.StandValue"/> (<see cref="BattleConfig.ShardCrushAvoidValue"/>); a foe swapped or shoved under a telegraphed shard is worth
         /// <see cref="BattleConfig.ShardCrushShoveValue"/>.</summary>
@@ -572,7 +572,7 @@ namespace Convergence.Core.Bot
             float v = 0f;
             foreach (var (_, sh) in Shards.PreviewEmpowered(s, pv, left))
                 v += BattleConfig.ShardComboValue * Shards.AttackBonus(sh) / BattleConfig.ShardAttackBonus
-                    + PoolFill(s, BattleEngine.DampedCharge(s, Shards.ComboMana(sh))) / (float)BattleConfig.ManaPointsPerOrb * BattleConfig.ShardManaOrbValue;
+                    + PoolFill(s, BattleEngine.DampedCharge(s, Shards.ComboMana(sh))) / (float)BattleConfig.ManaPointsPerCost * BattleConfig.ShardManaValuePer100;
             foreach (var kept in left.Values) v += Math.Max(0, kept) * BattleConfig.ShardChargeKeepValue;
             foreach (var u in s.Units)
             {
@@ -791,7 +791,7 @@ namespace Convergence.Core.Bot
             {
                 foreach (var u in s.Units) if (u.Team == Team.Hero && !u.Alive && !u.IsCorpse) { score += 40f; break; }
             }
-            if (a.GrantsOrbs > 0) score += PoolFill(s, a.GrantsOrbs * BattleConfig.ManaPointsPerOrb) / (float)BattleConfig.ManaPointsPerOrb * 3f - (s.PartyManaFull ? 6f : 0f);
+            if (a.GrantsOrbs > 0) score += PoolFill(s, a.GrantsOrbs * BattleConfig.ManaPointsPerCost) / (float)BattleConfig.ManaPointsPerCost * 3f - (s.PartyManaFull ? 6f : 0f);
             if (a.StepBack > 0 && caster.HpFraction < 0.6f)
                 foreach (var e in s.LivingList(Team.Enemy)) if (e.IsAdjacentTo(caster)) { score += 3f; break; }
             foreach (var t in targets)
@@ -1551,7 +1551,7 @@ namespace Convergence.Core.Bot
         private float GuardValue(BattleState s)
         {
             if (stalled >= 3) return float.NegativeInfinity;
-            float v = PoolFill(s, BattleEngine.DampedCharge(s, BattleEngine.GuardCharge(s))) / (float)BattleConfig.ManaPointsPerOrb * 4f; // §3.1.0: the orbs' worth it adds to the pool
+            float v = PoolFill(s, BattleEngine.DampedCharge(s, BattleEngine.GuardCharge(s))) / (float)BattleConfig.ManaPointsPerCost * 4f; // §3.1.0: the orbs' worth it adds to the pool
             foreach (var f in s.LivingList(Team.Enemy))
                 if (EnemyActTicks(s, f) == TurnRules.NextFoeTicks(s) && Threatens(s, f)) { v += 1f; break; }
             return v;

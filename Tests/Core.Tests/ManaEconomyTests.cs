@@ -57,7 +57,7 @@ namespace Convergence.Tests
             k.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
             k.Bar[1] = new AbilitySlot { AbilityId = "steal" };
             c.Bar[0] = new AbilitySlot { AbilityId = "heal" };
-            Assert.That(s.SpellPrice(k, 0), Is.EqualTo(s.Content.Ability("fireball").Cost * BattleConfig.ManaPointsPerOrb));
+            Assert.That(s.SpellPrice(k, 0), Is.EqualTo(s.Content.Ability("fireball").Cost * BattleConfig.ManaPointsPerCost));
             Assert.That(s.SpellPrice(k, 1), Is.EqualTo(0), "a Skill costs nothing from the pool");
             Assert.That(s.SpellPrice(k, 2), Is.EqualTo(0), "an empty slot costs nothing");
             Assert.That(ManaIn(s), Is.EqualTo(0), "the pool starts the battle empty");
@@ -75,7 +75,7 @@ namespace Convergence.Tests
         public void A_gain_fills_the_one_pool_and_points_past_capacity_are_lost()
         {
             var (s, _) = Battle(Mini(), Stage(("tank", 2, 2)), ("knight", 2, 3), ("cleric", 5, 7));
-            int gain = BattleConfig.ManaPointsPerOrb + BattleConfig.ManaPointsPerOrb / 2;
+            int gain = BattleConfig.ManaPointsPerCost + BattleConfig.ManaPointsPerCost / 2;
 
             var g = BattleEngine.GainMana(s, gain, "test");
             Assert.That(g.Kind, Is.EqualTo(ManaGainKind.Grant));
@@ -95,7 +95,7 @@ namespace Convergence.Tests
         public void A_siphon_takes_points_from_the_pool_and_floors_at_zero()
         {
             var (s, _) = Battle(Mini(), Stage(("tank", 2, 2)), ("knight", 2, 3), ("cleric", 5, 7));
-            int one = BattleConfig.ManaPointsPerOrb, start = one + one / 5;
+            int one = BattleConfig.ManaPointsPerCost, start = one + one / 5;
             s.SetPartyMana(start);
 
             var g = BattleEngine.GainMana(s, -one, "siphon");
@@ -142,7 +142,7 @@ namespace Convergence.Tests
         [Test]
         public void Whole_grants_ignore_fullness_damping()
         {
-            int one = BattleConfig.ManaPointsPerOrb, pool = Capacity / 2;
+            int one = BattleConfig.ManaPointsPerCost, pool = Capacity / 2;
             var (s, g) = Steal(pool);
             Assert.That(g.Kind, Is.EqualTo(ManaGainKind.Grant));
             Assert.That(g.Orbs, Is.EqualTo(1));
@@ -153,7 +153,7 @@ namespace Convergence.Tests
         [Test]
         public void A_grant_loses_the_points_past_capacity_and_reports_them()
         {
-            int one = BattleConfig.ManaPointsPerOrb, room = one / 4;
+            int one = BattleConfig.ManaPointsPerCost, room = one / 4;
             var (s, g) = Steal(Capacity - room);
             Assert.That((g.Amount, g.After, g.Wasted), Is.EqualTo((room, Capacity, one - room)));
             Assert.That(ManaIn(s), Is.EqualTo(Capacity));
@@ -173,7 +173,7 @@ namespace Convergence.Tests
             k.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
             c.Bar[0] = new AbilitySlot { AbilityId = "meteor" };
             var tank = s.Units.First(u => u.Def.Id == "tank");
-            int extra = BattleConfig.ManaPointsPerOrb / 2, price = s.SpellPrice(k, 0);
+            int extra = BattleConfig.ManaPointsPerCost / 2, price = s.SpellPrice(k, 0);
 
             s.SetPartyMana(price - 1);
             var refused = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = tank.Pos });

@@ -91,7 +91,7 @@ namespace Convergence.Tests
             Assert.That(hatch.Level, Is.EqualTo(-1), "a level below its slime");
             var squish = glob.OnSquish.Single();
             Assert.That(squish.Kind, Is.EqualTo(RuleEffectKind.GrantCharge));
-            Assert.That(squish.Amount, Is.InRange(1, BattleConfig.ManaChargePerOrb / 2), "a little charge, not an orb");
+            Assert.That(squish.Amount, Is.InRange(1, BattleConfig.ManaPointsPerCost / 2), "a little mana, not a whole spell cost");
 
             var fire = Real.Elements.Of(DamageType.Fire);
             Assert.That(fire.Tiles.Any(t => t.On == "slime_glob" && t.Kind == TileReactionKind.Clear), Is.True, "fire burns it away");

@@ -921,12 +921,12 @@ namespace Convergence.App
             return art;
         }
 
-        /// <summary>Most orb pips a cost draws before it switches to one orb and a count (GG-T372).</summary>
-        /// <summary>GG-T673: spells cost at most BattleConfig.MaxSpellOrbCost orbs, so every cost shows as pips.</summary>
-        public const int MaxCostPips = Convergence.Core.Battle.BattleConfig.MaxSpellOrbCost;
+        /// <summary>Most pips a cost draws (GG-T372, GG-T673): spells cost at most BattleConfig.MaxSpellCost, so every cost shows as pips.</summary>
+        public const int MaxCostPips = Convergence.Core.Battle.BattleConfig.MaxSpellCost;
 
-        /// <summary>Mana cost as orb pips: 3 → three orbs; above <see cref="MaxCostPips"/> one orb and "×N" (out of space).
-        /// <paramref name="have"/> (GG-T673): orbs the party holds; pips past it dim, so an unaffordable spell reads at a glance.</summary>
+        /// <summary>Mana cost as pips, one per <see cref="Convergence.Core.Battle.BattleConfig.ManaPointsPerCost"/> points: 3 → three
+        /// pips; above <see cref="MaxCostPips"/> one pip and "×N" (out of space). <paramref name="have"/> (GG-T673): whole costs the
+        /// party bar holds; pips past it dim, so an unaffordable spell reads at a glance.</summary>
         public static VisualElement CostPips(int cost, VisualElement parent, float size = 34, int have = int.MaxValue)
         {
             var row = El("row", parent);

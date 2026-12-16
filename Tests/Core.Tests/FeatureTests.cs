@@ -143,7 +143,7 @@ namespace Convergence.Tests
         public void Every_hero_spell_costs_between_one_orb_and_the_top_cost()
         {
             foreach (var a in Real.Abilities.Values.Where(x => Convergence.Meta.Abilities.IsHeroUsable(x) && x.Kind == AbilityKind.Spell))
-                Assert.That(a.Cost, Is.InRange(1, BattleConfig.MaxSpellOrbCost));
+                Assert.That(a.Cost, Is.InRange(1, BattleConfig.MaxSpellCost));
         }
     }
 }

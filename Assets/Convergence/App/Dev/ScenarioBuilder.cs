@@ -294,7 +294,7 @@ namespace Convergence.App.Dev
             else if (!(def.Camped ?? false))
             {
                 TravelRules.SetOut(s);
-                s.CarriedMana = Math.Max(0, def.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
+                s.CarriedMana = Math.Max(0, def.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerCost;
             }
             else TravelRules.MakeCamp(s);
             if (def.CampSupplies is int kits) s.CampKitCount = Math.Max(0, Math.Min(CampKits.Cap, kits));

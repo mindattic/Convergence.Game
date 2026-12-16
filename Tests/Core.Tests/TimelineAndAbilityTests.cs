@@ -243,7 +243,7 @@ namespace Convergence.Tests
             long clock = s.Clock;
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = new Coord(2, 0) });
             Assert.That(ev.Any(e => e is AbilityRefusedEvent), Is.True);
-            Assert.That(ManaIn(s), Is.EqualTo(BattleConfig.ManaPointsPerOrb), "nothing is spent");
+            Assert.That(ManaIn(s), Is.EqualTo(BattleConfig.ManaPointsPerCost), "nothing is spent");
             Assert.That(s.Clock, Is.EqualTo(clock));
         }
 

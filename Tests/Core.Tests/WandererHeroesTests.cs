@@ -153,7 +153,7 @@ namespace Convergence.Tests
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = caster.Id, Slot = 0, Target = cleric.Pos });
             Assert.That(cleric.Hp, Is.GreaterThan(5), "the ally is mended");
             Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "aether").Sum(g => g.Orbs), Is.EqualTo(1));
-            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, points + BattleConfig.ManaPointsPerOrb)));
+            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, points + BattleConfig.ManaPointsPerCost)));
             Assert.That(caster.Cooldowns["aetherist_aetherpour"], Is.GreaterThan(0), "a Skill on a cooldown, not a free orb every action");
             AssertEventInvariants(ev);
         }
@@ -168,7 +168,7 @@ namespace Convergence.Tests
             var knight = Hero(s, "knight");
             int points = ManaIn(s);
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = knight.Id, Slot = 0, Target = knight.Pos });
-            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, points + BattleConfig.ManaPointsPerOrb)));
+            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, points + BattleConfig.ManaPointsPerCost)));
             Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Kind == ManaGainKind.Grant).Sum(g => g.Orbs), Is.EqualTo(1));
         }
 

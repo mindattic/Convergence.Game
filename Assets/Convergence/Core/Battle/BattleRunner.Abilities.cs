@@ -500,12 +500,12 @@ namespace Convergence.Core.Battle
 
         /// <summary>GG-T332 (§14.15): a foe's siphon that touched a hero draws up to <see cref="AbilityDef.DrainsOrbs"/>
         /// orbs out of the party's mana — the Bulwark's aether pack is a portable Still. Under the party pool (§3.1.0) it takes
-        /// N x <see cref="BattleConfig.ManaPointsPerOrb"/> points from the pool, floored at 0. Spend them first, or interrupt it.</summary>
+        /// N x <see cref="BattleConfig.ManaPointsPerCost"/> points from the pool, floored at 0. Spend them first, or interrupt it.</summary>
         private void DrainOrbs(Unit caster, AbilityDef a)
         {
             if (S.IsOver || caster.Team != Team.Enemy) return;
             int n = a.DrainsOrbs;
-            if (n <= 0 || !GainMana(-n * BattleConfig.ManaPointsPerOrb, caster.Id, "siphon", e => e.Orbs = n)) { Announce("No mana to take", caster.Id); return; }
+            if (n <= 0 || !GainMana(-n * BattleConfig.ManaPointsPerCost, caster.Id, "siphon", e => e.Orbs = n)) { Announce("No mana to take", caster.Id); return; }
             Announce(n == 1 ? "Siphoned an orb!" : $"Siphoned {n} orbs!", caster.Id);
         }
 

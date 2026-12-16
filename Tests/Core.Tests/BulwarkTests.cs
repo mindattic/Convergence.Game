@@ -53,8 +53,8 @@ namespace Convergence.Tests
             var drained = seen.OfType<ManaGainedEvent>().Where(e => e.Kind == ManaGainKind.Siphon).ToList();
             Assert.That(drained.Count, Is.EqualTo(1));
             Assert.That(drained[0].Orbs, Is.EqualTo(1));
-            Assert.That(drained[0].Amount, Is.EqualTo(-BattleConfig.ManaPointsPerOrb), "an orb's worth of points leaves the pool");
-            Assert.That(drained[0].After, Is.EqualTo(drained[0].Before - BattleConfig.ManaPointsPerOrb));
+            Assert.That(drained[0].Amount, Is.EqualTo(-BattleConfig.ManaPointsPerCost), "an orb's worth of points leaves the pool");
+            Assert.That(drained[0].After, Is.EqualTo(drained[0].Before - BattleConfig.ManaPointsPerCost));
             Assert.That(drained[0].SourceId, Is.EqualTo(siphoner.Id));
             Assert.That(seen.OfType<AnnounceEvent>().Any(a => a.Text.StartsWith("Siphoned")), Is.True);
         }
@@ -88,8 +88,8 @@ namespace Convergence.Tests
             else
             {
                 Assert.That(siphon.Count, Is.EqualTo(1));
-                Assert.That(siphon[0].Amount, Is.EqualTo(-System.Math.Min(held, BattleConfig.ManaPointsPerOrb)));
-                Assert.That(siphon[0].After, Is.EqualTo(System.Math.Max(0, held - BattleConfig.ManaPointsPerOrb)), "floored at 0");
+                Assert.That(siphon[0].Amount, Is.EqualTo(-System.Math.Min(held, BattleConfig.ManaPointsPerCost)));
+                Assert.That(siphon[0].After, Is.EqualTo(System.Math.Max(0, held - BattleConfig.ManaPointsPerCost)), "floored at 0");
             }
         }
 

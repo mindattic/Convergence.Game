@@ -823,7 +823,7 @@ namespace Convergence.App
                 nm.style.flexShrink = 1;
                 if (a.Kind != AbilityKind.Skill && a.Cost > 0)
                 {
-                    var mana = Ui.Text($"{a.Cost * BattleConfig.ManaPointsPerOrb} mana", "small", line);
+                    var mana = Ui.Text($"{a.Cost * BattleConfig.ManaPointsPerCost} mana", "small", line);
                     mana.style.color = Palette.OnWindow(Palette.Mana);
                     mana.style.marginLeft = Space.S8;
                     mana.style.flexShrink = 0;

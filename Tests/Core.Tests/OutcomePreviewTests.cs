@@ -62,7 +62,7 @@ namespace Convergence.Tests
         public void The_preview_reports_the_points_the_action_adds_to_the_party_pool()
         {
             var db = Mini();
-            db.Abilities["fireball"].Cost = BattleConfig.MaxSpellOrbCost; // priced well past what one pincer can earn
+            db.Abilities["fireball"].Cost = BattleConfig.MaxSpellCost; // priced well past what one pincer can earn
             var (s, _) = Battle(db, Stage(("goblin", 2, 2)), ("knight", 2, 3), ("cleric", 2, 0));
             var k = s.Units.First(u => u.Def.Id == "knight");
             var c = s.Units.First(u => u.Def.Id == "cleric");

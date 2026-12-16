@@ -131,10 +131,10 @@ namespace Convergence.App
         /// examining (GG-T1918): no battle time passes until Examine mode closes.</summary>
         public bool CanCommand() => !playing && !ended && !State.IsOver && !dragging && !Paused && !examining;
 
-        /// <summary>Dev/automation helper: add orbs to every spell meter (cheat — development builds only call this).</summary>
+        /// <summary>Dev/automation helper: add n x 100 points to the party mana bar (cheat — development builds only call this).</summary>
         public void DevGiveMana(int n)
         {
-            BattleEngine.GainMana(State, n * BattleConfig.ManaPointsPerOrb, "dev");
+            BattleEngine.GainMana(State, n * BattleConfig.ManaPointsPerCost, "dev");
             SyncBar();
         }
 

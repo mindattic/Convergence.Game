@@ -48,7 +48,7 @@ namespace Convergence.Meta
         /// old flat 300G-for-every-skill price the RELEASE_SCOPE watch-list flagged.</summary>
         public static int Price(AbilityDef a) => a.Kind == AbilityKind.Skill
             ? BattleConfig.SkillTrainBasePrice + BattleConfig.SkillTrainPricePerCooldown * a.CooldownTurns
-            : BattleConfig.SpellTrainBasePrice + BattleConfig.SpellTrainPricePerOrb * a.Cost;
+            : BattleConfig.SpellTrainBasePrice + BattleConfig.SpellTrainPricePerCost * a.Cost;
 
         /// <summary>Is <paramref name="a"/> one of this hero's own kit moves (its class's default loadout)? Kit moves are waived
         /// from their Requires (<see cref="RequiresWaived"/>).</summary>

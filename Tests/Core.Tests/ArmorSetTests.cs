@@ -196,7 +196,7 @@ namespace Convergence.Tests
             var s = BattleWith(db, Pieces(5));
             Assert.That(Hero(s, "knight").HasBuff("protection"), Is.True);
             Assert.That(Hero(bare, "knight").HasBuff("protection"), Is.False);
-            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, ManaIn(bare) + 2 * BattleConfig.ManaPointsPerOrb)));
+            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, ManaIn(bare) + 2 * BattleConfig.ManaPointsPerCost)));
         }
 
         [Test]

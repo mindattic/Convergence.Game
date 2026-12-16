@@ -33,7 +33,7 @@ namespace Convergence.App.Dev
         /// <summary>GG-T2635: Camp Kits held (<see cref="Convergence.Meta.SaveData.CampKitCount"/>, capped by
         /// <see cref="Convergence.Meta.CampKits.Cap"/>); left out, the save holds what its progress earned.</summary>
         public int? CampSupplies;
-        /// <summary>Whole orbs of mana carried on the road; each is <see cref="Convergence.Core.Battle.BattleConfig.ManaPointsPerOrb"/>
+        /// <summary>Whole orbs of mana carried on the road; each is <see cref="Convergence.Core.Battle.BattleConfig.ManaPointsPerCost"/>
         /// points of <see cref="Convergence.Meta.SaveData.CarriedMana"/> (GG-T1927).</summary>
         public int? CarriedOrbs;
         /// <summary>Every Camp NPC joined, so every station is open.</summary>

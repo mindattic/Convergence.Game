@@ -68,7 +68,7 @@ namespace Convergence.Core.Content
         /// on each tile of the area, or the nearest free tile when it is taken; it joins the current wave like a
         /// reinforcement (GG-T844: a slime glob nobody squished hatches into a slime).</summary>
         SpawnUnit,
-        /// <summary>Add Amount to the party's mana meter (charge, <see cref="Battle.BattleConfig.ManaChargePerOrb"/> to an orb)
+        /// <summary>Add Amount points to the party mana bar
         /// once, when a hero is among the units (GG-T894: a hero squishing a slime glob banks a little charge).</summary>
         GrantCharge,
         /// <summary>GG-T901 (§14.23, the scorpion's burrow ambush): the subject (the caster) goes under: it leaves the board

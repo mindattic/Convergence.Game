@@ -2008,12 +2008,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9d4daf7461e4540e034f432cb87b2c12a7103be5a45064f7150c85408b55ca0b",
+      "hash": "sha256:793eab83f9c0fe1bb274baf9f2dadc32c893d8aeba554edc6b94fc9d55bde4a6",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Mana Orb",
-        "definition": "Halcyon's old batteries, retired as something to collect. In battle the party shares one thin mana bar instead: every action fills it and spells spend from it. Where old text says an orb, it means 100 mana.",
+        "definition": "Halcyon's old batteries, retired as something to collect. In battle the party shares one thin mana bar, counted in mana points: every action fills it and spells spend from it.",
         "aliases": [
           "Mana Orbs"
         ]

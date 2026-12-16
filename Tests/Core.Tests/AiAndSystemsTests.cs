@@ -136,7 +136,7 @@ namespace Convergence.Tests
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(4, 7) });
             setup.Party[0].Bar.Add("fireball");
             var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
-            Assert.That(ManaIn(s), Is.EqualTo(2 * BattleConfig.ManaPointsPerOrb), "each start orb is 100 points in the party pool");
+            Assert.That(ManaIn(s), Is.EqualTo(2 * BattleConfig.ManaPointsPerCost), "each start orb is 100 points in the party pool");
             Assert.That(Hero(s, "knight").ResistanceMultiplier(DamageType.Fire), Is.EqualTo(0.5f).Within(1e-3));
         }
 

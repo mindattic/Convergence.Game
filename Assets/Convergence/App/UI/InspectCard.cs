@@ -265,7 +265,7 @@ namespace Convergence.App
             var head = Header(body, itemTex ?? Art.AbilityIcon(a), a.Name, kind, Palette.Gold);
             // Mana in points (§3.1.0): the live meter when the slot gives one, else how many points fill it.
             string meter = !string.IsNullOrEmpty(state) ? state
-                : a.Cost > 0 && a.Kind == AbilityKind.Spell ? $"{a.Cost * BattleConfig.ManaPointsPerOrb} mana from the party bar" : null;
+                : a.Cost > 0 && a.Kind == AbilityKind.Spell ? $"{a.Cost * BattleConfig.ManaPointsPerCost} mana from the party bar" : null;
             if (meter != null) { var m = Line(head, meter, "t-caption", a.Kind == AbilityKind.Spell ? Palette.Mana : Palette.Gold); m.name = "ability-state"; }
 
             var does = new List<string>();
@@ -290,7 +290,7 @@ namespace Convergence.App
             if (a.RedirectsDebuffs) does.Add("Moves an adjacent ally's debuffs onto a foe beside the user"); // GG-T887
             if (a.Afterimage > 0) does.Add($"Dashes up to {a.Afterimage} tiles in a line; the afterimage left behind closes pincers this action and draws foes' attacks until the user's next turn"); // GG-T867
             if (a.StealsBoon) does.Add("Steals one boon from an adjacent foe, with the time it has left"); // GG-T866
-            if (a.GrantsOrbs > 0) does.Add($"Fills the party mana by {a.GrantsOrbs * BattleConfig.ManaPointsPerOrb}");
+            if (a.GrantsOrbs > 0) does.Add($"Fills the party mana by {a.GrantsOrbs * BattleConfig.ManaPointsPerCost}");
             Bullets(body, does);
 
             // A Passive/Reactive works by its trigger, generated from the data (GG-T296, §4.1). A description that only restates
