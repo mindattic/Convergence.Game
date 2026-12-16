@@ -24,7 +24,7 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>The damage the foes' next actions should deal <paramref name="hero"/>: every foe charge locked on it
-        /// (<see cref="Formulas.ExpectedCharge"/>), plus a blow (<see cref="Formulas.ExpectedPhysical"/>) from each foe that
+        /// (<see cref="Formulas.ExpectedCharge"/>), plus a blow (<see cref="Formulas.ExpectedBlow"/>) from each foe that
         /// can reach it this turn and would pick it (<see cref="EnemyPlanner.PickTarget"/>). Reads state only, no Rng.</summary>
         public static float Incoming(BattleState s, Unit hero)
         {
@@ -38,7 +38,7 @@ namespace Convergence.Core.Battle
             foreach (var f in s.LivingList(Team.Enemy))
             {
                 if (f.IsCorpse || f.IsNeutral || s.CastEntryOf(f.Id) != null || !HeroBot.Threatens(s, f, hero)) continue;
-                if (EnemyPlanner.PickTarget(s, f) == hero) sum += Formulas.ExpectedPhysical(f, hero);
+                if (EnemyPlanner.PickTarget(s, f) == hero) sum += Formulas.ExpectedBlow(s, f, hero);
             }
             return sum;
         }

@@ -652,8 +652,11 @@ namespace Convergence.Core.Battle
 
         /// <summary>An enemy's blows scale with the kit multiplier (and the skirmish discount); anyone's with their
         /// Always DamageMultiplier passives (Berserk: ×1.35 below half HP, GG-T296).</summary>
-        private float KitDamageMultiplier(Unit attacker, Unit target) =>
-            (attacker.IsHero ? 1f : BattleConfig.EnemyStrikeMultiplier * BattleEngine.PartyScale(S) * (skirmishing ? 0.8f : 1f)) * Triggers.OutgoingMultiplier(S, attacker, target);
+        private float KitDamageMultiplier(Unit attacker, Unit target) => KitMultiplier(S, attacker, target, skirmishing);
+
+        /// <summary>GG-T3413: the kit multiplier as a pure read, for planners (<see cref="Formulas.ExpectedBlow"/>).</summary>
+        public static float KitMultiplier(BattleState s, Unit attacker, Unit target, bool skirmishing = false) =>
+            (attacker.IsHero ? 1f : BattleConfig.EnemyStrikeMultiplier * BattleEngine.PartyScale(s) * (skirmishing ? 0.8f : 1f)) * Triggers.OutgoingMultiplier(s, attacker, target);
 
         /// <summary>After an enemy's attack lands: its class on-hit buff may stick, for <see cref="ClassDef.OnHitTurns"/> when set.</summary>
         private void AfterLandedHit(Unit attacker, Unit target)

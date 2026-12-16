@@ -130,6 +130,19 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void The_incoming_blow_carries_the_multipliers_the_real_blow_does()
+        {
+            // GG-T3413: the estimate used to drop the enemy strike multiplier, the party scale and the foe's outgoing buffs.
+            var (s, _) = Battle(Db(), Stage(("wolf", 2, 2)), ("knight", 2, 3), ("cleric", 5, 7));
+            var k = Hero(s, "knight");
+            var wolf = s.Units.First(u => u.Def.Id == "wolf");
+            float kit = BattleConfig.EnemyStrikeMultiplier * BattleEngine.PartyScale(s) * wolf.OutgoingDamageMultiplier; // a plain wolf has no trigger passives
+            float full = Formulas.ExpectedBlow(s, wolf, k);
+            Assert.That(full, Is.EqualTo(Formulas.ExpectedPhysical(wolf, k, kit)).Within(1e-4));
+            Assert.That(Prone.Incoming(s, k), Is.EqualTo(full).Within(1e-4), "the wolf targets the knight beside it");
+        }
+
+        [Test]
         public void The_bot_lies_prone_only_when_a_lethal_hit_is_coming()
         {
             var (s, _) = Battle(Db(), Stage(("wolf", 2, 2)), ("knight", 2, 3), ("cleric", 5, 7));

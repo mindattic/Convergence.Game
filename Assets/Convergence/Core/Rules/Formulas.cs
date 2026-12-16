@@ -214,13 +214,24 @@ namespace Convergence.Core.Rules
             var hit = RollHit(attacker, defender, rng, dodgeable, out bool dodged);
             if (hit == HitKind.Miss) return new AttackRoll { Damage = 0, Hit = HitKind.Miss, Dodged = dodged };
             float typeMult = hit == HitKind.Critical ? CritMultiplier : 1f;
-            float levelMult = (float)Math.Pow(DamageScalePerLevel, attacker.Level - defender.Level);
+            float levelMult = LevelFactor(attacker, defender);
             int dmg = Math.Max(1, (int)Math.Floor(varied * typeMult * levelMult * multiplier));
             float inc = TakenMultiplier(defender, DamageType.Physical);
             if (inc != 1f) dmg = Math.Max(1, (int)Math.Floor(dmg * inc));
             if (defender.ResistanceMultiplier(DamageType.Physical) <= 0f) dmg = 0;
             return new AttackRoll { Damage = dmg, Hit = hit };
         }
+
+        /// <summary>A blow's scale for the level gap: x<see cref="DamageScalePerLevel"/> per level the attacker is above
+        /// the defender (and the inverse below). Every damage formula reads it here.</summary>
+        public static float LevelFactor(Unit attacker, Unit defender) =>
+            (float)Math.Pow(DamageScalePerLevel, attacker.Level - defender.Level);
+
+        /// <summary>GG-T3413: what <paramref name="foe"/>'s next weapon blow on <paramref name="hero"/> does on average, with
+        /// every multiplier the real blow carries (the enemy strike and party scale, the trigger passives, its outgoing
+        /// buffs: <see cref="BattleRunner.KitMultiplier"/>), for planners deciding whether a hero survives it.</summary>
+        public static float ExpectedBlow(BattleState s, Unit foe, Unit hero) =>
+            ExpectedPhysical(foe, hero, BattleRunner.KitMultiplier(s, foe, hero) * foe.OutgoingDamageMultiplier);
 
         /// <summary>GG-T356: the damage a landing, non-critical <see cref="Physical"/> blow does on average (no roll, no
         /// Rng draw): for planners that weigh what a foe's next blow would do.</summary>
@@ -229,7 +240,7 @@ namespace Convergence.Core.Rules
             float raw = Mitigate(attacker.Effective.Strength + attacker.WeaponPower + UnarmedPower(attacker), defender.Effective.Vitality);
             float res = defender.ResistanceMultiplier(DamageType.Physical);
             if (res <= 0f) return 0f;
-            float levelMult = (float)Math.Pow(DamageScalePerLevel, attacker.Level - defender.Level);
+            float levelMult = LevelFactor(attacker, defender);
             return Math.Max(1f, raw * res * levelMult * multiplier * TakenMultiplier(defender, DamageType.Physical));
         }
 
@@ -240,7 +251,7 @@ namespace Convergence.Core.Rules
             if (charge == null) return 0f;
             float res = target.ResistanceMultiplier(charge.DamageType);
             if (res <= 0f) return 0f;
-            float levelMult = (float)Math.Pow(DamageScalePerLevel, caster.Level - target.Level);
+            float levelMult = LevelFactor(caster, target);
             float magic = Mitigate(caster.Effective.Intelligence, target.Effective.Wisdom) * res * levelMult * TakenMultiplier(target, charge.DamageType);
             return magic + SpellDamage(charge, target, false);
         }
@@ -257,7 +268,7 @@ namespace Convergence.Core.Rules
             var hit = RollHit(caster, target, rng, true, out bool dodged);
             if (hit == HitKind.Miss) return new AttackRoll { Damage = 0, Hit = HitKind.Miss, Dodged = dodged };
             float typeMult = hit == HitKind.Critical ? CritMultiplier : 1f;
-            float levelMult = (float)Math.Pow(DamageScalePerLevel, caster.Level - target.Level);
+            float levelMult = LevelFactor(caster, target);
             int dmg = res <= 0f ? 0 : Math.Max(1, (int)Math.Floor(varied * typeMult * levelMult));
             float inc = TakenMultiplier(target, type);
             if (dmg > 0 && inc != 1f) dmg = Math.Max(1, (int)Math.Floor(dmg * inc));

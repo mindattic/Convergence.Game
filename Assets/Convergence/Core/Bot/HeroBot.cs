@@ -310,7 +310,7 @@ namespace Convergence.Core.Bot
         {
             if (!f.OnBoard || f.IsCorpse || f.IsNeutral || f.IsImmobile || f.IsRemains || f.IsEgg) return false;
             foreach (var h in s.LivingList(Team.Hero))
-                if (h.OnBoard && Threatens(s, f, h) && Formulas.ExpectedPhysical(f, h, f.OutgoingDamageMultiplier) >= h.Hp) return true;
+                if (h.OnBoard && Threatens(s, f, h) && Formulas.ExpectedBlow(s, f, h) >= h.Hp) return true;
             return false;
         }
 
@@ -1302,7 +1302,7 @@ namespace Convergence.Core.Bot
             foreach (var h in s.LivingList(Team.Hero))
             {
                 if (!Threatens(s, f, h)) continue;
-                float dmg = Formulas.ExpectedPhysical(f, h, f.OutgoingDamageMultiplier) * (completes ? 2f : 1f);
+                float dmg = Formulas.ExpectedBlow(s, f, h) * (completes ? 2f : 1f);
                 worst = Math.Max(worst, BlowHarm(s, dmg, h));
             }
             return worst > 0f && completes ? worst + 4f : worst;
