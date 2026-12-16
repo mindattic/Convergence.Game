@@ -47,15 +47,11 @@ namespace Convergence.App
         public override bool HoldsScreenArt => true;
         protected override string Title => UiText.Get("hex/title");
         protected override string TipStation => Training.Step(S) ? Training.TipStation : null;
-        internal HeroSave Hero => S.Hero(HeroId) ?? S.Roster.FirstOrDefault();
-
-        /// <summary>The roster in the Heroes picker's order: the party first, then the reserves.</summary>
-        private List<HeroSave> Heroes() => S.Party.Select(S.Hero).Where(h => h != null)
-            .Concat(S.Roster.Where(h => !S.Party.Contains(h.ClassId))).ToList();
+        internal HeroSave Hero => S.HeroOrFirst(HeroId);
 
         private void Switch(int step)
         {
-            var heroes = Heroes();
+            var heroes = S.PartyFirst();
             if (heroes.Count < 2) return;
             int at = Mathf.Max(0, heroes.IndexOf(Hero));
             HeroId = heroes[(at + step + heroes.Count) % heroes.Count].ClassId;
@@ -269,7 +265,7 @@ namespace Convergence.App
             var head = Ui.Panel(body, null, false, "hex-head");
             var top = Ui.El("row", head);
             top.style.alignItems = Align.Center;
-            var heroes = Heroes();
+            var heroes = S.PartyFirst();
             int at = Mathf.Max(0, heroes.IndexOf(h));
             HeroSave Neighbour(int step) => heroes[(at + step + heroes.Count) % heroes.Count];
             string NameOf(HeroSave x) => C.TryClass(x.ClassId)?.Name ?? x.ClassId;

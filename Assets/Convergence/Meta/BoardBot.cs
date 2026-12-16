@@ -130,9 +130,7 @@ namespace Convergence.Meta
             var log = new List<string>();
             var board = HeroBoard.Board(c);
             if (board == null || s == null) return log;
-            var order = s.Party.Select(s.Hero).Where(h => h != null)
-                .Concat(s.Roster.Where(h => h != null && !s.Party.Contains(h.ClassId))).ToList();
-            foreach (var h in order)
+            foreach (var h in s.PartyFirst())
             {
                 string name = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
                 if ((h.HexNodes == null || h.HexNodes.Count == 0) && board.StartOf(h.ClassId).Count > 0)

@@ -68,7 +68,7 @@ namespace Convergence.Meta
             var board = SkillHexProgress.Board(c);
             if (board == null) return null;
             if (Prologue(s)) return ProloguePlan(c, s, board);
-            var heroes = s.Party.Select(s.Hero).Where(h => h != null).Concat(s.Roster.Where(h => !s.Party.Contains(h.ClassId)));
+            var heroes = s.PartyFirst();
             foreach (var h in heroes)
             {
                 if (h.Domesticated) continue;

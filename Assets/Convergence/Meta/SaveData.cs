@@ -276,6 +276,20 @@ namespace Convergence.Meta
 
         public HeroSave Hero(string classId) => Roster.Find(h => IdMatch.Same(h.ClassId, classId));
 
+        /// <summary>The hero <paramref name="classId"/>, else the first on the roster.</summary>
+        public HeroSave HeroOrFirst(string classId) => Hero(classId) ?? (Roster.Count > 0 ? Roster[0] : null);
+
+        /// <summary>The roster in party order first, then the reserves in roster order.</summary>
+        public List<HeroSave> PartyFirst()
+        {
+            var list = new List<HeroSave>();
+            foreach (var id in Party)
+                if (Hero(id) is HeroSave h) list.Add(h);
+            foreach (var h in Roster)
+                if (h != null && !Party.Contains(h.ClassId)) list.Add(h);
+            return list;
+        }
+
         /// <summary>Every roster hero back to full HP.</summary>
         public void HealRoster() { foreach (var h in Roster) h?.FullHeal(); }
 

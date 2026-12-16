@@ -63,7 +63,7 @@ namespace Convergence.App
         public static GameScreen Learn(string heroId, NextAbility.Pick next) => new SkillHexScreen(heroId, next?.Node);
 
         private HeroTab Active => tabs[tab];
-        internal HeroSave Hero => S.Hero(HeroId) ?? S.Roster.FirstOrDefault();
+        internal HeroSave Hero => S.HeroOrFirst(HeroId);
 
         /// <summary>The active tab's id ("status", "equip", "abilities", "talents", "party"): the automation's screen check and
         /// the camp tips key off it exactly as they did off the separate screens.</summary>
@@ -116,8 +116,7 @@ namespace Convergence.App
             Ui.Pad(row, left: Space.TargetHalfGap, right: Space.TargetHalfGap);
             float cardW = Mathf.Floor((Fit.Width - 2 * Kit.Gutter - 2 * Space.TargetHalfGap) / PickerAcross - 2 * Space.TargetHalfGap);
 
-            var heroes = S.Party.Select(S.Hero).Where(h => h != null)
-                .Concat(S.Roster.Where(h => !S.Party.Contains(h.ClassId))).ToList();
+            var heroes = S.PartyFirst();
             VisualElement picked = null;
             foreach (var h in heroes)
             {

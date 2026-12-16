@@ -65,8 +65,7 @@ namespace Convergence.Meta
         {
             var list = new List<Target>();
             if (c == null || s == null) return list;
-            var heroes = s.Party.Select(s.Hero).Where(h => h != null).Concat(s.Roster.Where(h => !s.Party.Contains(h.ClassId))).ToList();
-            foreach (var h in heroes)
+            foreach (var h in s.PartyFirst())
                 foreach (var slot in BattleEngine.ArmorSlots)
                     if (h.Armor.TryGetValue(slot, out var piece) && piece?.ItemId != null && c.TryItem(piece.ItemId) is ItemDef item && item.Durability > 0)
                         list.Add(new Target { Hero = h, Slot = slot, Piece = piece, Item = item });
