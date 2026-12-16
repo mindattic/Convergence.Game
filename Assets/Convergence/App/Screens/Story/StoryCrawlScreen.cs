@@ -91,7 +91,7 @@ namespace Convergence.App
             {
                 var bg = Ui.El("fill", backdrops);
                 LivingBackdrop.Show(bg, p.Backdrop, 0);
-                bg.style.unityBackgroundImageTintColor = Palette.ManaIndigo;
+                bg.style.unityBackgroundImageTintColor = Palette.CrawlIndigo;
                 if (old != null)
                 {
                     if (App.Settings.ReduceMotion) old.RemoveFromHierarchy();

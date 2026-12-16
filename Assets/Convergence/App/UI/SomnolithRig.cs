@@ -20,7 +20,7 @@ namespace Convergence.App
         public const float FovDegrees = 30f;
         public const int Seed = 1337;
 
-        public static readonly Color ManaBlue = Palette.OrbLit;
+        public static readonly Color ManaBlue = Palette.GlassLit;
         public static readonly Color RockColor = Palette.SomnolithRock;
 
         private static readonly Vector3 StartEuler = new Vector3(15f, 0f, 25f);

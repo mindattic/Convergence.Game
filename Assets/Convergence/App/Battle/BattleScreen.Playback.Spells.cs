@@ -114,7 +114,7 @@ namespace Convergence.App
                 float t = Ease.InOut(k), u = 1f - t;
                 Vector2 at = u * u * from + 2f * u * t * control + t * t * end;
                 PlaceMote(mote, at);
-                if (startTint.HasValue) core.style.unityBackgroundImageTintColor = Color.Lerp(startTint.Value, Palette.ManaBloom, k);
+                if (startTint.HasValue) core.style.unityBackgroundImageTintColor = Color.Lerp(startTint.Value, Palette.MoteBloom, k);
                 if (fades) mote.style.opacity = 1f - k;
                 sparkClock += Tween.Dt;
                 if (sparkClock >= Timing.TrailSparkEvery) { sparkClock = 0f; App.StartCoroutine(TrailSpark(at, scale * (1f - 0.5f * k))); }
@@ -131,7 +131,7 @@ namespace Convergence.App
             s.style.width = s.style.height = Size.TrailSpark;
             s.style.left = at.x - Size.TrailSpark / 2f; s.style.top = at.y - Size.TrailSpark / 2f;
             s.style.backgroundImage = new StyleBackground(Art.Glow);
-            s.style.unityBackgroundImageTintColor = Random.value < 0.25f ? Palette.ManaGlint : Palette.ManaBloom;
+            s.style.unityBackgroundImageTintColor = Random.value < 0.25f ? Palette.MoteGlint : Palette.MoteBloom;
             App.Overlay.Add(s);
             yield return Tween.Run(Timing.TrailSparkLife, k =>
             {

@@ -30,7 +30,7 @@ namespace Convergence.App
             if (frame == Time.frameCount) return Last;
             frame = Time.frameCount;
             if (!Sample(out var g)) { has = false; return Last = Vector2.zero; }
-            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            float dt = Mathf.Min(Tween.Dt, 0.1f);
             if (!has) { smooth = rest = g; has = true; }
             smooth = Vector3.Lerp(smooth, g, 1f - Mathf.Exp(-dt / Mathf.Max(0.01f, p.TiltSmoothSeconds)));
             rest = Vector3.Lerp(rest, smooth, 1f - Mathf.Exp(-dt / Mathf.Max(0.01f, p.TiltRecenterSeconds)));

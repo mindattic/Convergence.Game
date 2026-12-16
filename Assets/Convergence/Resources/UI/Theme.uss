@@ -256,8 +256,8 @@
 
 /* ── Text depth (GG-T385) ────────────────────────────────────────────────────
    Outline and text-shadow are inherited, so the body step on .stage reaches every label; headings step up, small
-   text steps down (a thick outline closes the counters of a 24-30 px glyph). Dark text on a light chip (.text-ink,
-   .pip) has none. A label sized inline in code takes .depth-lg / .depth-sm / .depth-none instead of inline values. */
+   text steps down (a thick outline closes the counters of a 24-30 px glyph). Dark text on a light chip (.pip) has
+   none. A label sized inline in code takes .depth-lg / .depth-sm / .depth-none instead of inline values. */
 .stage, .depth-md {
     -unity-text-outline-width: 2px;
     -unity-text-outline-color: var(--color-text-edge);
@@ -274,8 +274,7 @@
     -unity-text-outline-color: var(--color-text-edge);
     text-shadow: 2px 2px 0 var(--color-text-drop);
 }
-.pip, .text-ink, .depth-none { -unity-text-outline-width: 0; text-shadow: 0 0 0 var(--color-clear); }
-.text-ink { color: var(--color-ink); }
+.pip, .depth-none { -unity-text-outline-width: 0; text-shadow: 0 0 0 var(--color-clear); }
 
 /* ── Menu rows (flush left: no cursor hand on any platform, GG-T2763) ──────── */
 .menu-row {
@@ -382,7 +381,6 @@
 .crawl-title { -unity-text-align: middle-center; margin-bottom: var(--space-64); }
 .title-continue { align-items: flex-start; background-color: var(--color-continue); border-width: 3px; border-color: var(--color-mana); }
 .slot { transition-property: scale, translate, opacity; transition-duration: 0.07s, 0.07s, 0.15s; }
-.slot--targeting { scale: 1.06 1.06; }
 .slot.is-pressed { scale: 0.92 0.92; translate: 0 10px; }
 .btn--small { min-height: var(--size-target); font-size: var(--type-base); padding: 0 var(--space-24); border-bottom-width: 9px; }
 /* GG-T2162: disabled is a muted face that lost its lip (no elevation, the non-colour cue) with legible text at full opacity,
@@ -561,7 +559,6 @@
 .icon-gap { margin-right: var(--space-16); }
 .tab-icon { margin-right: var(--space-8); }
 .enter-mark { margin-left: var(--space-16); }
-.target-gap { margin: var(--space-12); }
 /* GG-T2020: a mercenary is one 132-px row (thumbnail, name and role, a short line); the hire lengths are rows in its sheet. */
 .card.merc-row { align-items: center; min-height: var(--size-target); padding-top: var(--space-8); padding-bottom: var(--space-8); }
 .merc-role { margin-left: var(--space-16); }
@@ -651,7 +648,7 @@
 .colorblind .unit-keyline--foe { border-color: var(--color-cb-foe); }
 .colorblind .unit-keyline--boss { border-color: var(--color-cb-boss); }
 
-/* ── Orb pips (generic mana) ──────────────────────────────────────────── */
+/* ── Mana pips ───────────────────────────────────────────────────────────── */
 .pip { width: 34px; height: 34px; border-radius: var(--radius-17); margin: 0 var(--space-4); border-width: 2px; border-color: var(--color-pip-rim); font-size: var(--type-base); -unity-text-align: middle-center; color: var(--color-ink); }
 .pip--mana { background-color: var(--color-mana); }
 

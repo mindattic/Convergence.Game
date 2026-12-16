@@ -228,7 +228,7 @@ namespace Convergence.App
             ("Bar", (p, r) => Shapes.Bar(p, At(r, 0.15f, 0.5f), At(r, 0.85f, 0.5f), ShapeStyle.Indicator.Tint(Palette.Pewter))),
             ("Dot", (p, r) => Shapes.Dot(p, At(r, 0.5f, 0.5f), r.height * 0.25f, ShapeStyle.Indicator.Tint(Palette.Mana))),
             ("Ring", (p, r) => Shapes.Ring(p, At(r, 0.5f, 0.5f), r.height * 0.3f, ShapeStyle.Indicator.Tint(Palette.Enemy))),
-            ("Pie", (p, r) => Shapes.Pie(p, At(r, 0.5f, 0.5f), r.height * 0.3f, ShapeStyle.Indicator.Tint(Palette.OrbLit), -90f, 250f)),
+            ("Pie", (p, r) => Shapes.Pie(p, At(r, 0.5f, 0.5f), r.height * 0.3f, ShapeStyle.Indicator.Tint(Palette.GlassLit), -90f, 250f)),
             ("RoundedRect", (p, r) => Shapes.RoundedRect(p, Inset(r), Radius.R12, ShapeStyle.Indicator)),
             ("Filled rect", (p, r) => Shapes.RoundedRect(p, Inset(r), Radius.R12, ShapeStyle.Indicator.Tint(Palette.Good), filled: true)),
             ("Dashed rect", (p, r) => Shapes.RoundedRect(p, Inset(r), Radius.R12, ShapeStyle.Tutorial, dashed: true)),

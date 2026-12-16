@@ -110,7 +110,7 @@ namespace Convergence.App
                 else
                 {
                     calmApplied = false;
-                    float dt = Time.unscaledDeltaTime;
+                    float dt = Tween.Dt;
                     for (int i = live.Count - 1; i >= 0; i--)
                     {
                         var e = live[i];

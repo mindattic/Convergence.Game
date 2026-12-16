@@ -147,7 +147,7 @@ namespace Convergence.App
         /// <summary>Called each frame with whether the rig is held (no layer shown, or Reduce Motion).</summary>
         protected virtual void Hold(bool held) { }
 
-        /// <summary>Moves the rig on by <paramref name="dt"/> unscaled seconds while it is not held.</summary>
+        /// <summary>Moves the rig on by <paramref name="dt"/> seconds of game time (<see cref="Tween.Dt"/>, 0 while paused) while it is not held.</summary>
         protected abstract void Step(float dt);
 
         protected void Update()
@@ -163,7 +163,7 @@ namespace Convergence.App
             bool held = !shown || (app != null && app.Settings != null && app.Settings.ReduceMotion);
             Hold(held);
             if (held) return;
-            Step(Mathf.Min(Time.unscaledDeltaTime, 0.1f));
+            Step(Mathf.Min(Tween.Dt, 0.1f));
         }
 
         private void Rendered(UnityEngine.Rendering.ScriptableRenderContext context, Camera c)

@@ -208,7 +208,7 @@ namespace Convergence.App
             box.style.display = DisplayStyle.None;
             layer.Add(box);
             layer.schedule.Execute(Tick).Every(16);
-            lastTick = Time.unscaledTime;
+            lastTick = Tween.Clock;
         }
 
         private static void Border(VisualElement e, float w, Color c, float r)
@@ -424,7 +424,7 @@ namespace Convergence.App
         private static void Tick()
         {
             if (lesson == null || layer == null) return;
-            float now = Time.unscaledTime, dt = Mathf.Clamp(now - lastTick, 0f, 0.1f);
+            float now = Tween.Clock, dt = Mathf.Clamp(now - lastTick, 0f, 0.1f);
             lastTick = now;
             bool hold = lesson.Hold != null && SafeTrue(lesson.Hold);
             layer.style.display = hold ? DisplayStyle.None : DisplayStyle.Flex;

@@ -312,7 +312,7 @@ namespace Convergence.App
             var art = s.Tile.Q(Ui.ThumbArt);
             if (art != null) art.style.unityBackgroundImageTintColor = tint;
             s.Emblem.style.unityBackgroundImageTintColor = tint;
-            var frame = Color.Lerp(Palette.Pewter, Palette.OrbLit, lit);
+            var frame = Color.Lerp(Palette.Pewter, Palette.GlassLit, lit);
             s.Tile.style.borderTopColor = s.Tile.style.borderBottomColor = s.Tile.style.borderLeftColor = s.Tile.style.borderRightColor = frame;
 
             s.Plate.style.opacity = present * Mathf.Lerp(0.6f, 1f, lit);

@@ -44,14 +44,14 @@ namespace Convergence.App
         /// <summary>A tappable glossary [term] (GG-T300): the same light blue class cards always marked keywords with.</summary>
         public static readonly Color Term = new Color(0.61f, 0.78f, 1f);
         public static readonly Color Mana = new Color(0.42f, 0.78f, 1f);
-        // GG-T673: the battle's mana orbs, their bloom and their trails, sampled from the blue Somnolith art (GG-T674,
-        // owner: "it's blue like mana is expected to be"): indigo liquid, a lighter violet bloom and
-        // the art's red-pink glint.
-        public static readonly Color ManaIndigo = new Color(0x4B / 255f, 0x44 / 255f, 0x7D / 255f);
-        public static readonly Color ManaBloom = new Color(0x7A / 255f, 0x74 / 255f, 0xAB / 255f);
-        public static readonly Color ManaGlint = new Color(0xB4 / 255f, 0x51 / 255f, 0x6C / 255f);
-        // GG-T688: the orb as a Manapunk glass bulb (BIBLE §11.5): mana blue lit.
-        public static readonly Color OrbLit = new Color(0x75 / 255f, 0x90 / 255f, 0xC8 / 255f);
+        // GG-T673: sampled from the blue Somnolith art (GG-T674, owner: "it's blue like mana is expected to be"): the
+        // story crawl's indigo backdrop tint, and a flying mana mote's lighter violet bloom and the art's red-pink glint
+        // in its trail sparks.
+        public static readonly Color CrawlIndigo = new Color(0x4B / 255f, 0x44 / 255f, 0x7D / 255f);
+        public static readonly Color MoteBloom = new Color(0x7A / 255f, 0x74 / 255f, 0xAB / 255f);
+        public static readonly Color MoteGlint = new Color(0xB4 / 255f, 0x51 / 255f, 0x6C / 255f);
+        // GG-T688: Manapunk glass lit with mana blue (BIBLE §11.5): a lit dialogue speaker's frame, the Somnolith rig.
+        public static readonly Color GlassLit = new Color(0x75 / 255f, 0x90 / 255f, 0xC8 / 255f);
         // GG-T678: Manapunk lab hardware on every window (BIBLE §11.5): pewter clamp brackets with a worn dark underside, a
         // lighter bolt head, and a glass conduit carrying contained mana.
         public static readonly Color Pewter = new Color(0x60 / 255f, 0x64 / 255f, 0x6F / 255f);

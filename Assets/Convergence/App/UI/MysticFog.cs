@@ -80,7 +80,7 @@ namespace Convergence.App
             if (!active) return;
             var app = GameApp.I;
             bool still = app != null && app.Settings != null && app.Settings.ReduceMotion;
-            Pose(still ? 0f : Time.unscaledTime);
+            Pose(still ? 0f : Tween.Clock);
         }
 
         /// <summary>Places every bank for time <paramref name="t"/> (0 = the rest pose Reduce Motion keeps).</summary>
