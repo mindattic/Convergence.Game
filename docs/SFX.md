@@ -33,7 +33,7 @@ placeholders only, `MINDATTIC_ASSETS` points elsewhere, `-DryRun` lists what wou
 | `camp.caravan` | wooden knocks, a bell, a rising pair | buying a Caravan upgrade (was the coin) |
 | `camp.summon` | shimmering swell into a held chord, sparkles | a summoned hero steps out of the circle (was `battle.powerup`) |
 | `ui.diamond` | quick crystalline run | **not wired yet**: for the Diamond Store / exchange (Payments epic owns `DiamondStoreScreen`, which plays `ui.confirm` today) |
-| `battle.fizzle` | sputtering downward sweep | a queued spell interrupted or fizzling (was silent) |
+| `battle.fizzle` | sputtering downward sweep | a queued spell cancelled (its caster fell, was rooted or tamed) or fizzling; hits only delay a cast (GG-T3435) |
 | `element.steam` | soft hiss | a status washed off as steam (was silent) |
 | `battle.wave` | two war drums and a short horn | a campaign wave arriving (was banner only; the Crucible keeps `battle.crucible_wave`) |
 | `status.sleep` | two soft falling tones | a turn skipped asleep (was silent; other skips play a soft `ui.cancel`) |

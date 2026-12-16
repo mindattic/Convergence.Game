@@ -31,7 +31,7 @@ in the game. [RELEASE.md](RELEASE.md) is the current finish line, milestone MS-2
 - A 6 by 8 grid. Drag a hero one tile at a time, cardinal only; anyone in the way slides into the tile you just left, friend or foe.
 - Pincers: trap enemies in an unbroken, ally-free straight line between two heroes to strike, with chains, supporters and 2 by 2 bosses that need a width-wide pincer.
 - An act-advanced timeline. Enemy icons load toward the act line, hits in the pushback zone shove their turns back, and spell casts ride a second lane below it where hits stagger and cancel them.
-- A shared, capped bank of mana orbs that pincers, crits, steals and interrupts refill, spent on a per-hero ability bar of spells, skills and items.
+- One shared party bar, AbilityCurrency (shown by its lore name, now Essence, `Core/Content/Lore.cs`): 12 segments filled by pincers, kills, weak hits, staggering a foe's cast and ForfeitTurnForAbilityCurrency (shown as Focus); every skill, spell, gear move and item costs whole segments, and a cast drains the partial one (GG-T3434). Casts are never cancelled, only delayed (GG-T3435).
 - Elements and status effects (Frozen, Wet, Steam, Shock, Sleep, Silence and more), traps, knockback, physical blocks, movable tiles, Power Amplifier tiles and board pickups such as Heart Tonic and Mana Shard.
 - Weapon and armor wear: weapons shatter with a visible warning, and a backup weapon swaps in automatically.
 - Optional Auto mode where the built-in bot plays the battle for you.
