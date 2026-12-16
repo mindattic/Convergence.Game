@@ -189,3 +189,25 @@ plays more seeds. The run is the owner's, one soak at a time; the A/B report tas
 | AnyHeroEveryTurn | casual | 5 | | | | | | | | | | | |
 | AnyHeroEveryTurn | smart | 10 | | | | | | | | | | | |
 | AnyHeroEveryTurn | casual | 10 | | | | | | | | | | | |
+
+## A/B: Today vs Momentum (GG-T3344)
+
+The paired A/B of [TURN_MODES.md](../TURN_MODES.md#the-ab-today-vs-momentum-gg-t3344), on Mode A. The command:
+
+```
+python tools/turn_modes.py --ab Today,Momentum --label ab
+```
+
+It plays the fixed stages with seeds 1-30, both bots, difficulty 5 and 10, in both arms with
+`CONVERGENCE_SOAK_PAIRED=on`, then the boss stages again with `CONVERGENCE_SOAK_PREP=off`, and writes the JSONs,
+`table.md` and `ab-<date>.md` into `artifacts/turn-modes/<date>-ab/`. `--table artifacts/turn-modes/<date>-ab`
+re-prints it. The run is the owner's, one soak at a time; the A/B report task (GG-T3345) fills this table in.
+
+**Awaiting the owner's run.**
+
+| band | smart 5 | casual 5 | smart 10 | casual 10 | verdict |
+|---|---|---|---|---|---|
+| (a) Ability use goes up | | | | | |
+| (b) Pincers still win early stages | | | | | |
+| (c) Gate stages reward preparing | | | | | |
+| (d) Battles are not longer | | | | | |

@@ -51,7 +51,9 @@ namespace Convergence.Meta
         /// where the purse went. Gains (chests) come out negative.</param>
         /// <param name="rng">Rolls each forge's Masterwork; null keeps <see cref="Crafting.Craft"/>'s clock-seeded roll, so
         /// a soak that needs the same campaign every run must pass a seeded one.</param>
-        public static List<string> Run(ContentDb c, SaveData s, Dictionary<string, int> ledger = null, Rng rng = null)
+        /// <param name="counters">False skips <see cref="StockCounters"/> (GG-T3344: the A/B soak's prep-off arm,
+        /// CONVERGENCE_SOAK_PREP=off, measures what preparing for a gate stage is worth).</param>
+        public static List<string> Run(ContentDb c, SaveData s, Dictionary<string, int> ledger = null, Rng rng = null, bool counters = true)
         {
             var log = new List<string>();
             void Note(Result r) { if (r.Ok && r.Message != null) log.Add(r.Message); }
@@ -206,7 +208,7 @@ namespace Convergence.Meta
             // GG-T371 (§3.3.1): there is always a way. Carry the Merchant's counter for the next stage: a flask of an
             // element its walls don't resist, the Disarm Kit or Purifying Salts for what its foes lay.
             Phase("potions");
-            if (merchant) StockCounters(c, s, log, Note);
+            if (merchant && counters) StockCounters(c, s, log, Note);
             Phase("counters");
 
             // GG-T432 (§25.12.2): with what's left, build the next facility level of a joined station (forge first) when it

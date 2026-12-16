@@ -26,7 +26,9 @@ namespace Convergence.Tests
     /// sets every battle's <see cref="BattleSetup.ActionEconomy"/>). GG-T778 (tools/turn_modes.py): CONVERGENCE_SOAK_STAGES=<id>[,<id>...] tallies
     /// only those stages (the campaign is still played in order up to the last of them, so each is met at its campaign
     /// level), CONVERGENCE_SOAK_SEEDS=<n>[,<n>...] replaces the default seeds 1..3, and CONVERGENCE_DIFFICULTY=1..10 plays that
-    /// difficulty (unset keeps the raw, neutral rules this report always used).
+    /// difficulty (unset keeps the raw, neutral rules this report always used). GG-T3344 (turn_modes.py --ab):
+    /// CONVERGENCE_SOAK_PAIRED=on fixes each battle's seed by seed, stage and attempt and tallies only a listed stage's first
+    /// attempt, CONVERGENCE_SOAK_PREP=off skips the camp's stage counters, and the turn-mode JSON lists every tallied battle.
     /// </summary>
     public class HeldTurnSoakReport
     {
@@ -275,6 +277,8 @@ namespace Convergence.Tests
             var difficultyEnv = TestKit.Env("CONVERGENCE_DIFFICULTY");
             int difficulty = string.IsNullOrWhiteSpace(difficultyEnv) ? DifficultyTable.Neutral : BotDifficulty.FromEnv(); // GG-T778
             var economy = SoakActionEconomy;
+            bool prep = SoakPrep, paired = SoakPaired; // GG-T3344
+            var battles = new List<string>();
             foreach (int seed in seedList)
             {
                 var s = Progression.NewGame(c, "Soak", Progression.StartingRoster);
@@ -285,12 +289,14 @@ namespace Convergence.Tests
                 for (int si = 0; si <= lastWanted; si++)
                 {
                     var stage = campaign[si];
-                    bool tally = onlyStages == null || onlyStages.Contains(stage.Id);
+                    bool stageTallied = onlyStages == null || onlyStages.Contains(stage.Id);
                     bool cleared = false;
                     for (int attempt = 0; attempt < 4 && !cleared; attempt++)
                     {
                         DialogueRunner.PlayPendingBeatsHeadless(c, s, stage.Id);
-                        CampRoutine.Run(c, s);
+                        CampRoutine.Run(c, s, counters: prep); // GG-T3344: CONVERGENCE_SOAK_PREP
+                        if (paired) battleSeed = seed * 1000 + si * 4 + attempt; // GG-T3344: the same battle in both arms
+                        bool tally = stageTallied && (!paired || attempt == 0);
                         var setup = BattleFactory.Build(c, s, stage.Id, battleSeed++, difficulty, SoakTurnMode); // GG-T777: CONVERGENCE_TURN_MODE
                         setup.ActionEconomy = economy; // GG-T3339: CONVERGENCE_ACTION_ECONOMY
                         Row row;
@@ -300,6 +306,7 @@ namespace Convergence.Tests
                         float window = -1f;
                         var tracker = new ModeTracker();
                         row.Metrics.BeginBattle();
+                        var before = Snapshot(row);
                         var st = BotRunner.Play(c, setup, new HeroBot(battleSeed, randomness), 900, (cmd, ev, state) =>
                         {
                             bool accepted = ev.Exists(e => e is PlayerControlEvent || e is BattleEndedEvent);
@@ -311,6 +318,7 @@ namespace Convergence.Tests
                         Finish(row, tracker, st);
                         if (st.Phase == BattlePhase.Victory) { row.Wins++; cleared = true; }
                         else if (!st.IsOver) { row.Capped++; TestContext.Progress.WriteLine(CappedProbe(stage.Id, st)); } // GG-T1175: ran out of BotRunner's command cap, neither won nor lost
+                        if (tally) battles.Add(BattleJson(stage.Id, seed, attempt, st, before, Snapshot(row)));
                         BattleFactory.Commit(c, s, st);
                     }
                     if (!cleared) break;
@@ -340,12 +348,25 @@ namespace Convergence.Tests
                 json.Append(string.Join(",", rows.Select(kv => $"\"{kv.Key}\":{Json(kv.Value)}"))).Append("}}");
                 System.IO.File.WriteAllText(System.IO.Path.Combine(outDir, $"held-turn-{label}.json"), json.ToString());
                 var modeJson = new StringBuilder("{");
-                modeJson.Append($"\"mode\":\"{mode}\",\"economy\":\"{economy}\",\"label\":\"{label}\",\"randomness\":{F(randomness)},\"seeds\":{seeds},\"seedList\":[{string.Join(",", seedList)}],\"difficulty\":{difficulty},\"all\":{ModeJson(all)},\"stages\":{{");
-                modeJson.Append(string.Join(",", rows.Select(kv => $"\"{kv.Key}\":{ModeJson(kv.Value)}"))).Append("}}");
+                modeJson.Append($"\"mode\":\"{mode}\",\"economy\":\"{economy}\",\"label\":\"{label}\",\"randomness\":{F(randomness)},\"seeds\":{seeds},\"seedList\":[{string.Join(",", seedList)}],\"difficulty\":{difficulty},\"prep\":{(prep ? "true" : "false")},\"paired\":{(paired ? "true" : "false")},\"all\":{ModeJson(all)},\"stages\":{{");
+                modeJson.Append(string.Join(",", rows.Select(kv => $"\"{kv.Key}\":{ModeJson(kv.Value)}"))).Append("},\"battles\":[");
+                modeJson.Append(string.Join(",", battles)).Append("]}");
                 System.IO.File.WriteAllText(System.IO.Path.Combine(outDir, $"turn-mode-{mode}-{economy}-{label}.json"), modeJson.ToString());
             }
             Assert.That(rows, Is.Not.Empty);
         }
+
+        /// <summary>GG-T3344: a row's running totals that one battle's record is the difference of.</summary>
+        private static (int PartyTurns, int AbilityUses, long Ticks, int PincerDamage, int FoeDamage) Snapshot(Row r) =>
+            (r.Metrics.PartyTurns, r.Metrics.AbilityUses, r.BattleTicks, r.Metrics.Of(r.Metrics.FoeDamage, SoakMetrics.Pincer), r.Metrics.FoeDamage.Values.Sum());
+
+        /// <summary>GG-T3344: one tallied battle for tools/turn_modes.py --ab, which pairs the arms on (stage, seed, attempt).</summary>
+        private static string BattleJson(string stageId, int seed, int attempt, BattleState st,
+            (int PartyTurns, int AbilityUses, long Ticks, int PincerDamage, int FoeDamage) a,
+            (int PartyTurns, int AbilityUses, long Ticks, int PincerDamage, int FoeDamage) b) =>
+            "{" + $"\"stage\":\"{stageId}\",\"seed\":{seed},\"attempt\":{attempt},\"win\":{(st.Phase == BattlePhase.Victory ? "true" : "false")}," +
+            $"\"capped\":{(!st.IsOver ? "true" : "false")},\"partyTurns\":{b.PartyTurns - a.PartyTurns},\"seconds\":{F((float)(b.Ticks - a.Ticks) / BattleConfig.TicksPerSecond)}," +
+            $"\"abilityUses\":{b.AbilityUses - a.AbilityUses},\"pincerDamage\":{b.PincerDamage - a.PincerDamage},\"foeDamage\":{b.FoeDamage - a.FoeDamage}" + "}";
 
         /// <summary>GG-T778: CONVERGENCE_SOAK_SEEDS=<n>[,<n>...] (default 1,2,3).</summary>
         private static List<int> SoakSeeds()

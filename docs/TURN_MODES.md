@@ -69,6 +69,40 @@ Kept by `SoakMetrics` (Tests/Core.Tests/SoakMetrics.cs) beside the metrics above
 | Combo ranks reached | `comboRanks` (rank → party turns that ended on it) | How deep combos go. |
 | Mana by source | `manaBySource` (`pincer`, `kill`, `guard`, `weak`, `other`) | Where the party pool's points come from (grants included, siphons not). |
 
+## The A/B: Today vs Momentum (GG-T3344)
+
+Epic GG-T3335 decision 6. The owner runs it (agents never run soaks); the report task GG-T3345 reads it.
+
+```
+python tools/turn_modes.py --ab Today,Momentum --label ab               # the paired runs, the report and the bands
+python tools/turn_modes.py --ab Today,Momentum --dry-run                # lists the paired dotnet commands, runs nothing
+python tools/turn_modes.py --table artifacts/turn-modes/<date>-ab       # re-prints the table and the bands
+```
+
+- **Paired runs.** Both arms play the same fixed stages, seeds 1-30 (`--seeds` overrides), bots (smart, casual) and
+  difficulties (5, 10). A cell is stage x bot x difficulty. `CONVERGENCE_SOAK_PAIRED=on` fixes each battle's seed by
+  seed, stage and attempt, and tallies only a stage's first attempt (later attempts still play, so the campaign reaches
+  the next stage). The arms pair on (stage, seed, attempt); every tallied battle is listed under `battles` in
+  `turn-mode-<mode>-<economy>-<bot>.json` (win, capped, party turns, seconds, ability uses, pincer and total foe damage).
+- **Prep-off arm.** The boss stages (cave-03, cathedral-03) are played again in both arms with
+  `CONVERGENCE_SOAK_PREP=off`: the soak calls `CampRoutine.Run(..., counters: false)`, so the camp buys and slots no
+  stage counters. The JSONs go to `<out>/prep-off/`. A seed that cannot clear cave-03 in four attempts never reaches
+  cathedral-03, in either prep arm.
+- **The report** (`<out>/ab-<date>.md`), per cell and pooled per mode x bot x difficulty: win % per arm with a Wilson 95%
+  CI, and paired differences (arm minus base, mean and 95% t interval) of party turns per battle, seconds per battle,
+  ability uses per party turn and pincer damage share.
+- **Pass bands** are one data table, `AB_BANDS` at the top of `tools/turn_modes.py`. Each is judged per mode x bot x
+  difficulty and passes only when every group does (NO DATA when a group has nothing to judge):
+
+| Band | Passes when |
+|---|---|
+| (a) Ability use goes up | Momentum's ability uses per party turn (all stages) have a 95% CI low end above Today's mean. |
+| (b) Pincers still win early stages | On each of greenvalley-01, lanternroad-02 and desert-02: Momentum's pincer damage share is at least 60%, and its win % is not below the low end of Today's Wilson CI. |
+| (c) Gate stages reward preparing | On each boss stage: Momentum's win % prep-on minus prep-off is at least 15 points, and not smaller than Today's gap. |
+| (d) Battles are not longer | The mean paired difference in party turns per battle (all stages) is at most +10% of Today's mean. |
+
+A band that fails because HeroBot plays Momentum badly is the bot's weakness, not a verdict (decision 5).
+
 ## Reading the numbers ("fun" is a judgement, not a metric)
 
 No single number is "fun". The report reads the metrics together and says, for each mode:

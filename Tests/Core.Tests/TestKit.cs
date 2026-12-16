@@ -79,6 +79,29 @@ namespace Convergence.Tests
             }
         }
 
+        /// <summary>
+        /// GG-T3344: whether the soak's camp prepares for the next stage — CONVERGENCE_SOAK_PREP=off makes
+        /// <see cref="CampRoutine.Run"/> skip its stage counters (the A/B's prep-off arm for gate stages); unset or "on" keeps
+        /// them. Anything else throws.
+        /// </summary>
+        public static bool SoakPrep => OnOff("CONVERGENCE_SOAK_PREP", true);
+
+        /// <summary>
+        /// GG-T3344: CONVERGENCE_SOAK_PAIRED=on makes the soak's battles line up across arms (tools/turn_modes.py --ab): each
+        /// battle's seed depends only on the seed, the stage and the attempt, and only a tallied stage's first attempt is
+        /// tallied (later attempts still play, to reach the next stage). Unset or "off" keeps the plain soak. Anything else throws.
+        /// </summary>
+        public static bool SoakPaired => OnOff("CONVERGENCE_SOAK_PAIRED", false);
+
+        private static bool OnOff(string name, bool unset)
+        {
+            var v = TestKit.Env(name)?.Trim();
+            if (string.IsNullOrEmpty(v)) return unset;
+            if (string.Equals(v, "on", StringComparison.OrdinalIgnoreCase)) return true;
+            if (string.Equals(v, "off", StringComparison.OrdinalIgnoreCase)) return false;
+            throw new ArgumentException(name + ": " + v + " is not on or off");
+        }
+
         /// <summary>A tiny, fully controlled content set for rules tests (stats chosen so outcomes are predictable).</summary>
         public static ContentDb Mini()
         {
