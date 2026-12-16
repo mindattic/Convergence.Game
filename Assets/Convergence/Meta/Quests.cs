@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.World;
@@ -57,7 +58,7 @@ namespace Convergence.Meta
         /// <summary>The heroes an objective's <see cref="QuestObjective.Hero"/> means: that one, or every owned hero
         /// (never a domesticated monster).</summary>
         private static IEnumerable<HeroSave> Heroes(SaveData s, string hero) =>
-            s.Roster.Where(h => h != null && !h.Domesticated && (hero == null || string.Equals(h.ClassId, hero, StringComparison.OrdinalIgnoreCase)));
+            s.Roster.Where(h => h != null && !h.Domesticated && (hero == null || IdMatch.Same(h.ClassId, hero)));
 
         public static int Goal(QuestDef q)
         {
@@ -82,7 +83,7 @@ namespace Convergence.Meta
         /// journal can still accept them — a "Not now" in the conversation never loses a quest.</summary>
         public static List<QuestDef> Heard(ContentDb c, SaveData s) =>
             c.QuestOrder.Where(q => State(c, s, q) == QuestState.Available && c.DialogueOrder.Any(d => s.SeenDialogues.Contains(d.Id)
-                && d.AllEffects().Any(e => e?.Type == DialogueEffectType.StartQuest && string.Equals(e.Id, q.Id, StringComparison.OrdinalIgnoreCase)))).ToList();
+                && d.AllEffects().Any(e => e?.Type == DialogueEffectType.StartQuest && IdMatch.Same(e.Id, q.Id)))).ToList();
 
         public static Result Start(ContentDb c, SaveData s, string id)
         {
@@ -114,14 +115,14 @@ namespace Convergence.Meta
                 if (!s.Quests.Active.TryGetValue(q.Id, out var have) || IsReady(c, s, q)) continue;
                 var o = q.Objective;
                 int next = have;
-                if (o.Stage != null && !Same(o.Stage, battle.Stage?.Id)) continue;
+                if (o.Stage != null && !IdMatch.Same(o.Stage, battle.Stage?.Id)) continue;
                 if (o.Kind == QuestObjectiveKind.Defeat && battle.Results.Kills.TryGetValue(o.Id, out var n)) next = Math.Min(Goal(q), have + n);
                 else if (o.Kind == QuestObjectiveKind.DefeatFamily)
                 {
-                    int fell = battle.Results.Kills.Where(k => string.Equals(c.TryClass(k.Key)?.DropTable, o.Id, StringComparison.OrdinalIgnoreCase)).Sum(k => k.Value);
+                    int fell = battle.Results.Kills.Where(k => IdMatch.Same(c.TryClass(k.Key)?.DropTable, o.Id)).Sum(k => k.Value);
                     if (fell > 0) next = Math.Min(Goal(q), have + fell);
                 }
-                else if (o.Kind == QuestObjectiveKind.ClearStage && string.Equals(battle.Stage.Id, o.Id, StringComparison.OrdinalIgnoreCase)
+                else if (o.Kind == QuestObjectiveKind.ClearStage && IdMatch.Same(battle.Stage.Id, o.Id)
                          && (o.MaxHeroes <= 0 || own.Count <= o.MaxHeroes) && (!o.NoneFallen || own.All(u => u.Alive)))
                     next = 1;
                 if (next == have) continue;
@@ -131,7 +132,6 @@ namespace Convergence.Meta
             return notes;
         }
 
-        private static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
         /// <summary>GG-T2752: where a quest's objective is worked, as (theme id, stage id) campaign Stage entries in campaign
         /// order: its pinned <see cref="QuestObjective.Stage"/>, its ClearStage stage, or every Stage entry fielding its foe
@@ -148,10 +148,10 @@ namespace Convergence.Meta
                 {
                     if (e == null || e.Kind != EntryKind.Stage || string.IsNullOrEmpty(e.Id)) continue;
                     bool hit;
-                    if (o.Stage != null) hit = (o.Kind == QuestObjectiveKind.Defeat || o.Kind == QuestObjectiveKind.DefeatFamily) && Same(e.Id, o.Stage);
+                    if (o.Stage != null) hit = (o.Kind == QuestObjectiveKind.Defeat || o.Kind == QuestObjectiveKind.DefeatFamily) && IdMatch.Same(e.Id, o.Stage);
                     else switch (o.Kind)
                     {
-                        case QuestObjectiveKind.ClearStage: hit = Same(e.Id, o.Id); break;
+                        case QuestObjectiveKind.ClearStage: hit = IdMatch.Same(e.Id, o.Id); break;
                         case QuestObjectiveKind.DefeatFamily: hit = QuestCatalog.Fields(c, c.TryStage(e.Id), o.Id); break;
                         case QuestObjectiveKind.Defeat: hit = QuestCatalog.FieldsClass(c.TryStage(e.Id), o.Id); break;
                         default: hit = false; break;
@@ -173,7 +173,7 @@ namespace Convergence.Meta
                 if (t?.Entries == null) continue;
                 foreach (var e in t.Entries)
                     if (e != null && e.Kind == EntryKind.Settlement && e.Id != null && c.Settlements.TryGetValue(e.Id, out var town)
-                        && town?.QuestGivers != null && town.QuestGivers.Any(x => Same(x, q.Id)))
+                        && town?.QuestGivers != null && town.QuestGivers.Any(x => IdMatch.Same(x, q.Id)))
                         return (t.Id, Progression.EntryKey(e));
             }
             return null;
@@ -216,11 +216,11 @@ namespace Convergence.Meta
                 var st = State(c, s, q);
                 if (st == QuestState.Ready)
                 {
-                    if (GiverAt(c, q) is var g && g != null && Same(g.Value.themeId, regionId)) Mark(g.Value.key, q, true);
+                    if (GiverAt(c, q) is var g && g != null && IdMatch.Same(g.Value.themeId, regionId)) Mark(g.Value.key, q, true);
                 }
                 else if (st == QuestState.Active)
                     foreach (var (themeId, stageId) in TargetEntries(c, q))
-                        if (Same(themeId, regionId)) Mark(EntryKind.Stage + ":" + stageId, q, false);
+                        if (IdMatch.Same(themeId, regionId)) Mark(EntryKind.Stage + ":" + stageId, q, false);
             }
             return marks;
         }

@@ -168,7 +168,7 @@ namespace Convergence.Meta
             var stages = c.CampaignStages();
             if (campaignIndex < 0 || campaignIndex >= stages.Count) return IsStageUnlocked(s, campaignIndex);
             var region = c.ThemeOf(stages[campaignIndex].Id);
-            int at = region == null ? -1 : region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, stages[campaignIndex].Id, StringComparison.OrdinalIgnoreCase));
+            int at = region == null ? -1 : region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && IdMatch.Same(e.Id, stages[campaignIndex].Id));
             return at < 0 ? IsStageUnlocked(s, campaignIndex) : IsStageEntryOpen(c, s, region, at);
         }
 
@@ -184,7 +184,7 @@ namespace Convergence.Meta
         public static bool IsBeat(EntryDef e) => e != null && e.Kind != EntryKind.Stage;
 
         public static ThemeDef Region(ContentDb c, string regionId) =>
-            regionId == null ? null : c?.Campaign?.Themes.Find(t => t != null && string.Equals(t.Id, regionId, StringComparison.OrdinalIgnoreCase));
+            regionId == null ? null : c?.Campaign?.Themes.Find(t => t != null && IdMatch.Same(t.Id, regionId));
 
         /// <summary>Stage ids ever cleared: <see cref="SaveData.ClearedStages"/> and every campaign stage up to
         /// <see cref="SaveData.HighestClearedStage"/>.</summary>
@@ -272,7 +272,7 @@ namespace Convergence.Meta
             var region = stageId == null ? null : c?.ThemeOf(stageId);
             if (region == null) return null;
             var boss = region.Entries.LastOrDefault(e => e != null && e.Kind == EntryKind.Stage);
-            return boss != null && string.Equals(boss.Id, stageId, StringComparison.OrdinalIgnoreCase) ? NextRegion(c, region) : null;
+            return boss != null && IdMatch.Same(boss.Id, stageId) ? NextRegion(c, region) : null;
         }
 
         private static bool RegionDone(SaveData s, ThemeDef region, HashSet<string> cleared)
@@ -322,7 +322,7 @@ namespace Convergence.Meta
         {
             var region = c.ThemeOf(stageId);
             if (region == null) return;
-            Reach(c, s, region, region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, stageId, StringComparison.OrdinalIgnoreCase)));
+            Reach(c, s, region, region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && IdMatch.Same(e.Id, stageId)));
         }
 
         /// <summary>A beat played to its end: recorded ever-seen in <see cref="SaveData.SeenEntries"/>, and the entry below it opens.</summary>

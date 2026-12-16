@@ -38,7 +38,7 @@ namespace Convergence.Meta
             (c.TryClass(h.ClassId)?.Abilities ?? new List<string>()).Select(c.TryAbility).Where(RewardCatalog.Teachable).Distinct().ToList();
 
         public static bool IsInnate(ContentDb c, HeroSave h, string abilityId) =>
-            c.TryClass(h.ClassId)?.Abilities?.Any(id => string.Equals(id, abilityId, StringComparison.OrdinalIgnoreCase)) == true;
+            c.TryClass(h.ClassId)?.Abilities?.Any(id => IdMatch.Same(id, abilityId)) == true;
 
         /// <summary>Learned battle passives, in the order the hero learned them.</summary>
         public static List<AbilityDef> Learned(ContentDb c, HeroSave h) =>
@@ -216,7 +216,7 @@ namespace Convergence.Meta
         {
             var t = c.ThemeOf(stageId);
             if (t == null || t.MilestoneReward == null || t.Stages.Count == 0) return null;
-            if (!string.Equals(t.Stages[t.Stages.Count - 1], stageId, StringComparison.OrdinalIgnoreCase)) return null;
+            if (!IdMatch.Same(t.Stages[t.Stages.Count - 1], stageId)) return null;
             if (s.Milestones == null) s.Milestones = new HashSet<string>();
             if (!s.Milestones.Add(t.Id)) return null;
             var paid = new BattleReport();

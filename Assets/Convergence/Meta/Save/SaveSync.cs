@@ -136,7 +136,7 @@ namespace Convergence.Meta
                 s.Party ??= new List<string>();
                 var party = new List<string>();
                 foreach (var id in s.Party)
-                    if (id != null && s.Hero(id) != null && !party.Exists(p => string.Equals(p, id, StringComparison.OrdinalIgnoreCase))) party.Add(id);
+                    if (id != null && s.Hero(id) != null && !party.Exists(p => IdMatch.Same(p, id))) party.Add(id);
                 if (party.Count > Progression.MaxPartySize) party.RemoveRange(Progression.MaxPartySize, party.Count - Progression.MaxPartySize);
                 if (party.Count == s.Party.Count) return; // only ever drops members, so the same count is the same party
                 s.Party.Clear();

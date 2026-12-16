@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -120,7 +121,7 @@ namespace Convergence.Meta
                 return;
             }
             Node = n;
-            var sp = Def.Speakers.FirstOrDefault(x => string.Equals(x.Id, n.Speaker, StringComparison.OrdinalIgnoreCase));
+            var sp = Def.Speakers.FirstOrDefault(x => IdMatch.Same(x.Id, n.Speaker));
             var (name, portrait) = Resolve(sp);
             Transcript.Add(new DialogueLine { NodeId = n.Id, SpeakerId = n.Speaker, Name = name, Portrait = portrait, Text = Commander.Fill(n.Text, s), Commander = sp?.Class == Commander.Token });
             foreach (var e in n.Effects) Apply(e, n.Id);
@@ -302,7 +303,7 @@ namespace Convergence.Meta
                 case DialogueConditionType.FlagNotSet: return !s.Flags.Contains(x.Id);
                 case DialogueConditionType.HasItem: return s.Count(x.Id) >= Math.Max(1, x.Amount);
                 case DialogueConditionType.GoldAtLeast: return s.Gold >= x.Amount;
-                case DialogueConditionType.PartyHas: return s.Party.Any(p => string.Equals(p, x.Id, StringComparison.OrdinalIgnoreCase));
+                case DialogueConditionType.PartyHas: return s.Party.Any(p => IdMatch.Same(p, x.Id));
                 case DialogueConditionType.RosterHas: return s.Hero(x.Id) != null;
                 case DialogueConditionType.RosterLacks: return s.Hero(x.Id) == null;
                 case DialogueConditionType.NpcJoined: return NpcJoined(s, x.Id);
@@ -475,7 +476,7 @@ namespace Convergence.Meta
         {
             var theme = c.ThemeOf(stageId);
             var listed = ListedBeats(c);
-            int stageAt = theme == null ? -1 : theme.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, stageId, StringComparison.OrdinalIgnoreCase));
+            int stageAt = theme == null ? -1 : theme.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && IdMatch.Same(e.Id, stageId));
             var themes = c.Campaign?.Themes;
             int themeAt = theme == null || themes == null ? -1 : themes.IndexOf(theme);
             foreach (var d in c.DialogueOrder)
@@ -487,10 +488,10 @@ namespace Convergence.Meta
                 if (d.Id != null && listed.TryGetValue(d.Id, out var at)
                     && !(at.region == theme && stageAt >= 0 && at.index < stageAt)
                     && !(themeAt >= 0 && themes.IndexOf(at.region) is int regionAt && regionAt >= 0 && regionAt < themeAt)) continue;
-                bool fires = d.Trigger.Kind == DialogueTriggerKind.ThemeStart && theme != null && string.Equals(d.Trigger.Id, theme.Id, StringComparison.OrdinalIgnoreCase)
+                bool fires = d.Trigger.Kind == DialogueTriggerKind.ThemeStart && theme != null && IdMatch.Same(d.Trigger.Id, theme.Id)
                     || d.Trigger.Kind == DialogueTriggerKind.StageCleared && s.ClearedStages.Contains(d.Trigger.Id)
                     || d.Trigger.Kind == DialogueTriggerKind.LevelReached && LevelReached(s, d.Trigger.Level)
-                    || d.Trigger.Kind == DialogueTriggerKind.StageStart && string.Equals(d.Trigger.Id, stageId, StringComparison.OrdinalIgnoreCase);
+                    || d.Trigger.Kind == DialogueTriggerKind.StageStart && IdMatch.Same(d.Trigger.Id, stageId);
                 if (fires) return d;
             }
             return null;
@@ -558,7 +559,7 @@ namespace Convergence.Meta
         {
             bool isNpc = partner != null && partner.StartsWith(ContentLoader.NpcFlagPrefix);
             var options = c.DialogueOrder.Where(d => d.Trigger?.Kind == DialogueTriggerKind.Talk
-                    && (string.Equals(d.Trigger.Id, partner, StringComparison.OrdinalIgnoreCase) || !isNpc && d.Trigger.Id == "party")
+                    && (IdMatch.Same(d.Trigger.Id, partner) || !isNpc && d.Trigger.Id == "party")
                     && !(d.Once && s.SeenDialogues.Contains(d.Id))
                     && All(c, s, d.Conditions)
                     && CanBind(s, d))
@@ -577,8 +578,8 @@ namespace Convergence.Meta
         {
             if (partner == null || questId == null) return null;
             return c.DialogueOrder.Where(d => d.Trigger?.Kind == DialogueTriggerKind.Talk
-                    && string.Equals(d.Trigger.Id, partner, StringComparison.OrdinalIgnoreCase)
-                    && d.AllEffects().Any(e => e?.Type == DialogueEffectType.StartQuest && string.Equals(e.Id, questId, StringComparison.OrdinalIgnoreCase))
+                    && IdMatch.Same(d.Trigger.Id, partner)
+                    && d.AllEffects().Any(e => e?.Type == DialogueEffectType.StartQuest && IdMatch.Same(e.Id, questId))
                     && !(d.Once && s.SeenDialogues.Contains(d.Id))
                     && All(c, s, d.Conditions)
                     && CanBind(s, d))
@@ -600,7 +601,7 @@ namespace Convergence.Meta
         {
             var list = new List<BondScene>();
             if (c == null || s == null) return list;
-            bool InParty(string id) => id != null && s.Party.Any(p => string.Equals(p, id, StringComparison.OrdinalIgnoreCase));
+            bool InParty(string id) => id != null && s.Party.Any(p => IdMatch.Same(p, id));
             foreach (var d in c.DialogueOrder)
             {
                 var t = d.Trigger;
@@ -648,14 +649,14 @@ namespace Convergence.Meta
                 if (sel == null) return -1;
                 if (sel == ContentLoader.CohesionAny) return 0;
                 string mine = c.FactionOf(hero)?.Id, theirs = c.FactionOf(mate)?.Id;
-                bool same = mine != null && string.Equals(mine, theirs, StringComparison.OrdinalIgnoreCase);
+                bool same = mine != null && IdMatch.Same(mine, theirs);
                 if (sel == ContentLoader.CohesionSameFaction) return same ? 1 : -1;
                 if (sel == ContentLoader.CohesionOtherFaction) return same ? -1 : 1;
                 if (sel.StartsWith(ContentLoader.CohesionRolePrefix, StringComparison.Ordinal))
-                    return string.Equals(c.TryClass(hero)?.Role, sel.Substring(ContentLoader.CohesionRolePrefix.Length), StringComparison.OrdinalIgnoreCase) ? 2 : -1;
+                    return IdMatch.Same(c.TryClass(hero)?.Role, sel.Substring(ContentLoader.CohesionRolePrefix.Length)) ? 2 : -1;
                 if (sel.StartsWith(ContentLoader.CohesionFactionPrefix, StringComparison.Ordinal))
-                    return mine != null && string.Equals(mine, sel.Substring(ContentLoader.CohesionFactionPrefix.Length), StringComparison.OrdinalIgnoreCase) ? 2 : -1;
-                return string.Equals(sel, hero, StringComparison.OrdinalIgnoreCase) ? 4 : -1;
+                    return mine != null && IdMatch.Same(mine, sel.Substring(ContentLoader.CohesionFactionPrefix.Length)) ? 2 : -1;
+                return IdMatch.Same(sel, hero) ? 4 : -1;
             }
             int Score(string first, string second)
             {
@@ -697,8 +698,8 @@ namespace Convergence.Meta
                 if (hero == null || !Bonds.HasTrust(s, hero) || s.MetHeroes != null && s.MetHeroes.Contains(Bonds.Key(hero))) continue;
                 var fits = scenes.Where(d => All(c, s, d.Conditions, id => id == "$hero" ? hero : id) && CanBind(s, d)).ToList();
                 var faction = c.FactionOf(hero)?.Id;
-                var def = fits.FirstOrDefault(d => string.Equals(d.Trigger.Id, hero, StringComparison.OrdinalIgnoreCase))
-                    ?? (faction == null ? null : fits.FirstOrDefault(d => string.Equals(d.Trigger.Id, faction, StringComparison.OrdinalIgnoreCase)))
+                var def = fits.FirstOrDefault(d => IdMatch.Same(d.Trigger.Id, hero))
+                    ?? (faction == null ? null : fits.FirstOrDefault(d => IdMatch.Same(d.Trigger.Id, faction)))
                     ?? fits.FirstOrDefault(d => d.Trigger.Id == null);
                 if (def != null) return new JoinedScene { Def = def, Hero = hero };
             }

@@ -18,14 +18,6 @@ namespace Convergence.App
         /// <summary>The profile these slots belong to: an old save without a Commander name takes it (GG-T1342).</summary>
         public readonly string ProfileName;
 
-        /// <summary>
-        /// Save files get their own settings rather than reusing <see cref="ContentLoader.Settings"/>: that one's
-        /// MissingMemberHandling.Error is right for strict content validation, but applied to a save it would throw
-        /// on deserialization the moment any field is renamed/removed — before SaveSync.Sync ever runs. Saves tolerate unknown/stale properties instead
-        /// (<see cref="SaveFiles.Settings"/>, shared with the engine-free tests).
-        /// </summary>
-        private static JsonSerializerSettings SaveSettings => SaveFiles.Settings;
-
         /// <summary><paramref name="root"/> is required: a save folder belongs to a profile.</summary>
         public SaveStore(string root, string profileName = null)
         {
@@ -90,7 +82,7 @@ namespace Convergence.App
             bool parsed = false;
             try
             {
-                var s = JsonConvert.DeserializeObject<SaveData>(File.ReadAllText(path), SaveSettings);
+                var s = SaveFiles.Deserialize(File.ReadAllText(path));
                 if (s == null) { error = "empty file"; return null; }
                 parsed = true;
                 var migrated = SaveSync.Sync(s, content, ProfileName);
@@ -147,7 +139,7 @@ namespace Convergence.App
             var bak = BackupPathFor(slot);
             try
             {
-                var bytes = new System.Text.UTF8Encoding(false).GetBytes(JsonConvert.SerializeObject(s, Formatting.Indented, SaveSettings));
+                var bytes = new System.Text.UTF8Encoding(false).GetBytes(SaveFiles.Serialize(s));
                 using (var fs = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None))
                 {
                     fs.Write(bytes, 0, bytes.Length);

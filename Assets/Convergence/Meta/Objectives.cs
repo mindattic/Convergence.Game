@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -139,7 +140,7 @@ namespace Convergence.Meta
             var o = new Objective { Text = text, QuestId = q.Id };
             if (Quests.GoTo(c, s, q) is var at && at != null) { o.RegionId = at.Value.themeId; o.RoadKey = at.Value.key; }
             if (q.Objective?.Kind == QuestObjectiveKind.ClearStage && q.Objective.Id != null)
-                o.RegionId ??= c.Campaign.Themes.FirstOrDefault(t => t?.Stages != null && t.Stages.Any(x => string.Equals(x, q.Objective.Id, StringComparison.OrdinalIgnoreCase)))?.Id;
+                o.RegionId ??= c.Campaign.Themes.FirstOrDefault(t => t?.Stages != null && t.Stages.Any(x => IdMatch.Same(x, q.Objective.Id)))?.Id;
             return o;
         }
     }

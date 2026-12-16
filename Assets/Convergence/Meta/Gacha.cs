@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -155,7 +156,7 @@ namespace Convergence.Meta
         private static PullResult Foresee(SaveData s, string classId, IList<string> coming, out int fragments)
         {
             var h = s.Hero(classId);
-            int echoes = (h?.Echoes ?? 0) + coming.Count(id => string.Equals(id, classId, StringComparison.OrdinalIgnoreCase)) - (h == null ? 1 : 0);
+            int echoes = (h?.Echoes ?? 0) + coming.Count(id => IdMatch.Same(id, classId)) - (h == null ? 1 : 0);
             fragments = echoes < EchoCap ? 0 : FragmentsPerSpareEcho;
             return echoes < EchoCap ? PullResult.Echo : PullResult.Fragments;
         }

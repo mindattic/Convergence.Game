@@ -16,7 +16,7 @@ namespace Convergence.Meta
     /// (ClassDef.DropTable) the save has already met or reached in the campaign, at a level that starts from the
     /// party's and rises each wave, built from that family's authored encounter groups (GG-T184). Unlike any other non-victory end, a wipe or retreat here keeps everything
     /// earned (§22.2's exception, AMENDMENTS 2026-10-19), and the run never touches campaign progress, unlocks
-    /// or the expedition.
+    /// or the road.
     /// </summary>
     public static class Crucible
     {
@@ -166,7 +166,7 @@ namespace Convergence.Meta
         /// Commits a finished Crucible run (called through <see cref="BattleFactory.Commit"/>). However it ended —
         /// cleared, wiped, retreated or escaped — the save keeps ALL of it: gold, item drops, XP and level-ups,
         /// kills, bounty progress and gear wear. The party then recovers to full HP like after a defeat. Campaign
-        /// progress (cleared stages, the frontier, unlocks, the last stage) and the expedition are never touched.
+        /// progress (cleared stages, the frontier, unlocks, the last stage) and the road are never touched.
         /// </summary>
         public static BattleReport Commit(ContentDb c, SaveData s, BattleState battle)
         {

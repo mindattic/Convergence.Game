@@ -59,26 +59,23 @@ namespace Convergence.Meta
         /// this once the write held.</summary>
         public static bool WalletDirty { get; set; }
 
-        /// <summary>The wallet <paramref name="s"/>'s Diamonds live in: the bound one, or null while none is bound.</summary>
-        public static AccountWallet WalletOf(SaveData s) => Wallet;
 
         /// <summary>The Diamonds in the save's own bag, wallet or not.</summary>
         public static int Bag(SaveData s) => s?.Count(Crafting.DiamondId) ?? 0;
 
         /// <summary>The Diamonds this save can spend: the bound wallet's, else its bag's.</summary>
-        public static int Have(SaveData s) => WalletOf(s) is AccountWallet w ? Math.Max(0, w.Diamonds) : Bag(s);
+        public static int Have(SaveData s) => Wallet is AccountWallet w ? Math.Max(0, w.Diamonds) : Bag(s);
 
         /// <summary>Adds (positive) or takes (negative, never below zero) Diamonds where this save keeps them: the bound
         /// wallet (marked dirty for the App to write first) or the bag. Callers check the balance and the room first.</summary>
         public static void Add(SaveData s, int diamonds)
         {
             if (s == null || diamonds == 0) return;
-            var w = WalletOf(s);
+            var w = Wallet;
             if (w == null) { s.AddItem(Crafting.DiamondId, diamonds); return; }
             if (diamonds > 0) AccountWallets.Add(w, diamonds);
             else w.Diamonds = Math.Max(0, Math.Max(0, w.Diamonds) + diamonds);
-            w.UpdatedUtc = DateTime.UtcNow;
-            WalletDirty = true;
+            AccountWallets.Touch(w, DateTime.UtcNow);
         }
 
         /// <summary>Gold worth of <paramref name="diamonds"/> Diamonds at the exchange rate, held at int.MaxValue rather than
@@ -133,7 +130,7 @@ namespace Convergence.Meta
         public static int Cap(ContentDb c) => c?.TryItem(Crafting.DiamondId)?.MaxStack ?? int.MaxValue;
 
         /// <summary>Room left for Diamonds: the bag's cap, or (spending from the wallet, GG-T702) no cap at all.</summary>
-        public static int Room(ContentDb c, SaveData s) => WalletOf(s) != null ? int.MaxValue - Have(s) : Math.Max(0, Cap(c) - Have(s));
+        public static int Room(ContentDb c, SaveData s) => Wallet != null ? int.MaxValue - Have(s) : Math.Max(0, Cap(c) - Have(s));
 
         /// <summary>The most Diamonds this save's gold can buy right now (and the bag can hold).</summary>
         public static int MaxBuy(ContentDb c, SaveData s) => s == null ? 0 : Math.Min(Room(c, s), Math.Max(0, s.Gold) / GoldPerDiamond);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Convergence.Core;
 
 namespace Convergence.Meta
 {
@@ -52,7 +53,7 @@ namespace Convergence.Meta
 
         /// <summary>Where tier <paramref name="tier"/> begins.</summary>
         public static int Floor(int tier) =>
-            BondsConfig.TierFloors[Math.Max(0, Math.Min(BondsConfig.MaxTier, tier))];
+            BondsConfig.TierFloors[MathUtil.Clamp(tier, 0, BondsConfig.MaxTier)];
 
         // ── Who has bonds ──────────────────────────────────────────────────────────
 
@@ -180,7 +181,7 @@ namespace Convergence.Meta
         // ── Dialogue choices ───────────────────────────────────────────────────────
 
         /// <summary>A dialogue choice's bond change, held to <see cref="BondsConfig.ChoiceMin"/>..<see cref="BondsConfig.ChoiceMax"/>.</summary>
-        public static int ClampChoice(int delta) => Math.Max(BondsConfig.ChoiceMin, Math.Min(BondsConfig.ChoiceMax, delta));
+        public static int ClampChoice(int delta) => MathUtil.Clamp(delta, BondsConfig.ChoiceMin, BondsConfig.ChoiceMax);
 
         /// <summary>True the first time this save pays the choice <paramref name="choiceId"/> of <paramref name="dialogueId"/>,
         /// false ever after (replays, New Game+): each bond-paying choice pays once per save.</summary>
@@ -196,7 +197,7 @@ namespace Convergence.Meta
         private static int Read(Dictionary<string, int> table, string key) =>
             table != null && key != null && table.TryGetValue(key, out var v) ? Clamp(v) : 0;
 
-        private static int Clamp(int v) => Math.Max(BondsConfig.Min, Math.Min(BondsConfig.Max, v));
+        private static int Clamp(int v) => MathUtil.Clamp(v, BondsConfig.Min, BondsConfig.Max);
 
         private static int Apply(Dictionary<string, int> values, Dictionary<string, int> reached, string key, int delta)
         {

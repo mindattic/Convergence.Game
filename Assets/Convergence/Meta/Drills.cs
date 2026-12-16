@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
@@ -30,7 +31,7 @@ namespace Convergence.Meta
         public static List<string> OrderOf(ContentDb c, string stageId)
         {
             var prologue = c?.Campaign?.Prologue;
-            return prologue != null && prologue.Exists(id => string.Equals(id, stageId, StringComparison.OrdinalIgnoreCase))
+            return prologue != null && prologue.Exists(id => IdMatch.Same(id, stageId))
                 ? prologue : c?.Campaign?.Tutorial ?? new List<string>();
         }
 
@@ -58,7 +59,7 @@ namespace Convergence.Meta
         {
             if (!IsDrill(stage) || c == null) return false;
             var order = OrderOf(c, stage.Id);
-            int at = order.FindIndex(id => string.Equals(id, stage.Id, StringComparison.OrdinalIgnoreCase));
+            int at = order.FindIndex(id => IdMatch.Same(id, stage.Id));
             int clock = order.FindIndex(id => c.TryStage(id)?.Lessons?.Any(l => l.Id == ClockLesson) == true);
             return at >= 0 && clock >= 0 && at < clock;
         }

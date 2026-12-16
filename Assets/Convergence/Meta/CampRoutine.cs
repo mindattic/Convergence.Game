@@ -271,8 +271,8 @@ namespace Convergence.Meta
                 // GG-T2848: standing on a road dot, camp on that dot (free where a camp, checkpoint or camp entry already is).
                 if (road.Dot(st.At ?? "") is RoadDot dot)
                 {
-                    bool free = string.Equals(st.Camp ?? "", dot.Id, System.StringComparison.OrdinalIgnoreCase)
-                        || string.Equals(st.Checkpoint ?? "", dot.Id, System.StringComparison.OrdinalIgnoreCase) || dot.HasCamp;
+                    bool free = IdMatch.Same(st.Camp ?? "", dot.Id)
+                        || IdMatch.Same(st.Checkpoint ?? "", dot.Id) || dot.HasCamp;
                     if (free || (dot.CanCamp && CampKits.Count(s) > 0 && NeedsCamp(c, s))) return Checkpoints.MakeCampOnDot(c, s, region.Id, dot.Id);
                     return Result.Fail("The party fights on");
                 }

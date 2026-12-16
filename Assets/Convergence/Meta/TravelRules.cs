@@ -1,4 +1,5 @@
 using System;
+using Convergence.Core;
 using Convergence.Core.Content;
 using Convergence.Core.World;
 
@@ -9,11 +10,8 @@ namespace Convergence.Meta
     /// mana pool's points into the next battle and wounds stay; a loss falls back to camp with no mana. Camp rest (<see cref="CampRestService"/>)
     /// heals the whole roster for free, and the Medic Wagon (<see cref="MedicWagon"/>) patches wounds after each win (GG-T2058).
     /// Wired in GG-T1790: BattleFactory.Build/Commit, the Inn (camp rest) and the launcher; GG-T1786 retired the Expeditions
-    /// shim and moved the App (Adventure list, results, Camp's Rest row, respec and Crucible gates) onto these.
-    /// TODO(owner, GG-T1705): the old expedition completion bonus (half the expedition's coins) has no equivalent here,
-    /// since travel has no fixed end. Owner question: is there a bonus on making
-    /// camp, on reaching a location, or none? And with it, what the Strongbox upgrade (caravan.json "strongbox") means, or
-    /// whether it is retired. Its data stays in place, unused by travel.</summary>
+    /// shim and moved the App (Adventure list, results, Camp's Rest row, respec and Crucible gates) onto these. Travel has
+    /// no fixed end, so no completion bonus; the Strongbox upgrade that raised one is retired (GG-T3157).</summary>
     public static class TravelRules
     {
         public static bool OnTheRoad(SaveData s) => s != null && !s.Camped;
@@ -80,7 +78,7 @@ namespace Convergence.Meta
         public const float Ceiling = 0.5f;
 
         public static float Share(ContentDb c, SaveData s) =>
-            Math.Max(0f, Math.Min(1f, CaravanUpgrades.Value(c, s, CaravanUpgrades.MedicWagon)));
+            MathUtil.Clamp01(CaravanUpgrades.Value(c, s, CaravanUpgrades.MedicWagon));
 
         /// <summary>Heals each wounded, standing party hero by the share of their missing HP (rounded up), up to
         /// <see cref="Ceiling"/> of max HP; a full hero reads Hp 0, as everywhere in the save. Returns the total HP healed.</summary>

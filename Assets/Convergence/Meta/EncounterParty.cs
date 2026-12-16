@@ -100,7 +100,7 @@ namespace Convergence.Meta
             var ranked = candidates.OrderBy(MetaHeuristics.Score).ThenBy(i => i.Id, StringComparer.Ordinal).ToList();
             if (ranked.Count == 0) return null;
             int index = (int)Math.Round(band * (ranked.Count - 1), MidpointRounding.AwayFromZero);
-            return ranked[Math.Max(0, Math.Min(ranked.Count - 1, index))];
+            return ranked[MathUtil.Clamp(index, 0, ranked.Count - 1)];
         }
 
         /// <summary>Fills every bar slot (all five are unlocked from the start, §4.7 — <see cref="Progression.UnlockedSlots"/>
@@ -120,7 +120,7 @@ namespace Convergence.Meta
             if (windowSize > 0)
             {
                 int start = (int)Math.Round(band * (usable.Count - windowSize), MidpointRounding.AwayFromZero);
-                start = Math.Max(0, Math.Min(usable.Count - windowSize, start));
+                start = MathUtil.Clamp(start, 0, usable.Count - windowSize);
                 for (int i = 0; i < windowSize; i++) bar.Add(usable[start + i].Id);
             }
             while (bar.Count < Progression.MaxBarSlots) bar.Add("item:" + CampRoutine.StopgapPotion);

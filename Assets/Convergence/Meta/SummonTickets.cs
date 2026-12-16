@@ -33,7 +33,7 @@ namespace Convergence.Meta
 
         /// <summary>Tickets this save can spend: its earned ones plus its wallet's bought ones.</summary>
         public static int Have(SaveData s) =>
-            Math.Max(0, s?.Summon?.Tickets ?? 0) + (DiamondExchange.WalletOf(s) is AccountWallet w ? Math.Max(0, w.Tickets) : 0);
+            Math.Max(0, s?.Summon?.Tickets ?? 0) + (DiamondExchange.Wallet is AccountWallet w ? Math.Max(0, w.Tickets) : 0);
 
         public static void Earn(SaveData s, int n)
         {
@@ -98,11 +98,10 @@ namespace Convergence.Meta
         public static bool Spend(SaveData s)
         {
             if (s?.Summon?.Tickets > 0) { s.Summon.Tickets--; return true; }
-            if (DiamondExchange.WalletOf(s) is AccountWallet w && w.Tickets > 0)
+            if (DiamondExchange.Wallet is AccountWallet w && w.Tickets > 0)
             {
                 w.Tickets--;
-                w.UpdatedUtc = DateTime.UtcNow;
-                DiamondExchange.WalletDirty = true;
+                AccountWallets.Touch(w, DateTime.UtcNow);
                 return true;
             }
             return false;

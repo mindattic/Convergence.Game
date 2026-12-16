@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
@@ -78,7 +79,7 @@ namespace Convergence.Meta
         {
             var theme = c.ThemeOf(stageId)?.Id;
             if (theme == null) return pool;
-            var local = pool.Where(id => c.FactionOf(id)?.Regions?.Exists(r => string.Equals(r, theme, StringComparison.OrdinalIgnoreCase)) ?? false).ToList();
+            var local = pool.Where(id => c.FactionOf(id)?.Regions?.Exists(r => IdMatch.Same(r, theme)) ?? false).ToList();
             return local.Count > 0 ? local : pool;
         }
 
@@ -86,7 +87,7 @@ namespace Convergence.Meta
         public static bool RequestHero(ContentDb c, SaveData s, string classId)
         {
             foreach (var r in c.Requests)
-                if (r != null && string.Equals(r.Hero, classId, StringComparison.OrdinalIgnoreCase) && Requests.State(s, r) != RequestState.Joined) return true;
+                if (r != null && IdMatch.Same(r.Hero, classId) && Requests.State(s, r) != RequestState.Joined) return true;
             return false;
         }
 
@@ -139,8 +140,8 @@ namespace Convergence.Meta
         {
             if (c == null || stageId == null || wanderer == null) return null;
             foreach (var r in c.Requests)
-                if (r != null && string.Equals(r.Hero, wanderer, StringComparison.OrdinalIgnoreCase)
-                    && string.Equals(r.Entry, stageId, StringComparison.OrdinalIgnoreCase)) return r;
+                if (r != null && IdMatch.Same(r.Hero, wanderer)
+                    && IdMatch.Same(r.Entry, stageId)) return r;
             return null;
         }
     }

@@ -124,7 +124,7 @@ namespace Convergence.Meta
         {
             if (library == null || library.Count == 0 || kinds == null) return null;
             var ofKind = library.Where(b => b?.Stage != null && b.Id != null && kinds.Contains(b.Kind)).ToList();
-            var here = ofKind.Where(b => string.Equals(b.Region, regionId, StringComparison.OrdinalIgnoreCase)).ToList();
+            var here = ofKind.Where(b => IdMatch.Same(b.Region, regionId)).ToList();
             var pool = here.Count > 0 ? here : ofKind;
             if (pool.Count == 0) return null;
 
@@ -315,7 +315,7 @@ namespace Convergence.Meta
             if (meat > 0)
             {
                 var st = RegionRoad.State(s, b.RegionId);
-                b.MeatCarried = Math.Max(0, Math.Min(meat, CarryLimit(s) - st.ChainMeat));
+                b.MeatCarried = MathUtil.Clamp(CarryLimit(s) - st.ChainMeat, 0, meat);
                 b.MeatLeft = meat - b.MeatCarried;
                 st.ChainMeat += b.MeatCarried;
                 s.Food += b.MeatCarried;
@@ -396,7 +396,7 @@ namespace Convergence.Meta
             {
                 all++;
                 var tags = classOf?.Invoke(f)?.Tags;
-                if (tags != null && tags.Any(t => string.Equals(t, tag, StringComparison.OrdinalIgnoreCase))) hit++;
+                if (tags != null && tags.Any(t => IdMatch.Same(t, tag))) hit++;
             }
             return all == 0 ? 0 : (double)hit / all;
         }

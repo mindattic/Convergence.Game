@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -40,7 +41,7 @@ namespace Convergence.Meta
         {
             if (!victory || s == null || s.TestMode || s.Flags.Contains(EndingFlag)) return false;
             var stage = EndingStage(c);
-            return stage != null && string.Equals(stage, stageId, StringComparison.OrdinalIgnoreCase);
+            return stage != null && IdMatch.Same(stage, stageId);
         }
 
         public static void MarkEndingSeen(SaveData s)
@@ -88,7 +89,7 @@ namespace Convergence.Meta
         {
             if (c == null || s == null || s.TestMode || themeId == null) return null;
             foreach (var t in c.Campaign.Themes)
-                if (t != null && string.Equals(t.Id, themeId, StringComparison.OrdinalIgnoreCase))
+                if (t != null && IdMatch.Same(t.Id, themeId))
                     return t.HasCrawl && !string.IsNullOrEmpty(t.Crawl) && !s.SeenCrawls.Contains(t.SeenMark) ? t : null;
             return null;
         }
@@ -102,7 +103,7 @@ namespace Convergence.Meta
             for (int i = 0; i < themes.Count - 1; i++)
             {
                 var st = themes[i]?.Stages;
-                if (st != null && st.Count > 0 && string.Equals(st[st.Count - 1], stageId, StringComparison.OrdinalIgnoreCase))
+                if (st != null && st.Count > 0 && IdMatch.Same(st[st.Count - 1], stageId))
                     return themes[i + 1];
             }
             return null;

@@ -70,26 +70,6 @@
     ]
   },
   {
-    "Id": "strongbox",
-    "Name": "Strongbox",
-    "Icon": "eq_ring_gold",
-    "Description": "A bigger cut of the spoils when an expedition is completed.",
-    "Crew": "Penny Tallow",
-    "CrewRole": "purser",
-    "Levels": [
-      {
-        "Cost": 500,
-        "Value": 0.25,
-        "Text": "Expedition bonus +25%"
-      },
-      {
-        "Cost": 1200,
-        "Value": 0.5,
-        "Text": "Expedition bonus +50%"
-      }
-    ]
-  },
-  {
     "Id": "scouts",
     "Name": "Scouts",
     "Icon": "eq_bow_hunter",

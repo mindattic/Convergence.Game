@@ -42,11 +42,11 @@ namespace Convergence.Meta
         {
             if (o == null || w == null || ForMoney(o) || o.ShardPrice <= 0 || !Available(o, w, s, utc)) return false;
             w.Normalize();
-            if (!AccountWallets.Spend(w, o.ShardPrice)) return false;
+            if (!AccountWallets.Spend(w, o.ShardPrice, utc)) return false;
             AccountWallets.Add(w, o.Shards);
             w.Tickets = MathUtil.SaturatingAdd(w.Tickets, Math.Max(0, o.Tickets));
             foreach (var c in o.Cosmetics ?? new List<string>())
-                if (!string.IsNullOrEmpty(c)) w.Cosmetics.Add(c);
+                if (!string.IsNullOrEmpty(c)) Cosmetics.Grant(w, c);
             Claim(w, o, utc);
             return true;
         }

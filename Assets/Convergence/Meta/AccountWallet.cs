@@ -177,11 +177,20 @@ namespace Convergence.Meta
 
         /// <summary>Takes <paramref name="diamonds"/> out of the wallet, all or nothing. False (and nothing taken) when it
         /// holds fewer.</summary>
-        public static bool Spend(AccountWallet w, int diamonds)
+        public static bool Spend(AccountWallet w, int diamonds, DateTime? utc = null)
         {
             if (!CanSpend(w, diamonds)) return false;
             w.Diamonds -= diamonds;
+            Touch(w, utc ?? DateTime.UtcNow);
             return true;
+        }
+
+        /// <summary>The one place a wallet change is stamped (<see cref="AccountWallet.UpdatedUtc"/>) and marked for the App
+        /// to write (<see cref="DiamondExchange.WalletDirty"/>).</summary>
+        public static void Touch(AccountWallet w, DateTime utc)
+        {
+            w.UpdatedUtc = utc;
+            DiamondExchange.WalletDirty = true;
         }
 
         /// <summary>A granted purchase was refunded: takes its Diamonds and Summon Tickets back, but only what's still in the

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -28,11 +29,10 @@ namespace Convergence.Meta
         /// <see cref="Progression.EntryKey"/> ("" = the region's start).</summary>
         public static EntryDef CampEntry(string after) => new EntryDef { Kind = EntryKind.Camp, Id = after ?? "" };
 
-        private static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
         /// <summary>A camp is placed in <paramref name="regionId"/> after the entry keyed <paramref name="after"/>.</summary>
         public static bool HasCamp(SaveData s, string regionId, string after) =>
-            s != null && s.Camps.Exists(x => x != null && Same(x.Region, regionId) && Same(x.After ?? "", after ?? ""));
+            s != null && s.Camps.Exists(x => x != null && IdMatch.Same(x.Region, regionId) && IdMatch.Same(x.After ?? "", after ?? ""));
 
         /// <summary>The region's list as the player sees it: its content entries with every camp placed in it inserted right
         /// after the entry it follows (a camp at the region's start comes first).</summary>
@@ -56,9 +56,9 @@ namespace Convergence.Meta
         {
             if (region == null || e == null) return -2;
             if (e.Kind == EntryKind.Camp)
-                return string.IsNullOrEmpty(e.Id) ? -1 : region.Entries.FindIndex(x => Same(Progression.EntryKey(x), e.Id)) is int i && i >= 0 ? i : -2;
+                return string.IsNullOrEmpty(e.Id) ? -1 : region.Entries.FindIndex(x => IdMatch.Same(Progression.EntryKey(x), e.Id)) is int i && i >= 0 ? i : -2;
             int at = region.Entries.IndexOf(e);
-            return at >= 0 ? at : region.Entries.FindIndex(x => Same(Progression.EntryKey(x), Progression.EntryKey(e)));
+            return at >= 0 ? at : region.Entries.FindIndex(x => IdMatch.Same(Progression.EntryKey(x), Progression.EntryKey(e)));
         }
 
         /// <summary>The content entry the party stands on: the furthest one passed (-1 = none yet, the region's start).</summary>
@@ -156,8 +156,8 @@ namespace Convergence.Meta
                 string after = entryKey.Substring(camp.Length);
                 foreach (var ch in road.AllChains)
                     foreach (var d in ch.Dots)
-                        if (d.Camp != null && Same(d.Camp.Id ?? "", after)) return d.Id;
-                var m = road.Majors.Find(x => x.Camp != null && Same(x.Camp.Id ?? "", after));
+                        if (d.Camp != null && IdMatch.Same(d.Camp.Id ?? "", after)) return d.Id;
+                var m = road.Majors.Find(x => x.Camp != null && IdMatch.Same(x.Camp.Id ?? "", after));
                 return m?.Key;
             }
             return road.PositionIndex(entryKey) >= 0 ? road.Positions()[road.PositionIndex(entryKey)] : null;
@@ -227,8 +227,8 @@ namespace Convergence.Meta
             var road = RegionRoad.Build(c, s, region.Id);
             var dot = road.Dot(dotId);
             var st = RegionRoad.State(s, region.Id);
-            if (dot == null || !Same(st.At ?? "", dot.Id)) return Result.Fail("Camp only where the party stands");
-            bool free = Same(st.Camp ?? "", dot.Id) || Same(st.Checkpoint ?? "", dot.Id) || dot.HasCamp;
+            if (dot == null || !IdMatch.Same(st.At ?? "", dot.Id)) return Result.Fail("Camp only where the party stands");
+            bool free = IdMatch.Same(st.Camp ?? "", dot.Id) || IdMatch.Same(st.Checkpoint ?? "", dot.Id) || dot.HasCamp;
             if (!free)
             {
                 if (!dot.CanCamp) return Result.Fail("No room to camp here");
@@ -253,7 +253,7 @@ namespace Convergence.Meta
             int at = StandingOn(c, s, region);
             if (at < 0 || at >= region.Entries.Count) return null;
             var e = region.Entries[at];
-            return e != null && e.Kind == EntryKind.Settlement && Same(Progression.EntryKey(e), key) ? e : null;
+            return e != null && e.Kind == EntryKind.Settlement && IdMatch.Same(Progression.EntryKey(e), key) ? e : null;
         }
 
         /// <summary>Reaching a Settlement entry: it is seen (the entry below opens) and the party rests there, making it the

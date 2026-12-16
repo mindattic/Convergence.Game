@@ -229,7 +229,7 @@ namespace Convergence.Meta
         {
             var region = Progression.Region(c, regionId);
             var road = Build(regionId, region == null ? new List<EntryDef>() : Checkpoints.Entries(c, s, region));
-            if (region != null && string.Equals(region.Id, PrologueRegion, StringComparison.OrdinalIgnoreCase))
+            if (region != null && IdMatch.Same(region.Id, PrologueRegion))
             {
                 var stages = c.Campaign?.Prologue;
                 if (stages != null) road.AddPrologue(PrologueEntries(stages.ConvertAll(id => c.TryStage(id) != null ? id : null)));
@@ -288,7 +288,7 @@ namespace Convergence.Meta
                 d.Prologue = true;
                 d.Blocking = true;
                 if (afterStone && e.Kind == EntryKind.Stage) { d.Waystone = true; afterStone = false; }
-                if (e.Kind == EntryKind.Cutscene && string.Equals(e.Id, StoneBeat, StringComparison.OrdinalIgnoreCase)) afterStone = true;
+                if (e.Kind == EntryKind.Cutscene && IdMatch.Same(e.Id, StoneBeat)) afterStone = true;
                 dots.Add(d);
             }
             Approach.Dots.InsertRange(0, dots);
@@ -459,7 +459,7 @@ namespace Convergence.Meta
                 else if (Majors.Count > 0 && Majors[0].Camp == null) Majors[0].Camp = camp;
                 return;
             }
-            int m = Majors.FindIndex(x => string.Equals(x.Key, after, StringComparison.OrdinalIgnoreCase));
+            int m = Majors.FindIndex(x => IdMatch.Same(x.Key, after));
             if (m >= 0)
             {
                 var leaving = m < Chains.Count ? Chains[m] : Trail;
@@ -505,7 +505,7 @@ namespace Convergence.Meta
         {
             foreach (var ch in AllChains)
                 foreach (var d in ch.Dots)
-                    if (string.Equals(d.Id, id, StringComparison.OrdinalIgnoreCase)) return d;
+                    if (IdMatch.Same(d.Id, id)) return d;
             return null;
         }
 
@@ -514,7 +514,7 @@ namespace Convergence.Meta
         {
             foreach (var ch in AllChains)
                 foreach (var d in ch.Dots)
-                    if (string.Equals(d.Id, id, StringComparison.OrdinalIgnoreCase)) return ch;
+                    if (IdMatch.Same(d.Id, id)) return ch;
             return null;
         }
 
@@ -684,13 +684,13 @@ namespace Convergence.Meta
         public int PositionIndex(string id)
         {
             if (string.IsNullOrEmpty(id)) return -1;
-            int i = Positions().FindIndex(p => string.Equals(p, id, StringComparison.OrdinalIgnoreCase));
+            int i = Positions().FindIndex(p => IdMatch.Same(p, id));
             return i >= 0 ? i : -2;
         }
 
         /// <summary>The major keyed <paramref name="key"/>, or null.</summary>
         public RoadMajor Major(string key) =>
-            string.IsNullOrEmpty(key) ? null : Majors.Find(m => string.Equals(m.Key, key, StringComparison.OrdinalIgnoreCase));
+            string.IsNullOrEmpty(key) ? null : Majors.Find(m => IdMatch.Same(m.Key, key));
 
         /// <summary>The party may step from <paramref name="from"/> to <paramref name="to"/>: adjacent positions only; back is
         /// always open; forward needs the spot it leaves passable: the start always, a dot by <see cref="CanPass"/>

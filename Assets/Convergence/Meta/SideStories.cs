@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -21,7 +22,7 @@ namespace Convergence.Meta
             foreach (var d in c.DialogueOrder)
             {
                 var t = d?.Trigger;
-                if (t == null || t.Kind != DialogueTriggerKind.Meeting || !string.Equals(t.Region, regionId, StringComparison.OrdinalIgnoreCase)) continue;
+                if (t == null || t.Kind != DialogueTriggerKind.Meeting || !IdMatch.Same(t.Region, regionId)) continue;
                 string hero = t.Id;
                 if (hero == null || s.Hero(hero) != null || Permadeath.IsLost(s, hero)) continue;
                 if (!DialogueRunner.All(c, s, d.Conditions, id => id == "$hero" ? hero : id) || !DialogueRunner.CanBind(s, d)) continue;

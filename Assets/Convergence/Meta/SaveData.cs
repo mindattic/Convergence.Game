@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
@@ -273,7 +274,7 @@ namespace Convergence.Meta
         // Settings no longer live in a save slot (GG-T99): they belong to the player profile's settings.json
         // (PlayerProfiles.cs).
 
-        public HeroSave Hero(string classId) => Roster.Find(h => string.Equals(h.ClassId, classId, StringComparison.OrdinalIgnoreCase));
+        public HeroSave Hero(string classId) => Roster.Find(h => IdMatch.Same(h.ClassId, classId));
 
         /// <summary>Every roster hero back to full HP.</summary>
         public void HealRoster() { foreach (var h in Roster) h?.FullHeal(); }

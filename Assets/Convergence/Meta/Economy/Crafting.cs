@@ -88,8 +88,8 @@ namespace Convergence.Meta
         {
             int stationLevel = StationProgress.Level(s, StationKind.Blacksmith);
             float chance = MasterworkBaseChance + PartyLuck(c, s) * MasterworkChancePerLuck + (stationLevel - 1) * MasterworkChancePerStationLevel;
-            if (lucky) return Math.Max(0f, Math.Min(LuckyMaxChance, chance + LuckyChanceBonus));
-            return Math.Max(0f, Math.Min(MasterworkMaxChance, chance));
+            if (lucky) return MathUtil.Clamp(chance + LuckyChanceBonus, 0f, LuckyMaxChance);
+            return MathUtil.Clamp(chance, 0f, MasterworkMaxChance);
         }
 
         /// <summary>The lucky craft's odds, disclosed before purchase (GG-T503): this save's Masterwork chance without the
@@ -230,7 +230,7 @@ namespace Convergence.Meta
         {
             var full = FullSalvageYield(c, item);
             if (full.Count == 0 || item.Durability <= 0) return full;
-            float frac = Math.Max(0f, Math.Min(1f, (float)durability / item.Durability));
+            float frac = MathUtil.Clamp01((float)durability / item.Durability);
             var scaled = full.Select(ic => new ItemCount { Item = ic.Item, Count = (int)Math.Floor(ic.Count * frac) })
                 .Where(ic => ic.Count > 0).ToList();
             if (scaled.Count == 0)

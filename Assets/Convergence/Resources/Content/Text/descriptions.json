@@ -377,21 +377,6 @@
         "short": "The caravan's quartermaster, who keeps the Quartermaster's Ledger wagon."
       }
     },
-    "character:penny-tallow": {
-      "key": "character:penny-tallow",
-      "id": "description-character-penny-tallow",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:eea8a641d12a696d31299549234438bb6f019887927560c41e37c8ca36f7e90d",
-      "about": [
-        "character-penny-tallow"
-      ],
-      "speakers": [],
-      "payload": {
-        "short": "The caravan's purser, who keeps the Strongbox wagon."
-      }
-    },
     "character:sister-ilsabet": {
       "key": "character:sister-ilsabet",
       "id": "description-character-sister-ilsabet",
@@ -5241,19 +5226,6 @@
       "speakers": [],
       "payload": {
         "long": "Osk keeps the caravan's Quartermaster's Ledger. Every scrap is written down and nothing is wasted, so salvage returns more materials."
-      }
-    },
-    "codex:character/penny-tallow": {
-      "key": "codex:character/penny-tallow",
-      "id": "description-codex-character-penny-tallow",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:bb4f5b7ec1713db4478f9e47cbe4101f06fef2b3e1da80a16f622e3394e9725b",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "long": "Penny Tallow keeps the caravan's Strongbox and sees that the party takes a bigger cut of the spoils when an expedition is done."
       }
     },
     "codex:character/sister-ilsabet": {

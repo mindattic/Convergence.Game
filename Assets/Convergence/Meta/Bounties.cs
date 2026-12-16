@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
@@ -31,7 +32,7 @@ namespace Convergence.Meta
 
         /// <summary>The campaign index of the stage a bounty roams (-1 if it isn't on the campaign).</summary>
         public static int StageIndex(ContentDb c, BountyDef b) =>
-            c.CampaignStages().FindIndex(x => string.Equals(x.Id, b.Stage, StringComparison.OrdinalIgnoreCase));
+            c.CampaignStages().FindIndex(x => IdMatch.Same(x.Id, b.Stage));
 
         public static int RewardGold(ContentDb c, BountyDef b) => RewardGoldBase + RewardGoldPerStage * Math.Max(0, StageIndex(c, b));
 
@@ -82,7 +83,7 @@ namespace Convergence.Meta
 
         /// <summary>Hunted bounties roaming <paramref name="stageId"/> (the stage select marks those stages).</summary>
         public static List<BountyDef> OnStage(ContentDb c, SaveData s, string stageId) =>
-            Hunting(c, s).Where(b => string.Equals(b.Stage, stageId, StringComparison.OrdinalIgnoreCase)).ToList();
+            Hunting(c, s).Where(b => IdMatch.Same(b.Stage, stageId)).ToList();
 
         public static Result Take(ContentDb c, SaveData s, string id)
         {

@@ -74,7 +74,7 @@ namespace Convergence.App.Dev
         public static int GiveShards(ContentDb c, SaveData s, int count)
         {
             int added;
-            if (DiamondExchange.WalletOf(s) is AccountWallet w)
+            if (DiamondExchange.Wallet is AccountWallet w)
             {
                 added = AccountWallets.DevGrant(w, count, DateTime.UtcNow);
                 DiamondExchange.WalletDirty = true;
@@ -87,7 +87,7 @@ namespace Convergence.App.Dev
             TelemetryUnity.RecordEvent("dev-grant", new TelemetryData
             {
                 ["source"] = DevGrantRecord.DevSource, ["currency"] = "shards", ["amount"] = added,
-                ["where"] = DiamondExchange.WalletOf(s) != null ? "wallet" : "bag",
+                ["where"] = DiamondExchange.Wallet != null ? "wallet" : "bag",
             });
             Debug.Log($"[Dev] dev grant: +{added} Shards");
             return DiamondExchange.Have(s);

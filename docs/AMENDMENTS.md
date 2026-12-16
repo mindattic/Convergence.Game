@@ -2321,3 +2321,11 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   tier's. A support with no `Projectile` lands its follow-up as the supporter's own blow. The red slash entries are
   deleted from `vfx.json`, `vfxstyle.json` and `classes.json`; `Projectile` is now optional for a support's look.
   *Why delete, not keep as a fallback:* any fallback that reaches it is the bug the owner reported. BIBLE §6.2.
+
+## 2026-12-16 — the Strongbox caravan upgrade is retired (GG-T3157)
+
+- **Strongbox removed** (polish over dead features; decided under the owner's delegation). The upgrade raised the
+  expedition completion bonus, which went with expeditions (GG-T1656, GG-T2661): travel has no fixed end, so no bonus,
+  and the 500 / 1,200 G levels bought nothing. Its `caravan.json` row, its purser Penny Tallow (bark, character and Codex
+  text, `codex.json` row) are deleted, along with the `TravelRules` owner TODO (GG-T1705). *Why delete, not repurpose:*
+  a new effect would be new design for a crew member with no story role; the caravan keeps seven upgrades. BIBLE §25.12.

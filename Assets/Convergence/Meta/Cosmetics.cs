@@ -150,11 +150,14 @@ namespace Convergence.Meta
         public static bool Owns(AccountWallet w, CosmeticDef c) => c != null && StoreCatalog.OwnsCosmetic(w, c.Id);
 
         /// <summary>Gives <paramref name="c"/> to the wallet without payment (a season pass tier). False when already owned.</summary>
-        public static bool Grant(AccountWallet w, CosmeticDef c)
+        public static bool Grant(AccountWallet w, CosmeticDef c) => Grant(w, c?.Id);
+
+        /// <summary><see cref="Grant(AccountWallet, CosmeticDef)"/> by id.</summary>
+        public static bool Grant(AccountWallet w, string id)
         {
-            if (w == null || c?.Id == null) return false;
+            if (w == null || id == null) return false;
             w.Normalize();
-            return w.Cosmetics.Add(c.Id);
+            return w.Cosmetics.Add(id);
         }
 
         public static bool CanBuyWithShards(AccountWallet w, CosmeticDef c) =>

@@ -5,6 +5,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using Convergence.Core;
 using Convergence.Core.Content;
 using Newtonsoft.Json;
 
@@ -74,7 +75,7 @@ namespace Convergence.Meta
                     }
                     raw = outStream.ToArray();
                 }
-                if (!string.Equals(Checksum(raw), parts[1], StringComparison.OrdinalIgnoreCase))
+                if (!IdMatch.Same(Checksum(raw), parts[1]))
                 { error = "That code is damaged (it may have been cut short when copied)."; return false; }
                 json = new UTF8Encoding(false).GetString(raw);
                 return true;

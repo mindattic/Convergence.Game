@@ -623,29 +623,6 @@
         ]
       }
     },
-    "bark:caravan/strongbox": {
-      "key": "bark:caravan/strongbox",
-      "id": "bark-caravan-strongbox",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:58211b4f37fc8d67f8126bc65c161c64ad3be641ce76b2a248ead2a83feff399",
-      "about": [
-        "character-penny-tallow"
-      ],
-      "speakers": [
-        "character-penny-tallow"
-      ],
-      "payload": {
-        "speaker": "character-penny-tallow",
-        "context": "caravan: Strongbox",
-        "lines": [
-          "Count twice, spend once. That's not a saying, that's a rule.",
-          "The box is locked. The key is somewhere the Choir's auditors never thought to look.",
-          "Finish the whole road and I'll show you what a bonus looks like."
-        ]
-      }
-    },
     "bark:commander/advice/guard": {
       "key": "bark:commander/advice/guard",
       "id": "bark-commander-advice-guard",

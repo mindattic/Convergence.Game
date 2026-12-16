@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -77,7 +78,7 @@ namespace Convergence.Meta
             var clears = new int[Count];
             for (int t = 1; t < Count; t++)
             {
-                int i = stages.FindIndex(st => string.Equals(st.Id, OpensAfter[t], StringComparison.OrdinalIgnoreCase));
+                int i = stages.FindIndex(st => IdMatch.Same(st.Id, OpensAfter[t]));
                 clears[t] = i < 0 ? int.MaxValue : i + 1;
             }
             return clears;
@@ -112,9 +113,9 @@ namespace Convergence.Meta
         private static int RegionTier(ContentDb c, string themeId, int[] clears)
         {
             var stages = c.CampaignStages();
-            var theme = c.Campaign.Themes.FirstOrDefault(t => string.Equals(t.Id, themeId, StringComparison.OrdinalIgnoreCase));
+            var theme = c.Campaign.Themes.FirstOrDefault(t => IdMatch.Same(t.Id, themeId));
             if (theme == null || theme.Stages.Count == 0) return Count;
-            int start = stages.FindIndex(st => string.Equals(st.Id, theme.Stages[0], StringComparison.OrdinalIgnoreCase));
+            int start = stages.FindIndex(st => IdMatch.Same(st.Id, theme.Stages[0]));
             if (start < 0) return Count;
             int tier = 1;
             for (int t = 2; t <= Count; t++) if (clears[t - 1] <= start) tier = t;
@@ -124,7 +125,7 @@ namespace Convergence.Meta
         // ── The Merchant ──────────────────────────────────────────────────────────────────────────────────────────
 
         /// <summary>The stock tier of a vendor item (1..<see cref="Count"/>).</summary>
-        public static int ShopTier(ItemDef i) => i == null ? Count : Math.Max(1, Math.Min(Count, i.ShopTier));
+        public static int ShopTier(ItemDef i) => i == null ? Count : MathUtil.Clamp(i.ShopTier, 1, Count);
 
         /// <summary>The item is on this save's shelf: its tier is open, or the save has bought it before, or it is the
         /// Merchant's counter (§3.3.1, "there is always a way") to a wall some stage the party can reach puts up.</summary>
@@ -140,7 +141,7 @@ namespace Convergence.Meta
             if (c == null || i == null || i.Type != ItemType.Consumable) return false;
             var upTo = For(c).CountersUpTo;
             if (upTo.Count == 0) return false;
-            int reach = Math.Max(0, Math.Min(upTo.Count - 1, (s?.HighestClearedStage ?? -1) + 1));
+            int reach = MathUtil.Clamp((s?.HighestClearedStage ?? -1) + 1, 0, upTo.Count - 1);
             return upTo[reach].Contains(i.Id);
         }
 

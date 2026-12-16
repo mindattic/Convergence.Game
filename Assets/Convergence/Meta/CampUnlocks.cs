@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -37,7 +38,7 @@ namespace Convergence.Meta
         public static bool CaravanOpen(SaveData s) => s != null && (Veteran(s) || StationFlag(s, Caravan) || (s.Caravan?.Where(kv => !Facilities.IsFacilityId(kv.Key)).Sum(kv => kv.Value) ?? 0) > 0);
         /// <summary>GG-T537: the Diamond Store's Camp row opens with the Summon Circle (a Diamond's first use is a summon), or
         /// once the account wallet has bought anything with real money. A paywall prompt short of Diamonds still offers the store.</summary>
-        public static bool DiamondStoreOpen(SaveData s) => s != null && (SummonOpen(s) || (DiamondExchange.WalletOf(s)?.Granted?.Count ?? 0) > 0);
+        public static bool DiamondStoreOpen(SaveData s) => s != null && (SummonOpen(s) || (DiamondExchange.Wallet?.Granted?.Count ?? 0) > 0);
 
         /// <summary>The Blacksmith's Forge, Upgrade and Salvage tabs (GG-T175, §25.0.4). He joins to mend worn gear, so
         /// Repair is his only tab at first; the workshop opens a step later in the onboarding chain — once the Alchemist
@@ -107,7 +108,7 @@ namespace Convergence.Meta
             {
                 if (id == null) return false;
                 if (s.ClearedStages != null && s.ClearedStages.Contains(id)) return true;
-                int i = stages.FindIndex(st => string.Equals(st.Id, id, System.StringComparison.OrdinalIgnoreCase));
+                int i = stages.FindIndex(st => IdMatch.Same(st.Id, id));
                 return i >= 0 && i <= s.HighestClearedStage;
             }
             bool after = false;
@@ -189,7 +190,7 @@ namespace Convergence.Meta
             {
                 // GG-T2741: a beat a region lists plays from its own entry, not on this clear.
                 if (!DialogueRunner.IsVendorBeat(d) || s.SeenDialogues.Contains(d.Id) || EntryName(c, d) != null
-                    || !string.Equals(d.Trigger.Id, stageId, System.StringComparison.OrdinalIgnoreCase)) continue;
+                    || !IdMatch.Same(d.Trigger.Id, stageId)) continue;
                 foreach (var e in d.AllEffects().Where(e => e != null).GroupBy(e => (e.Type, e.Id)).Select(g => g.First()))
                 {
                     if (e.Type == DialogueEffectType.JoinNpc && !CampNpcs.Joined(s, e.Id)) list.Add($"{DialogueRunner.Npc(e.Id)} joins the caravan");

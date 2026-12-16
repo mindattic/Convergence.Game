@@ -46,7 +46,7 @@ namespace Convergence.Meta
         {
             var themes = c.Campaign.Themes;
             int i = themes.FindIndex(t => t != null && t.Stages.Contains(stage.Id));
-            if (i < 0) i = themes.FindIndex(t => t != null && string.Equals(t.Id, stage.Theme, StringComparison.OrdinalIgnoreCase));
+            if (i < 0) i = themes.FindIndex(t => t != null && IdMatch.Same(t.Id, stage.Theme));
             return Math.Max(0, i) + 1;
         }
 

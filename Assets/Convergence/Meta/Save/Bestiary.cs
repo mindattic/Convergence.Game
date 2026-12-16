@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -123,7 +124,7 @@ namespace Convergence.Meta
                 var foes = new List<ClassDef>();
                 foreach (var st in t.Stages.Select(c.TryStage).Where(x => x != null))
                     foreach (var sp in st.Waves.SelectMany(w => w.Enemies)) Take(sp.Class, foes);
-                foreach (var b in c.Battles.Where(b => b?.Stage != null && string.Equals(b.Region, t.Id, StringComparison.OrdinalIgnoreCase)))
+                foreach (var b in c.Battles.Where(b => b?.Stage != null && IdMatch.Same(b.Region, t.Id)))
                     foreach (var sp in b.Stage.Waves.SelectMany(w => w.Enemies)) Take(sp.Class, foes);
                 if (foes.Count > 0) list.Add((t, foes.OrderBy(f => f.Name).ToList()));
             }

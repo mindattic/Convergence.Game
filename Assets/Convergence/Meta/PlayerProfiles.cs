@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
@@ -95,8 +96,8 @@ namespace Convergence.Meta
             // Read the stored values, not CommonSettings' properties: those report 0/muted during a CLI session mute
             // (SessionSwitches.Muted), and writing that back would make a session-only mute permanent.
             var c = ps.Common.Data;
-            d.MusicVolume = Clamp01(c.GetFloat(CommonSettings.Keys.MusicVolume, d.MusicVolume));
-            d.SfxVolume = Clamp01(c.GetFloat(CommonSettings.Keys.SfxVolume, d.SfxVolume));
+            d.MusicVolume = MathUtil.Clamp01(c.GetFloat(CommonSettings.Keys.MusicVolume, d.MusicVolume), 0f);
+            d.SfxVolume = MathUtil.Clamp01(c.GetFloat(CommonSettings.Keys.SfxVolume, d.SfxVolume), 0f);
             d.MuteMusic = c.GetBool(CommonSettings.Keys.MuteMusic, d.MuteMusic);
             d.MuteSfx = c.GetBool(CommonSettings.Keys.MuteSfx, d.MuteSfx);
             d.ReduceMotion = c.GetBool(CommonSettings.Keys.ReduceMotion, d.ReduceMotion);
@@ -119,9 +120,9 @@ namespace Convergence.Meta
             d.QualityLevel = Math.Max(-1, g.GetInt(Keys.QualityLevel, d.QualityLevel));
             d.FrameRateCap = ClampFrameRateCap(g.GetInt(Keys.FrameRateCap, d.FrameRateCap));
             d.VSync = g.GetBool(Keys.VSync, d.VSync);
-            d.ScreenShake = Clamp01(g.GetFloat(Keys.ScreenShake, d.ScreenShake));
-            d.VfxAmount = Clamp01(g.GetFloat(Keys.VfxAmount, d.VfxAmount));
-            d.MasterVolume = Clamp01(g.GetFloat(Keys.MasterVolume, d.MasterVolume));
+            d.ScreenShake = MathUtil.Clamp01(g.GetFloat(Keys.ScreenShake, d.ScreenShake), 0f);
+            d.VfxAmount = MathUtil.Clamp01(g.GetFloat(Keys.VfxAmount, d.VfxAmount), 0f);
+            d.MasterVolume = MathUtil.Clamp01(g.GetFloat(Keys.MasterVolume, d.MasterVolume), 0f);
             d.MuteWhenUnfocused = g.GetBool(Keys.MuteWhenUnfocused, d.MuteWhenUnfocused);
             d.FullScreen = ClampFullScreen(g.GetInt(Keys.FullScreen, d.FullScreen));
             d.ResolutionWidth = ClampResolution(g.GetInt(Keys.ResolutionWidth, d.ResolutionWidth));
@@ -170,9 +171,9 @@ namespace Convergence.Meta
             g.Set(Keys.QualityLevel, Math.Max(-1, s.QualityLevel));
             g.Set(Keys.FrameRateCap, ClampFrameRateCap(s.FrameRateCap));
             g.Set(Keys.VSync, s.VSync);
-            g.Set(Keys.ScreenShake, Clamp01(s.ScreenShake));
-            g.Set(Keys.VfxAmount, Clamp01(s.VfxAmount));
-            g.Set(Keys.MasterVolume, Clamp01(s.MasterVolume));
+            g.Set(Keys.ScreenShake, MathUtil.Clamp01(s.ScreenShake, 0f));
+            g.Set(Keys.VfxAmount, MathUtil.Clamp01(s.VfxAmount, 0f));
+            g.Set(Keys.MasterVolume, MathUtil.Clamp01(s.MasterVolume, 0f));
             g.Set(Keys.MuteWhenUnfocused, s.MuteWhenUnfocused);
             g.Set(Keys.FullScreen, ClampFullScreen(s.FullScreen));
             g.Set(Keys.ResolutionWidth, ClampResolution(s.ResolutionWidth));
@@ -215,7 +216,7 @@ namespace Convergence.Meta
                 WindowThemeDef t;
                 try { t = WindowThemeDef.FromJson(jo.ToJson()); }
                 catch (Exception) { continue; }
-                if (WindowThemeCatalog.Validate(t).Count > 0 || list.Any(x => string.Equals(x.Name, t.Name, StringComparison.OrdinalIgnoreCase))) continue;
+                if (WindowThemeCatalog.Validate(t).Count > 0 || list.Any(x => IdMatch.Same(x.Name, t.Name))) continue;
                 list.Add(t);
                 if (list.Count >= WindowThemeCatalog.MaxCustom) break;
             }
@@ -240,8 +241,6 @@ namespace Convergence.Meta
 
         /// <summary>The dial's key inside the <c>difficulty</c> object (GG-T309).</summary>
         public const string DifficultyLevelKey = "level";
-
-        private static float Clamp01(float v) => float.IsNaN(v) ? 0f : Math.Max(0f, Math.Min(1f, v));
     }
 
     /// <summary>The three save-slot files in one folder (a profile's <c>Saves/</c>): names and the JSON shape. Engine-free,
@@ -321,7 +320,7 @@ namespace Convergence.Meta
 
         /// <summary>GG-T1345: the empty <see cref="ProfileStore.DefaultName"/> profile the store makes on its own, which
         /// the first run's Create Profile renames instead of leaving it behind.</summary>
-        public bool IsUnclaimedDefault => FirstRunDue && string.Equals(Name, ProfileStore.DefaultName, StringComparison.OrdinalIgnoreCase);
+        public bool IsUnclaimedDefault => FirstRunDue && IdMatch.Same(Name, ProfileStore.DefaultName);
 
         public IReadOnlyList<string> List() => Store.List();
 
@@ -337,7 +336,7 @@ namespace Convergence.Meta
         /// (another profile, or a fresh Default when it was the last).</summary>
         public void Delete(string name)
         {
-            bool active = string.Equals(name, Profile.Name, StringComparison.OrdinalIgnoreCase);
+            bool active = IdMatch.Same(name, Profile.Name);
             Store.Delete(name);
             if (active) Use(Store.Current);
         }

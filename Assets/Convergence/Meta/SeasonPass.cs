@@ -45,7 +45,7 @@ namespace Convergence.Meta
             s.Pass ??= new PassSave();
             s.Pass.ClaimedFree ??= new HashSet<int>();
             s.Pass.ClaimedPremium ??= new HashSet<int>();
-            if (!string.Equals(s.Pass.Season, season.Id, StringComparison.OrdinalIgnoreCase))
+            if (!IdMatch.Same(s.Pass.Season, season.Id))
                 s.Pass = new PassSave { Season = season.Id };
             return season;
         }
@@ -84,10 +84,8 @@ namespace Convergence.Meta
         {
             if (!CanBuyPremiumWithShards(w, season)) return false;
             w.Normalize();
-            if (!AccountWallets.Spend(w, season.PremiumShards)) return false;
+            if (!AccountWallets.Spend(w, season.PremiumShards, utc)) return false;
             w.Owned.Add(season.ProductId);
-            w.UpdatedUtc = utc;
-            DiamondExchange.WalletDirty = true;
             return true;
         }
 
@@ -129,15 +127,7 @@ namespace Convergence.Meta
             if (!string.IsNullOrEmpty(r.Item) && r.Count > 0) s.AddItem(r.Item, r.Count);
             SummonTickets.Earn(s, r.Tickets);
             if (r.Shards > 0) DiamondExchange.Add(s, r.Shards);
-            if (!string.IsNullOrEmpty(r.Cosmetic))
-            {
-                w.Normalize();
-                if (w.Cosmetics.Add(r.Cosmetic))
-                {
-                    w.UpdatedUtc = utc;
-                    DiamondExchange.WalletDirty = true;
-                }
-            }
+            if (!string.IsNullOrEmpty(r.Cosmetic) && Cosmetics.Grant(w, r.Cosmetic)) AccountWallets.Touch(w, utc);
             return r;
         }
 
@@ -146,7 +136,7 @@ namespace Convergence.Meta
         public static int Claimable(ContentDb c, SaveData s, AccountWallet w, DateTime utc)
         {
             var season = Current(c, utc);
-            if (season == null || s?.Pass == null || !string.Equals(s.Pass.Season, season.Id, StringComparison.OrdinalIgnoreCase)) return 0;
+            if (season == null || s?.Pass == null || !IdMatch.Same(s.Pass.Season, season.Id)) return 0;
             bool premium = IsPremium(w, season);
             int n = 0, reached = Tier(season, s.Pass.Xp);
             for (int tier = 1; tier <= reached; tier++)

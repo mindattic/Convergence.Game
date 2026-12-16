@@ -56,7 +56,7 @@ namespace Convergence.Meta
         public static bool Open(SaveData s) => s != null && (CampUnlocks.BountiesOpen(s) || s.Mercenaries.Contracts.Count > 0);
 
         public static MercContract Contract(SaveData s, string classId) =>
-            s?.Mercenaries?.Contracts.Find(m => string.Equals(m.ClassId, classId, StringComparison.OrdinalIgnoreCase));
+            s?.Mercenaries?.Contracts.Find(m => IdMatch.Same(m.ClassId, classId));
 
         public static bool IsMerc(SaveData s, string classId) => Contract(s, classId) != null;
 
@@ -199,7 +199,7 @@ namespace Convergence.Meta
             if (k == null) return Result.Fail("No such contract");
             Depart(c, s, k);
             // GG-T2586: the player chose this, so Camp doesn't later announce "their contract is up".
-            s.Mercenaries.Departed.RemoveAll(id => string.Equals(id, k.ClassId, StringComparison.OrdinalIgnoreCase));
+            s.Mercenaries.Departed.RemoveAll(id => IdMatch.Same(id, k.ClassId));
             return Result.Success($"{c.Class(classId).Name} parts ways with the caravan");
         }
 
@@ -223,10 +223,10 @@ namespace Convergence.Meta
             foreach (var slot in slots)
                 if (Equipment.Equipped(h, slot) != null) Equipment.Unequip(c, s, h, slot);
             s.Roster.Remove(h);
-            s.Party.RemoveAll(id => string.Equals(id, k.ClassId, StringComparison.OrdinalIgnoreCase));
+            s.Party.RemoveAll(id => IdMatch.Same(id, k.ClassId));
             // GG-T2586: the seat they leave goes to the first benched hero, so a departure never shrinks the party
             // while someone waits in reserve.
-            var bench = s.Roster.FirstOrDefault(r => !s.Party.Any(id => string.Equals(id, r.ClassId, StringComparison.OrdinalIgnoreCase)));
+            var bench = s.Roster.FirstOrDefault(r => !s.Party.Any(id => IdMatch.Same(id, r.ClassId)));
             if (bench != null && s.Party.Count < Progression.MaxPartySize) s.Party.Add(bench.ClassId);
             s.Mercenaries.Departed.Add(h.ClassId);
         }

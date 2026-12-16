@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -39,7 +40,7 @@ namespace Convergence.Meta
             if (c == null || s == null || stageId == null) return null;
             foreach (var r in c.Requests)
             {
-                if (r == null || !string.Equals(r.Entry, stageId, StringComparison.OrdinalIgnoreCase)) continue;
+                if (r == null || !IdMatch.Same(r.Entry, stageId)) continue;
                 var st = State(s, r);
                 if ((st == RequestState.NotMet && s.Hero(r.Hero) == null) || st == RequestState.Held) return r;
             }
@@ -62,7 +63,7 @@ namespace Convergence.Meta
         public static bool HandOver(SaveData s, RequestDef r, string stageId, int trust, int trustNeeded)
         {
             if (State(s, r) != RequestState.Held) return false;
-            if (!string.Equals(r.Entry, stageId, StringComparison.OrdinalIgnoreCase)) return false;
+            if (!IdMatch.Same(r.Entry, stageId)) return false;
             if (trustNeeded <= 0 || trust < trustNeeded) return false;
             s.AddItem(r.Item, -1);
             s.Requests[r.Id].Joined = true;
@@ -76,7 +77,7 @@ namespace Convergence.Meta
             if (s?.Requests == null || itemId == null) return 0;
             int n = 0;
             foreach (var rs in s.Requests.Values)
-                if (rs != null && !rs.Joined && string.Equals(rs.Item, itemId, StringComparison.OrdinalIgnoreCase)) n++;
+                if (rs != null && !rs.Joined && IdMatch.Same(rs.Item, itemId)) n++;
             return n;
         }
 

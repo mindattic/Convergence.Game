@@ -23,7 +23,7 @@ namespace Convergence.Meta
         /// <summary>A voluntary retreat leaves each party hero at no less than this share of max HP (§34.3.4).</summary>
         public const float RetreatFloor = 0.25f;
 
-        public static int Count(SaveData s) => s == null ? 0 : Math.Max(0, Math.Min(Cap, s.CampKitCount));
+        public static int Count(SaveData s) => s == null ? 0 : MathUtil.Clamp(s.CampKitCount, 0, Cap);
 
         /// <summary>Adds up to <paramref name="n"/> kits, never past <see cref="Cap"/>. Returns the kits actually gained.</summary>
         public static int Earn(SaveData s, int n = 1)
@@ -54,7 +54,7 @@ namespace Convergence.Meta
             var region = c?.ThemeOf(stageId);
             if (region == null) return false;
             int i = -1;
-            for (int k = 0; k < region.Stages.Count && i < 0; k++) if (string.Equals(region.Stages[k], stageId, StringComparison.OrdinalIgnoreCase)) i = k;
+            for (int k = 0; k < region.Stages.Count && i < 0; k++) if (IdMatch.Same(region.Stages[k], stageId)) i = k;
             return i >= 0 && (i + 1) % MilestoneEvery == 0;
         }
 

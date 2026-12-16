@@ -43,8 +43,8 @@ namespace Convergence.Meta
         public static bool IsHeroUsable(AbilityDef a) => a.Kind != AbilityKind.Passive &&
             (a.Kind == AbilityKind.Spell || a.Kind == AbilityKind.Skill) && !a.Id.StartsWith("charge_") && !EnemyOnly.Contains(a.Id);
 
-        /// <summary>GG-T215: priced off <see cref="BattleConfig"/>'s training constants — a spell by its orb cost,
-        /// a skill by its CooldownTurns (skills carry no orb cost, so cooldown is the power proxy), replacing the
+        /// <summary>GG-T215: priced off <see cref="BattleConfig"/>'s training constants — a spell by its mana cost (<see cref="AbilityDef.Cost"/>),
+        /// a skill by its CooldownTurns (skills carry no mana cost, so cooldown is the power proxy), replacing the
         /// old flat 300G-for-every-skill price the RELEASE_SCOPE watch-list flagged.</summary>
         public static int Price(AbilityDef a) => a.Kind == AbilityKind.Skill
             ? BattleConfig.SkillTrainBasePrice + BattleConfig.SkillTrainPricePerCooldown * a.CooldownTurns
@@ -78,7 +78,7 @@ namespace Convergence.Meta
         /// different coat of paint. The key is: how it is paid and timed (skill on a cooldown, spell cast on the
         /// timeline, instant spell), its footprint (shape, radius where it changes the footprint, auto/pick, who it
         /// filters, adjacent-only), and each effect it carries — damage (Fire and Lightning separately, since they
-        /// thaw/steam and shock/blind), heal or drain, the status it applies or clears, steal, orbs, revive,
+        /// thaw/steam and shock/blind), heal or drain, the status it applies or clears, steal, mana, revive,
         /// bonus-vs-tag, the movement it causes (teleport, knockback, pull, swap, step back) and the timeline change
         /// (hasten, delay). Other elements are resistance-only, so they count as the same mechanic.
         /// </summary>

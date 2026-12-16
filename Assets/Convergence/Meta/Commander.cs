@@ -1,3 +1,4 @@
+using Convergence.Core;
 using Convergence.Core.Content;
 using Unity.Shared.Core;
 
@@ -35,7 +36,7 @@ namespace Convergence.Meta
         public static string ProfileLabel(string profileName) => Given(profileName) ? profileName.Trim() : Fallback;
 
         private static bool Given(string name) =>
-            !string.IsNullOrWhiteSpace(name) && !string.Equals(name.Trim(), ProfileStore.DefaultName, System.StringComparison.OrdinalIgnoreCase);
+            !string.IsNullOrWhiteSpace(name) && !IdMatch.Same(name.Trim(), ProfileStore.DefaultName);
 
         /// <summary>GG-T2127: how the Founding's pick shows <paramref name="p"/> ("they/them").</summary>
         public static string Label(CommanderPronouns p) =>

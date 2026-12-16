@@ -34,12 +34,12 @@ namespace Convergence.Meta
             var input = new DifficultyInput
             {
                 Kind = kind,
-                RegionIndex = Math.Max(0, c.Campaign.Themes.FindIndex(t => Same(t?.Id, regionId))),
+                RegionIndex = Math.Max(0, c.Campaign.Themes.FindIndex(t => IdMatch.SameNotNull(t?.Id, regionId))),
                 PartyLevel = Progression.PartyLevel(s),
                 PartySize = s.Party.Count(id => s.Hero(id) != null),
                 StoryProgress = Math.Max(0, s.HighestClearedStage + 1),
             };
-            input.IsNight = Same(CampRestService.Clock(s).Period?.Name, "Night");
+            input.IsNight = IdMatch.SameNotNull(CampRestService.Clock(s).Period?.Name, "Night");
             if (regionId != null && s.HuntCounts != null && s.HuntCounts.TryGetValue(regionId, out var hunts)) input.AreaHuntCount = hunts;
             return input;
         }
@@ -101,6 +101,5 @@ namespace Convergence.Meta
             return stage;
         }
 
-        static bool Same(string a, string b) => a != null && string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
     }
 }

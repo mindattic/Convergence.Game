@@ -19,7 +19,7 @@ namespace Convergence.Meta
         public CampGroup Group;
         /// <summary>False: shown dimmed with <see cref="Hint"/> and not tappable.</summary>
         public bool Open;
-        /// <summary>Why a closed destination is closed ("Joins after The Tithe Moors III", "Closed on an expedition").</summary>
+        /// <summary>Why a closed destination is closed (e.g. "Joins after The Tithe Moors III").</summary>
         public string Hint = "";
         /// <summary>The row's value text ("3 new", "2 pts", "Stage 4"), empty when there's nothing to say.</summary>
         public string Value = "";

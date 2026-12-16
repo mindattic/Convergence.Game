@@ -64,7 +64,7 @@ namespace Convergence.Meta
         /// (<see cref="DustEconomy.SettleMana"/>, already counted in <see cref="DustEarned"/>); 0 when the mana carried on
         /// along the road or the stage was lost.</summary>
         public int ManaDust;
-        /// <summary>GG-T1811: what the former Mana Orb sources paid this victory, one line each (milestone Shards, a Halcyon
+        /// <summary>GG-T1811: what the milestone and Halcyon-ruin rewards paid this victory, one line each (milestone Shards, a Halcyon
         /// find's Dust; <see cref="ManaRewards.AfterVictory"/>).</summary>
         public List<string> BonusRewards = new List<string>();
         /// <summary>§25.20 (GG-T1573): Trust and cohesion this victory moved, before and after; empty short of victory.</summary>
@@ -73,7 +73,7 @@ namespace Convergence.Meta
         /// <summary>Campaign milestone (GG-T301): the theme whose first full clear this was, and the reward it paid (also in <see cref="Items"/>).</summary>
         public string Milestone;
         public string MilestoneItem;
-        // Travel (§28, GG-T1786: replaces the expedition fields)
+        // Travel (§28, GG-T1786)
         /// <summary>GG-T1790, GG-T1927: mana points carried into the next battle on the road (<see cref="TravelRules.AfterBattle"/>);
         /// 0 at camp.</summary>
         public int CarriedMana;

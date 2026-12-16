@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
@@ -84,7 +85,7 @@ namespace Convergence.Meta
                 {
                     var e = region.Entries[i];
                     if (e == null || e.Kind != EntryKind.Stage) continue;
-                    int at = stages.FindIndex(x => string.Equals(x.Id, e.Id, StringComparison.OrdinalIgnoreCase));
+                    int at = stages.FindIndex(x => IdMatch.Same(x.Id, e.Id));
                     if (at >= 0 && Progression.IsStageUnlocked(c, s, at)) return e.Id;
                     break;
                 }
@@ -109,7 +110,7 @@ namespace Convergence.Meta
         public static bool Walks(ContentDb c, SaveData s, string stageId, int consecutiveLosses)
         {
             int block = Math.Max(0, consecutiveLosses) / LossesBeforeStepBack;
-            return block == 0 || string.Equals(stageId, NextStage(c, s), StringComparison.OrdinalIgnoreCase);
+            return block == 0 || IdMatch.Same(stageId, NextStage(c, s));
         }
 
         /// <summary>GG-T2848: walks the party along <see cref="TravelRegion"/>'s <see cref="RegionRoad"/> toward the Battle
@@ -141,7 +142,7 @@ namespace Convergence.Meta
             }
             string rid = region.Id;
             var target = RegionRoad.Build(c, s, rid).Majors.FirstOrDefault(m =>
-                m.Kind == RoadNodeKind.Battle && string.Equals(m.Entry?.Id, stageId, StringComparison.OrdinalIgnoreCase));
+                m.Kind == RoadNodeKind.Battle && IdMatch.Same(m.Entry?.Id, stageId));
             if (target == null)
             {
                 walk.Arrived = true;
@@ -191,7 +192,7 @@ namespace Convergence.Meta
                     // A rest relocks the entries past the settlement (Progression.Relock): aim at the stage still to be won.
                     var nextStage = NextStage(c, s);
                     var again = RegionRoad.Build(c, s, rid).Majors.FirstOrDefault(m => m.Kind == RoadNodeKind.Battle
-                        && string.Equals(m.Entry?.Id, nextStage ?? stageId, StringComparison.OrdinalIgnoreCase));
+                        && IdMatch.Same(m.Entry?.Id, nextStage ?? stageId));
                     if (again != null) target = again;
                     continue;
                 }
@@ -233,7 +234,7 @@ namespace Convergence.Meta
                 if (!moved.Ok) { walk.Log.Add($"[Road] {moved.Message ?? "the road is closed"} at {next}"); return walk; }
                 walk.Steps++;
                 if (!string.IsNullOrEmpty(moved.Message)) walk.Log.Add($"[Road] {next}: {moved.Message}");
-                if (town != null && string.Equals(next, town.Key, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(moved.Message))
+                if (town != null && IdMatch.Same(next, town.Key) && !string.IsNullOrEmpty(moved.Message))
                     restedOnMove = true;
                 if (d == null) continue;
                 var pay = RoadStops.Reach(c, s, rid, d.Id);
