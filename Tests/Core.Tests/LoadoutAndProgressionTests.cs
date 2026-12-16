@@ -365,7 +365,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Assign_rejects_a_weapon_entry_without_a_spare_in_the_bag()
+        public void Assign_rejects_a_weapon_entry_since_gear_is_fixed_at_battle_start() // GG-T3237
         {
             var c = Real;
             var s = Progression.NewGame(c, "As3");

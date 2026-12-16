@@ -144,9 +144,9 @@ namespace Convergence.App
                 var icon = Ui.El("menu-icon", row);
                 icon.style.width = icon.style.height = Size.Pip;
                 icon.style.marginRight = Space.S8;
-                var tex = sl.IsItem ? Art.ItemIcon(sl.ItemId) : sl.IsWeapon ? Art.ItemIcon(sl.WeaponId) : null;
+                var tex = sl.IsItem ? Art.ItemIcon(sl.ItemId) : null;
                 icon.style.backgroundImage = new StyleBackground(tex ?? Art.AbilityIcon(a) ?? Art.Orb);
-                string name = sl.IsWeapon ? App.Content.TryItem(sl.WeaponId)?.Name ?? a.Name : sl.IsItem ? App.Content.TryItem(sl.ItemId)?.Name ?? a.Name : a.Name;
+                string name = sl.IsItem ? App.Content.TryItem(sl.ItemId)?.Name ?? a.Name : a.Name;
                 int cd = u.Cooldowns.TryGetValue(a.Id, out var c) ? c : 0;
                 int price = a.Kind == AbilityKind.Spell ? State.SpellPrice(u, i) : 0;
                 string when = sl.IsItem ? UiText.Get("inspect/row-item", ("n", sl.Charges), ("max", sl.MaxCharges))

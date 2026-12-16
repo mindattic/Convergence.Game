@@ -499,7 +499,7 @@ namespace Convergence.App
             switch (status)
             {
                 case SlotStatus.Ready:
-                    return sl.IsItem ? UiText.Get("abilities/ready-charges", ("n", sl.Charges)) : a.Kind == AbilityKind.Spell && !sl.IsWeapon ? UiText.Get("abilities/ready-spell", ("cost", SpellReadyText(hero, slot))) : UiText.Get("abilities/ready");
+                    return sl.IsItem ? UiText.Get("abilities/ready-charges", ("n", sl.Charges)) : a.Kind == AbilityKind.Spell ? UiText.Get("abilities/ready-spell", ("cost", SpellReadyText(hero, slot))) : UiText.Get("abilities/ready");
                 case SlotStatus.Cooldown:
                     int cd = hero.Cooldowns.TryGetValue(a.Id, out var c) ? c : 0;
                     return UiText.Get(cd == 1 ? "abilities/ready-in-one" : "abilities/ready-in", ("n", cd));

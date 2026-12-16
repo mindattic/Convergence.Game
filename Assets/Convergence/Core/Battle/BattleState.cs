@@ -119,11 +119,8 @@ namespace Convergence.Core.Battle
         public Dictionary<string, int> WeaponDurability = new Dictionary<string, int>();
         /// <summary>Hero class → armor slot → durability after battle (-1 = that slot broke/was never equipped, GG-T89).</summary>
         public Dictionary<string, Dictionary<EquipmentSlot, int>> ArmorDurability = new Dictionary<string, Dictionary<EquipmentSlot, int>>();
-        /// <summary>Hero class → weapon equipped at the end (after bar swaps), and what the bar slot then held.</summary>
-        public Dictionary<string, string> FinalWeapon = new Dictionary<string, string>();
-        public Dictionary<string, List<string>> FinalBar = new Dictionary<string, List<string>>();
-        /// <summary>Hero class → weapon item ids that shattered during this battle, kept even if a bar
-        /// backup was later auto-equipped — so Commit turns each into a Broken fragment instead of
+        /// <summary>Hero class → weapon item ids that shattered during this battle (the hero then fights
+        /// bare-handed to the end: gear is fixed at battle start, GG-T3237) — so Commit turns each into a Broken fragment instead of
         /// discarding it or handing it back to the bag whole (GG-T41).</summary>
         public Dictionary<string, List<string>> BrokenWeapons = new Dictionary<string, List<string>>();
         /// <summary>Hero class → armor item ids that broke during this battle (GG-T41).</summary>
@@ -199,8 +196,6 @@ namespace Convergence.Core.Battle
                 ItemsConsumed = new Dictionary<string, int>(ItemsConsumed),
                 WeaponDurability = new Dictionary<string, int>(WeaponDurability),
                 ArmorDurability = CloneArmorMap(ArmorDurability),
-                FinalWeapon = new Dictionary<string, string>(FinalWeapon),
-                FinalBar = CloneListMap(FinalBar),
                 BrokenWeapons = CloneListMap(BrokenWeapons),
                 BrokenArmors = CloneListMap(BrokenArmors),
             };
@@ -506,7 +501,7 @@ namespace Convergence.Core.Battle
         {
             if (h == null || slot < 0 || slot >= h.Bar.Count || slot >= h.UnlockedSlots) return null;
             var sl = h.Bar[slot];
-            if (sl.IsEmpty || sl.IsItem || sl.IsWeapon) return null;
+            if (sl.IsEmpty || sl.IsItem) return null;
             var a = Content?.TryAbility(sl.AbilityId);
             return a != null && a.Kind == AbilityKind.Spell && a.Cost > 0 ? a : null;
         }

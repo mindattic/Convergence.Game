@@ -69,33 +69,32 @@ namespace Convergence.Core.Rules
             {
                 var sl = Slot(bar[i]);
                 if (sl.IsEmpty) continue;
-                var a = sl.IsItem || sl.IsWeapon ? BattleRunner.AbilityForSlot(c, sl) : c.TryAbility(sl.AbilityId)?.ForCaster(caster);
+                var a = sl.IsItem ? BattleRunner.AbilityForSlot(c, sl) : c.TryAbility(sl.AbilityId)?.ForCaster(caster);
                 if (a != null) moves.Add(Move(c, sl, i, a));
             }
             return moves;
         }
 
-        /// <summary>A saved bar entry as a slot (no charges): an ability id, "item:id[:n]" or "weapon:id".</summary>
+        /// <summary>A saved bar entry as a slot (no charges): an ability id or "item:id[:n]".</summary>
         public static AbilitySlot Slot(string entry)
         {
             if (string.IsNullOrEmpty(entry)) return new AbilitySlot();
             if (entry.StartsWith("item:", System.StringComparison.Ordinal)) return new AbilitySlot { ItemId = entry.Split(':')[1] };
-            if (entry.StartsWith("weapon:", System.StringComparison.Ordinal)) return new AbilitySlot { WeaponId = entry.Substring(7) };
             return new AbilitySlot { AbilityId = entry };
         }
 
-        /// <summary>One filled slot's move: items are Consumables, skills and weapon swaps Abilities, the rest Spells; its
+        /// <summary>One filled slot's move: items are Consumables, skills Abilities, the rest Spells; its
         /// default category is the ability's own, else its damage type.</summary>
         private static ActionMove Move(ContentDb c, AbilitySlot sl, int slot, AbilityDef a)
         {
-            int tab = sl.IsItem ? 2 : sl.IsWeapon || a.Kind == AbilityKind.Skill ? 0 : 1;
+            int tab = sl.IsItem ? 2 : a.Kind == AbilityKind.Skill ? 0 : 1;
             bool named = !string.IsNullOrEmpty(a.Category);
             return new ActionMove { Tab = tab, Category = named ? a.Category : a.DamageType.ToString(), Named = named, Node = new ActionNode { Name = MoveName(c, sl, a), Slot = slot, Key = Key(sl) } };
         }
 
-        /// <summary>The slot's bar entry, the same string a hero's saved bar holds: an ability id, "item:id" or "weapon:id".</summary>
+        /// <summary>The slot's bar entry, the same string a hero's saved bar holds: an ability id or "item:id".</summary>
         public static string Key(AbilitySlot sl) =>
-            sl == null || sl.IsEmpty ? null : sl.IsItem ? "item:" + sl.ItemId : sl.IsWeapon ? "weapon:" + sl.WeaponId : sl.AbilityId;
+            sl == null || sl.IsEmpty ? null : sl.IsItem ? "item:" + sl.ItemId : sl.AbilityId;
 
         /// <summary>
         /// Lays <paramref name="moves"/> into the three tabs. Pinned moves come first, on top of the Abilities tab; then each
@@ -172,7 +171,6 @@ namespace Convergence.Core.Rules
         public static string MoveName(ContentDb c, AbilitySlot sl, AbilityDef a)
         {
             if (sl.IsItem) return c.TryItem(sl.ItemId)?.Name ?? a.Name;
-            if (sl.IsWeapon) return c.TryItem(sl.WeaponId)?.Name ?? a.Name;
             return a.Name;
         }
 

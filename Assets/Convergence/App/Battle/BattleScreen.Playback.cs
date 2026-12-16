@@ -283,7 +283,6 @@ namespace Convergence.App
                 case WeaponWornEvent _: return null;
                 case WeaponShatteredEvent ws: App.Audio.Sfx("battle.shatter"); return FloatText(ws.UnitId, CombatTextKind.Debuff, "SHATTER!", 0.5f, 1f);
                 case ArmorBrokenEvent ab: App.Audio.Sfx("battle.shatter", 0.7f); return FloatText(ab.UnitId, CombatTextKind.Debuff, "Armor broken!", 0.4f, 0.5f);
-                case WeaponSwappedEvent sw: App.Audio.Sfx("battle.dash"); SyncBar(); return FloatText(sw.UnitId, CombatTextKind.Support, "⭾ " + (App.Content.TryItem(sw.ToWeapon)?.Name ?? "Swap"), 0.3f);
                 case BossPhaseEvent bp: return BossAnim(bp);
                 case RuleBrokenEvent rb: return RuleBreakAnim(rb);
                 case BountyTargetEvent bte: return BountyAnim(bte); // GG-T431

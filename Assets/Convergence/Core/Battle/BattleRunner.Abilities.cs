@@ -12,11 +12,6 @@ namespace Convergence.Core.Battle
         public static AbilityDef AbilityForSlot(ContentDb c, AbilitySlot slot, Unit caster = null)
         {
             if (slot == null || slot.IsEmpty) return null;
-            if (slot.IsWeapon)
-            {
-                var w = c.TryItem(slot.WeaponId);
-                return new AbilityDef { Id = "weapon:" + slot.WeaponId, Name = "Equip " + (w?.Name ?? slot.WeaponId), Kind = AbilityKind.Skill, Shape = TargetShape.Self, Mode = TargetMode.Auto, Filter = TargetFilter.Any, Description = "Swap this weapon with the one in hand. Costs a turn." };
-            }
             if (!slot.IsItem) return c.TryAbility(slot.AbilityId)?.ForCaster(caster?.Def);
             return ItemAbility(c, c.TryItem(slot.ItemId));
         }
@@ -60,7 +55,6 @@ namespace Convergence.Core.Battle
         {
             var hero = S.UnitById(cmd.HeroId);
             if (hero == null || !hero.Alive || !hero.IsHero) return Refuse(null, "no-such-hero");
-            AutoEquipBackupWeapon(hero);
             var status = BattleEngine.GetSlotStatus(S, hero.Id, cmd.Slot);
             switch (status)
             {
@@ -97,13 +91,8 @@ namespace Convergence.Core.Battle
             }
 
             Emit(new ActionBeganEvent { ActorId = hero.Id, Label = a.Name });
-            if (!slot.IsItem && !slot.IsWeapon && !a.Echoes) Remember(hero, a, anchor); // what an Echo would copy (GG-T388)
+            if (!slot.IsItem && !a.Echoes) Remember(hero, a, anchor); // what an Echo would copy (GG-T388)
 
-            if (slot.IsWeapon)
-            {
-                SwapWeapon(hero, slot);
-                return true;
-            }
             if (slot.IsItem)
             {
                 slot.Charges--;
@@ -579,38 +568,6 @@ namespace Convergence.Core.Battle
                 ShovePickupsUnder(u, from);
                 if (u.IsHero) CollectPickup(u); // a hero backing onto a pickup collects it like any entry (GG-T228)
             }
-        }
-
-        /// <summary>GG-T40: a shattered weapon's slotted backup equips for free the moment this hero is next given a command — no turn cost, no player input.</summary>
-        private void AutoEquipBackupWeapon(Unit hero)
-        {
-            if (hero.WeaponId != null) return;
-            AbilitySlot backup = null;
-            for (int i = 0; i < hero.UnlockedSlots && i < hero.Bar.Count; i++)
-                if (hero.Bar[i].IsWeapon) { backup = hero.Bar[i]; break; }
-            if (backup == null) return;
-            SwapWeapon(hero, backup);
-        }
-
-        /// <summary>Bar weapon swap: the slot's weapon goes in hand at the durability it was stowed with; the old one takes the slot, keeping its own wear.</summary>
-        private void SwapWeapon(Unit hero, AbilitySlot slot)
-        {
-            var incoming = C.TryItem(slot.WeaponId);
-            var outgoing = C.TryItem(hero.WeaponId);
-            int outgoingDurability = hero.WeaponDurability;
-            int incomingDurability = slot.WeaponDurability;
-            if (outgoing != null) RemoveGearBonuses(hero, outgoing, hero.WeaponMastery);
-            if (incoming != null)
-            {
-                AddGearBonuses(hero, incoming, 1f);
-                hero.WeaponId = incoming.Id;
-                hero.WeaponPower = incoming.BaseDamage;
-                hero.WeaponDurability = incomingDurability;
-                hero.WeaponMastery = 1f; // bar backups always enter at factory spec (§24.5), never Masterwork
-            }
-            Emit(new WeaponSwappedEvent { UnitId = hero.Id, FromWeapon = outgoing?.Id, ToWeapon = incoming?.Id });
-            slot.WeaponId = outgoing?.Id;
-            slot.WeaponDurability = outgoingDurability;
         }
 
         /// <summary>Revival Charm: the first fallen hero returns on the free tile nearest the user.</summary>

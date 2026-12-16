@@ -107,36 +107,16 @@ namespace Convergence.Tests
             Assert.That(k.PincerDamageBonus, Is.EqualTo(1f));
         }
 
-        [Test] // US-116
-        public void Bar_weapon_swap_changes_the_weapon_and_the_save_follows()
+        [Test] // GG-T3237: gear is fixed at battle start
+        public void A_weapon_cannot_be_put_on_the_bar()
         {
             var c = Real;
-            var save = Progression.NewGame(c, "Swap");
-            var weapons = c.Items.Values.Where(i => i.Slot == EquipmentSlot.Weapon && i.Durability > 0).Take(2).ToList();
+            var save = Progression.NewGame(c, "NoSwap");
+            var weapon = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon && i.Durability > 0);
             var h = save.Hero("knight");
-            save.AddItem(weapons[0].Id, 1);
-            save.AddItem(weapons[1].Id, 1);
-            Assert.That(Equipment.Equip(c, save, h, EquipmentSlot.Weapon, weapons[0].Id).Ok, Is.True);
-            Assert.That(Abilities.Assign(c, save, h, 1, "weapon:" + weapons[1].Id).Ok, Is.True);
-            var setup = BattleFactory.Build(c, save, c.CampaignStages()[0].Id, 3);
-            var s = BattleEngine.Create(c, setup, new List<BattleEvent>());
-            var pal = s.Units.First(u => u.Def.Id == "knight");
-            Assert.That(BattleEngine.GetSlotStatus(s, pal.Id, 1), Is.EqualTo(SlotStatus.Ready));
-            var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = pal.Id, Slot = 1, Target = pal.Pos });
-            Assert.That(ev.Any(e => e is WeaponSwappedEvent w && w.ToWeapon == weapons[1].Id), Is.True);
-            Assert.That(pal.WeaponId, Is.EqualTo(weapons[1].Id));
-            Assert.That(pal.Bar[1].WeaponId, Is.EqualTo(weapons[0].Id));
-            for (int w = 0; w < 30 && !s.IsOver; w++) // clear every wave (the first battle has twenty)
-            {
-                foreach (var e in s.Units.Where(u => !u.IsHero)) { e.Hp = 0; e.OnBoard = false; }
-                BattleEngine.Apply(s, new ShieldCommand()); // any action → CheckEnd → next wave / victory bookkeeping
-            }
-            Assert.That(s.Phase, Is.EqualTo(BattlePhase.Victory));
-            BattleFactory.Commit(c, save, s);
-            Assert.That(h.WeaponId, Is.EqualTo(weapons[1].Id));
-            Assert.That(h.Bar[1], Is.EqualTo("weapon:" + weapons[0].Id));
-            Assert.That(save.Count(weapons[0].Id), Is.EqualTo(1));
-            Assert.That(save.Count(weapons[1].Id), Is.EqualTo(0));
+            save.AddItem(weapon.Id, 1);
+            Assert.That(Abilities.Assign(c, save, h, 1, "weapon:" + weapon.Id).Ok, Is.False);
+            Assert.That(h.Bar.Count > 1 ? h.Bar[1] : null, Is.Not.EqualTo("weapon:" + weapon.Id));
         }
 
         [Test] // generic mana: every hero spell's cost is within the top spell cost

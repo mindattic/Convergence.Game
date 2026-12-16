@@ -353,39 +353,10 @@ namespace Convergence.Meta
             return party;
         }
 
-        /// <summary>Writes one hero's end-of-battle gear back into the save: a bar weapon swap, current weapon/armor
-        /// wear, and gear that shattered mid-battle. Shared by Victory and the Crucible (§22.10).</summary>
+        /// <summary>Writes one hero's end-of-battle gear back into the save: current weapon/armor wear and gear
+        /// that shattered mid-battle (no bag change: gear is fixed at battle start, GG-T3237). Shared by Victory and the Crucible (§22.10).</summary>
         internal static void SyncGear(SaveData s, HeroSave h, Unit u, BattleResults r)
         {
-            r.BrokenWeapons.TryGetValue(u.Def.Id, out var shatteredWeapons);
-            var finalWeapon = r.FinalWeapon.TryGetValue(u.Def.Id, out var fw) ? fw : u.WeaponId;
-            // Bag bookkeeping by conservation: hand-before + bar-before = hand-after + bar-after + shattered,
-            // and bar weapons live in the bag, so the bag changes by (hand-before − hand-after − shattered).
-            // The old pairwise rule (old weapon back unless it shattered, new one out) missed a bar weapon
-            // that was swapped in and then shattered while the original was re-equipped from the bar: that
-            // copy became a Broken fragment *and* stayed whole in the bag — a duplicate (GG-T70).
-            var bagDelta = new Dictionary<string, int>();
-            void Delta(string id, int n) { if (id == null) return; bagDelta.TryGetValue(id, out var v); bagDelta[id] = v + n; }
-            if (finalWeapon != h.WeaponId) { Delta(h.WeaponId, +1); Delta(finalWeapon, -1); }
-            if (shatteredWeapons != null) foreach (var id in shatteredWeapons) Delta(id, -1);
-            foreach (var kv in bagDelta) if (kv.Value != 0) s.AddItem(kv.Key, kv.Value);
-            if (finalWeapon != h.WeaponId && h.WeaponId != null && bagDelta.TryGetValue(h.WeaponId, out var back) && back > 0)
-            {
-                // The displaced hand weapon returns to the bag with its pre-battle wear, repairs and Masterwork roll,
-                // as Equipment.Unequip stows it (GG-T1247), not as a factory-fresh copy.
-                if (!s.Worn.TryGetValue(h.WeaponId, out var worn)) s.Worn[h.WeaponId] = worn = new List<WornGear>();
-                worn.Add(new WornGear { Durability = h.WeaponDurability, Repairs = h.WeaponRepairs, Mastery = h.WeaponMastery });
-            }
-            if (finalWeapon != h.WeaponId && finalWeapon != null)
-            {
-                // A bar swap: the hand now holds the bar's weapon (bag already settled above).
-                h.WeaponId = finalWeapon;
-                h.WeaponRepairs = 0;
-                h.WeaponMastery = 1f; // bar backups always enter at factory spec (§24.5), never Masterwork
-            }
-            if (r.FinalBar.TryGetValue(u.Def.Id, out var bar))
-                for (int i = 0; i < bar.Count && i < h.Bar.Count; i++)
-                    if (h.Bar[i] != null && h.Bar[i].StartsWith("weapon:")) h.Bar[i] = bar[i];
             if (r.WeaponDurability.TryGetValue(u.Def.Id, out var dur))
             {
                 if (dur < 0 && h.WeaponId != null && u.WeaponId == null) { h.WeaponId = null; h.WeaponDurability = 0; h.WeaponRepairs = 0; h.WeaponMastery = 1f; }

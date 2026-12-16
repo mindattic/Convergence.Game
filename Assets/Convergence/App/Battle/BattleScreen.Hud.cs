@@ -515,12 +515,6 @@ namespace Convergence.App
             var sl = hero.Bar[i];
             var a = BattleEngine.SlotAbility(State, hero, i);
             bool silenced = status == SlotStatus.Silenced;
-            if (sl.IsWeapon)
-            {
-                border = Palette.Vfx.EdgeNeutral;
-                Ui.SetAbilitySlot(v, Art.ItemIcon(sl.WeaponId) ?? Art.Orb, silenced: silenced);
-                return false;
-            }
             if (sl.IsItem)
             {
                 border = Palette.Vfx.EdgeBronze;
@@ -818,13 +812,13 @@ namespace Convergence.App
                 var icon = Ui.El("menu-icon", row);
                 icon.style.width = icon.style.height = Size.IconM;
                 icon.style.marginRight = Space.S16;
-                var tex = sl.IsItem ? Art.ItemIcon(sl.ItemId) : sl.IsWeapon ? Art.ItemIcon(sl.WeaponId) : null;
+                var tex = sl.IsItem ? Art.ItemIcon(sl.ItemId) : null;
                 icon.style.backgroundImage = new StyleBackground(tex ?? Art.AbilityIcon(a) ?? Art.Orb);
                 var col = Ui.El("col grow", row);
                 col.style.flexShrink = 1;
                 var line = Ui.El("row", col);
                 line.style.alignItems = Align.Center;
-                var nm = Ui.Text(sl.IsWeapon ? App.Content.TryItem(sl.WeaponId)?.Name ?? a.Name : sl.IsItem ? App.Content.TryItem(sl.ItemId)?.Name ?? a.Name : a.Name, "small", line);
+                var nm = Ui.Text(sl.IsItem ? App.Content.TryItem(sl.ItemId)?.Name ?? a.Name : a.Name, "small", line);
                 nm.style.flexShrink = 1;
                 if (a.Kind != AbilityKind.Skill && a.Cost > 0)
                 {

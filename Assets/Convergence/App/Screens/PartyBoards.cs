@@ -49,7 +49,6 @@ namespace Convergence.App
         {
             if (string.IsNullOrEmpty(entry)) return null;
             if (entry.StartsWith("item:")) return Art.ItemIcon(entry.Substring(5));
-            if (entry.StartsWith("weapon:")) return Art.ItemIcon(entry.Substring(7));
             return Art.AbilityIcon(c.TryAbility(entry));
         }
     }

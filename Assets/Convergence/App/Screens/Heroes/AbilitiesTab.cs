@@ -72,8 +72,7 @@ namespace Convergence.App
                 Ui.Tappable(cell, () => { slot = idx; Refresh(); });
             }
             var slotName = slot < unlocked ? EntryName(h.Bar[slot]) : null;
-            bool swap = slotName != null && h.Bar[slot].StartsWith("weapon:");
-            Ui.Para(slotName == null ? UiText.Get("abilities/slot-empty", ("n", slot + 1)) : UiText.Get("abilities/slot", ("n", slot + 1), ("name", slotName)), swap ? RowIcon.Line("battle-weapon-swap", barW) : barW, "gold").name = "abilities-slot-name";
+            Ui.Para(slotName == null ? UiText.Get("abilities/slot-empty", ("n", slot + 1)) : UiText.Get("abilities/slot", ("n", slot + 1), ("name", slotName)), barW, "gold").name = "abilities-slot-name";
             // GG-T298: what this hero does when it joins a pincer as a supporter.
             var support = GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, C.Class(h.ClassId).Support), "kit-text gold", barW);
             support.name = "abilities-support";
@@ -112,13 +111,12 @@ namespace Convergence.App
             }
             else if (tab == 1)
             {
-                var items = S.Inventory.Where(kv => kv.Value > 0).Select(kv => C.TryItem(kv.Key)).Where(i => i != null && (i.Type == ItemType.Consumable || i.Slot == EquipmentSlot.Weapon)).ToList();
+                var items = S.Inventory.Where(kv => kv.Value > 0).Select(kv => C.TryItem(kv.Key)).Where(i => i != null && i.Type == ItemType.Consumable).ToList();
                 if (items.Count == 0) Ui.Empty(UiText.Get("abilities/no-items"), list);
                 foreach (var it in items)
                 {
                     var item = it;
-                    bool weapon = item.Slot == EquipmentSlot.Weapon;
-                    ItemUi.Row(item, weapon ? UiText.Get("abilities/swap") : $"×{S.Count(item.Id)}", () => Done(Abilities.Assign(C, S, h, slot, (weapon ? "weapon:" : "item:") + item.Id)), list, slot < unlocked, rowName: "item-" + item.Id);
+                    ItemUi.Row(item, $"×{S.Count(item.Id)}", () => Done(Abilities.Assign(C, S, h, slot, "item:" + item.Id)), list, slot < unlocked, rowName: "item-" + item.Id);
                 }
             }
         }
@@ -259,12 +257,12 @@ namespace Convergence.App
 
         private void Describe(AbilityDef a, VisualElement list) => GlossaryText.Create(a.Description ?? "", "kit-text dim", list).AddToClassList("kit-note"); // on the box, not each word
 
-        /// <summary>The hold-to-read card for a bar entry: an ability, a battle item or a swap weapon.</summary>
+        /// <summary>The hold-to-read card for a bar entry: an ability or a battle item.</summary>
         private bool InspectEntry(VisualElement body, string entry)
         {
             if (entry == null) return false;
-            if (entry.StartsWith("item:") || entry.StartsWith("weapon:"))
-                return InspectCard.Item(body, C.TryItem(entry.Substring(entry.IndexOf(':') + 1)));
+            if (entry.StartsWith("item:"))
+                return InspectCard.Item(body, C.TryItem(entry.Substring(5)));
             return InspectCard.Ability(body, C.TryAbility(entry));
         }
 
@@ -274,7 +272,6 @@ namespace Convergence.App
         {
             if (entry == null) return null;
             if (entry.StartsWith("item:")) { var it = C.TryItem(entry.Substring(5)); return it == null ? null : $"{it.Name} ×{S.Count(it.Id)}"; }  // GG-T711: one line, shrunk to fit the bar cell by TextFit; it wraps (GG-T701) only below the type floor
-            if (entry.StartsWith("weapon:")) { var w = C.TryItem(entry.Substring(7)); return w?.Name; }
             return C.TryAbility(entry)?.Name;
         }
 
@@ -282,7 +279,6 @@ namespace Convergence.App
         {
             if (entry == null) return null;
             if (entry.StartsWith("item:")) return Art.ItemIcon(entry.Substring(5));
-            if (entry.StartsWith("weapon:")) return Art.ItemIcon(entry.Substring(7));
             return Art.AbilityIcon(C.TryAbility(entry));
         }
     }

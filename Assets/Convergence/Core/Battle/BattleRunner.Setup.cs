@@ -182,13 +182,6 @@ namespace Convergence.Core.Battle
         {
             var slot = new AbilitySlot();
             if (string.IsNullOrEmpty(entry)) return slot;
-            if (entry.StartsWith("weapon:", StringComparison.Ordinal))
-            {
-                var w = C.TryItem(entry.Substring(7));
-                counts.TryGetValue(entry.Substring(7), out var have);
-                if (w != null && w.Slot == EquipmentSlot.Weapon && have > 0) { slot.WeaponId = w.Id; slot.WeaponDurability = w.Durability; counts[w.Id] = have - 1; }
-                return slot;
-            }
             if (entry.StartsWith("item:", StringComparison.Ordinal))
             {
                 // "item:<id>" draws charges from the owned count; "item:<id>:<n>" is a preset stack.

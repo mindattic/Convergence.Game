@@ -2363,3 +2363,15 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   Reduce Motion, read every tick, hides it. *Why 2D:* the battle camera is orthographic and the backdrop is UI, so the
   sky's own shard images (`Shards.Images`, the same art the drifting shards use) are drawn as sprites; a live 3D
   `ShardRig` per streak would cost a camera and draws for a few pixels. BIBLE §14.26.
+
+## 2026-12-16 — No gear swaps mid-battle (owner, GG-T3237)
+
+**Owner:** "You cant swap gear mid battle."
+
+**Before (§24.5, GG-T40/GG-T41/GG-T70):** a spare weapon could sit in an ability-bar slot (`"weapon:<id>"`). Using it cost a turn and swapped it with the weapon in hand (`WeaponSwappedEvent`). When the hand weapon shattered, the first bar backup auto-equipped for free on the hero's next command, and Commit balanced the bag by conservation (`BattleResults.FinalWeapon`/`FinalBar`).
+
+**Now:** gear is fixed at battle start. The bar holds abilities and consumables only, so `AbilitySlot.WeaponId`/`IsWeapon`, `SwapWeapon`, `AutoEquipBackupWeapon`, `WeaponSwappedEvent` and `FinalWeapon`/`FinalBar` are deleted outright, with no save migration. A stray `"weapon:"` entry in an old save reads as an unknown ability, and `Abilities.Assign` refuses it as not learned. **A weapon that shatters mid-battle leaves the hero bare-handed (the Unarmed rules) to the end of that battle.** Commit then records the Broken fragment as before; the bag never changes, because nothing moved between bag and hand. The orphaned text `ui:abilities/swap`, `ui:result/not-a-weapon` and `ui:result/you-need-a-spare-one-in-your-bag` is removed.
+
+**Why:** it makes what you carry in a real decision. Weapon moves (Sundering Blow, a dagger's three pip-stripping strikes, GG-T3210) are chosen in the loadout, informed by a previous loss (GG-T3236), not patched mid-fight.
+
+*(Tests: `A_weapon_cannot_be_put_on_the_bar`, `A_shattered_weapon_leaves_the_hero_bare_handed_for_the_rest_of_the_battle`, `Assign_rejects_a_weapon_entry_since_gear_is_fixed_at_battle_start`; written, not run.)*

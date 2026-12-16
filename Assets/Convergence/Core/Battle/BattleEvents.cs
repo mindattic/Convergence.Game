@@ -691,11 +691,6 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"ArmorBroken {UnitId} {ArmorId}";
     }
 
-    public sealed class WeaponSwappedEvent : BattleEvent
-    {
-        public int UnitId; public string FromWeapon; public string ToWeapon;
-        public override string ToString() => $"WeaponSwapped {UnitId} {FromWeapon}->{ToWeapon}";
-    }
 
     public sealed class WeaponShatteredEvent : BattleEvent
     {

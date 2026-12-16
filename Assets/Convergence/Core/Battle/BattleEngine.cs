@@ -233,7 +233,6 @@ namespace Convergence.Core.Battle
             if (TurnRules.HasActed(s, h)) return SlotStatus.Acted; // GG-T308: one action per hero per window
             if (!ActionFits(s, BattleConfig.HeroActionSeconds)) return SlotStatus.TooLittleTime; // GG-T311
             var sl = h.Bar[slot];
-            if (sl.IsWeapon) return SlotStatus.Ready;
             if (sl.IsItem)
             {
                 if (sl.Charges <= 0) return SlotStatus.OutOfCharges;
@@ -525,8 +524,6 @@ namespace Convergence.Core.Battle
                 var armorDur = new Dictionary<EquipmentSlot, int>();
                 foreach (var slot in ArmorSlots) armorDur[slot] = h.Gear.TryGetValue(slot, out var piece) ? piece.Durability : -1;
                 s.Results.ArmorDurability[h.Def.Id] = armorDur;
-                s.Results.FinalWeapon[h.Def.Id] = h.WeaponId;
-                s.Results.FinalBar[h.Def.Id] = h.Bar.ConvertAll(sl => sl.WeaponId != null ? "weapon:" + sl.WeaponId : null);
             }
         }
 

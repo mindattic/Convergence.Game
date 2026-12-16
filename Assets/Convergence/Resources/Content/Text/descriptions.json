@@ -28325,20 +28325,6 @@
         "context": "ability sheet: a spell's cost against the party bar"
       }
     },
-    "ui:abilities/swap": {
-      "key": "ui:abilities/swap",
-      "id": "description-ui-abilities-swap",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4c17121957a8e2d86edb5aec45100cff4a81895bfda966966f8faa05a7b5e56d",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "swap in battle",
-        "context": "Abilities tab weapon row value"
-      }
-    },
     "ui:abilities/tab/items": {
       "key": "ui:abilities/tab/items",
       "id": "description-ui-abilities-tab-items",
@@ -46805,20 +46791,6 @@
         "context": "Action result toast (Mercenaries)"
       }
     },
-    "ui:result/not-a-weapon": {
-      "key": "ui:result/not-a-weapon",
-      "id": "description-ui-result-not-a-weapon",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6d43fc898d9a34cb5de8a22a54d997454733825a1fa2d905c60bc2cbf55af1de",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Not a weapon",
-        "context": "Action result toast (Abilities)"
-      }
-    },
     "ui:result/not-enough-gold": {
       "key": "ui:result/not-enough-gold",
       "id": "description-ui-result-not-enough-gold",
@@ -48189,20 +48161,6 @@
       "payload": {
         "short": "You don't own that",
         "context": "Action result toast (Equipment)"
-      }
-    },
-    "ui:result/you-need-a-spare-one-in-your-bag": {
-      "key": "ui:result/you-need-a-spare-one-in-your-bag",
-      "id": "description-ui-result-you-need-a-spare-one-in-your-bag",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a7787ebea7425cbfb2197f17da57cbfc741a494eb1e8210c9e920ea92b25421b",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "You need a spare one in your bag",
-        "context": "Action result toast (Abilities)"
       }
     },
     "ui:results/a-foe": {

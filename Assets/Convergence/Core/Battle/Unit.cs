@@ -37,17 +37,12 @@ namespace Convergence.Core.Battle
     {
         public string AbilityId;
         public string ItemId;
-        /// <summary>A spare weapon carried on the bar; using it swaps it with the equipped one.</summary>
-        public string WeaponId;
-        /// <summary>Remaining durability of the weapon stowed in this slot, carried across swaps so stowing and re-equipping never resets wear.</summary>
-        public int WeaponDurability;
         public int Charges;
         public int MaxCharges;
         /// <summary>True when the stack came from the player's inventory (use also consumes the item).</summary>
         public bool FromInventory;
 
-        public bool IsEmpty => AbilityId == null && ItemId == null && WeaponId == null;
-        public bool IsWeapon => WeaponId != null;
+        public bool IsEmpty => AbilityId == null && ItemId == null;
         public bool IsItem => ItemId != null;
 
         public AbilitySlot Clone() => (AbilitySlot)MemberwiseClone();

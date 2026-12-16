@@ -60,28 +60,6 @@ namespace Convergence.Tests
         // ── Commit: equipment ──
 
         [Test]
-        public void Victory_with_a_final_weapon_swap_returns_the_old_one_and_removes_the_new_one()
-        {
-            var c = Real; var s = Progression.NewGame(c, "FW");
-            var hero = s.Hero(s.Party[0]);
-            var weapons = c.Items.Values.Where(i => i.Slot == EquipmentSlot.Weapon && i.Type == ItemType.Equipment).Take(2).ToList();
-            var oldWeapon = weapons[0];
-            var newWeapon = weapons[1];
-            hero.WeaponId = oldWeapon.Id;
-            hero.WeaponDurability = oldWeapon.Durability;
-            s.AddItem(newWeapon.Id, 1);
-
-            var st = DirectWin(c, s, c.CampaignStages()[0].Id);
-            st.Results.FinalWeapon[hero.ClassId] = newWeapon.Id;
-            BattleFactory.Commit(c, s, st);
-
-            Assert.That(hero.WeaponId, Is.EqualTo(newWeapon.Id));
-            Assert.That(hero.WeaponRepairs, Is.EqualTo(0));
-            Assert.That(s.Count(oldWeapon.Id), Is.EqualTo(1)); // the old weapon goes back to the bag
-            Assert.That(s.Count(newWeapon.Id), Is.EqualTo(0)); // the new one leaves it
-        }
-
-        [Test]
         public void Negative_weapon_durability_on_a_broken_unit_clears_the_slot()
         {
             var c = Real; var s = Progression.NewGame(c, "WD");
@@ -157,56 +135,6 @@ namespace Convergence.Tests
             Assert.That(hero.Armor.ContainsKey(EquipmentSlot.Torso), Is.False);
             Assert.That(s.Count(armor.Id), Is.EqualTo(0));
             Assert.That(s.BrokenCount(armor.Id), Is.EqualTo(1));
-        }
-
-        [Test] // GG-T41
-        public void A_weapon_that_shattered_and_had_a_bar_backup_auto_equipped_does_not_also_return_whole_to_the_bag()
-        {
-            var c = Real; var s = Progression.NewGame(c, "SW");
-            var hero = s.Hero(s.Party[0]);
-            var weapons = c.Items.Values.Where(i => i.Slot == EquipmentSlot.Weapon && i.Type == ItemType.Equipment && i.Durability > 0).Take(2).ToList();
-            var oldWeapon = weapons[0];
-            var backup = weapons[1];
-            hero.WeaponId = oldWeapon.Id;
-            hero.WeaponDurability = oldWeapon.Durability;
-            s.AddItem(backup.Id, 1);
-
-            var st = DirectWin(c, s, c.CampaignStages()[0].Id);
-            // oldWeapon shattered mid-battle and the bar backup auto-equipped in its place.
-            st.Results.BrokenWeapons[hero.ClassId] = new List<string> { oldWeapon.Id };
-            st.Results.FinalWeapon[hero.ClassId] = backup.Id;
-            st.Results.WeaponDurability[hero.ClassId] = backup.Durability;
-            BattleFactory.Commit(c, s, st);
-
-            Assert.That(hero.WeaponId, Is.EqualTo(backup.Id));
-            Assert.That(s.Count(oldWeapon.Id), Is.EqualTo(0)); // the shattered one never returns to the bag whole
-            Assert.That(s.BrokenCount(oldWeapon.Id), Is.EqualTo(1));
-            Assert.That(s.Count(backup.Id), Is.EqualTo(0)); // the backup left the bag onto the hero
-        }
-
-        [Test] // GG-T70
-        public void A_bar_weapon_that_was_swapped_in_and_shattered_does_not_stay_whole_in_the_bag()
-        {
-            var c = Real; var s = Progression.NewGame(c, "SW2");
-            var hero = s.Hero(s.Party[0]);
-            var weapons = c.Items.Values.Where(i => i.Slot == EquipmentSlot.Weapon && i.Type == ItemType.Equipment && i.Durability > 0).Take(2).ToList();
-            var main = weapons[0];
-            var spare = weapons[1];
-            hero.WeaponId = main.Id;
-            hero.WeaponDurability = main.Durability;
-            s.AddItem(spare.Id, 1);
-
-            var st = DirectWin(c, s, c.CampaignStages()[0].Id);
-            // Swapped to the spare, the spare shattered, and the main weapon auto-equipped back from the bar.
-            st.Results.BrokenWeapons[hero.ClassId] = new List<string> { spare.Id };
-            st.Results.FinalWeapon[hero.ClassId] = main.Id;
-            st.Results.WeaponDurability[hero.ClassId] = main.Durability;
-            BattleFactory.Commit(c, s, st);
-
-            Assert.That(hero.WeaponId, Is.EqualTo(main.Id));
-            Assert.That(s.Count(spare.Id), Is.EqualTo(0)); // not both a Broken fragment and a whole copy
-            Assert.That(s.BrokenCount(spare.Id), Is.EqualTo(1));
-            Assert.That(s.Count(main.Id), Is.EqualTo(0)); // still in hand, not also back in the bag
         }
 
         [Test] // GG-T70

@@ -360,13 +360,12 @@ namespace Convergence.Meta
         /// <summary>The cheap shop potion the routine stocks and parks in a bar slot when it has nothing better.</summary>
         public const string StopgapPotion = "healing_potion_basic";
 
-        /// <summary>A bar slot that does nothing in battle: empty, or an item/backup-weapon entry whose bag stack
+        /// <summary>A bar slot that does nothing in battle: empty, or an item entry whose bag stack
         /// has run dry (the starting X-Potion slot is spent within the first few battles and stays dead).</summary>
         public static bool IsDeadSlot(SaveData s, string entry)
         {
             if (entry == null) return true;
             if (entry.StartsWith("item:")) return s.Count(entry.Substring(5)) <= 0;
-            if (entry.StartsWith("weapon:")) return s.Count(entry.Substring(7)) <= 0;
             return false;
         }
 

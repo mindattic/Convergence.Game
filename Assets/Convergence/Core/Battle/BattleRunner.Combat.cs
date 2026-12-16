@@ -15,7 +15,6 @@ namespace Convergence.Core.Battle
         {
             var hero = S.UnitById(m.HeroId);
             if (hero == null || !hero.Alive || !hero.IsHero) { Emit(new AbilityRefusedEvent { CasterId = m.HeroId, Reason = "no-such-hero" }); return false; }
-            AutoEquipBackupWeapon(hero);
             if (hero.IsImmobile) { Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "cant-move" }); return false; }
             if (hero.IsFrightened && m.Path != null && m.Path.Count > 0) // GG-T916: won't end a drag beside what it fears
             {

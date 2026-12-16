@@ -450,31 +450,26 @@ namespace Convergence.Tests
             Assert.That(broken, Does.Contain("sword"));
         }
 
-        [Test] // GG-T40
-        public void Shattered_weapon_auto_equips_the_bar_backup_on_the_hero_s_next_action()
+        [Test] // GG-T3237: no bar backup; a shattered weapon leaves the hero bare-handed to the end
+        public void A_shattered_weapon_leaves_the_hero_bare_handed_for_the_rest_of_the_battle()
         {
             var db = Mini();
-            db.Items["dagger"] = new ItemDef { Id = "dagger", Name = "Dagger", Type = ItemType.Equipment, Slot = EquipmentSlot.Weapon, Durability = 9, BaseDamage = 1, Stats = new Stats { Strength = 1 } };
             var stage = Stage(("tank", 2, 3));
             var setup = new BattleSetup { Stage = stage, Seed = 3, UnlockedSlots = 2 };
-            setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(1, 3), WeaponId = "sword", WeaponDurability = 2, Bar = { "weapon:dagger" }, ItemCounts = { ["dagger"] = 1 } });
+            setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(1, 3), WeaponId = "sword", WeaponDurability = 2 });
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(3, 4) });
             var s = BattleEngine.Create(db, setup, new());
             var knight = Hero(s, "knight");
             var cleric = Hero(s, "cleric");
-            Assert.That(knight.Bar[0].WeaponId, Is.EqualTo("dagger"));
 
             var all = new System.Collections.Generic.List<BattleEvent>();
             for (int i = 0; i < 4; i++)
                 all.AddRange(Turn(s, new MoveCommand { HeroId = cleric.Id, Path = cleric.Pos.Y == 4 ? P((3, 3)) : P((3, 4)) }));
             Assert.That(all.Any(e => e is WeaponShatteredEvent), Is.True);
             Assert.That(knight.WeaponId, Is.Null);
-            Assert.That(knight.Bar[0].WeaponId, Is.EqualTo("dagger")); // backup still stowed, waiting for the knight's own next action
 
-            var ev = Turn(s, new MoveCommand { HeroId = knight.Id, Path = P((0, 3)) });
-            Assert.That(ev.Any(e => e is WeaponSwappedEvent w && w.ToWeapon == "dagger" && w.FromWeapon == null), Is.True);
-            Assert.That(knight.WeaponId, Is.EqualTo("dagger"));
-            Assert.That(knight.Bar[0].IsEmpty, Is.True);
+            Turn(s, new MoveCommand { HeroId = knight.Id, Path = P((0, 3)) });
+            Assert.That(knight.WeaponId, Is.Null, "nothing auto-equips: gear is fixed at battle start");
         }
 
         [Test] // GG-T47

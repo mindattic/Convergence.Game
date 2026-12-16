@@ -182,12 +182,6 @@ namespace Convergence.Meta
                     var item = c.TryItem(entry.Substring(5));
                     if (item == null || item.Type != ItemType.Consumable) return Result.Fail(c.Ui("result/not-usable-in-battle"));
                 }
-                else if (entry.StartsWith("weapon:"))
-                {
-                    var w = c.TryItem(entry.Substring(7));
-                    if (w == null || w.Slot != EquipmentSlot.Weapon) return Result.Fail(c.Ui("result/not-a-weapon"));
-                    if (s.Count(w.Id) < 1) return Result.Fail(c.Ui("result/you-need-a-spare-one-in-your-bag"));
-                }
                 else if (!HeroBoard.OwnsAbility(c, h, entry)) return Result.Fail(c.Ui("result/not-learned")); // known, or on an owned board node (GG-T1043)
                 int dup = h.Bar.IndexOf(entry);
                 if (dup >= 0 && dup != slot) h.Bar[dup] = null;
