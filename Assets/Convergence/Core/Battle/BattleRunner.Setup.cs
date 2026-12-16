@@ -139,7 +139,7 @@ namespace Convergence.Core.Battle
                 u.WeaponDurability = weapon.Durability > 0 ? Math.Max(0, spec.WeaponDurability > 0 ? spec.WeaponDurability : weapon.Durability) : 0;
                 if (!spec.EquippedItemIds.Contains(weapon.Id))
                 {
-                    // Every weapon bonus, not just stats: a shatter/swap removes them all (RemoveGearBonuses).
+                    // Every weapon bonus, not just stats: a shatter removes them all (RemoveGearBonuses).
                     AddGearBonuses(u, weapon, spec.WeaponMastery);
                 }
             }

@@ -33,6 +33,6 @@ namespace Convergence.Core.Battle
         /// <paramref name="from"/>? A hero drag step, its preview, a foe's pincer swap and a knockback ask here; entering
         /// through an open side swaps as usual. One tile only (a 2x2 is already immovable). No Rng draw.</summary>
         public static bool Blocks(Unit occupant, Coord from) =>
-            occupant != null && !occupant.IsMultiTile && occupant.WallOn(from - occupant.Pos) != null;
+            occupant != null && !occupant.IsMultiTile && BattleRunner.PlateGuards(occupant, BattleRunner.SideOf(occupant, from));
     }
 }

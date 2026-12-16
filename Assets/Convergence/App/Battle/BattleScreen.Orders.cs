@@ -22,7 +22,7 @@ namespace Convergence.App
         /// closest UI icon.</summary>
         private static readonly Dictionary<string, string> OrderIconStandIns = new Dictionary<string, string>
         {
-            ["rally"] = "battle-turn-start", ["hold"] = "battle-guard", ["focus"] = "battle-region-target-cell", ["regroup"] = "battle-weapon-swap",
+            ["rally"] = "battle-turn-start", ["hold"] = "battle-guard", ["focus"] = "battle-region-target-cell", ["regroup"] = "battle-swap",
         };
 
         /// <summary>The order waiting for its targets, and the units picked so far.</summary>

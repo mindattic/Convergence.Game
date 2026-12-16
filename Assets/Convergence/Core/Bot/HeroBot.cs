@@ -490,7 +490,7 @@ namespace Convergence.Core.Bot
                     {
                         // A plated foe: an attacker on its facing side only dents the plate.
                         foreach (var att in new[] { p.A, p.B })
-                            if (pv.Positions.TryGetValue(att.Id, out var ap) && SideFacing(o, ap)) score -= 4f;
+                            if (pv.Positions.TryGetValue(att.Id, out var ap) && BattleRunner.PlateGuards(o, BattleRunner.SideOf(o, ap))) score -= 4f;
                     }
                     var e = s.TurnEntryOf(o.Id);
                     if (e != null && BattleEngine.SecondsUntilAct(s, e) <= BattleConfig.PushbackMaxSeconds + 1f) score += 4f; // the pincer pushes a foe about to act (GG-T286)
@@ -686,13 +686,6 @@ namespace Convergence.Core.Bot
                 }
             }
             return score;
-        }
-
-        private static bool SideFacing(Unit o, Coord at)
-        {
-            int dx = at.X - o.Pos.X, dy = at.Y - o.Pos.Y;
-            var side = Math.Abs(dx) > Math.Abs(dy) || (Math.Abs(dx) == Math.Abs(dy) && o.Facing.X != 0) ? new Coord(Math.Sign(dx), 0) : new Coord(0, Math.Sign(dy));
-            return o.WallOn(side) != null;
         }
 
         /// <summary>True while <paramref name="o"/> charges a spell that would lower the party's tempo (a Chronomancer's Drag),
@@ -1615,8 +1608,12 @@ namespace Convergence.Core.Bot
         {
             var w = t?.WallOn(side);
             if (w == null) return 0f;
-            return w.Unyielding ? 20f + w.Pips * 1.25f : 3f + w.Pips * 2.5f; // GG-T3224: a pip weighs ~5 old plate HP
+            return w.Unyielding ? 20f + w.Pips * 1.25f : 3f + w.Pips * 2.5f; // a flat worth for the wall plus a share for each pip still on it
         }
+
+        /// <summary>GG-T3328: what stripping <paramref name="pips"/> off <paramref name="w"/> is worth, the one price Sunder and
+        /// Shredded share: 3.75 for each pip it takes, plus 6 when that breaks the wall (2 when it does not).</summary>
+        private static float PipStripValue(ArmorWall w, int pips) => Math.Min(pips, w.Pips) * 3.75f + (w.Pips <= pips ? 6f : 2f);
 
         /// <summary>GG-T3230: what knocking <paramref name="pips"/> off this foe's plate from its plated side is worth (a
         /// Sundering Blow): the pips it takes, more when they break it; nothing on an unyielding plate, which clangs.
@@ -1625,7 +1622,7 @@ namespace Convergence.Core.Bot
         {
             var w = t?.WallOn(side);
             if (w == null || pips <= 0 || w.Unyielding) return 0f;
-            return Math.Min(pips, w.Pips) * 3.75f + (w.Pips <= pips ? 6f : 2f);
+            return PipStripValue(w, pips);
         }
 
         /// <summary>GG-T864: what a Shredded-style debuff (plate chip, extra Physical damage taken) is worth on this foe.
@@ -1639,7 +1636,7 @@ namespace Convergence.Core.Bot
             float v = 0f;
             var w = t.WallOn(side);
             if (d.PlateChip > 0 && w != null && !w.Unyielding)
-                v += Math.Min(d.PlateChip, w.Pips) * 3.75f + (w.Pips <= d.PlateChip ? 6f : 2f); // GG-T3224: pips, x5
+                v += PipStripValue(w, d.PlateChip);
             int stacks = 0;
             foreach (var b in t.Buffs) if (b.Def.Id == d.Id) stacks++;
             bool fresh = stacks == 0 || (d.Stacking == BuffStacking.Stack && (d.MaxStacks <= 0 || stacks < d.MaxStacks));

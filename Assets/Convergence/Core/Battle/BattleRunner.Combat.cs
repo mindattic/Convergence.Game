@@ -544,9 +544,9 @@ namespace Convergence.Core.Battle
         /// ShattersPlate ability breaks it)? GG-T3287: per wall; an open side is not.</summary>
         public static bool Unyielding(Unit u, Coord side) => u.WallOn(side)?.Unyielding == true;
 
-        /// <summary>GG-T3225: every pip a plate loses comes off here. Knocks up to <paramref name="count"/> pips off and emits a
-        /// <paramref name="wall"/> and emits a <see cref="PlateHitEvent"/>, then <see cref="PlateBrokenEvent"/> and the
-        /// callout at 0. An unyielding wall loses none unless <paramref name="breaksUnyielding"/> (a 0 clang; a blow's clang counts once toward a scripted
+        /// <summary>GG-T3225: every pip a plate loses comes off here. Knocks up to <paramref name="count"/> pips off
+        /// <paramref name="wall"/> (one of <paramref name="target"/>'s walls, GG-T3286) and emits a <see cref="PlateHitEvent"/>,
+        /// then <see cref="PlateBrokenEvent"/> and the callout at 0. An unyielding wall loses none unless <paramref name="breaksUnyielding"/> (a 0 clang; a blow's clang counts once toward a scripted
         /// withdrawal, GG-T2070). Returns the pips removed.</summary>
         private int StripPips(Unit target, ArmorWall wall, int attackerId, int count, PlateSource source, string abilityId, bool breaksUnyielding)
         {
@@ -602,7 +602,7 @@ namespace Convergence.Core.Battle
             if (HeldFast(t, t.Pos, caster)) return; // GG-T912; GG-T882: braced beside an Anchor Stance
             if (t.IsHeavy) { Callout("too-heavy", t.Id); return; } // GG-T891
             if (!(caster.Pos.StepToward(t.Pos) is Coord dir)) return;
-            if (t.WallOn(SideOf(t, caster)) != null) // GG-T3288: a standing wall on the struck side holds; a blow that broke it shoves
+            if (PlateGuards(t, SideOf(t, caster))) // GG-T3288: a standing wall on the struck side holds; a blow that broke it shoves
             {
                 Emit(new StepBlockedEvent { UnitId = t.Id, At = t.Pos + dir, Reason = "plate" });
                 Callout("walled", t.Id);
@@ -695,7 +695,7 @@ namespace Convergence.Core.Battle
             }
         }
 
-        /// <summary>Undoes <see cref="AddGearBonuses"/> when a piece breaks, shatters or is swapped out.</summary>
+        /// <summary>Undoes <see cref="AddGearBonuses"/> when a piece breaks or shatters (gear is fixed for the battle, GG-T3237).</summary>
         private static void RemoveGearBonuses(Unit hero, ItemDef item, float mastery)
         {
             hero.GearStats = hero.GearStats + item.Stats * -mastery;
