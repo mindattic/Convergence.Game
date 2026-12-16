@@ -161,7 +161,7 @@ namespace Convergence.App
             Fact(w, "beast-speed", UiText.Get("bestiary/speed"), tier >= BestiaryKnowledge.Speed ? UiText.Get("bestiary/spd", ("n", d.BaseStats.Speed.ToString("0"))) : null);
             Fact(w, "beast-stats", UiText.Get("bestiary/stats"), tier >= BestiaryKnowledge.Stats
                 ? UiText.Get("bestiary/hp-at-1", ("hp", Formulas.MaxHp(d.BaseStats, 1))) + "  ·  " + Ui.StatLine(Formulas.StatsAtLevel(d, 1)).Replace("\n", "  ") + "  ·  " + UiText.Get("bestiary/eva", ("n", Formulas.Evasion(Formulas.StatsAtLevel(d, 1)).ToString("0"))) : null);
-            Fact(w, "beast-elements", UiText.Get("bestiary/elements"), tier >= BestiaryKnowledge.Elements || d.RevealResistances ? BestiaryKnowledge.ElementLine(d) : null);
+            Fact(w, "beast-elements", UiText.Get("bestiary/elements"), tier >= BestiaryKnowledge.Elements || d.RevealResistances ? BestiaryKnowledge.ElementLine(C, d) : null);
             Fact(w, "beast-abilities", UiText.Get("bestiary/abilities"), tier >= BestiaryKnowledge.Abilities ? "" : null);
             if (tier >= BestiaryKnowledge.Abilities)
             {
@@ -189,7 +189,7 @@ namespace Convergence.App
                 Ui.Para(Convergence.Core.Rules.EnemyPlanner.Describe(C, d.Targeting != Targeting.Auto ? d.Targeting : d.BaseStats.Intelligence >= 14 ? Targeting.Weakest : d.Tags.Contains("Sentient") ? Targeting.Threat : Targeting.Closest), w, "warn");
                 Ui.Para(Convergence.Core.Rules.EnemyPlanner.DescribeBrain(C, d.Brain), w);
             }
-            var hint = BestiaryKnowledge.Hint(e);
+            var hint = BestiaryKnowledge.Hint(C, e);
             if (hint != null) Ui.Para(hint, w, "dim").name = "beast-hint";
         }
 

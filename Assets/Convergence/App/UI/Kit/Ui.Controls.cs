@@ -51,8 +51,9 @@ namespace Convergence.App
         /// icon (<see cref="RowIcon.ElementId"/>); the plain "No elemental weakness" line when it has none (GG-T2052).</summary>
         public static VisualElement ElementChips(Convergence.Core.Content.ClassDef d, VisualElement parent)
         {
-            var parts = Convergence.Meta.BestiaryKnowledge.ElementParts(d);
-            if (parts.Count == 0) return Text(Convergence.Meta.BestiaryKnowledge.ElementLine(d), "tiny dim", parent);
+            var c = GameApp.I.Content;
+            var parts = Convergence.Meta.BestiaryKnowledge.ElementParts(c, d);
+            if (parts.Count == 0) return Text(Convergence.Meta.BestiaryKnowledge.ElementLine(c, d), "tiny dim", parent);
             var row = El("row", parent);
             row.name = "element-chips";
             row.style.flexWrap = Wrap.Wrap;

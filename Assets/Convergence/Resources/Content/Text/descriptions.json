@@ -31741,6 +31741,76 @@
         "context": "Bestiary field label"
       }
     },
+    "ui:bestiary/element/immune": {
+      "key": "ui:bestiary/element/immune",
+      "id": "description-ui-bestiary-element-immune",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:85fbbb3d349474b9c2d5a7502213a654ed0df04357675d0814fef019af07094e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "immune to {element}",
+        "context": "Element chip (lower case)"
+      }
+    },
+    "ui:bestiary/element/none": {
+      "key": "ui:bestiary/element/none",
+      "id": "description-ui-bestiary-element-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ee63a09a01567543ec0620f123966284d802feda0ada67edd088c089ae7c2552",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No elemental weakness or resistance",
+        "context": "Bestiary and unit card: a foe with no elemental weakness or resistance"
+      }
+    },
+    "ui:bestiary/element/only": {
+      "key": "ui:bestiary/element/only",
+      "id": "description-ui-bestiary-element-only",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9a9ed31e444d9d449cbf2f079ce290a83b496348504248fb46164f6491c76325",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "immune to all but {element}",
+        "context": "Element chip: an element-locked foe (lower case; the line capitalises its first part)"
+      }
+    },
+    "ui:bestiary/element/resists": {
+      "key": "ui:bestiary/element/resists",
+      "id": "description-ui-bestiary-element-resists",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:856be984a0229dafa8724ad96411d989df0e4a859fdbbd3fe610a4673d818aff",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "resists {element} (×{x})",
+        "context": "Element chip: damage multiplier below 1 (lower case)"
+      }
+    },
+    "ui:bestiary/element/weak": {
+      "key": "ui:bestiary/element/weak",
+      "id": "description-ui-bestiary-element-weak",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd0d26da4f893ac89c43fb30e4aa46aeb0edbcfe2042fd3623a71060ee0e5cdf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "weak to {element} (×{x})",
+        "context": "Element chip: damage multiplier above 1 (lower case)"
+      }
+    },
     "ui:bestiary/elements": {
       "key": "ui:bestiary/elements",
       "id": "description-ui-bestiary-elements",
@@ -31781,6 +31851,20 @@
       "payload": {
         "short": "EVA {n}%",
         "context": "Bestiary stats value, evasion part"
+      }
+    },
+    "ui:bestiary/hint": {
+      "key": "ui:bestiary/hint",
+      "id": "description-ui-bestiary-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:26ad2f16a8422fbb0d15c44ea9266531c79e20a98f88d57f542543e68632211c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Defeat {n} more to learn {what}.",
+        "context": "Bestiary: how many more defeats reveal the next fact; {what} is a bestiary/learn/* phrase"
       }
     },
     "ui:bestiary/hp-at-1": {
@@ -31879,6 +31963,76 @@
       "payload": {
         "short": "Its HP and stats",
         "context": "Known: up to stats"
+      }
+    },
+    "ui:bestiary/learn/abilities": {
+      "key": "ui:bestiary/learn/abilities",
+      "id": "description-ui-bestiary-learn-abilities",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5bfc4b26e3e0f2f1b8d5ae53f5f6ba79a91051f11b06c7495a1fa65bbb43278d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "its abilities",
+        "context": "What the next bestiary tier reveals, inside \"Defeat N more to learn …\""
+      }
+    },
+    "ui:bestiary/learn/about": {
+      "key": "ui:bestiary/learn/about",
+      "id": "description-ui-bestiary-learn-about",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef5afb2a400cdca5ce2593990f79810c5a994d3f496cd21585b71c1a8526db04",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "about it",
+        "context": "What the next bestiary tier reveals, inside \"Defeat N more to learn …\""
+      }
+    },
+    "ui:bestiary/learn/elements": {
+      "key": "ui:bestiary/learn/elements",
+      "id": "description-ui-bestiary-learn-elements",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:573fb1600d2189a938976276f3a4d463c86788c70ae0b36d1ec710d52ed919be",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "its weaknesses",
+        "context": "What the next bestiary tier reveals, inside \"Defeat N more to learn …\""
+      }
+    },
+    "ui:bestiary/learn/speed": {
+      "key": "ui:bestiary/learn/speed",
+      "id": "description-ui-bestiary-learn-speed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5c3da7e1f078003c44c09f8d13ada4712b46603db41d39f0c64dfa3c91c832e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "its speed",
+        "context": "What the next bestiary tier reveals, inside \"Defeat N more to learn …\""
+      }
+    },
+    "ui:bestiary/learn/stats": {
+      "key": "ui:bestiary/learn/stats",
+      "id": "description-ui-bestiary-learn-stats",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7abffe4650a47040dc7f2cffb5e98b99b52af76999b80c2a1f46e92566208e13",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "its HP and stats",
+        "context": "What the next bestiary tier reveals, inside \"Defeat N more to learn …\""
       }
     },
     "ui:bestiary/met": {

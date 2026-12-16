@@ -56,53 +56,53 @@ namespace Convergence.Meta
         }
 
         /// <summary>What a tier reveals, as the Bestiary's "Defeat N more to learn …" phrase.</summary>
-        public static string Label(int tier) => tier switch
+        public static string Label(ContentDb c, int tier) => c.Ui(tier switch
         {
-            Speed => "its speed",
-            Stats => "its HP and stats",
-            Elements => "its weaknesses",
-            Abilities => "its abilities",
-            _ => "about it",
-        };
+            Speed => "bestiary/learn/speed",
+            Stats => "bestiary/learn/stats",
+            Elements => "bestiary/learn/elements",
+            Abilities => "bestiary/learn/abilities",
+            _ => "bestiary/learn/about",
+        });
 
         /// <summary>Its elemental weaknesses and resistances from the class's multipliers, e.g. "Immune to Poison ·
         /// weak to Fire (×1.5)", "Immune to all but Lightning" for an element-locked foe (§3.3.1, GG-T2071), or "No elemental
         /// weakness or resistance".</summary>
-        public static string ElementLine(ClassDef d)
+        public static string ElementLine(ContentDb c, ClassDef d)
         {
-            var parts = ElementParts(d);
-            if (parts.Count == 0) return "No elemental weakness or resistance";
+            var parts = ElementParts(c, d);
+            if (parts.Count == 0) return c.Ui("bestiary/element/none");
             var s = string.Join(" · ", parts.ConvertAll(p => p.Text));
             return char.ToUpperInvariant(s[0]) + s.Substring(1);
         }
 
         /// <summary><see cref="ElementLine"/>'s parts, each with the element it names (lower case, e.g. "weak to Fire
         /// (×1.5)"), for a row of element chips (GG-T2052). Empty when the class has no weakness or resistance.</summary>
-        public static List<(DamageType Type, string Text)> ElementParts(ClassDef d)
+        public static List<(DamageType Type, string Text)> ElementParts(ContentDb c, ClassDef d)
         {
             var parts = new List<(DamageType, string)>();
             var open = new List<DamageType>();
             foreach (DamageType t in Enum.GetValues(typeof(DamageType)))
                 if (d?.Resistances == null || !d.Resistances.TryGetValue(t, out var m) || m > 0f) open.Add(t);
             bool locked = open.Count == 1;
-            if (locked) parts.Add((open[0], $"immune to all but {open[0]}"));
+            if (locked) parts.Add((open[0], c.Ui("bestiary/element/only", ("element", open[0]))));
             if (d?.Resistances != null)
                 foreach (var kv in d.Resistances)
                 {
                     if (Math.Abs(kv.Value - 1f) < 0.001f || (locked && kv.Value <= 0f)) continue;
-                    parts.Add((kv.Key, kv.Value <= 0f ? $"immune to {kv.Key}"
-                        : kv.Value > 1f ? $"weak to {kv.Key} (×{kv.Value:0.##})" : $"resists {kv.Key} (×{kv.Value:0.##})"));
+                    string mult = kv.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                    parts.Add((kv.Key, kv.Value <= 0f ? c.Ui("bestiary/element/immune", ("element", kv.Key))
+                        : c.Ui(kv.Value > 1f ? "bestiary/element/weak" : "bestiary/element/resists", ("element", kv.Key), ("x", mult))));
                 }
             return parts;
         }
 
         /// <summary>"Defeat 2 more to learn its HP and stats", or null when everything is known.</summary>
-        public static string Hint(BestiaryEntry e)
+        public static string Hint(ContentDb c, BestiaryEntry e)
         {
             int next = NextTier(e);
             if (next < 0) return null;
-            int n = DefeatsToNext(e);
-            return $"Defeat {n} more to learn {Label(next)}.";
+            return c.Ui("bestiary/hint", ("n", DefeatsToNext(e)), ("what", Label(c, next)));
         }
     }
 

@@ -47,8 +47,8 @@ namespace Convergence.Tests
             Assert.That(BestiaryKnowledge.DefeatsToNext(E(4)), Is.EqualTo(2));
             Assert.That(BestiaryKnowledge.DefeatsToNext(E(7)), Is.EqualTo(3));
             Assert.That(BestiaryKnowledge.DefeatsToNext(E(10)), Is.EqualTo(0));
-            Assert.That(BestiaryKnowledge.Hint(E(1)), Is.EqualTo("Defeat 2 more to learn its HP and stats."));
-            Assert.That(BestiaryKnowledge.Hint(E(10)), Is.Null);
+            Assert.That(BestiaryKnowledge.Hint(TestKit.Real, E(1)), Is.EqualTo("Defeat 2 more to learn its HP and stats."));
+            Assert.That(BestiaryKnowledge.Hint(TestKit.Real, E(10)), Is.Null);
         }
 
         [Test]
@@ -66,11 +66,11 @@ namespace Convergence.Tests
         public void Element_line_reads_the_class_multipliers()
         {
             var d = new ClassDef { Resistances = { [DamageType.Poison] = 0f, [DamageType.Fire] = 1.5f, [DamageType.Ice] = 0.5f } };
-            var line = BestiaryKnowledge.ElementLine(d);
+            var line = BestiaryKnowledge.ElementLine(TestKit.Real, d);
             Assert.That(line, Does.Contain("mmune to Poison"));
             Assert.That(line, Does.Contain("weak to Fire"));
             Assert.That(line, Does.Contain("resists Ice"));
-            Assert.That(BestiaryKnowledge.ElementLine(new ClassDef()), Is.EqualTo("No elemental weakness or resistance"));
+            Assert.That(BestiaryKnowledge.ElementLine(TestKit.Real, new ClassDef()), Is.EqualTo("No elemental weakness or resistance"));
         }
 
         [Test]
@@ -78,9 +78,9 @@ namespace Convergence.Tests
         {
             var d = new ClassDef();
             foreach (DamageType t in System.Enum.GetValues(typeof(DamageType))) d.Resistances[t] = t == DamageType.Lightning ? 1.5f : 0f;
-            Assert.That(BestiaryKnowledge.ElementLine(d), Is.EqualTo("Immune to all but Lightning · weak to Lightning (×1.5)"));
+            Assert.That(BestiaryKnowledge.ElementLine(TestKit.Real, d), Is.EqualTo("Immune to all but Lightning · weak to Lightning (×1.5)"));
             d.Resistances[DamageType.Lightning] = 1f;
-            Assert.That(BestiaryKnowledge.ElementLine(d), Is.EqualTo("Immune to all but Lightning"));
+            Assert.That(BestiaryKnowledge.ElementLine(TestKit.Real, d), Is.EqualTo("Immune to all but Lightning"));
         }
 
         [Test]
