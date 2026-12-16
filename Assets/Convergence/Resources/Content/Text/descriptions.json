@@ -39483,6 +39483,1840 @@
         "context": "banner when a region rule starts"
       }
     },
+    "ui:results/a-foe": {
+      "key": "ui:results/a-foe",
+      "id": "description-ui-results-a-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1dd2829b32e44cadcfd1824850076918eeaaebbad23102e35b97a2f4d908d611",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A foe",
+        "context": "last hit source when the attacker is unknown"
+      }
+    },
+    "ui:results/a-status": {
+      "key": "ui:results/a-status",
+      "id": "description-ui-results-a-status",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6d125157c36e0e65130786e3eed5fde8cf68c3c40c1d2a4aeadd511a70adb144",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A status",
+        "context": "last hit source when the status is unknown"
+      }
+    },
+    "ui:results/accept": {
+      "key": "ui:results/accept",
+      "id": "description-ui-results-accept",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a05f4655ff1adbe522a0e4e2ea9f9051bed11e9836d9673b23480626be4b45aa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Accept",
+        "context": "tame offer button"
+      }
+    },
+    "ui:results/again": {
+      "key": "ui:results/again",
+      "id": "description-ui-results-again",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3eb3406b4d771d47350b676c05bd400e113b1146b30d270e144dc953a9c4042d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Again",
+        "context": "Crucible footer button"
+      }
+    },
+    "ui:results/asked-for": {
+      "key": "ui:results/asked-for",
+      "id": "description-ui-results-asked-for",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:70b52c299c225319e49e15268d7773214d73b73d043697c9d2cdab272f458eb0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} asked for {item} — bring it back here",
+        "context": "wanderer row, request open"
+      }
+    },
+    "ui:results/at-camp": {
+      "key": "ui:results/at-camp",
+      "id": "description-ui-results-at-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3a5b861cec7ae6edbe26c19989abbe5c85116170a246d201bfeeba02be4c5e0b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "At Camp",
+        "context": "results row value: a vendor arrives at Camp"
+      }
+    },
+    "ui:results/auto-sold": {
+      "key": "ui:results/auto-sold",
+      "id": "description-ui-results-auto-sold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:08abfc042d7c3712aff75929fd4ae7f8e4717c67dc8d436a3bcecee81c2f8bf9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stack full, extras sold",
+        "context": "results row"
+      }
+    },
+    "ui:results/battle-length": {
+      "key": "ui:results/battle-length",
+      "id": "description-ui-results-battle-length",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:538faf1066e3b1c43e2910db5a6467b239534cbfedb1ec977f75d9c44e3f59bb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Battle length",
+        "context": "results tile and row"
+      }
+    },
+    "ui:results/best-combo": {
+      "key": "ui:results/best-combo",
+      "id": "description-ui-results-best-combo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fcd81dbea63f16c42fd9eb4b975e2c77fcc753fd1f6e82177f1dd9e2a4f27a72",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Best combo",
+        "context": "results tile and row"
+      }
+    },
+    "ui:results/best-combo-value": {
+      "key": "ui:results/best-combo-value",
+      "id": "description-ui-results-best-combo-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5c6327b2bbe26514b6315e095449344241d1561d81cb9bc026b4e09742e94cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{rank} · {n} pts",
+        "context": "best combo row value; {rank} is the combo rank"
+      }
+    },
+    "ui:results/best-haul": {
+      "key": "ui:results/best-haul",
+      "id": "description-ui-results-best-haul",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f83cdc7b81cabca9c902111ace762797a0998ec6d79d08724adf5535f2310219",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Best haul",
+        "context": "Crucible results row"
+      }
+    },
+    "ui:results/best-waves": {
+      "key": "ui:results/best-waves",
+      "id": "description-ui-results-best-waves",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c05bada2e0ee578e54d4945bdb27f79dd5b3ad7c5b0e2fd2ce35609151402216",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Best: {n} waves",
+        "context": "Crucible results"
+      }
+    },
+    "ui:results/bond-pair": {
+      "key": "ui:results/bond-pair",
+      "id": "description-ui-results-bond-pair",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c7c7c4bccd5db4d6785e9fdc1ef7c9186af0b3cc0030369891bd3a68bc389519",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{a} & {b}",
+        "context": "bond row, a pair of heroes"
+      }
+    },
+    "ui:results/bond-trust": {
+      "key": "ui:results/bond-trust",
+      "id": "description-ui-results-bond-trust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a966e730040db636067da177969d304d0048db3c37c416228c43eb2fb17ec3b2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}'s Trust",
+        "context": "bond row, one hero's trust"
+      }
+    },
+    "ui:results/bonds-more": {
+      "key": "ui:results/bonds-more",
+      "id": "description-ui-results-bonds-more",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d83faf5c1047e85bcace67b236e5364eee7dd2e310a6117f8648632a449ce595",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "and {n} more",
+        "context": "more bonds not shown"
+      }
+    },
+    "ui:results/bonus": {
+      "key": "ui:results/bonus",
+      "id": "description-ui-results-bonus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9805341ed1cee261e2798b1e7ae72e1328c847b96b67edc8b82db71378a42a62",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bonus",
+        "context": "results row: bonus rewards"
+      }
+    },
+    "ui:results/bounty": {
+      "key": "ui:results/bounty",
+      "id": "description-ui-results-bounty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:45125453f70089c1a4643135468dc23c1e8fbf2aeff781ed45d8caf0228ea8a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bounty",
+        "context": "results row"
+      }
+    },
+    "ui:results/camp-kits": {
+      "key": "ui:results/camp-kits",
+      "id": "description-ui-results-camp-kits",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:70f89769a63c1174ebea7fbd1bd34c69eefa5b078c4e567bff1721d7eb77b7dd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} Camp Kits found",
+        "context": "results row; {n} is a number"
+      }
+    },
+    "ui:results/camp-kits-held": {
+      "key": "ui:results/camp-kits-held",
+      "id": "description-ui-results-camp-kits-held",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21b03eed82fa1c32336ed9e6dd40f375e9a6527106d056aa9144477a336a0338",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} of {max} held",
+        "context": "Camp Kits held of the cap"
+      }
+    },
+    "ui:results/camp-kits-one": {
+      "key": "ui:results/camp-kits-one",
+      "id": "description-ui-results-camp-kits-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0cfbc117c87012e470e0aef9bcd540ddc22e85eb60300ab63d0d28e914db6ab9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp Kit found",
+        "context": "results row, one Camp Kit"
+      }
+    },
+    "ui:results/campaign-complete": {
+      "key": "ui:results/campaign-complete",
+      "id": "description-ui-results-campaign-complete",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e598bbb6ede9350b12964990b25c39491b217e96e93a4eb88c5c6fb315e355b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Campaign complete",
+        "context": "results row"
+      }
+    },
+    "ui:results/carried": {
+      "key": "ui:results/carried",
+      "id": "description-ui-results-carried",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0cb6583da6d06c58921d207d06085f5db266f1a101663c1f818a5bd46cb3110b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Carried to next battle",
+        "context": "section on the road"
+      }
+    },
+    "ui:results/clutch": {
+      "key": "ui:results/clutch",
+      "id": "description-ui-results-clutch",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e1e22b5a5a357560f0fc5b9ccb7b3bb0c5a6a1447004f0038eac56deb7e7e13",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: Clutch play",
+        "context": "results row; {name} is a hero"
+      }
+    },
+    "ui:results/clutch-value": {
+      "key": "ui:results/clutch-value",
+      "id": "description-ui-results-clutch-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3ffc4898eab0cc11608aa66b0efd2d3ced462c6a1d13a40344b2e155349882a1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{move} · +{sp} SP",
+        "context": "clutch play row value; {move} is the play, {sp} the skill points"
+      }
+    },
+    "ui:results/crucible": {
+      "key": "ui:results/crucible",
+      "id": "description-ui-results-crucible",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fe200e7a06ab4cc5c13d902a361d9c643bc9bc3ee173aed21fadc5e7c9ea681f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "CRUCIBLE",
+        "context": "Crucible results title"
+      }
+    },
+    "ui:results/crucible-fell": {
+      "key": "ui:results/crucible-fell",
+      "id": "description-ui-results-crucible-fell",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e7cccf1927442dfbe0531341e687fa06cedd627d97270e35d126ac840d0857b3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your party falls in the Crucible, but keeps every coin, drop and point of experience it earned. Everyone recovers.",
+        "context": "Crucible results line, party fell"
+      }
+    },
+    "ui:results/crucible-left": {
+      "key": "ui:results/crucible-left",
+      "id": "description-ui-results-crucible-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5c834e1f45759fd7452cd67614bb7d11b3094bf3aba45b1646420225bc78159",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your party steps out of the Crucible with everything it earned, and recovers.",
+        "context": "Crucible results line, left early"
+      }
+    },
+    "ui:results/crucible-won": {
+      "key": "ui:results/crucible-won",
+      "id": "description-ui-results-crucible-won",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1f111cf7a959bf806c40291802e592c7b7152749e676f96cc7afd63294b31590",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every wave falls. The Crucible is silent, and the whole haul is yours.",
+        "context": "Crucible results line, all waves won"
+      }
+    },
+    "ui:results/decline": {
+      "key": "ui:results/decline",
+      "id": "description-ui-results-decline",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c774d1cca535570f539000e7b3ec569da0d93ca2bd0c12954e58d860eee93c73",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Decline",
+        "context": "tame offer button"
+      }
+    },
+    "ui:results/defeat": {
+      "key": "ui:results/defeat",
+      "id": "description-ui-results-defeat",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:47dfad01a621ecabfa7ff124dcb885132b64d1b3fa97dee2b6d7dbfe46e868e8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "DEFEAT",
+        "context": "results title after a loss"
+      }
+    },
+    "ui:results/defeat-line": {
+      "key": "ui:results/defeat-line",
+      "id": "description-ui-results-defeat-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a6e66818076e6697f59f70c2f67f868dee01b39ab2e2f998822654bcae920d3d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your party falls back to camp and recovers. You lose the gold and loot, but every hero keeps the experience they earned. The stage is yours to retry.",
+        "context": "results line after a loss"
+      }
+    },
+    "ui:results/defeat-xp": {
+      "key": "ui:results/defeat-xp",
+      "id": "description-ui-results-defeat-xp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:76a9073ff4f321df52438b5acdcad08a19c1cd8676d1426ca0f7518c7fb6375b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hard-won experience",
+        "context": "results row after a loss"
+      }
+    },
+    "ui:results/difficulty": {
+      "key": "ui:results/difficulty",
+      "id": "description-ui-results-difficulty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1c2979a1af6e2b747d129a1bb2698d60487a86165144a37f83ad7d0be91aec38",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Difficulty {n}",
+        "context": "results row"
+      }
+    },
+    "ui:results/difficulty-rewards": {
+      "key": "ui:results/difficulty-rewards",
+      "id": "description-ui-results-difficulty-rewards",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:88cbfb3b13e513c533b230cfa7bca1a4326df553487a6f0bf313f58d6d7580eb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "rewards {rewards}",
+        "context": "results row value; {rewards} is the reward multiplier"
+      }
+    },
+    "ui:results/drill-cleared": {
+      "key": "ui:results/drill-cleared",
+      "id": "description-ui-results-drill-cleared",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:55d0795c2c41d72667e0a13e891dab040ae0144462bf932a49642c37606c1767",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "DRILL CLEARED",
+        "context": "drill results title"
+      }
+    },
+    "ui:results/drill-first": {
+      "key": "ui:results/drill-first",
+      "id": "description-ui-results-drill-first",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3a23cdc9c6901828dface8256e12f4eb8b769b12edb3682c14b6b1b4b6bb5b72",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That's the trap, Commander. Catch a foe between two of us and it falls.",
+        "context": "drill results line, first drill won"
+      }
+    },
+    "ui:results/drill-last": {
+      "key": "ui:results/drill-last",
+      "id": "description-ui-results-drill-last",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c69d23e1238ea8ffc15537dfc1347547323269e74f834bc9dde4447482128690",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That's all we know, Commander. Lead us out.",
+        "context": "drill results line, last drill"
+      }
+    },
+    "ui:results/drill-next": {
+      "key": "ui:results/drill-next",
+      "id": "description-ui-results-drill-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c4ee57d92a024ab86752d514b5450864fb616cbec5203f5b40ec26e105411099",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "We're ready for the next, Commander.",
+        "context": "drill results line"
+      }
+    },
+    "ui:results/drill-of": {
+      "key": "ui:results/drill-of",
+      "id": "description-ui-results-drill-of",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:42b6f8f788a6d57df2e1618fa35dcd97d8e59c5c89f0376bbbe8114a75cf5607",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drill {n} of {total} · {name}",
+        "context": "drill results subhead; {name} is the drill"
+      }
+    },
+    "ui:results/drill-retry": {
+      "key": "ui:results/drill-retry",
+      "id": "description-ui-results-drill-retry",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:71625002c1471df8947d93d74e6b02de08dac15d229b288f00c0afebdf9ae954",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing is lost in a drill, Commander. Run us through it again from the start.",
+        "context": "drill results line, lost"
+      }
+    },
+    "ui:results/dust-mana": {
+      "key": "ui:results/dust-mana",
+      "id": "description-ui-results-dust-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3096aaa34ca83c8fbe3d52c6f86749f31c8e0c2c0ff36ab8df5f822b83ddc6d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} ({mana} from unspent mana)",
+        "context": "Dust earned; {mana} of it came from unspent mana"
+      }
+    },
+    "ui:results/ending-line": {
+      "key": "ui:results/ending-line",
+      "id": "description-ui-results-ending-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21361205df2a83fa81bfa6358dd04a2ae22be5c41cf9e89762b724c120a1cf83",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The road ahead is quiet, for now. Continue to see how the story closes.",
+        "context": "results line before the ending"
+      }
+    },
+    "ui:results/escape-line": {
+      "key": "ui:results/escape-line",
+      "id": "description-ui-results-escape-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:19e7646d7d6b21ad68d4270beba006cc2d0596abe22b002f885cc9fe17c2b733",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your party slips away in the smoke. Wounds remain, and there are no rewards.",
+        "context": "results line after an escape"
+      }
+    },
+    "ui:results/escaped": {
+      "key": "ui:results/escaped",
+      "id": "description-ui-results-escaped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:90cddbfa84f2d096fc50d90ede2278836e9c7ecc55abe77df6b61491bc36dbdc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ESCAPED",
+        "context": "results title after an escape"
+      }
+    },
+    "ui:results/experience": {
+      "key": "ui:results/experience",
+      "id": "description-ui-results-experience",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:06f9e3a2417149057f41973941f7979ceab51e001e0b39ac94db000840e1c789",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Experience",
+        "context": "Crucible results row"
+      }
+    },
+    "ui:results/fall-back": {
+      "key": "ui:results/fall-back",
+      "id": "description-ui-results-fall-back",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a8b22893931ad037078f24941ba33b243790a9c60436371078709de549fa987c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "FALL BACK",
+        "context": "results title, a scripted withdrawal"
+      }
+    },
+    "ui:results/fell": {
+      "key": "ui:results/fell",
+      "id": "description-ui-results-fell",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:14fe11cc525c80dced4c013f8a6f3d1faeedd3dfd1ea63c40de6076f76c0e0e4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} fell in battle",
+        "context": "results row; {name} is a hero"
+      }
+    },
+    "ui:results/gold": {
+      "key": "ui:results/gold",
+      "id": "description-ui-results-gold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f00bec431de696c3312925f74c83f2f43ac6528782049b6d7baaad01fc5ee07e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gold",
+        "context": "results tile and chest row"
+      }
+    },
+    "ui:results/gold-banked": {
+      "key": "ui:results/gold-banked",
+      "id": "description-ui-results-gold-banked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3b59b6d1836acc0f7119f81331691fc890162f79608f269c3f811d340cbc4591",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gold banked",
+        "context": "Crucible results row"
+      }
+    },
+    "ui:results/gone": {
+      "key": "ui:results/gone",
+      "id": "description-ui-results-gone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6e81cfe9e853a062fced8916b0f4642aa7286ab89d0072e6ba19f6b916b272ab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gone for good",
+        "context": "fallen hero row value (permadeath)"
+      }
+    },
+    "ui:results/handed-over": {
+      "key": "ui:results/handed-over",
+      "id": "description-ui-results-handed-over",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:84f0fbf78d6f77962c9b1cef3f01aaddfdaa839ef50fa1dd5aaa098d5ae5873c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Handed over {item} — {name} joins",
+        "context": "wanderer row, joined by the hand-over"
+      }
+    },
+    "ui:results/hero-combo": {
+      "key": "ui:results/hero-combo",
+      "id": "description-ui-results-hero-combo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:67bcd839e0fe8810ce6ea87786f572e9ff1bb0fd8029e2504cbfaeb45d7dc86b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} combo",
+        "context": "results row; {name} is a hero"
+      }
+    },
+    "ui:results/hero-combo-value": {
+      "key": "ui:results/hero-combo-value",
+      "id": "description-ui-results-hero-combo-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1476aeb7a961a871b2ec2685317867eecdf304b1d6c584e256e780a161f0c0f7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} pts · {split}",
+        "context": "hero combo row value"
+      }
+    },
+    "ui:results/hit": {
+      "key": "ui:results/hit",
+      "id": "description-ui-results-hit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f4da76b26cc9c339864bed7182cf032debc06b5111ec3f6b1bc4527b500e3e56",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{who} hit {target}",
+        "context": "last hit row"
+      }
+    },
+    "ui:results/hit-hp": {
+      "key": "ui:results/hit-hp",
+      "id": "description-ui-results-hit-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7eeedf9339da0b75cc87b91b8394cdec9e3919f0d668fc646a5291bbbc66f86f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} HP",
+        "context": "last hit damage"
+      }
+    },
+    "ui:results/hit-hp-down": {
+      "key": "ui:results/hit-hp-down",
+      "id": "description-ui-results-hit-hp-down",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f289c3b4e96fe7c35fd61553f9d408a107431107b1cb3129b63ef7c6c7f68cfc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} HP · Down",
+        "context": "last hit damage that knocked the hero out"
+      }
+    },
+    "ui:results/hit-with": {
+      "key": "ui:results/hit-with",
+      "id": "description-ui-results-hit-with",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ccd9e651f74b5c25cae4e577052a447ba35c74a1317ef5e4684369ed31638d71",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{who} hit {target} with {with}",
+        "context": "last hit row; {with} is the ability"
+      }
+    },
+    "ui:results/hp-gain": {
+      "key": "ui:results/hp-gain",
+      "id": "description-ui-results-hp-gain",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:86a4459aaf152ca5bc54215e1552a26fbacec3cf3627d14ebd2617de7a9b7462",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} HP",
+        "context": "HP healed; {n} is a number"
+      }
+    },
+    "ui:results/items": {
+      "key": "ui:results/items",
+      "id": "description-ui-results-items",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b644e0eebfc650fc8c6609919d496469c561d80593e691297af0af9b3bc1833a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} items",
+        "context": "items auto-sold"
+      }
+    },
+    "ui:results/items-one": {
+      "key": "ui:results/items-one",
+      "id": "description-ui-results-items-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d9eeba48397dbef34b34cd770d0310c35127b3566459d0171d25844298f7ff3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} item",
+        "context": "items auto-sold, one"
+      }
+    },
+    "ui:results/joins": {
+      "key": "ui:results/joins",
+      "id": "description-ui-results-joins",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b345e04ed4123e6e96a2c7d8cb4a772214965a4cadacad1d0ea92016ab06d750",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} joins the caravan",
+        "context": "results row; {name} is a hero"
+      }
+    },
+    "ui:results/keep-hunting": {
+      "key": "ui:results/keep-hunting",
+      "id": "description-ui-results-keep-hunting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0b921250337c94eebef5f5b3a17287a4409feff183f492e9be9e4d959a726d72",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Keep hunting +{pct}% XP",
+        "context": "results footer button; {pct} is the next wave's XP bonus"
+      }
+    },
+    "ui:results/keep-hunting-term": {
+      "key": "ui:results/keep-hunting-term",
+      "id": "description-ui-results-keep-hunting-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5f5178fef9f6c0b3855deff6b10c836d17ac442bdfe3bad41576c268f74884e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Keep hunting",
+        "context": "tap tip title"
+      }
+    },
+    "ui:results/keep-hunting-tip": {
+      "key": "ui:results/keep-hunting-tip",
+      "id": "description-ui-results-keep-hunting-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2aa6dc44c590b5b874620b7fb21a707a344f4a9083df785bba6558e7ca4d1c34",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stay on this spot and hunt on: one more wave of its game, no walking. Each wave in a row pays {step}% more XP (up to +{cap}%). Wounds carry from fight to fight, and the party can carry {carry} meat home as Food a chain.",
+        "context": "Keep hunting tap tip; {step} and {cap} are percents, {carry} a number"
+      }
+    },
+    "ui:results/last-hits": {
+      "key": "ui:results/last-hits",
+      "id": "description-ui-results-last-hits",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:23c27047b607864b4679b336436ddec3da157a3b3e784f1c36cccfed8ecccf10",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "What ended the battle",
+        "context": "section over the last hits after a loss"
+      }
+    },
+    "ui:results/learn": {
+      "key": "ui:results/learn",
+      "id": "description-ui-results-learn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bdbdc721a49a43b59d8d07d884ff2232a6513ef77c2d4d8f8d18d3dbb0c6615c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learn",
+        "context": "next ability button"
+      }
+    },
+    "ui:results/left": {
+      "key": "ui:results/left",
+      "id": "description-ui-results-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dede698599d27d2cf7acc3a4a07dce5664a2a45778ab0cc1db442aa521ae6865",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} left",
+        "context": "Well Rested stages left"
+      }
+    },
+    "ui:results/loot": {
+      "key": "ui:results/loot",
+      "id": "description-ui-results-loot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dec9242709546cb1ab10efe0780ef9677331fac47b25e462ca5bd2f613785275",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Loot",
+        "context": "loot section"
+      }
+    },
+    "ui:results/malnourished": {
+      "key": "ui:results/malnourished",
+      "id": "description-ui-results-malnourished",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ae6dc0070fa91707d9a7aeb1e5ddde5d7e0cc5624af035501ddca82aab28faa4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Malnourished",
+        "context": "tap tip title"
+      }
+    },
+    "ui:results/malnourished-line": {
+      "key": "ui:results/malnourished-line",
+      "id": "description-ui-results-malnourished-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be3180bb10967d41e60c0e844b223ec8bcbc935b47dd68cae90c99f750e91d0a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party is Malnourished: every stat is lower until it eats at a camp or an Inn.",
+        "context": "carried box warning"
+      }
+    },
+    "ui:results/malnourished-tip": {
+      "key": "ui:results/malnourished-tip",
+      "id": "description-ui-results-malnourished-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d47c918f5726a4a731f5cc665126b429998604055dd6ca944131b2d07d272e79",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} battles without a meal: every hero fights with -2 to each stat. Rest at a camp with Food, or at an Inn, to eat.",
+        "context": "Malnourished tap tip"
+      }
+    },
+    "ui:results/meat": {
+      "key": "ui:results/meat",
+      "id": "description-ui-results-meat",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5e43e7a0dac9081c028b1b137a7d8ad8dfae9fa82198d79f5e10aa71070421ba",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Meat",
+        "context": "results row and its tap tip title"
+      }
+    },
+    "ui:results/meat-food": {
+      "key": "ui:results/meat-food",
+      "id": "description-ui-results-meat-food",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5881864efbb077c2fce086d94d990d6b7495081ac86f5ce15e7c89c6c98a6c97",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} Food",
+        "context": "meat carried home"
+      }
+    },
+    "ui:results/meat-food-left": {
+      "key": "ui:results/meat-food-left",
+      "id": "description-ui-results-meat-food-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d1a9156d3a3a61d2477bff053f935eb547a93c0832386529f9d18db0a887e627",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} Food · {left} left behind",
+        "context": "meat carried home, some left behind over the carry limit"
+      }
+    },
+    "ui:results/meat-tip": {
+      "key": "ui:results/meat-tip",
+      "id": "description-ui-results-meat-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a219bb79be9794c2bea2d9e6e6a9a327cdff4d07b4b063610b946a1b4cb2c600",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Game yields meat, carried home as Food: up to {carry} a hunting chain ({each} per hero). Anything over that is left behind.",
+        "context": "Meat tap tip"
+      }
+    },
+    "ui:results/medic": {
+      "key": "ui:results/medic",
+      "id": "description-ui-results-medic",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bcff134af08c9564ce4b563d7306f01cdc083e4c3f610683f7a266ef95b224ff",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Medic Wagon",
+        "context": "results row and carried tile: the Medic Wagon healed the party"
+      }
+    },
+    "ui:results/met-again": {
+      "key": "ui:results/met-again",
+      "id": "description-ui-results-met-again",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:24a9db4f948c52491320a76c139d7e16ea1fe832ce31f5569f17220f21664295",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "May be met again",
+        "context": "wanderer row value, not joined"
+      }
+    },
+    "ui:results/milestone": {
+      "key": "ui:results/milestone",
+      "id": "description-ui-results-milestone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:32364d5c082a3f7a0ae5ac7ccd4cc65b33b2e2dc091f0c6191465484c8658ac8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Milestone: {item}",
+        "context": "results row value; {item} is the milestone reward"
+      }
+    },
+    "ui:results/milestone-cleared": {
+      "key": "ui:results/milestone-cleared",
+      "id": "description-ui-results-milestone-cleared",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b130af14749eb59ffb14c6e38de14fe647bf0a93e60e8ef3ef73717394010655",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} cleared",
+        "context": "results row; {name} is the milestone"
+      }
+    },
+    "ui:results/new-best": {
+      "key": "ui:results/new-best",
+      "id": "description-ui-results-new-best",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a77e6a25f7e988677070f5627fa3705082555313918fcda9de74853d85371792",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New best",
+        "context": "Crucible results"
+      }
+    },
+    "ui:results/new-hero": {
+      "key": "ui:results/new-hero",
+      "id": "description-ui-results-new-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:816d05147afdc881d61b108e440b12e5315f00de1f1565a6534565e323ae8d74",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New hero",
+        "context": "results row value"
+      }
+    },
+    "ui:results/new-region": {
+      "key": "ui:results/new-region",
+      "id": "description-ui-results-new-region",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b174880bc7faa817548d8fcd6044b078470811652e1e75db6b51520b05a49f30",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New region open",
+        "context": "results row"
+      }
+    },
+    "ui:results/new-region-term": {
+      "key": "ui:results/new-region-term",
+      "id": "description-ui-results-new-region-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eb864c555e64e41e605804d4cb43e47c9ab388191315b9af6a924a7e763d6bae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New region",
+        "context": "tap tip title on the region row"
+      }
+    },
+    "ui:results/new-region-tip": {
+      "key": "ui:results/new-region-tip",
+      "id": "description-ui-results-new-region-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6573f587c2e9ec9ef64a4bcf25a321c471237bab9d6104e909d1a1ccb8ddf963",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You beat this region's boss: the next region's road is open. Walk on from the end of this one.",
+        "context": "tap tip on the region row"
+      }
+    },
+    "ui:results/new-stage": {
+      "key": "ui:results/new-stage",
+      "id": "description-ui-results-new-stage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:baf1f06ed2d7a1a11b7b9efde6b005776c66acad2889a4d240c6242ec6058a56",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New stage unlocked",
+        "context": "results row"
+      }
+    },
+    "ui:results/next": {
+      "key": "ui:results/next",
+      "id": "description-ui-results-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ff718fd30a8cc24da1faaae7502eae0028bba4ed30aa9cf57ff26ba3482ae8db",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next",
+        "context": "drill footer button"
+      }
+    },
+    "ui:results/next-drill": {
+      "key": "ui:results/next-drill",
+      "id": "description-ui-results-next-drill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9b27854158f690211be963e8b1b09166d76ae2c4907a0ba050f1967666ddd881",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next drill",
+        "context": "drill footer button"
+      }
+    },
+    "ui:results/next-entry": {
+      "key": "ui:results/next-entry",
+      "id": "description-ui-results-next-entry",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:db4cd3dfefb8bb4f5fd33b5d80656022273a44123efc88c40baa2ac4247f09e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next entry",
+        "context": "results footer button"
+      }
+    },
+    "ui:results/ngp-unlocked": {
+      "key": "ui:results/ngp-unlocked",
+      "id": "description-ui-results-ngp-unlocked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93259a7fa5ab2a7d4b9f31c0172d3776bdc26e032608961b28de83e66de1d8d8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New Game+ unlocked at camp",
+        "context": "results row value"
+      }
+    },
+    "ui:results/no-drops": {
+      "key": "ui:results/no-drops",
+      "id": "description-ui-results-no-drops",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5436199dcd22161d1dfaa10a8ee8e1b4d10cccc2a7062e49b7f826b947146800",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No items dropped.",
+        "context": "loot section, empty"
+      }
+    },
+    "ui:results/party-hp": {
+      "key": "ui:results/party-hp",
+      "id": "description-ui-results-party-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9d0341e76c361a32aaeb616c45d8ffdffef586d5b39b6f200ae8173a605e1ca0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Party HP",
+        "context": "carried tile"
+      }
+    },
+    "ui:results/pass-xp": {
+      "key": "ui:results/pass-xp",
+      "id": "description-ui-results-pass-xp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2054af453dbfaa4789d36f1bfb1cba72734bc7b0d0a0c3f8f82e4ae64dcc3b17",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pass XP",
+        "context": "results tile"
+      }
+    },
+    "ui:results/pass-xp-value": {
+      "key": "ui:results/pass-xp-value",
+      "id": "description-ui-results-pass-xp-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:99715a1797e6a382e3658d6b703a189f10173e1c395cf6f8f9753ca96622db05",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} XP",
+        "context": "Season Pass XP earned"
+      }
+    },
+    "ui:results/quest": {
+      "key": "ui:results/quest",
+      "id": "description-ui-results-quest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c6778494e85d6f4350d76cd83ad948b0f9cd5f2a1238c0df53c5477a056f1b01",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quest",
+        "context": "results row"
+      }
+    },
+    "ui:results/replay": {
+      "key": "ui:results/replay",
+      "id": "description-ui-results-replay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:35e335b8bd46e8c82235c7537af2530fe7079745e566b282cf757caef3088597",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Replay",
+        "context": "results footer button"
+      }
+    },
+    "ui:results/request": {
+      "key": "ui:results/request",
+      "id": "description-ui-results-request",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:70e1560a53c6d5dd28d25bf1f8eb6b78dd329a63706e4027f479fbb07d38e738",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}'s request",
+        "context": "tap tip title"
+      }
+    },
+    "ui:results/request-tip": {
+      "key": "ui:results/request-tip",
+      "id": "description-ui-results-request-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a1131d5b37873d71c42fad3ebd8dd1c999b90cc99890be2f1006fcf32f4802cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} wants {item}. Find it later on the road, then come back to this stage with it: win here with {name} standing and their trust full, hand it over and they join the caravan.",
+        "context": "wanderer request tap tip"
+      }
+    },
+    "ui:results/retreat-line": {
+      "key": "ui:results/retreat-line",
+      "id": "description-ui-results-retreat-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c2b0a64eb33d9cf73ea00fa6f609ad66760854b5c33f385a61847cca68ff50c5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You fall back with part of your spoils, safer than risking the whole party. The stage is yours to retry.",
+        "context": "results line after a retreat"
+      }
+    },
+    "ui:results/retreated": {
+      "key": "ui:results/retreated",
+      "id": "description-ui-results-retreated",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e9fe1824ed173d99085ab679df78819264ab6f8279c8ad6a4ddca9602e2836f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "RETREATED",
+        "context": "results title after a retreat"
+      }
+    },
+    "ui:results/retry": {
+      "key": "ui:results/retry",
+      "id": "description-ui-results-retry",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:67bca2b3b76a2e2a018f918e73023dcda552b19a35447a5daf42392a803a2614",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Retry",
+        "context": "results footer button"
+      }
+    },
+    "ui:results/skill-find": {
+      "key": "ui:results/skill-find",
+      "id": "description-ui-results-skill-find",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:df1dcefef51c1fbbe437fa420305225a9ccd0056a4ba42a66492109350cb2136",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill find",
+        "context": "results row"
+      }
+    },
+    "ui:results/skill-find-value": {
+      "key": "ui:results/skill-find-value",
+      "id": "description-ui-results-skill-find-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:19fd7bd23545f062c0975325abad9602a8c958a9f9ecbb4b8fbb52e1b1e1dbc3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} SP each",
+        "context": "skill points each hero found"
+      }
+    },
+    "ui:results/slot-unlocked": {
+      "key": "ui:results/slot-unlocked",
+      "id": "description-ui-results-slot-unlocked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e8179c4e8dcc47299bf90eb42a3517ee9466b250d0debb9d37fa7e13331d440a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ability slot unlocked",
+        "context": "results row"
+      }
+    },
+    "ui:results/spent": {
+      "key": "ui:results/spent",
+      "id": "description-ui-results-spent",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a74de00ff9fd82be139b01e2235a2bf8afad7a3281a10f090cfef97cd32681ef",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spent",
+        "context": "Well Rested used up"
+      }
+    },
+    "ui:results/split": {
+      "key": "ui:results/split",
+      "id": "description-ui-results-split",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30760977591cb1c750e2927a6635b0c5fed0fd701970c0a35c58be9ad5297968",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{atk} atk · {sup} sup",
+        "context": "a hero's combo points, attacking and supporting"
+      }
+    },
+    "ui:results/split-atk": {
+      "key": "ui:results/split-atk",
+      "id": "description-ui-results-split-atk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c600dd478f31bc4309ad48c554833e9d246efa8fd9f34123373f976fea92a4c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{atk} atk",
+        "context": "a hero's combo points, attacking only"
+      }
+    },
+    "ui:results/split-sup": {
+      "key": "ui:results/split-sup",
+      "id": "description-ui-results-split-sup",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:09929197114e1874ba4d9e6bdc9351dde7392d8f08ccfe2f132fd67286c84cdc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{sup} sup",
+        "context": "a hero's combo points, supporting only"
+      }
+    },
+    "ui:results/survived": {
+      "key": "ui:results/survived",
+      "id": "description-ui-results-survived",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b3e05a8e2df434af00762e5ad1325ac51ab95180249a2b428ce215aea7177729",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Survived {n} waves",
+        "context": "Crucible results; {n} is a number"
+      }
+    },
+    "ui:results/survived-one": {
+      "key": "ui:results/survived-one",
+      "id": "description-ui-results-survived-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b31155b3031fd04282ce49ba7129b9689d44dc3cc52890647e24ccf211165dc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Survived {n} wave",
+        "context": "Crucible results, one wave"
+      }
+    },
+    "ui:results/tame-about": {
+      "key": "ui:results/tame-about",
+      "id": "description-ui-results-tame-about",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:08d909ed7805245d25ec8d33a9c458fb270b8c1911bb58314e9b5b6e87055f2f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lv {n} · fights on its own with the Pincer keyword. No gear or skills; grows slowly (max Lv {max}).",
+        "context": "tame offer note"
+      }
+    },
+    "ui:results/tame-asks": {
+      "key": "ui:results/tame-asks",
+      "id": "description-ui-results-tame-asks",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:91af3c1a07b66e4c72e1076a48b0b0d0a7b79ed697b29ad1661348fbcbcdba4b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} wants to join you",
+        "context": "tame offer heading; {name} is the monster"
+      }
+    },
+    "ui:results/tame-declined": {
+      "key": "ui:results/tame-declined",
+      "id": "description-ui-results-tame-declined",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c3f06e4e28b37fdb701508fc6b9551b91eebab76a83bbae7419f989b14c336a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} slips back into the wild.",
+        "context": "tame offer declined"
+      }
+    },
+    "ui:results/to-camp": {
+      "key": "ui:results/to-camp",
+      "id": "description-ui-results-to-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9e54f984e44251e7949018c4b36937a983571e28cf610444470b8e2547d36f6f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "To Camp",
+        "context": "results footer button"
+      }
+    },
+    "ui:results/took-blow": {
+      "key": "ui:results/took-blow",
+      "id": "description-ui-results-took-blow",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1c85c719e0db2edf4d1c30fe3ccbcecdaae76b6f68535dae54181c719d652f18",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{target} took a blow",
+        "context": "last hit row"
+      }
+    },
+    "ui:results/top-supporter": {
+      "key": "ui:results/top-supporter",
+      "id": "description-ui-results-top-supporter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ebe5ce731a39dfd862a835e5de7ed3424acc3ae9eed946203389249ba9b7beb7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Top supporter",
+        "context": "results row"
+      }
+    },
+    "ui:results/top-supporter-value": {
+      "key": "ui:results/top-supporter-value",
+      "id": "description-ui-results-top-supporter-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:113d7192bf8c2bcf675b50a79b3ac13c0b8f6a2b69b417fe5869f91c84d9d05a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} · {n} pts",
+        "context": "top supporter row value"
+      }
+    },
+    "ui:results/trap-hit": {
+      "key": "ui:results/trap-hit",
+      "id": "description-ui-results-trap-hit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bcb01d1fe8a69f798c089dad5399d31abc82f5e2094bd38132b947734573337e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A trap hit {target}",
+        "context": "last hit row"
+      }
+    },
+    "ui:results/true-wound": {
+      "key": "ui:results/true-wound",
+      "id": "description-ui-results-true-wound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0b72174b8ab4748cc25f9934a7d8ecd4f17f07dd26cbc24b6f2a4890b0b95bb8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} took a true wound",
+        "context": "results row; {name} is a hero"
+      }
+    },
+    "ui:results/true-wound-value": {
+      "key": "ui:results/true-wound-value",
+      "id": "description-ui-results-true-wound-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:34011264ea2914421f7d6713863b247d6290e5c89e4fc380b30b2c4b928979f3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "max HP {badge} · a settlement heals it",
+        "context": "true wound row value; {badge} is the max HP cut"
+      }
+    },
+    "ui:results/trust-ended": {
+      "key": "ui:results/trust-ended",
+      "id": "description-ui-results-trust-ended",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8fbbd245e84743962c4218c3647fb487e1082afd8d95693e555bf1dc35e68726",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ended at {n} / {max}.",
+        "context": "wanderer trust gauge tap tip"
+      }
+    },
+    "ui:results/try-again": {
+      "key": "ui:results/try-again",
+      "id": "description-ui-results-try-again",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d31eb54c3c5463bfa0d6c8079d19f5bdc87e13707d7cea00a394983da86e5e28",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "TRY AGAIN",
+        "context": "drill results title, a lost drill"
+      }
+    },
+    "ui:results/victory": {
+      "key": "ui:results/victory",
+      "id": "description-ui-results-victory",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e2d13e92417ca9ee9df482db9fe4fc59deb5be66f6d90a34b4da31b53840e631",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "VICTORY",
+        "context": "results title, a won battle or the first drill"
+      }
+    },
+    "ui:results/wanderer-left": {
+      "key": "ui:results/wanderer-left",
+      "id": "description-ui-results-wanderer-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1d5db4550474f7309f1a6e5fd1ebb4ceb8483b57d8ce4124ab8ff7521cfe9ddd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The wandering {name} goes on their way",
+        "context": "wanderer row, not joined"
+      }
+    },
+    "ui:results/well-rested": {
+      "key": "ui:results/well-rested",
+      "id": "description-ui-results-well-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fbeecfa3cd10123d567a77363b7913e986df8f2ce752ce27469d6648608b22bd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Well Rested",
+        "context": "carried tile"
+      }
+    },
+    "ui:results/will-return": {
+      "key": "ui:results/will-return",
+      "id": "description-ui-results-will-return",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:23376eb96e2ce7a8d4082a592ac868dda50f086f616430ec7399360321537f7a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Will return",
+        "context": "fallen hero row value"
+      }
+    },
+    "ui:results/withdraw-line": {
+      "key": "ui:results/withdraw-line",
+      "id": "description-ui-results-withdraw-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f009ec6c36e1e98681cea1a765edb0baa9177a644fc5608927222a47f1dfb71f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing is lost. Everyone recovers, and the road goes on.",
+        "context": "withdrawal results line"
+      }
+    },
+    "ui:results/won-by-trust": {
+      "key": "ui:results/won-by-trust",
+      "id": "description-ui-results-won-by-trust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c3c26f76b69776bfab7f29765561e10fab219f70d281d17fab4d0e49bdf02052",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Won by trust",
+        "context": "wanderer joined row value"
+      }
+    },
+    "ui:results/wounds-carry": {
+      "key": "ui:results/wounds-carry",
+      "id": "description-ui-results-wounds-carry",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1cae3755f827440cb476b0cc05ffde8700c070e66e1e6942c9e75ae28ac61c32",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wounds carry to the next battle until you camp or reach a settlement.",
+        "context": "carried box note"
+      }
+    },
+    "ui:results/xp-each": {
+      "key": "ui:results/xp-each",
+      "id": "description-ui-results-xp-each",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9e584c24f2f97727244eb65b6f76027480ad1a9ed8a4f8781e82fa23dd685684",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "XP each",
+        "context": "results tile"
+      }
+    },
+    "ui:results/xp-each-value": {
+      "key": "ui:results/xp-each-value",
+      "id": "description-ui-results-xp-each-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:839d22e08d3b3155b082d6774b8dddf95051e06ce1b772af9d6b3c59ecd516e5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} each",
+        "context": "XP each hero earned"
+      }
+    },
+    "ui:results/your-hero": {
+      "key": "ui:results/your-hero",
+      "id": "description-ui-results-your-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e41bb145fbf77fd4d4daea78f8b67f9fd35c1cbe1854d474de1cbed394461f69",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your hero",
+        "context": "last hit target when the hero is unknown"
+      }
+    },
     "ui:save/failed": {
       "key": "ui:save/failed",
       "id": "description-ui-save-failed",

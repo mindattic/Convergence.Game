@@ -78,7 +78,7 @@ namespace Convergence.App
         private void BuildBattle(VisualElement root, VisualElement col, ContentDb c)
         {
             Ui.El("", col).style.height = Space.S48;
-            var title = Headline(report.Victory ? "VICTORY" : report.Retreated ? "RETREATED" : report.Escaped ? "ESCAPED" : "DEFEAT",
+            var title = Headline(UiText.Get(report.Victory ? "results/victory" : report.Retreated ? "results/retreated" : report.Escaped ? "results/escaped" : "results/defeat"),
                 report.Victory ? Palette.Gold : Palette.Bad, "results-title", col);
             Subhead(NameOf(c, report, stageId), col);
             reveals.Add(App.StartCoroutine(TitleCue(title, report.Victory)));
@@ -92,30 +92,30 @@ namespace Convergence.App
             if (report.Victory)
             {
                 if (!onRoad && report.MedicHealed > 0) // GG-T2058: the wagon patches after every win, not just on the road
-                    Ui.MenuRow("Medic Wagon", $"+{report.MedicHealed} HP", null, list).WithKindIcon(RowKind.Station).name = "results-medic";
+                    Ui.MenuRow(UiText.Get("results/medic"), UiText.Get("results/hp-gain", ("n", report.MedicHealed)), null, list).WithKindIcon(RowKind.Station).name = "results-medic";
                 // GG-T514: milestones, unlocks and decisions (a joining hero, a tame or wanderer offer) lead the list, so a
                 // player tapping on past the results still sees them; the loot grid and its Teach card follow.
-                if (report.CampaignComplete) Ui.MenuRow("Campaign complete", "New Game+ unlocked at camp", null, list).WithKindIcon(RowKind.NewGamePlus).Q<Label>("label").AddToClassList("gold");
+                if (report.CampaignComplete) Ui.MenuRow(UiText.Get("results/campaign-complete"), UiText.Get("results/ngp-unlocked"), null, list).WithKindIcon(RowKind.NewGamePlus).Q<Label>("label").AddToClassList("gold");
                 if (report.Milestone != null) // GG-T301: a theme's first full clear
-                    Ui.MenuRow($"{report.Milestone} cleared", "Milestone: " + (c.TryItem(report.MilestoneItem)?.Name ?? report.MilestoneItem), null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(report.MilestoneItem)).name = "results-milestone";
-                if (report.UnlockedStage != null) Ui.MenuRow("New stage unlocked", report.UnlockedStage, null, list).WithKindIcon(RowKind.Stage).Q<Label>("value").AddToClassList("gold");
+                    Ui.MenuRow(UiText.Get("results/milestone-cleared", ("name", report.Milestone)), UiText.Get("results/milestone", ("item", c.TryItem(report.MilestoneItem)?.Name ?? report.MilestoneItem)), null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(report.MilestoneItem)).name = "results-milestone";
+                if (report.UnlockedStage != null) Ui.MenuRow(UiText.Get("results/new-stage"), report.UnlockedStage, null, list).WithKindIcon(RowKind.Stage).Q<Label>("value").AddToClassList("gold");
                 if (report.UnlockedRegion != null) // GG-T2984: the boss fell, the next region opens
                 {
-                    var opened = Ui.MenuRow("New region open", report.UnlockedRegion, null, list).WithKindIcon(RowKind.Stage);
+                    var opened = Ui.MenuRow(UiText.Get("results/new-region"), report.UnlockedRegion, null, list).WithKindIcon(RowKind.Stage);
                     opened.name = "result-region-open";
                     opened.Q<Label>("value").AddToClassList("gold");
-                    Ui.TapTip(opened, new GlossaryEntry { Id = "region-open", Term = "New region", Text = "You beat this region's boss: the next region's road is open. Walk on from the end of this one." });
+                    Ui.TapTip(opened, new GlossaryEntry { Id = "region-open", Term = UiText.Get("results/new-region-term"), Text = UiText.Get("results/new-region-tip") });
                 }
                 if (report.CampKitsEarned > 0) // GG-T2740 (§34.3): a milestone, the region's free kit or a replay drop
-                    Ui.MenuRow(report.CampKitsEarned == 1 ? "Camp Kit found" : $"{report.CampKitsEarned} Camp Kits found", $"{CampKits.Count(App.Save)} of {CampKits.Cap} held", null, list)
+                    Ui.MenuRow(UiText.Get(report.CampKitsEarned == 1 ? "results/camp-kits-one" : "results/camp-kits", ("n", report.CampKitsEarned)), UiText.Get("results/camp-kits-held", ("n", CampKits.Count(App.Save)), ("max", CampKits.Cap)), null, list)
                         .WithKindIcon(RowKind.Station, Art.UiIcon("hub-inn")).name = "results-camp-kit";
-                if (report.NewSlots > 0) Ui.MenuRow("Ability slot unlocked", $"+{report.NewSlots}", null, list).WithKindIcon(RowKind.Ability).Q<Label>("label").AddToClassList("good");
+                if (report.NewSlots > 0) Ui.MenuRow(UiText.Get("results/slot-unlocked"), $"+{report.NewSlots}", null, list).WithKindIcon(RowKind.Ability).Q<Label>("label").AddToClassList("good");
                 foreach (var g in report.GuestsJoined)
-                    Ui.MenuRow($"{c.Class(g).Name} joins the caravan", "New hero", null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("good");
+                    Ui.MenuRow(UiText.Get("results/joins", ("name", c.Class(g).Name)), UiText.Get("results/new-hero"), null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("good");
                 // GG-T537: a vendor whose story beat is this clear arrives at Camp (its join scene plays on the way there).
                 foreach (var arrival in CampUnlocks.Arrivals(c, App.Save, stageId))
                 {
-                    var ar = Ui.MenuRow(arrival, "At Camp", null, list);
+                    var ar = Ui.MenuRow(arrival, UiText.Get("results/at-camp"), null, list);
                     ar.name = "results-arrival";
                     ar.KindIcon(RowKind.Npc);
                     ar.Q<Label>("label").AddToClassList("good");
@@ -123,17 +123,17 @@ namespace Convergence.App
                 foreach (var offer in report.TameOffers) TameOfferBlock(offer, c, list); // GG-T303
                 if (report.WandererJoined) WandererRow(report, c, list, true); // GG-T342, GG-T2712
                 RevealItems(report.Items, c, list, true);
-                if (report.AutoSold > 0) Ui.MenuRow("Stack full, extras sold", SoldCount(report.AutoSold), null, list).KindIcon(RowKind.Shop);
+                if (report.AutoSold > 0) Ui.MenuRow(UiText.Get("results/auto-sold"), SoldCount(report.AutoSold), null, list).KindIcon(RowKind.Shop);
                 // GG-T623, GG-T676, GG-T1927: the mana left in the pool settles into Dust; the row says how much came from there.
                 if (report.DustEarned > 0)
                     Ui.MenuRow(DustEconomy.DustName, report.ManaDust > 0
-                        ? $"+{Ui.Count(report.DustEarned)} ({Ui.Count(report.ManaDust)} from unspent mana)"
+                        ? UiText.Get("results/dust-mana", ("n", Ui.Count(report.DustEarned)), ("mana", Ui.Count(report.ManaDust)))
                         : $"+{Ui.Count(report.DustEarned)}", null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(DustEconomy.DustId)).name = "results-dust";
                 TicketsRow(list);
                 // GG-T1811: what a milestone or a Halcyon find paid in place of the retired Mana Orb.
                 if (report.BonusRewards.Count > 0)
                 {
-                    var bonusRow = Ui.MenuRow("Bonus", string.Join(" · ", report.BonusRewards), null, list);
+                    var bonusRow = Ui.MenuRow(UiText.Get("results/bonus"), string.Join(" · ", report.BonusRewards), null, list);
                     bonusRow.name = "results-bonus";
                     bonusRow.KindIcon(RowKind.Item);
                     bonusRow.Q<Label>("label")?.AddToClassList("gold");
@@ -141,22 +141,22 @@ namespace Convergence.App
                 NextAbilityRows(c, list);
                 // Higher difficulty, greater rewards (GG-T309): name the dial the gold, XP and drops above were scaled by.
                 if (report.Difficulty > Convergence.Core.Battle.DifficultyTable.Neutral)
-                    Ui.MenuRow($"Difficulty {report.Difficulty}", "rewards " + Convergence.Core.Battle.DifficultyTable.RewardLabel(report.Difficulty), null, list).WithKindIcon(RowKind.Settings).name = "results-difficulty";
+                    Ui.MenuRow(UiText.Get("results/difficulty", ("n", report.Difficulty)), UiText.Get("results/difficulty-rewards", ("rewards", Convergence.Core.Battle.DifficultyTable.RewardLabel(report.Difficulty))), null, list).WithKindIcon(RowKind.Settings).name = "results-difficulty";
                 if (comboTile) TurnsRow(list);
                 ComboRows(c, list, !comboTile);
                 BondRows(c, list);
-                if (Features.Bounties && report.BountyProgress != null) Ui.MenuRow("Bounty", report.BountyProgress, null, list).KindIcon(RowKind.Bounty);
-                foreach (var note in report.QuestProgress) Ui.MenuRow("Quest", note, null, list).KindIcon(RowKind.Quest);
+                if (Features.Bounties && report.BountyProgress != null) Ui.MenuRow(UiText.Get("results/bounty"), report.BountyProgress, null, list).KindIcon(RowKind.Bounty);
+                foreach (var note in report.QuestProgress) Ui.MenuRow(UiText.Get("results/quest"), note, null, list).KindIcon(RowKind.Quest);
             }
             else
             {
-                var t = Ui.Para(report.Retreated ? "You fall back with part of your spoils, safer than risking the whole party. The stage is yours to retry." :
-                    report.Escaped ? "Your party slips away in the smoke. Wounds remain, and there are no rewards." :
-                    "Your party falls back to camp and recovers. You lose the gold and loot, but every hero keeps the experience they earned. The stage is yours to retry.", list);
+                var t = Ui.Para(report.Retreated ? UiText.Get("results/retreat-line") :
+                    report.Escaped ? UiText.Get("results/escape-line") :
+                    UiText.Get("results/defeat-line"), list);
                 t.style.whiteSpace = WhiteSpace.Normal;
                 if (report.Retreated) RevealItems(report.Items, c, list, false);
                 if (!report.Retreated && !report.Escaped && report.XpEach > 0)
-                    Ui.MenuRow("Hard-won experience", $"+{report.XpEach} each", null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("cur-xp")).name = "defeat-xp";
+                    Ui.MenuRow(UiText.Get("results/defeat-xp"), UiText.Get("results/xp-each-value", ("n", report.XpEach)), null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("cur-xp")).name = "defeat-xp";
                 NextAbilityRows(c, list);
                 if (report.Retreated && comboTile) TurnsRow(list);
                 if (!report.Retreated) TurnsRow(list);
@@ -170,7 +170,7 @@ namespace Convergence.App
                 string gid = Convergence.Core.Battle.ClutchPlays.GlossaryId(play);
                 string term = c.TryTerm(gid)?.Term;
                 string move = string.IsNullOrEmpty(term) ? play.ToString() : term.StartsWith("Clutch Play: ", System.StringComparison.Ordinal) ? term.Substring(13) : term;
-                var cr = Ui.MenuRow($"{c.Class(cpHero).Name}: Clutch play", $"{move} · +{Convergence.Core.Rules.Formulas.ClutchPlaySkillPoints} SP", null, list).WithKindIcon(RowKind.Hero, cpHero);
+                var cr = Ui.MenuRow(UiText.Get("results/clutch", ("name", c.Class(cpHero).Name)), UiText.Get("results/clutch-value", ("move", move), ("sp", Convergence.Core.Rules.Formulas.ClutchPlaySkillPoints)), null, list).WithKindIcon(RowKind.Hero, cpHero);
                 cr.name = "results-clutch-play";
                 cr.Q<Label>("label")?.AddToClassList("gold");
                 Ui.TapTip(cr, gid, acts: false);
@@ -178,7 +178,7 @@ namespace Convergence.App
             // GG-T2859 (GG-T2829 c): a replayed clear's rare skill find, beside the clutch plays; tap explains skill points.
             if (report.SkillFindEach > 0)
             {
-                var sf = Ui.MenuRow("Skill find", $"+{report.SkillFindEach} SP each", null, list).WithKindIcon(RowKind.Hero);
+                var sf = Ui.MenuRow(UiText.Get("results/skill-find"), UiText.Get("results/skill-find-value", ("n", report.SkillFindEach)), null, list).WithKindIcon(RowKind.Hero);
                 sf.name = "results-skill-find";
                 sf.Q<Label>("label")?.AddToClassList("gold");
                 Ui.TapTip(sf, "skill-points", acts: false);
@@ -188,23 +188,23 @@ namespace Convergence.App
             {
                 var wh = App.Save.Hero(w);
                 if (wh == null || c.TryClass(w) == null) continue;
-                var wr = Ui.MenuRow($"{c.Class(w).Name} took a true wound", $"max HP {TrueWoundUi.Badge(wh.TrueWounds)} · a settlement heals it", null, list).WithKindIcon(RowKind.Hero, w);
+                var wr = Ui.MenuRow(UiText.Get("results/true-wound", ("name", c.Class(w).Name)), UiText.Get("results/true-wound-value", ("badge", TrueWoundUi.Badge(wh.TrueWounds))), null, list).WithKindIcon(RowKind.Hero, w);
                 wr.name = "results-true-wound";
                 wr.Q<Label>("label").AddToClassList("bad");
                 TrueWoundUi.Tip(wr, c, wh, Progression.Preview(c, wh).MaxHp);
             }
             // A guest down at the end isn't lost (GG-T114): they'll be met on this stage again.
             foreach (var g in report.GuestsFell)
-                Ui.MenuRow($"{c.Class(g).Name} fell in battle", "Will return", null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("dim");
+                Ui.MenuRow(UiText.Get("results/fell", ("name", c.Class(g).Name)), UiText.Get("results/will-return"), null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("dim");
             // A wanderer who fell, saw a defeat or didn't trust the party fully goes back to the road: still out there to be
             // met again (GG-T342, GG-T2712).
             if (report.Wanderer != null && !report.WandererJoined && App.Save.Hero(report.Wanderer) == null && c.TryClass(report.Wanderer) != null)
                 WandererRow(report, c, list, false);
             foreach (var g in report.GuestsLost) // permadeath only (a future Ironman mode), never in the normal game
-                Ui.MenuRow($"{c.Class(g).Name} fell in battle", "Gone for good", null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("bad");
+                Ui.MenuRow(UiText.Get("results/fell", ("name", c.Class(g).Name)), UiText.Get("results/gone"), null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("bad");
 
             bool ending = Story.EndingDue(c, App.Save, report.Victory, stageId); // GG-T2933: the storyline's End
-            if (ending) Ui.Para("The road ahead is quiet, for now. Continue to see how the story closes.", list, "gold").style.whiteSpace = WhiteSpace.Normal;
+            if (ending) Ui.Para(UiText.Get("results/ending-line"), list, "gold").style.whiteSpace = WhiteSpace.Normal;
             // GG-T1786 (travel, §28): To Camp on the road sets up camp (the mana carried is let go), then goes to Camp; Next
             // battle stays on the road. GG-T513: one primary, on the right; To Camp steps back to a plain button beside it.
             // Every exit to camp reads "To Camp" (COPY_STYLE §4); only the ending's exit, which plays the closing, reads
@@ -226,11 +226,11 @@ namespace Convergence.App
             bool exitPrimary = nextId == null && nextBeat == null && !canRetry;
             if (!report.Victory && !report.Retreated && !report.Escaped && report.LastHits.Count > 0) LastHitsBlock(c, col);
             var footer = Ui.Footer(col, "results-footer");
-            var cont = FooterButton(ending || home != null ? "Continue" : "To Camp", ending || home != null ? RowKind.Enter : RowKind.Station, () => { if (continued) return; continued = true; onContinue(); }, exitPrimary, footer);
+            var cont = FooterButton(UiText.Get(ending || home != null ? "common/continue" : "results/to-camp"), ending || home != null ? RowKind.Enter : RowKind.Station, () => { if (continued) return; continued = true; onContinue(); }, exitPrimary, footer);
             cont.name = "continue";
-            if (nextId != null) FooterButton("Next entry", RowKind.Enter, () => StageLauncher.Launch(nextId, true), true, footer).name = "next";
+            if (nextId != null) FooterButton(UiText.Get("results/next-entry"), RowKind.Enter, () => StageLauncher.Launch(nextId, true), true, footer).name = "next";
             else if (nextBeat != null)
-                FooterButton("Next entry", RowKind.Enter, () =>
+                FooterButton(UiText.Get("results/next-entry"), RowKind.Enter, () =>
                 {
                     if (continued) return;
                     continued = true;
@@ -238,30 +238,30 @@ namespace Convergence.App
                     nextBeat();
                 }, true, footer).name = "next";
             // GG-T749: named "retry" (tools/playthrough_sim.py looks for that name).
-            if (canRetry) FooterButton("Retry", RowKind.NewGamePlus, () => StageLauncher.Launch(stageId, true), true, footer).name = "retry";
+            if (canRetry) FooterButton(UiText.Get("results/retry"), RowKind.NewGamePlus, () => StageLauncher.Launch(stageId, true), true, footer).name = "retry";
             // GG-T2626: a won region stage can be fought again at once for its drops (a replay, GG-T2625); never primary.
             bool canReplay = report.Victory && !ending && !report.Escaped && home != null && c.TryStage(stageId) != null;
-            if (canReplay) FooterButton("Replay", RowKind.NewGamePlus, () => { if (continued) return; continued = true; StageLauncher.Launch(stageId, true); }, false, footer).name = "replay";
+            if (canReplay) FooterButton(UiText.Get("results/replay"), RowKind.NewGamePlus, () => { if (continued) return; continued = true; StageLauncher.Launch(stageId, true); }, false, footer).name = "replay";
             // GG-T2993: chain hunting (Bravely Default II): a won road encounter can hunt on at the same spot, one more wave of
             // its game, each link paying more XP; never primary (Continue back to the road is the safe exit).
             var huntable = report.Victory ? RegionTravelScreen.Huntable(c, stageId) : null;
             if (huntable != null)
             {
                 int bonus = (int)System.Math.Round((RoadBattles.ChainXp(huntable.Chain + 1) - 1f) * 100f);
-                var hunt = FooterButton($"Keep hunting +{bonus}% XP", RowKind.Enter, () =>
+                var hunt = FooterButton(UiText.Get("results/keep-hunting", ("pct", bonus)), RowKind.Enter, () =>
                 {
                     if (continued) return;
                     if (!RegionTravelScreen.KeepHunting(c, huntable)) { App.Toast(UiText.Get("hunt/no-game")); return; }
                     continued = true;
                 }, false, footer);
                 hunt.name = "keep-hunting";
-                Ui.TapTip(hunt, new GlossaryEntry { Id = "keep-hunting", Term = "Keep hunting", Text = $"Stay on this spot and hunt on: one more wave of its game, no walking. Each wave in a row pays {(int)(RoadBattles.ChainXpStep * 100)}% more XP (up to +{(int)(RoadBattles.ChainXpCap * 100)}%). Wounds carry from fight to fight, and the party can carry {RoadBattles.CarryLimit(App.Save)} meat home as Food a chain." }, true);
+                Ui.TapTip(hunt, new GlossaryEntry { Id = "keep-hunting", Term = UiText.Get("results/keep-hunting-term"), Text = UiText.Get("results/keep-hunting-tip", ("step", (int)(RoadBattles.ChainXpStep * 100)), ("cap", (int)(RoadBattles.ChainXpCap * 100)), ("carry", RoadBattles.CarryLimit(App.Save))) }, true);
                 if (report.Meat > 0)
                 {
-                    var meat = Ui.MenuRow("Meat", $"+{huntable.MeatCarried} Food" + (huntable.MeatLeft > 0 ? $" · {huntable.MeatLeft} left behind" : ""), null, list);
+                    var meat = Ui.MenuRow(UiText.Get("results/meat"), UiText.Get(huntable.MeatLeft > 0 ? "results/meat-food-left" : "results/meat-food", ("n", huntable.MeatCarried), ("left", huntable.MeatLeft)), null, list);
                     meat.name = "hunt-meat";
                     if (huntable.MeatLeft > 0) meat.Q<Label>("value").AddToClassList("warn");
-                    Ui.TapTip(meat, new GlossaryEntry { Id = "hunt-meat", Term = "Meat", Text = $"Game yields meat, carried home as Food: up to {RoadBattles.CarryLimit(App.Save)} a hunting chain ({RoadBattles.CarryPerHero} per hero). Anything over that is left behind." });
+                    Ui.TapTip(meat, new GlossaryEntry { Id = "hunt-meat", Term = UiText.Get("results/meat"), Text = UiText.Get("results/meat-tip", ("carry", RoadBattles.CarryLimit(App.Save)), ("each", RoadBattles.CarryPerHero)) });
                 }
             }
 
@@ -279,17 +279,17 @@ namespace Convergence.App
         {
             var w = Ui.Panel(col, null, false, "results-last-hits");
             Ui.Margin(w, top: Space.S16);
-            Ui.Section("What ended the battle", w);
+            Ui.Section(UiText.Get("results/last-hits"), w);
             int i = 0;
             foreach (var hit in report.LastHits)
             {
-                string target = c.TryClass(hit.TargetClass)?.Name ?? "Your hero";
+                string target = c.TryClass(hit.TargetClass)?.Name ?? UiText.Get("results/your-hero");
                 string with = c.TryAbility(hit.AbilityId)?.Name;
-                string label = hit.BuffId != null ? $"{c.TryBuff(hit.BuffId)?.Name ?? "A status"} hit {target}"
-                    : hit.Trap ? $"A trap hit {target}"
-                    : hit.AttackerClass == null ? (with != null ? $"{with} hit {target}" : $"{target} took a blow")
-                    : $"{c.TryClass(hit.AttackerClass)?.Name ?? "A foe"} hit {target}" + (with != null ? $" with {with}" : "");
-                var row = Ui.MenuRow(label, $"{Ui.Count(hit.Amount)} HP" + (hit.Knockout ? " · Down" : ""), null, w);
+                string label = hit.BuffId != null ? UiText.Get("results/hit", ("who", c.TryBuff(hit.BuffId)?.Name ?? UiText.Get("results/a-status")), ("target", target))
+                    : hit.Trap ? UiText.Get("results/trap-hit", ("target", target))
+                    : hit.AttackerClass == null ? (with != null ? UiText.Get("results/hit", ("who", with), ("target", target)) : UiText.Get("results/took-blow", ("target", target)))
+                    : UiText.Get(with != null ? "results/hit-with" : "results/hit", ("who", c.TryClass(hit.AttackerClass)?.Name ?? UiText.Get("results/a-foe")), ("target", target), ("with", with));
+                var row = Ui.MenuRow(label, UiText.Get(hit.Knockout ? "results/hit-hp-down" : "results/hit-hp", ("n", Ui.Count(hit.Amount))), null, w);
                 row.name = "results-last-hit-" + i++;
                 if (hit.AttackerClass != null) row.KindIcon(RowKind.Hero, hit.AttackerClass);
                 else if (hit.BuffId != null) row.KindIcon(RowKind.Status, hit.BuffId);
@@ -333,14 +333,14 @@ namespace Convergence.App
             var w = Ui.Panel(col, null, false, "results-summary");
             Ui.Margin(w, top: Space.S32);
             var row = Ui.El("row", w);
-            Tile(row, Art.UiIcon("cur-gold"), "+" + Ui.Gold(report.Gold), "Gold", "gold", "results-gold");
-            if (report.XpEach > 0) Tile(row, Art.UiIcon("cur-xp"), $"+{report.XpEach}", "XP each", null, "results-xp");
-            if (report.PassXp > 0) Tile(row, Art.UiIcon("cur-xp"), $"+{report.PassXp}", "Pass XP", "gold", "results-pass-xp");
+            Tile(row, Art.UiIcon("cur-gold"), "+" + Ui.Gold(report.Gold), UiText.Get("results/gold"), "gold", "results-gold");
+            if (report.XpEach > 0) Tile(row, Art.UiIcon("cur-xp"), $"+{report.XpEach}", UiText.Get("results/xp-each"), null, "results-xp");
+            if (report.PassXp > 0) Tile(row, Art.UiIcon("cur-xp"), $"+{report.PassXp}", UiText.Get("results/pass-xp"), "gold", "results-pass-xp");
             if (comboTile)
-                Tile(row, Art.UiIcon("battle-perform"), $"{report.BestComboRank} · {report.BestComboScore}", "Best combo",
+                Tile(row, Art.UiIcon("battle-perform"), $"{report.BestComboRank} · {report.BestComboScore}", UiText.Get("results/best-combo"),
                     report.BestComboRank >= Convergence.Core.Battle.ComboRank.S ? "gold" : "good", "results-best-combo");
             else if (report.TurnsLabel().Length > 0)
-                Tile(row, Art.UiIcon("battle-turn-start"), report.TurnsLabel(), "Battle length", null, "results-turns");
+                Tile(row, Art.UiIcon("battle-turn-start"), report.TurnsLabel(), UiText.Get("results/battle-length"), null, "results-turns");
         }
 
         /// <summary>GG-T1969 (§28, GG-T1786): on the road, what the next battle starts with: the party's HP and the party
@@ -348,7 +348,7 @@ namespace Convergence.App
         private void CarriedBox(ContentDb c, VisualElement col)
         {
             var w = Ui.Panel(col, null, false, "results-carried");
-            Ui.Section("Carried to next battle", w);
+            Ui.Section(UiText.Get("results/carried"), w);
             var row = Ui.El("row", w);
             int hp = 0, max = 0;
             foreach (var id in App.Save.Party)
@@ -359,23 +359,23 @@ namespace Convergence.App
                 max += m;
                 hp += h.Hp <= 0 ? m : Mathf.Min(h.Hp, m); // a full hero reads Hp 0 in the save
             }
-            if (max > 0) Tile(row, Art.UiIcon("stat-hp"), $"{Ui.Count(hp)}/{Ui.Count(max)}", "Party HP", hp < max ? "warn" : "good", "travel-hp");
-            Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedMana), "Mana", report.CarriedMana > 0 ? null : "dim", "travel-mana");
-            if (report.MedicHealed > 0) Tile(row, Art.UiIcon("station-caravan"), $"+{report.MedicHealed} HP", "Medic Wagon", "good", "travel-medic");
+            if (max > 0) Tile(row, Art.UiIcon("stat-hp"), $"{Ui.Count(hp)}/{Ui.Count(max)}", UiText.Get("results/party-hp"), hp < max ? "warn" : "good", "travel-hp");
+            Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedMana), UiText.Get("mint/mana"), report.CarriedMana > 0 ? null : "dim", "travel-mana");
+            if (report.MedicHealed > 0) Tile(row, Art.UiIcon("station-caravan"), UiText.Get("results/hp-gain", ("n", report.MedicHealed)), UiText.Get("results/medic"), "good", "travel-medic");
             if (report.WellRestedLeft >= 0) // GG-T2680: this stage spent one; what's left of a night at an Inn
             {
-                Tile(row, Art.UiIcon("hub-inn"), report.WellRestedLeft > 0 ? $"{report.WellRestedLeft} left" : "Spent",
-                    "Well Rested", report.WellRestedLeft > 0 ? "good" : "dim", "travel-well-rested");
+                Tile(row, Art.UiIcon("hub-inn"), report.WellRestedLeft > 0 ? UiText.Get("results/left", ("n", report.WellRestedLeft)) : UiText.Get("results/spent"),
+                    UiText.Get("results/well-rested"), report.WellRestedLeft > 0 ? "good" : "dim", "travel-well-rested");
                 Ui.TapTip(row.Q("travel-well-rested"), "well-rested", acts: false);
             }
             if (report.Malnourished) // GG-T2983
             {
-                var hungry = Ui.Para("The party is Malnourished: every stat is lower until it eats at a camp or an Inn.", w, "warn");
+                var hungry = Ui.Para(UiText.Get("results/malnourished-line"), w, "warn");
                 hungry.name = "travel-malnourished";
                 hungry.style.whiteSpace = WhiteSpace.Normal;
-                Ui.TapTip(hungry, new GlossaryEntry { Id = "malnourished", Term = "Malnourished", Text = $"{Meals.MalnourishedAfter} battles without a meal: every hero fights with -2 to each stat. Rest at a camp with Food, or at an Inn, to eat." });
+                Ui.TapTip(hungry, new GlossaryEntry { Id = "malnourished", Term = UiText.Get("results/malnourished"), Text = UiText.Get("results/malnourished-tip", ("n", Meals.MalnourishedAfter)) });
             }
-            Ui.Para("Wounds carry to the next battle until you camp or reach a settlement.", w, "dim").style.whiteSpace = WhiteSpace.Normal;
+            Ui.Para(UiText.Get("results/wounds-carry"), w, "dim").style.whiteSpace = WhiteSpace.Normal;
         }
 
         /// <summary>A summary tile: the icon over the value (heavy, <paramref name="tone"/>) over a dim caption; tiles share
@@ -408,9 +408,9 @@ namespace Convergence.App
         /// keeps however it ended. Again › starts the save's next gauntlet; To Camp goes back to camp.</summary>
         private void BuildCrucible(VisualElement root, VisualElement col, ContentDb c)
         {
-            Headline("CRUCIBLE", Palette.Vfx.Crucible, "results-title", col);
-            Subhead($"Survived {report.CrucibleWaves} wave{(report.CrucibleWaves == 1 ? "" : "s")}", col, "gold").name = "crucible-waves";
-            var best = Subhead(report.CrucibleNewBest ? "New best" : $"Best: {report.CrucibleBest} waves", col, report.CrucibleNewBest ? "good" : null);
+            Headline(UiText.Get("results/crucible"), Palette.Vfx.Crucible, "results-title", col);
+            Subhead(UiText.Get(report.CrucibleWaves == 1 ? "results/survived-one" : "results/survived", ("n", report.CrucibleWaves)), col, "gold").name = "crucible-waves";
+            var best = Subhead(report.CrucibleNewBest ? UiText.Get("results/new-best") : UiText.Get("results/best-waves", ("n", report.CrucibleBest)), col, report.CrucibleNewBest ? "good" : null);
             best.name = "crucible-best";
             if (report.CrucibleNewBest)
             {
@@ -422,27 +422,27 @@ namespace Convergence.App
             var w = Ui.Panel(col, null, true);
             Ui.Margin(w, top: Space.S32);
             var list = Ui.List(w).contentContainer;
-            Ui.Para(report.Victory ? "Every wave falls. The Crucible is silent, and the whole haul is yours." :
-                report.Retreated || report.Escaped ? "Your party steps out of the Crucible with everything it earned, and recovers." :
-                "Your party falls in the Crucible, but keeps every coin, drop and point of experience it earned. Everyone recovers.", list);
-            Ui.MenuRow("Gold banked", "+" + Ui.Gold(report.Gold), null, list).WithKindIcon(RowKind.Shop).Q<Label>("value").AddToClassList("gold");
+            Ui.Para(report.Victory ? UiText.Get("results/crucible-won") :
+                report.Retreated || report.Escaped ? UiText.Get("results/crucible-left") :
+                UiText.Get("results/crucible-fell"), list);
+            Ui.MenuRow(UiText.Get("results/gold-banked"), "+" + Ui.Gold(report.Gold), null, list).WithKindIcon(RowKind.Shop).Q<Label>("value").AddToClassList("gold");
             // GG-T945: the run's own mode's record (Crucible.Commit filled it), not another mode's.
-            Ui.MenuRow("Best haul", Ui.Gold(report.CrucibleBestGold), null, list).WithKindIcon(RowKind.Crucible).name = "crucible-best-gold";
+            Ui.MenuRow(UiText.Get("results/best-haul"), Ui.Gold(report.CrucibleBestGold), null, list).WithKindIcon(RowKind.Crucible).name = "crucible-best-gold";
             TicketsRow(list);
-            Ui.MenuRow("Experience", $"+{report.XpEach} each", null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("cur-xp")).name = "crucible-xp";
-            if (report.PassXp > 0) Ui.MenuRow("Season Pass", $"+{report.PassXp} XP", null, list).WithKindIcon(RowKind.Quest).name = "crucible-pass-xp";
+            Ui.MenuRow(UiText.Get("results/experience"), UiText.Get("results/xp-each-value", ("n", report.XpEach)), null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("cur-xp")).name = "crucible-xp";
+            if (report.PassXp > 0) Ui.MenuRow(UiText.Get("hub/season-pass"), UiText.Get("results/pass-xp-value", ("n", report.PassXp)), null, list).WithKindIcon(RowKind.Quest).name = "crucible-pass-xp";
             NextAbilityRows(c, list);
             TurnsRow(list);
             RevealItems(report.Items, c, list);
-            if (Features.Bounties && report.BountyProgress != null) Ui.MenuRow("Bounty", report.BountyProgress, null, list).KindIcon(RowKind.Bounty);
-            if (report.AutoSold > 0) Ui.MenuRow("Stack full, extras sold", SoldCount(report.AutoSold), null, list).KindIcon(RowKind.Shop);
+            if (Features.Bounties && report.BountyProgress != null) Ui.MenuRow(UiText.Get("results/bounty"), report.BountyProgress, null, list).KindIcon(RowKind.Bounty);
+            if (report.AutoSold > 0) Ui.MenuRow(UiText.Get("results/auto-sold"), SoldCount(report.AutoSold), null, list).KindIcon(RowKind.Shop);
 
             var footer = Ui.Footer(col, "results-footer");
             onContinue = () => App.Router.ResetTo(new HubScreen());
-            var again = FooterButton("Again", RowKind.Crucible, () => CrucibleLauncher.Launch(true), false, footer);
+            var again = FooterButton(UiText.Get("results/again"), RowKind.Crucible, () => CrucibleLauncher.Launch(true), false, footer);
             again.name = "crucible-again";
             Ui.SetEnabled(again, Crucible.CanLaunch(c, App.Save, out _));
-            FooterButton("To Camp", RowKind.Station, () => { if (continued) return; continued = true; onContinue(); }, true, footer).name = "continue";
+            FooterButton(UiText.Get("results/to-camp"), RowKind.Station, () => { if (continued) return; continued = true; onContinue(); }, true, footer).name = "continue";
             Ui.El("", col).style.height = Kit.Gap;
             if (DemoMode.Active) root.schedule.Execute(() => App.Router.ResetTo(new HubScreen())).ExecuteLater(1500);
         }
@@ -451,18 +451,18 @@ namespace Convergence.App
         /// nothing lost, and Continue on into the story (no Retry: it is not a defeat).</summary>
         private void BuildWithdrawn(VisualElement root, VisualElement col, ContentDb c)
         {
-            Headline("FALL BACK", Palette.Gold, "withdraw-title", col);
+            Headline(UiText.Get("results/fall-back"), Palette.Gold, "withdraw-title", col);
             Subhead(NameOf(c, report, stageId), col);
 
             var list = HugPanel(col); // GG-T2405: three lines, so the card hugs them rather than stretching to the footer
             if (!string.IsNullOrEmpty(report.WithdrawLine))
                 Ui.Para(report.WithdrawLine, list).name = "withdraw-line";
-            Ui.Para("Nothing is lost. Everyone recovers, and the road goes on.", list, "dim");
+            Ui.Para(UiText.Get("results/withdraw-line"), list, "dim");
             TurnsRow(list);
 
             Ui.El("grow", col);
             onContinue = () => StoryBeats.AfterResults(true, stageId, RegionTravelScreen.After(c, stageId)); // GG-T2610, GG-T2843
-            FooterButton("Continue", RowKind.Enter, () => { if (continued) return; continued = true; onContinue(); }, true, Ui.Footer(col, "results-footer")).name = "continue";
+            FooterButton(UiText.Get("common/continue"), RowKind.Enter, () => { if (continued) return; continued = true; onContinue(); }, true, Ui.Footer(col, "results-footer")).name = "continue";
             Ui.El("", col).style.height = Kit.Gap;
             if (TestMode.Active) root.schedule.Execute(() => TestMode.AfterBattle(report, stageId)).ExecuteLater(1500);
             else if (DemoMode.Active) root.schedule.Execute(() => DemoMode.AfterBattle(report, stageId)).ExecuteLater(1500);
@@ -480,17 +480,17 @@ namespace Convergence.App
             bool first = idx == 0 && !report.Practice; // GG-T1958: The Trap plays before the crawl; its win is the first VICTORY
             bool fellBack = report.Withdrawn && !report.Practice; // GG-T2138: a prologue battle's scripted withdrawal goes on
             bool passed = report.Victory || fellBack;
-            var title = Headline(fellBack ? "FALL BACK" : !report.Victory ? "TRY AGAIN" : first ? "VICTORY" : "DRILL CLEARED",
+            var title = Headline(UiText.Get(fellBack ? "results/fall-back" : !report.Victory ? "results/try-again" : first ? "results/victory" : "results/drill-cleared"),
                 passed ? Palette.Gold : Palette.Bad, "drill-title", col);
-            Subhead(idx >= 0 ? $"Drill {idx + 1} of {drills.Count} · {NameOf(c, report, stageId)}" : NameOf(c, report, stageId), col);
+            Subhead(idx >= 0 ? UiText.Get("results/drill-of", ("n", idx + 1), ("total", drills.Count), ("name", NameOf(c, report, stageId))) : NameOf(c, report, stageId), col);
 
             var list = HugPanel(col);
             // GG-T2405: the title already says "Drill cleared", so the line under it never repeats it.
             var t = Ui.Para(fellBack && !string.IsNullOrEmpty(report.WithdrawLine) ? report.WithdrawLine
-                : !passed ? "Nothing is lost in a drill, Commander. Run us through it again from the start."
-                : first ? "That's the trap, Commander. Catch a foe between two of us and it falls."
-                : nextId != null ? "We're ready for the next, Commander."
-                : "That's all we know, Commander. Lead us out.", list);
+                : !passed ? UiText.Get("results/drill-retry")
+                : first ? UiText.Get("results/drill-first")
+                : nextId != null ? UiText.Get("results/drill-next")
+                : UiText.Get("results/drill-last"), list);
             t.name = "drill-line";
             // GG-T2138: a prologue battle is a story battle and pays out like one. GG-T2405: its stats are one row of
             // tiles (gold, XP, battle length, best combo, each its own icon), not four full-height menu rows.
@@ -504,17 +504,17 @@ namespace Convergence.App
             if (report.Practice)
             {
                 onContinue = () => App.Router.Back(); // GG-T1647: practice returns to Settings, never touching the onboarding
-                FooterButton("Back", RowKind.Enter, Go, true, row).name = "continue";
+                FooterButton(UiText.Get("common/back"), RowKind.Enter, Go, true, row).name = "continue";
             }
             else if (!passed)
             {
                 onContinue = () => StageLauncher.Launch(stageId, true);
-                FooterButton("Retry", RowKind.NewGamePlus, Go, true, row).name = "retry";
+                FooterButton(UiText.Get("results/retry"), RowKind.NewGamePlus, Go, true, row).name = "retry";
             }
             else if (prologue && nextId != null)
             {
                 onContinue = () => App.Router.ResetTo(StoryBeats.AfterPrologueBattle(stageId, fellBack));
-                FooterButton("Next", RowKind.Enter, Go, true, row).name = "next";
+                FooterButton(UiText.Get("results/next"), RowKind.Enter, Go, true, row).name = "next";
             }
             else if (!prologue && first)
             {
@@ -523,7 +523,7 @@ namespace Convergence.App
                     if (nextId == null) MarkDrillsFinished();
                     App.Router.ResetTo(StoryBeats.AfterFirstDrill()); // GG-T1958: the opening crawl and the Founding, then drill 2
                 };
-                FooterButton("Next", RowKind.Enter, Go, true, row).name = "next";
+                FooterButton(UiText.Get("results/next"), RowKind.Enter, Go, true, row).name = "next";
             }
             else if (!prologue && nextId != null)
             {
@@ -533,7 +533,7 @@ namespace Convergence.App
                     App.Persist();
                     StageLauncher.Launch(nextId, true);
                 };
-                FooterButton("Next drill", RowKind.Enter, Go, true, row).name = "next";
+                FooterButton(UiText.Get("results/next-drill"), RowKind.Enter, Go, true, row).name = "next";
             }
             else // the last drill, or the prologue's last battle
             {
@@ -544,7 +544,7 @@ namespace Convergence.App
                     MarkDrillsFinished();
                     StoryBeats.AfterResults(true, stageId);
                 };
-                FooterButton("To Camp", RowKind.Station, Go, true, row).name = "continue";
+                FooterButton(UiText.Get("results/to-camp"), RowKind.Station, Go, true, row).name = "continue";
             }
             Ui.El("", col).style.height = Kit.Gap;
             reveals.Add(App.StartCoroutine(TitleCue(title, passed)));
@@ -577,12 +577,12 @@ namespace Convergence.App
             var row = Ui.El("row", list);
             row.name = "results-summary";
             Ui.Margin(row, top: Space.S16, bottom: Space.S16);
-            if (report.Gold > 0) Tile(row, Art.UiIcon("cur-gold"), "+" + Ui.Gold(report.Gold), "Gold", "gold", "results-gold");
-            if (report.XpEach > 0) Tile(row, Art.UiIcon("cur-xp"), $"+{report.XpEach}", "XP each", null, "results-xp");
+            if (report.Gold > 0) Tile(row, Art.UiIcon("cur-gold"), "+" + Ui.Gold(report.Gold), UiText.Get("results/gold"), "gold", "results-gold");
+            if (report.XpEach > 0) Tile(row, Art.UiIcon("cur-xp"), $"+{report.XpEach}", UiText.Get("results/xp-each"), null, "results-xp");
             if (report.TurnsLabel().Length > 0)
-                Tile(row, Art.UiIcon("battle-turn-start"), report.TurnsLabel(), "Battle length", null, "results-turns");
+                Tile(row, Art.UiIcon("battle-turn-start"), report.TurnsLabel(), UiText.Get("results/battle-length"), null, "results-turns");
             if (report.BestComboRank != Convergence.Core.Battle.ComboRank.None)
-                Tile(row, Art.UiIcon("battle-perform"), $"{report.BestComboRank} · {report.BestComboScore}", "Best combo",
+                Tile(row, Art.UiIcon("battle-perform"), $"{report.BestComboRank} · {report.BestComboScore}", UiText.Get("results/best-combo"),
                     report.BestComboRank >= Convergence.Core.Battle.ComboRank.S ? "gold" : "good", "results-best-combo");
             if (row.childCount == 0) row.RemoveFromHierarchy();
         }
@@ -613,7 +613,7 @@ namespace Convergence.App
         }
 
         /// <summary>Overflow past an item's stack cap auto-sells (US-245); "1 item", not "1 items".</summary>
-        private static string SoldCount(int n) => n == 1 ? "1 item" : $"{n} items";
+        private static string SoldCount(int n) => UiText.Get(n == 1 ? "results/items-one" : "results/items", ("n", n));
 
         /// <summary>GG-T944 (§2.13.1): how long the battle ran, "N turns" or "N turns, M actions" when several heroes acted
         /// in a turn (<see cref="BattleReport.TurnsLabel"/>), "N hero turns" under HeroTimeline (GG-T1111); the turn mode
@@ -623,7 +623,7 @@ namespace Convergence.App
             string value = report.TurnsLabel();
             if (value.Length == 0) return;
             // GG-T2405: its own icon (the turn mark), never the hero glyph the XP row also used.
-            Ui.MenuRow("Battle length", value, null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("battle-turn-start")).name = "results-turns";
+            Ui.MenuRow(UiText.Get("results/battle-length"), value, null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("battle-turn-start")).name = "results-turns";
         }
 
         /// <summary>GG-T852 (§1.2.8): the battle's best combo (rank and score) and its top supporter (the hero with the most
@@ -635,7 +635,7 @@ namespace Convergence.App
             if (report.TopSupporter != null && report.TopSupporterPoints > 0)
             {
                 string who = c.TryClass(report.TopSupporter)?.Name ?? report.TopSupporter;
-                Ui.MenuRow("Top supporter", $"{who} · {report.TopSupporterPoints} pts", null, list).WithKindIcon(RowKind.Hero, report.TopSupporter).name = "results-top-supporter";
+                Ui.MenuRow(UiText.Get("results/top-supporter"), UiText.Get("results/top-supporter-value", ("name", who), ("n", report.TopSupporterPoints)), null, list).WithKindIcon(RowKind.Hero, report.TopSupporter).name = "results-top-supporter";
             }
             // GG-T1828: each hero's combo points, attacking and supporting, most first.
             var heroes = report.ComboAttackerPoints.Keys.Union(report.ComboSupporterPoints.Keys)
@@ -645,15 +645,15 @@ namespace Convergence.App
             foreach (var (id, atk, sup) in heroes)
             {
                 string name = c.TryClass(id)?.Name ?? id;
-                string split = atk > 0 && sup > 0 ? $"{atk} atk · {sup} sup" : sup > 0 ? $"{sup} sup" : $"{atk} atk";
-                Ui.MenuRow($"{name} combo", $"{atk + sup} pts · {split}", null, list).WithKindIcon(RowKind.Hero, id).name = "results-combo-hero";
+                string split = atk > 0 && sup > 0 ? UiText.Get("results/split", ("atk", atk), ("sup", sup)) : sup > 0 ? UiText.Get("results/split-sup", ("sup", sup)) : UiText.Get("results/split-atk", ("atk", atk));
+                Ui.MenuRow(UiText.Get("results/hero-combo", ("name", name)), UiText.Get("results/hero-combo-value", ("n", atk + sup), ("split", split)), null, list).WithKindIcon(RowKind.Hero, id).name = "results-combo-hero";
             }
         }
 
         /// <summary>The best combo as a list row (where the summary row doesn't already show it, GG-T1969).</summary>
         private void BestComboRow(VisualElement list)
         {
-            var best = Ui.MenuRow("Best combo", $"{report.BestComboRank} · {report.BestComboScore} pts", null, list);
+            var best = Ui.MenuRow(UiText.Get("results/best-combo"), UiText.Get("results/best-combo-value", ("rank", report.BestComboRank), ("n", report.BestComboScore)), null, list);
             best.name = "results-best-combo";
             best.KindIcon(RowKind.Hero, Art.UiIcon("battle-perform"));
             best.Q<Label>("value")?.AddToClassList(report.BestComboRank >= Convergence.Core.Battle.ComboRank.S ? "gold" : "good");
@@ -675,7 +675,7 @@ namespace Convergence.App
                 row.style.alignItems = Align.Center;
                 var info = Ui.MenuRow(c.TryClass(classId)?.Name ?? classId, NextAbility.Line(c, h), null, row).WithKindIcon(RowKind.Hero, classId);
                 info.style.flexGrow = 1; info.style.flexShrink = 1;
-                RowIcon.IconButton("Learn", RowKind.Ability, () => App.Router.Push(HeroScreen.Learn(classId, next)), "btn--small", row).name = "results-learn-" + classId;
+                RowIcon.IconButton(UiText.Get("results/learn"), RowKind.Ability, () => App.Router.Push(HeroScreen.Learn(classId, next)), "btn--small", row).name = "results-learn-" + classId;
             }
         }
 
@@ -703,7 +703,7 @@ namespace Convergence.App
             rows = rows.OrderBy(r => TierUp(r.change) ? 0 : 1).ThenByDescending(r => r.change.After - r.change.Before).ToList();
 
             string Name(string id) => c.TryClass(id)?.Name ?? id;
-            Ui.Section("Bonds", list).name = "results-bonds-head";
+            Ui.Section(UiText.Get("bonds/bonds"), list).name = "results-bonds-head";
             var shown = new List<(VisualElement row, bool tierUp)>();
             foreach (var (ids, b) in rows.Take(BondRowsShown))
             {
@@ -716,15 +716,15 @@ namespace Convergence.App
                 var text = Ui.El("col", row);
                 text.style.flexGrow = 1; text.style.flexShrink = 1;
                 Ui.Margin(text, left: Space.S8);
-                string what = ids.Length == 2 ? $"{Name(ids[0])} & {Name(ids[1])}" : $"{Name(ids[0])}'s Trust";
+                string what = ids.Length == 2 ? UiText.Get("results/bond-pair", ("a", Name(ids[0])), ("b", Name(ids[1]))) : UiText.Get("results/bond-trust", ("name", Name(ids[0])));
                 Ui.Name($"{what} +{b.After - b.Before}", text, up ? "gold" : null).style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
-                if (up) Ui.Caption($"Tier {Bonds.Tier(b.After)}", text, "gold");
+                if (up) Ui.Caption(UiText.Get("bonds/tier", ("n", Bonds.Tier(b.After))), text, "gold");
                 row.style.opacity = 0f;
                 shown.Add((row, up));
             }
             if (rows.Count > BondRowsShown)
             {
-                var more = Ui.Caption($"and {rows.Count - BondRowsShown} more", list, "dim");
+                var more = Ui.Caption(UiText.Get("results/bonds-more", ("n", rows.Count - BondRowsShown)), list, "dim");
                 more.name = "results-bonds-more";
                 more.style.opacity = 0f;
                 shown.Add((more, false));
@@ -764,8 +764,8 @@ namespace Convergence.App
         private void RevealItems(Dictionary<string, int> items, ContentDb c, VisualElement list, bool teach = true)
         {
             var drops = items.Select(kv => (it: c.TryItem(kv.Key), n: kv.Value)).Where(d => d.it != null).ToList();
-            if (drops.Count == 0) { Ui.Para("No items dropped.", list, "dim"); return; }
-            Ui.Section("Loot", list).name = "results-loot-head";
+            if (drops.Count == 0) { Ui.Para(UiText.Get("results/no-drops"), list, "dim"); return; }
+            Ui.Section(UiText.Get("results/loot"), list).name = "results-loot-head";
             var grid = Ui.El("row", list);
             grid.name = "results-loot";
             grid.style.flexWrap = Wrap.Wrap;
@@ -783,7 +783,7 @@ namespace Convergence.App
                 icon.style.marginRight = Space.S0;
                 icon.style.width = icon.style.height = Size.Icon; // row role, docs/ICONS.md (GG-T2405)
                 // GG-T2405: each drop is named under its icon (the count beside the name), not a bare count.
-                var label = Ui.Caption($"{it.Name} ×{n}", cell);
+                var label = Ui.Caption(UiText.Get("wave/loot", ("item", it.Name), ("n", n)), cell);
                 label.name = "loot-name";
                 label.AddToClassList(Ui.RarityClass(it.Rarity));
                 label.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
@@ -818,7 +818,7 @@ namespace Convergence.App
                 if (!r.Ok || haul == null) return;
                 box.Clear();
                 var inner = Ui.El("col", box);
-                if (haul.Gold > 0) Ui.MenuRow("Gold", "+" + Ui.Gold(haul.Gold), null, inner).WithKindIcon(RowKind.Shop).Q<Label>("value").AddToClassList("gold");
+                if (haul.Gold > 0) Ui.MenuRow(UiText.Get("results/gold"), "+" + Ui.Gold(haul.Gold), null, inner).WithKindIcon(RowKind.Shop).Q<Label>("value").AddToClassList("gold");
                 RevealItems(haul.Items, c, inner);
                 if (App.Save.Count(chest.Id) > 0) ChestBlock(chest, c, box);
             });
@@ -838,8 +838,8 @@ namespace Convergence.App
             Ui.Margin(Ui.Thumb(def.Id, box, 96), right: Space.S16);
             var text = Ui.El("col", box);
             text.style.flexGrow = 1; text.style.flexShrink = 1;
-            Ui.Heading($"{def.Name} wants to join you", text, "good").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
-            Ui.Para($"Lv {offer.Level} · fights on its own with the Pincer keyword. No gear or skills; grows slowly (max Lv {Domestication.LevelCap}).", text, "dim");
+            Ui.Heading(UiText.Get("results/tame-asks", ("name", def.Name)), text, "good").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
+            Ui.Para(UiText.Get("results/tame-about", ("n", offer.Level), ("max", Domestication.LevelCap)), text, "dim");
             var buttons = Ui.Actions(text);
             void Show(string msg, bool good)
             {
@@ -854,7 +854,7 @@ namespace Convergence.App
             if (tameSettled.TryGetValue(offer.ClassId, out var settled)) Show(settled.msg, settled.good);
             else
             {
-                RowIcon.IconButton("Accept", RowKind.Confirm, () =>
+                RowIcon.IconButton(UiText.Get("results/accept"), RowKind.Confirm, () =>
                 {
                     if (tameSettled.ContainsKey(offer.ClassId)) return;
                     var r = Domestication.Accept(c, App.Save, offer);
@@ -862,11 +862,11 @@ namespace Convergence.App
                     if (r.Ok) { App.Persist(); Settle(r.Message, true); }
                     else Show(r.Message, false); // a refusal (no room, say) isn't an answer: a re-mount offers it again
                 }, "btn--primary", buttons, confirmTap: false).name = "tame-accept";
-                RowIcon.IconButton("Decline", RowKind.Close, () =>
+                RowIcon.IconButton(UiText.Get("results/decline"), RowKind.Close, () =>
                 {
                     if (tameSettled.ContainsKey(offer.ClassId)) return;
                     App.Audio.Sfx("ui.cancel");
-                    Settle($"{def.Name} slips back into the wild.", false);
+                    Settle(UiText.Get("results/tame-declined", ("name", def.Name)), false);
                 }, null, buttons).name = "tame-decline";
             }
             box.style.opacity = 0f;
@@ -879,21 +879,21 @@ namespace Convergence.App
         {
             var name = c.Class(report.Wanderer).Name;
             var row = joined
-                ? Ui.MenuRow($"{name} joins the caravan", "Won by trust", null, list).WithKindIcon(RowKind.Hero, report.Wanderer)
-                : Ui.MenuRow($"The wandering {name} goes on their way", "May be met again", null, list).WithKindIcon(RowKind.Hero, report.Wanderer);
+                ? Ui.MenuRow(UiText.Get("results/joins", ("name", name)), UiText.Get("results/won-by-trust"), null, list).WithKindIcon(RowKind.Hero, report.Wanderer)
+                : Ui.MenuRow(UiText.Get("results/wanderer-left", ("name", name)), UiText.Get("results/met-again"), null, list).WithKindIcon(RowKind.Hero, report.Wanderer);
             row.name = joined ? "results-wanderer-joined" : "results-wanderer-parted";
             row.Q<Label>("label").AddToClassList(joined ? "good" : "dim");
             float frac = report.WandererTrustNeeded <= 0 ? 1f : Mathf.Clamp01(report.WandererTrust / (float)report.WandererTrustNeeded);
             var gauge = Ui.Gauge(frac, row, 120);
             gauge.name = "wanderer-trust";
             // GG-T2789: the gauge explains itself on a tap (the trust term plus where it ended), not on hover.
-            Ui.TapTip(gauge, () => Ui.WithLive(c.TryTerm("trust"), $"Ended at {report.WandererTrust} / {report.WandererTrustNeeded}."));
+            Ui.TapTip(gauge, () => Ui.WithLive(c.TryTerm("trust"), UiText.Get("results/trust-ended", ("n", report.WandererTrust), ("max", report.WandererTrustNeeded))));
             Ui.Margin(gauge, left: Space.S8);
             // GG-T2622: a request's hero joined by the hand-over: the row says what changed hands, led by the item.
             if (joined && report.WandererGave != null)
             {
                 var given = c.TryItem(report.WandererGave)?.Name ?? report.WandererGave;
-                row.Q<Label>("label").text = $"Handed over {given} — {name} joins";
+                row.Q<Label>("label").text = UiText.Get("results/handed-over", ("item", given), ("name", name));
                 row.AddToClassList("wanderer-handover"); // still results-wanderer-joined for the harness (wanderer_outcome_row)
                 RowIcon.Prefix(row.Q<Label>("label"), RowIcon.IconId(RowKind.Item));
                 GameApp.I.Audio.Sfx("battle.pickup", 0.7f);
@@ -902,7 +902,7 @@ namespace Convergence.App
             if (!joined && report.WandererAsked != null)
             {
                 var item = c.TryItem(report.WandererAsked)?.Name ?? report.WandererAsked;
-                row.Q<Label>("label").text = $"{name} asked for {item} — bring it back here";
+                row.Q<Label>("label").text = UiText.Get("results/asked-for", ("name", name), ("item", item));
                 row.pickingMode = PickingMode.Position;
                 row.RegisterCallback<ClickEvent>(ev =>
                 {
@@ -910,9 +910,8 @@ namespace Convergence.App
                     InspectCard.ShowTerm(row, new GlossaryEntry
                     {
                         Id = "request",
-                        Term = $"{name}'s request",
-                        Text = $"{name} wants {item}. Find it later on the road, then come back to this stage with it: win here with "
-                            + $"{name} standing and their trust full, hand it over and they join the caravan.",
+                        Term = UiText.Get("results/request", ("name", name)),
+                        Text = UiText.Get("results/request-tip", ("name", name), ("item", item)),
                     });
                 });
             }
