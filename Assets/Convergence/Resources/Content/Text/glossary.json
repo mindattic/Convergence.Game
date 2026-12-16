@@ -2311,14 +2311,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c6757d76bd366e69b4035dcfcaa943bf0bd152ca4fceb87003412aa2fde91145",
+      "hash": "sha256:0b1a2f5c1d582ccd087119b2f79040b8a428e46743232127c8bd582fa05583c8",
       "about": [
         "concept-plate"
       ],
       "speakers": [],
       "payload": {
         "term": "Plate",
-        "definition": "Armor walls on a foe's sides, each studded with pips; a wall guards only its own side. Every strike into a walled side knocks off one of that wall's pips, whatever its damage, and spares the body until the wall's last pip falls; strikes to spare spill through. Daggers strike three times and katanas twice, and multi-hit skills and spells knock off a pip per hit. From an open side every blow hits the body. Struck into a walled side, a Sundering Blow knocks off 3 pips at once, Sunder shatters that wall outright and [Shredded] knocks off a pip; from an open side none of them touch a wall. A wall that breaks knocks the foe back a tile. At the end of their turn, foes turn their walls toward the nearest threats.",
+        "definition": "Armor walls on a foe's sides, each studded with pips; a wall guards only its own side. Every strike into a walled side knocks off one of that wall's pips, whatever its damage, and spares the body until the wall's last pip falls; strikes to spare spill through. Daggers strike three times and katanas twice, and multi-hit skills and spells knock off a pip per hit. From an open side every blow hits the body. Struck into a walled side, a Sundering Blow knocks off 3 pips at once, Sunder shatters that wall outright and [Shredded] knocks off a pip; from an open side none of them touch a wall. A drag can't slide through a wall: a hero moving into a walled side stops there, so go around to an open side. A wall that breaks knocks the foe back a tile. At the end of their turn, foes turn their walls toward the nearest threats.",
         "aliases": [
           "Armor plate",
           "Plates",
