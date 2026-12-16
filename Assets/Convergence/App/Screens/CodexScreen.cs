@@ -341,7 +341,8 @@ namespace Convergence.App
             pending.Clear();
             if (app == null || fresh.Count == 0) yield break;
             string title = fresh.Count == 1 && c != null ? c.CodexEntry(fresh[0].Kind, fresh[0].Id).Title : null;
-            string text = fresh.Count > 1 ? $"{fresh.Count} new Codex entries" : string.IsNullOrWhiteSpace(title) ? "New Codex entry" : $"New Codex entry: {title}";
+            string text = fresh.Count > 1 ? UiText.Get("codex/new-entries", ("n", fresh.Count))
+                : string.IsNullOrWhiteSpace(title) ? UiText.Get("codex/new-entry") : UiText.Get("codex/new-entry-named", ("title", title));
             if (app.Router?.Current is ICodexNoticeHost host && host.ShowCodexNotice(text)) yield break;
             app.Toast(text, 2.4f);
         }

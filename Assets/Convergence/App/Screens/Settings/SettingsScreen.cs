@@ -15,7 +15,7 @@ namespace Convergence.App
         public override string Id => "settings";
         protected override string Title => "Settings";
         /// <summary>The active profile (GG-T99), in the header (GG-T454).</summary>
-        protected override string Subtitle => $"Profile: {App.Profile?.Name}";
+        protected override string Subtitle => UiText.Get("settings/profile", ("name", App.Profile?.Name));
         protected override string SubtitleName => "settings-profile";
 
         /// <summary>The difficulty dial (§22.9, GG-T309): − / level / + (each a 132-px target), then one line naming what

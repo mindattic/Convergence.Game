@@ -2555,6 +2555,12 @@ UI_LINES = (
     "trigger/if/foe-hp-below",
     "trigger/if/fallen-family",
     "trigger/if/damage-type",
+    "inspect/how-it-targets",
+    "inspect/who-it-targets",
+    "settings/profile",
+    "codex/new-entries",
+    "codex/new-entry",
+    "codex/new-entry-named",
 )
 
 # Choice tags the game's dialogue logic keys on (prose.config.json "tags"):

@@ -305,8 +305,8 @@ namespace Convergence.App
             if (a.Trigger == null)
                 Bullets(body, new List<string>
                 {
-                    "How it targets: " + Convergence.Core.Rules.TargetText.How(GameApp.I?.Content, a),
-                    "Who it targets: " + Convergence.Core.Rules.TargetText.Who(GameApp.I?.Content, a),
+                    UiText.Get("inspect/how-it-targets") + Convergence.Core.Rules.TargetText.How(GameApp.I?.Content, a),
+                    UiText.Get("inspect/who-it-targets") + Convergence.Core.Rules.TargetText.Who(GameApp.I?.Content, a),
                 });
             if (!string.IsNullOrEmpty(note)) { var n = Line(body, note, "t-caption", Palette.TextDim); n.style.marginTop = Space.S8; }
             return true;

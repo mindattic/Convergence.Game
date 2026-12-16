@@ -35423,6 +35423,48 @@
         "context": "battle coach caption"
       }
     },
+    "ui:codex/new-entries": {
+      "key": "ui:codex/new-entries",
+      "id": "description-ui-codex-new-entries",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4afc36aa8ed59547ddcab6158434e785241f0161acaff29c2aef10d6d47b0653",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} new Codex entries",
+        "context": "Toast when several Codex entries unlock at once; {n} how many"
+      }
+    },
+    "ui:codex/new-entry": {
+      "key": "ui:codex/new-entry",
+      "id": "description-ui-codex-new-entry",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3b6d08602155a2722c2a33d34d6643c85972d6016f9fbf047ad318978977509d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New Codex entry",
+        "context": "Toast when one untitled Codex entry unlocks"
+      }
+    },
+    "ui:codex/new-entry-named": {
+      "key": "ui:codex/new-entry-named",
+      "id": "description-ui-codex-new-entry-named",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7a8dd6de94381a76d3c0de884eca700a0d9a51a309ea84a61c4e50cfa8d624fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New Codex entry: {title}",
+        "context": "Toast when one Codex entry unlocks; {title} the entry's title"
+      }
+    },
     "ui:combat/armored": {
       "key": "ui:combat/armored",
       "id": "description-ui-combat-armored",
@@ -39973,6 +40015,20 @@
         "context": "timeline cast card"
       }
     },
+    "ui:inspect/how-it-targets": {
+      "key": "ui:inspect/how-it-targets",
+      "id": "description-ui-inspect-how-it-targets",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c38489801636df6f6353c96676527d73085311c9bfb2495b76b314152de261af",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "How it targets: ",
+        "context": "Inspect card, label before the ability's aim help (keep the trailing space)"
+      }
+    },
     "ui:inspect/mark-blocks": {
       "key": "ui:inspect/mark-blocks",
       "id": "description-ui-inspect-mark-blocks",
@@ -40307,6 +40363,20 @@
       "payload": {
         "short": "tap to aim with {name}",
         "context": "slot state part"
+      }
+    },
+    "ui:inspect/who-it-targets": {
+      "key": "ui:inspect/who-it-targets",
+      "id": "description-ui-inspect-who-it-targets",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ccbb0956e119afad13073adba26ec3ac41cd519a96e4c2f512a3b0d83d0e4704",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Who it targets: ",
+        "context": "Inspect card, label before who the ability can target (keep the trailing space)"
       }
     },
     "ui:intent/a-foe": {
@@ -52725,6 +52795,20 @@
       "payload": {
         "short": "Every lesson will show again",
         "context": "Settings button / toast"
+      }
+    },
+    "ui:settings/profile": {
+      "key": "ui:settings/profile",
+      "id": "description-ui-settings-profile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7bf51ef51938c29d25560749a50e0b3c495bff9dd06cbb29bd93778e3088aa6b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Profile: {name}",
+        "context": "Settings header subtitle; {name} the active profile"
       }
     },
     "ui:settings/px": {

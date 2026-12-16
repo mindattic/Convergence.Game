@@ -729,7 +729,9 @@ namespace Convergence.Core.Content
             "trigger/effect/substitute", "trigger/effect/immunity", "trigger/who/itself", "trigger/who/the-target",
             "trigger/who/the-attacker", "trigger/if/hp-below", "trigger/if/hp-above", "trigger/if/has-status",
             "trigger/if/lacks-status", "trigger/if/foes-adjacent", "trigger/if/foe-tag", "trigger/if/foe-has-status",
-            "trigger/if/foe-hp-below", "trigger/if/fallen-family", "trigger/if/damage-type"
+            "trigger/if/foe-hp-below", "trigger/if/fallen-family", "trigger/if/damage-type",
+            "inspect/how-it-targets", "inspect/who-it-targets", "settings/profile", "codex/new-entries",
+            "codex/new-entry", "codex/new-entry-named"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>
