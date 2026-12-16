@@ -2719,13 +2719,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:15ed0d7f50fd892a5ff625f723d62aeaec4d862b11a4d568e4b8f9e7a164520f",
+      "hash": "sha256:0c22daf930ecb8cc0b6e353adfa22f9e6ff9062b8cad7938f4926217a54b287d",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Falling shard",
         "aliases": [],
-        "definition": "A shard falls here next turn. Whoever stands on this tile when it lands, hero or foe, is crushed for most of their health and shoved aside. Get clear, or push a foe under it."
+        "definition": "A shard falls here next turn. Whoever stands on this tile when it lands, hero or foe, is crushed for most of their health and shoved aside; a body, bone pile or egg there is smashed. Get clear, or push a foe under it."
       }
     },
     "glossary:shots": {
@@ -2918,7 +2918,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:eb03e6b819479b023334f8f12683018cbb0fc93a107dc831cb8d5d93f70ae615",
+      "hash": "sha256:28b7b7db630ecf85e3a8814e8828abded91938a2df3f6a2ee8dfa3eca5837479",
       "about": [],
       "speakers": [],
       "payload": {
@@ -2926,7 +2926,7 @@
         "aliases": [
           "Shard Combo"
         ],
-        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the shard is spent. A Skill or Spell cast while standing on it gains 25%."
+        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. It stands like a wall: nobody can step onto it, be pushed onto it or see past it. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the shard is spent."
       }
     },
     "glossary:soulfire": {

@@ -23,8 +23,9 @@ namespace Convergence.Core.Battle
     }
 
     /// <summary>
-    /// GG-T3111 (BIBLE §14.26): pure reads of the falling Somnolith shards: where one may fall, who stands on one,
-    /// whom a landing crushes and where the survivor goes, whether a pincer is aligned with one, and what the bots make of it. The runner drops, lands, spends and dissolves
+    /// GG-T3111 (BIBLE §14.26): pure reads of the falling Somnolith shards: where one may fall, whom a landing crushes and
+    /// where the survivor goes, whether a pincer is aligned with one, and what the bots make of it. A landed shard is a wall
+    /// (<see cref="BattleState.IsBlock"/>, GG-T3123): nobody stands on one. The runner drops, lands, spends and dissolves
     /// them (<c>BattleRunner.Shards</c>).
     /// </summary>
     public static class Shards
@@ -69,8 +70,10 @@ namespace Convergence.Core.Battle
         /// <summary>The crush damage a landing shard deals <paramref name="u"/> (at least 1).</summary>
         public static int CrushDamage(Unit u) => Math.Max(1, (int)Math.Round(u.MaxHp * CrushFraction(u)));
 
-        /// <summary>Where a one-tile survivor of a crush on <paramref name="from"/> is shoved: the nearest tile it may stand
-        /// on with no unit, movable or landed shard (Manhattan), ties to the lower row, then the lower column. Null: none.</summary>
+        /// <summary>Where a survivor of a crush anchored at <paramref name="from"/> is shoved (GG-T3123): the nearest anchor
+        /// (Manhattan) whose whole footprint it may stand on, off every wall (the landed shard included), with no other
+        /// unit, movable or shard, telegraphed or landed; ties to the lower row, then the lower column. A 2x2 boss needs a
+        /// whole 2x2 footprint. Null: none fits (the shard then shatters).</summary>
         public static Coord? ShoveTile(BattleState s, Unit u, Coord from)
         {
             Coord? best = null; int bestD = int.MaxValue;
@@ -79,13 +82,23 @@ namespace Convergence.Core.Battle
                 {
                     var c = new Coord(x, y);
                     int d = c.Manhattan(from);
-                    if (d == 0 || d >= bestD || !s.WalkableFor(c, u) || s.UnitAt(c) != null || s.MovableAt(c) != null) continue;
-                    bool shard = false;
-                    foreach (var sh in s.Shards) if (sh.At == c) shard = true;
-                    if (shard) continue;
+                    if (d == 0 || d >= bestD || !Fits(s, u, c)) continue;
                     best = c; bestD = d;
                 }
             return best;
+        }
+
+        private static bool Fits(BattleState s, Unit u, Coord anchor)
+        {
+            for (int dy = 0; dy < u.H; dy++)
+                for (int dx = 0; dx < u.W; dx++)
+                {
+                    var t = new Coord(anchor.X + dx, anchor.Y + dy);
+                    if (!s.WalkableFor(t, u) || s.MovableAt(t) != null) return false;
+                    foreach (var sh in s.Shards) if (sh.At == t) return false;
+                    foreach (var o in s.Units) if (o != u && o.Alive && o.Occupies(t)) return false;
+                }
+            return true;
         }
 
         /// <summary>The telegraphed (not yet landed) shard under <paramref name="u"/>'s footprint were it anchored at
@@ -105,27 +118,11 @@ namespace Convergence.Core.Battle
             return null;
         }
 
-        /// <summary>The landed shard under <paramref name="u"/>'s footprint were it anchored at <paramref name="anchor"/>
-        /// (the first in drop order). A body, egg, bone pile or burrowed unit stands on none.</summary>
-        public static Shard Under(BattleState s, Unit u, Coord anchor)
-        {
-            if (s.Shards.Count == 0 || u == null || u.IsCorpse || u.IsRemains || u.IsEgg || u.Burrowed) return null;
-            foreach (var sh in s.Shards)
-                if (sh.Landed && Covers(u, anchor, sh.At)) return sh;
-            return null;
-        }
-
-        public static Shard Under(BattleState s, Unit u) => u == null || !u.OnBoard ? null : Under(s, u, u.Pos);
-
-        /// <summary>The fraction a hero's Skill or Spell cast from a shard gains on its damage and healing
-        /// (<see cref="BattleConfig.ShardCastBonus"/>); 0 off every shard, for a foe and for an Item.</summary>
-        public static float CastBonus(Shard shard, Unit caster, AbilityDef a) =>
-            shard == null || caster == null || caster.Team != Team.Hero || a == null || a.Kind == AbilityKind.Item ? 0f : BattleConfig.ShardCastBonus;
-
-        /// <summary>The landed shard a pincer attacker standing at <paramref name="at"/> is aligned with, like a supporter: on
-        /// it, or level with it (same row or column, any distance) with no actor and no wall between. Actors are units of
+        /// <summary>The landed shard a pincer attacker standing at <paramref name="at"/> is aligned with, like a supporter:
+        /// level with it (same row or column, any distance) with no actor and no wall between (nobody stands on a shard,
+        /// GG-T3123). Actors are units of
         /// either team, bodies, bone piles, eggs and burrowed units (<paramref name="u"/> itself excepted); walls are tiles
-        /// that block movement (stage blocks, blocking region tiles). Items, traps and painted floor never block.
+        /// that block movement (stage blocks, other landed shards, blocking region tiles). Items, traps and painted floor never block.
         /// <paramref name="positions"/>: where a move preview leaves units (others stand where they are). The first in drop
         /// order; null when none.</summary>
         public static Shard AlignedTo(BattleState s, Unit u, Coord at, Dictionary<int, Coord> positions = null)
@@ -173,7 +170,6 @@ namespace Convergence.Core.Battle
 
         private static bool Linear(BattleState s, Unit u, Coord at, Coord shard, Dictionary<int, Coord> positions)
         {
-            if (Covers(u, at, shard)) return true;
             bool row = shard.Y >= at.Y && shard.Y < at.Y + u.H, col = shard.X >= at.X && shard.X < at.X + u.W;
             if (!row && !col) return false;
             Coord step = row ? new Coord(shard.X < at.X ? -1 : 1, 0) : new Coord(0, shard.Y < at.Y ? -1 : 1);
@@ -194,13 +190,10 @@ namespace Convergence.Core.Battle
             return false;
         }
 
-        /// <summary>The bots' worth of a hero standing at <paramref name="anchor"/>: <see cref="BattleConfig.ShardStandValue"/>
-        /// on a landed shard, less <see cref="BattleConfig.ShardCrushAvoidValue"/> under a telegraphed one.</summary>
-        public static float StandValue(BattleState s, Unit u, Coord anchor)
-        {
-            if (u == null || u.Team != Team.Hero) return 0f;
-            return (Under(s, u, anchor) != null ? BattleConfig.ShardStandValue : 0f) - (TelegraphedUnder(s, u, anchor) != null ? BattleConfig.ShardCrushAvoidValue : 0f);
-        }
+        /// <summary>The bots' worth of a hero standing at <paramref name="anchor"/>: less
+        /// <see cref="BattleConfig.ShardCrushAvoidValue"/> under a telegraphed shard, else 0.</summary>
+        public static float StandValue(BattleState s, Unit u, Coord anchor) =>
+            u == null || u.Team != Team.Hero || TelegraphedUnder(s, u, anchor) == null ? 0f : -BattleConfig.ShardCrushAvoidValue;
 
         private static bool Covers(Unit u, Coord anchor, Coord c) =>
             c.X >= anchor.X && c.X < anchor.X + u.W && c.Y >= anchor.Y && c.Y < anchor.Y + u.H;

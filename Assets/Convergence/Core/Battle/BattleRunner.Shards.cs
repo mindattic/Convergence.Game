@@ -6,7 +6,7 @@ using Convergence.Core.Rules;
 namespace Convergence.Core.Battle
 {
     /// <summary>Falling Somnolith shards (§14.26, GG-T3111): dropped, landed and dissolved at each party turn's start,
-    /// spent by an aligned hero pincer (a Shard Combo), and lending a hero's cast its boost. See <see cref="Shards"/>.</summary>
+    /// and spent by an aligned hero pincer (a Shard Combo). A landed shard is a wall (GG-T3123). See <see cref="Shards"/>.</summary>
     internal sealed partial class BattleRunner
     {
         /// <summary>A party turn opens: landed shards age and dissolve, last turn's telegraphed shards land (and crush), then a new one
@@ -49,9 +49,10 @@ namespace Convergence.Core.Battle
             }
         }
 
-        /// <summary>Last turn's telegraphed shards land on their tiles. Whoever stands there, hero or foe, is crushed
-        /// (<see cref="Shards.CrushDamage"/>); a one-tile survivor is shoved to <see cref="Shards.ShoveTile"/>. The shard
-        /// then embeds.</summary>
+        /// <summary>Last turn's telegraphed shards land on their tiles and become walls (GG-T3123). A body, bone pile or egg
+        /// there is destroyed; whoever else stands there, hero or foe, is crushed (<see cref="Shards.CrushDamage"/>) and a
+        /// survivor, one-tile or a 2x2 boss, is shoved to <see cref="Shards.ShoveTile"/>. Should anyone or any board item
+        /// still be on the tile (no footprint fits), the shard shatters on impact rather than share it.</summary>
         private void LandShards()
         {
             foreach (var sh in new List<Shard>(S.Shards))
@@ -59,8 +60,17 @@ namespace Convergence.Core.Battle
                 if (sh.Landed || S.IsOver) continue;
                 sh.Landed = true; sh.TurnsLeft = BattleConfig.ShardLifetime;
                 Emit(new ShardLandedEvent { ShardId = sh.Id, At = sh.At, TurnsLeft = sh.TurnsLeft, Seed = sh.Seed });
-                var victims = S.Units.FindAll(u => u.Alive && u.OnBoard && !u.Burrowed && !u.IsCorpse && !u.IsRemains && u.Occupies(sh.At));
-                foreach (var v in victims) CrushUnder(sh, v);
+                var victims = S.Units.FindAll(u => u.Alive && u.OnBoard && !u.Burrowed && u.Occupies(sh.At));
+                foreach (var v in victims)
+                {
+                    if (S.IsOver) return;
+                    if (v.IsCorpse || v.IsRemains || v.IsEgg) { if (v.Alive) Kill(v, null); }
+                    else CrushUnder(sh, v);
+                }
+                if (S.IsOver) return;
+                if (S.UnitAt(sh.At) == null && S.ItemFree(sh.At)) continue;
+                S.Shards.Remove(sh);
+                Emit(new ShardExpiredEvent { ShardId = sh.Id, At = sh.At });
             }
         }
 
@@ -69,28 +79,15 @@ namespace Convergence.Core.Battle
             if (!v.Alive || S.IsOver) return;
             int amount = Shards.CrushDamage(v);
             var from = v.Pos;
-            Coord? to = !v.IsMultiTile && amount < v.Hp ? Shards.ShoveTile(S, v, from) : null;
+            Coord? to = amount < v.Hp ? Shards.ShoveTile(S, v, from) : null;
             Emit(new ShardCrushedEvent { ShardId = sh.Id, At = sh.At, VictimId = v.Id, Damage = amount, ShovedTo = to });
             Damage(v, amount, null, HitKind.Normal, DamageType.Physical, "Shard crush");
-            if (!v.Alive || S.IsOver || v.IsMultiTile || !v.Occupies(sh.At)) return;
+            if (!v.Alive || S.IsOver || !v.Occupies(sh.At)) return;
             to = Shards.ShoveTile(S, v, from);
             if (to == null || !Relocate(v, to.Value)) return;
             Emit(new DisplacedEvent { UnitId = v.Id, From = from, To = to.Value, ByUnitId = -1 });
             ShovePickupsUnder(v, from);
             TriggerTrap(v);
-        }
-
-        /// <summary>The fraction a hero's <paramref name="a"/> gains from the shard its caster stands on as it resolves (0
-        /// off every shard, for a foe, an item, or an ability that neither harms nor heals), announced with a
-        /// <see cref="ShardBoostEvent"/>. The shard stays.</summary>
-        private float ShardBoost(Unit caster, AbilityDef a)
-        {
-            if (S.Shards.Count == 0 || (a.BaseDamage <= 0 && a.BaseHeal <= 0)) return 0f;
-            var shard = Shards.Under(S, caster);
-            float bonus = Shards.CastBonus(shard, caster, a);
-            if (bonus <= 0f) return 0f;
-            Emit(new ShardBoostEvent { UnitId = caster.Id, AbilityId = a.Id, ShardId = shard.Id, At = shard.At, Percent = (int)Math.Round(bonus * 100f) });
-            return bonus;
         }
 
         /// <summary>The pincer attackers a Shard Combo empowered for the pincer now resolving (null: none).</summary>

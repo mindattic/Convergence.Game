@@ -2250,3 +2250,18 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   helper for both) in its colour, with the same ramp, beat and swell. The +N pip is centred on the lattice, where the four
   diamonds meet, wholly inside the socket. Three resting stay left, top and bottom: the only three-icon shape symmetric about the track line, pointing the
   way the icons return. BIBLE §2.6 (approach glow) and §9 (recovery tray).
+
+## 2026-12-15 — A landed shard is a wall; the cast-from-shard bonus is gone (owner, GG-T3123)
+
+- **Was:** a landed Somnolith shard was floor: a unit could stand on it, step through it, be shoved or spawned onto it; a
+  pincer attacker standing on it was aligned; a hero's Skill or Spell cast from it gained +25% (`ShardCastBonus`,
+  `ShardBoostEvent`) and HeroBot valued standing on one (`ShardStandValue`). A 2x2 boss it landed on was not shoved and the
+  shard embedded under it.
+- **Now:** owner, 2026-12-15: "you can't stand ON a shard" and "it's a wall as far as rules are concerned". `BattleState.IsBlock`
+  counts a landed shard as a block, so `Walkable` and every check built on it (movement, ending a move, shove, push,
+  knockback, relocation, spawns, pincer and shard lines, line of sight) treat it as a stage block, with no parallel rule.
+  Alignment is level only. The cast bonus, its event, the stand value and `Shards.Under`/`CastBonus` are deleted. On
+  landing a survivor is always shoved off, a 2x2 boss to the nearest 2x2 footprint that fits; if none fits the shard
+  shatters on impact (`ShardExpiredEvent`) rather than share the tile. A body, bone pile or egg there is destroyed. A
+  telegraphed tile stays enterable (the telegraph is the warning). *Why through `IsBlock`:* one wall rule means bots,
+  planners, preview and pathing follow with no shard code and cannot disagree. BIBLE §14.26.

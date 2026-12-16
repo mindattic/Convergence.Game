@@ -425,7 +425,14 @@ namespace Convergence.Core.Battle
         /// <summary>Physical blocks on this board (from the stage). Immutable during a battle, so clones share it.</summary>
         public HashSet<Coord> Blocks = new HashSet<Coord>();
 
-        public bool IsBlock(Coord c) => Blocks.Contains(c);
+        /// <summary>A wall: a stage block or a landed Somnolith shard (§14.26, GG-T3123: "it's a wall as far as rules are
+        /// concerned"). Movement, displacement, spawns, pincer and shard lines and line of sight all ask this.</summary>
+        public bool IsBlock(Coord c)
+        {
+            if (Blocks.Contains(c)) return true;
+            foreach (var sh in Shards) if (sh.Landed && sh.At == c) return true;
+            return false;
+        }
 
         /// <summary>GG-T3112 removes this: the retired power sites, always empty, kept only so the board view compiles.</summary>
         public List<PowerSiteDef> PowerSites = new List<PowerSiteDef>();
@@ -439,16 +446,16 @@ namespace Convergence.Core.Battle
         /// <summary>Region rules in play (GG-T359): painted tiles, anchors, flags. A blocking tile state is a block too.</summary>
         public RegionState Region = new RegionState();
 
-        /// <summary>The collider check: on the board, not a physical block and not a blocking region tile (GG-T359). Every
-        /// enter/land/displace/spawn goes through it.</summary>
-        public bool Walkable(Coord c) => InBounds(c) && !Blocks.Contains(c) && !Region.BlocksAt(c);
+        /// <summary>The collider check: on the board, not a wall (<see cref="IsBlock"/>: a stage block or a landed shard) and
+        /// not a blocking region tile (GG-T359). Every enter/land/displace/spawn goes through it.</summary>
+        public bool Walkable(Coord c) => InBounds(c) && !IsBlock(c) && !Region.BlocksAt(c);
 
         /// <summary><see cref="Walkable"/> for <paramref name="u"/>: a one-tile Floating unit (GG-T859) may also hover over an
         /// open hole (a <see cref="TileStateDef.Pit"/> mark) - it passes over it and never falls while it floats.</summary>
         public bool WalkableFor(Coord c, Unit u)
         {
             if (Walkable(c)) return true;
-            if (u == null || !u.IsFloating || u.IsMultiTile || !InBounds(c) || Blocks.Contains(c)) return false;
+            if (u == null || !u.IsFloating || u.IsMultiTile || !InBounds(c) || IsBlock(c)) return false;
             var m = Region.At(c);
             return m != null && (Content?.TryTileState(m.State)?.Pit ?? false);
         }

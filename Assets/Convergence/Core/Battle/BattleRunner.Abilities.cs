@@ -314,7 +314,6 @@ namespace Convergence.Core.Battle
             foreach (var t in targets) resolved.Targets.Add(t.Id);
             Emit(resolved);
             if (targets.Count == 0) { if (a.RuleEffects.Count == 0) Announce("Missed!", caster.Id); return; } // a board-only ability (GG-T359) misses nobody
-            float power = 1f + ShardBoost(caster, a); // §14.26 (GG-T3111): a hero's cast from a Somnolith shard
 
             // A beneficial buff on a foe-targeting ability is the caster's own (War Stomp/Battle Cry taunt, Opening Jab
             // empowers the next strike), granted once per cast however many foes are caught (GG-T266).
@@ -352,7 +351,7 @@ namespace Convergence.Core.Battle
                 {
                     bool wet = a.DamageType == DamageType.Lightning && t.HasBuff("wet");
                     int dmg = Formulas.SpellDamage(a, t, wet);
-                    if (a.Kind != AbilityKind.Item) dmg = (int)Math.Round(dmg * Formulas.CasterPower(a, caster) * caster.OutgoingDamageMultiplier * power);
+                    if (a.Kind != AbilityKind.Item) dmg = (int)Math.Round(dmg * Formulas.CasterPower(a, caster) * caster.OutgoingDamageMultiplier);
                     if (a.BonusVsTag != null && t.Def.HasTag(a.BonusVsTag)) dmg = (int)Math.Round(dmg * a.BonusMultiplier);
                     if (payoff) dmg = (int)Math.Round(dmg * a.BonusVsBuffsMultiplier);
                     // Blind cuts the crit chance with the accuracy, as for a blow (GG-T566); same single draw.
@@ -398,7 +397,7 @@ namespace Convergence.Core.Battle
                 {
                     var mended = friend ? t : a.Filter == TargetFilter.EnemyOnly ? caster : null;
                     if (mended != null && mended.Alive)
-                        Heal(mended, a.Kind == AbilityKind.Item ? a.BaseHeal : Math.Max(1, (int)Math.Round(a.BaseHeal * Formulas.HealPower(caster) * power)), caster);
+                        Heal(mended, a.Kind == AbilityKind.Item ? a.BaseHeal : Math.Max(1, (int)Math.Round(a.BaseHeal * Formulas.HealPower(caster))), caster);
                 }
 
                 if (a.HastenU > 0f && t.Alive) Hasten(t, a.HastenU, a.Id, a.TempoTurns);

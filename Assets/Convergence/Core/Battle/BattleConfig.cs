@@ -265,11 +265,7 @@ namespace Convergence.Core.Battle
         public const float ShardAttackBonus = 0.5f;
         /// <summary>…and every supporter chained to it supports at x(1 + this) (damage, heal, crit lent, haste, mana…).</summary>
         public const float ShardSupportBonus = 0.5f;
-        /// <summary>A hero's Skill or Spell resolved from a shard deals and heals this much more.</summary>
-        public const float ShardCastBonus = 0.25f;
-        /// <summary>HeroBot: the worth of a hero ending a move on a shard (about a third of a pincer)…</summary>
-        public const float ShardStandValue = 3f;
-        /// <summary>…and of each pincer end a Shard Combo empowers, on top of the pincer's own worth.</summary>
+        /// <summary>HeroBot: the worth of each pincer end a Shard Combo empowers, on top of the pincer's own worth.</summary>
         public const float ShardComboValue = 6f;
         /// <summary>HeroBot: the cost of leaving a hero under a telegraphed shard (a heavy penalty)…</summary>
         public const float ShardCrushAvoidValue = 40f;

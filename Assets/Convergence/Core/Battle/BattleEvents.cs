@@ -1030,15 +1030,8 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"ShardCombo #{ShardId} {string.Join("+", AttackerIds)} +{Percent}% sup {SupporterIds.Count} +{SupportPercent}%";
     }
 
-    /// <summary>§14.26 (GG-T3111): <see cref="UnitId"/>'s Skill or Spell (<see cref="AbilityId"/>) resolved from the shard on
-    /// <see cref="At"/> and gains <see cref="Percent"/>; the shard stays. Emitted before the boosted hits.</summary>
-    public sealed class ShardBoostEvent : BattleEvent
-    {
-        public int UnitId; public string AbilityId; public int ShardId; public Coord At; public int Percent;
-        public override string ToString() => $"ShardBoost {UnitId} +{Percent}%";
-    }
-
-    /// <summary>§14.26 (GG-T3111): the shard on <see cref="At"/> dissolved, its time run out.</summary>
+    /// <summary>§14.26 (GG-T3111): the shard on <see cref="At"/> dissolved, its time run out, or (GG-T3123) shattered on
+    /// impact because whoever it crushed could not be shoved off its tile.</summary>
     public sealed class ShardExpiredEvent : BattleEvent
     {
         public int ShardId; public Coord At;

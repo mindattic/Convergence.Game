@@ -560,9 +560,8 @@ namespace Convergence.Core.Bot
 
         /// <summary>§14.26 (GG-T3111): what a move does with the Somnolith shards: each pincer end a Shard Combo of it would
         /// empower (<see cref="Shards.PreviewEmpowered"/>) is worth <see cref="BattleConfig.ShardComboValue"/> more than
-        /// the plain pincer; a party member ending on a landed shard (or leaving one) gains (or loses) its
-        /// <see cref="Shards.StandValue"/>, which also charges <see cref="BattleConfig.ShardCrushAvoidValue"/> for ending
-        /// under a telegraphed one; a foe swapped or shoved under a telegraphed shard is worth
+        /// the plain pincer; a party member ending under a telegraphed shard (or leaving one) loses (or regains)
+        /// <see cref="Shards.StandValue"/> (<see cref="BattleConfig.ShardCrushAvoidValue"/>); a foe swapped or shoved under a telegraphed shard is worth
         /// <see cref="BattleConfig.ShardCrushShoveValue"/>.</summary>
         public static float ShardValue(BattleState s, MovePreview pv, Unit hero)
         {

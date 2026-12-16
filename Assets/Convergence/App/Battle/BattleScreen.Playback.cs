@@ -255,9 +255,6 @@ namespace Convergence.App
                 case ShardCrushedEvent scr: return ShardCrushAnim(scr);
                 case ShardComboEvent sst: return ShardComboAnim(sst);
                 case ShardExpiredEvent sex: return ShardExpireAnim(sex);
-                case ShardBoostEvent sb: // GG-T3111 (BIBLE §14.26): the cast's boost called out on the caster
-                    App.Audio.Sfx("battle.powerup", 0.6f);
-                    return FloatText(sb.UnitId, CombatTextKind.Buff, $"Shard +{sb.Percent}%", 0.25f);
                 case TrapPlacedEvent tp: board.SyncTraps(State); App.Audio.Sfx("battle.trap"); return FloatText(tp.ById, CombatTextKind.Debuff, "Snare!", 0.3f);
                 case TrapTriggeredEvent tt: board.SyncTraps(State); App.Audio.Sfx("battle.trap"); return FloatText(tt.UnitId, CombatTextKind.Debuff, "Trap!", 0.25f);
                 case TrapClearedEvent tc: board.SyncTraps(State); App.Audio.Sfx("battle.trap"); return FloatText(tc.ById, CombatTextKind.Support, tc.Into == null ? "Cleared!" : "Changed!", 0.25f); // GG-T371

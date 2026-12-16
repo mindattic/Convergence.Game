@@ -73,23 +73,18 @@ namespace Convergence.App
     public sealed class ShardView : VisualElement
     {
         private const float Tile = BoardView.Tile;
-        /// <summary>The crystal element: one rig slot's 1x2 half; the sculpture fills 91% of its height. A monolith: its
-        /// visible part stands nearly two tiles tall, well over a unit, its core still inside its own tile.</summary>
-        public const float CrystalH = Tile * 2.9f, CrystalW = CrystalH * 0.5f;
+        /// <summary>The crystal element: one rig slot's 1x2 half, a tile wide; the sculpture fills 91% of its height.</summary>
+        public const float CrystalH = Tile * 2f, CrystalW = CrystalH * 0.5f;
         /// <summary>The tile's ground line, where the crystal pierces it, and how deep it is buried: about 30% of the
         /// sculpture is hidden below the line, so it reads as driven into the ground rather than standing on it.</summary>
         public const float Ground = Tile * 0.76f, Buried = CrystalH * 0.91f * 0.3f;
-        /// <summary>The crystal's heart above the tile's top, where a Shard Strike's light leaves it.</summary>
-        public const float Heart = Ground - (CrystalH * 0.91f - Buried) * 0.5f;
-        /// <summary>The crater element, centred on the entry point; its texture is <see cref="ShardCrater.W"/> wide, 2:1.</summary>
-        private const float CraterW = Tile * 1.3f, CraterH = CraterW * 0.5f;
         /// <summary>How far above the tile the fall may start; the ground clip reaches that high.</summary>
         private const float Sky = Tile * 12f;
         private const int Motes = 6;
 
         public readonly int Id, Seed, Slot;
-        public readonly VisualElement Shadow, Crack, Crystal;
-        private readonly VisualElement clip, crackCore, glow, crater, seams, collar;
+        public readonly VisualElement Shadow, Crack, Crystal, Glow, Crater, Lip;
+        private readonly VisualElement clip, crackCore;
         private readonly VisualElement[] motes = new VisualElement[Motes];
         public Coord At { get; private set; }
         public bool Landed { get; private set; }
@@ -136,16 +131,15 @@ namespace Convergence.App
             crackCore.style.unityBackgroundImageTintColor = Palette.White;
             Crack.Add(crackCore);
 
-            // Under the dirt, the crystal's light: it only shows where it spills out round the crater's broken rim.
-            glow = Piece("glow", Tile * 1.6f, Tile * 0.8f, -Tile * 0.3f, Ground - Tile * 0.4f);
-            glow.style.backgroundImage = new StyleBackground(Art.Glow);
-            glow.style.unityBackgroundImageTintColor = SomnolithRig.ManaBlue;
-            // The crater (ShardCrater, seeded): scorched dirt, a raised broken lip and rubble, then its glowing seams.
-            var tex = ShardCrater.For(seed);
-            crater = Piece("crater", CraterW, CraterH, (Tile - CraterW) * 0.5f, Ground - CraterH * 0.5f);
-            crater.style.backgroundImage = new StyleBackground(tex[0]);
-            seams = Piece("crater-seams", CraterW, CraterH, (Tile - CraterW) * 0.5f, Ground - CraterH * 0.5f);
-            seams.style.backgroundImage = new StyleBackground(tex[1]);
+            // The crater: a scorched dirt bowl round the entry point behind the crystal, and its near rim in front.
+            Crater = Piece("crater", Tile * 0.9f, Tile * 0.34f, Tile * 0.05f, Ground - Tile * 0.17f);
+            Crater.style.backgroundColor = Dirt(0.85f);
+            Round(Crater);
+            Edge(Crater, 5f, Dirt(1f, 1.6f));
+
+            Glow = Piece("glow", Tile, Tile * 0.42f, 0f, Tile * 0.58f);
+            Glow.style.backgroundImage = new StyleBackground(Art.Glow);
+            Glow.style.unityBackgroundImageTintColor = SomnolithRig.ManaBlue;
 
             // The crystal sits in a clip that ends at the ground line: whole in the air, its buried part hidden below.
             clip = Piece("ground-clip", Tile * 2f, Sky + Ground, -Tile * 0.5f, -Sky);
@@ -156,9 +150,10 @@ namespace Convergence.App
             Crystal.style.left = Tile * 0.5f + (Tile - CrystalW) * 0.5f;
             Crystal.style.top = Sky + Ground + Buried - CrystalH * 0.91f; // the sculpture's base is 91% down its slot
             clip.Add(Crystal);
-            // Rubble heaped over the entry, so the ground line never reads as a straight cut through the crystal.
-            collar = Piece("crater-collar", CraterW, CraterH, (Tile - CraterW) * 0.5f, Ground - CraterH * 0.5f);
-            collar.style.backgroundImage = new StyleBackground(tex[2]);
+            Lip = Piece("crater-lip", Tile * 0.9f, Tile * 0.34f, Tile * 0.05f, Ground - Tile * 0.17f);
+            Round(Lip);
+            Lip.style.borderBottomWidth = 7f;
+            Lip.style.borderBottomColor = Dirt(1f, 0.7f);
             for (int i = 0; i < Motes; i++)
             {
                 var m = motes[i] = Piece("dust", 22f, 22f, 0f, 0f);
@@ -188,6 +183,15 @@ namespace Convergence.App
             return e;
         }
 
+        /// <summary>Scorched earth, <paramref name="alpha"/> opaque and <paramref name="light"/> times as bright.</summary>
+        private static Color Dirt(float alpha, float light = 1f) => new Color(0.17f * light, 0.12f * light, 0.09f * light, alpha);
+
+        private static void Edge(VisualElement e, float w, Color c)
+        {
+            e.style.borderTopWidth = e.style.borderBottomWidth = e.style.borderLeftWidth = e.style.borderRightWidth = w;
+            e.style.borderTopColor = e.style.borderBottomColor = e.style.borderLeftColor = e.style.borderRightColor = c;
+        }
+
         private static void Round(VisualElement e)
         {
             var r = Length.Percent(50);
@@ -205,8 +209,8 @@ namespace Convergence.App
         {
             Landed = false;
             Shadow.style.display = Crack.style.display = DisplayStyle.Flex;
-            ShowCrater(false);
-            Crystal.style.display = DisplayStyle.None;
+            Glow.style.display = Crystal.style.display = Crater.style.display = Lip.style.display = DisplayStyle.None;
+            Scorch(false);
             Shadow.style.opacity = 1f;
             Shadow.style.scale = new Scale(Vector2.one);
             Crystal.style.translate = new Translate(0, 0);
@@ -218,8 +222,9 @@ namespace Convergence.App
         {
             Landed = true;
             TurnsLeft = turnsLeft;
-            Shadow.style.display = Crack.style.display = DisplayStyle.None;
-            ShowCrater(true);
+            Shadow.style.display = DisplayStyle.None;
+            Glow.style.display = Crack.style.display = Crater.style.display = Lip.style.display = DisplayStyle.Flex;
+            Scorch(true);
             Crystal.style.display = hasCrystal ? DisplayStyle.Flex : DisplayStyle.None;
             if (hasCrystal) ShardRig.Look(Slot, Urgent ? 1.6f : 1.1f, BreathsPerSecond, 0f);
         }
@@ -229,26 +234,25 @@ namespace Convergence.App
         {
             Busy = true;
             Shadow.style.display = Crack.style.display = DisplayStyle.Flex;
-            ShowCrater(false);
+            Crater.style.display = Lip.style.display = DisplayStyle.None;
+            Scorch(false);
             foreach (var m in motes) m.style.opacity = 0f;
             Crystal.style.display = hasCrystal ? DisplayStyle.Flex : DisplayStyle.None;
             if (hasCrystal) ShardRig.Look(Slot, 2.2f, 1.5f, 0f);
         }
 
-        private void ShowCrater(bool on)
+        /// <summary>The cracks as the telegraph's light (false) or, once it struck, scorched into the ground (true).</summary>
+        public void Scorch(bool on)
         {
-            var d = on ? DisplayStyle.Flex : DisplayStyle.None;
-            glow.style.display = crater.style.display = seams.style.display = collar.style.display = d;
-        }
-
-        /// <summary>The impact's crater bursting open (<paramref name="k"/> 0..1): the ground thrown out to its size, the
-        /// seams blazing before they settle into the breathing glow.</summary>
-        public void Erupt(float k)
-        {
-            var sc = new Scale(Vector2.one * Mathf.Lerp(0.4f, 1f, Tween.EaseOut(k)));
-            crater.style.scale = seams.style.scale = collar.style.scale = sc;
-            seams.style.opacity = 1f;
-            glow.style.opacity = Mathf.Lerp(1f, 0.6f, k);
+            int i = 0;
+            foreach (var l in Crack.Children())
+            {
+                if (l == crackCore) continue;
+                l.style.backgroundColor = on ? Dirt(0.9f, 0.5f) : i % 3 == 0 ? Palette.White : SomnolithRig.ManaBlue;
+                i++;
+            }
+            crackCore.style.unityBackgroundImageTintColor = on ? new Color(0.25f, 0.5f, 0.9f, 0.6f) : Palette.White;
+            Crack.style.opacity = 1f;
         }
 
         /// <summary>How far the sculpture has dissolved (0 whole, 1 gone), for the expiry and the strike.</summary>
@@ -256,7 +260,7 @@ namespace Convergence.App
         {
             if (hasCrystal) ShardRig.Look(Slot, 1.4f + k * 2f, 2f, k);
             else Crystal.style.opacity = 1f - k;
-            glow.style.opacity = seams.style.opacity = 1f - k;
+            Glow.style.opacity = 1f - k;
         }
 
         private bool Urgent => TurnsLeft <= 1;
@@ -286,214 +290,8 @@ namespace Convergence.App
                 m.style.opacity = Mathf.Sin(k * Mathf.PI) * 0.45f;
             }
             float wave = calm ? 0.5f : 0.5f + 0.5f * Mathf.Sin(now * BreathsPerSecond * Mathf.PI * 2f);
-            glow.style.opacity = (Urgent ? 0.55f : 0.35f) + (Urgent ? 0.45f : 0.3f) * wave;
-            glow.style.scale = new Scale(Vector2.one * (0.9f + 0.15f * wave));
-            seams.style.opacity = (Urgent ? 0.6f : 0.45f) + (Urgent ? 0.4f : 0.35f) * wave;
-        }
-    }
-
-    /// <summary>
-    /// GG-T3119 (BIBLE §14.26): a shard's crater, baked once per seed: [0] the broken ground (a scorched bowl, its far
-    /// wall catching the light, a raised and torn lip, ejecta streaks and rubble), [1] the seams the crystal's light
-    /// spills up through (drawn over the dirt and pulsed with the shard), [2] the rubble heaped over the entry point,
-    /// drawn over the crystal. 2:1, the ellipse foreshortened by the board's tilt. A few seeds are kept.
-    /// </summary>
-    public static class ShardCrater
-    {
-        public const int W = 256, H = 128;
-        private const int Keep = 8;
-        private const float Rx = W * 0.5f / 1.35f, Ry = Rx * 0.42f;
-        private static readonly Dictionary<int, Texture2D[]> cache = new Dictionary<int, Texture2D[]>();
-        private static readonly Queue<int> order = new Queue<int>();
-
-        public static Texture2D[] For(int seed)
-        {
-            if (cache.TryGetValue(seed, out var t)) return t;
-            if (order.Count >= Keep && cache.Remove(order.Dequeue(), out var old))
-                foreach (var o in old) Object.Destroy(o);
-            t = Bake(seed);
-            cache[seed] = t;
-            order.Enqueue(seed);
-            return t;
-        }
-
-        private static Texture2D[] Bake(int seed)
-        {
-            var rng = new System.Random(seed);
-            float R() => (float)rng.NextDouble();
-            float s1 = R() * 100f, s2 = R() * 100f, s3 = R() * 100f;
-            var dirt = new Color[W * H];
-            var seam = new float[W * H];
-            var pile = new Color[W * H];
-
-            // The seams: jagged cracks from the entry out past the lip, some forking, tapering as they go.
-            int cracks = 6 + rng.Next(3);
-            for (int c = 0; c < cracks; c++)
-            {
-                float a = (c + R() * 0.6f) * Mathf.PI * 2f / cracks;
-                Crack(seam, rng, 0.35f, a, 0.9f + R() * 0.45f, 3.2f, 1);
-            }
-
-            for (int y = 0; y < H; y++)
-                for (int x = 0; x < W; x++)
-                {
-                    float dx = (x + 0.5f - W * 0.5f) / Rx, dy = (y + 0.5f - H * 0.5f) / Ry; // dy grows down the screen
-                    float th = Mathf.Atan2(dy, dx);
-                    float edge = 1f + 0.22f * (Mathf.PerlinNoise(s1 + Mathf.Cos(th) * 1.6f, s2 + Mathf.Sin(th) * 1.6f) - 0.5f)
-                                    + 0.08f * (Mathf.PerlinNoise(s2 + Mathf.Cos(th) * 6f, s3 + Mathf.Sin(th) * 6f) - 0.5f);
-                    float r = Mathf.Sqrt(dx * dx + dy * dy) / edge;
-                    float n = Mathf.PerlinNoise(s3 + x * 0.11f, s1 + y * 0.2f);
-                    float n2 = Mathf.PerlinNoise(s1 + x * 0.035f, s2 + y * 0.07f);
-                    Color col; float alpha;
-                    if (r < 0.62f)
-                    {
-                        // The bowl: scorched near-black, deepest at the entry; its far wall faces us and catches the light.
-                        float depth = 1f - r / 0.62f;
-                        col = Mix(new Color(0.08f, 0.06f, 0.05f), new Color(0.13f, 0.1f, 0.08f), n);
-                        float wall = Mathf.SmoothStep(0.3f, 0.62f, r) * (dy < 0f ? 1f : 0.25f);
-                        col = Mix(col, new Color(0.27f, 0.2f, 0.15f), wall * (0.5f + 0.5f * n2));
-                        col *= Mathf.Lerp(1f, 0.45f, depth * depth);
-                        alpha = 1f;
-                    }
-                    else if (r < 0.88f)
-                    {
-                        // The lip: earth thrown up and torn, lit along its crest, shadowed on its outer foot.
-                        float t = (r - 0.62f) / 0.26f, crest = Mathf.Sin(t * Mathf.PI);
-                        col = Mix(new Color(0.14f, 0.1f, 0.08f), new Color(0.45f, 0.36f, 0.27f), crest * (0.45f + 0.55f * n) * (dy < 0f ? 0.8f : 1f));
-                        if (t > 0.8f) col *= 0.7f;
-                        alpha = 1f;
-                    }
-                    else if (r < 1.35f)
-                    {
-                        // Ejecta: dirt sprayed out in streaks, thinning to nothing.
-                        float t = (r - 0.88f) / 0.47f;
-                        float ray = Mathf.PerlinNoise(s2 + th * 4.5f, s3);
-                        alpha = Mathf.Pow(1f - t, 1.6f) * Mathf.Clamp01(0.3f + 1.1f * ray) * (0.6f + 0.4f * n2);
-                        col = Mix(new Color(0.12f, 0.09f, 0.07f), new Color(0.24f, 0.18f, 0.13f), n);
-                    }
-                    else { col = Color.clear; alpha = 0f; }
-                    int i = (H - 1 - y) * W + x; // texture rows run bottom-up
-                    float sm = seam[i];
-                    col *= 1f - 0.55f * Mathf.Clamp01(sm * 2.5f); // charred either side of a seam
-                    col.a = alpha;
-                    dirt[i] = col;
-                }
-
-            // Rubble round the lip and out on the ground, a few of them glinting splinters of the crystal.
-            int chunks = 18 + rng.Next(6);
-            for (int c = 0; c < chunks; c++)
-            {
-                float a = R() * Mathf.PI * 2f, rr = 0.78f + R() * 0.55f;
-                Chunk(dirt, a, rr, 2.5f + R() * 4f, rng, c % 6 == 0);
-            }
-            // The heap over the entry: chunks along the ground line across the crystal's width, under a band of dust.
-            for (int y = 0; y < H; y++)
-                for (int x = 0; x < W; x++)
-                {
-                    float dx = (x + 0.5f - W * 0.5f) / Rx, dy = (y + 0.5f - H * 0.5f) / Ry;
-                    float band = Mathf.Clamp01(1f - Mathf.Abs(dy - 0.04f) / 0.16f) * Mathf.Clamp01((0.78f - Mathf.Abs(dx)) / 0.12f);
-                    float n = Mathf.PerlinNoise(s1 + x * 0.15f, s3 + y * 0.3f);
-                    var col = Mix(new Color(0.07f, 0.055f, 0.045f), new Color(0.16f, 0.12f, 0.09f), n);
-                    col.a = Mathf.Clamp01(band * (0.7f + 0.6f * n));
-                    pile[(H - 1 - y) * W + x] = col;
-                }
-            int heap = 14 + rng.Next(5);
-            for (int c = 0; c < heap; c++)
-            {
-                float u = (c + R()) / heap * 1.4f - 0.7f;
-                Chunk(pile, 0f, 0f, 3f + R() * 4.5f, rng, c % 5 == 2, u, 0.02f + R() * 0.12f);
-            }
-
-            var glowCol = new Color[W * H];
-            var blue = SomnolithRig.ManaBlue;
-            for (int i = 0; i < glowCol.Length; i++)
-            {
-                float v = seam[i];
-                var c = Mix(blue, Color.white, Mathf.Clamp01((v - 0.6f) * 2.5f));
-                c.a = Mathf.Clamp01(v);
-                glowCol[i] = c;
-            }
-            return new[] { Tex(dirt, "shard-crater"), Tex(glowCol, "shard-seams"), Tex(pile, "shard-heap") };
-        }
-
-        /// <summary>One jagged crack from radius <paramref name="r"/> at angle <paramref name="a"/> out to
-        /// <paramref name="to"/>, <paramref name="width"/> pixels at its root; it may fork once more.</summary>
-        private static void Crack(float[] seam, System.Random rng, float r, float a, float to, float width, int forks)
-        {
-            float x = Mathf.Cos(a) * r, y = Mathf.Sin(a) * r;
-            while (r < to)
-            {
-                a += ((float)rng.NextDouble() - 0.5f) * 0.9f;
-                float step = 0.07f + (float)rng.NextDouble() * 0.05f;
-                float nx = x + Mathf.Cos(a) * step, ny = y + Mathf.Sin(a) * step;
-                float w = Mathf.Max(0.8f, width * (1f - r / (to + 0.2f)));
-                Stroke(seam, x, y, nx, ny, w);
-                if (forks > 0 && rng.NextDouble() < 0.25)
-                {
-                    forks--;
-                    Crack(seam, rng, r, a + (rng.NextDouble() < 0.5 ? -0.7f : 0.7f), to * 0.85f, w * 0.7f, 0);
-                }
-                x = nx; y = ny;
-                r = Mathf.Sqrt(x * x + y * y);
-            }
-        }
-
-        /// <summary>A glowing segment between two ellipse-space points: a hot core <paramref name="w"/> pixels wide in a
-        /// soft halo, kept at its brightest where strokes cross.</summary>
-        private static void Stroke(float[] seam, float ax, float ay, float bx, float by, float w)
-        {
-            Vector2 a = new Vector2(W * 0.5f + ax * Rx, H * 0.5f + ay * Ry), b = new Vector2(W * 0.5f + bx * Rx, H * 0.5f + by * Ry);
-            float reach = w + 6f;
-            int x0 = Mathf.Max(0, (int)(Mathf.Min(a.x, b.x) - reach)), x1 = Mathf.Min(W - 1, (int)(Mathf.Max(a.x, b.x) + reach));
-            int y0 = Mathf.Max(0, (int)(Mathf.Min(a.y, b.y) - reach)), y1 = Mathf.Min(H - 1, (int)(Mathf.Max(a.y, b.y) + reach));
-            var ab = b - a;
-            float len2 = Mathf.Max(1e-4f, ab.sqrMagnitude);
-            for (int y = y0; y <= y1; y++)
-                for (int x = x0; x <= x1; x++)
-                {
-                    var p = new Vector2(x + 0.5f, y + 0.5f);
-                    float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / len2);
-                    float d = Vector2.Distance(p, a + ab * t);
-                    float v = d < w * 0.5f ? 1f : Mathf.Exp(-(d - w * 0.5f) * (d - w * 0.5f) / 8f) * 0.55f;
-                    int i = (H - 1 - y) * W + x;
-                    if (v > seam[i]) seam[i] = v;
-                }
-        }
-
-        /// <summary>A faceted lump of rock (or a glinting crystal splinter) lit from above, at angle/radius on the crater's
-        /// ellipse, or at (<paramref name="u"/>, <paramref name="v"/>) in its space when given.</summary>
-        private static void Chunk(Color[] px, float a, float rr, float size, System.Random rng, bool crystal, float u = float.NaN, float v = 0f)
-        {
-            float cx = W * 0.5f + (float.IsNaN(u) ? Mathf.Cos(a) * rr : u) * Rx;
-            float cy = H * 0.5f + (float.IsNaN(u) ? Mathf.Sin(a) * rr : v) * Ry;
-            int facets = 3 + rng.Next(3);
-            float phase = (float)rng.NextDouble() * 6.28f;
-            var rock = crystal ? new Color(0.62f, 0.78f, 1f) : Mix(new Color(0.22f, 0.17f, 0.13f), new Color(0.38f, 0.31f, 0.24f), (float)rng.NextDouble());
-            int r = Mathf.CeilToInt(size * 1.3f);
-            for (int y = (int)cy - r; y <= (int)cy + r; y++)
-                for (int x = (int)cx - r; x <= (int)cx + r; x++)
-                {
-                    if (x < 0 || y < 0 || x >= W || y >= H) continue;
-                    float lx = x + 0.5f - cx, ly = (y + 0.5f - cy) * 1.3f;
-                    float ang = Mathf.Atan2(ly, lx), d = Mathf.Sqrt(lx * lx + ly * ly);
-                    float rad = size * (0.85f + 0.2f * Mathf.Cos(facets * ang + phase));
-                    if (d > rad) continue;
-                    float lit = 0.55f + 0.6f * Mathf.Clamp01(-ly / rad); // its top catches the light
-                    var c = rock * lit;
-                    if (d > rad - 1.2f) c *= 0.45f;                       // a dark edge sets it apart from the dirt
-                    c.a = 1f;
-                    px[(H - 1 - y) * W + x] = c;
-                }
-        }
-
-        private static Color Mix(Color a, Color b, float k) => Color.Lerp(a, b, k);
-
-        private static Texture2D Tex(Color[] px, string name)
-        {
-            var t = new Texture2D(W, H, TextureFormat.RGBA32, false) { name = name, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
-            t.SetPixels(px);
-            t.Apply();
-            return t;
+            Glow.style.opacity = (Urgent ? 0.55f : 0.35f) + (Urgent ? 0.45f : 0.3f) * wave;
+            Glow.style.scale = new Scale(Vector2.one * (0.9f + 0.15f * wave));
         }
     }
 }

@@ -13,7 +13,7 @@ namespace Convergence.Tests
 {
     /// <summary>Falling Somnolith shards (BIBLE 14.26, GG-T3111): the odds by region and none without one, the telegraph and
     /// the landing a turn later, the nearest free tile when the target is taken, the lifetime, the cap of two, a pincer's
-    /// alignment, the Shard Combo (GG-T3122) and the cast boost. Written, not run.</summary>
+    /// alignment, the Shard Combo (GG-T3122) and a landed shard as a wall (GG-T3123). Written, not run.</summary>
     public class ShardTests
     {
         private static Unit Enemy(BattleState s, string cls) => s.Units.First(u => u.Def.Id == cls && u.Alive);
@@ -172,6 +172,7 @@ namespace Convergence.Tests
             Assert.That(knight.Pos, Is.EqualTo(new Coord(1, 4)));
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == knight.Id && d.To == new Coord(1, 4)), Is.True);
             Assert.That(Shards.At(s, new Coord(2, 4)), Is.Not.Null, "the shard embeds");
+            Assert.That(s.UnitAt(new Coord(2, 4)), Is.Null, "nobody stands on it");
         }
 
         [Test]
@@ -201,18 +202,83 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_two_by_two_boss_touching_the_tile_takes_the_boss_share_and_stays()
+        public void A_two_by_two_boss_touching_the_tile_takes_the_boss_share_and_is_shoved_to_a_footprint_that_fits()
+        {
+            var setup = new BattleSetup { Stage = Stage(("boss", 2, 2)), Seed = 7, UnlockedSlots = 5 };
+            setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(0, 7) });
+            var s = BattleEngine.Create(Mini(), setup, new List<BattleEvent>());
+            var boss = Enemy(s, "boss");
+            var at = new Coord(boss.Pos.X + 1, boss.Pos.Y + 1);
+            var ev = LandOn(s, at);
+            var crush = ev.OfType<ShardCrushedEvent>().Single();
+            Assert.That(crush.VictimId, Is.EqualTo(boss.Id));
+            Assert.That(crush.Damage, Is.EqualTo((int)Math.Round(boss.MaxHp * BattleConfig.ShardCrushBossDamage)));
+            Assert.That(crush.ShovedTo, Is.Not.Null);
+            Assert.That(boss.Pos, Is.EqualTo(crush.ShovedTo.Value), "the whole 2x2 moves");
+            Assert.That(boss.Occupies(at), Is.False, "off the shard");
+            Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == boss.Id), Is.True);
+            Assert.That(Shards.At(s, at), Is.Not.Null, "the shard embeds");
+        }
+
+        [Test]
+        public void A_boss_with_no_footprint_to_go_to_shatters_the_shard()
         {
             var setup = new BattleSetup { Stage = Stage(("boss", 2, 2)), Seed = 7, UnlockedSlots = 5 };
             setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(0, 7) });
             var s = BattleEngine.Create(Mini(), setup, new List<BattleEvent>());
             var boss = Enemy(s, "boss");
             var pos = boss.Pos;
-            var crush = LandOn(s, new Coord(pos.X + 1, pos.Y + 1)).OfType<ShardCrushedEvent>().Single();
-            Assert.That(crush.VictimId, Is.EqualTo(boss.Id));
-            Assert.That(crush.Damage, Is.EqualTo((int)Math.Round(boss.MaxHp * BattleConfig.ShardCrushBossDamage)));
+            for (int y = 0; y < BattleConfig.Rows; y++)
+                for (int x = 0; x < BattleConfig.Cols; x++)
+                    if (s.UnitAt(new Coord(x, y)) == null) s.Blocks.Add(new Coord(x, y));
+            var ev = LandOn(s, new Coord(pos.X + 1, pos.Y + 1));
+            var crush = ev.OfType<ShardCrushedEvent>().Single();
             Assert.That(crush.ShovedTo, Is.Null);
-            Assert.That(boss.Pos, Is.EqualTo(pos), "a 2x2 boss is not shoved");
+            Assert.That(boss.Pos, Is.EqualTo(pos));
+            var gone = ev.OfType<ShardExpiredEvent>().Single();
+            Assert.That(ev.IndexOf(gone), Is.GreaterThan(ev.IndexOf(crush)), "it shatters on impact");
+            Assert.That(s.Shards, Is.Empty, "no tile is shared");
+        }
+
+        [Test]
+        public void A_body_or_an_egg_under_a_landing_shard_is_destroyed()
+        {
+            var (s, _) = Battle(Mini(), Stage(("tank", 2, 4), ("goblin", 0, 0)), ("knight", 0, 7));
+            var tank = Enemy(s, "tank");
+            tank.Def.Tags.Add("Corpse");
+            try
+            {
+                tank.DecayIn = 99;
+                s.Timeline.RemoveAll(e => e.OwnerId == tank.Id);
+                var ev = LandOn(s, new Coord(2, 4));
+                Assert.That(ev.OfType<ShardCrushedEvent>(), Is.Empty, "not crushed and shoved: smashed");
+                Assert.That(tank.Alive, Is.False);
+                Assert.That(ev.OfType<DiedEvent>().Any(d => d.UnitId == tank.Id), Is.True);
+                Assert.That(Shards.At(s, new Coord(2, 4)), Is.Not.Null, "the shard embeds");
+            }
+            finally { tank.Def.Tags.Remove("Corpse"); }
+        }
+
+        // ── a wall ─────────────────────────────────────────────────────────────
+
+        [Test]
+        public void A_landed_shard_is_a_wall_and_a_telegraphed_one_is_not()
+        {
+            var (s, _) = Battle(Mini(), Stage(("tank", 3, 0)), ("knight", 2, 5), ("cleric", 5, 7));
+            var knight = Hero(s, "knight");
+            s.Shards.Add(new Shard { Id = s.NextShardId++, At = new Coord(2, 4) });
+            Assert.That(s.IsBlock(new Coord(2, 4)), Is.False, "the telegraph is only a warning");
+            Assert.That(BattleEngine.PreviewMove(s, knight.Id, P((2, 4))).StepsTaken.Count, Is.EqualTo(1), "a telegraphed tile may be entered");
+            s.Shards.Clear();
+            Landed(s, 2, 4);
+            Assert.That(s.IsBlock(new Coord(2, 4)), Is.True);
+            Assert.That(s.Walkable(new Coord(2, 4)), Is.False);
+            Assert.That(s.WalkableFor(new Coord(2, 4), knight), Is.False);
+            Assert.That(s.FreeToEnter(new Coord(2, 4)), Is.False);
+            Assert.That(BattleEngine.PreviewMove(s, knight.Id, P((2, 4))).StepsTaken, Is.Empty, "nobody steps onto it");
+            Assert.That(BattleEngine.PreviewMove(s, knight.Id, P((2, 4), (2, 3))).StepsTaken, Is.Empty, "or through it");
+            Assert.That(Shards.ShoveTile(s, knight, new Coord(2, 5)), Is.Not.EqualTo(new Coord(2, 4)), "nobody is shoved onto it");
+            Assert.That(Shards.At(s, new Coord(2, 4)), Is.Not.Null);
         }
 
         [Test]
@@ -265,7 +331,6 @@ namespace Convergence.Tests
         {
             var (s, _) = ShardBattle(0);
             var k = Hero(s, "knight");
-            Assert.That(Align(s, k, (1, 3), (1, 3)), Is.Not.Null, "standing on it");
             Assert.That(Align(s, k, (1, 3), (2, 3)), Is.Not.Null, "beside it");
             Assert.That(Align(s, k, (0, 3), (5, 3)), Is.Not.Null, "across the row");
             Assert.That(Align(s, k, (1, 2), (1, 5)), Is.Not.Null, "down the column");
@@ -302,6 +367,13 @@ namespace Convergence.Tests
             Assert.That(Align(s, k, (0, 3), (4, 3)), Is.Not.Null, "a trap does not block");
             s.Blocks.Add(new Coord(3, 3));
             Assert.That(Align(s, k, (0, 3), (4, 3)), Is.Null, "a wall does");
+            s.Blocks.Remove(new Coord(3, 3));
+            Align(s, k, (0, 3), (4, 3));
+            Landed(s, 2, 3);
+            Assert.That(Shards.AlignedTo(s, k, new Coord(0, 3)), Is.SameAs(s.Shards[1]), "another landed shard is a wall: the nearer one aligns, the far one is cut off");
+            s.Shards.RemoveAt(1);
+            s.Shards.Add(new Shard { Id = 98, At = new Coord(2, 3) });
+            Assert.That(Shards.AlignedTo(s, k, new Coord(0, 3)), Is.SameAs(s.Shards[0]), "a telegraphed shard is no wall");
         }
 
         // ── the Shard Combo ────────────────────────────────────────────────────
@@ -331,8 +403,8 @@ namespace Convergence.Tests
             Assert.That(s2.Shards.Count, Is.EqualTo(1), "and it stays");
         }
 
-        [TestCase(4, 3, TestName = "Shard_Combo_from_an_attacker_standing_on_the_shard")]
-        [TestCase(4, 5, TestName = "Shard_Combo_from_a_shard_level_with_an_attacker")]
+        [TestCase(4, 1, TestName = "Shard_Combo_from_a_shard_up_the_attackers_column")]
+        [TestCase(4, 5, TestName = "Shard_Combo_from_a_shard_down_the_attackers_column")]
         public void An_aligned_end_is_empowered_in_Prep_and_strikes_harder_and_the_shard_is_spent(int x, int y)
         {
             var (s0, ev0, tank0) = Pincer();
@@ -400,8 +472,8 @@ namespace Convergence.Tests
             Assert.That(ev.OfType<ShardComboEvent>().Count(), Is.EqualTo(2), "the cleric's column and the knight's column");
             Assert.That(ev.OfType<ShardComboEvent>().SelectMany(c => c.AttackerIds), Is.EquivalentTo(new[] { Hero(s, "knight").Id, Hero(s, "cleric").Id }));
             Assert.That(s.Shards, Is.Empty, "both are spent");
-            var (s3, ev3, _) = Pincer(new Coord(4, 3), new Coord(2, 3));
-            Assert.That(ev3.OfType<ShardComboEvent>().Count(), Is.EqualTo(2), "each end on its own shard");
+            var (s3, ev3, _) = Pincer(new Coord(4, 5), new Coord(2, 1));
+            Assert.That(ev3.OfType<ShardComboEvent>().Count(), Is.EqualTo(2), "each end level with its own shard");
         }
 
         [Test]
@@ -411,59 +483,10 @@ namespace Convergence.Tests
             var knight = Hero(s, "knight");
             var plain = BattleEngine.PreviewMove(s, knight.Id, P((4, 3)));
             Assert.That(Shards.PreviewEmpowered(s, plain), Is.Empty);
-            Landed(s, 4, 3);
+            Landed(s, 4, 5);
             var pv = BattleEngine.PreviewMove(s, knight.Id, P((4, 3)));
             Assert.That(Shards.PreviewEmpowered(s, pv).Select(e => e.End), Is.EqualTo(new[] { knight }));
-            Assert.That(HeroBot.ShardValue(s, pv, knight), Is.EqualTo(BattleConfig.ShardComboValue + BattleConfig.ShardStandValue));
-        }
-
-        // ── the cast boost ─────────────────────────────────────────────────────
-
-        private static (List<BattleEvent> ev, int damage, Unit knight, BattleState s) Fireball(bool onShard)
-        {
-            var (s, _) = Battle(Mini(), Stage(("tank", 2, 0)), ("knight", 2, 4), ("cleric", 5, 7));
-            if (onShard) Landed(s, 2, 4);
-            var k = Hero(s, "knight");
-            var tank = Enemy(s, "tank");
-            k.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
-            GrantMana(s, 3);
-            var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = new Coord(2, 0) });
-            return (ev, ev.OfType<DamagedEvent>().First(d => d.TargetId == tank.Id && d.SourceId == k.Id).Amount, k, s);
-        }
-
-        private static int FireballDamage(Unit k, float bonus) =>
-            (int)Math.Round(18 * Formulas.CasterPower(Mini().Abilities["fireball"], k) * k.OutgoingDamageMultiplier * (1f + bonus));
-
-        [Test]
-        public void A_spell_cast_off_a_shard_is_not_boosted()
-        {
-            var (ev, damage, k, _) = Fireball(false);
-            Assert.That(ev.OfType<ShardBoostEvent>(), Is.Empty);
-            Assert.That(damage, Is.EqualTo(FireballDamage(k, 0f)));
-        }
-
-        [Test]
-        public void A_spell_cast_from_a_shard_deals_more_and_keeps_the_shard()
-        {
-            var (ev, damage, k, s) = Fireball(true);
-            var boost = ev.OfType<ShardBoostEvent>().Single();
-            Assert.That(boost.UnitId, Is.EqualTo(k.Id));
-            Assert.That(boost.AbilityId, Is.EqualTo("fireball"));
-            Assert.That(boost.Percent, Is.EqualTo(25));
-            Assert.That(boost.At, Is.EqualTo(new Coord(2, 4)));
-            Assert.That(damage, Is.EqualTo(FireballDamage(k, BattleConfig.ShardCastBonus)));
-            Assert.That(ev.IndexOf(boost), Is.LessThan(ev.FindIndex(e => e is DamagedEvent)), "announced before the boosted hit");
-            Assert.That(s.Shards.Count, Is.EqualTo(1), "a cast does not consume the shard");
-        }
-
-        [Test]
-        public void A_foe_draws_nothing_from_a_shard()
-        {
-            var (s, _) = Battle(Mini(), Stage(("tank", 2, 0)), ("knight", 2, 4));
-            var tank = Enemy(s, "tank");
-            Landed(s, 2, 0);
-            Assert.That(Shards.CastBonus(Shards.Under(s, tank), tank, Mini().Abilities["fireball"]), Is.EqualTo(0f));
-            Assert.That(Shards.StandValue(s, tank, tank.Pos), Is.EqualTo(0f));
+            Assert.That(HeroBot.ShardValue(s, pv, knight), Is.EqualTo(BattleConfig.ShardComboValue));
         }
 
         // ── dev ────────────────────────────────────────────────────────────────

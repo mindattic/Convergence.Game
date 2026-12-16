@@ -19,7 +19,7 @@ namespace Convergence.App
         /// <summary>How many sculptures the rig shows at once (the rules allow at most 2 shards on the board).</summary>
         public const int Slots = 2;
         private const float OffsetX = -70000f;
-        private const int TexSize = 512;
+        private const int TexSize = 384;
         private const float Bloom = 0.85f;
         private static readonly Vector3 KeyFrom = new Vector3(-0.5f, 0.8f, 0.6f);
 

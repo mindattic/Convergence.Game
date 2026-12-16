@@ -85,7 +85,7 @@ namespace Convergence.App
             yield return Tween.Run(Timing.Standard, k =>
             {
                 v.Crystal.style.scale = new Scale(new Vector2(1f + 0.12f * (1f - k), 1f - 0.1f * (1f - k)));
-                v.Erupt(k);
+                v.Crater.style.scale = v.Lip.style.scale = new Scale(Vector2.one * Mathf.Lerp(0.4f, 1f, Tween.EaseOut(k)));
             });
         }
 
