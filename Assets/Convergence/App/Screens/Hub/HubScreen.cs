@@ -540,13 +540,13 @@ namespace Convergence.App
             }
             // GG-T2771 (§34.5): camped at a settlement, the rest is a night at its Inn (Checkpoints.Rest: Well Rested too).
             var settlement = placing ? null : SettlementHere(App.Content, s);
+            string news = "";
             var r = settlement != null
-                ? Checkpoints.Rest(App.Content, s, RegionScreen.NextRegion(App.Content, s).Id, settlement)
+                ? Checkpoints.Rest(App.Content, s, RegionScreen.NextRegion(App.Content, s).Id, settlement, out news)
                 : CampRestService.Rest(App.Content, s, out _);
             // GG-T2687: the Inn's lead keeps what the rest said after it (the true wounds healed, what was restocked)
             if (settlement != null && r.Ok)
-                r = Result.Success(UiText.Get("hub/inn-rested")
-                    + (r.Message != null && r.Message.StartsWith(Checkpoints.RestedLine(App.Content)) ? r.Message.Substring(Checkpoints.RestedLine(App.Content).Length) : ""));
+                r = Result.Success(Checkpoints.RestedMessage(App.Content, UiText.Get("hub/inn-rested"), news));
             int left = CampKits.Count(s);
             App.Toast(placing && r.Ok ? UiText.Get(left == 1 ? "hub/camp-made-one" : "hub/camp-made", ("n", left), ("message", r.Message)) : r.Message);
             App.Audio.Sfx(r.Ok ? "battle.heal" : "ui.error");

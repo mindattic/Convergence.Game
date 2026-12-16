@@ -100,8 +100,14 @@ namespace Convergence.Meta
 
         /// <summary>Rests at a Camping or Settlement entry of the region (free): every hero to max HP, the entry becomes the
         /// region's checkpoint, and every entry after it locks again except the very next one.</summary>
-        public static Result Rest(ContentDb c, SaveData s, string regionId, EntryDef at)
+        public static Result Rest(ContentDb c, SaveData s, string regionId, EntryDef at) => Rest(c, s, regionId, at, out _);
+
+        /// <summary><see cref="Rest(ContentDb, SaveData, string, EntryDef)"/> that also gives what the rest said after the
+        /// rested line (the true wounds healed, what was restocked; "" when nothing), so a caller with its own lead composes
+        /// the message with <see cref="RestedMessage"/> (HubScreen's Inn night).</summary>
+        public static Result Rest(ContentDb c, SaveData s, string regionId, EntryDef at, out string news)
         {
+            news = "";
             var region = Progression.Region(c, regionId);
             if (s == null || region == null || at == null) return Result.Fail(c.Ui("result/nowhere-to-rest"));
             int anchor = Anchor(region, at);
@@ -137,9 +143,13 @@ namespace Convergence.Meta
             }
             // GG-T2681 (§34.5.4): reaching a settlement restocks its regional materials into the caravan vendors.
             string arrived = at.Kind == EntryKind.Settlement ? Restock.ArrivedLine(Restock.Visit(c, s, at.Id)) : null;
-            string news = string.Join(" ", new[] { healed, arrived == null ? null : arrived.TrimEnd('.') + "." }.Where(x => x != null));
-            return Result.Success(news.Length == 0 ? RestedLine(c) : c.Ui("result/rested-news", ("rested", RestedLine(c)), ("news", news)));
+            news = string.Join(" ", new[] { healed, arrived == null ? null : arrived.TrimEnd('.') + "." }.Where(x => x != null));
+            return Result.Success(RestedMessage(c, RestedLine(c), news));
         }
+
+        /// <summary>A rest's message: the <paramref name="rested"/> lead, then the <paramref name="news"/> when there is any.</summary>
+        public static string RestedMessage(ContentDb c, string rested, string news) =>
+            string.IsNullOrEmpty(news) ? rested : c.Ui("result/rested-news", ("rested", rested), ("news", news));
 
         // GG-T2839: road checkpoints. A won set piece (no heal), a camp made on a dot, a Settlement reached and an entry camp
         // rested at all set RoadSave.Checkpoint; a wipe returns the party there fully healed.
