@@ -20,7 +20,7 @@ namespace Convergence.Tests
             Weapons = { ["Katana"] = "slash", ["Spear"] = "pierce", ["Club"] = "blunt" },
             Enemies = { ["wolf"] = "bite" },
             Abilities = { ["cleave"] = "slash", ["fencer_fleche"] = "pierce" },
-            Notes = { ["Slam!"] = "slam" },
+            Notes = { ["slam"] = "slam" },
         };
 
         private static HitFxProfile P(string id) => new HitFxProfile { Id = id, Motion = HitFxMotion.Arc, ArcDegrees = 90 };
@@ -45,7 +45,7 @@ namespace Convergence.Tests
         [Test]
         public void A_collision_note_draws_its_types_profile_even_with_a_weapon()
         {
-            Assert.That(Sheet().ForHit(Types(), "hero", "Katana", "cleave", "Slam!").Id, Is.EqualTo("slam"));
+            Assert.That(Sheet().ForHit(Types(), "hero", "Katana", "cleave", "slam").Id, Is.EqualTo("slam"));
         }
 
         [Test]
@@ -334,7 +334,7 @@ namespace Convergence.Tests
         [Test]
         public void A_collision_note_or_a_skill_of_another_type_overrides_the_variant()
         {
-            Assert.That(Variants().ForHit(Types(), "wolf03", null, null, "Slam!").Id, Is.EqualTo("slam"));
+            Assert.That(Variants().ForHit(Types(), "wolf03", null, null, "slam").Id, Is.EqualTo("slam"));
             Assert.That(Variants().ForHit(Types(), "wolf03", null, "cleave", null).Id, Is.EqualTo("slash"));
         }
 

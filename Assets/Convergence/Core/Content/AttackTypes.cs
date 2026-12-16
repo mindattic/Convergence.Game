@@ -21,7 +21,7 @@ namespace Convergence.Core.Content
     /// attacktypes.json (GG-T556): the attack-type set and who uses which. A hero's hit sounds like its weapon
     /// (<see cref="Weapons"/>, by <see cref="ItemDef.WeaponType"/>); a monster's like its natural attack
     /// (<see cref="Enemies"/>, by class id, or by family = the id without its trailing digits); a physical skill may
-    /// carry its own (<see cref="Abilities"/>); a collision note ("Slam!") its own (<see cref="Notes"/>). Elemental
+    /// carry its own (<see cref="Abilities"/>); a collision note (its ui:note id, "slam") its own (<see cref="Notes"/>). Elemental
     /// hits and spells keep their element's sound; only Physical hits use these.
     /// </summary>
     public sealed class AttackTypeSheet

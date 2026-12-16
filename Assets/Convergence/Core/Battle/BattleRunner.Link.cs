@@ -69,7 +69,7 @@ namespace Convergence.Core.Battle
             if (echo <= 0) return;
             Emit(new LinkEchoEvent { FromId = from.Id, ToId = to.Id, Amount = echo });
             linkEchoing = true;
-            try { Damage(to, echo, source, HitKind.Normal, type, "Echo"); }
+            try { Damage(to, echo, source, HitKind.Normal, type, null, "echo"); }
             finally { linkEchoing = false; }
         }
     }

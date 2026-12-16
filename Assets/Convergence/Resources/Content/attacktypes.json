@@ -80,5 +80,5 @@
     "skirmisher_retreat_shot": "projectile", "pinning_shot": "projectile",
     "machinist_turret": "projectile"
   },
-  "Notes": { "Slam!": "slam", "Crash!": "slam", "Fell!": "slam" }
+  "Notes": { "slam": "slam", "crash": "slam", "fell": "slam" }
 }

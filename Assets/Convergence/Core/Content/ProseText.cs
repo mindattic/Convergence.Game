@@ -664,7 +664,7 @@ namespace Convergence.Core.Content
             "announce/clutch", "announce/immune", "announce/jammed", "announce/knocked-aside", "announce/rampage",
             "announce/no-link", "announce/nothing-metal", "announce/guarded", "announce/power-amplifier",
             "announce/warded", "announce/floating", "announce/cleared-away", "announce/laid-to-rest", "note/armored",
-            "note/warded", "note/life-price", "note/dev",
+            "note/warded", "note/life-price", "note/dev", "note/slam", "note/crash", "note/shatter", "note/fell", "note/shard-crush", "note/blast", "note/echo", "note/immune", "note/guarded",
             "announce/echo", "announce/siphoned", "announce/strikes-afterimage", "announce/ability-called",
             "announce/burrows", "announce/forced-up", "announce/bursts-up-under", "announce/bursts-up",
             "announce/paints-rune", "announce/armor-breaks-off", "announce/armor-shatters", "announce/item-broken",

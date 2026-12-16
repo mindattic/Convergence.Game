@@ -215,7 +215,7 @@ namespace Convergence.App
             // element. Spells, other elemental hits and damage-over-time ticks keep their element's burst.
             string note = d.NoteId != null ? UiText.Get("note/" + d.NoteId) : d.Note; // GG-T3193
             bool armored = d.NoteId == "armored";
-            var hit = d.SourceId >= 0 ? ResolveHit(src, note) : default;
+            var hit = d.SourceId >= 0 ? ResolveHit(src, d.NoteId ?? d.Note) : default; // GG-T3330: hit-fx notes are keyed by note id
             bool blow = hit.Fx != null && d.Amount > 0 && (d.Type == DamageType.Physical || hitAbility == null && hit.Fx.Motion == HitFxMotion.Burst);
             var beat = default(HitFxBeat);
             if (blow)

@@ -83,7 +83,7 @@ namespace Convergence.Core.Battle
             var from = v.Pos;
             Coord? to = amount < v.Hp ? Shards.ShoveTile(S, v, from) : null;
             Emit(new ShardCrushedEvent { ShardId = sh.Id, At = sh.At, VictimId = v.Id, Damage = amount, ShovedTo = to });
-            Damage(v, amount, null, HitKind.Normal, DamageType.Physical, "Shard crush");
+            Damage(v, amount, null, HitKind.Normal, DamageType.Physical, null, "shard-crush");
             if (!v.Alive || S.IsOver || !v.Occupies(sh.At)) return;
             to = Shards.ShoveTile(S, v, from);
             if (to == null || !Relocate(v, to.Value)) return;

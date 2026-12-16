@@ -42045,6 +42045,34 @@
         "context": "Damage note on a blow, battle feed"
       }
     },
+    "ui:note/blast": {
+      "key": "ui:note/blast",
+      "id": "description-ui-note-blast",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:160ba693887e7f80ecf63e9f36c3bac36548bca08d2dda8b1483eb6bc27dda9c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Blast",
+        "context": "Damage note when a dying foe bursts and burns those around it, battle feed"
+      }
+    },
+    "ui:note/crash": {
+      "key": "ui:note/crash",
+      "id": "description-ui-note-crash",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:af3e03dfb9f2d23881869c26d68f9e8b25823057d8bd3d08d6812876f1709f67",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Crash!",
+        "context": "Damage note when a knocked-back unit crashes into another, battle feed"
+      }
+    },
     "ui:note/dev": {
       "key": "ui:note/dev",
       "id": "description-ui-note-dev",
@@ -42059,6 +42087,62 @@
         "context": "Damage note on a blow, battle feed"
       }
     },
+    "ui:note/echo": {
+      "key": "ui:note/echo",
+      "id": "description-ui-note-echo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7eda466f4eb48e2bd89a67fb89d26e18e65f2d71418367f9ec46f4e2025edaa2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Echo",
+        "context": "Damage note on a Curse Link echo, the linked partner taking a share of the blow, battle feed"
+      }
+    },
+    "ui:note/fell": {
+      "key": "ui:note/fell",
+      "id": "description-ui-note-fell",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:51370b51551cd623c7d812fa1e3229c20c03d3e611abe4e03e23b4c2dc82099d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fell!",
+        "context": "Damage note when a unit falls through a cracked floor, battle feed"
+      }
+    },
+    "ui:note/guarded": {
+      "key": "ui:note/guarded",
+      "id": "description-ui-note-guarded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ee29575cadfc48a43d27efb19b89cc60d27cbceae879792bc386f7e2d159ca35",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Guarded",
+        "context": "Damage note when a guardian steps in and takes the blow, battle feed"
+      }
+    },
+    "ui:note/immune": {
+      "key": "ui:note/immune",
+      "id": "description-ui-note-immune",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f59c75709d8d955ac4e21133b28a48103ccecea266f9edbc3469d0da1d8a2a5d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Immune",
+        "context": "Damage note when a supporter spell does nothing to an immune target, battle feed"
+      }
+    },
     "ui:note/life-price": {
       "key": "ui:note/life-price",
       "id": "description-ui-note-life-price",
@@ -42071,6 +42155,48 @@
       "payload": {
         "short": "Life Price",
         "context": "Damage note on a blow, battle feed"
+      }
+    },
+    "ui:note/shard-crush": {
+      "key": "ui:note/shard-crush",
+      "id": "description-ui-note-shard-crush",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0b398ab35e0d330e13c84400babfca761ab426be9ea57437d3a560c087c9e3fa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shard crush",
+        "context": "Damage note when a falling Somnolith shard lands on a unit, battle feed"
+      }
+    },
+    "ui:note/shatter": {
+      "key": "ui:note/shatter",
+      "id": "description-ui-note-shatter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d1f68162af26799dbf84ca0c97f776efe7537e802b7e20effd2451791417332",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shatter!",
+        "context": "Damage note when a hero is hurt by their own weapon shattering, battle feed"
+      }
+    },
+    "ui:note/slam": {
+      "key": "ui:note/slam",
+      "id": "description-ui-note-slam",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ae8b030ba5fef24c79293b5c352476c014193fa94940c905a7cbf23fa876dd18",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slam!",
+        "context": "Damage note when a knockback slams a unit into a wall or another unit, battle feed"
       }
     },
     "ui:note/warded": {

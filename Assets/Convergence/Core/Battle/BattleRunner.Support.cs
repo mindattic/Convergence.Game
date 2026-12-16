@@ -214,7 +214,7 @@ namespace Convergence.Core.Battle
         {
             bool wet = spell.DamageType == DamageType.Lightning && t.HasBuff("wet");
             int dmg = Formulas.SpellDamage(spell, t, wet);
-            if (dmg <= 0) { Damage(t, 0, sup, HitKind.Normal, spell.DamageType, "Immune"); return; }
+            if (dmg <= 0) { Damage(t, 0, sup, HitKind.Normal, spell.DamageType, null, "immune"); return; }
             dmg = Math.Max(1, (int)Math.Round(dmg * Formulas.CasterPower(spell, sup) * sup.OutgoingDamageMultiplier * power));
             Damage(t, dmg, sup, HitKind.Normal, spell.DamageType, wet ? "Shock!" : null);
         }

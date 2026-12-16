@@ -574,7 +574,7 @@ namespace Convergence.Core.Battle
             Emit(fell);
             if (u.Pos != from) ShovePickupsUnder(u, hole);
             if (BreaksOnMove(u)) RemoveBuffsWhere(u, b => b.Def.BreaksOnMove, "moved");
-            if (def.FallDamage > 0f) { hazardDamageDepth++; Damage(u, dmg, null, HitKind.Normal, DamageType.Physical, "Fell!"); hazardDamageDepth--; } // GG-T571
+            if (def.FallDamage > 0f) { hazardDamageDepth++; Damage(u, dmg, null, HitKind.Normal, DamageType.Physical, null, "fell"); hazardDamageDepth--; } // GG-T571
             if (u.Alive && u.Pos != from) TriggerTrap(u); // it lands somewhere new: a trap, a pickup, a tile's hooks
             if (fell.SwappedId >= 0 && S.UnitById(fell.SwappedId) is Unit o && o.Alive) TriggerTrap(o);
         }

@@ -682,7 +682,7 @@ namespace Convergence.Core.Battle
         /// Applies damage, handles Sleep-break, threat, cast stagger and death. A plain hit never pushes back (GG-T286).
         /// <paramref name="source"/> null = environmental (DOT, trap): no stagger.
         /// </summary>
-        private void Damage(Unit target, int amount, Unit source, HitKind hit, DamageType type, string note = null)
+        private void Damage(Unit target, int amount, Unit source, HitKind hit, DamageType type, string note = null, string noteId = null)
         {
             if (!target.Alive) return;
             // GG-T533 Guard: a guarded unit's guardian steps in and takes the blow (its own reductions apply); the guard is spent.
@@ -693,14 +693,14 @@ namespace Convergence.Core.Battle
                 CreditPair(guardian, target);
                 guardTook = guardian;
                 guardTookHpBefore = guardian.Hp;
-                Damage(guardian, amount, source, hit, type, "Guarded");
+                Damage(guardian, amount, source, hit, type, null, "guarded");
                 return;
             }
             float hpBefore = target.HpFraction;
             // Power Amplifier (§1.2.6, GG-T2424): an amplified sequence's hero blows on foes all land harder.
             if (amplifierMult != 1f && hit != HitKind.Miss && amount > 0 && source != null && source.Team == Team.Hero && target.Team != Team.Hero)
                 amount = Math.Max(1, (int)Math.Round(amount * amplifierMult));
-            string noteId = null;
+            // GG-T3330: noteId names a ui:note/<id> line (player text from Prose); note stays for content names.
             if (hit != HitKind.Miss && amount > 0 && IsArmored(target)) { amount = 0; note = null; noteId = "armored"; }
             // Always ReductionMultiplier passives (GG-T296): Tough Hide's physical blows land at 70%, on heroes too now.
             if (hit != HitKind.Miss && amount > 0)
@@ -801,7 +801,7 @@ namespace Convergence.Core.Battle
                 var victims = new List<Unit>();
                 foreach (var h in S.Living(Team.Hero)) if (u.IsAdjacentTo(h)) victims.Add(h);
                 Emit(new AbilityResolvedEvent { CasterId = u.Id, AbilityId = "death_burst", Anchor = u.Pos });
-                foreach (var h in victims) if (h.Alive) Damage(h, u.Def.DeathBurst, null, HitKind.Normal, DamageType.Fire, "Blast");
+                foreach (var h in victims) if (h.Alive) Damage(h, u.Def.DeathBurst, null, HitKind.Normal, DamageType.Fire, null, "blast");
             }
             bursting = false;
         }

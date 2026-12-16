@@ -173,7 +173,7 @@ namespace Convergence.Tests
             Assert.That(fell.Hole, Is.EqualTo(new Coord(2, 3)));
             Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "slam"), Is.False, "into the pit, not against a wall");
             Assert.That(tank.Pos.Manhattan(new Coord(2, 3)), Is.EqualTo(1));
-            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.TargetId == tank.Id && d.Note == "Fell!"), Is.True);
+            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.TargetId == tank.Id && d.NoteId == "fell"), Is.True);
             AssertInvariants(s);
         }
 

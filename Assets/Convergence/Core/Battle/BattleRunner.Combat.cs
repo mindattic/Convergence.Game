@@ -615,7 +615,7 @@ namespace Convergence.Core.Battle
                 if (!S.WalkableFor(next, t)) // GG-T859: a floater is carried over a hole, not slammed into it
                 {
                     Callout("slam", t.Id);
-                    Damage(t, BattleConfig.KnockbackSlamDamage + baseDamage, caster, HitKind.Normal, DamageType.Physical, "Slam!");
+                    Damage(t, BattleConfig.KnockbackSlamDamage + baseDamage, caster, HitKind.Normal, DamageType.Physical, null, "slam");
                     return;
                 }
                 var other = S.UnitAt(next);
@@ -623,15 +623,15 @@ namespace Convergence.Core.Battle
                 {
                     Callout("crash", t.Id);
                     int crash = BattleConfig.KnockbackCrashDamage + baseDamage / 2;
-                    Damage(t, crash, caster, HitKind.Normal, DamageType.Physical, "Crash!");
-                    if (other.Alive && other.Team != caster.Team && !other.IsNeutral) Damage(other, crash, caster, HitKind.Normal, DamageType.Physical, "Crash!");
+                    Damage(t, crash, caster, HitKind.Normal, DamageType.Physical, null, "crash");
+                    if (other.Alive && other.Team != caster.Team && !other.IsNeutral) Damage(other, crash, caster, HitKind.Normal, DamageType.Physical, null, "crash");
                     return;
                 }
                 if (S.MovableAt(next) is MovableTile mv)
                 {
                     var beyond = next + dir;
                     // A pickup beyond blocks the amplifier like a wall (two items never share a tile, §1.1.3, GG-T129).
-                    if (!S.FreeToEnter(beyond) || PickupBlocksMovable(beyond) || !MoveMovable(mv, beyond, t)) { Damage(t, BattleConfig.KnockbackCrashDamage, caster, HitKind.Normal, DamageType.Physical, "Crash!"); return; }
+                    if (!S.FreeToEnter(beyond) || PickupBlocksMovable(beyond) || !MoveMovable(mv, beyond, t)) { Damage(t, BattleConfig.KnockbackCrashDamage, caster, HitKind.Normal, DamageType.Physical, null, "crash"); return; }
                 }
                 var from = t.Pos;
                 if (!Relocate(t, next)) return;
@@ -729,7 +729,7 @@ namespace Convergence.Core.Battle
             hero.WeaponId = null;
             hero.WeaponPower = 0f;
             hero.WeaponMastery = 1f;
-            Damage(hero, self, null, HitKind.Normal, DamageType.Physical, "Shatter!");
+            Damage(hero, self, null, HitKind.Normal, DamageType.Physical, null, "shatter");
         }
 
         /// <summary>Appends a shattered/broken item id to this hero's list, so <c>BattleFactory.Commit</c>

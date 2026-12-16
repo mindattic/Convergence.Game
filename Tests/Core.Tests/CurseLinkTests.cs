@@ -93,7 +93,7 @@ namespace Convergence.Tests
             var echo = ev.OfType<LinkEchoEvent>().Single();
             Assert.That((echo.FromId, echo.ToId, echo.Amount), Is.EqualTo((tank.Id, witch.Id, CurseLink.Echo(dealt))));
             Assert.That(ev.OfType<DamagedEvent>().Count(d => d.TargetId == tank.Id), Is.EqualTo(1), "the echo never echoes back");
-            Assert.That(ev.OfType<DamagedEvent>().Single(d => d.TargetId == witch.Id).Note, Is.EqualTo("Echo"));
+            Assert.That(ev.OfType<DamagedEvent>().Single(d => d.TargetId == witch.Id).NoteId, Is.EqualTo("echo"));
         }
 
         [Test]

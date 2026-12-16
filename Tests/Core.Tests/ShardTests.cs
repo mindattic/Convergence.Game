@@ -223,7 +223,7 @@ namespace Convergence.Tests
             Assert.That(crush.ShovedTo, Is.EqualTo(new Coord(1, 4)), "distance 1: the lower row is a block, so the lower column");
             var hit = ev.OfType<DamagedEvent>().First(d => d.TargetId == knight.Id);
             Assert.That(ev.IndexOf(hit), Is.GreaterThan(ev.IndexOf(crush)));
-            Assert.That(hit.Note, Is.EqualTo("Shard crush"));
+            Assert.That(hit.NoteId, Is.EqualTo("shard-crush"));
             Assert.That(knight.Pos, Is.EqualTo(new Coord(1, 4)));
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == knight.Id && d.To == new Coord(1, 4)), Is.True);
             Assert.That(Shards.At(s, new Coord(2, 4)), Is.Not.Null, "the shard embeds");
