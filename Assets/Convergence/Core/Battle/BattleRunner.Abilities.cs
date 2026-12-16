@@ -187,6 +187,7 @@ namespace Convergence.Core.Battle
             if (a.Vanishes) { ResolveVanish(caster, a); return; } // GG-T861: its smoke goes down first, then it vanishes
             ResolveAbilityEffects(caster, a, anchor, pickedUnit);
             RegionAbility(caster, a, anchor); // GG-T359: its region rule effects, once it has resolved
+            ResolvePlatePushes(); // GG-T3245
         }
 
         /// <summary>

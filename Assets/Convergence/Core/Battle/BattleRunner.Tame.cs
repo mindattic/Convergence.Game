@@ -229,8 +229,9 @@ namespace Convergence.Core.Battle
                 if (!AllyFoe(o) || !u.IsAdjacentTo(o)) continue;
                 if (target == null || o.HpFraction < target.HpFraction || (o.HpFraction == target.HpFraction && o.Id < target.Id)) target = o;
             }
-            if (target != null) { Strike(u, target, 1f, BlowKind.Melee); return; }
-            if (u.IsRanged && RangedFoe(u) is Unit shot) Strike(u, shot, 1f, BlowKind.Ranged);
+            if (target != null) Strike(u, target, 1f, BlowKind.Melee);
+            else if (u.IsRanged && RangedFoe(u) is Unit shot) Strike(u, shot, 1f, BlowKind.Ranged);
+            ResolvePlatePushes(); // GG-T3245
         }
     }
 }

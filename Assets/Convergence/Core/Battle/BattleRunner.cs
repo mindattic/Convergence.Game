@@ -153,6 +153,7 @@ namespace Convergence.Core.Battle
                 bool spent = TurnRules.EndsPartyTurn(S, cmd);
                 if (!S.IsOver && S.Wave == waveBefore && !windowOver && spent) SpendWindow();
             }
+            ResolvePlatePushes(); // GG-T3245: a backstop; each attack shoves its broken plates' foes as it ends
             if (!S.IsOver) CheckEnd();
             bool newWindow = TurnRules.IsTurnBoundary(S, windowOver, S.Wave != waveBefore);
             bool roundStarted = false;

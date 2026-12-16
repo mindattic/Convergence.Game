@@ -241,8 +241,10 @@ namespace Convergence.Core.Battle
                 Callout("amplified", amplified.Id);
                 amplifierMult = BattleConfig.AmplifierDamageMultiplier;
             }
+            pincerDepth++;
             try { ResolvePincerChain(pincers, team, dropped, mustInclude, heroMove, clutchAt); }
-            finally { amplifierMult = outerAmp; }
+            finally { amplifierMult = outerAmp; pincerDepth--; }
+            ResolvePlatePushes(); // GG-T3245: plates the chain broke shove their foes now, never mid-chain
             if (amplified != null && amplified.Alive && !S.IsOver) EarnMana(BattleConfig.AmplifierCharge, amplified.Id, "amplifier");
         }
 
@@ -565,6 +567,7 @@ namespace Convergence.Core.Battle
             {
                 Emit(new PlateBrokenEvent { UnitId = target.Id, AttackerId = attackerId, Side = wall.Side, Edge = edge });
                 Callout(source == PlateSource.Shatter ? "armor-shatters" : "armor-breaks-off", target.Id, ("name", Ref(target)));
+                QueuePlatePush(target, edge, attackerId, source, count - removed); // GG-T3245: shoved once the attack is over
             }
             return removed;
         }

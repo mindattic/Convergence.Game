@@ -1153,6 +1153,7 @@ UI_LINES = (
     "saves/import-in-use",
     "saves/import-no-space",
     "settings/px",
+    "announce/knocked-back",
     "keyword/heavy-line",
     "keyword/heavy-floating-line",
     "buff/does/tick-damage",

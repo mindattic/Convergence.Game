@@ -305,6 +305,7 @@ namespace Convergence.Core.Battle
 
         private void EndEnemyTurn(Unit enemy)
         {
+            ResolvePlatePushes(); // GG-T3245: a plate a counter broke this turn shoves before the foe turns its walls
             if (enemy.Alive) TurnWalls(enemy);
             // ActionEnd, then TurnEnd passives (Regenerate knits 6% of MaxHP at the end of its own turn) — GG-T296.
             if (enemy.Alive) Fire(TriggerOn.ActionEnd, enemy, new TriggerContext());

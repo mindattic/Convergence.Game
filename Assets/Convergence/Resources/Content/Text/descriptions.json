@@ -30733,6 +30733,20 @@
         "context": "Battle callout over a unit (Enemy)"
       }
     },
+    "ui:announce/knocked-back": {
+      "key": "ui:announce/knocked-back",
+      "id": "description-ui-announce-knocked-back",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8cd54e1ff8f8309e0b62f42e07eb7f3afacb7c891dab3da1e89787a731071aaa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Knocked back!",
+        "context": "Battle callout over a unit: its armor wall broke and the blow shoved it back a tile (Combat, GG-T3245)"
+      }
+    },
     "ui:announce/laid-to-rest": {
       "key": "ui:announce/laid-to-rest",
       "id": "description-ui-announce-laid-to-rest",
