@@ -47,7 +47,7 @@ namespace Convergence.App
             if (hero == null)
             {
                 var wants = neutral.Recruitable?.Conditions.Where(c => c != null).Select(c => Recruitment.Describe(App.Content, c)) ?? Enumerable.Empty<string>();
-                ShowBanner($"Move a hero beside {neutral.Name} to talk — wants: {string.Join(", ", wants)}");
+                ShowBanner(UiText.Get("recruit/talk", ("name", neutral.Name), ("wants", string.Join(", ", wants))));
                 return;
             }
             Commit(new TalkCommand { HeroId = hero.Id, TargetId = neutral.Id });
@@ -65,8 +65,8 @@ namespace Convergence.App
             App.Audio.Sfx("battle.pickup", 0.7f, 0.85f);
             // GG-T448: e.Wants is one readable phrase per unmet condition, so a recruit with several can run long —
             // the banner shows at most two and tallies the rest, rather than relying on a tiny floor-size font.
-            string wants = e.Wants.Count <= 2 ? string.Join(", ", e.Wants) : $"{string.Join(", ", e.Wants.Take(2))} (+{e.Wants.Count - 2} more)";
-            Billboard($"{u.Name} stands apart. Talk to them! Wants: {wants}", null, RecruitAmber);
+            string wants = e.Wants.Count <= 2 ? string.Join(", ", e.Wants) : UiText.Get("recruit/wants-more", ("wants", string.Join(", ", e.Wants.Take(2))), ("n", e.Wants.Count - 2));
+            Billboard(UiText.Get("recruit/apart", ("name", u.Name), ("wants", wants)), null, RecruitAmber);
             v.Root.style.opacity = 0f;
             yield return Tween.SlideIn(v.Root, new Vector2(0f, -60f), Timing.Standard);
             v.Root.style.opacity = 1f;
@@ -78,7 +78,7 @@ namespace Convergence.App
             App.Audio.Sfx("ui.click", 0.8f);
             yield return RecruitLines(e.Lines);
             var u = State.UnitById(e.UnitId);
-            ShowBanner($"{u?.Name} wants: {string.Join(", ", e.Wants)}");
+            ShowBanner(UiText.Get("recruit/wants", ("name", u?.Name), ("wants", string.Join(", ", e.Wants))));
             yield return FloatText(e.UnitId, CombatTextKind.Callout, "?", 0.35f, 0.65f, RecruitAmber);
         }
 
@@ -89,8 +89,8 @@ namespace Convergence.App
             var u = State.UnitById(e.UnitId);
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
             App.Audio.Sfx("battle.victory", 0.6f);
-            if (e.GoldPaid > 0) App.StartCoroutine(FloatText(e.UnitId, CombatTextKind.Support, $"-{e.GoldPaid} G", 0.6f, 0f, Palette.Gold));
-            Billboard($"{u.Name} joins the fight! Keep them standing to recruit them.", null, Palette.Vfx.Ally);
+            if (e.GoldPaid > 0) App.StartCoroutine(FloatText(e.UnitId, CombatTextKind.Support, UiText.Get("recruit/paid", ("gold", e.GoldPaid)), 0.6f, 0f, Palette.Gold));
+            Billboard(UiText.Get("recruit/joins", ("name", u.Name)), null, Palette.Vfx.Ally);
             if (ReduceMotion) { v.SetTeamLook(u); yield break; }
             // GG-T1072: the tile turns over like a card, showing its back past 90°, and comes round guest-green.
             App.Audio.Sfx("battle.whoosh", 0.6f, 1.1f);

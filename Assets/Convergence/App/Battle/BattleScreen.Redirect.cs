@@ -19,7 +19,7 @@ namespace Convergence.App
             if (a == null || b == null) yield break;
             App.Audio.Sfx("battle.cast", 0.7f, 1.2f);
             Vector2 from = ViewCenter(a), to = ViewCenter(b);
-            Text.Show(from, CombatTextKind.Callout, "Redirect", 0f, ChiColor);
+            Text.Show(from, CombatTextKind.Callout, UiText.Get("callout/redirect"), 0f, ChiColor);
             if (ReduceMotion)
             {
                 board.Lines.Add(from, to, ChiColor.WithA(0.85f), 6f);

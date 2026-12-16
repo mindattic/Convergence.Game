@@ -41,7 +41,7 @@ namespace Convergence.App
                 });
                 board.Lines.ClearLines();
             }
-            Text.Show(to, CombatTextKind.Debuff, "Linked", 0f, LinkColor);
+            Text.Show(to, CombatTextKind.Debuff, UiText.Get("callout/linked"), 0f, LinkColor);
         }
 
         private IEnumerator LinkEchoAnim(LinkEchoEvent e)
@@ -61,7 +61,7 @@ namespace Convergence.App
                 });
                 board.Lines.ClearLines();
             }
-            Text.Show(to, CombatTextKind.Callout, "Echo", 0f, LinkColor);
+            Text.Show(to, CombatTextKind.Callout, UiText.Get("callout/echo"), 0f, LinkColor);
         }
     }
 }

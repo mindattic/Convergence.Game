@@ -19,10 +19,10 @@ namespace Convergence.App
         /// much, and the coins burst from the board's centre into the gold counter with the coin chime.</summary>
         private IEnumerator WaveClearedAnim(WaveClearedEvent wc)
         {
-            if (wc.Coins <= 0) { ShowBanner("Wave cleared!"); yield return Tween.Wait(Timing.Emphasis); yield break; }
-            ShowBanner(InCrucible ? $"Wave {wc.Wave + 1} cleared · +{wc.Coins} G banked" : $"Wave cleared! +{wc.Coins} G");
+            if (wc.Coins <= 0) { ShowBanner(UiText.Get("wave/cleared")); yield return Tween.Wait(Timing.Emphasis); yield break; }
+            ShowBanner(InCrucible ? UiText.Get("wave/crucible-cleared", ("wave", wc.Wave + 1), ("coins", wc.Coins)) : UiText.Get("wave/cleared-coins", ("coins", wc.Coins)));
             var at = new Vector2(BoardView.Tile * 3, BoardView.Tile * 4);
-            App.StartCoroutine(FloatAway(board.Float($"+{wc.Coins} G", at + new Vector2(0, -20), Palette.Gold, TypeScale.Base), 1.1f));
+            App.StartCoroutine(FloatAway(board.Float(UiText.Get("wave/coins", ("coins", wc.Coins)), at + new Vector2(0, -20), Palette.Gold, TypeScale.Base), 1.1f));
             App.StartCoroutine(CoinBurst(at, wc.Coins));
             App.Audio.Sfx("ui.buy", 0.8f, 1.05f);
             yield return Tween.Wait(Timing.Emphasis);
@@ -34,13 +34,13 @@ namespace Convergence.App
             var at = BoardView.CenterOf(board.Units.TryGetValue(l.FromUnitId, out var v) ? v.Tile : new Coord(2, 2));
             if (l.Coins > 0)
             {
-                App.StartCoroutine(FloatAway(board.Float($"+{l.Coins} G", at + new Vector2(0, -20), Palette.Gold, TypeScale.Base), 0.9f));
+                App.StartCoroutine(FloatAway(board.Float(UiText.Get("wave/coins", ("coins", l.Coins)), at + new Vector2(0, -20), Palette.Gold, TypeScale.Base), 0.9f));
                 App.StartCoroutine(CoinBurst(at, l.Coins));
             }
             foreach (var it in l.Items)
             {
                 var name = App.Content.TryItem(it.Item)?.Name ?? it.Item;
-                App.StartCoroutine(FloatAway(board.Float($"{name} ×{it.Count}", at + new Vector2(0, 40), Palette.Vfx.Loot, TypeScale.Base), 1.1f));
+                App.StartCoroutine(FloatAway(board.Float(UiText.Get("wave/loot", ("item", name), ("n", it.Count)), at + new Vector2(0, 40), Palette.Vfx.Loot, TypeScale.Base), 1.1f));
             }
             App.Audio.Sfx("ui.buy", 0.6f);
             yield return Tween.Wait(Timing.Instant);
@@ -55,7 +55,7 @@ namespace Convergence.App
             board.Place(v, e.At);
             v.SetHp(u.Hp, u.MaxHp);
             App.Audio.Sfx("battle.pickup", 0.9f);
-            Billboard($"{u.Name} joins the fight! Keep them alive to recruit them.", null, Palette.Vfx.Ally);
+            Billboard(UiText.Get("wave/joins", ("name", u.Name)), null, Palette.Vfx.Ally);
             v.Root.style.scale = new Scale(Vector2.zero);
             yield return Tween.Run(Timing.Standard, k => v.Root.style.scale = new Scale(Vector2.one * (k < 0.7f ? k / 0.7f * 1.15f : 1.15f - 0.15f * (k - 0.7f) / 0.3f)));
             v.Root.style.scale = new Scale(Vector2.one);
@@ -74,7 +74,7 @@ namespace Convergence.App
             v.Root.style.translate = new Translate(0, -120);
             yield return Tween.Run(Timing.Quick, k => v.Root.style.translate = new Translate(0, -120f * (1f - k * k)));
             App.StartCoroutine(Tween.Shake(v.Root, 10f * Fx, Timing.Quick));
-            Billboard($"{r.Name} — destroy it or it rises!", null, Palette.Info);
+            Billboard(UiText.Get("wave/remains", ("name", r.Name)), null, Palette.Info);
         }
 
         /// <summary>The remains crumble and the undead climbs back out.</summary>
@@ -92,7 +92,7 @@ namespace Convergence.App
             v.SetHp(u.Hp, u.MaxHp);
             SyncTimeline(null);
             App.Audio.Sfx("status.debuff", 0.9f, 0.8f);
-            Billboard($"{u.Name} rises again!", null, Palette.Vfx.Revive);
+            Billboard(UiText.Get("wave/rises", ("name", u.Name)), null, Palette.Vfx.Revive);
             v.Root.style.translate = new Translate(0, 60);
             yield return Tween.Run(Timing.Standard, k => { v.Root.style.translate = new Translate(0, 60f * (1f - k)); v.Root.style.opacity = k; });
         }
@@ -109,7 +109,7 @@ namespace Convergence.App
             App.Audio.Sfx("battle.pickup", 0.6f, 0.8f);
             v.Root.style.translate = new Translate(0, -60);
             yield return Tween.Run(Timing.Quick, k => v.Root.style.translate = new Translate(0, -60f * (1f - k * k)));
-            Billboard($"{State.UnitById(e.FromUnitId)?.Name} lays an egg!", null, Palette.Vfx.Egg);
+            Billboard(UiText.Get("wave/egg", ("name", State.UnitById(e.FromUnitId)?.Name)), null, Palette.Vfx.Egg);
         }
 
         /// <summary>The egg splits open and the real enemy climbs out, at full strength.</summary>
@@ -127,7 +127,7 @@ namespace Convergence.App
             v.SetHp(u.Hp, u.MaxHp);
             SyncTimeline(null);
             App.Audio.Sfx("battle.crit", 0.8f, 1.1f);
-            Billboard($"{u.Name} hatches!", null, Palette.GoldLight);
+            Billboard(UiText.Get("wave/hatches", ("name", u.Name)), null, Palette.GoldLight);
             v.Root.style.scale = new Scale(Vector2.zero);
             yield return Tween.Run(Timing.Standard, k => v.Root.style.scale = new Scale(Vector2.one * Mathf.Clamp01(k * 1.3f)));
             v.Root.style.scale = new Scale(Vector2.one);
@@ -213,7 +213,7 @@ namespace Convergence.App
 
             var info = Ui.El("col", row);
             info.style.marginLeft = Space.S24; info.style.width = Fit.W(36f);
-            var nm = Ui.Text(def?.Name ?? "???", "h1 shadow", info);
+            var nm = Ui.Text(def?.Name ?? UiText.Get("wave/unknown-foe"), "h1 shadow", info);
             Fonts.UseDisplay(nm);
             nm.style.color = bandColor;
             var body = Ui.Text(line, "h2 shadow", info);
@@ -243,7 +243,7 @@ namespace Convergence.App
         {
             App.Audio.Sfx("battle.explosion");
             App.StartCoroutine(Tween.Shake(shake, 20f * Fx, Timing.Emphasis));
-            yield return FloatText(bp.UnitId, CombatTextKind.Callout, string.IsNullOrEmpty(bp.Text) ? "ENRAGED!" : bp.Text, 0.6f, 0.7f);
+            yield return FloatText(bp.UnitId, CombatTextKind.Callout, string.IsNullOrEmpty(bp.Text) ? UiText.Get("callout/enraged") : bp.Text, 0.6f, 0.7f);
         }
 
         private IEnumerator WaveAnim(WaveStartedEvent wv)
@@ -265,10 +265,10 @@ namespace Convergence.App
             {
                 // The Crucible's waves never run out (§22.10): no "N/total", and a rising sting marks each one.
                 int elites = Crucible.WaveElites(wv.Wave);
-                ShowBanner((wv.Wave == 0 ? "The Crucible: wave 1" : $"Crucible wave {wv.Wave + 1} · Lv {Crucible.WaveLevel(State.Stage.LevelOverride ?? 1, wv.Wave)}")
-                           + (elites > 0 ? $" · {elites} elite{(elites == 1 ? "" : "s")}" : ""));
+                ShowBanner((wv.Wave == 0 ? UiText.Get("wave/crucible-first") : UiText.Get("wave/crucible-level", ("wave", wv.Wave + 1), ("level", Crucible.WaveLevel(State.Stage.LevelOverride ?? 1, wv.Wave))))
+                           + (elites > 0 ? " · " + UiText.Get(elites == 1 ? "wave/elites-one" : "wave/elites", ("n", elites)) : ""));
                 App.Audio.Sfx("battle.crucible_wave", 1f, 1f + Mathf.Min(0.5f, wv.Wave * 0.04f));
-                var f = board.Float($"WAVE {wv.Wave + 1}", new Vector2(BoardView.Tile * 3, BoardView.Tile * 4), Palette.Vfx.Wave, TypeScale.Base);
+                var f = board.Float(UiText.Get("wave/float", ("wave", wv.Wave + 1)), new Vector2(BoardView.Tile * 3, BoardView.Tile * 4), Palette.Vfx.Wave, TypeScale.Base);
                 App.StartCoroutine(FloatAway(f, 1.0f));
                 yield return Tween.Wait(Timing.Dramatic);
             }
@@ -278,8 +278,8 @@ namespace Convergence.App
                 int foes = 0;
                 foreach (var id in wv.Spawned)
                     if (State.UnitById(id) is Unit u && u.Team == Team.Enemy && !u.IsSnakeSegment) foes++;
-                string count = foes == 0 ? null : foes == 1 ? "1 foe" : $"{foes} foes";
-                string waveOf = wv.TotalWaves > 1 ? $"Wave {wv.Wave + 1} of {wv.TotalWaves}" : null;
+                string count = foes == 0 ? null : UiText.Get(foes == 1 ? "wave/foes-one" : "wave/foes", ("n", foes));
+                string waveOf = wv.TotalWaves > 1 ? UiText.Get("wave/of", ("wave", wv.Wave + 1), ("total", wv.TotalWaves)) : null;
                 string line = waveOf != null && count != null ? $"{waveOf}: {count}" : waveOf ?? count;
                 if (wv.Wave == 0 && HasOwnGoal) line = line != null ? $"{line} · {GoalText}" : GoalText; // GG-T2402: never the default goal
                 if (line != null) ShowBanner(line);
@@ -288,7 +288,7 @@ namespace Convergence.App
                     App.Audio.Sfx("battle.wave", 0.8f); // GG-T465: a campaign wave had only the banner
                     if (!ReduceMotion)
                     {
-                        var f = board.Float($"WAVE {wv.Wave + 1}", new Vector2(BoardView.Tile * 3, BoardView.Tile * 4), Palette.GoldLight, TypeScale.Base);
+                        var f = board.Float(UiText.Get("wave/float", ("wave", wv.Wave + 1)), new Vector2(BoardView.Tile * 3, BoardView.Tile * 4), Palette.GoldLight, TypeScale.Base);
                         App.StartCoroutine(FloatAway(f, 1.0f));
                     }
                     yield return Tween.Wait(Timing.Dramatic);
@@ -301,8 +301,8 @@ namespace Convergence.App
         /// the timeline's round readout refreshes.</summary>
         private IEnumerator RoundAnim(RoundStartedEvent rs)
         {
-            ShowBanner($"Round {rs.Round} · every hero may move again");
-            Feed($"Round {rs.Round}", Palette.GoldLight);
+            ShowBanner(UiText.Get("wave/round", ("round", rs.Round)));
+            Feed(UiText.Get("wave/round-feed", ("round", rs.Round)), Palette.GoldLight);
             App.Audio.Sfx("battle.wave", 0.6f, 1.25f);
             foreach (var u in State.Units)
             {
@@ -323,7 +323,7 @@ namespace Convergence.App
             v.SetHp(rv.Hp, u.MaxHp);
             App.Audio.Sfx("battle.heal");
             yield return Tween.Run(Timing.Emphasis, k => { v.Root.style.opacity = k; v.Root.style.scale = new Scale(Vector2.one * (0.6f + 0.4f * k)); });
-            yield return FloatText(u.Id, CombatTextKind.Heal, "Revived!", 0.2f, 0.6f);
+            yield return FloatText(u.Id, CombatTextKind.Heal, UiText.Get("callout/revived"), 0.2f, 0.6f);
         }
 
         private IEnumerator EndBattle()

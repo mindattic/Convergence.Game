@@ -27,7 +27,7 @@ namespace Convergence.App
                 board.Lines.Add(from, to, SwipeColor.WithA(0.85f), 5f);
                 board.Lines.Dot(from, 12f, boon);
                 App.Audio.Sfx("battle.pickup", 0.8f);
-                Text.Show(from, CombatTextKind.Callout, $"Stolen {name}!", 0f, boon);
+                Text.Show(from, CombatTextKind.Callout, UiText.Get("callout/stolen", ("buff", name)), 0f, boon);
                 yield return Tween.Wait(Timing.Quick);
                 board.Lines.ClearLines();
                 yield break;
@@ -61,7 +61,7 @@ namespace Convergence.App
                     {
                         chimed = true;
                         App.Audio.Sfx("battle.pickup", 0.8f);
-                        Text.Show(from, CombatTextKind.Callout, $"Stolen {name}!", 0f, boon);
+                        Text.Show(from, CombatTextKind.Callout, UiText.Get("callout/stolen", ("buff", name)), 0f, boon);
                     }
                 }
                 else board.Lines.Dot(to, 8f + 8f * k, boon.WithA(0.5f));
@@ -69,7 +69,7 @@ namespace Convergence.App
             if (!chimed)
             {
                 App.Audio.Sfx("battle.pickup", 0.8f);
-                Text.Show(from, CombatTextKind.Callout, $"Stolen {name}!", 0f, boon);
+                Text.Show(from, CombatTextKind.Callout, UiText.Get("callout/stolen", ("buff", name)), 0f, boon);
             }
             board.Lines.ClearLines();
         }

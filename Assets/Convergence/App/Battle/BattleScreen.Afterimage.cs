@@ -32,7 +32,7 @@ namespace Convergence.App
         {
             App.Audio.Sfx("battle.slide", 0.8f, 1.35f);
             Vector2 from = BoardView.CenterOf(e.From);
-            Text.Show(from, CombatTextKind.Callout, "Afterimage", 0f, AfterimageColor);
+            Text.Show(from, CombatTextKind.Callout, UiText.Get("callout/afterimage"), 0f, AfterimageColor);
             if (afterimageGhosts.TryGetValue(e.UnitId, out var old)) { old.RemoveFromHierarchy(); afterimageGhosts.Remove(e.UnitId); }
             var ghost = GhostOf(e.UnitId, e.From, 0.45f);
             afterimageGhosts[e.UnitId] = ghost;
@@ -64,7 +64,7 @@ namespace Convergence.App
             afterimageGhosts.Remove(e.UnitId);
             bool struck = e.Reason == "struck";
             App.Audio.Sfx(struck ? "battle.shatter" : "battle.slide", struck ? 0.8f : 0.4f, struck ? 1.4f : 0.8f);
-            if (struck) Text.Show(BoardView.CenterOf(e.At), CombatTextKind.Callout, "Afterimage", 0f, AfterimageColor);
+            if (struck) Text.Show(BoardView.CenterOf(e.At), CombatTextKind.Callout, UiText.Get("callout/afterimage"), 0f, AfterimageColor);
             if (ReduceMotion) { ghost.RemoveFromHierarchy(); yield return Tween.Wait(Timing.Instant); yield break; }
             yield return Tween.Run(struck ? Timing.Quick : Timing.Standard, k =>
             {

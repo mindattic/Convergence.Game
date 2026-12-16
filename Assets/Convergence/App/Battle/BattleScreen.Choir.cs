@@ -51,7 +51,7 @@ namespace Convergence.App
         private void RuneScuffed(SquishedEvent sq, TileStateDef def)
         {
             App.Audio.Sfx("battle.dash", 0.55f, 0.7f);
-            Text?.Show(sq.At, CombatTextKind.Callout, "Scuffed!", 0.3f, Color.Lerp(RuneColor(def), Palette.White, 0.3f));
+            Text?.Show(sq.At, CombatTextKind.Callout, UiText.Get("callout/scuffed"), 0.3f, Color.Lerp(RuneColor(def), Palette.White, 0.3f));
         }
 
         /// <summary>The circle closes: lines join the singers' runes in turn, the circle flashes with the hymn sting, then
@@ -95,7 +95,7 @@ namespace Convergence.App
             // The flash and the hymn sting.
             App.Audio.Sfx("battle.powerup", 0.8f, 1.2f);
             App.Audio.Sfx("element.arcane", 0.7f, 0.8f);
-            Text?.Show(mid, CombatTextKind.Callout, rc.Summoned ? "The hymn answers!" : "The Choir swells!", 0.4f, bright);
+            Text?.Show(mid, CombatTextKind.Callout, rc.Summoned ? UiText.Get("choir/answers") : UiText.Get("choir/swells"), 0.4f, bright);
             if (!calm)
             {
                 Emit(StyleOf(DamageType.Arcane), mid, 0.8f, quiet: true);

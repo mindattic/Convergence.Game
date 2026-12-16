@@ -27,7 +27,7 @@ namespace Convergence.App
                 Shield(at, size, 1f);
                 foreach (var b in braced) board.Lines.Add(at, ViewCenter(b), AnchorSteel.WithA(0.8f), 5f);
                 App.Audio.Sfx("battle.clang", 0.8f, 0.8f);
-                Text.Show(at, CombatTextKind.Callout, "Anchored!", 0f, AnchorSteel);
+                Text.Show(at, CombatTextKind.Callout, UiText.Get("callout/anchored"), 0f, AnchorSteel);
                 yield return Tween.Wait(Timing.Quick);
                 board.Lines.ClearLines();
                 yield break;
@@ -42,7 +42,7 @@ namespace Convergence.App
             App.Audio.Sfx("battle.clang", 0.9f, 0.75f); // the plant: low and heavy
             App.Audio.Sfx("battle.clank", 0.6f, 0.6f);
             App.StartCoroutine(Tween.Shake(shake, 5f * Fx, Timing.Quick));
-            Text.Show(at, CombatTextKind.Callout, "Anchored!", 0f, AnchorSteel);
+            Text.Show(at, CombatTextKind.Callout, UiText.Get("callout/anchored"), 0f, AnchorSteel);
             yield return Tween.Run(Timing.Standard, k =>
             {
                 board.Lines.ClearLines();
@@ -58,7 +58,7 @@ namespace Convergence.App
                     if (k * 1.6f >= 1f) board.Lines.Dot(to, 8f, AnchorRim);
                 }
             });
-            foreach (var b in braced) Text.Show(ViewCenter(b), CombatTextKind.Support, "Braced", 0f, AnchorSteel);
+            foreach (var b in braced) Text.Show(ViewCenter(b), CombatTextKind.Support, UiText.Get("callout/braced"), 0f, AnchorSteel);
             board.Lines.ClearLines(); board.Lines.Rings.Clear(); board.Lines.MarkDirtyRepaint();
         }
 

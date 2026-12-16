@@ -19,8 +19,8 @@ namespace Convergence.App
             App.Audio.Sfx("battle.powerup", 0.8f);
             // GG-T448: trimmed from "{u.Name} is tamed! It fights for you on its own for N of its turns (P% chance)." --
             // same information, reads faster in the banner and leans less on the runtime shrink-to-fit.
-            Billboard($"{u.Name} tamed! Fights for you {e.Turns} turns ({Mathf.RoundToInt(e.Chance * 100)}%).", null, Palette.Tamed);
-            App.StartCoroutine(FloatText(u.Id, CombatTextKind.Buff, "Tamed!", 0f, 0.15f, Palette.Tamed));
+            Billboard(UiText.Get("tame/tamed", ("name", u.Name), ("n", e.Turns), ("pct", Mathf.RoundToInt(e.Chance * 100))), null, Palette.Tamed);
+            App.StartCoroutine(FloatText(u.Id, CombatTextKind.Buff, UiText.Get("callout/tamed"), 0f, 0.15f, Palette.Tamed));
             yield return Tween.Run(Timing.Standard, k => v.Root.style.scale = new Scale(Vector2.one * (k < 0.6f ? 1f + k / 0.6f * 0.18f : 1.18f - 0.18f * (k - 0.6f) / 0.4f)));
             v.Root.style.scale = new Scale(Vector2.one);
         }
@@ -28,14 +28,14 @@ namespace Convergence.App
         private IEnumerator TameFailedAnim(TameFailedEvent e)
         {
             App.Audio.Sfx("battle.miss");
-            return FloatText(e.UnitId, CombatTextKind.Resist, $"Resisted ({Mathf.RoundToInt(e.Chance * 100)}%)", 0.4f);
+            return FloatText(e.UnitId, CombatTextKind.Resist, UiText.Get("tame/resisted", ("pct", Mathf.RoundToInt(e.Chance * 100))), 0.4f);
         }
 
         private IEnumerator BondAnim(BondGrewEvent e)
         {
             RefreshUnit(e.UnitId);
             App.Audio.Sfx(e.Full ? "battle.warcry" : "ui.select", e.Full ? 0.7f : 0.5f);
-            string text = e.Full ? "Bonded!" : $"Bond {e.Bond}/{e.BondNeeded}";
+            string text = e.Full ? UiText.Get("tame/bonded") : UiText.Get("tame/bond", ("n", e.Bond), ("max", e.BondNeeded));
             return FloatText(e.UnitId, e.Full ? CombatTextKind.Buff : CombatTextKind.Support, text, e.Full ? 0.5f : 0.25f, 0f, Palette.Tamed);
         }
 
@@ -46,7 +46,7 @@ namespace Convergence.App
             v.SetTeamLook(u, false);
             SyncTimeline(null);
             App.Audio.Sfx("status.debuff", 0.8f);
-            yield return FloatText(u.Id, CombatTextKind.Debuff, "Breaks free!", 0.4f, 0f, Palette.Enemy);
+            yield return FloatText(u.Id, CombatTextKind.Debuff, UiText.Get("tame/breaks-free"), 0.4f, 0f, Palette.Enemy);
         }
     }
 }

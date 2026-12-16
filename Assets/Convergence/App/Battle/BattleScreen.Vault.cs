@@ -22,7 +22,7 @@ namespace Convergence.App
             var half = new Vector2(BoardView.Tile, BoardView.Tile) * 0.5f;
             v.Tile = e.To;
             App.Audio.Sfx("battle.whoosh", 0.8f, 1.1f);
-            Text.Show(BoardView.CenterOf(e.From), CombatTextKind.Callout, "Vault", 0f, VaultPole);
+            Text.Show(BoardView.CenterOf(e.From), CombatTextKind.Callout, UiText.Get("callout/vault"), 0f, VaultPole);
             if (ReduceMotion)
             {
                 yield return Tween.Move(v.Root, from, to, Timing.Quick);

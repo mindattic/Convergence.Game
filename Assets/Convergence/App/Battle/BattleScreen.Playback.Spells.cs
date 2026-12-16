@@ -68,29 +68,29 @@ namespace Convergence.App
         {
             switch (reason)
             {
-                case "pincer": return "Pincer";
-                case "critical": return "Critical";
-                case "interrupt": return "Interrupt";
-                case "clutch": return "Clutch!";
-                case "amplifier": return "Amplifier";
-                case "guard": return "Guard";
-                case "support": return "Support";
-                case "passive": return "Passive";
-                case "armor": return "Armor";
-                case "steal": return "Steal";
-                case "item": return "Item";
-                case "aether": return "Mana Pour";
-                case "battle start": return "Gear";
-                case "carried": return "Carried";
-                case "time bank": return "Quick move";
-                case "pickup": return "Pickup";
+                case "pincer": return UiText.Get("mint/pincer");
+                case "critical": return UiText.Get("mint/critical");
+                case "interrupt": return UiText.Get("mint/interrupt");
+                case "clutch": return UiText.Get("mint/clutch");
+                case "amplifier": return UiText.Get("mint/amplifier");
+                case "guard": return UiText.Get("mint/guard");
+                case "support": return UiText.Get("mint/support");
+                case "passive": return UiText.Get("mint/passive");
+                case "armor": return UiText.Get("mint/armor");
+                case "steal": return UiText.Get("mint/steal");
+                case "item": return UiText.Get("mint/item");
+                case "aether": return UiText.Get("mint/aether");
+                case "battle start": return UiText.Get("mint/battle-start");
+                case "carried": return UiText.Get("mint/carried");
+                case "time bank": return UiText.Get("mint/time-bank");
+                case "pickup": return UiText.Get("mint/pickup");
             }
             if (reason != null && reason.StartsWith("rule:"))
             {
                 string id = reason.Substring(5).Replace('_', ' ').Replace('-', ' ');
-                return id.Length > 0 ? char.ToUpperInvariant(id[0]) + id.Substring(1) : "Rule";
+                return id.Length > 0 ? char.ToUpperInvariant(id[0]) + id.Substring(1) : UiText.Get("mint/rule");
             }
-            return string.IsNullOrEmpty(reason) ? "Mana" : char.ToUpperInvariant(reason[0]) + reason.Substring(1);
+            return string.IsNullOrEmpty(reason) ? UiText.Get("mint/mana") : char.ToUpperInvariant(reason[0]) + reason.Substring(1);
         }
 
         /// <summary>A mana mote flies from its source along a quadratic bezier (GG-T673, owner: "particle trails spawn and
@@ -201,7 +201,7 @@ namespace Convergence.App
                     : Mathf.Max(1, Mathf.RoundToInt((pb.ToU - pb.FromU) * BattleConfig.BarSeconds * BattleConfig.TicksPerSecond))));
             else if (entry != null && timelineIconViews.ContainsKey(entry.Id))
                 App.StartCoroutine(TossOne(entry.Id, pb.FromU, pb.ToU, 0.38f));
-            yield return FloatText(pb.UnitId, CombatTextKind.Timer, "Pushback!", 0.12f);
+            yield return FloatText(pb.UnitId, CombatTextKind.Timer, UiText.Get("callout/pushback"), 0.12f);
         }
 
         /// <summary>GG-T367 / GG-T1071: Pushback tosses the icon back down the bar: it moves to its new u at once in the
@@ -223,20 +223,20 @@ namespace Convergence.App
                 App.Audio.Sfx("battle.slide", 0.7f, 1.15f);
                 App.StartCoroutine(TossOne(cs.EntryId, from, Mathf.Clamp01(from + CastSpanU(cs.DelayTicks)), 0.38f)); // GG-T1071: a delay is a pushback
             }
-            yield return FloatText(cs.CasterId, cs.Resisted ? CombatTextKind.Resist : CombatTextKind.Timer, cs.Resisted ? "Steady!" : "Stagger!", 0.25f, 0.4f);
+            yield return FloatText(cs.CasterId, cs.Resisted ? CombatTextKind.Resist : CombatTextKind.Timer, cs.Resisted ? UiText.Get("callout/steady") : UiText.Get("callout/stagger"), 0.25f, 0.4f);
         }
 
         private IEnumerator HastenAnim(HastenedEvent h)
         {
             if (timelineIconViews.ContainsKey(h.EntryId))
                 App.StartCoroutine(GlideOne(h.EntryId, h.FromU, h.ToU, 0.3f));
-            yield return FloatText(h.UnitId, CombatTextKind.Buff, "Haste!", 0.2f);
+            yield return FloatText(h.UnitId, CombatTextKind.Buff, UiText.Get("callout/haste"), 0.2f);
         }
 
         private IEnumerator TurnAnim(TurnStartedEvent ts)
         {
             var u = State.UnitById(ts.UnitId);
-            if (u != null) Feed($"▶ {u.Name}'s turn", Palette.Vfx.FoeTurn);
+            if (u != null) Feed(UiText.Get("turn/feed", ("name", u.Name)), Palette.Vfx.FoeTurn);
             App.Audio.Sfx("battle.turn", 0.7f);
             var entry = State.TurnEntryOf(ts.UnitId);
             if (entry != null && timelineIconViews.ContainsKey(entry.Id))
@@ -255,7 +255,7 @@ namespace Convergence.App
             if (u != null && board.Units.TryGetValue(u.Id, out var v))
             {
                 v.SetGlow(Palette.Bad, 0.85f);
-                ShowBanner($"{u.Name}'s turn");
+                ShowBanner(UiText.Get("turn/banner", ("name", u.Name)));
                 yield return Tween.Pop(v.Root, 1.1f, 0.2f);
                 v.SetGlow(Palette.White, 0f);
             }
@@ -270,12 +270,12 @@ namespace Convergence.App
             App.Audio.Sfx("battle.cast");
             var caster = State.UnitById(cq.CasterId);
             if (cq.LineTiles != null) foreach (var t in cq.LineTiles) board.Mark(t, Palette.Vfx.LineDanger, 0.4f);
-            string what = App.Content.TryAbility(cq.AbilityId)?.Name ?? "spell";
+            string what = App.Content.TryAbility(cq.AbilityId)?.Name ?? UiText.Get("cast/spell");
             var entry = State.Timeline.FirstOrDefault(x => x.Id == cq.EntryId);
             var target = entry == null ? null : State.UnitById(entry.TargetUnitId) ?? State.UnitAt(entry.TargetTile);
-            string on = target != null ? $" on {target.Name}" : cq.LineTiles != null ? " down a line" : "";
+            string on = target != null ? " " + UiText.Get("cast/on", ("name", target.Name)) : cq.LineTiles != null ? " " + UiText.Get("cast/down-line") : "";
             float secs = cq.Ticks / (float)BattleConfig.TicksPerSecond;
-            ShowBanner($"{caster?.Name} {(cq.IsCharge ? "charges" : "casts")} {what}{on} — lands in {secs:0.#}s");
+            ShowBanner(UiText.Get(cq.IsCharge ? "cast/charges" : "cast/casts", ("caster", caster?.Name), ("ability", what), ("on", on), ("secs", secs.ToString("0.#"))));
             Billboard($"{caster?.Name}: {what}{on}", Art.AbilityIcon(App.Content.TryAbility(cq.AbilityId)), caster != null && caster.IsHero ? Palette.White : Palette.Vfx.FoeCast);
             AddGhost(cq);
             var tu = State.UnitById(cq.TargetUnitId);
@@ -284,7 +284,7 @@ namespace Convergence.App
             if (caster != null) yield return Gather(caster, castColor);
             if (caster != null) { StartChannel(caster.Id, castColor); App.Audio.Sfx("battle.channel", 0.7f); }
             SyncTimeline(null);
-            yield return FloatText(cq.CasterId, CombatTextKind.Timer, cq.IsCharge ? "Charging" : "Casting", 0.3f);
+            yield return FloatText(cq.CasterId, CombatTextKind.Timer, cq.IsCharge ? UiText.Get("callout/charging") : UiText.Get("callout/casting"), 0.3f);
         }
 
         private IEnumerator ClutchAnim(ClutchEvent c)
@@ -295,7 +295,7 @@ namespace Convergence.App
             App.Audio.Sfx("battle.heal");
             yield return Tween.Fade(flash, 0.9f * Mathf.Max(0.3f, Fx), 0f, 0.35f);
             flash.RemoveFromHierarchy();
-            yield return FloatText(c.CasterId, CombatTextKind.Callout, "CLUTCH!", 0.3f, 1f);
+            yield return FloatText(c.CasterId, CombatTextKind.Callout, UiText.Get("callout/clutch"), 0.3f, 1f);
             // GG-T571: what earned it, small under the float: the kind's glossary headword, "Clutch: " dropped.
             if (App.Content.GlossaryIndex.TryGetValue(ClutchKinds.GlossaryId(c.Kind), out var g) && !string.IsNullOrEmpty(g.Term))
             {
@@ -313,7 +313,7 @@ namespace Convergence.App
         {
             if (InCrucible || Drills.IsDrill(State.Stage)) return null; // GG-T2865: these commits pay no clutch plays
             var u = State.UnitById(e.UnitId);
-            string text = $"Clutch play! +{e.SkillPoints} SP";
+            string text = UiText.Get("cast/clutch-play", ("sp", e.SkillPoints));
             if (u != null && !string.IsNullOrEmpty(u.Name)) text = u.Name + ": " + text;
             App.Audio.Sfx("battle.powerup", 0.6f, 1.2f);
             Ui.Toast(text, 3f, ClutchPlays.GlossaryId(e.Play));
@@ -329,7 +329,7 @@ namespace Convergence.App
             DodgeBillboard(ar.Tiles.Concat(ar.Targets.Select(State.UnitById).Where(u => u != null).SelectMany(ViewTiles)));
             var caster = State.UnitById(ar.CasterId);
             var hit = ar.Targets.Select(State.UnitById).Where(u => u != null).Select(u => u.Name).Distinct().ToList();
-            string who = hit.Count == 0 ? "" : hit.Count <= 2 ? " → " + string.Join(" & ", hit) : $" → {hit.Count} targets";
+            string who = hit.Count == 0 ? "" : hit.Count <= 2 ? " → " + string.Join(" & ", hit) : " → " + UiText.Get("cast/targets", ("n", hit.Count));
             ShowBanner(a == null ? "" : caster != null ? $"{caster.Name}: {a.Name}{who}" : a.Name + who);
             if (a != null && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive) Billboard(a.Name + who, Art.AbilityIcon(a), Palette.White);
             // The caster's portrait is the cast-splash beat: it slides in and out BEFORE the projectile flies, so it never covers the flight.

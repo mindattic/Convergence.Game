@@ -172,6 +172,10 @@ The battle chrome (GG-T3164): the description panel `ui:panel/*` (Info tips `pan
 status names `ui:status/*`, Abilities sheet slot states `ui:abilities/ready*|none-left`, commander orders
 `ui:orders/*`, combat floats `ui:combat/*`, the tap move card `ui:tap-move/*`, the timeline `ui:timeline/*` and the
 pause menu `ui:pause/*`. Counts that read differently for one keep a `-one` twin (`panel/tap-move-one`).
+The battle callouts and floats (GG-T3168): board callouts `ui:callout/*`, the Choir `ui:choir/*`, combo rank
+`ui:combo/rank`, taming `ui:tame/*`, wanderers `ui:wanderer/*`, tempo `ui:tempo/*`, neutrals `ui:recruit/*`, region
+rules and hazards `ui:region/*`, wave banners and floats `ui:wave/*`, mana gain sources `ui:mint/*`, turn lines
+`ui:turn/*` and foe casts `ui:cast/*`.
 
 **Conversations carry words and shape only.** Node ids, `next`, and choice order are kept so the game can join the text
 back onto its own records. Triggers, conditions, effects, speaker classes and portraits stay in dialogues.json.

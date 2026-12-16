@@ -287,7 +287,26 @@ namespace Convergence.Core.Content
             "timeline/one-hero", "timeline/fit-move", "timeline/fit-skill", "pause/title", "pause/resume",
             "pause/auto-on", "pause/auto-off", "pause/log", "pause/settings", "pause/note", "pause/how-to-play",
             "pause/leave-crucible", "pause/keep-all", "pause/leave-confirm-one", "pause/leave-confirm", "pause/leave",
-            "pause/retreat", "pause/keep-pct", "pause/retreat-confirm", "pause/log-empty"
+            "pause/retreat", "pause/keep-pct", "pause/retreat-confirm", "pause/log-empty",
+            "callout/afterimage", "callout/anchored", "callout/braced", "callout/scuffed", "choir/answers",
+            "choir/swells", "combo/rank", "callout/float", "callout/linked", "callout/echo", "callout/magnetize",
+            "callout/redirect", "callout/sabotaged", "callout/crushed", "callout/substitution", "callout/stolen",
+            "tame/tamed", "callout/tamed", "tame/resisted", "tame/bonded", "tame/bond", "tame/breaks-free",
+            "callout/vanish", "callout/vault", "wanderer/needs", "wanderer/brought", "wanderer/joins",
+            "wanderer/trusts", "wanderer/trust", "tempo/up", "tempo/down", "tempo/slowed", "tempo/hastened",
+            "tempo/normal", "recruit/talk", "recruit/wants-more", "recruit/apart", "recruit/wants", "recruit/paid",
+            "recruit/joins", "region/rule", "callout/click", "region/hazard-lands", "region/hazard", "region/lands",
+            "region/lands-on-one", "region/lands-on", "callout/squish", "callout/broke-through", "callout/blocked",
+            "callout/bashed", "callout/down", "callout/hatched", "wave/cleared", "wave/crucible-cleared",
+            "wave/cleared-coins", "wave/coins", "wave/loot", "wave/joins", "wave/remains", "wave/rises", "wave/egg",
+            "wave/hatches", "wave/unknown-foe", "callout/enraged", "wave/crucible-first", "wave/crucible-level",
+            "wave/elites-one", "wave/elites", "wave/float", "wave/foes-one", "wave/foes", "wave/of", "wave/round",
+            "wave/round-feed", "callout/revived", "mint/rule", "mint/mana", "callout/pushback", "callout/steady",
+            "callout/stagger", "callout/haste", "turn/feed", "turn/banner", "cast/spell", "cast/on", "cast/down-line",
+            "cast/charges", "cast/casts", "callout/charging", "callout/casting", "callout/clutch", "cast/clutch-play",
+            "cast/targets", "mint/pincer", "mint/critical", "mint/interrupt", "mint/clutch", "mint/amplifier",
+            "mint/guard", "mint/support", "mint/passive", "mint/armor", "mint/steal", "mint/item", "mint/aether",
+            "mint/battle-start", "mint/carried", "mint/time-bank", "mint/pickup"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

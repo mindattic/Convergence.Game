@@ -46,7 +46,7 @@ namespace Convergence.App
                 board.Lines.Dot(to, 10f, SabotageSpark);
                 Edge(1f);
                 App.Audio.Sfx("battle.clank", 0.5f, 1.4f);
-                Text.Show(to, CombatTextKind.Callout, "Sabotaged!", 0f, toEdge);
+                Text.Show(to, CombatTextKind.Callout, UiText.Get("callout/sabotaged"), 0f, toEdge);
                 yield return Tween.Wait(Timing.Quick);
                 board.Lines.ClearLines();
                 board.SyncRegion(State);
@@ -74,7 +74,7 @@ namespace Convergence.App
 
             // It bites: a clank, a burst of sparks on the tile, and the edge turns (or the hidden charge fades away).
             App.Audio.Sfx("battle.clank", 0.55f, 1.4f);
-            Text.Show(to, CombatTextKind.Callout, "Sabotaged!", 0f, toEdge);
+            Text.Show(to, CombatTextKind.Callout, UiText.Get("callout/sabotaged"), 0f, toEdge);
             yield return Tween.Run(Timing.Standard, k =>
             {
                 board.Lines.ClearLines();

@@ -126,7 +126,7 @@ namespace Convergence.App
 
         private void ApplyTempoLook(int net, float k)
         {
-            tempoLabel.text = net == 0 ? "" : net > 0 ? $"Tempo +{net}" : $"Tempo −{-net}";
+            tempoLabel.text = net == 0 ? "" : net > 0 ? UiText.Get("tempo/up", ("n", net)) : UiText.Get("tempo/down", ("n", -net));
             tempoLabel.style.color = TempoColor(net);
             tempoLabel.style.opacity = net == 0 ? 0f : k;
             var baseTrack = Palette.Text.WithA(0.85f);
@@ -144,9 +144,9 @@ namespace Convergence.App
             if (t.Net == from) yield break;
             bool up = t.Net > from;
             App.Audio.Sfx(up ? "battle.powerup" : "status.debuff", 0.7f, up ? 1.25f : 0.8f);
-            Feed(t.Net > 0 ? $"Tempo +{t.Net}: foes slowed (×{t.Multiplier:0.00})"
-                 : t.Net < 0 ? $"Tempo −{-t.Net}: foes hastened (×{t.Multiplier:0.00})"
-                 : "Tempo back to normal", TempoColor(t.Net));
+            Feed(t.Net > 0 ? UiText.Get("tempo/slowed", ("n", t.Net), ("mult", t.Multiplier.ToString("0.00")))
+                 : t.Net < 0 ? UiText.Get("tempo/hastened", ("n", -t.Net), ("mult", t.Multiplier.ToString("0.00")))
+                 : UiText.Get("tempo/normal"), TempoColor(t.Net));
             tempoLabel.style.scale = new Scale(Vector2.one * 1.3f);
             yield return Tween.Run(Timing.Standard, k =>
             {

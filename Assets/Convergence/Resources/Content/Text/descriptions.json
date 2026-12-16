@@ -28241,6 +28241,454 @@
         "context": "toast: not enough gold for the Blacksmith's next upgrade"
       }
     },
+    "ui:callout/afterimage": {
+      "key": "ui:callout/afterimage",
+      "id": "description-ui-callout-afterimage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:206d4597c6a900cd0d03c91bd0f4494615620bd775b4acc13d2d83e90abbcd09",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Afterimage",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/anchored": {
+      "key": "ui:callout/anchored",
+      "id": "description-ui-callout-anchored",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:72d01a711abd8fc1313960f1af8967d8d38f23761428438c4a67e98ee4c7a88f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Anchored!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/bashed": {
+      "key": "ui:callout/bashed",
+      "id": "description-ui-callout-bashed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8bc32f4b00e63e2c01d8eee21bf5c70290013b4ea58b8517e0f5ab33de9bb7ed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bashed!",
+        "context": "callout on a damaged wall"
+      }
+    },
+    "ui:callout/blocked": {
+      "key": "ui:callout/blocked",
+      "id": "description-ui-callout-blocked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cecbd3a9e8a0b63a8ce052491bf2604e3e6f19d295b091dd553aeeec2638a060",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Blocked!",
+        "context": "callout on a wall that held"
+      }
+    },
+    "ui:callout/braced": {
+      "key": "ui:callout/braced",
+      "id": "description-ui-callout-braced",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f2c6c392c5e31705318746f7b10aaa6a3808ad690e0fcfedd4b86785f3cca087",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Braced",
+        "context": "float over a braced ally"
+      }
+    },
+    "ui:callout/broke-through": {
+      "key": "ui:callout/broke-through",
+      "id": "description-ui-callout-broke-through",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6f72e95fa3d2041219de78d6ae871c680c5ad9c2e042f35353977a77164842e8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Broke through!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/casting": {
+      "key": "ui:callout/casting",
+      "id": "description-ui-callout-casting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:297b9bb05addb920e8b14cb4fe7afbc768d81cb632c9414ec3f02d6064585d65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Casting",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/charging": {
+      "key": "ui:callout/charging",
+      "id": "description-ui-callout-charging",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:95dac6e3486f5e52dc06c6412b4cfc11f40c3ec32825027e5a8888f41842ee8a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Charging",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/click": {
+      "key": "ui:callout/click",
+      "id": "description-ui-callout-click",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:43e5acbc95d9045224d0f6ec12db84cd18b3f3d61895f966be4e3642e767ef43",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Click!",
+        "context": "trap countdown at zero"
+      }
+    },
+    "ui:callout/clutch": {
+      "key": "ui:callout/clutch",
+      "id": "description-ui-callout-clutch",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9d0bdc6423d31ada19fb6f9ea18211fe72dbb98fdbdb6152696e48ca9df0043c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "CLUTCH!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/crushed": {
+      "key": "ui:callout/crushed",
+      "id": "description-ui-callout-crushed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:73542ab86b161a725ec426c6acd2b8851c4601379f506cee103f526eaf49bb1d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Crushed!",
+        "context": "float over a unit a shard crushed"
+      }
+    },
+    "ui:callout/down": {
+      "key": "ui:callout/down",
+      "id": "description-ui-callout-down",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8adda7a315016625b4427c64ed92a116ff102986b53d02563db5de2921a65477",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Down!",
+        "context": "callout on a broken wall"
+      }
+    },
+    "ui:callout/echo": {
+      "key": "ui:callout/echo",
+      "id": "description-ui-callout-echo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8f53d7aa1c3c9b8b982f50ca2d2d2d93492cded7cea8174a1441f9de69fee1c9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Echo",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/enraged": {
+      "key": "ui:callout/enraged",
+      "id": "description-ui-callout-enraged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:34d26c999e6d008d9df8adc0776dd81480766db3e0ad1d29c0c2c146fbb93756",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ENRAGED!",
+        "context": "float when a boss enrages with no line of its own"
+      }
+    },
+    "ui:callout/float": {
+      "key": "ui:callout/float",
+      "id": "description-ui-callout-float",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:14ddf6e7a802a1528ac78f365850a34017cbe218b81e8aae5a1426356e226253",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Float",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/haste": {
+      "key": "ui:callout/haste",
+      "id": "description-ui-callout-haste",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:329e9c052b15363138fec2edc42299460793183b6ce441d96e31956033c28c8b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Haste!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/hatched": {
+      "key": "ui:callout/hatched",
+      "id": "description-ui-callout-hatched",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fca9ac12c44b3a69cd990b1e164d97dca77be30fb484af7f9a3fff86ff4327e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hatched!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/linked": {
+      "key": "ui:callout/linked",
+      "id": "description-ui-callout-linked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:18f287f8ad4aeeaef16d7eff0a47b662110b1cd3d63be8213c3d72f17d7c3492",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Linked",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/magnetize": {
+      "key": "ui:callout/magnetize",
+      "id": "description-ui-callout-magnetize",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:64e814d2df9d2fd032bca9da7776c8d98d61f32d21d4767ee93ded6a210bc9e5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Magnetize!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/pushback": {
+      "key": "ui:callout/pushback",
+      "id": "description-ui-callout-pushback",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30e18667f8a345ac18b4c9b91704868295010fb2c2eb56d86bc432e046b7d6e0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pushback!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/redirect": {
+      "key": "ui:callout/redirect",
+      "id": "description-ui-callout-redirect",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ca2773a8c0fee19e49d416495a238acf2fab67d87e8d48a8f3964f25fb545712",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Redirect",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/revived": {
+      "key": "ui:callout/revived",
+      "id": "description-ui-callout-revived",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b20f7bb8d302202274ee99b92e0c817e34837265a9e2d34b7eaca33dd4a7e08b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Revived!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/sabotaged": {
+      "key": "ui:callout/sabotaged",
+      "id": "description-ui-callout-sabotaged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d860daa6838aadd181a038bba584b20f0e44b8235abdfb9841b78ca3ddf57c84",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sabotaged!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/scuffed": {
+      "key": "ui:callout/scuffed",
+      "id": "description-ui-callout-scuffed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0384c95ef6bcdde6ba9d13c1c2cc68d8ca99ef49f93c60d2c7610918a5c84607",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Scuffed!",
+        "context": "callout over a scuffed Choir rune"
+      }
+    },
+    "ui:callout/squish": {
+      "key": "ui:callout/squish",
+      "id": "description-ui-callout-squish",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8083a8b267c6eca2d19d2c676f320e6a188ec9681919e5752f1755dd3c996401",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Squish!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/stagger": {
+      "key": "ui:callout/stagger",
+      "id": "description-ui-callout-stagger",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:25f21c6f1d741de98dc5db28e5d199d415eb516143613309fc4fbaa423f2c94a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stagger!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/steady": {
+      "key": "ui:callout/steady",
+      "id": "description-ui-callout-steady",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6d990877b61f6f987062f6e774e4eebfed72e6ea9f656bd3bceb5634ba007d3d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Steady!",
+        "context": "float: a cast resisted a stagger"
+      }
+    },
+    "ui:callout/stolen": {
+      "key": "ui:callout/stolen",
+      "id": "description-ui-callout-stolen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:966719ab36b3ed12d8ec7b2378602a87faefa046a2a14a1cbc890b0d3754c326",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stolen {buff}!",
+        "context": "callout when a buff is stolen"
+      }
+    },
+    "ui:callout/substitution": {
+      "key": "ui:callout/substitution",
+      "id": "description-ui-callout-substitution",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:49744a109d0295fd76bb156b79a8cbfafd292549ff4c3703f053ccd61b7fc354",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Substitution!",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/tamed": {
+      "key": "ui:callout/tamed",
+      "id": "description-ui-callout-tamed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5206b884e41e4152423fb56cdc72da3ffb9bb31220012930534180d6aef6f368",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tamed!",
+        "context": "float over a tamed foe"
+      }
+    },
+    "ui:callout/vanish": {
+      "key": "ui:callout/vanish",
+      "id": "description-ui-callout-vanish",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:758d6764fb0962c7db221a0d191eb49d7e1d9bb9a67f4d20e10430f7ad79ca65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Vanish",
+        "context": "battle float callout"
+      }
+    },
+    "ui:callout/vault": {
+      "key": "ui:callout/vault",
+      "id": "description-ui-callout-vault",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:59639ade43976461651f20501409f2bf810df5b6dd1e1f725b62cbad143ca5c7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Vault",
+        "context": "battle float callout"
+      }
+    },
     "ui:camp-coach/adventure/start": {
       "key": "ui:camp-coach/adventure/start",
       "id": "description-ui-camp-coach-adventure-start",
@@ -29235,6 +29683,132 @@
         "context": "the training tip's verb in the camp tip's Tap {name}"
       }
     },
+    "ui:cast/casts": {
+      "key": "ui:cast/casts",
+      "id": "description-ui-cast-casts",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8fb82c79bc5045c9ef0b591014c8ef1f7a5d9a86867cdb05741a3acd25c47018",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{caster} casts {ability}{on} — lands in {secs}s",
+        "context": "banner: a foe casts; {on} as cast/charges"
+      }
+    },
+    "ui:cast/charges": {
+      "key": "ui:cast/charges",
+      "id": "description-ui-cast-charges",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:62523958387818f5317ec76bd22cbe0582cbbd59bf04fb81af2af83e2d79dcc0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{caster} charges {ability}{on} — lands in {secs}s",
+        "context": "banner: a foe charges; {on} is a space then cast/on or cast/down-line, or empty"
+      }
+    },
+    "ui:cast/clutch-play": {
+      "key": "ui:cast/clutch-play",
+      "id": "description-ui-cast-clutch-play",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:66b41fe82a24718b0fd799cd424ddba8aeee8625d6ce2d1f2bcdb4bd5deb2c8d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Clutch play! +{sp} SP",
+        "context": "billboard"
+      }
+    },
+    "ui:cast/down-line": {
+      "key": "ui:cast/down-line",
+      "id": "description-ui-cast-down-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd9f259f2a0a3077f6b6583d2a14151aa32aba8a402250236266df3c3c0f3359",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "down a line",
+        "context": "inside cast/charges|casts"
+      }
+    },
+    "ui:cast/on": {
+      "key": "ui:cast/on",
+      "id": "description-ui-cast-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9c71476afe076b44cf50f6d52f59c76a7c2eceba51e5a09f9ecc37b6d11db729",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "on {name}",
+        "context": "inside cast/charges|casts"
+      }
+    },
+    "ui:cast/spell": {
+      "key": "ui:cast/spell",
+      "id": "description-ui-cast-spell",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:27659bf7a116f41da95d24950e0a31a9cfdd7714f6e3bfd588bada7fb4871edb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "spell",
+        "context": "a cast with no ability name, inside cast/charges|casts"
+      }
+    },
+    "ui:cast/targets": {
+      "key": "ui:cast/targets",
+      "id": "description-ui-cast-targets",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:232cf53041405f67fdd65ca0d5dc2214dcbf67d407d8853608e4f823cd023224",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} targets",
+        "context": "banner after an ability's name"
+      }
+    },
+    "ui:choir/answers": {
+      "key": "ui:choir/answers",
+      "id": "description-ui-choir-answers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93df2390c6b2edd6b207eafe068d4489570df6b2e5dc2a87b17fca4f4b894d52",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The hymn answers!",
+        "context": "callout when the Choir summons"
+      }
+    },
+    "ui:choir/swells": {
+      "key": "ui:choir/swells",
+      "id": "description-ui-choir-swells",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf09cf3f44e9ae8a3c979fff9543356ad26f4f295ced04138849e34ae48e5f66",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Choir swells!",
+        "context": "callout when the Choir grows"
+      }
+    },
     "ui:coach/ability-bar": {
       "key": "ui:coach/ability-bar",
       "id": "description-ui-coach-ability-bar",
@@ -29765,6 +30339,20 @@
       "payload": {
         "short": "Respite",
         "context": "float over a hero given respite"
+      }
+    },
+    "ui:combo/rank": {
+      "key": "ui:combo/rank",
+      "id": "description-ui-combo-rank",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1084b7bfb3f2331c133d8d2014405e41155e25e499ea4aa9270e3cfe03df7398",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Combo · {rank}!",
+        "context": "combo callout; {rank} is the combo rank"
       }
     },
     "ui:common/deleted": {
@@ -30605,6 +31193,258 @@
       "payload": {
         "short": "The price has changed",
         "context": "toast: a mercenary's price moved while hiring"
+      }
+    },
+    "ui:mint/aether": {
+      "key": "ui:mint/aether",
+      "id": "description-ui-mint-aether",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e24a1ba8a0bf5425da274f1dee10609f3574504c0f97b6afa279a7cf7a11cdf4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mana Pour",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/amplifier": {
+      "key": "ui:mint/amplifier",
+      "id": "description-ui-mint-amplifier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc3714ddb43c5553700063368aeffc642cd2db6f46b4167caef47d3bc72f6170",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Amplifier",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/armor": {
+      "key": "ui:mint/armor",
+      "id": "description-ui-mint-armor",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:670d3eb465193bb1f4a0d70ccf7d84393c07ff9cba9bd397b470778bb4901fae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/battle-start": {
+      "key": "ui:mint/battle-start",
+      "id": "description-ui-mint-battle-start",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d49632ed476c077cbd794fc4d19a36ffe890768771c0ad9d70b2839f4f036432",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gear",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/carried": {
+      "key": "ui:mint/carried",
+      "id": "description-ui-mint-carried",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d08192d19c6df10d51829db76821116c2e3ca969d4934ef332f990082c2799e8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Carried",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/clutch": {
+      "key": "ui:mint/clutch",
+      "id": "description-ui-mint-clutch",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a0623d3e828f441ca4791a0009652d1df7231b9d4f1920dd4b6d3ecbc54c2d47",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Clutch!",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/critical": {
+      "key": "ui:mint/critical",
+      "id": "description-ui-mint-critical",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b2911776691daa29d6495ed1e052a25473fc29517b340d3d4e0640acf1aee676",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Critical",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/guard": {
+      "key": "ui:mint/guard",
+      "id": "description-ui-mint-guard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:45ca3f5b713f76dca790824e43556c628cbe7dcb9892a1e0d97966ddba6024fd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Guard",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/interrupt": {
+      "key": "ui:mint/interrupt",
+      "id": "description-ui-mint-interrupt",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dc73d4c5db0aa09d2d65f4e6fd3f933759aa6fec390b5b95ab2b85c3d7b17794",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Interrupt",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/item": {
+      "key": "ui:mint/item",
+      "id": "description-ui-mint-item",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1d1f5988c59f3ea9a16c1be733897b1608728e64cf5a02c35afbdb83566aff04",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Item",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/mana": {
+      "key": "ui:mint/mana",
+      "id": "description-ui-mint-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:54c5fb9aa08c1b2558cb57b51a7b23a7ade3ab147a9c301c2583f80fe808ba4f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mana",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/passive": {
+      "key": "ui:mint/passive",
+      "id": "description-ui-mint-passive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fb758623cda972f89106fdd24ec690ad43dd69c39652a21e0abf514be8d12309",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Passive",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/pickup": {
+      "key": "ui:mint/pickup",
+      "id": "description-ui-mint-pickup",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:50f8551a4c0cded57a90add30eeaa8ea75297ba63828ab20117ac5b68b0a30f3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pickup",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/pincer": {
+      "key": "ui:mint/pincer",
+      "id": "description-ui-mint-pincer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eeac9e7710f3bc9bbbf50083788059f3f02d5b450bda92e28b35ed83e8d029e0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pincer",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/rule": {
+      "key": "ui:mint/rule",
+      "id": "description-ui-mint-rule",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:23412ae60f358453ea4296df5a74440747bff773f2c5c77d84853db2dc4322a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rule",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/steal": {
+      "key": "ui:mint/steal",
+      "id": "description-ui-mint-steal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c3b1ac3605cc31fcba32f05ab2a3ae37a861c4ab7a9f3fa4f467d0211ed76d94",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Steal",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/support": {
+      "key": "ui:mint/support",
+      "id": "description-ui-mint-support",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a5a3dc18683d28fa00a830c6c4d650859003323d910506479091c76683573773",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Support",
+        "context": "mana gain source label"
+      }
+    },
+    "ui:mint/time-bank": {
+      "key": "ui:mint/time-bank",
+      "id": "description-ui-mint-time-bank",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82b1ed6461fd6d1c45249bd2042de8a9820c74e185e3c81aa6a8893453c5a060",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quick move",
+        "context": "mana gain source label"
       }
     },
     "ui:orders/aim-foe": {
@@ -31503,6 +32343,174 @@
         "context": "toast: a profile was made or switched to"
       }
     },
+    "ui:recruit/apart": {
+      "key": "ui:recruit/apart",
+      "id": "description-ui-recruit-apart",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:94135525e0eeac4de32b8145d764415ae5fa9b5012df92268827e5b914966ea8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} stands apart. Talk to them! Wants: {wants}",
+        "context": "billboard when a neutral appears"
+      }
+    },
+    "ui:recruit/joins": {
+      "key": "ui:recruit/joins",
+      "id": "description-ui-recruit-joins",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e545d3983b5c223559b8a60fa9fd49890095dfa5013abb09199d01a2a3c1d1fc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} joins the fight! Keep them standing to recruit them.",
+        "context": "billboard when a neutral joins"
+      }
+    },
+    "ui:recruit/paid": {
+      "key": "ui:recruit/paid",
+      "id": "description-ui-recruit-paid",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a24cad23198d98a69db939d31a12c4acf900dddae354ab96e1197edd45f4f68e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "-{gold} G",
+        "context": "float: gold paid to a neutral"
+      }
+    },
+    "ui:recruit/talk": {
+      "key": "ui:recruit/talk",
+      "id": "description-ui-recruit-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:50ed7d188828ccb4fb51dcb3586fd85024d4695dc189e7baa9b45c462a350370",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move a hero beside {name} to talk — wants: {wants}",
+        "context": "banner when tapping a neutral"
+      }
+    },
+    "ui:recruit/wants": {
+      "key": "ui:recruit/wants",
+      "id": "description-ui-recruit-wants",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:91a0c05bc6620031fd6a8cffc43953d9339e29e5b102e23be6d1b2f4b1bc8de7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} wants: {wants}",
+        "context": "banner"
+      }
+    },
+    "ui:recruit/wants-more": {
+      "key": "ui:recruit/wants-more",
+      "id": "description-ui-recruit-wants-more",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ee3578df186e6ad8dc4d83c7931037b8bd1e627ed13a39c3694e9d7fb1c378b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{wants} (+{n} more)",
+        "context": "a neutral's wants, cut to two"
+      }
+    },
+    "ui:region/hazard": {
+      "key": "ui:region/hazard",
+      "id": "description-ui-region-hazard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:67b2ab920a3dace5661079509d35c4be431c1e886871ee070d26a4df5547dd5c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hazard",
+        "context": "a hazard with no rule name"
+      }
+    },
+    "ui:region/hazard-lands": {
+      "key": "ui:region/hazard-lands",
+      "id": "description-ui-region-hazard-lands",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c9917a115cd01b94e2d337d1cb8c67eee65c83ff0d424441b226720a02dd9ca0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hazard} lands in {secs}s",
+        "context": "banner when a hazard is queued"
+      }
+    },
+    "ui:region/lands": {
+      "key": "ui:region/lands",
+      "id": "description-ui-region-lands",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:507d7c99c98a48db36212c28e1f720b4c34f1bfbc6fcb9a197a091f3ff945e66",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lands in {secs}s — step off before it reaches the left edge.",
+        "context": "hazard card"
+      }
+    },
+    "ui:region/lands-on": {
+      "key": "ui:region/lands-on",
+      "id": "description-ui-region-lands-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6a442e9d9add7d37a45a18f3669abbad0c5aa12c20a9130ce4cffeb16c3e3721",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lands in {secs}s on {n} marked tiles — step off before it reaches the left edge.",
+        "context": "hazard card"
+      }
+    },
+    "ui:region/lands-on-one": {
+      "key": "ui:region/lands-on-one",
+      "id": "description-ui-region-lands-on-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a90f005066a82296ff0421e77b1df64bd36a2e42469d2879be30212288dcd4b4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lands in {secs}s on {n} marked tile — step off before it reaches the left edge.",
+        "context": "hazard card, one tile"
+      }
+    },
+    "ui:region/rule": {
+      "key": "ui:region/rule",
+      "id": "description-ui-region-rule",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:202a1ddb3a67489a353d9f0fc3f161749e422c3273e213cb0e08e570e7931704",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {text}",
+        "context": "banner when a region rule starts"
+      }
+    },
     "ui:save/failed": {
       "key": "ui:save/failed",
       "id": "description-ui-save-failed",
@@ -32077,6 +33085,76 @@
         "context": "toast: the store's grown-up check was answered wrong"
       }
     },
+    "ui:tame/bond": {
+      "key": "ui:tame/bond",
+      "id": "description-ui-tame-bond",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:38e08b70d4e6bbed3d7eb9162d0bbfa5273cfc82499d6656881d836b166feb3f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bond {n}/{max}",
+        "context": "float as a tame bond grows"
+      }
+    },
+    "ui:tame/bonded": {
+      "key": "ui:tame/bonded",
+      "id": "description-ui-tame-bonded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9790d5ef9e045d2cd2c6fbce54d7728cb3ff49be7ca7b07ac73f3c940995e568",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bonded!",
+        "context": "float when a tame bond fills"
+      }
+    },
+    "ui:tame/breaks-free": {
+      "key": "ui:tame/breaks-free",
+      "id": "description-ui-tame-breaks-free",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd8e6fa93f46559c97dc24691a09245bf6a2fd89146379dea35eaa974978eded",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Breaks free!",
+        "context": "float when a tamed foe turns"
+      }
+    },
+    "ui:tame/resisted": {
+      "key": "ui:tame/resisted",
+      "id": "description-ui-tame-resisted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:97cc8fe338ad15d5623c4cdafbcd6b4aecfc3af00016ddb60386acaf3fb40e8f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Resisted ({pct}%)",
+        "context": "float when a tame fails"
+      }
+    },
+    "ui:tame/tamed": {
+      "key": "ui:tame/tamed",
+      "id": "description-ui-tame-tamed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1782348f6368e24c2fa0d541c897293418c46af647c48658ba350b9d4940cd98",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} tamed! Fights for you {n} turns ({pct}%).",
+        "context": "billboard when a foe is tamed"
+      }
+    },
     "ui:tap-move/pushed": {
       "key": "ui:tap-move/pushed",
       "id": "description-ui-tap-move-pushed",
@@ -32103,6 +33181,76 @@
       "payload": {
         "short": "Strike",
         "context": "tap move confirm card: the heroes who strike"
+      }
+    },
+    "ui:tempo/down": {
+      "key": "ui:tempo/down",
+      "id": "description-ui-tempo-down",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e7f0a3dc7e1422276170cafdd03a42d3b106fb03ac61b08c554ffeb457cd8497",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tempo −{n}",
+        "context": "timeline tempo label"
+      }
+    },
+    "ui:tempo/hastened": {
+      "key": "ui:tempo/hastened",
+      "id": "description-ui-tempo-hastened",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13a6f56f7c3b678fb7c0d77946a5d03dc06b0ebbcf6e65abcf5b9160534ab51e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tempo −{n}: foes hastened (×{mult})",
+        "context": "battle feed line"
+      }
+    },
+    "ui:tempo/normal": {
+      "key": "ui:tempo/normal",
+      "id": "description-ui-tempo-normal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a1a5a09a7cc9f6cc3ea6fd2a0eb73e0c0455a01cd944f804ae6fa2ea64e8fbf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tempo back to normal",
+        "context": "battle feed line"
+      }
+    },
+    "ui:tempo/slowed": {
+      "key": "ui:tempo/slowed",
+      "id": "description-ui-tempo-slowed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7bcc73c07333a618dc1c7a8f837499656af26f52303827ab3cb13532d8208563",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tempo +{n}: foes slowed (×{mult})",
+        "context": "battle feed line"
+      }
+    },
+    "ui:tempo/up": {
+      "key": "ui:tempo/up",
+      "id": "description-ui-tempo-up",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3920b8486e24ae6ec5f1866c6c6b2e4b1175ceaca201d8ada4b579a4aeca6857",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tempo +{n}",
+        "context": "timeline tempo label"
       }
     },
     "ui:timeline/fit-move": {
@@ -32285,6 +33433,34 @@
       "payload": {
         "short": "The road is quiet here.",
         "context": "toast: the space's encounter roll came up empty"
+      }
+    },
+    "ui:turn/banner": {
+      "key": "ui:turn/banner",
+      "id": "description-ui-turn-banner",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fa12573c55da9e66eb1b551856e674c3b89b36f410a7aaca8840274d6e56d087",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}'s turn",
+        "context": "banner"
+      }
+    },
+    "ui:turn/feed": {
+      "key": "ui:turn/feed",
+      "id": "description-ui-turn-feed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9322c841a089b32f0e9e5259a1432fb8d073394d0dd1e96ae32bc95f66d043e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "▶ {name}'s turn",
+        "context": "battle feed line"
       }
     },
     "ui:tutorial/bolt/example": {
@@ -34205,6 +35381,76 @@
         "context": "commit button for an item, also inside coach/tap and panel/aim-multi"
       }
     },
+    "ui:wanderer/brought": {
+      "key": "ui:wanderer/brought",
+      "id": "description-ui-wanderer-brought",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0237b15383621b2d4acc90397c7f2d3de05be55d2b15b7abb3f9c96b73425a77",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You brought {item}! Fill {name}'s trust to hand it over",
+        "context": "wanderer line: the party holds the item"
+      }
+    },
+    "ui:wanderer/joins": {
+      "key": "ui:wanderer/joins",
+      "id": "description-ui-wanderer-joins",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5fc3616dd6961ed358e930cbbcb9f59a1fc34553c12e5c0693dd9343c73248c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A wandering {name} joins the fight — earn their trust",
+        "context": "wanderer line"
+      }
+    },
+    "ui:wanderer/needs": {
+      "key": "ui:wanderer/needs",
+      "id": "description-ui-wanderer-needs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c71b0f06247788ef164213b95ced23ec966e015421f1a3279dd678528812783c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} needs {item} — earn their trust",
+        "context": "wanderer line: the item it asks for"
+      }
+    },
+    "ui:wanderer/trust": {
+      "key": "ui:wanderer/trust",
+      "id": "description-ui-wanderer-trust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03c0ecef8d6200018fc6b0341a038c8047f67472d085a4ea6c915a9929328e1e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Trust {n}/{max}",
+        "context": "float as a wanderer's trust grows"
+      }
+    },
+    "ui:wanderer/trusts": {
+      "key": "ui:wanderer/trusts",
+      "id": "description-ui-wanderer-trusts",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b784d1848a657f241cb84b8a3e7af431654ddf825cc7065908f60374aa26914d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Trusts you!",
+        "context": "float when a wanderer's trust fills"
+      }
+    },
     "ui:wardrobe/not-yours": {
       "key": "ui:wardrobe/not-yours",
       "id": "description-ui-wardrobe-not-yours",
@@ -34217,6 +35463,300 @@
       "payload": {
         "short": "{name} isn't yours yet.",
         "context": "toast: equipping a cosmetic not owned"
+      }
+    },
+    "ui:wave/cleared": {
+      "key": "ui:wave/cleared",
+      "id": "description-ui-wave-cleared",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c67940a96c2bf95afac0627213a7402023e267abac05b9ebc9b9a9a226a5549d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wave cleared!",
+        "context": "banner"
+      }
+    },
+    "ui:wave/cleared-coins": {
+      "key": "ui:wave/cleared-coins",
+      "id": "description-ui-wave-cleared-coins",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9b175fac76907a88e02fb26e0401b322e7ca416d7f367b1ea473f5a65f5b0970",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wave cleared! +{coins} G",
+        "context": "banner"
+      }
+    },
+    "ui:wave/coins": {
+      "key": "ui:wave/coins",
+      "id": "description-ui-wave-coins",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:db803d3dcd19eb990da9ccd8a89161916d58b5f7bf87f848e588f00962c212ec",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{coins} G",
+        "context": "float: coins earned"
+      }
+    },
+    "ui:wave/crucible-cleared": {
+      "key": "ui:wave/crucible-cleared",
+      "id": "description-ui-wave-crucible-cleared",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8fcd680e4e74b597e269d1dd7e786f0b5f8fe84b5e5694268c4a73ae247f08d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wave {wave} cleared · +{coins} G banked",
+        "context": "banner in the Crucible"
+      }
+    },
+    "ui:wave/crucible-first": {
+      "key": "ui:wave/crucible-first",
+      "id": "description-ui-wave-crucible-first",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3215ecaf55c10fd62a54778d1c23d5be127546c43fe01fa1619d073c1fe8d01d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Crucible: wave 1",
+        "context": "banner"
+      }
+    },
+    "ui:wave/crucible-level": {
+      "key": "ui:wave/crucible-level",
+      "id": "description-ui-wave-crucible-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e4009e5f981a60223590de6f4c88d51249fdc1729c9dff81e94a1b053379c51e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Crucible wave {wave} · Lv {level}",
+        "context": "banner"
+      }
+    },
+    "ui:wave/egg": {
+      "key": "ui:wave/egg",
+      "id": "description-ui-wave-egg",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:391c679238bdfee4bad56086320614fbbe7fe85e391d93e6b87d205ffbcd0e2c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} lays an egg!",
+        "context": "billboard"
+      }
+    },
+    "ui:wave/elites": {
+      "key": "ui:wave/elites",
+      "id": "description-ui-wave-elites",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:187d26869c1ae83d461df3547cbccca7a3bbc7ff259525f898aeab9150e44d31",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} elites",
+        "context": "after a Crucible wave banner"
+      }
+    },
+    "ui:wave/elites-one": {
+      "key": "ui:wave/elites-one",
+      "id": "description-ui-wave-elites-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3eb9001a4f8eebdc7a385ea61925acea7eb5aaf1b58401e6901b30832c6e3982",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} elite",
+        "context": "after a Crucible wave banner"
+      }
+    },
+    "ui:wave/float": {
+      "key": "ui:wave/float",
+      "id": "description-ui-wave-float",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:944984f3d3f4cff8a6285115a85c7a087a4a9ea52c3627550b2e9fbeb89fd0e0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "WAVE {wave}",
+        "context": "float when a wave starts"
+      }
+    },
+    "ui:wave/foes": {
+      "key": "ui:wave/foes",
+      "id": "description-ui-wave-foes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5af4383675c7987c05d92a237a86b781ad712d8ffbdff63f60beaabd78c34a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} foes",
+        "context": "wave start line"
+      }
+    },
+    "ui:wave/foes-one": {
+      "key": "ui:wave/foes-one",
+      "id": "description-ui-wave-foes-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:18c84e78210a157ff4460f69026b8ac4f31acfb2b652e6538a5a2f71615fd1bb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} foe",
+        "context": "wave start line"
+      }
+    },
+    "ui:wave/hatches": {
+      "key": "ui:wave/hatches",
+      "id": "description-ui-wave-hatches",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b093a04a2bfdcbdf4e423f84e2d61f1ef26001cfc75c0895f5a1e88a8bc4940e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} hatches!",
+        "context": "billboard"
+      }
+    },
+    "ui:wave/joins": {
+      "key": "ui:wave/joins",
+      "id": "description-ui-wave-joins",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:48ba3ef2c01feeeb51c84a45a1471ba158073424d29234149423737c0763c250",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} joins the fight! Keep them alive to recruit them.",
+        "context": "billboard when an ally joins mid-battle"
+      }
+    },
+    "ui:wave/loot": {
+      "key": "ui:wave/loot",
+      "id": "description-ui-wave-loot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f28ff548c8cc8c40c469844ccb930c17d6aa4eef07896f5dd002de35b64fac4a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{item} ×{n}",
+        "context": "float: loot dropped"
+      }
+    },
+    "ui:wave/of": {
+      "key": "ui:wave/of",
+      "id": "description-ui-wave-of",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd5d0283015d681f86cfeef26acafe76977de3e821d49dc7fcca6f087de5ab28",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wave {wave} of {total}",
+        "context": "wave start line"
+      }
+    },
+    "ui:wave/remains": {
+      "key": "ui:wave/remains",
+      "id": "description-ui-wave-remains",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:512718001e098b343bad5bdd0faa05d28afeb7b3237611fe0aeaa3666f2ef50d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} — destroy it or it rises!",
+        "context": "billboard over remains"
+      }
+    },
+    "ui:wave/rises": {
+      "key": "ui:wave/rises",
+      "id": "description-ui-wave-rises",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:880db75186ef4456d42d2a5697c97d8b8bf357b1a5ad479a729b1b732699f260",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} rises again!",
+        "context": "billboard"
+      }
+    },
+    "ui:wave/round": {
+      "key": "ui:wave/round",
+      "id": "description-ui-wave-round",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7908950c6cee76f94171bc2bc017d43b659a290fb1132dc0eebb09ec4581e6e1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Round {round} · every hero may move again",
+        "context": "banner"
+      }
+    },
+    "ui:wave/round-feed": {
+      "key": "ui:wave/round-feed",
+      "id": "description-ui-wave-round-feed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4b0b73fdd86d500de2357d71220acdb9295a16bc61135a0d2bd537a3ff77601f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Round {round}",
+        "context": "battle feed line"
+      }
+    },
+    "ui:wave/unknown-foe": {
+      "key": "ui:wave/unknown-foe",
+      "id": "description-ui-wave-unknown-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f44c8640e9d04fde2bdb78e14787d620c22fc607509b5452a550eb81e1344448",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "???",
+        "context": "boss intro name when unknown"
       }
     },
     "ui:windows/cant-save": {

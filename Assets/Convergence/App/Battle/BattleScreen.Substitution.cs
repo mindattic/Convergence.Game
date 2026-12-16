@@ -25,7 +25,7 @@ namespace Convergence.App
             if (!board.Units.TryGetValue(e.UnitId, out var v)) yield break;
             Vector2 from = BoardView.CenterOf(e.From), to = BoardView.CenterOf(e.To);
             App.Audio.Sfx("battle.whoosh", 0.9f, 1.3f);
-            Text?.Show(from, CombatTextKind.Callout, "Substitution!", 0.3f, Palette.White);
+            Text?.Show(from, CombatTextKind.Callout, UiText.Get("callout/substitution"), 0.3f, Palette.White);
             Emit(SubstitutionSmoke, from, 1f, quiet: true);
             if (ReduceMotion)
             {

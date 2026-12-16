@@ -19,7 +19,7 @@ namespace Convergence.App
         private IEnumerator VanishedAnim(VanishedEvent e)
         {
             App.Audio.Sfx("battle.whoosh", 0.9f, 0.8f);
-            Text?.Show(e.From, CombatTextKind.Callout, "Vanish", 0.2f, Color.Lerp(SmokeColor, Palette.White, 0.35f));
+            Text?.Show(e.From, CombatTextKind.Callout, UiText.Get("callout/vanish"), 0.2f, Color.Lerp(SmokeColor, Palette.White, 0.35f));
             if (board.Units.TryGetValue(e.UnitId, out var v) && !v.Dead) App.StartCoroutine(FadeOffBoard(v));
             yield return SmokeBurst(e.From, 1.1f);
         }

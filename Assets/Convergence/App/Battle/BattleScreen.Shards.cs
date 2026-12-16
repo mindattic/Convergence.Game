@@ -182,7 +182,7 @@ namespace Convergence.App
                 }));
                 App.StartCoroutine(Tween.Shake(uv.Root, 10f * Fx, Timing.Emphasis));
             }
-            yield return FloatText(e.VictimId, CombatTextKind.Callout, "Crushed!", 0.3f, 1f, Palette.Bad);
+            yield return FloatText(e.VictimId, CombatTextKind.Callout, UiText.Get("callout/crushed"), 0.3f, 1f, Palette.Bad);
         }
 
         /// <summary>The heart of the shard on <paramref name="at"/>, on the board, where its light leaves it.</summary>

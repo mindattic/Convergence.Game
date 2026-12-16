@@ -18,7 +18,7 @@ namespace Convergence.App
         {
             board.SyncRegion(State);
             App.Audio.Sfx("battle.whoosh", 0.7f);
-            ShowBanner(string.IsNullOrEmpty(rr.Description) ? rr.Name : $"{rr.Name}: {rr.Description}");
+            ShowBanner(string.IsNullOrEmpty(rr.Description) ? rr.Name : UiText.Get("region/rule", ("name", rr.Name), ("text", rr.Description)));
             yield return Tween.Wait(Timing.Cinematic);
         }
 
@@ -54,7 +54,7 @@ namespace Convergence.App
             board.Mark(tr.At, Palette.Vfx.Threat, 0.75f);
             Emit(StyleOf(DamageType.Physical), at, 0.6f, quiet: true);
             App.Audio.Sfx("battle.trap", 0.9f, 1.7f); // the click
-            Text.Countdown(at, 0, Palette.Vfx.Trap, zero: "Click!");
+            Text.Countdown(at, 0, Palette.Vfx.Trap, zero: UiText.Get("callout/click"));
             board.SyncRegion(State);
             yield return Tween.Wait(Timing.Standard);
             board.ClearMarks();
@@ -139,7 +139,7 @@ namespace Convergence.App
             board.SyncRegion(State);
             SyncTimeline(null);
             App.Audio.Sfx("battle.channel", 0.7f);
-            ShowBanner($"{HazardName(hq.EventId, hq.RuleId)} lands in {hq.Seconds:0.#}s");
+            ShowBanner(UiText.Get("region/hazard-lands", ("hazard", HazardName(hq.EventId, hq.RuleId)), ("secs", hq.Seconds.ToString("0.#"))));
             // GG-T830: the hazard's countdown ticks over its area (seconds of timeline time), flashing when it lands.
             hazardTiles[hq.EntryId] = hq.Tiles;
             if (hq.CarrierId >= 0 && board.Units.TryGetValue(hq.CarrierId, out var cv) && !cv.Dead)
@@ -284,7 +284,7 @@ namespace Convergence.App
 
         /// <summary>What a rule event is called on screen: its rule's Prose name, else the event id.</summary>
         private string HazardName(string eventId, string ruleId) =>
-            App.Content.TryRegionRule(ruleId)?.Name ?? App.Content.TryRegionRule(App.Content.RuleEventRule.TryGetValue(eventId ?? "", out var r) ? r : null)?.Name ?? "Hazard";
+            App.Content.TryRegionRule(ruleId)?.Name ?? App.Content.TryRegionRule(App.Content.RuleEventRule.TryGetValue(eventId ?? "", out var r) ? r : null)?.Name ?? UiText.Get("region/hazard");
 
         /// <summary>GG-T830: each queued hazard's tiles by timeline entry, for its countdown once it leaves the bar.</summary>
         private readonly System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<Convergence.Core.Coord>> hazardTiles = new System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<Convergence.Core.Coord>>();
@@ -337,8 +337,8 @@ namespace Convergence.App
                        ?? App.Content.TryRegionRule(App.Content.RuleEventRule.TryGetValue(e.RuleEvent ?? "", out var r) ? r : null);
             float secs = BattleEngine.SecondsUntilAct(State, e);
             int tiles = e.HazardTiles?.Count ?? 0;
-            return InspectCard.Hazard(body, rule?.Name ?? "Hazard", rule?.Description,
-                $"Lands in {secs:0.#}s{(tiles > 0 ? $" on {tiles} marked tile{(tiles == 1 ? "" : "s")}" : "")} — step off before it reaches the left edge.",
+            return InspectCard.Hazard(body, rule?.Name ?? UiText.Get("region/hazard"), rule?.Description,
+                UiText.Get(tiles == 1 ? "region/lands-on-one" : tiles > 0 ? "region/lands-on" : "region/lands", ("secs", secs.ToString("0.#")), ("n", tiles)),
                 HazardColor(e));
         }
 
@@ -364,7 +364,7 @@ namespace Convergence.App
             {
                 globTiles.Remove(sq.At);
                 App.Audio.Sfx("battle.squish", 0.9f);
-                Text?.Show(sq.At, CombatTextKind.Callout, "Squish!", 0.3f, Color.Lerp(col, Palette.White, 0.25f));
+                Text?.Show(sq.At, CombatTextKind.Callout, UiText.Get("callout/squish"), 0.3f, Color.Lerp(col, Palette.White, 0.25f));
             }
             else if (def?.Circle != null) RuneScuffed(sq, def); // GG-T939: a hero scuffs a Choir rune out
             if (!ReduceMotion) App.StartCoroutine(Tween.Shake(shake, 4f, Timing.Quick));
@@ -462,7 +462,7 @@ namespace Convergence.App
             Emit(StyleOf(DamageType.Physical), BoardView.CenterOf(bt.At), 0.8f, quiet: true);
             App.Audio.Sfx("battle.explosion", 0.8f, 0.35f);
             App.Audio.Sfx("battle.shatter", 0.7f, 0.5f);
-            Text?.Show(bt.At, CombatTextKind.Callout, "Broke through!", 0.3f, Palette.Vfx.BreakThrough);
+            Text?.Show(bt.At, CombatTextKind.Callout, UiText.Get("callout/broke-through"), 0.3f, Palette.Vfx.BreakThrough);
             if (!ReduceMotion) App.StartCoroutine(Tween.Shake(shake, 10f, Timing.Standard));
             board.SyncRegion(State);
             yield return Tween.Wait(Timing.Quick);
@@ -543,9 +543,9 @@ namespace Convergence.App
                 var c = BoardView.CenterOf(t);
                 WallClank(rt.Change == "cleared" ? 1f : 0.75f);
                 NamedImpactFlourish("DustKick", c, StyleOf(DamageType.Physical));
-                if (blocked) Text?.Show(t, CombatTextKind.Callout, "Blocked!", 0.4f, TileMarkFx.Wood);
-                else if (rt.Change == "changed") Text?.Show(t, CombatTextKind.Resist, "Bashed!", 0.2f);
-                else Text?.Show(t, CombatTextKind.Expire, "Down!", 0.2f);
+                if (blocked) Text?.Show(t, CombatTextKind.Callout, UiText.Get("callout/blocked"), 0.4f, TileMarkFx.Wood);
+                else if (rt.Change == "changed") Text?.Show(t, CombatTextKind.Resist, UiText.Get("callout/bashed"), 0.2f);
+                else Text?.Show(t, CombatTextKind.Expire, UiText.Get("callout/down"), 0.2f);
             }
             if (blocked && !ReduceMotion) App.StartCoroutine(Tween.Shake(shake, 6f, Timing.Quick));
             yield return Tween.Wait(blocked ? Timing.Standard : Timing.Quick);
@@ -672,7 +672,7 @@ namespace Convergence.App
             board.Splat(at, col);
             App.Audio.Sfx("battle.crit", 0.7f, 1.4f);
             App.Audio.Sfx("element.water", 0.6f, 0.8f);
-            Text?.Show(at, CombatTextKind.Callout, "Hatched!", 0.4f, Color.Lerp(col, Palette.White, 0.25f));
+            Text?.Show(at, CombatTextKind.Callout, UiText.Get("callout/hatched"), 0.4f, Color.Lerp(col, Palette.White, 0.25f));
             if (ReduceMotion)
             {
                 v.Root.style.opacity = 0f;

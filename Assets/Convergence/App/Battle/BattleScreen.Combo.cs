@@ -69,7 +69,7 @@ namespace Convergence.App
             App.Audio.Sfx(ComboRankCue(e.Rank));
             if (e.Rank >= ComboRank.S) App.Audio.Sfx("ui.diamond", 0.7f);
             var at = new Vector2(BoardView.Tile * BattleConfig.Cols / 2f, BoardView.Tile * BattleConfig.Rows * 0.3f);
-            if (board != null) Text.Show(at, CombatTextKind.Callout, $"Combo · {e.Rank}!", Mathf.Clamp01(((int)e.Rank - 1) / 6f), ComboColor(e.Rank));
+            if (board != null) Text.Show(at, CombatTextKind.Callout, UiText.Get("combo/rank", ("rank", e.Rank)), Mathf.Clamp01(((int)e.Rank - 1) / 6f), ComboColor(e.Rank));
             yield return Tween.Wait(Timing.Standard);
         }
 

@@ -34,16 +34,16 @@ namespace Convergence.App
             var req = Convergence.Meta.Wanderers.RequestFor(App.Content, State.Stage?.Id, u.Def.Id);
             var st = req == null ? Convergence.Meta.RequestState.Joined : Convergence.Meta.Requests.State(App.Save, req);
             var item = req == null ? null : App.Content.TryItem(req.Item)?.Name ?? req.Item;
-            if (st == Convergence.Meta.RequestState.NotMet) return $"{u.Name} needs {item} — earn their trust";
-            if (st == Convergence.Meta.RequestState.Held) return $"You brought {item}! Fill {u.Name}'s trust to hand it over";
-            return $"A wandering {u.Name} joins the fight — earn their trust";
+            if (st == Convergence.Meta.RequestState.NotMet) return UiText.Get("wanderer/needs", ("name", u.Name), ("item", item));
+            if (st == Convergence.Meta.RequestState.Held) return UiText.Get("wanderer/brought", ("item", item), ("name", u.Name));
+            return UiText.Get("wanderer/joins", ("name", u.Name));
         }
 
         private IEnumerator TrustAnim(TrustGrewEvent e)
         {
             RefreshUnit(e.UnitId);
             App.Audio.Sfx(e.Full ? "battle.warcry" : "ui.select", e.Full ? 0.7f : 0.5f);
-            string text = e.Full ? "Trusts you!" : $"Trust {e.Trust}/{e.TrustNeeded}";
+            string text = e.Full ? UiText.Get("wanderer/trusts") : UiText.Get("wanderer/trust", ("n", e.Trust), ("max", e.TrustNeeded));
             return FloatText(e.UnitId, e.Full ? CombatTextKind.Buff : CombatTextKind.Support, text, e.Full ? 0.5f : 0.25f, 0f, Palette.Wanderer);
         }
     }

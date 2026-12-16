@@ -55,7 +55,7 @@ namespace Convergence.App
                 board.Lines.Dot(at, 12f + 4f * Mathf.Sin(k * Mathf.PI * 6f), MagnetColor.WithA(fade));
             });
             board.Lines.ClearLines();
-            if (ends.Count > 0) Text.Show(at, CombatTextKind.Callout, "Magnetize!", 0f, MagnetColor);
+            if (ends.Count > 0) Text.Show(at, CombatTextKind.Callout, UiText.Get("callout/magnetize"), 0f, MagnetColor);
         }
     }
 }

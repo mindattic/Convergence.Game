@@ -29,7 +29,7 @@ namespace Convergence.App
                     board.Lines.Ring(at, reach, FloatColor.WithA(0.8f * (1f - k)), 6f);
                 });
                 board.Lines.Rings.Clear(); board.Lines.MarkDirtyRepaint();
-                if (target != null) Text.Show(at, CombatTextKind.Callout, "Float", 0f, FloatColor);
+                if (target != null) Text.Show(at, CombatTextKind.Callout, UiText.Get("callout/float"), 0f, FloatColor);
                 yield break;
             }
             UnitView v = null;
@@ -64,7 +64,7 @@ namespace Convergence.App
                 }
             });
             board.Lines.Rings.Clear(); board.Lines.ClearLines(); board.Lines.MarkDirtyRepaint();
-            if (target != null) Text.Show(at, CombatTextKind.Callout, "Float", 0f, FloatColor);
+            if (target != null) Text.Show(at, CombatTextKind.Callout, UiText.Get("callout/float"), 0f, FloatColor);
             if (v != null)
             {
                 App.StartCoroutine(UnglowLater(v, 0.3f));
