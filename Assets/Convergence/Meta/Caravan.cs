@@ -29,9 +29,9 @@ namespace Convergence.Meta
 
         public static Result Buy(ContentDb c, SaveData s, string id)
         {
-            if (!c.Caravan.TryGetValue(id, out var def)) return Result.Fail("Unknown upgrade");
+            if (!c.Caravan.TryGetValue(id, out var def)) return Result.Fail(c.Ui("result/unknown-upgrade"));
             var next = NextLevel(c, s, id);
-            if (next == null) return Result.Fail("Fully upgraded");
+            if (next == null) return Result.Fail(c.Ui("result/fully-upgraded"));
             if (s.Gold < next.Cost) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= next.Cost;
             s.Caravan[id] = Level(s, id) + 1;
@@ -157,7 +157,7 @@ namespace Convergence.Meta
         public static Result Build(ContentDb c, SaveData s, CraftStation station)
         {
             var d = Def(c, station);
-            return d == null ? Result.Fail("No facility to build") : CaravanUpgrades.Buy(c, s, d.Id);
+            return d == null ? Result.Fail(c.Ui("result/no-facility-to-build")) : CaravanUpgrades.Buy(c, s, d.Id);
         }
 
         /// <summary>The station header's facility part: "Iron Forge — next: Steel Forge, 1,500 G" or "Mythril Forge".</summary>

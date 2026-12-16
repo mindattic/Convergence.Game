@@ -23,9 +23,9 @@ namespace Convergence.Meta
         private static Result CanRecruit(ContentDb c, SaveData s, string classId)
         {
             var def = c.TryClass(classId);
-            if (def == null || def.Team != Team.Hero || def.Acquire != Acquire.Summon) return Result.Fail("Not summonable");
-            if (Permadeath.IsLost(s, classId)) return Result.Fail("Fell in battle for good");
-            if (s.Hero(classId) != null) return Result.Fail("Already in your roster");
+            if (def == null || def.Team != Team.Hero || def.Acquire != Acquire.Summon) return Result.Fail(c.Ui("result/not-summonable"));
+            if (Permadeath.IsLost(s, classId)) return Result.Fail(c.Ui("result/fell-in-battle-for-good"));
+            if (s.Hero(classId) != null) return Result.Fail(c.Ui("result/already-in-your-roster"));
             if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail(c.Ui("result/a-summoning-is-already-under-way"));
             if (s.Gold < Price(c, s)) return Result.Fail(c.Ui("result/not-enough-gold"));
             return Result.Success();
@@ -50,7 +50,7 @@ namespace Convergence.Meta
 
         internal static Result Arrive(ContentDb c, SaveData s, string classId)
         {
-            if (c.TryClass(classId) == null || s.Hero(classId) != null) return Result.Fail("The summoning fizzles");
+            if (c.TryClass(classId) == null || s.Hero(classId) != null) return Result.Fail(c.Ui("result/the-summoning-fizzles"));
             s.Recruits++;
             Join(c, s, classId);
             return Result.Success($"{c.Class(classId).Name} joins you");

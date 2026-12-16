@@ -73,7 +73,7 @@ namespace Convergence.Tests
             var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
             Pass(c, s, r, 2);
             Assert.That(Checkpoints.MakeCamp(c, s, r.Id, 2).Ok, Is.True);
-            Assert.That(CampRestService.Rest(s, out var outcome).Ok, Is.True);
+            Assert.That(CampRestService.Rest(TestKit.Real, s, out var outcome).Ok, Is.True);
             Assert.That(outcome.WellRested, Is.False);
             Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(0));
             Assert.That(Checkpoints.SettlementHere(c, s, r), Is.Null, "a camp is no settlement");

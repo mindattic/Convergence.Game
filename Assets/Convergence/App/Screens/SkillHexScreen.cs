@@ -162,7 +162,7 @@ namespace Convergence.App
             {
                 var pick = BoardBot.PickTarget(C, S, h, 0, BoardBot.Needs(C, S), cart.Plan());
                 if (pick == null) { Done(Result.Fail(UiText.Get("hex/suggest-none")), false, "ui.error"); return; }
-                var r = cart.Add(board, owned, pick.Value);
+                var r = cart.Add(C, board, owned, pick.Value);
                 select(pick.Value);
                 string name = C.TryAbility(board.Node(pick.Value)?.Ability)?.Name;
                 Done(r.Ok && name != null ? Result.Success(UiText.Get("hex/suggested", ("name", name), ("text", r.Message))) : r, false, "ui.select");
@@ -385,7 +385,7 @@ namespace Convergence.App
             }
             var add = RowIcon.IconButton(UiText.Get("hex/add-cost", ("cost", cost)), RowKind.Confirm, () =>
             {
-                var r = cart.Add(board, owned, target);
+                var r = cart.Add(C, board, owned, target);
                 if (r.Ok)
                 {
                     var on = cart.GroupOf(target)?.Nodes.Where(p => !p.Equals(target)).Select(p => NodeName(board.Node(p)))

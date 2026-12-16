@@ -435,7 +435,7 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Sw1");
             var hero = s.Hero(s.Party[0]);
-            Assert.That(Abilities.Swap(s, hero, 2, 2).Ok, Is.False);
+            Assert.That(Abilities.Swap(Real, s, hero, 2, 2).Ok, Is.False);
         }
 
         [Test]
@@ -444,8 +444,8 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Sw2");
             var hero = s.Hero(s.Party[0]);
-            Assert.That(Abilities.Swap(s, hero, -1, 0).Ok, Is.False);
-            Assert.That(Abilities.Swap(s, hero, 0, Progression.MaxBarSlots).Ok, Is.False);
+            Assert.That(Abilities.Swap(Real, s, hero, -1, 0).Ok, Is.False);
+            Assert.That(Abilities.Swap(Real, s, hero, 0, Progression.MaxBarSlots).Ok, Is.False);
         }
 
         [Test]
@@ -456,7 +456,7 @@ namespace Convergence.Tests
             var hero = s.Hero(s.Party[0]);
             var a = hero.Bar[0];
             var b = hero.Bar[1];
-            Assert.That(Abilities.Swap(s, hero, 0, 1).Ok, Is.True);
+            Assert.That(Abilities.Swap(Real, s, hero, 0, 1).Ok, Is.True);
             Assert.That(hero.Bar[0], Is.EqualTo(b));
             Assert.That(hero.Bar[1], Is.EqualTo(a));
         }

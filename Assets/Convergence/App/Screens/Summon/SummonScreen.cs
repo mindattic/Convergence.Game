@@ -141,7 +141,7 @@ namespace Convergence.App
                 var can = Gacha.CanPull(C, S, b, count);
                 if (!can.Ok)
                 {
-                    if (shards > 0 && !DiamondExchange.CanPay(S, shards).Ok) DiamondStores.OfferStore(can.Message);
+                    if (shards > 0 && !DiamondExchange.CanPay(C, S, shards).Ok) DiamondStores.OfferStore(can.Message);
                     else { App.Toast(can.Message); App.Audio.Sfx("ui.error"); }
                     return;
                 }

@@ -30,7 +30,7 @@ namespace Convergence.Tests
         {
             var s = Save(40, 500);
             Assert.That(DiamondExchange.Quote(s, 25), Is.EqualTo((25, 0)));
-            Assert.That(DiamondExchange.Pay(s, 25, out var paid).Ok, Is.True);
+            Assert.That(DiamondExchange.Pay(Real, s, 25, out var paid).Ok, Is.True);
             Assert.That(paid, Is.EqualTo((25, 0)));
             Assert.That(s.Count(Crafting.DiamondId), Is.EqualTo(15));
             Assert.That(s.Gold, Is.EqualTo(500));
@@ -41,7 +41,7 @@ namespace Convergence.Tests
         {
             var s = Save(10, 500);
             Assert.That(DiamondExchange.Quote(s, 25), Is.EqualTo((10, 15 * DiamondExchange.GoldPerDiamond)));
-            Assert.That(DiamondExchange.Pay(s, 25, out var paid).Ok, Is.True);
+            Assert.That(DiamondExchange.Pay(Real, s, 25, out var paid).Ok, Is.True);
             Assert.That(paid, Is.EqualTo((10, 15 * DiamondExchange.GoldPerDiamond)));
             Assert.That(s.Count(Crafting.DiamondId), Is.EqualTo(0));
             Assert.That(s.Gold, Is.EqualTo(500 - 15 * DiamondExchange.GoldPerDiamond));
@@ -51,12 +51,12 @@ namespace Convergence.Tests
         public void When_gold_cannot_cover_the_shortfall_nothing_is_taken()
         {
             var s = Save(10, 15 * DiamondExchange.GoldPerDiamond - 1);
-            var r = DiamondExchange.Pay(s, 25);
+            var r = DiamondExchange.Pay(Real, s, 25);
             Assert.That(r.Ok, Is.False);
             Assert.That(r.Message, Does.Contain("Diamonds").And.Contain("15 more"));
             Assert.That(s.Count(Crafting.DiamondId), Is.EqualTo(10));
             Assert.That(s.Gold, Is.EqualTo(15 * DiamondExchange.GoldPerDiamond - 1));
-            Assert.That(DiamondExchange.CanPay(Save(0, 1000), 100, keepGold: 500).Ok, Is.False, "gold kept back for the rest of the action");
+            Assert.That(DiamondExchange.CanPay(Real, Save(0, 1000), 100, keepGold: 500).Ok, Is.False, "gold kept back for the rest of the action");
         }
 
         [Test]

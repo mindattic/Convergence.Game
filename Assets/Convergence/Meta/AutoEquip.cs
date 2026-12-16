@@ -66,11 +66,11 @@ namespace Convergence.Meta
         public static Result Apply(ContentDb c, SaveData s, HeroSave h)
         {
             var plan = Plan(c, s, h);
-            if (plan.Count == 0) return Result.Fail("Already wearing the best gear in your bag");
+            if (plan.Count == 0) return Result.Fail(c.Ui("result/already-wearing-the-best"));
             int done = 0;
             foreach (var p in plan)
                 if (Equipment.Equip(c, s, h, p.Slot, p.Item.Id).Ok) done++;
-            return done > 0 ? Result.Success(done == 1 ? "Equipped 1 upgrade" : $"Equipped {done} upgrades") : Result.Fail("Nothing could be equipped");
+            return done > 0 ? Result.Success(done == 1 ? "Equipped 1 upgrade" : $"Equipped {done} upgrades") : Result.Fail(c.Ui("result/nothing-could-be-equipped"));
         }
     }
 }

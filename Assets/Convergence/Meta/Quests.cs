@@ -88,9 +88,9 @@ namespace Convergence.Meta
         public static Result Start(ContentDb c, SaveData s, string id)
         {
             var q = c.TryQuest(id);
-            if (q == null) return Result.Fail("No such quest");
+            if (q == null) return Result.Fail(c.Ui("result/no-such-quest"));
             var st = State(c, s, q);
-            if (st == QuestState.Done) return Result.Fail("Already done");
+            if (st == QuestState.Done) return Result.Fail(c.Ui("result/already-done"));
             if (st == QuestState.Active || st == QuestState.Ready) return Result.Fail(c.Ui("result/already-under-way"));
             s.Quests.Active[q.Id] = 0;
             return Result.Success($"Quest: {q.Name}");
@@ -231,8 +231,8 @@ namespace Convergence.Meta
         {
             var q = c.TryQuest(id);
             if (q == null || !s.Quests.Active.ContainsKey(q.Id)) return Result.Fail(c.Ui("result/not-under-way"));
-            if (!IsReady(c, s, q)) return Result.Fail("Not finished yet");
-            if (TravelRules.OnTheRoad(s)) return Result.Fail("Hand it in at camp"); // GG-T2752
+            if (!IsReady(c, s, q)) return Result.Fail(c.Ui("result/not-finished-yet"));
+            if (TravelRules.OnTheRoad(s)) return Result.Fail(c.Ui("result/hand-it-in-at-camp")); // GG-T2752
             if (q.Objective.Kind == QuestObjectiveKind.Bring) s.AddItem(q.Objective.Id, -Goal(q));
             if (q.Objective.Kind == QuestObjectiveKind.PayGold) s.Gold -= Goal(q);
             var paid = new List<string>();

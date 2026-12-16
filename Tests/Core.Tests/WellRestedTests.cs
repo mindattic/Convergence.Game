@@ -62,7 +62,7 @@ namespace Convergence.Tests
             s.ClearedStages.Add("s1");
             Progression.ClearStage(c, s, "s1");
             Assert.That(Checkpoints.MakeCamp(c, s, r.Id, 0).Ok, Is.True);
-            Assert.That(CampRestService.Rest(s, out var outcome).Ok, Is.True);
+            Assert.That(CampRestService.Rest(TestKit.Real, s, out var outcome).Ok, Is.True);
             Assert.That(outcome.WellRested, Is.False);
             Assert.That(s.WellRested, Is.EqualTo(0));
             Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(0));

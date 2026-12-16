@@ -79,10 +79,10 @@ namespace Convergence.App
             support.name = "abilities-support";
             Ui.Para(UiText.Get("abilities/bar-hint"), barW, "dim");
             var tools = Ui.Actions(barW);
-            var left = RowIcon.IconButton(UiText.Get("abilities/move-left"), RowKind.Back, () => { var r = Abilities.Swap(S, h, slot, slot - 1); if (r.Ok) slot--; Done(r); }, "btn--small", tools);
+            var left = RowIcon.IconButton(UiText.Get("abilities/move-left"), RowKind.Back, () => { var r = Abilities.Swap(C, S, h, slot, slot - 1); if (r.Ok) slot--; Done(r); }, "btn--small", tools);
             left.name = "bar-move-left";
             Ui.SetEnabled(left, slot > 0 && slot < unlocked);
-            var right = RowIcon.IconButton(UiText.Get("abilities/move-right"), RowKind.Enter, () => { var r = Abilities.Swap(S, h, slot, slot + 1); if (r.Ok) slot++; Done(r); }, "btn--small", tools);
+            var right = RowIcon.IconButton(UiText.Get("abilities/move-right"), RowKind.Enter, () => { var r = Abilities.Swap(C, S, h, slot, slot + 1); if (r.Ok) slot++; Done(r); }, "btn--small", tools);
             right.name = "bar-move-right";
             Ui.SetEnabled(right, slot + 1 < unlocked);
             RowIcon.IconButton(UiText.Get("abilities/arrange"), RowKind.Menu, OpenTree, "btn--small", tools).name = "abtree-open"; // GG-T2159: the battle Abilities sheet's folders, order and pins

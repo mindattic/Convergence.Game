@@ -94,7 +94,7 @@ namespace Convergence.Tests
             var s = Camped();
             foreach (var h in s.Roster) h.Hp = 1;
             int gold = s.Gold;
-            var r = CampRestService.Rest(s, out var outcome);
+            var r = CampRestService.Rest(Real, s, out var outcome);
             Assert.That(r.Ok, Is.True);
             Assert.That(s.Roster.All(h => h.Hp == 0), Is.True);
             Assert.That(s.Gold, Is.EqualTo(gold));
@@ -109,7 +109,7 @@ namespace Convergence.Tests
             var s = Camped();
             TravelRules.SetOut(s);
             var h = Wound(s);
-            Assert.That(CampRestService.Rest(s, out _).Ok, Is.False);
+            Assert.That(CampRestService.Rest(Real, s, out _).Ok, Is.False);
             Assert.That(h.Hp, Is.EqualTo(1));
         }
 
@@ -119,7 +119,7 @@ namespace Convergence.Tests
             var s = Camped();
             s.Food = 0;
             Wound(s);
-            Assert.That(CampRestService.Rest(s, out var outcome).Ok, Is.True);
+            Assert.That(CampRestService.Rest(Real, s, out var outcome).Ok, Is.True);
             Assert.That(outcome.Ate, Is.False);
             Assert.That(outcome.WellRested, Is.False);
             Assert.That(s.Roster.All(h => h.Hp == 0), Is.True);
@@ -135,7 +135,7 @@ namespace Convergence.Tests
             Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(100));
             Assert.That(s.Food, Is.EqualTo(0));
             int left = s.WellRested;
-            Assert.That(CampRestService.Rest(s, out var outcome).Ok, Is.True);
+            Assert.That(CampRestService.Rest(Real, s, out var outcome).Ok, Is.True);
             Assert.That(outcome.WellRested, Is.False);
             Assert.That(s.WellRested, Is.EqualTo(left), "camp sleep neither grants nor extends it");
         }

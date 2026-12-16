@@ -535,14 +535,14 @@ namespace Convergence.App
                 // (Checkpoints.MakeCamp: a new camp spends a kit, one already there is a free rest).
                 var c = App.Content;
                 var region = RegionScreen.NextRegion(c, s);
-                var k = region != null ? Checkpoints.MakeCamp(c, s, region.Id, Checkpoints.StandingOn(c, s, region)) : CampKits.MakeCamp(s);
+                var k = region != null ? Checkpoints.MakeCamp(c, s, region.Id, Checkpoints.StandingOn(c, s, region)) : CampKits.MakeCamp(c, s);
                 if (!k.Ok) { App.Toast(NoKitLine, 3.5f); App.Audio.Sfx("ui.error"); return; }
             }
             // GG-T2771 (§34.5): camped at a settlement, the rest is a night at its Inn (Checkpoints.Rest: Well Rested too).
             var settlement = placing ? null : SettlementHere(App.Content, s);
             var r = settlement != null
                 ? Checkpoints.Rest(App.Content, s, RegionScreen.NextRegion(App.Content, s).Id, settlement)
-                : CampRestService.Rest(s, out _);
+                : CampRestService.Rest(App.Content, s, out _);
             // GG-T2687: the Inn's lead keeps what the rest said after it (the true wounds healed, what was restocked)
             if (settlement != null && r.Ok)
                 r = Result.Success(UiText.Get("hub/inn-rested")

@@ -58,7 +58,7 @@ namespace Convergence.Meta
         public static Result Toggle(ContentDb c, HeroSave h, string abilityId)
         {
             var a = c.TryAbility(abilityId);
-            if (h == null || a == null || !Learned(c, h).Contains(a)) return Result.Fail("Not a learned passive");
+            if (h == null || a == null || !Learned(c, h).Contains(a)) return Result.Fail(c.Ui("result/not-a-learned-passive"));
             var on = Active(c, h);
             h.PassivesChosen = true;
             h.ActivePassives = on;
@@ -101,7 +101,7 @@ namespace Convergence.Meta
 
         public static Result Teach(ContentDb c, SaveData s, string itemId, string heroId)
         {
-            if (s.Count(itemId) <= 0) return Result.Fail("You don't have that tome");
+            if (s.Count(itemId) <= 0) return Result.Fail(c.Ui("result/you-dont-have-that-tome"));
             var why = WhyNot(c, s, itemId, heroId);
             if (why != null) return Result.Fail(why);
             var a = RewardCatalog.TaughtBy(c, c.TryItem(itemId));
@@ -175,8 +175,8 @@ namespace Convergence.Meta
         {
             haul = null;
             var item = c.TryItem(itemId);
-            if (item == null || item.Type != ItemType.Chest || !c.DropTables.TryGetValue(item.OpensTable ?? "", out var table)) return Result.Fail("Can't be opened");
-            if (s.Count(itemId) <= 0) return Result.Fail("You don't have one");
+            if (item == null || item.Type != ItemType.Chest || !c.DropTables.TryGetValue(item.OpensTable ?? "", out var table)) return Result.Fail(c.Ui("result/cant-be-opened"));
+            if (s.Count(itemId) <= 0) return Result.Fail(c.Ui("result/you-dont-have-one"));
             s.AddItem(itemId, -1);
             var rng = SaveSeeds.Roll(s.ChestsOpened, SaveSeeds.Prime10K, itemId, ignoreCase: false);
             s.ChestsOpened++;

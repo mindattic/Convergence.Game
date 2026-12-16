@@ -112,7 +112,7 @@ namespace Convergence.Meta
         /// Diamonds, or gold through the exchange beyond the recipe's own gold), where paid random items are sold
         /// (<see cref="LootBoxPolicy.AllowsLuckyCraft"/>, GG-T1433).</summary>
         public static bool CanLucky(ContentDb c, SaveData s, RecipeDef r) =>
-            LuckyEligible(c, r) && LootBoxPolicy.AllowsLuckyCraft().Ok && DiamondExchange.CanPay(s, LuckyDiamondCost, r.Gold).Ok;
+            LuckyEligible(c, r) && LootBoxPolicy.AllowsLuckyCraft().Ok && DiamondExchange.CanPay(c, s, LuckyDiamondCost, r.Gold).Ok;
 
         private static bool MasterworkEligible(ItemDef item) =>
             item.Type == ItemType.Equipment && item.Durability > 0 && (item.Slot == EquipmentSlot.Weapon || Array.IndexOf(BattleEngine.ArmorSlots, item.Slot) >= 0);
@@ -126,10 +126,10 @@ namespace Convergence.Meta
             if (!IsUnlocked(s, r)) return Result.Fail($"Requires {StationProgress.TierName(r.Tier)}");
             if (!Facilities.Allows(c, s, r)) return Result.Fail($"Needs {Facilities.NeededName(c, r)}");
             if (!Forging.ArmorOpen(c, s, r)) return Result.Fail(Forging.ArmorLockedHint);
-            if (potency && r.PotencyResult == null) return Result.Fail("No greater version");
-            if (lucky && (potency || !LuckyEligible(c, r))) return Result.Fail("No lucky craft for this recipe");
+            if (potency && r.PotencyResult == null) return Result.Fail(c.Ui("result/no-greater-version"));
+            if (lucky && (potency || !LuckyEligible(c, r))) return Result.Fail(c.Ui("result/no-lucky-craft-for-this-recipe"));
             if (lucky && LootBoxPolicy.AllowsLuckyCraft() is var luckyAllowed && !luckyAllowed.Ok) return luckyAllowed;
-            if (lucky && DiamondExchange.CanPay(s, LuckyDiamondCost, r.Gold) is var luckyPay && !luckyPay.Ok) return luckyPay;
+            if (lucky && DiamondExchange.CanPay(c, s, LuckyDiamondCost, r.Gold) is var luckyPay && !luckyPay.Ok) return luckyPay;
             var inputs = potency ? r.PotencyInputs : r.Inputs;
             var resultId = potency ? r.PotencyResult : r.Result;
             var resultCount = potency ? r.PotencyResultCount : r.ResultCount;
@@ -140,7 +140,7 @@ namespace Convergence.Meta
             // The chance is fixed before anything changes (GG-T503): the craft's own station XP must not move the odds the
             // player was shown.
             float masterworkChance = MasterworkChance(c, s, lucky);
-            if (lucky && !DiamondExchange.Pay(s, LuckyDiamondCost, r.Gold).Ok) return Result.Fail($"Not enough {ShardText.Plural} for a lucky craft");
+            if (lucky && !DiamondExchange.Pay(c, s, LuckyDiamondCost, r.Gold).Ok) return Result.Fail($"Not enough {ShardText.Plural} for a lucky craft");
             s.Gold -= r.Gold;
             foreach (var ic in inputs) s.AddItem(ic.Item, -ic.Count);
             if (r.BaseItem != null) s.AddItem(r.BaseItem, -1);

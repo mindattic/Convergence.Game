@@ -126,7 +126,7 @@ namespace Convergence.Meta
                 if (kv.Value > 0 && !CanSell(kv.Key)) return Result.Fail($"The Merchant won't buy {kv.Key.Name}");
             }
             int total = CartTotal(c, cart, true, s);
-            if (total <= 0) return Result.Fail("Nothing to sell");
+            if (total <= 0) return Result.Fail(c.Ui("result/nothing-to-sell"));
             foreach (var kv in lines) s.AddItem(kv.Key.Id, -kv.Value);
             s.Gold += total;
             return Result.Success($"Sold for {total}g");

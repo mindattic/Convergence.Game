@@ -95,9 +95,9 @@ namespace Convergence.Meta
 
         /// <summary>Whether the save can pay <paramref name="price"/> Diamonds, keeping <paramref name="keepGold"/> gold back
         /// for whatever else the same action costs (a lucky craft's recipe gold).</summary>
-        public static Result CanPay(SaveData s, int price, int keepGold = 0)
+        public static Result CanPay(ContentDb c, SaveData s, int price, int keepGold = 0)
         {
-            if (s == null) return Result.Fail("No save");
+            if (s == null) return Result.Fail(c.Ui("result/no-save"));
             price = Math.Max(0, price);
             int short_ = price - Math.Min(Have(s), price);
             long gold = GoldForLong(short_);
@@ -110,10 +110,10 @@ namespace Convergence.Meta
 
         /// <summary>Pays <paramref name="price"/> Diamonds: from the bag first, the rest exchanged from gold. Takes nothing
         /// when it fails.</summary>
-        public static Result Pay(SaveData s, int price, out (int diamonds, int gold) paid, int keepGold = 0)
+        public static Result Pay(ContentDb c, SaveData s, int price, out (int diamonds, int gold) paid, int keepGold = 0)
         {
             paid = (0, 0);
-            var ok = CanPay(s, price, keepGold);
+            var ok = CanPay(c, s, price, keepGold);
             if (!ok.Ok) return ok;
             paid = Quote(s, price);
             if (paid.diamonds > 0) Add(s, -paid.diamonds);
@@ -121,7 +121,7 @@ namespace Convergence.Meta
             return Result.Success();
         }
 
-        public static Result Pay(SaveData s, int price, int keepGold = 0) => Pay(s, price, out _, keepGold);
+        public static Result Pay(ContentDb c, SaveData s, int price, int keepGold = 0) => Pay(c, s, price, out _, keepGold);
 
         /// <summary>"25 Shards (or 150 G)": the label every Shard-priced button shows (GG-T568: the short name fits a button).</summary>
         public static string Label(int price) => $"{ShardText.Of(price)} (or {GoldFor(price):N0} G)";
@@ -152,7 +152,7 @@ namespace Convergence.Meta
         public static Result Grant(ContentDb c, SaveData s, int diamonds)
         {
             if (s == null) return Result.Fail(c.Ui("result/no-save"));
-            if (diamonds <= 0) return Result.Fail("Nothing to add");
+            if (diamonds <= 0) return Result.Fail(c.Ui("result/nothing-to-add"));
             if (Room(c, s) < diamonds) return Result.Fail($"Can't hold that many {ShardText.Plural}");
             Add(s, diamonds);
             return Result.Success($"+{ShardText.Of(diamonds)}.");
@@ -284,7 +284,7 @@ namespace Convergence.Meta
 
         public void Purchase(ContentDb c, SaveData s, DiamondPack pack, Action<PurchaseResult> done)
         {
-            var r = pack == null ? Result.Fail("No such pack") : DiamondExchange.Grant(c, s, pack.Diamonds);
+            var r = pack == null ? Result.Fail(c.Ui("result/no-such-pack")) : DiamondExchange.Grant(c, s, pack.Diamonds);
             done?.Invoke(r.Ok
                 ? PurchaseResult.Of(PurchaseKind.Granted, $"[Test store] +{ShardText.Of(pack.Diamonds)}, no charge.", pack.ProductId, pack.Diamonds)
                 : PurchaseResult.Of(PurchaseKind.Failed, r.Message, pack?.ProductId));

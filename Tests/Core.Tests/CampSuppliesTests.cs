@@ -81,7 +81,7 @@ namespace Convergence.Tests
             s.CampKitCount = 2;
             var h = s.Hero(s.Party[0]);
             h.Hp = 1;
-            Assert.That(CampKits.MakeCamp(s).Ok, Is.True);
+            Assert.That(CampKits.MakeCamp(Real, s).Ok, Is.True);
             Assert.That(s.CampKitCount, Is.EqualTo(1));
             Assert.That(h.Hp, Is.EqualTo(0), "0 is full HP");
             Assert.That(TravelRules.OnTheRoad(s), Is.False);
@@ -95,7 +95,7 @@ namespace Convergence.Tests
             TravelRules.MakeCamp(s);
             s.CampKitCount = 0;
             s.Hero(s.Party[0]).Hp = 1;
-            Assert.That(CampKits.MakeCamp(s).Ok, Is.True);
+            Assert.That(CampKits.MakeCamp(Real, s).Ok, Is.True);
             Assert.That(s.CampKitCount, Is.EqualTo(0));
             Assert.That(s.Hero(s.Party[0]).Hp, Is.EqualTo(0));
         }
@@ -108,7 +108,7 @@ namespace Convergence.Tests
             TravelRules.SetOut(s);
             s.CampKitCount = 0;
             s.Hero(s.Party[0]).Hp = 1;
-            Assert.That(CampKits.MakeCamp(s).Ok, Is.False);
+            Assert.That(CampKits.MakeCamp(Real, s).Ok, Is.False);
             Assert.That(s.Hero(s.Party[0]).Hp, Is.EqualTo(1));
             Assert.That(TravelRules.OnTheRoad(s), Is.True);
         }

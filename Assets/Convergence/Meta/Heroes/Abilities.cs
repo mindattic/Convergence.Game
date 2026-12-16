@@ -158,20 +158,20 @@ namespace Convergence.Meta
         }
 
         /// <summary>Reorder the bar (owner direction 2026-10-11: organise your abilities): swap two unlocked slots.</summary>
-        public static Result Swap(SaveData s, HeroSave h, int a, int b)
+        public static Result Swap(ContentDb c, SaveData s, HeroSave h, int a, int b)
         {
             int unlocked = Progression.UnlockedSlots(s);
-            if (a < 0 || b < 0 || a >= unlocked || b >= unlocked) return Result.Fail("Slot locked");
-            if (a == b) return Result.Fail("Same slot");
+            if (a < 0 || b < 0 || a >= unlocked || b >= unlocked) return Result.Fail(c.Ui("result/slot-locked"));
+            if (a == b) return Result.Fail(c.Ui("result/same-slot"));
             PadBar(h);
             var t = h.Bar[a]; h.Bar[a] = h.Bar[b]; h.Bar[b] = t;
-            return Result.Success("Moved");
+            return Result.Success(c.Ui("result/moved"));
         }
 
         public static Result Assign(ContentDb c, SaveData s, HeroSave h, int slot, string entry)
         {
-            if (slot < 0 || slot >= Progression.MaxBarSlots) return Result.Fail("No such slot");
-            if (h != null && h.Domesticated && entry != null) return Result.Fail("A tamed monster fights on instinct"); // GG-T303: no bar
+            if (slot < 0 || slot >= Progression.MaxBarSlots) return Result.Fail(c.Ui("result/no-such-slot"));
+            if (h != null && h.Domesticated && entry != null) return Result.Fail(c.Ui("result/a-tamed-monster-fights-on-instinct")); // GG-T303: no bar
             if (slot >= Progression.UnlockedSlots(s)) return Result.Fail(c.Ui("result/slot-locked"));
             if (h == null) return Result.Fail(c.Ui("result/no-hero"));
             PadBar(h); // GG-T2576: a short (trimmed or old) bar is filled out before a slot is written
@@ -180,15 +180,15 @@ namespace Convergence.Meta
                 if (entry.StartsWith("item:"))
                 {
                     var item = c.TryItem(entry.Substring(5));
-                    if (item == null || item.Type != ItemType.Consumable) return Result.Fail("Not usable in battle");
+                    if (item == null || item.Type != ItemType.Consumable) return Result.Fail(c.Ui("result/not-usable-in-battle"));
                 }
                 else if (entry.StartsWith("weapon:"))
                 {
                     var w = c.TryItem(entry.Substring(7));
-                    if (w == null || w.Slot != EquipmentSlot.Weapon) return Result.Fail("Not a weapon");
-                    if (s.Count(w.Id) < 1) return Result.Fail("You need a spare one in your bag");
+                    if (w == null || w.Slot != EquipmentSlot.Weapon) return Result.Fail(c.Ui("result/not-a-weapon"));
+                    if (s.Count(w.Id) < 1) return Result.Fail(c.Ui("result/you-need-a-spare-one-in-your-bag"));
                 }
-                else if (!HeroBoard.OwnsAbility(c, h, entry)) return Result.Fail("Not learned"); // known, or on an owned board node (GG-T1043)
+                else if (!HeroBoard.OwnsAbility(c, h, entry)) return Result.Fail(c.Ui("result/not-learned")); // known, or on an owned board node (GG-T1043)
                 int dup = h.Bar.IndexOf(entry);
                 if (dup >= 0 && dup != slot) h.Bar[dup] = null;
             }

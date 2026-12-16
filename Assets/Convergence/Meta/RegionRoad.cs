@@ -732,7 +732,7 @@ namespace Convergence.Meta
             string from = road.PositionIndex(st.At) == -2 ? "" : st.At;
             if (!road.CanMove(from, to, road.Passed(s),
                     key => road.Major(key) is RoadMajor m && Progression.IsPassed(c, s, region, Checkpoints.Anchor(region, m.Entry))))
-                return Result.Fail("The road is closed that way");
+                return Result.Fail(c.Ui("travel/road-closed"));
 
             var positions = road.Positions();
             int f = road.PositionIndex(from), t = road.PositionIndex(to);

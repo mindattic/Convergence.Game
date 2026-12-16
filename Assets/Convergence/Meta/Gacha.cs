@@ -174,14 +174,14 @@ namespace Convergence.Meta
         {
             if (s == null) return Result.Fail(c.Ui("result/no-save"));
             if (s.TestMode) return Result.Fail(c.Ui("result/not-in-test-mode"));
-            if (banner == null) return Result.Fail("No such banner");
+            if (banner == null) return Result.Fail(c.Ui("result/no-such-banner"));
             if (count != 1 && count != banner.MultiCount) return Result.Fail($"A pull is x1 or x{banner.MultiCount}");
             var allowed = LootBoxPolicy.Allows(s, banner, count);
             if (!allowed.Ok) return allowed;
             if (Pool(c, s, banner).Count == 0) return Result.Fail(c.Ui("result/no-one-is-left-to-answer"));
             if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail(c.Ui("result/a-summoning-is-already-under-way"));
             var (_, shards) = Price(s, banner, count);
-            return shards > 0 ? DiamondExchange.CanPay(s, shards) : Result.Success();
+            return shards > 0 ? DiamondExchange.CanPay(c, s, shards) : Result.Success();
         }
 
         /// <summary>A x1 or x<see cref="BannerDef.MultiCount"/> pull on <paramref name="banner"/> (GG-T1424): pays Summon
@@ -197,7 +197,7 @@ namespace Convergence.Meta
             (int diamonds, int gold) split = (0, 0);
             if (shards > 0)
             {
-                var paid = DiamondExchange.Pay(s, shards, out split);
+                var paid = DiamondExchange.Pay(c, s, shards, out split);
                 if (!paid.Ok) return paid;
             }
             for (int i = 0; i < tickets; i++) SummonTickets.Spend(s);

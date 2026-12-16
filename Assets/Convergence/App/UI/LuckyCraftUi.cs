@@ -46,7 +46,7 @@ namespace Convergence.App
             bool canPay = Crafting.CanLucky(c, s, r);
             var lucky = RowIcon.IconButton(UiText.Get("lucky/button", ("cost", DiamondExchange.Label(Crafting.LuckyDiamondCost)), ("odds", OddsText.Percent(withDiamond))), RowKind.Confirm, () =>
             {
-                if (!Crafting.CanLucky(c, s, r)) { DiamondStores.OfferStore(DiamondExchange.CanPay(s, Crafting.LuckyDiamondCost, r.Gold).Message); return; }
+                if (!Crafting.CanLucky(c, s, r)) { DiamondStores.OfferStore(DiamondExchange.CanPay(c, s, Crafting.LuckyDiamondCost, r.Gold).Message); return; }
                 BlacksmithScreen.UpgradeGuard(c, s, r, () =>
                 {
                     var res = Forging.Forge(c, s, r, lucky: true);

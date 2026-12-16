@@ -84,7 +84,7 @@ namespace Convergence.Meta
         {
             var region = Progression.Region(c, regionId);
             if (s == null || region == null) return Result.Fail(c.Ui("result/nowhere-to-camp"));
-            if (!Progression.IsPassed(c, s, region, entry)) return Result.Fail("Camp only where the party has reached");
+            if (!Progression.IsPassed(c, s, region, entry)) return Result.Fail(c.Ui("result/camp-only-where-the-party-has-reached"));
             string after = entry < 0 ? "" : Progression.EntryKey(region.Entries[entry]);
             bool placed = !HasCamp(s, region.Id, after);
             if (placed)
@@ -108,14 +108,14 @@ namespace Convergence.Meta
             switch (at.Kind)
             {
                 case EntryKind.Camp:
-                    if (anchor < -1 || !HasCamp(s, region.Id, at.Id)) return Result.Fail("No camp here");
-                    if (!Progression.IsPassed(c, s, region, anchor)) return Result.Fail("That camp is past the party");
+                    if (anchor < -1 || !HasCamp(s, region.Id, at.Id)) return Result.Fail(c.Ui("result/no-camp-here"));
+                    if (!Progression.IsPassed(c, s, region, anchor)) return Result.Fail(c.Ui("result/that-camp-is-past-the-party"));
                     break;
                 case EntryKind.Settlement:
                     if (anchor < 0 || !Progression.IsEntryOpen(c, s, region, anchor)) return Result.Fail(c.Ui("result/the-party-hasnt-reached-it"));
                     break;
                 default:
-                    return Result.Fail("Rest only at a camp or a settlement");
+                    return Result.Fail(c.Ui("result/rest-only-at-a-camp-or-a-settlement"));
             }
             HealAll(s, eat: at.Kind != EntryKind.Settlement); // an Inn serves its own meal (CampRestService.InnNight)
             string healed = null;
@@ -207,7 +207,7 @@ namespace Convergence.Meta
             var region = Progression.Region(c, regionId);
             if (s == null || region == null) return Result.Fail(c.Ui("result/no-road-here"));
             var dot = RegionRoad.Build(c, s, region.Id).Dot(dotId);
-            if (dot == null || dot.Kind != RoadDotKind.SetPiece) return Result.Fail("No set piece here");
+            if (dot == null || dot.Kind != RoadDotKind.SetPiece) return Result.Fail(c.Ui("result/no-set-piece-here"));
             var st = RegionRoad.State(s, region.Id);
             st.Won.Add(dot.Id);
             st.Visited.Add(dot.Id);
@@ -227,11 +227,11 @@ namespace Convergence.Meta
             var road = RegionRoad.Build(c, s, region.Id);
             var dot = road.Dot(dotId);
             var st = RegionRoad.State(s, region.Id);
-            if (dot == null || !IdMatch.Same(st.At ?? "", dot.Id)) return Result.Fail("Camp only where the party stands");
+            if (dot == null || !IdMatch.Same(st.At ?? "", dot.Id)) return Result.Fail(c.Ui("result/camp-only-where-the-party-stands"));
             bool free = IdMatch.Same(st.Camp ?? "", dot.Id) || IdMatch.Same(st.Checkpoint ?? "", dot.Id) || dot.HasCamp;
             if (!free)
             {
-                if (!dot.CanCamp) return Result.Fail("No room to camp here");
+                if (!dot.CanCamp) return Result.Fail(c.Ui("result/no-room-to-camp-here"));
                 if (CampKits.Count(s) <= 0) return Result.Fail(c.Ui("result/no-camp-kit"));
                 s.CampKitCount = CampKits.Count(s) - 1;
                 st.Camp = dot.Id;
@@ -262,7 +262,7 @@ namespace Convergence.Meta
         {
             var region = Progression.Region(c, regionId);
             if (region == null || entry < 0 || entry >= region.Entries.Count || region.Entries[entry]?.Kind != EntryKind.Settlement)
-                return Result.Fail("No settlement here");
+                return Result.Fail(c.Ui("result/no-settlement-here"));
             if (!Progression.IsEntryOpen(c, s, region, entry)) return Result.Fail(c.Ui("result/the-party-hasnt-reached-it"));
             Progression.MarkSeen(c, s, region.Id, entry);
             return Rest(c, s, region.Id, region.Entries[entry]);

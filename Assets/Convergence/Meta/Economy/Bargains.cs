@@ -70,8 +70,8 @@ namespace Convergence.Meta
         public static Result Buy(ContentDb c, SaveData s, string itemId)
         {
             var offer = Shelf(c, s).FirstOrDefault(o => o.Item.Id == itemId);
-            if (offer == null) return Result.Fail("Not on the shelf");
-            if (offer.Sold) return Result.Fail("Already sold");
+            if (offer == null) return Result.Fail(c.Ui("result/not-on-the-shelf"));
+            if (offer.Sold) return Result.Fail(c.Ui("result/already-sold"));
             if (s.Count(itemId) >= offer.Item.MaxStack) return Result.Fail(c.Ui("result/cant-carry-more"));
             if (s.Gold < offer.Price) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= offer.Price;

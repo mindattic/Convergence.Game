@@ -336,7 +336,7 @@ namespace Convergence.Meta
         /// a set piece stays unwon, and the party steps one place back along the road (<see cref="RoadBattle.RetreatTo"/>).</summary>
         public static Result Retreat(ContentDb c, SaveData s, RoadBattle b)
         {
-            if (s == null || b == null) return Result.Fail("No road fight");
+            if (s == null || b == null) return Result.Fail(c.Ui("result/no-road-fight"));
             var st = RegionRoad.State(s, b.RegionId);
             st.At = b.RetreatTo ?? "";
             Unregister(c, b);

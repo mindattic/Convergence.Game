@@ -105,7 +105,7 @@ namespace Convergence.Tests
             // Inn: camp rest, free (GG-T1790)
             hero.Hp = 5;
             int goldBeforeRest = s.Gold;
-            Assert.That(CampRestService.Rest(s, out _).Ok, Is.True);
+            Assert.That(CampRestService.Rest(Real, s, out _).Ok, Is.True);
             Assert.That(hero.Hp, Is.EqualTo(0));
             Assert.That(s.Gold, Is.EqualTo(goldBeforeRest));
 
@@ -196,7 +196,7 @@ namespace Convergence.Tests
             Assert.That(rep.CarriedMana, Is.EqualTo(b1.PartyMana));
             Assert.That(rep.ManaDust, Is.EqualTo(0), "carried mana settles at the battle that keeps it");
             s.Roster[0].Hp = 1;
-            Assert.That(CampRestService.Rest(s, out _).Ok, Is.False, "no camp rest on the road");
+            Assert.That(CampRestService.Rest(Real, s, out _).Ok, Is.False, "no camp rest on the road");
             Assert.That(s.Roster[0].Hp, Is.EqualTo(1), "wounds stay on the road");
             var setup = BattleFactory.Build(c, s, theme.Stages[1], 3);
             Assert.That(setup.StartMana, Is.EqualTo(s.CarriedMana));

@@ -375,7 +375,7 @@ namespace Convergence.Meta
         /// <summary>New Game+ (US-332): replay the campaign from the start with everything you own; enemies +10 levels per cycle.</summary>
         public static Result StartNewGamePlus(ContentDb c, SaveData s)
         {
-            if (!CanStartNewGamePlus(c, s)) return Result.Fail("Clear the whole campaign first");
+            if (!CanStartNewGamePlus(c, s)) return Result.Fail(c.Ui("result/clear-the-whole-campaign-first"));
             s.NewGamePlus++;
             s.HighestClearedStage = -1;
             s.ClearedStages.Clear();

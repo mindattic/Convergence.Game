@@ -82,11 +82,11 @@ namespace Convergence.Meta
         public static Result Equip(ContentDb c, SaveData s, HeroSave h, EquipmentSlot slot, string itemId)
         {
             var item = c.TryItem(itemId);
-            if (h != null && h.Domesticated) return Result.Fail("A tamed monster wears no gear"); // GG-T303
-            if (!Fits(item, slot)) return Result.Fail("That doesn't go there");
+            if (h != null && h.Domesticated) return Result.Fail(c.Ui("result/a-tamed-monster-wears-no-gear")); // GG-T303
+            if (!Fits(item, slot)) return Result.Fail(c.Ui("result/that-doesnt-go-there"));
             var gate = ProficiencyGate(c, h, item);
             if (gate != null) return Result.Fail($"Not proficient — needs {gate}");
-            if (s.Count(itemId) < 1) return Result.Fail("You don't own that");
+            if (s.Count(itemId) < 1) return Result.Fail(c.Ui("result/you-dont-own-that"));
             Unequip(c, s, h, slot);
             if (IsJewelrySlot(slot))
             {

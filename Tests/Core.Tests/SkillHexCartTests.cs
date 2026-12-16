@@ -57,7 +57,7 @@ namespace Convergence.Tests
             var owned = Owned(Joined(db, 0));
             var cart = new SkillHexCart();
 
-            var r = cart.Add(board, owned, Far);
+            var r = cart.Add(db, board, owned, Far);
             Assert.That(r.Ok, Is.True, r.Message);
             Assert.That(cart.Count, Is.EqualTo(1));
             var g = cart.Groups[0];
@@ -80,14 +80,14 @@ namespace Convergence.Tests
             var board = SkillHexProgress.Board(db);
             var owned = Owned(Joined(db, 0));
             var cart = new SkillHexCart();
-            Assert.That(cart.Add(board, owned, (-1, 0)).Ok, Is.False, "already owned");
-            Assert.That(cart.Add(board, owned, (5, 5)).Ok, Is.False, "off the board");
+            Assert.That(cart.Add(db, board, owned, (-1, 0)).Ok, Is.False, "already owned");
+            Assert.That(cart.Add(db, board, owned, (5, 5)).Ok, Is.False, "off the board");
             Assert.That(cart.IsEmpty, Is.True);
 
-            Assert.That(cart.Add(board, owned, Far).Ok, Is.True);
+            Assert.That(cart.Add(db, board, owned, Far).Ok, Is.True);
             var plan = cart.Plan();
-            Assert.That(cart.Add(board, owned, Far).Ok, Is.False, "already on the list");
-            Assert.That(cart.Add(board, owned, plan[0]).Ok, Is.False, "a planned pass-through node is already on the list");
+            Assert.That(cart.Add(db, board, owned, Far).Ok, Is.False, "already on the list");
+            Assert.That(cart.Add(db, board, owned, plan[0]).Ok, Is.False, "a planned pass-through node is already on the list");
             Assert.That(cart.Plan(), Is.EqualTo(plan));
         }
 
@@ -98,10 +98,10 @@ namespace Convergence.Tests
             var board = SkillHexProgress.Board(db);
             var owned = Owned(Joined(db, 0));
             var cart = new SkillHexCart();
-            Assert.That(cart.Add(board, owned, Far).Ok, Is.True);
+            Assert.That(cart.Add(db, board, owned, Far).Ok, Is.True);
             var next = FreeNeighbour(board, owned, cart, Far);
 
-            Assert.That(cart.Add(board, owned, next).Ok, Is.True);
+            Assert.That(cart.Add(db, board, owned, next).Ok, Is.True);
             Assert.That(cart.Count, Is.EqualTo(2));
             Assert.That(cart.Groups[1].Nodes, Is.EqualTo(new[] { next }), "next to a planned node: no extra route");
             Assert.That(cart.Plan().Distinct().Count(), Is.EqualTo(cart.Plan().Count), "no node planned twice");
@@ -116,9 +116,9 @@ namespace Convergence.Tests
             var board = SkillHexProgress.Board(db);
             var owned = Owned(Joined(db, 0));
             var cart = new SkillHexCart();
-            Assert.That(cart.Add(board, owned, Far).Ok, Is.True);
+            Assert.That(cart.Add(db, board, owned, Far).Ok, Is.True);
             var next = FreeNeighbour(board, owned, cart, Far);
-            Assert.That(cart.Add(board, owned, next).Ok, Is.True);
+            Assert.That(cart.Add(db, board, owned, next).Ok, Is.True);
 
             Assert.That(cart.Remove(board, owned, Far), Is.True);
             Assert.That(cart.Count, Is.EqualTo(1));
@@ -137,12 +137,12 @@ namespace Convergence.Tests
             var board = SkillHexProgress.Board(db);
             var owned = Owned(Joined(db, 0));
             var cart = new SkillHexCart();
-            Assert.That(cart.Add(board, owned, Far).Ok, Is.True);
+            Assert.That(cart.Add(db, board, owned, Far).Ok, Is.True);
             var via = cart.Plan()[0];
             Assert.That(cart.Remove(board, owned, via), Is.True);
             Assert.That(cart.IsEmpty, Is.True);
 
-            Assert.That(cart.Add(board, owned, Far).Ok, Is.True);
+            Assert.That(cart.Add(db, board, owned, Far).Ok, Is.True);
             cart.Clear();
             Assert.That(cart.IsEmpty, Is.True);
             Assert.That(cart.Cost(board, owned), Is.EqualTo(0));
@@ -155,7 +155,7 @@ namespace Convergence.Tests
             var board = SkillHexProgress.Board(db);
             var owned = Owned(Joined(db, 0));
             var cart = new SkillHexCart();
-            Assert.That(cart.Add(board, owned, Far).Ok, Is.True);
+            Assert.That(cart.Add(db, board, owned, Far).Ok, Is.True);
             int cost = cart.Cost(board, owned);
             Assert.That(cost, Is.GreaterThanOrEqualTo(3), "three steps at 1 SP or more");
             Assert.That(cart.Shortfall(board, owned, cost - 2), Is.EqualTo(2));
@@ -170,9 +170,9 @@ namespace Convergence.Tests
             var board = SkillHexProgress.Board(db);
             var h = Joined(db, 100);
             var cart = new SkillHexCart();
-            Assert.That(cart.Add(board, Owned(h), Far).Ok, Is.True);
+            Assert.That(cart.Add(db, board, Owned(h), Far).Ok, Is.True);
             var next = FreeNeighbour(board, Owned(h), cart, Far);
-            Assert.That(cart.Add(board, Owned(h), next).Ok, Is.True);
+            Assert.That(cart.Add(db, board, Owned(h), next).Ok, Is.True);
 
             Assert.That(SkillHexProgress.BuyRoute(db, h, Far).Ok, Is.True);
             cart.Reroute(board, Owned(h));
@@ -188,8 +188,8 @@ namespace Convergence.Tests
             var board = SkillHexProgress.Board(db);
             var h = Joined(db, 0);
             var cart = new SkillHexCart();
-            Assert.That(cart.Add(board, Owned(h), Far).Ok, Is.True);
-            Assert.That(cart.Add(board, Owned(h), FreeNeighbour(board, Owned(h), cart, Far)).Ok, Is.True);
+            Assert.That(cart.Add(db, board, Owned(h), Far).Ok, Is.True);
+            Assert.That(cart.Add(db, board, Owned(h), FreeNeighbour(board, Owned(h), cart, Far)).Ok, Is.True);
             int cost = cart.Cost(board, Owned(h));
             h.SkillPoints = cost + 1;
             var plan = cart.Plan();
@@ -211,7 +211,7 @@ namespace Convergence.Tests
             var board = SkillHexProgress.Board(db);
             var h = Joined(db, 0);
             var cart = new SkillHexCart();
-            Assert.That(cart.Add(board, Owned(h), Far).Ok, Is.True);
+            Assert.That(cart.Add(db, board, Owned(h), Far).Ok, Is.True);
             var plan = cart.Plan();
             int cost = cart.Cost(board, Owned(h));
 

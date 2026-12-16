@@ -120,7 +120,7 @@ namespace Convergence.Meta
         public static Result Teach(ContentDb c, SaveData s)
         {
             var plan = First(c, s);
-            if (plan == null) return Result.Fail("Nothing to train");
+            if (plan == null) return Result.Fail(c.Ui("result/nothing-to-train"));
             var h = plan.Hero;
             var board = SkillHexProgress.Board(c);
             if (plan.Join) { var j = SkillHexProgress.Join(c, h); if (!j.Ok) return j; }

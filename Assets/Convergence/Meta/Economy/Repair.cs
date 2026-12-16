@@ -77,7 +77,7 @@ namespace Convergence.Meta
         {
             if (!CanRepairHere(c, s)) return Result.Fail(NotHereMessage);
             var due = DuePieces(c, s);
-            if (due.Count == 0) return Result.Fail("Nothing needs repair yet");
+            if (due.Count == 0) return Result.Fail(c.Ui("vendor/blacksmith/repair-none"));
             int done = 0, spent = 0;
             foreach (var p in due)
             {

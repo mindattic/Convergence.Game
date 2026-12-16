@@ -80,13 +80,13 @@ namespace Convergence.Meta
         /// <summary>Makes camp: at a camp already made it is a free rest; otherwise it spends one kit, or fails with none.
         /// Either way the party wakes at full HP. Wounds that lower max HP and Well Rested are settlement-only (§34.5),
         /// not touched here.</summary>
-        public static Result MakeCamp(SaveData s)
+        public static Result MakeCamp(ContentDb c, SaveData s)
         {
-            if (s == null) return Result.Fail("Nowhere to camp");
+            if (s == null) return Result.Fail(c.Ui("result/nowhere-to-camp"));
             bool placed = TravelRules.OnTheRoad(s);
             if (placed)
             {
-                if (Count(s) <= 0) return Result.Fail("No Camp Kit");
+                if (Count(s) <= 0) return Result.Fail(c.Ui("result/no-camp-kit"));
                 s.CampKitCount = Count(s) - 1;
                 TravelRules.MakeCamp(s);
             }

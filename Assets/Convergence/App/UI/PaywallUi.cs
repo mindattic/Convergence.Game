@@ -110,9 +110,9 @@ namespace Convergence.App
         {
             var app = GameApp.I;
             var now = DateTime.UtcNow;
-            if (RestedPool.Points(app.Save, now) < RestedPool.Max && !DiamondExchange.CanPay(app.Save, RestedPool.DiamondRefillPrice).Ok)
+            if (RestedPool.Points(app.Save, now) < RestedPool.Max && !DiamondExchange.CanPay(app.Content, app.Save, RestedPool.DiamondRefillPrice).Ok)
             {
-                DiamondStores.OfferStore(DiamondExchange.CanPay(app.Save, RestedPool.DiamondRefillPrice).Message);
+                DiamondStores.OfferStore(DiamondExchange.CanPay(app.Content, app.Save, RestedPool.DiamondRefillPrice).Message);
                 return;
             }
             var r = RestedPool.DiamondRefill(app.Content, app.Save, now);

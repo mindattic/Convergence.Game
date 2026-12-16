@@ -96,10 +96,10 @@ namespace Convergence.Meta
         /// any enchant it had. The piece keeps it through unequip and re-equip, and loses it if it breaks.</summary>
         public static Result Enchant(ContentDb c, SaveData s, HeroSave h, EquipmentSlot slot, ArmorEnchantDef e)
         {
-            if (c == null || s == null || h == null || e == null) return Result.Fail("Nothing to enchant");
-            if (!h.Armor.TryGetValue(slot, out var piece) || piece?.ItemId == null) return Result.Fail("No armor worn there");
+            if (c == null || s == null || h == null || e == null) return Result.Fail(c.Ui("result/nothing-to-enchant"));
+            if (!h.Armor.TryGetValue(slot, out var piece) || piece?.ItemId == null) return Result.Fail(c.Ui("result/no-armor-worn-there"));
             var item = c.TryItem(piece.ItemId);
-            if (item == null || item.Durability <= 0) return Result.Fail("That can't hold an enchant");
+            if (item == null || item.Durability <= 0) return Result.Fail(c.Ui("result/that-cant-hold-an-enchant"));
             if (piece.Enchant == e.Id) return Result.Fail($"Already bound with {e.Name}");
             if (!IsUnlocked(s, e)) return Result.Fail($"Requires {StationProgress.TierName(e.Tier)}");
             if (!HasInputs(s, e)) return Result.Fail(c.Ui("result/missing-materials"));

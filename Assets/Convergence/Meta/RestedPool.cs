@@ -79,14 +79,14 @@ namespace Convergence.Meta
         public static Result CanDiamondRefill(ContentDb c, SaveData s, DateTime now)
         {
             if (Points(s, now) >= Max) return Result.Fail(c.Ui("result/the-party-is-already-rested"));
-            return DiamondExchange.CanPay(s, DiamondRefillPrice);
+            return DiamondExchange.CanPay(c, s, DiamondRefillPrice);
         }
 
         public static Result DiamondRefill(ContentDb c, SaveData s, DateTime now)
         {
             var ok = CanDiamondRefill(c, s, now);
             if (!ok.Ok) return ok;
-            var paid = DiamondExchange.Pay(s, DiamondRefillPrice);
+            var paid = DiamondExchange.Pay(c, s, DiamondRefillPrice);
             if (!paid.Ok) return paid;
             Fill(s, now);
             return Result.Success(c.Ui("result/the-party-is-rested"));

@@ -168,10 +168,10 @@ namespace Convergence.Meta
             s.SleptFrom = night.SleptFrom;
         }
 
-        public static Result Rest(SaveData s, out Outcome outcome, WorldTimeConfig time = null, CampRestConfig config = null)
+        public static Result Rest(ContentDb c, SaveData s, out Outcome outcome, WorldTimeConfig time = null, CampRestConfig config = null)
         {
             outcome = new Outcome();
-            if (s == null) return Result.Fail("Nowhere to rest");
+            if (s == null) return Result.Fail(c.Ui("result/nowhere-to-rest"));
             var night = Night(s);
             var clock = Clock(s, time);
             outcome.Ate = night.AteMeal || CampRest.Eat(night, s.Party.Count, config);
@@ -181,7 +181,7 @@ namespace Convergence.Meta
             Store(s, night);
             s.ClockMinutes = clock.Minutes;
             s.HealRoster();
-            return Result.Success("The party is fully rested");
+            return Result.Success(c.Ui("result/the-party-is-fully-rested"));
         }
     }
 }

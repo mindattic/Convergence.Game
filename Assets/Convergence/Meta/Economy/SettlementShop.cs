@@ -48,7 +48,7 @@ namespace Convergence.Meta
         /// (<see cref="Shop.MaxBuy"/>), and the party must afford the whole cart at <see cref="ItemDef.BaseCost"/>.</summary>
         public static Result Buy(ContentDb c, SaveData s, SettlementVendorDef vendor, Dictionary<string, int> cart)
         {
-            if (vendor == null || cart == null) return Result.Fail("No one here sells that");
+            if (vendor == null || cart == null) return Result.Fail(c.Ui("result/no-one-here-sells-that"));
             return Shop.BuyLines(c, s, cart, "No one here sells that", i => Sells(c, vendor, i) ? null : "No one here sells that");
         }
 

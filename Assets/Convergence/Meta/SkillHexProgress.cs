@@ -49,11 +49,11 @@ namespace Convergence.Meta
             var board = Board(c);
             if (board == null || h == null) return Result.Fail(c.Ui("result/no-skill-hexagon"));
             if (h.HexNodes == null) h.HexNodes = new List<string>();
-            if (h.HexNodes.Count > 0) return Result.Fail("Already on the board");
+            if (h.HexNodes.Count > 0) return Result.Fail(c.Ui("result/already-on-the-board"));
             var start = board.StartOf(h.ClassId);
-            if (start.Count == 0) return Result.Fail("This hero has no start path");
+            if (start.Count == 0) return Result.Fail(c.Ui("result/this-hero-has-no-start-path"));
             foreach (var pt in start.OrderBy(p => p)) Own(c, board, h, pt);
-            return Result.Success("Joined the board");
+            return Result.Success(c.Ui("result/joined-the-board"));
         }
 
         /// <summary>Buys one node next to one the hero owns, for its price in skill points. Owning an ability node
@@ -65,9 +65,9 @@ namespace Convergence.Meta
             var owned = Owned(h);
             if (owned.Owns(pt)) return Result.Fail(c.Ui("result/already-owned"));
             if (owned.Count == 0) return Result.Fail(c.Ui("result/not-on-the-board-yet"));
-            if (!board.CanTake(owned.Nodes, pt)) return Result.Fail("Not next to a node you own");
+            if (!board.CanTake(owned.Nodes, pt)) return Result.Fail(c.Ui("result/not-next-to-a-node-you-own"));
             int price = board.Price(pt);
-            if (h.SkillPoints < price) return Result.Fail("Not enough skill points");
+            if (h.SkillPoints < price) return Result.Fail(c.Ui("result/not-enough-skill-points"));
             h.SkillPoints -= price;
             var n = Own(c, board, h, pt);
             return Result.Success(n?.Kind == SkillHexNodeKind.Ability ? $"Learned {c.TryAbility(n.Ability)?.Name ?? n.Ability}" : "Bought");
@@ -99,12 +99,12 @@ namespace Convergence.Meta
         {
             var board = Board(c);
             if (board == null || h == null) return Result.Fail(c.Ui("result/no-skill-hexagon"));
-            if (plan == null || plan.Count == 0) return Result.Fail("The list is empty");
+            if (plan == null || plan.Count == 0) return Result.Fail(c.Ui("result/the-list-is-empty"));
             var owned = Owned(h);
             if (owned.Count == 0) return Result.Fail(c.Ui("result/not-on-the-board-yet"));
             var todo = plan.Where(pt => !owned.Owns(pt)).Distinct().ToList();
             if (todo.Count == 0) return Result.Fail(c.Ui("result/already-owned"));
-            if (!SkillHexCart.ValidOrder(board, owned.Nodes, todo)) return Result.Fail("The list no longer connects");
+            if (!SkillHexCart.ValidOrder(board, owned.Nodes, todo)) return Result.Fail(c.Ui("result/the-list-no-longer-connects"));
             int cost = board.SpCost(todo, owned.Nodes);
             if (h.SkillPoints < cost) return Result.Fail($"Needs {cost} skill points ({h.SkillPoints} now)");
             var learned = new List<string>();
@@ -210,7 +210,7 @@ namespace Convergence.Meta
             var closed = RespecClosed(s);
             if (closed != null) return Result.Fail(closed);
             var refunded = Refundable(c, h);
-            if (refunded.Count == 0) return Result.Fail("No board nodes bought yet");
+            if (refunded.Count == 0) return Result.Fail(c.Ui("result/no-board-nodes-bought-yet"));
             int refund = refunded.Sum(board.Price);
             int cost = RespecCost(h);
             if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));

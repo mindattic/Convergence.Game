@@ -97,7 +97,7 @@ namespace Convergence.Meta
         /// <summary>Gives up a hunt; the bounty goes back to the pool and may post again.</summary>
         public static Result Abandon(ContentDb c, SaveData s, string id)
         {
-            if (id == null || !s.Bounty.Taken.Remove(id)) return Result.Fail("Not hunting that one");
+            if (id == null || !s.Bounty.Taken.Remove(id)) return Result.Fail(c.Ui("result/not-hunting-that-one"));
             return Result.Success($"Stopped hunting {Def(c, id)?.Name ?? id}");
         }
 
@@ -137,7 +137,7 @@ namespace Convergence.Meta
         public static Result Claim(ContentDb c, SaveData s, string id)
         {
             var b = Def(c, id);
-            if (b == null || !s.Bounty.Slain.Contains(b.Id)) return Result.Fail("Not slain yet");
+            if (b == null || !s.Bounty.Slain.Contains(b.Id)) return Result.Fail(c.Ui("result/not-slain-yet"));
             int gold = RewardGold(c, b);
             s.Gold += gold;
             if (b.RewardItem != null) s.AddItem(b.RewardItem, 1);

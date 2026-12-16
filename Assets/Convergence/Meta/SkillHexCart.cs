@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
 namespace Convergence.Meta
@@ -41,15 +42,15 @@ namespace Convergence.Meta
 
         /// <summary>Adds <paramref name="target"/> with the cheapest route that connects it to what is owned or already
         /// planned, as one group. Fails, changing nothing, when it is owned, already planned or can't be reached.</summary>
-        public Result Add(SkillHexBoard board, IReadOnlyCollection<(int Q, int R)> owned, (int Q, int R) target)
+        public Result Add(ContentDb c, SkillHexBoard board, IReadOnlyCollection<(int Q, int R)> owned, (int Q, int R) target)
         {
-            if (board == null || owned == null) return Result.Fail("No skill hexagon");
-            if (owned.Contains(target)) return Result.Fail("Already owned");
-            if (Contains(target)) return Result.Fail("Already on the list");
+            if (board == null || owned == null) return Result.Fail(c.Ui("result/no-skill-hexagon"));
+            if (owned.Contains(target)) return Result.Fail(c.Ui("result/already-owned"));
+            if (Contains(target)) return Result.Fail(c.Ui("result/already-on-the-list"));
             var have = new HashSet<(int, int)>(owned);
             have.UnionWith(Plan());
             var route = board.CheapestRoute(have, target, Wanted(target));
-            if (route == null || route.Count == 0) return Result.Fail("Can't reach that");
+            if (route == null || route.Count == 0) return Result.Fail(c.Ui("result/cant-reach-that"));
             groups.Add(new Group(target, route));
             return Result.Success(route.Count == 1 ? "Added to the list" : $"Added with {route.Count - 1} node{(route.Count == 2 ? "" : "s")} on the way");
         }

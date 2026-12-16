@@ -55,10 +55,10 @@ namespace Convergence.Meta
         public static Result Learn(ContentDb c, SaveData s, string scrollItemId)
         {
             var item = c.TryItem(scrollItemId);
-            if (item == null || item.Type != ItemType.RecipeScroll) return Result.Fail("Can't be read");
+            if (item == null || item.Type != ItemType.RecipeScroll) return Result.Fail(c.Ui("result/cant-be-read"));
             if (s.Count(scrollItemId) < 1) return Result.Fail(c.Ui("result/none-left"));
             var recipe = c.TryRecipe(item.TeachesRecipe);
-            if (recipe == null) return Result.Fail("This page leads nowhere");
+            if (recipe == null) return Result.Fail(c.Ui("result/this-page-leads-nowhere"));
             bool already = IsDiscovered(s, recipe);
             s.AddItem(scrollItemId, -1);
             Discover(s, recipe);

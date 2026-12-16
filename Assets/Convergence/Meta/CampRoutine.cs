@@ -234,7 +234,7 @@ namespace Convergence.Meta
             if (!TravelRules.OnTheRoad(s))
             {
                 var settlement = Checkpoints.SettlementHere(c, s, region);
-                return settlement != null ? Checkpoints.Rest(c, s, region.Id, settlement) : CampRestService.Rest(s, out _);
+                return settlement != null ? Checkpoints.Rest(c, s, region.Id, settlement) : CampRestService.Rest(c, s, out _);
             }
             int standing = region == null ? -1 : Checkpoints.StandingOn(c, s, region);
             if (region != null)
@@ -267,7 +267,7 @@ namespace Convergence.Meta
                 bool settlementNext = f >= -1
                     ? f + 1 < positions.Count && road.Major(positions[f + 1])?.Kind == RoadNodeKind.Settlement
                     : standing + 1 < region.Entries.Count && region.Entries[standing + 1]?.Kind == EntryKind.Settlement;
-                if (settlementNext) return Result.Fail("The settlement is the next step: the party walks on to rest there");
+                if (settlementNext) return Result.Fail(c.Ui("result/settlement-is-next"));
                 // GG-T2848: standing on a road dot, camp on that dot (free where a camp, checkpoint or camp entry already is).
                 if (road.Dot(st.At ?? "") is RoadDot dot)
                 {
@@ -280,7 +280,7 @@ namespace Convergence.Meta
                 if (Checkpoints.HasCamp(s, region.Id, after)) return Checkpoints.MakeCamp(c, s, region.Id, standing);
             }
             if (CampKits.Count(s) <= 0 || !NeedsCamp(c, s)) return Result.Fail(c.Ui("result/the-party-fights-on"));
-            return region != null ? Checkpoints.MakeCamp(c, s, region.Id, standing) : CampKits.MakeCamp(s);
+            return region != null ? Checkpoints.MakeCamp(c, s, region.Id, standing) : CampKits.MakeCamp(c, s);
         }
 
         /// <summary>GG-T2688: the party heads back to a settlement once its true wounds (summed over the party) reach this.</summary>

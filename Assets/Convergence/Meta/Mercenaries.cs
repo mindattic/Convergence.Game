@@ -95,7 +95,7 @@ namespace Convergence.Meta
         {
             var m = c.TryMercenary(classId);
             if (m == null || !Board(c, s).Contains(m)) return Result.Fail(c.Ui("result/not-on-the-board"));
-            if (Walked(s, classId)) return Result.Fail("They've walked off for now");
+            if (Walked(s, classId)) return Result.Fail(c.Ui("result/theyve-walked-off-for-now"));
             if (!m.Terms.Contains(term)) return Result.Fail(c.Ui("result/not-a-term-they-offer"));
             int price = Price(c, s, classId, term);
             if (s.Gold < price) return Result.Fail(c.Ui("result/not-enough-gold"));
@@ -177,7 +177,7 @@ namespace Convergence.Meta
         {
             var m = c.TryMercenary(classId); var k = Contract(s, classId);
             if (m == null || k == null) return Result.Fail(c.Ui("result/no-such-contract"));
-            if (k.BattlesLeft != 1 || k.Reoffered) return Result.Fail("That contract has already been answered");
+            if (k.BattlesLeft != 1 || k.Reoffered) return Result.Fail(c.Ui("result/that-contract-has-already-been-answered"));
             if (!m.Terms.Contains(term)) return Result.Fail(c.Ui("result/not-a-term-they-offer"));
             int price = RenewalPrice(c, s, classId, term);
             if (s.Gold < price) return Result.Fail(c.Ui("result/not-enough-gold"));

@@ -60,7 +60,7 @@ namespace Convergence.Tests
             hero.TrueWounds = 2;
             hero.Hp = 5;
             s.CampKitCount = 1;
-            Assert.That(CampKits.MakeCamp(s).Ok, Is.True);
+            Assert.That(CampKits.MakeCamp(Real, s).Ok, Is.True);
             Assert.That(hero.Hp, Is.EqualTo(0), "camp heals to full");
             int lowered = Progression.Preview(c, hero).MaxHp;
             Assert.That(lowered, Is.LessThan(baseMax));

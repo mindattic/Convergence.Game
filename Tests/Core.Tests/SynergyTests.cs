@@ -194,10 +194,10 @@ namespace Convergence.Tests
             var c = Real; var save = Progression.NewGame(c, "Org");
             var h = save.Hero("warden"); // an ordinary hero (GG-T1405)
             var first = h.Bar[0]; var second = h.Bar[1];
-            Assert.That(Abilities.Swap(save, h, 0, 1).Ok, Is.True);
+            Assert.That(Abilities.Swap(Real, save, h, 0, 1).Ok, Is.True);
             Assert.That(h.Bar[0], Is.EqualTo(second));
             Assert.That(h.Bar[1], Is.EqualTo(first));
-            Assert.That(Abilities.Swap(save, h, 1, Progression.MaxBarSlots).Ok, Is.False, "there is no sixth slot");
+            Assert.That(Abilities.Swap(Real, save, h, 1, Progression.MaxBarSlots).Ok, Is.False, "there is no sixth slot");
         }
     
         // ── Mana charge (§3.1.9) ──

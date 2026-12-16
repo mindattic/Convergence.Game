@@ -21,17 +21,17 @@ namespace Convergence.Meta
         public static Result Use(ContentDb c, SaveData s, string itemId, string heroId)
         {
             var item = c.TryItem(itemId);
-            if (!UsableAtCamp(item)) return Result.Fail("Can't use that here");
+            if (!UsableAtCamp(item)) return Result.Fail(c.Ui("result/cant-use-that-here"));
             if (s.Count(itemId) < 1) return Result.Fail(c.Ui("result/none-left"));
             if (HealsWholeParty(item))
             {
-                if (s.Roster.All(h => Inn.MissingHp(c, s, h) == 0)) return Result.Fail("Everyone is healthy");
+                if (s.Roster.All(h => Inn.MissingHp(c, s, h) == 0)) return Result.Fail(c.Ui("result/everyone-is-healthy"));
                 s.HealRoster();
                 s.AddItem(itemId, -1);
                 return Result.Success(c.Ui("result/the-party-is-fully-rested"));
             }
             var hero = s.Hero(heroId);
-            if (hero == null) return Result.Fail("Pick a hero");
+            if (hero == null) return Result.Fail(c.Ui("result/pick-a-hero"));
             string heroName = c.TryClass(hero.ClassId)?.Name ?? hero.ClassId;
             int max = Progression.Preview(c, hero).MaxHp;
             if (hero.Hp <= 0 || hero.Hp >= max) return Result.Fail($"{heroName} is already healthy");
