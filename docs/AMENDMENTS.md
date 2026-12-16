@@ -2322,6 +2322,17 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   deleted from `vfx.json`, `vfxstyle.json` and `classes.json`; `Projectile` is now optional for a support's look.
   *Why delete, not keep as a fallback:* any fallback that reaches it is the bug the owner reported. BIBLE §6.2.
 
+## 2026-12-16 — Skills draw their hit-FX profile once (owner, GG-T3135)
+
+- **Was:** a melee skill (Cleave, Shield Bash) lunged and drew a hand-made white dot arc across the target
+  (`MeleeSkillVfx`), and a ranged physical skill flew a code-drawn dot and its `ImpactVfx` flourish; since GG-T3134 the
+  hit then also drew its profile, so a skill drew its blow twice, and the dot arc was the same for every weapon.
+- **Now:** owner (GG-T3128): "I keep seeing the same red slash". A physical skill's beat only lunges (melee, through the
+  strike's `Lunge`) or winds up (ranged); its hits play the profile `ResolveHit` gives for that skill and the caster's
+  weapon, once each, in `DamageAnim`, the same path every basic hit takes. `MeleeSkillVfx` is deleted outright.
+  *Why the hit owns it:* the damage event is where the profile is resolved and timed to the number, sound and shake;
+  a second owner in the skill beat would be a second resolve and a second drawing. BIBLE §6.2, §12.
+
 ## 2026-12-16 — the Strongbox caravan upgrade is retired (GG-T3157)
 
 - **Strongbox removed** (polish over dead features; decided under the owner's delegation). The upgrade raised the

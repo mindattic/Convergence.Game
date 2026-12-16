@@ -73,6 +73,17 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Every_physical_skill_resolves_a_hit_fx_profile()
+        {
+            // GG-T3135: a physical skill's hits draw the profile resolved for the skill (and the caster's weapon), never a slash of their own.
+            var c = FreshReal();
+            var skills = c.Abilities.Values.Where(a => a.Kind == AbilityKind.Skill && a.DamageType == DamageType.Physical && a.BaseDamage > 0).ToList();
+            Assert.That(skills, Is.Not.Empty);
+            foreach (var a in skills)
+                Assert.That(c.HitFx.ForHit(c.AttackTypes, null, null, a.Id, null), Is.Not.Null, a.Id);
+        }
+
+        [Test]
         public void Tiers_scale_up_and_an_ability_tier_comes_from_its_price_unless_set()
         {
             var c = FreshReal();

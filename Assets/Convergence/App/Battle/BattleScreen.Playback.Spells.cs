@@ -355,8 +355,8 @@ namespace Convergence.App
                 yield return SpellVfx(caster, targets, a, c);
                 if (ar.Tiles.Count > 1) yield return AreaSplash(ar.Anchor, ar.Tiles, c);
             }
-            else if (caster != null && a != null && a.Kind == AbilityKind.Skill && a.AdjacentOnly && targets.Count > 0)
-                yield return MeleeSkillVfx(caster, targets[0]);
+            else if (caster != null && a != null && a.Kind == AbilityKind.Skill && targets.Count > 0 && (a.AdjacentOnly || a.DamageType == DamageType.Physical && a.BaseDamage > 0))
+                yield return SkillStrike(caster, targets[0], a.AdjacentOnly); // GG-T3135: its hits play the resolved profile
             else if (caster != null && a != null && a.Kind == AbilityKind.Skill && (a.Shape == TargetShape.Self || a.Shape == TargetShape.AllAllies) && a.ApplyBuff != null)
                 yield return RallyVfx(caster, a);
             else if (caster != null && a != null && a.Motion != ProjectileMotion.None && targets.Count > 0)

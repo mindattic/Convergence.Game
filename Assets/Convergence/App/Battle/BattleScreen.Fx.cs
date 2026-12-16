@@ -321,31 +321,13 @@ namespace Convergence.App
 
         // ── Skills ──
 
-        /// <summary>Melee skills (Cleave, Shield Bash): a lunge and a slashing arc across the target.</summary>
-        private IEnumerator MeleeSkillVfx(Unit caster, Unit target)
+        /// <summary>A melee or physical skill's beat (GG-T3135): a melee one lunges at its target, a ranged one only winds
+        /// up. The blow itself is the caster's resolved hit-fx profile, which DamageAnim plays once per hit.</summary>
+        private IEnumerator SkillStrike(Unit caster, Unit target, bool melee)
         {
-            if (!board.Units.TryGetValue(caster.Id, out var cv)) yield break;
-            var a = ViewCenter(caster);
-            var b = ViewCenter(target);
-            var dir = (b - a).normalized;
-            float lunge = 46f * Fx + 8f;
+            if (!melee || !board.Units.TryGetValue(caster.Id, out var cv)) { yield return Tween.Wait(Timing.Instant); yield break; }
             App.Audio.Sfx("battle.dash", 0.8f);
-            yield return Tween.Run(Timing.Instant, k => cv.Root.style.translate = new Translate(dir.x * lunge * k, dir.y * lunge * k));
-            var n = new Vector2(-dir.y, dir.x);
-            yield return Tween.Run(Timing.Quick, k =>
-            {
-                board.Lines.ClearLines();
-                for (int i = 0; i <= 10; i++)
-                {
-                    float s = i / 10f;
-                    if (s > k) break;
-                    float ang = Mathf.Lerp(-1f, 1f, s);
-                    var p = b + n * (ang * 90f) - dir * (40f * (1f - ang * ang));
-                    board.Lines.Dot(p, 16f - 8f * Mathf.Abs(ang), Palette.White.WithA(0.95f));
-                }
-            });
-            board.Lines.ClearLines();
-            App.StartCoroutine(Tween.Run(Timing.Quick, k => cv.Root.style.translate = new Translate(dir.x * lunge * (1 - k), dir.y * lunge * (1 - k))));
+            yield return Lunge(cv, (ViewCenter(target) - ViewCenter(caster)).normalized, 46f * Fx + 8f);
         }
 
         /// <summary>Self / party skills (Taunt, War Cry): the hero rears up and the call rolls out.</summary>

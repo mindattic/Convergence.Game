@@ -271,7 +271,11 @@ namespace Convergence.App
             hitTier = VfxStyleSheet.TierOf(a);
             if (a.BaseHeal > 0) Emit(HealStyle, ViewCenter(target));
             else if (a.BaseDamage > 0)
+            {
+                hitAbility = a.Id;
                 yield return DamageAnim(new DamagedEvent { TargetId = target.Id, SourceId = caster.Id, Amount = a.BaseDamage, Hit = HitKind.Normal, Type = a.DamageType, HpAfter = target.Hp });
+                hitAbility = null;
+            }
             if (a.ApplyBuff != null && board.Units.TryGetValue(target.Id, out var v) && StatusStyle(a.ApplyBuff) != null)
                 yield return StatusBurst(a.ApplyBuff, ViewCenter(target), Palette.Info, v);
             yield return Tween.Wait(Timing.Standard);
