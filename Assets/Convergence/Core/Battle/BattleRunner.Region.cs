@@ -628,18 +628,10 @@ namespace Convergence.Core.Battle
 
         /// <summary>The unit a faller trades places with on a full board: the nearest one-tile unit that can be moved
         /// (ties: lowest id), never the faller.</summary>
-        private Unit NearestSwap(Unit u, Coord hole)
-        {
-            Unit best = null; int bestD = int.MaxValue;
-            foreach (var o in S.Units)
-            {
-                if (o == u || !o.Alive || !o.OnBoard || o.WontBudge || o.IsCorpse || o.IsEgg) continue;
-                if (o.IsRooted) continue; // GG-T912: a rooted unit won't trade places with a faller
-                int d = o.Pos.Manhattan(hole);
-                if (d < bestD || (d == bestD && best != null && o.Id < best.Id)) { bestD = d; best = o; }
-            }
-            return best;
-        }
+        private Unit NearestSwap(Unit u, Coord hole) =>
+            S.Nearest(o => o != u && o.Alive && o.OnBoard && !o.WontBudge && !o.IsCorpse && !o.IsEgg
+                && !o.IsRooted, // GG-T912: a rooted unit won't trade places with a faller
+                o => o.Pos.Manhattan(hole));
 
         private void FillHole(Coord hole)
         {

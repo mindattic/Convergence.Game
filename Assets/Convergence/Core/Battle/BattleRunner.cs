@@ -1117,15 +1117,7 @@ namespace Convergence.Core.Battle
         private Unit NearestFoeOf(Unit u)
         {
             var opp = u.Team.Opposite();
-            Unit best = null;
-            int bestD = int.MaxValue;
-            foreach (var o in S.Living(opp))
-            {
-                if (!o.OnBoard) continue;
-                int d = u.DistanceTo(o);
-                if (d < bestD || (d == bestD && best != null && o.Id < best.Id)) { best = o; bestD = d; }
-            }
-            return best;
+            return S.Nearest(o => o.Alive && o.Team == opp && !o.IsMarker, u.DistanceTo); // GG-T3417: nobody flees a grave marker
         }
 
         /// <summary>GG-T916: what a frightened unit flees - its fear source if still alive on the board, else the nearest foe.</summary>

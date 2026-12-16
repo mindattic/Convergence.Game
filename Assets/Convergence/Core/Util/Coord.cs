@@ -38,6 +38,16 @@ namespace Convergence.Core
             return Math.Abs(dx) >= Math.Abs(dy) ? new Coord(Math.Sign(dx), 0) : new Coord(0, Math.Sign(dy));
         }
 
+        /// <summary>GG-T3417: the two neighbour tiles that close on <paramref name="to"/>, longer axis first (x on a tie): a
+        /// walker tries the first, then the second. A zero axis gives this tile itself, which callers skip.</summary>
+        public (Coord First, Coord Second) StepsToward(Coord to)
+        {
+            int dx = to.X - X, dy = to.Y - Y;
+            var xs = new Coord(X + Math.Sign(dx), Y);
+            var ys = new Coord(X, Y + Math.Sign(dy));
+            return Math.Abs(dx) >= Math.Abs(dy) ? (xs, ys) : (ys, xs);
+        }
+
         public bool Equals(Coord o) => X == o.X && Y == o.Y;
         public override bool Equals(object obj) => obj is Coord c && Equals(c);
         public override int GetHashCode() => (X * 397) ^ Y;

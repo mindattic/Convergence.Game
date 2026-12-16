@@ -556,11 +556,7 @@ namespace Convergence.Core.Rules
             {
                 if (enemy.Def.MoveRange <= 0 || enemy.IsRooted) return null;
                 var to = mine.Value;
-                int dx = to.X - enemy.Pos.X, dy = to.Y - enemy.Pos.Y;
-                var xs = new Coord(enemy.Pos.X + Math.Sign(dx), enemy.Pos.Y);
-                var ys = new Coord(enemy.Pos.X, enemy.Pos.Y + Math.Sign(dy));
-                var first = Math.Abs(dx) >= Math.Abs(dy) ? xs : ys;
-                var second = first == xs ? ys : xs;
+                var (first, second) = enemy.Pos.StepsToward(to);
                 foreach (var n in new[] { first, second })
                     if (n != enemy.Pos && s.Walkable(n) && s.UnitAt(n) == null && s.TrapAt(n) == null)
                         return new RunePlan { Kind = RunePlanKind.Walk, Ability = rune, At = n, Rune = to };
@@ -773,11 +769,7 @@ namespace Convergence.Core.Rules
             if (beside.HasValue) return new SabotagePlan { Kind = SabotagePlanKind.Sabotage, Ability = a, At = beside.Value, Gadget = beside.Value };
             if (!goal.HasValue || enemy.Def.MoveRange <= 0 || enemy.IsRooted) return null;
             var to = goal.Value;
-            int dx = to.X - enemy.Pos.X, dy = to.Y - enemy.Pos.Y;
-            var xs = new Coord(enemy.Pos.X + Math.Sign(dx), enemy.Pos.Y);
-            var ys = new Coord(enemy.Pos.X, enemy.Pos.Y + Math.Sign(dy));
-            var first = Math.Abs(dx) >= Math.Abs(dy) ? xs : ys;
-            var second = first == xs ? ys : xs;
+            var (first, second) = enemy.Pos.StepsToward(to);
             foreach (var n in new[] { first, second })
                 if (n != enemy.Pos && n != to && s.Walkable(n) && s.UnitAt(n) == null && s.TrapAt(n) == null && RegionBoard.DangerAt(s, n, enemy) <= 0f)
                     return new SabotagePlan { Kind = SabotagePlanKind.Walk, Ability = a, At = n, Gadget = to };

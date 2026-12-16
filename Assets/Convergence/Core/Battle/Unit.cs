@@ -299,8 +299,10 @@ namespace Convergence.Core.Battle
             }
         }
 
-        public bool Occupies(Coord c) =>
-            OnBoard && c.X >= Pos.X && c.X < Pos.X + W && c.Y >= Pos.Y && c.Y < Pos.Y + H;
+        public bool Occupies(Coord c) => OnBoard && CoversFrom(Pos, c);
+
+        /// <summary>Would this footprint, anchored at <paramref name="at"/>, cover <paramref name="c"/>?</summary>
+        public bool CoversFrom(Coord at, Coord c) => c.X >= at.X && c.X < at.X + W && c.Y >= at.Y && c.Y < at.Y + H;
 
         /// <summary>
         /// Is <paramref name="tile"/> cardinally next to this unit's footprint were it anchored at <paramref name="at"/>
@@ -308,9 +310,8 @@ namespace Convergence.Core.Battle
         /// </summary>
         public bool TouchesTileFrom(Coord at, Coord tile)
         {
-            bool Covers(Coord c) => c.X >= at.X && c.X < at.X + W && c.Y >= at.Y && c.Y < at.Y + H;
-            if (Covers(tile)) return false;
-            foreach (var d in Coord.Cardinals) if (Covers(tile + d)) return true;
+            if (CoversFrom(at, tile)) return false;
+            foreach (var d in Coord.Cardinals) if (CoversFrom(at, tile + d)) return true;
             return false;
         }
 

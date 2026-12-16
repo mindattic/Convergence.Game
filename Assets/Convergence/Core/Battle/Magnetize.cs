@@ -48,11 +48,8 @@ namespace Convergence.Core.Battle
         /// ties to the axis it already faces along); null when it stands on the tile itself (its plate stays put).</summary>
         public static Coord? FaceToward(Unit u, Coord anchor)
         {
-            float cx = u.Pos.X + (u.W - 1) / 2f, cy = u.Pos.Y + (u.H - 1) / 2f;
-            float dx = anchor.X - cx, dy = anchor.Y - cy;
-            if (Math.Abs(dx) < 0.01f && Math.Abs(dy) < 0.01f) return null;
-            if (Math.Abs(dx) > Math.Abs(dy) || (Math.Abs(dx) == Math.Abs(dy) && u.Facing.X != 0)) return new Coord(Math.Sign(dx), 0);
-            return new Coord(0, Math.Sign(dy));
+            var side = BattleRunner.SideOf(u, anchor); // GG-T3417: the same side rule as every plate (centres sit on half tiles)
+            return side.X == 0 && side.Y == 0 ? (Coord?)null : side;
         }
 
         /// <summary>

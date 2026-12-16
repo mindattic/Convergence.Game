@@ -53,17 +53,8 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>The foe a burrower surfaces under: the nearest living one (footprint Manhattan), ties by id.</summary>
-        private Unit BurrowTarget(Unit u)
-        {
-            Unit best = null; int bestD = int.MaxValue;
-            foreach (var o in S.Units)
-            {
-                if (!o.Alive || o.Team == u.Team || o.IsNeutral || o.IsMarker) continue;
-                int d = u.DistanceTo(o);
-                if (d < bestD) { best = o; bestD = d; }
-            }
-            return best;
-        }
+        private Unit BurrowTarget(Unit u) =>
+            S.Nearest(o => o.Alive && o.Team != u.Team && !o.IsNeutral && !o.IsMarker, u.DistanceTo);
 
         /// <summary>RuleEffectKind.Surface (the ambush event): its burrowed source comes up on the event's tile and strikes
         /// whoever stands there.</summary>

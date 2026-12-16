@@ -461,6 +461,20 @@ namespace Convergence.Core.Battle
             foreach (var u in Units) if (u.Alive && u.Team == team) yield return u;
         }
 
+        /// <summary>GG-T3417: the unit <paramref name="pick"/> accepts at the smallest <paramref name="distance"/>, ties to the
+        /// lowest id (so list order never decides); null when none qualifies. Every "nearest foe / swap / target" asks here.</summary>
+        public Unit Nearest(System.Func<Unit, bool> pick, System.Func<Unit, int> distance)
+        {
+            Unit best = null; int bestD = int.MaxValue;
+            foreach (var o in Units)
+            {
+                if (!pick(o)) continue;
+                int d = distance(o);
+                if (d < bestD || (d == bestD && best != null && o.Id < best.Id)) { best = o; bestD = d; }
+            }
+            return best;
+        }
+
         public List<Unit> LivingList(Team team)
         {
             var l = new List<Unit>();
