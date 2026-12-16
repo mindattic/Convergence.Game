@@ -979,13 +979,13 @@ namespace Convergence.App
         {
             switch (role)
             {
-                case "Tank": return "Taunts enemies onto itself and takes the hits, so casters can finish their spells.";
-                case "Healer": return "Mends and cleanses. Heals grow with WIS.";
-                case "Mage": return "Ranged elemental spells. Damage grows with INT.";
-                case "Striker": return "Pincer damage, Cleave and War Cry. Grows with STR.";
-                case "Support": return "Bends the timeline: Quicken allies, Slow foes, rally the party.";
-                case "Ranged": return "Precision shots from distance — never needs to be adjacent to strike.";
-                case TamedRole: return "A tamed monster: fights on its own with the Pincer keyword. No gear or skills; grows slowly.";
+                case "Tank": return UiText.Get("role/tank");
+                case "Healer": return UiText.Get("role/healer");
+                case "Mage": return UiText.Get("role/mage");
+                case "Striker": return UiText.Get("role/striker");
+                case "Support": return UiText.Get("role/support");
+                case "Ranged": return UiText.Get("role/ranged");
+                case TamedRole: return UiText.Get("role/tamed");
                 default: return "";
             }
         }
@@ -1031,21 +1031,21 @@ namespace Convergence.App
         public static string KitTraits(ContentDb c, ClassDef d)
         {
             var t = new List<string>();
-            if (d.Heavy) t.Add("[Heavy] (no shove, pull or swap moves it)"); // GG-T907
-            if (d.MoveRange > 1) t.Add($"moves {d.MoveRange} tiles");
-            if (d.AttackRange > 1) t.Add($"shoots {d.AttackRange} tiles");
-            if (!string.IsNullOrEmpty(d.ChargeAbility)) t.Add("casts " + (c.TryAbility(d.ChargeAbility)?.Name ?? d.ChargeAbility));
+            if (d.Heavy) t.Add(c.Ui("kit/heavy")); // GG-T907
+            if (d.MoveRange > 1) t.Add(c.Ui("kit/moves", ("n", d.MoveRange)));
+            if (d.AttackRange > 1) t.Add(c.Ui("kit/shoots", ("n", d.AttackRange)));
+            if (!string.IsNullOrEmpty(d.ChargeAbility)) t.Add(c.Ui("kit/casts", ("ability", c.TryAbility(d.ChargeAbility)?.Name ?? d.ChargeAbility)));
             if (c.TryBuff(c.TryAbility(d.ChargeAbility)?.ApplyBuff) is BuffDef drain && drain.Tempo < 0)
-                t.Add("drains party tempo (interrupt it, cleanse " + drain.Name + " or out-haste it)");
-            if (!string.IsNullOrEmpty(d.Trap) && c.Traps.TryGetValue(d.Trap, out var tr)) t.Add("lays " + tr.Name);
-            if (!string.IsNullOrEmpty(d.Trail) && c.Traps.TryGetValue(d.Trail, out var tl)) t.Add("leaves a " + tl.Name);
-            if (!string.IsNullOrEmpty(d.OnHitBuff)) t.Add($"hits may inflict {c.TryBuff(d.OnHitBuff)?.Name ?? d.OnHitBuff} ({Mathf.RoundToInt(d.OnHitChance * 100)}%)");
-            if (d.DeathBurst > 0) t.Add($"explodes when killed ({d.DeathBurst})");
+                t.Add(c.Ui("kit/drains-tempo", ("status", drain.Name)));
+            if (!string.IsNullOrEmpty(d.Trap) && c.Traps.TryGetValue(d.Trap, out var tr)) t.Add(c.Ui("kit/lays", ("trap", tr.Name)));
+            if (!string.IsNullOrEmpty(d.Trail) && c.Traps.TryGetValue(d.Trail, out var tl)) t.Add(c.Ui("kit/trail", ("trap", tl.Name)));
+            if (!string.IsNullOrEmpty(d.OnHitBuff)) t.Add(c.Ui("kit/on-hit", ("status", c.TryBuff(d.OnHitBuff)?.Name ?? d.OnHitBuff), ("pct", Mathf.RoundToInt(d.OnHitChance * 100))));
+            if (d.DeathBurst > 0) t.Add(c.Ui("kit/death-burst", ("n", d.DeathBurst)));
             foreach (var id in d.Abilities)
                 if (c.TryAbility(id) is AbilityDef a && (a.Kind == AbilityKind.Passive || a.Kind == AbilityKind.Reactive) && !string.IsNullOrEmpty(a.Name))
                     t.Add(a.Trigger == null ? a.Name.ToLowerInvariant()
                         : $"{a.Name.ToLowerInvariant()} ({Convergence.Core.Rules.TriggerText.KindLabel(c, a).ToLowerInvariant()}: {Convergence.Core.Rules.TriggerText.Describe(c, a).TrimEnd('.')})"); // GG-T296
-            if (d.ImmuneBuffs != null && d.ImmuneBuffs.Count > 0) t.Add("immune to " + string.Join("/", d.ImmuneBuffs));
+            if (d.ImmuneBuffs != null && d.ImmuneBuffs.Count > 0) t.Add(c.Ui("kit/immune", ("statuses", string.Join("/", d.ImmuneBuffs.Select(b => c.TryBuff(b)?.Name ?? b)))));
             return t.Count == 0 ? "" : char.ToUpper(t[0][0]) + string.Join(" · ", t).Substring(1);
         }
 

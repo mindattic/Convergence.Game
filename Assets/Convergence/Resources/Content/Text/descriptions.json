@@ -41163,6 +41163,146 @@
         "context": "consumable button"
       }
     },
+    "ui:kit/casts": {
+      "key": "ui:kit/casts",
+      "id": "description-ui-kit-casts",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:672009a10f84cff9371f2fd4d983cc8607a2e69a97ac628c3a9b9b992863ac1e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "casts {ability}",
+        "context": "Foe kit trait: the spell it charges"
+      }
+    },
+    "ui:kit/death-burst": {
+      "key": "ui:kit/death-burst",
+      "id": "description-ui-kit-death-burst",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b4f3af80cd9cb40f06dcb9b54db070438e1cfc2130b6fee48f130f76fa300673",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "explodes when killed ({n})",
+        "context": "Foe kit trait: damage it deals around it on death"
+      }
+    },
+    "ui:kit/drains-tempo": {
+      "key": "ui:kit/drains-tempo",
+      "id": "description-ui-kit-drains-tempo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:440d8c157d4b955bf7ede3eef49da817f7553d41be5f6b30ce76f4c80b801512",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "drains party tempo (interrupt it, cleanse {status} or out-haste it)",
+        "context": "Foe kit trait: its spell slows the party, and the counters"
+      }
+    },
+    "ui:kit/heavy": {
+      "key": "ui:kit/heavy",
+      "id": "description-ui-kit-heavy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0bfc5c98cf1b2fcdccfbcdd07e9b99ab39c5c70572eac473cc1366a98f310e24",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Heavy] (no shove, pull or swap moves it)",
+        "context": "Foe kit trait: cannot be moved by shoves, pulls or swaps"
+      }
+    },
+    "ui:kit/immune": {
+      "key": "ui:kit/immune",
+      "id": "description-ui-kit-immune",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c095b436f90ff0627891bd23a2023040a387860dae28c927386a62aa86d2b367",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "immune to {statuses}",
+        "context": "Foe kit trait: statuses that never land on it"
+      }
+    },
+    "ui:kit/lays": {
+      "key": "ui:kit/lays",
+      "id": "description-ui-kit-lays",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:beba8ea9f6efbacfbecc80924f52c490d7f0953b02c4157c0eaa982ed572cf6a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "lays {trap}",
+        "context": "Foe kit trait: the trap it places"
+      }
+    },
+    "ui:kit/moves": {
+      "key": "ui:kit/moves",
+      "id": "description-ui-kit-moves",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:40137ddfd4b195a038e305c1a6dade8dc8b99e2f633bae8b63bdb954f959d463",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "moves {n} tiles",
+        "context": "Foe kit trait: move range"
+      }
+    },
+    "ui:kit/on-hit": {
+      "key": "ui:kit/on-hit",
+      "id": "description-ui-kit-on-hit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d3e6db64939abd987f3d4822b3fce7afdc23f6f91aab015dad62ef7088eabca3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "hits may inflict {status} ({pct}%)",
+        "context": "Foe kit trait: a status its hits may cause, and the chance"
+      }
+    },
+    "ui:kit/shoots": {
+      "key": "ui:kit/shoots",
+      "id": "description-ui-kit-shoots",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:84192b43658f5e44f6c317a8be7a42a7a8bf0f2b5ccab9643b6e5afe519813c8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "shoots {n} tiles",
+        "context": "Foe kit trait: attack range"
+      }
+    },
+    "ui:kit/trail": {
+      "key": "ui:kit/trail",
+      "id": "description-ui-kit-trail",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d029efbcc0e660c12d3daef238a040a1c3b72538a811c3940b265cd1b51c0ccf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "leaves a {trap}",
+        "context": "Foe kit trait: the trail it leaves behind"
+      }
+    },
     "ui:levelup/learn": {
       "key": "ui:levelup/learn",
       "id": "description-ui-levelup-learn",
@@ -51885,6 +52025,104 @@
       "payload": {
         "short": "Where your party stands on this road.",
         "context": "Road glossary card text for You are here"
+      }
+    },
+    "ui:role/healer": {
+      "key": "ui:role/healer",
+      "id": "description-ui-role-healer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5407f3b7e7d1466bcd2e40595049cd6cbe1bc2bc1dbefa77b5996651f136f87",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mends and cleanses. Heals grow with WIS.",
+        "context": "What the Healer role brings to the party, one line (role badge card)"
+      }
+    },
+    "ui:role/mage": {
+      "key": "ui:role/mage",
+      "id": "description-ui-role-mage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:88a77886d11931b8949797b55af309a8d1887c8084c71461ce18338683bd07a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ranged elemental spells. Damage grows with INT.",
+        "context": "What the Mage role brings to the party, one line (role badge card)"
+      }
+    },
+    "ui:role/ranged": {
+      "key": "ui:role/ranged",
+      "id": "description-ui-role-ranged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b2078c1d247057a64ea64aaaa9f9c63b4ec8447d3414f812aa486806cff3158",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Precision shots from distance — never needs to be adjacent to strike.",
+        "context": "What the Ranged role brings to the party, one line (role badge card)"
+      }
+    },
+    "ui:role/striker": {
+      "key": "ui:role/striker",
+      "id": "description-ui-role-striker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3f8c39117c417e982fe1759768b2a0612b3022d8d6018e1ee38c756949ef7b57",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pincer damage, Cleave and War Cry. Grows with STR.",
+        "context": "What the Striker role brings to the party, one line (role badge card)"
+      }
+    },
+    "ui:role/support": {
+      "key": "ui:role/support",
+      "id": "description-ui-role-support",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ab51098f5285171bc7faae0a7a3b00478879c2fe348f6ee9a2b36cc3d063ed80",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bends the timeline: Quicken allies, Slow foes, rally the party.",
+        "context": "What the Support role brings to the party, one line (role badge card)"
+      }
+    },
+    "ui:role/tamed": {
+      "key": "ui:role/tamed",
+      "id": "description-ui-role-tamed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7e0eb0f30ff788e7b933fd1720455a628eb489cb53d6763a91c4d04e8f40036b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A tamed monster: fights on its own with the Pincer keyword. No gear or skills; grows slowly.",
+        "context": "What a tamed monster brings to the party, one line (role badge card)"
+      }
+    },
+    "ui:role/tank": {
+      "key": "ui:role/tank",
+      "id": "description-ui-role-tank",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dcaff6d5266ef7b479e26582eb1295aceff6186ed59133878a1eeb7b89c324c9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Taunts enemies onto itself and takes the hits, so casters can finish their spells.",
+        "context": "What the Tank role brings to the party, one line (role badge card)"
       }
     },
     "ui:rulebreak/arrives": {
