@@ -24,9 +24,9 @@ namespace Convergence.Core.Battle
             u != null && u.Alive && u.OnBoard && !u.IsCorpse && !u.IsEgg && !u.IsRemains && !u.IsNeutral
             && (u.HasPlate || (u.Def != null && u.Def.HasTag(TechTag)));
 
-        /// <summary>Is the pull held off <paramref name="u"/> (it still turns its plate)? Heavy (unless Floating), Rooted,
-        /// a boss, snake or remains.</summary>
-        public static bool Holds(Unit u) => u.WontBudge || u.IsRooted;
+        /// <summary>Is the pull held off <paramref name="u"/> (it still turns its plate)? Heavy (unless Floating), a boss,
+        /// snake or remains, rooted, or braced by an ally's Anchor Stance (GG-T3410: as the cast itself holds).</summary>
+        public static bool Holds(BattleState s, Unit u, Unit caster) => u.WontBudge || AnchorStance.Holds(s, u, caster);
 
         /// <summary>The foes of <paramref name="caster"/> a cast at <paramref name="anchor"/> grips, in the order the pull
         /// takes them: nearest the tile first (footprint Manhattan), then by id.</summary>
@@ -53,7 +53,7 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>
-        /// Moves and turns the caught foes as the cast would (a free tile at a time; a unit, a movable or a block stops it;
+        /// Moves and turns the caught foes as the cast would (a free tile at a time, a floater over a hole; a unit, a movable or a block stops it;
         /// pits and traps are not looked at) and returns what to put back with <see cref="Restore"/>.
         /// </summary>
         public static List<(Unit u, Coord pos, Coord facing)> Simulate(BattleState s, AbilityDef a, Unit caster, Coord anchor)
@@ -62,13 +62,13 @@ namespace Convergence.Core.Battle
             foreach (var u in Caught(s, a, caster, anchor))
             {
                 undo.Add((u, u.Pos, u.Facing));
-                if (!Holds(u))
+                if (!Holds(s, u, caster))
                     for (int i = 0; i < a.Magnetizes; i++)
                     {
                         var dir = u.Pos.StepToward(anchor);
                         if (dir == null) break;
                         var next = u.Pos + dir.Value;
-                        if (!s.FreeToEnter(next)) break;
+                        if (!s.FreeToEnterFor(next, u)) break;
                         u.Pos = next;
                     }
                 if (u.PlatePipsMax > 0) { var f = FaceToward(u, anchor); if (f != null) u.Facing = f.Value; }

@@ -36,13 +36,8 @@ namespace Convergence.Core.Battle
                         if (dir == null) break;
                         var next = t.Pos + dir.Value;
                         if (TryShoveIntoPit(t, next, caster)) break; // GG-T368: dragged into an open hole
-                        if (!S.FreeToEnter(next)) break;
-                        var from = t.Pos;
-                        if (!Relocate(t, next)) break;
-                        Emit(new DisplacedEvent { UnitId = t.Id, From = from, To = next, ByUnitId = caster.Id });
-                        NoteShove(caster, t); // GG-T571: a region danger that kills it now is a HazardKill
-                        ShovePickupsUnder(t, from);
-                        TriggerTrap(t);
+                        if (!S.FreeToEnterFor(next, t)) break; // GG-T3410: a floater is carried over a hole, as by a pull
+                        if (!StepShoved(t, next, caster)) break;
                     }
                 if (!t.Alive || !t.OnBoard || t.PlatePipsMax <= 0) continue;
                 var f = Magnetize.FaceToward(t, anchor);

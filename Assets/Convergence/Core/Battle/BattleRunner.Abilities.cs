@@ -522,13 +522,8 @@ namespace Convergence.Core.Battle
                 if (!(t.Pos.StepToward(caster.Pos) is Coord dir)) return;
                 var next = t.Pos + dir;
                 if (TryShoveIntoPit(t, next, caster)) return; // GG-T368: dragged into an open hole
-                if (!S.WalkableFor(next, t) || S.UnitAt(next) != null || S.MovableAt(next) != null) return; // GG-T859: a floater crosses a hole
-                var from = t.Pos;
-                if (!Relocate(t, next)) return;
-                Emit(new DisplacedEvent { UnitId = t.Id, From = from, To = next, ByUnitId = caster.Id });
-                NoteShove(caster, t); // GG-T571: a region danger that kills it now is a HazardKill
-                ShovePickupsUnder(t, from);
-                TriggerTrap(t); // a hero springs traps; anyone runs the region rules' EnterTile hooks (GG-T368)
+                if (!S.FreeToEnterFor(next, t)) return; // GG-T859: a floater crosses a hole
+                if (!StepShoved(t, next, caster)) return;
             }
         }
 

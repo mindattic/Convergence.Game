@@ -355,6 +355,10 @@ namespace Convergence.Core.Battle
         /// walkable, no unit, no movable. A pickup doesn't stop it — a hero collects it on entry (§13.3.1).</summary>
         public bool FreeToEnter(Coord c) => Walkable(c) && UnitAt(c) == null && MovableAt(c) == null;
 
+        /// <summary>GG-T3410: <see cref="FreeToEnter"/> for <paramref name="u"/> being moved there: a floater is carried over a
+        /// hole (<see cref="WalkableFor"/>). Every shove, pull, magnet and rule drag, and the bot's previews of them, ask here.</summary>
+        public bool FreeToEnterFor(Coord c, Unit u) => WalkableFor(c, u) && UnitAt(c) == null && MovableAt(c) == null;
+
         /// <summary>No board item on the tile: no pickup and no movable tile (§1.1.3, GG-T129 — at most one item per tile, ever).</summary>
         public bool ItemFree(Coord c) => PickupAt(c) == null && MovableAt(c) == null;
 

@@ -92,6 +92,22 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void The_bots_previews_hold_a_braced_unit_as_the_rules_do()
+        {
+            // GG-T3410: the magnet preview used to read only WontBudge and Rooted, so the bot priced a pull the rules refuse.
+            var (s, _) = Battle(Db(), Stage(("tank", 2, 0), ("wolf", 3, 0)), ("knight", 2, 4), ("cleric", 5, 7));
+            var tank = Enemy(s, "tank");
+            var knight = Hero(s, "knight");
+            Assert.That(AnchorStance.Holds(s, tank, knight), Is.False);
+            Assert.That(Magnetize.Holds(s, tank, knight), Is.EqualTo(tank.WontBudge));
+            Anchor(s, Enemy(s, "wolf"));
+            Assert.That(AnchorStance.Holds(s, tank, knight), Is.True, "braced by the anchoring wolf beside it");
+            Assert.That(AnchorStance.Holds(s, tank), Is.True, "a rule's drag is held too");
+            Assert.That(Magnetize.Holds(s, tank, knight), Is.True);
+            Assert.That(AnchorStance.Holds(s, tank, Enemy(s, "wolf")), Is.False, "its own side's move is never stopped");
+        }
+
+        [Test]
         public void An_ally_out_of_reach_of_the_stance_is_pulled_as_usual()
         {
             var (s, _) = Battle(Db(), Stage(("tank", 2, 0), ("wolf", 4, 0)), ("knight", 2, 4), ("cleric", 5, 7));

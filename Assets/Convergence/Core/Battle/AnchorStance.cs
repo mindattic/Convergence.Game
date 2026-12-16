@@ -36,6 +36,11 @@ namespace Convergence.Core.Battle
             return null;
         }
 
+        /// <summary>GG-T3410: is <paramref name="u"/> held to its tile against a move by <paramref name="by"/> (null for a rule's
+        /// drag): rooted, or braced by an ally's Anchor Stance? The pure read the runner's HeldFast and the bot's previews
+        /// share (HeldFast also emits the blocked step and the callout).</summary>
+        public static bool Holds(BattleState s, Unit u, Unit by = null) => u != null && (u.IsRooted || BracedBy(s, u, by) != null);
+
         /// <summary>Would <paramref name="a"/> (a queued foe's cast) move what it lands on? A shove, a pull (a hook), a swap,
         /// a magnet's tug, or a rule move.</summary>
         public static bool Displaces(AbilityDef a)

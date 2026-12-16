@@ -639,13 +639,24 @@ namespace Convergence.Core.Battle
                     // A pickup beyond blocks the amplifier like a wall (two items never share a tile, §1.1.3, GG-T129).
                     if (!S.FreeToEnter(beyond) || PickupBlocksMovable(beyond) || !MoveMovable(mv, beyond, t)) { Damage(t, BattleConfig.KnockbackCrashDamage, caster, HitKind.Normal, DamageType.Physical, null, "crash"); return; }
                 }
-                var from = t.Pos;
-                if (!Relocate(t, next)) return;
-                Emit(new DisplacedEvent { UnitId = t.Id, From = from, To = next, ByUnitId = caster.Id });
-                NoteShove(caster, t); // GG-T571: a region danger that kills it now is a HazardKill
-                ShovePickupsUnder(t, from); // knocked onto a pickup: a non-hero shoves it back to the tile it left (GG-T228)
-                TriggerTrap(t); // a hero springs traps; anyone runs the region rules' EnterTile hooks (GG-T368: a foe cracks the floor too)
+                if (!StepShoved(t, next, caster)) return;
             }
+        }
+
+        /// <summary>GG-T3410: one tile of a unit moved by someone else (a knockback, a pull, a magnet, a rule's drag, a plate's
+        /// shove): it relocates, a <see cref="DisplacedEvent"/> plays it, a region danger that kills it now is a HazardKill
+        /// (GG-T571), a pickup under it is shoved back to the tile it left (GG-T228), a buff that breaks on moving ends
+        /// (rule drags), and it springs what it lands on (GG-T368). False when it could not move.</summary>
+        private bool StepShoved(Unit t, Coord next, Unit by, bool breaksMoveBuffs = false)
+        {
+            var from = t.Pos;
+            if (!Relocate(t, next)) return false;
+            Emit(new DisplacedEvent { UnitId = t.Id, From = from, To = next, ByUnitId = by?.Id ?? -1 });
+            NoteShove(by, t);
+            ShovePickupsUnder(t, from);
+            if (breaksMoveBuffs && BreaksOnMove(t)) RemoveBuffsWhere(t, b => b.Def.BreaksOnMove, "moved");
+            TriggerTrap(t);
+            return true;
         }
 
         // ── Enemy kits (§14.4): passives and on-hit effects shared by every enemy attack ──

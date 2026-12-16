@@ -58,12 +58,7 @@ namespace Convergence.Core.Battle
             var other = S.UnitAt(to);
             if (other == null)
             {
-                if (!Relocate(t, to)) return;
-                Emit(new DisplacedEvent { UnitId = t.Id, From = from, To = to, ByUnitId = by?.Id ?? t.Id });
-                Callout("knocked-back", t.Id);
-                NoteShove(by, t);
-                ShovePickupsUnder(t, from);
-                TriggerTrap(t);
+                if (StepShoved(t, to, by)) Callout("knocked-back", t.Id);
                 return;
             }
             if (other.WontBudge || HeldFast(other, other.Pos, by) || !S.WalkableFor(from, other)) return;

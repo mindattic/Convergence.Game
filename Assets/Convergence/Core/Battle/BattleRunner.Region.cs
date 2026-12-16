@@ -806,7 +806,7 @@ namespace Convergence.Core.Battle
                     if (dir == null) break;
                     var next = u.Pos + dir.Value;
                     if (TryShoveIntoPit(u, next)) break; // carried into an open hole (GG-T368)
-                    if (!S.FreeToEnter(next))
+                    if (!S.FreeToEnterFor(next, u)) // GG-T3410: a floater is carried over a hole
                     {
                         // GG-T378: dragged into another unit, both take the knock.
                         var blocker = S.UnitAt(next);
@@ -819,12 +819,7 @@ namespace Convergence.Core.Battle
                         }
                         break;
                     }
-                    var from = u.Pos;
-                    if (!Relocate(u, next)) break;
-                    Emit(new DisplacedEvent { UnitId = u.Id, From = from, To = next, ByUnitId = -1 });
-                    ShovePickupsUnder(u, from);
-                    if (BreaksOnMove(u)) RemoveBuffsWhere(u, b => b.Def.BreaksOnMove, "moved");
-                    TriggerTrap(u);
+                    if (!StepShoved(u, next, null, breaksMoveBuffs: true)) break;
                 }
             }
         }

@@ -39,7 +39,7 @@ namespace Convergence.Core.Battle
             var list = new List<Unit>();
             foreach (var u in s.Units)
             {
-                if (!u.Alive || !u.OnBoard || u.IsCorpse || u.IsEgg || u.WontBudge || u.IsRooted) continue;
+                if (!u.Alive || !u.OnBoard || u.IsCorpse || u.IsEgg || u.WontBudge || AnchorStance.Holds(s, u)) continue; // GG-T3410: braced too, as the rule drag holds
                 if (e.Team == RuleTeam.Hero && u.Team != Team.Hero) continue;
                 if (e.Team == RuleTeam.Enemy && u.Team != Team.Enemy) continue;
                 if (u.Pos.Manhattan(centre) > Math.Max(0, e.Radius)) continue;
@@ -67,7 +67,7 @@ namespace Convergence.Core.Battle
                     var dir = u.Pos.StepToward(centre);
                     if (dir == null) break;
                     var next = u.Pos + dir.Value;
-                    if (!s.FreeToEnter(next)) break;
+                    if (!s.FreeToEnterFor(next, u)) break;
                     u.Pos = next;
                 }
                 if (u.Pos != from) moved.Add((u, from));
