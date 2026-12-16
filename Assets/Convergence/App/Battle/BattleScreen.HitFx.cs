@@ -18,6 +18,18 @@ namespace Convergence.App
             return hitFx;
         }
 
+        /// <summary>Plays <paramref name="p"/> from <paramref name="from"/> onto <paramref name="to"/>. A profile naming a vfx.json
+        /// Prefab plays it through the prefab layer at the blow's impact, standing in for the drawn burst; under Reduce
+        /// Motion (or with no prefab layer) the drawn burst is the fallback.</summary>
+        private HitFxBeat PlayHitFx(HitFxProfile p, UnityEngine.Vector2 from, UnityEngine.Vector2 to, DamageType element, float tier)
+        {
+            var fx = prefabFx != null && !ReduceMotion && !string.IsNullOrEmpty(p.Prefab) ? App.Content.VfxPrefabs.Find(p.Prefab) : null;
+            if (fx != null && fx.Mode != VfxMode.Once) fx = null;
+            var beat = HitFx().Play(p, from, to, element, tier, ReduceMotion, fx != null);
+            if (fx != null) hitFx.schedule.Execute(() => prefabFx?.Play(fx, to)).ExecuteLater((long)(beat.Impact * 1000f));
+            return beat;
+        }
+
         /// <summary>Dev (automation <c>devhitfx</c>): plays hitfx.json profile <paramref name="key"/> (a profile id or a
         /// weapon type) from the first standing hero onto the <paramref name="nth"/> standing foe; <paramref name="hold"/>
         /// (0..1) freezes it at that share of its run for a screenshot. Null when there is no such profile or foe.</summary>
@@ -31,7 +43,7 @@ namespace Convergence.App
             var hero = State.Units.Find(u => u.Alive && u.IsHero);
             var to = ViewCenter(foe);
             var from = hero != null ? ViewCenter(hero) : to - new UnityEngine.Vector2(BoardView.Tile * 2f, 0f);
-            var beat = HitFx().Play(p, from, to, element, tier, ReduceMotion);
+            var beat = PlayHitFx(p, from, to, element, tier);
             if (hold >= 0f) hitFx.Hold(hold);
             return new { ok = true, profile = p.Id, motion = p.Motion.ToString(), beat.Duration, beat.Impact, beat.HitStop, beat.Shake };
         }

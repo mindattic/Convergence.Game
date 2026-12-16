@@ -100,15 +100,16 @@ namespace Convergence.App
             for (int i = 0; i < Segments; i++) T(hub, b0 + i, b0 + (i + 1) % Segments);
         }
 
-        /// <summary>A ring of radius <paramref name="r"/>, brightest on its line and soft to <paramref name="w"/> either side.</summary>
-        public void Ring(Vector2 c, float r, float w, Color col)
+        /// <summary>A ring of radius <paramref name="r"/>, brightest on its line and soft to <paramref name="w"/> either side;
+        /// <paramref name="squash"/> below 1 flattens it into an ellipse lying on the ground.</summary>
+        public void Ring(Vector2 c, float r, float w, Color col, float squash = 1f)
         {
             if (r <= 1f || w <= 0.2f || !Room(Segments * 3)) return;
             int b0 = verts.Count;
             for (int i = 0; i < Segments; i++)
             {
                 float t = i * Mathf.PI * 2f / Segments;
-                var d = new Vector2(Mathf.Cos(t), Mathf.Sin(t));
+                var d = new Vector2(Mathf.Cos(t), Mathf.Sin(t) * squash);
                 V(c + d * Mathf.Max(0f, r - w), A(col, 0f));
                 V(c + d * r, col);
                 V(c + d * (r + w), A(col, 0f));

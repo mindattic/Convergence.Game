@@ -21,7 +21,8 @@ namespace Convergence.App
     /// Everything is a closed-form function of time since Play (particles too), so a frame can be held for capture
     /// (<see cref="Hold"/>). Motions dispatch through one switch onto one parameterised curve (an elliptical/spiral arc
     /// whose pivot may travel): the arc family (Arc, Chop, Reap, Sweep), the drives (Thrust, Flurry, Prongs, Jab), the
-    /// flights (Projectile, Spin); every other motion falls back to Arc until its own task (GG-T3133 on).
+    /// flights (Projectile, Spin), the blunt blows (Crush, Swing, Pummel), the natural ones (Crack, Rake, Bite) and magic
+    /// (Burst); every motion draws its own shape.
     /// GG-T3132: a stroke reads against a busy board: a dark contrast halo, a saturated tint body with a crisp edge, a
     /// white-hot core, a bright leading edge and a short smear; the impact glows round the target's portrait (a quick
     /// white frame, a halo, a shock ring and rays) instead of washing over it.
@@ -35,6 +36,8 @@ namespace Convergence.App
         /// <summary>A profile's Thickness 1 in board px of stroke body.</summary>
         private const float Px = 3f;
         private const float Gravity = 900f;
+        /// <summary>Half the target's portrait in board px: impacts glow from here outward, leaving the face clear.</summary>
+        private const float Hole = BoardView.Tile * 0.46f;
         private static readonly Color Shade = new Color(0.04f, 0.05f, 0.1f, 1f);
 
         private struct Hit
@@ -47,6 +50,8 @@ namespace Convergence.App
             /// <summary>The share of the path at which the blow meets the target.</summary>
             public float HitU;
             public bool Calm;
+            /// <summary>A vfx.json prefab carries the magic burst, so only its gathering spiral is drawn.</summary>
+            public bool Bare;
         }
 
         private enum Bit : byte { Spark, Chip, Splinter, Dust, Ember, Mote }
@@ -91,7 +96,9 @@ namespace Convergence.App
             MarkDirtyRepaint();
         }
 
-        public HitFxBeat Play(HitFxProfile p, Vector2 from, Vector2 to, DamageType element, float tierScale, bool reduceMotion)
+        /// <summary>Draws <paramref name="p"/> from <paramref name="from"/> onto <paramref name="to"/>; <paramref name="prefab"/>
+        /// when the caller plays the profile's vfx.json prefab at the impact, which then stands in for a Burst's drawn burst.</summary>
+        public HitFxBeat Play(HitFxProfile p, Vector2 from, Vector2 to, DamageType element, float tierScale, bool reduceMotion, bool prefab = false)
         {
             if (p == null) return default;
             if (held != null) Hold(-1f);
@@ -101,6 +108,8 @@ namespace Convergence.App
             float hitU = HitShare(p, from, to, tierScale);
             float impact = draw * TimeAt(Easing(p.Ease), hitU);
             float marks = p.Mark == "none" ? 0f : reduceMotion ? 0.2f : 0.45f;
+            if (Blunt(p.Motion) || p.Motion == HitFxMotion.Burst) marks = Mathf.Max(marks, reduceMotion ? 0.25f : 0.55f);
+            else if (p.Motion == HitFxMotion.Bite || p.Motion == HitFxMotion.Pummel) marks = Mathf.Max(marks, 0.24f);
             float life = strikes + draw + Mathf.Max(linger, impact - draw + marks) + (p.ParticleCount > 0 ? (reduceMotion ? 0.3f : 0.6f) : 0f);
             var dir = to - from;
             dir = dir.sqrMagnitude < 1f ? Vector2.right : dir.normalized;
@@ -109,6 +118,7 @@ namespace Convergence.App
                 Live = true, P = p, From = from, To = to, Dir = dir,
                 Tint = Tint(p.Tint, element, Palette.Vfx.Steel), T0 = Now, Draw = Mathf.Max(0.04f, draw), Linger = linger,
                 Life = life, Scale = Mathf.Max(0.3f, tierScale), Impact = impact, HitU = hitU, Calm = reduceMotion,
+                Bare = prefab,
             };
             hit.Accent = p.Accent != null ? Tint(p.Accent, element, hit.Tint) : Color.Lerp(hit.Tint, Color.white, 0.6f);
             int slot = 0;
@@ -181,7 +191,9 @@ namespace Convergence.App
             {
                 case HitFxMotion.Chop: return 0.92f;
                 case HitFxMotion.Thrust: case HitFxMotion.Flurry: case HitFxMotion.Prongs: case HitFxMotion.Jab: return DriveHit;
-                case HitFxMotion.Projectile: return 1f;
+                case HitFxMotion.Projectile: case HitFxMotion.Crush: case HitFxMotion.Swing: case HitFxMotion.Crack:
+                case HitFxMotion.Bite: case HitFxMotion.Pummel: case HitFxMotion.Burst:
+                    return 1f;
                 case HitFxMotion.Spin:
                 {
                     float dist = (to - from).magnitude, over = Reach * p.Radius * Mathf.Max(0.3f, tierScale) * SpinOver;
@@ -199,6 +211,8 @@ namespace Convergence.App
         }
 
         private static bool ArcFamily(HitFxMotion m) => m == HitFxMotion.Arc || m == HitFxMotion.Chop || m == HitFxMotion.Reap || m == HitFxMotion.Sweep;
+        /// <summary>A head that lands rather than cuts: the crater impact (crush ring, ground shock, cracks).</summary>
+        private static bool Blunt(HitFxMotion m) => m == HitFxMotion.Crush || m == HitFxMotion.Swing;
 
         private static Color Tint(string t, DamageType element, Color fallback)
         {
@@ -236,6 +250,9 @@ namespace Convergence.App
             public bool Point;
             /// <summary>Sweep: the near (lower) side of the half-moon draws wider, as if lying on the ground.</summary>
             public bool Ground;
+            /// <summary>A cord's lash: the path waves across its travel by this many px, <see cref="Waves"/> times, still
+            /// at both ends (a whip's handle and its snapping tip).</summary>
+            public float Wave, Waves;
 
             public bool Line => R0 == 0f && R1 == 0f;
             public float Turns => Mathf.Abs(A1 - A0) / (Mathf.PI * 2f);
@@ -246,7 +263,11 @@ namespace Convergence.App
                 float a = Mathf.LerpUnclamped(A0, A1, u), r = Mathf.LerpUnclamped(R0, R1, u);
                 var l = new Vector2(Mathf.Cos(a) * Rx * r, Mathf.Sin(a) * Ry * r);
                 float cs = Mathf.Cos(Rot), sn = Mathf.Sin(Rot);
-                return Pivot(u) + new Vector2(l.x * cs - l.y * sn, l.x * sn + l.y * cs);
+                var at = Pivot(u) + new Vector2(l.x * cs - l.y * sn, l.x * sn + l.y * cs);
+                if (Wave == 0f || Drift.sqrMagnitude < 1f) return at;
+                var across = new Vector2(-Drift.y, Drift.x).normalized;
+                float hold = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(Mathf.PI * Mathf.Clamp01(u))), 0.7f);
+                return at + across * (Wave * hold * Mathf.Sin(Mathf.PI * 2f * Waves * u));
             }
         }
 
@@ -272,14 +293,14 @@ namespace Convergence.App
                 case HitFxMotion.Thrust: case HitFxMotion.Flurry: case HitFxMotion.Prongs: case HitFxMotion.Jab:
                 {
                     // A straight drive along the attack line, through the target and a little past it, needle-pointed.
-                    float len = R * (p.Motion == HitFxMotion.Jab ? 0.7f : p.Motion == HitFxMotion.Flurry ? 1.1f : 1.25f);
+                    float len = R * (p.Motion == HitFxMotion.Jab ? 0.7f : p.Motion == HitFxMotion.Flurry ? 1.8f : 1.25f);
                     var d = h.Dir;
                     var off = Vector2.zero;
                     if (p.Motion == HitFxMotion.Flurry)
                     {
-                        d = Turn(h.Dir, Scatter[i % Scatter.Length] * Mathf.Max(A, 0.6f) * 0.5f);
+                        d = Turn(h.Dir, Scatter[i % Scatter.Length] * Mathf.Max(A, 0.9f) * 0.6f);
                         // Spread wide enough that each stab shows past the portrait's edge rather than buried in it.
-                        off = nrm * (Scatter[(i + 3) % Scatter.Length] * BoardView.Tile * 0.3f * h.Scale);
+                        off = nrm * (Scatter[(i + 3) % Scatter.Length] * BoardView.Tile * 0.45f * h.Scale);
                     }
                     else if (p.Motion == HitFxMotion.Prongs && tine != 0)
                     {
@@ -352,15 +373,105 @@ namespace Convergence.App
                     c.Ground = true;
                     break;
                 }
-                default:
+                case HitFxMotion.Arc:
                 {
-                    // Arc: a slash crescent across the target, its pivot back toward the attacker.
+                    // A slash crescent across the target, its pivot back toward the attacker.
                     c.C = h.To - h.Dir * (R * 0.55f) + nrm * (i * R * 0.12f * side);
                     float mid = th + i * 0.35f * side;
                     c.A0 = mid - side * A * 0.5f;
                     c.A1 = mid + side * A * 0.5f;
                     break;
                 }
+                case HitFxMotion.Crush:
+                {
+                    // A heavy head brought over and down onto the crown of the portrait about a haft pivoting on the
+                    // attacker's side; a second blow lands a little further along.
+                    float ss = h.Dir.x >= 0f ? 1f : -1f;
+                    var at = h.To + new Vector2(i * R * 0.25f * ss, -BoardView.Tile * 0.3f);
+                    c.C = at - new Vector2(ss * R, 0f);
+                    c.A1 = ss > 0f ? 0f : Mathf.PI;
+                    c.A0 = c.A1 - ss * 1.45f;
+                    c.Heavy = 1f;
+                    break;
+                }
+                case HitFxMotion.Swing:
+                {
+                    // A ball on a chain whirled over the top from the attacker's side and down onto the target, the chain
+                    // held at a hand between them.
+                    var hand = h.To - h.Dir * (R * 0.85f) + new Vector2(0f, -R * 0.3f);
+                    var reach = h.To - hand;
+                    c.C = hand;
+                    c.Rx = c.Ry = reach.magnitude;
+                    c.A1 = Mathf.Atan2(reach.y, reach.x);
+                    c.A0 = c.A1 - side * A;
+                    c.Heavy = 0.6f;
+                    break;
+                }
+                case HitFxMotion.Crack:
+                {
+                    // A whip's lash out from the attacker's side, waving (ArcDegrees: how many waves) and snapping at
+                    // its tip on the target; a bolas's second cord waves the other way, the two crossing.
+                    float len = R * 1.6f;
+                    c.C = h.To - h.Dir * len;
+                    c.Drift = h.Dir * len;
+                    c.R0 = c.R1 = 0f;
+                    c.Wave = R * 0.24f * side;
+                    c.Waves = 0.75f + Mathf.Max(0f, p.ArcDegrees) / 180f;
+                    c.Point = true;
+                    break;
+                }
+                case HitFxMotion.Rake:
+                {
+                    // Claws raked down across the target: Count parallel gouges side by side, each a chord bowed by
+                    // ArcDegrees, leaning away from the attacker.
+                    float ss = h.Dir.x >= 0f ? 1f : -1f;
+                    var d = Turn(new Vector2(0f, 1f), -ss * 0.45f);
+                    var across = new Vector2(-d.y, d.x);
+                    float len = R * 2.1f, half = Mathf.Max(8f, p.ArcDegrees) * 0.5f * Mathf.Deg2Rad, rr = len * 0.5f / Mathf.Sin(half);
+                    float gap = Mathf.Max(p.Thickness * Px * h.Scale * 2.6f, R * 0.26f);
+                    var mid = h.To + across * ((i - (p.Count - 1) * 0.5f) * gap);
+                    c.C = mid + across * (rr * Mathf.Cos(half));
+                    float a = Mathf.Atan2(-across.y, -across.x);
+                    c.Rx = c.Ry = rr;
+                    c.A0 = a - half;
+                    c.A1 = a + half;
+                    c.Point = true;
+                    break;
+                }
+                case HitFxMotion.Bite:
+                {
+                    // Jaws round the target, closed: strike 0 the upper crescent, strike 1 the lower; DrawHit opens them.
+                    float r = Mathf.Max(R * 0.95f, BoardView.Tile * 0.62f * h.Scale), up = i % 2 == 0 ? -1f : 1f;
+                    c.C = h.To + new Vector2(0f, -up * r * 0.45f);
+                    c.Rx = r; c.Ry = r * 0.7f;
+                    c.A0 = up * Mathf.PI * 0.5f - A * 0.5f;
+                    c.A1 = up * Mathf.PI * 0.5f + A * 0.5f;
+                    break;
+                }
+                case HitFxMotion.Pummel:
+                {
+                    // Fists: short blunt punches onto the near side of the portrait, alternate ones high and low.
+                    float len = Mathf.Max(R * 1.4f, BoardView.Tile * 0.6f);
+                    var tip = h.To - h.Dir * (BoardView.Tile * 0.22f) + nrm * ((i % 2 == 0 ? -1f : 1f) * BoardView.Tile * 0.2f * h.Scale);
+                    c.C = tip - h.Dir * len;
+                    c.Drift = h.Dir * len;
+                    c.R0 = c.R1 = 0f;
+                    c.Heavy = 1f;
+                    break;
+                }
+                case HitFxMotion.Burst:
+                {
+                    // Magic gathering: a spiral winding in from a wide ring onto the portrait's rim, Count spirals
+                    // evenly turned (a tome's three), starting on the attacker's side.
+                    c.C = h.To;
+                    c.Rx = c.Ry = Mathf.Max(R, BoardView.Tile * 0.55f * h.Scale);
+                    c.A0 = th + Mathf.PI + i * Mathf.PI * 2f / Mathf.Max(1, p.Count);
+                    c.A1 = c.A0 + (h.Dir.x >= 0f ? 1f : -1f) * Mathf.PI * 1.3f;
+                    c.R0 = 1.45f; c.R1 = 0.62f;
+                    c.Heavy = 1f;
+                    break;
+                }
+                default: throw new ArgumentOutOfRangeException(nameof(p.Motion), p.Motion, "a hit-FX motion with no drawing");
             }
             return c;
         }
@@ -403,6 +514,9 @@ namespace Convergence.App
                 int slot = FreeBit();
                 if (slot < 0) return;
                 float spread = kind == Bit.Spark ? 0.6f : 1.3f, ang = Mathf.Atan2(tan.y, tan.x) + Rand(-spread, spread);
+                // A blunt blow throws its debris up and out of the crater; magic bursts every way.
+                if (Blunt(p.Motion)) ang = -Mathf.PI * 0.5f + Rand(-1.35f, 1.35f);
+                else if (p.Motion == HitFxMotion.Burst) ang = Rand(0f, Mathf.PI * 2f);
                 var d = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang));
                 var b = new Particle
                 {
@@ -505,12 +619,26 @@ namespace Convergence.App
                 float draw = Mathf.Clamp01(ti / h.Draw), fade = ti <= h.Draw ? 0f : Mathf.Clamp01((ti - h.Draw) / h.Linger);
                 if (fade >= 1f) continue;
                 float head = ease(draw);
-                float thin = ArcFamily(p.Motion) ? (1f - 0.22f * i) * (i > 0 && p.Count == 2 ? 0.6f : 1f) : 1f;
+                float thin = ArcFamily(p.Motion) ? (1f - 0.22f * i) * (i > 0 && p.Count == 2 ? 0.6f : 1f) : p.Motion == HitFxMotion.Rake ? 1.7f : p.Motion == HitFxMotion.Flurry ? 1.4f : 1f;
+                if (p.Motion == HitFxMotion.Bite)
+                {
+                    // The jaws come in already whole, wide apart, and snap shut on the target.
+                    var jaw = Path(h, i);
+                    jaw.C.y += (i % 2 == 0 ? -1f : 1f) * jaw.Rx * 0.75f * (1f - head);
+                    float shown = Mathf.Min(1f, draw * 5f) * (1f - fade);
+                    Stroke(h, jaw, 0f, 1f, 1f, shown, false);
+                    Fangs(h, jaw, shown);
+                    continue;
+                }
                 for (int tine = -tines; tine <= tines; tine++)
                 {
                     var c = Path(h, i, tine);
                     // A spinning ring's trail is its last turn or so; any other stroke trails a share of its whole path.
                     float span = p.Motion == HitFxMotion.Spin ? (0.35f + 0.6f * p.Trail) / Mathf.Max(1f, c.Turns) : 0.25f + 0.7f * p.Trail;
+                    // A blunt head's swing always shows its arc coming down, whatever its trail.
+                    if (Blunt(p.Motion)) span = Mathf.Max(span, 0.6f);
+                    // A flurry's stabs are quick: each keeps most of its line so the scatter reads as several.
+                    else if (p.Motion == HitFxMotion.Flurry) span = Mathf.Max(span, 0.75f);
                     float tail = Mathf.Lerp(Mathf.Max(0f, head - span), head, fade * fade);
                     float tw = tine == 0 ? thin : thin * 0.75f;
                     if (p.Motion == HitFxMotion.Projectile)
@@ -522,9 +650,78 @@ namespace Convergence.App
                     }
                     else Stroke(h, c, tail, head, tw, 1f - fade, true);
                     if (p.Motion == HitFxMotion.Spin) Spinner(h, c, head, 1f - fade);
+                    if (p.Motion == HitFxMotion.Swing) Chain(h, c, head, 1f - fade);
+                    if (Blunt(p.Motion) || p.Motion == HitFxMotion.Pummel)
+                        {
+                        // The head drops away the moment it lands, so the face under it reads.
+                        float landed = 1f - Mathf.Clamp01((ti - h.Impact) / 0.12f);
+                        float size = p.Motion == HitFxMotion.Pummel ? Mathf.Max(p.Thickness * Px * 0.9f, BoardView.Tile * 0.14f) : p.Thickness * Px * 1.15f;
+                        Head(h, c.At(head), size * h.Scale, Mathf.Min(1f - fade, landed));
+                    }
                 }
+                // Each punch of a one-two pops where it lands.
+                if (p.Motion == HitFxMotion.Pummel) Pop(h, Path(h, i).At(1f), ti - h.Impact, BoardView.Tile * 0.2f * h.Scale);
             }
             DrawImpact(h, t);
+        }
+
+        /// <summary>A blunt head (a hammer's, a flail's ball, a fist): a dark backing, a solid tinted body lit from the
+        /// top, a white rim.</summary>
+        private void Head(in Hit h, Vector2 at, float r, float alpha)
+        {
+            if (alpha <= 0f || r < 2f) return;
+            var tint = h.Tint;
+            var lit = Color.Lerp(tint, Color.white, 0.55f);
+            mesh.Disc(at, r * 1.7f, new Color(Shade.r, Shade.g, Shade.b, 0.55f * alpha), new Color(Shade.r, Shade.g, Shade.b, 0f));
+            mesh.Disc(at, r * 1.9f, new Color(h.Accent.r, h.Accent.g, h.Accent.b, 0.3f * alpha), new Color(h.Accent.r, h.Accent.g, h.Accent.b, 0f));
+            mesh.Disc(at, r, new Color(tint.r, tint.g, tint.b, alpha), new Color(tint.r * 0.7f, tint.g * 0.7f, tint.b * 0.7f, alpha));
+            mesh.Disc(at - new Vector2(r * 0.3f, r * 0.35f), r * 0.45f, new Color(lit.r, lit.g, lit.b, alpha), new Color(lit.r, lit.g, lit.b, 0f));
+            mesh.Ring(at, r, 1.8f * h.Scale, new Color(1f, 1f, 1f, alpha));
+        }
+
+        /// <summary>A flail's chain from the hand at the swing's pivot out to the ball: dark-backed links.</summary>
+        private void Chain(in Hit h, Curve c, float u, float alpha)
+        {
+            if (alpha <= 0f) return;
+            var ball = c.At(u);
+            const int Links = 7;
+            for (int n = 0; n < Links; n++)
+            {
+                var at = Vector2.Lerp(c.C, ball, n / (float)Links);
+                mesh.Disc(at, 5.5f * h.Scale, new Color(Shade.r, Shade.g, Shade.b, 0.7f * alpha), new Color(Shade.r, Shade.g, Shade.b, 0f));
+                mesh.Ring(at, 3.2f * h.Scale, 1.6f * h.Scale, new Color(h.Accent.r, h.Accent.g, h.Accent.b, alpha));
+            }
+        }
+
+        /// <summary>Fangs along a jaw: three teeth pointing in toward its pivot, the middle one longest.</summary>
+        private void Fangs(in Hit h, Curve c, float alpha)
+        {
+            if (alpha <= 0f) return;
+            for (int n = 0; n < 3; n++)
+            {
+                float u = 0.3f + 0.2f * n, len = c.Rx * (n == 1 ? 0.2f : 0.15f), w = h.P.Thickness * Px * h.Scale * 0.8f;
+                var at = c.At(u);
+                var inward = (c.Pivot(u) - at).normalized;
+                mesh.Streak(at + inward * len, inward, len * 1.15f, w * 1.6f, new Color(Shade.r, Shade.g, Shade.b, 0.7f * alpha));
+                mesh.Streak(at + inward * len, inward, len, w, new Color(1f, 1f, 1f, alpha));
+            }
+        }
+
+        /// <summary>A small hard pop <paramref name="since"/> seconds after a blow lands: a ring out, a glint, short rays.</summary>
+        private void Pop(in Hit h, Vector2 at, float since, float size)
+        {
+            float life = h.Calm ? 0.14f : 0.24f, k = since / life;
+            if (since < 0f || k >= 1f) return;
+            float e = Ease.Out(k), fade = 1f - k * k;
+            var hot = Color.Lerp(h.Accent, Color.white, 0.5f);
+            mesh.Ring(at, size * (0.35f + 0.9f * e), (6f * (1f - k) + 2f) * h.Scale, new Color(h.Tint.r, h.Tint.g, h.Tint.b, fade));
+            mesh.Star(at, size * 1.3f * Mathf.Sin(Mathf.PI * Mathf.Min(1f, k * 1.6f + 0.15f)), 0.4f + k, new Color(hot.r, hot.g, hot.b, fade));
+            for (int n = 0; n < 5; n++)
+            {
+                float ang = n * Mathf.PI * 0.4f + 0.2f;
+                var d = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang));
+                mesh.Streak(at + d * size * (0.5f + 0.7f * e), d, size * 0.5f * (1f - k), 4f * h.Scale, new Color(1f, 1f, 1f, fade));
+            }
         }
 
         /// <summary>Copies the stroke's widths and alphas, scaled, into the scratch arrays and draws one ribbon layer.</summary>
@@ -543,6 +740,8 @@ namespace Convergence.App
             if (u1 - u0 < 0.005f || alpha <= 0f) return;
             var p = h.P;
             bool line = c.Line;
+            // A jaw is whole from end to end; every other stroke fades in from its tail.
+            float ramp = p.Motion == HitFxMotion.Bite ? 0f : 0.9f;
             // A straight line has no sweep to carry it: it draws fuller so a needle still reads on a phone.
             float w = p.Thickness * Px * h.Scale * thin * (line ? LineBoost : 1f);
             for (int k = 0; k < Samples; k++)
@@ -555,7 +754,7 @@ namespace Convergence.App
                 float shape = Mathf.Lerp(crescent, heavy, c.Heavy);
                 if (c.Ground) shape *= 0.55f + 0.45f * Mathf.Max(0f, Mathf.Sin(Mathf.LerpUnclamped(c.A0, c.A1, u)));
                 wid[k] = Mathf.Max(0.6f, w * shape);
-                alp[k] = alpha * Mathf.Pow(s, 0.9f);
+                alp[k] = alpha * Mathf.Pow(s, ramp);
                 // The outward side, away from the pivot: where the leading edge rides and away from which the smear lags.
                 var away = pts[k] - c.Pivot(u);
                 aux[k] = line || away.sqrMagnitude < 1f ? Vector2.zero : away.normalized;
@@ -573,7 +772,7 @@ namespace Convergence.App
             {
                 float s = k / (float)(Samples - 1);
                 pts[k] += aux[k] * wid[k] * 1.1f;
-                alp[k] = alpha * Mathf.Pow(s, 0.9f);
+                alp[k] = alpha * Mathf.Pow(s, ramp);
             }
             Layer(pts, 1f, 1f, hot, new Color(body.r, body.g, body.b, 1f), 1.15f);
             Layer(pts, 0.38f, 1f, Color.white, new Color(hot.r, hot.g, hot.b, 1f), 1.3f);
@@ -631,7 +830,7 @@ namespace Convergence.App
             var at = h.To;
             if (p.Flash > 0f)
             {
-                const float FlashLife = 0.2f, Hole = BoardView.Tile * 0.46f;
+                const float FlashLife = 0.2f;
                 float k = since / FlashLife;
                 if (k < 1f)
                 {
@@ -659,7 +858,70 @@ namespace Convergence.App
                     }
                 }
             }
+            if (Blunt(p.Motion)) Crater(h, since, R);
+            else if (p.Motion == HitFxMotion.Burst && !h.Bare) Bloom(h, since, R);
+            else if (p.Motion == HitFxMotion.Bite)
+            {
+                // The crunch where the jaws meet, either side of the portrait.
+                float r = Path(h, 0).Rx * 0.95f, size = BoardView.Tile * 0.22f * h.Scale;
+                Pop(h, at + new Vector2(r, 0f), since, size);
+                Pop(h, at - new Vector2(r, 0f), since, size);
+            }
             DrawMark(h, since, R);
+        }
+
+        /// <summary>A blunt blow's crater: a hard crush band hugging the portrait, a flat shock running out along the
+        /// ground under it, and jagged fissures out of its edge with a hot seam in each.</summary>
+        private void Crater(in Hit h, float since, float R)
+        {
+            float life = h.Calm ? 0.25f : 0.55f, k = since / life;
+            if (k >= 1f) return;
+            float e = Ease.Out(k), fade = 1f - k * k;
+            var hot = Color.Lerp(h.Accent, Color.white, 0.5f);
+            var at = h.To;
+            mesh.Ring(at, Hole + 4f + R * 0.18f * e, (4f + h.P.Thickness * 1.1f * (1f - k)) * h.Scale, new Color(h.Tint.r, h.Tint.g, h.Tint.b, fade));
+            var ground = at + new Vector2(0f, Hole * 0.95f);
+            mesh.Ring(ground, R * (0.2f + 0.8f * e), (14f * (1f - k) + 2f) * h.Scale, new Color(Shade.r, Shade.g, Shade.b, 0.5f * fade), 0.32f);
+            mesh.Ring(ground, R * (0.35f + 1.3f * e), (8f * (1f - k) + 2f) * h.Scale, new Color(hot.r, hot.g, hot.b, 0.9f * fade), 0.32f);
+            float L = R * 0.75f * Mathf.Min(1f, k * 5f);
+            for (int n = 0; n < 6; n++)
+            {
+                float ang = n * Mathf.PI / 3f + 0.35f + 0.25f * Mathf.Sin(n * 2.3f);
+                var d = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang));
+                var nr = new Vector2(-d.y, d.x);
+                float jag = R * 0.09f * (n % 2 == 0 ? 1f : -1f);
+                pts[0] = at + d * (Hole + 2f);
+                pts[1] = pts[0] + d * (L * 0.4f) + nr * jag;
+                pts[2] = pts[1] + d * (L * 0.35f) - nr * (jag * 1.3f);
+                pts[3] = pts[2] + d * (L * 0.25f) + nr * (jag * 0.6f);
+                for (int m = 0; m < 4; m++) { wid[m] = (8f - 1.8f * m) * h.Scale; alp[m] = fade; }
+                mesh.Ribbon(pts, wid, alp, 4, Shade, new Color(Shade.r, Shade.g, Shade.b, 0.9f), 1.6f);
+                for (int m = 0; m < 4; m++) wid[m] *= 0.4f;
+                mesh.Ribbon(pts, wid, alp, 4, Color.white, new Color(hot.r, hot.g, hot.b, 1f), 1.4f);
+            }
+        }
+
+        /// <summary>A magic burst in the hit's element: a thick soft band of it swelling round the portrait (not over it),
+        /// a bright ring racing out and petals of light, more of them for a many-cast weapon.</summary>
+        private void Bloom(in Hit h, float since, float R)
+        {
+            float life = h.Calm ? 0.25f : 0.5f, k = since / life;
+            if (k >= 1f) return;
+            float e = Ease.Out(k), fade = 1f - k * k;
+            var tint = h.Tint;
+            var hot = Color.Lerp(tint, Color.white, 0.5f);
+            var at = h.To;
+            mesh.Ring(at, Hole + R * (0.15f + 0.35f * e), R * 0.4f * (1f - 0.6f * k), new Color(tint.r, tint.g, tint.b, 0.75f * fade));
+            mesh.Ring(at, Hole + R * (0.2f + 0.9f * e), (5f * (1f - k) + 2f) * h.Scale, new Color(hot.r, hot.g, hot.b, fade));
+            int rays = 8 + 4 * (h.P.Count - 1);
+            for (int n = 0; n < rays; n++)
+            {
+                float ang = n * Mathf.PI * 2f / rays + 0.2f, lng = n % 2 == 0 ? 1f : 0.6f;
+                var d = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang));
+                var p0 = at + d * (Hole + R * 0.5f * e * lng);
+                mesh.Streak(p0, d, R * 0.7f * lng * (1f - k), 10f * h.Scale, new Color(tint.r, tint.g, tint.b, fade));
+                mesh.Streak(p0, d, R * 0.45f * lng * (1f - k), 3.5f * h.Scale, new Color(1f, 1f, 1f, fade));
+            }
         }
 
         private void DrawMark(in Hit h, float since, float R)
