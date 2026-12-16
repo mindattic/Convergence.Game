@@ -20,8 +20,7 @@ namespace Convergence.Tests
         {
             var db = Mini();
             var gob = db.Classes["goblin"];
-            gob.PlatePips = plate;
-            gob.PlateUnyielding = unyielding;
+            gob.Plate(plate, unyielding);
             gob.BaseStats.Vitality = 60;
             gob.DropTable = null;
             db.Buffs["shredded"] = Real.Buffs["shredded"];

@@ -20,7 +20,7 @@ namespace Convergence.Tests
             db.Buffs["shredded"] = Real.Buffs["shredded"];
             db.Abilities["ripper_flay"] = Real.Ability("ripper_flay");
             var gob = db.Classes["goblin"];
-            gob.PlatePips = plate;
+            gob.Plate(plate);
             gob.BaseStats.Vitality = vit;
             gob.DropTable = null;
             gob.Heavy = heavy;

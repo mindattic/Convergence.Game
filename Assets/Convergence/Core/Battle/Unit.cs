@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Convergence.Core.Content;
 
 namespace Convergence.Core.Battle
@@ -184,12 +185,29 @@ namespace Convergence.Core.Battle
         public string CorpseOf;
         /// <summary>Player actions until a corpse rots away.</summary>
         public int DecayIn;
-        /// <summary>Armor plate (§13.5, GG-T3224): pips left on the plate and its full count; 0 = none or broken. Each blow
-        /// that lands from the plated side knocks one pip off, whatever its damage.</summary>
-        public int PlatePips, PlatePipsMax;
-        /// <summary>The side the unit faces (a cardinal unit vector): its plate is on this side.</summary>
+        /// <summary>Armor plate walls (§13.5, GG-T3286), each on a side relative to <see cref="Facing"/>; empty = no plate.
+        /// Each blow that lands on a standing wall's edge knocks one pip off it, whatever its damage.</summary>
+        public List<ArmorWall> Walls = new List<ArmorWall>();
+        /// <summary>The side the unit faces (a cardinal unit vector): its walls turn with it.</summary>
         public Coord Facing = new Coord(0, 1);
-        public bool HasPlate => PlatePips > 0;
+        /// <summary>Does any wall still stand?</summary>
+        public bool HasPlate => Walls.Exists(w => w.Standing);
+        /// <summary>Pips left over every wall, and their full count (0 = no plate).</summary>
+        public int PlatePips => Walls.Sum(w => w.Pips);
+        public int PlatePipsMax => Walls.Sum(w => w.Max);
+        /// <summary>The absolute edge <paramref name="side"/> is on today (GG-T3286).</summary>
+        public Coord EdgeOf(PlateSide side) => ArmorWalls.Edge(Facing, side);
+        /// <summary>The standing wall on absolute <paramref name="edge"/>, or null when that side is open or broken.</summary>
+        public ArmorWall WallOn(Coord edge) => Walls.Find(w => w.Standing && EdgeOf(w.Side) == edge);
+        /// <summary>Puts a whole wall on <paramref name="side"/> (setup from the class, or a runtime wall such as Raise
+        /// Shield), replacing any wall already there.</summary>
+        public ArmorWall AddWall(PlateSide side, int pips, bool unyielding)
+        {
+            Walls.RemoveAll(w => w.Side == side);
+            var wall = new ArmorWall { Side = side, Pips = pips, Max = pips, Unyielding = unyielding };
+            Walls.Add(wall);
+            return wall;
+        }
         /// <summary>For remains: the class and level that rise when its turn arrives.</summary>
         public string RisesAs;
         public int RisesLevel;
@@ -465,6 +483,8 @@ namespace Convergence.Core.Battle
             u.GearResist = new Dictionary<DamageType, float>(GearResist);
             u.SetBonuses = new List<SetBonusDef>(SetBonuses);
             u.RecruitMarks = new HashSet<string>(RecruitMarks);
+            u.Walls = new List<ArmorWall>(Walls.Count);
+            foreach (var w in Walls) u.Walls.Add(w.Clone());
             u.Gear = new Dictionary<EquipmentSlot, EquippedPiece>();
             foreach (var kv in Gear) u.Gear[kv.Key] = kv.Value.Clone();
             return u;

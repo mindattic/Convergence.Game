@@ -16,7 +16,7 @@ namespace Convergence.Tests
         private static ContentDb Plated(int pips)
         {
             var db = Mini();
-            db.Classes["goblin"].PlatePips = pips;
+            db.Classes["goblin"].Plate(pips);
             db.Classes["goblin"].BaseStats.Vitality = 60;
             db.Classes["goblin"].DropTable = null;
             return db;
@@ -25,9 +25,9 @@ namespace Convergence.Tests
         [Test]
         public void Every_real_plated_class_has_one_to_six_pips()
         {
-            var plated = Real.Classes.Values.Where(c => c.PlatePips > 0).ToList();
+            var plated = Real.Classes.Values.Where(c => c.Plates.Count > 0).ToList();
             Assert.That(plated, Is.Not.Empty);
-            foreach (var c in plated) Assert.That(c.PlatePips, Is.InRange(1, 6), c.Id);
+            foreach (var c in plated) foreach (var w in c.Plates) Assert.That(w.Pips, Is.InRange(1, 6), c.Id);
         }
 
         [Test]
@@ -81,7 +81,7 @@ namespace Convergence.Tests
         public void An_unyielding_plate_clangs_for_zero_pips()
         {
             var db = Plated(4);
-            db.Classes["goblin"].PlateUnyielding = true;
+            db.Classes["goblin"].Unyield();
             var (s, _) = Battle(db, Stage(("goblin", 2, 3), ("tank", 0, 0)), ("knight", 2, 4), ("cleric", 2, 0));
             var gob = s.Units.Single(u => u.Def.Id == "goblin");
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((2, 1), (2, 2)) });
@@ -93,7 +93,7 @@ namespace Convergence.Tests
         public void Validation_rejects_more_than_six_pips()
         {
             var db = Plated(7);
-            Assert.That(ContentLoader.Validate(db).Any(p => p.Contains("PlatePips 7 out of range")), Is.True);
+            Assert.That(ContentLoader.Validate(db).Any(p => p.Contains("Pips 7 out of range")), Is.True);
         }
 
         // ── GG-T3225: strike counts and spill ──
@@ -242,7 +242,7 @@ namespace Convergence.Tests
         public void An_unyielding_plate_counts_one_clang_per_blow_not_per_strike()
         {
             var db = Armed(4);
-            db.Classes["goblin"].PlateUnyielding = true;
+            db.Classes["goblin"].Unyield();
             var (s, ev, gob, knight) = KnightBlow(db, "test_dagger");
             var clang = ev.OfType<PlateHitEvent>().Single(p => p.AttackerId == knight.Id);
             Assert.That(clang.Amount, Is.EqualTo(0));

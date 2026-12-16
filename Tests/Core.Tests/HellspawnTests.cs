@@ -95,7 +95,7 @@ namespace Convergence.Tests
             Assert.That(scales.Trigger.On, Is.EqualTo(TriggerOn.OnAttackedDirect));
             Assert.That(scales.Trigger.Effects.Single().Buff, Is.EqualTo("burning"));
             Assert.That(scales.Trigger.Effects.Single().Who, Is.EqualTo(EffectTarget.Attacker));
-            Assert.That(Real.Classes["hellspawn04"].PlatePips, Is.GreaterThan(0), "a scaled front");
+            Assert.That(Real.Classes["hellspawn04"].Pips(), Is.GreaterThan(0), "a scaled front");
             Assert.That(Real.Classes["hellspawn02"].Abilities, Does.Contain("lifesteal"), "the drinker drinks");
         }
     }

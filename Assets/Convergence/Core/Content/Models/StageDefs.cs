@@ -117,7 +117,7 @@ namespace Convergence.Core.Content
     /// back. Either trigger ends the battle; at least one is set (0 = unused).</summary>
     public sealed class WithdrawDef
     {
-        /// <summary>Front blows clanged off an unyielding plate (<see cref="ClassDef.PlateUnyielding"/>) before the party falls back.</summary>
+        /// <summary>Front blows clanged off an unyielding plate (<see cref="PlateDef.Unyielding"/>) before the party falls back.</summary>
         public int AfterPlateClangs;
         /// <summary>Party turns ended before the party falls back.</summary>
         public int AfterTurns;

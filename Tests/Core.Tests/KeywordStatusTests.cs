@@ -68,7 +68,7 @@ namespace Convergence.Tests
         public void Shredded_chips_the_plate_from_behind_where_a_blow_never_could()
         {
             var db = WithShred();
-            db.Classes["goblin"].PlatePips = 5;
+            db.Classes["goblin"].Plate(5);
             db.Classes["goblin"].BaseStats.Vitality = 60;
             db.Classes["goblin"].DropTable = null;
             // The goblin faces the knight below it; the mage casts from behind.
@@ -84,7 +84,7 @@ namespace Convergence.Tests
             Assert.That(ev.Any(e => e is PlateHitEvent ph && ph.UnitId == gob.Id && ph.Amount == chip && ph.AttackerId == m.Id), Is.True);
             Assert.That(gob.PlatePips, Is.EqualTo(before - chip));
 
-            gob.PlatePips = 1; // the last sliver: the next shred breaks it off
+            gob.Walls[0].Pips = 1; // the last sliver: the next shred breaks it off
             var ev2 = Shred(s, m, gob);
             Assert.That(ev2.Any(e => e is PlateBrokenEvent pb && pb.UnitId == gob.Id), Is.True);
             Assert.That(gob.HasPlate, Is.False);

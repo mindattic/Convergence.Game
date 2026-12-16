@@ -102,7 +102,7 @@ namespace Convergence.Tests
             var k = Real.Abilities["brass_knuckles"];
             Assert.That(k.Trigger.On, Is.EqualTo(TriggerOn.OnLandedHit));
             Assert.That(k.Trigger.Effects.Single().Buff, Is.EqualTo("slowed"));
-            Assert.That(Real.Classes["minotaur02"].PlatePips, Is.GreaterThan(0), "a thick front");
+            Assert.That(Real.Classes["minotaur02"].Pips(), Is.GreaterThan(0), "a thick front");
             Assert.That(Real.Classes["minotaur02"].Brain, Is.EqualTo(Brain.Guardian), "paid to stand in front of the crew");
         }
 

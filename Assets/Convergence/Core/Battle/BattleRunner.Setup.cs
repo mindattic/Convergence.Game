@@ -449,7 +449,7 @@ namespace Convergence.Core.Battle
             float hpScale = BattleConfig.EnemyHpScale * BattleEngine.PartyScale(S) * (S.Stage != null && S.Stage.IsTest ? 1f : DifficultyTable.At(S.Difficulty).EnemyHp);
             u.MaxHp = Math.Max(1, (int)Math.Round(Formulas.MaxHp(u.Effective, u.Level) * hpScale));
             u.Hp = u.MaxHp;
-            if (def.PlatePips > 0) u.PlatePips = u.PlatePipsMax = def.PlatePips; // GG-T3224: no level or difficulty scaling
+            foreach (var p in def.Plates) u.AddWall(p.Side, p.Pips, p.Unyielding); // GG-T3224: no level or difficulty scaling
             if (!AddUnit(u)) return null;
             if (u.PlatePipsMax > 0) FaceTarget(u, false);
             var entry = new TimelineEntry { Id = S.NextEntryId++, Kind = TimelineKind.Turn, OwnerId = u.Id };

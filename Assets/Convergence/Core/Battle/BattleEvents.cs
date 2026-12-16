@@ -843,12 +843,16 @@ namespace Convergence.Core.Battle
     {
         public int UnitId; public int AttackerId; public int Amount; public int Left; public int Max;
         public PlateSource Source; public int Strikes; public string AbilityId;
+        /// <summary>GG-T3286: the wall struck, and its absolute edge when it was struck.</summary>
+        public PlateSide Side; public Coord Edge;
         public override string ToString() => $"Plate hit {UnitId} -{Amount}/{Strikes} {Source} ({Left}/{Max})";
     }
 
     public sealed class PlateBrokenEvent : BattleEvent
     {
         public int UnitId; public int AttackerId;
+        /// <summary>GG-T3286: the wall that broke, and its absolute edge when it broke.</summary>
+        public PlateSide Side; public Coord Edge;
         public override string ToString() => $"Plate broken on {UnitId}";
     }
 
@@ -857,6 +861,8 @@ namespace Convergence.Core.Battle
     public sealed class PlateShatteredEvent : BattleEvent
     {
         public int UnitId; public int AttackerId; public string AbilityId; public int Left;
+        /// <summary>GG-T3286: the wall shattered, and its absolute edge when it shattered.</summary>
+        public PlateSide Side; public Coord Edge;
         public override string ToString() => $"Plate shattered on {UnitId} by {AbilityId} ({Left})";
     }
 

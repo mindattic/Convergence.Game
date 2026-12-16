@@ -124,7 +124,7 @@ namespace Convergence.App
             tileSize = tile;
             // GG-T3226: a solid steel wall on the plated edge, one stud per pip (lit steel standing, a dark socket once
             // knocked off); an unyielding plate is the darker, heavier wall.
-            plateUnyielding = u.Def != null && u.Def.PlateUnyielding;
+            plateUnyielding = u.Walls.Exists(w => w.Unyielding);
             plates = new VisualElement { name = "plates-" + u.Id, pickingMode = PickingMode.Ignore };
             plates.style.position = Position.Absolute;
             plates.style.left = plates.style.top = 0;

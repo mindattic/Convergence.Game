@@ -515,10 +515,11 @@ namespace Convergence.Core.Battle
         private bool PlateAbsorbs(Unit target, Unit attacker, ref int damage, int strikes, string abilityId)
         {
             if (!target.HasPlate || attacker == null || attacker.Team == target.Team || damage <= 0) return false;
-            if (!PlateGuards(target, StruckSide(target, attacker))) return false;
+            var wall = target.WallOn(StruckSide(target, attacker));
+            if (wall == null) return false;
             strikes = Math.Max(1, strikes);
-            int spare = strikes - StripPips(target, attacker.Id, strikes, PlateSource.Strike, abilityId, false);
-            if (target.HasPlate || spare <= 0) return true;
+            int spare = strikes - StripPips(target, wall, attacker.Id, strikes, PlateSource.Strike, abilityId, false);
+            if (wall.Standing || spare <= 0) return true;
             damage = Math.Max(1, (int)Math.Round(damage * (float)spare / strikes));
             return false;
         }
@@ -530,27 +531,29 @@ namespace Convergence.Core.Battle
 
         /// <summary>GG-T3230 (GG-T3275, owner: "the whole point of armor is that it protects a side"): does a plate wall stand
         /// on <paramref name="side"/> of <paramref name="u"/>? Every plate rule (strikes, Sundering Blow, Sunder) asks here, so
-        /// nothing reaches a plate from an open side. Today a plate has one wall, on its facing.</summary>
-        public static bool PlateGuards(Unit u, Coord side) => u.HasPlate && side == u.Facing;
+        /// nothing reaches a plate from an open side. GG-T3286: a standing wall on that edge.</summary>
+        public static bool PlateGuards(Unit u, Coord side) => u.WallOn(side) != null;
 
-        /// <summary>GG-T2069: does <paramref name="u"/> wear an unyielding plate (only a ShattersPlate ability breaks it)?</summary>
-        public static bool Unyielding(Unit u) => u.HasPlate && u.Def != null && u.Def.PlateUnyielding;
+        /// <summary>GG-T2069: does <paramref name="u"/> wear a standing unyielding wall (only a ShattersPlate ability breaks
+        /// it)?</summary>
+        public static bool Unyielding(Unit u) => u.Walls.Exists(w => w.Standing && w.Unyielding);
 
         /// <summary>GG-T3225: every pip a plate loses comes off here. Knocks up to <paramref name="count"/> pips off and emits a
-        /// <see cref="PlateHitEvent"/>, then <see cref="PlateBrokenEvent"/> and the callout at 0. An unyielding plate loses
-        /// none unless <paramref name="breaksUnyielding"/> (a 0 clang; a blow's clang counts once toward a scripted
+        /// <paramref name="wall"/> and emits a <see cref="PlateHitEvent"/>, then <see cref="PlateBrokenEvent"/> and the
+        /// callout at 0. An unyielding wall loses none unless <paramref name="breaksUnyielding"/> (a 0 clang; a blow's clang counts once toward a scripted
         /// withdrawal, GG-T2070). Returns the pips removed.</summary>
-        private int StripPips(Unit target, int attackerId, int count, PlateSource source, string abilityId, bool breaksUnyielding)
+        private int StripPips(Unit target, ArmorWall wall, int attackerId, int count, PlateSource source, string abilityId, bool breaksUnyielding)
         {
-            if (!target.HasPlate || count <= 0) return 0;
-            bool clang = !breaksUnyielding && Unyielding(target);
-            int removed = clang ? 0 : Math.Min(count, target.PlatePips);
+            if (wall == null || !wall.Standing || count <= 0) return 0;
+            bool clang = !breaksUnyielding && wall.Unyielding;
+            int removed = clang ? 0 : Math.Min(count, wall.Pips);
             if (clang && source == PlateSource.Strike) S.Results.PlateClangs++; // GG-T3230: a Sundering Blow's hit counts its blow
-            target.PlatePips -= removed;
-            Emit(new PlateHitEvent { UnitId = target.Id, AttackerId = attackerId, Amount = removed, Left = target.PlatePips, Max = target.PlatePipsMax, Source = source, Strikes = count, AbilityId = abilityId });
-            if (target.PlatePips == 0)
+            wall.Pips -= removed;
+            var edge = target.EdgeOf(wall.Side);
+            Emit(new PlateHitEvent { UnitId = target.Id, AttackerId = attackerId, Amount = removed, Left = wall.Pips, Max = wall.Max, Source = source, Strikes = count, AbilityId = abilityId, Side = wall.Side, Edge = edge });
+            if (!wall.Standing)
             {
-                Emit(new PlateBrokenEvent { UnitId = target.Id, AttackerId = attackerId });
+                Emit(new PlateBrokenEvent { UnitId = target.Id, AttackerId = attackerId, Side = wall.Side, Edge = edge });
                 Callout(source == PlateSource.Shatter ? "armor-shatters" : "armor-breaks-off", target.Id, ("name", Ref(target)));
             }
             return removed;
@@ -558,11 +561,11 @@ namespace Convergence.Core.Battle
 
         /// <summary>GG-T2069 (§13.5): a ShattersPlate ability breaks the plate outright, unyielding or not. GG-T3230: only
         /// struck from the plated side (the caller checks <see cref="PlateGuards"/>).</summary>
-        private void ShatterPlate(Unit target, Unit attacker, string abilityId)
+        private void ShatterPlate(Unit target, ArmorWall wall, Unit attacker, string abilityId)
         {
-            if (!target.HasPlate) return;
-            Emit(new PlateShatteredEvent { UnitId = target.Id, AttackerId = attacker.Id, AbilityId = abilityId, Left = target.PlatePips });
-            StripPips(target, attacker.Id, target.PlatePips, PlateSource.Shatter, abilityId, true);
+            if (wall == null || !wall.Standing) return;
+            Emit(new PlateShatteredEvent { UnitId = target.Id, AttackerId = attacker.Id, AbilityId = abilityId, Left = wall.Pips, Side = wall.Side, Edge = target.EdgeOf(wall.Side) });
+            StripPips(target, wall, attacker.Id, wall.Pips, PlateSource.Shatter, abilityId, true);
         }
 
         /// <summary>An armored unit turns its plate toward the hero it wants.</summary>

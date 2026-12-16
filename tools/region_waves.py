@@ -55,7 +55,7 @@ def power(cls, level):
         return 0.0
     s = stats_at(cls, level)
     hp = 12 + s["Vitality"] * 5 + level
-    plate = (cls.get("PlatePips") or 0) * PLATE_PIP_HP
+    plate = sum(w.get("Pips", 0) for w in cls.get("Plates") or []) * PLATE_PIP_HP
     fp = cls.get("Footprint") or {}
     area = max(1, int(fp.get("W", 1) or 1) * int(fp.get("H", 1) or 1))
     return (hp + plate) * max(s["Strength"], s["Intelligence"]) / 100.0 * area

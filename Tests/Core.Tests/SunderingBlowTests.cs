@@ -18,8 +18,7 @@ namespace Convergence.Tests
         {
             var db = Mini();
             var gob = db.Classes["goblin"];
-            gob.PlatePips = plate;
-            gob.PlateUnyielding = unyielding;
+            gob.Plate(plate, unyielding);
             gob.BaseStats.Vitality = 60;
             gob.DropTable = null;
             db.Abilities["sundering_blow"] = new AbilityDef { Id = "sundering_blow", Name = "Sundering Blow", Kind = AbilityKind.Skill, CooldownTurns = 3, BaseDamage = 6, SunderPips = 3, AdjacentOnly = true, DamageType = DamageType.Physical, Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly };

@@ -6,6 +6,19 @@ namespace Convergence.Core.Content
     // Plain data definitions deserialized from Assets/Convergence/Resources/Content/*.json.
     // Property names are the JSON keys (PascalCase); enums serialize as strings.
 
+    /// <summary>A side of a unit relative to the way it faces (§13.5, GG-T3286): Right is its own right hand.</summary>
+    public enum PlateSide { Front, Right, Back, Left }
+
+    /// <summary>One armor plate wall of a class (§13.5, GG-T3286): its side, its pips (1..6), and whether it is unyielding
+    /// (GG-T2069: an ordinary blow on it clangs for 0 and nothing dents it, Shredded's chip included; only an ability with
+    /// <see cref="AbilityDef.ShattersPlate"/> takes it off).</summary>
+    public sealed class PlateDef
+    {
+        public PlateSide Side;
+        public int Pips;
+        public bool Unyielding;
+    }
+
     /// <summary>Neutral (GG-T132): a recruitable bystander on the board — neither side fights it or counts it; a hero who
     /// meets its <see cref="RecruitableDef.Conditions"/> and talks to it flips it to Hero (a guest ally).</summary>
     public enum Team { Hero, Enemy, Neutral }
@@ -345,13 +358,10 @@ namespace Convergence.Core.Content
         public int DeathBurst;
         /// <summary>Enemy targeting personality (§14.1).</summary>
         public Targeting Targeting = Targeting.Auto;
-        /// <summary>Armor plate pips on the side it faces (§13.5, GG-T3224), 1..6; 0 = none. Each blow from that side knocks
-        /// one pip off instead of hurting the body; no level or difficulty scaling, so a soldier is always 3 knocks.</summary>
-        public int PlatePips;
-        /// <summary>GG-T2069 (§13.5): the plate is unyielding: an ordinary blow from the plated side clangs for 0 and nothing
-        /// dents it (Shredded's chip included); only an ability with <see cref="AbilityDef.ShattersPlate"/> takes it off.
-        /// Needs PlatePips.</summary>
-        public bool PlateUnyielding;
+        /// <summary>Armor plate walls (§13.5, GG-T3286), each on a side relative to the way the unit faces; empty = no plate.
+        /// Each blow that lands on a wall's side knocks one pip off it instead of hurting the body; no level or difficulty
+        /// scaling, so a soldier is always 3 knocks.</summary>
+        public List<PlateDef> Plates = new List<PlateDef>();
         /// <summary>Movement / decision style (§14.6).</summary>
         public Brain Brain = Brain.Hunter;
         /// <summary>Straight-line attack reach for the Ranged archetype (1 = melee only).</summary>

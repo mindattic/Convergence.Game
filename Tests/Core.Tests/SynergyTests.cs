@@ -426,7 +426,7 @@ namespace Convergence.Tests
         private static ContentDb Plated(int plate = 5)
         {
             var db = Mini();
-            db.Classes["goblin"].PlatePips = plate;
+            db.Classes["goblin"].Plate(plate);
             db.Classes["goblin"].BaseStats.Vitality = 60;
             db.Classes["goblin"].DropTable = null;
             return db;

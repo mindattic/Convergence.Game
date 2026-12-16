@@ -692,7 +692,7 @@ namespace Convergence.Core.Bot
         {
             int dx = at.X - o.Pos.X, dy = at.Y - o.Pos.Y;
             var side = Math.Abs(dx) > Math.Abs(dy) || (Math.Abs(dx) == Math.Abs(dy) && o.Facing.X != 0) ? new Coord(Math.Sign(dx), 0) : new Coord(0, Math.Sign(dy));
-            return side == o.Facing;
+            return o.WallOn(side) != null;
         }
 
         /// <summary>True while <paramref name="o"/> charges a spell that would lower the party's tempo (a Chronomancer's Drag),

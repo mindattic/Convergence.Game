@@ -224,7 +224,7 @@ namespace Convergence.App
         /// opens the Plate glossary card with the live pips and facing.</summary>
         public static VisualElement PlateRow(VisualElement parent, Unit u, string classes, Color color)
         {
-            bool unyielding = u.Def != null && u.Def.PlateUnyielding;
+            bool unyielding = u.Walls.Exists(w => w.Unyielding);
             string side = UiText.Get(u.Facing.Y > 0 ? "hud/side/down" : u.Facing.Y < 0 ? "hud/side/up" : u.Facing.X > 0 ? "hud/side/right" : "hud/side/left");
             var row = Ui.El("row", parent);
             row.name = "plate-row";

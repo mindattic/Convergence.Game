@@ -323,8 +323,9 @@ namespace Convergence.Core.Battle
                 bool payoff = !friend && a.BonusVsBuffs.Exists(t.HasBuff); // GG-T1220: read before this hit thaws or lays a status
                 if ((a.ShattersPlate || a.SunderPips > 0) && !friend && PlateGuards(t, StruckSide(t, caster))) // GG-T3230: the struck side's wall only
                 {
-                    if (a.ShattersPlate) ShatterPlate(t, caster, a.Id); // GG-T2069: before the hit, so it lands on the body
-                    else StripPips(t, caster.Id, a.SunderPips, PlateSource.Sunder, a.Id, false); // then its hit meets what is left
+                    var wall = t.WallOn(StruckSide(t, caster));
+                    if (a.ShattersPlate) ShatterPlate(t, wall, caster, a.Id); // GG-T2069: before the hit, so it lands on the body
+                    else StripPips(t, wall, caster.Id, a.SunderPips, PlateSource.Sunder, a.Id, false); // then its hit meets what is left
                 }
                 if (deals && a.DamageType == DamageType.Fire)
                 {

@@ -223,8 +223,11 @@ namespace Convergence.Core.Battle
                     o["brain"] = u.Def.Brain.ToString();
                     o["remains"] = u.IsRemains;
                     if (u.IsCorpse) { o["corpseOf"] = u.CorpseOf; o["decayIn"] = u.DecayIn; }
-                    if (u.PlatePipsMax > 0) { o["plate"] = u.PlatePips; o["plateMax"] = u.PlatePipsMax; o["facing"] = new JArray(u.Facing.X, u.Facing.Y); }
-                    if (u.PlatePipsMax > 0 && u.Def.PlateUnyielding) o["plateUnyielding"] = true; // GG-T2069
+                    if (u.Walls.Count > 0)
+                    {
+                        o["walls"] = new JArray(u.Walls.Select(w => new JObject { ["side"] = w.Side.ToString(), ["pips"] = w.Pips, ["max"] = w.Max, ["unyielding"] = w.Unyielding })); // GG-T3286
+                        o["facing"] = new JArray(u.Facing.X, u.Facing.Y);
+                    }
                 }
                 if (turn != null) { o["turnU"] = Math.Round(BattleEngine.BarU(s, turn), 4); o["stun"] = turn.StunTicks; o["in_recovery"] = BattleEngine.InRecovery(turn); o["recover_seconds"] = Math.Round(Math.Max(0, turn.RecoverTicks) / (double)BattleConfig.TicksPerSecond, 2); }
                 if (cast != null) o["casting"] = new JObject { ["ability"] = cast.AbilityId, ["u"] = Math.Round(BattleEngine.BarU(s, cast), 4), ["target"] = cast.TargetUnitId };

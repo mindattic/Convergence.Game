@@ -1724,7 +1724,7 @@
     "SnakeSegments": 0,
     "Brain": "Commander",
     "Remains": "corpse",
-    "PlatePips": 4
+    "Plates": [{ "Side": "Front", "Pips": 4 }]
   },
   {
     "Id": "collector",
@@ -1842,8 +1842,7 @@
     "SnakeSegments": 0,
     "Brain": "Sentinel",
     "Remains": "corpse",
-    "PlatePips": 4,
-    "PlateUnyielding": true
+    "Plates": [{ "Side": "Front", "Pips": 4, "Unyielding": true }]
   },
   {
     "Id": "moorcaptain",
@@ -1927,7 +1926,7 @@
     "SnakeSegments": 0,
     "Brain": "Commander",
     "Remains": "corpse",
-    "PlatePips": 4
+    "Plates": [{ "Side": "Front", "Pips": 4 }]
   },
   {
     "Id": "ceramicknight00",
@@ -2049,7 +2048,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "ceramicknight01",
@@ -2172,7 +2171,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "ceramicknight02",
@@ -2295,7 +2294,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "ceramicknight03",
@@ -2418,7 +2417,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "ceramicknight04",
@@ -2541,7 +2540,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "ceramicknight05",
@@ -2664,7 +2663,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "ceramicknight06",
@@ -2787,7 +2786,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "chromaninja",
@@ -10041,7 +10040,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Kiter",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "mechaarmor01",
@@ -10161,7 +10160,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Kiter",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "mechaarmor02",
@@ -10281,7 +10280,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Kiter",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "ward_engine",
@@ -15759,7 +15758,7 @@
     "SnakeSegments": 0,
     "Brain": "Duelist",
     "Remains": "corpse",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "soldier01",
@@ -15876,7 +15875,7 @@
     "SnakeSegments": 0,
     "Brain": "Duelist",
     "Remains": "corpse",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "soldier02",
@@ -15992,7 +15991,7 @@
     "SnakeSegments": 0,
     "Brain": "Duelist",
     "Remains": "corpse",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "soldier03",
@@ -16108,7 +16107,7 @@
     "SnakeSegments": 0,
     "Brain": "Duelist",
     "Remains": "corpse",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "speedster",
@@ -18107,7 +18106,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "templar01",
@@ -18224,7 +18223,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "templar02",
@@ -18342,7 +18341,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "templar03",
@@ -18459,7 +18458,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "templar04",
@@ -18577,7 +18576,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "templar05",
@@ -18694,7 +18693,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "thief",
@@ -19962,7 +19961,7 @@
       "sleep"
     ],
     "Brain": "Relentless",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "undead00",
@@ -24168,7 +24167,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "lich",
@@ -25020,7 +25019,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "heavytrooper03",
@@ -25269,7 +25268,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Commander",
-    "PlatePips": 4
+    "Plates": [{ "Side": "Front", "Pips": 4 }]
   },
   {
     "Id": "wraithknight01",
@@ -25391,7 +25390,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Sentinel",
-    "PlatePips": 5,
+    "Plates": [{ "Side": "Front", "Pips": 5 }],
     "Remains": "gravestone"
   },
   {
@@ -26234,7 +26233,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "PlatePips": 4,
+    "Plates": [{ "Side": "Front", "Pips": 4 }],
     "Remains": "corpse"
   },
   {
@@ -26967,7 +26966,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Relentless",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "holdwright",
@@ -27083,7 +27082,7 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "holdram",
@@ -27199,7 +27198,7 @@
     "SnakeSegments": 0,
     "Brain": "Berserker",
     "Remains": "corpse",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "holdmarksman",
@@ -27315,7 +27314,7 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "AttackRange": 3,
     "OnDeathRule": [
       {
@@ -27440,7 +27439,7 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "AttackRange": 3
   },
   {
@@ -27557,7 +27556,7 @@
     "SnakeSegments": 0,
     "Brain": "Relentless",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "RuleImmune": [
       "shard-strike"
     ],
@@ -27684,7 +27683,7 @@
     "SnakeSegments": 0,
     "Brain": "Skirmisher",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "OnDeathRule": [
       {
         "Kind": "Schedule",
@@ -27808,7 +27807,7 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "anchorhulk",
@@ -27924,7 +27923,7 @@
     "SnakeSegments": 0,
     "Brain": "Sluggish",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "RuleImmune": [
       "anchor-pull"
     ]
@@ -28043,7 +28042,7 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "AttackRange": 3
   },
   {
@@ -28161,7 +28160,7 @@
     "Brain": "Skirmisher",
     "OnHitBuff": "wet",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "RuleImmune": [
       "rising-tide"
     ]
@@ -28280,7 +28279,7 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "AttackRange": 3
   },
   {
@@ -28397,7 +28396,7 @@
     "SnakeSegments": 0,
     "Brain": "Sluggish",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "OnDeathRule": [
       {
         "Kind": "MarkTiles",
@@ -28536,7 +28535,7 @@
     "SnakeSegments": 0,
     "Brain": "Burrower",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "TrailRule": [
       {
         "Kind": "MarkTiles",
@@ -28663,7 +28662,7 @@
     "SnakeSegments": 0,
     "Brain": "Ambusher",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "RuleImmune": [
       "crackingfloor"
     ],
@@ -28790,7 +28789,7 @@
     "SnakeSegments": 0,
     "Brain": "Berserker",
     "Remains": "corpse",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "lampsnuffer",
@@ -28906,7 +28905,7 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "AttackRange": 3
   },
   {
@@ -29022,7 +29021,7 @@
     "SnakeSegments": 0,
     "Brain": "Stalker",
     "Remains": "corpse",
-    "PlatePips": 3,
+    "Plates": [{ "Side": "Front", "Pips": 3 }],
     "OnDeathRule": [
       {
         "Kind": "MarkTiles",
@@ -29148,7 +29147,7 @@
     "SnakeSegments": 0,
     "Brain": "Medic",
     "Remains": "corpse",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "duskmimic",
@@ -29264,7 +29263,7 @@
     "SnakeSegments": 0,
     "Brain": "Ambusher",
     "Remains": "corpse",
-    "PlatePips": 3
+    "Plates": [{ "Side": "Front", "Pips": 3 }]
   },
   {
     "Id": "mockingecho",
@@ -30444,7 +30443,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "PlatePips": 5
+    "Plates": [{ "Side": "Front", "Pips": 5 }]
   },
   {
     "Id": "rabbit00",

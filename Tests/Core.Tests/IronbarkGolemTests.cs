@@ -18,7 +18,7 @@ namespace Convergence.Tests
             var g = Real.Classes[Golem];
             Assert.That(g.Team, Is.EqualTo(Team.Enemy));
             Assert.That(g.Heavy, Is.True, "immovable without Float");
-            Assert.That(g.PlatePips, Is.EqualTo(5), "plated like a templar: five pips (GG-T3224)");
+            Assert.That(g.Pips(), Is.EqualTo(5), "plated like a templar: five pips (GG-T3224)");
             Assert.That(g.HasTag("Sentient"), Is.False, "mindless: it never pincers, it out-trades");
             Assert.That(g.BaseStats.Strength, Is.GreaterThan(Real.Classes["treegolem06"].BaseStats.Strength));
             Assert.That(g.Abilities, Does.Contain("counter_attack"), "trading blows with it costs");
