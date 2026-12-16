@@ -36,6 +36,9 @@ namespace Convergence.Core.Battle
                 case DevCheat.HealParty:
                     foreach (var h in S.Living(Team.Hero)) Heal(h, h.MaxHp - h.Hp, null);
                     break;
+                case DevCheat.DropShard:
+                    DevDropShard();
+                    break;
             }
         }
     }

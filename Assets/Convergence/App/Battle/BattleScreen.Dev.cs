@@ -59,6 +59,7 @@ namespace Convergence.App
             Row("Kill all enemies", "", "pause-dev-kill", () => Engine(DevCheat.KillAllEnemies));
             Row("Win battle", "", "pause-dev-win", () => { if (!DevWin()) App.Toast("This battle can't be won from here"); });
             Row("Full heal party", "", "pause-dev-heal", () => Engine(DevCheat.HealParty));
+            Row("Drop a Somnolith shard", "", "pause-dev-shard", () => Engine(DevCheat.DropShard)); // GG-T3111
             Row("Fill mana", "", "pause-dev-mana", () => DevGiveMana(DevFillOrbs));
             float speed = Tween.Speed;
             int at = Array.FindIndex(DevOptions.CheatSpeeds, v => Math.Abs(v - speed) < 0.01f);

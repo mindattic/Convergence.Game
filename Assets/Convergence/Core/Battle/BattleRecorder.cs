@@ -18,11 +18,11 @@ namespace Convergence.Core.Battle
     public sealed class BattleRecorder
     {
         /// <summary>The record format's version, written as "schema"; bump it when a field is added.</summary>
-        public const int SchemaVersion = 8;
+        public const int SchemaVersion = 9;
 
-        /// <summary>The battle rules a record was made under. 4 (GG-T2141): multi-pick and direction aims. 3 (GG-T1926): one party mana pool (§3.1.0). 2 (GG-T1812):
+        /// <summary>The battle rules a record was made under. 5 (GG-T3111): Somnolith shards replace the power sites. 4 (GG-T2141): multi-pick and direction aims. 3 (GG-T1926): one party mana pool (§3.1.0). 2 (GG-T1812):
         /// per-spell mana meters. A record without it was made under the shared orb bank (1).</summary>
-        public const int RulesVersion = 4;
+        public const int RulesVersion = 5;
         public const string RulesVersionKey = "rulesVersion";
 
         /// <summary>A record made under older rules: shown as it was, never re-simulated (§3.1.0).</summary>
@@ -57,6 +57,7 @@ namespace Convergence.Core.Battle
                 ["difficulty"] = setup?.Difficulty ?? 0, // the dial (GG-T309); 0 = unscaled
                 [CommandCodec.TurnModeKey] = CommandCodec.EncodeTurnMode(s.TurnMode), // §2.13 (GG-T767): a replay reproduces it
                 ["startMana"] = setup?.StartMana ?? 0,
+                ["shardRegion"] = setup?.ShardRegion ?? 0, // §14.26 (GG-T3111): a replay drops the same shards
                 ["party"] = new JArray(s.Units.Where(u => u.IsHero).Select(u => new JObject
                 {
                     ["id"] = u.Id, ["class"] = u.Def.Id, ["role"] = u.Def.Role, ["level"] = u.Level, ["maxHp"] = u.MaxHp,
@@ -231,6 +232,7 @@ namespace Convergence.Core.Battle
             })),
             ["pickups"] = new JArray(s.Pickups.Select(p => new JObject { ["id"] = p.PickupId, ["x"] = p.At.X, ["y"] = p.At.Y, ["left"] = p.ActionsLeft })),
             ["traps"] = new JArray(s.Traps.Select(t => new JObject { ["id"] = t.TrapId, ["x"] = t.At.X, ["y"] = t.At.Y })),
+            ["shards"] = new JArray(s.Shards.Select(sh => new JObject { ["id"] = sh.Id, ["x"] = sh.At.X, ["y"] = sh.At.Y, ["landed"] = sh.Landed, ["left"] = sh.TurnsLeft })), // §14.26 (GG-T3111)
             ["blocks"] = new JArray(s.Blocks.Select(b => new JArray(b.X, b.Y))),
             ["amplifier"] = s.Amplifier.HasValue ? new JArray(s.Amplifier.Value.X, s.Amplifier.Value.Y) : null,
             ["amplifierCharge"] = s.AmplifierCharge,

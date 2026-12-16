@@ -657,7 +657,7 @@ namespace Convergence.App
                     if (u.Id != heroId && shove.IsShoved(u.Id) && board.Units.TryGetValue(u.Id, out var sv))
                         App.StartCoroutine(Tween.Pop(sv.Root, 1.1f, 0.2f));
             }
-            string power = PowerSiteNote(pv, heroId, shove); // GG-T2442
+            string power = ShardNote(pv, heroId); // GG-T3111 (BIBLE §14.26)
             if (pv.Pincers.Count == 0)
             {
                 int foes = shove.Displaced.Count(d => d.IsEnemy);
@@ -682,28 +682,18 @@ namespace Convergence.App
             ShowBanner(banner);
         }
 
-        /// <summary>GG-T2442 (BIBLE §14.26): what the drop does with power sites, for the drag banner: a leyline pincer's
-        /// bonus, the dragged hero landing on a site, a foe shoved off one. "" when the drop touches none.</summary>
-        private string PowerSiteNote(MovePreview pv, int heroId, ShovePreview shove)
+        /// <summary>GG-T3111 (BIBLE §14.26): what the drop does with the Somnolith shards, for the drag banner: a pincer aligned
+        /// with one (a Shard Strike), else the dragged hero landing on one, or under a telegraphed one. "" when the drop touches none.</summary>
+        private string ShardNote(MovePreview pv, int heroId)
         {
-            if (State.PowerSites.Count == 0) return "";
-            foreach (var p in pv.Pincers)
-            {
-                if (!pv.Positions.TryGetValue(p.A.Id, out var a) || !pv.Positions.TryGetValue(p.B.Id, out var b)) continue;
-                if (PowerSites.SharedLeyline(State, p.A, a, p.B, b) != null)
-                    return $"Leyline pincer +{Mathf.RoundToInt(BattleConfig.PowerLeylinePincerBonus * 100f)}%";
-            }
+            if (State.Shards.Count == 0) return "";
+            int strikes = Shards.PreviewStrikes(State, pv).Count;
+            if (strikes > 0) return $"Shard Strike{(strikes > 1 ? $" ×{strikes}" : "")} +{Mathf.RoundToInt(BattleConfig.ShardStrikeBonus * 100f)}%";
             var hero = State.UnitById(heroId);
-            if (hero != null && pv.Positions.TryGetValue(heroId, out var at) && PowerSites.Under(State, hero, at) is PowerSiteDef site)
-            {
-                int pct = Mathf.RoundToInt((site.Kind == PowerSiteKind.Place ? BattleConfig.PowerPlaceBonus : BattleConfig.PowerLeylineBonus) * 100f);
-                return $"{(site.Kind == PowerSiteKind.Place ? "Place of power" : "Leyline")}: skills and spells +{pct}%";
-            }
-            foreach (var d in shove.Displaced)
-            {
-                if (!d.IsEnemy || !(State.UnitById(d.UnitId) is Unit foe)) continue;
-                if (PowerSites.StandValue(State, foe, d.From) > PowerSites.StandValue(State, foe, d.To)) return $"Knocks the {foe.Name} off its power site";
-            }
+            if (hero != null && pv.Positions.TryGetValue(heroId, out var at) && Shards.Under(State, hero, at) != null)
+                return $"On a shard: skills and spells +{Mathf.RoundToInt(BattleConfig.ShardCastBonus * 100f)}%";
+            if (hero != null && pv.Positions.TryGetValue(heroId, out var under) && Shards.TelegraphedUnder(State, hero, under) != null)
+                return "A shard falls here next turn!";
             return "";
         }
 

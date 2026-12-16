@@ -29,7 +29,7 @@ namespace Convergence.Core.Battle
             S.Purse = Math.Max(0, setup.Purse);
             S.WandererSpec = setup.Wanderer;
             S.Bounties = setup.Bounties == null ? new List<BountyMark>() : setup.Bounties.ConvertAll(b => b.Clone()); // GG-T431
-            S.PowerSites = PowerSites.Spawn(S, setup.PowerSiteRoll); // §14.26 (GG-T2441): before anyone stands anywhere
+            S.ShardRegion = Math.Max(0, setup.ShardRegion); // §14.26 (GG-T3111)
             int i = 0;
             foreach (var spec in setup.Party)
             {
@@ -49,6 +49,8 @@ namespace Convergence.Core.Battle
                 foreach (var id in startProtected) { var h = S.UnitById(id); if (h != null) ApplyBuff(h, prot, prot.Duration); }
             RegionBattleStart(); // GG-T359: the stage's region rules come into play before wave 1 spawns
             SpawnWave(0);
+            ShardsTurnBegins(first: true); // §14.26 (GG-T3111): the first party turn may telegraph a shard
+            if (setup.ForceShard && S.Shards.Count == 0) DevDropShard();
             // GG-T1083 (§2.13.3): under HeroTimeline the battle opens on the first hero's own turn (heroes open each wave).
             if (TurnRules.HeroesOnTimeline(S)) AdvanceUntilHeroTurn();
         }

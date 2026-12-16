@@ -40,6 +40,16 @@ namespace Convergence.Meta
             return spec;
         }
 
+        /// <summary>§14.26 (GG-T3111): the campaign region (1-based) a stage belongs to, by the theme that lists it, else its
+        /// own theme; 1 when neither is a campaign region. Somnolith shards fall more often the further it is.</summary>
+        public static int ShardRegion(ContentDb c, StageDef stage)
+        {
+            var themes = c.Campaign.Themes;
+            int i = themes.FindIndex(t => t != null && t.Stages.Contains(stage.Id));
+            if (i < 0) i = themes.FindIndex(t => t != null && string.Equals(t.Id, stage.Theme, StringComparison.OrdinalIgnoreCase));
+            return Math.Max(0, i) + 1;
+        }
+
         public static BattleSetup Build(ContentDb c, SaveData s, string stageId, int seed, int difficulty = DifficultyTable.Neutral,
             TurnMode profileTurnMode = TurnModes.Default) =>
             Build(c, s, c.Stage(stageId), seed, difficulty, profileTurnMode);
@@ -69,7 +79,7 @@ namespace Convergence.Meta
                 // Rested and the Mana Casks.
                 StartMana = (crucible || drill ? 0 : TravelRules.StartMana(s) + CampRestService.WellRestedMana(s)) + (int)CaravanUpgrades.Value(c, s, "mana_casks"),
                 TurnMode = TurnModeSetting.Resolve(s, profileTurnMode), // §2.13 (GG-T773): the save's lock, else the profile's
-                PowerSiteRoll = !crucible && !drill, // §14.26 (GG-T2441): a campaign battle may roll a place of power
+                ShardRegion = crucible || drill ? 0 : ShardRegion(c, stage), // §14.26 (GG-T3111): Somnolith shards fall by region
             };
             foreach (var h in s.Roster) setup.ExcludedGuests.Add(h.ClassId);
             foreach (var g in s.LostGuests) if (Permadeath.IsLost(s, g)) setup.ExcludedGuests.Add(g);

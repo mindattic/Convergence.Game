@@ -75,10 +75,12 @@ namespace Convergence.Core.Battle
         public int Difficulty = DifficultyTable.Neutral;
         /// <summary>The turn mode (§2.13, GG-T767): who on the party may act, and when. Default <see cref="TurnMode.PartyWindow"/>.</summary>
         public TurnMode TurnMode = TurnMode.PartyWindow;
-        /// <summary>GG-T2432 (§14.26): a stage with no authored power sites may roll one place of power
-        /// (<see cref="BattleConfig.PowerSiteChance"/>). The campaign's battles set it (<c>BattleFactory</c>); a hand-built
-        /// setup (a test, a preview) leaves it off, so its board is exactly what it authored.</summary>
-        public bool PowerSiteRoll;
+        /// <summary>GG-T3111 (§14.26): the campaign region (1..8) whose odds drop Somnolith shards (<see cref="Shards.Chance"/>);
+        /// 0 = none. <c>BattleFactory</c> sets it for every battle but the drills and the Crucible; a hand-built setup (a
+        /// test, a preview) leaves it 0, so its board is exactly what it authored.</summary>
+        public int ShardRegion;
+        /// <summary>Dev (GG-T3111): telegraph a shard on the first turn whatever the odds, for screenshots and checks.</summary>
+        public bool ForceShard;
         /// <summary>Points granted to the party mana pool before wave 1 (§3.1.0): mana carried on the road, Mana Casks and
         /// Well Rested; past <see cref="BattleConfig.PartyManaCapacity"/> they are lost.</summary>
         public int StartMana;
@@ -425,9 +427,14 @@ namespace Convergence.Core.Battle
 
         public bool IsBlock(Coord c) => Blocks.Contains(c);
 
-        /// <summary>Places of power and leylines (§14.26, GG-T2441), set once at setup (<see cref="PowerSites.Spawn"/>).
-        /// Immutable during a battle, so clones share it.</summary>
+        /// <summary>GG-T3112 removes this: the retired power sites, always empty, kept only so the board view compiles.</summary>
         public List<PowerSiteDef> PowerSites = new List<PowerSiteDef>();
+
+        /// <summary>Somnolith shards on the board (§14.26, GG-T3111), telegraphed and landed, in drop order.</summary>
+        public List<Shard> Shards = new List<Shard>();
+        public int NextShardId;
+        /// <summary>The setup's <see cref="BattleSetup.ShardRegion"/>.</summary>
+        public int ShardRegion;
 
         /// <summary>Region rules in play (GG-T359): painted tiles, anchors, flags. A blocking tile state is a block too.</summary>
         public RegionState Region = new RegionState();
@@ -537,6 +544,7 @@ namespace Convergence.Core.Battle
             s.Tempo = new List<TempoEffect>(Tempo.Count);
             foreach (var t in Tempo) s.Tempo.Add(t.Clone());
             s.Region = Region.Clone();
+            s.Shards = Shards.ConvertAll(sh => sh.Clone());
             return s;
         }
 

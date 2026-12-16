@@ -314,7 +314,7 @@ namespace Convergence.Core.Battle
             foreach (var t in targets) resolved.Targets.Add(t.Id);
             Emit(resolved);
             if (targets.Count == 0) { if (a.RuleEffects.Count == 0) Announce("Missed!", caster.Id); return; } // a board-only ability (GG-T359) misses nobody
-            float power = 1f + PowerBoost(caster, a); // §14.26 (GG-T2441): cast from a place of power or a leyline
+            float power = 1f + ShardBoost(caster, a); // §14.26 (GG-T3111): a hero's cast from a Somnolith shard
 
             // A beneficial buff on a foe-targeting ability is the caster's own (War Stomp/Battle Cry taunt, Opening Jab
             // empowers the next strike), granted once per cast however many foes are caught (GG-T266).
@@ -759,7 +759,6 @@ namespace Convergence.Core.Battle
         private void TrampleVictims(Unit caster, AbilityDef a, List<Unit> victims)
         {
             bool landed = false;
-            float power = 1f + PowerBoost(caster, a, charge: true); // §14.26 (GG-T2441): a charge loosed from a power site
             foreach (var v in victims)
             {
                 if (!v.Alive) continue;
@@ -774,7 +773,6 @@ namespace Convergence.Core.Battle
                     continue;
                 }
                 int dmg = roll.Damage + (roll.Hit == HitKind.Miss ? 0 : Formulas.SpellDamage(a, v, false));
-                if (power > 1f) dmg = (int)Math.Round(dmg * power);
                 int hpBefore = v.Hp;
                 Damage(v, dmg, caster, roll.Hit, a.DamageType);
                 if (roll.Hit != HitKind.Miss) { landed = true; SkillWound(caster, a, v, hpBefore); } // GG-T2686 (§34.7.1)

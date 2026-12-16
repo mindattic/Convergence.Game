@@ -243,20 +243,38 @@ namespace Convergence.Core.Battle
         /// (<see cref="BattleSetup.Cohesion"/>).</summary>
         public const float PincerDamagePerCohesionTier = 0.03f;
 
-        // ── Places of power and leylines (§14.26, GG-T2441) ─────────────────────────
-        /// <summary>A skill or spell cast by a unit standing on a place of power deals and heals this much more.</summary>
-        public const float PowerPlaceBonus = 0.25f;
-        /// <summary>…on a leyline, this much more (weaker than a place).</summary>
-        public const float PowerLeylineBonus = 0.10f;
-        /// <summary>…plus this when the ability's damage type is the site's school.</summary>
-        public const float PowerSchoolBonus = 0.15f;
-        /// <summary>A pincer whose two attackers both stand on the same leyline: both ends' blows deal this much more.</summary>
-        public const float PowerLeylinePincerBonus = 0.20f;
-        /// <summary>A campaign battle on a stage with no authored sites rolls one place of power this often…</summary>
-        public const float PowerSiteChance = 0.25f;
-        /// <summary>…on a free tile of these rows (the no-man's-land between the starts), inclusive.</summary>
-        public const int PowerSiteRollMinRow = 2;
-        public const int PowerSiteRollMaxRow = 5;
+        // ── Somnolith shards (§14.26, GG-T3111) ───────────────────────────────────────
+        /// <summary>The chance a party turn of a campaign battle telegraphs a shard, in region 1…</summary>
+        public const float ShardChanceBase = 0.08f;
+        /// <summary>…plus this for each region past the first (region 8: 0.36).</summary>
+        public const float ShardChancePerRegion = 0.04f;
+        /// <summary>The campaign's regions; a higher index plays as the last.</summary>
+        public const int ShardRegions = 8;
+        /// <summary>Shards on the board at once, telegraphed ones included.</summary>
+        public const int ShardMaxOnBoard = 2;
+        /// <summary>The rows a shard is telegraphed on (the no-man's-land between the starts), inclusive.</summary>
+        public const int ShardMinRow = 2;
+        public const int ShardMaxRow = 5;
+        /// <summary>Party turns a landed shard stays before it dissolves.</summary>
+        public const int ShardLifetime = 3;
+        /// <summary>A landing shard crushes whoever stands on its tile for this share of its max HP (it can kill)…</summary>
+        public const float ShardCrushDamage = 0.60f;
+        /// <summary>…and a multi-tile unit (a 2x2 boss) touching the tile for this share.</summary>
+        public const float ShardCrushBossDamage = 0.15f;
+        /// <summary>A Shard Strike's bonus hit on each pincered foe: this fraction of what the pincer's blows dealt it.</summary>
+        public const float ShardStrikeBonus = 0.5f;
+        /// <summary>A hero's Skill or Spell resolved from a shard deals and heals this much more.</summary>
+        public const float ShardCastBonus = 0.25f;
+        /// <summary>HeroBot: the worth of a hero ending a move on a shard (about a third of a pincer)…</summary>
+        public const float ShardStandValue = 3f;
+        /// <summary>…and of a pincer aligned with one (the Shard Strike), on top of the pincer's own worth.</summary>
+        public const float ShardStrikeValue = 6f;
+        /// <summary>HeroBot: the cost of leaving a hero under a telegraphed shard (a heavy penalty)…</summary>
+        public const float ShardCrushAvoidValue = 40f;
+        /// <summary>…and the worth of shoving a foe under one.</summary>
+        public const float ShardCrushShoveValue = 8f;
+        /// <summary>EnemyPlanner: what a foe's step costs when it ends under a telegraphed shard, so it steps off when it can.</summary>
+        public const float ShardFoeAvoidValue = 30f;
         /// <summary>GG-T1309: from this cohesion tier with the attacker it would support, a supporter reaches
         /// <see cref="BondedReachBonus"/> tiles further along the chain (<see cref="Rules.PincerDetector.FindSupporters"/>).</summary>
         public const int BondedReachTier = 3;

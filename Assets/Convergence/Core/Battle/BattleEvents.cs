@@ -994,14 +994,56 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"HazardLanded {EventId} #{EntryId}";
     }
 
-    /// <summary>§14.26 (GG-T2441): a power site boosted <see cref="UnitId"/>'s action: its ability (<see cref="AbilityId"/>)
-    /// cast from a place of power or a leyline, or, <see cref="Pincer"/>, its pincer blows with both ends on one leyline
-    /// (<see cref="PartnerId"/> the other end). <see cref="Percent"/> is the bonus; <see cref="SchoolMatch"/> when the
-    /// ability's type is the site's school. Emitted before the boosted hits, for the callout and the log.</summary>
-    public sealed class PowerBoostEvent : BattleEvent
+    /// <summary>§14.26 (GG-T3111): a Somnolith shard is telegraphed on <see cref="At"/>: a shadow and a crack of light; it
+    /// lands at the start of the party turn <see cref="LandsInTurns"/> from now. <see cref="Seed"/> varies its look.</summary>
+    public sealed class ShardTelegraphedEvent : BattleEvent
     {
-        public int UnitId; public int PartnerId = -1; public string AbilityId; public PowerSiteKind Kind; public DamageType? School;
-        public int SiteIndex; public int Percent; public bool SchoolMatch; public bool Pincer;
-        public override string ToString() => $"PowerBoost {UnitId} {Kind} +{Percent}%{(Pincer ? " pincer" : "")}";
+        public int ShardId; public Coord At; public int LandsInTurns; public int Seed;
+        public override string ToString() => $"ShardTelegraphed #{ShardId} {At}";
+    }
+
+    /// <summary>§14.26 (GG-T3111): a shard struck the board on <see cref="At"/>, the tile it was telegraphed on, and stays
+    /// <see cref="TurnsLeft"/> party turns. A <see cref="ShardCrushedEvent"/> follows for whoever stood there.</summary>
+    public sealed class ShardLandedEvent : BattleEvent
+    {
+        public int ShardId; public Coord At; public int TurnsLeft; public int Seed;
+        public override string ToString() => $"ShardLanded #{ShardId} {At}";
+    }
+
+    /// <summary>§14.26 (GG-T3111): the shard landing on <see cref="At"/> crushed <see cref="VictimId"/> for
+    /// <see cref="Damage"/>; a survivor is shoved to <see cref="ShovedTo"/> (null: it dies, is a 2x2 boss that stays, or has
+    /// nowhere to go). Its <see cref="DamagedEvent"/> or death, then its <see cref="DisplacedEvent"/>, follow.</summary>
+    public sealed class ShardCrushedEvent : BattleEvent
+    {
+        public int ShardId; public Coord At; public int VictimId; public int Damage; public Coord? ShovedTo;
+        public override string ToString() => $"ShardCrushed #{ShardId} {VictimId} -{Damage}{(ShovedTo is Coord c ? $" ->{c}" : "")}";
+    }
+
+    /// <summary>One foe's bonus hit in a <see cref="ShardStrikeEvent"/>.</summary>
+    public sealed class ShardHit { public int TargetId; public int Amount; }
+
+    /// <summary>§14.26 (GG-T3111): a hero pincer aligned with the shard on <see cref="At"/> shattered it into a Shard Strike:
+    /// the pincer's two ends, the <see cref="Percent"/> of their blows each foe takes again, and the hits, emitted before
+    /// their <see cref="DamagedEvent"/>s. The shard is gone.</summary>
+    public sealed class ShardStrikeEvent : BattleEvent
+    {
+        public int ShardId; public Coord At; public int Attacker1Id; public int Attacker2Id; public int Percent;
+        public List<ShardHit> Hits = new List<ShardHit>();
+        public override string ToString() => $"ShardStrike #{ShardId} {Attacker1Id}+{Attacker2Id} x{Hits.Count}";
+    }
+
+    /// <summary>§14.26 (GG-T3111): <see cref="UnitId"/>'s Skill or Spell (<see cref="AbilityId"/>) resolved from the shard on
+    /// <see cref="At"/> and gains <see cref="Percent"/>; the shard stays. Emitted before the boosted hits.</summary>
+    public sealed class ShardBoostEvent : BattleEvent
+    {
+        public int UnitId; public string AbilityId; public int ShardId; public Coord At; public int Percent;
+        public override string ToString() => $"ShardBoost {UnitId} +{Percent}%";
+    }
+
+    /// <summary>§14.26 (GG-T3111): the shard on <see cref="At"/> dissolved, its time run out.</summary>
+    public sealed class ShardExpiredEvent : BattleEvent
+    {
+        public int ShardId; public Coord At;
+        public override string ToString() => $"ShardExpired #{ShardId} {At}";
     }
 }

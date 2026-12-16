@@ -1,0 +1,437 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Bot;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
+using NUnit.Framework;
+using static Convergence.Tests.TestKit;
+
+namespace Convergence.Tests
+{
+    /// <summary>Falling Somnolith shards (BIBLE 14.26, GG-T3111): the odds by region and none without one, the telegraph and
+    /// the landing a turn later, the nearest free tile when the target is taken, the lifetime, the cap of two, a pincer's
+    /// alignment, the Shard Strike and the cast boost. Written, not run.</summary>
+    public class ShardTests
+    {
+        private static Unit Enemy(BattleState s, string cls) => s.Units.First(u => u.Def.Id == cls && u.Alive);
+
+        private static (BattleState s, List<BattleEvent> ev) ShardBattle(int region, int seed = 7, bool force = false)
+        {
+            var setup = new BattleSetup { Stage = Stage(("tank", 5, 0)), Seed = seed, UnlockedSlots = 5, ShardRegion = region, ForceShard = force };
+            setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(0, 7) });
+            setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(5, 7) });
+            var ev = new List<BattleEvent>();
+            var s = BattleEngine.Create(Mini(), setup, ev);
+            return (s, ev);
+        }
+
+        /// <summary>Guards until one party turn boundary passes; the events of those commands.</summary>
+        private static List<BattleEvent> EndTurn(BattleState s)
+        {
+            var all = new List<BattleEvent>();
+            int turns = s.Results.TurnsEnded;
+            for (int i = 0; i < 8 && !s.IsOver && s.Results.TurnsEnded == turns; i++)
+                all.AddRange(BattleEngine.Apply(s, new ShieldCommand()));
+            Assert.That(s.Results.TurnsEnded, Is.GreaterThan(turns), "a party turn passed");
+            return all;
+        }
+
+        private static Shard Landed(BattleState s, int x, int y)
+        {
+            var sh = new Shard { Id = s.NextShardId++, At = new Coord(x, y), Landed = true, TurnsLeft = BattleConfig.ShardLifetime, Seed = 1 };
+            s.Shards.Add(sh);
+            return sh;
+        }
+
+        // ── spawn ──────────────────────────────────────────────────────────────
+
+        [Test]
+        public void The_odds_rise_by_region_and_are_nil_without_one()
+        {
+            Assert.That(Shards.Chance(0), Is.EqualTo(0f), "a drill or the Crucible");
+            Assert.That(Shards.Chance(1), Is.EqualTo(BattleConfig.ShardChanceBase));
+            Assert.That(Shards.Chance(8), Is.EqualTo(BattleConfig.ShardChanceBase + 7 * BattleConfig.ShardChancePerRegion).Within(1e-5f));
+            for (int r = 1; r < 8; r++) Assert.That(Shards.Chance(r + 1), Is.GreaterThan(Shards.Chance(r)));
+            Assert.That(Shards.Chance(12), Is.EqualTo(Shards.Chance(8)), "past the last region plays as the last");
+        }
+
+        [Test]
+        public void No_shard_falls_in_a_battle_without_a_region()
+        {
+            for (int seed = 1; seed <= 40; seed++)
+            {
+                var (s, ev) = ShardBattle(0, seed);
+                for (int t = 0; t < 4 && !s.IsOver; t++) ev.AddRange(EndTurn(s));
+                Assert.That(ev.OfType<ShardTelegraphedEvent>(), Is.Empty, $"seed {seed}");
+                Assert.That(s.Shards, Is.Empty);
+            }
+        }
+
+        [Test]
+        public void A_late_region_drops_shards_on_free_middle_tiles_and_never_more_than_two()
+        {
+            int dropped = 0;
+            for (int seed = 1; seed <= 30; seed++)
+            {
+                var (s, ev) = ShardBattle(8, seed);
+                for (int t = 0; t < 6 && !s.IsOver; t++)
+                {
+                    ev.AddRange(EndTurn(s));
+                    Assert.That(s.Shards.Count, Is.LessThanOrEqualTo(BattleConfig.ShardMaxOnBoard), $"seed {seed} turn {t}");
+                }
+                foreach (var tg in ev.OfType<ShardTelegraphedEvent>())
+                {
+                    dropped++;
+                    Assert.That(tg.At.Y, Is.InRange(BattleConfig.ShardMinRow, BattleConfig.ShardMaxRow));
+                    Assert.That(tg.LandsInTurns, Is.EqualTo(1));
+                }
+            }
+            Assert.That(dropped, Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void The_same_seed_drops_the_same_shards()
+        {
+            List<string> Run()
+            {
+                var (s, ev) = ShardBattle(8, 11);
+                for (int t = 0; t < 5 && !s.IsOver; t++) ev.AddRange(EndTurn(s));
+                return ev.Where(e => e is ShardTelegraphedEvent || e is ShardLandedEvent || e is ShardExpiredEvent).Select(e => e.ToString()).ToList();
+            }
+            Assert.That(Run(), Is.EqualTo(Run()));
+        }
+
+        [Test]
+        public void A_full_board_telegraphs_no_new_shard()
+        {
+            var (s, _) = ShardBattle(8);
+            s.Shards.Clear();
+            Landed(s, 0, 3); Landed(s, 1, 3);
+            for (int t = 0; t < 2 && !s.IsOver; t++)
+                Assert.That(EndTurn(s).OfType<ShardTelegraphedEvent>(), Is.Empty, "two on the board is the cap");
+        }
+
+        // ── telegraph, land, expire ────────────────────────────────────────────
+
+        [Test]
+        public void A_shard_is_telegraphed_then_lands_the_next_party_turn()
+        {
+            var (s, ev) = ShardBattle(0, force: true);
+            var tg = ev.OfType<ShardTelegraphedEvent>().Single();
+            Assert.That(Shards.Free(s, tg.At, s.Shards[0]), Is.True);
+            Assert.That(tg.At.Y, Is.InRange(BattleConfig.ShardMinRow, BattleConfig.ShardMaxRow));
+            Assert.That(s.Shards.Single().Landed, Is.False);
+            Assert.That(Shards.At(s, tg.At), Is.Null, "a telegraphed shard is not on the board yet");
+
+            var land = EndTurn(s).OfType<ShardLandedEvent>().Single();
+            Assert.That(land.ShardId, Is.EqualTo(tg.ShardId));
+            Assert.That(land.TurnsLeft, Is.EqualTo(BattleConfig.ShardLifetime));
+            Assert.That(land.Seed, Is.EqualTo(tg.Seed));
+            Assert.That(s.Shards.Single().Landed, Is.True);
+            Assert.That(Shards.At(s, land.At), Is.Not.Null);
+        }
+
+        /// <summary>A shard telegraphed on <paramref name="at"/>, then a party turn: the landing's events.</summary>
+        private static List<BattleEvent> LandOn(BattleState s, Coord at)
+        {
+            s.Shards.Add(new Shard { Id = s.NextShardId++, At = at, Seed = 1 });
+            return EndTurn(s);
+        }
+
+        [Test]
+        public void A_shard_may_be_telegraphed_on_an_occupied_tile_and_always_lands_on_it()
+        {
+            var (s, _) = ShardBattle(0);
+            var knight = Hero(s, "knight");
+            knight.Pos = new Coord(2, 4);
+            Assert.That(Shards.Free(s, knight.Pos), Is.True, "a unit does not keep a shard off its tile");
+            var land = LandOn(s, new Coord(2, 4)).OfType<ShardLandedEvent>().Single();
+            Assert.That(land.At, Is.EqualTo(new Coord(2, 4)));
+        }
+
+        [Test]
+        public void A_hero_under_a_landing_shard_is_crushed_and_shoved_to_the_nearest_free_tile()
+        {
+            var (s, _) = ShardBattle(0);
+            var knight = Hero(s, "knight");
+            knight.Pos = new Coord(2, 4);
+            knight.Hp = knight.MaxHp;
+            s.Blocks.Add(new Coord(2, 3));
+            int expect = (int)Math.Round(knight.MaxHp * BattleConfig.ShardCrushDamage);
+            var ev = LandOn(s, new Coord(2, 4));
+            var crush = ev.OfType<ShardCrushedEvent>().Single();
+            Assert.That(crush.VictimId, Is.EqualTo(knight.Id));
+            Assert.That(crush.Damage, Is.EqualTo(expect));
+            Assert.That(crush.ShovedTo, Is.EqualTo(new Coord(1, 4)), "distance 1: the lower row is a block, so the lower column");
+            var hit = ev.OfType<DamagedEvent>().First(d => d.TargetId == knight.Id);
+            Assert.That(ev.IndexOf(hit), Is.GreaterThan(ev.IndexOf(crush)));
+            Assert.That(hit.Note, Is.EqualTo("Shard crush"));
+            Assert.That(knight.Pos, Is.EqualTo(new Coord(1, 4)));
+            Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == knight.Id && d.To == new Coord(1, 4)), Is.True);
+            Assert.That(Shards.At(s, new Coord(2, 4)), Is.Not.Null, "the shard embeds");
+        }
+
+        [Test]
+        public void A_foe_under_a_landing_shard_is_crushed()
+        {
+            var (s, _) = ShardBattle(0);
+            var tank = Enemy(s, "tank");
+            var at = tank.Pos;
+            int hp = tank.Hp;
+            var crush = LandOn(s, at).OfType<ShardCrushedEvent>().Single();
+            Assert.That(crush.VictimId, Is.EqualTo(tank.Id));
+            Assert.That(crush.Damage, Is.EqualTo((int)Math.Round(tank.MaxHp * BattleConfig.ShardCrushDamage)));
+        }
+
+        [Test]
+        public void A_lethal_crush_kills_and_shoves_nobody()
+        {
+            var (s, _) = ShardBattle(0);
+            var knight = Hero(s, "knight");
+            knight.Pos = new Coord(2, 4);
+            knight.Hp = 1;
+            var ev = LandOn(s, new Coord(2, 4));
+            var crush = ev.OfType<ShardCrushedEvent>().Single();
+            Assert.That(crush.ShovedTo, Is.Null);
+            Assert.That(knight.Alive, Is.False);
+            Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == knight.Id), Is.False);
+        }
+
+        [Test]
+        public void A_two_by_two_boss_touching_the_tile_takes_the_boss_share_and_stays()
+        {
+            var setup = new BattleSetup { Stage = Stage(("boss", 2, 2)), Seed = 7, UnlockedSlots = 5 };
+            setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(0, 7) });
+            var s = BattleEngine.Create(Mini(), setup, new List<BattleEvent>());
+            var boss = Enemy(s, "boss");
+            var pos = boss.Pos;
+            var crush = LandOn(s, new Coord(pos.X + 1, pos.Y + 1)).OfType<ShardCrushedEvent>().Single();
+            Assert.That(crush.VictimId, Is.EqualTo(boss.Id));
+            Assert.That(crush.Damage, Is.EqualTo((int)Math.Round(boss.MaxHp * BattleConfig.ShardCrushBossDamage)));
+            Assert.That(crush.ShovedTo, Is.Null);
+            Assert.That(boss.Pos, Is.EqualTo(pos), "a 2x2 boss is not shoved");
+        }
+
+        [Test]
+        public void The_bots_keep_heroes_out_from_under_a_telegraphed_shard_and_foes_step_off()
+        {
+            var (s, _) = ShardBattle(0);
+            var knight = Hero(s, "knight");
+            s.Shards.Add(new Shard { Id = s.NextShardId++, At = new Coord(2, 4) });
+            Assert.That(Shards.StandValue(s, knight, new Coord(2, 4)), Is.EqualTo(-BattleConfig.ShardCrushAvoidValue));
+            Assert.That(Shards.TelegraphedUnder(s, knight, new Coord(2, 4)), Is.Not.Null);
+            Assert.That(Shards.TelegraphedUnder(s, knight, new Coord(2, 5)), Is.Null);
+        }
+
+        [Test]
+        public void A_landed_shard_dissolves_after_its_lifetime()
+        {
+            var (s, _) = ShardBattle(0);
+            var sh = Landed(s, 0, 3);
+            for (int t = 1; t < BattleConfig.ShardLifetime; t++)
+            {
+                Assert.That(EndTurn(s).OfType<ShardExpiredEvent>(), Is.Empty);
+                Assert.That(s.Shards, Does.Contain(sh));
+            }
+            var gone = EndTurn(s).OfType<ShardExpiredEvent>().Single();
+            Assert.That(gone.ShardId, Is.EqualTo(sh.Id));
+            Assert.That(s.Shards, Is.Empty);
+        }
+
+        [Test]
+        public void A_clone_owns_its_shards()
+        {
+            var (s, _) = ShardBattle(0);
+            Landed(s, 0, 3);
+            var copy = s.Clone();
+            copy.Shards[0].TurnsLeft = 1;
+            Assert.That(s.Shards[0].TurnsLeft, Is.EqualTo(BattleConfig.ShardLifetime));
+        }
+
+        // ── alignment ──────────────────────────────────────────────────────────
+
+        private static Shard Align(BattleState s, Unit u, (int x, int y) at, (int x, int y) shard)
+        {
+            s.Shards.Clear();
+            Landed(s, shard.x, shard.y);
+            return Shards.AlignedTo(s, u, new Coord(at.x, at.y));
+        }
+
+        [Test]
+        public void An_attacker_level_with_a_shard_and_clear_of_actors_and_walls_is_aligned_at_any_distance()
+        {
+            var (s, _) = ShardBattle(0);
+            var k = Hero(s, "knight");
+            Assert.That(Align(s, k, (1, 3), (1, 3)), Is.Not.Null, "standing on it");
+            Assert.That(Align(s, k, (1, 3), (2, 3)), Is.Not.Null, "beside it");
+            Assert.That(Align(s, k, (0, 3), (5, 3)), Is.Not.Null, "across the row");
+            Assert.That(Align(s, k, (1, 2), (1, 5)), Is.Not.Null, "down the column");
+            Assert.That(Align(s, k, (1, 3), (2, 4)), Is.Null, "diagonal");
+            s.Shards.Clear();
+            s.Shards.Add(new Shard { Id = 99, At = new Coord(2, 3) });
+            Assert.That(Shards.AlignedTo(s, k, new Coord(1, 3)), Is.Null, "a telegraphed shard never aligns");
+        }
+
+        [Test]
+        public void A_unit_or_a_body_between_the_attacker_and_the_shard_breaks_the_line()
+        {
+            var (s, _) = ShardBattle(0);
+            var k = Hero(s, "knight");
+            var cleric = Hero(s, "cleric");
+            cleric.Pos = new Coord(2, 3);
+            Assert.That(Align(s, k, (0, 3), (4, 3)), Is.Null, "an ally between");
+            var tank = Enemy(s, "tank");
+            tank.Pos = new Coord(3, 3);
+            cleric.Pos = new Coord(5, 7);
+            Assert.That(Align(s, k, (0, 3), (4, 3)), Is.Null, "a foe between");
+            tank.Hp = 0;
+            tank.Def.Tags.Add("Corpse");
+            try { Assert.That(Align(s, k, (0, 3), (4, 3)), Is.Null, "a body between"); }
+            finally { tank.Def.Tags.Remove("Corpse"); }
+        }
+
+        [Test]
+        public void A_wall_between_the_attacker_and_the_shard_breaks_the_line_but_floor_things_do_not()
+        {
+            var (s, _) = ShardBattle(0);
+            var k = Hero(s, "knight");
+            s.Traps.Add(new Trap { At = new Coord(2, 3) });
+            Assert.That(Align(s, k, (0, 3), (4, 3)), Is.Not.Null, "a trap does not block");
+            s.Blocks.Add(new Coord(3, 3));
+            Assert.That(Align(s, k, (0, 3), (4, 3)), Is.Null, "a wall does");
+        }
+
+        // ── the Shard Strike ───────────────────────────────────────────────────
+
+        /// <summary>The cleric at (2,3) and the knight walking from (5,3) to (4,3) pincer the tank at (3,3).</summary>
+        private static (BattleState s, List<BattleEvent> ev, Unit tank) Pincer(params Coord?[] shards)
+        {
+            var db = Mini();
+            var (s, _) = Battle(db, Stage(("tank", 3, 3), ("goblin", 0, 0)), ("cleric", 2, 3), ("knight", 5, 3));
+            foreach (var sh in shards) if (sh is Coord c && Shards.At(s, c) == null) Landed(s, c.X, c.Y);
+            var tank = Enemy(s, "tank");
+            var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "knight").Id, Path = P((4, 3)) });
+            Assert.That(ev.OfType<PincerFormedEvent>().Count(), Is.EqualTo(1));
+            return (s, ev, tank);
+        }
+
+        [Test]
+        public void A_plain_pincer_strikes_no_shard()
+        {
+            var (s, ev, _) = Pincer();
+            Assert.That(ev.OfType<ShardStrikeEvent>(), Is.Empty);
+            var (s2, ev2, _) = Pincer(new Coord(3, 5));
+            Assert.That(ev2.OfType<ShardStrikeEvent>(), Is.Empty, "a shard level with neither attacker");
+            Assert.That(s2.Shards.Count, Is.EqualTo(1), "and it stays");
+        }
+
+        [TestCase(4, 3, TestName = "Shard_Strike_from_an_attacker_standing_on_the_shard")]
+        [TestCase(4, 5, TestName = "Shard_Strike_from_a_shard_level_with_an_attacker")]
+        public void An_aligned_pincer_shatters_the_shard_for_half_its_blows_again(int x, int y)
+        {
+            var (s, ev, tank) = Pincer(new Coord(x, y));
+            var strike = ev.OfType<ShardStrikeEvent>().Single();
+            int at = ev.IndexOf(strike);
+            Assert.That(strike.At, Is.EqualTo(new Coord(x, y)));
+            Assert.That(new[] { strike.Attacker1Id, strike.Attacker2Id }, Is.EquivalentTo(new[] { Hero(s, "knight").Id, Hero(s, "cleric").Id }));
+            Assert.That(strike.Percent, Is.EqualTo(50));
+            Assert.That(s.Shards, Is.Empty, "the shard is consumed");
+
+            int blows = ev.Take(at).OfType<DamagedEvent>().Where(d => d.TargetId == tank.Id).Sum(d => d.Amount);
+            var hit = strike.Hits.Single();
+            Assert.That(hit.TargetId, Is.EqualTo(tank.Id));
+            Assert.That(hit.Amount, Is.EqualTo((int)Math.Round(blows * BattleConfig.ShardStrikeBonus)));
+            var bonus = ev.Skip(at).OfType<DamagedEvent>().First(d => d.TargetId == tank.Id);
+            Assert.That(bonus.Note, Is.EqualTo("Shard Strike"));
+        }
+
+        [Test]
+        public void Both_ends_on_one_shard_strike_once_and_on_two_shards_strike_twice()
+        {
+            var (s1, _) = ShardBattle(0);
+            Landed(s1, 0, 4);
+            Assert.That(Shards.Aligned(s1, Hero(s1, "knight"), new Coord(0, 3), Hero(s1, "cleric"), new Coord(0, 5)).Count, Is.EqualTo(1), "one shard both ends see strikes once");
+            var (s, ev, _) = Pincer(new Coord(2, 5), new Coord(4, 1));
+            Assert.That(ev.OfType<ShardStrikeEvent>().Count(), Is.EqualTo(2), "the cleric's column and the knight's column");
+            Assert.That(s.Shards, Is.Empty, "both are consumed");
+            var (s3, ev3, _) = Pincer(new Coord(4, 3), new Coord(2, 3));
+            Assert.That(ev3.OfType<ShardStrikeEvent>().Count(), Is.EqualTo(2), "each end on its own shard");
+        }
+
+        [Test]
+        public void The_preview_and_the_hero_bot_see_a_Shard_Strike()
+        {
+            var (s, _) = Battle(Mini(), Stage(("tank", 3, 3), ("goblin", 0, 0)), ("cleric", 2, 3), ("knight", 5, 3));
+            var knight = Hero(s, "knight");
+            var plain = BattleEngine.PreviewMove(s, knight.Id, P((4, 3)));
+            Assert.That(Shards.PreviewStrikes(s, plain), Is.Empty);
+            Landed(s, 4, 3);
+            var pv = BattleEngine.PreviewMove(s, knight.Id, P((4, 3)));
+            Assert.That(Shards.PreviewStrikes(s, pv).Count, Is.EqualTo(1));
+            Assert.That(HeroBot.ShardValue(s, pv, knight), Is.EqualTo(BattleConfig.ShardStrikeValue + BattleConfig.ShardStandValue));
+        }
+
+        // ── the cast boost ─────────────────────────────────────────────────────
+
+        private static (List<BattleEvent> ev, int damage, Unit knight, BattleState s) Fireball(bool onShard)
+        {
+            var (s, _) = Battle(Mini(), Stage(("tank", 2, 0)), ("knight", 2, 4), ("cleric", 5, 7));
+            if (onShard) Landed(s, 2, 4);
+            var k = Hero(s, "knight");
+            var tank = Enemy(s, "tank");
+            k.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
+            GrantMana(s, 3);
+            var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = new Coord(2, 0) });
+            return (ev, ev.OfType<DamagedEvent>().First(d => d.TargetId == tank.Id && d.SourceId == k.Id).Amount, k, s);
+        }
+
+        private static int FireballDamage(Unit k, float bonus) =>
+            (int)Math.Round(18 * Formulas.CasterPower(Mini().Abilities["fireball"], k) * k.OutgoingDamageMultiplier * (1f + bonus));
+
+        [Test]
+        public void A_spell_cast_off_a_shard_is_not_boosted()
+        {
+            var (ev, damage, k, _) = Fireball(false);
+            Assert.That(ev.OfType<ShardBoostEvent>(), Is.Empty);
+            Assert.That(damage, Is.EqualTo(FireballDamage(k, 0f)));
+        }
+
+        [Test]
+        public void A_spell_cast_from_a_shard_deals_more_and_keeps_the_shard()
+        {
+            var (ev, damage, k, s) = Fireball(true);
+            var boost = ev.OfType<ShardBoostEvent>().Single();
+            Assert.That(boost.UnitId, Is.EqualTo(k.Id));
+            Assert.That(boost.AbilityId, Is.EqualTo("fireball"));
+            Assert.That(boost.Percent, Is.EqualTo(25));
+            Assert.That(boost.At, Is.EqualTo(new Coord(2, 4)));
+            Assert.That(damage, Is.EqualTo(FireballDamage(k, BattleConfig.ShardCastBonus)));
+            Assert.That(ev.IndexOf(boost), Is.LessThan(ev.FindIndex(e => e is DamagedEvent)), "announced before the boosted hit");
+            Assert.That(s.Shards.Count, Is.EqualTo(1), "a cast does not consume the shard");
+        }
+
+        [Test]
+        public void A_foe_draws_nothing_from_a_shard()
+        {
+            var (s, _) = Battle(Mini(), Stage(("tank", 2, 0)), ("knight", 2, 4));
+            var tank = Enemy(s, "tank");
+            Landed(s, 2, 0);
+            Assert.That(Shards.CastBonus(Shards.Under(s, tank), tank, Mini().Abilities["fireball"]), Is.EqualTo(0f));
+            Assert.That(Shards.StandValue(s, tank, tank.Pos), Is.EqualTo(0f));
+        }
+
+        // ── dev ────────────────────────────────────────────────────────────────
+
+        [Test]
+        public void The_dev_cheat_telegraphs_a_shard()
+        {
+            var (s, _) = ShardBattle(0);
+            var ev = BattleEngine.Apply(s, new DevCheatCommand { Cheat = DevCheat.DropShard });
+            Assert.That(ev.OfType<ShardTelegraphedEvent>().Count(), Is.EqualTo(1));
+            Assert.That(s.Shards.Count, Is.EqualTo(1));
+        }
+    }
+}

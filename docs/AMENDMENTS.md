@@ -2196,3 +2196,14 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 - **Why:** nothing has shipped, so there are no old saves or settings to carry forward; the shims only kept dead paths alive.
 - **Gone:** the GG-T973 ability-alias layer and its `MergedInto` stubs (GG-T3031); the retired skill trees and level-up stat points with `BotStatSpend` (GG-T3032); the save-to-account wallet migration, so every save's Diamonds are the bound wallet's (GG-T3030); the LuckyDiamond paywall kind, the look-version theme moves, the difficulty preset mapping and the Bestiary `Scanned` flag (GG-T3036).
 - **BIBLE:** the sections that described them now say they are deleted (§15.1 stat points, §25.6.1 skill trees, the ability-merge slices, Difficulty, menu themes, Bestiary, the paywall hooks and the account wallet); the dated history stays.
+
+## 2026-12-15 — Somnolith shards replace the power sites (owner direction, GG-T3110, GG-T3111)
+
+- Owner, 2026-12-15: shards of the Somnolith fall onto the battlefield, replacing the power circles; aligning with one
+  gives bonus attacks, and they grow more common as the game proceeds. BIBLE §14.26 is rewritten: the leylines, places of
+  power, their roll and `StageDef.PowerSites` are deleted outright (unreleased, no migration).
+- A campaign battle may telegraph a shard each party turn (8% in region 1 rising 4% a region; none in drills or the
+  Crucible; at most two); it lands a turn later on its tile, crushing whoever stands there (60% of max HP, 15% for a 2x2 boss; a survivor is
+  shoved to the nearest free tile), and stays three party turns. A hero pincer with an attacker on it or level with it,
+  with no actor or wall between (like a supporter, any distance), is a Shard Strike (each foe takes 50% of the blows again; the shard is spent); a hero's
+  Skill or Spell cast from it gains +25% and keeps it. Foes ignore shards. Numbers are `BattleConfig` values.

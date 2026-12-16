@@ -163,6 +163,7 @@ namespace Convergence.Core.Battle
                 S.Results.TurnsEnded++;
                 S.Results.ActionsAtTurnEnd = S.Results.ActionsTaken;
                 CheckWithdraw(); // GG-T2070: AfterTurns counts ended turns
+                if (!S.IsOver) ShardsTurnBegins(first: false); // §14.26 (GG-T3111)
             }
             if (!S.IsOver) ReturnControl(newWindow, roundStarted);
             // GG-T1075 (§2.13.3): the active hero fell as its turn opened (a TurnEnd/TurnStart hook, a burn) — the

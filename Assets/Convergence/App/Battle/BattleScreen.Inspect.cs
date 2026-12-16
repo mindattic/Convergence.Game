@@ -274,8 +274,6 @@ namespace Convergence.App
                 examineCard = b => BuildHazardCard(b, he);
             else if (RegionBoard.Sees(mark, Team.Hero))
                 examineCard = b => MarkCard(b, mark);
-            else if (PowerSites.At(State, tile) is PowerSiteDef site) // GG-T2442
-                examineCard = b => PowerSiteCard(b, site);
             else examineNote = "Nothing here: an empty tile.";
             App.Audio.Sfx("ui.click");
             SyncPanel();
