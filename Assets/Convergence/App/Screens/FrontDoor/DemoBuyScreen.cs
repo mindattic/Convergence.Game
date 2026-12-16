@@ -39,7 +39,7 @@ namespace Convergence.App
             shade.style.backgroundColor = Palette.Ink.WithA(0.45f);
 
             var col = Ui.El("fill col", root);
-            Ui.Header("The full game", () => App.Router.Back(), col, out _);
+            Ui.Header(UiText.Get("demo/full-game"), () => App.Router.Back(), col, out _);
             var body = Ui.PageBody(col);
             body.style.justifyContent = Justify.Center;
             var panel = Ui.Panel(body, null, false, "demo-buy");
@@ -47,61 +47,56 @@ namespace Convergence.App
             var title = Ui.Display(GameApp.Title, panel, "shadow gold", false);
             title.name = "demo-buy-title";
             OneLine(title);
-            Tip(title, "Convergence: Descent of Somnolith", "The full game: the whole Long Road, from the moors to the spire.");
+            Tip(title, "title", UiText.Get("demo/title-term"), UiText.Get("demo/title-tip"));
 
             AddLine(panel, 0, "demo-buy-waking");
 
-            Ui.Section("What the demo skipped", panel);
-            foreach (var (name, fact, tip) in Skipped)
+            Ui.Section(UiText.Get("demo/skipped"), panel);
+            foreach (var name in Skipped)
             {
+                var fact = UiText.Get("demo/skipped/" + name);
                 var row = Ui.Para(fact, panel);
                 row.name = "demo-buy-skipped-" + name;
                 OneLine(row);
-                Tip(row, fact, tip);
+                Tip(row, name, fact, UiText.Get("demo/skipped/" + name + "/tip"));
             }
 
             var url = Demo.StoreUrl;
             if (url != null)
             {
-                var buy = Ui.Button("Buy the full game - " + Demo.Price, () => Legal.Open(url), "btn--primary", panel);
+                var buy = Ui.Button(UiText.Get("demo/buy", ("price", Demo.Price)), () => Legal.Open(url), "btn--primary", panel);
                 buy.name = "demo-buy-store";
                 buy.style.alignSelf = Align.FlexEnd; // mobile rules: the primary action sits right
                 Ui.TapTip(buy, new GlossaryEntry
                 {
-                    Id = "demo-buy", Term = "Buy the full game",
-                    Text = "Opens this platform's own store page. One price, " + Demo.Price + ", once.",
+                    Id = "demo-buy", Term = UiText.Get("demo/buy-term"),
+                    Text = UiText.Get("demo/buy-tip", ("price", Demo.Price)),
                 });
             }
             else
             {
-                var soon = Ui.Note("The full game is coming to this store soon.", panel);
+                var soon = Ui.Note(UiText.Get("demo/soon"), panel);
                 soon.name = "demo-buy-soon";
                 OneLine(soon);
                 Ui.NoTip(soon, "plain status line; nothing to explain");
             }
-            var pledge = Ui.Note("No ads. One purchase unlocks the whole game.", panel);
+            var pledge = Ui.Note(UiText.Get("demo/pledge"), panel);
             pledge.name = "demo-buy-pledge";
             OneLine(pledge);
-            Tip(pledge, "One-time price", "Pay once for the whole game. Nothing else is ever sold inside it.");
+            Tip(pledge, "one-time price", UiText.Get("demo/pledge-term"), UiText.Get("demo/pledge-tip"));
 
             AddLine(panel, 1, "demo-buy-pioneer");
 
-            var replay = Ui.MenuRow("Replay a chapter", "Open", () => App.Router.Push(new DemoChapterSelectScreen()), panel);
+            var replay = Ui.MenuRow(UiText.Get("demo/replay"), UiText.Get("common/open"), () => App.Router.Push(new DemoChapterSelectScreen()), panel);
             replay.name = "demo-buy-replay";
             Ui.TapTip(replay, new GlossaryEntry
             {
-                Id = "demo-replay", Term = "Replay a chapter",
-                Text = "Play any of the demo's six chapters again, each from its own start.",
+                Id = "demo-replay", Term = UiText.Get("demo/replay"),
+                Text = UiText.Get("demo/replay-tip"),
             }, true);
         }
 
-        private static readonly (string name, string fact, string tip)[] Skipped =
-        {
-            ("lands", "8 lands", "The demo visits six; the full game crosses all eight, end to end."),
-            ("battles", "80 battles", "Every hand-made battle of the campaign, bosses included."),
-            ("council", "The war council", "Recruit, argue with and lead the council that carries the story."),
-            ("road", "The Long Road, moors to spire", "One journey east, from the Tithe Moors to Halcyon's spire."),
-        };
+        private static readonly string[] Skipped = { "lands", "battles", "council", "road" };
 
         private static void AddLine(VisualElement panel, int index, string name)
         {
@@ -114,8 +109,8 @@ namespace Convergence.App
 
         private static void OneLine(Label l) => l.style.whiteSpace = WhiteSpace.NoWrap; // the shared Marquee scrolls overflow
 
-        private static void Tip(VisualElement el, string term, string text) =>
-            Ui.TapTip(el, new GlossaryEntry { Id = "demo-" + term.ToLowerInvariant(), Term = term, Text = text }, false);
+        private static void Tip(VisualElement el, string id, string term, string text) =>
+            Ui.TapTip(el, new GlossaryEntry { Id = "demo-" + id, Term = term, Text = text }, false);
     }
 
     /// <summary>GG-T2917: Replay a chapter. One row per chapter of the demo storyline (<see cref="Demo.Segments"/>);
@@ -128,7 +123,7 @@ namespace Convergence.App
         {
             LivingBackdrop.FrontDoor(root);
             var col = Ui.El("fill col", root);
-            Ui.Header("Chapters", () => App.Router.Back(), col, out _);
+            Ui.Header(UiText.Get("demo/chapters"), () => App.Router.Back(), col, out _);
             var list = Ui.ListPanel(Ui.PageBody(col), null, "demo-chapters-list");
             var storyline = Demo.Storyline;
             var chapters = Demo.Segments;
@@ -138,12 +133,12 @@ namespace Convergence.App
                 if (ch == null) continue;
                 var land = App.Content.Campaign.Themes.Find(t => t?.Id == ch.Region)?.Name ?? ch.Region;
                 int number = i + 1;
-                var row = Ui.MenuRow($"Chapter {number}: {land}", "Play", () => StorylineRunner.Play(ch, storyline), list);
+                var row = Ui.MenuRow(UiText.Get("demo/chapter", ("n", number), ("land", land)), UiText.Get("common/play"), () => StorylineRunner.Play(ch, storyline), list);
                 row.name = "demo-chapter-" + ch.Id;
                 Ui.TapTip(row, new GlossaryEntry
                 {
-                    Id = "demo-chapter-" + ch.Id, Term = $"Chapter {number}: {land}",
-                    Text = "Play this chapter from its start, with its own party and gear.",
+                    Id = "demo-chapter-" + ch.Id, Term = UiText.Get("demo/chapter", ("n", number), ("land", land)),
+                    Text = UiText.Get("demo/chapter-tip"),
                 }, true);
             }
         }

@@ -59,8 +59,8 @@ namespace Convergence.App
         {
             LivingBackdrop.FrontDoor(root);
             var col = Ui.El("fill col", root);
-            Ui.Header("Choose Your Party", () => App.Router.Back(), col, out _);
-            var hint = Ui.Para($"Pick {PartySize} to set out with; more heroes join along the road. Tap a hero to preview, tap again to lock in.", col, "dim");
+            Ui.Header(UiText.Get("charselect/title"), () => App.Router.Back(), col, out _);
+            var hint = Ui.Para(UiText.Get("charselect/hint", ("n", PartySize)), col, "dim");
             hint.name = "charselect-hint"; // the how-to lives here, not in the grid title (GG-T403)
             hint.style.unityTextAlign = TextAnchor.MiddleCenter;
 
@@ -73,7 +73,7 @@ namespace Convergence.App
             revealPanel.style.minHeight = Size.PortraitH + 2 * Kit.PadY;
             Fit.Center(revealPanel);
 
-            lockBtn = RowIcon.IconButton("Lock in", RowKind.Confirm, LockInHighlighted, "btn--primary", col);
+            lockBtn = RowIcon.IconButton(UiText.Get("charselect/lock-in"), RowKind.Confirm, LockInHighlighted, "btn--primary", col);
             lockBtn.style.alignSelf = Align.Center;
             lockBtn.style.width = Size.Card;
             // GG-T2407: why Lock in is off, and how many are chosen, on one reserved line under it.
@@ -82,7 +82,7 @@ namespace Convergence.App
             lockReason.style.unityTextAlign = TextAnchor.MiddleCenter;
             lockReason.style.marginBottom = Space.S8;
 
-            var gridWindow = Ui.Window("Every Hero", col);
+            var gridWindow = Ui.Window(UiText.Get("charselect/every-hero"), col);
             gridWindow.style.flexGrow = 1;
             Fit.Center(gridWindow);
             var scroll = Ui.List(gridWindow);
@@ -185,7 +185,7 @@ namespace Convergence.App
             revealPanel.Clear();
             var showId = highlighted ?? (locked.Count > 0 && !finishing ? locked[locked.Count - 1] : null);
             revealPanel.style.display = finishing || showId != null ? DisplayStyle.Flex : DisplayStyle.None;
-            if (finishing) { Ui.Heading("Party complete", revealPanel, "gold").style.unityTextAlign = TextAnchor.MiddleCenter; }
+            if (finishing) { Ui.Heading(UiText.Get("charselect/party-complete"), revealPanel, "gold").style.unityTextAlign = TextAnchor.MiddleCenter; }
             else if (showId != null)
             {
                 var def = App.Content.Class(showId);
@@ -207,7 +207,7 @@ namespace Convergence.App
                 desc.style.whiteSpace = WhiteSpace.Normal;
                 var sup = GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(App.Content, def.Support), "kit-text gold", info); // GG-T298
                 sup.style.whiteSpace = WhiteSpace.Normal; sup.style.marginTop = Space.S8;
-                if (locked.Contains(showId)) Ui.Caption("Locked in", info, "good").style.marginTop = Space.S8;
+                if (locked.Contains(showId)) Ui.Caption(UiText.Get("charselect/locked-in"), info, "good").style.marginTop = Space.S8;
                 App.StartCoroutine(Tween.SlamIn(row));
             }
 
@@ -222,8 +222,8 @@ namespace Convergence.App
             }
             bool canLock = !finishing && highlighted != null && !locked.Contains(highlighted);
             Ui.SetEnabled(lockBtn, canLock);
-            string chosen = $"{locked.Count} of {PartySize} chosen";
-            lockReason.text = finishing ? chosen : canLock ? $"{chosen}. Lock in {App.Content.Class(highlighted).Name}?" : $"{chosen}. Tap a hero first.";
+            string chosen = UiText.Get("charselect/chosen", ("n", locked.Count), ("max", PartySize));
+            lockReason.text = finishing ? chosen : canLock ? UiText.Get("charselect/lock-in-ask", ("chosen", chosen), ("name", App.Content.Class(highlighted).Name)) : UiText.Get("charselect/tap-first", ("chosen", chosen));
         }
     }
 }

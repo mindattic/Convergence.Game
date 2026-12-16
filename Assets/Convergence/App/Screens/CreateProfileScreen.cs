@@ -43,22 +43,22 @@ namespace Convergence.App
             LivingBackdrop.FrontDoor(root);
             var col = Ui.El("fill col", root);
             Action back = CanCancel ? () => App.Router.Back() : null;
-            Ui.Header("Create Profile", back, col, out _);
+            Ui.Header(UiText.Get("profile/create-title"), back, col, out _);
             var body = Ui.PageBody(col);
             // GG-T2169/GG-T1853: a short message card over a LivingBackdrop docks low so the sky stays visible above,
             // instead of a full-page panel.
             body.style.justifyContent = Justify.FlexEnd;
 
-            var w = Ui.Panel(body, "Who leads the crew?", false, "create-profile-name");
-            Ui.Note("This is the name the story calls you. It names your profile too.", w);
+            var w = Ui.Panel(body, UiText.Get("profile/create-ask"), false, "create-profile-name");
+            Ui.Note(UiText.Get("profile/create-name-note"), w);
             // A resize rebuild keeps what was typed (the old field is still referenced here until replaced).
             string value = form?.Field.value ?? Suggestion(n => ProfileNameScreen.Problem(n, claim) != null);
             form = new ProfileNameForm("create-profile-name-field", "create-profile-problem", value, claim, w, Create);
-            Ui.Note("Music, sound, difficulty and the rest are in Settings.", w);
+            Ui.Note(UiText.Get("profile/create-settings-note"), w);
 
             var row = Ui.El("kit-footer", w);
             row.style.justifyContent = Justify.FlexEnd;
-            form.Submit = RowIcon.IconButton("Create", RowKind.Confirm, Create, "btn--primary", row, confirmTap: false);
+            form.Submit = RowIcon.IconButton(UiText.Get("profile/create"), RowKind.Confirm, Create, "btn--primary", row, confirmTap: false);
             form.Submit.name = "create-profile-create";
             form.Validate();
             var field = form.Field;

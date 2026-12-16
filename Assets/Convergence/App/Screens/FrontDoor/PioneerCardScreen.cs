@@ -60,7 +60,7 @@ namespace Convergence.App
             shade.style.backgroundColor = Palette.Ink.WithA(0.45f);
 
             var col = Ui.El("fill col", root);
-            Ui.Header("A gift for a Pioneer", null, col, out _);
+            Ui.Header(UiText.Get("pioneer/title"), null, col, out _);
             var body = Ui.PageBody(col);
             var scroll = Ui.List(body);
             scroll.name = "pioneer-list";
@@ -75,35 +75,35 @@ namespace Convergence.App
             }
             if (words.childCount == 0)
             {
-                var thanks = Ui.Para("Thank you for walking the demo's road. These are yours for the long one.", words, "shadow");
+                var thanks = Ui.Para(UiText.Get("pioneer/thanks"), words, "shadow");
                 thanks.name = "pioneer-thanks";
                 Ui.NoTip(thanks, "story line; the words are the explanation");
             }
 
-            var items = Ui.ListPanel(list, "The Pioneer Pack", "pioneer-items");
+            var items = Ui.ListPanel(list, UiText.Get("pioneer/pack"), "pioneer-items");
             var c = App.Content;
             foreach (var kv in PioneerPack.Items)
             {
                 var it = c?.TryItem(kv.Key);
                 if (it == null || kv.Value <= 0) continue;
-                var row = Ui.MenuRow(it.Name, "x" + kv.Value, null, items).WithKindIcon(RowKind.Item, Art.ItemIcon(it.Id));
+                var row = Ui.MenuRow(it.Name, UiText.Get("pioneer/count", ("n", kv.Value)), null, items).WithKindIcon(RowKind.Item, Art.ItemIcon(it.Id));
                 row.name = "pioneer-item-" + it.Id;
                 Ui.TapTip(row, b => InspectCard.Item(b, it));
             }
-            var kit = Ui.MenuRow("Camp Kit", "x" + PioneerPack.CampKitCount, null, items).WithKindIcon(RowKind.Station);
+            var kit = Ui.MenuRow(UiText.Get("pioneer/camp-kit"), UiText.Get("pioneer/count", ("n", PioneerPack.CampKitCount)), null, items).WithKindIcon(RowKind.Station);
             kit.name = "pioneer-campkit";
             Ui.TapTip(kit, "camp-kit");
 
             Frame(list);
 
             var foot = Ui.Footer(body, "pioneer-footer");
-            var go = Ui.Button("Continue", Continue, "btn--primary", foot);
+            var go = Ui.Button(UiText.Get("common/continue"), Continue, "btn--primary", foot);
             go.name = "pioneer-continue";
             go.style.marginLeft = StyleKeyword.Auto; // mobile rules: the primary action sits right
             Ui.TapTip(go, new GlossaryEntry
             {
-                Id = "pioneer-continue", Term = "Continue",
-                Text = "On to the road. The pack is already in your bag, and the frame in your Wardrobe.",
+                Id = "pioneer-continue", Term = UiText.Get("common/continue"),
+                Text = UiText.Get("pioneer/continue-tip"),
             });
         }
 
@@ -112,7 +112,7 @@ namespace Convergence.App
         {
             var frame = CosmeticLooks.Of(PioneerPack.FrameId);
             if (frame == null) return;
-            var card = Ui.Panel(list, "Pioneer frame", false, "pioneer-frame");
+            var card = Ui.Panel(list, UiText.Get("pioneer/frame"), false, "pioneer-frame");
             var row = Ui.El("row", card);
             row.style.alignItems = Align.Center;
             string lead = App.Save?.Party?.FirstOrDefault();
@@ -123,13 +123,13 @@ namespace Convergence.App
             Ui.Margin(thumb, right: Space.S24);
             var info = new GlossaryEntry
             {
-                Id = "pioneer-frame", Term = frame.Name + " frame",
-                Text = "A portrait frame only demo players get. Equip it here or any time from the Wardrobe in Settings.",
+                Id = "pioneer-frame", Term = UiText.Get("pioneer/frame-name", ("name", frame.Name)),
+                Text = UiText.Get("pioneer/frame-tip"),
             };
             Ui.TapTip(thumb, info);
             var colm = Ui.El("col grow", row);
             colm.style.flexShrink = 1; colm.style.minWidth = 0;
-            var name = Ui.Caption("Yours to wear", colm, "gold");
+            var name = Ui.Caption(UiText.Get("pioneer/yours"), colm, "gold");
             Ui.Marquee(name);
             Ui.TapTip(name, info);
             var st = App.Settings;
@@ -137,21 +137,21 @@ namespace Convergence.App
             var act = Ui.Actions(colm);
             if (on)
             {
-                var eq = Ui.Caption("Equipped", act, "good");
+                var eq = Ui.Caption(UiText.Get("common/equipped"), act, "good");
                 eq.name = "pioneer-frame-equipped";
                 Ui.NoTip(eq, "plain status line; nothing to explain");
                 return;
             }
-            var equip = RowIcon.IconButton("Equip", RowKind.Item, () => Equip(frame), null, act);
+            var equip = RowIcon.IconButton(UiText.Get("common/equip"), RowKind.Item, () => Equip(frame), null, act);
             equip.name = "pioneer-frame-equip";
-            Ui.TapTip(equip, new GlossaryEntry { Id = "pioneer-frame-equip", Term = "Equip", Text = "Wear the Pioneer frame on your heroes' portraits now." });
+            Ui.TapTip(equip, new GlossaryEntry { Id = "pioneer-frame-equip", Term = UiText.Get("common/equip"), Text = UiText.Get("pioneer/equip-tip") });
         }
 
         private void Equip(CosmeticDef frame)
         {
             if (App.Settings == null || !Cosmetics.Equip(App.Settings, DiamondExchange.Wallet, frame)) { App.Audio.Sfx("ui.error"); return; }
             App.SaveSettings();
-            App.Toast(frame.Name + " frame equipped");
+            App.Toast(UiText.Get("pioneer/frame-equipped", ("name", frame.Name)));
             App.Audio.Sfx("ui.equip");
             Refresh();
         }

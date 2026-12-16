@@ -27835,6 +27835,76 @@
         "context": "ability sheet: a spell's cost against the party bar"
       }
     },
+    "ui:about/legal": {
+      "key": "ui:about/legal",
+      "id": "description-ui-about-legal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:decca62e1a2e5355cec57c0036d13d7ff89288afe2daccea2882be5eab520c85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Legal",
+        "context": "About section"
+      }
+    },
+    "ui:about/notices": {
+      "key": "ui:about/notices",
+      "id": "description-ui-about-notices",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8399c2aa59258686901a4de64fcbb7979a48bb54f324812611ae0f3c82090351",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Third-party notices",
+        "context": "About row and notices title"
+      }
+    },
+    "ui:about/privacy": {
+      "key": "ui:about/privacy",
+      "id": "description-ui-about-privacy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2d9bc09cfdc91c3654fa6f4bd2296e34b11267eba0d364fc774bb7774cf966e7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Privacy policy",
+        "context": "About row"
+      }
+    },
+    "ui:about/terms": {
+      "key": "ui:about/terms",
+      "id": "description-ui-about-terms",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:94e9208918b5933636b0a6838cfadb3e095e747a68c1421364df51f17f8d9b4f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Terms of service",
+        "context": "About row"
+      }
+    },
+    "ui:about/version": {
+      "key": "ui:about/version",
+      "id": "description-ui-about-version",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b6fff242a8a56cd311bdbeef41ae5f5d2882724033f0374b69e6a93329288a5c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Version {version}",
+        "context": "About line"
+      }
+    },
     "ui:aim/allies": {
       "key": "ui:aim/allies",
       "id": "description-ui-aim-allies",
@@ -31307,6 +31377,132 @@
         "context": "banner after an ability's name"
       }
     },
+    "ui:charselect/chosen": {
+      "key": "ui:charselect/chosen",
+      "id": "description-ui-charselect-chosen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d0e8b51d3ad0e957a578ac2d4d3d05a99c1666c46629fa3b8e273a6feeb4f3e7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} of {max} chosen",
+        "context": "Character select count"
+      }
+    },
+    "ui:charselect/every-hero": {
+      "key": "ui:charselect/every-hero",
+      "id": "description-ui-charselect-every-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:151f8a9e2d630236189a897981efbedb35c263d19f5f61bdae955e10010c58af",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every Hero",
+        "context": "Character select grid title"
+      }
+    },
+    "ui:charselect/hint": {
+      "key": "ui:charselect/hint",
+      "id": "description-ui-charselect-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2a1381fe1defd8a9e066e0306b81e9973cd751d35feda3558ac861a2e7c56dcd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick {n} to set out with; more heroes join along the road. Tap a hero to preview, tap again to lock in.",
+        "context": "Character select hint; {n} is the party size"
+      }
+    },
+    "ui:charselect/lock-in": {
+      "key": "ui:charselect/lock-in",
+      "id": "description-ui-charselect-lock-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7de8c1a0d4c68c1d81d33cb733ec61a00a9f9483c287a15cb21e0865940b863a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lock in",
+        "context": "Character select button"
+      }
+    },
+    "ui:charselect/lock-in-ask": {
+      "key": "ui:charselect/lock-in-ask",
+      "id": "description-ui-charselect-lock-in-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8793cf14ed8480a113ab46720a1662860ca8124b1048a50a8ef1541d92a32fba",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{chosen}. Lock in {name}?",
+        "context": "Character select line; {chosen} is charselect/chosen"
+      }
+    },
+    "ui:charselect/locked-in": {
+      "key": "ui:charselect/locked-in",
+      "id": "description-ui-charselect-locked-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7fe5751d20e2e0211c4f4ef4633e63ad3a87c77d9f1ac032f54d72b7e74ddbcf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Locked in",
+        "context": "caption under a locked hero"
+      }
+    },
+    "ui:charselect/party-complete": {
+      "key": "ui:charselect/party-complete",
+      "id": "description-ui-charselect-party-complete",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a5d942070cd51b311561cc2daffb2808c13ae1bf5978fcede2100ba6acb55c4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Party complete",
+        "context": "Character select heading"
+      }
+    },
+    "ui:charselect/tap-first": {
+      "key": "ui:charselect/tap-first",
+      "id": "description-ui-charselect-tap-first",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f99c4671b53d6595b6e822824763a3e3c5050ae09b0ae719f94e8ff536978e03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{chosen}. Tap a hero first.",
+        "context": "Character select line; {chosen} is charselect/chosen"
+      }
+    },
+    "ui:charselect/title": {
+      "key": "ui:charselect/title",
+      "id": "description-ui-charselect-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ed1fc1705af02d5ade588c1e11d777df98e2cbaffc37ddf02ada22c7344adb24",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Choose Your Party",
+        "context": "Character select title"
+      }
+    },
     "ui:choir/answers": {
       "key": "ui:choir/answers",
       "id": "description-ui-choir-answers",
@@ -31993,6 +32189,34 @@
         "context": "combo callout; {rank} is the combo rank"
       }
     },
+    "ui:common/cancel": {
+      "key": "ui:common/cancel",
+      "id": "description-ui-common-cancel",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd7934d95dd478f022c406f90b2d907a97243f657b81367f6fe22eb311bbb2a6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cancel",
+        "context": "Cancel button"
+      }
+    },
+    "ui:common/continue": {
+      "key": "ui:common/continue",
+      "id": "description-ui-common-continue",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c7f29a9b47a76ac7cb39a954f8a50412d9633ac4e74ca1d8ef8226fa7f22d3c1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Continue",
+        "context": "Continue button and tip term"
+      }
+    },
     "ui:common/deleted": {
       "key": "ui:common/deleted",
       "id": "description-ui-common-deleted",
@@ -32005,6 +32229,34 @@
       "payload": {
         "short": "Deleted {name}",
         "context": "toast: a profile or window theme was deleted"
+      }
+    },
+    "ui:common/equip": {
+      "key": "ui:common/equip",
+      "id": "description-ui-common-equip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:18a5a238f55e1fa60b1f44fa2267fa88712df8b2eaa6df3249d5337f1134f2bd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Equip",
+        "context": "Equip button and tip term"
+      }
+    },
+    "ui:common/equipped": {
+      "key": "ui:common/equipped",
+      "id": "description-ui-common-equipped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a3e742f6f674f1369ecefb7bc33b2e660c1c2514961eb9754e4c17c4e4a3940e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Equipped",
+        "context": "status caption"
       }
     },
     "ui:common/off": {
@@ -32049,6 +32301,34 @@
         "context": "a row's value: it opens a screen"
       }
     },
+    "ui:common/play": {
+      "key": "ui:common/play",
+      "id": "description-ui-common-play",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:96676f95ee28cb5aa746b76fd708d27d50222b9ed2a7f3ebdf700b60ae1e4483",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Play",
+        "context": "row value"
+      }
+    },
+    "ui:common/skip": {
+      "key": "ui:common/skip",
+      "id": "description-ui-common-skip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1c6b07178a1fab6569e1246c7f802eacd4e35bed86f0cf5bacf1dcf5427871cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skip",
+        "context": "Skip button"
+      }
+    },
     "ui:crawl/tap-skip": {
       "key": "ui:crawl/tap-skip",
       "id": "description-ui-crawl-tap-skip",
@@ -32061,6 +32341,34 @@
       "payload": {
         "short": "Tap again to skip",
         "context": "toast: the first tap on a story crawl arms the skip"
+      }
+    },
+    "ui:credits/thanks": {
+      "key": "ui:credits/thanks",
+      "id": "description-ui-credits-thanks",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e0e07a998c453749cb12b293016620f2d745d785c7b5be759033ea683cd8054c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Thank you for playing.",
+        "context": "end of the credits roll"
+      }
+    },
+    "ui:credits/title": {
+      "key": "ui:credits/title",
+      "id": "description-ui-credits-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:38150a83326ff32944f065d9fe3267f04b52a5d894ca58527216b5c8e1543f31",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Credits",
+        "context": "Credits title and Title menu row"
       }
     },
     "ui:crucible/best": {
@@ -32383,6 +32691,342 @@
       "payload": {
         "short": "The Crucible",
         "context": "the Crucible rules panel title"
+      }
+    },
+    "ui:demo/buy": {
+      "key": "ui:demo/buy",
+      "id": "description-ui-demo-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:09c218604b7245aea8f939f697b4072a2f3c58fdc34b61284f9af26d16184a9c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy the full game - {price}",
+        "context": "store button"
+      }
+    },
+    "ui:demo/buy-term": {
+      "key": "ui:demo/buy-term",
+      "id": "description-ui-demo-buy-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c1b28d5da60a9b179a470d6ad0d905d258f629478eb1d3a1d6806149563f9dea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy the full game",
+        "context": "store button tip term"
+      }
+    },
+    "ui:demo/buy-tip": {
+      "key": "ui:demo/buy-tip",
+      "id": "description-ui-demo-buy-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d9dc271f916c20f3863a15bd38e652dfc6b457cf5c3ee1a1c0069eabd4da3a88",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opens this platform's own store page. One price, {price}, once.",
+        "context": "tap tip"
+      }
+    },
+    "ui:demo/chapter": {
+      "key": "ui:demo/chapter",
+      "id": "description-ui-demo-chapter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f2601df8d91737936171cd0288105fe409a12e14d2132cbb4d2d2a293311528f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Chapter {n}: {land}",
+        "context": "demo chapter row and tip term"
+      }
+    },
+    "ui:demo/chapter-tip": {
+      "key": "ui:demo/chapter-tip",
+      "id": "description-ui-demo-chapter-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:84776d89d4f12532a734735577b869f80888a24c30a3bdcb95924ea50a7bf750",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Play this chapter from its start, with its own party and gear.",
+        "context": "tap tip"
+      }
+    },
+    "ui:demo/chapters": {
+      "key": "ui:demo/chapters",
+      "id": "description-ui-demo-chapters",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b7425636a8fc69188568fd90119f1ab218c9fcf869806c488fdfc2c3dc68c9d4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Chapters",
+        "context": "demo chapter list title"
+      }
+    },
+    "ui:demo/full-game": {
+      "key": "ui:demo/full-game",
+      "id": "description-ui-demo-full-game",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03781a6857721248349778d1254e15eb090ce1d6fed466270223ab7aa679d32a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The full game",
+        "context": "demo buy page title, Title menu row and tip term"
+      }
+    },
+    "ui:demo/pledge": {
+      "key": "ui:demo/pledge",
+      "id": "description-ui-demo-pledge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ba7023d1eb2b6d82513ecce441552330a267347126054b5f0752b33ea7218797",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No ads. One purchase unlocks the whole game.",
+        "context": "demo buy page note"
+      }
+    },
+    "ui:demo/pledge-term": {
+      "key": "ui:demo/pledge-term",
+      "id": "description-ui-demo-pledge-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b43df4660f61b22758c0718196b6b2941fe810a51a777e44218d53342f0c1efd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One-time price",
+        "context": "tip term"
+      }
+    },
+    "ui:demo/pledge-tip": {
+      "key": "ui:demo/pledge-tip",
+      "id": "description-ui-demo-pledge-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:57eb88ca34c8abe930345c0c11c12df935c5911122a5b95d1b2838dbe4d8256d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pay once for the whole game. Nothing else is ever sold inside it.",
+        "context": "tap tip"
+      }
+    },
+    "ui:demo/replay": {
+      "key": "ui:demo/replay",
+      "id": "description-ui-demo-replay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:57162decd88ac0772f0a2937bbd25f2b9c7b45546210b0b1d7df7e88b73cb962",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Replay a chapter",
+        "context": "demo buy page row and tip term"
+      }
+    },
+    "ui:demo/replay-tip": {
+      "key": "ui:demo/replay-tip",
+      "id": "description-ui-demo-replay-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b113b7cb6621e6a4a20fe3b7af0185068669eded3e34beb0a5c21c42a665d90d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Play any of the demo's six chapters again, each from its own start.",
+        "context": "tap tip"
+      }
+    },
+    "ui:demo/skipped": {
+      "key": "ui:demo/skipped",
+      "id": "description-ui-demo-skipped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:925301a2bb92f7da2e6234940ab653824b216e827e6fbc178677d265aeae3b2d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "What the demo skipped",
+        "context": "demo buy page section"
+      }
+    },
+    "ui:demo/skipped/battles": {
+      "key": "ui:demo/skipped/battles",
+      "id": "description-ui-demo-skipped-battles",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a437638ce6ed42988a29bb40ed12ff6d1b1e5bff0f008650de533730812c3afb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "80 battles",
+        "context": "what the demo skipped"
+      }
+    },
+    "ui:demo/skipped/battles/tip": {
+      "key": "ui:demo/skipped/battles/tip",
+      "id": "description-ui-demo-skipped-battles-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4855e69e98a32861360389a44e96dd7a3a1818701c8ac3b62900c14df17a3beb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every hand-made battle of the campaign, bosses included.",
+        "context": "tap tip"
+      }
+    },
+    "ui:demo/skipped/council": {
+      "key": "ui:demo/skipped/council",
+      "id": "description-ui-demo-skipped-council",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c6e8843e11c07397fe20df19cf4197ca0435be7630e19caf32fa256c61e7c6c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The war council",
+        "context": "what the demo skipped"
+      }
+    },
+    "ui:demo/skipped/council/tip": {
+      "key": "ui:demo/skipped/council/tip",
+      "id": "description-ui-demo-skipped-council-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8f84ee67698b9dd7e5aad422be1bf9687ba73bced53f39c1be0e7522925c812a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Recruit, argue with and lead the council that carries the story.",
+        "context": "tap tip"
+      }
+    },
+    "ui:demo/skipped/lands": {
+      "key": "ui:demo/skipped/lands",
+      "id": "description-ui-demo-skipped-lands",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0999314ee6b3fc72f9bfdb067536db2ca62a3482229389824b743c33f6dc6820",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "8 lands",
+        "context": "what the demo skipped"
+      }
+    },
+    "ui:demo/skipped/lands/tip": {
+      "key": "ui:demo/skipped/lands/tip",
+      "id": "description-ui-demo-skipped-lands-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8f632da8fd199eda5fda134ac196f827cb01673962a689e17cb384f0e1c5c817",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The demo visits six; the full game crosses all eight, end to end.",
+        "context": "tap tip"
+      }
+    },
+    "ui:demo/skipped/road": {
+      "key": "ui:demo/skipped/road",
+      "id": "description-ui-demo-skipped-road",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9755810b5e323da0f0eda40eb835e368093ff25221e0c23e11fd377864214e12",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Long Road, moors to spire",
+        "context": "what the demo skipped"
+      }
+    },
+    "ui:demo/skipped/road/tip": {
+      "key": "ui:demo/skipped/road/tip",
+      "id": "description-ui-demo-skipped-road-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:50fb6d034a2440471ef3edda6f5ce59885d4eeefd90eef06dcdd59b758e8f3fa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One journey east, from the Tithe Moors to Halcyon's spire.",
+        "context": "tap tip"
+      }
+    },
+    "ui:demo/soon": {
+      "key": "ui:demo/soon",
+      "id": "description-ui-demo-soon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:77c07067212c0382e8254f32177bb4e4d76200ce67ce0dab4fea3b41d20456ad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The full game is coming to this store soon.",
+        "context": "demo buy page note"
+      }
+    },
+    "ui:demo/title-term": {
+      "key": "ui:demo/title-term",
+      "id": "description-ui-demo-title-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e4d20ffd20b8c4c8295148c94221599d386a200bbd48457c14d47ffab4e210a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Convergence: Descent of Somnolith",
+        "context": "demo buy page title tip term"
+      }
+    },
+    "ui:demo/title-tip": {
+      "key": "ui:demo/title-tip",
+      "id": "description-ui-demo-title-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:59b1731ce7c63f2619fb3ebb8a1a63c0aa03f1729c54a241009cda6155e1ed82",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The full game: the whole Long Road, from the moors to the spire.",
+        "context": "tap tip"
       }
     },
     "ui:dev/already-on": {
@@ -34233,6 +34877,118 @@
         "context": "mana gain source label"
       }
     },
+    "ui:newgame/ask": {
+      "key": "ui:newgame/ask",
+      "id": "description-ui-newgame-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9c67e335222fa05846df06fb5324caea5877ae32e914e830bd96c10c8a54ac0a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New to {series}?",
+        "context": "new game question"
+      }
+    },
+    "ui:newgame/drills": {
+      "key": "ui:newgame/drills",
+      "id": "description-ui-newgame-drills",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5aa3f79d69cace1441c6ba2ba5d5e5354fc1cca312161d177542168a73588828",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A few short drills teach the board before the campaign begins. Skip them if you know the game.",
+        "context": "new game question"
+      }
+    },
+    "ui:newgame/drills-veteran": {
+      "key": "ui:newgame/drills-veteran",
+      "id": "description-ui-newgame-drills-veteran",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:70d84e88f289bee2e58331d9cbebbd8160dfb6a1e668764645a1faec1d6ff6b0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You've run the drills before, Commander. Skip them and go straight to Camp, or run them again.",
+        "context": "new game question"
+      }
+    },
+    "ui:newgame/play-drills": {
+      "key": "ui:newgame/play-drills",
+      "id": "description-ui-newgame-play-drills",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:53695cdf6a1dcb88dd3a0ec74eaa66964fd3ed28ca2f5feb7385985c43dc4e61",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Play the drills",
+        "context": "new game answer"
+      }
+    },
+    "ui:newgame/play-prologue": {
+      "key": "ui:newgame/play-prologue",
+      "id": "description-ui-newgame-play-prologue",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:26307a22b91aa0ccdc93edb8bc486dbabc6ddf836fe5040ff2bcd819aabc9670",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Play the prologue",
+        "context": "new game answer"
+      }
+    },
+    "ui:newgame/prologue": {
+      "key": "ui:newgame/prologue",
+      "id": "description-ui-newgame-prologue",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b1677088f635543952e80d932e40b8ecd049d1b4c2a69f87810fe8f25967da46",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The prologue teaches the board as the story begins. Skip it if you know the game.",
+        "context": "new game question"
+      }
+    },
+    "ui:newgame/prologue-veteran": {
+      "key": "ui:newgame/prologue-veteran",
+      "id": "description-ui-newgame-prologue-veteran",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8e8fe065c76470d94246fc80dc930937c1982de7982c4aebb28804876d393685",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You've played the prologue before, Commander. Skip it and start at Camp, or play it again.",
+        "context": "new game question"
+      }
+    },
+    "ui:newgame/skip-to-camp": {
+      "key": "ui:newgame/skip-to-camp",
+      "id": "description-ui-newgame-skip-to-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ddcf8a8d89bed2291869727e5990c892f97f78dccba32975760cdea781c78c9d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skip to Camp",
+        "context": "new game answer"
+      }
+    },
     "ui:orders/aim-foe": {
       "key": "ui:orders/aim-foe",
       "id": "description-ui-orders-aim-foe",
@@ -35437,6 +36193,202 @@
         "context": "tag on a supporter's card when its class has no support action"
       }
     },
+    "ui:pioneer/camp-kit": {
+      "key": "ui:pioneer/camp-kit",
+      "id": "description-ui-pioneer-camp-kit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e9534917eff8798ac8fb6a9a1d1ecfb793ba22ea5d99c4df112ce91d55737007",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp Kit",
+        "context": "Pioneer card row"
+      }
+    },
+    "ui:pioneer/continue-tip": {
+      "key": "ui:pioneer/continue-tip",
+      "id": "description-ui-pioneer-continue-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8b81f8605b7a4b224b0b659545d785b8a16edf60d489b24fa413626e218b45b4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On to the road. The pack is already in your bag, and the frame in your Wardrobe.",
+        "context": "tap tip"
+      }
+    },
+    "ui:pioneer/count": {
+      "key": "ui:pioneer/count",
+      "id": "description-ui-pioneer-count",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7949e5ad6f9c28bea178c47b58e5dbf5cb40e60e263c0fa252714836a2f7c954",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "x{n}",
+        "context": "Pioneer card item count"
+      }
+    },
+    "ui:pioneer/equip-tip": {
+      "key": "ui:pioneer/equip-tip",
+      "id": "description-ui-pioneer-equip-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:39a91ce4e8c73b17c3759f374c00be1f9e975e34cbaaf4a3e47b5d792ac36f05",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wear the Pioneer frame on your heroes' portraits now.",
+        "context": "tap tip"
+      }
+    },
+    "ui:pioneer/frame": {
+      "key": "ui:pioneer/frame",
+      "id": "description-ui-pioneer-frame",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f52f47c914d37524f04755df94688f401b9b364332278fd16faa8fd3eeb6b3d5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pioneer frame",
+        "context": "Pioneer card panel title"
+      }
+    },
+    "ui:pioneer/frame-equipped": {
+      "key": "ui:pioneer/frame-equipped",
+      "id": "description-ui-pioneer-frame-equipped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a06c6825a3e39ae710689bd9c3e6214b6853976a40da843e07a2e4dc5a3e548f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} frame equipped",
+        "context": "toast"
+      }
+    },
+    "ui:pioneer/frame-name": {
+      "key": "ui:pioneer/frame-name",
+      "id": "description-ui-pioneer-frame-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2d34a282854c1212245f8fa97ff799cbee886333272955e3e5e5ead1e7331386",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} frame",
+        "context": "frame tip term"
+      }
+    },
+    "ui:pioneer/frame-tip": {
+      "key": "ui:pioneer/frame-tip",
+      "id": "description-ui-pioneer-frame-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c0774c609838a2823c40e374cf302c9bb619b426f6b94123eea442520de1aebe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A portrait frame only demo players get. Equip it here or any time from the Wardrobe in Settings.",
+        "context": "tap tip"
+      }
+    },
+    "ui:pioneer/pack": {
+      "key": "ui:pioneer/pack",
+      "id": "description-ui-pioneer-pack",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f9bccb703c4f62d338df84634656ba93972ad360a7b50f299326a97fe8739417",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Pioneer Pack",
+        "context": "Pioneer card list title"
+      }
+    },
+    "ui:pioneer/thanks": {
+      "key": "ui:pioneer/thanks",
+      "id": "description-ui-pioneer-thanks",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:73a892bb47000f1bc6cf265148e2d7ae2fdd25245af55655cce571881fd17f03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Thank you for walking the demo's road. These are yours for the long one.",
+        "context": "Pioneer card line until the crawl is authored"
+      }
+    },
+    "ui:pioneer/title": {
+      "key": "ui:pioneer/title",
+      "id": "description-ui-pioneer-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0c1dc8568d2be5b3a8320f02e2bc85e57c421dbcb55209934504de3aa6439f02",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A gift for a Pioneer",
+        "context": "Pioneer card title"
+      }
+    },
+    "ui:pioneer/yours": {
+      "key": "ui:pioneer/yours",
+      "id": "description-ui-pioneer-yours",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:32e251fb479fa302c8dddc733ce74f19eaa4f0f1b57f4eb5f49d57678f25ebb5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Yours to wear",
+        "context": "Pioneer frame caption"
+      }
+    },
+    "ui:profile/create": {
+      "key": "ui:profile/create",
+      "id": "description-ui-profile-create",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03aa2582fd52a7ec59a15f7776ab2f6fff9cd54995e2c17327c929452bd92125",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Create",
+        "context": "Create Profile button"
+      }
+    },
+    "ui:profile/create-ask": {
+      "key": "ui:profile/create-ask",
+      "id": "description-ui-profile-create-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:84393aaef295fa96b582fd762fcb1a6f31cd0eedb933d6e1d82a01821d24461d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Who leads the crew?",
+        "context": "Create Profile panel title"
+      }
+    },
     "ui:profile/create-failed": {
       "key": "ui:profile/create-failed",
       "id": "description-ui-profile-create-failed",
@@ -35449,6 +36401,48 @@
       "payload": {
         "short": "Couldn't create the profile. Try again.",
         "context": "toast: making a profile failed"
+      }
+    },
+    "ui:profile/create-name-note": {
+      "key": "ui:profile/create-name-note",
+      "id": "description-ui-profile-create-name-note",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:17d37908bd016570461cd62f5ad307d9ccc9d3946dd5fe87785ed89b30f1af41",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This is the name the story calls you. It names your profile too.",
+        "context": "Create Profile note"
+      }
+    },
+    "ui:profile/create-settings-note": {
+      "key": "ui:profile/create-settings-note",
+      "id": "description-ui-profile-create-settings-note",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9a1fe60f3125361c20339763d7f9fe85cc22311b70d26982e05d94c9f518f710",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Music, sound, difficulty and the rest are in Settings.",
+        "context": "Create Profile note"
+      }
+    },
+    "ui:profile/create-title": {
+      "key": "ui:profile/create-title",
+      "id": "description-ui-profile-create-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6ec1125ac32fea42433a2719eb396f14f3db05eae596138f843c29561d860ede",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Create Profile",
+        "context": "Create Profile title"
       }
     },
     "ui:profile/delete-failed": {
@@ -35675,6 +36669,34 @@
         "context": "toast: the save slots look for cloud saves"
       }
     },
+    "ui:saves/choose-save": {
+      "key": "ui:saves/choose-save",
+      "id": "description-ui-saves-choose-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c892284b2f82047c1ac7c20209d0a437f92cacc1765efed0d6e76ed5dd5078d5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Choose a save",
+        "context": "load panel title"
+      }
+    },
+    "ui:saves/choose-slot": {
+      "key": "ui:saves/choose-slot",
+      "id": "description-ui-saves-choose-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3c3c67ae85757db31a798127178a3ad91c20913599e3656e0edf3e31830fa441",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Choose a slot",
+        "context": "new game panel title"
+      }
+    },
     "ui:saves/code-copied": {
       "key": "ui:saves/code-copied",
       "id": "description-ui-saves-code-copied",
@@ -35701,6 +36723,174 @@
       "payload": {
         "short": "Imported into slot {slot}",
         "context": "toast: a save code was imported"
+      }
+    },
+    "ui:saves/overwrite": {
+      "key": "ui:saves/overwrite",
+      "id": "description-ui-saves-overwrite",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aa4fa00ddeb4f71ca590c58d9d0365f7ff85f64d74514ad180e19e06f0c2b9c3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Overwrite",
+        "context": "confirm button"
+      }
+    },
+    "ui:saves/overwrite-ask": {
+      "key": "ui:saves/overwrite-ask",
+      "id": "description-ui-saves-overwrite-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e1a92511fbef7e5295a8c59eb67065384e71146a1a74caeb4ed7c7c0b544da8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Overwrite slot {n}?",
+        "context": "confirm"
+      }
+    },
+    "ui:saves/overwrite-damaged": {
+      "key": "ui:saves/overwrite-damaged",
+      "id": "description-ui-saves-overwrite-damaged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:defbb254056f1c124f21c57ba48ea811519cca3138c63ddfe6b629815f9722db",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slot {n}'s save can't be read. Starting a new campaign here replaces it for good, along with anything it held. Overwrite it?",
+        "context": "confirm"
+      }
+    },
+    "ui:saves/restore": {
+      "key": "ui:saves/restore",
+      "id": "description-ui-saves-restore",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a8b94842d4ac09d86360f640c5b069f188e6d83cf128d35b55073330254c0128",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Restore from cloud",
+        "context": "load screen row"
+      }
+    },
+    "ui:saves/restored": {
+      "key": "ui:saves/restored",
+      "id": "description-ui-saves-restored",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e6a128c8e83df9808da675f9e564e0b675d610bedd075386425f2c6b57ca0f50",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Restored {n} saves from the cloud",
+        "context": "toast"
+      }
+    },
+    "ui:saves/restored-none": {
+      "key": "ui:saves/restored-none",
+      "id": "description-ui-saves-restored-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c5ca17fd07bcc29251e82fda921b92247f3899d0a43bca6cd7d7d7492724b200",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No cloud saves for the empty slots",
+        "context": "toast"
+      }
+    },
+    "ui:saves/restored-one": {
+      "key": "ui:saves/restored-one",
+      "id": "description-ui-saves-restored-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:89812fc88ff05a7970090b4590f95e8b3535d32f325ce6abb0d8a14913f4b532",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Restored 1 save from the cloud",
+        "context": "toast"
+      }
+    },
+    "ui:saves/slot": {
+      "key": "ui:saves/slot",
+      "id": "description-ui-saves-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5a6dce2a5c3a4efb1969fad6ed445aeb7b549c25490e67dc07557720af15b63d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slot {n} · {name}",
+        "context": "save slot row"
+      }
+    },
+    "ui:saves/slot-damaged": {
+      "key": "ui:saves/slot-damaged",
+      "id": "description-ui-saves-slot-damaged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:059b4063e08ae74b261031aeab923e2071a1f2506f0812872a5b7b43629685e6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slot {n} · Can't be read",
+        "context": "save slot row"
+      }
+    },
+    "ui:saves/slot-empty": {
+      "key": "ui:saves/slot-empty",
+      "id": "description-ui-saves-slot-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b2e9b41b9cbf1ed8ab352fd9189b6409faac4584a67b31410210c50a7624b460",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slot {n} · Empty",
+        "context": "save slot row"
+      }
+    },
+    "ui:saves/slot-note": {
+      "key": "ui:saves/slot-note",
+      "id": "description-ui-saves-slot-note",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0b45564cd0e86a249e3555e9318551549993c6bed1cade8d248e8b28573fd1b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} heroes · {time} played · {date}",
+        "context": "save slot note"
+      }
+    },
+    "ui:saves/slot-value": {
+      "key": "ui:saves/slot-value",
+      "id": "description-ui-saves-slot-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ff8935be64cab24900831664ead86db5b483c2d7913db197c1a9b86d6f7804db",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stage {stage} · {gold}",
+        "context": "save slot row value"
       }
     },
     "ui:saves/unreadable": {
@@ -37087,6 +38277,174 @@
       "payload": {
         "short": "YOU",
         "context": "timeline marker over the acting hero"
+      }
+    },
+    "ui:title/about": {
+      "key": "ui:title/about",
+      "id": "description-ui-title-about",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eec9352b4cdc20543830dd9e0b0c49ed99ca13b1ceb915d0ec3c1e5afadf9091",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "About",
+        "context": "Title menu row and About title"
+      }
+    },
+    "ui:title/continue-line": {
+      "key": "ui:title/continue-line",
+      "id": "description-ui-title-continue-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:05c9f21db25cc2d1c4acf35bbdc464e3cc29d1ea063c3f73e1442ce2bcb090b2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{time} played · {date}",
+        "context": "Title Continue card"
+      }
+    },
+    "ui:title/demo-begin": {
+      "key": "ui:title/demo-begin",
+      "id": "description-ui-title-demo-begin",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a1ba768e65ef2c01770d6d2d2bcc1e1fe7aaec42685588018412838389cea7fb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Begin",
+        "context": "Title menu row value"
+      }
+    },
+    "ui:title/demo-buy-tip": {
+      "key": "ui:title/demo-buy-tip",
+      "id": "description-ui-title-demo-buy-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fcd78fc144234f4a736449b30e19ff9dbaf15407fa44a503c678333971a62ff4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "What the full game adds, its one-time price and its store page. Replay a demo chapter there too.",
+        "context": "tap tip"
+      }
+    },
+    "ui:title/demo-play": {
+      "key": "ui:title/demo-play",
+      "id": "description-ui-title-demo-play",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:17d52c142e9069f46f1e4f2a0a5bf566fb0574ba426a6197e1b74cd4bfed1684",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Play the demo",
+        "context": "Title menu row and tip term"
+      }
+    },
+    "ui:title/demo-play-tip": {
+      "key": "ui:title/demo-play-tip",
+      "id": "description-ui-title-demo-play-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7ea321836c71d5d4c7cbff3763f8fcd74f44a5bc3caa930839bd1868e6e4bdf2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Starts the demo from its opening, then chapter 1. Each chapter brings its own party and gear.",
+        "context": "tap tip"
+      }
+    },
+    "ui:title/load": {
+      "key": "ui:title/load",
+      "id": "description-ui-title-load",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:528bd451d62fd17c3db1cb202090a565744c78f3c4fb2bcaa253d70521dc4a6a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Load",
+        "context": "Title menu row and load title"
+      }
+    },
+    "ui:title/profile": {
+      "key": "ui:title/profile",
+      "id": "description-ui-title-profile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e3e1771b01edd7dc65ee195bf3b95f69b3a76bedff31ea25a6703d5412c8aa0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Profile",
+        "context": "Title menu row"
+      }
+    },
+    "ui:title/settings": {
+      "key": "ui:title/settings",
+      "id": "description-ui-title-settings",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:851c5cc1e0bc11d1c1196d03fa96f21a4e314459782778f7e1963445ccab18df",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Settings",
+        "context": "Title menu row"
+      }
+    },
+    "ui:title/start": {
+      "key": "ui:title/start",
+      "id": "description-ui-title-start",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:df30570e5d8c7e21698ae50c9d65e5217d9767ae5d0a8e5ecc2151efeb7eaa49",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Start Campaign",
+        "context": "Title menu row and new game title"
+      }
+    },
+    "ui:title/tagline": {
+      "key": "ui:title/tagline",
+      "id": "description-ui-title-tagline",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dbb244adcf25582018ab24008d5d2daa4243d9b8ba0597e6b9ee98887837881f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slide. Flank. Strike.",
+        "context": "Title screen tagline"
+      }
+    },
+    "ui:title/version": {
+      "key": "ui:title/version",
+      "id": "description-ui-title-version",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ba61fc249a12a4c3120a96a2df7308f8eeed3c6bc308a1aa1634ac24637f229a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "v{version}",
+        "context": "Title corner tag"
       }
     },
     "ui:travel/ahead": {

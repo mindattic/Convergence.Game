@@ -377,9 +377,29 @@ namespace Convergence.Core.Content
             "tap-move/pincer", "tap-move/pincer-n", "tap-move/secs", "aim/no-target", "slot/charging",
             "slot/recharging", "slot/none-left", "slot/silenced", "slot/cast-cap", "slot/locked", "slot/cant-act",
             "slot/too-little", "slot/no-targets", "slot/empty", "aim/picks-full", "aim/picked", "guest/talk",
-            "guest/wanderer", "guest/tamed", "guest/guest", "abilities/none-yet", "abilities/hp",
-            "abilities/ready-count", "hud/unknown-hp", "hud/evasion", "inspect/skills", "timeline/gap",
-            "timeline/hero-turn", "timeline/you", "timeline/now"
+            "guest/wanderer", "guest/tamed", "guest/guest",
+            "abilities/none-yet", "abilities/hp", "abilities/ready-count", "hud/unknown-hp", "hud/evasion",
+            "inspect/skills", "timeline/gap", "timeline/hero-turn", "timeline/you", "timeline/now",
+            "common/cancel", "common/skip", "common/continue", "common/play", "common/equip", "common/equipped",
+            "charselect/title", "charselect/hint", "charselect/lock-in", "charselect/every-hero",
+            "charselect/party-complete", "charselect/locked-in", "charselect/chosen", "charselect/lock-in-ask",
+            "charselect/tap-first", "credits/title", "credits/thanks", "demo/full-game", "demo/title-term",
+            "demo/title-tip", "demo/skipped", "demo/skipped/lands", "demo/skipped/lands/tip", "demo/skipped/battles",
+            "demo/skipped/battles/tip", "demo/skipped/council", "demo/skipped/council/tip", "demo/skipped/road",
+            "demo/skipped/road/tip", "demo/buy", "demo/buy-term", "demo/buy-tip", "demo/soon", "demo/pledge",
+            "demo/pledge-term", "demo/pledge-tip", "demo/replay", "demo/replay-tip", "demo/chapters", "demo/chapter",
+            "demo/chapter-tip", "pioneer/title", "pioneer/thanks", "pioneer/pack", "pioneer/count", "pioneer/camp-kit",
+            "pioneer/continue-tip", "pioneer/frame", "pioneer/frame-name", "pioneer/frame-tip", "pioneer/yours",
+            "pioneer/equip-tip", "pioneer/frame-equipped", "saves/choose-slot", "saves/choose-save", "saves/slot",
+            "saves/slot-damaged", "saves/slot-empty", "saves/slot-value", "saves/slot-note", "saves/restore",
+            "saves/restored-none", "saves/restored-one", "saves/restored", "saves/overwrite-ask", "saves/overwrite",
+            "saves/overwrite-damaged", "newgame/ask", "newgame/prologue-veteran", "newgame/prologue",
+            "newgame/play-prologue", "newgame/drills-veteran", "newgame/drills", "newgame/play-drills",
+            "newgame/skip-to-camp", "title/tagline", "title/start", "title/load", "title/profile", "title/settings",
+            "title/about", "title/version", "title/continue-line", "title/demo-play", "title/demo-begin",
+            "title/demo-play-tip", "title/demo-buy-tip", "about/version", "about/legal", "about/privacy",
+            "about/terms", "about/notices", "profile/create-title", "profile/create-ask", "profile/create-name-note",
+            "profile/create-settings-note", "profile/create"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

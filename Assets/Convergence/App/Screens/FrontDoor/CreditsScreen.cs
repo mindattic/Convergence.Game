@@ -30,7 +30,7 @@ namespace Convergence.App
         {
             if (rollThen != null) { BuildRoll(root); return; }
             var col = Ui.El("fill col", root);
-            Ui.Header("Credits", () => App.Router.Back(), col, out _);
+            Ui.Header(UiText.Get("credits/title"), () => App.Router.Back(), col, out _);
             var list = Ui.ListPanel(Ui.PageBody(col), null, "credits-list");
             Ui.Para(CreditsText(), list);
         }
@@ -62,7 +62,7 @@ namespace Convergence.App
                 text = string.Join("\n", lines.Skip(1)).TrimStart('\n');
             var body = Ui.Para(text, roll, "shadow");
             body.style.unityTextAlign = TextAnchor.UpperCenter;
-            var coda = Ui.Para("Thank you for playing.", roll, "shadow dim");
+            var coda = Ui.Para(UiText.Get("credits/thanks"), roll, "shadow dim");
             coda.style.unityTextAlign = TextAnchor.MiddleCenter;
             coda.style.marginTop = Fit.H(8.7f);
             rollY = GameApp.StageHeight;
@@ -71,7 +71,7 @@ namespace Convergence.App
             root.RegisterCallback<PointerDownEvent>(_ => fast = true);
             root.RegisterCallback<PointerUpEvent>(_ => fast = false);
             root.RegisterCallback<PointerLeaveEvent>(_ => fast = false);
-            var skip = RowIcon.IconButton("Skip", RowKind.Enter, EndRoll, "btn--small", root);
+            var skip = RowIcon.IconButton(UiText.Get("common/skip"), RowKind.Enter, EndRoll, "btn--small", root);
             skip.name = "credits-skip";
             skip.style.position = Position.Absolute; skip.style.right = Space.S32; skip.style.bottom = Space.S48;
             App.Audio.Sfx("ui.confirm");

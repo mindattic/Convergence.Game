@@ -46,7 +46,7 @@ namespace Convergence.App
             conduit.name = "title-conduit";
             conduit.style.width = Fit.C(56f);
             Stage(conduit);
-            var tag = Ui.Heading("Slide. Flank. Strike.", col, "title-lockup__line"); // GG-T2353: full text colour; dim read 4.31:1 over the backdrop
+            var tag = Ui.Heading(UiText.Get("title/tagline"), col, "title-lockup__line"); // GG-T2353: full text colour; dim read 4.31:1 over the backdrop
             Ui.Margin(tag, top: Space.S16, bottom: Fit.H(4f));
             Stage(tag);
 
@@ -62,30 +62,30 @@ namespace Convergence.App
             if (Demo.Active) DemoRows(menu); // GG-T2947: the demo build plays its storyline, not the campaign
             else
             {
-                var start = Ui.MenuRow("Start Campaign", "", SaveSlotScreen.StartCampaign, menu);
+                var start = Ui.MenuRow(UiText.Get("title/start"), "", SaveSlotScreen.StartCampaign, menu);
                 start.name = "title-start";
                 start.KindIcon(RowKind.New);
-                var load = Ui.MenuRow("Load", "", () => App.Router.Push(new SaveSlotScreen(false)), menu, null, recent >= 0 || App.Cloud.Available); // GG-T608: a new device restores from the cloud there
+                var load = Ui.MenuRow(UiText.Get("title/load"), "", () => App.Router.Push(new SaveSlotScreen(false)), menu, null, recent >= 0 || App.Cloud.Available); // GG-T608: a new device restores from the cloud there
                 load.name = "title-load";
                 load.KindIcon(RowKind.Save);
             }
             // GG-T99 (§15.4): the player profile owns the settings and these three slots; switch / create / rename / delete here.
-            var profile = Ui.MenuRow("Profile", Commander.ProfileLabel(App.Profile?.Name), () => App.Router.Push(new ProfileSelectScreen()), menu);
+            var profile = Ui.MenuRow(UiText.Get("title/profile"), Commander.ProfileLabel(App.Profile?.Name), () => App.Router.Push(new ProfileSelectScreen()), menu);
             profile.name = "title-profile";
             profile.KindIcon(RowKind.Hero);
             profile.Q<Label>("value").AddToClassList("gold");
-            var settings = Ui.MenuRow("Settings", "", () => App.Router.Push(new SettingsScreen()), menu);
+            var settings = Ui.MenuRow(UiText.Get("title/settings"), "", () => App.Router.Push(new SettingsScreen()), menu);
             settings.name = "title-settings";
             settings.KindIcon(RowKind.Settings);
-            var about = Ui.MenuRow("About", "", () => App.Router.Push(new AboutScreen()), menu);
+            var about = Ui.MenuRow(UiText.Get("title/about"), "", () => App.Router.Push(new AboutScreen()), menu);
             about.name = "title-about";
             about.KindIcon(RowKind.Codex);
-            var credits = Ui.MenuRow("Credits", "", () => App.Router.Push(new CreditsScreen()), menu);
+            var credits = Ui.MenuRow(UiText.Get("credits/title"), "", () => App.Router.Push(new CreditsScreen()), menu);
             credits.name = "title-credits";
             credits.KindIcon(RowKind.Lore);
             Ui.SelectFirst(menu);
 
-            var ver = Ui.Caption($"v{Application.version}", root, "corner-tag"); // GG-T1794: POL-C9 skips corner tags; GG-T2353: not dim (3.98:1)
+            var ver = Ui.Caption(UiText.Get("title/version", ("version", Application.version)), root, "corner-tag"); // GG-T1794: POL-C9 skips corner tags; GG-T2353: not dim (3.98:1)
             ver.style.position = Position.Absolute;
             ver.style.right = Space.S32; ver.style.bottom = Space.S24;
             Ui.Scrim(ver);
@@ -98,12 +98,12 @@ namespace Convergence.App
             var card = Ui.El("card card-tap col title-continue", parent);
             card.name = "title-continue";
             card.style.width = Fit.C(TitleColumnPct);
-            Ui.Heading("Continue", card);
+            Ui.Heading(UiText.Get("common/continue"), card);
             Ui.Caption(Commander.Name(s, App.Profile?.Name), card, "gold");
             var next = HubScreen.NextStage(App.Content, s);
             var stage = next != null ? App.Content.TryStage(next)?.Name : null;
             if (stage != null) Ui.Caption(stage, card);
-            Ui.Caption($"{TimeSpan.FromSeconds(s.PlaySeconds):h\\:mm} played · {s.UpdatedUtc.ToLocalTime():yyyy-MM-dd HH:mm}", card, "dim"); // GG-T566: explicit under the invariant culture
+            Ui.Caption(UiText.Get("title/continue-line", ("time", TimeSpan.FromSeconds(s.PlaySeconds).ToString(@"h\:mm")), ("date", s.UpdatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm"))), card, "dim"); // GG-T566: explicit under the invariant culture
             var faces = Ui.El("row", card);
             Ui.Margin(faces, top: Space.S8);
             foreach (var id in s.Party)
@@ -176,23 +176,23 @@ namespace Convergence.App
         private void DemoRows(VisualElement menu)
         {
             var storyline = Demo.Storyline;
-            var play = Ui.MenuRow("Play the demo", "Begin", () => StorylineRunner.Begin(storyline), menu, null, storyline != null);
+            var play = Ui.MenuRow(UiText.Get("title/demo-play"), UiText.Get("title/demo-begin"), () => StorylineRunner.Begin(storyline), menu, null, storyline != null);
             play.name = "title-demo-play";
             play.KindIcon(RowKind.New);
             OneLine(play);
             Ui.TapTip(play, new GlossaryEntry
             {
-                Id = "title-demo-play", Term = "Play the demo",
-                Text = "Starts the demo from its opening, then chapter 1. Each chapter brings its own party and gear.",
+                Id = "title-demo-play", Term = UiText.Get("title/demo-play"),
+                Text = UiText.Get("title/demo-play-tip"),
             }, true);
-            var buy = Ui.MenuRow("The full game", Demo.Price, () => App.Router.Push(new DemoBuyScreen()), menu);
+            var buy = Ui.MenuRow(UiText.Get("demo/full-game"), Demo.Price, () => App.Router.Push(new DemoBuyScreen()), menu);
             buy.name = "title-demo-buy";
             buy.KindIcon(RowKind.Codex);
             OneLine(buy);
             Ui.TapTip(buy, new GlossaryEntry
             {
-                Id = "title-demo-buy", Term = "The full game",
-                Text = "What the full game adds, its one-time price and its store page. Replay a demo chapter there too.",
+                Id = "title-demo-buy", Term = UiText.Get("demo/full-game"),
+                Text = UiText.Get("title/demo-buy-tip"),
             }, true);
         }
 

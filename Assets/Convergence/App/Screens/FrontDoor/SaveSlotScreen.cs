@@ -31,30 +31,30 @@ namespace Convergence.App
         {
             LivingBackdrop.FrontDoor(root);
             var col = Ui.El("fill col", root);
-            Ui.Header(newGame ? "Start Campaign" : "Load", () => App.Router.Back(), col, out _);
+            Ui.Header(newGame ? UiText.Get("title/start") : UiText.Get("title/load"), () => App.Router.Back(), col, out _);
             var body = Ui.PageBody(col);
             body.style.justifyContent = Justify.FlexEnd; // GG-T1853: the slot rows sit in the thumb zone, the header above
-            var w = Ui.Panel(body, newGame ? "Choose a slot" : "Choose a save");
+            var w = Ui.Panel(body, newGame ? UiText.Get("saves/choose-slot") : UiText.Get("saves/choose-save"));
             for (int i = 0; i < SaveStore.Slots; i++)
             {
                 int slot = i;
                 var s = App.Saves.Load(i, App.Content);
                 // A slot whose file (and backup) exist but won't read is damaged, not empty: it may hold paid Mana Shards.
                 bool damaged = s == null && App.Saves.Exists(i);
-                string label = s != null ? $"Slot {i + 1} · {s.Name}" : damaged ? $"Slot {i + 1} · Can't be read" : $"Slot {i + 1} · Empty";
-                string value = s == null ? "" : $"Stage {s.HighestClearedStage + 2} · {Ui.Gold(s.Gold)}";
+                string label = s != null ? UiText.Get("saves/slot", ("n", i + 1), ("name", s.Name)) : damaged ? UiText.Get("saves/slot-damaged", ("n", i + 1)) : UiText.Get("saves/slot-empty", ("n", i + 1));
+                string value = s == null ? "" : UiText.Get("saves/slot-value", ("stage", s.HighestClearedStage + 2), ("gold", Ui.Gold(s.Gold)));
                 var row = Ui.MenuRow(label, value, () => Pick(slot, s, damaged), w, null, newGame || s != null);
                 row.KindIcon(RowKind.Save); // GG-T738 (§26.7)
                 if (damaged) row.Q<Label>("label")?.AddToClassList("bad");
                 if (s != null)
                 {
-                    Ui.Note($"{s.Roster.Count} heroes · {TimeSpan.FromSeconds(s.PlaySeconds):h\\:mm} played · {s.UpdatedUtc.ToLocalTime():yyyy-MM-dd HH:mm}", w); // GG-T566: explicit under the invariant culture
+                    Ui.Note(UiText.Get("saves/slot-note", ("n", s.Roster.Count), ("time", TimeSpan.FromSeconds(s.PlaySeconds).ToString(@"h\:mm")), ("date", s.UpdatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm"))), w); // GG-T566: explicit under the invariant culture
                 }
             }
             // GG-T608: on a new device (or after a reinstall) the empty slots fill from the Play Games cloud.
             if (!newGame && App.Cloud.Available)
             {
-                var restore = Ui.MenuRow("Restore from cloud", "", RestoreFromCloud, w);
+                var restore = Ui.MenuRow(UiText.Get("saves/restore"), "", RestoreFromCloud, w);
                 restore.name = "load-cloud-restore";
                 restore.KindIcon(RowKind.Save);
             }
@@ -67,7 +67,7 @@ namespace Convergence.App
             App.Toast(UiText.Get("saves/checking-cloud"));
             App.Cloud.RestoreEmptySlots(App, restored =>
             {
-                App.Toast(restored == 0 ? "No cloud saves for the empty slots" : restored == 1 ? "Restored 1 save from the cloud" : $"Restored {restored} saves from the cloud");
+                App.Toast(restored == 0 ? UiText.Get("saves/restored-none") : UiText.Get(restored == 1 ? "saves/restored-one" : "saves/restored", ("n", restored)));
                 if (restored > 0) App.Router.Replace(new SaveSlotScreen(false));
             });
         }
@@ -91,12 +91,12 @@ namespace Convergence.App
             }
             if (existing != null)
             {
-                Confirm.Show($"Overwrite slot {slot + 1}?", "Overwrite", () => Start(slot));
+                Confirm.Show(UiText.Get("saves/overwrite-ask", ("n", slot + 1)), UiText.Get("saves/overwrite"), () => Start(slot));
                 return;
             }
             if (damaged)
             {
-                Confirm.Show($"Slot {slot + 1}'s save can't be read. Starting a new campaign here replaces it for good, along with anything it held. Overwrite it?", "Overwrite", () => Start(slot));
+                Confirm.Show(UiText.Get("saves/overwrite-damaged", ("n", slot + 1)), UiText.Get("saves/overwrite"), () => Start(slot));
                 return;
             }
             Start(slot);
@@ -131,10 +131,10 @@ namespace Convergence.App
             bool veteran = App.Settings?.DrillsFinished == true;
             if (StoryBeats.HasPrologue(c)) // GG-T2383: Skip plays none of the prologue but keeps first-time lessons on
             {
-                Confirm.Choose("New to " + GameApp.Series + "?",
-                    veteran ? "You've played the prologue before, Commander. Skip it and start at Camp, or play it again."
-                            : "The prologue teaches the board as the story begins. Skip it if you know the game.",
-                    "Play the prologue", RowKind.Enter, go, "Skip", RowKind.Station, () => App.Router.ResetTo(StoryBeats.SkipPrologue()), veteran, "newgame-drills");
+                Confirm.Choose(UiText.Get("newgame/ask", ("series", GameApp.Series)),
+                    veteran ? UiText.Get("newgame/prologue-veteran")
+                            : UiText.Get("newgame/prologue"),
+                    UiText.Get("newgame/play-prologue"), RowKind.Enter, go, UiText.Get("common/skip"), RowKind.Station, () => App.Router.ResetTo(StoryBeats.SkipPrologue()), veteran, "newgame-drills");
                 return;
             }
             void Skip()
@@ -144,10 +144,10 @@ namespace Convergence.App
                 App.Persist();
                 go();
             }
-            Confirm.Choose("New to " + GameApp.Series + "?",
-                veteran ? "You've run the drills before, Commander. Skip them and go straight to Camp, or run them again."
-                        : "A few short drills teach the board before the campaign begins. Skip them if you know the game.",
-                "Play the drills", RowKind.Enter, go, "Skip to Camp", RowKind.Station, Skip, veteran, "newgame-drills");
+            Confirm.Choose(UiText.Get("newgame/ask", ("series", GameApp.Series)),
+                veteran ? UiText.Get("newgame/drills-veteran")
+                        : UiText.Get("newgame/drills"),
+                UiText.Get("newgame/play-drills"), RowKind.Enter, go, UiText.Get("newgame/skip-to-camp"), RowKind.Station, Skip, veteran, "newgame-drills");
         }
     }
 }
