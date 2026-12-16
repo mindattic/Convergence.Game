@@ -2713,6 +2713,21 @@
         "definition": "An enemy with a society or that plans ahead. Only Sentient foes (and every hero) can make [pincer] attacks."
       }
     },
+    "glossary:shard_telegraph": {
+      "key": "glossary:shard_telegraph",
+      "id": "glossary-shard-telegraph",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:15ed0d7f50fd892a5ff625f723d62aeaec4d862b11a4d568e4b8f9e7a164520f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Falling shard",
+        "aliases": [],
+        "definition": "A shard falls here next turn. Whoever stands on this tile when it lands, hero or foe, is crushed for most of their health and shoved aside. Get clear, or push a foe under it."
+      }
+    },
     "glossary:shots": {
       "key": "glossary:shots",
       "id": "glossary-shots",
@@ -2895,6 +2910,23 @@
       "payload": {
         "term": "small",
         "definition": "A small chance: about 20% (16 to 27%)."
+      }
+    },
+    "glossary:somnolith_shard": {
+      "key": "glossary:somnolith_shard",
+      "id": "glossary-somnolith-shard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:15f54176cb8673cab2544d624785c108773a021babdc8d11674c3d4befda5f85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Somnolith shard",
+        "aliases": [
+          "Shard Strike"
+        ],
+        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. Pincer in line with it, nothing between, for a Shard Strike: every pincered foe takes half the blows again and the shard is spent. A Skill or Spell cast while standing on it gains 25%."
       }
     },
     "glossary:soulfire": {

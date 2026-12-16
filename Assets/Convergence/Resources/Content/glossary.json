@@ -902,6 +902,15 @@
     "Aliases": ["Mana Orbs"]
   },
   {
+    "Id": "somnolith_shard",
+    "Term": "Somnolith shard",
+    "Aliases": ["Shard Strike"]
+  },
+  {
+    "Id": "shard_telegraph",
+    "Term": "Falling shard"
+  },
+  {
     "Id": "mana_bar",
     "Term": "Mana bar",
     "Aliases": ["Party mana bar", "Party bar"]

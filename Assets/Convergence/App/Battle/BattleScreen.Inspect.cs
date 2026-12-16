@@ -252,7 +252,7 @@ namespace Convergence.App
         }
 
         /// <summary>An examine tap on the board: the unit there (its sheet, gated by the Bestiary), else a pickup, else a
-        /// queued hazard aimed at the tile, else the region mark painted on it, else a power site (GG-T2442).</summary>
+        /// queued hazard aimed at the tile, else a Somnolith shard (GG-T3112), else the region mark painted on it.</summary>
         private void ExamineTile(Coord tile)
         {
             examineNote = null;
@@ -269,6 +269,11 @@ namespace Convergence.App
             {
                 int pid = p.Id;
                 examineCard = b => State.Pickups.FirstOrDefault(x => x.Id == pid) is Pickup q && PickupCard(b, q);
+            }
+            else if (State.Shards.FirstOrDefault(x => x.At == tile) is Shard sh) // GG-T3112
+            {
+                var term = App.Content.TryTerm(sh.Landed ? "somnolith_shard" : "shard_telegraph");
+                examineCard = b => term != null && InspectCard.Term(b, term);
             }
             else if (State.Timeline.FirstOrDefault(e => e.Kind == TimelineKind.Hazard && e.HazardTiles != null && e.HazardTiles.Contains(tile)) is TimelineEntry he)
                 examineCard = b => BuildHazardCard(b, he);
