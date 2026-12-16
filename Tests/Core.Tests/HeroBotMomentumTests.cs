@@ -1,0 +1,117 @@
+using System.Collections.Generic;
+using System.Linq;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Bot;
+using Convergence.Core.Content;
+using NUnit.Framework;
+using static Convergence.Tests.TestKit;
+
+namespace Convergence.Tests
+{
+    /// <summary>
+    /// GG-T3342 (epic GG-T3335 decision 5): HeroBot plays the Momentum arm. It spends abilities before the move that ends
+    /// the party turn (a strip that sets up the pincer), keeps Momentum for a heal when a hero is low, and plays a scripted
+    /// stage with no refused command.
+    /// </summary>
+    public class HeroBotMomentumTests
+    {
+        private static BattleState Create(ContentDb db, StageDef stage, params (string cls, int x, int y)[] heroes)
+        {
+            var setup = new BattleSetup { Stage = stage, Seed = 7, UnlockedSlots = 5, ActionEconomy = ActionEconomy.Momentum };
+            foreach (var h in heroes) setup.Party.Add(new HeroSpec { ClassId = h.cls, Start = new Coord(h.x, h.y) });
+            return BattleEngine.Create(db, setup, new List<BattleEvent>());
+        }
+
+        /// <summary>The goblin at (2,3) wears a 5-pip wall on its front (2,4), where the knight stands; the cleric at (0,2) can
+        /// walk to its open back (2,2) and close the only pincer on offer, through the wall.</summary>
+        [Test]
+        public void It_strips_a_wall_and_then_pincers()
+        {
+            var db = Mini();
+            var gob = db.Classes["goblin"];
+            gob.Plate(5);
+            gob.BaseStats.Vitality = 60;
+            gob.DropTable = null;
+            db.Abilities["sundering_blow"] = new AbilityDef
+            {
+                Id = "sundering_blow", Name = "Sundering Blow", Kind = AbilityKind.Skill, Momentum = 1, BaseDamage = 6, SunderPips = 5, AdjacentOnly = true,
+                DamageType = DamageType.Physical, Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly,
+            };
+            var s = Create(db, Stage(("goblin", 2, 3)), ("knight", 2, 4), ("cleric", 0, 2));
+            var goblin = s.Units.Single(u => u.Def.Id == "goblin");
+            goblin.Facing = new Coord(0, 1);
+            var knight = Hero(s, "knight");
+            knight.Bar[0] = new AbilitySlot { AbilityId = "sundering_blow" };
+            var bot = new HeroBot(1);
+
+            var first = bot.Decide(s);
+            Assert.That(first, Is.TypeOf<UseSlotCommand>(), "the strip comes first: it does not end the turn");
+            Assert.That(((UseSlotCommand)first).HeroId, Is.EqualTo(knight.Id));
+            Assert.That(((UseSlotCommand)first).Target, Is.EqualTo(goblin.Pos));
+            var ev = BattleEngine.Apply(s, first);
+            Assert.That(ev.OfType<AbilityRefusedEvent>().Any(), Is.False);
+            Assert.That(goblin.HasPlate, Is.False, "the wall is gone");
+            Assert.That(TurnRules.HasActed(s, knight), Is.False, "spending Momentum is not the knight's action");
+
+            var second = bot.Decide(s);
+            Assert.That(second, Is.TypeOf<MoveCommand>(), "then the move, on the same turn");
+            var m = (MoveCommand)second;
+            var pv = BattleEngine.PreviewMove(s, m.HeroId, m.Path);
+            Assert.That(pv.Pincers.Any(p => p.Opponents.Any(o => o.Id == goblin.Id)), Is.True, "the move pincers the stripped goblin");
+        }
+
+        /// <summary>The knight carries a 1-segment Scorch, the cleric a 2-segment Heal; the bar holds the 1 start segment.</summary>
+        private static (BattleState s, Unit knight) ReserveBoard()
+        {
+            var db = Mini();
+            db.Abilities["heal"].Momentum = 2;
+            db.Abilities["scorch"] = new AbilityDef
+            {
+                Id = "scorch", Name = "Scorch", Kind = AbilityKind.Skill, Momentum = 1, BaseDamage = 8, DamageType = DamageType.Fire,
+                Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly,
+            };
+            var s = Create(db, Stage(("goblin", 2, 2)), ("knight", 0, 7), ("cleric", 4, 7));
+            var knight = Hero(s, "knight");
+            knight.Bar[0] = new AbilitySlot { AbilityId = "scorch" };
+            Hero(s, "cleric").Bar[0] = new AbilitySlot { AbilityId = "heal" };
+            s.SetPartyMana(BattleConfig.MomentumSegmentPoints);
+            return (s, knight);
+        }
+
+        [Test]
+        public void It_holds_Momentum_for_a_heal_when_a_hero_is_low()
+        {
+            var (healthy, hk) = ReserveBoard();
+            var spent = new HeroBot(1).Decide(healthy);
+            Assert.That(spent is UseSlotCommand u && u.HeroId == hk.Id, Is.True, "with nobody low, the cheap Scorch is not left unspent");
+
+            var (s, knight) = ReserveBoard();
+            knight.Hp = knight.MaxHp / 5;
+            Assert.That(BattleEngine.GetSlotStatus(s, Hero(s, "cleric").Id, 0), Is.EqualTo(SlotStatus.Unaffordable), "the heal needs 2 segments");
+            var held = new HeroBot(1).Decide(s);
+            Assert.That(held, Is.Not.TypeOf<UseSlotCommand>(), "a low knight: the segment is kept towards the heal");
+            Assert.That(s.PartyMana, Is.EqualTo(BattleConfig.MomentumSegmentPoints));
+        }
+
+        [TestCase(0f)]
+        [TestCase(0.3f)]
+        public void A_scripted_stage_plays_with_no_refusals(float randomness)
+        {
+            var db = Real;
+            var save = Convergence.Meta.Progression.NewGame(db, "Momentum");
+            var setup = Convergence.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, 11);
+            setup.ActionEconomy = ActionEconomy.Momentum;
+            int refusals = 0;
+            var final = BotRunner.Play(db, setup, new HeroBot(11, randomness), 3000, (cmd, ev, st) =>
+            {
+                if (cmd == null) return;
+                bool acted = ev.Exists(e => e is PlayerControlEvent || e is BattleEndedEvent);
+                if (!acted || ev.OfType<AbilityRefusedEvent>().Any()) refusals++;
+            });
+            Assert.That(final.ActionEconomy, Is.EqualTo(ActionEconomy.Momentum));
+            Assert.That(final.IsOver, Is.True, "the bot finished the stage");
+            Assert.That(refusals, Is.EqualTo(0), "no command the bot sent was refused");
+        }
+    }
+}

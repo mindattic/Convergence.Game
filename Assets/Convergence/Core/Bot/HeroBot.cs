@@ -11,7 +11,7 @@ namespace Convergence.Core.Bot
     /// L-shaped drag for every hero and every castable slot, scores the outcome, and picks the best.
     /// Used by headless soak tests (balance + soft-lock detection) and the in-game autoplay harness.
     /// </summary>
-    public sealed class HeroBot
+    public sealed partial class HeroBot
     {
         private Rng rng;
         /// <summary>0 = always best move, 1 = always random legal move.</summary>
@@ -246,6 +246,7 @@ namespace Convergence.Core.Bot
             if (!movesOnly && PickOrder(s, pincerFoes, lone ? 0 : maxSteps) is OrderCommand order) return order;
 
             if (TimelineAware && !lone) SaveForPincers(s, candidates, realPincers);
+            if (!movesOnly && TurnRules.UsesMomentum(s)) PlanMomentum(s, candidates); // GG-T3342: abilities, then the move
 
             lockedOut = candidates.Count == 0 && !movesOnly;
             if (candidates.Count == 0) return movesOnly ? null : new ShieldCommand();
@@ -1556,11 +1557,11 @@ namespace Convergence.Core.Bot
         /// <summary>§3.1.0: the points a gain of <paramref name="points"/> would actually add to the party pool, up to its
         /// capacity; 0 when the pool is full.</summary>
         internal static int PoolFill(BattleState s, int points) =>
-            points <= 0 ? 0 : Math.Min(points, Math.Max(0, BattleConfig.PartyManaCapacity - s.PartyMana));
+            points <= 0 ? 0 : Math.Min(points, Math.Max(0, s.PartyManaCapacity - s.PartyMana));
 
         /// <summary>§3.1.0: the pool's free share, 0 (full) .. 1 (empty).</summary>
         private static float PoolHeadroom(BattleState s) =>
-            Math.Max(0, BattleConfig.PartyManaCapacity - s.PartyMana) / (float)BattleConfig.PartyManaCapacity;
+            Math.Max(0, s.PartyManaCapacity - s.PartyMana) / (float)s.PartyManaCapacity;
 
         /// <summary>§3.1.0: the party pool holds points (what a foe's siphon would take).</summary>
         private static bool AnyMana(BattleState s) => s.PartyMana > 0;
@@ -1601,36 +1602,6 @@ namespace Convergence.Core.Bot
             finally { caster.Pos = mine; t.Pos = theirs; }
             v += 0.5f * GravityWell.TrappedValue * Math.Max(0, after - before);
             return v > 0f ? v : -1f;
-        }
-
-        /// <summary>GG-T246: a debuff on a foe, valued by what it actually does rather than a flat +3.</summary>
-        private static float DebuffValue(BuffDef d)
-        {
-            if (d.Kind != BuffKind.Debuff) return 0f;
-            float v = 1f;
-            if (d.HaltsTimeline || d.Immobile) v += 6f;
-            if (d.TimelineSpeedMultiplier < 1f) v += 4f;
-            if (d.IncomingDamageMultiplier > 1f) v += 4f;
-            if (d.AccuracyMultiplier < 1f) v += 3f;
-            if (d.BlocksSpells) v += 3f;
-            if (d.OutgoingDamageMultiplier < 1f) v += 3f;
-            if (d.DamagePerTick > 0) v += d.DamagePerTick * Math.Max(1, d.Duration) * 0.5f;
-            return v;
-        }
-
-        /// <summary>GG-T246: a non-taunt buff on an ally in a close fight, valued by its numbers.</summary>
-        private static float BuffValue(BuffDef d, Unit t, BattleState s)
-        {
-            float v = 1f;
-            int turns = d.Unit == DurationUnit.Turns ? Math.Max(1, d.Duration) : 1;
-            if (d.OutgoingDamageMultiplier > 1f) v += (d.OutgoingDamageMultiplier - 1f) * 10f * turns;
-            bool exposed = false;
-            foreach (var e in s.LivingList(Team.Enemy)) if (e.WeaponReaches(t)) { exposed = true; break; }
-            if (d.IncomingDamageMultiplier < 1f) v += (1f - d.IncomingDamageMultiplier) * (exposed ? 15f : 4f);
-            if (d.HealPerTick > 0) v += d.HealPerTick * Math.Max(1, d.Duration) * 0.5f * (1f - t.HpFraction);
-            if (d.TimelineSpeedMultiplier > 1f) v += (d.TimelineSpeedMultiplier - 1f) * 10f;
-            if (d.AccuracyMultiplier > 1f) v += 2f;
-            return v;
         }
     }
 
