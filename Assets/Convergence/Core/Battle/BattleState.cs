@@ -562,6 +562,23 @@ namespace Convergence.Core.Battle
             return TurnRules.AbilityCurrencyPrice(this, BattleRunner.AbilityForSlot(Content, h.Bar[slot], h)) * BattleConfig.AbilityCurrencySegmentPoints;
         }
 
+        /// <summary>GG-T3434: the points a price can draw on. SharedBar: whole segments only, the partial segment never pays
+        /// (<see cref="TurnRules.Spendable"/>); Today: the whole pool.</summary>
+        public int SpendableAbilityCurrency => TurnRules.Spendable(this, PartyAbilityCurrency);
+
+        /// <summary>GG-T3434: the pool can pay <paramref name="price"/> points.</summary>
+        public bool CanAfford(int price) => SpendableAbilityCurrency >= price;
+
+        /// <summary>GG-T3434: takes <paramref name="price"/> from the pool and returns the points that left it. Under SharedBar
+        /// any spend also drains the partial segment (6.7 segments, cast 6: 0 left); a 0 price spends nothing.</summary>
+        public int PayAbilityCurrency(int price)
+        {
+            if (price <= 0) return 0;
+            int before = PartyAbilityCurrency;
+            SetPartyAbilityCurrency(SpendableAbilityCurrency - price);
+            return before - PartyAbilityCurrency;
+        }
+
         /// <summary>The pool's capacity in points (<see cref="TurnRules.PoolCapacity"/>).</summary>
         public int PartyAbilityCurrencyCapacity => TurnRules.PoolCapacity(this);
 

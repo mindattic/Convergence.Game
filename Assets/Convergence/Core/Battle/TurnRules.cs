@@ -170,6 +170,11 @@ namespace Convergence.Core.Battle
         /// <summary>Does this battle play the Momentum arm (GG-T3340)? Every Momentum rule asks this; Today never changes.</summary>
         public static bool UsesAbilityCurrency(BattleState s) => s.ActionEconomy == ActionEconomy.SharedBar;
 
+        /// <summary>GG-T3434: the part of <paramref name="points"/> a price can draw on. SharedBar: whole segments only
+        /// (floor(points / <see cref="BattleConfig.AbilityCurrencySegmentPoints"/>) segments); Today: all of it.</summary>
+        public static int Spendable(BattleState s, int points) =>
+            UsesAbilityCurrency(s) ? points / BattleConfig.AbilityCurrencySegmentPoints * BattleConfig.AbilityCurrencySegmentPoints : points;
+
         /// <summary>GG-T3340: the party pool's capacity in points. Momentum: <see cref="BattleConfig.AbilityCurrencySegments"/> x
         /// <see cref="BattleConfig.AbilityCurrencySegmentPoints"/>; Today: <see cref="BattleConfig.PartyAbilityCurrencyCapacity"/>.</summary>
         public static int PoolCapacity(BattleState s) =>

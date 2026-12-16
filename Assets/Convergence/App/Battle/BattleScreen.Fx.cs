@@ -520,7 +520,7 @@ namespace Convergence.App
 
         /// <summary>The shown pool capped at the slot's price: how much of a spell's cost the bar holds.</summary>
         private int ShownAbilityCurrency(int heroId, int slot) =>
-            State.UnitById(heroId) is Unit h ? Mathf.Min(ShownPool, State.SlotPrice(h, slot)) : 0;
+            State.UnitById(heroId) is Unit h ? Mathf.Min(TurnRules.Spendable(State, ShownPool), State.SlotPrice(h, slot)) : 0;
 
         /// <summary>The bar starts where the action found the pool: the final pool less its gains, plus its spends.</summary>
         private void BeginMeterPlayback(List<BattleEvent> events)
@@ -537,7 +537,7 @@ namespace Convergence.App
         /// <summary>Any living hero's spell the shown pool can pay (the bar's glow).</summary>
         private bool AnySpellAffordable()
         {
-            int pool = ShownPool;
+            int pool = TurnRules.Spendable(State, ShownPool); // GG-T3434: whole segments only
             foreach (var u in State.Units)
             {
                 if (!u.IsHero || !u.Alive) continue;

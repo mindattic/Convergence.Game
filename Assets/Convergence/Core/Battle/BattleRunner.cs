@@ -642,7 +642,7 @@ namespace Convergence.Core.Battle
                 for (int i = 0; i < u.Bar.Count; i++)
                 {
                     int price = S.SlotPrice(u, i);
-                    if (price > e.Before && price <= e.After) Emit(new SpellReadyEvent { UnitId = u.Id, Slot = i, AbilityId = u.Bar[i].AbilityId });
+                    if (price > TurnRules.Spendable(S, e.Before) && price <= TurnRules.Spendable(S, e.After)) Emit(new SpellReadyEvent { UnitId = u.Id, Slot = i, AbilityId = u.Bar[i].AbilityId });
                 }
             }
             return true;

@@ -94,9 +94,9 @@ namespace Convergence.Core.Battle
             Emit(new ActionBeganEvent { ActorId = hero.Id, Label = a.Name });
             if (!slot.IsItem && !a.Echoes) Remember(hero, a, anchor); // what an Echo would copy (GG-T388)
             // §3.1.0: the price leaves the party pool as the action starts; an interrupted cast refunds nothing. Today only a
-            // costed spell has one; Momentum (GG-T3340) prices every menu action.
-            int points = Math.Min(S.PartyAbilityCurrency, S.SlotPrice(hero, cmd.Slot));
-            S.SetPartyAbilityCurrency(S.PartyAbilityCurrency - points);
+            // costed spell has one; Momentum (GG-T3340) prices every menu action, paid in whole segments with the partial one
+            // drained (GG-T3434).
+            int points = S.PayAbilityCurrency(Math.Min(S.SpendableAbilityCurrency, S.SlotPrice(hero, cmd.Slot)));
             if (points > 0)
                 Emit(new SpellAbilityCurrencySpentEvent { UnitId = hero.Id, Slot = cmd.Slot, AbilityId = a.Id, Points = points });
 

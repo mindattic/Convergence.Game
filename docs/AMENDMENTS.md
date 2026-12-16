@@ -2416,3 +2416,19 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 *(Tests: `LoreNameTests`, `ArmorSetTests` "+100 Essence at battle start"; written, not run. prose_text check clean.)*
 
 **Code rename (GG-T3363, GG-T3364, GG-T3432):** identifiers now use the technical names only. The bar is `AbilityCurrency` everywhere in code (`PartyAbilityCurrency`, `BattleConfig.AbilityCurrencySegments`, `TurnRules.AbilityCurrencyPrice`, `AbilityDef.AbilityCurrencyCost`, content fields such as `StealsAbilityCurrency` and `BattleStartAbilityCurrency100s`); the economy arm is `ActionEconomy.SharedBar` (records: rules version 7). The Guard command's technical name is `ForfeitTurnForAbilityCurrency` (it gives up the rest of the turn, shields and banks AbilityCurrency): `ForfeitTurnForAbilityCurrencyCommand`, `ForfeitTurnForAbilityCurrencyCharge`, and the tokens `{ForfeitTurnForAbilityCurrency}` (+Gerund, Past, Third, Caps) → `ui:lore/forfeit-turn-for-ability-currency*`, still "Focus". The tokens and ids named above under GuardAction are superseded. Colour tokens (`Palette.Mana`), Prose key ids, `{mana}` fills and content ids keep their old spellings.
+
+## 2026-12-16 — Whole-segment bar: 12 segments, a cast drains the partial segment (owner, GG-T3434)
+
+**Owner:** the {AbilityCurrency} bar is 12 individual segments; only whole segments pay, and the partial segment drains when a cast is paid.
+
+**Before (GG-T3340, SharedBar arm):** 8 segments of 100 points; a price was paid from every point in the bar, so 0.7 of a segment counted toward the next cast. One ability cost at most 3 segments.
+
+**Now (SharedBar only; Today is unchanged):**
+- `BattleConfig.AbilityCurrencySegments` is 12 (it splits evenly into 2, 3, 4 and 6 for cost tiers).
+- Affordability counts whole segments only: `TurnRules.Spendable` = floor(points / 100) x 100, read by `BattleState.CanAfford`, the slot status, the "spell ready" events, the bot's reserve and the bar's glow.
+- Any spend empties the partial segment: `BattleState.PayAbilityCurrency` leaves floor(points / 100) x 100 minus the price (6.7 segments, cast 6: 0 left; 8.7, cast 6: 2). `SpellAbilityCurrencySpentEvent.Points` is every point that left the bar, so playback and the outcome preview show the drain. A 0 price (Meditate, an Echo's copy) spends nothing and drains nothing. The bot counts the drained partial as part of a cast's cost.
+- `MaxAbilityCurrencyCost` is the full bar (12); content prices keep their 1-3 values until the lab tunes them (GOLDEN RULE).
+
+**Why:** a whole segment is the unit the player reads on the bar; paying from a part-filled cell made "can I cast it?" a sum instead of a count.
+
+*(Tests: `A_cast_pays_whole_segments_and_drains_the_partial_one` (6.7 -> 0, 8.7 -> 2), `A_partial_segment_never_pays` (7 with 6.9); written, not run.)*

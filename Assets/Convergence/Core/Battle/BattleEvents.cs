@@ -829,6 +829,7 @@ namespace Convergence.Core.Battle
     /// <summary>A cast paid its price from the party pool at cast start (§3.1.0).</summary>
     public sealed class SpellAbilityCurrencySpentEvent : BattleEvent
     {
+        /// <summary>Every point that left the pool: the price plus, under SharedBar, the drained partial segment (GG-T3434).</summary>
         public int UnitId; public int Slot; public string AbilityId; public int Points;
         public override string ToString() => $"SpellAbilityCurrencySpent {UnitId}#{Slot} {AbilityId} -{Points}";
     }

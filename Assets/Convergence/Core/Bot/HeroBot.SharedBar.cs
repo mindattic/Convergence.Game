@@ -38,14 +38,15 @@ namespace Convergence.Core.Bot
             float followUp = Math.Max(0f, Math.Max(plainMove, ReadsBar ? ForfeitTurnForAbilityCurrencyValue(s) : 0f));
             int reserve = AbilityCurrencyReserve(s);
             float segmentCost = AbilityCurrencySegmentWorth * PoolHeadroom(s) / BattleConfig.AbilityCurrencySegmentPoints;
+            int partial = s.PartyAbilityCurrency - s.SpendableAbilityCurrency; // GG-T3434: any spend drains it
             var setups = TimelineAware ? SetupGains(s, candidates) : null;
             for (int i = 0; i < candidates.Count; i++)
             {
                 if (!(candidates[i].cmd is UseSlotCommand u) || !(s.UnitById(u.HeroId) is Unit h)) continue;
                 int price = s.SlotPrice(h, u.Slot);
                 float score = candidates[i].score;
-                if (reserve > 0 && !IsHeal(BattleEngine.SlotAbility(s, h, u.Slot)) && s.PartyAbilityCurrency - price < reserve) score -= AbilityCurrencyReserveBreak;
-                else score += (TurnRules.KeepsTurnOpen(s, u) ? followUp : 0f) - segmentCost * price + (setups != null && setups.TryGetValue(i, out var gain) ? gain : 0f);
+                if (reserve > 0 && !IsHeal(BattleEngine.SlotAbility(s, h, u.Slot)) && s.SpendableAbilityCurrency - price < reserve) score -= AbilityCurrencyReserveBreak;
+                else score += (TurnRules.KeepsTurnOpen(s, u) ? followUp : 0f) - segmentCost * (price + (price > 0 ? partial : 0)) + (setups != null && setups.TryGetValue(i, out var gain) ? gain : 0f);
                 candidates[i] = (u, score);
             }
         }

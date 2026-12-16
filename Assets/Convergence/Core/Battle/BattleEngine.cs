@@ -239,7 +239,7 @@ namespace Convergence.Core.Battle
             if (sl.IsItem)
             {
                 if (sl.Charges <= 0) return SlotStatus.OutOfCharges;
-                if (s.PartyAbilityCurrency < s.SlotPrice(h, slot)) return SlotStatus.Unaffordable; // GG-T3340: Momentum prices items too
+                if (!s.CanAfford(s.SlotPrice(h, slot))) return SlotStatus.Unaffordable; // GG-T3340: Momentum prices items too
                 return SlotStatus.Ready;
             }
             var a = s.Content.TryAbility(sl.AbilityId);
@@ -255,7 +255,7 @@ namespace Convergence.Core.Battle
                 if (!TurnRules.UsesAbilityCurrency(s) && !s.SpellReady(h, slot)) return SlotStatus.Unaffordable; // §3.1.0: its own meter is still charging
                 if (a.CastTime > 0f && s.HeroCastsInFlight >= BattleConfig.MaxHeroCastsInFlight) return SlotStatus.CastCapReached;
             }
-            if (TurnRules.UsesAbilityCurrency(s) && s.PartyAbilityCurrency < s.SlotPrice(h, slot)) return SlotStatus.Unaffordable; // GG-T3340
+            if (TurnRules.UsesAbilityCurrency(s) && !s.CanAfford(s.SlotPrice(h, slot))) return SlotStatus.Unaffordable; // GG-T3340, whole segments (GG-T3434)
             return SlotStatus.Ready;
         }
 

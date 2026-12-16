@@ -133,6 +133,39 @@ namespace Convergence.Tests
             Assert.That(ProseText.UiIds, Does.Contain("refuse/no-momentum"));
         }
 
+        /// <summary>GG-T3434: Weaken Armor priced <paramref name="segments"/>, on the knight's first slot, with the bar at
+        /// <paramref name="points"/>.</summary>
+        private static (BattleState s, Unit k) Priced(int segments, int points)
+        {
+            var db = Db();
+            db.Abilities["weaken_armor"].AbilityCurrencyCost = segments;
+            var s = Create(db, ActionEconomy.SharedBar);
+            var k = Hero(s, "knight");
+            k.Bar[0] = new AbilitySlot { AbilityId = "weaken_armor" };
+            s.SetPartyAbilityCurrency(points);
+            return (s, k);
+        }
+
+        [TestCase(670, 0)]
+        [TestCase(870, 200)]
+        public void A_cast_pays_whole_segments_and_drains_the_partial_one(int points, int left)
+        {
+            var (s, k) = Priced(6, points);
+            var ev = BattleEngine.Apply(s, Weaken(s, k));
+            Assert.That(Refused(ev), Is.False);
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(left));
+            Assert.That(ev.OfType<SpellAbilityCurrencySpentEvent>().Sum(e => e.Points), Is.EqualTo(points - left), "every point that left the bar");
+        }
+
+        [Test]
+        public void A_partial_segment_never_pays()
+        {
+            var (s, k) = Priced(7, 690);
+            Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.Unaffordable));
+            Assert.That(Refused(BattleEngine.Apply(s, Weaken(s, k))), Is.True);
+            Assert.That(s.PartyAbilityCurrency, Is.EqualTo(690), "nothing spent");
+        }
+
         [Test]
         public void An_unseeded_price_reads_as_one_segment()
         {

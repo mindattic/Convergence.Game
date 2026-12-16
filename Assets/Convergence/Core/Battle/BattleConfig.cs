@@ -362,8 +362,9 @@ namespace Convergence.Core.Battle
         public const int RegenIntervalSeconds = 5;
 
         // ── Momentum arm (GG-T3340, epic GG-T3335 decisions 3-4; ActionEconomy.SharedBar only, feel dials for the Turn Lab) ──
-        /// <summary>Segments in the Momentum bar: 8 reads at a glance and fits two or three actions a turn (dial 6-10).</summary>
-        public const int AbilityCurrencySegments = 8;
+        /// <summary>Segments in the bar (owner, GG-T3434): 12 splits evenly into 2, 3, 4 and 6 for cost tiers. Only whole
+        /// segments pay (<see cref="TurnRules.Spendable"/>) and any spend drains the partial one.</summary>
+        public const int AbilityCurrencySegments = 12;
         /// <summary>Points per segment: the same 100 a spell cost unit and a whole grant use, so Ether and the like still fill one.</summary>
         public const int AbilityCurrencySegmentPoints = 100;
         /// <summary>Segments the bar opens with before battle-start grants: one, so the first turn can already act.</summary>
@@ -372,8 +373,9 @@ namespace Convergence.Core.Battle
         public const int WeakHitCharge = 50;
         /// <summary>GG-T3341: the most segments one ability may cost (<see cref="Content.AbilityDef.AbilityCurrencyCost"/>). The pricing
         /// rule: 1 for a skill, item, innate or gear move; 2 for a heavy move (Hits 3+, a Square, Diamond or whole-party area,
-        /// base damage 21+, a revive, or CooldownTurns 5+); 2 for a spell of Cost 1-2 and 3 for Cost 3-4.</summary>
-        public const int MaxAbilityCurrencyCost = 3;
+        /// base damage 21+, a revive, or CooldownTurns 5+); 2 for a spell of Cost 1-2 and 3 for Cost 3-4. GG-T3434: the cap is the
+        /// full bar; content keeps those prices until the lab tunes them.</summary>
+        public const int MaxAbilityCurrencyCost = AbilityCurrencySegments;
 
         /// <summary>Global weight on enemy physical strikes (difficulty knob; tuned with BalanceReport after the brains, §14.6).</summary>
         public static float EnemyStrikeMultiplier = 1.2f;
