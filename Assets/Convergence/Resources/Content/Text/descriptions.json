@@ -41169,11 +41169,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6e926d5a90c71f2d76dec4355dfa32c948c1afd433e6dbb0455c844c7c551aa4",
+      "hash": "sha256:3ea7ae833f084875af7060dfd288b146f2ad36082769a40f139bb84d684d6a85",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "MOMENTUM",
+        "short": "{AbilityCurrencyCaps}",
         "context": "unit card label, same width as HEALTH"
       }
     },
@@ -44465,6 +44465,20 @@
       "payload": {
         "short": "Essence",
         "context": "LORE NAME of the one shared battle bar every skill, spell, gear move and item is paid from (technical name AbilityCurrency; texts write {AbilityCurrency}). Essence comes down from the Somnolith and is part of a person; the Choir greedily harvests it. A mass noun: \"costs 2 Essence\""
+      }
+    },
+    "ui:lore/ability-currency-caps": {
+      "key": "ui:lore/ability-currency-caps",
+      "id": "description-ui-lore-ability-currency-caps",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3dab1ddf651d7c82a9fcb4313c2a962a788f304932467fd84a5b631dd26346aa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ESSENCE",
+        "context": "LORE NAME of {AbilityCurrency} in capitals, as on the unit card's bar label (texts write {AbilityCurrencyCaps})"
       }
     },
     "ui:lore/forfeit-turn-for-ability-currency": {

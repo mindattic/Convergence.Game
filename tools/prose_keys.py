@@ -1150,6 +1150,7 @@ UI_LINES = (
     "saves/import-in-use",
     "saves/import-no-space",
     "settings/px",
+    "lore/ability-currency-caps",
     "abilities/price-tip",
     "mint/stagger",
     "lore/forfeit-turn-for-ability-currency-caps",

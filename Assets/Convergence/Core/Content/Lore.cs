@@ -19,6 +19,7 @@ namespace Convergence.Core.Content
         public static readonly (string Token, string Id)[] Terms =
         {
             ("AbilityCurrency", "lore/ability-currency"),  // the shared bar spent on menu actions ("Essence")
+            ("AbilityCurrencyCaps", "lore/ability-currency-caps"),  // "ESSENCE", the unit card's bar label
             ("ForfeitTurnForAbilityCurrency", "lore/forfeit-turn-for-ability-currency"),  // the action that gives up a turn to fill it ("Focus")
             ("ForfeitTurnForAbilityCurrencyGerund", "lore/forfeit-turn-for-ability-currency-gerund"),  // "Focusing"
             ("ForfeitTurnForAbilityCurrencyPast", "lore/forfeit-turn-for-ability-currency-past"),  // "Focused"
