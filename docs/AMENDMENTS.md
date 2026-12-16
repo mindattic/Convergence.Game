@@ -2294,3 +2294,18 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   (damped, capped). The events carry magic, charges and the mana that landed; HeroBot and the drag banner value it.
   *Why the earned path:* one rule for every earned gain keeps the pool's damping and cap in one place. *Numbers* are
   starting values for Telemetry. BIBLE §14.26.
+
+## 2026-12-16 — Board junk: bare "O" on lit tiles, faint status names, the empty timer's square (owner bar, GG-T3144)
+
+- **Was:** three things on the battle board carried no meaning a player could read. (1) In the Ashfells (`morrows-dark`),
+  each brazier-lit tile showed its tile state's data glyph, a bare orange "o", on a tan wash. (2) A status that ran out
+  or was cleansed faded its name out struck through over its bearer, in a grey-dimmed colour across the portrait art;
+  Guard's one-turn Protection did this on several heroes at once every round. (3) The optional drag timer's label sat
+  empty beside the NOW slot whenever no drag was timed, so its dark scrim showed as a small rounded square above the
+  timeline's left end in every battle.
+- **Now:** owner bar, 2026-12-16: whatever "doesn't look right or present meaningful information" is a bug. (1) Every
+  `Lights` tile draws a flickering pool of its light (`TileMarkFx.Light`) and no glyph. (2) A status gone pops its own pip
+  badge, slashed, in the unit's status corner, then lifts and fades (`CombatText.StatusGone`). (3) The empty timer label
+  is hidden (visibility, so the time-bank mint still flies from its place). *Why a badge, not stronger text:* the pip is
+  the same mark the unit wore while the status held, so its slash says "that one ended" at a glance, without covering the
+  portrait; the hold card still names it. BIBLE §2.9, §9.1, the Ashfells rule.

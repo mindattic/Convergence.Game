@@ -314,7 +314,7 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>GG-T830: a status running out, cleansed, cured or broken fades out struck through over its bearer.</summary>
+        /// <summary>GG-T830, GG-T3144: a status running out, cleansed, cured or broken pops its slashed badge on its bearer.</summary>
         /// <summary>GG-T2440: Prone taking hold turns the tile face down (a half flip), then its status pops in as any
         /// buff's does (its burst is the sound); Prone lifting turns it face up again with a whoosh, then names the status gone.</summary>
         private IEnumerator ProneAnim(BuffAppliedEvent laid, BuffRemovedEvent lifted)
@@ -333,7 +333,7 @@ namespace Convergence.App
             var u = State.UnitById(br.UnitId);
             if (u == null || !u.Alive || !board.Units.TryGetValue(br.UnitId, out var v) || v.Dead) return;
             var def = App.Content.TryBuff(br.BuffId);
-            if (def != null) Text.Expired(BoardView.CenterOf(v.Tile, v.W, v.H), def.Name, StatusColor(def));
+            if (def != null) Text.StatusGone(v, def.Id, StatusGlyph(def), StatusColor(def));
         }
 
         private IEnumerator FloatAway(Label l, float seconds)

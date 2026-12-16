@@ -242,6 +242,50 @@ namespace Convergence.App
         public Label Expired(Vector2 at, string name, Color color) =>
             Show(at, CombatTextKind.Expire, "<s>" + name + "</s>", 0f, Color.Lerp(color, StyleOf(CombatTextKind.Expire).Color, 0.45f));
 
+        /// <summary>GG-T3144: a unit's status running out, cleansed, cured or broken, as a badge rather than its struck-through
+        /// name (which read as faint grey text across the portrait): the status's own pip (its icon in its colour ring) pops
+        /// up in the corner where the unit's status pip sits, a slash cuts across it, and it lifts and fades.
+        /// Reduce Motion: no pop or lift, it just holds and fades.</summary>
+        public VisualElement StatusGone(UnitView unit, string iconId, string letter, Color color)
+        {
+            const float size = Space.S64;
+            var corner = BoardView.CenterOf(unit.Tile, unit.W, unit.H)
+                + new Vector2(BoardView.Tile * unit.W / 2f - Space.S8 - size / 2f, -BoardView.Tile * unit.H / 2f + Space.S8 + size / 2f);
+            var pip = Ui.NoTip(Ui.StatusPip(iconId, letter, color, size), "a passing board effect: the unit hold card lists each status");
+            pip.name = "status-gone-" + unit.Id;
+            pip.style.position = Position.Absolute;
+            pip.style.left = corner.x - size / 2f;
+            pip.style.top = corner.y - size / 2f;
+            var slash = new VisualElement { pickingMode = PickingMode.Ignore };
+            slash.style.position = Position.Absolute;
+            slash.style.left = slash.style.top = slash.style.right = slash.style.bottom = Space.S0;
+            slash.generateVisualContent += ctx =>
+            {
+                var r = slash.contentRect;
+                Shapes.Bar(ctx.painter2D, new Vector2(r.xMin + r.width * 0.16f, r.yMax - r.height * 0.16f),
+                    new Vector2(r.xMax - r.width * 0.16f, r.yMin + r.height * 0.16f), ShapeStyle.Small.Tint(Palette.White).Thick(7f).Outlined(ShapeStyle.Ink, 2f));
+            };
+            pip.Add(slash);
+            board.FxLayer.Add(pip);
+            host.StartCoroutine(AnimateGone(pip));
+            return pip;
+        }
+
+        private static IEnumerator AnimateGone(VisualElement e)
+        {
+            bool calm = Tween.Calm;
+            float top = e.style.top.value.value;
+            if (!calm)
+                yield return Tween.Run(0.15f, k => e.style.scale = new Scale(Vector2.one * (k < 0.6f ? Mathf.Lerp(0.6f, 1.15f, k / 0.6f) : Mathf.Lerp(1.15f, 1f, (k - 0.6f) / 0.4f))));
+            yield return Tween.Wait(0.45f);
+            yield return Tween.Run(0.5f, k =>
+            {
+                e.style.opacity = 1f - k;
+                if (!calm) e.style.top = top - Space.S24 * Tween.EaseOut(k);
+            });
+            e.RemoveFromHierarchy();
+        }
+
         /// <summary>One step of a countdown (GG-T830): 3, 2, 1 tick in as Timer digits (after an optional glyph), growing
         /// as they near 0; at 0 it flashes, showing <paramref name="zero"/> (what fires) or "0".</summary>
         public Label Countdown(Vector2 at, int left, Color? tint = null, string glyph = null, string zero = null)

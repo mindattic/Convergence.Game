@@ -1113,6 +1113,13 @@ namespace Convergence.App
                     fx.Wear = def.Threshold > 0 ? Mathf.Clamp01(kv.Value.Counter / (float)def.Threshold) : 0f;
                     foreach (var c in e.Children()) if (c is Label) c.style.opacity = 0f; // the crate is its glyph
                 }
+                // GG-T3144: a lit tile is a glowing pool of light, not its data glyph (brazier-light's bare "o").
+                if (def != null && def.Lights)
+                {
+                    fx.Light = true; fx.Calm = calm;
+                    foreach (var c in e.Children()) if (c is Label) c.style.display = DisplayStyle.None;
+                    if (!calm && !faint) fx.schedule.Execute(fx.MarkDirtyRepaint).Every(50);
+                }
                 e.Add(fx);
                 // GG-T895: a hatching mark (a slime glob) is a wobbling blob, redrawn every frame so it jiggles.
                 if (Hatches(def))

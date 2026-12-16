@@ -514,6 +514,8 @@ namespace Convergence.App
                 if (dragTimeLeft <= 0f && !CoachRail && !coachCancelStep) CommitDrag(); // a coached drag is never forced (GG-T539)
             }
             else if (timerLabel != null) timerLabel.text = "";
+            // GG-T3144: an empty timer is hidden, or its scrim alone sits over the timeline as a stray dark square.
+            if (timerLabel != null) timerLabel.style.visibility = string.IsNullOrEmpty(timerLabel.text) ? Visibility.Hidden : Visibility.Visible;
             if (roundLabel != null) roundLabel.style.visibility = string.IsNullOrEmpty(timerLabel?.text) ? Visibility.Visible : Visibility.Hidden;
             if (advice != null && battleTime - adviceAt > AdviceSeconds) FadeAdvice();
 

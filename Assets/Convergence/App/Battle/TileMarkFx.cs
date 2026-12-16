@@ -20,6 +20,9 @@ namespace Convergence.App
         /// <see cref="Wear"/> (0..1, hits taken of its threshold) splitting its planks.</summary>
         public bool Crate;
         public float Wear;
+        /// <summary>GG-T3144: the mark is a light (<c>TileStateDef.Lights</c>: brazier, holy or flare light): drawn as a warm
+        /// pool of its state's colour, brightest at the middle, that flickers like a flame; <see cref="Calm"/> holds it still.</summary>
+        public bool Light;
         private readonly Color owner, state;
         private readonly bool hidden;
 
@@ -56,6 +59,18 @@ namespace Convergence.App
                 Shapes.Dot(p, shine, radius * 0.18f, ShapeStyle.Small.Tint(Palette.White.WithA(0.7f)).Outlined(Color.clear, 0f));
             }
             if (Crate && !hidden) DrawCrate(p, r, Wear);
+            if (Light && !hidden)
+            {
+                float flicker = Calm ? 0f : 0.05f * Mathf.Sin(Tween.Clock * 7.3f) + 0.03f * Mathf.Sin(Tween.Clock * 12.1f + 1.7f);
+                float reach = Mathf.Min(r.width, r.height) * 0.48f * (1f + flicker);
+                var glow = ShapeStyle.Small.Outlined(Color.clear, 0f);
+                // Stacked soft discs, each smaller and whiter, read as one radial glow.
+                for (int i = 0; i < 18; i++)
+                {
+                    float k = i / 17f;
+                    Shapes.Dot(p, r.center, reach * Mathf.Lerp(1f, 0.1f, Mathf.Sqrt(k)), glow.Tint(Color.Lerp(state, Palette.White, 0.7f * k).WithA(0.025f + 0.035f * k)));
+                }
+            }
         }
 
         /// <summary>The crate wood (GG-T935).</summary>
