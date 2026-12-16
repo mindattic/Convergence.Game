@@ -56,7 +56,10 @@ namespace Convergence.App
             trayHost.Add(restingTap);
             restingMore = new Label { name = "tl-resting-more", pickingMode = PickingMode.Ignore };
             restingMore.style.position = Position.Absolute;
-            restingMore.style.right = Space.S0; restingMore.style.bottom = Space.S0;
+            // GG-T3120: centred on the lattice, where the four diamonds meet: the one place a square pip sits wholly inside
+            // the socket's outline (on the right slot its corners stuck out past the socket's right tip).
+            restingMore.style.left = TrayCell; restingMore.style.top = TrayW / 2f;
+            restingMore.style.translate = new Translate(Length.Percent(-50), Length.Percent(-50));
             restingMore.style.fontSize = TypeScale.Caption;
             restingMore.style.color = Palette.Text;
             restingMore.style.unityFontStyleAndWeight = FontStyle.Bold;

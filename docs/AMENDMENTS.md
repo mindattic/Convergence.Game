@@ -2228,3 +2228,14 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   bottom, four all four; left is still the soonest back, and the socket shows only while someone rests. The NOW slot's
   glow is a slim 4 px diamond rim 4 px off its socket, pulsing as before, none on an empty slot. BIBLE §2.6 (prominence
   diamond) and §9 (recovery tray).
+
+## 2026-12-15 — Rims, not glows, on every timeline diamond; the +N pip inside the tray (owner direction, GG-T3120)
+
+- **Was:** an approaching bar icon glowed through a radial glow texture (`tl-halo`, `Art.Glow`), which read as a red blob
+  behind a foe about to act; past four resting, the tray's **+N** pip sat at the tap square's bottom-right corner, outside
+  the diamond socket.
+- **Now:** owner, 2026-12-15: every timeline diamond a clean diamond like the NOW slot's; soft glows are "not compatible
+  with a game". A bar icon's glow is the NOW slot's slim rim (`tl-rim`, 4 px, 4 px off the diamond, one `DiamondRim`
+  helper for both) in its colour, with the same ramp, beat and swell. The +N pip is centred on the lattice, where the four
+  diamonds meet, wholly inside the socket. Three resting stay left, top and bottom: the only three-icon shape symmetric about the track line, pointing the
+  way the icons return. BIBLE §2.6 (approach glow) and §9 (recovery tray).

@@ -53,9 +53,8 @@ namespace Convergence.App
         /// <summary>GG-T669: one beat at full strength.</summary>
         private const float ImminentBeat = Timing.Emphasis;
         private const float ImminentHaloFloor = 0.55f, ImminentHaloSwell = 0.1f;
-        /// <summary>GG-T3117: a halo's side over its diamond's span: a rim glow hugging the diamond, not a blob around it.</summary>
-        private const float HaloSpan = 1.3f;
-        /// <summary>GG-T3118: the NOW slot's glow is a slim diamond rim this far off its socket, not a radial blob.</summary>
+        /// <summary>GG-T3118, GG-T3120: the NOW slot's and the bar icons' glow is a slim diamond rim this far off its diamond,
+        /// never a radial blob.</summary>
         private const float SlotRimGap = 4f, SlotRimWidth = 4f;
         private const float ImminentFillFloor = 0.22f, ImminentFillSwing = 0.38f;
         private const float ImminentBorder = 6f, ImminentBorderSwing = 4f;
@@ -93,8 +92,8 @@ namespace Convergence.App
         private Label slotTime;
         private readonly List<(VisualElement d, float side, float seconds)> delimiters = new List<(VisualElement, float, float)>();
         private readonly Dictionary<int, VisualElement> timelineIconViews = new Dictionary<int, VisualElement>();
-        /// <summary>Each icon's halo and selection ring, held so the 30 Hz pulse doesn't query the tree for them every beat.</summary>
-        private readonly Dictionary<int, (VisualElement halo, VisualElement sel)> iconPulseParts = new Dictionary<int, (VisualElement, VisualElement)>();
+        /// <summary>Each icon's rim and selection ring, held so the 30 Hz pulse doesn't query the tree for them every beat.</summary>
+        private readonly Dictionary<int, (VisualElement rim, VisualElement sel)> iconPulseParts = new Dictionary<int, (VisualElement, VisualElement)>();
         /// <summary>What the bar draws right now: the state's entries plus in-flight cast ghosts, minus casts whose
         /// CastQueued beat hasn't played yet and icons whose owner isn't on the board (yet / any more).</summary>
         private readonly Dictionary<int, TimelineEntry> drawn = new Dictionary<int, TimelineEntry>();
@@ -276,9 +275,7 @@ namespace Convergence.App
             timelineSlot.style.width = timelineSlot.style.height = SlotSpan;
             timelineSlot.style.left = Fit.Edge; timelineSlot.style.top = TrackY - SlotSpan / 2f;
             frame.Add(timelineSlot);
-            slotHalo = DiamondPart(timelineSlot, "tl-slot-rim", SlotSide + 12f + 2f * (SlotRimGap + SlotRimWidth), SlotSpan);
-            SetBorder(slotHalo, Radius.R8, SlotRimWidth, Palette.Gold);
-            slotHalo.style.opacity = 0f;
+            slotHalo = DiamondRim(timelineSlot, "tl-slot-rim", SlotSide + 12f, Radius.R8, SlotSpan);
             var socket = DiamondPart(timelineSlot, "tl-socket", SlotSide + 12f, SlotSpan);
             socket.style.backgroundColor = Palette.Ink.WithA(0.7f);
             SetBorder(socket, Radius.R8, 3f, Palette.Gold.WithA(0.9f));
@@ -473,19 +470,18 @@ namespace Convergence.App
             return d;
         }
 
-        /// <summary>The soft glow behind a diamond (hidden until the approach window).</summary>
-        private static VisualElement Halo(VisualElement host, float span)
+        /// <summary>The slim rim that glows <see cref="SlotRimGap"/> outside a diamond <paramref name="side"/> wide with corners
+        /// of <paramref name="radius"/>, parallel to it; hidden until its owner closes in. Its colour is its border's.</summary>
+        private static VisualElement DiamondRim(VisualElement host, string name, float side, float radius, float span)
         {
-            float size = span * HaloSpan;
-            var h = new VisualElement { name = "tl-halo", pickingMode = PickingMode.Ignore };
-            h.style.position = Position.Absolute;
-            h.style.width = h.style.height = size;
-            h.style.left = h.style.top = (span - size) / 2f;
-            h.style.backgroundImage = new StyleBackground(Art.Glow);
-            h.style.opacity = 0f;
-            host.Add(h);
-            return h;
+            var rim = DiamondPart(host, name, side + 2f * (SlotRimGap + SlotRimWidth), span);
+            SetBorder(rim, Radius.Offset(radius, SlotRimGap + SlotRimWidth), SlotRimWidth, Palette.Gold);
+            rim.style.opacity = 0f;
+            return rim;
         }
+
+        private static void TintRim(VisualElement rim, Color c) =>
+            rim.style.borderTopColor = rim.style.borderBottomColor = rim.style.borderLeftColor = rim.style.borderRightColor = c;
 
         /// <summary>
         /// Fills a diamond frame with its art, counter-rotated −45° so it stands upright. The art square is the frame's
@@ -591,7 +587,7 @@ namespace Convergence.App
             icon.style.flexShrink = 0;
             icon.style.width = icon.style.height = IconSpan;
             icon.style.top = TrackY - IconSpan / 2f; // centred on the line
-            iconPulseParts[e.Id] = (Halo(icon, IconSpan), SelectionRing(icon, IconSide, Radius.R5, 8f, IconSpan));
+            iconPulseParts[e.Id] = (DiamondRim(icon, "tl-rim", IconSide, Radius.R5, IconSpan), SelectionRing(icon, IconSide, Radius.R5, 8f, IconSpan));
             var frame = DiamondPart(icon, "tl-frame", IconSide, IconSpan);
             frame.style.backgroundColor = Palette.Ink; // opaque, so the track never shows through
             frame.style.overflow = Overflow.Hidden;
@@ -1008,7 +1004,7 @@ namespace Convergence.App
         // ── The glow, animated over time ────────────────────────────────────────
 
         /// <summary>
-        /// 30 Hz: each approaching icon's halo and its owner's tile pulse in the icon's colour, faster and brighter the
+        /// 30 Hz: each approaching icon's rim and its owner's tile pulse in the icon's colour, faster and brighter the
         /// nearer it is to acting; the next actor's tile keeps a ring in its own colour (GG-T1948). Reduce Motion holds it steady.
         /// </summary>
         private void PulseTimeline()
@@ -1044,13 +1040,13 @@ namespace Convergence.App
                 float inten = ramping ? ReadyIntensity(r) : 0f;
                 // A foe with a turn and a charge on the bar: its tile follows the readier entry's ramp and beat.
                 if (ramping && (!ownerRamp.TryGetValue(e.OwnerId, out var or) || r > or.r)) ownerRamp[e.OwnerId] = (r, beat);
-                if (iconPulseParts.TryGetValue(kv.Key, out var parts) && parts.halo is VisualElement halo)
+                if (iconPulseParts.TryGetValue(kv.Key, out var parts) && parts.rim is VisualElement rim)
                 {
-                    halo.style.unityBackgroundImageTintColor = c;
-                    halo.style.opacity = ramping ? inten * (ImminentHaloFloor + (1f - ImminentHaloFloor) * beat) : k * pulse;
-                    // The halo swells on the beat; the icon itself keeps LayoutIcons' scale (and GG-T668's shake moves the icon, not the halo).
+                    TintRim(rim, c);
+                    rim.style.opacity = ramping ? inten * (ImminentHaloFloor + (1f - ImminentHaloFloor) * beat) : k * pulse;
+                    // The rim swells on the beat; the icon itself keeps LayoutIcons' scale (and GG-T668's shake moves the icon, not the rim).
                     float swell = 1f + ImminentHaloSwell * beat * inten;
-                    halo.style.scale = ramping && !ReduceMotion ? new Scale(new Vector2(swell, swell)) : new StyleScale(StyleKeyword.Null);
+                    rim.style.scale = ramping && !ReduceMotion ? new Scale(new Vector2(swell, swell)) : new StyleScale(StyleKeyword.Null);
                 }
                 bool isNext = kv.Key == nextActorEntry;
                 if (k <= 0f && !isNext && !ramping) continue;
@@ -1072,7 +1068,7 @@ namespace Convergence.App
                 float width = next ? 7f : 3f + 4f * k;
                 if (ownerRamp.TryGetValue(kv.Key, out var ramp))
                 {
-                    // GG-T672: the tile beats with its icon's halo (same phase), faint at half way, unmistakable in the last second.
+                    // GG-T672: the tile beats with its icon's rim (same phase), faint at half way, unmistakable in the last second.
                     float inten = ReadyIntensity(ramp.r);
                     fill = c.WithA(inten * (ImminentFillFloor + ImminentFillSwing * ramp.beat));
                     border = next ? Palette.NextActorRing : c.WithA(Mathf.Lerp(0.35f, 1f, inten));
@@ -1111,8 +1107,7 @@ namespace Convergence.App
                 bool lit = drawn.TryGetValue(slotEntry, out var se);
                 float k = !lit ? 0f : Mathf.Max(approach.TryGetValue(slotEntry, out var sa) ? sa.k : 0f, slotEntry == actingEntry ? 1f : 0f);
                 float pulse = ReduceMotion ? 1f : 0.65f + 0.35f * Mathf.Sin(t * (3f + 7f * k));
-                var rim = lit ? EntryColor(se) : Palette.Gold;
-                slotHalo.style.borderTopColor = slotHalo.style.borderBottomColor = slotHalo.style.borderLeftColor = slotHalo.style.borderRightColor = rim;
+                TintRim(slotHalo, lit ? EntryColor(se) : Palette.Gold);
                 slotHalo.style.opacity = lit ? 0.25f + 0.75f * k * pulse : 0f;
             }
         }

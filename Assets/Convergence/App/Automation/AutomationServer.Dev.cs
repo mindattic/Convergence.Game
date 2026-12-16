@@ -201,6 +201,11 @@ namespace Convergence.App.Automation
                 case "buff":
                     if (app.Router.Current is BattleScreen bb) return new { ok = bb.DevBuff((int)F(q["unit"]), q["id"]) };
                     return new { error = "not in battle" };
+                case "devrecover":
+                    // GG-T3120: s= sets how long every acted turn rests off the bar (BattleConfig.RecoverBaseSeconds), so the
+                    // recovery tray fills past its four slots; no s reads it back. Process-wide until the build quits.
+                    if (q["s"] != null) BattleConfig.RecoverBaseSeconds = Mathf.Max(0f, F(q["s"]));
+                    return new { ok = true, recoverBaseSeconds = BattleConfig.RecoverBaseSeconds };
             }
             return Unrouted;
         }
