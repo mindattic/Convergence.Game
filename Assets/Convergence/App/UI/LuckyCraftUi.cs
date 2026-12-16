@@ -34,7 +34,7 @@ namespace Convergence.App
             odds.name = "lucky-odds";
             odds.style.marginTop = Space.S8;
 
-            var allowed = LootBoxPolicy.AllowsLuckyCraft(); // GG-T1433
+            var allowed = LootBoxPolicy.AllowsLuckyCraft(c); // GG-T1433
             if (!allowed.Ok)
             {
                 Ui.Para(allowed.Message, box, "dim").name = "lucky-off";

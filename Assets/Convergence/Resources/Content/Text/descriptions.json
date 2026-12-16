@@ -41583,6 +41583,34 @@
         "context": "In-app purchase message (microtransactions are off at launch)"
       }
     },
+    "ui:iap/granted-thanks": {
+      "key": "ui:iap/granted-thanks",
+      "id": "description-ui-iap-granted-thanks",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d385986ad223adb226e3889238831381d044bc995cbf6dfeb2e4cf2e79507d66",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{gains}. Thank you!",
+        "context": "In-app purchase toast; {gains} lists what was added"
+      }
+    },
+    "ui:iap/granted-unsaved": {
+      "key": "ui:iap/granted-unsaved",
+      "id": "description-ui-iap-granted-unsaved",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d2fdd5ddc1028f6f13513b51bbf9d8c5c65952fc139f9b45e7e4507c31e466d2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{gains}, but the game couldn't save. Keep playing; it will be saved again.",
+        "context": "In-app purchase toast when the wallet write failed"
+      }
+    },
     "ui:iap/no-answer": {
       "key": "ui:iap/no-answer",
       "id": "description-ui-iap-no-answer",
@@ -41721,6 +41749,20 @@
       "payload": {
         "short": "Purchases checked. Anything unfinished or owned has been delivered.",
         "context": "In-app purchase message (microtransactions are off at launch)"
+      }
+    },
+    "ui:iap/restored-gains": {
+      "key": "ui:iap/restored-gains",
+      "id": "description-ui-iap-restored-gains",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d64a4020ae576f6fdbcc10548e8a0b7a088e5bdf74cb1b6e99bca52cbcfbf6a6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Restored: {gains}.",
+        "context": "In-app purchase restore toast; {gains} lists what was added"
       }
     },
     "ui:iap/status/connected": {
@@ -42561,6 +42603,146 @@
       "payload": {
         "short": "HP ??? — defeat more to learn it",
         "context": "Unit card hit points before the bestiary reveals them"
+      }
+    },
+    "ui:inspect/kind/item": {
+      "key": "ui:inspect/kind/item",
+      "id": "description-ui-inspect-kind-item",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ff5920c047bef0159e4b7953f32c83e0406a91e20c5eb1f871219cc2fd37ddbd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Item · acts at once",
+        "context": "Ability card kind line"
+      }
+    },
+    "ui:inspect/kind/item-momentum": {
+      "key": "ui:inspect/kind/item-momentum",
+      "id": "description-ui-inspect-kind-item-momentum",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:84a8b00a5c4718549371d1f73187b0d664cae3f8bf2e46a74f8a2181417bda3a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Item · costs {n} Momentum",
+        "context": "Ability card kind line when abilities are paid from the Momentum bar; {n} is segments"
+      }
+    },
+    "ui:inspect/kind/passive": {
+      "key": "ui:inspect/kind/passive",
+      "id": "description-ui-inspect-kind-passive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9d25b1b307d0d88d09e719a08ac029d03ea8cb7bb28b85be5f084e132353ecf7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Passive · just happens",
+        "context": "Ability card kind line"
+      }
+    },
+    "ui:inspect/kind/reactive": {
+      "key": "ui:inspect/kind/reactive",
+      "id": "description-ui-inspect-kind-reactive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:acc55ac84c0036152a862ff089e2f903ece4617fccaa4511bea250c32db04802",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reactive · fires when something happens to it",
+        "context": "Ability card kind line"
+      }
+    },
+    "ui:inspect/kind/skill-free": {
+      "key": "ui:inspect/kind/skill-free",
+      "id": "description-ui-inspect-kind-skill-free",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8825049ea378ae2b6cb5541923856a81efee8e58fad1af50f1ccbb2f971e5a1c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill · free",
+        "context": "Ability card kind line"
+      }
+    },
+    "ui:inspect/kind/skill-momentum": {
+      "key": "ui:inspect/kind/skill-momentum",
+      "id": "description-ui-inspect-kind-skill-momentum",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4974ae9f373a6121a1eeab93a520cfa420efad8f254f80e962641f4edb56188c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill · costs {n} Momentum",
+        "context": "Ability card kind line when abilities are paid from the Momentum bar; {n} is segments"
+      }
+    },
+    "ui:inspect/kind/skill-recharge": {
+      "key": "ui:inspect/kind/skill-recharge",
+      "id": "description-ui-inspect-kind-skill-recharge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:53133d86e5dc09e1701f807da3017e0e2f478592eac8dc949e2f9c3e869b7ab8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill · recharges in {n} turns",
+        "context": "Ability card kind line; {n} is the cooldown in turns"
+      }
+    },
+    "ui:inspect/kind/spell-charge": {
+      "key": "ui:inspect/kind/spell-charge",
+      "id": "description-ui-inspect-kind-spell-charge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:92e2783a9974b556e54c2e5f2c0ab78d2c29d88e2a85897a5cd6356fe6bb2971",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spell · charges {s}s on the timeline",
+        "context": "Ability card kind line; {s} is seconds of cast time"
+      }
+    },
+    "ui:inspect/kind/spell-instant": {
+      "key": "ui:inspect/kind/spell-instant",
+      "id": "description-ui-inspect-kind-spell-instant",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7b54d8d0686fabb137ec5261fc255df15e64f7a74c1f971a80f1c298e1dba3bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spell · instant",
+        "context": "Ability card kind line"
+      }
+    },
+    "ui:inspect/kind/spell-momentum": {
+      "key": "ui:inspect/kind/spell-momentum",
+      "id": "description-ui-inspect-kind-spell-momentum",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1d9eea2ac94fe8218a7bf7a80d1b8953590ac8ac53742acb231ce49b714530af",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spell · costs {n} Momentum",
+        "context": "Ability card kind line when abilities are paid from the Momentum bar; {n} is segments"
       }
     },
     "ui:inspect/mark-blocks": {
@@ -59573,6 +59755,20 @@
         "context": "Shard Store note; {shards} is the shard plural"
       }
     },
+    "ui:store/account-limit": {
+      "key": "ui:store/account-limit",
+      "id": "description-ui-store-account-limit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0e1e4f3c8a98dd8298ba139342f4e0073ab7c9c01a9bab68944812a48e820a40",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{product} is limited to {n} per account.",
+        "context": "Store message (microtransactions are off at launch); {product} is a store product name"
+      }
+    },
     "ui:store/age-ask": {
       "key": "ui:store/age-ask",
       "id": "description-ui-store-age-ask",
@@ -59585,6 +59781,48 @@
       "payload": {
         "short": "Before your first purchase: how old are you?",
         "context": "age question before the first purchase"
+      }
+    },
+    "ui:store/band/adult": {
+      "key": "ui:store/band/adult",
+      "id": "description-ui-store-band-adult",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:35a115ed872a5c46d999d1895c5eb1ad9e2772f45eb43681491252f0ed4363c5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "18 or older",
+        "context": "Age band choice before a purchase"
+      }
+    },
+    "ui:store/band/teen": {
+      "key": "ui:store/band/teen",
+      "id": "description-ui-store-band-teen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b745cefa095ac30a9918f73762623714cdee42ba94dcd6d02e5c5ad0bad093b3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "13 to 17",
+        "context": "Age band choice before a purchase"
+      }
+    },
+    "ui:store/band/under-13": {
+      "key": "ui:store/band/under-13",
+      "id": "description-ui-store-band-under-13",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f0cec9e0a87c1e1b042611eb0fc601d1f1b25e85883c8d0bcf3c2d54c451dfd6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Under 13",
+        "context": "Age band choice before a purchase"
       }
     },
     "ui:store/buy-title": {
@@ -59643,6 +59881,76 @@
         "context": "exchange field"
       }
     },
+    "ui:store/dev-grant-failed": {
+      "key": "ui:store/dev-grant-failed",
+      "id": "description-ui-store-dev-grant-failed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:627796cd9c9e2d656d3bb318ed4392aa6b3a0ddb1ec665bd02a26a771a22be85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{product} couldn't be granted.",
+        "context": "Dev-build test store failure"
+      }
+    },
+    "ui:store/dev-granted": {
+      "key": "ui:store/dev-granted",
+      "id": "description-ui-store-dev-granted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f069678038b882b301e31e774d9da661edb212a8f284fa2da0f209a418932810",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Test store] {gains}, no charge.",
+        "context": "Dev-build test store purchase toast; {gains} lists what was added"
+      }
+    },
+    "ui:store/dev-no-wallet": {
+      "key": "ui:store/dev-no-wallet",
+      "id": "description-ui-store-dev-no-wallet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f607314be263d3f1ea5c75563ffa4f2ada248f45c4fcb0ba4dda3c6df4e26ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{product} needs a store account wallet, and none is loaded.",
+        "context": "Dev-build test store refusal"
+      }
+    },
+    "ui:store/dev-restore": {
+      "key": "ui:store/dev-restore",
+      "id": "description-ui-store-dev-restore",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:066b5f1d9c44f5a12cd2911710529685d628ed2cd7dbfa12716ec9aa8c8ab48f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to restore in the test store.",
+        "context": "Dev-build test store restore answer"
+      }
+    },
+    "ui:store/dev-status": {
+      "key": "ui:store/dev-status",
+      "id": "description-ui-store-dev-status",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:377576a00c68971d55ef683400ac017105ce9994cfe1f6460d2da3da71fc9131",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Test store (dev build): purchases are free and land at once.",
+        "context": "Dev-build test store status line"
+      }
+    },
     "ui:store/exchange": {
       "key": "ui:store/exchange",
       "id": "description-ui-store-exchange",
@@ -59685,6 +59993,90 @@
         "context": "Shard Store panel"
       }
     },
+    "ui:store/gain-cosmetic": {
+      "key": "ui:store/gain-cosmetic",
+      "id": "description-ui-store-gain-cosmetic",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bb7db15b60e88766038103475ded9023f3393f8c414b34c57e149287d3e7a000",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "1 new cosmetic",
+        "context": "Purchase toast part"
+      }
+    },
+    "ui:store/gain-cosmetics": {
+      "key": "ui:store/gain-cosmetics",
+      "id": "description-ui-store-gain-cosmetics",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:44caeb68a27c618ab82aa87d97d57566934e3aa7526938921d2cf2c5b03f195d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} new cosmetics",
+        "context": "Purchase toast part"
+      }
+    },
+    "ui:store/gain-delivered": {
+      "key": "ui:store/gain-delivered",
+      "id": "description-ui-store-gain-delivered",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9d98f62489b69f89cf9b9fca4e9630789fd0a53bf7448177f79fafaa66177eee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{product} delivered",
+        "context": "Purchase toast when nothing else is listed"
+      }
+    },
+    "ui:store/gain-delivered-unnamed": {
+      "key": "ui:store/gain-delivered-unnamed",
+      "id": "description-ui-store-gain-delivered-unnamed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fef543417403a5dae93f97d0afbb61311d422d326dc28b4eb0aaa8a52fde3243",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Purchase delivered",
+        "context": "Purchase toast when the product is unknown"
+      }
+    },
+    "ui:store/gain-plus": {
+      "key": "ui:store/gain-plus",
+      "id": "description-ui-store-gain-plus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5d60c9617d8a454bf57f18e755a56ffd7e9eb36d1ee72dbb4c9dc8996799f540",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{amount}",
+        "context": "Purchase toast part: {amount} is a count with its noun, e.g. 300 Aura Shards"
+      }
+    },
+    "ui:store/gain-unlocked": {
+      "key": "ui:store/gain-unlocked",
+      "id": "description-ui-store-gain-unlocked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a53a85eda6c0aa39ae122ca7e62b41a05004b14fe67f0af9409fd0338f87d164",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{product} unlocked",
+        "context": "Purchase toast part for a one-time product"
+      }
+    },
     "ui:store/gate-ask": {
       "key": "ui:store/gate-ask",
       "id": "description-ui-store-gate-ask",
@@ -59697,6 +60089,90 @@
       "payload": {
         "short": "Ask a grown-up. What is {a} × {b}?",
         "context": "parental gate question; {a} and {b} are numbers"
+      }
+    },
+    "ui:store/limit-default": {
+      "key": "ui:store/limit-default",
+      "id": "description-ui-store-limit-default",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:68cce5f8017e07ac867cfc819337eb414d7314f95de9cf18e75b18d4dff42192",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Default ({money})",
+        "context": "Spending limit value in Settings; {money} is the default amount"
+      }
+    },
+    "ui:store/limit-off": {
+      "key": "ui:store/limit-off",
+      "id": "description-ui-store-limit-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:945f9904cb90719e4628a624b00bba3424a0d38f5ad52e791265a68690584b3e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Purchases are turned off. A parent can change the spending limit in Settings.",
+        "context": "Purchase refused by a spending limit of zero"
+      }
+    },
+    "ui:store/limit-off-short": {
+      "key": "ui:store/limit-off-short",
+      "id": "description-ui-store-limit-off-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6ef10e425c08a9145cc0f35bc77609fb230866b9c61a6c9c4be170312c2f8b89",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Off",
+        "context": "Spending limit value in Settings when purchases are turned off"
+      }
+    },
+    "ui:store/limit-over": {
+      "key": "ui:store/limit-over",
+      "id": "description-ui-store-limit-over",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fa07d98a97879fd1c07190853ef88e806c831f6beb032f992d089d87f16387f0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That would pass this month's spending limit of {limit} ({left} left). A parent can change it in Settings.",
+        "context": "Purchase refused by the monthly spending limit; {limit} and {left} are money amounts"
+      }
+    },
+    "ui:store/lucky-awaiting": {
+      "key": "ui:store/lucky-awaiting",
+      "id": "description-ui-store-lucky-awaiting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a62dbb4163bcb8e2251fa9c1414542faad9b10c615f8df7a2485f77819102cbd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The lucky craft opens once your store connects.",
+        "context": "Lucky craft note while the store's country is unknown (paid random items, off at launch)"
+      }
+    },
+    "ui:store/lucky-blocked": {
+      "key": "ui:store/lucky-blocked",
+      "id": "description-ui-store-lucky-blocked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2d75f6d04b6ba77adfdf64119d7a2e5f4f997f14d84e52913b75693deeaed6b5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The lucky craft isn't sold in your store's country ({country}).",
+        "context": "Lucky craft note where paid random items are banned; {country} is an ISO code like BE"
       }
     },
     "ui:store/max": {
@@ -59727,6 +60203,48 @@
         "context": "store status line; {shards} is the shard plural"
       }
     },
+    "ui:store/no-limit": {
+      "key": "ui:store/no-limit",
+      "id": "description-ui-store-no-limit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1bc04c962ded359ab7e64b93db1a5844afe863c6b1cce71596843d9b74080845",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No limit",
+        "context": "Spending limit value in Settings"
+      }
+    },
+    "ui:store/no-such-product": {
+      "key": "ui:store/no-such-product",
+      "id": "description-ui-store-no-such-product",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0721c59a92d41b8b9e1804c2e3662edbac471e70ac602261267d23e1f43397e9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No such product",
+        "context": "Store message (microtransactions are off at launch)"
+      }
+    },
+    "ui:store/not-connected": {
+      "key": "ui:store/not-connected",
+      "id": "description-ui-store-not-connected",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:58459437e29fd690e5033d5bf7ecad91a40501cc6c3c5cc2d7e91f5e6da01c0d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Store not connected yet",
+        "context": "Store message (microtransactions are off at launch); no billing on this platform"
+      }
+    },
     "ui:store/note-flat": {
       "key": "ui:store/note-flat",
       "id": "description-ui-store-note-flat",
@@ -59755,6 +60273,34 @@
         "context": "pack note; {shard} is the shard name"
       }
     },
+    "ui:store/paid-summons-awaiting": {
+      "key": "ui:store/paid-summons-awaiting",
+      "id": "description-ui-store-paid-summons-awaiting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:58a0ee87b345674d1a072a70171a432949eda6370e6cea95859430e34a8ebb3f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Paid summons open once your store connects. Pulls paid with {tickets} earned in play work now.",
+        "context": "Summon screen note while the store's country is unknown; {tickets} is the Summon Ticket plural (paid loot boxes, off at launch)"
+      }
+    },
+    "ui:store/paid-summons-blocked": {
+      "key": "ui:store/paid-summons-blocked",
+      "id": "description-ui-store-paid-summons-blocked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d49751667689bb5a5adec87e94ba78e18d7bc717f214a496b4bf43529d7d722b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Paid summons aren't sold in your store's country ({country}). Pulls here take only {tickets} earned in play.",
+        "context": "Summon screen note where paid loot boxes are banned; {country} is an ISO code like BE, {tickets} the Summon Ticket plural"
+      }
+    },
     "ui:store/processing": {
       "key": "ui:store/processing",
       "id": "description-ui-store-processing",
@@ -59767,6 +60313,76 @@
       "payload": {
         "short": "Processing",
         "context": "price while a purchase is in flight"
+      }
+    },
+    "ui:store/product/cosmetic-backdrops-1": {
+      "key": "ui:store/product/cosmetic-backdrops-1",
+      "id": "description-ui-store-product-cosmetic-backdrops-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c606c25aaa590c19d75a24e2fd2c5e6d3f916a030241263e53e940e155b51077",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hub backdrops bundle",
+        "context": "Store product name"
+      }
+    },
+    "ui:store/product/cosmetic-frames-1": {
+      "key": "ui:store/product/cosmetic-frames-1",
+      "id": "description-ui-store-product-cosmetic-frames-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b34309e443826542825d219ecd979ba3faee981560b4093ef3022f3c76c836e2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unit frames bundle",
+        "context": "Store product name"
+      }
+    },
+    "ui:store/product/cosmetic-themes-1": {
+      "key": "ui:store/product/cosmetic-themes-1",
+      "id": "description-ui-store-product-cosmetic-themes-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:424c6cd79725963cbeb33b80664682bf2d5ed6e3b862cfabb03bf944aaba156c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Window themes bundle",
+        "context": "Store product name"
+      }
+    },
+    "ui:store/product/season-pass-s1": {
+      "key": "ui:store/product/season-pass-s1",
+      "id": "description-ui-store-product-season-pass-s1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:565ad8c3dedf93b59bcba78f15c8b0ce38fccdfcb8fbabedf4f08320dd91c864",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Season pass premium, season 1",
+        "context": "Store product name"
+      }
+    },
+    "ui:store/product/starter-pack": {
+      "key": "ui:store/product/starter-pack",
+      "id": "description-ui-store-product-starter-pack",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:67dd87deb06204e0e552769f89b34b8c42819b69e3d578ca87d942088e311c76",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Starter pack",
+        "context": "Store product name"
       }
     },
     "ui:store/quote": {
@@ -59837,6 +60453,20 @@
       "payload": {
         "short": "Checking your purchases",
         "context": "store status line"
+      }
+    },
+    "ui:store/unconnected-status": {
+      "key": "ui:store/unconnected-status",
+      "id": "description-ui-store-unconnected-status",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:01427b123ceb55ac7becc10260daa08b38f535194c482b132328b214ce09a830",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Store not connected yet. {shards} can still be exchanged for gold.",
+        "context": "Shard Store status line with no billing; {shards} is the Aura Shard plural"
       }
     },
     "ui:store/wrong-answer": {

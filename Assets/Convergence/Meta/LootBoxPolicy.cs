@@ -39,30 +39,30 @@ namespace Convergence.Meta
         public static bool PaidAllowed => !AwaitingStore && (country == null || !Blocked.Contains(country));
 
         /// <summary>Why paid pulls are off, for the Summon screen and a refused pull.</summary>
-        public static string OffLine => AwaitingStore
-            ? $"Paid summons open once your store connects. Pulls paid with {TicketText.Plural} earned in play work now."
-            : $"Paid summons aren't sold in your store's country ({country}). Pulls here take only {TicketText.Plural} earned in play.";
+        public static string OffLine(ContentDb c) => AwaitingStore
+            ? c.Ui("store/paid-summons-awaiting", ("tickets", TicketText.Plural))
+            : c.Ui("store/paid-summons-blocked", ("country", country), ("tickets", TicketText.Plural));
 
         /// <summary>Why the lucky craft is off, for the Forge and a refused craft.</summary>
-        public static string LuckyOffLine => AwaitingStore
-            ? "The lucky craft opens once your store connects."
-            : $"The lucky craft isn't sold in your store's country ({country}).";
+        public static string LuckyOffLine(ContentDb c) => AwaitingStore
+            ? c.Ui("store/lucky-awaiting")
+            : c.Ui("store/lucky-blocked", ("country", country));
 
         /// <summary>A x<paramref name="count"/> pull on <paramref name="banner"/>: allowed where paid pulls are, else only
         /// when earned Tickets pay for every pull in it (they are spent before bought ones, <see cref="SummonTickets.Spend"/>).</summary>
-        public static Result Allows(SaveData s, BannerDef banner, int count)
+        public static Result Allows(ContentDb c, SaveData s, BannerDef banner, int count)
         {
             if (PaidAllowed) return Result.Success();
             bool earned = banner != null && banner.AcceptsTickets && banner.PullTickets > 0
                 && (s?.Summon?.Tickets ?? 0) >= count * banner.PullTickets;
-            return earned ? Result.Success() : Result.Fail(OffLine);
+            return earned ? Result.Success() : Result.Fail(OffLine(c));
         }
 
         /// <summary>The old one-Ticket random draw (<see cref="DiamondSummon"/>): as <see cref="Allows"/>, one earned Ticket.</summary>
-        public static Result AllowsDraw(SaveData s) =>
-            PaidAllowed || (s?.Summon?.Tickets ?? 0) > 0 ? Result.Success() : Result.Fail(OffLine);
+        public static Result AllowsDraw(ContentDb c, SaveData s) =>
+            PaidAllowed || (s?.Summon?.Tickets ?? 0) > 0 ? Result.Success() : Result.Fail(OffLine(c));
 
         /// <summary>The lucky craft is always Shard-priced, so it is sold only where paid random items are.</summary>
-        public static Result AllowsLuckyCraft() => PaidAllowed ? Result.Success() : Result.Fail(LuckyOffLine);
+        public static Result AllowsLuckyCraft(ContentDb c) => PaidAllowed ? Result.Success() : Result.Fail(LuckyOffLine(c));
     }
 }

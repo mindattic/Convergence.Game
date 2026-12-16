@@ -59,8 +59,8 @@ namespace Convergence.App
                 App.PersistWallet();
                 Refresh();
             }
-            string spent = SpendLimits.Money(SpendLimits.SpentCents(wallet, DateTime.UtcNow));
-            var row = Ui.MenuRow(UiText.Get("settings/spending-limit"), UiText.Get("settings/spend-limit-value", ("limit", SpendLimits.Describe(wallet)), ("spent", spent)), () =>
+            string spent = SpendLimits.Money(C, SpendLimits.SpentCents(wallet, DateTime.UtcNow));
+            var row = Ui.MenuRow(UiText.Get("settings/spending-limit"), UiText.Get("settings/spend-limit-value", ("limit", SpendLimits.Describe(C, wallet)), ("spent", spent)), () =>
             {
                 if (limitUnlocked || !SpendLimits.LimitGated(wallet)) Cycle();
                 else SpendGate.Parental(() => { limitUnlocked = true; Cycle(); });

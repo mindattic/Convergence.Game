@@ -482,7 +482,7 @@ namespace Convergence.App
             col.style.flexShrink = 1;
             Ui.Text(ActionTree.MoveName(State, hero, slot, a), "h2", col).style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: name and readiness are one line each; the Marquee scrolls overflow
             Ui.Text(MoveReadiness(hero, slot, a, status), ready ? "small gold" : "small warn", col).style.whiteSpace = WhiteSpace.NoWrap;
-            InspectCard.Ability(body, a, state: SlotState(hero, slot, a));
+            InspectCard.Ability(body, a, state: SlotState(hero, slot, a), battle: State);
 
             var foot = Ui.El("row", sheet);
             foot.name = "abilities-footer";

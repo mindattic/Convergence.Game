@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Convergence.Core.Battle;
@@ -288,17 +289,21 @@ namespace Convergence.App
         /// <summary>An ability, skill or battle item, in the five answers' order (§9.0): what it is (name, kind, its mana meter in
         /// points or <paramref name="state"/>, the slot's live line), what it does (its numbers and effects), how it works (its
         /// trigger and description), how it targets and who it targets. An ability that takes its caster's element (GG-T1134)
-        /// reads in <paramref name="wearer"/>'s element when one is given.</summary>
-        public static bool Ability(VisualElement body, AbilityDef a, string note = null, ClassDef wearer = null, string state = null)
+        /// reads in <paramref name="wearer"/>'s element when one is given. In a <paramref name="battle"/> played under
+        /// ActionEconomy.Momentum the kind line gives its Momentum price instead of a cooldown or a cast time.</summary>
+        public static bool Ability(VisualElement body, AbilityDef a, string note = null, ClassDef wearer = null, string state = null, BattleState battle = null)
         {
             if (a == null) return false;
             a = a.ForCaster(wearer);
             var itemTex = a.Id != null && a.Id.StartsWith("item:") ? Art.ItemIcon(a.Id.Substring(5)) : null;
-            string kind = a.Kind == AbilityKind.Item ? "Item · acts at once"
-                : a.Kind == AbilityKind.Passive ? "Passive · just happens"
-                : a.Kind == AbilityKind.Reactive ? "Reactive · fires when something happens to it"
-                : a.Kind == AbilityKind.Skill ? (a.CooldownTurns > 0 ? $"Skill · recharges in {a.CooldownTurns} turns" : "Skill · free")
-                : a.CastTime > 0 ? FormattableString.Invariant($"Spell · charges {a.CastTime:0.#}s on the timeline") : "Spell · instant";
+            bool momentum = battle != null && TurnRules.UsesMomentum(battle) && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive;
+            string kind = momentum ? UiText.Get(a.Kind == AbilityKind.Item ? "inspect/kind/item-momentum" : a.Kind == AbilityKind.Skill ? "inspect/kind/skill-momentum" : "inspect/kind/spell-momentum",
+                    ("n", TurnRules.MomentumPrice(battle, a)))
+                : a.Kind == AbilityKind.Item ? UiText.Get("inspect/kind/item")
+                : a.Kind == AbilityKind.Passive ? UiText.Get("inspect/kind/passive")
+                : a.Kind == AbilityKind.Reactive ? UiText.Get("inspect/kind/reactive")
+                : a.Kind == AbilityKind.Skill ? (a.CooldownTurns > 0 ? UiText.Get("inspect/kind/skill-recharge", ("n", a.CooldownTurns)) : UiText.Get("inspect/kind/skill-free"))
+                : a.CastTime > 0 ? UiText.Get("inspect/kind/spell-charge", ("s", a.CastTime.ToString("0.#", CultureInfo.InvariantCulture))) : UiText.Get("inspect/kind/spell-instant");
             var head = Header(body, itemTex ?? Art.AbilityIcon(a), a.Name, kind, Palette.Gold);
             // Mana in points (§3.1.0): the live meter when the slot gives one, else how many points fill it.
             string meter = !string.IsNullOrEmpty(state) ? state

@@ -45,8 +45,8 @@ namespace Convergence.Tests
         {
             var banner = Banner;
             var s = Funded("P1", 100, 0, 0);
-            Assert.That(LootBoxPolicy.Allows(s, banner, 1).Ok, Is.True);
-            Assert.That(LootBoxPolicy.Allows(s, banner, banner.MultiCount).Ok, Is.True);
+            Assert.That(LootBoxPolicy.Allows(Real, s, banner, 1).Ok, Is.True);
+            Assert.That(LootBoxPolicy.Allows(Real, s, banner, banner.MultiCount).Ok, Is.True);
             s.TestMode = true;
             Assert.That(Gacha.CanPull(Real, s, banner, 1).Ok, Is.False, "Test Mode refuses before anything is priced");
         }

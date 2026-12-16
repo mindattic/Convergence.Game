@@ -60,34 +60,36 @@ namespace Convergence.Meta
         {
             new StoreProduct
             {
-                Id = StarterPackId, Name = "Starter pack", Type = ProductType.Consumable, Cents = 299, AccountLimit = 1,
+                Id = StarterPackId, Type = ProductType.Consumable, Cents = 299, AccountLimit = 1,
             },
             new StoreProduct
             {
-                Id = SeasonPassS1Id, Name = "Season pass premium, season 1", Type = ProductType.NonConsumable, Cents = 499, AccountLimit = 1,
+                Id = SeasonPassS1Id, Type = ProductType.NonConsumable, Cents = 499, AccountLimit = 1,
             },
             new StoreProduct
             {
-                Id = "cosmetic_frames_1", Name = "Unit frames bundle", Type = ProductType.NonConsumable, Cents = 199, AccountLimit = 1,
+                Id = "cosmetic_frames_1", Type = ProductType.NonConsumable, Cents = 199, AccountLimit = 1,
                 Cosmetics = new[] { "frame_ember", "frame_tidal", "frame_verdant" },
             },
             new StoreProduct
             {
-                Id = "cosmetic_themes_1", Name = "Window themes bundle", Type = ProductType.NonConsumable, Cents = 299, AccountLimit = 1,
+                Id = "cosmetic_themes_1", Type = ProductType.NonConsumable, Cents = 299, AccountLimit = 1,
                 Cosmetics = new[] { "theme_aurora", "theme_ironwood" },
             },
             new StoreProduct
             {
-                Id = "cosmetic_backdrops_1", Name = "Hub backdrops bundle", Type = ProductType.NonConsumable, Cents = 199, AccountLimit = 1,
+                Id = "cosmetic_backdrops_1", Type = ProductType.NonConsumable, Cents = 199, AccountLimit = 1,
                 Cosmetics = new[] { "backdrop_dusk", "backdrop_starfield" },
             },
         }).ToArray();
 
         /// <summary>GG-T2580: pays every product a real-money offer in <paramref name="c"/> sells (Shard packs aside, which
         /// grant their pack) the offer's Shards, Tickets and cosmetics. Called once content loads, before any purchase is
-        /// granted; <see cref="Offers.Validate"/> reports an offer naming no product.</summary>
+        /// granted; <see cref="Offers.Validate"/> reports an offer naming no product. Names every product but the packs from
+        /// its ui:store/product/* text.</summary>
         public static void UseOffers(ContentDb c)
         {
+            if (c != null) foreach (var p in Products.Where(p => !DiamondStore.IsPack(p.Id))) p.Name = c.Ui("store/product/" + p.Id.Replace('_', '-'));
             foreach (var o in c?.OfferOrder.Where(Offers.ForMoney) ?? Enumerable.Empty<OfferDef>())
             {
                 var p = Of(o.ProductId);

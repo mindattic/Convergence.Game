@@ -45,7 +45,7 @@ namespace Convergence.Meta
         public static Result CanDraw(ContentDb c, SaveData s)
         {
             if (s.TestMode) return Result.Fail(c.Ui("result/not-in-test-mode"));
-            var allowed = LootBoxPolicy.AllowsDraw(s);
+            var allowed = LootBoxPolicy.AllowsDraw(c, s);
             if (!allowed.Ok) return allowed;
             if (Pool(c, s).Count == 0) return Result.Fail(c.Ui("result/no-one-is-left-to-answer"));
             if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail(c.Ui("result/a-summoning-is-already-under-way"));

@@ -559,7 +559,7 @@ namespace Convergence.App
             if (panelUnitId >= 0 || readSlotHero != SelectedHeroId) readSlot = -1;
             if (readSlot >= 0 && State.UnitById(SelectedHeroId) is Unit reader && BattleEngine.SlotAbility(State, reader, readSlot) is AbilityDef read)
             {
-                InspectCard.Ability(panel, read, state: SlotState(reader, readSlot, read));
+                InspectCard.Ability(panel, read, state: SlotState(reader, readSlot, read), battle: State);
                 return;
             }
             // A running lesson is the panel's content (§9.0, GG-T1827) until an aim, a held slot or a unit the player reads needs it,
@@ -712,7 +712,7 @@ namespace Convergence.App
                 var ok = RowIcon.IconButton(CommitVerb(a), RowKind.Confirm, ConfirmPending, "btn--primary", btns, confirmTap: false, Art.UiIcon(RowIcon.CommitId(a.Kind)));
                 ok.name = "confirm-action";
             }
-            InspectCard.Ability(panel, a, state: SlotState(hero, slot, a));
+            InspectCard.Ability(panel, a, state: SlotState(hero, slot, a), battle: State);
         }
 
         /// <summary>What the aim prompt asks the player to tap: a foe, an ally, a unit or a tile.</summary>
@@ -839,7 +839,7 @@ namespace Convergence.App
                 }
                 var ab = a;
                 int idx = i;
-                InspectCard.Attach(row, body => InspectCard.Ability(body, ab, state: SlotState(hero, idx, ab)));
+                InspectCard.Attach(row, body => InspectCard.Ability(body, ab, state: SlotState(hero, idx, ab), battle: State));
             }
         }
 

@@ -86,7 +86,7 @@ namespace Convergence.App
             RatesRow(w, b, stage);
 
             int diamonds = DiamondExchange.Have(S);
-            if (!LootBoxPolicy.PaidAllowed) Ui.Para(LootBoxPolicy.OffLine, w, "dim").name = "summon-paid-off"; // GG-T1433
+            if (!LootBoxPolicy.PaidAllowed) Ui.Para(LootBoxPolicy.OffLine(C), w, "dim").name = "summon-paid-off"; // GG-T1433
             else if (Gacha.Price(S, b, 1).shards > 0 && diamonds < b.PullShards)
             {
                 Ui.Para(UiText.Get("summon/short-gold", ("shards", ShardText.Plural)), w, "dim");
@@ -150,7 +150,7 @@ namespace Convergence.App
             if (canPull)
                 Ui.Commit(btn, () => UiText.Get(count == 1 ? "summon/pay-one" : "summon/pay", ("pay", pay), ("n", count), ("banner", b.Name), ("rates", RatesLine(b, Gacha.Odds(C, S, b)))), always: true);
             btn.style.flexGrow = 1; btn.style.flexShrink = 1; btn.style.flexBasis = 0; // the footer's buttons share its width
-            Ui.SetEnabled(btn,!busy && !S.TestMode && Gacha.Pool(C, S, b).Count > 0 && LootBoxPolicy.Allows(S, b, count).Ok);
+            Ui.SetEnabled(btn,!busy && !S.TestMode && Gacha.Pool(C, S, b).Count > 0 && LootBoxPolicy.Allows(C, S, b, count).Ok);
             return btn;
         }
 

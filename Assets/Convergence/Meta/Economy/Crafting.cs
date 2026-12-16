@@ -115,7 +115,7 @@ namespace Convergence.Meta
         /// Diamonds, or gold through the exchange beyond the recipe's own gold), where paid random items are sold
         /// (<see cref="LootBoxPolicy.AllowsLuckyCraft"/>, GG-T1433).</summary>
         public static bool CanLucky(ContentDb c, SaveData s, RecipeDef r) =>
-            LuckyEligible(c, r) && LootBoxPolicy.AllowsLuckyCraft().Ok && DiamondExchange.CanPay(c, s, LuckyDiamondCost, r.Gold).Ok;
+            LuckyEligible(c, r) && LootBoxPolicy.AllowsLuckyCraft(c).Ok && DiamondExchange.CanPay(c, s, LuckyDiamondCost, r.Gold).Ok;
 
         private static bool MasterworkEligible(ItemDef item) =>
             item.Type == ItemType.Equipment && item.Durability > 0 && (item.Slot == EquipmentSlot.Weapon || Array.IndexOf(BattleEngine.ArmorSlots, item.Slot) >= 0);
@@ -131,7 +131,7 @@ namespace Convergence.Meta
             if (!Forging.ArmorOpen(c, s, r)) return Result.Fail(c.Ui("forge/armor-locked"));
             if (potency && r.PotencyResult == null) return Result.Fail(c.Ui("result/no-greater-version"));
             if (lucky && (potency || !LuckyEligible(c, r))) return Result.Fail(c.Ui("result/no-lucky-craft-for-this-recipe"));
-            if (lucky && LootBoxPolicy.AllowsLuckyCraft() is var luckyAllowed && !luckyAllowed.Ok) return luckyAllowed;
+            if (lucky && LootBoxPolicy.AllowsLuckyCraft(c) is var luckyAllowed && !luckyAllowed.Ok) return luckyAllowed;
             if (lucky && DiamondExchange.CanPay(c, s, LuckyDiamondCost, r.Gold) is var luckyPay && !luckyPay.Ok) return luckyPay;
             var inputs = potency ? r.PotencyInputs : r.Inputs;
             var resultId = potency ? r.PotencyResult : r.Result;

@@ -214,7 +214,7 @@ namespace Convergence.Meta
     public interface IDiamondStore
     {
         /// <summary>Shown on the store screen ("Test store: purchases are free", "Store not connected yet").</summary>
-        string Status { get; }
+        string Status(ContentDb c);
         /// <summary>Whether a purchase can actually complete.</summary>
         bool Connected { get; }
         void Purchase(ContentDb c, SaveData s, DiamondPack pack, Action<PurchaseResult> done);
@@ -234,7 +234,7 @@ namespace Convergence.Meta
         bool CanRestore { get; }
         /// <summary>Asks the store to re-deliver anything unfinished; each one arrives through <see cref="Delivered"/>
         /// (granted once, by the ledger). <paramref name="done"/> says whether the store answered.</summary>
-        void Restore(Action<PurchaseResult> done);
+        void Restore(ContentDb c, Action<PurchaseResult> done);
     }
 
     public static class DiamondStore
@@ -245,40 +245,38 @@ namespace Convergence.Meta
             DiamondPack.Of(100), DiamondPack.Of(500), DiamondPack.Of(1000), DiamondPack.Of(2500),
         };
 
-        public const string NotConnected = "Store not connected yet";
-
         /// <summary>Whether <paramref name="productId"/> is one of the Shard packs (the only products a save's own ledger
         /// can book; everything else lands in the account wallet).</summary>
         public static bool IsPack(string productId) => Packs.Any(p => p.ProductId == productId);
 
         /// <summary>Why this account can't buy <paramref name="p"/>, or null when it can.</summary>
-        public static string CantBuy(AccountWallet w, StoreProduct p) =>
-            p == null ? "No such product"
+        public static string CantBuy(ContentDb c, AccountWallet w, StoreProduct p) =>
+            p == null ? c.Ui("store/no-such-product")
             : StoreCatalog.CanBuy(w, p) ? null
-            : p.Type == ProductType.NonConsumable ? $"{p.Name} is already yours."
-            : $"{p.Name} is limited to {p.AccountLimit:N0} per account.";
+            : p.Type == ProductType.NonConsumable ? c.Ui("iap/owned", ("product", p.Name))
+            : c.Ui("store/account-limit", ("product", p.Name), ("n", p.AccountLimit.ToString("N0")));
 
         /// <summary>What a granted purchase added, for its toast: "+300 Mana Shards, +5 Summon Tickets, 1 new cosmetic",
         /// "Unit frames bundle unlocked".</summary>
-        public static string Gains(StoreProduct p, PurchaseRecord r)
+        public static string Gains(ContentDb c, StoreProduct p, PurchaseRecord r)
         {
             var parts = new List<string>();
-            if (r != null && r.Diamonds > 0) parts.Add("+" + ShardText.Of(r.Diamonds));
-            if (r != null && r.Tickets > 0) parts.Add($"+{r.Tickets:N0} Summon Ticket{(r.Tickets == 1 ? "" : "s")}");
-            if (p?.Type == ProductType.NonConsumable) parts.Add($"{p.Name} unlocked");
-            else if (r?.Cosmetics?.Length > 0) parts.Add(r.Cosmetics.Length == 1 ? "1 new cosmetic" : $"{r.Cosmetics.Length} new cosmetics");
-            return parts.Count > 0 ? string.Join(", ", parts) : $"{p?.Name ?? "Purchase"} delivered";
+            if (r != null && r.Diamonds > 0) parts.Add(c.Ui("store/gain-plus", ("amount", ShardText.Of(r.Diamonds))));
+            if (r != null && r.Tickets > 0) parts.Add(c.Ui("store/gain-plus", ("amount", TicketText.Of(r.Tickets))));
+            if (p?.Type == ProductType.NonConsumable) parts.Add(c.Ui("store/gain-unlocked", ("product", p.Name)));
+            else if (r?.Cosmetics?.Length > 0) parts.Add(r.Cosmetics.Length == 1 ? c.Ui("store/gain-cosmetic") : c.Ui("store/gain-cosmetics", ("n", r.Cosmetics.Length)));
+            return parts.Count > 0 ? string.Join(", ", parts) : p?.Name != null ? c.Ui("store/gain-delivered", ("product", p.Name)) : c.Ui("store/gain-delivered-unnamed");
         }
     }
 
     /// <summary>DEV / EDITOR ONLY: grants the pack at once, charges nothing. Never selected in a release build.</summary>
     public sealed class DevDiamondStore : IDiamondStore
     {
-        public string Status => "Test store (dev build): purchases are free and land at once.";
+        public string Status(ContentDb c) => c.Ui("store/dev-status");
         public bool Connected => true;
         public event Action<PurchaseResult> Delivered { add { } remove { } }
         public bool CanRestore => false;
-        public void Restore(Action<PurchaseResult> done) => done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, "Nothing to restore in the test store."));
+        public void Restore(ContentDb c, Action<PurchaseResult> done) => done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, c.Ui("store/dev-restore")));
         public string PriceOf(DiamondPack pack) => null;
         public string PriceOf(StoreProduct product) => null;
 
@@ -286,7 +284,7 @@ namespace Convergence.Meta
         {
             var r = pack == null ? Result.Fail(c.Ui("result/no-such-pack")) : DiamondExchange.Grant(c, s, pack.Diamonds);
             done?.Invoke(r.Ok
-                ? PurchaseResult.Of(PurchaseKind.Granted, $"[Test store] +{ShardText.Of(pack.Diamonds)}, no charge.", pack.ProductId, pack.Diamonds)
+                ? PurchaseResult.Of(PurchaseKind.Granted, c.Ui("store/dev-granted", ("gains", c.Ui("store/gain-plus", ("amount", ShardText.Of(pack.Diamonds))))), pack.ProductId, pack.Diamonds)
                 : PurchaseResult.Of(PurchaseKind.Failed, r.Message, pack?.ProductId));
         }
 
@@ -295,18 +293,18 @@ namespace Convergence.Meta
         public void Purchase(ContentDb c, SaveData s, StoreProduct product, Action<PurchaseResult> done)
         {
             var w = DiamondExchange.Wallet;
-            if (DiamondStore.CantBuy(w, product) is string no) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, no, product?.Id)); return; }
+            if (DiamondStore.CantBuy(c, w, product) is string no) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, no, product?.Id)); return; }
             if (DiamondStore.IsPack(product.Id)) { Purchase(c, s, DiamondStore.Packs.First(p => p.ProductId == product.Id), done); return; }
-            if (w == null) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, $"{product.Name} needs a store account wallet, and none is loaded.", product.Id)); return; }
+            if (w == null) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, c.Ui("store/dev-no-wallet", ("product", product.Name)), product.Id)); return; }
             string tx = "dev-" + Guid.NewGuid().ToString("N");
             if (AccountWallets.Grant(w, tx, product.Id, DateTime.UtcNow, "Dev", out int diamonds) != GrantOutcome.Granted)
             {
-                done?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, $"{product.Name} couldn't be granted.", product.Id));
+                done?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, c.Ui("store/dev-grant-failed", ("product", product.Name)), product.Id));
                 return;
             }
             DiamondExchange.WalletDirty = true;
             Offers.ClaimOnGrant(c, w, product.Id, DateTime.UtcNow);
-            done?.Invoke(PurchaseResult.Of(PurchaseKind.Granted, $"[Test store] {DiamondStore.Gains(product, w.Granted[tx])}, no charge.", product.Id, diamonds));
+            done?.Invoke(PurchaseResult.Of(PurchaseKind.Granted, c.Ui("store/dev-granted", ("gains", DiamondStore.Gains(c, product, w.Granted[tx]))), product.Id, diamonds));
         }
     }
 
@@ -314,16 +312,16 @@ namespace Convergence.Meta
     /// packs, sells nothing.</summary>
     public sealed class UnconnectedDiamondStore : IDiamondStore
     {
-        public string Status => DiamondStore.NotConnected + ". " + ShardText.Plural + " can still be exchanged for gold.";
+        public string Status(ContentDb c) => c.Ui("store/unconnected-status", ("shards", ShardText.Plural));
         public bool Connected => false;
         public event Action<PurchaseResult> Delivered { add { } remove { } }
         public bool CanRestore => false;
-        public void Restore(Action<PurchaseResult> done) => done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, DiamondStore.NotConnected));
+        public void Restore(ContentDb c, Action<PurchaseResult> done) => done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, c.Ui("store/not-connected")));
         public string PriceOf(DiamondPack pack) => null;
         public string PriceOf(StoreProduct product) => null;
         public void Purchase(ContentDb c, SaveData s, DiamondPack pack, Action<PurchaseResult> done) =>
-            done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, DiamondStore.NotConnected, pack?.ProductId));
+            done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, c.Ui("store/not-connected"), pack?.ProductId));
         public void Purchase(ContentDb c, SaveData s, StoreProduct product, Action<PurchaseResult> done) =>
-            done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, DiamondStore.NotConnected, product?.Id));
+            done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, c.Ui("store/not-connected"), product?.Id));
     }
 }

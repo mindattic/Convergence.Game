@@ -53,7 +53,7 @@ namespace Convergence.Tests
             var s = Funded("LB1", 0, 100000);
             var r = Gacha.Pull(Real, s, Banner, 1, DateTime.UtcNow, out var job);
             Assert.That(r.Ok, Is.False);
-            Assert.That(r.Message, Is.EqualTo(LootBoxPolicy.OffLine));
+            Assert.That(r.Message, Is.EqualTo(LootBoxPolicy.OffLine(Real)));
             Assert.That(job, Is.Null);
             Assert.That(DiamondExchange.Have(s), Is.EqualTo(100000));
         }
@@ -64,19 +64,19 @@ namespace Convergence.Tests
             LootBoxPolicy.Country = "NL";
             var banner = Banner;
             var s = Funded("LB2", banner.PullTickets * banner.MultiCount, 0);
-            Assert.That(LootBoxPolicy.Allows(s, banner, 1).Ok, Is.True);
-            Assert.That(LootBoxPolicy.Allows(s, banner, banner.MultiCount).Ok, Is.True);
+            Assert.That(LootBoxPolicy.Allows(Real, s, banner, 1).Ok, Is.True);
+            Assert.That(LootBoxPolicy.Allows(Real, s, banner, banner.MultiCount).Ok, Is.True);
             s.Summon.Tickets--;
-            Assert.That(LootBoxPolicy.Allows(s, banner, banner.MultiCount).Ok, Is.False, "the last pull would take Shards");
+            Assert.That(LootBoxPolicy.Allows(Real, s, banner, banner.MultiCount).Ok, Is.False, "the last pull would take Shards");
         }
 
         [Test]
         public void Where_blocked_the_lucky_craft_is_off()
         {
             LootBoxPolicy.Country = "BE";
-            Assert.That(LootBoxPolicy.AllowsLuckyCraft().Ok, Is.False);
+            Assert.That(LootBoxPolicy.AllowsLuckyCraft(Real).Ok, Is.False);
             LootBoxPolicy.Country = "DE";
-            Assert.That(LootBoxPolicy.AllowsLuckyCraft().Ok, Is.True);
+            Assert.That(LootBoxPolicy.AllowsLuckyCraft(Real).Ok, Is.True);
         }
 
         /// <summary>GG-T2450: while the store's country is awaited (iOS before StoreKit answers), paid random items wait
@@ -89,17 +89,17 @@ namespace Convergence.Tests
             var banner = Banner;
             var paid = Funded("LB3", 0, 100000);
             Assert.That(LootBoxPolicy.PaidAllowed, Is.False);
-            var r = LootBoxPolicy.Allows(paid, banner, 1);
+            var r = LootBoxPolicy.Allows(Real, paid, banner, 1);
             Assert.That(r.Ok, Is.False);
             Assert.That(r.Message, Does.Contain("once your store connects"));
-            Assert.That(LootBoxPolicy.AllowsLuckyCraft().Ok, Is.False);
+            Assert.That(LootBoxPolicy.AllowsLuckyCraft(Real).Ok, Is.False);
             var earned = Funded("LB4", banner.PullTickets, 0);
-            Assert.That(LootBoxPolicy.Allows(earned, banner, 1).Ok, Is.True);
+            Assert.That(LootBoxPolicy.Allows(Real, earned, banner, 1).Ok, Is.True);
 
             LootBoxPolicy.Country = "BE"; // the App Store's answer
             LootBoxPolicy.AwaitingStore = false;
-            Assert.That(LootBoxPolicy.Allows(paid, banner, 1).Ok, Is.False);
-            Assert.That(LootBoxPolicy.OffLine, Does.Contain("(BE)"));
+            Assert.That(LootBoxPolicy.Allows(Real, paid, banner, 1).Ok, Is.False);
+            Assert.That(LootBoxPolicy.OffLine(Real), Does.Contain("(BE)"));
         }
     }
 }

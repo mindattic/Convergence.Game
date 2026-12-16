@@ -86,7 +86,7 @@ namespace Convergence.Tests
             new UnconnectedDiamondStore().Purchase(Real, s, DiamondStore.Packs[0], r => got = r);
             Assert.That(got.Ok, Is.False);
             Assert.That(got.Kind, Is.EqualTo(PurchaseKind.Unavailable));
-            Assert.That(got.Message, Does.Contain(DiamondStore.NotConnected));
+            Assert.That(got.Message, Does.Contain(Real.Ui("store/not-connected")));
             Assert.That(s.Count(Crafting.DiamondId), Is.EqualTo(0));
 
             new DevDiamondStore().Purchase(Real, s, DiamondStore.Packs[1], r => got = r);

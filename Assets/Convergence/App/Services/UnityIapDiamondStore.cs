@@ -126,7 +126,7 @@ namespace Convergence.App
             refetch = true;
         }
 
-        public string Status =>
+        public string Status(ContentDb c) =>
             Connected ? UiText.Get("iap/status/connected", ("store", StoreName))
             : link == Link.Connecting ? UiText.Get("iap/status/connecting", ("store", StoreName))
             : string.IsNullOrEmpty(problem) ? UiText.Get("iap/status/unavailable", ("shards", ShardText.Plural))
@@ -232,10 +232,10 @@ namespace Convergence.App
         public void Purchase(ContentDb c, SaveData s, StoreProduct product, Action<PurchaseResult> done)
         {
             if (product == null) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, UiText.Get("iap/no-product"))); return; }
-            if (!Connected) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, Status, product.Id)); return; }
+            if (!Connected) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, Status(c), product.Id)); return; }
             if (inFlightId != null && Time.realtimeSinceStartup - inFlightSince > InFlightTimeout) AbandonInFlight();
             if (inFlightId != null) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, "A purchase is already in progress.", product.Id)); return; }
-            if (DiamondStore.CantBuy(DiamondExchange.Wallet, product) is string no) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, no, product.Id)); return; }
+            if (DiamondStore.CantBuy(c, DiamondExchange.Wallet, product) is string no) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, no, product.Id)); return; }
             if (NeedsWallet(product.Id) && DiamondExchange.Wallet == null)
             {
                 done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, $"{product.Name} needs your store account, which isn't loaded yet. Nothing was charged.", product.Id));
@@ -339,7 +339,7 @@ namespace Convergence.App
                 if (outcome == GrantOutcome.Granted)
                 {
                     Offers.ClaimOnGrant(app.Content, w, id, DateTime.UtcNow);
-                    Delivered?.Invoke(PurchaseResult.Of(PurchaseKind.Granted, $"Restored: {DiamondStore.Gains(StoreCatalog.Of(id), w.Granted[tx])}.", id));
+                    Delivered?.Invoke(PurchaseResult.Of(PurchaseKind.Granted, UiText.Get("iap/restored-gains", ("gains", DiamondStore.Gains(app.Content, StoreCatalog.Of(id), w.Granted[tx]))), id));
                 }
             }
             if (DiamondExchange.WalletDirty && !app.PersistWallet())
@@ -405,11 +405,11 @@ namespace Convergence.App
             {
                 Debug.LogWarning($"[IAP] wallet write failed after granting {tx}; leaving the order unfinished so it comes back");
                 NeedRefetch();
-                Answer(id, PurchaseResult.Of(PurchaseKind.Granted, $"{DiamondStore.Gains(StoreCatalog.Of(id), w.Granted[tx])}, but the game couldn't save. Keep playing; it will be saved again.", id, diamonds));
+                Answer(id, PurchaseResult.Of(PurchaseKind.Granted, UiText.Get("iap/granted-unsaved", ("gains", DiamondStore.Gains(app.Content, StoreCatalog.Of(id), w.Granted[tx]))), id, diamonds));
                 return;
             }
             store.ConfirmPurchase(order);
-            Answer(id, PurchaseResult.Of(PurchaseKind.Granted, $"{DiamondStore.Gains(StoreCatalog.Of(id), w.Granted[tx])}. Thank you!", id, diamonds));
+            Answer(id, PurchaseResult.Of(PurchaseKind.Granted, UiText.Get("iap/granted-thanks", ("gains", DiamondStore.Gains(app.Content, StoreCatalog.Of(id), w.Granted[tx]))), id, diamonds));
         }
 
         private bool revokeHooked;
@@ -432,9 +432,9 @@ namespace Convergence.App
 
         public bool CanRestore => Connected && Application.platform == RuntimePlatform.IPhonePlayer;
 
-        public void Restore(Action<PurchaseResult> done)
+        public void Restore(ContentDb c, Action<PurchaseResult> done)
         {
-            if (!Connected) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, Status)); return; }
+            if (!Connected) { done?.Invoke(PurchaseResult.Of(PurchaseKind.Unavailable, Status(c))); return; }
             // Google Play re-sends unfinished orders on every fetch; Apple's restore re-sends unfinished transactions.
             // Either way anything found arrives through OnPurchasePending and the ledger grants it at most once.
             // GG-T1574: once Apple has restored, fetch purchases so owned non-consumables (finished long ago) come back as

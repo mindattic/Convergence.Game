@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Convergence.Core.Content;
 using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
@@ -293,23 +294,23 @@ namespace Convergence.Meta
         public static bool LimitGated(AccountWallet w) => w?.AgeBand != AgeBand.Adult;
 
         /// <summary>Why buying <paramref name="pack"/> now would break the monthly limit, or null when it fits.</summary>
-        public static string Refusal(AccountWallet w, DiamondPack pack, DateTime utc) =>
-            pack == null ? null : Refusal(w, pack.Cents, utc);
+        public static string Refusal(ContentDb c, AccountWallet w, DiamondPack pack, DateTime utc) =>
+            pack == null ? null : Refusal(c, w, pack.Cents, utc);
 
         /// <summary>Why buying the catalogue product <paramref name="product"/> now would break the monthly limit, or null
         /// when it fits.</summary>
-        public static string Refusal(AccountWallet w, StoreProduct product, DateTime utc) =>
-            product == null ? null : Refusal(w, product.Cents, utc);
+        public static string Refusal(ContentDb c, AccountWallet w, StoreProduct product, DateTime utc) =>
+            product == null ? null : Refusal(c, w, product.Cents, utc);
 
-        private static string Refusal(AccountWallet w, int cents, DateTime utc)
+        private static string Refusal(ContentDb c, AccountWallet w, int cents, DateTime utc)
         {
             int limit = LimitCents(w);
             if (w == null || limit < 0) return null;
             int spent = SpentCents(w, utc);
             if ((long)spent + cents <= limit) return null;
             return limit == 0
-                ? "Purchases are turned off. A parent can change the spending limit in Settings."
-                : $"That would pass this month's spending limit of {Money(limit)} ({Money(Math.Max(0, limit - spent))} left). A parent can change it in Settings.";
+                ? c.Ui("store/limit-off")
+                : c.Ui("store/limit-over", ("limit", Money(c, limit)), ("left", Money(c, Math.Max(0, limit - spent))));
         }
 
         /// <summary>The Settings choice after <paramref name="current"/> (an unlisted value goes back to the default).</summary>
@@ -319,17 +320,17 @@ namespace Convergence.Meta
             return Choices[(i + 1) % Choices.Length];
         }
 
-        public static string Money(int cents) => cents < 0 ? "No limit" : $"${cents / 100}.{cents % 100:00}";
+        public static string Money(ContentDb c, int cents) => cents < 0 ? c.Ui("store/no-limit") : $"${cents / 100}.{cents % 100:00}";
 
         /// <summary>The Settings row's value: "Default ($20.00)", "Off", "$50.00" or "No limit".</summary>
-        public static string Describe(AccountWallet w)
+        public static string Describe(ContentDb c, AccountWallet w)
         {
-            if (w?.MonthlyLimitCents == null) return $"Default ({Money(DefaultCents(w?.AgeBand))})";
-            return w.MonthlyLimitCents == 0 ? "Off" : Money(w.MonthlyLimitCents.Value);
+            if (w?.MonthlyLimitCents == null) return c.Ui("store/limit-default", ("money", Money(c, DefaultCents(w?.AgeBand))));
+            return w.MonthlyLimitCents == 0 ? c.Ui("store/limit-off-short") : Money(c, w.MonthlyLimitCents.Value);
         }
 
-        public static string BandName(AgeBand band) =>
-            band == AgeBand.Under13 ? "Under 13" : band == AgeBand.Teen ? "13 to 17" : "18 or older";
+        public static string BandName(ContentDb c, AgeBand band) =>
+            c.Ui(band == AgeBand.Under13 ? "store/band/under-13" : band == AgeBand.Teen ? "store/band/teen" : "store/band/adult");
 
         /// <summary>A parental-gate sum a young child can't easily answer: <paramref name="a"/> × <paramref name="b"/>,
         /// with the right product among four shuffled choices.</summary>

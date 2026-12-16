@@ -149,12 +149,12 @@ namespace Convergence.Tests
             var w = new AccountWallet { MonthlyLimitCents = 500 };
             AccountWallets.Grant(w, "tx-s", StoreCatalog.StarterPackId, When, "GooglePlay", out _);
             Assert.That(SpendLimits.SpentCents(w, When), Is.EqualTo(299));
-            Assert.That(SpendLimits.Refusal(w, P(StoreCatalog.SeasonPassS1Id), When), Is.Not.Null);
-            Assert.That(SpendLimits.Refusal(w, P("cosmetic_frames_1"), When), Is.Null);
-            Assert.That(SpendLimits.Refusal(w, (StoreProduct)null, When), Is.Null);
-            Assert.That(SpendLimits.Refusal(w, P(StoreCatalog.SeasonPassS1Id), When.AddMonths(1)), Is.Null, "a new month starts fresh");
+            Assert.That(SpendLimits.Refusal(TestKit.Real, w, P(StoreCatalog.SeasonPassS1Id), When), Is.Not.Null);
+            Assert.That(SpendLimits.Refusal(TestKit.Real, w, P("cosmetic_frames_1"), When), Is.Null);
+            Assert.That(SpendLimits.Refusal(TestKit.Real, w, (StoreProduct)null, When), Is.Null);
+            Assert.That(SpendLimits.Refusal(TestKit.Real, w, P(StoreCatalog.SeasonPassS1Id), When.AddMonths(1)), Is.Null, "a new month starts fresh");
             w.MonthlyLimitCents = 0;
-            Assert.That(SpendLimits.Refusal(w, P("cosmetic_frames_1"), When), Does.StartWith("Purchases are turned off"));
+            Assert.That(SpendLimits.Refusal(TestKit.Real, w, P("cosmetic_frames_1"), When), Does.StartWith("Purchases are turned off"));
         }
     }
 }

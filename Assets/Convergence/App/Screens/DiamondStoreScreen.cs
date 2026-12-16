@@ -88,9 +88,9 @@ namespace Convergence.App
         public static void Buy(IDiamondStore store, StoreProduct product, Action retry, Action purchase, Action<PurchaseResult> answer)
         {
             var w = DiamondExchange.Wallet;
-            if (!store.Connected) { answer(PurchaseResult.Of(PurchaseKind.Unavailable, store.Status, product.Id)); return; }
+            if (!store.Connected) { answer(PurchaseResult.Of(PurchaseKind.Unavailable, store.Status(GameApp.I.Content), product.Id)); return; }
             if (SpendLimits.NeedsAge(w)) { AskAge(w, retry); return; }
-            var refusal = SpendLimits.Refusal(w, product, DateTime.UtcNow);
+            var refusal = SpendLimits.Refusal(GameApp.I.Content, w, product, DateTime.UtcNow);
             if (refusal != null) { answer(PurchaseResult.Of(PurchaseKind.Unavailable, refusal, product.Id)); return; }
             if (SpendLimits.NeedsParentalGate(w)) { Parental(purchase); return; }
             purchase();
@@ -105,7 +105,7 @@ namespace Convergence.App
             foreach (AgeBand band in Enum.GetValues(typeof(AgeBand)))
             {
                 var b = band;
-                RowIcon.IconButton(SpendLimits.BandName(b), RowKind.Enter, () =>
+                RowIcon.IconButton(SpendLimits.BandName(GameApp.I.Content, b), RowKind.Enter, () =>
                 {
                     veil.RemoveFromHierarchy();
                     wallet.AgeBand = b;
@@ -258,7 +258,7 @@ namespace Convergence.App
         private bool nudged;
 
         private static string Signature(IDiamondStore s) =>
-            $"{s.Connected}|{s.Status}|{s.PriceOf(DiamondStore.Packs[0])}|{DiamondStores.InFlight}";
+            $"{s.Connected}|{s.Status(GameApp.I.Content)}|{s.PriceOf(DiamondStore.Packs[0])}|{DiamondStores.InFlight}";
 
         private (string state, string text, string tone) StateLine(IDiamondStore store)
         {
@@ -273,7 +273,7 @@ namespace Convergence.App
                     case PurchaseKind.Unavailable: return ("unavailable", last.Message, "bad");
                     default: return ("failure", last.Message, "bad");
                 }
-            return store.Connected ? ("ready", store.Status, "dim") : ("unavailable", store.Status, "bad");
+            return store.Connected ? ("ready", store.Status(C), "dim") : ("unavailable", store.Status(C), "bad");
         }
 
         /// <summary>The store connected, its prices arrived or it dropped: redraw (checked twice a second, never mid-purchase).</summary>
@@ -310,13 +310,13 @@ namespace Convergence.App
             if (DiamondStores.InFlight != null) return; // GG-T470: no double taps while the store sheet is up
             if (!store.Connected)
             {
-                Show(PurchaseResult.Of(PurchaseKind.Unavailable, store.Status, pack.ProductId));
+                Show(PurchaseResult.Of(PurchaseKind.Unavailable, store.Status(C), pack.ProductId));
                 return;
             }
             // GG-T1559 (§25.18.1): the age band once per wallet, then the monthly limit, then an under-13's parental gate.
             var wallet = DiamondExchange.Wallet;
             if (SpendLimits.NeedsAge(wallet)) { SpendGate.AskAge(wallet, () => Buy(store, pack)); return; }
-            var refusal = SpendLimits.Refusal(wallet, pack, DateTime.UtcNow);
+            var refusal = SpendLimits.Refusal(C, wallet, pack, DateTime.UtcNow);
             if (refusal != null)
             {
                 Show(PurchaseResult.Of(PurchaseKind.Unavailable, refusal, pack.ProductId));
@@ -342,7 +342,7 @@ namespace Convergence.App
             DiamondStores.InFlight = RestoreId;
             last = null;
             Refresh();
-            store.Restore(r => { DiamondStores.InFlight = null; Show(r); });
+            store.Restore(C, r => { DiamondStores.InFlight = null; Show(r); });
         }
 
         /// <summary>A purchase answer for this screen: the status line, a toast and a sound. Granted Diamonds are already in
