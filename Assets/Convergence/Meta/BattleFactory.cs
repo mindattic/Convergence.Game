@@ -131,7 +131,7 @@ namespace Convergence.Meta
         /// so it never shifts the battle's stream and the same battle always rolls the same.</summary>
         public static bool RollReplaySkillFind(int seed, string stageId)
         {
-            return new Rng(unchecked(seed * 7919 + 15485863 + Hashing.StableIgnoreCase(stageId))).Chance(Formulas.ReplaySkillFindChance);
+            return SaveSeeds.Roll(seed, SaveSeeds.Prime1M, stageId, ignoreCase: true).Chance(Formulas.ReplaySkillFindChance);
         }
 
         /// <summary>GG-T2859: a replay's skill find, <see cref="Formulas.FoundSkillPoints"/> to each of <paramref name="heroClasses"/>
@@ -201,9 +201,7 @@ namespace Convergence.Meta
 
             if (rep.Victory)
             {
-                rep.Gold = r.Coins;
-                s.Gold += r.Coins;
-                s.LifetimeCoins += r.Coins;
+                PayCoins(s, rep, r.Coins);
                 GrantItems(c, s, rep, r.Items);
                 foreach (var kv in r.Kills) Entry(s, kv.Key).Defeated += kv.Value;
                 foreach (var kv in r.Kills) if (c.TryClass(kv.Key) is ClassDef k) rep.Meat += Math.Max(0, k.Meat) * kv.Value; // GG-T2993
@@ -229,7 +227,8 @@ namespace Convergence.Meta
                 KeepBrokenFragments(s, r);
                 rep.BondChanges = Bonds.ApplyBattle(s, r.PairCredits, heroes.Where(u => !u.IsGuest).Select(u => u.Def.Id));
 
-                int index = c.CampaignStages().FindIndex(x => x.Id == battle.Stage.Id);
+                var stages = c.CampaignStages();
+                int index = stages.FindIndex(x => IdMatch.Same(x.Id, battle.Stage.Id));
                 rep.FirstClear = s.ClearedStages.Add(battle.Stage.Id);
                 if (!rep.FirstClear) PayReplaySkillFind(s, battle.Seed, battle.Stage.Id, heroes.Select(u => u.Def.Id), rep); // GG-T2859
                 Progression.ClearStage(c, s, battle.Stage.Id); // GG-T2607: the entry below opens
@@ -240,14 +239,8 @@ namespace Convergence.Meta
                 // joins the caravan just as gold is — it simply has nowhere to refine until then.
                 rep.DustEarned = DustEconomy.DustPerVictory + (rep.FirstClear ? DustEconomy.FirstClearDustBonus : 0);
                 s.AddItem(DustEconomy.DustId, rep.DustEarned);
-                var all = c.CampaignStages();
-                rep.CampaignComplete = all.Count > 0 && index == all.Count - 1;
-                if (index > s.HighestClearedStage)
-                {
-                    s.HighestClearedStage = index;
-                    var list = c.CampaignStages();
-                    if (index + 1 < list.Count) rep.UnlockedStage = list[index + 1].Name;
-                }
+                rep.CampaignComplete = stages.Count > 0 && index == stages.Count - 1;
+                AdvanceFrontier(s, rep, stages, index);
                 rep.UnlockedRegion = rep.FirstClear ? Progression.RegionOpenedBy(c, battle.Stage.Id)?.Name : null; // GG-T2984
                 rep.QuestProgress = Quests.RecordBattle(c, s, battle);
                 if (c.ThemeOf(battle.Stage.Id) is ThemeDef wonIn
@@ -262,26 +255,18 @@ namespace Convergence.Meta
             {
                 // GG-T2070: a scripted withdrawal is no defeat and costs nothing: everyone is back to full, the items used
                 // are kept (above), gear wears nothing, and the stage counts as played so the story goes on. It earns nothing.
-                foreach (var id in s.Party) { var h = s.Hero(id); if (h != null) h.Hp = 0; }
-                int index = c.CampaignStages().FindIndex(x => x.Id == battle.Stage.Id);
+                s.HealParty();
+                var stages = c.CampaignStages();
+                int index = stages.FindIndex(x => IdMatch.Same(x.Id, battle.Stage.Id));
                 rep.FirstClear = s.ClearedStages.Add(battle.Stage.Id);
                 Progression.ClearStage(c, s, battle.Stage.Id); // GG-T2607: the entry below opens
-                if (index > s.HighestClearedStage)
-                {
-                    s.HighestClearedStage = index;
-                    var list = c.CampaignStages();
-                    if (index + 1 < list.Count) rep.UnlockedStage = list[index + 1].Name;
-                }
+                AdvanceFrontier(s, rep, stages, index);
             }
             else if (rep.Escaped)
             {
                 // Escaping keeps wounds (no defeat reset) and grants nothing. GG-T2617 (§34.3.4): like a retreat it keeps the
                 // CampKits.RetreatFloor, so running away is never a soft lock.
-                foreach (var u in battle.Units.Where(u => u.IsHero && !u.IsVisitor))
-                {
-                    var h = s.Hero(u.Def.Id);
-                    if (h != null) h.Hp = u.Alive ? (u.Hp >= u.MaxHp ? 0 : u.Hp) : 1;
-                }
+                CarryWounds(s, battle);
                 CampKits.ApplyRetreatFloor(c, s);
             }
             else if (rep.Retreated)
@@ -290,16 +275,9 @@ namespace Convergence.Meta
                 // fraction of this fight's uncommitted gold/loot plus hard-won XP — better than a wipe,
                 // but not free. GG-T2616 (§34.3.4): wounds stay, with a floor of CampKits.RetreatFloor of max HP, so the
                 // party can always go on without a Camp Kit.
-                foreach (var u in battle.Units.Where(u => u.IsHero && !u.IsVisitor))
-                {
-                    var h = s.Hero(u.Def.Id);
-                    if (h != null) h.Hp = u.Alive ? (u.Hp >= u.MaxHp ? 0 : u.Hp) : 1;
-                }
+                CarryWounds(s, battle);
                 CampKits.ApplyRetreatFloor(c, s);
-                int keepCoins = (int)Math.Floor(r.Coins * BattleConfig.RetreatKeepFraction);
-                rep.Gold = keepCoins;
-                s.Gold += keepCoins;
-                s.LifetimeCoins += keepCoins;
+                PayCoins(s, rep, (int)Math.Floor(r.Coins * BattleConfig.RetreatKeepFraction));
                 var kept = new Dictionary<string, int>();
                 foreach (var kv in r.Items)
                 {
@@ -428,6 +406,37 @@ namespace Convergence.Meta
             foreach (var list in r.BrokenArmors.Values) foreach (var id in list) s.AddBroken(id, 1);
         }
 
+        /// <summary>Pays <paramref name="coins"/> of a battle's gold into the save and the report.</summary>
+        internal static void PayCoins(SaveData s, BattleReport rep, int coins)
+        {
+            rep.Gold = coins;
+            s.Gold += coins;
+            s.LifetimeCoins += coins;
+        }
+
+        /// <summary>A non-victory end's HP: wounds carry, a hero who fell is back at 1 HP.</summary>
+        private static void CarryWounds(SaveData s, BattleState battle)
+        {
+            foreach (var u in battle.Units.Where(u => u.IsHero && !u.IsVisitor))
+            {
+                var h = s.Hero(u.Def.Id);
+                if (h != null) h.Hp = u.Alive ? (u.Hp >= u.MaxHp ? 0 : u.Hp) : 1;
+            }
+        }
+
+        /// <summary>A first clear of campaign stage <paramref name="index"/> past the frontier moves it there and names the
+        /// stage it opens.</summary>
+        private static void AdvanceFrontier(SaveData s, BattleReport rep, List<StageDef> stages, int index)
+        {
+            if (index <= s.HighestClearedStage) return;
+            s.HighestClearedStage = index;
+            if (index + 1 < stages.Count) rep.UnlockedStage = stages[index + 1].Name;
+        }
+
+        /// <summary>One <paramref name="itemId"/> into the save through <see cref="GrantItems"/> (stack cap, report).</summary>
+        internal static void GrantOne(ContentDb c, SaveData s, BattleReport rep, string itemId) =>
+            GrantItems(c, s, rep, new Dictionary<string, int> { [itemId] = 1 });
+
         /// <summary>Grants items into the save, respecting stack caps (overflow auto-sells, US-245). Shared by
         /// Victory's full haul and a voluntary Retreat's partial one.</summary>
         internal static void GrantItems(ContentDb c, SaveData s, BattleReport rep, Dictionary<string, int> items)
@@ -459,8 +468,9 @@ namespace Convergence.Meta
         }
 
         /// <summary>The battle's XP to each of the party's own heroes (no guest or visitor), with their level-ups and skill
-        /// points. Shared by Defeat, Retreat and a prologue battle's win (GG-T2138).</summary>
-        internal static void GrantXp(SaveData s, BattleState battle, BattleResults r, BattleReport rep)
+        /// points. Shared by Defeat, Retreat, a prologue battle's win (GG-T2138) and the Crucible, which pays no catch-up
+        /// (<paramref name="catchUp"/> false: every hero takes the same XP).</summary>
+        internal static void GrantXp(SaveData s, BattleState battle, BattleResults r, BattleReport rep, bool catchUp = true)
         {
             var heroes = battle.Units.Where(u => u.IsHero && !u.IsGuest && !u.IsVisitor).ToList();
             rep.XpEach = heroes.Count > 0 ? r.Xp : 0;
@@ -470,7 +480,7 @@ namespace Convergence.Meta
                 var h = s.Hero(u.Def.Id);
                 if (h == null || rep.XpEach <= 0) continue;
                 int before = Progression.Level(h);
-                h.TotalXp += Domestication.XpFor(h, Formulas.CatchUpXp(rep.XpEach, before, foeLevel));
+                h.TotalXp += Domestication.XpFor(h, catchUp ? Formulas.CatchUpXp(rep.XpEach, before, foeLevel) : rep.XpEach);
                 int after = Progression.Level(h);
                 if (after > before) rep.LevelUps.Add((h.ClassId, before, after));
                 h.SkillPoints += Formulas.SkillPointsForLevelUp(before, after);

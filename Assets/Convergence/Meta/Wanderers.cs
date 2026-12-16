@@ -15,7 +15,7 @@ namespace Convergence.Meta
     /// then you have a follower — another party member."
     ///
     /// <para>The roll: a campaign battle the player launches may hold one wanderer — a random hero the player doesn't own —
-    /// seeded by <see cref="SeedFor"/> from the save's creation time, the stage id and the battle seed. Every campaign stage
+    /// seeded by <see cref="SaveSeeds.ForKey"/> from the save's creation time, the stage id and the battle seed. Every campaign stage
     /// rolls, the region stage entries included (<see cref="ContentDb.CampaignStages"/> derives from
     /// <see cref="ThemeDef.Entries"/>), and so does every replay of a cleared stage: the battle seed is
     /// Environment.TickCount at each launch, so each replay is a fresh roll, while one launch (same seed, same stage)
@@ -49,7 +49,7 @@ namespace Convergence.Meta
             // GG-T2756: a request (GG-T2621) met here fields its hero, every time it's due (no chance roll), from the first wave.
             var req = Requests.At(c, s, stage.Id);
             if (req != null && c.TryClass(req.Hero) != null) return new WandererSpec { Class = req.Hero, Wave = 0 };
-            var rng = new Random(SeedFor(s, stage.Id, battleSeed));
+            var rng = new Random(SaveSeeds.ForKey(s, stage.Id, battleSeed));
             if (rng.NextDouble() >= Chance) return null;
             // A hero with a request not yet joined is met only at its entry, never as a random wanderer on the road.
             var pool = Local(c, Pool(c, s).Where(id => !RequestHero(c, s, id)).ToList(), stage.Id);
@@ -88,16 +88,6 @@ namespace Convergence.Meta
             foreach (var r in c.Requests)
                 if (r != null && string.Equals(r.Hero, classId, StringComparison.OrdinalIgnoreCase) && Requests.State(s, r) != RequestState.Joined) return true;
             return false;
-        }
-
-        public static int SeedFor(SaveData s, string stageId, int battleSeed)
-        {
-            unchecked
-            {
-                int h = SaveSeeds.Creation(s);
-                foreach (char ch in stageId) h = h * 31 + ch;
-                return h * 7919 + battleSeed;
-            }
         }
 
         // ── after the battle ────────────────────────────────────────────────────────

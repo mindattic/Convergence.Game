@@ -56,7 +56,7 @@ namespace Convergence.Meta
         public static string Pick(ContentDb c, SaveData s)
         {
             // Draws from the disclosed odds (GG-T503) through the banner roll (GG-T1419).
-            return Gacha.Roll(Odds(c, s), Wanderers.SeedFor(s, "diamond-summon", s.Recruits));
+            return Gacha.Roll(Odds(c, s), SaveSeeds.ForKey(s, "diamond-summon", s.Recruits));
         }
 
         /// <summary>Pays the Diamonds (gold for any shortfall) and starts the summoning; the hero arrives when

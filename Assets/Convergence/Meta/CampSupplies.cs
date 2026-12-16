@@ -72,7 +72,7 @@ namespace Convergence.Meta
         /// <summary>One replay drop roll, seeded from <see cref="SaveData.CampKitRolls"/> so a save replays it identically.</summary>
         public static bool RollReplayDrop(SaveData s, string stageId)
         {
-            var rng = new Rng(unchecked(s.CampKitRolls * 7919 + 104729 + Hashing.StableIgnoreCase(stageId)));
+            var rng = SaveSeeds.Roll(s.CampKitRolls, SaveSeeds.Prime10K, stageId, ignoreCase: true);
             s.CampKitRolls++;
             return rng.Chance(ReplayDropChance);
         }
@@ -90,7 +90,7 @@ namespace Convergence.Meta
                 s.CampKitCount = Count(s) - 1;
                 TravelRules.MakeCamp(s);
             }
-            foreach (var id in s.Party) { var h = s.Hero(id); if (h != null) h.Hp = 0; }
+            s.HealParty();
             return Result.Success(placed ? "Camp made: the party is fully rested" : "The party rests at camp");
         }
 

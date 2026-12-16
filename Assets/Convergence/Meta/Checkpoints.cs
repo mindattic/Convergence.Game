@@ -321,7 +321,7 @@ namespace Convergence.Meta
             // GG-T2983: a camp rest feeds the party its chosen meal when the Food allows
             int cost = Convergence.Core.World.CampRest.MealCost(s.Party.Count);
             if (eat && s.Food >= cost) { s.Food -= cost; Meals.Ate(s); }
-            foreach (var h in s.Roster) if (h != null) h.Hp = 0;
+            s.HealRoster();
             // GG-T2980: a rest at a camp or settlement brings every road's foes back to their starting odds
             foreach (var road in s.Roads.Values) road?.Quelled?.Clear();
         }

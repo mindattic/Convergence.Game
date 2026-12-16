@@ -123,7 +123,7 @@ namespace Convergence.Meta
         public static int SeedFor(SaveData s, BannerDef banner)
         {
             int pulls = banner != null && s.Summon?.Pulls != null && s.Summon.Pulls.TryGetValue(banner.Kind, out var n) ? n : 0;
-            return Wanderers.SeedFor(s, "summon:" + (banner?.Id ?? "standard"), pulls);
+            return SaveSeeds.ForKey(s, "summon:" + (banner?.Id ?? "standard"), pulls);
         }
 
         /// <summary>Records a pull of <paramref name="classId"/> on <paramref name="banner"/> from <paramref name="pool"/>, before the

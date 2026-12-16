@@ -21,8 +21,8 @@ namespace Convergence.Core.Content
         };
 
         /// <summary>GG-T1037 (skill-hex, owner 2026-11-25; skillhex.json marks them Status Cut): the hero classes cut from the
-        /// roster and the placed hero each becomes (<see cref="ClassDef.CutInto"/>). They stay in classes.json for the Codex
-        /// and old saves, but leave recruit pools, stage guests and drops.</summary>
+        /// roster and the placed hero each becomes (<see cref="ClassDef.CutInto"/>). They stay in classes.json for the Codex,
+        /// but leave recruit pools, stage guests and drops.</summary>
         public static readonly IReadOnlyDictionary<string, string> CutClasses = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             { "basher", "bruiser" }, { "operative", "drifter" }, { "technician", "engineer" }, { "tinkerer", "engineer" },

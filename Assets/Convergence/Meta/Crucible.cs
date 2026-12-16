@@ -192,27 +192,15 @@ namespace Convergence.Meta
             foreach (var kv in r.ItemsConsumed) s.AddItem(kv.Key, -kv.Value);
             foreach (var id in r.Seen) BattleFactory.Entry(s, id).Seen = true;
 
-            rep.Gold = r.Coins;
-            s.Gold += r.Coins;
-            s.LifetimeCoins += r.Coins;
+            BattleFactory.PayCoins(s, rep, r.Coins);
             BattleFactory.GrantItems(c, s, rep, r.Items);
             foreach (var kv in r.Kills) BattleFactory.Entry(s, kv.Key).Defeated += kv.Value;
 
-            var heroes = battle.Units.Where(u => u.IsHero && !u.IsGuest && !u.IsVisitor).ToList();
-            rep.XpEach = heroes.Count > 0 ? r.Xp : 0;
-            foreach (var u in heroes)
-            {
-                var h = s.Hero(u.Def.Id);
-                if (h == null) continue;
-                int before = Progression.Level(h);
-                h.TotalXp += Domestication.XpFor(h, rep.XpEach);
-                int after = Progression.Level(h);
-                if (after > before) rep.LevelUps.Add((h.ClassId, before, after));
-                h.SkillPoints += Formulas.SkillPointsForLevelUp(before, after);
-                BattleFactory.SyncGear(s, h, u, r);
-            }
+            BattleFactory.GrantXp(s, battle, r, rep, catchUp: false);
+            foreach (var u in battle.Units.Where(u => u.IsHero && !u.IsGuest && !u.IsVisitor))
+                if (s.Hero(u.Def.Id) is HeroSave h) BattleFactory.SyncGear(s, h, u, r);
             BattleFactory.KeepBrokenFragments(s, r);
-            foreach (var id in s.Party) { var h = s.Hero(id); if (h != null) h.Hp = 0; } // everyone staggers out and recovers
+            s.HealParty(); // everyone staggers out and recovers
 
             if (rep.Victory) rep.TicketsEarned = SummonTickets.AfterWin(s) + SummonTickets.DailyFirstWin(s, DateTime.UtcNow); // GG-T1422
             rep.CrucibleWaves = WavesSurvived(battle);

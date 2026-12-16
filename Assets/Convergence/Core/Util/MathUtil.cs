@@ -14,6 +14,9 @@ namespace Convergence.Core
         /// <summary>v clamped to [lo, hi]; NaN stays NaN.</summary>
         public static float Clamp(float v, float lo, float hi) => v < lo ? lo : (v > hi ? hi : v);
 
+        /// <summary>v clamped to [lo, hi] as Math.Max(lo, Math.Min(hi, v)): lo wins when lo &gt; hi.</summary>
+        public static int Clamp(int v, int lo, int hi) => Math.Max(lo, Math.Min(hi, v));
+
         /// <summary>a + b, capped at <see cref="int.MaxValue"/> instead of overflowing.</summary>
         public static int SaturatingAdd(int a, int b) => (int)Math.Min(int.MaxValue, (long)a + b);
     }

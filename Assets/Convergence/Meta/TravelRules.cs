@@ -182,7 +182,7 @@ namespace Convergence.Meta
             outcome.WellRested = false;
             Store(s, night);
             s.ClockMinutes = clock.Minutes;
-            foreach (var h in s.Roster) h.Hp = 0;
+            s.HealRoster();
             return Result.Success("The party is fully rested");
         }
     }

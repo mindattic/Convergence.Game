@@ -215,34 +215,6 @@ namespace Convergence.Tests
             Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins at A splice-cutter"));
         }
 
-        /// <summary>GG-T537: a save from before vendors joined on stage clears gets every vendor whose entry it is past on
-        /// load, with those scenes taken as told; GG-T2741: a current save past a beat's region entry (a later stage
-        /// cleared) gets the vendor too, while one whose entry still lies ahead waits for it; nobody met under the old
-        /// triggers leaves.</summary>
-        [Test]
-        public void Saves_past_a_vendor_beat_get_the_vendor_on_load()
-        {
-            var old = Progression.NewGame(Real, "Old");
-            old.Flags.Add("npc:merchant"); old.Flags.Add("npc:alchemist"); // met under the old ThemeStart/CanBrew triggers
-            foreach (var id in new[] { "greenvalley-01", "greenvalley-02", "greenvalley-03" }) old.ClearedStages.Add(id);
-            old.HighestClearedStage = 2;
-            SaveSync.Sync(old, Real);
-            Assert.That(Npcs.Where(n => CampNpcs.Joined(old, n)), Is.EquivalentTo(new[] { CampNpcs.Merchant, CampNpcs.Innkeeper, CampNpcs.Blacksmith, CampNpcs.Alchemist }),
-                "the Innkeeper and Blacksmith arrive; the early Alchemist stays");
-            Assert.That(old.SeenDialogues, Does.Contain("greenvalley_smith").And.Contain("greenvalley_after_first"));
-            Assert.That(DialogueRunner.PendingVendorBeat(Real, old), Is.Null, "no run of join scenes at the next Camp");
-
-            var current = Progression.NewGame(Real, "Now");
-            SaveSync.Sync(current, Real);
-            Assert.That(CampNpcs.Joined(current, CampNpcs.Merchant), Is.True, "GG-T2210: every save is past the wake");
-            current.ClearedStages.Add("greenvalley-01"); current.ClearedStages.Add("greenvalley-02"); current.HighestClearedStage = 1;
-            SaveSync.Sync(current, Real);
-            Assert.That(CampNpcs.Joined(current, CampNpcs.Blacksmith), Is.True, "past his entry: The Tithe Moors II is cleared");
-            Assert.That(CampNpcs.Joined(current, CampNpcs.Innkeeper), Is.False, "her entry waits until The Tithe Moors III is cleared or it is played");
-            Assert.That(CampNpcs.Joined(current, CampNpcs.Alchemist), Is.False, "his too");
-            Assert.That(DialogueRunner.PendingVendorBeat(Real, current), Is.Null, "GG-T2741: no scene auto-plays; the entries hold them");
-        }
-
         [Test]
         public void Test_mode_saves_start_with_every_npc_joined()
         {

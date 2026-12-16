@@ -178,7 +178,7 @@ namespace Convergence.Meta
             if (item == null || item.Type != ItemType.Chest || !c.DropTables.TryGetValue(item.OpensTable ?? "", out var table)) return Result.Fail("Can't be opened");
             if (s.Count(itemId) <= 0) return Result.Fail("You don't have one");
             s.AddItem(itemId, -1);
-            var rng = new Rng(unchecked(s.ChestsOpened * 7919 + 104729 + Hashing.Stable(itemId)));
+            var rng = SaveSeeds.Roll(s.ChestsOpened, SaveSeeds.Prime10K, itemId, ignoreCase: false);
             s.ChestsOpened++;
             haul = Roll(c, table, rng);
             // GG-T2859 (GG-T2829 c): a rare skill find, rolled after the haul on the same seeded stream so the haul is unchanged.
@@ -220,7 +220,7 @@ namespace Convergence.Meta
             if (s.Milestones == null) s.Milestones = new HashSet<string>();
             if (!s.Milestones.Add(t.Id)) return null;
             var paid = new BattleReport();
-            BattleFactory.GrantItems(c, s, paid, new Dictionary<string, int> { [t.MilestoneReward] = 1 });
+            BattleFactory.GrantOne(c, s, paid, t.MilestoneReward);
             rep.Merge(paid);
             rep.Milestone = t.Name;
             rep.MilestoneItem = t.MilestoneReward;

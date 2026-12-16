@@ -11,6 +11,9 @@ namespace Convergence.Meta
         public int TotalXp;
         /// <summary>Current HP; 0 = full (wounds carry between battles, §15.1).</summary>
         public int Hp;
+
+        /// <summary>Back to full HP (<see cref="Hp"/> = 0).</summary>
+        public void FullHeal() => Hp = 0;
         /// <summary>GG-T2685 (BIBLE §34.7): true wounds this hero carries, each taken by a knock-out in battle. Each cuts max HP
         /// by <see cref="TrueWoundRules.Share"/>, down to <see cref="TrueWoundRules.Floor"/>; only a settlement clears them. A save from
         /// before v37 has none.</summary>

@@ -179,7 +179,7 @@ namespace Convergence.Meta
         public HashSet<string> Milestones = new HashSet<string>();
         /// <summary>GG-T677: Halcyon-ruin stages whose find has been made (each holds one; <see cref="ManaRewards.AfterVictory"/>).</summary>
         public HashSet<string> RuinFinds = new HashSet<string>();
-        /// <summary>GG-T677: orb rolls made so far: seeds each find/drop roll, so a save replays its rolls identically.</summary>
+        /// <summary>GG-T677: Halcyon-ruin rolls made so far: seeds each find/drop roll, so a save replays its rolls identically.</summary>
         public int RuinRolls;
         public bool TutorialDone;
         /// <summary>Camp stations whose first-use tip has been shown (GG-T173, <see cref="CampTips"/>).</summary>
@@ -274,6 +274,12 @@ namespace Convergence.Meta
         // (PlayerProfiles.cs).
 
         public HeroSave Hero(string classId) => Roster.Find(h => string.Equals(h.ClassId, classId, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>Every roster hero back to full HP.</summary>
+        public void HealRoster() { foreach (var h in Roster) h?.FullHeal(); }
+
+        /// <summary>Every party member back to full HP.</summary>
+        public void HealParty() { foreach (var id in Party) Hero(id)?.FullHeal(); }
 
         public int Count(string itemId) => itemId != null && Inventory.TryGetValue(itemId, out var n) ? n : 0;
 

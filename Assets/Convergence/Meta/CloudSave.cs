@@ -65,8 +65,7 @@ namespace Convergence.Meta
             if (changed)
             {
                 // Distinct names must not share a snapshot: tag the sanitised stem with a stable hash of the original.
-                uint h = Hashing.Fnv1a(name);
-                var tag = "-" + h.ToString("x8");
+                var tag = "-" + HashTag(name);
                 if (sb.Length > room - tag.Length) sb.Length = room - tag.Length;
                 sb.Append(tag);
             }
@@ -80,7 +79,7 @@ namespace Convergence.Meta
         /// <summary>The snapshot body: the slot's transfer code as UTF-8. Reads <paramref name="s"/> only.</summary>
         public static byte[] Encode(SaveData s) => new UTF8Encoding(false).GetBytes(SaveTransfer.Pack(s));
 
-        /// <summary>A downloaded snapshot back into a save, checked and migrated exactly like an imported transfer code.
+        /// <summary>A downloaded snapshot back into a save, checked and synced exactly like an imported transfer code.
         /// False with the player-facing reason for an empty, damaged, foreign or newer-version snapshot. Never throws.</summary>
         public static bool TryDecode(byte[] data, ContentDb content, out SaveData save, out string error, string profileName = null)
         {
@@ -139,14 +138,14 @@ namespace Convergence.Meta
         public static string StampDescription(string description, DateTime savedUtc)
         {
             var stamp = StampOpen + savedUtc.ToUniversalTime().Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture) + "]";
-            var text = (description ?? "").Replace('\r', ' ').Replace('\n', ' ');
+            var text = OneLine(description);
             int room = MaxDescriptionLength - stamp.Length;
             if (text.Length > room) text = text.Substring(0, room);
             return text + stamp;
         }
 
         /// <summary><see cref="StampDescription"/> read back: true with the readable text and the save's own time. False
-        /// (text unchanged, no time) for a snapshot written before the stamp existed or with a damaged one: the caller
+        /// (text unchanged, no time) for a snapshot with no stamp or a damaged one: the caller
         /// then falls back to the snapshot's modified time. Never throws.</summary>
         public static bool TryReadStamp(string stamped, out string description, out DateTime savedUtc)
         {
@@ -156,11 +155,18 @@ namespace Convergence.Meta
             if (at < 0 || !description.EndsWith("]", StringComparison.Ordinal)) return false;
             var digits = description.Substring(at + StampOpen.Length, description.Length - at - StampOpen.Length - 1);
             if (!long.TryParse(digits, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var ticks)
-                || ticks < DateTime.MinValue.Ticks || ticks > DateTime.MaxValue.Ticks) return false;
+                || !TicksInRange(ticks)) return false;
             savedUtc = new DateTime(ticks, DateTimeKind.Utc);
             description = description.Substring(0, at);
             return true;
         }
+
+        private static string OneLine(string description) => (description ?? "").Replace('\r', ' ').Replace('\n', ' ');
+
+        private static bool TicksInRange(long ticks) => ticks >= DateTime.MinValue.Ticks && ticks <= DateTime.MaxValue.Ticks;
+
+        /// <summary>An 8-hex-digit stable hash of <paramref name="name"/>.</summary>
+        private static string HashTag(string name) => Hashing.Fnv1a(name).ToString("x8");
 
         // ---- iCloud key-value store (GG-T609) ----
 
@@ -180,8 +186,7 @@ namespace Convergence.Meta
             int dash = name.LastIndexOf("-slot", StringComparison.Ordinal);
             var suffix = dash >= 0 ? name.Substring(dash) : "";
             if (suffix.Length > 16) suffix = "";
-            uint h = Hashing.Fnv1a(name);
-            var tail = "~" + h.ToString("x8") + suffix;
+            var tail = "~" + HashTag(name) + suffix;
             return name.Substring(0, MaxICloudKeyLength - tail.Length) + tail;
         }
 
@@ -191,7 +196,7 @@ namespace Convergence.Meta
         public static string ICloudPack(byte[] body, DateTime savedUtc, double playSeconds, string description)
         {
             var inv = System.Globalization.CultureInfo.InvariantCulture;
-            var desc = (description ?? "").Replace('\r', ' ').Replace('\n', ' ');
+            var desc = OneLine(description);
             var code = body == null ? "" : new UTF8Encoding(false).GetString(body);
             return EnvelopeTag + "\n"
                 + savedUtc.ToUniversalTime().Ticks.ToString(inv) + "\n"
@@ -211,7 +216,7 @@ namespace Convergence.Meta
             var parts = value.Split(new[] { '\n' }, 5);
             if (parts.Length != 5 || parts[0] != EnvelopeTag) return false;
             if (!long.TryParse(parts[1], System.Globalization.NumberStyles.Integer, inv, out var ticks)
-                || ticks < DateTime.MinValue.Ticks || ticks > DateTime.MaxValue.Ticks) return false;
+                || !TicksInRange(ticks)) return false;
             if (!double.TryParse(parts[2], System.Globalization.NumberStyles.Float, inv, out var play)
                 || double.IsNaN(play) || double.IsInfinity(play)) return false;
             body = new UTF8Encoding(false).GetBytes(parts[4]);

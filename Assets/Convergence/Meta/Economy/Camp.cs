@@ -26,7 +26,7 @@ namespace Convergence.Meta
             if (HealsWholeParty(item))
             {
                 if (s.Roster.All(h => Inn.MissingHp(c, s, h) == 0)) return Result.Fail("Everyone is healthy");
-                foreach (var h in s.Roster) h.Hp = 0;
+                s.HealRoster();
                 s.AddItem(itemId, -1);
                 return Result.Success("The party is fully rested");
             }

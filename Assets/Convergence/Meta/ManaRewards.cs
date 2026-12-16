@@ -52,7 +52,7 @@ namespace Convergence.Meta
                 if (gear != null)
                 {
                     var paid = new BattleReport();
-                    BattleFactory.GrantItems(c, s, paid, new Dictionary<string, int> { [gear.Id] = 1 });
+                    BattleFactory.GrantOne(c, s, paid, gear.Id);
                     rep.Merge(paid);
                 }
                 rep.BonusRewards.Add($"{HalcyonFindDust:N0} {DustEconomy.DustName}{(gear != null ? " and " + gear.Name : "")}: found in the ruins of {theme.Name}");
@@ -79,7 +79,7 @@ namespace Convergence.Meta
 
         private static Rng Roll(SaveData s, string key)
         {
-            var rng = new Rng(unchecked(s.RuinRolls * 7919 + 15485863 + Hashing.Stable(key)));
+            var rng = SaveSeeds.Roll(s.RuinRolls, SaveSeeds.Prime1M, key, ignoreCase: false);
             s.RuinRolls++;
             return rng;
         }
