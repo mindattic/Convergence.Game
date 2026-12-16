@@ -2398,3 +2398,19 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 **Deliberate exceptions:** `{mana}` fill tokens, `ui:` key names (`mana/points`, `pincer-mana/*`, `hud/mana`, ...) and author-only context notes that cite them; every id and code identifier (`mana_potion_basic`, `ManaText`, `PartyMana`, ...), which GG-T3242 renames; developer-only validator messages (`AbilityValidator`, `ClassValidator`); "manage" and "managed" in dialogue. The design docs keep "mana" as the mechanic's working name until GG-T3242.
 
 *(Texts reworded in place with Prose drafts for each; prose_text check clean. `ArmorSetTests` asserts "+100 Momentum at battle start"; written, not run.)*
+
+## 2026-12-16 — Lore names: technical ids in code, friendly names on screen (owner, GG-T3431)
+
+**Owner:** stop renaming whole mechanics. Name concepts technically in code and give each one a Friendly Lore Name, used in the UI, with a variable per synonym. The bar is now **Essence** (it comes down from the Somnolith, is part of a person, and is greedily harvested); Guard is now **Focus**.
+
+**Before:** texts spelled the bar "Momentum" (GG-T3241) and the action "Guard" literally, so every rename was a pass over hundreds of texts.
+
+**Now:**
+- `Core/Content/Lore.cs` lists each concept's token and the Prose line holding its friendly name: `{AbilityCurrency}` → `ui:lore/ability-currency` ("Essence"); `{GuardAction}` → `ui:lore/guard-action` ("Focus"), with `{GuardActionGerund}` "Focusing", `{GuardActionPast}` "Focused", `{GuardActionThird}` "Focuses" and `{GuardActionCaps}` "FOCUS". Inflections are their own entries; code never inflects a name.
+- `ContentLoader.Load` fills every content and text file as it reads it, so ability names, glossary terms, barks and UI lines all show the same word. Code that needs a name reads `ui:lore/<id>` or `Lore.Name(content, token)`.
+- Texts were converted: every "Momentum" in a player string is `{AbilityCurrency}` (100 Prose texts and 9 content files; ability names such as "{AbilityCurrency} Pour" read "Essence Pour"). The Guard command's texts, glossary term, Commander advice, tutorial and coach lines, and the battle button use the GuardAction tokens.
+- **Renaming later** is one Prose line per name.
+
+**Deliberate exceptions:** Guarded (the Warden's buff), Stand Guard, Guard Stance, Guard Counter, Guard Break, the Kiln Guard and guardians are other things and keep their words; the Knockout Combo's "momentum meter" is its combo build-up, not the bar. Code identifiers (`ActionEconomy.Momentum`, `BattleConfig.Momentum*`, `PartyMana`, `ShieldCommand`) and ids/keys stay until the code rename (GG-T3242, retargeted to AbilityCurrency and GuardAction).
+
+*(Tests: `LoreNameTests`, `ArmorSetTests` "+100 Essence at battle start"; written, not run. prose_text check clean.)*

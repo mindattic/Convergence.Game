@@ -629,7 +629,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:96c1b618417ed817e2e57d4b745720779d21a76d84dd7396f13073466086e3ba",
+      "hash": "sha256:eb68e34a8c6ca36aa21860f84051e3bfa9c42c8c7dd38c8fb90f78732c2005d5",
       "about": [
         "character-commander"
       ],
@@ -638,9 +638,9 @@
         "speaker": "character-commander",
         "context": "battle advice: nothing helps, guard",
         "lines": [
-          "Nothing good here. Guard and wait.",
-          "Hold. Press GUARD this turn.",
-          "No opening yet. Guard up."
+          "Nothing good here. {GuardAction} and wait.",
+          "Hold. Press {GuardActionCaps} this turn.",
+          "No opening yet. {GuardAction}."
         ]
       }
     },

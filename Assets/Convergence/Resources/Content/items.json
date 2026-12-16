@@ -38232,7 +38232,7 @@
   },
   {
     "Id": "tome_mana_siphon",
-    "Name": "Tome of Momentum Siphon",
+    "Name": "Tome of {AbilityCurrency} Siphon",
     "Type": "Tome",
     "Rarity": "Rare",
     "Slot": "None",

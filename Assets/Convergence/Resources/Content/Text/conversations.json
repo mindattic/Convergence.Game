@@ -13472,7 +13472,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:476adc2cd1671e9a20f62ac6a405c5101b914070c9c0b5d3894a1c08b0fd3a93",
+      "hash": "sha256:774d36058c32367adf404da4174ddf5427195edacd7e032829cd3aa8f8d3b703",
       "about": [
         "class-machinist"
       ],
@@ -13486,10 +13486,10 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Dynamo charges Momentum when I back a strike. Why does that matter?",
+            "line": "My Dynamo charges {AbilityCurrency} when I back a strike. Why does that matter?",
             "choices": [
               {
-                "text": "Because Momentum heals people.",
+                "text": "Because {AbilityCurrency} heals people.",
                 "next": "wrong"
               },
               {
@@ -13497,7 +13497,7 @@
                 "next": "wrong"
               },
               {
-                "text": "Because more Momentum means stronger moves sooner.",
+                "text": "Because more {AbilityCurrency} means stronger moves sooner.",
                 "next": "right",
                 "tags": [
                   "right-answer"
@@ -13508,12 +13508,12 @@
           {
             "id": "right",
             "speaker": "$with",
-            "line": "Right. Momentum is how the big moves come out."
+            "line": "Right. {AbilityCurrency} is how the big moves come out."
           },
           {
             "id": "wrong",
             "speaker": "$with",
-            "line": "It matters. Momentum feeds every big move we have."
+            "line": "It matters. {AbilityCurrency} feeds every big move we have."
           }
         ]
       }
@@ -14148,7 +14148,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:533a3ce1df5f48a20b30cf6a36fc359d9d5babba514a556270a606c378a39a4b",
+      "hash": "sha256:c0848210463910df7d5bf413d0e81d40e49ae1fa6c940e4ba2ed3b50c9325217",
       "about": [
         "class-redmage"
       ],
@@ -14162,17 +14162,17 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Focus charges Momentum when I back an attack. Why should you care?",
+            "line": "My Focus charges {AbilityCurrency} when I back an attack. Why should you care?",
             "choices": [
               {
-                "text": "Because Momentum brings the strongest moves out sooner.",
+                "text": "Because {AbilityCurrency} brings the strongest moves out sooner.",
                 "next": "right",
                 "tags": [
                   "right-answer"
                 ]
               },
               {
-                "text": "Because Momentum heals.",
+                "text": "Because {AbilityCurrency} heals.",
                 "next": "wrong"
               },
               {
@@ -14189,7 +14189,7 @@
           {
             "id": "wrong",
             "speaker": "$with",
-            "line": "You should. Every big move runs on Momentum."
+            "line": "You should. Every big move runs on {AbilityCurrency}."
           }
         ]
       }
@@ -14304,7 +14304,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:644b256f9cbde4f75054dbb0401d14d25035094249279d9d621dec94a8acd4f3",
+      "hash": "sha256:e408d07b3ac0bc0272e17178be7eb040c608b04f3e829e9fecc5ed7cd5bcc0ae",
       "about": [
         "class-ritualist"
       ],
@@ -14318,7 +14318,7 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Rite charges Momentum when I back an attack. How close must I be?",
+            "line": "My Rite charges {AbilityCurrency} when I back an attack. How close must I be?",
             "choices": [
               {
                 "text": "Anywhere at all.",
@@ -15084,7 +15084,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1cdd3b4ad86b8bd07e36020f8ad8d63009c45dbe8ca8c5cf7ca537f80a96db30",
+      "hash": "sha256:67b3a4b2b6da26e22ee4bf7e09b883579f24a58e087159123c61f480dcb06c23",
       "about": [
         "class-tinkerer"
       ],
@@ -15098,14 +15098,14 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Gadget charges Momentum when I back an attack. Why does that help?",
+            "line": "My Gadget charges {AbilityCurrency} when I back an attack. Why does that help?",
             "choices": [
               {
                 "text": "Gadgets heal people.",
                 "next": "wrong"
               },
               {
-                "text": "More Momentum means stronger moves, sooner.",
+                "text": "More {AbilityCurrency} means stronger moves, sooner.",
                 "next": "right",
                 "tags": [
                   "right-answer"
@@ -15125,7 +15125,7 @@
           {
             "id": "wrong",
             "speaker": "$with",
-            "line": "It does. Momentum is how the big moves happen."
+            "line": "It does. {AbilityCurrency} is how the big moves happen."
           }
         ]
       }

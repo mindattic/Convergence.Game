@@ -10,8 +10,8 @@
   },
   {
     "Id": "pk_mana",
-    "Name": "Momentum Mote",
-    "Description": "+100 Momentum to the party bar.",
+    "Name": "{AbilityCurrency} Mote",
+    "Description": "+100 {AbilityCurrency} to the party bar.",
     "Weight": 4,
     "Mana100s": 1,
     "Color": "#5AB4FF",

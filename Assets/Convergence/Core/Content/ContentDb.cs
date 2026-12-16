@@ -213,6 +213,8 @@ namespace Convergence.Core.Content
         /// <summary>GG-T3159: the interface's own words (toasts, hints, help), the Prose description "ui:&lt;id&gt;" by id
         /// (<see cref="ProseText.UiIds"/>); {tokens} are filled where shown. A missing text is the placeholder.</summary>
         public readonly Dictionary<string, string> UiLines = new Dictionary<string, string>(StringComparer.Ordinal);
+        /// <summary>GG-T3431: each lore token's friendly name as this content was filled with (<see cref="Lore"/>).</summary>
+        public readonly Dictionary<string, string> LoreNames = new Dictionary<string, string>(StringComparer.Ordinal);
         /// <summary>GG-T3173: the line <see cref="UiLines"/> holds for <paramref name="id"/>, each (token, value) pair filling its
         /// {token}; the placeholder when it is missing.</summary>
         public string Ui(string id, params (string token, object value)[] fill)

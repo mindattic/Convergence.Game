@@ -313,7 +313,7 @@ namespace Convergence.App
             cell.RegisterCallback<ClickEvent>(_ => { ExitExamine(); if (CanCommand()) Commit(new ShieldCommand()); });
             var icon = new VisualElement { name = "icon" };
             icon.style.backgroundImage = new StyleBackground(Art.UiIcon("battle-guard"));
-            CellFace(cell, icon, "GUARD").name = "guard-label";
+            CellFace(cell, icon, UiText.Get("lore/guard-action-caps")).name = "guard-label"; // GG-T3431
         }
 
         /// <summary>GG-T2403: the one layout of an action-row cell: <paramref name="icon"/> centred in the room above one

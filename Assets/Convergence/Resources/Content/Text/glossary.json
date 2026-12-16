@@ -24,14 +24,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bea70ddcb460caaa6a06dc07f250076113def6f2890466b68ad79247b6bde1b4",
+      "hash": "sha256:99f0521085ba50d9ba83630c64e2802c922035ad786b99c73e29afc81283ff29",
       "about": [
         "concept-active"
       ],
       "speakers": [],
       "payload": {
         "term": "Active",
-        "definition": "Used from Abilities on your turn. A spell spends its cost from the party's Momentum bar; a skill costs no Momentum and recharges over a few turns; an item spends one from its stack.",
+        "definition": "Used from Abilities on your turn. A spell spends its cost from the party's {AbilityCurrency} bar; a skill costs no {AbilityCurrency} and recharges over a few turns; an item spends one from its stack.",
         "aliases": [
           "Actives"
         ]
@@ -79,12 +79,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:be52969c6fdf72e97125401d71df75c37e2600e301494f624c0252d29a0f1f29",
+      "hash": "sha256:1177599528f87a546a9033a51fe8ef52fa4d630a85981f5575c639c4dd55a181",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Aura",
-        "definition": "The Somnolith gives off Aura, and it imbues people and monsters alike. The Choir's collectors tithe it from every hold, sung up by the Lullaby. Aura is what casts magic; pay too much and you come back Hollow. It is never the battle bar: that is [Momentum].",
+        "definition": "The Somnolith gives off Aura, and it imbues people and monsters alike. The Choir's collectors tithe it from every hold, sung up by the Lullaby. Aura is what casts magic; pay too much and you come back Hollow. It is never the battle bar: that is [{AbilityCurrency}].",
         "aliases": []
       }
     },
@@ -94,14 +94,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:03e5da68fdc85b682e26893c7ac43dbb01e79b34a0b9120e0fc1a6872a8be78c",
+      "hash": "sha256:4b324170beddfd9d6ac9fd71a2352e6153d3ad4f3f35cf830356c1aeb24b3fce",
       "about": [
         "concept-aether-siphon"
       ],
       "speakers": [],
       "payload": {
-        "term": "Momentum Siphon",
-        "definition": "A Bulwark Siphoner's charge: it hits one hero, and Momentum drains out of the party bar when it lands. Spend your Momentum on spells first, or [Interrupt] it."
+        "term": "{AbilityCurrency} Siphon",
+        "definition": "A Bulwark Siphoner's charge: it hits one hero, and {AbilityCurrency} drains out of the party bar when it lands. Spend your {AbilityCurrency} on spells first, or [Interrupt] it."
       }
     },
     "glossary:aetherain": {
@@ -609,12 +609,12 @@
       "guid": "01a200eb-72ff-7fee-a810-2bf3d980e6c3",
       "version": 1,
       "source": "prose",
-      "hash": "sha256:fee4096bb26ea9bc3af8f89f17af2fa8c2d20c718b8239d532d5db400939ef07",
+      "hash": "sha256:8fa07b1ad4c1adb21838dc685460257559d251c6cc669754f11f6ba9c6aedbb0",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch",
-        "definition": "A Clutch! is a hero's reward for a really cool moment in battle: a white flash, a \"Clutch!\" call and a burst of bonus Momentum charge, earned at most once per action.",
+        "definition": "A Clutch! is a hero's reward for a really cool moment in battle: a white flash, a \"Clutch!\" call and a burst of bonus {AbilityCurrency} charge, earned at most once per action.",
         "aliases": [
           "Clutch!"
         ]
@@ -1338,14 +1338,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ad1a931a5845a69ac0b75d7739050858af0d6b61646b2a5a816b7b53ce1e90a2",
+      "hash": "sha256:b150c4a265a25e63dfe1143e55acc39e31181cffe27e88e1c081f66a3a741b8c",
       "about": [
         "concept-essence"
       ],
       "speakers": [],
       "payload": {
         "term": "Life Price",
-        "definition": "Healing paid for in the healer's own HP instead of Momentum: they give the Aura that is their own life. It never costs the last HP."
+        "definition": "Healing paid for in the healer's own HP instead of {AbilityCurrency}: they give the Aura that is their own life. It never costs the last HP."
       }
     },
     "glossary:evasion": {
@@ -1610,17 +1610,18 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:58890a5fe183b7948dff4d1866d58dbec8f2bffb428a1a3784c4c4f9c5e00a45",
+      "hash": "sha256:7990fcb57dd7b8be7926741e8f0b38970d5b956264a3c09e026619197178559c",
       "about": [
         "concept-guard"
       ],
       "speakers": [],
       "payload": {
-        "term": "Guard",
-        "definition": "Defends and adds Momentum: ends your turn early with your heroes shielded, and the turn time you didn't use flows into the party's Momentum bar.",
+        "term": "{GuardAction}",
+        "definition": "Defends and adds {AbilityCurrency}: ends your turn early with your heroes shielded, and the turn time you didn't use flows into the party's {AbilityCurrency} bar.",
         "aliases": [
-          "Guards",
-          "Guarding"
+          "{GuardActionThird}",
+          "{GuardActionGerund}",
+          "{GuardActionPast}"
         ]
       }
     },
@@ -1959,14 +1960,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a12a01474e5678a3d6f290ac5a1975e9e22d6a2de4bd14ae37d1f3fbe7192dc2",
+      "hash": "sha256:87db7c80b985512e666bf4dc2e8861d43a508ee483744ca4b5ce580c1ca240d5",
       "about": [],
       "speakers": [],
       "payload": {
-        "term": "Momentum",
-        "definition": "The one thin bar the whole party shares, just above Abilities, Info and GUARD. Every action fills it, GUARD adds the turn time you leave, and a spell spends its cost from it: 100 Momentum for each point of cost. Skills recharge instead, and items come in stacks.",
+        "term": "{AbilityCurrency}",
+        "definition": "The one thin bar the whole party shares, just above Abilities, Info and GUARD. Every action fills it, GUARD adds the turn time you leave, and a spell spends its cost from it: 100 {AbilityCurrency} for each point of cost. Skills recharge instead, and items come in stacks.",
         "aliases": [
-          "Momentum bar",
+          "{AbilityCurrency} bar",
           "Party bar"
         ]
       }
@@ -1977,14 +1978,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:211b2281fd46d63155ff7f7543afa2bfba20aea0a473799bb52dfe1e6605d1d2",
+      "hash": "sha256:56f5c2d3338fdecb34bb56b9c46bad96d1377ec7ba642f32970304fbf8c83617",
       "about": [
         "concept-mana-charge"
       ],
       "speakers": [],
       "payload": {
-        "term": "Momentum charge",
-        "definition": "The Momentum your actions earn: pincers, chain links, kills, breaking a cast, GUARD and more. It fills the party's Momentum bar, a little less as the bar nears full, and stops when the bar is full."
+        "term": "{AbilityCurrency} charge",
+        "definition": "The {AbilityCurrency} your actions earn: pincers, chain links, kills, breaking a cast, GUARD and more. It fills the party's {AbilityCurrency} bar, a little less as the bar nears full, and stops when the bar is full."
       }
     },
     "glossary:mana_dust": {
@@ -2008,12 +2009,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:27f52968dce12ffc6a2165bebd5b0ed6f77ab2cd03b454d9de2b3b6e754442c3",
+      "hash": "sha256:8ddf5c7e0eda4658424bbb4990fd142062d77bff5bc7331edb3f656b38655c7a",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Aura Orb",
-        "definition": "Halcyon's old batteries, retired as something to collect. In battle the party shares one thin Momentum bar, counted in points: every action fills it and spells spend from it.",
+        "definition": "Halcyon's old batteries, retired as something to collect. In battle the party shares one thin {AbilityCurrency} bar, counted in points: every action fills it and spells spend from it.",
         "aliases": [
           "Aura Orbs"
         ]
@@ -2175,14 +2176,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d10cfe18054b0444335df8b41202899ade58d18977bc3201fef44557108703a8",
+      "hash": "sha256:3a57769eb4cd664b7722634ae82f74129b4b11b71b3ae536006cf182ca43d293",
       "about": [
         "concept-passive"
       ],
       "speakers": [],
       "payload": {
         "term": "Passive",
-        "definition": "Always on. A passive never takes a slot, Momentum or a turn.",
+        "definition": "Always on. A passive never takes a slot, {AbilityCurrency} or a turn.",
         "aliases": [
           "Passives"
         ]
@@ -2510,14 +2511,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8b258783b611b92e27e91f418f6ea6a7b8204dcc3f45b8ea3244f45f5e0e1f98",
+      "hash": "sha256:987708dd74e934c32bb50a3006e648a4480d70856e6b62dcbfba98b97b93b36f",
       "about": [
         "concept-reactive"
       ],
       "speakers": [],
       "payload": {
         "term": "Reactive",
-        "definition": "Goes off by itself when something happens (being hit, an ally falling): no slot, no Momentum, no turn."
+        "definition": "Goes off by itself when something happens (being hit, an ally falling): no slot, no {AbilityCurrency}, no turn."
       }
     },
     "glossary:recipe-ready": {
@@ -2884,12 +2885,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:74e7e817d8974900cf08d65df76fe6b41ca551c5e377520ba8ac40894c15ce94",
+      "hash": "sha256:4857c034e565c97211d1167b6d41ad306271921d8788bb6938ceee6bd6e1fd96",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Slime Glob",
-        "definition": "A glob a slime lobs onto a free tile. Left alone it hatches into a slime; a hero who steps on it squishes it for a little [Momentum charge], and fire burns it away.",
+        "definition": "A glob a slime lobs onto a free tile. Left alone it hatches into a slime; a hero who steps on it squishes it for a little [{AbilityCurrency} charge], and fire burns it away.",
         "aliases": [
           "Glob",
           "Globs",
@@ -2940,7 +2941,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b6470631888319c0c3f98661868186ed3e430104148b349c31e06a0bcc722ddd",
+      "hash": "sha256:978668bd1cf1fd71afc03b16e6011f3048c8bff5c564fd667129a93211d25b7b",
       "about": [],
       "speakers": [],
       "payload": {
@@ -2949,7 +2950,7 @@
           "Shard Combo",
           "Magic shard"
         ],
-        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. It stands like a wall: nobody can step onto it, be pushed onto it or see past it. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the combo fills the Momentum bar by half an orb, with a trickle more for each of those supporters. Most shards hold one combo and shatter. A rarer magic shard, commoner deeper in the journey, holds three, empowers harder (75%) and gives twice the Momentum."
+        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. It stands like a wall: nobody can step onto it, be pushed onto it or see past it. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the combo fills the {AbilityCurrency} bar by half an orb, with a trickle more for each of those supporters. Most shards hold one combo and shatter. A rarer magic shard, commoner deeper in the journey, holds three, empowers harder (75%) and gives twice the {AbilityCurrency}."
       }
     },
     "glossary:soulfire": {
@@ -3483,14 +3484,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2fc9a65d7c2acee07812db99f482e841dbdd25bb15197e3b42def6db55abceb4",
+      "hash": "sha256:7b0c3e5b15cf85ad0d60b5c3067e3b3e5f9d8339f1de7d46128333b3189d50b2",
       "about": [
         "concept-well-rested"
       ],
       "speakers": [],
       "payload": {
         "term": "Well Rested",
-        "definition": "What a night at a settlement's Inn gives the party, until the next nightfall: every battle starts with 100 extra Momentum in the party pool. Resting at a camp heals but never leaves the party Well Rested.",
+        "definition": "What a night at a settlement's Inn gives the party, until the next nightfall: every battle starts with 100 extra {AbilityCurrency} in the party pool. Resting at a camp heals but never leaves the party Well Rested.",
         "aliases": []
       }
     },

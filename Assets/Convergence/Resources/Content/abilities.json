@@ -437,7 +437,7 @@
  {
   "Id": "steal",
   "Name": "Steal",
-  "Description": "LCK+AGI roll per adjacent enemy -> fills the party's Momentum by 100",
+  "Description": "LCK+AGI roll per adjacent enemy -> fills the party's {AbilityCurrency} by 100",
   "Kind": "Skill",
   "Requires": { "Agility": 2 },
   "Cost": 0,
@@ -1693,7 +1693,7 @@
  {
   "Id": "arcane_harvest",
   "Name": "Arcane Harvest",
-  "Description": "Felling a foe adds 10 [Momentum charge] to the party's Momentum bar.",
+  "Description": "Felling a foe adds 10 [{AbilityCurrency} charge] to the party's {AbilityCurrency} bar.",
   "Kind": "Passive",
   "Cost": 0,
   "CastTime": 0.0,
@@ -1732,7 +1732,7 @@
  {
   "Id": "blood_price",
   "Name": "Blood Price",
-  "Description": "When it takes damage, its pain feeds the rite: 4 [Momentum charge], once per action.",
+  "Description": "When it takes damage, its pain feeds the rite: 4 [{AbilityCurrency} charge], once per action.",
   "Kind": "Reactive",
   "Cost": 0,
   "CastTime": 0.0,
@@ -1772,7 +1772,7 @@
  {
   "Id": "arcane_insight",
   "Name": "Arcane Insight",
-  "Description": "After it backs a [pincer] as a [Supporter], it adds 5 [Momentum charge].",
+  "Description": "After it backs a [pincer] as a [Supporter], it adds 5 [{AbilityCurrency} charge].",
   "Kind": "Passive",
   "Cost": 0,
   "CastTime": 0.0,
@@ -2361,7 +2361,7 @@
  {
   "Id": "charge_slime_glob",
   "Name": "Vomit Glob",
-  "Description": "Lobs a [glob] of itself onto a free tile near the party. Left alone for 8 seconds it hatches into a slime a level below; a hero who steps on it squishes it for a little Momentum charge, and fire burns it away.",
+  "Description": "Lobs a [glob] of itself onto a free tile near the party. Left alone for 8 seconds it hatches into a slime a level below; a hero who steps on it squishes it for a little {AbilityCurrency} charge, and fire burns it away.",
   "Kind": "Skill",
   "Cost": 0,
   "CastTime": 0.0,
@@ -3101,8 +3101,8 @@
  },
  {
   "Id": "mana_siphon",
-  "Name": "Momentum Siphon",
-  "Description": "Every hit it lands adds a little Momentum to the party bar.",
+  "Name": "{AbilityCurrency} Siphon",
+  "Description": "Every hit it lands adds a little {AbilityCurrency} to the party bar.",
   "Kind": "Passive",
   "Cost": 0,
   "CastTime": 0.0,
@@ -4501,7 +4501,7 @@
  {
   "Id": "raider_plunder",
   "Name": "Plunder Strike",
-  "Description": "A strike that loots a sliver of Momentum along with the blow.",
+  "Description": "A strike that loots a sliver of {AbilityCurrency} along with the blow.",
   "Kind": "Skill",
   "Requires": { "Strength": 3 },
   "Cost": 0,
@@ -4724,7 +4724,7 @@
  },
  {
   "Id": "juggernaut_unstoppable_momentum",
-  "Name": "Unstoppable Momentum",
+  "Name": "Unstoppable {AbilityCurrency}",
   "Description": "Grit your teeth and barrel forward, hitting harder with every reckless step you take.",
   "Kind": "Skill",
   "Requires": { "Strength": 3, "Vitality": 2 },
@@ -4881,7 +4881,7 @@
  },
  {
   "Id": "deathguard_mana_siphon",
-  "Name": "Momentum Siphon",
+  "Name": "{AbilityCurrency} Siphon",
   "Description": "Drain the arcane strength from a foe, stealing their focus and choking off their next spell.",
   "Kind": "Skill",
   "Requires": { "Vitality": 2, "Intelligence": 3 },
@@ -7894,7 +7894,7 @@
  {
   "Id": "meditate",
   "Name": "Meditate",
-  "Description": "Still the breath and gather the field's scattered Aura: +100 Momentum to the party bar.",
+  "Description": "Still the breath and gather the field's scattered Aura: +100 {AbilityCurrency} to the party bar.",
   "Kind": "Skill",
   "Requires": { "Vitality": 4, "Wisdom": 5 },
   "Cost": 0,
@@ -8715,8 +8715,8 @@
  },
  {
   "Id": "charge_aether_siphon",
-  "Name": "Momentum Siphon",
-  "Description": "Charges, then draws the Aura out of one hero: 4 Arcane, and the party bar loses 100 Momentum. Spend it before it lands, or [Interrupt] it.",
+  "Name": "{AbilityCurrency} Siphon",
+  "Description": "Charges, then draws the Aura out of one hero: 4 Arcane, and the party bar loses 100 {AbilityCurrency}. Spend it before it lands, or [Interrupt] it.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,
@@ -9412,8 +9412,8 @@
   "LingerVfx": "BuffLife",
   "Sfx": null,
   "Id": "aetherist_aetherpour",
-  "Name": "Momentum Pour",
-  "Description": "Pours Aura in instead of drawing it out: an ally mends 15 HP and the party bar gains 100 Momentum.",
+  "Name": "{AbilityCurrency} Pour",
+  "Description": "Pours Aura in instead of drawing it out: an ally mends 15 HP and the party bar gains 100 {AbilityCurrency}.",
   "GrantsMana100s": 1
  },
  {
@@ -10046,7 +10046,7 @@
  {
   "Id": "echo_encore",
   "Name": "Encore",
-  "Description": "Repeats the last skill or spell an ally used this battle, cast from where you stand: at the same target when you can reach it, else the nearest one. A copied spell still costs its Momentum from the party bar.",
+  "Description": "Repeats the last skill or spell an ally used this battle, cast from where you stand: at the same target when you can reach it, else the nearest one. A copied spell still costs its {AbilityCurrency} from the party bar.",
   "Kind": "Skill",
   "Requires": { "Intelligence": 4, "Wisdom": 2 },
   "Cost": 0,

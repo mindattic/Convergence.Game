@@ -219,10 +219,11 @@
   },
   {
     "Id": "guard",
-    "Term": "Guard",
+    "Term": "{GuardAction}",
     "Aliases": [
-      "Guards",
-      "Guarding"
+      "{GuardActionThird}",
+      "{GuardActionGerund}",
+      "{GuardActionPast}"
     ]
   },
   {
@@ -632,7 +633,7 @@
   },
   {
     "Id": "mana_charge",
-    "Term": "Momentum charge"
+    "Term": "{AbilityCurrency} charge"
   },
   {
     "Id": "tamed",
@@ -700,7 +701,7 @@
   },
   {
     "Id": "aether_siphon",
-    "Term": "Momentum Siphon",
+    "Term": "{AbilityCurrency} Siphon",
     "LinkKind": "Ability",
     "LinkId": "charge_aether_siphon"
   },
@@ -912,8 +913,8 @@
   },
   {
     "Id": "mana_bar",
-    "Term": "Momentum",
-    "Aliases": ["Momentum bar", "Party bar"]
+    "Term": "{AbilityCurrency}",
+    "Aliases": ["{AbilityCurrency} bar", "Party bar"]
   },
   {
     "Id": "turn_mode_any_hero_every_turn",

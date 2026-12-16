@@ -91,7 +91,7 @@ namespace Convergence.App
             if (set != null)
             {
                 Ui.Section(UiText.Get("items/set-head", ("name", set.Name), ("weight", set.Weight), ("level", set.Level)), w);
-                foreach (var b in set.Bonuses) Ui.Para(UiText.Get("items/set-tier", ("n", b.Pieces), ("text", ArmorSets.Describe(b))), w, "dim");
+                foreach (var b in set.Bonuses) Ui.Para(UiText.Get("items/set-tier", ("n", b.Pieces), ("text", ArmorSets.Describe(b, c))), w, "dim");
             }
             WhereToFarm(w, i, c);
         }
@@ -150,14 +150,14 @@ namespace Convergence.App
             var set = progress.Set;
             string count = nowWorn == worn ? $"{worn}/5" : $"{nowWorn}/5 → {worn}/5";
             string tone = worn > nowWorn ? "good" : worn < nowWorn ? "bad" : "gold";
-            string Tier(SetBonusDef b) => (worn >= b.Pieces ? "✔ " : "") + UiText.Get("items/set-tier", ("n", b.Pieces), ("text", ArmorSets.Describe(b)));
+            string Tier(SetBonusDef b) => (worn >= b.Pieces ? "✔ " : "") + UiText.Get("items/set-tier", ("n", b.Pieces), ("text", ArmorSets.Describe(b, GameApp.I?.Content)));
             if (compact)
             {
                 Ui.Para(UiText.Get("items/set-worn", ("name", set.Name), ("count", count)) + "   ·   " + string.Join("   ·   ", set.Bonuses.Select(Tier)), parent, tone);
                 return;
             }
             Ui.Para(UiText.Get("items/set-worn", ("name", set.Name), ("count", count)), parent, tone);
-            foreach (var b in set.Bonuses) Ui.Para(UiText.Get("items/set-tier", ("n", b.Pieces), ("text", ArmorSets.Describe(b))), worn >= b.Pieces ? RowIcon.Line("chrome-cleared", parent) : parent, worn >= b.Pieces ? "good" : "dim");
+            foreach (var b in set.Bonuses) Ui.Para(UiText.Get("items/set-tier", ("n", b.Pieces), ("text", ArmorSets.Describe(b, GameApp.I?.Content))), worn >= b.Pieces ? RowIcon.Line("chrome-cleared", parent) : parent, worn >= b.Pieces ? "good" : "dim");
         }
     }
 

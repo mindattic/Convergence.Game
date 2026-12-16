@@ -146,8 +146,8 @@ namespace Convergence.Tests
         public void Describe_names_every_part_of_a_bonus()
         {
             var b = new SetBonusDef { Pieces = 5, Stats = new Stats { Strength = 3 }, Resistances = { [DamageType.Fire] = 0.6f }, PincerDamageBonus = 0.1f, RegenPerTurn = 2, BattleStartMana100s = 1, StartsProtected = true };
-            var text = ArmorSets.Describe(b);
-            foreach (var part in new[] { "STR +3", "Fire ×0.6", "Pincer +10%", "Regen 2/turn", "+100 Momentum at battle start", "Starts battles Protected" })
+            var text = ArmorSets.Describe(b, TestKit.Real);
+            foreach (var part in new[] { "STR +3", "Fire ×0.6", "Pincer +10%", "Regen 2/turn", "+100 Essence at battle start", "Starts battles Protected" })
                 Assert.That(text, Does.Contain(part));
         }
 

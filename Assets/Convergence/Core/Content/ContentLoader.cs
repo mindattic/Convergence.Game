@@ -32,6 +32,8 @@ namespace Convergence.Core.Content
         public static ContentDb Load(Func<string, string> readText)
         {
             var db = new ContentDb();
+            readText = Lore.Filling(readText, out var lore); // GG-T3431: {AbilityCurrency} and the rest read as their lore names
+            foreach (var kv in lore) db.LoreNames[kv.Key] = kv.Value;
             AddAll(db.Classes, ReadList<ClassDef>(readText, "classes"), c => c.Id);
             foreach (var kv in CutClasses) // GG-T1037: a class row's own CutInto wins
                 if (db.Classes.TryGetValue(kv.Key, out var cut) && !cut.IsCut) cut.CutInto = kv.Value;

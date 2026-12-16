@@ -5143,11 +5143,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f9a8b2f4f8ebd059e5d49d6581ec5c8c531f16012a0cbdba9f3fb74828640e3a",
+      "hash": "sha256:97198a1897ac3d60c5d97954aeb90f9a6ea3f447a00658fc1f361cabaf3bd3ed",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Brannoc keeps the caravan's Aura Casks wagon, so every battle starts with Momentum already to hand."
+        "long": "Brannoc keeps the caravan's Aura Casks wagon, so every battle starts with {AbilityCurrency} already to hand."
       }
     },
     "codex:character/enchantress": {
@@ -5760,12 +5760,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:30f0b23f89f905950ebb3537d997b1673cb05adb18fa79c9ca2a0bb9aa793009",
+      "hash": "sha256:d7a6e21ccea02244b71d8c0630ff6732aa6a4fbbb78ba4217fb634a64ff87e6d",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Votive Flame",
-        "short": "The Cleric and the Red Mage, bonded to the full: a prayer kindles the Red Mage's focus, and the Momentum meter fills twice as fast as from either alone."
+        "short": "The Cleric and the Red Mage, bonded to the full: a prayer kindles the Red Mage's focus, and the {AbilityCurrency} meter fills twice as fast as from either alone."
       }
     },
     "duo:cleric-sage": {
@@ -6360,13 +6360,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:37e5899f954762c8974f5bd0b4f2415f96467646b08e33ebb8e28c939d5b2bbd",
+      "hash": "sha256:bf119cafd53db82a53f72c2c496314b01fd7fa9c346bac917dd68008b0cea255",
       "about": [
         "item-eq-amulet-voidlocket"
       ],
       "speakers": [],
       "payload": {
-        "short": "Open it and look into nothing; nothing looks back, and lends you its Momentum."
+        "short": "Open it and look into nothing; nothing looks back, and lends you its {AbilityCurrency}."
       }
     },
     "item:eq_amulet_warhorn": {
@@ -6510,13 +6510,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d94b0789fc16dad2632b37756acfcc375e97d389850797827f2bb8f8cc803d4c",
+      "hash": "sha256:0429a7dbc8d8e1acd994e8d1af11479a4dddadc626a6cfe04a47c150022a9c0c",
       "about": [
         "item-eq-armor-wizard"
       ],
       "speakers": [],
       "payload": {
-        "short": "Master's vestments humming with stored Aura — the party starts the fight with Momentum in its bar."
+        "short": "Master's vestments humming with stored Aura — the party starts the fight with {AbilityCurrency} in its bar."
       }
     },
     "item:eq_axe_hellforged": {
@@ -9420,13 +9420,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:89bf9bdc2c812c46bbdbc4eacdd7704e9f63bce8676c6164e81c6096c07ea959",
+      "hash": "sha256:0e46af7cb60b02a256fb93e3a45ad6248a490bf2051c213599d2430e5fcee56b",
       "about": [
         "item-eq-earring-ghostlight"
       ],
       "speakers": [],
       "payload": {
-        "short": "A will-o'-wisp caught in crystal; it holds a little extra Momentum."
+        "short": "A will-o'-wisp caught in crystal; it holds a little extra {AbilityCurrency}."
       }
     },
     "item:eq_earring_gold": {
@@ -23925,13 +23925,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fbbc5ad0152ba5d147908e57f4d730ee0527645662bb25eadf63d2bb0a5a7d85",
+      "hash": "sha256:56a5997823160731329d19725629bed4f88db718c5b8fb69e0b9554aff64b63c",
       "about": [
         "item-ether"
       ],
       "speakers": [],
       "payload": {
-        "short": "Restores a little Momentum to the party bar."
+        "short": "Restores a little {AbilityCurrency} to the party bar."
       }
     },
     "item:eye_drops": {
@@ -24106,13 +24106,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4a084986ba81b50dd9474384cd517f50bb36732fe09a4edd5c5c4e6941bd829d",
+      "hash": "sha256:965114b95b412401c5344ab087437ed93b0f1ec26d8b0eca64d67cfbfcf9e3a7",
       "about": [
         "item-hi-ether"
       ],
       "speakers": [],
       "payload": {
-        "short": "Restores a lot of Momentum to the party bar."
+        "short": "Restores a lot of {AbilityCurrency} to the party bar."
       }
     },
     "item:hi_potion": {
@@ -24151,13 +24151,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:01d3a9f2ed62d52d85a9baff4195f3fced68557e938540c59123abf1b78d3b7b",
+      "hash": "sha256:6c4583b508eae6006f0de612b62af6475285d7fd3de3fad61de2c9e04b993fd5",
       "about": [
         "item-mana-potion-basic"
       ],
       "speakers": [],
       "payload": {
-        "short": "Restores a small amount of Momentum."
+        "short": "Restores a small amount of {AbilityCurrency}."
       }
     },
     "item:mat_aetherite_dust": {
@@ -25439,13 +25439,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:06d104cb3dd2ed45d9faf1025fa353eaea0f8b0dfa64f11862cb608685873672",
+      "hash": "sha256:3b159aeb04cfd348d3196bcdb79d35c1a170e4c75dcd3bb043f2b1825e76a1ee",
       "about": [
         "item-tome-mana-siphon"
       ],
       "speakers": [],
       "payload": {
-        "short": "A dog-eared field manual. Read it to teach one hero the [Passive] Momentum Siphon."
+        "short": "A dog-eared field manual. Read it to teach one hero the [Passive] {AbilityCurrency} Siphon."
       }
     },
     "item:tome_poison_ward": {
@@ -27234,12 +27234,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0f8571ca02d2ee59eed26602233ff6b1d025fa5fbdb54c42ab01388f403f3a77",
+      "hash": "sha256:7ec88cc860eb1806eb09b7d4105ef1c5971cc69e1da10fcc4e851a5269b5fa56",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Slime Glob",
-        "short": "Slimes do not only leave trails, they lay what will hatch. A glob sits on the floor for 8 seconds, then hatches a slime a level lower than its painter. A hero who steps on it squishes it and gains 15 Momentum charge. Fire burns it away."
+        "short": "Slimes do not only leave trails, they lay what will hatch. A glob sits on the floor for 8 seconds, then hatches a slime a level lower than its painter. A hero who steps on it squishes it and gains 15 {AbilityCurrency} charge. Fire burns it away."
       }
     },
     "rule:slimetrail": {
@@ -27482,12 +27482,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:899685e0cab34020d92805c0373a187a64aacae05dfd586cc1ff500517be1644",
+      "hash": "sha256:d78ad26070628ed5cd012f38b11d2f830a3bc27c9300b7b3baca6e702375823e",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Reed Binder",
-        "short": "Fen-dark tomes bound in reed and eel-skin: Regenerate and Momentum Siphon."
+        "short": "Fen-dark tomes bound in reed and eel-skin: Regenerate and {AbilityCurrency} Siphon."
       }
     },
     "settlement:keelmoot/vendor/hagwise": {
@@ -28009,11 +28009,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fd3a20cadfb95ebad6fc9f00e3befee461ce707f4b181796a2dd001a9329769b",
+      "hash": "sha256:e8a555458ea62469b2bea6d6cb27c2cc03ceb5d2910d3c21f87fd1370cc2a1ca",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "No Momentum needed",
+        "short": "No {AbilityCurrency} needed",
         "context": "ability sheet: a spell that costs nothing"
       }
     },
@@ -28849,11 +28849,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:720ff7183dcc62d0db757e7d07a171bd3991156f8dfcd5300ee55c913175e483",
+      "hash": "sha256:79936af44540a864df4e851450cb8184bd29344fb7756a9a6b4e14b498bbcee6",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Shield",
+        "short": "{GuardAction}",
         "context": "Battle: the name of the party raising its shield as an action"
       }
     },
@@ -29759,12 +29759,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:699871ac22c62fe65764cd4aaacf645c6354682494a164de3d8cfc9c8fd206c9",
+      "hash": "sha256:2ab926b1a025a66a7f8bdf4cc716c784c69a134e9d373149f358a3f1a170545a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "The party's Momentum; no unit.",
-        "context": "Ability aim help, who it targets: a Momentum grant"
+        "short": "The party's {AbilityCurrency}; no unit.",
+        "context": "Ability aim help, who it targets: a {AbilityCurrency} grant"
       }
     },
     "ui:aim/who/moves-you": {
@@ -30067,11 +30067,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d51bf844aafb6890cc2234d42a2e9ce39c483c3fbfdcdd3dc46509a86fb45b33",
+      "hash": "sha256:6d6bfe91e346d1ac5bd4115982478c301cae687ed48c3bffa2ff2be517e49b14",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "When a hero pincer attacker stands on a tile beside it, every hero hit in that attack, chains and supports included, deals ×{multiplier} damage and fills the party's Momentum bar.",
+        "short": "When a hero pincer attacker stands on a tile beside it, every hero hit in that attack, chains and supports included, deals ×{multiplier} damage and fills the party's {AbilityCurrency} bar.",
         "context": "Power Amplifier card bullet"
       }
     },
@@ -30221,12 +30221,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:90a8032f9f1a57b7320fbf53c36871e607c8ac4304884e978561c22eae4c8442",
+      "hash": "sha256:a81f44508c47ffa68c5362ccd3a00cc8c048b72eb22c86481c342ad6c82d3765",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Banked {mana} Momentum",
-        "context": "Battle callout: unspent time banked as Momentum; {mana} is how much"
+        "short": "Banked {mana} {AbilityCurrency}",
+        "context": "Battle callout: unspent time banked as {AbilityCurrency}; {mana} is how much"
       }
     },
     "ui:announce/blinks-beside": {
@@ -30851,11 +30851,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e2ee1f2a983fda20e60e78b111d464b1a41cd55c58726c42f652a66f19e189d6",
+      "hash": "sha256:06fa2c2de626edf8f449db7388978fb3b4caff830e8ba98ac1b704427d307180",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "No Momentum to take",
+        "short": "No {AbilityCurrency} to take",
         "context": "Battle callout over a unit (Abilities)"
       }
     },
@@ -30893,11 +30893,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fb45bb683eaa01b73fdf91786a4568295c97d41ccaccf879bfbe6b1fccadf3c9",
+      "hash": "sha256:ce22f3f69396354278c41707afbe9d7c2c1ef83ccad6f0138a665232243c25d6",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Not enough Momentum",
+        "short": "Not enough {AbilityCurrency}",
         "context": "Battle callout over a unit (Abilities)"
       }
     },
@@ -31061,12 +31061,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4658ec002f27e2b7e0356918c31895bcfb1f5fd6953bebd908da37dcb2a8d229",
+      "hash": "sha256:4cc4510a8e022e69629a57f2642a30c85df6894870d1a324d62460807b4f8eab",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Siphoned {mana} Momentum!",
-        "context": "Battle callout over a unit: a Siphon takes Momentum; {mana} is how much"
+        "short": "Siphoned {mana} {AbilityCurrency}!",
+        "context": "Battle callout over a unit: a Siphon takes {AbilityCurrency}; {mana} is how much"
       }
     },
     "ui:announce/slam": {
@@ -31425,12 +31425,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7e44ed520efe2ee2ffa074557e2be647c95b0473d1d3b542b88e8b1cceec5bc0",
+      "hash": "sha256:94f024eb91f24802a6371f618b0be96aeb65b648fed4db0b25f92f1cab921ca6",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Guard · Momentum +{n} · {secs}s banked",
-        "context": "battle billboard: GUARD banked its unused turn time as Momentum"
+        "short": "{GuardAction} · {AbilityCurrency} +{n} · {secs}s banked",
+        "context": "battle billboard: GUARD banked its unused turn time as {AbilityCurrency}"
       }
     },
     "ui:battle/guard-log": {
@@ -31439,12 +31439,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:250621d62c42972306996e1e1a5ba67aeb82ec71de9a09994680e8c3e87b8d29",
+      "hash": "sha256:85c535bbea359243de6e645b38840f230dbefc37d1525b4c94c83f137f746582",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Guard: {secs}s of turn time → +{mana}",
-        "context": "battle log: GUARD banked its unused turn time as Momentum"
+        "short": "{GuardAction}: {secs}s of turn time → +{mana}",
+        "context": "battle log: GUARD banked its unused turn time as {AbilityCurrency}"
       }
     },
     "ui:battle/info": {
@@ -31481,12 +31481,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b8ab02517dfbd1fc98684555575a5e0a391e08ba2ec21d7031f8d504ee44d6c0",
+      "hash": "sha256:2d784bbd0edd206d0a033db9ddcfe5d565b61ebb585dd4ce0afd6f78576e1916",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{label}: the party's Momentum was already full",
-        "context": "battle log: a Momentum grant found the bar already full"
+        "short": "{label}: the party's {AbilityCurrency} was already full",
+        "context": "battle log: a {AbilityCurrency} grant found the bar already full"
       }
     },
     "ui:battle/mana-grant-log": {
@@ -31495,12 +31495,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5d17b8a1ac89071512214c5061278e55860238ccfc7913a99fbe8b1c0117e99b",
+      "hash": "sha256:b52ceb725fc9cf57885a873c3ffef9fe86e641e5400eadde449a69328f62bac4",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "{label}: +{mana}",
-        "context": "battle log: an action or source filled the party's Momentum bar"
+        "context": "battle log: an action or source filled the party's {AbilityCurrency} bar"
       }
     },
     "ui:battle/move": {
@@ -31523,12 +31523,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:765069935d9f5d7d39b8633cafffc87f8b407686f534ec2fbe4ba9cba8bc9993",
+      "hash": "sha256:72d586abe362d6eb8760b926e54996e1974d1ee299d3ca6ca267454c9f67f5ac",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Now: {n} / {max}.",
-        "context": "live value line under a tap tip (HP, party's Momentum, order charges)"
+        "context": "live value line under a tap tip (HP, party's {AbilityCurrency}, order charges)"
       }
     },
     "ui:battle/pickup": {
@@ -36325,11 +36325,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d0e1e14f9b2280b8a9c2d24af733cef4e3f47111e3c6f5afc78744c702545355",
+      "hash": "sha256:bb71a54088c149802479235267f671f30b90f38393af1ae2732ac1cebab2caea",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Abilities holds every spell, skill and item; Info reads the field; GUARD defends and adds Momentum (tap the row).",
+        "short": "Abilities holds every spell, skill and item; Info reads the field; {GuardActionCaps} defends and adds {AbilityCurrency} (tap the row).",
         "context": "battle coach caption on the ability bar"
       }
     },
@@ -36451,12 +36451,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2f2ed364d31d943842186b73c25a66bb3dcc21a4e211ebe75ee19a462d6eaa2a",
+      "hash": "sha256:56a6f0af781a8903321f74008af8eece530e3402c4135346de30f0a9397344e9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "This thin bar is the party's Momentum. GUARD adds the time you leave to it (tap it).",
-        "context": "battle coach caption on the Momentum bar"
+        "short": "This thin bar is the party's {AbilityCurrency}. {GuardActionCaps} adds the time you leave to it (tap it).",
+        "context": "battle coach caption on the {AbilityCurrency} bar"
       }
     },
     "ui:coach/heavy": {
@@ -36535,12 +36535,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:72c20ee46d22635cf7f99765f4b5d423fef60cad4d22d986264fef1121ff3313",
+      "hash": "sha256:8e54ce3087c66c214cfac71dedb9ea415148e56edc10198f520a26612c756ef7",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "This thin bar is the whole party's Momentum. Every action fills it, and a spell spends its cost from it (tap it).",
-        "context": "battle coach caption on the Momentum bar"
+        "short": "This thin bar is the whole party's {AbilityCurrency}. Every action fills it, and a spell spends its cost from it (tap it).",
+        "context": "battle coach caption on the {AbilityCurrency} bar"
       }
     },
     "ui:coach/mark-faded": {
@@ -36787,11 +36787,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:37429470c3fdb6c79982ad3e5a7fdbfc69ff407cb5b7e143fccf48998554b1b5",
+      "hash": "sha256:b56b419b7dbc831bf32d5a1d770943d434a22ce4d5d7445f3abd62eba1090839",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tap GUARD: it shields and adds Momentum.",
+        "short": "Tap {GuardActionCaps}: it shields and adds {AbilityCurrency}.",
         "context": "battle coach caption on the GUARD button"
       }
     },
@@ -37949,11 +37949,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f8c82d53328bb26f2ae3a8825e717b16686565b5d572dcc81312d045a2ba3f3f",
+      "hash": "sha256:a84c8e0fd7839dc4c1b1925ac4cf6ba70048b710bdd85583de20a7bfc30d1dda",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A horde that never ends: wave after wave, each one harder, until your team falls or you leave. Wounds, Momentum and items carry from wave to wave, with no camp between. Every wave you clear banks gold, and every coin, drop and point of experience earned is <b>kept</b>, even in defeat. The campaign doesn't move.",
+        "short": "A horde that never ends: wave after wave, each one harder, until your team falls or you leave. Wounds, {AbilityCurrency} and items carry from wave to wave, with no camp between. Every wave you clear banks gold, and every coin, drop and point of experience earned is <b>kept</b>, even in defeat. The campaign doesn't move.",
         "context": "the Crucible rules"
       }
     },
@@ -40735,12 +40735,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:189af3483a92cbb907dde75d900fc0fcf8b4287f83b3d7c1339f3a9cbd30a895",
+      "hash": "sha256:29610d507d4bb08b83b0ddb3d36d55574a2b2e6b729f5d48baddccd2db37663e",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "On the road · {mana} carried",
-        "context": "Hub: the caravan is on the road carrying Momentum"
+        "context": "Hub: the caravan is on the road carrying {AbilityCurrency}"
       }
     },
     "ui:hub/road-mana-wounds": {
@@ -40749,12 +40749,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5faa38cec4f2b025218d3c6904ec5cd0e2fefb961b5ddb275cb2ac20f02f0994",
+      "hash": "sha256:7f6856d4aa139bf548f5e875ce4da0f54facfccfcb09a950c5daf604cbaad971",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "On the road · {mana} carried · wounds carry",
-        "context": "Hub: on the road with Momentum; wounds carry between battles"
+        "context": "Hub: on the road with {AbilityCurrency}; wounds carry between battles"
       }
     },
     "ui:hub/road-no-mana": {
@@ -40763,12 +40763,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5657cbd95b5df2a645132d7fc5e737420905cac1bc53e5b047999e5793aedf55",
+      "hash": "sha256:502db43cb58c581c9f0e82be1de906f2528dc0702293198f3ce0f36d1d6f34f3",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "On the road · no Momentum carried",
-        "context": "Hub: the caravan is on the road with no Momentum"
+        "short": "On the road · no {AbilityCurrency} carried",
+        "context": "Hub: the caravan is on the road with no {AbilityCurrency}"
       }
     },
     "ui:hub/road-wounded": {
@@ -40833,12 +40833,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b89a35a8d820336f46eea4c2bbc2cfe30ac44bb690d572b3263fb18cef3808c7",
+      "hash": "sha256:1422eb3ba5f016c09ec3b61f8d0f78b1aaea873552407d9680ced5fb05df1990",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "On the road · wounds carry",
-        "context": "Hub: on the road with no Momentum; wounds carry between battles"
+        "context": "Hub: on the road with no {AbilityCurrency}; wounds carry between battles"
       }
     },
     "ui:hub/season-claim": {
@@ -41519,12 +41519,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b3626d64c05bdb4ef1548fce706b2edcde22b7052c1f65319d48fec1397b53fc",
+      "hash": "sha256:d5cc111a7db91379a89131b9e7a37e07f3cbc97216cbd490afa012fa2cd400b9",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "{n}/{total} spells ready",
-        "context": "unit card Momentum line: spells the party bar can pay for"
+        "context": "unit card {AbilityCurrency} line: spells the party bar can pay for"
       }
     },
     "ui:hud/teleport": {
@@ -42331,11 +42331,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9db33b614abaca404d6f779a4efd8787c5d6a97aa3e8486877b54e69457ca5b5",
+      "hash": "sha256:750cc7369db881d8026420c154874b3107cc6deb3f69eca342059cfa47ddacd9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Too little time{anyone} — Guard ({gap}s gap, a move needs {need}s){rally}",
+        "short": "Too little time{anyone} — {GuardAction} ({gap}s gap, a move needs {need}s){rally}",
         "context": "banner; {anyone} is a space then input/for-any-hero or empty, {rally} ' · ' then input/rally or empty"
       }
     },
@@ -42849,12 +42849,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:84a8b00a5c4718549371d1f73187b0d664cae3f8bf2e46a74f8a2181417bda3a",
+      "hash": "sha256:dde21593e93ab4f52797a6a1e6c149ad6f7aee4aa00f062e358759e61ebaf2d9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Item · costs {n} Momentum",
-        "context": "Ability card kind line when abilities are paid from the Momentum bar; {n} is segments"
+        "short": "Item · costs {n} {AbilityCurrency}",
+        "context": "Ability card kind line when abilities are paid from the {AbilityCurrency} bar; {n} is segments"
       }
     },
     "ui:inspect/kind/passive": {
@@ -42905,12 +42905,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4974ae9f373a6121a1eeab93a520cfa420efad8f254f80e962641f4edb56188c",
+      "hash": "sha256:c201a115422026cd1dcb49c0b0e75be49bf957bfaf1211aa3cc3c0194736df58",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Skill · costs {n} Momentum",
-        "context": "Ability card kind line when abilities are paid from the Momentum bar; {n} is segments"
+        "short": "Skill · costs {n} {AbilityCurrency}",
+        "context": "Ability card kind line when abilities are paid from the {AbilityCurrency} bar; {n} is segments"
       }
     },
     "ui:inspect/kind/skill-recharge": {
@@ -42933,12 +42933,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:173221c90cb90060b1eac1339e6a78514b715063d2a6e80a1f6234ddb195bbae",
+      "hash": "sha256:0765204cb71b9136105c42dcb56159a80b64d3469c87752f79a4602ab0ade9b6",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Skill · free · uses the turn",
-        "context": "Ability card kind line under the Momentum bar for a skill (Meditate) that costs no Momentum but ends the hero's turn"
+        "context": "Ability card kind line under the {AbilityCurrency} bar for a skill (Meditate) that costs no {AbilityCurrency} but ends the hero's turn"
       }
     },
     "ui:inspect/kind/spell-charge": {
@@ -42975,12 +42975,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1d9eea2ac94fe8218a7bf7a80d1b8953590ac8ac53742acb231ce49b714530af",
+      "hash": "sha256:d74c680cc780ba216a52df376c1c4ef13239f08601b9b31d7f064fd7784d8a47",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Spell · costs {n} Momentum",
-        "context": "Ability card kind line when abilities are paid from the Momentum bar; {n} is segments"
+        "short": "Spell · costs {n} {AbilityCurrency}",
+        "context": "Ability card kind line when abilities are paid from the {AbilityCurrency} bar; {n} is segments"
       }
     },
     "ui:inspect/mark-blocks": {
@@ -43703,12 +43703,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ccccad453a410742d579e80844e5da9dc2ee2d3eeed564f75d9f242f1db21b36",
+      "hash": "sha256:b4c957cccde5732fb72892ab61593bd755bcf644f7cbd63ed05e06f40ff4a84b",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "+{mana} at battle start",
-        "context": "item card: gear that starts each battle with Momentum"
+        "context": "item card: gear that starts each battle with {AbilityCurrency}"
       }
     },
     "ui:items/broken": {
@@ -44453,6 +44453,90 @@
         "context": "Level up fanfare title"
       }
     },
+    "ui:lore/ability-currency": {
+      "key": "ui:lore/ability-currency",
+      "id": "description-ui-lore-ability-currency",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9681380e0552aecae36836eedfcbbc3b18cfd7b347973baa2b182bc01ba105e6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Essence",
+        "context": "LORE NAME of the one shared battle bar every skill, spell, gear move and item is paid from (technical name AbilityCurrency; texts write {AbilityCurrency}). Essence comes down from the Somnolith and is part of a person; the Choir greedily harvests it. A mass noun: \"costs 2 Essence\""
+      }
+    },
+    "ui:lore/guard-action": {
+      "key": "ui:lore/guard-action",
+      "id": "description-ui-lore-guard-action",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:27083918ee8ba3ae3c815e561fd95f8298d4b4c7677b967ac1d6d8b9a1645bb3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Focus",
+        "context": "LORE NAME of the battle action that gives up the rest of a hero's turn to gather the bar and brace (technical name GuardAction; texts write {GuardAction}). Used as a command and a noun: \"Focus\", \"a Focus\""
+      }
+    },
+    "ui:lore/guard-action-caps": {
+      "key": "ui:lore/guard-action-caps",
+      "id": "description-ui-lore-guard-action-caps",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4c8a8c370aaa3aed8919625a72f206c422de57e837d3c3f3cee75ed5050e7ee3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "FOCUS",
+        "context": "LORE NAME of {GuardAction} in capitals, as on the battle button and where a hint names that button (texts write {GuardActionCaps})"
+      }
+    },
+    "ui:lore/guard-action-gerund": {
+      "key": "ui:lore/guard-action-gerund",
+      "id": "description-ui-lore-guard-action-gerund",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:541f8d507bf3dc181a2f11e4b565afd9d0c5b61d5345d24aa6ec625bb10c176e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Focusing",
+        "context": "LORE NAME, -ing form of {GuardAction} (texts write {GuardActionGerund})"
+      }
+    },
+    "ui:lore/guard-action-past": {
+      "key": "ui:lore/guard-action-past",
+      "id": "description-ui-lore-guard-action-past",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c5e595d7306f01e9ed79bc2d8dce8e442113efb5b20e92c30c86d253b61c1cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Focused",
+        "context": "LORE NAME, past form of {GuardAction} (texts write {GuardActionPast})"
+      }
+    },
+    "ui:lore/guard-action-third": {
+      "key": "ui:lore/guard-action-third",
+      "id": "description-ui-lore-guard-action-third",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9fbe845628b868c5f0003e1d142547092c1195360abaa49eca946cbb0f829276",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Focuses",
+        "context": "LORE NAME, he/she/it form of {GuardAction} (texts write {GuardActionThird})"
+      }
+    },
     "ui:lucky/button": {
       "key": "ui:lucky/button",
       "id": "description-ui-lucky-button",
@@ -44515,12 +44599,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c27fe1d3631b9c76c1a19c0db91984007ea2dd182f13cd80f163610d292c3b16",
+      "hash": "sha256:0c60dd4b0c370657c555b8ced076b7acd37b0135641014db5d0545dc9a908a34",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Fills the party's Momentum by {n}",
-        "context": "an ability that grants Momentum, on its card"
+        "short": "Fills the party's {AbilityCurrency} by {n}",
+        "context": "an ability that grants {AbilityCurrency}, on its card"
       }
     },
     "ui:mana/from-bar": {
@@ -44543,12 +44627,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:032784666c5ae0efd0f3f2c9fa4b9f95aaed6fc8806b6d7e3ce9ac0485cf3de5",
+      "hash": "sha256:92898a13cb87bc130e5ada1b4d7f12d831cab3872ccddcedf11ad63f76c75674",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "+{mana}",
-        "context": "a pickup's Momentum on its cue"
+        "context": "a pickup's {AbilityCurrency} on its cue"
       }
     },
     "ui:mana/points": {
@@ -44557,12 +44641,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c911b2c61f42bc5ed3e35b39e8b955a340af4b9cf60d142f8a9cf58e835feab5",
+      "hash": "sha256:3b820328e70556423aee59c02a9e7c83dddc9dde5a4c59d2cfa4547792a8ad78",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{n} Momentum",
-        "context": "an amount of Momentum"
+        "short": "{n} {AbilityCurrency}",
+        "context": "an amount of {AbilityCurrency}"
       }
     },
     "ui:merc/finish": {
@@ -44963,12 +45047,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:25f3e28d82a23ce06454904b3331f84864d4860ea02ec517d54a574babff3902",
+      "hash": "sha256:765bc661ace6c90cbdef68068993db5da645ef1c1abf80d4758aa4f12043cb3d",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Momentum Pour",
-        "context": "Momentum gain source label"
+        "short": "{AbilityCurrency} Pour",
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/amplifier": {
@@ -44977,12 +45061,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0d045c742485adf7ca981dba9c186b09f2d4b3461977e5c3b72b05baa007f579",
+      "hash": "sha256:d60bfaf3bf21544c85e1b363acc8f5e77678c1971b0f3ca3dd222a92268a8e70",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Amplifier",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/armor": {
@@ -44991,12 +45075,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3180b17b8dd80b60279eb17572b6f13374891a0bc8658a51a6e9874e9fff0262",
+      "hash": "sha256:89c20ab6d28a32f3b73a0f631353453dbd42b5f58afab34c605f949b0059db92",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Armor",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/battle-start": {
@@ -45005,12 +45089,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:014cf40cf1f3d9d375ad6d6cd9a88fd7cc2115916a9410a543507f1f047d4bc6",
+      "hash": "sha256:46c21228ae5361c670420295ab7d3b47f95d0e6ef8b5fde5a62e8eb60e1d7dd5",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Gear",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/carried": {
@@ -45019,12 +45103,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4a76b7699b0bb278bc7fce238dab09bdb23a162a7b2b1bd813361bef0a87dd7e",
+      "hash": "sha256:034ef05613bcf9518dbd299acf9e65cbbd1fa19ef78b1a20897adf7f67994767",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Carried",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/clutch": {
@@ -45033,12 +45117,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:76ca9362e5e9e0888798622235fc78b04154f46247350e335641414dbc86d591",
+      "hash": "sha256:c827196b568e583d2510044eda58e8c044429f57d84b919e42a949f2507bcc36",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Clutch!",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/critical": {
@@ -45047,12 +45131,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8f4fdb6af62635ace22f888e11f698c28fbfba3f4c48789ae0846e2addd142b0",
+      "hash": "sha256:6a18010d3b6bfa2dcfe453ac4d3fa4429e68b495f07d0bdbbc73048944b205ed",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Critical",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/guard": {
@@ -45061,12 +45145,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8f6feb67ea8ccbe5e57df2402d7048cb13b43ccb632b231b6eb250b5b1c56609",
+      "hash": "sha256:49cec39a04687610b786b155500b8801c6f8931f48bee2cbf1e31e359a89fee4",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Guard",
-        "context": "Momentum gain source label"
+        "short": "{GuardAction}",
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/interrupt": {
@@ -45075,12 +45159,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:aa7194916224b2c2af399e74a63a594d22b5bbd000cbaef134f1709c00240daf",
+      "hash": "sha256:82c968cd70108ecf9b9360a9d08c69d72e5d19d51a483aa76359bed42e7f2ae2",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Interrupt",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/item": {
@@ -45089,12 +45173,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8437e4345bd412edc216b5ea8eeb43aee32b24f6a77ba359a6b452a8b23e4617",
+      "hash": "sha256:a3938a14aad083d8aa074be350e6760efa553a2b8e906b2e8580a22e4aaa9400",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Item",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/mana": {
@@ -45103,12 +45187,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cce94a2031d18ef1189514792a6d1e1853579ea1d66f56ee0db5223a3c7dc2b3",
+      "hash": "sha256:8c03302b22021a24b53d4985c5b526ef90900a2d8ef823a256f18bac0a2059aa",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Momentum",
-        "context": "Momentum gain source label"
+        "short": "{AbilityCurrency}",
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/passive": {
@@ -45117,12 +45201,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f83e2ad817116fdf65ccc0eccb48d930a023dfa70e45cee4ad57c7acaa16ae38",
+      "hash": "sha256:a4b90bac507c729e8db9f1559a4e2fb2fc3d47f5377622263d8831e8e3093770",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Passive",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/pickup": {
@@ -45131,12 +45215,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fba9ef53ea7f2d1dfcb2b6e82acdffb97144640a0aaf5797c110c02b20f49552",
+      "hash": "sha256:d039ae074c8122813094b00959344b1da3f3c285d08c89d5f1a8df53ee80597d",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Pickup",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/pincer": {
@@ -45145,12 +45229,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:16173e11a75d5d22d91640bbc6b3dc5e49baa8d87bace62277baf7d90970e318",
+      "hash": "sha256:24ac474178d96ff9283ece237e5dace0ac062903ea9908fbdedd694b54123977",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Pincer",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/rule": {
@@ -45159,12 +45243,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:476054a2f2e532436dced33ba8002348e47eb14f13b6abb05a363bdced1251c6",
+      "hash": "sha256:4b4121f807f141e82a31f896144bcbf4a13bd5f565d5b54b1c48a17414b99a6b",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Rule",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/steal": {
@@ -45173,12 +45257,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:de3b797c7e4db56adc4d2a8528b42cb74bf46c635200e544330b8420edb41789",
+      "hash": "sha256:a627bdc3bb702dff857a1bf1288e0039934611375c5becb2575d56d6163f54b7",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Steal",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/support": {
@@ -45187,12 +45271,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:111514cc4803d09257b2c6525e95b28f7c17ad9fde38576d598627024a7bd4e8",
+      "hash": "sha256:3e9620f656aafbc0a9d75b2a72cfad9e087a35adc12e735c8b1d2c9e7cb236af",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Support",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:mint/time-bank": {
@@ -45201,12 +45285,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0e4bc39db4732121d5446b208383024ac0e2b1b9ccde08c6c06a141773510d63",
+      "hash": "sha256:52e6b527a931188b378a1bccffdf65266bf3eb75fda301337bfb38a8f18691ee",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Quick move",
-        "context": "Momentum gain source label"
+        "context": "{AbilityCurrency} gain source label"
       }
     },
     "ui:nav/home": {
@@ -46041,11 +46125,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:10b9504c87b9cbb91ffc963f9a79b02b3b284077cffc82b7adfcb714968c276a",
+      "hash": "sha256:0ec9443924b536aa0525718273426dcf8856b77673e8914cf5560520af5bbf2c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Momentum {range}",
+        "short": "{AbilityCurrency} {range}",
         "context": "outcome line"
       }
     },
@@ -46153,11 +46237,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bd6e0ba870730405fbd4acfcac95ed7460c3f8700caacdd9aaaf53549d9e8f16",
+      "hash": "sha256:636948072c2ade0203949d0e4a88a0642fae2a92b726407fc8dbe29e46695c8f",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Press GUARD when no move helps",
+        "short": "Press {GuardActionCaps} when no move helps",
         "context": "battle description panel hint"
       }
     },
@@ -46503,11 +46587,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:25fdcc3920cd24fe22c89a5d84b4cdb130c3d3fe566a4ec73404b8085075e9e4",
+      "hash": "sha256:f716d53a355cf19e2df9f265de42922ba283bb2eeee6c612ede50542ad5171ed",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Fill Momentum",
+        "short": "Fill {AbilityCurrency}",
         "context": "battle pause menu dev row"
       }
     },
@@ -47091,12 +47175,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d464599684d3e0b875e9c0a451744fe6d67b4d2c42a35258cb8791914b4a56cd",
+      "hash": "sha256:d3b518953e3d556a55e10b86eee57c08a7560652f495e0a7ca9f04b74f7b6fb0",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Momentum +{n}{why}",
-        "context": "billboard: Momentum a pincer earned; {why} is ' · ' then pincer-mana/heroes or clean, then maybe ' · ' chain"
+        "short": "{AbilityCurrency} +{n}{why}",
+        "context": "billboard: {AbilityCurrency} a pincer earned; {why} is ' · ' then pincer-mana/heroes or clean, then maybe ' · ' chain"
       }
     },
     "ui:pincer-mana/heroes": {
@@ -49037,12 +49121,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7a222b85d3d6ba369f9c9a8b397423328eac596f551a212c0cbb1c094df7e357",
+      "hash": "sha256:ae3ea02bb0a57e5961b27f6044ee7883e7b0a9261715f72dbb1efcddf73333bd",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Not enough Momentum",
-        "context": "Battle refusal, banner and panel line: the Momentum bar can't pay this action yet"
+        "short": "Not enough {AbilityCurrency}",
+        "context": "Battle refusal, banner and panel line: the {AbilityCurrency} bar can't pay this action yet"
       }
     },
     "ui:refuse/no-move": {
@@ -49163,11 +49247,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3ad2c30f5b34c698220c836b29b94a9ffc2a96b575cde4559d5d05e95cca22b4",
+      "hash": "sha256:3386a51d691135d52cfef916a0f416ffd5e09cfe8f6f4d9b28da3408a05688c6",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Not enough Momentum",
+        "short": "Not enough {AbilityCurrency}",
         "context": "Battle refusal, banner and panel line: Echo can't pay for the copy"
       }
     },
@@ -49275,12 +49359,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3da304be46875efcad22dde19403f5366832a7057dff3d6321971ab65b495adf",
+      "hash": "sha256:64058bf2361cc29db2f245e99e4379877fc039d9561486c5d6756e6d5dd09c2b",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Still charging",
-        "context": "Battle refusal, banner and panel line: not enough Momentum yet"
+        "context": "Battle refusal, banner and panel line: not enough {AbilityCurrency} yet"
       }
     },
     "ui:refuse/too-far-to-talk": {
@@ -53209,12 +53293,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1246ac4a1e07f69544d95838bd244ab3405c357a5ecd9ee115e4bd4648e9b9e3",
+      "hash": "sha256:b01aaf30c31ae578275adc972ebdc98b4e4a659393c83365cd335bf682fd6a7a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "+{n} ({mana} from unspent Momentum)",
-        "context": "Dust earned; {mana} of it came from unspent Momentum"
+        "short": "+{n} ({mana} from unspent {AbilityCurrency})",
+        "context": "Dust earned; {mana} of it came from unspent {AbilityCurrency}"
       }
     },
     "ui:results/ending-line": {
@@ -57213,11 +57297,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3dea15ca73b712ee4874e6947977cce4aa420b436984cedaf36792f4697841a5",
+      "hash": "sha256:9e3b5ea844ff15497797e7ea08ba2f65745d917c5d3ce025b7d3acb06a4c8717",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Turn Cheats on for the pause menu's Kill all enemies, Win battle, Full heal, Fill Momentum and speeds up to ×8.",
+        "short": "Turn Cheats on for the pause menu's Kill all enemies, Win battle, Full heal, Fill {AbilityCurrency} and speeds up to ×8.",
         "context": "dev Settings (cheats section): note while cheats are off"
       }
     },
@@ -57857,11 +57941,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:131a99581f13f0a4e217e37127db7169d048bae7ab2a9432ecc09fa830369372",
+      "hash": "sha256:e9b7d6a4ae49f433ad043893ecf95f2129138e9fb1b1a379b7e63bd31b0cfefb",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "• Drag a hero tile by tile. Anyone in the way swaps into the tile you left.\n• Trap enemies in a straight line between two heroes to PINCER them. Allies next to the attackers join in.\n• Moving never hurts. Only pincers and spells deal damage.\n• Time moves only when you act. Icons flow left; whoever reaches the left edge acts, and speed decides who gets there first.\n• Pincer an enemy to push its icon back on the timeline.\n• Your party shares one thin Momentum bar, just above Abilities, Info and GUARD. Every action fills it: pincers, chain links, kills, breaking a cast and GUARD.\n• Spells cost Momentum from that bar, 100 for each point of cost. Skills cost no Momentum and recharge over a few turns. Items come in stacks, and each use spends one.\n• Tap a hero, then Abilities, a move and a target, then Cast. Spells charge on the timeline before they land.\n• Roles need each other: Tanks Taunt so enemies leave your casters alone, Healers mend (WIS), Mages hit hardest with spells (INT), Strikers swing Cleave and War Cry (STR).\n• Fallen enemies sometimes drop a pickup. Walk a hero over it before it fades.\n• GUARD defends and adds Momentum: it skips to the next enemy turn, shields everyone and pours the unused time into the Momentum bar.",
+        "short": "• Drag a hero tile by tile. Anyone in the way swaps into the tile you left.\n• Trap enemies in a straight line between two heroes to PINCER them. Allies next to the attackers join in.\n• Moving never hurts. Only pincers and spells deal damage.\n• Time moves only when you act. Icons flow left; whoever reaches the left edge acts, and speed decides who gets there first.\n• Pincer an enemy to push its icon back on the timeline.\n• Your party shares one thin {AbilityCurrency} bar, just above Abilities, Info and {GuardActionCaps}. Every action fills it: pincers, chain links, kills, breaking a cast and {GuardActionCaps}.\n• Spells cost {AbilityCurrency} from that bar, 100 for each point of cost. Skills cost no {AbilityCurrency} and recharge over a few turns. Items come in stacks, and each use spends one.\n• Tap a hero, then Abilities, a move and a target, then Cast. Spells charge on the timeline before they land.\n• Roles need each other: Tanks Taunt so enemies leave your casters alone, Healers mend (WIS), Mages hit hardest with spells (INT), Strikers swing Cleave and War Cry (STR).\n• Fallen enemies sometimes drop a pickup. Walk a hero over it before it fades.\n• {GuardActionCaps} defends and adds {AbilityCurrency}: it skips to the next enemy turn, shields everyone and pours the unused time into the {AbilityCurrency} bar.",
         "context": "Settings: How to play, the rules in short (GUARD help)"
       }
     },
@@ -61973,11 +62057,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:dda96fe4edb4a970dda43a4056b1b47411d9c98688ef7228c12e909cc181e811",
+      "hash": "sha256:1554aa7bfd605ae0523f72192b7f30c51a521cd9c2c6eb134014eb0acf1b429e",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Guard",
+        "short": "{GuardAction}",
         "context": "timeline gap label: nothing fits"
       }
     },
@@ -63415,11 +63499,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5aae238cf13719f0c6ac9da6dec6754582a33a902606aa21f3719fdf832e7670",
+      "hash": "sha256:98f7fc2025e97da367c32c34b53d486662d4768d1bf048b0882b83ead7271514",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "add {n} [Momentum charge]",
+        "short": "add {n} [{AbilityCurrency} charge]",
         "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
       }
     },
@@ -64143,11 +64227,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c31f599d9a64af7c27fb028f3a67d4f034bf11586114dad6f2114981128851b5",
+      "hash": "sha256:063739ddf085b158ef1b0aa71af8110e931368dfade7329af1f1cbab85df75f4",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, only Lightning answers that engine. Once the party's Momentum bar holds Bolt's cost, have the Red Mage cast it.",
+        "short": "Commander, only Lightning answers that engine. Once the party's {AbilityCurrency} bar holds Bolt's cost, have the Red Mage cast it.",
         "context": "battle tutorial, the bolt lesson: the popup's one or two lines"
       }
     },
@@ -64157,11 +64241,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1da8a5d946c96b48a399029d9a20c8c3aa1f5f8bd5ceaf8f79de82bf0eba2121",
+      "hash": "sha256:25aea2ebedea902ab4532c9d011d06f8d8f6534aa8c79cbb23ceb18deb3627a5",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, the Red Mage's Bolt is Lightning, the one element the Ward-Engine can't shrug off. Bolt lights once the party's thin Momentum bar above Abilities holds its cost, and casting spends that cost from the bar. Tap the Red Mage, Abilities, Spells, Bolt, the engine, then Cast.",
+        "short": "Commander, the Red Mage's Bolt is Lightning, the one element the Ward-Engine can't shrug off. Bolt lights once the party's thin {AbilityCurrency} bar above Abilities holds its cost, and casting spends that cost from the bar. Tap the Red Mage, Abilities, Spells, Bolt, the engine, then Cast.",
         "context": "battle tutorial, the bolt lesson: the description panel's full text"
       }
     },
@@ -64269,11 +64353,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d6cda06879c494d3ceb138cbd324fa755e00bd5e5defb48bd0dd4328e6b87e07",
+      "hash": "sha256:5351b53f2a03e5160414045b4db10b21e29f0d0988c7b783e3209d5672b4af8c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, one order can set off several pincers at once: a CHAIN. Every link strikes and fills our Momentum bar.",
+        "short": "Commander, one order can set off several pincers at once: a CHAIN. Every link strikes and fills our {AbilityCurrency} bar.",
         "context": "battle tutorial, the chain lesson: the popup's one or two lines"
       }
     },
@@ -64283,11 +64367,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0552d4fc8b89940d8d23830e4cd1d945f44849ffa9571941cc28451553a3ff86",
+      "hash": "sha256:0adadd77298da15d2daf929d91bc74a7fa26a29874dd07749d5caf124e0591da",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, one drag can set off several pincers in a row — a CHAIN. Every link strikes, and every link adds more to our Momentum bar than the last.",
+        "short": "Commander, one drag can set off several pincers in a row — a CHAIN. Every link strikes, and every link adds more to our {AbilityCurrency} bar than the last.",
         "context": "battle tutorial, the chain lesson: the description panel's full text"
       }
     },
@@ -64339,11 +64423,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:18a6984cf12474125df48ca1ef95133136e13d3bea4ec02f7fc9dec9049756e8",
+      "hash": "sha256:2262f3ac6a0907dc01106378c7229ce7ad7ad43d0020ef22606cdb4a3701c710",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Example: tap GUARD at the bottom right.",
+        "short": "Example: tap {GuardActionCaps} at the bottom right.",
         "context": "battle tutorial, the guard lesson: its example line"
       }
     },
@@ -64353,11 +64437,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4d754df84b057e2c3c8a5da811bf6ad9ae253ea9239aee2d28a3ec521722f2e3",
+      "hash": "sha256:bd433d3845ccdee8486bc58e2a88c2c6d78c5d966e7aa49fdba6c7810cc3d2cc",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, GUARD defends and adds Momentum: time skips to the next enemy with all of us shielded, and the time we don't use fills our Momentum bar. Call it when there's no good move or no time.",
+        "short": "Commander, {GuardActionCaps} defends and adds {AbilityCurrency}: time skips to the next enemy with all of us shielded, and the time we don't use fills our {AbilityCurrency} bar. Call it when there's no good move or no time.",
         "context": "battle tutorial, the guard lesson: the popup's one or two lines"
       }
     },
@@ -64367,11 +64451,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bd79cf107b907b043c394b78f60916611affba5a72eb17f9d43fe6772c246659",
+      "hash": "sha256:d703fe4ad4c6926e9164d6dff65e8dfb2eca3b509a3e5fcf3427cf7f12cf36f3",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, GUARD gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded. Call it when there is no good move, or when the gap before the next enemy is too short for any action. The turn time we leave unused flows into our Momentum bar.",
+        "short": "Commander, {GuardActionCaps} gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded. Call it when there is no good move, or when the gap before the next enemy is too short for any action. The turn time we leave unused flows into our {AbilityCurrency} bar.",
         "context": "battle tutorial, the guard lesson: the description panel's full text"
       }
     },
@@ -64381,11 +64465,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:15951fc0954bfc13b7324c16ed934313f89eac358724d6d8eb2cf52f88e2ceb2",
+      "hash": "sha256:2c79eaa52468232fa40fc2a748f336fd2aa30dbb842a0168e9d3526ab20f13a6",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Guard us",
+        "short": "Time to {GuardAction}",
         "context": "battle tutorial, the guard lesson: its title"
       }
     },
@@ -64549,11 +64633,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b8196e45250ee65d9eb57d4e7db979504ee11452487f30959a62b04ebb2e2cf7",
+      "hash": "sha256:924f9ef02c72ba44facdfdad7494347d5386913f5e5d245c8f75b08b096d0310",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, a charging enemy wears a ring and marks its target. Have us hit it with a pincer to stagger the cast — enough blows cancel it and earn Momentum.",
+        "short": "Commander, a charging enemy wears a ring and marks its target. Have us hit it with a pincer to stagger the cast — enough blows cancel it and earn {AbilityCurrency}.",
         "context": "battle tutorial, the interrupt lesson: the description panel's full text"
       }
     },
@@ -64689,11 +64773,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:71a5a6621868cc691d43875ff17daf37269ea90b661f88b9655f038dc36c8870",
+      "hash": "sha256:d876921fd893ed3222f3a65a3c597cc0fa6cd4ed02d836be4d22b64752d300d5",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, fallen enemies sometimes drop a pickup: a tonic, a Momentum Mote, quicksilver or a might rune. Walk one of us over it before its ring runs out.",
+        "short": "Commander, fallen enemies sometimes drop a pickup: a tonic, a {AbilityCurrency} Mote, quicksilver or a might rune. Walk one of us over it before its ring runs out.",
         "context": "battle tutorial, the pickup lesson: the description panel's full text"
       }
     },
@@ -65011,11 +65095,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:edcc7dc5af716e665eac9863c56581f010126c90275a4dfae27f35b5a21c84e4",
+      "hash": "sha256:986c7e6cc99a1f3a6b0705033dbddc5bd0209c278f086dd9535bbd247efbbbb7",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, the thin bar above Abilities is the whole party's Momentum, and every action fills it. A spell lights once the bar holds its cost.",
+        "short": "Commander, the thin bar above Abilities is the whole party's {AbilityCurrency}, and every action fills it. A spell lights once the bar holds its cost.",
         "context": "battle tutorial, the spell lesson: the popup's one or two lines"
       }
     },
@@ -65025,11 +65109,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8fa835a187875acfab89267780d55b97da596618fda01b6328aa520ee4844db2",
+      "hash": "sha256:f1f93dce2dd790a87c09dd6f07d6f15c05228e8a2906f5289a7543abfb6b3ceb",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, the thin bar above Abilities, Info and GUARD is the whole party's Momentum. Every action fills it: pincers, chain links, kills, breaking a cast, GUARD. A spell lights once the bar holds its cost, and casting spends that cost from the bar. To call one, tap one of us, Abilities, the spell, a target, then Cast; it charges on the timeline, then lands. Skills cost no Momentum and recharge after use, and items come in stacks.",
+        "short": "Commander, the thin bar above Abilities, Info and {GuardActionCaps} is the whole party's {AbilityCurrency}. Every action fills it: pincers, chain links, kills, breaking a cast, {GuardActionCaps}. A spell lights once the bar holds its cost, and casting spends that cost from the bar. To call one, tap one of us, Abilities, the spell, a target, then Cast; it charges on the timeline, then lands. Skills cost no {AbilityCurrency} and recharge after use, and items come in stacks.",
         "context": "battle tutorial, the spell lesson: the description panel's full text"
       }
     },
@@ -65123,11 +65207,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:383d4e3144096741adff21fc353a8466c149a611f46fb1445bac116010302c64",
+      "hash": "sha256:85721bdaa8f1a297de51d4699623b1ee58235ef648ffe8b71ea1126f1b500eba",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Pincer with an attacker beside the glowing diamond: the whole attack deals ×{multiplier} damage and fills the party's Momentum bar. Its ring shows the charge left. Walk into it to shove it into place.",
+        "short": "Pincer with an attacker beside the glowing diamond: the whole attack deals ×{multiplier} damage and fills the party's {AbilityCurrency} bar. Its ring shows the charge left. Walk into it to shove it into place.",
         "context": "battle system popup: the Power Amplifier's first time on the board"
       }
     },
@@ -65165,11 +65249,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:18bc0581c9de41b7c906738a3ced16f016c5fa0f6f52c5c4775cf68ba0bd0c90",
+      "hash": "sha256:791d48143ae7db6e03c3dd94546752d5353910c70d864a250fc91aa6fce383a8",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Too little time for any hero to act before the next enemy. GUARD gives the turn up with every hero shielded, and the time left fills the Momentum bar.",
+        "short": "Too little time for any hero to act before the next enemy. {GuardActionCaps} gives the turn up with every hero shielded, and the time left fills the {AbilityCurrency} bar.",
         "context": "battle system popup: GUARD, when no hero has time to act"
       }
     },
@@ -65179,11 +65263,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b7b5d83c28752764f4a63aeb0fc3511ec8ca1621202b5b64c6d3ec20d39ba9f5",
+      "hash": "sha256:c6fbc116a492f25b2501b01dae05daaea661b0d2b6df626377a725c538ff6ee2",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Guard",
+        "short": "{GuardAction}",
         "context": "battle system popup title"
       }
     },
@@ -65291,11 +65375,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fa028b29fa607d505bc094d8f9d896eda65c47a77ffa06b0d58bfe8c128cd9c6",
+      "hash": "sha256:a4edb1c406e6c53d99e41d7a6c8efe6a419d06e3bf486a8d971245a5b4916eb6",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A potion acts at once and costs no Momentum; each drink spends one from its stack. Drink one before a hurt hero falls.",
+        "short": "A potion acts at once and costs no {AbilityCurrency}; each drink spends one from its stack. Drink one before a hurt hero falls.",
         "context": "battle system popup: a hurt hero carries a potion"
       }
     },
@@ -65487,11 +65571,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3066fc52362ce90942691858f9f3dfc2da94786f9117b756c6c9fb99a4e38570",
+      "hash": "sha256:b91603f312ac02a6e185b90bb1fb5355e3aba40da94ea8733185ac8eb0df0eb8",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, time moves only when you give an order. Icons flow left; whoever reaches the left edge acts. The big diamond on the left shows who is next, ringed gold on the bar and on the board, and a foe glows (icon and tile alike) in its last 3 seconds. Spells ride the bar from their cast time. Pincers and Pushback skills shove a foe back anywhere on the bar. GUARD skips ahead with all of us shielded.",
+        "short": "Commander, time moves only when you give an order. Icons flow left; whoever reaches the left edge acts. The big diamond on the left shows who is next, ringed gold on the bar and on the board, and a foe glows (icon and tile alike) in its last 3 seconds. Spells ride the bar from their cast time. Pincers and Pushback skills shove a foe back anywhere on the bar. {GuardActionCaps} skips ahead with all of us shielded.",
         "context": "battle tutorial, the timeline lesson: the description panel's full text"
       }
     },

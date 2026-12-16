@@ -3,24 +3,24 @@
     "Id": "mana_casks",
     "Name": "Aura Casks",
     "Icon": "mat_essence_spark",
-    "Description": "Every battle starts with Momentum already in the party bar.",
+    "Description": "Every battle starts with {AbilityCurrency} already in the party bar.",
     "Crew": "Brannoc",
     "CrewRole": "cask-keeper",
     "Levels": [
       {
         "Cost": 400,
         "Value": 100,
-        "Text": "+100 Momentum each battle"
+        "Text": "+100 {AbilityCurrency} each battle"
       },
       {
         "Cost": 900,
         "Value": 200,
-        "Text": "+200 Momentum each battle"
+        "Text": "+200 {AbilityCurrency} each battle"
       },
       {
         "Cost": 1800,
         "Value": 300,
-        "Text": "+300 Momentum each battle"
+        "Text": "+300 {AbilityCurrency} each battle"
       }
     ]
   },
