@@ -44,12 +44,6 @@ namespace Convergence.App
 
         public static void Advance() => Clock += Dt;
 
-        public static float EaseOut(float t) => 1f - (1f - t) * (1f - t);
-        /// <summary>Smoothstep: flat at both ends (Unity's Mathf.SmoothStep is an interpolator, not this curve).</summary>
-        public static float Smooth(float t) => t * t * (3f - 2f * t);
-        public static float EaseInOut(float t) => t < 0.5f ? 2f * t * t : 1f - Mathf.Pow(-2f * t + 2f, 2f) / 2f;
-        public static float Back(float t) { const float c1 = 1.70158f, c3 = c1 + 1f; return 1f + c3 * Mathf.Pow(t - 1f, 3f) + c1 * Mathf.Pow(t - 1f, 2f); }
-
         public static IEnumerator Run(float seconds, Action<float> step, Func<float, float> ease = null)
         {
             if (Instant) { step(1f); yield break; }
@@ -88,7 +82,7 @@ namespace Convergence.App
                 var p = Vector2.LerpUnclamped(from, to, k);
                 e.style.left = p.x;
                 e.style.top = p.y;
-            }, Calm ? (Func<float, float>)EaseOut : ease ?? EaseOut); // no overshoot (Back) while calm
+            }, Calm ? (Func<float, float>)Ease.Out : ease ?? Ease.Out); // no overshoot (Back) while calm
         }
 
         public static IEnumerator Fade(VisualElement e, float from, float to, float seconds)
@@ -105,7 +99,7 @@ namespace Convergence.App
             GameApp.I.Audio.Sfx("battle.shatter", 0.55f);
             yield return Run(Timing.Standard, k =>
             {
-                float s = Mathf.LerpUnclamped(1.5f, 1f, Back(k));
+                float s = Mathf.LerpUnclamped(1.5f, 1f, Ease.Back(k));
                 target.style.scale = new Scale(Vector2.one * s);
                 target.style.opacity = Mathf.Clamp01(k * 2.2f);
                 target.style.rotate = new Rotate(Mathf.LerpUnclamped(-6f, 0f, k));

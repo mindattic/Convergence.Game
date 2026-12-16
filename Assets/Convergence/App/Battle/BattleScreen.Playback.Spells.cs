@@ -111,7 +111,7 @@ namespace Convergence.App
             float sparkClock = 0f;
             yield return Tween.Run(seconds, k =>
             {
-                float t = Tween.EaseInOut(k), u = 1f - t;
+                float t = Ease.InOut(k), u = 1f - t;
                 Vector2 at = u * u * from + 2f * u * t * control + t * t * end;
                 PlaceMote(mote, at);
                 if (startTint.HasValue) core.style.unityBackgroundImageTintColor = Color.Lerp(startTint.Value, Palette.ManaBloom, k);
@@ -178,7 +178,7 @@ namespace Convergence.App
                 var at = new Dictionary<int, float>();
                 foreach (var kv in ta.U) at[kv.Key] = Mathf.Lerp(starts.TryGetValue(kv.Key, out var v) ? v : kv.Value, kv.Value, k);
                 SyncTimeline(at); // lanes, overtakes, badges and cast rings follow the glide
-            }, Tween.EaseInOut);
+            }, Ease.InOut);
             Recover(1f);
             SyncTimeline(ta.U);
         }
@@ -188,7 +188,7 @@ namespace Convergence.App
         {
             var hold = new Dictionary<int, float>();
             foreach (var e in State.Timeline) hold[e.Id] = lastAt != null && lastAt.TryGetValue(e.Id, out var u) ? u : BattleEngine.BarU(State, e);
-            yield return Tween.Run(seconds, k => { hold[entryId] = Mathf.Lerp(fromU, toU, Tween.EaseOut(k)); SyncTimeline(hold); });
+            yield return Tween.Run(seconds, k => { hold[entryId] = Mathf.Lerp(fromU, toU, Ease.Out(k)); SyncTimeline(hold); });
         }
 
         private IEnumerator PushAnim(PushedBackEvent pb)
@@ -420,7 +420,7 @@ namespace Convergence.App
                 Vector2 to = ends[id];
                 var d = to - from; var n = new Vector2(-d.y, d.x).normalized;
                 Vector2 ctrl = (from + to) / 2f + n * bends[id] + Vector2.up * -120f;
-                float e = Tween.EaseInOut(kk);
+                float e = Ease.InOut(kk);
                 return (1 - e) * (1 - e) * from + 2 * (1 - e) * e * ctrl + e * e * to;
             }
             yield return Tween.Run(travel, k =>
@@ -511,7 +511,7 @@ namespace Convergence.App
                 float ang = Random.Range(0f, 6.28f), dist = Random.Range(50f, 110f);
                 App.StartCoroutine(Tween.Run(Timing.Emphasis, k =>
                 {
-                    var pos = at + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * dist * Tween.EaseOut(k) + Vector2.up * (-40f * k);
+                    var pos = at + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * dist * Ease.Out(k) + Vector2.up * (-40f * k);
                     p.style.left = pos.x - 9; p.style.top = pos.y - 9; p.style.opacity = 1f - k; if (k >= 1f) p.RemoveFromHierarchy();
                 }));
             }
@@ -529,7 +529,7 @@ namespace Convergence.App
                 float x0 = Random.Range(-40f, 40f);
                 App.StartCoroutine(Tween.Run(Timing.Emphasis, k =>
                 {
-                    p.style.left = at.x + x0 - 7; p.style.top = at.y - 120f * Tween.EaseOut(k) - 7;
+                    p.style.left = at.x + x0 - 7; p.style.top = at.y - 120f * Ease.Out(k) - 7;
                     p.style.opacity = 1f - k; if (k >= 1f) p.RemoveFromHierarchy();
                 }));
             }
@@ -612,7 +612,7 @@ namespace Convergence.App
                 var dir = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang));
                 App.StartCoroutine(Tween.Run(Timing.Standard, k =>
                 {
-                    var pos = at + dir * dist * Tween.EaseOut(k) + Vector2.up * (60f * k * k);
+                    var pos = at + dir * dist * Ease.Out(k) + Vector2.up * (60f * k * k);
                     p.style.left = pos.x - size / 2; p.style.top = pos.y - size / 2;
                     p.style.opacity = 1f - k;
                     if (k >= 1f) p.RemoveFromHierarchy();

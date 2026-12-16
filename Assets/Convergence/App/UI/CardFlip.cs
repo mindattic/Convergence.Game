@@ -90,7 +90,7 @@ namespace Convergence.App
                 host.style.scale = new Scale(new Vector2(s.x * w, s.y));
                 if (!fired && deg >= 180f) { fired = true; atBack(); }
             }
-            yield return Tween.Run(seconds, k => Pose(degrees * k), Tween.EaseInOut);
+            yield return Tween.Run(seconds, k => Pose(degrees * k), Ease.InOut);
             Pose(degrees);
             if (!fired) atBack();
             host.style.scale = new Scale(new Vector2(s.x * WidthScale(degrees, onePixel), s.y));

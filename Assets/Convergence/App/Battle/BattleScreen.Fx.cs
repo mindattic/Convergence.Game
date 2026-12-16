@@ -105,7 +105,7 @@ namespace Convergence.App
             board.FxLayer.Add(ring);
             App.StartCoroutine(Tween.Run(Timing.Standard, k =>
             {
-                float r = (30f + 120f * Tween.EaseOut(k)) * scale;
+                float r = (30f + 120f * Ease.Out(k)) * scale;
                 ring.style.left = at.x - r; ring.style.top = at.y - r; ring.style.width = ring.style.height = r * 2f;
                 ring.style.borderTopLeftRadius = ring.style.borderTopRightRadius = ring.style.borderBottomLeftRadius = ring.style.borderBottomRightRadius = r;
                 float w = Mathf.Lerp(14f, 2f, k) * scale;
@@ -278,14 +278,14 @@ namespace Convergence.App
             // 1. The user produces it: the bottle rises out of the frame.
             Vector2 above = from + new Vector2(0, -BoardView.Tile * 0.62f);
             App.Audio.Sfx("battle.pickup", 0.6f);
-            yield return Tween.Run(Timing.Standard, k => { Put(Vector2.Lerp(from, above, Tween.EaseOut(k))); bottle.style.scale = new Scale(Vector2.one * (0.4f + 0.6f * k)); });
+            yield return Tween.Run(Timing.Standard, k => { Put(Vector2.Lerp(from, above, Ease.Out(k))); bottle.style.scale = new Scale(Vector2.one * (0.4f + 0.6f * k)); });
             if (!thrown)
             {
                 // 2a. Drink: uncork, tip, and the liquid pours into the user.
                 App.Audio.Sfx("battle.glug");
                 yield return Tween.Run(Timing.Emphasis, k =>
                 {
-                    bottle.style.rotate = new Rotate(-120f * Tween.EaseInOut(Mathf.Min(1f, k * 1.6f)));
+                    bottle.style.rotate = new Rotate(-120f * Ease.InOut(Mathf.Min(1f, k * 1.6f)));
                     if (Random.value < 0.6f && !ReduceMotion)
                     {
                         var d = Particle(Random.Range(10f, 18f), liquid);

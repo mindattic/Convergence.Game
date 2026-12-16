@@ -542,7 +542,7 @@ namespace Convergence.App
         {
             int x0 = Mathf.FloorToInt(x), y0 = Mathf.FloorToInt(y);
             float fx = x - x0, fy = y - y0;
-            fx = Tween.Smooth(fx); fy = Tween.Smooth(fy);
+            fx = Ease.Smooth(fx); fy = Ease.Smooth(fy);
             int ax = ((x0 % px) + px) % px, bx = (ax + 1) % px, ay = ((y0 % py) + py) % py, by = (ay + 1) % py;
             float a = Hash(ax, ay, seed), b = Hash(bx, ay, seed), c = Hash(ax, by, seed), d = Hash(bx, by, seed);
             return Mathf.Lerp(Mathf.Lerp(a, b, fx), Mathf.Lerp(c, d, fx), fy);

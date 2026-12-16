@@ -843,10 +843,13 @@ namespace Convergence.App
     /// <summary>Easing tokens (POL-E2).</summary>
     public static class Ease
     {
-        public static readonly Func<float, float> Out = Tween.EaseOut;
-        public static readonly Func<float, float> InOut = Tween.EaseInOut;
-        public static readonly Func<float, float> Smooth = Tween.Smooth;
-        public static readonly Func<float, float> Back = Tween.Back;
+        public static readonly Func<float, float> Out = t => 1f - (1f - t) * (1f - t);
+        /// <summary>Cubic ease-out: a quicker start and a longer settle than <see cref="Out"/>.</summary>
+        public static readonly Func<float, float> Cubic = t => { float r = 1f - t; return 1f - r * r * r; };
+        public static readonly Func<float, float> InOut = t => t < 0.5f ? 2f * t * t : 1f - Mathf.Pow(-2f * t + 2f, 2f) / 2f;
+        /// <summary>Smoothstep: flat at both ends (Unity's Mathf.SmoothStep is an interpolator, not this curve).</summary>
+        public static readonly Func<float, float> Smooth = t => t * t * (3f - 2f * t);
+        public static readonly Func<float, float> Back = t => { const float c1 = 1.70158f, c3 = c1 + 1f; return 1f + c3 * Mathf.Pow(t - 1f, 3f) + c1 * Mathf.Pow(t - 1f, 2f); };
         public static readonly Func<float, float> Snap = t => 1f - Mathf.Pow(1f - t, 4f);
         /// <summary>0 → 1 → 0 over the run: a hop, a flash's rise and fall, a projectile's lift.</summary>
         public static readonly Func<float, float> Arc = t => Mathf.Sin(t * Mathf.PI);

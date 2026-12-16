@@ -703,7 +703,7 @@ namespace Convergence.App
         /// <summary>GLSL-style smoothstep (Unity's Mathf.SmoothStep is an interpolator, not an edge function).</summary>
         private static float Edge(float e0, float e1, float x)
         {
-            return Tween.Smooth(Mathf.Clamp01((x - e0) / (e1 - e0)));
+            return Ease.Smooth(Mathf.Clamp01((x - e0) / (e1 - e0)));
         }
 
         private static Texture2D MakeGlow()

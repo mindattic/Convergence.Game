@@ -144,11 +144,11 @@ namespace Convergence.App
                 if (e.name == "title-conduit")
                 {
                     App.Audio.Sfx("battle.orb");
-                    yield return Tween.Run(Timing.Quick * 2f, k => { e.style.opacity = k; e.style.scale = new Scale(new Vector2(k, 1f)); }, Tween.EaseOut);
+                    yield return Tween.Run(Timing.Quick * 2f, k => { e.style.opacity = k; e.style.scale = new Scale(new Vector2(k, 1f)); }, Ease.Out);
                     continue;
                 }
                 if (i > 0) App.Audio.Sfx("ui.click");
-                yield return Tween.Run(Timing.Quick, k => { e.style.opacity = k; e.style.translate = new Translate(0, Mathf.Lerp(30f, 0f, k)); }, Tween.EaseOut);
+                yield return Tween.Run(Timing.Quick, k => { e.style.opacity = k; e.style.translate = new Translate(0, Mathf.Lerp(30f, 0f, k)); }, Ease.Out);
             }
         }
 

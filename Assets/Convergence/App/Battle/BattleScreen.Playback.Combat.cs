@@ -19,7 +19,7 @@ namespace Convergence.App
         {
             foreach (var id in new[] { rs.Attacker1, rs.Attacker2 })
                 if (board.Units.TryGetValue(id, out var v))
-                    App.StartCoroutine(Tween.Run(Timing.Emphasis, k => v.Root.style.rotate = new Rotate(k >= 1f ? 0f : 360f * Tween.EaseInOut(k))));
+                    App.StartCoroutine(Tween.Run(Timing.Emphasis, k => v.Root.style.rotate = new Rotate(k >= 1f ? 0f : 360f * Ease.InOut(k))));
             App.Audio.Sfx("battle.whoosh", 0.7f, 1.2f); // GG-T465: the spin was silent
             yield return FloatText(rs.Attacker1, CombatTextKind.Buff, "Respite", 0.45f);
         }

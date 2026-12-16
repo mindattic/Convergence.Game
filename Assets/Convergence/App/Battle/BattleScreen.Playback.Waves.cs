@@ -167,7 +167,7 @@ namespace Convergence.App
             {
                 App.Audio.Sfx("battle.dash", 0.7f, 0.8f);
                 v.Root.style.opacity = 0;
-                yield return Tween.Run(Timing.Standard, k => { v.Root.style.opacity = k; v.Root.style.translate = new Translate(0, -160f * (1f - k)); }, Tween.EaseOut);
+                yield return Tween.Run(Timing.Standard, k => { v.Root.style.opacity = k; v.Root.style.translate = new Translate(0, -160f * (1f - k)); }, Ease.Out);
             }
             else if (def.HasTag("Undead"))
             {
@@ -179,7 +179,7 @@ namespace Convergence.App
             {
                 App.Audio.Sfx("battle.shatter", 0.5f, 0.7f);
                 v.Root.style.opacity = 0;
-                yield return Tween.Run(Timing.Standard, k => { v.Root.style.opacity = k; v.Root.style.translate = new Translate(0, -80f * (1f - k)); }, Tween.EaseOut);
+                yield return Tween.Run(Timing.Standard, k => { v.Root.style.opacity = k; v.Root.style.translate = new Translate(0, -80f * (1f - k)); }, Ease.Out);
             }
         }
 
@@ -228,7 +228,7 @@ namespace Convergence.App
             yield return Tween.Run(Timing.Standard, k =>
             {
                 row.style.opacity = Mathf.Clamp01(k * 2.2f);
-                row.style.scale = new Scale(Vector2.one * Mathf.LerpUnclamped(1.15f, 1f, Tween.Back(k)));
+                row.style.scale = new Scale(Vector2.one * Mathf.LerpUnclamped(1.15f, 1f, Ease.Back(k)));
             });
             row.style.opacity = 1f; row.style.scale = new Scale(Vector2.one);
 
@@ -257,7 +257,7 @@ namespace Convergence.App
                 if (si < wv.SpawnedAt.Count) board.Place(v, wv.SpawnedAt[si].At); // it may already have walked on this command
                 v.SetHp(u.Hp, u.MaxHp);
                 v.Root.style.opacity = 0;
-                App.StartCoroutine(Tween.Run(Timing.Standard, k => { v.Root.style.opacity = k; v.Root.style.translate = new Translate(0, -80 * (1 - k)); }, Tween.EaseOut));
+                App.StartCoroutine(Tween.Run(Timing.Standard, k => { v.Root.style.opacity = k; v.Root.style.translate = new Translate(0, -80 * (1 - k)); }, Ease.Out));
             }
             SyncTimeline(null);
             BossWaveMusic(wv);

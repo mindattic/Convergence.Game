@@ -63,7 +63,7 @@ namespace Convergence.App
             Billboard(e.Magic ? "A magic Somnolith shard falls next turn" : "A Somnolith shard falls next turn", Art.Glow, v.Light);
             yield return Tween.Run(Timing.Emphasis, k =>
             {
-                v.Shadow.style.scale = new Scale(Vector2.one * Mathf.Lerp(0.2f, 1f, Tween.EaseOut(k)));
+                v.Shadow.style.scale = new Scale(Vector2.one * Mathf.Lerp(0.2f, 1f, Ease.Out(k)));
                 v.Crack.style.scale = new Scale(Vector2.one * Mathf.Lerp(0.4f, 1f, k));
             });
         }
@@ -129,7 +129,7 @@ namespace Convergence.App
                 float secs = Random.Range(0.9f, 1.4f);
                 App.StartCoroutine(Tween.Run(secs, k =>
                 {
-                    float e = Tween.EaseOut(k);
+                    float e = Ease.Out(k);
                     var pos = at + new Vector2(dir * reach * e, -rise * e + 20f * k * k);
                     float sz = size * (0.5f + 0.9f * e);
                     p.style.width = p.style.height = sz;
@@ -227,10 +227,10 @@ namespace Convergence.App
             yield return Tween.Run(Timing.Emphasis, k =>
             {
                 v?.Flare(k * 0.5f, ReduceMotion);
-                float reach = ReduceMotion ? 1f : Tween.EaseOut(k);
+                float reach = ReduceMotion ? 1f : Ease.Out(k);
                 foreach (var b in main) { b.style.opacity = Mathf.Min(1f, k * 3f); b.style.scale = new Scale(new Vector2(reach, 1f + (ReduceMotion ? 0f : 0.6f * Mathf.Sin(k * Mathf.PI)))); }
                 float ks = Mathf.Clamp01(k * 1.6f - 0.6f);
-                foreach (var b in support) { b.style.opacity = Mathf.Min(1f, ks * 3f); b.style.scale = new Scale(new Vector2(ReduceMotion ? 1f : Tween.EaseOut(ks), 1f)); }
+                foreach (var b in support) { b.style.opacity = Mathf.Min(1f, ks * 3f); b.style.scale = new Scale(new Vector2(ReduceMotion ? 1f : Ease.Out(ks), 1f)); }
                 // Each empowered unit flashes as its beam arrives.
                 foreach (var (disc, at) in mainFlash) PlaceFlash(disc, at, Mathf.Clamp01(k * 1.5f - 0.5f));
                 foreach (var (disc, at) in supportFlash) PlaceFlash(disc, at, Mathf.Clamp01(ks * 1.5f - 0.5f));
@@ -250,7 +250,7 @@ namespace Convergence.App
             yield return Tween.Run(Timing.Dramatic, k =>
             {
                 v?.Flare(0.5f + k * 0.5f, ReduceMotion);
-                float size = BoardView.Tile * Mathf.Lerp(1.6f, ReduceMotion ? 2f : 3.4f, Tween.EaseOut(k));
+                float size = BoardView.Tile * Mathf.Lerp(1.6f, ReduceMotion ? 2f : 3.4f, Ease.Out(k));
                 bloom.style.width = bloom.style.height = size;
                 bloom.style.left = from.x - size / 2; bloom.style.top = from.y - size / 2;
                 bloom.style.opacity = 0.8f * (1f - k);
@@ -275,7 +275,7 @@ namespace Convergence.App
             var stream = ShardFx(Beam(shardManaFrom.Value, to, shardManaLight, width, App.Overlay));
             yield return Tween.Run(seconds, k =>
             {
-                stream.style.scale = new Scale(new Vector2(Tween.EaseOut(Mathf.Clamp01(k * 2.5f)), 1f));
+                stream.style.scale = new Scale(new Vector2(Ease.Out(Mathf.Clamp01(k * 2.5f)), 1f));
                 stream.style.opacity = k < 0.6f ? Mathf.Min(1f, k * 5f) : (1f - k) / 0.4f;
             });
             stream.RemoveFromHierarchy();
@@ -307,7 +307,7 @@ namespace Convergence.App
             flash.pickingMode = PickingMode.Ignore;
             yield return Tween.Run(ReduceMotion ? Timing.Standard : Timing.Emphasis, k =>
             {
-                float size = BoardView.Tile * Mathf.Lerp(1f, ReduceMotion ? 2f : 4.5f, Tween.EaseOut(k));
+                float size = BoardView.Tile * Mathf.Lerp(1f, ReduceMotion ? 2f : 4.5f, Ease.Out(k));
                 ring.style.width = ring.style.height = size;
                 ring.style.left = at.x - size / 2; ring.style.top = at.y - size / 2;
                 ring.style.opacity = 1f - k;
@@ -315,7 +315,7 @@ namespace Convergence.App
                 if (v != null)
                 {
                     v.Dissolve(Mathf.Clamp01(k * 2.5f));
-                    if (!ReduceMotion) v.Crystal.style.scale = new Scale(Vector2.one * (1f + 0.25f * Tween.EaseOut(k)));
+                    if (!ReduceMotion) v.Crystal.style.scale = new Scale(Vector2.one * (1f + 0.25f * Ease.Out(k)));
                 }
             });
             ring.RemoveFromHierarchy();
@@ -338,7 +338,7 @@ namespace Convergence.App
         /// <summary>The flash on the unit at <paramref name="at"/>, <paramref name="k"/> 0..1 from nothing to a tile-and-a-half glow.</summary>
         private void PlaceFlash(VisualElement disc, Vector2 at, float k)
         {
-            float size = BoardView.Tile * Mathf.Lerp(0.8f, ReduceMotion ? 1.2f : 1.5f, Tween.EaseOut(k));
+            float size = BoardView.Tile * Mathf.Lerp(0.8f, ReduceMotion ? 1.2f : 1.5f, Ease.Out(k));
             disc.style.width = disc.style.height = size;
             disc.style.left = at.x - size / 2; disc.style.top = at.y - size / 2;
             disc.style.opacity = 0.9f * k;

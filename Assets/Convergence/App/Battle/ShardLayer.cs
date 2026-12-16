@@ -283,7 +283,7 @@ namespace Convergence.App
         /// seams blazing before they settle into the breathing glow.</summary>
         public void Erupt(float k)
         {
-            var sc = new Scale(Vector2.one * Mathf.Lerp(0.4f, 1f, Tween.EaseOut(k)));
+            var sc = new Scale(Vector2.one * Mathf.Lerp(0.4f, 1f, Ease.Out(k)));
             crater.style.scale = seams.style.scale = collar.style.scale = sc;
             seams.style.opacity = 1f;
             glow.style.opacity = Mathf.Lerp(1f, 0.6f, k);

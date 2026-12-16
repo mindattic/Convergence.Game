@@ -143,7 +143,7 @@ namespace Convergence.App
             float clock = 0f;
             yield return Tween.Run(Timing.Quick * 1.3f, k =>
             {
-                Put(Mathf.LerpUnclamped(off, rest, Tween.Back(k)));
+                Put(Mathf.LerpUnclamped(off, rest, Ease.Back(k)));
                 card.style.opacity = Mathf.Min(1f, k * 3f);
                 portrait.style.unityBackgroundImageTintColor = Color.Lerp(Palette.Vfx.RageFlash, baseTint, k);
             });

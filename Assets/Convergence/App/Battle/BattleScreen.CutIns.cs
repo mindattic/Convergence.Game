@@ -170,7 +170,7 @@ namespace Convergence.App
             Put(at);
             yield return Tween.Run(Timing.Quick, k =>
             {
-                float e = Tween.Back(k);
+                float e = Ease.Back(k);
                 card.style.scale = new Scale(Vector2.one * Mathf.LerpUnclamped(1.9f, 1f, e));
                 card.style.rotate = new Rotate(Mathf.LerpUnclamped(spin, 0f, e));
                 card.style.opacity = Mathf.Min(1f, k * 3f);
@@ -197,7 +197,7 @@ namespace Convergence.App
             cam.style.transformOrigin = new TransformOrigin(stagePoint.x - origin.x, stagePoint.y - origin.y);
             yield return Tween.Run(seconds * 0.35f, k =>
             {
-                float e = Tween.Back(k);
+                float e = Ease.Back(k);
                 cam.style.scale = new Scale(Vector2.one * Mathf.LerpUnclamped(1f, zoom, e));
                 cam.style.rotate = new Rotate(Mathf.LerpUnclamped(0f, twist, e));
             });
@@ -243,7 +243,7 @@ namespace Convergence.App
             App.Audio.DuckFor(Timing.Quick * 2f + hold);
             yield return Tween.Run(Timing.Quick * 1.3f, k =>
             {
-                Put(Mathf.LerpUnclamped(off, rest, Tween.Back(k)));
+                Put(Mathf.LerpUnclamped(off, rest, Ease.Back(k)));
                 card.style.opacity = Mathf.Min(1f, k * 3f);
                 portrait.style.unityBackgroundImageTintColor = Color.Lerp(Palette.Vfx.FoeFlash, Palette.FoeTint, k);
             });

@@ -301,7 +301,7 @@ namespace Convergence.App
             if (s.Tile == null) return;
 
             bool calm = App.Settings.ReduceMotion;
-            float lit = Tween.EaseOut(s.Lit), present = Tween.EaseOut(s.Present), shown = Tween.EaseOut(s.Shown);
+            float lit = Ease.Out(s.Lit), present = Ease.Out(s.Present), shown = Ease.Out(s.Shown);
             var accent = Art.ThemeAccent;
 
             s.Tile.style.display = s.Shown > 0f ? DisplayStyle.Flex : DisplayStyle.None;
@@ -510,7 +510,7 @@ namespace Convergence.App
         private IEnumerator FadeUp(VisualElement e, float delay)
         {
             if (delay > 0) yield return Tween.Wait(delay);
-            yield return Tween.Run(Timing.Quick, k => { e.style.opacity = k; e.style.translate = new Translate(0, Mathf.Lerp(30f, 0f, k)); }, Tween.EaseOut);
+            yield return Tween.Run(Timing.Quick, k => { e.style.opacity = k; e.style.translate = new Translate(0, Mathf.Lerp(30f, 0f, k)); }, Ease.Out);
         }
 
         private void TapLine()
@@ -576,7 +576,7 @@ namespace Convergence.App
             {
                 chip.style.opacity = k;
                 if (!calm) chip.style.translate = new Translate(0, Mathf.Lerp(-40f, 0f, k));
-            }, Tween.EaseOut);
+            }, Ease.Out);
             if (b.TierUp) yield return Tween.Pop(chip, 1.15f, Timing.Emphasis);
             yield return Tween.Wait(b.TierUp ? Timing.Cinematic * 2f : Timing.Cinematic * 1.5f);
             yield return Tween.Run(Timing.Standard, k =>

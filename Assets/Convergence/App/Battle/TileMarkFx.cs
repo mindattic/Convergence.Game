@@ -141,7 +141,7 @@ namespace Convergence.App
             var st = ShapeStyle.Small.Tint(color.WithA(0.9f * fade)).Outlined(ShapeStyle.Ink.WithA(0.9f * fade), 2f);
             // The flattened body where the mark was, then the flung drops.
             Shapes.Dot(p, c, BoardView.Tile * (calm ? 0.28f : Mathf.Lerp(0.18f, 0.34f, Mathf.Sqrt(k))), st);
-            float reach = BoardView.Tile * 0.5f * Tween.EaseOut(k);
+            float reach = BoardView.Tile * 0.5f * Ease.Out(k);
             for (int i = 0; i < dirs.Length; i++) Shapes.Dot(p, c + dirs[i] * reach, sizes[i] * (1f - 0.5f * k), st);
         }
     }

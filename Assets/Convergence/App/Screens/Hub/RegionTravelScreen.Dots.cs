@@ -504,7 +504,7 @@ namespace Convergence.App
             while (true)
             {
                 float k = skipWalk ? 1f : Mathf.Clamp01(t / StrideSeconds);
-                var p = Vector2.Lerp(a, b.Value, Tween.EaseInOut(k));
+                var p = Vector2.Lerp(a, b.Value, Ease.InOut(k));
                 Place(walker, p);
                 CentreOn(p.y);
                 if (k >= 1f) yield break;

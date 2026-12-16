@@ -403,7 +403,7 @@ namespace Convergence.App
             var from = tapArrowLayer.WorldToLocal(new Vector2(fb.center.x, fb.yMin));
             var to = tapArrowLayer.WorldToLocal(board.Root.LocalToWorld(BoardView.CenterOf(v.Tile, v.W, v.H)));
             float k = ReduceMotion ? 1f : Mathf.Clamp01((t - tapArrowAt) / Timing.Standard);
-            tapArrowLayer.Show(from, to, 1f - (1f - k) * (1f - k) * (1f - k));
+            tapArrowLayer.Show(from, to, Ease.Cubic(k));
         }
 
         /// <summary>Paints the tap arrow: Shapes.BezierArrow (GG-T1833), filled and outlined, cut to its drawn-on share.</summary>
@@ -865,7 +865,7 @@ namespace Convergence.App
                 if (k >= 1f) trayFlights.Remove(e.Id);
                 else
                 {
-                    float ek = Tween.EaseInOut(k);
+                    float ek = Ease.InOut(k);
                     x = Mathf.Lerp(f.x, x, ek);
                     y = Mathf.Lerp(f.y, y, ek);
                     spin = 360f * ek; // GG-T2438: one spin to the right as it slides
@@ -879,7 +879,7 @@ namespace Convergence.App
             if (tucked && tapArrowFrom == icon) ClearTapArrow();
             // GG-T1071: a pushback spins the diamond. GG-T3121: in its own plane, whole and face up throughout: a turn about
             // its Y axis passed edge-on, a sliver that read as nothing.
-            if (pushSlides.TryGetValue(e.Id, out var ps) && trayK <= 0f) spin = ps.turns * 360f * PushEase(ps.k);
+            if (pushSlides.TryGetValue(e.Id, out var ps) && trayK <= 0f) spin = ps.turns * 360f * Ease.Cubic(Mathf.Clamp01(ps.k));
             icon.style.rotate = new Rotate(spin);
             icon.style.scale = new Scale(new Vector2(scale, scale));
             iconScaleNow[e.Id] = scale;
@@ -893,11 +893,10 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T1071: a pushback's deceleration (cubic ease-out), shared by the slide and the spin so both settle together.</summary>
-        private static float PushEase(float k) { float r = 1f - Mathf.Clamp01(k); return 1f - r * r * r; }
 
         /// <summary>GG-T1071: an icon mid-pushback is drawn eased from where it was toward its live u.</summary>
         private float SlideU(int id, float u) =>
-            pushSlides.TryGetValue(id, out var ps) ? Mathf.LerpUnclamped(ps.fromU, u, PushEase(ps.k)) : u;
+            pushSlides.TryGetValue(id, out var ps) ? Mathf.LerpUnclamped(ps.fromU, u, Ease.Cubic(Mathf.Clamp01(ps.k))) : u;
 
         /// <summary>
         /// GG-T1071: every pushback (a Pushback, a knockback delay, a staggered cast, any effect that moves an icon later)
@@ -973,7 +972,7 @@ namespace Convergence.App
             if (!recoverView.TryGetValue(entryId, out var r)) yield break;
             yield return Tween.Run(Timing.Standard, k =>
             {
-                int add = Mathf.RoundToInt(ticks * Tween.EaseOut(k));
+                int add = Mathf.RoundToInt(ticks * Ease.Out(k));
                 if (recoverView.ContainsKey(entryId)) recoverView[entryId] = (r.left + add, r.total + add);
                 ringFlash[entryId] = 1f - k * k;
                 if (lastAt != null) LayoutIcons(lastAt);

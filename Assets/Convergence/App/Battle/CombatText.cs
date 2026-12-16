@@ -281,7 +281,7 @@ namespace Convergence.App
             yield return Tween.Run(0.5f, k =>
             {
                 e.style.opacity = 1f - k;
-                if (!calm) e.style.top = top - Space.S24 * Tween.EaseOut(k);
+                if (!calm) e.style.top = top - Space.S24 * Ease.Out(k);
             });
             e.RemoveFromHierarchy();
         }
@@ -464,7 +464,7 @@ namespace Convergence.App
                     float rise = calm ? 30f : 90f;
                     yield return Tween.Run(d, k =>
                     {
-                        l.style.top = rest - rise * Tween.EaseOut(k);
+                        l.style.top = rest - rise * Ease.Out(k);
                         l.style.opacity = k < 0.6f ? 1f : 1f - (k - 0.6f) / 0.4f;
                         float sc = calm ? 1f : k < 0.15f ? 0.6f + k / 0.15f * 0.5f : 1.1f - 0.1f * Mathf.Min(1, (k - 0.15f) * 4);
                         l.style.scale = new Scale(Vector2.one * sc);

@@ -112,14 +112,14 @@ namespace Convergence.App
                 {
                     float peak = featured ? 1.2f : 1.12f;
                     yield return Tween.Run(featured ? Timing.Emphasis : Timing.Standard,
-                        k => thumb.style.scale = new Scale(Vector2.one * (k < 0.7f ? k / 0.7f * peak : peak - (peak - 1f) * (k - 0.7f) / 0.3f)), Tween.EaseOut);
+                        k => thumb.style.scale = new Scale(Vector2.one * (k < 0.7f ? k / 0.7f * peak : peak - (peak - 1f) * (k - 0.7f) / 0.3f)), Ease.Out);
                 }
                 thumb.style.scale = new Scale(Vector2.one);
                 if (featured)
                 {
                     app.Audio.Sfx("battle.victory");
                     app.Audio.Sfx("battle.warcry", 0.6f);
-                    if (!calm) yield return Tween.Run(Timing.Dramatic, k => veil.style.backgroundColor = Color.Lerp(Palette.Gold.WithA(0.55f), dim, k), Tween.EaseOut);
+                    if (!calm) yield return Tween.Run(Timing.Dramatic, k => veil.style.backgroundColor = Color.Lerp(Palette.Gold.WithA(0.55f), dim, k), Ease.Out);
                 }
                 else app.Audio.Sfx(isNew ? "battle.powerup" : "ui.diamond", isNew ? 0.7f : 0.6f);
                 yield return Tween.Run(Timing.Quick, k => badge.style.opacity = name.style.opacity = role.style.opacity = k);

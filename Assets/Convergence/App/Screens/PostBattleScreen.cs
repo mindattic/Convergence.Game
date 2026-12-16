@@ -743,7 +743,7 @@ namespace Convergence.App
                 {
                     row.style.opacity = k;
                     if (!calm) row.style.translate = new Translate(Mathf.Lerp(-40f, 0f, k), 0);
-                }, Tween.EaseOut);
+                }, Ease.Out);
                 if (up && !calm) yield return Tween.Pop(row, 1.12f, Timing.Emphasis);
                 yield return Tween.Wait(up ? Timing.Emphasis : Timing.Quick);
             }

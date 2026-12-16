@@ -102,7 +102,7 @@ namespace Convergence.App
                 gem.style.rotate = new Rotate(new Angle(t * 720f));
                 float k = 0.6f + 0.6f * t;
                 gem.style.scale = new Scale(new Vector3(k, k, 1f));
-            }, Tween.EaseInOut);
+            }, Ease.InOut);
             bool masterwork = res.Message != null && res.Message.StartsWith("★");
             app.Audio.Sfx(masterwork ? "battle.powerup" : "battle.clang");
             text.text = res.Message;

@@ -119,8 +119,8 @@ namespace Convergence.App
             {
                 moved = moved.Count,
                 icons = moved.Select(m => new { id = m.id, from = m.from, to = m.to, turns = PushTurns(m.from, m.to),
-                    deg = k < 0f ? -1f : PushTurns(m.from, m.to) * 360f * PushEase(Mathf.Clamp01(k)),
-                    u = k < 0f ? -1f : Mathf.LerpUnclamped(m.from, m.to, PushEase(Mathf.Clamp01(k))) }).ToList(),
+                    deg = k < 0f ? -1f : PushTurns(m.from, m.to) * 360f * Ease.Cubic(Mathf.Clamp01(k)),
+                    u = k < 0f ? -1f : Mathf.LerpUnclamped(m.from, m.to, Ease.Cubic(Mathf.Clamp01(k))) }).ToList(),
             };
         }
 
@@ -152,7 +152,7 @@ namespace Convergence.App
             {
                 ApplyTempoLook(t.Net, t.Net == 0 ? 1f - k : k);
                 tempoLabel.style.scale = new Scale(Vector2.one * Mathf.Lerp(1.3f, 1f, k));
-            }, Tween.EaseOut);
+            }, Ease.Out);
             ApplyTempoLook(t.Net, 1f);
         }
     }

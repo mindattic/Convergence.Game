@@ -200,7 +200,7 @@ namespace Convergence.App
                 }, null, foot).name = "variant-cancel";
             }
             app.Audio.Sfx(joining ? "camp.summon" : "ui.select", joining ? 0.7f : 0.6f);
-            app.StartCoroutine(Tween.Run(Timing.Standard, k => veil.style.opacity = k, Tween.EaseOut));
+            app.StartCoroutine(Tween.Run(Timing.Standard, k => veil.style.opacity = k, Ease.Out));
         }
 
         /// <summary>The chosen card pops, then the veil fades out and <paramref name="then"/> runs.</summary>

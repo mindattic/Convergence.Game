@@ -276,12 +276,12 @@ namespace Convergence.App
                 dim.style.opacity = 0.5f * fade;
                 foreach (var band in bands) band.style.opacity = fade;
                 // Board camera: slow push-in on the pincer with a hand-held drift.
-                float zoom = 1f + 0.14f * Tween.Back(Mathf.Clamp01(elapsed / 0.35f));
+                float zoom = 1f + 0.14f * Ease.Back(Mathf.Clamp01(elapsed / 0.35f));
                 float sx = (Mathf.PerlinNoise(camSeed, elapsed * 1.6f) - 0.5f) * 18f;
                 float sy = (Mathf.PerlinNoise(camSeed + 7f, elapsed * 1.6f) - 0.5f) * 18f;
                 cam.style.scale = new Scale(new Vector2(zoom, zoom));
                 cam.style.translate = new Translate(sx, sy);
-                cam.style.rotate = new Rotate(camTwist * Tween.EaseOut(Mathf.Clamp01(elapsed / 0.35f)) + (Mathf.PerlinNoise(camSeed + 13f, elapsed * 1.1f) - 0.5f) * 1.2f);
+                cam.style.rotate = new Rotate(camTwist * Ease.Out(Mathf.Clamp01(elapsed / 0.35f)) + (Mathf.PerlinNoise(camSeed + 13f, elapsed * 1.1f) - 0.5f) * 1.2f);
                 flash.style.opacity = Mathf.Clamp01(1f - elapsed / 0.12f) * 0.7f;
                 foreach (var s in shots)
                 {
@@ -316,7 +316,7 @@ namespace Convergence.App
             float r0 = cam.resolvedStyle.rotate.angle.value;
             yield return Tween.Run(Timing.Standard, k =>
             {
-                float e = Tween.EaseInOut(k);
+                float e = Ease.InOut(k);
                 float s = Mathf.Lerp(s0, 1f, e);
                 cam.style.scale = new Scale(new Vector2(s, s));
                 cam.style.translate = new Translate(t0.x * (1f - e), t0.y * (1f - e));
@@ -346,7 +346,7 @@ namespace Convergence.App
         {
             var from = BoardView.CenterOf(e.From); var to = BoardView.CenterOf(e.To);
             App.Audio.Sfx("battle.slide", 0.6f, 1.3f);
-            yield return Tween.Run(Timing.Standard, k => board.PlaceAmp(Vector2.Lerp(from, to, Tween.EaseOut(k))));
+            yield return Tween.Run(Timing.Standard, k => board.PlaceAmp(Vector2.Lerp(from, to, Ease.Out(k))));
             board.SyncAmplifier(e.To);
             var by = State.UnitById(e.ByUnitId);
             if (by != null) Feed($"{by.Name} shoved the amplifier", Palette.Vfx.Shove);
@@ -359,7 +359,7 @@ namespace Convergence.App
             var from = BoardView.PickupPos(e.From); var to = BoardView.PickupPos(e.To);
             v.userData = e.To;
             App.Audio.Sfx("battle.slide", 0.6f, 1.5f);
-            yield return Tween.Run(Timing.Standard, k => { var p = Vector2.Lerp(from, to, Tween.EaseOut(k)); v.style.left = p.x; v.style.top = p.y; });
+            yield return Tween.Run(Timing.Standard, k => { var p = Vector2.Lerp(from, to, Ease.Out(k)); v.style.left = p.x; v.style.top = p.y; });
             BoardView.PlacePickup(v, e.To);
         }
 
@@ -374,7 +374,7 @@ namespace Convergence.App
             yield return Tween.Run(Timing.Standard, k =>
             {
                 board.Lines.Rings.Clear(); board.Lines.Ring(at, 40f + 160f * k, Palette.Vfx.AmpRing.WithA(1f - k), 12f);
-                if (!ReduceMotion) board.SetAmpCharge(Mathf.Lerp(e.ChargeBefore, e.ChargeAfter, Tween.EaseOut(k)));
+                if (!ReduceMotion) board.SetAmpCharge(Mathf.Lerp(e.ChargeBefore, e.ChargeAfter, Ease.Out(k)));
             });
             board.Lines.Rings.Clear(); board.Lines.MarkDirtyRepaint();
             board.SetAmpCharge(e.ChargeAfter);
