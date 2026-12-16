@@ -362,6 +362,16 @@ namespace Convergence.App
 
         private static string Range(int a, int b) => a == b ? a.ToString() : $"{a}–{b}";
 
+        /// <summary>A previewed target's damage, healing and KO chance, as the parts of an outcome line.</summary>
+        private static List<string> OutcomeParts(OutcomeTarget t)
+        {
+            var parts = new List<string>();
+            if (t.DamageMax > 0) parts.Add(Palette.Tag($"−{Range(t.DamageMin, t.DamageMax)}", Palette.Bad));
+            if (t.HealMax > 0) parts.Add(Palette.Tag($"+{Range(t.HealMin, t.HealMax)}", Palette.Good));
+            if (t.KillChance > 0f) parts.Add(t.KillChance >= 1f ? "KO" : $"KO {Mathf.RoundToInt(t.KillChance * 100)}%");
+            return parts;
+        }
+
         /// <summary>One line per unit the pending pick would touch: damage or heal range, KO chance, statuses, mana.</summary>
         private void OutcomeLines(VisualElement parent, AbilityDef a)
         {
@@ -375,10 +385,7 @@ namespace Convergence.App
                 var u = State.UnitById(t.UnitId);
                 if (u == null || (t.DamageMax == 0 && t.HealMax == 0 && t.StatusChance.Count == 0)) continue;
                 if (++shown > 3) break;
-                var parts = new List<string>();
-                if (t.DamageMax > 0) parts.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Palette.Bad)}>−{Range(t.DamageMin, t.DamageMax)}</color>");
-                if (t.HealMax > 0) parts.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Palette.Good)}>+{Range(t.HealMin, t.HealMax)}</color>");
-                if (t.KillChance > 0f) parts.Add(t.KillChance >= 1f ? "KO" : $"KO {Mathf.RoundToInt(t.KillChance * 100)}%");
+                var parts = OutcomeParts(t);
                 foreach (var kv in t.StatusChance)
                     parts.Add($"{App.Content.TryBuff(kv.Key)?.Name ?? kv.Key}{(kv.Value < 1f ? $" {Mathf.RoundToInt(kv.Value * 100)}%" : "")}");
                 // Each value stays whole on its line: a damage range or a status name never breaks (GG-T1903).

@@ -222,7 +222,7 @@ namespace Convergence.App
                 case "white": return Palette.White;
                 case "element": return Palette.Element(element);
             }
-            return t != null && ColorUtility.TryParseHtmlString(t, out var c) ? c : fallback;
+            return Palette.Hex(t, fallback);
         }
 
         // ---- Motions ----------------------------------------------------------------------------------------------------

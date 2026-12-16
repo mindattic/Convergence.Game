@@ -25,8 +25,6 @@ namespace Convergence.App
         private static float spaceEm = 0.27f;
         private static bool spaceMeasured;
 
-        public static string TermHex => ColorUtility.ToHtmlStringRGB(Palette.Term);
-
         /// <summary>
         /// Renders <paramref name="text"/> in <paramref name="classes"/>. <paramref name="tappable"/> false draws the terms
         /// highlighted but inert (inside a hold card, which closes on release anyway).
@@ -178,9 +176,8 @@ namespace Convergence.App
         {
             if (!Glossary.HasTerms(text)) return text;
             var sb = new System.Text.StringBuilder();
-            string hex = TermHex;
             foreach (var r in Glossary.Parse(text))
-                sb.Append(r.IsTerm ? $"<color=#{hex}>{r.Text}</color>" : r.Text);
+                sb.Append(r.IsTerm ? Palette.Tag(r.Text, Palette.Term) : r.Text);
             return sb.ToString();
         }
     }

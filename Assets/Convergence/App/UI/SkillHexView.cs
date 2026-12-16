@@ -399,7 +399,7 @@ namespace Convergence.App
             {
                 var a = centre + corners[k] * BoardRadius;
                 var b = centre + corners[(k + 1) % 6] * BoardRadius;
-                p.fillColor = WithAlpha(statColors[k], 0.035f);
+                p.fillColor = AlphaTimes(statColors[k], 0.035f);
                 p.BeginPath();
                 p.MoveTo(centre); p.LineTo(a); p.LineTo(b); p.ClosePath();
                 p.Fill();
@@ -409,13 +409,13 @@ namespace Convergence.App
             }
 
             // Lattice links, one stroked path per brightness: ability spokes, then passive-to-passive.
-            StrokeLinks(p, true, WithAlpha(Muted, 0.13f));
-            StrokeLinks(p, false, WithAlpha(Muted, 0.06f));
+            StrokeLinks(p, true, AlphaTimes(Muted, 0.13f));
+            StrokeLinks(p, false, AlphaTimes(Muted, 0.06f));
 
             // Trail: Start path in hot, bought nodes in accent (each link with a bought end), the preview in fg.
-            var hot = new ShapeStyle { Width = 4f, Fill = WithAlpha(Hot, 0.9f) };
-            var acc = new ShapeStyle { Width = 4f, Fill = WithAlpha(Accent, 0.9f) };
-            var pv = new ShapeStyle { Width = 2f, Fill = WithAlpha(Fg, 0.9f) };
+            var hot = new ShapeStyle { Width = 4f, Fill = AlphaTimes(Hot, 0.9f) };
+            var acc = new ShapeStyle { Width = 4f, Fill = AlphaTimes(Accent, 0.9f) };
+            var pv = new ShapeStyle { Width = 2f, Fill = AlphaTimes(Fg, 0.9f) };
             foreach (var pt in start)
                 foreach (var nb in Board.Neighbors(pt))
                     if (start.Contains(nb) && Less(pt, nb)) Shapes.Bar(p, PositionOf(pt), PositionOf(nb), hot);
@@ -469,7 +469,7 @@ namespace Convergence.App
             // GG-T2852: the frontier (buyable next) ringed in accent just outside each node.
             if (frontier.Count > 0)
             {
-                var fr = new ShapeStyle { Width = 2f, Fill = WithAlpha(Accent, 0.85f) };
+                var fr = new ShapeStyle { Width = 2f, Fill = AlphaTimes(Accent, 0.85f) };
                 foreach (var pt in frontier)
                 {
                     if (!Board.Contains(pt)) continue;
@@ -482,7 +482,7 @@ namespace Convergence.App
             // GG-T2861: planned nodes (the shopping list) in a broken gold ring, outside the frontier's ring.
             if (planned.Count > 0)
             {
-                var pl = new ShapeStyle { Width = 2.5f, Fill = WithAlpha(Palette.Gold, 0.95f) };
+                var pl = new ShapeStyle { Width = 2.5f, Fill = AlphaTimes(Palette.Gold, 0.95f) };
                 foreach (var pt in planned)
                 {
                     if (!Board.Contains(pt)) continue;
@@ -497,7 +497,7 @@ namespace Convergence.App
             if (pressed)
                 Shapes.Ring(p, PositionOf(selected.Value) + new Vector2(0f, 1.5f), AbilityRadius + 5f, new ShapeStyle { Width = 2f, Fill = Hot });
             if (Hovered.HasValue && !Hovered.Equals(selected))
-                Shapes.Ring(p, PositionOf(Hovered.Value), AbilityRadius + 3f, new ShapeStyle { Width = 1.5f, Fill = WithAlpha(Fg, 0.6f) });
+                Shapes.Ring(p, PositionOf(Hovered.Value), AbilityRadius + 3f, new ShapeStyle { Width = 1.5f, Fill = AlphaTimes(Fg, 0.6f) });
         }
 
         private void StrokeLinks(Painter2D p, bool abilitySpokes, Color color)
@@ -531,7 +531,7 @@ namespace Convergence.App
                 p.fillColor = col;
                 p.Fill();
             }
-            p.strokeColor = inPreview ? Fg : own ? col : WithAlpha(col, 0.45f);
+            p.strokeColor = inPreview ? Fg : own ? col : AlphaTimes(col, 0.45f);
             p.lineWidth = 1f;
             p.Stroke();
         }
@@ -546,6 +546,6 @@ namespace Convergence.App
 
         private static bool Less((int Q, int R) a, (int Q, int R) b) => a.Q < b.Q || (a.Q == b.Q && a.R < b.R);
 
-        private static Color WithAlpha(Color c, float a) { c.a *= a; return c; }
+        private static Color AlphaTimes(Color c, float k) { c.a *= k; return c; }
     }
 }

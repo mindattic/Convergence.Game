@@ -269,11 +269,11 @@ namespace Convergence.App
             if (meter != null) { var m = Line(head, meter, "t-caption", a.Kind == AbilityKind.Spell ? Palette.Mana : Palette.Gold); m.name = "ability-state"; }
 
             var does = new List<string>();
-            if (a.BaseDamage > 0) does.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Palette.ElementText(a.DamageType))}>{a.BaseDamage} {a.DamageType} damage</color> (before stats)"
+            if (a.BaseDamage > 0) does.Add(Palette.Tag($"{a.BaseDamage} {a.DamageType} damage", Palette.ElementText(a.DamageType)) + " (before stats)"
                 + (a.Kind == AbilityKind.Item ? "" : $"; hits harder with {Convergence.Core.Rules.Formulas.PowerStatId(a)}")); // GG-T2968: its Skill Hex wedge's stat
             if (a.BaseHeal > 0) does.Add(a.Revives ? $"Revives a fallen ally with {a.BaseHeal} HP" : $"Heals {a.BaseHeal} (before stats)");
             if (!string.IsNullOrEmpty(a.ApplyBuff) && GameApp.I?.Content?.TryBuff(a.ApplyBuff) is BuffDef bd)
-                does.Add($"{(a.ApplyBuffChance < 1f ? $"{Mathf.RoundToInt(a.ApplyBuffChance * 100)}% to apply" : "Applies")} {TermOf(bd.Name)}: {Ui.BuffEffect(bd)}");
+                does.Add($"{(a.ApplyBuffChance < 1f ? $"{Mathf.RoundToInt(a.ApplyBuffChance * 100)}% to apply" : "Applies")} {TermOf(bd.Name)}: {KeywordText.Buff(bd)}");
             if (a.Knockback > 0) does.Add($"Knocks back {a.Knockback} tiles");
             if (a.Pull > 0) does.Add($"Pulls {a.Pull} tiles toward the caster");
             if (a.SwapsPlaces) does.Add("Swaps places with the target");
@@ -357,7 +357,7 @@ namespace Convergence.App
             var c = Ui.El("col grow", row);
             Line(c, d.Name, "t-h3 t-heavy");
             Line(c, d.Kind == BuffKind.Buff ? "Buff" : "Debuff", "t-caption", d.Kind == BuffKind.Buff ? Palette.Good : Palette.Bad);
-            var what = Line(body, char.ToUpper(Ui.BuffEffect(d)[0]) + Ui.BuffEffect(d).Substring(1), "t-body");
+            var what = Line(body, char.ToUpper(KeywordText.Buff(d)[0]) + KeywordText.Buff(d).Substring(1), "t-body");
             what.style.marginTop = Space.S16;
             string unit = d.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s";
             Line(body, remaining >= 0 ? $"{remaining} {unit} left" : $"Lasts {d.Duration} {unit}", "t-caption", Palette.TextDim);
@@ -436,7 +436,7 @@ namespace Convergence.App
                 var pip = Ui.NoTip(Ui.StatusPip(b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter, col, 40, r),
                     "the line beside it names the status as a glossary term and says what it does (GG-T2789)");
                 pip.style.marginRight = Space.S8;
-                var t = GlossaryText.Create($"{TermOf(b.Def.Name)} — {Ui.BuffEffect(b.Def)}{(b.Def.EndsOnAction ? "" : $" ({b.Remaining} left)")}", "t-caption", r, false);
+                var t = GlossaryText.Create($"{TermOf(b.Def.Name)} — {KeywordText.Buff(b.Def)}{(b.Def.EndsOnAction ? "" : $" ({b.Remaining} left)")}", "t-caption", r, false);
                 t.style.flexShrink = 1;
             }
             return true;
@@ -518,7 +518,7 @@ namespace Convergence.App
             if (buff != null)
             {
                 string unit = buff.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s";
-                var n = Line(body, $"{char.ToUpper(Ui.BuffEffect(buff)[0])}{Ui.BuffEffect(buff).Substring(1)} · lasts {buff.Duration} {unit}", "t-caption", Palette.TextDim);
+                var n = Line(body, $"{char.ToUpper(KeywordText.Buff(buff)[0])}{KeywordText.Buff(buff).Substring(1)} · lasts {buff.Duration} {unit}", "t-caption", Palette.TextDim);
                 n.style.marginTop = Space.S8;
             }
             else if (e.LinkKind == GlossaryLinkKind.Ability && db?.TryAbility(e.LinkId) is AbilityDef la)

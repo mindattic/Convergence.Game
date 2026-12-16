@@ -202,8 +202,7 @@ namespace Convergence.App
             }
             bool crit = d.Hit == HitKind.Critical;
             var style = StyleOf(d.Type);
-            // A crit or a quarter of the target's HP hits one tier harder than the action's own (POL-E5).
-            var tier = Vfx.TierDef(crit || d.Amount >= t.MaxHp * 0.25f ? Bump(hitTier) : hitTier);
+            var tier = Vfx.TierDef(crit || d.Amount >= t.MaxHp * BigHitShare ? Bump(hitTier) : hitTier);
             var src = State.UnitById(d.SourceId);
             // GG-T3134: a unit-dealt hit draws its weapon's (or natural attack's) hit-fx profile from the attacker, and its
             // physical sound comes from the same resolve; a magic weapon's elemental strike draws its Burst in the hit's
@@ -300,6 +299,10 @@ namespace Convergence.App
             v.Dead = true;
             yield return Tween.Wait(Timing.Quick);
         }
+
+        /// <summary>A hit for at least this share of the target's max HP, like a crit, plays one VFX tier harder than the
+        /// action's own (POL-E5).</summary>
+        private const float BigHitShare = 0.25f;
 
         // Tuned from GridGame2026's per-frame Portrait3D dissolve at 60 fps: alpha 196/255 minus 1% a frame
         // (about 1.3 s), scale ×0.99 a frame, jittering up to ±1/12 tile around its start point.

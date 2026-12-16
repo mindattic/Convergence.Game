@@ -283,9 +283,7 @@ namespace Convergence.App
         {
             float f = max <= 0 ? 0 : Mathf.Clamp01(hp / (float)max);
             HpFraction = f;
-            HpFill.style.width = Length.Percent(f * 100f);
-            HpFill.EnableInClassList("gauge-fill--mid", f <= 0.5f && f > 0.25f);
-            HpFill.EnableInClassList("gauge-fill--low", f <= 0.25f);
+            Ui.SetGaugeFill(HpFill, f);
         }
 
         private readonly List<(string icon, string letter, Color color, float frac)> statuses = new List<(string, string, Color, float)>();

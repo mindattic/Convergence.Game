@@ -170,18 +170,9 @@ namespace Convergence.App
         /// <summary>The stat icon for a short stat name (STR, VIT, AGI, SPD, INT, WIS, LCK, HP); null for anything else.</summary>
         public static string Stat(string abbr)
         {
-            switch (abbr)
-            {
-                case "STR": return "stat-strength";
-                case "VIT": return "stat-vitality";
-                case "AGI": return "stat-agility";
-                case "SPD": return "stat-speed";
-                case "INT": return "stat-intelligence";
-                case "WIS": return "stat-wisdom";
-                case "LCK": return "stat-luck";
-                case "HP": return "stat-hp";
-                default: return null;
-            }
+            if (abbr == "HP") return "stat-hp";
+            var name = Stats.Ids.FirstOrDefault(s => s.Id == abbr).Name;
+            return name == null ? null : "stat-" + name.ToLowerInvariant();
         }
 
         /// <summary>The item category icon of an equipment slot: weapon, armor or accessory.</summary>

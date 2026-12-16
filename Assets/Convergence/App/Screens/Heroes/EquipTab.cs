@@ -93,8 +93,7 @@ namespace Convergence.App
             var grid = Ui.El("row", cmp);
             grid.style.flexWrap = Wrap.Wrap;
             void Cell(string n, float a, float b) { var c = Ui.El("row", grid); c.style.width = Length.Percent(25); HeroIcons.StatLabel(n, c, HeroIcons.StatColumn); Ui.Caption(Ui.Delta(a, b), c); }
-            Cell("STR", now.Strength, then.Strength); Cell("VIT", now.Vitality, then.Vitality); Cell("AGI", now.Agility, then.Agility); Cell("SPD", now.Speed, then.Speed);
-            Cell("INT", now.Intelligence, then.Intelligence); Cell("WIS", now.Wisdom, then.Wisdom); Cell("LCK", now.Luck, then.Luck);
+            foreach (var (id, _) in Stats.Ids) Cell(id, now.Get(id), then.Get(id));
             var curItem = C.TryItem(curId);
             var thenItem = C.TryItem(thenId);
             if (!string.IsNullOrEmpty(curItem?.PassiveName) || (!string.IsNullOrEmpty(thenItem?.PassiveName) && thenId != curId))

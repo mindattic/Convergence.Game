@@ -254,7 +254,7 @@ namespace Convergence.App
 
         private static Color LiquidFor(AbilityDef a)
         {
-            if (a.BaseDamage > 0) return ColorFor(a.DamageType);
+            if (a.BaseDamage > 0) return Palette.Element(a.DamageType);
             if (a.GrantsMana100s > 0) return Art.Mana;
             if (a.RemovesDebuffs || a.RemovesBuff != null) return Palette.Vfx.Purge;
             if (a.Revives) return Palette.Gold;

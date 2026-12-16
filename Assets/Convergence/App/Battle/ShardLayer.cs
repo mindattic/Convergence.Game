@@ -399,9 +399,9 @@ namespace Convergence.App
                     {
                         // The bowl: scorched near-black, deepest at the entry; its far wall faces us and catches the light.
                         float depth = 1f - r / 0.62f;
-                        col = Mix(new Color(0.08f, 0.06f, 0.05f), new Color(0.13f, 0.1f, 0.08f), n);
+                        col = Color.Lerp(new Color(0.08f, 0.06f, 0.05f), new Color(0.13f, 0.1f, 0.08f), n);
                         float wall = Mathf.SmoothStep(0.3f, 0.62f, r) * (dy < 0f ? 1f : 0.25f);
-                        col = Mix(col, new Color(0.27f, 0.2f, 0.15f), wall * (0.5f + 0.5f * n2));
+                        col = Color.Lerp(col, new Color(0.27f, 0.2f, 0.15f), wall * (0.5f + 0.5f * n2));
                         col *= Mathf.Lerp(1f, 0.45f, depth * depth);
                         alpha = 1f;
                     }
@@ -409,7 +409,7 @@ namespace Convergence.App
                     {
                         // The lip: earth thrown up and torn, lit along its crest, shadowed on its outer foot.
                         float t = (r - 0.62f) / 0.26f, crest = Mathf.Sin(t * Mathf.PI);
-                        col = Mix(new Color(0.14f, 0.1f, 0.08f), new Color(0.45f, 0.36f, 0.27f), crest * (0.45f + 0.55f * n) * (dy < 0f ? 0.8f : 1f));
+                        col = Color.Lerp(new Color(0.14f, 0.1f, 0.08f), new Color(0.45f, 0.36f, 0.27f), crest * (0.45f + 0.55f * n) * (dy < 0f ? 0.8f : 1f));
                         if (t > 0.8f) col *= 0.7f;
                         alpha = 1f;
                     }
@@ -419,7 +419,7 @@ namespace Convergence.App
                         float t = (r - 0.88f) / 0.47f;
                         float ray = Mathf.PerlinNoise(s2 + th * 4.5f, s3);
                         alpha = Mathf.Pow(1f - t, 1.6f) * Mathf.Clamp01(0.3f + 1.1f * ray) * (0.6f + 0.4f * n2);
-                        col = Mix(new Color(0.12f, 0.09f, 0.07f), new Color(0.24f, 0.18f, 0.13f), n);
+                        col = Color.Lerp(new Color(0.12f, 0.09f, 0.07f), new Color(0.24f, 0.18f, 0.13f), n);
                     }
                     else { col = Color.clear; alpha = 0f; }
                     int i = (H - 1 - y) * W + x; // texture rows run bottom-up
@@ -443,7 +443,7 @@ namespace Convergence.App
                     float dx = (x + 0.5f - W * 0.5f) / Rx, dy = (y + 0.5f - H * 0.5f) / Ry;
                     float band = Mathf.Clamp01(1f - Mathf.Abs(dy - 0.04f) / 0.16f) * Mathf.Clamp01((0.78f - Mathf.Abs(dx)) / 0.12f);
                     float n = Mathf.PerlinNoise(s1 + x * 0.15f, s3 + y * 0.3f);
-                    var col = Mix(new Color(0.07f, 0.055f, 0.045f), new Color(0.16f, 0.12f, 0.09f), n);
+                    var col = Color.Lerp(new Color(0.07f, 0.055f, 0.045f), new Color(0.16f, 0.12f, 0.09f), n);
                     col.a = Mathf.Clamp01(band * (0.7f + 0.6f * n));
                     pile[(H - 1 - y) * W + x] = col;
                 }
@@ -459,7 +459,7 @@ namespace Convergence.App
             for (int i = 0; i < glowCol.Length; i++)
             {
                 float v = seam[i];
-                var c = Mix(blue, Color.white, Mathf.Clamp01((v - 0.6f) * 2.5f));
+                var c = Color.Lerp(blue, Color.white, Mathf.Clamp01((v - 0.6f) * 2.5f));
                 c.a = Mathf.Clamp01(v);
                 glowCol[i] = c;
             }
@@ -518,7 +518,7 @@ namespace Convergence.App
             float cy = H * 0.5f + (float.IsNaN(u) ? Mathf.Sin(a) * rr : v) * Ry;
             int facets = 3 + rng.Next(3);
             float phase = (float)rng.NextDouble() * 6.28f;
-            var rock = crystal ? new Color(0.62f, 0.78f, 1f) : Mix(new Color(0.22f, 0.17f, 0.13f), new Color(0.38f, 0.31f, 0.24f), (float)rng.NextDouble());
+            var rock = crystal ? new Color(0.62f, 0.78f, 1f) : Color.Lerp(new Color(0.22f, 0.17f, 0.13f), new Color(0.38f, 0.31f, 0.24f), (float)rng.NextDouble());
             int r = Mathf.CeilToInt(size * 1.3f);
             for (int y = (int)cy - r; y <= (int)cy + r; y++)
                 for (int x = (int)cx - r; x <= (int)cx + r; x++)
@@ -535,8 +535,6 @@ namespace Convergence.App
                     px[(H - 1 - y) * W + x] = c;
                 }
         }
-
-        private static Color Mix(Color a, Color b, float k) => Color.Lerp(a, b, k);
 
         private static Texture2D Tex(Color[] px, string name)
         {

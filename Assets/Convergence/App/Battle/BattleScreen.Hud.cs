@@ -425,9 +425,7 @@ namespace Convergence.App
             }
             if (bv == null || Mathf.Approximately(bv.HpFraction, bossBarFraction)) return;
             float f = bossBarFraction = bv.HpFraction;
-            bossHpFill.style.width = Length.Percent(f * 100f);
-            bossHpFill.EnableInClassList("gauge-fill--mid", f <= 0.5f && f > 0.25f);
-            bossHpFill.EnableInClassList("gauge-fill--low", f <= 0.25f);
+            Ui.SetGaugeFill(bossHpFill, f);
         }
 
         /// <summary>Linger effect (bible §6.2 stage 4): units carrying a strong status glow its color.</summary>
@@ -654,7 +652,7 @@ namespace Convergence.App
             {
                 var pip = StatusRow(col, b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter,
                     Palette.Hex(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff),
-                    b.Def.Name, $"{Ui.BuffEffect(b.Def)} ({b.Remaining} {(b.Def.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s")} left)");
+                    b.Def.Name, $"{KeywordText.Buff(b.Def)} ({b.Remaining} {(b.Def.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s")} left)");
                 AttachStatusInspect(pip, u.Id, b.Def, b.Remaining);
             }
         }

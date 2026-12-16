@@ -34,9 +34,11 @@ namespace Convergence.App
         {
             var parts = new List<string>();
             var s = i.Stats;
-            void P(string n, float v) { if (Math.Abs(v) > 0.01f) parts.Add($"{n} {(v > 0 ? "+" : "")}{v:0}"); }
-            P("STR", s.Strength); P("VIT", s.Vitality); P("AGI", s.Agility); P("SPD", s.Speed);
-            P("INT", s.Intelligence); P("WIS", s.Wisdom); P("LCK", s.Luck);
+            foreach (var (id, _) in Stats.Ids)
+            {
+                float v = s.Get(id);
+                if (Math.Abs(v) > 0.01f) parts.Add($"{id} {(v > 0 ? "+" : "")}{v:0}");
+            }
             if (i.BaseDamage > 0) parts.Add($"ATK +{i.BaseDamage}");
             if (i.BaseHealing > 0) parts.Add($"Heals {i.BaseHealing}");
             if (i.Durability > 0) parts.Add($"Durability {i.Durability}");

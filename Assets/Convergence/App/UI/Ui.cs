@@ -799,13 +799,18 @@ namespace Convergence.App
             return g;
         }
 
-        public static void SetGauge(VisualElement gauge, float frac)
+        /// <summary>A gauge at or under this share reads as mid (gauge-fill--mid) or low (gauge-fill--low).</summary>
+        public const float GaugeMid = 0.5f, GaugeLow = 0.25f;
+
+        public static void SetGauge(VisualElement gauge, float frac) => SetGaugeFill(gauge.Q("fill"), frac);
+
+        /// <summary>Sizes a gauge's fill to <paramref name="frac"/> (clamped to 0..1) and marks it mid or low.</summary>
+        public static void SetGaugeFill(VisualElement fill, float frac)
         {
-            var f = gauge.Q("fill");
             frac = Mathf.Clamp01(frac);
-            f.style.width = Length.Percent(frac * 100f);
-            f.EnableInClassList("gauge-fill--mid", frac <= 0.5f && frac > 0.25f);
-            f.EnableInClassList("gauge-fill--low", frac <= 0.25f);
+            fill.style.width = Length.Percent(frac * 100f);
+            fill.EnableInClassList("gauge-fill--mid", frac <= GaugeMid && frac > GaugeLow);
+            fill.EnableInClassList("gauge-fill--low", frac <= GaugeLow);
         }
 
         /// <summary>A framed card thumbnail: the class's baked thumbnail (<see cref="PortraitThumb"/>). Above
@@ -954,10 +959,6 @@ namespace Convergence.App
 
         public static string RarityClass(ItemRarity r) => "rarity-" + r;
 
-        /// <summary>Class blurbs mark their keywords as [word]; show them as highlighted words instead of raw brackets
-        /// (inert; <see cref="GlossaryText.Create"/> makes them tappable).</summary>
-        public static string Keywords(string text) => string.IsNullOrEmpty(text) ? "" : GlossaryText.Highlight(text);
-
         public static Color RoleColor(string role) => Palette.Role(role);
 
         /// <summary>The badge a domesticated monster wears in place of a hero role (GG-T303).</summary>
@@ -1007,19 +1008,17 @@ namespace Convergence.App
             return blurb.Length == 0 ? null : new GlossaryEntry { Id = "role-" + role.ToLowerInvariant(), Term = role, Text = blurb };
         }
 
+        /// <summary>The seven stats in two lines: STR to SPD, then INT to LCK.</summary>
         public static string StatLine(Stats s) =>
-            $"STR {s.Strength:0}  VIT {s.Vitality:0}  AGI {s.Agility:0}  SPD {s.Speed:0}\nINT {s.Intelligence:0}  WIS {s.Wisdom:0}  LCK {s.Luck:0}";
+            string.Join("  ", Stats.Ids.Take(4).Select(x => $"{x.Id} {s.Get(x.Id):0}")) + "\n"
+            + string.Join("  ", Stats.Ids.Skip(4).Select(x => $"{x.Id} {s.Get(x.Id):0}"));
 
         public static string Delta(float now, float then)
         {
             float d = then - now;
             if (Mathf.Abs(d) < 0.5f) return $"{then:0}";
-            return d > 0 ? $"{then:0} <color=#78EC96>▲{d:0}</color>" : $"{then:0} <color=#FF6E6E>▼{-d:0}</color>";
+            return d > 0 ? $"{then:0} {Palette.Tag($"▲{d:0}", Palette.Good)}" : $"{then:0} {Palette.Tag($"▼{-d:0}", Palette.Bad)}";
         }
-
-        /// <summary>What a buff does, in words, built from its mechanics so it never drifts from the numbers (GG-T907: the
-        /// one definition lives in Core, <see cref="Convergence.Core.Rules.KeywordText.Buff"/>, where the tests read it).</summary>
-        public static string BuffEffect(BuffDef d) => Convergence.Core.Rules.KeywordText.Buff(d);
 
         /// <summary>An enemy's kit in a few words (§14.4) — shown on its card and in the bestiary.</summary>
         public static string KitTraits(ContentDb c, ClassDef d)

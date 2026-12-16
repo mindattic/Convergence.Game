@@ -86,10 +86,7 @@ namespace Convergence.App
                 Delta(r, t - bb, statCol);
                 Ui.Name($"{t:0}", r).style.width = statCol;
             }
-            Stat("STR", baseStats.Strength, withBoard.Strength, eff.Strength); Stat("VIT", baseStats.Vitality, withBoard.Vitality, eff.Vitality);
-            Stat("AGI", baseStats.Agility, withBoard.Agility, eff.Agility); Stat("SPD", baseStats.Speed, withBoard.Speed, eff.Speed);
-            Stat("INT", baseStats.Intelligence, withBoard.Intelligence, eff.Intelligence); Stat("WIS", baseStats.Wisdom, withBoard.Wisdom, eff.Wisdom);
-            Stat("LCK", baseStats.Luck, withBoard.Luck, eff.Luck);
+            foreach (var (id, _) in Stats.Ids) Stat(id, baseStats.Get(id), withBoard.Get(id), eff.Get(id));
 
             BondsUi.TrustAndBonds(C, S, h.ClassId, sheet); // GG-T1299
 

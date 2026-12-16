@@ -179,9 +179,7 @@ namespace Convergence.App
             {
                 var u = State.UnitById(t.UnitId);
                 if (u == null || u.IsHero || (t.DamageMax <= 0 && t.PushMax <= 0f)) continue;
-                var parts = new List<string>();
-                if (t.DamageMax > 0) parts.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Palette.Bad)}>−{Range(t.DamageMin, t.DamageMax)}</color>");
-                if (t.KillChance > 0f) parts.Add(t.KillChance >= 1f ? "KO" : $"KO {Mathf.RoundToInt(t.KillChance * 100)}%");
+                var parts = OutcomeParts(t);
                 if (t.PushMax > 0f) parts.Add($"pushed back {Secs(t.PushMin, t.PushMax)}");
                 var row = Ui.El("row", parent);
                 row.name = "move-confirm-outcome";

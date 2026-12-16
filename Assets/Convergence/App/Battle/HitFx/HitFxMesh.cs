@@ -46,7 +46,6 @@ namespace Convergence.App
 
         private void Q(int a, int b, int c, int d) { T(a, b, c); T(a, c, d); }
 
-        private static Color A(Color c, float a) { c.a = Mathf.Clamp01(a); return c; }
 
         /// <summary>A tapered stroke through <paramref name="n"/> points: per point a width and an alpha; across it six
         /// columns run transparent glow edge, tint body, white-hot core, core, body, glow edge. <paramref name="glow"/> is the
@@ -60,12 +59,12 @@ namespace Convergence.App
                 var t = pts[Mathf.Min(i + 1, n - 1)] - pts[Mathf.Max(i - 1, 0)];
                 var nr = new Vector2(-t.y, t.x).normalized;
                 float h = w[i] * 0.5f, al = a[i];
-                V(pts[i] - nr * h * glow, A(body, 0f));
-                V(pts[i] - nr * h, A(body, al * body.a));
-                V(pts[i] - nr * h * 0.3f, A(hot, al));
-                V(pts[i] + nr * h * 0.3f, A(hot, al));
-                V(pts[i] + nr * h, A(body, al * body.a));
-                V(pts[i] + nr * h * glow, A(body, 0f));
+                V(pts[i] - nr * h * glow, body.WithA(0f));
+                V(pts[i] - nr * h, body.WithA(al * body.a));
+                V(pts[i] - nr * h * 0.3f, hot.WithA(al));
+                V(pts[i] + nr * h * 0.3f, hot.WithA(al));
+                V(pts[i] + nr * h, body.WithA(al * body.a));
+                V(pts[i] + nr * h * glow, body.WithA(0f));
             }
             for (int i = 0; i < n - 1; i++)
                 for (int k = 0; k < 5; k++)
@@ -80,9 +79,9 @@ namespace Convergence.App
         public void Fan(Vector2 c, Vector2[] pts, float[] a, int n, Color rim)
         {
             if (n < 2 || !Room(n + 1)) return;
-            int hub = V(c, A(rim, 0f));
+            int hub = V(c, rim.WithA(0f));
             int b0 = verts.Count;
-            for (int i = 0; i < n; i++) V(pts[i], A(rim, rim.a * a[i]));
+            for (int i = 0; i < n; i++) V(pts[i], rim.WithA(rim.a * a[i]));
             for (int i = 0; i < n - 1; i++) T(hub, b0 + i, b0 + i + 1);
         }
 
@@ -110,9 +109,9 @@ namespace Convergence.App
             {
                 float t = i * Mathf.PI * 2f / Segments;
                 var d = new Vector2(Mathf.Cos(t), Mathf.Sin(t) * squash);
-                V(c + d * Mathf.Max(0f, r - w), A(col, 0f));
+                V(c + d * Mathf.Max(0f, r - w), col.WithA(0f));
                 V(c + d * r, col);
-                V(c + d * (r + w), A(col, 0f));
+                V(c + d * (r + w), col.WithA(0f));
             }
             for (int i = 0; i < Segments; i++)
             {
@@ -131,7 +130,7 @@ namespace Convergence.App
             for (int ring = 0; ring < 3; ring++)
             {
                 float r = half + ring * w;
-                var tint = ring == 2 ? A(col, 0f) : col;
+                var tint = ring == 2 ? col.WithA(0f) : col;
                 V(c + new Vector2(-r, -r), tint); V(c + new Vector2(r, -r), tint);
                 V(c + new Vector2(r, r), tint); V(c + new Vector2(-r, r), tint);
             }
@@ -149,10 +148,10 @@ namespace Convergence.App
         {
             if (!Room(4)) return;
             var nr = new Vector2(-dir.y, dir.x) * (wid * 0.5f);
-            int tail = V(p - dir * len, A(head, 0f));
-            int l = V(p - dir * (len * 0.2f) + nr, A(head, head.a * 0.8f));
+            int tail = V(p - dir * len, head.WithA(0f));
+            int l = V(p - dir * (len * 0.2f) + nr, head.WithA(head.a * 0.8f));
             int tip = V(p + dir * wid, head);
-            int r = V(p - dir * (len * 0.2f) - nr, A(head, head.a * 0.8f));
+            int r = V(p - dir * (len * 0.2f) - nr, head.WithA(head.a * 0.8f));
             Q(tail, l, tip, r);
         }
 
@@ -176,10 +175,10 @@ namespace Convergence.App
                 float t = rot + k * Mathf.PI * 0.5f, len = k % 2 == 0 ? r : r * 0.55f;
                 var d = new Vector2(Mathf.Cos(t), Mathf.Sin(t));
                 var nr = new Vector2(-d.y, d.x) * (r * 0.09f);
-                Q(V(c, col), V(c + d * (len * 0.3f) + nr, A(col, col.a * 0.8f)), V(c + d * len, A(col, 0f)),
-                  V(c + d * (len * 0.3f) - nr, A(col, col.a * 0.8f)));
+                Q(V(c, col), V(c + d * (len * 0.3f) + nr, col.WithA(col.a * 0.8f)), V(c + d * len, col.WithA(0f)),
+                  V(c + d * (len * 0.3f) - nr, col.WithA(col.a * 0.8f)));
             }
-            Disc(c, r * 0.3f, A(Color.white, col.a), A(col, 0f));
+            Disc(c, r * 0.3f, Color.white.WithA(col.a), col.WithA(0f));
         }
     }
 }

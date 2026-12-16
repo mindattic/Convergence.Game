@@ -335,7 +335,7 @@ namespace Convergence.App
             // The caster's portrait is the cast-splash beat: it slides in and out BEFORE the projectile flies, so it never covers the flight.
             if (a != null && caster != null && a.Kind == AbilityKind.Spell && CutInsEnabled && !ReduceMotion) yield return CasterSlide(caster, a.Name);
             board.ClearMarks();
-            Color c = a == null ? Palette.White : a.BaseHeal > 0 ? Palette.Good : ColorFor(a.DamageType);
+            Color c = a == null ? Palette.White : a.BaseHeal > 0 ? Palette.Good : Palette.Element(a.DamageType);
             foreach (var t in ar.Tiles) board.Mark(t, c, 0.22f);
             var targets = ar.Targets.Select(State.UnitById).Where(u => u != null).ToList();
             EndGhost(ar.CasterId, ar.AbilityId);
@@ -491,7 +491,7 @@ namespace Convergence.App
         {
             if (a == null) return Art.SpellColor(id);
             if (a.BaseHeal > 0) return Palette.Good;
-            if (a.DamageType != DamageType.Physical && a.DamageType != DamageType.Arcane) return ColorFor(a.DamageType);
+            if (a.DamageType != DamageType.Physical && a.DamageType != DamageType.Arcane) return Palette.Element(a.DamageType);
             var b = App.Content.TryBuff(a.ApplyBuff);
             if (b != null) return Palette.Hex(b.Color, Art.SpellColor(id));
             // Non-damage utility spells read gold (cleanse's breaking chains, hasten's sparkle)
@@ -535,8 +535,6 @@ namespace Convergence.App
             }
             yield return Tween.Wait(Timing.Standard);
         }
-
-        private static Color ColorFor(DamageType t) => Palette.Element(t);
 
         private VisualElement Particle(float size, Color c)
         {

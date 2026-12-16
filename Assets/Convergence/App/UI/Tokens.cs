@@ -191,6 +191,9 @@ namespace Convergence.App
 
         public static Color WithA(this Color c, float a) => new Color(c.r, c.g, c.b, a);
 
+        /// <summary><paramref name="text"/> wrapped in a rich-text color tag of <paramref name="c"/> (alpha dropped).</summary>
+        public static string Tag(string text, Color c) => $"<color=#{ColorUtility.ToHtmlStringRGB(c)}>{text}</color>";
+
         /// <summary>A computed grey <paramref name="v"/> (a generated texture's shade, a dimmed portrait).</summary>
         public static Color Grey(float v, float a = 1f) => new Color(v, v, v, a);
 
