@@ -219,6 +219,7 @@ namespace Convergence.App
             sheetVeil = sheetGlow = sheetPreview = null;
             sheetHeroId = -1;
             highlightedMove = -1;
+            SyncPartyAbilityCurrency();
             var sheet = veil.Q("abilities-sheet");
             if (!animate || ReduceMotion || sheet == null || veil.parent == null) { veil.RemoveFromHierarchy(); return; }
             veil.pickingMode = PickingMode.Ignore;
@@ -243,6 +244,7 @@ namespace Convergence.App
         {
             highlightedMove = slot;
             DrawSheetPreview(hero, slot);
+            SyncPartyAbilityCurrency();
         }
 
         /// <summary>
@@ -432,6 +434,7 @@ namespace Convergence.App
             name.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             var state = Ui.Text(MoveReadiness(hero, slot, a, status), ready ? "small gold" : status == SlotStatus.Unaffordable ? "small warn" : "small dim", col);
             state.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
+            PricePips(col, hero, slot);
             var sum = Ui.Text(TargetText.How(App.Content, a), "tiny dim", col);
             sum.style.whiteSpace = WhiteSpace.Normal; // GG-T2812: the targeting how-to is long-form, it wraps
             if (hero.Bar[slot].IsGranted) GearFrom(col, hero, hero.Bar[slot]);
@@ -482,6 +485,7 @@ namespace Convergence.App
             col.style.flexShrink = 1;
             Ui.Text(ActionTree.MoveName(State, hero, slot, a), "h2", col).style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: name and readiness are one line each; the Marquee scrolls overflow
             Ui.Text(MoveReadiness(hero, slot, a, status), ready ? "small gold" : "small warn", col).style.whiteSpace = WhiteSpace.NoWrap;
+            PricePips(col, hero, slot);
             InspectCard.Ability(body, a, state: SlotState(hero, slot, a), battle: State);
 
             var foot = Ui.El("row", sheet);
@@ -510,14 +514,29 @@ namespace Convergence.App
             switch (status)
             {
                 case SlotStatus.Ready:
-                    return sl.IsItem ? UiText.Get("abilities/ready-charges", ("n", sl.Charges)) : a.Kind == AbilityKind.Spell ? UiText.Get("abilities/ready-spell", ("cost", SpellReadyText(hero, slot))) : UiText.Get("abilities/ready");
+                    return sl.IsItem ? UiText.Get("abilities/ready-charges", ("n", sl.Charges)) : a.Kind == AbilityKind.Spell && !TurnRules.UsesAbilityCurrency(State) ? UiText.Get("abilities/ready-spell", ("cost", SpellReadyText(hero, slot))) : UiText.Get("abilities/ready");
                 case SlotStatus.Cooldown:
                     int cd = hero.Cooldowns.TryGetValue(a.Id, out var c) ? c : 0;
                     return UiText.Get(cd == 1 ? "abilities/ready-in-one" : "abilities/ready-in", ("n", cd));
                 case SlotStatus.OutOfCharges: return UiText.Get("abilities/none-left");
-                case SlotStatus.Unaffordable: return SpellReadyText(hero, slot);
+                case SlotStatus.Unaffordable: return TurnRules.UsesAbilityCurrency(State) ? UiText.Get("refuse/no-momentum") : SpellReadyText(hero, slot); // GG-T3433: the pips show by how much
+
                 default: return StatusText(status);
             }
+        }
+
+        /// <summary>GG-T3433: under SharedBar a move's price as pips, one per segment, lit for the whole segments the bar holds
+        /// now (only whole segments pay, GG-T3434); a tap explains them. Today keeps its spell-cost line instead.</summary>
+        private void PricePips(VisualElement parent, Unit hero, int slot)
+        {
+            if (!TurnRules.UsesAbilityCurrency(State)) return;
+            int segments = State.SlotPrice(hero, slot) / BattleConfig.AbilityCurrencySegmentPoints;
+            if (segments <= 0) return;
+            int have = TurnRules.Spendable(State, ShownPool) / BattleConfig.AbilityCurrencySegmentPoints;
+            var pips = Ui.CostPips(segments, parent, Space.S16, have, BattleConfig.MaxAbilityCurrencyCost);
+            pips.name = "price-pips";
+            pips.style.marginTop = Space.S2;
+            Ui.TapTip(pips, body => { Ui.Text(UiText.Get("abilities/price-tip"), "small", body).style.whiteSpace = WhiteSpace.Normal; return true; }, acts: false);
         }
 
         // ── Spell readiness: the spell's price against the party bar (§3.1.0) ──

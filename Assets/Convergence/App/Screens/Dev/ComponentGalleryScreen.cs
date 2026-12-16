@@ -161,6 +161,15 @@ namespace Convergence.App
                 Ui.Margin(bar, bottom: Space.S24);
                 page.Add(bar);
             }
+            Ui.Section("Segmented bar (GG-T3433): part, priced with a drained cell, priced whole, short", page);
+            foreach (var (points, price) in new[] { (670, 0), (670, 600), (800, 300), (690, 700) })
+            {
+                var bar = new PartyAbilityCurrencyBar { Segmented = true, Capacity = 1200, Points = points, Price = price };
+                bar.Snap();
+                bar.style.height = Size.Gauge;
+                Ui.Margin(bar, bottom: Space.S24);
+                page.Add(bar);
+            }
         }
 
         private void Cards(VisualElement page)

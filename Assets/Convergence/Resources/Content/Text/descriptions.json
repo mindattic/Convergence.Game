@@ -28199,6 +28199,20 @@
         "context": "Abilities tab Passives heading"
       }
     },
+    "ui:abilities/price-tip": {
+      "key": "ui:abilities/price-tip",
+      "id": "description-ui-abilities-price-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:047e8384e3d3ea7c060b0484a97a457d01a1c5fc200814413f2fdc026d15c3a1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Each pip is one segment of the {AbilityCurrency} bar this costs. Lit pips are whole segments the bar holds now; paying also empties a part-filled segment.",
+        "context": "ability sheet: tap tip on a move's price pips (SharedBar)"
+      }
+    },
     "ui:abilities/read": {
       "key": "ui:abilities/read",
       "id": "description-ui-abilities-read",

@@ -270,7 +270,9 @@ namespace Convergence.App
             partyAbilityCurrencyBar.style.left = partyAbilityCurrencyBar.style.right = partyAbilityCurrencyBar.style.top = partyAbilityCurrencyBar.style.bottom = Space.S0;
             strip.Add(partyAbilityCurrencyBar);
             // GG-T2787: a tap on the bar reads its term with the pool it holds now.
-            Ui.TapTip(partyAbilityCurrencyBar, () => Ui.WithLive(App.Content.TryTerm("mana_bar"), UiText.Get("battle/now", ("n", ShownPool), ("max", State.PartyAbilityCurrencyCapacity))));
+            // GG-T3433: under SharedBar the cells are the reading; no x/y numbers.
+            Ui.TapTip(partyAbilityCurrencyBar, () => TurnRules.UsesAbilityCurrency(State) ? App.Content.TryTerm("mana_bar")
+                : Ui.WithLive(App.Content.TryTerm("mana_bar"), UiText.Get("battle/now", ("n", ShownPool), ("max", State.PartyAbilityCurrencyCapacity))));
             var bar = abilityBar = Ui.El("row", root);
             bar.name = "abilitybar";
             bar.style.position = Position.Absolute;
@@ -610,15 +612,30 @@ namespace Convergence.App
             if (u.IsHero)
             {
                 var aetherRow = Ui.El("row", col);
+                aetherRow.style.alignItems = Align.Center;
                 Ui.Text(UiText.Get("hud/mana"), "tiny dim", aetherRow).style.marginRight = Space.S8;
+                // GG-T3433: the party bar as a small picture, cells under SharedBar, no x/y numbers.
+                var mini = new PartyAbilityCurrencyBar { name = "card-mana-bar", Segmented = TurnRules.UsesAbilityCurrency(State), Capacity = State.PartyAbilityCurrencyCapacity, Points = State.PartyAbilityCurrency };
+                mini.Snap();
+                mini.style.position = Position.Relative;
+                mini.style.flexGrow = 1;
+                mini.style.maxWidth = Space.S96 * 2f;
+                mini.style.height = Size.Bar;
+                aetherRow.Add(mini);
+                Ui.TapTip(mini, "mana_bar");
                 int spells = 0, payable = 0;
-                for (int i = 0; i < u.Bar.Count; i++)
+                for (int i = 0; i < u.Bar.Count && !TurnRules.UsesAbilityCurrency(State); i++)
                 {
                     if (State.SpellPrice(u, i) <= 0) continue;
                     spells++;
                     if (State.SpellReady(u, i)) payable++;
                 }
-                Ui.Text($"{State.PartyAbilityCurrency}/{State.PartyAbilityCurrencyCapacity}{(spells == 0 ? "" : " · " + UiText.Get("hud/spells-ready", ("n", payable), ("total", spells)))}", "small", aetherRow);
+                if (spells > 0)
+                {
+                    var ready = Ui.Text(UiText.Get("hud/spells-ready", ("n", payable), ("total", spells)), "small", aetherRow);
+                    ready.style.marginLeft = Space.S8;
+                    ready.style.whiteSpace = WhiteSpace.NoWrap;
+                }
             }
             if (know >= BestiaryKnowledge.Stats) Ui.Text(Ui.StatLine(u.Effective) + "  ·  " + UiText.Get("hud/evasion", ("pct", Convergence.Core.Rules.Formulas.Evasion(u).ToString("0"))), "tiny dim", col); // GG-T297
             else if (know >= BestiaryKnowledge.Speed) Ui.Text(UiText.Get("hud/speed-only", ("speed", u.Effective.Speed.ToString("0"))), "tiny dim", col);

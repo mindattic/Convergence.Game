@@ -553,10 +553,13 @@ namespace Convergence.App
         private void SyncPartyAbilityCurrency()
         {
             if (partyAbilityCurrencyBar == null) return;
+            partyAbilityCurrencyBar.Segmented = TurnRules.UsesAbilityCurrency(State);
             partyAbilityCurrencyBar.Capacity = State.PartyAbilityCurrencyCapacity;
             partyAbilityCurrencyBar.Points = ShownPool;
             partyAbilityCurrencyBar.Ready = AnySpellAffordable();
-            partyAbilityCurrencyBar.Price = TargetingSlot >= 0 && State.UnitById(SelectedHeroId) is Unit h ? State.SlotPrice(h, TargetingSlot) : 0;
+            // GG-T3433: the aimed move's price, or the move highlighted in the Abilities sheet.
+            partyAbilityCurrencyBar.Price = TargetingSlot >= 0 && State.UnitById(SelectedHeroId) is Unit h ? State.SlotPrice(h, TargetingSlot)
+                : highlightedMove >= 0 && State.UnitById(sheetHeroId) is Unit sh ? State.SlotPrice(sh, highlightedMove) : 0;
         }
 
         /// <summary>Where mana motes land, in Overlay (stage) coordinates: the party bar where the gain leaves its fill.</summary>

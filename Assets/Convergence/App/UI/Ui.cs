@@ -952,13 +952,14 @@ namespace Convergence.App
 
         /// <summary>Mana cost as pips, one per <see cref="Convergence.Core.Battle.BattleConfig.AbilityCurrencyPointsPerCost"/> points: 3 → three
         /// pips; above <see cref="MaxCostPips"/> one pip and "×N" (out of space). <paramref name="have"/> (GG-T673): whole costs the
-        /// party bar holds; pips past it dim, so an unaffordable spell reads at a glance.</summary>
-        public static VisualElement CostPips(int cost, VisualElement parent, float size = 34, int have = int.MaxValue)
+        /// party bar holds; pips past it dim, so an unaffordable spell reads at a glance. <paramref name="max"/> (GG-T3433): the
+        /// most pips drawn, the full bar's segments for a SharedBar price.</summary>
+        public static VisualElement CostPips(int cost, VisualElement parent, float size = 34, int have = int.MaxValue, int max = MaxCostPips)
         {
             var row = El("row", parent);
             row.pickingMode = PickingMode.Ignore;
             row.style.alignItems = Align.Center;
-            int pips = cost > MaxCostPips ? 1 : cost;
+            int pips = cost > max ? 1 : cost;
             for (int i = 0; i < pips; i++)
             {
                 var p = Text("", "pip pip--mana", row);
@@ -966,7 +967,7 @@ namespace Convergence.App
                 p.style.fontSize = size * 0.6f;
                 if (i >= have) p.style.opacity = 0.3f;
             }
-            if (cost > MaxCostPips)
+            if (cost > max)
             {
                 var n = Text("×" + cost, "", row);
                 n.pickingMode = PickingMode.Ignore;
@@ -1179,7 +1180,9 @@ namespace Convergence.App
     /// fills left to right over <see cref="Capacity"/> with a tick every <see cref="TickEvery"/> points; a gain eases the
     /// fill up, a spend drains it over <see cref="DrainSeconds"/>, and while any spell is affordable (<see cref="Ready"/>)
     /// the fill brightens and a glow pulses around it. Aiming a spell sets <see cref="Price"/>: the share it would spend
-    /// lights up, or the share the pool is short shows red. Under Reduce Motion the fill jumps and the glow holds still.</summary>
+    /// lights up, or the share the pool is short shows red. Under Reduce Motion the fill jumps and the glow holds still.
+    /// GG-T3433: <see cref="Segmented"/> (ActionEconomy.SharedBar) draws it as cells, one per <see cref="TickEvery"/> points,
+    /// where only whole cells pay and a priced spend marks the part-filled cell it drains.</summary>
     public sealed class PartyAbilityCurrencyBar : VisualElement
     {
         private static readonly Color Charging = Palette.Mana, Full = Color.Lerp(Palette.Mana, Palette.White, 0.45f);
@@ -1187,10 +1190,10 @@ namespace Convergence.App
         public const int TickEvery = 100;
         /// <summary>How long a spend takes to drain the fill.</summary>
         public const float DrainSeconds = Timing.Dramatic;
-        private readonly VisualElement glow, fill, cost, ticks;
+        private readonly VisualElement glow, fill, cost, drain, ticks;
         private int capacity, points, price;
         private float shown, drainRate, clock;
-        private bool ready;
+        private bool ready, segmented;
 
         /// <summary>The pool's capacity in points; one tick is drawn every <see cref="TickEvery"/> points inside it.</summary>
         public int Capacity
@@ -1201,21 +1204,41 @@ namespace Convergence.App
                 value = Mathf.Max(1, value);
                 if (value == capacity) return;
                 capacity = value;
-                ticks.Clear();
-                for (int p = TickEvery; p < capacity; p += TickEvery)
-                {
-                    var t = new VisualElement { pickingMode = PickingMode.Ignore };
-                    t.style.position = Position.Absolute;
-                    t.style.top = t.style.bottom = Space.S0;
-                    t.style.width = Size.Underline;
-                    t.style.left = Length.Percent(100f * p / capacity);
-                    t.style.marginLeft = -Size.Underline / 2f;
-                    t.style.backgroundColor = Palette.Ink.WithA(0.85f);
-                    ticks.Add(t);
-                }
+                BuildTicks();
                 points = Mathf.Min(points, capacity);
                 shown = points / (float)capacity;
                 Apply();
+            }
+        }
+
+        /// <summary>GG-T3433: one cell per <see cref="TickEvery"/> points with a clear gap between cells, and only whole cells
+        /// count toward a <see cref="Price"/>; off, a continuous fill with thin ticks.</summary>
+        public bool Segmented
+        {
+            get => segmented;
+            set
+            {
+                if (segmented == value) return;
+                segmented = value;
+                BuildTicks();
+                ApplyPrice();
+            }
+        }
+
+        private void BuildTicks()
+        {
+            ticks.Clear();
+            float w = segmented ? Space.S4 : Size.Underline;
+            for (int p = TickEvery; p < capacity; p += TickEvery)
+            {
+                var t = new VisualElement { pickingMode = PickingMode.Ignore };
+                t.style.position = Position.Absolute;
+                t.style.top = t.style.bottom = Space.S0;
+                t.style.width = w;
+                t.style.left = Length.Percent(100f * p / capacity);
+                t.style.marginLeft = -w / 2f;
+                t.style.backgroundColor = segmented ? Palette.Ink : Palette.Ink.WithA(0.85f);
+                ticks.Add(t);
             }
         }
 
@@ -1236,7 +1259,8 @@ namespace Convergence.App
         }
 
         /// <summary>The aimed spell's price in points, 0 for none: the part of the fill it would spend is highlighted, or,
-        /// when the pool can't pay it, the missing stretch past the fill shows red.</summary>
+        /// when the pool can't pay it, the missing stretch past the fill shows red. <see cref="Segmented"/>: the cells it
+        /// would spend light up and the part-filled cell the spend drains is dimmed.</summary>
         public int Price
         {
             get => price;
@@ -1299,6 +1323,12 @@ namespace Convergence.App
             cost.style.top = cost.style.bottom = Space.S0;
             cost.style.display = DisplayStyle.None;
             track.Add(cost);
+            drain = new VisualElement { name = "drain", pickingMode = PickingMode.Ignore };
+            drain.style.position = Position.Absolute;
+            drain.style.top = drain.style.bottom = Space.S0;
+            drain.style.backgroundColor = Palette.Ink.WithA(0.6f);
+            drain.style.display = DisplayStyle.None;
+            track.Add(drain);
             ticks = new VisualElement { name = "ticks", pickingMode = PickingMode.Ignore };
             ticks.style.position = Position.Absolute;
             ticks.style.left = ticks.style.right = ticks.style.top = ticks.style.bottom = Space.S0;
@@ -1330,15 +1360,29 @@ namespace Convergence.App
 
         private void Apply() => fill.style.width = Length.Percent(100f * shown);
 
+        /// <summary>Shows <see cref="Points"/> at once, without easing up from empty (a bar rebuilt on a card).</summary>
+        public void Snap()
+        {
+            shown = points / (float)capacity;
+            Apply();
+        }
+
         private void ApplyPrice()
         {
+            drain.style.display = DisplayStyle.None;
             if (price <= 0) { cost.style.display = DisplayStyle.None; return; }
-            bool shortOf = price > points;
-            int from = shortOf ? points : points - price, to = Mathf.Min(capacity, shortOf ? price : points);
-            cost.style.display = DisplayStyle.Flex;
-            cost.style.left = Length.Percent(100f * from / capacity);
-            cost.style.width = Length.Percent(100f * (to - from) / capacity);
+            int spendable = segmented ? points / TickEvery * TickEvery : points; // GG-T3434: only whole cells pay
+            bool shortOf = price > spendable;
+            Span(cost, shortOf ? spendable : spendable - price, Mathf.Min(capacity, shortOf ? price : spendable));
             cost.style.backgroundColor = shortOf ? Palette.Bad.WithA(0.75f) : Palette.Gold.WithA(0.55f);
+            if (!shortOf && points > spendable) Span(drain, spendable, points);
+        }
+
+        private void Span(VisualElement v, int from, int to)
+        {
+            v.style.display = DisplayStyle.Flex;
+            v.style.left = Length.Percent(100f * from / capacity);
+            v.style.width = Length.Percent(100f * (to - from) / capacity);
         }
     }
 
