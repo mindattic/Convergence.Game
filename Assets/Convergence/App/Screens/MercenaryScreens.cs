@@ -317,11 +317,9 @@ namespace Convergence.App
         private void Answer(Result r)
         {
             if (answered) return;
-            if (!r.Ok) { App.Audio.Sfx("ui.error"); App.Toast(r.Message); return; }
+            Ui.Voice(r, "ui.buy");
+            if (!r.Ok) return;
             answered = true;
-            App.Audio.Sfx("ui.buy");
-            App.Toast(r.Message);
-            App.Persist();
             App.Router.Back();
         }
 

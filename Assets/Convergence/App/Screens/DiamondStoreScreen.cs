@@ -44,8 +44,7 @@ namespace Convergence.App
             var current = GameApp.I.Router?.Current;
             var ds = current as DiamondStoreScreen ?? (current as ShopHubScreen)?.Shards;
             if (ds != null) { ds.Show(r); return; }
-            GameApp.I.Toast(r.Message, 3f);
-            GameApp.I.Audio?.Sfx(r.Ok ? "ui.diamond" : "ui.error");
+            Ui.Voice(r.Ok, r.Message, "ui.diamond", 3f, persist: false);
         }
 
         /// <summary>The product id being bought (or "restore") while the store's sheet is up, null otherwise. Static so the
@@ -242,10 +241,7 @@ namespace Convergence.App
             Confirm.Show(UiText.Get("store/exchange-ask", ("gold", Ui.Gold(DiamondExchange.GoldFor(n))), ("shards", ShardText.Of(n))), UiText.Get("store/exchange"), () =>
             {
                 var r = DiamondExchange.Buy(C, S, n);
-                App.Toast(r.Message ?? UiText.Get(r.Ok ? "common/done" : "common/cant"));
-                App.Audio.Sfx(r.Ok ? "ui.diamond" : "ui.error");
-                if (r.Ok) App.Persist();
-                Refresh();
+                Done(r, cue: "ui.diamond");
             });
         }
 

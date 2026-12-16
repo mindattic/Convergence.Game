@@ -84,11 +84,9 @@ namespace Convergence.App
 
         /// <summary>Toasts the result and voices it: <paramref name="cue"/> on success (the coin by default; equip, repair
         /// and caravan pass their own, GG-T465), <c>ui.error</c> on a refusal.</summary>
-        protected void Done(Result r, bool persist = true, string cue = "ui.buy")
+        internal void Done(Result r, bool persist = true, string cue = "ui.buy")
         {
-            App.Toast(r.Message ?? UiText.Get(r.Ok ? "common/done" : "common/cant"));
-            App.Audio.Sfx(r.Ok ? cue : "ui.error");
-            if (r.Ok && persist) App.Persist();
+            Ui.Voice(r, cue, persist: persist);
             Refresh();
         }
 

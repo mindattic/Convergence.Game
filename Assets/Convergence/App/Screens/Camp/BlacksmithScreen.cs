@@ -243,14 +243,8 @@ namespace Convergence.App
             if (next == null) return;
             if (s.Gold < next.Cost) { GameApp.I.Toast(UiText.Get("blacksmith/costs", ("item", next.Name), ("gold", Ui.Gold(next.Cost)))); GameApp.I.Audio.Sfx("ui.error"); return; }
             var res = Facilities.Build(c, s, station);
-            GameApp.I.Toast(res.Message);
-            GameApp.I.Audio.Sfx(res.Ok ? "ui.buy" : "ui.error");
-            if (res.Ok)
-            {
-                GameApp.I.Audio.Sfx(station == CraftStation.Forge ? "battle.clang" : "battle.glug");
-                GameApp.I.Persist();
-            }
-            page.Refresh();
+            if (res.Ok) GameApp.I.Audio.Sfx(station == CraftStation.Forge ? "battle.clang" : "battle.glug");
+            page.Done(res);
         }
 
         internal static void ShowRecipe(VisualElement w, ContentDb c, SaveData s, RecipeDef r, HubPage page)
@@ -315,10 +309,7 @@ namespace Convergence.App
             {
                 // The guided first forge (GG-T177) and first armor (GG-T178) also equip what they make on the hero it suits.
                 var res = Forging.Forge(c, s, r);
-                GameApp.I.Toast(res.Message);
-                GameApp.I.Audio.Sfx(res.Ok ? "ui.buy" : "ui.error");
-                if (res.Ok) GameApp.I.Persist();
-                page.Refresh();
+                page.Done(res);
             }), "btn--primary", Ui.Actions(w));
             btn.name = "craft";
             Ui.Commit(btn, () => Spend(Forging.IsGuided(s, r) ? 0 : r.Gold, result.Name, verb)); // GG-T2783
@@ -340,10 +331,7 @@ namespace Convergence.App
                 var pbtn = RowIcon.IconButton($"{verb} {greater.Name}", RowKind.Confirm, () => UpgradeGuard(c, s, r, () =>
                 {
                     var res = Crafting.Craft(c, s, r, potency: true);
-                    GameApp.I.Toast(res.Message);
-                    GameApp.I.Audio.Sfx(res.Ok ? "ui.buy" : "ui.error");
-                    if (res.Ok) GameApp.I.Persist();
-                    page.Refresh();
+                    page.Done(res);
                 }), null, Ui.Actions(w));
                 Ui.Commit(pbtn, () => Spend(r.Gold, greater.Name, verb)); // GG-T2783
                 Ui.SetEnabled(pbtn, !locked && Crafting.HasPotencyInputs(s, r) && s.Gold >= r.Gold);

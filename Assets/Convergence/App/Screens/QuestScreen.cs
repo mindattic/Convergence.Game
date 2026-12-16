@@ -164,19 +164,14 @@ namespace Convergence.App
         private void Accept(QuestDef q)
         {
             var r = Quests.Start(C, S, q.Id);
-            App.Toast(r.Message);
-            App.Audio.Sfx(r.Ok ? "story.quest_accept" : "ui.error");
-            if (r.Ok) App.Persist();
-            Refresh();
+            Done(r, cue: "story.quest_accept");
         }
 
         private void TurnIn(QuestDef q)
         {
             var r = Quests.TurnIn(C, S, q.Id);
-            App.Toast(r.Message, 2.6f);
-            App.Audio.Sfx(r.Ok ? "story.quest_complete" : "ui.error");
+            Ui.Voice(r, "story.quest_complete", 2.6f);
             if (!r.Ok) { Refresh(); return; }
-            App.Persist();
             handedIn = q.Id;
             Refresh();
         }

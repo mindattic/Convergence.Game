@@ -243,9 +243,7 @@ namespace Convergence.App
                 var row = ItemUi.Row(t, UiText.Get("abilities/read"), () =>
                 {
                     var r = Tomes.Teach(C, S, tome.Id, h.ClassId);
-                    App.Toast(r.Message, 2.4f);
-                    App.Audio.Sfx(r.Ok ? "battle.powerup" : "ui.error");
-                    if (r.Ok) App.Persist();
+                    Ui.Voice(r, "battle.powerup", 2.4f);
                     Refresh();
                 }, list);
                 row.name = "read-" + t.Id;

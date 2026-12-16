@@ -64,9 +64,7 @@ namespace Convergence.App
                 var b = RowIcon.IconButton(name, RowKind.Hero, () => // GG-T754 (§26.7)
                 {
                     var r = Tomes.Teach(c, s, tome.Id, id);
-                    App.Toast(r.Message, 2.4f);
-                    App.Audio.Sfx(r.Ok ? "battle.powerup" : "ui.error");
-                    if (r.Ok) App.Persist();
+                    Ui.Voice(r, "battle.powerup", 2.4f);
                     Build(box, tome, after, r.Ok ? name : null, sentence);
                     after?.Invoke(r);
                 }, "btn--small", row);
@@ -116,9 +114,7 @@ namespace Convergence.App
                 var b = Ui.Button("", () =>
                 {
                     var r = Tomes.Teach(c, s, tome.Id, id);
-                    App.Toast(r.Message, 2.4f);
-                    App.Audio.Sfx(r.Ok ? "battle.powerup" : "ui.error");
-                    if (r.Ok) App.Persist();
+                    Ui.Voice(r, "battle.powerup", 2.4f);
                     DrawTeachCard(box, tome, r.Ok ? name : null);
                 }, "btn--small", row, confirmTap: true);
                 b.name = "teach-" + id;
@@ -139,9 +135,7 @@ namespace Convergence.App
             var b = RowIcon.IconButton(App.Save.Count(chest.Id) > 1 ? $"Open ({App.Save.Count(chest.Id)})" : "Open", RowKind.Item, () =>
             {
                 var r = Chests.Open(App.Content, App.Save, chest.Id, out var haul);
-                App.Toast(r.Message, 2.8f);
-                App.Audio.Sfx(r.Ok ? "battle.pickup" : "ui.error");
-                if (r.Ok) App.Persist();
+                Ui.Voice(r, "battle.pickup", 2.8f);
                 opened?.Invoke(r, haul);
             }, "btn--small btn--primary", parent);
             b.name = "open-" + chest.Id;

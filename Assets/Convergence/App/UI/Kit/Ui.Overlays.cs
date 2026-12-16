@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -143,6 +144,18 @@ namespace Convergence.App
         /// <summary>GG-T2865: a toast that explains itself: a tap on it opens the glossary card for <paramref name="glossaryKey"/>
         /// (<see cref="TapTip{T}(T, string, bool?)"/>). No entry: a plain toast.</summary>
         public static void Toast(string text, float seconds, string glossaryKey) => GameApp.I.StartCoroutine(ToastRoutine(text, seconds, glossaryKey));
+
+        /// <summary>Toasts an action's result and voices it: <paramref name="cue"/> on success, <c>ui.error</c> on a refusal; a
+        /// success is saved unless <paramref name="persist"/> is off. No message: "Done." or "Can't do that." (GG-T3421).</summary>
+        public static void Voice(Result r, string cue, float seconds = 1.8f, bool persist = true) => Voice(r.Ok, r.Message, cue, seconds, persist);
+
+        /// <summary><see cref="Voice(Result, string, float, bool)"/> for an outcome that isn't a <see cref="Result"/>.</summary>
+        public static void Voice(bool ok, string message, string cue, float seconds = 1.8f, bool persist = true)
+        {
+            Toast(message ?? UiText.Get(ok ? "common/done" : "common/cant"), seconds);
+            GameApp.I.Audio?.Sfx(ok ? cue : "ui.error");
+            if (ok && persist) GameApp.I.Persist();
+        }
 
         private static IEnumerator ToastRoutine(string text, float seconds, string glossaryKey)
         {

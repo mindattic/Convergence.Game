@@ -547,9 +547,8 @@ namespace Convergence.App
             if (settlement != null && r.Ok)
                 r = Result.Success(Checkpoints.RestedMessage(App.Content, UiText.Get("hub/inn-rested"), news));
             int left = CampKits.Count(s);
-            App.Toast(placing && r.Ok ? UiText.Get(left == 1 ? "hub/camp-made-one" : "hub/camp-made", ("n", left), ("message", r.Message)) : r.Message);
-            App.Audio.Sfx(r.Ok ? "battle.heal" : "ui.error");
-            if (r.Ok) { App.Persist(); Refresh(); }
+            Ui.Voice(r.Ok, placing && r.Ok ? UiText.Get(left == 1 ? "hub/camp-made-one" : "hub/camp-made", ("n", left), ("message", r.Message)) : r.Message, "battle.heal");
+            if (r.Ok) Refresh();
         }
 
         /// <summary>GG-T2618: ends the camp visit: the caravan sets out (<see cref="TravelRules.SetOut"/>) and the region list
