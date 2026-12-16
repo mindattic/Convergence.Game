@@ -125,6 +125,18 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Blade_and_polearm_weapons_each_draw_a_colour_of_their_own()
+        {
+            // GG-T3137: at phone size colour carries as much as shape, so no two of these share a tint, and none falls
+            // back to the plain steel/white of the type profiles.
+            var blades = new[] { "Axe", "Chakram", "Glaive", "Greatsword", "Halberd", "Hatchet", "Katana", "Knife", "Scythe",
+                "Sickle", "Sword", "Dagger", "Pitchfork", "Rapier", "Spear", "Trident" };
+            var tints = blades.Select(w => Real.HitFx.ForWeapon(w).Tint.ToUpperInvariant()).ToList();
+            Assert.That(tints.Distinct().Count(), Is.EqualTo(blades.Length), string.Join(", ", tints));
+            Assert.That(tints, Has.None.EqualTo("STEEL").And.None.EqualTo("WHITE"));
+        }
+
+        [Test]
         public void Weapon_profiles_follow_the_design()
         {
             var fx = Real.HitFx;

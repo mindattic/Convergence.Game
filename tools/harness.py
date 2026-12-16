@@ -534,8 +534,10 @@ def hitfxsheet(run="hitfxsheet", ids=None, reduce=False, extra=(), frames=30, ev
     _wait_screen("battle", 10)
     time.sleep(2.5)
     foe = next(u for u in call("state")["battle"]["units"] if u["team"] != "Hero")
-    cx, cy = BOARD_LEFT + TILE * (foe["x"] + foe["W"] / 2), BOARD_TOP + TILE * (foe["y"] + foe["H"] / 2)
-    span = (cx - TILE * 1.5, cy - TILE * 1.5, cx + TILE * 1.5, cy + TILE * 1.5)
+    board = call("element", name="board")  # the live board rect (design px), not the fixed BOARD_* layout
+    tile = board["w"] / 6
+    cx, cy = board["x"] + tile * (foe["x"] + foe["W"] / 2), board["y"] + tile * (foe["y"] + foe["H"] / 2)
+    span = (cx - tile * 1.5, cy - tile * 1.5, cx + tile * 1.5, cy + tile * 1.5)
     art = os.path.join(ROOT, "artifacts", run)
     os.makedirs(os.path.join(art, "hitfx"), exist_ok=True)
     label = 150
