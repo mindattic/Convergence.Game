@@ -67,7 +67,7 @@ Self-play harness: launches the development player with the automation endpoint 
     -nographics to the launched player instead of a real window, for bot-driven runs that are never
     watched (endless, testmode, boardaudit, stress, clips, durability, campaign, crucible, fullloop,
     smoke, ...). The automation HTTP endpoint and game logic run the same either way; only pixels
-    are gone. A command that screenshots (sweep, aspects, vfxsheet, storyarc, profiles, recruits,
+    are gone. A command that screenshots (sweep, aspects, vfxsheet, hitfxsheet, storyarc, profiles, recruits,
     camptips, firstbrew/firstforge/firstarmor/firstenchant/firstskill, bestiary, pause,
     outline, shot) fails fast with a clear error the moment it tries to, rather than silently.
     Verified live (board_audit, GG-T314): the process opens with MainWindowHandle 0 and still
@@ -514,6 +514,65 @@ def vfxprefabs(run="vfxprefabs", ids=None, extra=(), frames=36, every=3):
             grid.paste(s, (0, i * 154))
         grid.save(os.path.join(art, f"prefabs_{page // 24 + 1}.png"))
     print(len(strips), "effects ->", art)
+    call("quit", timeout=3)
+    return len(strips)
+
+
+def hitfxsheet(run="hitfxsheet", ids=None, reduce=False, extra=(), frames=30, every=2, per_page=8):
+    """GG-T3136 hit-FX contact sheet: plays every hitfx.json profile (devhitfx: first hero onto the first foe, real
+    shake, state untouched) at phone size, records a fixed-step strip of each, cropped native-size around the foe so it
+    reads as on the device, and composes artifacts/<run>/hitfx/<profile>.png (its id burned in) plus grids of
+    PER_PAGE rows, artifacts/<run>/hitfx_<n>.png. ids= profile ids or weapon types; reduce=True films Reduce Motion."""
+    from PIL import Image, ImageDraw
+    sheet = json.load(open(os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "hitfx.json"), encoding="utf-8"))
+    keys = ids or [p["Id"] for p in sheet["Profiles"]]
+    launch(run, extra=extra, fresh=True)
+    call("setting", key="cutins", value="0")
+    if reduce:
+        call("setting", key="reducemotion", value="1")
+    call("battle", stage="greenvalley-02")
+    _wait_screen("battle", 10)
+    time.sleep(2.5)
+    foe = next(u for u in call("state")["battle"]["units"] if u["team"] != "Hero")
+    cx, cy = BOARD_LEFT + TILE * (foe["x"] + foe["W"] / 2), BOARD_TOP + TILE * (foe["y"] + foe["H"] / 2)
+    span = (cx - TILE * 1.5, cy - TILE * 1.5, cx + TILE * 1.5, cy + TILE * 1.5)
+    art = os.path.join(ROOT, "artifacts", run)
+    os.makedirs(os.path.join(art, "hitfx"), exist_ok=True)
+    label = 150
+    strips = []
+    for key in keys:
+        r = call("devhitfx", id=key)
+        if not r.get("ok"):
+            print("skip", key, r)
+            continue
+        rec = call("record", name="hitfx_" + r["profile"], frames=frames, every=every, step=1 / 30, timeout=120)
+        time.sleep(0.3)
+        shots = sorted(f for f in os.listdir(rec["dir"]) if f.endswith(".png"))
+        imgs = [Image.open(os.path.join(rec["dir"], f)).convert("RGB") for f in shots]
+        if imgs:
+            w, h = imgs[0].size
+            sx, sy = w / 1170, h / 2532
+            box = (max(0, int(span[0] * sx)), max(0, int(span[1] * sy)), min(w, int(span[2] * sx)), min(h, int(span[3] * sy)))
+            cells = [im.crop(box) for im in imgs]
+            cw, ch = cells[0].size
+            strip = Image.new("RGB", (label + len(cells) * (cw + 2), ch), (8, 10, 24))
+            d = ImageDraw.Draw(strip)
+            d.text((6, ch // 2 - 14), key if key == r["profile"] else f"{key} ({r['profile']})", fill=(255, 255, 255))
+            d.text((6, ch // 2 + 2), f"{r['motion']} {r['Duration']:.2f}s", fill=(160, 170, 200))
+            for i, c in enumerate(cells):
+                strip.paste(c, (label + i * (cw + 2), 0))
+            strip.save(os.path.join(art, "hitfx", key + ".png"))
+            strips.append(strip)
+        for f in shots:
+            os.remove(os.path.join(rec["dir"], f))
+    for page in range(0, len(strips), per_page):
+        part = strips[page:page + per_page]
+        grid = Image.new("RGB", (max(s.width for s in part), sum(s.height + 4 for s in part)), (0, 0, 0))
+        y = 0
+        for s in part:
+            grid.paste(s, (0, y)); y += s.height + 4
+        grid.save(os.path.join(art, f"hitfx_{page // per_page + 1}.png"))
+    print(len(strips), "profiles ->", art)
     call("quit", timeout=3)
     return len(strips)
 
@@ -4658,6 +4717,11 @@ def _dispatch(cmd):
         sys.exit(0 if pause_check() else 1)
     elif cmd == "vfxprefabs":
         vfxprefabs(sys.argv[2] if len(sys.argv) > 2 else "vfxprefabs", ids=sys.argv[3].split(",") if len(sys.argv) > 3 else None)
+    elif cmd == "hitfxsheet":
+        # hitfxsheet [RUN] [IDS] [--reduce]  (IDS: comma-separated profile ids or weapon types, default every profile)
+        rest = [a for a in sys.argv[2:] if a != "--reduce"]
+        hitfxsheet(rest[0] if rest else "hitfxsheet", ids=rest[1].split(",") if len(rest) > 1 else None,
+                   reduce="--reduce" in sys.argv[2:])
     elif cmd == "vfxsheet":
         vfxsheet(sys.argv[2] if len(sys.argv) > 2 else "vfxsheet", int(sys.argv[3]) if len(sys.argv) > 3 else 0,
                  extra=tuple(sys.argv[4:]))

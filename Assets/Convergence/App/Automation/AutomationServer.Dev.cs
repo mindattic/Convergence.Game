@@ -155,8 +155,8 @@ namespace Convergence.App.Automation
                     if (app.Router.Current is BattleScreen dpb) return (object)dpb.DevPushback(q["kind"] ?? "push", F(q["shift"], 0.35f), F(q["k"], -1f)) ?? new { error = "no timeline" };
                     return new { error = "not in battle" };
                 case "devhitfx":
-                    // GG-T3131: play a hitfx.json profile (id= a profile id or weapon type) on the nth foe; hold=0..1 freezes it
-                    // there for a capture, element= a DamageType for "element" tints, tier= the size scale (default 1).
+                    // GG-T3131: play a hitfx.json profile (id= a profile id, a weapon type, or all for every profile in turn, GG-T3136)
+                    // on the nth foe; hold=0..1 freezes it there for a capture, element= a DamageType for "element" tints, tier= the size scale (default 1).
                     if (app.Router.Current is BattleScreen dhf)
                         return dhf.DevHitFx(q["id"], int.TryParse(q["nth"], out var hn) ? hn : 0, F(q["hold"], -1f),
                             Enum.TryParse<DamageType>(q["element"], true, out var hel) ? hel : DamageType.Physical, F(q["tier"], 1f))

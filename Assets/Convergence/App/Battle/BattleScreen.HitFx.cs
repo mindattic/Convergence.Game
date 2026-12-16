@@ -46,22 +46,68 @@ namespace Convergence.App
             return beat;
         }
 
+        private UnityEngine.Coroutine devHitFxAll;
+
         /// <summary>Dev (automation <c>devhitfx</c>): plays hitfx.json profile <paramref name="key"/> (a profile id or a
-        /// weapon type) from the first standing hero onto the <paramref name="nth"/> standing foe; <paramref name="hold"/>
-        /// (0..1) freezes it at that share of its run for a screenshot. Null when there is no such profile or foe.</summary>
+        /// weapon type) from the first standing hero onto the <paramref name="nth"/> standing foe with its real shake, without
+        /// touching battle state; <paramref name="hold"/> (0..1) freezes it at that share of its run for a screenshot.
+        /// <c>all</c> plays every profile in hitfx.json in order, each captioned with its id, a hit-stop plus
+        /// <see cref="DevHitFxGap"/> after the last one ends. Null when there is no such profile or foe.</summary>
         public object DevHitFx(string key, int nth, float hold, DamageType element, float tier)
         {
             var sheet = App.Content.HitFx;
-            var p = sheet?.Profile(key) ?? sheet?.ForWeapon(key);
-            if (p == null || board == null || State == null) return null;
+            if (sheet == null || board == null || State == null || DevHitFxEnds(nth) == null) return null;
+            if (string.Equals(key, "all", System.StringComparison.OrdinalIgnoreCase))
+            {
+                if (devHitFxAll != null) App.StopCoroutine(devHitFxAll);
+                devHitFxAll = App.StartCoroutine(DevHitFxAll(sheet.Profiles, nth, element, tier));
+                return new { ok = true, profiles = sheet.Profiles.ConvertAll(x => x.Id) };
+            }
+            var p = sheet.Profile(key) ?? sheet.ForWeapon(key);
+            if (p == null) return null;
+            var beat = DevPlayHitFx(p, nth, element, tier);
+            if (hold >= 0f) hitFx.Hold(hold);
+            return new { ok = true, profile = p.Id, motion = p.Motion.ToString(), beat.Duration, beat.Impact, beat.HitStop, beat.Shake };
+        }
+
+        /// <summary>Seconds between the end of one profile and the next in <c>devhitfx?id=all</c>.</summary>
+        private const float DevHitFxGap = 0.35f;
+
+        private System.Collections.IEnumerator DevHitFxAll(System.Collections.Generic.List<HitFxProfile> profiles, int nth, DamageType element, float tier)
+        {
+            foreach (var p in profiles)
+            {
+                if (DevHitFxEnds(nth) == null) break;
+                Billboard(p.Id, null, Palette.White);
+                var beat = DevPlayHitFx(p, nth, element, tier);
+                yield return Tween.Wait(beat.Duration + Vfx.TierDef(hitTier).HitStop * beat.HitStop + DevHitFxGap);
+            }
+            devHitFxAll = null;
+        }
+
+        /// <summary>The first standing hero (or a point two tiles left of the foe) and the <paramref name="nth"/> standing foe.</summary>
+        private (UnityEngine.Vector2 From, Unit Foe)? DevHitFxEnds(int nth)
+        {
             var foe = State.Units.Find(u => u.Alive && !u.IsHero && nth-- <= 0);
             if (foe == null) return null;
             var hero = State.Units.Find(u => u.Alive && u.IsHero);
             var to = ViewCenter(foe);
-            var from = hero != null ? ViewCenter(hero) : to - new UnityEngine.Vector2(BoardView.Tile * 2f, 0f);
-            var beat = PlayHitFx(p, from, to, element, tier);
-            if (hold >= 0f) hitFx.Hold(hold);
-            return new { ok = true, profile = p.Id, motion = p.Motion.ToString(), beat.Duration, beat.Impact, beat.HitStop, beat.Shake };
+            return (hero != null ? ViewCenter(hero) : to - new UnityEngine.Vector2(BoardView.Tile * 2f, 0f), foe);
+        }
+
+        /// <summary>One dev blow: the profile's stroke plus, at its impact, the foe's tile jolt and the screen shake a
+        /// basic hit of the current tier gives it (DamageAnim's), scaled by the profile.</summary>
+        private HitFxBeat DevPlayHitFx(HitFxProfile p, int nth, DamageType element, float tier)
+        {
+            var (from, foe) = DevHitFxEnds(nth).Value;
+            var beat = PlayHitFx(p, from, ViewCenter(foe), element, tier);
+            float shakeBy = Vfx.TierDef(hitTier).Shake * beat.Shake;
+            hitFx.schedule.Execute(() =>
+            {
+                if (board.Units.TryGetValue(foe.Id, out var v)) App.StartCoroutine(Tween.Shake(v.Root, Impact.HitTileShake * Fx, Timing.Quick));
+                if (shakeBy > 0f) App.StartCoroutine(Tween.Shake(shake, shakeBy * Fx, Timing.Standard));
+            }).ExecuteLater((long)(beat.Impact * 1000f));
+            return beat;
         }
     }
 }

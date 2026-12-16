@@ -19,7 +19,7 @@ Each rule has an ID (cite it in tickets, commits and audit output), a threshold,
 - `lint`: `tools/polish_lint.py`, a static scan of App/ code and Theme.uss (GG-T251).
 - `assets`: `tools/check_assets.py`. `art`: `tools/artreview.py`.
 - `records`: battle-record soaks via `tools/records.py` (GG-T246/T247/T255).
-- `vfxsheet`: harness contact sheets (GG-T253). `loud`: `tools/loudness.py` (GG-T254).
+- `vfxsheet`: harness contact sheets (GG-T253); `hitfxsheet [RUN] [IDS] [--reduce]` films every hitfx.json profile (dev `devhitfx`, `id=all` plays them all in a battle) into a phone-size strip per profile, `artifacts/<run>/hitfx/<id>.png`, and grids `hitfx_<n>.png` (GG-T3136). `loud`: `tools/loudness.py` (GG-T254).
 - `uicheck`: `tools/uicheck.py`.
 - `Rn`: an item in the review checklist (§5).
 
