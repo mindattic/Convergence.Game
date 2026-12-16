@@ -37,6 +37,12 @@ namespace Convergence.Core.Content
                             p.Add($"ability {a.Id}: TrueWound is for enemy skills, but hero class {cl.Id} has it (GG-T2686)");
                 }
                 if (a.Hits < 1 || a.Hits > 6) p.Add($"ability {a.Id}: Hits must be in [1, 6] (GG-T3225)");
+                if (Rules.AbilitySources.IsHeroUsable(a) || a.Kind == AbilityKind.Item)
+                {
+                    if (a.Momentum < 1 || a.Momentum > Battle.BattleConfig.MaxMomentumCost)
+                        p.Add($"ability {a.Id}: a hero's action costs Momentum 1..{Battle.BattleConfig.MaxMomentumCost}, not {a.Momentum} (GG-T3341)");
+                }
+                else if (a.Momentum != 0) p.Add($"ability {a.Id}: Momentum {a.Momentum} on an ability no hero uses; it must be 0 (GG-T3341)");
                 if (a.ShattersPlate && (a.Kind == AbilityKind.Passive || a.Kind == AbilityKind.Reactive || a.Filter == TargetFilter.AllyOnly || a.Filter == TargetFilter.EmptyOnly))
                     p.Add($"ability {a.Id}: ShattersPlate is a Skill, Spell or Item that can pick a foe (GG-T2069)");
                 if (a.SunderPips < 0 || a.SunderPips > 6) p.Add($"ability {a.Id}: SunderPips must be in [0, 6] (GG-T3230)");

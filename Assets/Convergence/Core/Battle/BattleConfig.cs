@@ -370,6 +370,10 @@ namespace Convergence.Core.Battle
         public const int MomentumStartSegments = 1;
         /// <summary>Points a hero's blow on a weakness earns: half a segment, so exploiting a weakness feeds the bar.</summary>
         public const int WeakHitCharge = 50;
+        /// <summary>GG-T3341: the most segments one ability may cost (<see cref="Content.AbilityDef.Momentum"/>). The pricing
+        /// rule: 1 for a skill, item, innate or gear move; 2 for a heavy move (Hits 3+, a Square, Diamond or whole-party area,
+        /// base damage 21+, a revive, or CooldownTurns 5+); 2 for a spell of Cost 1-2 and 3 for Cost 3-4.</summary>
+        public const int MaxMomentumCost = 3;
 
         /// <summary>Global weight on enemy physical strikes (difficulty knob; tuned with BalanceReport after the brains, §14.6).</summary>
         public static float EnemyStrikeMultiplier = 1.2f;
@@ -434,12 +438,10 @@ namespace Convergence.Core.Battle
         public const int SpellTrainBasePrice = 120;
         public const int SpellTrainPricePerCost = 80;
         /// <summary>GG-T215: a skill used to be a flat 300G regardless of what it did. Skills don't carry a mana
-        /// cost to price by, but <c>CooldownTurns</c> is the next best power proxy (the owner's note on the
-        /// RELEASE_SCOPE watch-list: "a skill is a flat 300 G whatever it does") — a 1-turn jab (CooldownTurns 1)
-        /// trains for 200G, a 6-turn revive or ultimate for 450G. The base+slope is picked so the weighted average
-        /// across the current 146 skills (mode CooldownTurns=3) lands within a few gold of the old flat 300.</summary>
-        public const int SkillTrainBasePrice = 150;
-        public const int SkillTrainPricePerCooldown = 50;
+        /// cost to price by; GG-T3341 prices them by their Momentum segments (cooldowns are leaving): a 1-segment skill
+        /// trains for 300G (the old flat price, and most skills), a 2-segment heavy move for 400G.</summary>
+        public const int SkillTrainBasePrice = 200;
+        public const int SkillTrainPricePerMomentum = 100;
 
         // ── The Crucible horde ramp (§22.10, GG-T430): every wave number in one place ─────────
         /// <summary>Waves generated per run. Effectively endless: levels, counts and elites climb every wave, so a

@@ -221,8 +221,8 @@ namespace Convergence.Core.Content
         public AbilityKind Kind;
         /// <summary>Mana cost in cost units of BattleConfig.ManaPointsPerCost points (0 for skills/items).</summary>
         public int Cost;
-        /// <summary>GG-T3340: Momentum price in segments under <c>ActionEconomy.Momentum</c>; 0 reads as 1 until content
-        /// seeds it (<c>TurnRules.MomentumPrice</c>).</summary>
+        /// <summary>GG-T3340: Momentum price in segments under <c>ActionEconomy.Momentum</c> (<c>TurnRules.MomentumPrice</c>).
+        /// GG-T3341: 1..<see cref="Battle.BattleConfig.MaxMomentumCost"/> on every hero action, 0 on abilities no hero uses.</summary>
         public int Momentum;
         public float CastTime;
         public int CooldownTurns;

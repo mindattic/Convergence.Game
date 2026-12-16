@@ -38,10 +38,10 @@ namespace Convergence.Meta
         }
 
         /// <summary>GG-T215: priced off <see cref="BattleConfig"/>'s training constants — a spell by its mana cost (<see cref="AbilityDef.Cost"/>),
-        /// a skill by its CooldownTurns (skills carry no mana cost, so cooldown is the power proxy), replacing the
+        /// a skill by its Momentum segments (GG-T3341; skills carry no mana cost), replacing the
         /// old flat 300G-for-every-skill price the RELEASE_SCOPE watch-list flagged.</summary>
         public static int Price(AbilityDef a) => a.Kind == AbilityKind.Skill
-            ? BattleConfig.SkillTrainBasePrice + BattleConfig.SkillTrainPricePerCooldown * a.CooldownTurns
+            ? BattleConfig.SkillTrainBasePrice + BattleConfig.SkillTrainPricePerMomentum * a.Momentum
             : BattleConfig.SpellTrainBasePrice + BattleConfig.SpellTrainPricePerCost * a.Cost;
 
         /// <summary>Is <paramref name="a"/> one of this hero's own kit moves (its class's default loadout)? Kit moves are waived
