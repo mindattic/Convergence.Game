@@ -22,13 +22,19 @@ namespace Convergence.App
         private const int TexSize = 512;
         private const float Bloom = 0.85f;
         private static readonly Vector3 KeyFrom = new Vector3(-0.5f, 0.8f, 0.6f);
-        /// <summary>A common shard's crystal (the shader's defaults) and a magic one's (GG-T3125): a deeper violet body, a
-        /// stronger violet inner light and a paler rim; its charge fragments burn a warm white-gold, set apart from it.</summary>
+        /// <summary>A common shard's crystal (the shader's defaults) and a magic one's (GG-T3125, GG-T3143): the same
+        /// sculpture made deeper and stranger, an indigo-black body whose oily film (tinted, more banded, kept to the
+        /// grazing facets) shifts teal and violet, a violet inner light breathing slower with pale veins crawling up it,
+        /// all under a soft ceiling so it never clips to white. Its charge fragments burn a warm white-gold.</summary>
         private static readonly Color CommonDeep = new Color(0.07f, 0.01f, 0.16f), CommonInner = new Color(0.55f, 0.75f, 1.3f);
-        private static readonly Color MagicDeep = new Color(0.09f, 0f, 0.2f), MagicInner = new Color(0.5f, 0.2f, 1.25f), MagicRim = new Color(0.8f, 0.55f, 1f);
+        private static readonly Color MagicDeep = new Color(0.03f, 0.01f, 0.1f), MagicInner = new Color(0.26f, 0.1f, 0.62f), MagicRim = new Color(0.42f, 0.3f, 0.8f);
+        private static readonly Color MagicFilm = new Color(0.55f, 0.85f, 1f), MagicVein = new Color(0.35f, 0.85f, 0.8f);
+        private const float CommonFilm = 2.4f, MagicFilmBands = 3.6f, CommonFilmMix = 0.25f, MagicFilmMix = 0.16f, MagicVeins = 1.3f, MagicCeiling = 0.9f;
+        /// <summary>How much slower a magic shard's inner light breathes.</summary>
+        private const float MagicBreath = 0.55f;
         /// <summary>A magic shard's charge fragments: their ring's radius and height in the slot, and their size.</summary>
-        private const float ChargeRing = 0.36f, ChargeY = 0.12f, ChargeSize = 0.17f;
-        private static readonly Color ChargeInner = new Color(1.5f, 1.2f, 0.7f);
+        private const float ChargeRing = 0.36f, ChargeY = 0.12f, ChargeSize = 0.22f;
+        private static readonly Color ChargeInner = new Color(1.4f, 1f, 0.35f), ChargeRim = new Color(1f, 0.88f, 0.6f);
 
         private readonly Slot[] slots = new Slot[Slots];
         private static readonly Dictionary<int, Mesh[]> meshes = new Dictionary<int, Mesh[]>();
@@ -45,6 +51,7 @@ namespace Convergence.App
             public readonly List<Transform> Charges = new List<Transform>();
             public Material Mat, ChargeMat;
             public int Seed = int.MinValue, ChargesShown;
+            public bool Magic;
             public Vector3 Axis;
             public float Wobble, Hz = 0.35f;
         }
@@ -83,9 +90,9 @@ namespace Convergence.App
         {
             if (instance == null || slot < 0 || slot >= Slots) return;
             var s = instance.slots[slot];
-            s.Hz = breathsPerSecond;
+            s.Hz = breathsPerSecond * (s.Magic ? MagicBreath : 1f);
             s.Mat.SetFloat("_Glow", glow);
-            s.Mat.SetFloat("_Breathe", breathsPerSecond);
+            s.Mat.SetFloat("_Breathe", s.Hz);
             s.Mat.SetFloat("_Dissolve", dissolve);
         }
 
@@ -99,6 +106,15 @@ namespace Convergence.App
             s.Mat.SetColor("_DeepColor", magic ? MagicDeep : CommonDeep);
             s.Mat.SetColor("_InnerColor", magic ? MagicInner : CommonInner);
             s.Mat.SetColor("_RimColor", magic ? MagicRim : SomnolithRig.ManaBlue);
+            s.Mat.SetColor("_FilmTint", magic ? MagicFilm : Color.white);
+            s.Mat.SetColor("_VeinColor", MagicVein);
+            s.Mat.SetFloat("_Film", magic ? MagicFilmBands : CommonFilm);
+            s.Mat.SetFloat("_FilmMix", magic ? MagicFilmMix : CommonFilmMix);
+            s.Mat.SetFloat("_Veins", magic ? MagicVeins : 0f);
+            s.Mat.SetFloat("_Ceiling", magic ? MagicCeiling : 0f);
+            if (s.Magic != magic) s.Hz *= magic ? MagicBreath : 1f / MagicBreath;
+            s.Magic = magic;
+            s.Mat.SetFloat("_Breathe", s.Hz);
             int n = magic ? Mathf.Max(0, charges) : 0;
             while (s.Charges.Count < n) s.Charges.Add(instance.Part("Charge", s.Root, s.ChargeMat, out _));
             for (int i = 0; i < s.Charges.Count; i++)
@@ -140,8 +156,9 @@ namespace Convergence.App
                 s.ChargeMat.SetVector("_KeyDir", SomnolithRig.ViewToWorld(KeyFrom));
                 s.ChargeMat.SetColor("_DeepColor", MagicDeep);
                 s.ChargeMat.SetColor("_InnerColor", ChargeInner);
-                s.ChargeMat.SetColor("_RimColor", Color.white);
-                s.ChargeMat.SetFloat("_Glow", 2.2f);
+                s.ChargeMat.SetColor("_RimColor", ChargeRim);
+                s.ChargeMat.SetFloat("_Glow", 2f);
+                s.ChargeMat.SetFloat("_Ceiling", 1.2f);
                 s.Core = Part("Core", s.Root, s.Mat, out s.CoreMesh);
                 s.Branches = Part("Branches", s.Core, s.Mat, out s.BranchMesh);
                 s.Root.gameObject.SetActive(false);

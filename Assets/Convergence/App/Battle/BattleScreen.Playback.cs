@@ -36,6 +36,10 @@ namespace Convergence.App
             // A cast queued in this action is already in the final state; it joins the bar only when its beat plays.
             unplayedCasts.Clear();
             foreach (var ev in events) if (ev is CastQueuedEvent q) unplayedCasts.Add(q.EntryId);
+            shardEndsToPlay.Clear(); // GG-T3143: a shard ending in this action keeps its view until its beat plays
+            foreach (var ev in events)
+                if (ev is ShardExpiredEvent sx) shardEndsToPlay.Add(sx.ShardId);
+                else if (ev is ShardShatteredEvent ss) shardEndsToPlay.Add(ss.ShardId);
             BeginMeterPlayback(events); // GG-T1928: the party bar starts where this action found the pool
             BeginEnemyBeats(events); // GG-T839: traps and hazards drawn as of the beat now playing
             int i = 0;
@@ -110,6 +114,7 @@ namespace Convergence.App
             board.Lines.ClearLines();
             PruneGhosts();
             unplayedCasts.Clear();
+            shardEndsToPlay.Clear();
             actingEntry = -1;
             pendingItemUser = -1; pendingItemId = null;
             // Before the safety-net snap: did playback leave every token where the state says it stands? A miss here

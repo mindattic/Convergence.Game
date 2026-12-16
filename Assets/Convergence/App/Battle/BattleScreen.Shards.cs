@@ -33,7 +33,11 @@ namespace Convergence.App
             }
         }
 
-        private void SyncShards() => ShardViews.Sync(State);
+        /// <summary>Shards whose expiry or shatter is in the playback under way and has not played yet: a sync mid-playback
+        /// (control returning mid-list) keeps their views, so they end on their own beat instead of vanishing (GG-T3143).</summary>
+        private readonly System.Collections.Generic.HashSet<int> shardEndsToPlay = new System.Collections.Generic.HashSet<int>();
+
+        private void SyncShards() => ShardViews.Sync(State, shardEndsToPlay);
 
         private IEnumerator ShardTelegraphAnim(ShardTelegraphedEvent e)
         {
@@ -250,6 +254,7 @@ namespace Convergence.App
         /// crystal flung wide, the crystal gone in a blink. Reduce Motion: a short fade and a few splinters.</summary>
         private IEnumerator ShardShatterAnim(ShardShatteredEvent e)
         {
+            shardEndsToPlay.Remove(e.ShardId);
             var v = ShardViews.Get(e.ShardId);
             if (v != null) v.Busy = true;
             var light = v?.Light ?? (e.Magic ? ShardView.MagicLight : ShardLight);
@@ -313,6 +318,7 @@ namespace Convergence.App
 
         private IEnumerator ShardExpireAnim(ShardExpiredEvent e)
         {
+            shardEndsToPlay.Remove(e.ShardId);
             var v = ShardViews.Get(e.ShardId);
             if (v == null) yield break;
             v.Busy = true;

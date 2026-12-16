@@ -55,8 +55,9 @@ namespace Convergence.App
         /// <summary>Every shard of <paramref name="s"/> drawn as it stands, and every other view removed (its rig slot freed).
         /// A sync never lands inside a playback beat (they play one at a time), so a view still <see cref="ShardView.Busy"/>
         /// here is a beat that was cut off: it is released, never left holding its slot (GG-T3125). A shard with a unit on
-        /// it lets the tap through to the unit.</summary>
-        public void Sync(BattleState s)
+        /// it lets the tap through to the unit. A shard in <paramref name="ending"/> is gone from the state but its expiry
+        /// or shatter has yet to play: its view stays for that beat to end it (GG-T3143).</summary>
+        public void Sync(BattleState s, ICollection<int> ending)
         {
             var live = new HashSet<int>();
             foreach (var sh in s.Shards)
@@ -70,7 +71,7 @@ namespace Convergence.App
                 v.pickingMode = s.UnitAt(sh.At) == null ? PickingMode.Position : PickingMode.Ignore;
             }
             foreach (var id in new List<int>(views.Keys))
-                if (!live.Contains(id)) Remove(id);
+                if (!live.Contains(id) && !ending.Contains(id)) Remove(id);
         }
     }
 
@@ -96,7 +97,7 @@ namespace Convergence.App
         private const float Sky = Tile * 12f;
         private const int Motes = 6;
         /// <summary>A magic shard's light (its under-glow, telegraph and Shard Combo beams).</summary>
-        public static readonly Color MagicLight = new Color(0.8f, 0.55f, 1f);
+        public static readonly Color MagicLight = new Color(0.62f, 0.48f, 1f);
 
         public readonly int Id, Seed, Slot;
         public readonly VisualElement Shadow, Crack, Crystal;

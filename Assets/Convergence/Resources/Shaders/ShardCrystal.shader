@@ -5,6 +5,8 @@
 // normal, so facets that fold the wrong way light from the wrong side. _Phase is the rig's clock, so Reduce Motion,
 // which holds the rig, also stills the breathing. Colours are used as given: the project is in Gamma space.
 // uv.x carries a per-facet random (film thickness), uv.y the height up the sculpture (the inner light's gradient).
+// GG-T3143: a magic shard tints and thins its film, lets slow veins of a second light crawl up its facets, and passes
+// everything through a soft ceiling so its light never clips to white (_Ceiling 0 leaves a common shard as it was).
 Shader "Convergence/ShardCrystal"
 {
     Properties
@@ -18,6 +20,11 @@ Shader "Convergence/ShardCrystal"
         _Phase ("Clock", Float) = 0
         _Dissolve ("Dissolve", Range(0, 1)) = 0
         _Film ("Film bands", Float) = 2.4
+        _FilmTint ("Film tint", Color) = (1, 1, 1, 1)
+        _FilmMix ("Film on facing facets", Float) = 0.25
+        _VeinColor ("Vein light", Color) = (0.35, 0.75, 0.8, 1)
+        _Veins ("Vein strength", Float) = 0
+        _Ceiling ("Soft ceiling (0 off)", Float) = 0
     }
     SubShader
     {
@@ -38,9 +45,9 @@ Shader "Convergence/ShardCrystal"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                half4 _DeepColor, _InnerColor, _RimColor;
+                half4 _DeepColor, _InnerColor, _RimColor, _FilmTint, _VeinColor;
                 float4 _KeyDir;
-                half _Glow, _Breathe, _Dissolve, _Film;
+                half _Glow, _Breathe, _Dissolve, _Film, _FilmMix, _Veins, _Ceiling;
                 float _Phase;
             CBUFFER_END
 
@@ -92,16 +99,21 @@ Shader "Convergence/ShardCrystal"
                 // Thin film: the colour a soap film of this thickness reflects at this angle, banded and drifting.
                 float thick = i.uv.x * 0.7 + i.uv.y * 0.45 + _Phase * 0.04;
                 float3 film = 0.5 + 0.5 * cos(6.28318 * (thick * _Film + (1.0 - ndv) * 1.7 + float3(0.0, 0.33, 0.67)));
-                film = film * film;
+                film = film * film * _FilmTint.rgb;
 
                 float wrap = 0.35 + 0.65 * saturate(dot(n, l) * 0.5 + 0.5);
                 float spec = pow(saturate(dot(n, normalize(l + v))), 40.0) * 1.4;
                 float breath = 0.5 + 0.5 * sin(_Phase * _Breathe * 6.28318 + i.uv.x * 1.5);
                 float3 inner = _InnerColor.rgb * pow(ndv, 1.5) * (0.25 + 0.75 * breath) * _Glow * (0.35 + 0.9 * i.uv.y);
 
-                float3 c = lerp(_DeepColor.rgb, film, 0.25 + 0.65 * fres) * wrap;
+                // Veins: thin seams of a second light crawling slowly up the facets, each facet out of step.
+                float vein = pow(saturate(0.5 + 0.5 * sin(i.uv.y * 11.0 - _Phase * 0.5 + i.uv.x * 6.28318)), 8.0);
+                inner += _VeinColor.rgb * vein * _Veins * (0.4 + 0.6 * breath) * ndv;
+
+                float3 c = lerp(_DeepColor.rgb, film, _FilmMix + 0.65 * fres) * wrap;
                 c += spec * film + inner + fres * _RimColor.rgb * 1.2;
                 c += (cut < 0.08 ? 1.0 : 0.0) * _Dissolve * _InnerColor.rgb * 3.0; // the dissolving edge burns
+                if (_Ceiling > 0.0) c = _Ceiling * (1.0 - exp(-c / _Ceiling)); // eases toward the ceiling, never past
                 return half4(c, 1.0);
             }
             ENDHLSL
