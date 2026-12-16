@@ -49,6 +49,10 @@ namespace Convergence.Core.Battle
     /// </summary>
     public static class OutcomePreviewer
     {
+        /// <summary>GG-T3329: the seed of preview sample <paramref name="i"/> (sample 0 keeps the battle's own Rng), the one
+        /// formula the action preview and the enemy intent share.</summary>
+        private static int SampleSeed(BattleState s, int i) => unchecked((int)(s.Clock * 31 + i * 7919 + 17));
+
         public static OutcomePreview Preview(BattleState s, BattleCommand cmd, int samples = 6)
         {
             var result = new OutcomePreview { Samples = samples };
@@ -59,7 +63,7 @@ namespace Convergence.Core.Battle
             for (int i = 0; i < samples; i++)
             {
                 var copy = s.Clone();
-                if (i > 0) copy.Rng = new Rng(unchecked((int)(s.Clock * 31 + i * 7919 + 17)));
+                if (i > 0) copy.Rng = new Rng(SampleSeed(s, i));
                 List<BattleEvent> events;
                 try { events = BattleEngine.Apply(copy, cmd); }
                 catch (TileConflictException) { result.Refused = true; return result; }
@@ -165,7 +169,7 @@ namespace Convergence.Core.Battle
             for (int i = 0; i < samples; i++)
             {
                 var copy = s.Clone();
-                if (i > 0) copy.Rng = new Rng(unchecked((int)(s.Clock * 31 + i * 7919 + 17)));
+                if (i > 0) copy.Rng = new Rng(SampleSeed(s, i));
                 List<BattleEvent> events;
                 try { events = BattleEngine.RunClock(copy, horizon + 1); }
                 catch (TileConflictException) { return new List<EnemyIntent>(); }

@@ -232,6 +232,6 @@ namespace Convergence.Meta
         }
 
         private static int Seed(SaveData s, int salt) =>
-            unchecked((int)((uint)s.CreatedUtc.Ticks * 2654435761u ^ (uint)s.Mercenaries.Refresh * 747796405u ^ (uint)salt * 2891336453u));
+            SaveSeeds.ForKey(s, "mercenary", unchecked(s.Mercenaries.Refresh * SaveSeeds.Prime10K + salt)); // GG-T3329
     }
 }

@@ -63,13 +63,7 @@ namespace Convergence.Meta
 
         /// <summary>The next run's seed: fixed by the save (its creation time and runs fought), so the same save
         /// replays the same gauntlet until it fights it, and every run after differs.</summary>
-        public static int SeedFor(SaveData s)
-        {
-            unchecked
-            {
-                return SaveSeeds.Creation(s) * 31 + (s.Crucible?.Runs ?? 0) * 7919 + 1;
-            }
-        }
+        public static int SeedFor(SaveData s) => SaveSeeds.ForKey(s, "crucible", (s.Crucible?.Runs ?? 0) + 1); // GG-T3329
 
         /// <summary>The campaign stages the save has reached: everything cleared plus the next one up.</summary>
         public static List<StageDef> StagesSoFar(ContentDb c, SaveData s)

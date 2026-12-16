@@ -44,7 +44,7 @@ namespace Convergence.Meta
             var pool = c.Items.Values.Where(Eligible).OrderBy(i => i.Id, StringComparer.Ordinal).ToList();
             var offers = new List<BargainOffer>();
             if (pool.Count == 0) return offers;
-            var rng = new Random(unchecked((int)((uint)s.BargainRotation * 747796405u + 2891336453u)));
+            var rng = new Random(SaveSeeds.ForKey(s, "bargain", s.BargainRotation)); // GG-T3329: per save, not one shelf for everyone
             var remaining = Enumerable.Range(0, pool.Count).ToList();
             int take = Math.Min(ShelfSize, pool.Count);
             for (int i = 0; i < take; i++)

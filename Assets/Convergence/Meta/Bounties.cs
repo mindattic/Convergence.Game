@@ -153,7 +153,6 @@ namespace Convergence.Meta
             return Result.Success(sp > 0 ? c.Ui("result/claimed-sp", ("gold", gold), ("sp", sp)) : c.Ui("result/claimed", ("gold", gold)));
         }
 
-        private static int Seed(SaveData s) =>
-            unchecked((int)((uint)s.CreatedUtc.Ticks * 2246822519u ^ (uint)s.Bounty.Refresh * 3266489917u ^ 0x5B0u));
+        private static int Seed(SaveData s) => SaveSeeds.ForKey(s, "bounty", s.Bounty.Refresh); // GG-T3329: the shared save seed
     }
 }
