@@ -80,7 +80,7 @@ namespace Convergence.Core.Battle
             if (S.IsOver || !enemy.Alive || enemy.IsImmobile) return;
             if (enemy.RuleBreak == RuleBreak.TwinTurn && !HeroBeside(enemy)) TwinTurn(enemy);
             else if (enemy.RuleBreak == RuleBreak.GravityStamp && (enemy.TurnsTaken + 1) % RuleBreakRules.StampEvery == 0)
-                Announce($"{enemy.Name} raises a foot: it stamps next turn!", enemy.Id);
+                Callout("stamps-next-turn", enemy.Id, ("name", Ref(enemy)));
         }
 
         /// <summary>TwinTurn: a second march and strike — no cast, trap or brain trick, and its buffs don't tick twice.</summary>

@@ -332,7 +332,7 @@ namespace Convergence.Core.Battle
             S.PendingTimeBankSeconds = 0f;
             if (n <= 0) return;
             GrantMana100s(n, -1, "time bank");
-            Announce($"Banked {n * BattleConfig.ManaPointsPerCost} mana");
+            Callout("banked", -1, ("mana", n * BattleConfig.ManaPointsPerCost));
         }
     }
 }

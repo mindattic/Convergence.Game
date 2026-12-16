@@ -524,7 +524,7 @@ namespace Convergence.Core.Battle
             if (target.PlateHp == 0)
             {
                 Emit(new PlateBrokenEvent { UnitId = target.Id, AttackerId = attacker.Id });
-                Announce($"{target.Name}'s armor breaks off!", target.Id);
+                Callout("armor-breaks-off", target.Id, ("name", Ref(target)));
             }
             return true;
         }
@@ -540,7 +540,7 @@ namespace Convergence.Core.Battle
             target.PlateHp = 0;
             Emit(new PlateShatteredEvent { UnitId = target.Id, AttackerId = attacker.Id, AbilityId = abilityId, Left = left });
             Emit(new PlateBrokenEvent { UnitId = target.Id, AttackerId = attacker.Id });
-            Announce($"{target.Name}'s armor shatters!", target.Id);
+            Callout("armor-shatters", target.Id, ("name", Ref(target)));
         }
 
         /// <summary>An armored unit turns its plate toward the hero it wants.</summary>
@@ -634,12 +634,12 @@ namespace Convergence.Core.Battle
                 var armor = C.TryItem(piece.ItemId);
                 if (armor != null) RemoveGearBonuses(hero, armor, piece.Mastery);
                 Emit(new ArmorBrokenEvent { UnitId = hero.Id, ArmorId = piece.ItemId });
-                Announce($"{armor?.Name ?? "Armor"} broken!", hero.Id);
+                if (armor != null) Callout("item-broken", hero.Id, ("item", armor.Name)); else Callout("armor-broken", hero.Id);
                 RecordBroken(S.Results.BrokenArmors, hero.Def.Id, piece.ItemId);
                 hero.Gear.Remove(slot);
                 // GG-T182: a broken piece no longer counts toward its set, so any tier it was holding up goes too.
                 var set = C.TryArmorSetOf(piece.ItemId);
-                if (set != null && ResolveSetBonuses(hero).Count > 0) Announce($"{set.Name} set bonus lost", hero.Id);
+                if (set != null && ResolveSetBonuses(hero).Count > 0) Callout("set-bonus-lost", hero.Id, ("set", set.Name));
             }
         }
 

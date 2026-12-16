@@ -86,7 +86,7 @@ namespace Convergence.Core.Battle
                 EndEnemyTurn(enemy);
                 return true;
             }
-            Announce($"{enemy.Name} strikes an afterimage!", enemy.Id);
+            Callout("strikes-afterimage", enemy.Id, ("name", Ref(enemy)));
             FadeAfterimage(owner, "struck", enemy.Id);
             EndEnemyTurn(enemy);
             return true;

@@ -33,7 +33,7 @@ namespace Convergence.Core.Battle
 
             if (enemy.IsRemains)
             {
-                if (enemy.RisesInTurns > 0) { enemy.RisesInTurns--; Announce($"{enemy.Name} stirs ({enemy.RisesInTurns + 1})", enemy.Id); return; }
+                if (enemy.RisesInTurns > 0) { enemy.RisesInTurns--; Callout("stirs", enemy.Id, ("name", Ref(enemy)), ("turns", enemy.RisesInTurns + 1)); return; }
                 RiseAgain(enemy);
                 return;
             }
@@ -122,7 +122,7 @@ namespace Convergence.Core.Battle
                 }
                 if (!enemy.Alive || S.IsOver) return;
             }
-            Announce($"{enemy.Name} flees!", enemy.Id);
+            Callout("flees", enemy.Id, ("name", Ref(enemy)));
             RemoveBuffsWhere(enemy, b => b.Def.Frightens, "spent");
             if (CheckEnd()) return;
             EndEnemyTurn(enemy);
@@ -159,7 +159,7 @@ namespace Convergence.Core.Battle
                 if (CheckEnd() || !enemy.Alive) return true;
                 var away = EnemyPlanner.PlanRetreat(S, enemy);
                 if (away != enemy.Pos) StepEnemy(enemy, away);
-                Announce($"{enemy.Name} darts away!", enemy.Id);
+                Callout("darts-away", enemy.Id, ("name", Ref(enemy)));
                 EndEnemyTurn(enemy);
                 return true;
             }
@@ -175,7 +175,8 @@ namespace Convergence.Core.Battle
                 if (!Relocate(enemy, spot.Value)) return false;
                 Emit(new TeleportedEvent { UnitId = enemy.Id, From = from, To = spot.Value });
                 ShovePickupsUnder(enemy, from); // SurfaceBeside never picks a pickup tile; the net costs nothing
-                Announce(burrow ? $"{enemy.Name} bursts up from below!" : $"{enemy.Name} blinks beside {target.Name}!", enemy.Id);
+                if (burrow) Callout("bursts-up-below", enemy.Id, ("name", Ref(enemy)));
+                else Callout("blinks-beside", enemy.Id, ("name", Ref(enemy)), ("target", Ref(target)));
                 EnemyAttack(enemy);
                 if (CheckEnd()) return true;
                 EndEnemyTurn(enemy);
@@ -191,7 +192,7 @@ namespace Convergence.Core.Battle
         /// </summary>
         private void FollowPincerPlan(Unit enemy, PincerPlan plan)
         {
-            if (plan.Swapped.Count > 0) Announce($"{enemy.Name} maneuvers!", enemy.Id);
+            if (plan.Swapped.Count > 0) Callout("maneuvers", enemy.Id, ("name", Ref(enemy)));
             foreach (var next in plan.Path)
                 if (!enemy.Alive || S.IsOver || !SwapStepEnemy(enemy, next) || enemy.Pos != next) break; // GG-T869: a fall ends the walk
             if (!enemy.Alive || S.IsOver) return;
@@ -261,7 +262,7 @@ namespace Convergence.Core.Battle
             u.Hp = u.HalfMaxHp;
             u.NoLoot = true;
             Emit(new RoseAgainEvent { RemainsId = remains.Id, UnitId = u.Id, At = u.Pos });
-            Announce($"{u.Name} rises again!", u.Id);
+            Callout("rises-again", u.Id, ("name", Ref(u)));
         }
 
         /// <summary>An egg layer drops a solid egg (§14.8) on a free adjacent tile; it hatches when its own turn arrives.</summary>
@@ -286,7 +287,7 @@ namespace Convergence.Core.Battle
             egg.RisesAs = layer.Def.Id;
             egg.RisesLevel = layer.Level;
             Emit(new EggLaidEvent { EggId = egg.Id, FromUnitId = layer.Id, At = egg.Pos });
-            Announce($"{layer.Name} lays an egg!", layer.Id);
+            Callout("lays-egg", layer.Id, ("name", Ref(layer)));
         }
 
         /// <summary>An egg whose turn arrives hatches into its real enemy on the same tile, at full HP.</summary>
@@ -299,7 +300,7 @@ namespace Convergence.Core.Battle
             var u = SpawnEnemy(def, egg.RisesLevel, at.X, at.Y);
             if (u == null) return;
             Emit(new EggHatchedEvent { EggId = egg.Id, UnitId = u.Id, At = u.Pos });
-            Announce($"{u.Name} hatches!", u.Id);
+            Callout("hatches", u.Id, ("name", Ref(u)));
         }
 
         private void EndEnemyTurn(Unit enemy)
@@ -351,7 +352,7 @@ namespace Convergence.Core.Battle
             NoteRecover(enemy, plan.Ability); // GG-T318: winding up a heavy charge costs its recovery now
             if (plan.Ability.CooldownTurns > 0) enemy.Cooldowns[plan.Ability.Id] = plan.Ability.CooldownTurns;
             Emit(new CastQueuedEvent { EntryId = entry.Id, CasterId = enemy.Id, AbilityId = plan.Ability.Id, Ticks = ticks, IsCharge = true, LineTiles = entry.LineTiles, TargetUnitId = plan.Target.Id, TargetTile = plan.Target.Pos });
-            Announce($"{enemy.Name} is charging {plan.Ability.Name}!", enemy.Id);
+            Callout("charging", enemy.Id, ("name", Ref(enemy)), ("ability", plan.Ability.Name));
         }
 
         /// <summary>GG-T894 (§14.23): the foe lobs its glob (<see cref="EnemyPlanner.PlanLob"/>) onto a free tile near the
@@ -362,7 +363,7 @@ namespace Convergence.Core.Battle
             if (plan == null) return false;
             var (a, at) = plan.Value;
             if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
-            Announce($"{a.Name}!", enemy.Id);
+            Callout("ability-called", enemy.Id, ("ability", a.Name));
             ResolveAbility(enemy, a, at, null);
             return true;
         }
@@ -376,7 +377,7 @@ namespace Convergence.Core.Battle
             if (plan == null) return false;
             var (a, at) = plan.Value;
             if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
-            Announce($"{a.Name}!", enemy.Id);
+            Callout("ability-called", enemy.Id, ("ability", a.Name));
             ResolveAbility(enemy, a, at, null);
             return true;
         }
@@ -400,7 +401,7 @@ namespace Convergence.Core.Battle
             {
                 var a = plan.Ability;
                 if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
-                Announce($"{enemy.Name}: {a.Name}!", enemy.Id);
+                Callout("foe-ability", enemy.Id, ("name", Ref(enemy)), ("ability", a.Name));
                 ResolveAbility(enemy, a, plan.At, null);
             }
             else EnemyAttack(enemy);
@@ -543,7 +544,7 @@ namespace Convergence.Core.Battle
                 foreach (var p in pincers) if (p.A == enemy || p.B == enemy) any = true;
                 if (any)
                 {
-                    Announce($"{enemy.Name} pincers!", enemy.Id);
+                    Callout("pincers", enemy.Id, ("name", Ref(enemy)));
                     ResolvePincers(Team.Enemy, enemy, enemy);
                     return;
                 }

@@ -141,7 +141,7 @@ namespace Convergence.Tests
             var cleric = Hero(s, "cleric");
             var first = UntilTurn(s, boss, 1);
             Assert.That(knight.Pos, Is.EqualTo(new Coord(2, 5)), "no stamp on the first turn");
-            Assert.That(first.OfType<AnnounceEvent>().Any(a => a.Text?.Contains("stamps next turn") == true), Is.True);
+            Assert.That(first.OfType<AnnounceEvent>().Any(a => a.Id == "stamps-next-turn"), Is.True);
             var second = UntilTurn(s, boss, 2);
             Assert.That(second.OfType<RuleBrokenEvent>().Any(r => r.Rule == RuleBreak.GravityStamp), Is.True);
             Assert.That(knight.Pos, Is.EqualTo(new Coord(2, 3)), "pulled two tiles, stopping beside it");

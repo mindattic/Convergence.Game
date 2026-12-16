@@ -34,7 +34,7 @@ namespace Convergence.Core.Battle
                 var appeared = new RecruitableAppearedEvent { UnitId = unit.Id, At = at.Value };
                 foreach (var c in r.Conditions) if (c != null) appeared.Wants.Add(Recruitment.Describe(C, c));
                 Emit(appeared);
-                Announce($"{unit.Name} watches from the side — talk to them!", unit.Id);
+                Callout("watches-from-side", unit.Id, ("name", Ref(unit)));
             }
         }
 
@@ -44,7 +44,7 @@ namespace Convergence.Core.Battle
             if (neutral?.Recruitable == null || hero == null) return;
             bool fresh = neutral.RecruitMarks.Add(what);
             neutral.RecruitMarks.Add(what + ":" + hero.Def.Id);
-            if (fresh && !PreviewOnly) Announce(what == "healed" ? $"{neutral.Name} looks grateful" : $"{neutral.Name} fought beside you!", neutral.Id);
+            if (fresh && !PreviewOnly) Callout(what == "healed" ? "looks-grateful" : "fought-beside-you", neutral.Id, ("name", Ref(neutral)));
         }
 
         /// <summary>A hero pincer strikes: every recruitable standing where a supporter would — beside either attacker — took part.</summary>
@@ -89,7 +89,7 @@ namespace Convergence.Core.Battle
             ScheduleHeroIcons(onlyMissing: true);
             S.PendingTimeBankSeconds = 0f;
             Emit(new RecruitJoinedEvent { HeroId = hero.Id, UnitId = target.Id, GoldPaid = gold, Lines = Recruitment.Lines(C, hero, target, true) });
-            Announce($"{target.Name} joins the fight!", target.Id);
+            Callout("joins-fight", target.Id, ("name", Ref(target)));
             return true;
         }
     }

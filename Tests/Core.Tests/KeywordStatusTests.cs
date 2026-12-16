@@ -553,7 +553,7 @@ namespace Convergence.Tests
 
             Assert.That(wolf.Pos, Is.EqualTo(new Coord(2, 0)), "two steps straight up, away from the knight below");
             Assert.That(ev.OfType<SteppedEvent>().Count(e => e.UnitId == wolf.Id), Is.EqualTo(2));
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Wolf flees!"), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "flees" && a.Arg("name") is UnitRef r && r.Id == wolf.Id), Is.True);
             Assert.That(wolf.IsFrightened, Is.False, "the fear is spent on the flight");
             Assert.That(k.Hp, Is.EqualTo(hp), "a fleeing foe doesn't attack");
         }

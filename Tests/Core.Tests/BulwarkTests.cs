@@ -56,7 +56,7 @@ namespace Convergence.Tests
             Assert.That(drained[0].Amount, Is.EqualTo(-BattleConfig.ManaPointsPerCost), "an orb's worth of points leaves the pool");
             Assert.That(drained[0].After, Is.EqualTo(drained[0].Before - BattleConfig.ManaPointsPerCost));
             Assert.That(drained[0].SourceId, Is.EqualTo(siphoner.Id));
-            Assert.That(seen.OfType<AnnounceEvent>().Any(a => a.Text?.StartsWith("Siphoned") == true), Is.True);
+            Assert.That(seen.OfType<AnnounceEvent>().Any(a => a.Id == "siphoned"), Is.True);
         }
 
         [Test]

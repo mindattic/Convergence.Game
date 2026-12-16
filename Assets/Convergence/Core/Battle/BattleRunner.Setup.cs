@@ -76,7 +76,7 @@ namespace Convergence.Core.Battle
                 if (!unit.OnBoard) continue;
                 unit.IsGuest = true;
                 Emit(new GuestJoinedEvent { UnitId = unit.Id, At = at });
-                Announce($"{unit.Name} joins the fight!", unit.Id);
+                Callout("joins-fight", unit.Id, ("name", Ref(unit)));
             }
         }
 

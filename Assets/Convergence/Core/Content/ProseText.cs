@@ -663,7 +663,18 @@ namespace Convergence.Core.Content
             "announce/clutch", "announce/immune", "announce/jammed", "announce/knocked-aside", "announce/rampage",
             "announce/no-link", "announce/nothing-metal", "announce/guarded", "announce/power-amplifier",
             "announce/warded", "announce/floating", "announce/cleared-away", "announce/laid-to-rest", "note/armored",
-            "note/warded", "note/life-price", "note/dev"
+            "note/warded", "note/life-price", "note/dev",
+            "announce/echo", "announce/siphoned", "announce/strikes-afterimage", "announce/ability-called",
+            "announce/burrows", "announce/forced-up", "announce/bursts-up-under", "announce/bursts-up",
+            "announce/paints-rune", "announce/armor-breaks-off", "announce/armor-shatters", "announce/item-broken",
+            "announce/armor-broken", "announce/set-bonus-lost", "announce/self-destructs", "announce/fallen-for-good",
+            "announce/fallen", "announce/leaves-remains", "announce/stirs", "announce/flees", "announce/darts-away",
+            "announce/maneuvers", "announce/rises-again", "announce/hatches", "announce/bursts-up-below",
+            "announce/blinks-beside", "announce/lays-egg", "announce/charging", "announce/foe-ability",
+            "announce/pincers", "announce/watches-from-side", "announce/looks-grateful", "announce/fought-beside-you",
+            "announce/joins-fight", "announce/stamps-next-turn", "announce/resists", "announce/tamed",
+            "announce/breaks-free", "announce/trusts-completely", "announce/banked", "announce/wanderer-arrives",
+            "announce/trusts-you"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

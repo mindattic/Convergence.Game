@@ -463,7 +463,7 @@ namespace Convergence.Core.Battle
                 S.SetPartyMana(S.PartyMana - points);
                 Emit(new SpellManaSpentEvent { UnitId = caster.Id, Slot = slot, AbilityId = copy.Id, Points = points });
             }
-            Announce($"Echo: {copy.Name}!", caster.Id);
+            Callout("echo", caster.Id, ("ability", copy.Name));
             Remember(caster, copy, plan.Value.Anchor);
             var anchor = plan.Value.Anchor;
             ResolveAbility(caster, copy, anchor, TargetResolver.PicksUnit(copy) ? S.UnitAt(anchor) : null);
@@ -506,7 +506,7 @@ namespace Convergence.Core.Battle
             if (S.IsOver || caster.Team != Team.Enemy) return;
             int n = a.DrainsMana100s;
             if (n <= 0 || !GainMana(-n * BattleConfig.ManaPointsPerCost, caster.Id, "siphon", e => e.Mana100s = n)) { Callout("no-mana-to-take", caster.Id); return; }
-            Announce($"Siphoned {n * BattleConfig.ManaPointsPerCost} mana!", caster.Id);
+            Callout("siphoned", caster.Id, ("mana", n * BattleConfig.ManaPointsPerCost));
         }
 
         /// <summary>Movers an ability may shove about: one-tile, living, not a snake segment or remains.</summary>

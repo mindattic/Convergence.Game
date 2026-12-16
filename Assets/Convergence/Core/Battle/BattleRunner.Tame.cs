@@ -24,7 +24,7 @@ namespace Convergence.Core.Battle
             if (!S.Rng.Chance(chance))
             {
                 Emit(new TameFailedEvent { TamerId = caster.Id, UnitId = t.Id, Chance = chance });
-                Announce($"{t.Name} resists!", t.Id);
+                Callout("resists", t.Id, ("name", Ref(t)));
                 return;
             }
             // Whatever it was charging at the party fizzles: it fights for them now.
@@ -40,7 +40,7 @@ namespace Convergence.Core.Battle
             if (t.BondNeeded <= 0) t.BondNeeded = Taming.BondFor(t.Def, t.Level);
             EnsureTurnEntry(t);
             Emit(new TamedEvent { TamerId = caster.Id, UnitId = t.Id, AbilityId = a.Id, Chance = chance, Turns = t.TameTurnsLeft, BondNeeded = t.BondNeeded });
-            Announce($"{t.Name} is tamed!", t.Id);
+            Callout("tamed", t.Id, ("name", Ref(t)));
         }
 
         /// <summary>A domesticated monster from the roster joins the battle as an independent ally (GG-T303).</summary>
@@ -67,7 +67,7 @@ namespace Convergence.Core.Battle
             u.TameTurnsLeft = 0;
             TurnRules.ClearActed(S, u);
             Emit(new TameEndedEvent { UnitId = u.Id });
-            Announce($"{u.Name} breaks free!", u.Id);
+            Callout("breaks-free", u.Id, ("name", Ref(u)));
         }
 
         /// <summary>An independent ally's own turn (GG-T303): start-of-turn triggers, then charge the nearest foe and strike —
@@ -136,7 +136,7 @@ namespace Convergence.Core.Battle
                 if (u.Bond < u.BondNeeded) u.Bond++;
                 if (!u.Bonded) u.TameTurnsLeft--;
                 Emit(new BondGrewEvent { UnitId = u.Id, Bond = u.Bond, BondNeeded = u.BondNeeded, TurnsLeft = Math.Max(0, u.TameTurnsLeft) });
-                if (u.Bonded && !wasFull) Announce($"{u.Name} trusts you completely!", u.Id);
+                if (u.Bonded && !wasFull) Callout("trusts-completely", u.Id, ("name", Ref(u)));
                 if (!u.Bonded && u.TameTurnsLeft <= 0) EndTame(u);
             }
             CheckEnd();
@@ -218,7 +218,7 @@ namespace Convergence.Core.Battle
                     if ((p.A == u || p.B == u) && p.Opponents.Exists(o => o.Alive)) any = true;
                 if (any)
                 {
-                    Announce($"{u.Name} pincers!", u.Id);
+                    Callout("pincers", u.Id, ("name", Ref(u)));
                     ResolvePincers(Team.Hero, u, u);
                     return;
                 }

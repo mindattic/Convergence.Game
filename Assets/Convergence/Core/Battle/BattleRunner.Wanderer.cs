@@ -37,7 +37,7 @@ namespace Convergence.Core.Battle
             S.Wanderer = def.Id;
             EnsureTurnEntry(unit);
             Emit(new WandererJoinedEvent { UnitId = unit.Id, At = at.Value, TrustNeeded = unit.TrustNeeded });
-            Announce($"A wandering {unit.Name} fights the monsters! Fight beside them to earn their trust.", unit.Id);
+            Callout("wanderer-arrives", unit.Id, ("name", Ref(unit)));
         }
 
         /// <summary>Adds trust to a standing wanderer (capped at its need) and says so.</summary>
@@ -48,7 +48,7 @@ namespace Convergence.Core.Battle
             int before = w.Trust;
             w.Trust = Math.Min(w.TrustNeeded, w.Trust + amount);
             Emit(new TrustGrewEvent { UnitId = w.Id, Trust = w.Trust, TrustNeeded = w.TrustNeeded, Gain = w.Trust - before, Reason = reason });
-            if (w.TrustFull && !wasFull) Announce($"{w.Name} trusts you!", w.Id);
+            if (w.TrustFull && !wasFull) Callout("trusts-you", w.Id, ("name", Ref(w)));
         }
 
         /// <summary>A hero pincer that includes a wanderer — as one of its two ends or as a flanking supporter — alongside at

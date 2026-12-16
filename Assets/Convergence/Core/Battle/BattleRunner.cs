@@ -45,8 +45,10 @@ namespace Convergence.Core.Battle
             foreach (var p in (clutchPlays ??= new ClutchPlayTracker(S)).Observe(e)) Emit(p);
         }
 
+        /// <summary>A content-authored line (a wave's line, a phase's announce, why a tame can't land), shown as written.</summary>
         private void Announce(string text, int unitId = -1) => Emit(new AnnounceEvent { Text = text, UnitId = unitId });
-        private void Callout(string id, int unitId = -1) => Emit(new AnnounceEvent { Id = id, UnitId = unitId });
+        private void Callout(string id, int unitId = -1, params (string Token, object Value)[] args) => Emit(new AnnounceEvent { Id = id, UnitId = unitId, Args = args });
+        private static UnitRef Ref(Unit u) => new UnitRef(u.Id);
 
         // ─────────────────────────────────────────────────────────────────────────────
         // Command dispatch
@@ -795,7 +797,7 @@ namespace Convergence.Core.Battle
             {
                 var u = DeathBurstPending[0];
                 DeathBurstPending.RemoveAt(0);
-                Announce($"{u.Name} self-destructs!", u.Id);
+                Callout("self-destructs", u.Id, ("name", Ref(u)));
                 var victims = new List<Unit>();
                 foreach (var h in S.Living(Team.Hero)) if (u.IsAdjacentTo(h)) victims.Add(h);
                 Emit(new AbilityResolvedEvent { CasterId = u.Id, AbilityId = "death_burst", Anchor = u.Pos });
@@ -871,8 +873,8 @@ namespace Convergence.Core.Battle
             if (u.IsCorpse) { Callout("cleared-away", u.Id); return; }
             if (u.IsRemains) { Callout("laid-to-rest", u.Id); return; }
             // A fallen guest is down, not gone (GG-T114): revive them and they can still be recruited.
-            if (u.IsGuest) Announce(permadeath ? $"{u.Name} has fallen for good" : $"{u.Name} has fallen!", u.Id);
-            else if (u.Wanderer && u.Team == Team.Hero) Announce($"{u.Name} has fallen!", u.Id); // down, never lost (GG-T342)
+            if (u.IsGuest) Callout(permadeath ? "fallen-for-good" : "fallen", u.Id, ("name", Ref(u)));
+            else if (u.Wanderer && u.Team == Team.Hero) Callout("fallen", u.Id, ("name", Ref(u))); // down, never lost (GG-T342)
             // GG-T566: a revived enemy pays out once. Its first death loots, rolls a pickup, tallies the kill, credits a
             // bounty and leaves remains; a second death (after an echoed revive) does none of that.
             bool firstPayout = !u.AlreadyLooted;
@@ -978,7 +980,7 @@ namespace Convergence.Core.Battle
             r.RisesLevel = u.Level;
             r.RisesInTurns = BattleConfig.RemainsTurnsToRise - 1;
             Emit(new RemainsLeftEvent { RemainsId = r.Id, FromUnitId = u.Id, At = at });
-            Announce($"{u.Name} leaves {def.Name.ToLowerInvariant()} — destroy it!", r.Id);
+            Callout("leaves-remains", r.Id, ("name", Ref(u)), ("remains", def.Name.ToLowerInvariant()));
         }
 
         private void AwardLoot(Unit enemy)
@@ -1137,7 +1139,7 @@ namespace Convergence.Core.Battle
             if (u.PlateHp == 0)
             {
                 Emit(new PlateBrokenEvent { UnitId = u.Id, AttackerId = sourceId });
-                Announce($"{u.Name}'s armor breaks off!", u.Id);
+                Callout("armor-breaks-off", u.Id, ("name", Ref(u)));
             }
         }
 

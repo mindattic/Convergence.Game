@@ -642,9 +642,21 @@ namespace Convergence.Core.Battle
 
     /// <summary>A callout over a unit (or the board): Core's own callouts carry <see cref="Id"/>, which the App words as
     /// ui:announce/&lt;Id&gt; (GG-T3193); <see cref="Text"/> is only for the lines not given an id yet.</summary>
+    /// <summary>GG-T3196: a callout's fill value naming a unit; the App words it with the unit's name.</summary>
+    public readonly struct UnitRef
+    {
+        public readonly int Id;
+        public UnitRef(int id) { Id = id; }
+        public override string ToString() => "#" + Id;
+    }
+
+    /// <summary>A callout over a unit: <see cref="Id"/> is worded ui:announce/&lt;id&gt; filled from <see cref="Args"/> (numbers,
+    /// content names, <see cref="UnitRef"/>s); <see cref="Text"/> is only for a content-authored line.</summary>
     public sealed class AnnounceEvent : BattleEvent
     {
         public string Id; public string Text; public int UnitId = -1;
+        public (string Token, object Value)[] Args = System.Array.Empty<(string, object)>();
+        public object Arg(string token) { foreach (var (t, v) in Args) if (t == token) return v; return null; }
         public override string ToString() => $"Announce '{Id ?? Text}'";
     }
 

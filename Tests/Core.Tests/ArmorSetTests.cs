@@ -218,7 +218,7 @@ namespace Convergence.Tests
             Assert.That(k.Gear.ContainsKey(EquipmentSlot.Head), Is.False, "the head piece should have broken");
             Assert.That(k.SetBonuses, Is.Empty);
             Assert.That(k.Effective.Strength, Is.EqualTo(withBonus - 4));
-            Assert.That(all.Any(e => e is AnnounceEvent a && a.Text == "Test set bonus lost"), Is.True);
+            Assert.That(all.Any(e => e is AnnounceEvent a && a.Id == "set-bonus-lost" && (string)a.Arg("set") == "Test"), Is.True);
         }
 
         // ── Meta (Status / Equip read models) ──────────────────────────────────

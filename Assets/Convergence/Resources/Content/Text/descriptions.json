@@ -29081,6 +29081,20 @@
         "context": "Power Amplifier card summary"
       }
     },
+    "ui:announce/ability-called": {
+      "key": "ui:announce/ability-called",
+      "id": "description-ui-announce-ability-called",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e08c66d7da5b69f388252bd7591a71aa0f2704a794a377cf79e268e42219a161",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{ability}!",
+        "context": "Battle callout over a unit: a foe calls out the ability it uses; {ability} is its name"
+      }
+    },
     "ui:announce/already-last": {
       "key": "ui:announce/already-last",
       "id": "description-ui-announce-already-last",
@@ -29107,6 +29121,76 @@
       "payload": {
         "short": "Amplified!",
         "context": "Battle callout over a unit (Combat)"
+      }
+    },
+    "ui:announce/armor-breaks-off": {
+      "key": "ui:announce/armor-breaks-off",
+      "id": "description-ui-announce-armor-breaks-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3e7d69cc377e55e0f6ce1a2cf9e8c6c5f23de3e29fb39f80829ef1259445ae76",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}'s armor breaks off!",
+        "context": "Battle callout over a unit: an armored foe loses its armor"
+      }
+    },
+    "ui:announce/armor-broken": {
+      "key": "ui:announce/armor-broken",
+      "id": "description-ui-announce-armor-broken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f9215229db7f401fc7885602b784fee82efdefd4d73bc97e76ef707c26aaf46d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor broken!",
+        "context": "Battle callout over a unit: a hero's worn piece breaks (its item unknown)"
+      }
+    },
+    "ui:announce/armor-shatters": {
+      "key": "ui:announce/armor-shatters",
+      "id": "description-ui-announce-armor-shatters",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c6fc6d19fb63bc80a4d45f5830b0c320cbf795cf21fb20a3bbfbe416047de8ac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}'s armor shatters!",
+        "context": "Battle callout over a unit: an armored foe's armor shatters"
+      }
+    },
+    "ui:announce/banked": {
+      "key": "ui:announce/banked",
+      "id": "description-ui-announce-banked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0de2b9bde75a5483bb7e834bb4d43cfe48a4197e4c1b0bd9d2a72781819082cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Banked {mana} mana",
+        "context": "Battle callout: unspent time banked as mana; {mana} is how much"
+      }
+    },
+    "ui:announce/blinks-beside": {
+      "key": "ui:announce/blinks-beside",
+      "id": "description-ui-announce-blinks-beside",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:430367652126151995ad617b5e4464066583d64c17a8396991d3a9f60bc37c59",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} blinks beside {target}!",
+        "context": "Battle callout over a unit: a foe teleports beside {target}"
       }
     },
     "ui:announce/blocked": {
@@ -29149,6 +29233,90 @@
       "payload": {
         "short": "Braced!",
         "context": "Battle callout over a unit (Combat, Enemy)"
+      }
+    },
+    "ui:announce/breaks-free": {
+      "key": "ui:announce/breaks-free",
+      "id": "description-ui-announce-breaks-free",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8940985388ecbe5af502aad1e27236707354005ba19872e9ba7201506ed35d67",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} breaks free!",
+        "context": "Battle callout over a unit: a tamed beast slips its bond"
+      }
+    },
+    "ui:announce/burrows": {
+      "key": "ui:announce/burrows",
+      "id": "description-ui-announce-burrows",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e823d9771b5278f8841cdb878c021e9e35d1bdaa8665da7ab37ef1a98e040cab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} burrows!",
+        "context": "Battle callout over a unit: a foe digs under the board"
+      }
+    },
+    "ui:announce/bursts-up": {
+      "key": "ui:announce/bursts-up",
+      "id": "description-ui-announce-bursts-up",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1b308c54abb9d0c0715893dd6691754a5bb598a103c1da1753e399d6e334d556",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} bursts up!",
+        "context": "Battle callout over a unit: a burrowed foe surfaces"
+      }
+    },
+    "ui:announce/bursts-up-below": {
+      "key": "ui:announce/bursts-up-below",
+      "id": "description-ui-announce-bursts-up-below",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1375af12780f8be1cd4e0ee4291019f7953f2b5e07acb50fd29cd7dfa5f2fcaf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} bursts up from below!",
+        "context": "Battle callout over a unit: a foe tunnels up beside a hero"
+      }
+    },
+    "ui:announce/bursts-up-under": {
+      "key": "ui:announce/bursts-up-under",
+      "id": "description-ui-announce-bursts-up-under",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e39d56ab6f2d1e939f055576dce485eef553c640b8b700eedd06d039378e748",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} bursts up under {victim}!",
+        "context": "Battle callout over a unit: a burrowed foe surfaces beneath {victim}"
+      }
+    },
+    "ui:announce/charging": {
+      "key": "ui:announce/charging",
+      "id": "description-ui-announce-charging",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:81b07bd20af8159e59797a2e3e4a9a84cba029c9c704d9f10d352ea233078298",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} is charging {ability}!",
+        "context": "Battle callout over a unit: a foe winds up a charged ability; {ability} is its name"
       }
     },
     "ui:announce/choir-answers": {
@@ -29235,6 +29403,20 @@
         "context": "Battle callout over a unit (Combat)"
       }
     },
+    "ui:announce/darts-away": {
+      "key": "ui:announce/darts-away",
+      "id": "description-ui-announce-darts-away",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc6f556ffb931703ef62811b5daea17f1747e0a0b300abd6f3e0bca20efe8e58",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} darts away!",
+        "context": "Battle callout over a unit: a foe darts back"
+      }
+    },
     "ui:announce/dodged": {
       "key": "ui:announce/dodged",
       "id": "description-ui-announce-dodged",
@@ -29247,6 +29429,20 @@
       "payload": {
         "short": "Dodged!",
         "context": "Battle callout over a unit (Abilities, Enemy)"
+      }
+    },
+    "ui:announce/echo": {
+      "key": "ui:announce/echo",
+      "id": "description-ui-announce-echo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0044a432e306f475b1a697c01711e51985612a4b53c3ff489a9896e8a3b551c1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Echo: {ability}!",
+        "context": "Battle callout over a unit: Echo copies an ability; {ability} is its name"
       }
     },
     "ui:announce/escaped": {
@@ -29263,6 +29459,48 @@
         "context": "Battle callout over a unit (Abilities)"
       }
     },
+    "ui:announce/fallen": {
+      "key": "ui:announce/fallen",
+      "id": "description-ui-announce-fallen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e2553817fa320870017046b16a4e31ee76ddf59dc178523131be779bd36f22f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} has fallen!",
+        "context": "Battle callout over a unit: a guest or wanderer falls (down, not lost)"
+      }
+    },
+    "ui:announce/fallen-for-good": {
+      "key": "ui:announce/fallen-for-good",
+      "id": "description-ui-announce-fallen-for-good",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cb17c888af9a90f56e678856adf743a14bba5c2a14c97ef7aa0de128eafe23f0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} has fallen for good",
+        "context": "Battle callout over a unit: a guest falls with permadeath on"
+      }
+    },
+    "ui:announce/flees": {
+      "key": "ui:announce/flees",
+      "id": "description-ui-announce-flees",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ad6bc3bd2cda8d914fbe63b820d388a603c7abb62b4a4e9a36cd6931a02457f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} flees!",
+        "context": "Battle callout over a unit: a foe runs off the board"
+      }
+    },
     "ui:announce/floating": {
       "key": "ui:announce/floating",
       "id": "description-ui-announce-floating",
@@ -29277,6 +29515,48 @@
         "context": "Battle callout over a unit (Runner)"
       }
     },
+    "ui:announce/foe-ability": {
+      "key": "ui:announce/foe-ability",
+      "id": "description-ui-announce-foe-ability",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f169ca89f64e5ca34612482c62c052e71e74a295610b74903762e50fce06ffcf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {ability}!",
+        "context": "Battle callout over a unit: a foe names the ability it uses"
+      }
+    },
+    "ui:announce/forced-up": {
+      "key": "ui:announce/forced-up",
+      "id": "description-ui-announce-forced-up",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:967932addff930340f2c7ce5fe7b1ad00156e8f1ebbe41cd37eab91a44af34ba",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} is forced up!",
+        "context": "Battle callout over a unit: a burrowed foe is driven to the surface"
+      }
+    },
+    "ui:announce/fought-beside-you": {
+      "key": "ui:announce/fought-beside-you",
+      "id": "description-ui-announce-fought-beside-you",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a46636d22446a050a62601e99d1f0d0a91c3f251fc085be4fc4fda2fece67922",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} fought beside you!",
+        "context": "Battle callout over a unit: a neutral fought alongside the party"
+      }
+    },
     "ui:announce/guarded": {
       "key": "ui:announce/guarded",
       "id": "description-ui-announce-guarded",
@@ -29289,6 +29569,20 @@
       "payload": {
         "short": "Guarded!",
         "context": "Battle callout over a unit (Runner)"
+      }
+    },
+    "ui:announce/hatches": {
+      "key": "ui:announce/hatches",
+      "id": "description-ui-announce-hatches",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:214f7de0468d5cd6e8d6e85f8ec01e4aaf712e10c14c339c23f326b3ed6591ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} hatches!",
+        "context": "Battle callout over a unit: an egg hatches"
       }
     },
     "ui:announce/immune": {
@@ -29333,6 +29627,20 @@
         "context": "Battle callout over a unit (Combat)"
       }
     },
+    "ui:announce/item-broken": {
+      "key": "ui:announce/item-broken",
+      "id": "description-ui-announce-item-broken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3c1bf0a61f1c96015174b5024986bafbe1281f19d9d9a17fe541d0002591cc57",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{item} broken!",
+        "context": "Battle callout over a unit: a hero's worn piece breaks; {item} is its name"
+      }
+    },
     "ui:announce/jammed": {
       "key": "ui:announce/jammed",
       "id": "description-ui-announce-jammed",
@@ -29345,6 +29653,20 @@
       "payload": {
         "short": "Jammed!",
         "context": "Battle callout over a unit (Emp)"
+      }
+    },
+    "ui:announce/joins-fight": {
+      "key": "ui:announce/joins-fight",
+      "id": "description-ui-announce-joins-fight",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b0426dfa5c07513d89bf47433650419eb93d68f3bfd291ba0bb8e627130b691d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} joins the fight!",
+        "context": "Battle callout over a unit: a unit joins the battle"
       }
     },
     "ui:announce/knocked-aside": {
@@ -29373,6 +29695,62 @@
       "payload": {
         "short": "Laid to rest",
         "context": "Battle callout over a unit (Runner)"
+      }
+    },
+    "ui:announce/lays-egg": {
+      "key": "ui:announce/lays-egg",
+      "id": "description-ui-announce-lays-egg",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f670d717a54308b9aeebf895dc3eaaca4201700e94e8ef96c56b369804ad12b3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} lays an egg!",
+        "context": "Battle callout over a unit"
+      }
+    },
+    "ui:announce/leaves-remains": {
+      "key": "ui:announce/leaves-remains",
+      "id": "description-ui-announce-leaves-remains",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cbf5b646c000122ba225f7a1a9963566d9b9832dc58b56d78eceeb22ca2714d5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} leaves {remains} — destroy it!",
+        "context": "Battle callout over a unit: a fallen foe leaves remains that rise later; {remains} is their name, lower case"
+      }
+    },
+    "ui:announce/looks-grateful": {
+      "key": "ui:announce/looks-grateful",
+      "id": "description-ui-announce-looks-grateful",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:edebda325ea9a289b646781b31caafabb3ee00ba55123bec102e2d8cd8163d29",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} looks grateful",
+        "context": "Battle callout over a unit: a neutral was healed by the party"
+      }
+    },
+    "ui:announce/maneuvers": {
+      "key": "ui:announce/maneuvers",
+      "id": "description-ui-announce-maneuvers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1acf42fe2e1f81020b1db67c7c01cbc5bd0fa16e1968c2291846c7c1b0a0d8ba",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} maneuvers!",
+        "context": "Battle callout over a unit: a foe swaps places to set up an attack"
       }
     },
     "ui:announce/missed": {
@@ -29501,6 +29879,34 @@
         "context": "Battle callout over a unit (Abilities)"
       }
     },
+    "ui:announce/paints-rune": {
+      "key": "ui:announce/paints-rune",
+      "id": "description-ui-announce-paints-rune",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21a050e1f3a2828c14f703b8b9b32b1970a22a5a5b739cc5d4560183970ee046",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} paints a rune!",
+        "context": "Battle callout over a unit: a Choir foe paints a rune of its circle"
+      }
+    },
+    "ui:announce/pincers": {
+      "key": "ui:announce/pincers",
+      "id": "description-ui-announce-pincers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a868501aad596f9137bb22a2b736a13481ebba3fe137d2c0dec779ec1a372e63",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} pincers!",
+        "context": "Battle callout over a unit: a foe (or a tamed beast) closes a pincer"
+      }
+    },
     "ui:announce/power-amplifier": {
       "key": "ui:announce/power-amplifier",
       "id": "description-ui-announce-power-amplifier",
@@ -29529,6 +29935,76 @@
         "context": "Battle callout over a unit (Enemy)"
       }
     },
+    "ui:announce/resists": {
+      "key": "ui:announce/resists",
+      "id": "description-ui-announce-resists",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:00898cdd8502df50628418b06dddb82972852b473d7f6d7cdba849d43ad6b309",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} resists!",
+        "context": "Battle callout over a unit: a tame fails"
+      }
+    },
+    "ui:announce/rises-again": {
+      "key": "ui:announce/rises-again",
+      "id": "description-ui-announce-rises-again",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c3b782c92f7cec6b8f15ecff99aa00eb710dc4844cb9b46c64fbfcc5a5a11c88",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} rises again!",
+        "context": "Battle callout over a unit: remains rise as a foe"
+      }
+    },
+    "ui:announce/self-destructs": {
+      "key": "ui:announce/self-destructs",
+      "id": "description-ui-announce-self-destructs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9ee3d9b8847a05912328d0e46f84c3ce870b36b122ea6e06d03ef1d73eb2f0b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} self-destructs!",
+        "context": "Battle callout over a unit"
+      }
+    },
+    "ui:announce/set-bonus-lost": {
+      "key": "ui:announce/set-bonus-lost",
+      "id": "description-ui-announce-set-bonus-lost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9ffc621b483a174d3f515c87103ac626ca142b42969991f67deae65223a81536",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{set} set bonus lost",
+        "context": "Battle callout over a unit: a broken piece drops an armor set's bonus; {set} is the set's name"
+      }
+    },
+    "ui:announce/siphoned": {
+      "key": "ui:announce/siphoned",
+      "id": "description-ui-announce-siphoned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7cfe713fb72944714b2c44a78d9e7617c83df0a343e8c577729c1bb43cb24c56",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Siphoned {mana} mana!",
+        "context": "Battle callout over a unit: a Siphon takes mana; {mana} is how much"
+      }
+    },
     "ui:announce/slam": {
       "key": "ui:announce/slam",
       "id": "description-ui-announce-slam",
@@ -29541,6 +30017,20 @@
       "payload": {
         "short": "Slam!",
         "context": "Battle callout over a unit (Combat)"
+      }
+    },
+    "ui:announce/stamps-next-turn": {
+      "key": "ui:announce/stamps-next-turn",
+      "id": "description-ui-announce-stamps-next-turn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b00e9c4203f55d2a24bded2b48a48c49d4805c8b4176a21a3a6c988974f18680",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} raises a foot: it stamps next turn!",
+        "context": "Battle callout over a unit: a rule-breaking boss warns of its stamp"
       }
     },
     "ui:announce/steal": {
@@ -29571,6 +30061,34 @@
         "context": "Battle callout over a unit (Abilities)"
       }
     },
+    "ui:announce/stirs": {
+      "key": "ui:announce/stirs",
+      "id": "description-ui-announce-stirs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9819c6cea8614c0486ebe73ce5fe3e8f6371f2acd36579283115abe3fea58841",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} stirs ({turns})",
+        "context": "Battle callout over a unit: remains count down to rising; {turns} is how many turns are left"
+      }
+    },
+    "ui:announce/strikes-afterimage": {
+      "key": "ui:announce/strikes-afterimage",
+      "id": "description-ui-announce-strikes-afterimage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7bb5b5447692509a0feabe5047de9394b82c6b697b541487791157de5e199bf7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} strikes an afterimage!",
+        "context": "Battle callout over a unit: a foe hits a hero's afterimage"
+      }
+    },
     "ui:announce/swap": {
       "key": "ui:announce/swap",
       "id": "description-ui-announce-swap",
@@ -29583,6 +30101,20 @@
       "payload": {
         "short": "Swap!",
         "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/tamed": {
+      "key": "ui:announce/tamed",
+      "id": "description-ui-announce-tamed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b6414c52b23d36a9f9a45f83436cb3e9c694159c8de4cafdbdf01ace95d27d82",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} is tamed!",
+        "context": "Battle callout over a unit: a tame lands"
       }
     },
     "ui:announce/too-heavy": {
@@ -29599,6 +30131,48 @@
         "context": "Battle callout over a unit (Abilities, Combat, Magnetize)"
       }
     },
+    "ui:announce/trusts-completely": {
+      "key": "ui:announce/trusts-completely",
+      "id": "description-ui-announce-trusts-completely",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d750ebd78a73cf87447c129cb08f7577480bfb99d06938c1266db4cf745905f9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} trusts you completely!",
+        "context": "Battle callout over a unit: a tamed beast is fully bonded"
+      }
+    },
+    "ui:announce/trusts-you": {
+      "key": "ui:announce/trusts-you",
+      "id": "description-ui-announce-trusts-you",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c7e88f5fd038515d2135454b5cd62132d6f8932bf9406c51474fb9d72c0e1b0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} trusts you!",
+        "context": "Battle callout over a unit: a wanderer's trust fills"
+      }
+    },
+    "ui:announce/wanderer-arrives": {
+      "key": "ui:announce/wanderer-arrives",
+      "id": "description-ui-announce-wanderer-arrives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1a0f4284e8899a861a9f71f0e0b6f405ad30e85692f528a2d414fb7ea5c8cb2c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A wandering {name} fights the monsters! Fight beside them to earn their trust.",
+        "context": "Battle callout over a unit: a wandering hero arrives"
+      }
+    },
     "ui:announce/warded": {
       "key": "ui:announce/warded",
       "id": "description-ui-announce-warded",
@@ -29611,6 +30185,20 @@
       "payload": {
         "short": "Warded!",
         "context": "Battle callout over a unit (Runner)"
+      }
+    },
+    "ui:announce/watches-from-side": {
+      "key": "ui:announce/watches-from-side",
+      "id": "description-ui-announce-watches-from-side",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:570c9088023e1097b959d267137a6dcb1d52ec08aeadf273c98511b2cea07e71",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} watches from the side — talk to them!",
+        "context": "Battle callout over a unit: a recruitable neutral waits by the fight"
       }
     },
     "ui:announce/wont-budge": {

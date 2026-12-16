@@ -21,7 +21,7 @@ namespace Convergence.Core.Battle
             var a = EnemyPlanner.PlanBurrow(S, enemy);
             if (a == null) return false;
             if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
-            Announce($"{a.Name}!", enemy.Id);
+            Callout("ability-called", enemy.Id, ("ability", a.Name));
             RegionAbility(enemy, a, enemy.Pos);
             return true;
         }
@@ -49,7 +49,7 @@ namespace Convergence.Core.Battle
             u.BurrowAbility = ctx.Ability;
             u.OnBoard = false;
             Emit(new BurrowedEvent { UnitId = u.Id, At = at, Ambush = target.Pos, TargetId = target.Id, EntryId = entryId });
-            Announce($"{u.Name} burrows!", u.Id);
+            Callout("burrows", u.Id, ("name", Ref(u)));
         }
 
         /// <summary>The foe a burrower surfaces under: the nearest living one (footprint Manhattan), ties by id.</summary>
@@ -135,7 +135,9 @@ namespace Convergence.Core.Battle
             var entry = new TimelineEntry { Id = S.NextEntryId++, Kind = TimelineKind.Turn, OwnerId = u.Id };
             S.Timeline.Add(entry);
             ScheduleReentry(entry, u, BattleConfig.RecoverBaseSeconds, space: true);
-            Announce(forced ? $"{u.Name} is forced up!" : victim != null ? $"{u.Name} bursts up under {victim.Name}!" : $"{u.Name} bursts up!", u.Id);
+            if (forced) Callout("forced-up", u.Id, ("name", Ref(u)));
+            else if (victim != null) Callout("bursts-up-under", u.Id, ("name", Ref(u)), ("victim", Ref(victim)));
+            else Callout("bursts-up", u.Id, ("name", Ref(u)));
             RegionEnter(u);
             if (forced || victim == null || !victim.Alive || !u.Alive || S.IsOver) return;
             var a = C.TryAbility(abilityId);

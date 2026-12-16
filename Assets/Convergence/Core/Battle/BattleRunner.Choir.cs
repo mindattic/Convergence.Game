@@ -25,7 +25,7 @@ namespace Convergence.Core.Battle
             {
                 var a = plan.Ability;
                 if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
-                Announce($"{enemy.Name} paints a rune!", enemy.Id);
+                Callout("paints-rune", enemy.Id, ("name", Ref(enemy)));
                 ResolveAbility(enemy, a, plan.At, null);
                 if (CheckEnd()) return true;
                 EndEnemyTurn(enemy);

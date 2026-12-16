@@ -369,9 +369,9 @@ namespace Convergence.Tests
             st.Traps.Add(new Trap { At = trapAt, TrapId = c.Traps.Values.First(x => x.Damage > 0).Id });
             ev.AddRange(BattleEngine.Apply(st, new MoveCommand { HeroId = guest.Id, Path = { trapAt } }));
             Assert.That(guest.Alive, Is.False);
-            var said = ev.OfType<AnnounceEvent>().Select(a => a.Text ?? a.Id).ToList();
-            Assert.That(said, Does.Contain($"{guest.Name} has fallen!"));
-            Assert.That(said.Any(x => x.ToLowerInvariant().Contains("lost forever") || x.ToLowerInvariant().Contains("for good")), Is.False);
+            var said = ev.OfType<AnnounceEvent>().ToList();
+            Assert.That(said.Any(a => a.Id == "fallen" && a.Arg("name") is UnitRef r && r.Id == guest.Id), Is.True);
+            Assert.That(said.Any(a => a.Id == "fallen-for-good" || (a.Text ?? "").ToLowerInvariant().Contains("lost forever")), Is.False);
             // A Revival Charm brings the guest back like any hero.
             var hero = st.Units.First(u => u.IsHero && !u.IsGuest && u.Alive);
             hero.Bar[0] = new AbilitySlot { ItemId = "revival_charm", Charges = 1, MaxCharges = 1 };

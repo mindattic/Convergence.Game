@@ -115,7 +115,7 @@ namespace Convergence.Tests
             Assert.That(BattleEngine.CanMove(st, w.Id), Is.False);
             Assert.That(BattleEngine.HeroesLeftToAct(st), Does.Not.Contain(w));
             Assert.That(ev.OfType<WandererJoinedEvent>().Single().UnitId, Is.EqualTo(w.Id));
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text?.StartsWith("A wandering") == true), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "wanderer-arrives"), Is.True);
         }
 
         [Test]
