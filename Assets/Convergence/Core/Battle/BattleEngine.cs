@@ -214,7 +214,7 @@ namespace Convergence.Core.Battle
         {
             if (!(heldSeconds > 0f)) return 1;
             int turn = TurnTicks(s);
-            if (turn < 0) return System.Math.Max(1, (int)System.Math.Round(heldSeconds * BattleConfig.TicksPerSecond));
+            if (turn < 0) return Formulas.SecondsToTicks(heldSeconds);
             if (IsTimeUp(s, heldSeconds)) return turn;
             float w = TurnWindowSeconds(s);
             int t = (int)System.Math.Floor(heldSeconds / w * turn + 0.0001f);

@@ -59,7 +59,7 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"Scene {Scene}";
     }
 
-    /// <summary>§9.2.2 (GG-T1465): the Commander issues an order from orders.json. A free action: no orbs, no clock, no hero's
+    /// <summary>§9.2.2 (GG-T1465): the Commander issues an order from orders.json. A free action: no mana, no clock, no hero's
     /// turn; it spends the wave's charge (<see cref="BattleState.OrderCharges"/>). <see cref="Targets"/> is empty for a
     /// no-target order, one foe id for Focus, two hero ids for Regroup.</summary>
     public sealed class OrderCommand : BattleCommand

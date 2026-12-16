@@ -217,7 +217,7 @@ namespace Convergence.Core.Battle
 
         /// <summary>Armor set bonuses (GG-T182): re-reads which set tiers the hero's intact armor switches on and
         /// folds the difference into its gear numbers — every tier newly on is added, every tier no longer on is
-        /// taken back out (a piece broke). Battle-start orbs/Protection are read once at spawn, not here.
+        /// taken back out (a piece broke). Battle-start mana/Protection are read once at spawn, not here.
         /// Returns the tiers that just switched off.</summary>
         private List<SetBonusDef> ResolveSetBonuses(Unit u)
         {
@@ -480,7 +480,7 @@ namespace Convergence.Core.Battle
                 for (int dx = 0; dx < w; dx++)
                 {
                     var c = new Coord(anchor.X + dx, anchor.Y + dy);
-                    if (!S.FreeForSpawn(c) || S.TrapAt(c) != null) return false;
+                    if (!S.FreeForItem(c)) return false;
                 }
             return true;
         }

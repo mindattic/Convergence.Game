@@ -38,17 +38,6 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Woken_early_gives_nothing()
-        {
-            var clock = At(21);
-            var state = new CampNight { Food = 10 };
-            CampRest.Eat(state, 4);
-            CampRest.BreakCampEarly(state, clock, 3 * 60);
-            Assert.That(CampRest.IsWellRested(state, clock), Is.False);
-            Assert.That(state.AteMeal, Is.False);
-        }
-
-        [Test]
         public void Sleeping_too_short_a_night_gives_nothing()
         {
             var clock = At(5);

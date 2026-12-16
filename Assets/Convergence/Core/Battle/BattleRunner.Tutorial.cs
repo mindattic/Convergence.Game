@@ -49,7 +49,7 @@ namespace Convergence.Core.Battle
         {
             var u = SpawnEnemy(def, level, at.X, at.Y);
             if (u == null) return null;
-            u.Hp = Math.Max(1, u.MaxHp / 2);
+            u.Hp = u.HalfMaxHp;
             var arrived = new ReinforcementsArrivedEvent { Wave = S.Wave };
             arrived.Spawned.Add(u.Id);
             arrived.SpawnedAt.Add(UnitFootprint.Of(u));
@@ -113,7 +113,7 @@ namespace Convergence.Core.Battle
                 for (int x = 0; x < BattleConfig.Cols; x++)
                 {
                     var c = new Coord(x, y);
-                    if (!s.FreeForSpawn(c) || s.TrapAt(c) != null) continue;
+                    if (!s.FreeForItem(c)) continue;
                     int d = int.MaxValue;
                     foreach (var h in heroes) d = Math.Min(d, h.Pos.Manhattan(c));
                     tiles.Add((c, d));
@@ -209,7 +209,7 @@ namespace Convergence.Core.Battle
                         for (var c = a + step; c != b && ok; c = c + step)
                         {
                             if (at.TryGetValue(c, out var occ)) { ok = occ.Team == Team.Enemy && !occ.IsNeutral; continue; }
-                            if (route.Contains(c) || !s.FreeForSpawn(c) || s.TrapAt(c) != null) ok = false;
+                            if (route.Contains(c) || !s.FreeForItem(c)) ok = false;
                             else need.Add(c);
                         }
                         if (ok && need.Count <= 2) pairs.Add((need, heroes[i].u.Id == m.hero || heroes[j].u.Id == m.hero));

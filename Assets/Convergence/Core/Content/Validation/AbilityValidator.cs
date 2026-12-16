@@ -52,7 +52,7 @@ namespace Convergence.Core.Content
                 if (a.Cost < 0 || a.Cost > Battle.BattleConfig.MaxSpellCost)
                     p.Add($"ability {a.Id}: Cost {a.Cost} outside 0..{Battle.BattleConfig.MaxSpellCost} (GG-T373, GG-T673)");
                 else if (a.Cost > 0 && a.Kind != AbilityKind.Spell)
-                    p.Add($"ability {a.Id}: only a Spell spends orbs; a {a.Kind} has Cost 0 (GG-T373)");
+                    p.Add($"ability {a.Id}: only a Spell spends mana; a {a.Kind} has Cost 0 (GG-T373)");
                 ValidateTrigger(db, a, p);
                 // GG-T303: a Tame is a picked single foe from a Skill or a consumable, with a sane chance and a duration.
                 if (a.Tame != 0f)

@@ -352,7 +352,7 @@ namespace Convergence.Core.Battle
                 }
                 case UseSlotCommand _:
                 case TalkCommand _:
-                    return Math.Max(1, Formulas.SecondsToTicks(BattleConfig.HeroActionSeconds));
+                    return Formulas.SecondsToTicks(BattleConfig.HeroActionSeconds);
                 default: return 0;
             }
         }

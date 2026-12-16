@@ -158,7 +158,7 @@ namespace Convergence.Core.Battle
                 if (e != u && e.Alive && e.Team == Team.Enemy && !e.IsCorpse && !e.IsRemains && !e.IsEgg) thralls = true;
             if (!thralls) return false;
             u.RuleBreakCount = 1;
-            u.Hp = Math.Max(1, u.MaxHp / 2);
+            u.Hp = u.HalfMaxHp;
             RemoveBuffsWhere(u, b => b.Def.Kind == BuffKind.Debuff, "rose");
             RuleBroken(u, $"{u.Name} refuses to fall while its thralls stand!");
             Emit(new HealedEvent { TargetId = u.Id, SourceId = u.Id, Amount = u.Hp, HpAfter = u.Hp });

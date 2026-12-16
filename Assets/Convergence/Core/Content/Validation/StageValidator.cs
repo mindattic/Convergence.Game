@@ -37,7 +37,7 @@ namespace Convergence.Core.Content
                 }
             // ContentDb.ThemeOf resolves a stage id to the *first* theme that lists it — a stage accidentally
             // listed in two themes would silently belong to the wrong one there (expedition tracking,
-            // carried orbs) with no error here to catch it, so every stage id must be theme-unique.
+            // carried mana) with no error here to catch it, so every stage id must be theme-unique.
             var stageThemeOwner = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var t in db.Campaign.Themes)
                 foreach (var s in t.Stages)

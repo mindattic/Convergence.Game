@@ -514,13 +514,6 @@ namespace Convergence.Core.Battle
         /// <summary>A one-tile mover moving itself (step back, its own half of a swap): Heavy does not stop its own legs (GG-T891).</summary>
         private static bool MovesItself(Unit u) => u.Alive && !u.IsMultiTile && !u.IsSnakeMember && !u.IsRemains;
 
-        /// <summary>Unit-direction (one axis) from <paramref name="from"/> toward <paramref name="to"/>, the longer axis first.</summary>
-        private static Coord AxisToward(Coord from, Coord to)
-        {
-            int dx = to.X - from.X, dy = to.Y - from.Y;
-            return Math.Abs(dx) >= Math.Abs(dy) ? new Coord(Math.Sign(dx), 0) : new Coord(0, Math.Sign(dy));
-        }
-
         /// <summary>Pull (GG-T183): drag <paramref name="t"/> toward the caster a tile at a time onto free ground, stopping beside it.</summary>
         private void Pull(Unit caster, Unit t, int tiles)
         {
@@ -529,8 +522,7 @@ namespace Convergence.Core.Battle
             for (int i = 0; i < tiles && t.Alive && !S.IsOver; i++)
             {
                 if (caster.IsAdjacentTo(t)) return;
-                var dir = AxisToward(t.Pos, caster.Pos);
-                if (dir.X == 0 && dir.Y == 0) return;
+                if (!(t.Pos.StepToward(caster.Pos) is Coord dir)) return;
                 var next = t.Pos + dir;
                 if (TryShoveIntoPit(t, next, caster)) return; // GG-T368: dragged into an open hole
                 if (!S.WalkableFor(next, t) || S.UnitAt(next) != null || S.MovableAt(next) != null) return; // GG-T859: a floater crosses a hole
@@ -576,8 +568,7 @@ namespace Convergence.Core.Battle
                 if (d < best) { best = d; nearest = o; }
             }
             if (nearest == null) return;
-            var away = AxisToward(nearest.Pos, u.Pos);
-            if (away.X == 0 && away.Y == 0) return;
+            if (!(nearest.Pos.StepToward(u.Pos) is Coord away)) return;
             for (int i = 0; i < tiles && u.Alive && !S.IsOver; i++)
             {
                 var next = u.Pos + away;
@@ -635,7 +626,7 @@ namespace Convergence.Core.Battle
                 for (int x = 0; x < BattleConfig.Cols; x++)
                 {
                     var c = new Coord(x, y);
-                    if (!S.FreeForSpawn(c) || S.TrapAt(c) != null) continue;
+                    if (!S.FreeForItem(c)) continue;
                     int d = c.Manhattan(user.Pos);
                     if (d < best) { best = d; spot = c; }
                 }

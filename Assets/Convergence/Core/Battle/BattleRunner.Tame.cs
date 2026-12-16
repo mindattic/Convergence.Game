@@ -175,11 +175,7 @@ namespace Convergence.Core.Battle
             if (u.IsMultiTile) return path;
             bool Goal(Coord c)
             {
-                foreach (var o in S.Units)
-                {
-                    if (!AllyFoe(o) || o.Occupies(c)) continue;
-                    foreach (var t in o.Tiles()) if (t.IsCardinalNeighbor(c)) return true;
-                }
+                foreach (var o in S.Units) if (AllyFoe(o) && o.IsBesideTile(c)) return true;
                 return false;
             }
             bool Passable(Coord c)

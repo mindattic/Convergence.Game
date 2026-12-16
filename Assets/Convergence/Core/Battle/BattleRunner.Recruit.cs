@@ -22,7 +22,7 @@ namespace Convergence.Core.Battle
                 foreach (var u in S.Units) if ((u.IsHero || u.IsNeutral) && u.Def.Id == def.Id) already = true;
                 if (already) continue;
                 Coord? at = new Coord(r.X, r.Y);
-                if (r.X < 0 || r.Y < 0 || !S.FreeForSpawn(at.Value) || S.TrapAt(at.Value) != null)
+                if (r.X < 0 || r.Y < 0 || !S.FreeForItem(at.Value))
                     at = RandomFreeTile(1, 1, 2, BattleConfig.Rows - 3) ?? RandomFreeTile(1, 1, 0, BattleConfig.Rows - 1);
                 if (at == null) continue;
                 var spec = new HeroSpec { ClassId = def.Id, Level = Math.Max(r.Level, S.RecommendedLevel), Bar = new List<string>(def.DefaultLoadout) };

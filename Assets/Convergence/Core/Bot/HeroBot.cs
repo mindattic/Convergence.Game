@@ -402,7 +402,7 @@ namespace Convergence.Core.Bot
         /// </summary>
         private BattleCommand SkillWeightedPick(List<(BattleCommand cmd, float score)> candidates, float best)
         {
-            float skill01 = Math.Max(0f, Math.Min(100f, SkillLevel)) / 100f;
+            float skill01 = MathUtil.Clamp01(SkillLevel / 100f);
             const float maxTemperature = 12f;
             float temperature = Math.Max(0.05f, maxTemperature * (1f - skill01) * (1f - skill01));
             float sum = 0f;
@@ -678,7 +678,7 @@ namespace Convergence.Core.Bot
                 if (!u.Alive || u.IsCorpse || u.IsNeutral || u.Id == mover.Id) continue; // shuffling a neutral sets nothing up
                 if (!pv.Positions.TryGetValue(u.Id, out var to) || to == u.Pos) continue;
                 if (!onlySetups) score += 6f; // GG-T292: the smart bot pays only for a shove that sets a pincer up (no shuffling loops)
-                var other = u.Team == Team.Hero ? Team.Enemy : Team.Hero;
+                var other = u.Team.Opposite();
                 foreach (var v in s.LivingList(other))
                 {
                     if (v.IsCorpse || !pv.Positions.TryGetValue(v.Id, out var vp)) continue;
@@ -841,15 +841,13 @@ namespace Convergence.Core.Bot
                         foreach (var h in s.LivingList(Team.Hero)) if (h.IsAdjacentTo(t) && h.HpFraction < 0.5f) peel = true;
                         score += 1.5f * a.Knockback + (peel ? 3f : 0f);
                         // GG-T368: a shove into an open hole (or onto a floor about to give) is worth a lot more.
-                        var d = new Coord(t.Pos.X - caster.Pos.X, t.Pos.Y - caster.Pos.Y);
-                        var dir = Math.Abs(d.X) >= Math.Abs(d.Y) ? new Coord(Math.Sign(d.X), 0) : new Coord(0, Math.Sign(d.Y));
+                        var dir = caster.Pos.StepToward(t.Pos) ?? new Coord(0, 0);
                         score += 12f * RegionBoard.ShoveFloorValue(s, t, dir, a.Knockback);
                     }
                     if (a.Pull > 0 && !t.IsHeavy && !t.IsRooted)
                     {
                         score += 2.5f;
-                        int px = caster.Pos.X - t.Pos.X, py = caster.Pos.Y - t.Pos.Y;
-                        var pdir = Math.Abs(px) >= Math.Abs(py) ? new Coord(Math.Sign(px), 0) : new Coord(0, Math.Sign(py));
+                        var pdir = t.Pos.StepToward(caster.Pos) ?? new Coord(0, 0);
                         score += 12f * RegionBoard.ShoveFloorValue(s, t, pdir, a.Pull, caster); // GG-T368: drag a foe into a hole
                     }
                     // GG-T891/GG-T920: a Heavy or Rooted foe won't trade places. GG-T865: a swap is worth the hazard or pincer
@@ -1551,7 +1549,7 @@ namespace Convergence.Core.Bot
         private float GuardValue(BattleState s)
         {
             if (stalled >= 3) return float.NegativeInfinity;
-            float v = PoolFill(s, BattleEngine.DampedCharge(s, BattleEngine.GuardCharge(s))) / (float)BattleConfig.ManaPointsPerCost * 4f; // §3.1.0: the orbs' worth it adds to the pool
+            float v = PoolFill(s, BattleEngine.DampedCharge(s, BattleEngine.GuardCharge(s))) / (float)BattleConfig.ManaPointsPerCost * 4f; // §3.1.0: the cost units' worth of mana it adds to the bar
             foreach (var f in s.LivingList(Team.Enemy))
                 if (EnemyActTicks(s, f) == TurnRules.NextFoeTicks(s) && Threatens(s, f)) { v += 1f; break; }
             return v;

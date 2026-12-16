@@ -240,7 +240,7 @@ namespace Convergence.Core.Rules
         public static int TrappedAllies(BattleState s, Team team, out bool moverTrapped, Unit mover)
         {
             moverTrapped = false;
-            var other = team == Team.Hero ? Team.Enemy : Team.Hero;
+            var other = team.Opposite();
             var seen = new HashSet<Unit>();
             foreach (var p in PincerDetector.Detect(s, other, null))
                 foreach (var o in p.Opponents)

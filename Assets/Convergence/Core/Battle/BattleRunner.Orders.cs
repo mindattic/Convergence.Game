@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 namespace Convergence.Core.Battle
 {
     /// <summary>
-    /// The Commander's orders (§9.2.2, GG-T1465). An order is a free action: no orbs, no clock, no hero's turn, and the
+    /// The Commander's orders (§9.2.2, GG-T1465). An order is a free action: no mana, no clock, no hero's turn, and the
     /// party's window stays open. It spends the wave's charge and resolves through a mechanic that already exists: Rally a
     /// party tempo effect, Hold Protection on every hero, Focus a mark the pincer reads, Regroup the swap.
     /// </summary>

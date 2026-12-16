@@ -202,7 +202,7 @@ namespace Convergence.Core.Rules
                 foreach (var d in Coord.Cardinals)
                 {
                     var c = t + d;
-                    if (!s.FreeForSpawn(c) || s.TrapAt(c) != null) continue;
+                    if (!s.FreeForItem(c)) continue;
                     int dd = c.Manhattan(enemy.Pos);
                     if (dd < bestD) { bestD = dd; best = c; }
                 }
@@ -256,7 +256,7 @@ namespace Convergence.Core.Rules
                 foreach (var d in Coord.Cardinals)
                 {
                     var c = enemy.Pos + d + d; // a leap clears whatever is in between
-                    if (!s.Walkable(c) || s.UnitAt(c) != null || s.MovableAt(c) != null) continue;
+                    if (!s.FreeToEnter(c)) continue;
                     if ((s.Region.Rules.Count > 0 || s.Region.Tiles.Count > 0) && RegionBoard.DangerAt(s, c, enemy) > 0f) continue; // GG-T359: nor leap into one
                     candidates.Add(c);
                 }
@@ -479,7 +479,7 @@ namespace Convergence.Core.Rules
                     var c = new Coord(x, y);
                     int self = c.Manhattan(enemy.Pos);
                     if (self == 0 || self > LobRange) continue;
-                    if (!s.FreeForSpawn(c) || s.TrapAt(c) != null || s.Region.At(c) != null) continue;
+                    if (!s.FreeForItem(c) || s.Region.At(c) != null) continue;
                     int near = int.MaxValue;
                     foreach (var h in heroes) foreach (var t in h.Tiles()) near = Math.Min(near, c.Manhattan(t));
                     if (near < bestHero || (near == bestHero && self < bestSelf)) { best = c; bestHero = near; bestSelf = self; }
@@ -606,7 +606,7 @@ namespace Convergence.Core.Rules
                     var c = new Coord(x, y);
                     int self = c.Manhattan(enemy.Pos);
                     if (self == 0 || self > RuneRange) continue;
-                    if (!s.FreeForSpawn(c) || s.TrapAt(c) != null || s.Region.At(c) != null) continue;
+                    if (!s.FreeForItem(c) || s.Region.At(c) != null) continue;
                     int near = int.MaxValue;
                     foreach (var h in heroes) foreach (var t in h.Tiles()) near = Math.Min(near, c.Manhattan(t));
                     if (self < bestSelf || (self == bestSelf && near > bestHero)) { best = c; bestSelf = self; bestHero = near; }
@@ -679,7 +679,7 @@ namespace Convergence.Core.Rules
                     var c = new Coord(x, y);
                     int self = c.Manhattan(enemy.Pos);
                     if (self == 0 || self > BuryRange) continue;
-                    if (!s.FreeForSpawn(c) || s.TrapAt(c) != null || s.Region.At(c) != null) continue;
+                    if (!s.FreeForItem(c) || s.Region.At(c) != null) continue;
                     bool nearFoe = false;
                     foreach (var f in foes) { foreach (var t in f.Tiles()) if (t.Chebyshev(c) <= 1) { nearFoe = true; break; } if (nearFoe) break; }
                     if (nearFoe) continue;

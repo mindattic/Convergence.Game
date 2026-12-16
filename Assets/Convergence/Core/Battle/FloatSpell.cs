@@ -52,7 +52,7 @@ namespace Convergence.Core.Battle
         /// hero has a mover ready; then <see cref="TrappedValue"/> for each foe the best one-tile move of the floated foe
         /// (any side, holes included; a unit, movable or block stops it) adds to the party's next pincer catch
         /// (<see cref="GravityWell.NextPincerTrapped"/>). A Heavy foe that no single move sets into a pincer is not
-        /// worth the orb.
+        /// worth the mana.
         /// </summary>
         public static float FoeValue(BattleState s, Unit foe)
         {
@@ -128,7 +128,7 @@ namespace Convergence.Core.Battle
             return Math.Min(AllyCap, v);
         }
 
-        /// <summary>What casting Float on <paramref name="target"/> is worth to the hero bot (before its orb cost).</summary>
+        /// <summary>What casting Float on <paramref name="target"/> is worth to the hero bot (before its mana cost).</summary>
         public static float Value(BattleState s, Unit caster, Unit target)
         {
             if (target == null || caster == null) return 0f;

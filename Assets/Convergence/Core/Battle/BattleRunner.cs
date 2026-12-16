@@ -472,7 +472,6 @@ namespace Convergence.Core.Battle
             Announce("Power Amplifier!");
         }
 
-        /// <summary>Control returns to the player: hero turn-unit buffs and skill cooldowns tick (§8.3, §4.1.1).</summary>
         /// <summary>Corpses rot away a few actions after they fall (§14.7).</summary>
         private void AgeCorpses()
         {
@@ -901,8 +900,8 @@ namespace Convergence.Core.Battle
             float chance = Math.Min(BattleConfig.PickupMaxChance, BattleConfig.PickupDropChance + luck * BattleConfig.PickupDropChancePerLuck);
             if (!S.Rng.Chance(chance)) return;
             Coord? spot = null;
-            if (PickupSpotFree(at)) spot = at;
-            else foreach (var d in Coord.Cardinals) if (spot == null && PickupSpotFree(at + d)) spot = at + d;
+            if (S.FreeForItem(at)) spot = at;
+            else foreach (var d in Coord.Cardinals) if (spot == null && S.FreeForItem(at + d)) spot = at + d;
             if (spot == null) return;
             int total = 0;
             foreach (var pk in C.Pickups.Values) total += pk.Weight;
@@ -914,8 +913,6 @@ namespace Convergence.Core.Battle
             S.Pickups.Add(p);
             Emit(new PickupDroppedEvent { PickupEntryId = p.Id, PickupId = def.Id, At = p.At, FromUnitId = fallen.Id });
         }
-
-        private bool PickupSpotFree(Coord c) => S.FreeForItem(c);
 
         /// <summary>A hero entered a tile: collect what lies there.</summary>
         private void CollectPickup(Unit hero)
@@ -949,13 +946,20 @@ namespace Convergence.Core.Battle
             }
         }
 
+        /// <summary>Takes <paramref name="u"/> off the board without a death: no HP, off the board, no timeline entries.</summary>
+        private void RemoveFromBoard(Unit u)
+        {
+            u.Hp = 0; u.OnBoard = false;
+            S.Timeline.RemoveAll(e => e.OwnerId == u.Id);
+        }
+
         /// <summary>Undead leave a solid grave marker on their tile (§14.5); destroy it or they rise again.</summary>
         private void LeaveRemains(Unit u, Coord at)
         {
             var def = C.TryClass(u.Def.Remains);
             if (def == null || u.IsMultiTile || u.IsSnakeSegment) return; // one marker per creature, not per body segment
             var r = SpawnEnemy(def, u.Level, at.X, at.Y);
-            if (r == null || r.Pos != at) { if (r != null) { r.OnBoard = false; r.Hp = 0; S.Timeline.RemoveAll(e => e.OwnerId == r.Id); } return; }
+            if (r == null || r.Pos != at) { if (r != null) RemoveFromBoard(r); return; }
             if (r.IsCorpse)
             {
                 // A body in the way (§14.7): no turn, never rises, rots after a few actions.
@@ -1100,7 +1104,7 @@ namespace Convergence.Core.Battle
         /// <summary>The nearest living, on-board unit of the opposing side (footprint Manhattan, ties by lowest Id), or null.</summary>
         private Unit NearestFoeOf(Unit u)
         {
-            var opp = u.Team == Team.Hero ? Team.Enemy : Team.Hero;
+            var opp = u.Team.Opposite();
             Unit best = null;
             int bestD = int.MaxValue;
             foreach (var o in S.Living(opp))

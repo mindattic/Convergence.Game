@@ -89,16 +89,6 @@ namespace Convergence.Core.World
             state.WellRestedUntil = NextStartOf(clock, config.NightfallPeriod);
         }
 
-        /// <summary>Camp is broken after only <paramref name="minutesSlept"/> minutes: the clock moves on, the meal is gone
-        /// and nothing is gained.</summary>
-        public static void BreakCampEarly(CampNight state, WorldClock clock, int minutesSlept = 0)
-        {
-            state.SleptFrom = clock.Minutes;
-            clock.Advance(minutesSlept);
-            state.AteMeal = false;
-            state.WellRestedUntil = 0;
-        }
-
         public static bool IsWellRested(CampNight state, WorldClock clock) => clock.Minutes < state.WellRestedUntil;
 
         /// <summary>The world minute the named period next starts, strictly after the clock's now.</summary>

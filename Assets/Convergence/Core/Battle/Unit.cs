@@ -293,6 +293,14 @@ namespace Convergence.Core.Battle
             return false;
         }
 
+        /// <summary>Does not cover <paramref name="c"/>, and some tile of its footprint is cardinally next to it.</summary>
+        public bool IsBesideTile(Coord c)
+        {
+            if (Occupies(c)) return false;
+            foreach (var t in Tiles()) if (t.IsCardinalNeighbor(c)) return true;
+            return false;
+        }
+
         public IEnumerable<Coord> Tiles()
         {
             for (int dy = 0; dy < H; dy++)
@@ -435,6 +443,8 @@ namespace Convergence.Core.Battle
         }
 
         public float HpFraction => MaxHp <= 0 ? 0f : (float)Hp / MaxHp;
+        /// <summary>Half its max HP, at least 1.</summary>
+        public int HalfMaxHp => Math.Max(1, MaxHp / 2);
 
         /// <summary>GG-T2362: a copy that shares every list and dictionary with this unit; only for a move preview, whose
         /// walk writes nothing but <see cref="Pos"/>.</summary>

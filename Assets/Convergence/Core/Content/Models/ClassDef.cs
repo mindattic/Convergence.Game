@@ -10,6 +10,12 @@ namespace Convergence.Core.Content
     /// meets its <see cref="RecruitableDef.Conditions"/> and talks to it flips it to Hero (a guest ally).</summary>
     public enum Team { Hero, Enemy, Neutral }
 
+    public static class TeamExtensions
+    {
+        /// <summary>The side a team fights: Hero for Enemy, Enemy for Hero (and for Neutral).</summary>
+        public static Team Opposite(this Team t) => t == Team.Hero ? Team.Enemy : Team.Hero;
+    }
+
     /// <summary>GG-T1416: how a hero class comes into the roster. Starter: the default party
     /// (<c>Progression.StartingRoster</c>). Story: a dialogue JoinHero/RecruitHero names it. Wanderer: met on the road
     /// (<c>Wanderers.Pool</c>, so the Diamond draw too). Guest: an authored stage guest. Mercenary: hired (mercenaries.json).
@@ -193,7 +199,7 @@ namespace Convergence.Core.Content
         /// <summary>Each target acts <see cref="SupportDef.Magnitude"/> seconds sooner (its turn icon slides forward, or its
         /// cast is rushed; a hero's party also gains tempo). Seconds since GG-T298 (was a fraction of the bar).</summary>
         Haste,
-        /// <summary>Add <see cref="SupportDef.Magnitude"/> charge to the mana meter (100 = one orb). Hero team only.</summary>
+        /// <summary>Add <see cref="SupportDef.Magnitude"/> points to the party mana bar (100 = one cost unit). Hero team only.</summary>
         Mana,
         /// <summary>Strip every debuff from each target.</summary>
         Cleanse,

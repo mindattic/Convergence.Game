@@ -141,7 +141,7 @@ namespace Convergence.Core.Battle
                 if (e.Kind != TimelineKind.Hazard || e.HazardTiles == null || !e.HazardTiles.Contains(c)) continue;
                 if (!IsHazardEntry(s, e) || Immune(u, e.RuleId, e.RuleEvent)) continue;
                 if (u != null && u.IsFloating && (s.Content?.TryRuleEvent(e.RuleEvent)?.Quake ?? false)) continue; // GG-T859
-                float soon = 1f - Math.Min(1f, Math.Max(0, e.RemainingTicks) / (float)(BattleConfig.TicksPerSecond * BattleConfig.BarSeconds));
+                float soon = 1f - MathUtil.Clamp01(Math.Max(0, e.RemainingTicks) / (float)(BattleConfig.TicksPerSecond * BattleConfig.BarSeconds));
                 d += 2f + 2f * soon;
             }
             return d;

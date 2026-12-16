@@ -21,7 +21,7 @@ namespace Convergence.Core.Battle
         public const int SchemaVersion = 9;
 
         /// <summary>The battle rules a record was made under. 5 (GG-T3111): Somnolith shards replace the power sites. 4 (GG-T2141): multi-pick and direction aims. 3 (GG-T1926): one party mana pool (§3.1.0). 2 (GG-T1812):
-        /// per-spell mana meters. A record without it was made under the shared orb bank (1).</summary>
+        /// per-spell mana meters. A record without it was made under the first shared spell bank (1).</summary>
         public const int RulesVersion = 5;
         public const string RulesVersionKey = "rulesVersion";
 

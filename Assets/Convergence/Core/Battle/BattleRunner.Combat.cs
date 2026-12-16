@@ -21,9 +21,7 @@ namespace Convergence.Core.Battle
             {
                 var src = FearSourceOf(hero);
                 var end = m.Path[m.Path.Count - 1];
-                bool beside = false;
-                if (src != null) foreach (var t in src.Tiles()) if (!src.Occupies(end) && t.IsCardinalNeighbor(end)) beside = true;
-                if (beside) { Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "Too frightened" }); return false; }
+                if (src != null && src.IsBesideTile(end)) { Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "Too frightened" }); return false; }
             }
             if (hero.IsIndependent) { Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "Acts on its own" }); return false; } // GG-T303
 
@@ -388,7 +386,7 @@ namespace Convergence.Core.Battle
                 // it, multiplied up the deeper it sits in a chain. Lean, chained pincers farm mana; dog-piles don't.
                 float share = 0f;
                 foreach (var o in p.Opponents)
-                    if (o.MaxHp > 0 && !o.IsCorpse) share += Math.Min(1f, Math.Max(0, hpBefore[o] - o.Hp) / (float)o.MaxHp);
+                    if (o.MaxHp > 0 && !o.IsCorpse) share += MathUtil.Clamp01(Math.Max(0, hpBefore[o] - o.Hp) / (float)o.MaxHp);
                 int participants = 2 + supporters.Count;
                 float divisor = 1f + BattleConfig.ChargeParticipantPenalty * Math.Max(0, participants - 2);
                 float chainMult = 1f + BattleConfig.ChargeChainBonus * chainIndex;
@@ -572,9 +570,7 @@ namespace Convergence.Core.Battle
             if (!t.Alive || t.IsMultiTile || t.IsSnakeMember || t.IsRemains) return;
             if (HeldFast(t, t.Pos, caster)) return; // GG-T912; GG-T882: braced beside an Anchor Stance
             if (t.IsHeavy) { Announce("Too heavy!", t.Id); return; } // GG-T891
-            var d = new Coord(t.Pos.X - caster.Pos.X, t.Pos.Y - caster.Pos.Y);
-            var dir = Math.Abs(d.X) >= Math.Abs(d.Y) ? new Coord(Math.Sign(d.X), 0) : new Coord(0, Math.Sign(d.Y));
-            if (dir.X == 0 && dir.Y == 0) return;
+            if (!(caster.Pos.StepToward(t.Pos) is Coord dir)) return;
             for (int i = 0; i < tiles && t.Alive && !S.IsOver; i++)
             {
                 var next = t.Pos + dir;
@@ -648,7 +644,7 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>Everything an equipped item grants for the whole battle (as SpawnHero applies it): stats × mastery,
-        /// Evasion, resistances, regen and pincer bonus. Battle-start-only perks (start orbs, bank size, Protect) are not.</summary>
+        /// Evasion, resistances, regen and pincer bonus. Battle-start-only perks (starting mana, mana bar size, Protect) are not.</summary>
         private static void AddGearBonuses(Unit hero, ItemDef item, float mastery)
         {
             hero.GearStats = hero.GearStats + item.Stats * mastery;
@@ -723,7 +719,7 @@ namespace Convergence.Core.Battle
             if (!(seconds > 0f) || !target.Alive) return;
             if (target.IsRaging) { Announce("Immune!", target.Id); return; } // GG-T897: a raging bull won't be set back
             if (!pushedThisAction.Add(target.Id)) return;
-            int ticks = Math.Max(1, Formulas.SecondsToTicks(Math.Min(seconds, BattleConfig.PushbackMaxSeconds)));
+            int ticks = Formulas.SecondsToTicks(Math.Min(seconds, BattleConfig.PushbackMaxSeconds));
             var entry = S.TurnEntryOf(target.Id);
             if (entry != null)
             {

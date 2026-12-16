@@ -129,11 +129,7 @@ namespace Convergence.Core.Battle
             u.Pos = land;
             var abilityId = u.BurrowAbility;
             u.BurrowAbility = null;
-            if (victim != null && victim.Alive && victim.Pos != land)
-            {
-                int dx = victim.Pos.X - land.X, dy = victim.Pos.Y - land.Y;
-                u.Facing = Math.Abs(dx) >= Math.Abs(dy) ? new Coord(Math.Sign(dx), 0) : new Coord(0, Math.Sign(dy));
-            }
+            if (victim != null && victim.Alive && land.StepToward(victim.Pos) is Coord facing) u.Facing = facing;
             Emit(new SurfacedEvent { UnitId = u.Id, From = from, To = land, Forced = forced, VictimId = victim?.Id ?? -1 });
             Emit(new TeleportedEvent { UnitId = u.Id, From = from, To = land }); // the sprite moves even where the view knows no burrow
             var entry = new TimelineEntry { Id = S.NextEntryId++, Kind = TimelineKind.Turn, OwnerId = u.Id };

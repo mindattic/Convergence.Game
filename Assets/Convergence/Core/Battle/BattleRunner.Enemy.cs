@@ -242,7 +242,7 @@ namespace Convergence.Core.Battle
         private void LeaveTrail(Unit enemy, Coord from)
         {
             if (string.IsNullOrEmpty(enemy.Def.Trail) || !C.Traps.ContainsKey(enemy.Def.Trail)) return;
-            if (!S.FreeForSpawn(from) || S.TrapAt(from) != null) return;
+            if (!S.FreeForItem(from)) return;
             var mine = S.Traps.FindAll(t => t.OwnerId == enemy.Id);
             if (mine.Count >= 3) S.Traps.Remove(mine[0]);
             S.Traps.Add(new Trap { At = from, TrapId = enemy.Def.Trail, OwnerId = enemy.Id });
@@ -254,12 +254,11 @@ namespace Convergence.Core.Battle
         {
             var def = C.TryClass(remains.RisesAs);
             var at = remains.Pos;
-            remains.Hp = 0; remains.OnBoard = false;
-            S.Timeline.RemoveAll(e => e.OwnerId == remains.Id);
+            RemoveFromBoard(remains);
             if (def == null) return;
             var u = SpawnEnemy(def, remains.RisesLevel, at.X, at.Y);
             if (u == null) return;
-            u.Hp = Math.Max(1, u.MaxHp / 2);
+            u.Hp = u.HalfMaxHp;
             u.NoLoot = true;
             Emit(new RoseAgainEvent { RemainsId = remains.Id, UnitId = u.Id, At = u.Pos });
             Announce($"{u.Name} rises again!", u.Id);
@@ -295,8 +294,7 @@ namespace Convergence.Core.Battle
         {
             var def = C.TryClass(egg.RisesAs);
             var at = egg.Pos;
-            egg.Hp = 0; egg.OnBoard = false;
-            S.Timeline.RemoveAll(e => e.OwnerId == egg.Id);
+            RemoveFromBoard(egg);
             if (def == null) return;
             var u = SpawnEnemy(def, egg.RisesLevel, at.X, at.Y);
             if (u == null) return;
@@ -420,7 +418,7 @@ namespace Convergence.Core.Battle
             foreach (var d in Coord.Cardinals)
             {
                 var c = enemy.Pos + d;
-                if (S.FreeForSpawn(c) && S.TrapAt(c) == null) spots.Add(c);
+                if (S.FreeForItem(c)) spots.Add(c);
             }
             if (spots.Count == 0) return false;
             var at = spots[S.Rng.Range(0, spots.Count)];
@@ -597,7 +595,7 @@ namespace Convergence.Core.Battle
                 if (tile != expect + dir) break; // the marked line stops being a straight run from here
                 expect = tile;
                 if (RegionBoard.StopsCharge(S, tile)) { wall = tile; break; }
-                if (S.IsBlock(tile) || !S.Walkable(tile)) break; // stone
+                if (!S.Walkable(tile)) break; // stone
                 var u = S.UnitAt(tile);
                 if (u != null)
                 {

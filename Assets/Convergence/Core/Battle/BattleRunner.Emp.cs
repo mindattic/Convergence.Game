@@ -30,7 +30,7 @@ namespace Convergence.Core.Battle
         {
             if (s?.Content == null || caster == null || a == null) return 0f;
             float v = 0f;
-            int stagger = a.CastStagger > 0f ? Math.Max(1, Formulas.SecondsToTicks(a.CastStagger)) : 0;
+            int stagger = a.CastStagger > 0f ? Formulas.SecondsToTicks(a.CastStagger) : 0;
             foreach (var t in TargetResolver.Collect(s, a, caster, anchor))
             {
                 if (t.Team == caster.Team || t.IsNeutral || !t.Alive) continue;
@@ -67,7 +67,7 @@ namespace Convergence.Core.Battle
         {
             int n = 0;
             foreach (var h in s.LivingList(Team.Hero))
-                if (Math.Abs(h.Pos.X - c.X) <= 1 && Math.Abs(h.Pos.Y - c.Y) <= 1) n++;
+                if (h.Pos.Chebyshev(c) <= 1) n++;
             return n;
         }
 
@@ -75,7 +75,7 @@ namespace Convergence.Core.Battle
         private static bool NearSapper(BattleState s, Coord c)
         {
             foreach (var e in s.LivingList(Team.Enemy))
-                if (e.Def?.Trap != null && Math.Abs(e.Pos.X - c.X) <= 2 && Math.Abs(e.Pos.Y - c.Y) <= 2) return true;
+                if (e.Def?.Trap != null && e.Pos.Chebyshev(c) <= 2) return true;
             return false;
         }
     }
@@ -91,7 +91,7 @@ namespace Convergence.Core.Battle
         {
             var cast = S.CastEntryOf(t.Id);
             if (cast == null || !(seconds > 0f)) return;
-            int delay = Math.Max(1, Formulas.SecondsToTicks(seconds));
+            int delay = Formulas.SecondsToTicks(seconds);
             int leftBefore = cast.RemainingTicks;
             cast.AccumulatedDelayTicks += delay;
             cast.RemainingTicks += delay;

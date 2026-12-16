@@ -67,7 +67,7 @@ namespace Convergence.Core.Rules
             var result = new List<Unit>();
             if (a.Shape == TargetShape.AllEnemies || a.Shape == TargetShape.AllAllies)
             {
-                var team = a.Shape == TargetShape.AllAllies ? caster.Team : Opposite(caster.Team);
+                var team = a.Shape == TargetShape.AllAllies ? caster.Team : caster.Team.Opposite();
                 foreach (var u in s.Units)
                     if (u.Alive && u.Team == team && Passes(a.Filter, caster, u) && Tagged(a, u)) result.Add(u);
                 return result;
@@ -87,8 +87,6 @@ namespace Convergence.Core.Rules
 
         /// <summary>GG-T879: an ability with <see cref="AbilityDef.OnlyVsTag"/> catches only units whose class carries it.</summary>
         private static bool Tagged(AbilityDef a, Unit u) => a.OnlyVsTag == null || (u.Def != null && u.Def.HasTag(a.OnlyVsTag));
-
-        public static Team Opposite(Team t) => t == Team.Hero ? Team.Enemy : Team.Hero;
 
         /// <summary>How the player aims <paramref name="a"/> (<see cref="Aim"/>).</summary>
         public static Aim AimOf(AbilityDef a)
@@ -148,9 +146,7 @@ namespace Convergence.Core.Rules
             {
                 if (occ != null || s.TrapAt(target) != null) return false;
                 if (a.Vaults) return PoleVault.Over(s, caster, target) != null; // GG-T868: the free tile beyond a unit beside the caster
-                if (!a.AdjacentOnly) return true;
-                foreach (var t in caster.Tiles()) if (t.IsCardinalNeighbor(target)) return true;
-                return false;
+                return !a.AdjacentOnly || caster.IsBesideTile(target);
             }
             if (a.AdjacentOnly && (occ == null || !caster.IsAdjacentTo(occ))) return false;
             if (a.MaxRange > 0 && PicksUnit(a) && (occ == null || caster.DistanceTo(occ) > a.MaxRange)) return false; // GG-T865

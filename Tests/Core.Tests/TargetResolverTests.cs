@@ -128,8 +128,8 @@ namespace Convergence.Tests
         [Test]
         public void Opposite_flips_hero_and_enemy()
         {
-            Assert.That(TargetResolver.Opposite(Team.Hero), Is.EqualTo(Team.Enemy));
-            Assert.That(TargetResolver.Opposite(Team.Enemy), Is.EqualTo(Team.Hero));
+            Assert.That(Team.Hero.Opposite(), Is.EqualTo(Team.Enemy));
+            Assert.That(Team.Enemy.Opposite(), Is.EqualTo(Team.Hero));
         }
 
         // ── Collect ──

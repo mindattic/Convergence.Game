@@ -62,7 +62,7 @@ namespace Convergence.Core.Content
         SetFlag,
         /// <summary>Lower a board-wide Flag.</summary>
         ClearFlag,
-        /// <summary>Mint Amount mana orbs into the party's bank for each hero among the units (GG-T376).</summary>
+        /// <summary>Add Amount × 100 mana points to the party bar for each hero among the units (GG-T376).</summary>
         GrantMana100s,
         /// <summary>Put a foe of <see cref="RuleEffectDef.Class"/> (at <see cref="RuleEffectDef.Level"/>, 0 = the stage's level)
         /// on each tile of the area, or the nearest free tile when it is taken; it joins the current wave like a
@@ -346,25 +346,15 @@ namespace Convergence.Core.Content
 
     public static class RegionRuleCatalog
     {
-        /// <summary>GG-T869 (<see cref="RuleArea.Line"/>): the one-tile step from <paramref name="from"/> toward
-        /// <paramref name="to"/> along the longer axis (a tie goes across); (0, 0) when they are the same tile.</summary>
-        public static (int dx, int dy) LineStep(Coord from, Coord to)
-        {
-            int dx = to.X - from.X, dy = to.Y - from.Y;
-            if (dx == 0 && dy == 0) return (0, 0);
-            return Math.Abs(dx) >= Math.Abs(dy) ? (Math.Sign(dx), 0) : (0, Math.Sign(dy));
-        }
-
         /// <summary>GG-T869: the <paramref name="count"/> tiles straight ahead of <paramref name="from"/> toward
         /// <paramref name="to"/>, nearest first, the first next to <paramref name="from"/>; off-board ones dropped.</summary>
         public static List<Coord> LineTiles(Coord from, Coord to, int count)
         {
             var list = new List<Coord>();
-            var (dx, dy) = LineStep(from, to);
-            if (dx == 0 && dy == 0) return list;
+            if (!(from.StepToward(to) is Coord step)) return list;
             for (int i = 1; i <= Math.Max(1, count); i++)
             {
-                var c = new Coord(from.X + dx * i, from.Y + dy * i);
+                var c = new Coord(from.X + step.X * i, from.Y + step.Y * i);
                 if (Battle.BattleState.InBounds(c)) list.Add(c);
             }
             return list;

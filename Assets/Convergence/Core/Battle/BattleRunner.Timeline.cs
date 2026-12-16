@@ -90,7 +90,7 @@ namespace Convergence.Core.Battle
             heroTurn = false;
             S.Clock++;
             ticksSinceReport++;
-            // GG-T673: the orbs refill slowly with time on the battle clock (one charge step every few clock seconds).
+            // GG-T673: the mana bar refills slowly with time on the battle clock (a few points every few clock seconds).
             if (BattleConfig.RegenCharge > 0 && S.Clock % (BattleConfig.RegenIntervalSeconds * BattleConfig.TicksPerSecond) == 0)
                 EarnMana(BattleConfig.RegenCharge, -1, "regen");
 

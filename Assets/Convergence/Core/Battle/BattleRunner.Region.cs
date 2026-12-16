@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
 namespace Convergence.Core.Battle
 {
@@ -660,8 +661,8 @@ namespace Convergence.Core.Battle
         private static TileMark NewMark(TileStateDef def, string rule, int counter, Team owner = Team.Neutral, int ownerId = -1) => new TileMark
         {
             State = def.Id, Rule = rule, Counter = counter, Blocks = def.Blocks, Hazard = def.Hazard, OwnerTeam = owner, OwnerId = ownerId,
-            LifeTicks = def.LifeSeconds > 0f ? Math.Max(1, (int)Math.Round(def.LifeSeconds * BattleConfig.TicksPerSecond)) : 0,
-            SightTicks = def.VisibleSeconds > 0f ? Math.Max(1, (int)Math.Round(def.VisibleSeconds * BattleConfig.TicksPerSecond)) : 0, // GG-T843
+            LifeTicks = def.LifeSeconds > 0f ? Formulas.SecondsToTicks(def.LifeSeconds) : 0,
+            SightTicks = def.VisibleSeconds > 0f ? Formulas.SecondsToTicks(def.VisibleSeconds) : 0, // GG-T843
         };
 
         private bool StateMatches(TileMark m, string state) =>
@@ -900,8 +901,7 @@ namespace Convergence.Core.Battle
                 case RuleMove.Right: return Coord.Right;
             }
             if (!point.HasValue || point.Value == from) return null;
-            int dx = point.Value.X - from.X, dy = point.Value.Y - from.Y;
-            var toward = Math.Abs(dx) >= Math.Abs(dy) ? new Coord(Math.Sign(dx), 0) : new Coord(0, Math.Sign(dy));
+            var toward = from.StepToward(point.Value).Value;
             return move == RuleMove.Away ? new Coord(-toward.X, -toward.Y) : toward;
         }
 
@@ -929,7 +929,7 @@ namespace Convergence.Core.Battle
             var def = C.TryRuleEvent(e.Event);
             if (def == null) return;
             float secs = e.Seconds > 0f ? e.Seconds : def.Seconds;
-            int ticks = Math.Max(1, (int)Math.Round(secs * BattleConfig.TicksPerSecond));
+            int ticks = Formulas.SecondsToTicks(secs);
             Unit carrier = null;
             if (e.Follow) // GG-T874: it rides the unit on its tile (the Time Bomb's foe), or there is nothing to plant it on
             {

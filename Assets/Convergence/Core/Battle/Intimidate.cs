@@ -71,7 +71,7 @@ namespace Convergence.Core.Battle
 
         private static bool CanStep(BattleState s, Unit foe, Unit src, Coord to, int dist)
         {
-            if (!BattleState.InBounds(to) || !s.Walkable(to)) return false;
+            if (!s.Walkable(to)) return false;
             var occ = s.UnitAt(to);
             if (occ != null && occ != foe) return false;
             return src.DistanceTo(to) > dist;

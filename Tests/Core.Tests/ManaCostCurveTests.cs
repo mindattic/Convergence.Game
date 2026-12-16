@@ -146,7 +146,7 @@ namespace Convergence.Tests
             db.Abilities["shield_bash"].Cost = 1;
             var problems = string.Join("\n", ContentLoader.Validate(db, _ => true));
             Assert.That(problems, Does.Contain($"ability meteor: Cost {BattleConfig.MaxSpellCost + 1}"));
-            Assert.That(problems, Does.Contain("ability shield_bash: only a Spell spends orbs"));
+            Assert.That(problems, Does.Contain("ability shield_bash: only a Spell spends mana"));
         }
 
         [Test]
