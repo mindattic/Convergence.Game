@@ -155,12 +155,12 @@ namespace Convergence.App
             int charge = State.AmplifierCharge;
             var bullets = new List<string>
             {
-                $"When a hero pincer attacker stands on a tile beside it, every hero hit in that attack, chains and supports included, deals ×{BattleConfig.AmplifierDamageMultiplier:0.##} damage and fills the party's mana bar.",
-                $"Each amplified attack uses 1 charge; it's gone at 0. The ring around it shows what's left (full ring: {BattleConfig.AmplifierMaxCharge}).",
-                "A hero walking into it shoves it along; a foe can't use it, but stepping into it shoves it away.",
+                UiText.Get("amp/rule", ("multiplier", BattleConfig.AmplifierDamageMultiplier.ToString("0.##"))),
+                UiText.Get("amp/charge", ("max", BattleConfig.AmplifierMaxCharge)),
+                UiText.Get("amp/shove"),
             };
-            return InspectCard.Explain(body, null, "Power Amplifier", "Board item", Palette.Gold,
-                $"Supports a pincer next to it: ×{BattleConfig.AmplifierDamageMultiplier:0.##} damage to the whole attack · {charge} charge left.", bullets);
+            return InspectCard.Explain(body, null, UiText.Get("amp/name"), UiText.Get("amp/kind"), Palette.Gold,
+                UiText.Get("amp/summary", ("multiplier", BattleConfig.AmplifierDamageMultiplier.ToString("0.##")), ("charge", charge)), bullets);
         }
     }
 }

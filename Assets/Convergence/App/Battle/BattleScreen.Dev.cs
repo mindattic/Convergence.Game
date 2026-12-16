@@ -44,7 +44,7 @@ namespace Convergence.App
 
         private void DevCheatRows(VisualElement w, Action close)
         {
-            Ui.Section("Developer", w).name = "pause-dev";
+            Ui.Section(UiText.Get("settings-dev/heading"), w).name = "pause-dev";
             void Row(string label, string value, string name, Action act)
             {
                 var row = Ui.MenuRow(label, value, () => { close(); act(); }, w);
@@ -56,24 +56,24 @@ namespace Convergence.App
                 if (!CanCommand()) { App.Toast(UiText.Get("battle/wait-turn")); return; }
                 Commit(new DevCheatCommand { Cheat = cheat });
             }
-            Row("Kill all enemies", "", "pause-dev-kill", () => Engine(DevCheat.KillAllEnemies));
-            Row("Win battle", "", "pause-dev-win", () => { if (!DevWin()) App.Toast(UiText.Get("battle/cant-win")); });
-            Row("Full heal party", "", "pause-dev-heal", () => Engine(DevCheat.HealParty));
-            Row("Drop a Somnolith shard", "", "pause-dev-shard", () => Engine(DevCheat.DropShard)); // GG-T3111
-            Row("Drop a magic shard", "", "pause-dev-magic-shard", () => Engine(DevCheat.DropMagicShard)); // GG-T3125
-            Row("Set up a Shard Combo", "", "pause-dev-shard-combo", () => Engine(DevCheat.ShardComboRig)); // GG-T3145
-            Row("Fill mana", "", "pause-dev-mana", () => DevGiveMana(DevFillMana100s));
+            Row(UiText.Get("pause-dev/kill"), "", "pause-dev-kill", () => Engine(DevCheat.KillAllEnemies));
+            Row(UiText.Get("pause-dev/win"), "", "pause-dev-win", () => { if (!DevWin()) App.Toast(UiText.Get("battle/cant-win")); });
+            Row(UiText.Get("pause-dev/heal"), "", "pause-dev-heal", () => Engine(DevCheat.HealParty));
+            Row(UiText.Get("pause-dev/shard"), "", "pause-dev-shard", () => Engine(DevCheat.DropShard)); // GG-T3111
+            Row(UiText.Get("pause-dev/magic-shard"), "", "pause-dev-magic-shard", () => Engine(DevCheat.DropMagicShard)); // GG-T3125
+            Row(UiText.Get("pause-dev/shard-combo"), "", "pause-dev-shard-combo", () => Engine(DevCheat.ShardComboRig)); // GG-T3145
+            Row(UiText.Get("pause-dev/mana"), "", "pause-dev-mana", () => DevGiveMana(DevFillMana100s));
             float speed = Tween.Speed;
             int at = Array.FindIndex(DevOptions.CheatSpeeds, v => Math.Abs(v - speed) < 0.01f);
             float next = DevOptions.CheatSpeeds[(at + 1) % DevOptions.CheatSpeeds.Length];
-            Row("Battle speed", $"×{speed:0.#} → ×{next:0.#}", "pause-dev-speed", () =>
+            Row(UiText.Get("pause-dev/speed"), UiText.Get("pause-dev/speed-value", ("speed", speed.ToString("0.#")), ("next", next.ToString("0.#"))), "pause-dev-speed", () =>
             {
                 DevOptions.CheatSpeed = next;
                 Tween.Speed = DevOptions.BattleSpeed(App.Settings.BattleSpeed);
                 OpenMenu();
             });
             bool instant = DevOptions.InstantTurns;
-            Row("Instant turns", instant ? "On" : "Off", "pause-dev-instant", () =>
+            Row(UiText.Get("pause-dev/instant"), UiText.Get(instant ? "pause-dev/instant-on" : "pause-dev/instant-off"), "pause-dev-instant", () =>
             {
                 DevOptions.SetInstantTurns(!instant);
                 OpenMenu();

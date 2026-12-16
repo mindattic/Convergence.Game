@@ -213,7 +213,26 @@ namespace Convergence.Core.Content
             "settings-dev/story-done", "inspect/spell-cost", "inspect/spell-cost-short", "inspect/spell-row",
             "abilities/spell-cost", "abilities/no-mana", "battle/guard-banked", "battle/guard-log",
             "battle/mana-grant-log", "battle/mana-full-log", "hub/road-mana", "hub/road-no-mana",
-            "hub/road-mana-wounds", "hub/road-wounds", "items/battle-start-mana"
+            "hub/road-mana-wounds", "hub/road-wounds", "items/battle-start-mana",
+            "tutorial/drill-of", "tutorial/lesson-of", "tutorial/next-wave", "tutorial/got-it", "tutorial/next",
+            "tutorial/skip", "tutorial/new", "tutorial/system/guard/title", "tutorial/system/guard/text",
+            "tutorial/system/combo/title", "tutorial/system/combo/text", "tutorial/system/reinforce/title",
+            "tutorial/system/reinforce/text", "tutorial/system/heavy/title", "tutorial/system/heavy/text",
+            "tutorial/system/tactical/title", "tutorial/system/tactical/text", "tutorial/system/hidden/title",
+            "tutorial/system/hidden/text", "tutorial/system/sunder/title", "tutorial/system/sunder/text",
+            "tutorial/system/pincer-front/title", "tutorial/system/pincer-front/text", "tutorial/system/potion/title",
+            "tutorial/system/potion/text", "tutorial/system/pickup/text", "tutorial/system/amplifier/text",
+            "coach/heavy", "coach/mark-holds", "coach/mark-faded", "coach/mark-fading-yours",
+            "coach/mark-fading-theirs", "coach/mark/tile", "coach/mark/firewall", "coach/mark/mine",
+            "coach/combo-rank", "coach/lift-cancel", "coach/read-card", "coach/tap-info", "coach/immune-card",
+            "coach/tap-the", "coach/find-ability", "coach/tap", "coach/tap-tab", "coach/open", "coach/aim-unit",
+            "coach/aim-tile", "coach/buff-pips", "coach/timeline-next", "coach/timeline-flow", "coach/timeline-ringed",
+            "coach/guard-mana", "coach/tap-guard", "coach/mana-bar", "coach/ability-bar", "coach/plate",
+            "coach/arrived", "coach/arrived-icon", "coach/pickup", "coach/amplifier", "pickup/heal", "pickup/hasten",
+            "amp/name", "amp/kind", "amp/rule", "amp/charge", "amp/shove", "amp/summary", "pause-dev/kill",
+            "pause-dev/win", "pause-dev/heal", "pause-dev/shard", "pause-dev/magic-shard", "pause-dev/shard-combo",
+            "pause-dev/mana", "pause-dev/speed", "pause-dev/speed-value", "pause-dev/instant", "pause-dev/instant-on",
+            "pause-dev/instant-off"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

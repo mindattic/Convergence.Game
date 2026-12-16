@@ -82,9 +82,9 @@ namespace Convergence.App
         private string PickupGain(PickupDef def)
         {
             var parts = new List<string>();
-            if (def.HealFraction > 0f) parts.Add($"+{Mathf.RoundToInt(def.HealFraction * 100f)}% HP");
+            if (def.HealFraction > 0f) parts.Add(UiText.Get("pickup/heal", ("pct", Mathf.RoundToInt(def.HealFraction * 100f))));
             if (def.Mana100s > 0) parts.Add(UiText.Get("mana/gain", ("mana", ManaText.Points(def.Mana100s * BattleConfig.ManaPointsPerCost))));
-            if (def.HastenU > 0f) parts.Add("Sooner turn");
+            if (def.HastenU > 0f) parts.Add(UiText.Get("pickup/hasten"));
             if (State.Content.TryBuff(def.ApplyBuff) is BuffDef b) parts.Add(b.Name);
             return string.Join(" · ", parts);
         }
@@ -99,22 +99,22 @@ namespace Convergence.App
                 string id = "battle-pickup-" + p.PickupId;
                 if (!Coach.Pending(s, id) || !State.Content.Pickups.TryGetValue(p.PickupId ?? "", out var def)) continue;
                 int pid = p.Id;
-                RunSystem(id, def.Name, $"{def.Description} Walk a hero over it to grab it before its ring runs out.", new List<CoachStep>
+                RunSystem(id, def.Name, UiText.Get("tutorial/system/pickup/text", ("description", def.Description)), new List<CoachStep>
                 {
                     new CoachStep
                     {
-                        Caption = $"{def.Name}: {PickupGain(def)} (tap it).", Area = () => PickupTileRect(pid), Info = true,
+                        Caption = UiText.Get("coach/pickup", ("pickup", def.Name), ("gain", PickupGain(def))), Area = () => PickupTileRect(pid), Info = true,
                         Valid = () => State.Pickups.Exists(x => x.Id == pid),
                     },
                 });
                 return;
             }
             if (State.Amplifier is Coord amp && Coach.Pending(s, "battle-amplifier"))
-                RunSystem("battle-amplifier", "Power Amplifier",
-                    $"Pincer with an attacker beside the glowing diamond: the whole attack deals ×{BattleConfig.AmplifierDamageMultiplier:0.##} damage and fills the party's mana bar. Its ring shows the charge left. Walk into it to shove it into place.",
+                RunSystem("battle-amplifier", UiText.Get("amp/name"),
+                    UiText.Get("tutorial/system/amplifier/text", ("multiplier", BattleConfig.AmplifierDamageMultiplier.ToString("0.##"))),
                     new List<CoachStep>
                     {
-                        new CoachStep { Caption = "Pincer from a tile beside the Amplifier (tap it).", Area = () => State.Amplifier is Coord a ? TileRect(a) : null, Info = true, Valid = () => State.Amplifier.HasValue },
+                        new CoachStep { Caption = UiText.Get("coach/amplifier"), Area = () => State.Amplifier is Coord a ? TileRect(a) : null, Info = true, Valid = () => State.Amplifier.HasValue },
                     });
         }
 

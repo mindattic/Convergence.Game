@@ -27709,6 +27709,90 @@
         "context": "ability sheet: a spell's cost against the party bar"
       }
     },
+    "ui:amp/charge": {
+      "key": "ui:amp/charge",
+      "id": "description-ui-amp-charge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:de151c0f7512a59647f3da1fc992c6c303645e0fb40f18d49ef51b3cf1c2aabb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Each amplified attack uses 1 charge; it's gone at 0. The ring around it shows what's left (full ring: {max}).",
+        "context": "Power Amplifier card bullet"
+      }
+    },
+    "ui:amp/kind": {
+      "key": "ui:amp/kind",
+      "id": "description-ui-amp-kind",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b43f6e640100737c012ffc99024a9775cfd0fb50113271a005750b89141b7ef1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Board item",
+        "context": "the Power Amplifier card's kind line"
+      }
+    },
+    "ui:amp/name": {
+      "key": "ui:amp/name",
+      "id": "description-ui-amp-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:629a4320319a798b2e192abcbd2625906d59ba4461d2dfe744e42f9b5603916c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Power Amplifier",
+        "context": "the board item's name"
+      }
+    },
+    "ui:amp/rule": {
+      "key": "ui:amp/rule",
+      "id": "description-ui-amp-rule",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc7ebca9fddd82ad780901da48ad3f942596ea4c395ad807c7f3256e391ddcfb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When a hero pincer attacker stands on a tile beside it, every hero hit in that attack, chains and supports included, deals ×{multiplier} damage and fills the party's mana bar.",
+        "context": "Power Amplifier card bullet"
+      }
+    },
+    "ui:amp/shove": {
+      "key": "ui:amp/shove",
+      "id": "description-ui-amp-shove",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f0dc72e659b6c5b8d34cff2c258f422b1d92aa4f7f8c7a1a2b91b8425a0953bb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A hero walking into it shoves it along; a foe can't use it, but stepping into it shoves it away.",
+        "context": "Power Amplifier card bullet"
+      }
+    },
+    "ui:amp/summary": {
+      "key": "ui:amp/summary",
+      "id": "description-ui-amp-summary",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b141b739ac4c8594bfd40da70053274aeadb61d88fa0562f68259f9239084f51",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Supports a pincer next to it: ×{multiplier} damage to the whole attack · {charge} charge left.",
+        "context": "Power Amplifier card summary"
+      }
+    },
     "ui:battle/cant-win": {
       "key": "ui:battle/cant-win",
       "id": "description-ui-battle-cant-win",
@@ -27847,6 +27931,468 @@
       "payload": {
         "short": "{item} costs {gold}",
         "context": "toast: not enough gold for the Blacksmith's next upgrade"
+      }
+    },
+    "ui:coach/ability-bar": {
+      "key": "ui:coach/ability-bar",
+      "id": "description-ui-coach-ability-bar",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4113e6006ed1fbed9a99c4dc6b48fb81cbf7b73db56fb447c39108168c36d871",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Abilities holds every spell, skill and item; Info reads the field; GUARD defends and adds mana (tap the row).",
+        "context": "battle coach caption on the ability bar"
+      }
+    },
+    "ui:coach/aim-tile": {
+      "key": "ui:coach/aim-tile",
+      "id": "description-ui-coach-aim-tile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:70d05e87b314630f3d54edfe1ad6a7bd69a9fb6fe720bec0415770f03144cf8a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the marked tile to aim {ability}.",
+        "context": "battle coach caption: aim at a tile"
+      }
+    },
+    "ui:coach/aim-unit": {
+      "key": "ui:coach/aim-unit",
+      "id": "description-ui-coach-aim-unit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:85ff1a1020f03943a930a27d8d24ee1ed3492f869eb43ce438bf7d937646e27d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the {unit} to aim {ability}.",
+        "context": "battle coach caption: aim at a unit"
+      }
+    },
+    "ui:coach/amplifier": {
+      "key": "ui:coach/amplifier",
+      "id": "description-ui-coach-amplifier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8b18a82ed7e148be88d013203ced3752297f949cfb1b15d88f0b1ebee4b902e6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pincer from a tile beside the Amplifier (tap it).",
+        "context": "battle coach caption on the Power Amplifier"
+      }
+    },
+    "ui:coach/arrived": {
+      "key": "ui:coach/arrived",
+      "id": "description-ui-coach-arrived",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ce46d70929639764e9ea93ef4163f3f75ec68c6c5c4b55579550d62110382e99",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A {unit} just arrived (tap it).",
+        "context": "battle coach caption on a reinforcement"
+      }
+    },
+    "ui:coach/arrived-icon": {
+      "key": "ui:coach/arrived-icon",
+      "id": "description-ui-coach-arrived-icon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4c72b9aa6ccffb5d618dbd58054261c252708f625b234af920cce24b1b47ea23",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Its icon joined the timeline here (tap it).",
+        "context": "battle coach caption on a reinforcement's timeline icon"
+      }
+    },
+    "ui:coach/buff-pips": {
+      "key": "ui:coach/buff-pips",
+      "id": "description-ui-coach-buff-pips",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cb514333081776b8c0f8db9f9d6aea854a1838146f316c057723d6631181e4a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The pips on the {unit} are its buffs and debuffs. Tap it to read them.",
+        "context": "battle coach caption"
+      }
+    },
+    "ui:coach/combo-rank": {
+      "key": "ui:coach/combo-rank",
+      "id": "description-ui-coach-combo-rank",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1f26ba9219a5ec23acb8a7a78188f410c91c71b71868f011f6099c63df28c9c8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That {rank} combo ranked your turn, D up to SSS. Supporters earn their own share; your best combo and each hero's points show on the results screen.",
+        "context": "battle coach caption on the combo rank"
+      }
+    },
+    "ui:coach/find-ability": {
+      "key": "ui:coach/find-ability",
+      "id": "description-ui-coach-find-ability",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:15107e3915b5aff2a960b66028fd2affabedc55f04a175a2702f37106c93c60a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Abilities to find {ability}.",
+        "context": "battle coach caption on the Abilities button"
+      }
+    },
+    "ui:coach/guard-mana": {
+      "key": "ui:coach/guard-mana",
+      "id": "description-ui-coach-guard-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:49ddb725d6c2f747918fafa5e6423676e12e83e8b17bbc51a322c17430e83a11",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This thin bar is the party's mana. GUARD adds the time you leave to it (tap it).",
+        "context": "battle coach caption on the mana bar"
+      }
+    },
+    "ui:coach/heavy": {
+      "key": "ui:coach/heavy",
+      "id": "description-ui-coach-heavy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:151bbd889b283f686235b6e8e207a3e46e826515df1d648fd626f48f5e04e6be",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The {unit} is Heavy: shoves and pulls won't move it (tap it).",
+        "context": "battle coach caption on a Heavy foe"
+      }
+    },
+    "ui:coach/immune-card": {
+      "key": "ui:coach/immune-card",
+      "id": "description-ui-coach-immune-card",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cac9fa9b68c15ba6f628b50455c29b4f47ce0daa1be407e2837519e1a3dc5273",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the {unit}: its card shows what it's immune to.",
+        "context": "battle coach caption"
+      }
+    },
+    "ui:coach/lift-cancel": {
+      "key": "ui:coach/lift-cancel",
+      "id": "description-ui-coach-lift-cancel",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e3e4b1281791cd8b96440ebc85298efa98e0dfc3fcd3cba17787619857882d1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lift the {hero}, watch the timer drain, then drag it off the board and let go. No time is spent.",
+        "context": "battle coach caption: cancel a lift"
+      }
+    },
+    "ui:coach/mana-bar": {
+      "key": "ui:coach/mana-bar",
+      "id": "description-ui-coach-mana-bar",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eca27fc9bcad5fac3ad75627b5d081df1661ed37de288d17b0e96385fd7a6cac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This thin bar is the whole party's mana. Every action fills it, and a spell spends its cost from it (tap it).",
+        "context": "battle coach caption on the mana bar"
+      }
+    },
+    "ui:coach/mark-faded": {
+      "key": "ui:coach/mark-faded",
+      "id": "description-ui-coach-mark-faded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b8034cc95e3f6470a91f9e405faadfff9a267b02808672a93812bfc07fb7e32",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your {mark} has faded: only your side sees it (tap it).",
+        "context": "battle coach caption on a hidden hero mine"
+      }
+    },
+    "ui:coach/mark-fading-theirs": {
+      "key": "ui:coach/mark-fading-theirs",
+      "id": "description-ui-coach-mark-fading-theirs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aef8329d6be6a7d4600b63d061db90ecfdc69b881abdf248b49b1fad99113307",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This {mark} fades from sight soon. Remember where it was (tap it).",
+        "context": "battle coach caption on a foe mine about to hide"
+      }
+    },
+    "ui:coach/mark-fading-yours": {
+      "key": "ui:coach/mark-fading-yours",
+      "id": "description-ui-coach-mark-fading-yours",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d040cd7ae80adfe717b00c8cfb6f090a247c9974e2555aa497fb579f1c1e0d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your {mark} fades from sight soon. Foes won't see it (tap it).",
+        "context": "battle coach caption on a hero mine about to hide"
+      }
+    },
+    "ui:coach/mark-holds": {
+      "key": "ui:coach/mark-holds",
+      "id": "description-ui-coach-mark-holds",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8fe4f00d0b800ec1d0f32830e9ce9aedc2e26b6d35bdf5d51c4b27cf53562d65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your {mark} holds this tile until its ring runs out (tap it).",
+        "context": "battle coach caption on a hero-laid tile; {mark} is coach/mark/*"
+      }
+    },
+    "ui:coach/mark/firewall": {
+      "key": "ui:coach/mark/firewall",
+      "id": "description-ui-coach-mark-firewall",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:55d789d30d0acbe8a6beaa380cf7ffb944d40d3fd45f067c8f089991cef2f46e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "firewall",
+        "context": "a firewall tile as a word inside a coach caption"
+      }
+    },
+    "ui:coach/mark/mine": {
+      "key": "ui:coach/mark/mine",
+      "id": "description-ui-coach-mark-mine",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c89b688e05bc409a16131b8682b7c616363ffbb5aa9470356c53216dce25eae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "mine",
+        "context": "a mine tile as a word inside a coach caption"
+      }
+    },
+    "ui:coach/mark/tile": {
+      "key": "ui:coach/mark/tile",
+      "id": "description-ui-coach-mark-tile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:390ebeb30d36de117f70985f821b4bff8debbc0c69ae87a982171d1ae505dad1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "tile",
+        "context": "a tile mark as a word inside a coach caption"
+      }
+    },
+    "ui:coach/open": {
+      "key": "ui:coach/open",
+      "id": "description-ui-coach-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e25ccf62b7f3143bb1fc94d453836a3c0f5641ac9cadd7623989b5f63ef423f2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Open {name}.",
+        "context": "battle coach caption on an ability sheet folder"
+      }
+    },
+    "ui:coach/pickup": {
+      "key": "ui:coach/pickup",
+      "id": "description-ui-coach-pickup",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:492496b7788d257ba8feee2e1de69aafc8f560056aab1eddc15d61b93c6b3e3b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{pickup}: {gain} (tap it).",
+        "context": "battle coach caption on a pickup tile; {gain} is the pickup's gains"
+      }
+    },
+    "ui:coach/plate": {
+      "key": "ui:coach/plate",
+      "id": "description-ui-coach-plate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:74930c9f80a32e1c373273a408d42d94f824eee22d915d4faf86c01a63d65279",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The thick edge on the {unit} is its plate. Strike from the other sides (tap it).",
+        "context": "battle coach caption on a plated foe"
+      }
+    },
+    "ui:coach/read-card": {
+      "key": "ui:coach/read-card",
+      "id": "description-ui-coach-read-card",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6edbfdd974a01a039e0e09ca107664157b3afd2989cf0084ad31818c91db71cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the {unit} to read its card.",
+        "context": "battle coach caption"
+      }
+    },
+    "ui:coach/tap": {
+      "key": "ui:coach/tap",
+      "id": "description-ui-coach-tap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dca30c3f51d47a0dae150e84f16617cf9300d87cee6652a4d182a534e243d969",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap {name}.",
+        "context": "coach caption on a named button, ability or verb"
+      }
+    },
+    "ui:coach/tap-guard": {
+      "key": "ui:coach/tap-guard",
+      "id": "description-ui-coach-tap-guard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:944f50e150f8cbdc288d1f267f11a099c5a4c4f0bb7bfddc5899dc0a206f98be",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap GUARD: it shields and adds mana.",
+        "context": "battle coach caption on the GUARD button"
+      }
+    },
+    "ui:coach/tap-info": {
+      "key": "ui:coach/tap-info",
+      "id": "description-ui-coach-tap-info",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d16bd8fe31b575f0947392a3a77b15c3324fd304b5ae67ac0bc03baacdc47312",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Info: taps read what they land on, and the clock stops.",
+        "context": "battle coach caption on the Info button"
+      }
+    },
+    "ui:coach/tap-tab": {
+      "key": "ui:coach/tap-tab",
+      "id": "description-ui-coach-tap-tab",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7797126aef1396c861e0397d973be43e958648f387aa1fac17fc4cc4bc80a2ef",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the {name} tab.",
+        "context": "battle coach caption on an ability sheet tab"
+      }
+    },
+    "ui:coach/tap-the": {
+      "key": "ui:coach/tap-the",
+      "id": "description-ui-coach-tap-the",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:71ecfe8156a40d66a6dd2052b81ec7a4d5f4bdbb8ea6d2a18d324c25266fb683",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the {name}.",
+        "context": "coach caption on a hero or foe"
+      }
+    },
+    "ui:coach/timeline-flow": {
+      "key": "ui:coach/timeline-flow",
+      "id": "description-ui-coach-timeline-flow",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:baece3cc24a4e61c0ac83bb8f7bcab92555bfc2816519cd7b8f7cfdc52c45b76",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Icons flow left as you act. Speed sets where each one enters: the faster, the nearer the left edge (tap the bar).",
+        "context": "battle coach caption on the timeline"
+      }
+    },
+    "ui:coach/timeline-next": {
+      "key": "ui:coach/timeline-next",
+      "id": "description-ui-coach-timeline-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d6c63f687ca07aa9772d18d179825ffe3c051c13d9f07c94df7830d74db29e3b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This big diamond is whoever acts next (tap it).",
+        "context": "battle coach caption on the timeline's first slot"
+      }
+    },
+    "ui:coach/timeline-ringed": {
+      "key": "ui:coach/timeline-ringed",
+      "id": "description-ui-coach-timeline-ringed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6302726fece9b33837665c48581ca2e6b81feb600165bc1a4910f5f2a81515ee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The same {unit} is ringed gold on the board. Pincer it before it reaches the left edge to push it back (tap it).",
+        "context": "battle coach caption"
       }
     },
     "ui:common/deleted": {
@@ -28239,6 +28785,202 @@
       "payload": {
         "short": "The price has changed",
         "context": "toast: a mercenary's price moved while hiring"
+      }
+    },
+    "ui:pause-dev/heal": {
+      "key": "ui:pause-dev/heal",
+      "id": "description-ui-pause-dev-heal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fb850956096110795a114ded9bfaeb980e499686aebbef9d4136ff2be5233fd4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Full heal party",
+        "context": "battle pause menu dev row"
+      }
+    },
+    "ui:pause-dev/instant": {
+      "key": "ui:pause-dev/instant",
+      "id": "description-ui-pause-dev-instant",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:16d8412ad3f00a83a0f4039e950539ebc43bd4968d37fd45b9e066c5b2112721",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Instant turns",
+        "context": "battle pause menu dev row"
+      }
+    },
+    "ui:pause-dev/instant-off": {
+      "key": "ui:pause-dev/instant-off",
+      "id": "description-ui-pause-dev-instant-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3cc0268a1e80aadcdb988fab01ca1eb8bf9acde10450d17b657ba022e621adc3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Off",
+        "context": "battle pause menu dev row value"
+      }
+    },
+    "ui:pause-dev/instant-on": {
+      "key": "ui:pause-dev/instant-on",
+      "id": "description-ui-pause-dev-instant-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4c553e24f862cce64eb3e9d543540c262a37efe64dcdab4be10a49f175f0d26e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On",
+        "context": "battle pause menu dev row value"
+      }
+    },
+    "ui:pause-dev/kill": {
+      "key": "ui:pause-dev/kill",
+      "id": "description-ui-pause-dev-kill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:764905aefbaab0c3d0ea23797edde3db14606a041aaf85778e5466f1127626f0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Kill all enemies",
+        "context": "battle pause menu dev row"
+      }
+    },
+    "ui:pause-dev/magic-shard": {
+      "key": "ui:pause-dev/magic-shard",
+      "id": "description-ui-pause-dev-magic-shard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:839fccb10bae977c7648a201ff20c2c68344e4f5b36d9e01db4809ab859fe6cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drop a magic shard",
+        "context": "battle pause menu dev row"
+      }
+    },
+    "ui:pause-dev/mana": {
+      "key": "ui:pause-dev/mana",
+      "id": "description-ui-pause-dev-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0fedda32bdf6206084047404f1b4f7b8c8138e424af195899cb216f263626b7f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fill mana",
+        "context": "battle pause menu dev row"
+      }
+    },
+    "ui:pause-dev/shard": {
+      "key": "ui:pause-dev/shard",
+      "id": "description-ui-pause-dev-shard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:31e00d9842d43273a87517f273a3ae7c819dec8e7dabd15d9dd3b4b4182d1412",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drop a Somnolith shard",
+        "context": "battle pause menu dev row"
+      }
+    },
+    "ui:pause-dev/shard-combo": {
+      "key": "ui:pause-dev/shard-combo",
+      "id": "description-ui-pause-dev-shard-combo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ee93955d02eba713b3946319446e406a797be1bf479081ec04279c1aca021c2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Set up a Shard Combo",
+        "context": "battle pause menu dev row"
+      }
+    },
+    "ui:pause-dev/speed": {
+      "key": "ui:pause-dev/speed",
+      "id": "description-ui-pause-dev-speed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9191f14f37afd62dbd18795c42e7b0d00f10f45824549549632876a6033d69a3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Battle speed",
+        "context": "battle pause menu dev row"
+      }
+    },
+    "ui:pause-dev/speed-value": {
+      "key": "ui:pause-dev/speed-value",
+      "id": "description-ui-pause-dev-speed-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:734f8dd9f4991ec5a6dfdc21407999ffc02f30b882e18b039db41b1cfeef6ad6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "×{speed} → ×{next}",
+        "context": "battle pause menu dev row value: current and next speed"
+      }
+    },
+    "ui:pause-dev/win": {
+      "key": "ui:pause-dev/win",
+      "id": "description-ui-pause-dev-win",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f80434c85de14ed763e2cbe903c90a573bfdad1cf80444b5b64981ffd70b2fce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Win battle",
+        "context": "battle pause menu dev row"
+      }
+    },
+    "ui:pickup/hasten": {
+      "key": "ui:pickup/hasten",
+      "id": "description-ui-pickup-hasten",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a1f95696faf02278de4cff66802f0039f47712e9d40237c5f7aedb1b4b6bfdd3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sooner turn",
+        "context": "a pickup's haste, in its gain line"
+      }
+    },
+    "ui:pickup/heal": {
+      "key": "ui:pickup/heal",
+      "id": "description-ui-pickup-heal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dad44fd2a22dc29850a3b5b7728b0f8a66a005561dbed5ec30ae1bf805720b1b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{pct}% HP",
+        "context": "a pickup's heal, in its gain line"
       }
     },
     "ui:profile/create-failed": {
@@ -29067,6 +29809,34 @@
         "context": "battle tutorial, the chain lesson: its title"
       }
     },
+    "ui:tutorial/drill-of": {
+      "key": "ui:tutorial/drill-of",
+      "id": "description-ui-tutorial-drill-of",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:64ea7c377d01dbc1dc8859d5587b95a392eeb9555a43ce68b5b46502538e96b5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drill {n} of {total}",
+        "context": "battle tutorial header: this drill's place among the tutorial drills"
+      }
+    },
+    "ui:tutorial/got-it": {
+      "key": "ui:tutorial/got-it",
+      "id": "description-ui-tutorial-got-it",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d1282fa0dfaffeff362fccbccbaf2c18f02cc680764c02825006d504bc452a1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Got it",
+        "context": "battle tutorial button: finish the last lesson"
+      }
+    },
     "ui:tutorial/guard/example": {
       "key": "ui:tutorial/guard/example",
       "id": "description-ui-tutorial-guard-example",
@@ -29305,6 +30075,20 @@
         "context": "battle tutorial, the interrupt lesson: its title"
       }
     },
+    "ui:tutorial/lesson-of": {
+      "key": "ui:tutorial/lesson-of",
+      "id": "description-ui-tutorial-lesson-of",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6a8e99ab78b7f885ff026c8cbd6e8b1283762dfd7ab2e8b6b2ee6bd625346139",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lesson {n} of {total}",
+        "context": "battle tutorial header: this lesson's place in the drill"
+      }
+    },
     "ui:tutorial/move-hint": {
       "key": "ui:tutorial/move-hint",
       "id": "description-ui-tutorial-move-hint",
@@ -29317,6 +30101,48 @@
       "payload": {
         "short": "Drag the {hero} along the dotted line and drop it on the marked tile.",
         "context": "battle tutorial: the default dotted-line drag hint ({hero} is the hero's name)"
+      }
+    },
+    "ui:tutorial/new": {
+      "key": "ui:tutorial/new",
+      "id": "description-ui-tutorial-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9919bc286b63bf3a4fd264c6317f63df90e354cd2986ac52ff7074db0e7911f9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New",
+        "context": "kicker above a one-time battle system popup"
+      }
+    },
+    "ui:tutorial/next": {
+      "key": "ui:tutorial/next",
+      "id": "description-ui-tutorial-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4fff405d613c00c5aa0268c2ffeb789abe5795c284578bf03e166bd4e0223e21",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next",
+        "context": "battle tutorial button: on to the next lesson"
+      }
+    },
+    "ui:tutorial/next-wave": {
+      "key": "ui:tutorial/next-wave",
+      "id": "description-ui-tutorial-next-wave",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4217b538a5ba4749f5e7495547c0239ed522ced55f8ca7e0056482c4b802eab2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next lesson arrives in wave {wave}. Keep fighting — clear this wave!",
+        "context": "battle tutorial card while the next lesson waits for a later wave"
       }
     },
     "ui:tutorial/pickup/example": {
@@ -29655,6 +30481,20 @@
         "context": "battle tutorial, the shove lesson: its title"
       }
     },
+    "ui:tutorial/skip": {
+      "key": "ui:tutorial/skip",
+      "id": "description-ui-tutorial-skip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bee31c2d57db8d38301de768b3247b178a5adfc69651604c1f1315ffc0cb8396",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skip",
+        "context": "battle tutorial button: skip the tutorial"
+      }
+    },
     "ui:tutorial/spell/example": {
       "key": "ui:tutorial/spell/example",
       "id": "description-ui-tutorial-spell-example",
@@ -29779,6 +30619,286 @@
       "payload": {
         "short": "Bring support",
         "context": "battle tutorial, the support lesson: its title"
+      }
+    },
+    "ui:tutorial/system/amplifier/text": {
+      "key": "ui:tutorial/system/amplifier/text",
+      "id": "description-ui-tutorial-system-amplifier-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:631df2b695f1e106aa7db3eeaf1276635225065d48c23430356ef3b40c308519",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pincer with an attacker beside the glowing diamond: the whole attack deals ×{multiplier} damage and fills the party's mana bar. Its ring shows the charge left. Walk into it to shove it into place.",
+        "context": "battle system popup: the Power Amplifier's first time on the board"
+      }
+    },
+    "ui:tutorial/system/combo/text": {
+      "key": "ui:tutorial/system/combo/text",
+      "id": "description-ui-tutorial-system-combo-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:05023ed5924cfef49c6345c48258ca0679087697f8c2c41fd9ac0d3abd1622b3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A {rank} combo! Every pincer, chain link, supporter action, follow-up, status and kill in one turn builds the combo. New heroes and new tricks climb highest, up to SSS.",
+        "context": "battle system popup: the first ranked combo; {rank} is its letter rank"
+      }
+    },
+    "ui:tutorial/system/combo/title": {
+      "key": "ui:tutorial/system/combo/title",
+      "id": "description-ui-tutorial-system-combo-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:76446a82e3a15ed6f7cfc4a34cfb56f0c930cc37445a44978a9e09ca3981b632",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Combo",
+        "context": "battle system popup title"
+      }
+    },
+    "ui:tutorial/system/guard/text": {
+      "key": "ui:tutorial/system/guard/text",
+      "id": "description-ui-tutorial-system-guard-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c310e9a83920e842d6d2c96977dfabe1a60d77cdf0972bf9addf4677a3d49789",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too little time for any hero to act before the next enemy. GUARD gives the turn up with every hero shielded, and the time left fills the mana bar.",
+        "context": "battle system popup: GUARD, when no hero has time to act"
+      }
+    },
+    "ui:tutorial/system/guard/title": {
+      "key": "ui:tutorial/system/guard/title",
+      "id": "description-ui-tutorial-system-guard-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b7b5d83c28752764f4a63aeb0fc3511ec8ca1621202b5b64c6d3ec20d39ba9f5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Guard",
+        "context": "battle system popup title"
+      }
+    },
+    "ui:tutorial/system/heavy/text": {
+      "key": "ui:tutorial/system/heavy/text",
+      "id": "description-ui-tutorial-system-heavy-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f7f5f432d899cef40981007f431cb77b9d9b26fa0b046764033b9cac3539038c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A [Heavy] foe won't be dragged, shoved, pulled or swapped. Make it [Floating] to move it, [Rooted] to hold it still, or wall it out with a barricade.",
+        "context": "battle system popup: a Heavy foe; [Term] marks a glossary term"
+      }
+    },
+    "ui:tutorial/system/heavy/title": {
+      "key": "ui:tutorial/system/heavy/title",
+      "id": "description-ui-tutorial-system-heavy-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ae0b7030c031104222cbfb84302a2f06c0a52d8b1f2cd27eb2b449072314c365",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heavy foes",
+        "context": "battle system popup title"
+      }
+    },
+    "ui:tutorial/system/hidden/text": {
+      "key": "ui:tutorial/system/hidden/text",
+      "id": "description-ui-tutorial-system-hidden-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:719af95e199295727b632da55eaee81c8ba4bd912eb22e9d9fab06f76c67715a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A buried [Mine] shows for a moment, then fades: it is [Hidden]. Foes can't see yours and you can't see theirs, until someone steps on it and it pops.",
+        "context": "battle system popup: a buried mine; [Term] marks a glossary term"
+      }
+    },
+    "ui:tutorial/system/hidden/title": {
+      "key": "ui:tutorial/system/hidden/title",
+      "id": "description-ui-tutorial-system-hidden-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:01fafa20c746fbbfdce052afb7a1eb9a9bc8494e55d8d5fd346857f8b78a425e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hidden mines",
+        "context": "battle system popup title"
+      }
+    },
+    "ui:tutorial/system/pickup/text": {
+      "key": "ui:tutorial/system/pickup/text",
+      "id": "description-ui-tutorial-system-pickup-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:437a586dc66ddd0fcf0fc2232e4e6f1da89b6fb50d6d2363da0e53927e8ed5ce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{description} Walk a hero over it to grab it before its ring runs out.",
+        "context": "battle system popup: a pickup kind's first time on the board; {description} is the pickup's own description, the title its name"
+      }
+    },
+    "ui:tutorial/system/pincer-front/text": {
+      "key": "ui:tutorial/system/pincer-front/text",
+      "id": "description-ui-tutorial-system-pincer-front-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dd4ec6875f5277bdb5e9ee75c7e6a313d12112b5380777707fd5a0fd9805ef3c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "His plate is gone. Pincer him from the front now, where it used to guard him.",
+        "context": "battle system popup: the Collector's plate is shattered"
+      }
+    },
+    "ui:tutorial/system/pincer-front/title": {
+      "key": "ui:tutorial/system/pincer-front/title",
+      "id": "description-ui-tutorial-system-pincer-front-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf4c9e0b78b0b8e429d866ed16d3531c0ce437274b63d53aa0a0c04e3df7f195",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pincer from the front",
+        "context": "battle system popup title"
+      }
+    },
+    "ui:tutorial/system/potion/text": {
+      "key": "ui:tutorial/system/potion/text",
+      "id": "description-ui-tutorial-system-potion-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b36c90f593b9de57afc81f6e804f562a20d4b8a68221b2f6877b1942cfda8542",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A potion acts at once and costs no mana; each drink spends one from its stack. Drink one before a hurt hero falls.",
+        "context": "battle system popup: a hurt hero carries a potion"
+      }
+    },
+    "ui:tutorial/system/potion/title": {
+      "key": "ui:tutorial/system/potion/title",
+      "id": "description-ui-tutorial-system-potion-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f4ddbf6288ea6c6b04d3c1cac9796c51445e95e75a81f7cdc64e0fbbab826258",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Potions",
+        "context": "battle system popup title"
+      }
+    },
+    "ui:tutorial/system/reinforce/text": {
+      "key": "ui:tutorial/system/reinforce/text",
+      "id": "description-ui-tutorial-system-reinforce-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:118dd2df1baaba99ac8274f97fe12d49931f0f03bb621245bcfd0492cb089840",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "More foes can walk on mid-wave. Each joins the timeline where its speed puts it, so read the bar again.",
+        "context": "battle system popup: foes arriving mid-wave"
+      }
+    },
+    "ui:tutorial/system/reinforce/title": {
+      "key": "ui:tutorial/system/reinforce/title",
+      "id": "description-ui-tutorial-system-reinforce-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6fc94cda1b2de426a2a62eacdb2a3e4669ac6ba3ac6a8eae173630601c7382ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reinforcements",
+        "context": "battle system popup title"
+      }
+    },
+    "ui:tutorial/system/sunder/text": {
+      "key": "ui:tutorial/system/sunder/text",
+      "id": "description-ui-tutorial-system-sunder-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:78939fce7290415a64590b7c31e54cde945f4c17efbdd18ab02e0372d4ab0feb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Collector's plate turns every blow aimed at its face. Sunder cracks armor plate: break it, and his front lies open.",
+        "context": "battle system popup: the Barbarian's Sunder against the Collector"
+      }
+    },
+    "ui:tutorial/system/sunder/title": {
+      "key": "ui:tutorial/system/sunder/title",
+      "id": "description-ui-tutorial-system-sunder-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e6d70ef2f7d26986882cb5717bbf25ecffed856c0b3710049a19d8d5bc54703c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sunder",
+        "context": "battle system popup title"
+      }
+    },
+    "ui:tutorial/system/tactical/text": {
+      "key": "ui:tutorial/system/tactical/text",
+      "id": "description-ui-tutorial-system-tactical-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:578c86a70f5c732dd70e9a00a5d58398bee38d50b13a458bb4386c5e1b747419",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heroes lay tiles too: a [Firewall] burns the foes who cross it, a [Mine] goes off under the first foe to step on it. The ring around the tile drains as its time runs out.",
+        "context": "battle system popup: a hero laid a tile; [Term] marks a glossary term"
+      }
+    },
+    "ui:tutorial/system/tactical/title": {
+      "key": "ui:tutorial/system/tactical/title",
+      "id": "description-ui-tutorial-system-tactical-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:548a9a141384321c5f68a82711fa94a3bf517b2349d6d27a89711bf9adc2736d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tactical tiles",
+        "context": "battle system popup title"
       }
     },
     "ui:tutorial/taunt/example": {

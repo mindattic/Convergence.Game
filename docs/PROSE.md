@@ -155,7 +155,9 @@ applier tells an orphan from a text to apply.
 entity names; the game owns the ids), ability Description and Trigger.Callout, class Card and Support.Label, item
 PassiveName/PassiveDescription, caravan Description and level text, pickups, bounties, encounters and Credits.txt.
 The battle tutorial's lessons are `ui:tutorial/<lesson>/title|short|text|example|hint` (GG-T3161); its system popups
-and coach captions still wait to move.
+`ui:tutorial/system/<id>/title|text`, its chrome (`tutorial/lesson-of`, `drill-of`, `next-wave`, `got-it`, `next`,
+`skip`, `new`), the battle coach captions `ui:coach/*`, the Power Amplifier card `ui:amp/*` and the pause menu's dev
+rows `ui:pause-dev/*` (GG-T3162). The camp coach's lessons and captions still wait to move.
 
 **Conversations carry words and shape only.** Node ids, `next`, and choice order are kept so the game can join the text
 back onto its own records. Triggers, conditions, effects, speaker classes and portraits stay in dialogues.json.

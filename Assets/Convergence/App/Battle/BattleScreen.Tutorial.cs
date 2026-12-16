@@ -153,7 +153,7 @@ namespace Convergence.App
         {
             var drills = Drills.OrderOf(App.Content, State.Stage?.Id);
             int n = drills.FindIndex(id => string.Equals(id, State.Stage?.Id, StringComparison.OrdinalIgnoreCase));
-            return n < 0 ? "" : $"Drill {n + 1} of {drills.Count} · ";
+            return n < 0 ? "" : UiText.Get("tutorial/drill-of", ("n", n + 1), ("total", drills.Count)) + " · ";
         }
 
         public int TutorialStep { get; private set; } = -1;
@@ -259,12 +259,12 @@ namespace Convergence.App
             row.style.alignItems = Align.Center;
             var col = Ui.El("col grow", row);
             col.style.flexShrink = 1;
-            var title = Ui.Text($"{DrillLabel()}Lesson {TutorialStep + 1} of {Lessons.Length} · {l.Title}", "small gold", col);
+            var title = Ui.Text(DrillLabel() + UiText.Get("tutorial/lesson-of", ("n", TutorialStep + 1), ("total", Lessons.Length)) + " · " + l.Title, "small gold", col);
             title.name = "tutorial-title";
             title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: the drill · lesson · title header is one line; the shared Marquee scrolls it, never wraps or clips
             if (LessonWaiting)
             {
-                var w = Ui.Text($"Next lesson arrives in wave {l.Wave + 1}. Keep fighting — clear this wave!", "tiny", col);
+                var w = Ui.Text(UiText.Get("tutorial/next-wave", ("wave", l.Wave + 1)), "tiny", col);
                 w.style.whiteSpace = WhiteSpace.Normal;
             }
             else
@@ -283,10 +283,10 @@ namespace Convergence.App
             btns.style.alignSelf = Align.FlexStart;
             bool last = TutorialStep == Lessons.Length - 1;
             Button first = null;
-            if (last) (first = RowIcon.IconButton("Got it", RowKind.Confirm, FinishTutorial, "btn--small btn--primary", btns, confirmTap: false)).name = "tutorial-done";
-            else if (!LessonWaiting) (first = RowIcon.IconButton("Next", RowKind.Enter, NextLesson, "btn--small btn--primary", btns)).name = "tutorial-next";
+            if (last) (first = RowIcon.IconButton(UiText.Get("tutorial/got-it"), RowKind.Confirm, FinishTutorial, "btn--small btn--primary", btns, confirmTap: false)).name = "tutorial-done";
+            else if (!LessonWaiting) (first = RowIcon.IconButton(UiText.Get("tutorial/next"), RowKind.Enter, NextLesson, "btn--small btn--primary", btns)).name = "tutorial-next";
             if (first != null) Ui.Margin(first, right: Space.S24);
-            RowIcon.IconButton("Skip", RowKind.Close, FinishTutorial, "btn--small", btns).name = "tutorial-skip";
+            RowIcon.IconButton(UiText.Get("tutorial/skip"), RowKind.Close, FinishTutorial, "btn--small", btns).name = "tutorial-skip";
         }
 
         /// <summary>When a wave starts, a lesson that was waiting for it comes on stage.</summary>
@@ -405,7 +405,7 @@ namespace Convergence.App
             Coach.Run(new CoachLesson
             {
                 Id = "battle-" + l.Id,
-                Kicker = $"{DrillLabel()}Lesson {step + 1} of {Lessons.Length}",
+                Kicker = DrillLabel() + UiText.Get("tutorial/lesson-of", ("n", step + 1), ("total", Lessons.Length)),
                 Title = l.Title,
                 Text = l.Short ?? LessonText(l),
                 Image = "Tutorial/" + l.Id,
@@ -499,7 +499,7 @@ namespace Convergence.App
             if (StartRematchLesson(s)) return;
             if (Coach.Pending(s, "battle-guard") && BattleEngine.TooLittleTime(State))
             {
-                RunSystem("battle-guard", "Guard", "Too little time for any hero to act before the next enemy. GUARD gives the turn up with every hero shielded, and the time left fills the mana bar.", GuardMarks());
+                RunSystem("battle-guard", UiText.Get("tutorial/system/guard/title"), UiText.Get("tutorial/system/guard/text"), GuardMarks());
                 return;
             }
             if (StartPotionLesson()) return;
@@ -510,7 +510,7 @@ namespace Convergence.App
                 comboLanded = ComboRank.None;
                 if (Coach.Pending(s, "battle-combo"))
                 {
-                    RunSystem("battle-combo", "Combo", $"A {rank} combo! Every pincer, chain link, supporter action, follow-up, status and kill in one turn builds the combo. New heroes and new tricks climb highest, up to SSS.", ComboMarks(rank));
+                    RunSystem("battle-combo", UiText.Get("tutorial/system/combo/title"), UiText.Get("tutorial/system/combo/text", ("rank", rank)), ComboMarks(rank));
                     return;
                 }
             }
@@ -519,24 +519,24 @@ namespace Convergence.App
                 var ids = reinforcementsArrived;
                 reinforcementsArrived = null;
                 if (Coach.Pending(s, "battle-reinforce"))
-                    RunSystem("battle-reinforce", "Reinforcements", "More foes can walk on mid-wave. Each joins the timeline where its speed puts it, so read the bar again.", ReinforceMarks(ids));
+                    RunSystem("battle-reinforce", UiText.Get("tutorial/system/reinforce/title"), UiText.Get("tutorial/system/reinforce/text"), ReinforceMarks(ids));
                 if (Coach.Active) return;
             }
             // GG-T908: the bombastic-battle systems, each the first time it is on the board (a lesson whose situation is
             // gone by the time the player has control simply waits for the next one).
             if (Coach.Pending(s, "battle-heavy") && HeavyFoe() is Unit heavy)
             {
-                RunSystem("battle-heavy", "Heavy foes", "A [Heavy] foe won't be dragged, shoved, pulled or swapped. Make it [Floating] to move it, [Rooted] to hold it still, or wall it out with a barricade.", HeavyMarks(heavy));
+                RunSystem("battle-heavy", UiText.Get("tutorial/system/heavy/title"), UiText.Get("tutorial/system/heavy/text"), HeavyMarks(heavy));
                 return;
             }
             if (Coach.Pending(s, "battle-tactical") && TacticalTile() is Coord laid)
             {
-                RunSystem("battle-tactical", "Tactical tiles", "Heroes lay tiles too: a [Firewall] burns the foes who cross it, a [Mine] goes off under the first foe to step on it. The ring around the tile drains as its time runs out.", TacticalMarks(laid));
+                RunSystem("battle-tactical", UiText.Get("tutorial/system/tactical/title"), UiText.Get("tutorial/system/tactical/text"), TacticalMarks(laid));
                 return;
             }
             if (Coach.Pending(s, "battle-hidden") && HiddenMine() is Coord mine)
             {
-                RunSystem("battle-hidden", "Hidden mines", "A buried [Mine] shows for a moment, then fades: it is [Hidden]. Foes can't see yours and you can't see theirs, until someone steps on it and it pops.", HiddenMarks(mine));
+                RunSystem("battle-hidden", UiText.Get("tutorial/system/hidden/title"), UiText.Get("tutorial/system/hidden/text"), HiddenMarks(mine));
                 return;
             }
             StartJustInTimeLesson();
@@ -561,14 +561,14 @@ namespace Convergence.App
             if (!InRematch() || !(State.Units.FirstOrDefault(u => u.Alive && u.Def?.Id == CollectorClass) is Unit collector)) return false;
             if (Coach.Pending(s, "battle-sunder") && SunderPick() is (Unit barbarian, int slot))
             {
-                RunSystem("battle-sunder", "Sunder", "The Collector's plate turns every blow aimed at its face. Sunder cracks armor plate: break it, and his front lies open.",
+                RunSystem("battle-sunder", UiText.Get("tutorial/system/sunder/title"), UiText.Get("tutorial/system/sunder/text"),
                     CastMarks(barbarian, slot, collector));
                 if (Coach.Active) return true;
             }
             if (collectorPlateShattered && Coach.Pending(s, "battle-pincer-front"))
             {
                 int id = collector.Id;
-                RunSystem("battle-pincer-front", "Pincer from the front", "His plate is gone. Pincer him from the front now, where it used to guard him.",
+                RunSystem("battle-pincer-front", UiText.Get("tutorial/system/pincer-front/title"), UiText.Get("tutorial/system/pincer-front/text"),
                     MoveMarks(FindMove(pv => pv.Pincers.Exists(p => p.Opponents.Exists(o => o.Id == id))), "tutorial/pincer-front/hint"));
                 if (Coach.Active) return true;
             }
@@ -590,7 +590,7 @@ namespace Convergence.App
         private bool StartPotionLesson()
         {
             if (!Coach.Pending(App.Save, "battle-potion") || !(PotionPick() is (Unit hero, int slot))) return false;
-            RunSystem("battle-potion", "Potions", "A potion acts at once and costs no mana; each drink spends one from its stack. Drink one before a hurt hero falls.", CastMarks(hero, slot));
+            RunSystem("battle-potion", UiText.Get("tutorial/system/potion/title"), UiText.Get("tutorial/system/potion/text"), CastMarks(hero, slot));
             return Coach.Active;
         }
 
@@ -631,7 +631,7 @@ namespace Convergence.App
             {
                 new CoachStep
                 {
-                    Caption = $"The {u.Name} is Heavy: shoves and pulls won't move it (tap it).", Area = () => UnitRect(id), Info = true,
+                    Caption = UiText.Get("coach/heavy", ("unit", u.Name)), Area = () => UnitRect(id), Info = true,
                     Valid = () => State.UnitById(id) is Unit x && x.Alive,
                 },
             };
@@ -656,7 +656,7 @@ namespace Convergence.App
             string state = m.State;
             return new List<CoachStep>
             {
-                new CoachStep { Caption = $"Your {MarkWord(state)} holds this tile until its ring runs out (tap it).", Area = () => TileRect(c), Info = true, Valid = () => MarkStillAt(c, state) },
+                new CoachStep { Caption = UiText.Get("coach/mark-holds", ("mark", MarkWord(state))), Area = () => TileRect(c), Info = true, Valid = () => MarkStillAt(c, state) },
             };
         }
 
@@ -677,9 +677,9 @@ namespace Convergence.App
             var m = State.Region.At(c);
             if (m == null) return null;
             string state = m.State, word = MarkWord(state);
-            string caption = m.Hidden ? $"Your {word} has faded: only your side sees it (tap it)."
-                : m.OwnerTeam == Team.Hero ? $"Your {word} fades from sight soon. Foes won't see it (tap it)."
-                : $"This {word} fades from sight soon. Remember where it was (tap it).";
+            string caption = m.Hidden ? UiText.Get("coach/mark-faded", ("mark", word))
+                : m.OwnerTeam == Team.Hero ? UiText.Get("coach/mark-fading-yours", ("mark", word))
+                : UiText.Get("coach/mark-fading-theirs", ("mark", word));
             return new List<CoachStep>
             {
                 new CoachStep { Caption = caption, Area = () => TileRect(c), Info = true, Valid = () => MarkStillAt(c, state) },
@@ -693,10 +693,10 @@ namespace Convergence.App
         /// <summary>A tile state's id as a word for a caption ("firewall", "mine", "buried mine").</summary>
         private static string MarkWord(string state)
         {
-            if (string.IsNullOrEmpty(state)) return "tile";
+            if (string.IsNullOrEmpty(state)) return UiText.Get("coach/mark/tile");
             var w = state.ToLowerInvariant();
-            if (w.Contains("firewall")) return "firewall";
-            if (w.Contains("mine")) return "mine";
+            if (w.Contains("firewall")) return UiText.Get("coach/mark/firewall");
+            if (w.Contains("mine")) return UiText.Get("coach/mark/mine");
             return w.Replace('_', ' ').Replace('-', ' ');
         }
 
@@ -707,7 +707,7 @@ namespace Convergence.App
             ClearHint();
             Coach.Run(new CoachLesson
             {
-                Id = id, Kicker = "New", Title = title, Text = text, Image = "Tutorial/" + id.Substring("battle-".Length),
+                Id = id, Kicker = UiText.Get("tutorial/new"), Title = title, Text = text, Image = "Tutorial/" + id.Substring("battle-".Length),
                 Steps = marks, Hold = CoachHold, Finished = how => { DisarmCoach(); if (how == CoachEnd.TurnedOff) SkipDrills(); },
             });
         }
@@ -735,7 +735,7 @@ namespace Convergence.App
             {
                 new CoachStep
                 {
-                    Caption = $"That {rank} combo ranked your turn, D up to SSS. Supporters earn their own share; your best combo and each hero's points show on the results screen.",
+                    Caption = UiText.Get("coach/combo-rank", ("rank", rank)),
                     Element = () => board != null && board.Units.TryGetValue(id, out var v) ? v.Root : null, Info = true,
                     Valid = () => board != null && board.Units.ContainsKey(id),
                 },
@@ -890,7 +890,7 @@ namespace Convergence.App
             {
                 new CoachStep
                 {
-                    Caption = $"Lift the {hero.Name}, watch the timer drain, then drag it off the board and let go. No time is spent.",
+                    Caption = UiText.Get("coach/lift-cancel", ("hero", hero.Name)),
                     Area = () => dragging && dragHeroId == id ? board.Root.worldBound : TileRect(start),
                     Done = () => coachCancelDone,
                     Dock = true,
@@ -908,7 +908,7 @@ namespace Convergence.App
             int id = foe.Id;
             return new List<CoachStep>
             {
-                new CoachStep { Caption = $"Tap the {foe.Name} to read its card.", Area = () => UnitRect(id),
+                new CoachStep { Caption = UiText.Get("coach/read-card", ("unit", foe.Name)), Area = () => UnitRect(id),
                     Done = () => InspectCard.IsOpen, Valid = () => State.UnitById(id) is Unit u && u.Alive },
             };
         }
@@ -922,9 +922,9 @@ namespace Convergence.App
             bool Alive() => State.UnitById(id) is Unit u && u.Alive;
             return new List<CoachStep>
             {
-                new CoachStep { Caption = "Tap Info: taps read what they land on, and the clock stops.", Element = () => infoButton,
+                new CoachStep { Caption = UiText.Get("coach/tap-info"), Element = () => infoButton,
                     Done = () => examining, Valid = Alive },
-                new CoachStep { Caption = $"Tap the {foe.Name}: its card shows what it's immune to.", Area = () => UnitRect(id),
+                new CoachStep { Caption = UiText.Get("coach/immune-card", ("unit", foe.Name)), Area = () => UnitRect(id),
                     Done = () => examineCard != null, Valid = () => examining && Alive() },
             };
         }
@@ -965,9 +965,9 @@ namespace Convergence.App
                 && Enumerable.Range(0, depth + 1).All(i => sheetPath[i].Name == path[i].Name && sheetPath[i].Slot == path[i].Slot);
             var marks = new List<CoachStep>
             {
-                new CoachStep { Caption = $"Tap the {hero.Name}.", Area = () => UnitRect(id),
+                new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero.Name)), Area = () => UnitRect(id),
                     Done = () => coachCommitted || (SelectedHeroId == id && !pressing), Valid = () => State.UnitById(id) is Unit u && u.Alive },
-                new CoachStep { Caption = $"Tap Abilities to find {a.Name}.", Element = () => abilitiesButton,
+                new CoachStep { Caption = UiText.Get("coach/find-ability", ("ability", a.Name)), Element = () => abilitiesButton,
                     Done = () => Aiming() || SheetOpen(), Valid = Ready },
             };
             // The sheet (GG-T1922): the move's tab, any folder holding it, its row, then the commit button. A step the sheet
@@ -977,17 +977,17 @@ namespace Convergence.App
                 var node = path[d];
                 int depth = d;
                 string el = node.IsMove ? "move" + node.Slot : d == 0 ? "tab-" + node.Name.ToLowerInvariant().Replace(' ', '-') : "folder-" + node.Name.ToLowerInvariant();
-                marks.Add(new CoachStep { Caption = node.IsMove ? $"Tap {a.Name}." : d == 0 ? $"Tap the {node.Name} tab." : $"Open {node.Name}.",
+                marks.Add(new CoachStep { Caption = node.IsMove ? UiText.Get("coach/tap", ("name", a.Name)) : d == 0 ? UiText.Get("coach/tap-tab", ("name", node.Name)) : UiText.Get("coach/open", ("name", node.Name)),
                     Element = () => sheetVeil?.Q(el), Done = () => Aiming() || SheetAt(depth), Valid = Ready });
             }
-            marks.Add(new CoachStep { Caption = $"Tap {CommitVerb(a)}.", Element = () => sheetVeil?.Q("abilities-commit"), Done = Aiming, Valid = Ready });
+            marks.Add(new CoachStep { Caption = UiText.Get("coach/tap", ("name", CommitVerb(a))), Element = () => sheetVeil?.Q("abilities-commit"), Done = Aiming, Valid = Ready });
             if (target is Coord t)
             {
                 var who = State.UnitAt(t);
-                marks.Add(new CoachStep { Caption = who != null ? $"Tap the {who.Name} to aim {a.Name}." : $"Tap the marked tile to aim {a.Name}.", Area = () => TileRect(t),
+                marks.Add(new CoachStep { Caption = who != null ? UiText.Get("coach/aim-unit", ("unit", who.Name), ("ability", a.Name)) : UiText.Get("coach/aim-tile", ("ability", a.Name)), Area = () => TileRect(t),
                     Done = () => coachCommitted || (Aiming() && PendingTarget == t), Valid = Aiming });
             }
-            marks.Add(new CoachStep { Caption = $"Tap {verb}.", Element = () => Root?.Q("confirm-action"), Done = () => coachCommitted,
+            marks.Add(new CoachStep { Caption = UiText.Get("coach/tap", ("name", verb)), Element = () => Root?.Q("confirm-action"), Done = () => coachCommitted,
                 Valid = () => coachCommitted || (Aiming() && PendingTarget.HasValue) });
             return marks;
         }
@@ -999,7 +999,7 @@ namespace Convergence.App
             int id = u.Id;
             return new List<CoachStep>
             {
-                new CoachStep { Caption = $"The pips on the {u.Name} are its buffs and debuffs. Tap it to read them.", Area = () => UnitRect(id),
+                new CoachStep { Caption = UiText.Get("coach/buff-pips", ("unit", u.Name)), Area = () => UnitRect(id),
                     Done = () => InspectCard.IsOpen || panelUnitId == id, Valid = () => State.UnitById(id) is Unit x && x.Alive },
             };
         }
@@ -1008,23 +1008,23 @@ namespace Convergence.App
         {
             var marks = new List<CoachStep>
             {
-                new CoachStep { Caption = "This big diamond is whoever acts next (tap it).", Element = () => timelineSlot, Info = true },
-                new CoachStep { Caption = "Icons flow left as you act. Speed sets where each one enters: the faster, the nearer the left edge (tap the bar).", Element = () => Root?.Q("timeline"), Info = true },
+                new CoachStep { Caption = UiText.Get("coach/timeline-next"), Element = () => timelineSlot, Info = true },
+                new CoachStep { Caption = UiText.Get("coach/timeline-flow"), Element = () => Root?.Q("timeline"), Info = true },
             };
             var next = State.Units.Where(u => u.Alive && !u.IsHero && BattleEngine.ActionsUntilTurn(State, u.Id) >= 0)
                 .OrderBy(u => BattleEngine.ActionsUntilTurn(State, u.Id)).FirstOrDefault();
             if (next != null)
             {
                 int id = next.Id;
-                marks.Add(new CoachStep { Caption = $"The same {next.Name} is ringed gold on the board. Pincer it before it reaches the left edge to push it back (tap it).", Area = () => UnitRect(id), Info = true });
+                marks.Add(new CoachStep { Caption = UiText.Get("coach/timeline-ringed", ("unit", next.Name)), Area = () => UnitRect(id), Info = true });
             }
             return marks;
         }
 
         private List<CoachStep> GuardMarks() => guardButton == null ? null : new List<CoachStep>
         {
-            new CoachStep { Caption = "This thin bar is the party's mana. GUARD adds the time you leave to it (tap it).", Element = () => partyManaHost, Info = true },
-            new CoachStep { Caption = "Tap GUARD: it shields and adds mana.", Element = () => guardButton, Done = () => coachCommitted },
+            new CoachStep { Caption = UiText.Get("coach/guard-mana"), Element = () => partyManaHost, Info = true },
+            new CoachStep { Caption = UiText.Get("coach/tap-guard"), Element = () => guardButton, Done = () => coachCommitted },
         };
 
         /// <summary>GG-T1934: the spell lesson opens on the party mana bar and the action row before the cast's own marks.</summary>
@@ -1033,8 +1033,8 @@ namespace Convergence.App
             if (cast == null || partyManaHost == null) return cast;
             cast.InsertRange(0, new[]
             {
-                new CoachStep { Caption = "This thin bar is the whole party's mana. Every action fills it, and a spell spends its cost from it (tap it).", Element = () => partyManaHost, Info = true },
-                new CoachStep { Caption = "Abilities holds every spell, skill and item; Info reads the field; GUARD defends and adds mana (tap the row).", Element = () => abilityBar, Info = true },
+                new CoachStep { Caption = UiText.Get("coach/mana-bar"), Element = () => partyManaHost, Info = true },
+                new CoachStep { Caption = UiText.Get("coach/ability-bar"), Element = () => abilityBar, Info = true },
             });
             return cast;
         }
@@ -1046,7 +1046,7 @@ namespace Convergence.App
             int id = u.Id;
             return new List<CoachStep>
             {
-                new CoachStep { Caption = $"The thick edge on the {u.Name} is its plate. Strike from the other sides (tap it).", Area = () => UnitRect(id), Info = true },
+                new CoachStep { Caption = UiText.Get("coach/plate", ("unit", u.Name)), Area = () => UnitRect(id), Info = true },
             };
         }
 
@@ -1057,11 +1057,11 @@ namespace Convergence.App
             int id = u.Id;
             var marks = new List<CoachStep>
             {
-                new CoachStep { Caption = $"A {u.Name} just arrived (tap it).", Area = () => UnitRect(id), Info = true },
+                new CoachStep { Caption = UiText.Get("coach/arrived", ("unit", u.Name)), Area = () => UnitRect(id), Info = true },
             };
             var entry = State.TurnEntryOf(id);
             if (entry != null)
-                marks.Add(new CoachStep { Caption = "Its icon joined the timeline here (tap it).", Element = () => Root?.Q("tl-" + entry.Id), Info = true });
+                marks.Add(new CoachStep { Caption = UiText.Get("coach/arrived-icon"), Element = () => Root?.Q("tl-" + entry.Id), Info = true });
             return marks;
         }
 
