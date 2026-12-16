@@ -29,7 +29,7 @@ namespace Convergence.Meta
             public const string ColorblindMode = "colorblindMode";
             public const string PincerCutIns = "pincerCutIns";
             public const string ConfirmActions = "confirmActions";
-            public const string BoardGrid = "boardGrid";
+            public const string BoardGrid = "boardGridOn"; // GG-T3113: renamed when the default turned on, so a profile saved with the old off default shows the grid
             public const string MenuTheme = "menuTheme";
             /// <summary>The player's own window themes (GG-T407): an array of <see cref="WindowThemeDef"/> objects.</summary>
             public const string CustomThemes = "customThemes";

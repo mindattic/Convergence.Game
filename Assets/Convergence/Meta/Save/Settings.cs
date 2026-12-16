@@ -25,10 +25,10 @@ namespace Convergence.Meta
         public bool PincerCutIns = true;
         /// <summary>Pick a target, then confirm (owner direction 2026-10-11). Off = commit on the pick, for veterans.</summary>
         public bool ConfirmActions = true;
-        /// <summary>Settings → Gameplay → Board grid (GG-T2429): the battle board's grid lines. Off by default (owner
-        /// direction 2026-12-04: the board reads as open ground, not a strict 6×8 grid); a faint grid still shows while a
-        /// hero is held, so drop targets stay clear.</summary>
-        public bool BoardGrid;
+        /// <summary>Settings → Gameplay → Board grid (GG-T2429): the battle board's grid lines. On by default (owner
+        /// 2026-12-15, GG-T3113: "it needs the grid"; it was off from 2026-12-04 for an open-ground look). Off, a faint grid
+        /// still shows while a hero is held, so drop targets stay clear.</summary>
+        public bool BoardGrid = true;
         /// <summary>Settings → About → Share crash reports (GG-T1543): consent to send scrubbed error records. Off by
         /// default; nothing reads it until a crash-reporting service is wired (GG-T1546).</summary>
         public bool ShareCrashReports;
