@@ -306,15 +306,7 @@ namespace Convergence.App
             core.Spire(new Vector3(0f, Top + 0.08f, 0f), Vector3.down, 0.22f, 0.09f, sides, -2f, 2); // an inverted spire hanging over the tip, touching nothing
 
             var branches = new Builder(rng);
-            int n = 3 + rng.Next(3);
-            for (int i = 0; i < n; i++)
-            {
-                float h = Mathf.Lerp(0.05f, 0.75f, (i + (float)rng.NextDouble()) / n);
-                float ang = i * (360f / n) + (float)rng.NextDouble() * 50f;
-                var dir = Quaternion.Euler(0f, ang, 0f) * new Vector3(0.8f + (float)rng.NextDouble() * 0.4f, 0.6f, 0f);
-                var at = new Vector3(0f, Base + h * (Top - Base) * 0.8f, 0f);
-                branches.Branch(at, dir.normalized, 0.28f + (float)rng.NextDouble() * 0.14f, 0.09f, 2);
-            }
+            AddBranches(branches, rng);
 
             var list = new List<Mesh> { core.Mesh("core"), branches.Mesh("branches") };
             for (int i = 0; i < 3; i++)
@@ -337,6 +329,13 @@ namespace Convergence.App
             float lean = (float)rng.NextDouble() * 0.25f - 0.125f;
             b.Spire(new Vector3(0f, Base, 0f), new Vector3(lean, 1f, -lean * 0.5f).normalized, Top - Base - 0.12f, 0.2f, sides, 1.4f + (float)rng.NextDouble() * 1.6f, 5);
             b.Spire(new Vector3(0f, Base + 0.1f, 0f), Vector3.down, 0.2f, 0.12f, sides, 0.5f, 2);
+            AddBranches(b, rng);
+            return b.Mesh("cluster");
+        }
+
+        /// <summary>The 3 to 5 branches climbing the core spire, spread round it (the sculpture and the grounded cluster).</summary>
+        private static void AddBranches(Builder b, System.Random rng)
+        {
             int n = 3 + rng.Next(3);
             for (int i = 0; i < n; i++)
             {
@@ -346,7 +345,6 @@ namespace Convergence.App
                 var at = new Vector3(0f, Base + h * (Top - Base) * 0.8f, 0f);
                 b.Branch(at, dir.normalized, 0.28f + (float)rng.NextDouble() * 0.14f, 0.09f, 2);
             }
-            return b.Mesh("cluster");
         }
 
         private sealed class Builder
