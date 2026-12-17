@@ -192,7 +192,7 @@ namespace Convergence.Tests
         public void The_bar_can_be_reordered_within_unlocked_slots()
         {
             var c = Real; var save = Progression.NewGame(c, "Org");
-            var h = save.Hero("warden"); // an ordinary hero (GG-T1405)
+            var h = save.Hero("knight"); // a starter (the warden left the starting party, GG-T1405)
             var first = h.Bar[0]; var second = h.Bar[1];
             Assert.That(Abilities.Swap(Real, save, h, 0, 1).Ok, Is.True);
             Assert.That(h.Bar[0], Is.EqualTo(second));

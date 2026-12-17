@@ -80,13 +80,13 @@ namespace Convergence.Tests
             var s = NewSave();
             s.AddItem("tome_thorns", 2);
             Assert.That(Tomes.Candidates(Real, s, "tome_thorns").Count, Is.EqualTo(s.Roster.Count));
-            var r = Tomes.Teach(Real, s, "tome_thorns", "warden"); // an ordinary hero (GG-T1405)
+            var r = Tomes.Teach(Real, s, "tome_thorns", "knight"); // an ordinary hero (GG-T1405)
             Assert.That(r.Ok, Is.True, r.Message);
-            Assert.That(s.Hero("warden").Known, Does.Contain("thorns"));
+            Assert.That(s.Hero("knight").Known, Does.Contain("thorns"));
             Assert.That(s.Count("tome_thorns"), Is.EqualTo(1));
-            Assert.That(Tomes.Teach(Real, s, "tome_thorns", "warden").Ok, Is.False, "already known");
+            Assert.That(Tomes.Teach(Real, s, "tome_thorns", "knight").Ok, Is.False, "already known");
             Assert.That(s.Count("tome_thorns"), Is.EqualTo(1), "a refused teach keeps the tome");
-            Assert.That(Tomes.Teach(Real, s, "tome_counter_attack", "warden").Ok, Is.False, "no tome in the bag");
+            Assert.That(Tomes.Teach(Real, s, "tome_counter_attack", "knight").Ok, Is.False, "no tome in the bag");
 
             var db = Fresh();
             db.Abilities["thorns"].LearnableBy.Add("Tank");
@@ -106,7 +106,7 @@ namespace Convergence.Tests
             var u = b.Units.First(x => x.IsHero && x.Def.Id == "barbarian");
             Assert.That(u.Passives, Does.Contain("counter_attack"));
             Assert.That(Triggers.Sources(Real, u).Select(a => a.Id), Does.Contain("counter_attack"));
-            Assert.That(b.Units.First(x => x.IsHero && x.Def.Id == "warden").Passives, Does.Not.Contain("counter_attack"));
+            Assert.That(b.Units.First(x => x.IsHero && x.Def.Id == "knight").Passives, Does.Not.Contain("counter_attack"));
         }
 
         [Test]
@@ -179,14 +179,14 @@ namespace Convergence.Tests
         public void Passive_choices_milestones_and_chest_count_survive_a_save_round_trip()
         {
             var s = NewSave();
-            var h = s.Hero("warden");
-            s.AddItem("tome_thorns", 1); Tomes.Teach(Real, s, "tome_thorns", "warden");
-            s.AddItem("tome_berserk", 1); Tomes.Teach(Real, s, "tome_berserk", "warden"); // teaches Blood Rage since GG-T1126
+            var h = s.Hero("knight");
+            s.AddItem("tome_thorns", 1); Tomes.Teach(Real, s, "tome_thorns", "knight");
+            s.AddItem("tome_berserk", 1); Tomes.Teach(Real, s, "tome_berserk", "knight"); // teaches Blood Rage since GG-T1126
             PassiveLoadout.Toggle(Real, h, "thorns");
             s.Milestones.Add("greenvalley");
             s.ChestsOpened = 4;
             var back = SaveFiles.Deserialize(SaveFiles.Serialize(s));
-            var bh = back.Hero("warden");
+            var bh = back.Hero("knight");
             Assert.That(bh.PassivesChosen, Is.True);
             Assert.That(bh.ActivePassives, Is.EqualTo(new[] { "blood_rage" }));
             Assert.That(PassiveLoadout.Active(Real, bh), Is.EqualTo(new[] { "blood_rage" }));
