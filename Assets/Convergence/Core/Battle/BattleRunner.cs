@@ -548,6 +548,7 @@ namespace Convergence.Core.Battle
             if (!heroesAlive)
             {
                 S.Phase = BattlePhase.Defeat;
+                DropRuleEvents();
                 Emit(new BattleEndedEvent { Victory = false });
                 return true;
             }
@@ -570,12 +571,17 @@ namespace Convergence.Core.Battle
                     return false;
                 }
                 S.Phase = BattlePhase.Victory;
+                DropRuleEvents();
                 BattleEngine.SnapshotGear(S);
                 Emit(new BattleEndedEvent { Victory = true });
                 return true;
             }
             return false;
         }
+
+        /// <summary>The battle ended inside a tick (a rule event or a ticking debuff felled the last hero or foe): the clock
+        /// stops there, so rule events still queued never land, including one the tick already brought to the edge.</summary>
+        private void DropRuleEvents() => S.Timeline.RemoveAll(x => x.Kind == TimelineKind.Hazard);
 
         /// <summary>GG-T2070: the stage's scripted withdrawal, once its plate clangs or ended party turns are reached: the
         /// battle ends as <see cref="BattlePhase.Withdrawn"/> with the party's line to the Commander. Returns true if it ended.</summary>
@@ -587,6 +593,7 @@ namespace Convergence.Core.Battle
                 || (w.AfterTurns > 0 && S.Results.TurnsEnded >= w.AfterTurns);
             if (!due) return false;
             S.Phase = BattlePhase.Withdrawn;
+            DropRuleEvents();
             Announce(w.Line);
             Emit(new BattleEndedEvent { Victory = false, Withdrawn = true, Line = w.Line });
             return true;
