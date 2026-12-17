@@ -480,14 +480,9 @@ namespace Convergence.App
             frame.style.borderTopColor = frame.style.borderBottomColor = frame.style.borderLeftColor = frame.style.borderRightColor = g;
         }
 
-        /// <summary>
-        /// Fills a diamond frame with its art, counter-rotated −45° so it stands upright. The art square is the frame's
-        /// inner side × √2 so it covers every corner of the diamond; the frame's overflow:hidden (a rotated, so stencil,
-        /// clip) cuts it back to the diamond. A turn shows the owner's portrait; a cast its ability icon, inset so the
-        /// whole icon sits inside the diamond.
-        /// </summary>
-        /// <summary>GG-T1944: the prominence slot's "YOU" face while the party's window is open: the word, upright, on ink.</summary>
-        private static void SetYouArt(VisualElement frame, float side, float border)
+        /// <summary>Replaces a diamond frame's art with a fresh upright square, the frame's inner side × √2 so it covers
+        /// every corner, counter-rotated −45°; the frame's overflow:hidden clips it back to the diamond.</summary>
+        private static VisualElement NewDiamondArt(VisualElement frame, float side, float border)
         {
             frame.Q("tl-art")?.RemoveFromHierarchy();
             float inner = side - 2f * border, s = inner * Sqrt2;
@@ -497,6 +492,24 @@ namespace Convergence.App
             art.style.left = art.style.top = (inner - s) / 2f;
             art.style.rotate = new Rotate(-45f);
             frame.Add(art);
+            return art;
+        }
+
+        /// <summary>An icon inset in diamond art, so the whole icon sits inside the diamond (an ability's, a rule event's).</summary>
+        private static void InsetIcon(VisualElement art, Texture2D tex)
+        {
+            var ic = new VisualElement { name = "tl-ability", pickingMode = PickingMode.Ignore };
+            ic.style.position = Position.Absolute;
+            ic.style.left = ic.style.top = ic.style.right = ic.style.bottom = Length.Percent(24);
+            ic.style.backgroundImage = new StyleBackground(tex);
+            ic.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+            art.Add(ic);
+        }
+
+        /// <summary>GG-T1944: the prominence slot's "YOU" face while the party's window is open: the word, upright, on ink.</summary>
+        private static void SetYouArt(VisualElement frame, float side, float border)
+        {
+            var art = NewDiamondArt(frame, side, border);
             var you = Ui.Text(UiText.Get("timeline/you"), "shadow", art);
             you.name = "tl-slot-you";
             you.pickingMode = PickingMode.Ignore;
@@ -507,17 +520,16 @@ namespace Convergence.App
             Fonts.UseHeavy(you);
         }
 
+        /// <summary>
+        /// Fills a diamond frame with its art, counter-rotated −45° so it stands upright. The art square is the frame's
+        /// inner side × √2 so it covers every corner of the diamond; the frame's overflow:hidden (a rotated, so stencil,
+        /// clip) cuts it back to the diamond. A turn shows the owner's portrait; a cast its ability icon, inset so the
+        /// whole icon sits inside the diamond.
+        /// </summary>
         private void SetDiamondArt(VisualElement frame, float side, float border, TimelineEntry e)
         {
-            frame.Q("tl-art")?.RemoveFromHierarchy();
-            if (e == null) return;
-            float inner = side - 2f * border, s = inner * Sqrt2;
-            var art = new VisualElement { name = "tl-art", pickingMode = PickingMode.Ignore };
-            art.style.position = Position.Absolute;
-            art.style.width = art.style.height = s;
-            art.style.left = art.style.top = (inner - s) / 2f;
-            art.style.rotate = new Rotate(-45f);
-            frame.Add(art);
+            if (e == null) { frame.Q("tl-art")?.RemoveFromHierarchy(); return; }
+            var art = NewDiamondArt(frame, side, border);
             if (e.Kind == TimelineKind.Hazard) { HazardArt(art, e); return; } // GG-T359: a rule event's own icon
             if (e.Kind == TimelineKind.Turn)
             {
@@ -544,13 +556,7 @@ namespace Convergence.App
             }
             art.style.backgroundColor = EntryColor(e).WithA(0.22f);
             var tex = Art.AbilityIcon(App.Content.TryAbility(e.AbilityId));
-            if (tex == null) return;
-            var ic = new VisualElement { name = "tl-ability", pickingMode = PickingMode.Ignore };
-            ic.style.position = Position.Absolute;
-            ic.style.left = ic.style.top = ic.style.right = ic.style.bottom = Length.Percent(24);
-            ic.style.backgroundImage = new StyleBackground(tex);
-            ic.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-            art.Add(ic);
+            if (tex != null) InsetIcon(art, tex);
         }
 
         private static Color TurnRing(Unit owner) =>

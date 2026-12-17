@@ -311,16 +311,7 @@ namespace Convergence.App
             var def = App.Content.TryRuleEvent(e.RuleEvent);
             art.style.backgroundColor = HazardColor(e).WithA(0.3f);
             var tex = string.IsNullOrEmpty(def?.Icon) ? null : Art.UiIcon(def.Icon);
-            if (tex != null)
-            {
-                var ic = new VisualElement { name = "tl-ability", pickingMode = PickingMode.Ignore };
-                ic.style.position = Position.Absolute;
-                ic.style.left = ic.style.top = ic.style.right = ic.style.bottom = Length.Percent(24);
-                ic.style.backgroundImage = new StyleBackground(tex);
-                ic.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-                art.Add(ic);
-                return;
-            }
+            if (tex != null) { InsetIcon(art, tex); return; }
             var l = new Label(string.IsNullOrEmpty(def?.Glyph) ? "⚠" : def.Glyph) { pickingMode = PickingMode.Ignore };
             l.style.position = Position.Absolute;
             l.style.left = l.style.top = l.style.right = l.style.bottom = Space.S0;
