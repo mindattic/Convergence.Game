@@ -132,7 +132,10 @@ namespace Convergence.Tests
             var rep = BattleFactory.Commit(c, save, s);
             Assert.That(rep.Escaped, Is.True);
             Assert.That(save.Gold, Is.EqualTo(gold));
-            Assert.That(save.Hero("knight").Hp, Is.EqualTo(20));
+            // Wounds stay, raised to the retreat floor an escape keeps too (GG-T2617, §34.3.4).
+            int max = Progression.Preview(c, save.Hero("knight")).MaxHp;
+            int floor = System.Math.Max(1, (int)System.Math.Ceiling(max * CampKits.RetreatFloor));
+            Assert.That(save.Hero("knight").Hp, Is.EqualTo(System.Math.Max(20, floor)));
             Assert.That(save.Count("smoke_bomb"), Is.EqualTo(0));
         }
 
