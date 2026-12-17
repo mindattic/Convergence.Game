@@ -343,7 +343,9 @@ namespace Convergence.Tests
             int turns = 0;
             while (corpse.Alive && turns < 20 && !s.IsOver)
             {
-                var ev = Step(s, knight, turns % 2 == 0 ? 1 : -1);
+                // The knight walks (1,4), (1,5), (1,4), ...: back on (1,3) it would pincer the corpse against the cleric,
+                // and a pincer through a corpse clears it (§14.7).
+                var ev = Step(s, knight, turns == 0 || turns % 2 == 1 ? 1 : -1);
                 Assert.That(ev.OfType<AbilityRefusedEvent>(), Is.Empty);
                 Assert.That(NewTurn(ev), Is.True);
                 turns++;

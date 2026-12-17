@@ -183,6 +183,9 @@ namespace Convergence.Tests
         /// </summary>
         public static List<BattleEvent> Turn(BattleState s, BattleCommand cmd)
         {
+            // One action is the whole party turn when one hero acts per turn; marking the others acted there would mark
+            // the party acted and refuse the command ("already-acted").
+            if (TurnRules.OneHeroPerTurn(s)) return BattleEngine.Apply(s, cmd);
             int actor = BattleEngine.CommandHeroId(cmd);
             foreach (var u in s.Units) if (u.IsHero && u.Id != actor) u.ActedThisWindow = true;
             var ev = BattleEngine.Apply(s, cmd);
