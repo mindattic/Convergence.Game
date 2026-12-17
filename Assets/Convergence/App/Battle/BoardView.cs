@@ -17,6 +17,10 @@ namespace Convergence.App
         public readonly VisualElement Art;
         public readonly VisualElement Keyline;
         public readonly VisualElement CueRing, TurnRing, SelectRing;
+        /// <summary>GG-T3020: live edge rings, set each sync by BattleScreen — <see cref="CastRing"/> (outermost) fills as
+        /// the unit's own cast charges; <see cref="TickRing"/> (just inside it) drains toward its afflicted unit's next
+        /// DoT/HoT tick. Both sit outside the card, same footing as <see cref="Glow"/>.</summary>
+        public readonly EdgeRing CastRing, TickRing;
         public readonly VisualElement Hp;
         public readonly VisualElement HpFill;
         public readonly VisualElement Buffs;
@@ -104,6 +108,10 @@ namespace Convergence.App
             // GG-T2443: the approach, turn and selection outlines sit on the card itself, in front of the art, the keyline's
             // own shape, so they lift, float and flip with it instead of hanging behind it at the cell.
             CueRing = NewRing("ring-cue"); TurnRing = NewRing("ring-turn"); SelectRing = NewRing("ring-selected");
+            // GG-T3020: outside the glow footing, so a charging cast or a ticking DoT/HoT reads past every other ring.
+            TickRing = new EdgeRing(-Size.GlowRing - 4f) { name = "ring-tick-" + u.Id };
+            CastRing = new EdgeRing(-Size.GlowRing - 12f) { name = "ring-cast-" + u.Id };
+            Root.Add(TickRing); Root.Add(CastRing);
 
             Hp = new VisualElement { pickingMode = PickingMode.Ignore };
             Hp.AddToClassList("gauge");
@@ -1319,6 +1327,41 @@ namespace Convergence.App
         {
             float s = size ?? TypeScale.Base;
             return CombatText.Build(this, text, at - new Vector2(0f, 60f - s * 0.75f), CombatText.StyleOf(kind), color, s);
+        }
+    }
+
+    /// <summary>GG-T3020: a live circular ring hugging a token's edge, set fresh each sync (unlike <see cref="RingTimer"/>'s
+    /// one-shot frac): a caster's own charge-up as it casts, filling clockwise from empty to full, or an afflicted unit's
+    /// DoT/HoT, draining from full as its next tick nears. Hidden (<c>frac &lt;= 0</c>) when nothing is charging or ticking.</summary>
+    public sealed class EdgeRing : VisualElement
+    {
+        private float frac;
+        private Color color = Palette.Gold;
+        public EdgeRing(float inset)
+        {
+            pickingMode = PickingMode.Ignore;
+            style.position = Position.Absolute;
+            style.left = style.top = style.right = style.bottom = inset;
+            style.display = DisplayStyle.None;
+            generateVisualContent += ctx =>
+            {
+                var r = contentRect;
+                var st = ShapeStyle.Small.Tint(color.WithA(0.95f)).Thick(7f);
+                float radius = Mathf.Min(r.width, r.height) / 2f - st.Width / 2f - st.Outline;
+                if (frac <= 0f || radius <= 0f) return;
+                Shapes.Ring(ctx.painter2D, r.center, radius, st, -90f, 360f * frac);
+            };
+        }
+
+        /// <summary>Redraws only when the fraction or colour actually moved, so a steady ring costs nothing each sync.</summary>
+        public void Set(float f, Color c)
+        {
+            f = Mathf.Clamp01(f);
+            bool shown = f > 0.001f;
+            style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
+            if (Mathf.Approximately(f, frac) && c == color) return;
+            frac = f; color = c;
+            if (shown) MarkDirtyRepaint();
         }
     }
 

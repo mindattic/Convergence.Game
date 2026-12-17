@@ -283,6 +283,60 @@ namespace Convergence.App
             }
         }
 
+        /// <summary>GG-T3020: both live edge rings, every frame (they only move while the battle clock steps, so a paused
+        /// party window holds them still).</summary>
+        private void SyncEdgeRings()
+        {
+            SyncCastRings();
+            SyncTickRings();
+        }
+
+        /// <summary>GG-T3020 (owner 2026-12-14: spell casts get "a radial ring on the caster's own token"): each living
+        /// caster's charging cast fills its <see cref="UnitView.CastRing"/> from empty (just begun) to full (about to land),
+        /// in the cast's own timeline colour; a pushback or stagger adds ticks to <see cref="TimelineEntry.RemainingTicks"/>,
+        /// so the ring falls back with it. Its soonest cast when it has more than one.</summary>
+        private void SyncCastRings()
+        {
+            if (State == null || board == null) return;
+            foreach (var u in State.Units)
+            {
+                if (!board.Units.TryGetValue(u.Id, out var v) || v.Dead) continue;
+                TimelineEntry soonest = null;
+                foreach (var e in State.Timeline)
+                    if (e.Kind == TimelineKind.Cast && e.OwnerId == u.Id && e.TotalCastTicks > 0 && (soonest == null || e.RemainingTicks < soonest.RemainingTicks))
+                        soonest = e;
+                if (soonest == null || !u.Alive) { v.CastRing.Set(0f, Palette.Gold); continue; }
+                v.CastRing.Set(1f - Mathf.Clamp01(soonest.RemainingTicks / (float)soonest.TotalCastTicks), EntryColor(soonest));
+            }
+        }
+
+        /// <summary>GG-T3020 (owner 2026-12-14: "a poisoned character can have a radial icon that unfills and ticks off
+        /// damage over time"): each living unit's own soonest timed buff (DamagePerTick/HealPerTick, DurationUnit.Ticks)
+        /// drives its <see cref="UnitView.TickRing"/>, draining from full (just ticked) to empty (about to tick again) —
+        /// read straight off the buff's own <see cref="BuffInstance.TickAccumulator"/>, which only moves while
+        /// BattleRunner's clock is actually stepping (never during the paused party window before a hero is grabbed), so
+        /// the ring only animates when real battle time is passing.</summary>
+        private void SyncTickRings()
+        {
+            if (State == null || board == null) return;
+            foreach (var u in State.Units)
+            {
+                if (!board.Units.TryGetValue(u.Id, out var v) || v.Dead) continue;
+                if (!u.Alive) { v.TickRing.Set(0f, Palette.Gold); continue; }
+                BuffInstance soonest = null;
+                int soonestLeft = int.MaxValue;
+                foreach (var b in u.Buffs)
+                {
+                    if (b.Def.Unit != Convergence.Core.Content.DurationUnit.Ticks || (b.Def.DamagePerTick <= 0 && b.Def.HealPerTick <= 0)) continue;
+                    int left = BattleConfig.BuffTickInterval - b.TickAccumulator;
+                    if (left < soonestLeft) { soonestLeft = left; soonest = b; }
+                }
+                if (soonest == null) { v.TickRing.Set(0f, Palette.Gold); continue; }
+                float frac = BattleConfig.BuffTickInterval > 0 ? Mathf.Clamp01(soonestLeft / (float)BattleConfig.BuffTickInterval) : 0f;
+                v.TickRing.Set(frac, StatusColor(soonest.Def));
+            }
+        }
+
         /// <summary>A status's pip glyph (its Letter, else its name's first letter), as its pip on the unit shows it.</summary>
         private static string StatusGlyph(BuffDef def) => string.IsNullOrEmpty(def.Letter) ? def.Name.Substring(0, 1) : def.Letter;
 
@@ -314,7 +368,6 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>GG-T830, GG-T3144: a status running out, cleansed, cured or broken pops its slashed badge on its bearer.</summary>
         /// <summary>GG-T2440: Prone taking hold turns the tile face down (a half flip), then its status pops in as any
         /// buff's does (its burst is the sound); Prone lifting turns it face up again with a whoosh, then names the status gone.</summary>
         private IEnumerator ProneAnim(BuffAppliedEvent laid, BuffRemovedEvent lifted)
@@ -328,6 +381,7 @@ namespace Convergence.App
             StatusGoneText(lifted);
         }
 
+        /// <summary>GG-T830, GG-T3144: a status running out, cleansed, cured or broken pops its slashed badge on its bearer.</summary>
         private void StatusGoneText(BuffRemovedEvent br)
         {
             var u = State.UnitById(br.UnitId);

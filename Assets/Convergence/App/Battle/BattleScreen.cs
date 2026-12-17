@@ -509,6 +509,7 @@ namespace Convergence.App
             }
             TickLinger(dt);
             TickHeroTurn(dt);
+            SyncEdgeRings(); // GG-T3020
             if (dragging && !simulatingDrag && App.Settings.DragTimer && !Untimed)
             {
                 dragTimeLeft -= dt;
