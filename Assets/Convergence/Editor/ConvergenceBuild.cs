@@ -593,9 +593,10 @@ namespace Convergence.EditorTools
 
         private static BuildResult lastResult = BuildResult.Unknown;
 
-        /// <summary>GG-T2913: the free demo (docs/DEMO.md), from <c>-demo</c> on the Unity command line or GG_DEMO=1
-        /// (tools/build.ps1 -Demo).</summary>
-        private static bool DemoBuild => CommandLine("-demo") || Environment.GetEnvironmentVariable("GG_DEMO") == "1";
+        /// <summary>GG-T2913: the free demo, shipped as Convergence: Prologue (GG-T3078, docs/PRODUCTS.md), from <c>-demo</c> or
+        /// <c>-prologue</c> on the Unity command line, or GG_DEMO=1 / GG_PROLOGUE=1 (tools/build.ps1 -Demo).</summary>
+        private static bool DemoBuild => CommandLine("-demo") || CommandLine("-prologue")
+            || Environment.GetEnvironmentVariable("GG_DEMO") == "1" || Environment.GetEnvironmentVariable("GG_PROLOGUE") == "1";
 
         /// <summary>Unity 7 dropped DEVELOPMENT_BUILD (UAC0009), so a development player gets the game's own
         /// <see cref="DevDefine"/>, which every dev-only block (automation server, scenario lander, audits) guards on.</summary>
@@ -606,7 +607,7 @@ namespace Convergence.EditorTools
             var d = new System.Collections.Generic.List<string>();
             if (development) d.Add(DevDefine);
             if (store) d.Add(Convergence.App.Dev.DevOptions.StoreDefine);
-            if (DemoBuild) d.Add(Convergence.App.Demo.Define);
+            if (DemoBuild) d.Add(Convergence.App.Product.Define);
             return d.Count > 0 ? d.ToArray() : null;
         }
 
@@ -635,7 +636,7 @@ namespace Convergence.EditorTools
                 extraScriptingDefines = Defines(store, development),
             };
             if (store) Debug.Log("[Build] store build: Developer options compiled out (GG-T2446)");
-            if (DemoBuild) Debug.Log("[Build] demo build: " + Convergence.App.Demo.Define + " (GG-T2913, docs/DEMO.md)");
+            if (DemoBuild) Debug.Log("[Build] Prologue build: " + Convergence.App.Product.Define + " (GG-T3078, docs/PRODUCTS.md)");
             var report = BuildPipeline.BuildPlayer(options);
             var s = report.summary;
             Debug.Log($"[Build] {s.result} {target} → {output} size={s.totalSize} errors={s.totalErrors} warnings={s.totalWarnings} time={s.totalTime}");

@@ -46,6 +46,9 @@ namespace Convergence.Core.Content
         /// <summary>sky.json (GG-T576): the living backdrop's Moon, Somnolith (per region), shards and parallax. Null in a
         /// database built in memory (fixtures, generators), which has no sky to validate; ContentLoader always sets one.</summary>
         public SkyDef Sky;
+        /// <summary>products.json (GG-T3078, docs/PRODUCTS.md): the products this codebase builds, Prologue and Fall of
+        /// Somnolith. Empty in a database built in memory, which skips its checks.</summary>
+        public ProductSheet Products = new ProductSheet();
         /// <summary>backdroplayers.json (GG-T576, tools/split_backdrops.py): which backdrops are split into sky and
         /// foreground plates, keyed by file stem (<c>halcyon-00</c>).</summary>
         public Dictionary<string, BackdropLayerDef> BackdropLayers = new Dictionary<string, BackdropLayerDef>(StringComparer.OrdinalIgnoreCase);

@@ -19,7 +19,8 @@ param(
     [switch]$Dev,
     [switch]$SkipProse,
     [switch]$SkipPrivateAssets,
-    # GG-T2913: the free demo build (docs/DEMO.md): ConvergenceBuild adds the CONVERGENCE_DEMO define.
+    # GG-T2913: the free demo build (docs/DEMO.md), Convergence: Prologue (GG-T3078, docs/PRODUCTS.md): ConvergenceBuild
+    # adds the CONVERGENCE_PROLOGUE define.
     [switch]$Demo
 )
 $env:GG_DEMO = if ($Demo) { "1" } else { "" }

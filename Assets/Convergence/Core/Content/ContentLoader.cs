@@ -60,6 +60,7 @@ namespace Convergence.Core.Content
             db.HitFx = ReadOne<HitFxSheet>(readText, "hitfx") ?? new HitFxSheet(); // GG-T3129
             db.Weapons = ReadOne<WeaponSheet>(readText, "weapons") ?? new WeaponSheet(); // GG-T3223
             db.Sky = ReadOne<SkyDef>(readText, "sky") ?? new SkyDef(); // GG-T576
+            db.Products = ReadOne<ProductSheet>(readText, "products") ?? new ProductSheet(); // GG-T3078
             var layers = ReadOne<Dictionary<string, BackdropLayerDef>>(readText, "backdroplayers");
             if (layers != null)
                 foreach (var kv in layers) db.BackdropLayers[kv.Key] = kv.Value;
@@ -238,6 +239,7 @@ namespace Convergence.Core.Content
             PassiveValidator.Validate(db, p); // GG-T3259
             SettlementValidator.Validate(db, p); // GG-T2678
             Storylines.Validate(db, p); // GG-T2929: storylines' regions, stages, presets and crawl keys
+            ProductSheet.Validate(db, p); // GG-T3078: docs/PRODUCTS.md's two products
             p.AddRange(db.TextProblems); // GG-T355: every key resolves, no story text in gameplay JSON, right-answer tags
             return p;
         }

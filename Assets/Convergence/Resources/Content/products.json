@@ -1,0 +1,32 @@
+{
+  "Products": [
+    {
+      "Id": "prologue",
+      "Name": "Convergence: Prologue",
+      "PriceUsd": 0,
+      "AndroidPackage": "com.mindattic.convergence.prologue",
+      "IosBundleId": "com.mindattic.convergence.prologue",
+      "LauncherLabel": "Prologue",
+      "ProductName": "Convergence Prologue",
+      "Storyline": "cdos-demo",
+      "Sells": "fall-of-somnolith",
+      "StoreLinks": {
+        "Android": "https://play.google.com/store/apps/details?id=com.mindattic.convergence",
+        "Ios": null,
+        "Steam": null
+      },
+      "Monetized": false
+    },
+    {
+      "Id": "fall-of-somnolith",
+      "Name": "Convergence: Fall of Somnolith",
+      "PriceUsd": 4.99,
+      "AndroidPackage": "com.mindattic.convergence",
+      "IosBundleId": "com.mindattic.convergence",
+      "LauncherLabel": "Convergence",
+      "ProductName": "Convergence",
+      "Storyline": "cdos",
+      "Monetized": false
+    }
+  ]
+}

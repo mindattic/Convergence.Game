@@ -1,28 +1,20 @@
 using System.Collections.Generic;
 using Convergence.Core.Content;
 using Convergence.Meta;
-using UnityEngine;
 
 namespace Convergence.App
 {
     /// <summary>
-    /// GG-T2913 (docs/DEMO.md): the free demo build. <c>pwsh tools/build.ps1 -Demo</c> (or GG_DEMO=1) compiles the player with
-    /// <see cref="Define"/>; a development player can also try it with the <c>-demo</c> command-line flag. The segments run
+    /// GG-T2913 (docs/DEMO.md): the free demo, which ships as Convergence: Prologue. GG-T3078: whether it runs is
+    /// <see cref="Product"/>'s call (the CONVERGENCE_PROLOGUE define, or <c>-demo</c> in a development player). The segments run
     /// in this order, each from its own preset save, with a chapter card before each; the buy page closes the run.
     /// Story words (cards, accounts) are Prose keys (GG-T2914), never text here.
     /// </summary>
     public static class Demo
     {
-        public const string Define = "CONVERGENCE_DEMO";
-
-#if CONVERGENCE_DEMO
-        public const bool Compiled = true;
-#else
-        public const bool Compiled = false;
-#endif
-
-        /// <summary>True in a demo build, or a development player started with <c>-demo</c> (CommandLine ignores it in a release build).</summary>
-        public static bool Active => Compiled || CommandLine.Has("-demo");
+        /// <summary>True in a Prologue build, or a development player started with <c>-demo</c> (CommandLine ignores it in a
+        /// release build); GG-T3078: <see cref="Product.IsPrologue"/>.</summary>
+        public static bool Active => Product.IsPrologue;
 
         /// <summary>GG-T2920: the demo system a screen belongs to, or null for screens the demo never gates (battle,
         /// heroes, settings, the runner's own). <paramref name="never"/>: a screen no segment opens (the world list,
@@ -54,8 +46,9 @@ namespace Convergence.App
             return never || (system.HasValue && !StorylineRunner.Allows(system.Value)); // GG-T2926: the running chapter's rule
         }
 
-        /// <summary>The full game's one-time price, shown on the buy page (memory: premium, $4.99, no IAP).</summary>
-        public const string Price = "$4.99";
+        /// <summary>The full game's one-time price, shown on the buy page: GG-T3078, the price of what the running product
+        /// sells (products.json, $4.99). Empty while content is not loaded.</summary>
+        public static string Price => Product.Sold?.PriceText ?? "";
 
         /// <summary>GG-T2929: the demo's storyline id (Resources/Content/storylines/cdos-demo.json). "cdos" is kept from the
         /// old title's initials; the game is Fall of Somnolith since GG-T3083, but ids and Prose keys stay.</summary>
@@ -68,19 +61,8 @@ namespace Convergence.App
         /// <summary>The demo's chapters in play order (empty while content is not loaded).</summary>
         public static IReadOnlyList<ChapterDef> Segments => (IReadOnlyList<ChapterDef>)Storyline?.Chapters ?? System.Array.Empty<ChapterDef>();
 
-        /// <summary>DEMO.md §5: the platform's own store page for the full game, one link per build, no web checkout. Null
-        /// where the game is not yet listed (the buy page then hides its button).</summary>
-        public static string StoreUrl
-        {
-            get
-            {
-                switch (Application.platform)
-                {
-                    case RuntimePlatform.Android: return "https://play.google.com/store/apps/details?id=com.mindattic.convergence";
-                    case RuntimePlatform.IPhonePlayer: return null; // App Store listing not live yet
-                    default: return null; // Steam listing not live yet
-                }
-            }
-        }
+        /// <summary>DEMO.md §5: the platform's own store page for the full game (GG-T3078: <see cref="Product.StoreUrl"/>,
+        /// from products.json). Null where the game is not yet listed (the buy page then hides its button).</summary>
+        public static string StoreUrl => Product.StoreUrl;
     }
 }

@@ -204,7 +204,7 @@ namespace Convergence.App
             FetchProducts();
         }
 
-        private void OnProductsFetched(List<Product> products)
+        private void OnProductsFetched(List<UnityEngine.Purchasing.Product> products) // qualified: Convergence.App.Product (GG-T3078) shadows it
         {
             productsReady = true;
             productsFailed = false;
@@ -213,7 +213,7 @@ namespace Convergence.App
             store.FetchPurchases();
         }
 
-        private Product ProductOf(StoreProduct p) => p == null ? null : store?.GetProductById(p.Id);
+        private UnityEngine.Purchasing.Product ProductOf(StoreProduct p) => p == null ? null : store?.GetProductById(p.Id);
 
         private static StoreProduct CatalogOf(DiamondPack pack) => pack == null ? null : StoreCatalog.Of(pack.ProductId) ?? StoreProduct.Of(pack);
 

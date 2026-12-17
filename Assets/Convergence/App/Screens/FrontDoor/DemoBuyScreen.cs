@@ -24,7 +24,7 @@ namespace Convergence.App
     /// <summary>
     /// GG-T2917 (docs/DEMO.md section 5): the buy page, after the last card and from the title. The title art and name, the
     /// waking line (Prose), what the demo skipped, one button to the platform's own store page at <see cref="Demo.Price"/>
-    /// (hidden where <see cref="Demo.StoreUrl"/> is null), "No ads. One purchase unlocks the whole game.", Back to title top-left and
+    /// (<see cref="Product.StoreUrl"/>, products.json; hidden where it is null), "No ads. One purchase unlocks the whole game.", Back to title top-left and
     /// Replay a chapter. No timer, no nag. Single lines never wrap (the shared Marquee scrolls them); everything explains
     /// itself on a tap or long-press.
     /// </summary>
@@ -61,7 +61,7 @@ namespace Convergence.App
                 Tip(row, name, fact, UiText.Get("demo/skipped/" + name + "/tip"));
             }
 
-            var url = Demo.StoreUrl;
+            var url = Product.StoreUrl; // GG-T3078
             if (url != null)
             {
                 var buy = Ui.Button(UiText.Get("demo/buy", ("price", Demo.Price)), () => Legal.Open(url), "btn--primary", panel);
