@@ -45,7 +45,7 @@ namespace Convergence.Tests
         {
             var db = new ContentDb();
             db.Items["potion"] = new ItemDef { Id = "potion", Name = "Potion", Type = ItemType.Consumable };
-            db.Classes["knight"] = new ClassDef { Id = "knight", Name = "Knight", Team = Team.Hero, Role = "Tank", Thumbnail = new Thumbnail(), Figure = new Figure() };
+            db.Classes["knight"] = new ClassDef { Id = "knight", Name = "Knight", Team = Team.Hero, Acquire = Acquire.Starter, Role = "Tank", Thumbnail = new Thumbnail(), Figure = new Figure() };
             db.Classes["goblin"] = new ClassDef { Id = "goblin", Name = "Goblin", Team = Team.Enemy, Thumbnail = new Thumbnail(), Figure = new Figure(),
                 Support = new SupportDef { Effect = SupportEffect.Heal, Magnitude = 0.25f, Target = SupportTarget.Attacker, Range = 3 } };
             db.Campaign.Themes.Add(new ThemeDef { Id = "vale", Name = "Vale" });
@@ -171,8 +171,8 @@ namespace Convergence.Tests
             Assert.That(r.Current.Name, Is.EqualTo("Lantern Merchant"));
             Assert.That(r.AwaitingChoice, Is.False);
             Assert.That(r.Advance(), Is.True);
-            Assert.That(r.Current.Name, Is.EqualTo(Real.Class(s.Party[0]).Name), "$lead resolves to the first party member");
-            Assert.That(r.Current.Portrait, Is.EqualTo(s.Party[0]));
+            // The Prose text (owner-approved) gives the Merchant three lines before the offer.
+            Assert.That(r.Current.Name, Is.EqualTo("Lantern Merchant"));
             r.Advance();
             Assert.That(r.AwaitingChoice, Is.True);
             Assert.That(r.Advance(), Is.False, "a choice can't be skipped by advancing");
@@ -257,8 +257,14 @@ namespace Convergence.Tests
             Assert.That(DialogueRunner.PendingBeat(Real, s, "greenvalley-01"), Is.Null);
             s.Flags.Add("npc:merchant"); s.SeenDialogues.Add("greenvalley_road_merchant");
             Assert.That(DialogueRunner.PendingBeat(Real, s, "greenvalley-01")?.Id, Is.EqualTo("greenvalley_party_talk"));
-            // A postgame theme (GG-T120) carries its own single party-talk beat, played the same way.
+            // The folded region's second party talk (once GG-T120's postgame theme) plays from its own row before
+            // greenvalley-04, once every beat listed above it has been seen.
+            var moors = Real.ThemeOf("greenvalley-04");
+            var later = s.SeenDialogues.ToList();
+            foreach (var e in moors.Entries.TakeWhile(e => e.Id != "greenvalley2_party_talk"))
+                if (e.Kind == EntryKind.Dialogue) s.SeenDialogues.Add(e.Id);
             Assert.That(DialogueRunner.PendingBeat(Real, s, "greenvalley-04")?.Id, Is.EqualTo("greenvalley2_party_talk"));
+            s.SeenDialogues.Clear(); foreach (var id in later) s.SeenDialogues.Add(id);
             s.SeenDialogues.Add("greenvalley_road_merchant"); s.SeenDialogues.Add("greenvalley_party_talk");
             Assert.That(DialogueRunner.PendingBeat(Real, s, "greenvalley-01"), Is.Null);
             var t = TestLoop.NewSave(Real);

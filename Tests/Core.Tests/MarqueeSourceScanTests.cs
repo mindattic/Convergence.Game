@@ -31,7 +31,7 @@ namespace Convergence.Tests
             // Battle
             ("BattleScreen.AbilitySheet.cs", "var sum = Ui.Text(TargetText.How(App.Content, a)", "the targeting how-to sentence (GG-T2812)"),
             ("BattleScreen.cs", "private static void PanelLine(", "a description page's refusal or hint sentence"),
-            ("BattleScreen.Hud.cs", "The body of a ", "the corpse explainer sentence"),
+            ("BattleScreen.Hud.cs", "UiText.Get(\"hud/corpse\"", "the corpse explainer sentence"),
             ("BattleScreen.Hud.cs", "kt.name = \"enemy-kit\"", "the enemy's kit list, a glossary sentence"),
             ("BattleScreen.Hud.cs", "GlossaryText.Create(GameApp.I?.Content?.TryTerm(name)", "a status row's \"name — what it does\" sentence"),
             ("BattleScreen.Hud.cs", "GlossaryText.Create(a.Description", "an ability description"),
@@ -41,7 +41,7 @@ namespace Convergence.Tests
             ("BattleScreen.Playback.Waves.cs", "var body = Ui.Text(line, \"h2 shadow\"", "the wave banner's story line"),
             ("BattleScreen.Resting.cs", "head.name = \"resting-head\"", "the Resting panel's explainer sentence"),
             ("BattleScreen.TapMove.cs", "parts.ConvertAll(x => $\"<nobr>", "a tap-move outcome line, values kept whole by <nobr>"),
-            ("BattleScreen.Tutorial.cs", "Next lesson arrives in wave", "a tutorial body sentence"),
+            ("BattleScreen.Tutorial.cs", "UiText.Get(\"tutorial/next-wave\"", "a tutorial body sentence"),
             ("BattleScreen.Tutorial.cs", "t.name = \"tutorial-text\"", "the tutorial lesson body"),
             ("BattleScreen.Tutorial.cs", "ex.name = \"tutorial-example\"", "the tutorial example body"),
             ("BattleScreen.Vanish.cs", "head.name = \"vanished-head\"", "the Vanished panel's explainer sentence"),
@@ -51,10 +51,15 @@ namespace Convergence.Tests
             ("CharacterSelectScreen.cs", "sup.style.whiteSpace", "a class's support text"),
             ("Confirm.cs", "Ui.Text(text, \"kit-text\", w)", "the confirm body"),
             ("MercenaryScreens.cs", "pitch.style.whiteSpace", "the mercenary pitch quote (GG-T1897)"),
-            ("PostBattleScreen.cs", "The stage is yours to retry.", "the defeat / retreat paragraph"),
-            ("PostBattleScreen.cs", "The road ahead is quiet", "the ending paragraph"),
-            ("PostBattleScreen.cs", "Wounds carry to the next battle", "the wounds paragraph"),
-            ("WindowEditorScreen.cs", "Sample text: the quick brown fox", "the theme preview's sample paragraph"),
+            ("PostBattleScreen.cs", "UiText.Get(\"results/defeat-line\")", "the defeat / retreat paragraph"),
+            ("PostBattleScreen.cs", "UiText.Get(\"results/ending-line\")", "the ending paragraph"),
+            ("PostBattleScreen.cs", "UiText.Get(\"results/wounds-carry\")", "the wounds paragraph"),
+            ("PostBattleScreen.cs", "UiText.Get(\"results/malnourished-line\")", "the malnourished paragraph"),
+            ("WindowEditorScreen.cs", "UiText.Get(\"windows/preview/sample\")", "the theme preview's sample paragraph"),
+            ("RegionTravelScreen.Dots.cs", "UiText.Get(\"travel/cant-make-out\")", "a travel dot's about paragraph"),
+            ("BattleScreen.AbilitySheet.cs", "UiText.Get(\"abilities/gear-tip\"", "the gear-granted ability's tap-tip sentence"),
+            ("BattleScreen.AbilitySheet.cs", "UiText.Get(\"abilities/price-tip\")", "the price preview's tap-tip sentence (GG-T3433)"),
+            ("AbilitiesTab.Tree.cs", "UiText.Get(\"abilities/gear-tip\"", "the gear-granted ability's tap-tip sentence"),
             // App/UI
             ("Coach.cs", "captionText.style.whiteSpace", "the coach caption"),
             ("GlossaryText.cs", "plain.style.whiteSpace", "GlossaryText with no terms is a plain sentence"),
@@ -64,8 +69,6 @@ namespace Convergence.Tests
             ("TomeUi.cs", "\"Teaches \" + Sentence", "the tome's teaches sentence"),
             ("TomeUi.cs", "if (sentence) GlossaryText.Create(Sentence(c, a), \"kit-text\", box)", "the tome card's ability sentence"),
             ("TomeUi.cs", "GlossaryText.Create(Sentence(c, a), \"kit-text dim\", box)", "the tome row's ability sentence"),
-            ("WorldMapMarkers.cs", "Ui.Para(e.line, text, \"dim\")", "a world-map legend line"),
-            ("WorldMapMarkers.cs", "The wagon train.", "the caravan legend paragraph"),
         };
 
         private static readonly Regex UssEllipsis = new Regex(@"text-overflow\s*:\s*ellipsis|-unity-text-overflow-position", RegexOptions.IgnoreCase);

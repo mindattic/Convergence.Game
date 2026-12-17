@@ -43,8 +43,9 @@ namespace Convergence.Core.Content
         public WeaponSheet Weapons = new WeaponSheet();
         /// <summary>vfx.json (GG-T269): the effect prefabs vfxstyle.json points at.</summary>
         public VfxCatalog VfxPrefabs = new VfxCatalog();
-        /// <summary>sky.json (GG-T576): the living backdrop's Moon, Somnolith (per region), shards and parallax.</summary>
-        public SkyDef Sky = new SkyDef();
+        /// <summary>sky.json (GG-T576): the living backdrop's Moon, Somnolith (per region), shards and parallax. Null in a
+        /// database built in memory (fixtures, generators), which has no sky to validate; ContentLoader always sets one.</summary>
+        public SkyDef Sky;
         /// <summary>backdroplayers.json (GG-T576, tools/split_backdrops.py): which backdrops are split into sky and
         /// foreground plates, keyed by file stem (<c>halcyon-00</c>).</summary>
         public Dictionary<string, BackdropLayerDef> BackdropLayers = new Dictionary<string, BackdropLayerDef>(StringComparer.OrdinalIgnoreCase);

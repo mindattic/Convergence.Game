@@ -15,7 +15,7 @@ namespace Convergence.Tests
             var db = new ContentDb();
             db.Items["potion"] = new ItemDef { Id = "potion", Name = "Potion", Type = ItemType.Consumable };
             foreach (var (id, role) in new[] { ("knight", "Tank"), ("mage", "Mage"), ("cleric", "Healer"), ("archer", "Ranged") })
-                db.Classes[id] = new ClassDef { Id = id, Name = char.ToUpper(id[0]) + id.Substring(1), Team = Team.Hero, Role = role, Thumbnail = new Thumbnail(), Figure = new Figure() };
+                db.Classes[id] = new ClassDef { Id = id, Name = char.ToUpper(id[0]) + id.Substring(1), Team = Team.Hero, Acquire = Acquire.Starter, Role = role, Thumbnail = new Thumbnail(), Figure = new Figure() };
             db.Factions.Add(new FactionDef { Id = "north", Name = "the North", Heroes = { "knight", "mage" } });
             db.Factions.Add(new FactionDef { Id = "south", Name = "the South", Heroes = { "cleric", "archer" } });
             db.Campaign.Themes.Add(new ThemeDef { Id = "vale", Name = "Vale" });

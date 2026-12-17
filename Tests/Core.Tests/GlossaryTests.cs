@@ -188,7 +188,7 @@ namespace Convergence.Tests
             string s = SupportText.Describe(db, v);
             Assert.That(s, Does.Contain("[Volley]"));
             foreach (var t in Glossary.Terms(s)) Assert.That(db.TryTerm(t), Is.Not.Null, t);
-            Assert.That(SupportText.Describe(null, v), Does.Not.Contain("["), "no glossary, no brackets for Volley");
+            Assert.That(SupportText.Describe(null, v), Does.Not.Contain("[Volley]").And.Contain("(Volley)"), "no glossary, no brackets for Volley");
         }
     }
 }

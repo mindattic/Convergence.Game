@@ -22,7 +22,12 @@ namespace Convergence.Tests
         [Test]
         public void Every_portrait_is_a_1024_square_RGBA_canvas_with_a_transparent_background()
         {
-            var files = Directory.GetFiles(PortraitDir, "*.png");
+            // A breed's region mask (<portrait>-mask.png, BreedArt.MaskSuffix) rides beside its portrait: not a portrait itself,
+            // but its portrait must exist.
+            var all = Directory.GetFiles(PortraitDir, "*.png");
+            foreach (var m in all.Where(f => Path.GetFileNameWithoutExtension(f).EndsWith("-mask")))
+                Assert.That(File.Exists(m.Substring(0, m.Length - "-mask.png".Length) + ".png"), Is.True, Path.GetFileName(m) + " has no portrait");
+            var files = all.Where(f => !Path.GetFileNameWithoutExtension(f).EndsWith("-mask")).ToArray();
             Assert.That(files.Length, Is.GreaterThan(100));
             // GG-T561: every portrait file follows the asset naming rule (word-word-00).
             foreach (var f in files) Assert.That(AssetNames.IsValid(Path.GetFileNameWithoutExtension(f)), Is.True, Path.GetFileName(f));
