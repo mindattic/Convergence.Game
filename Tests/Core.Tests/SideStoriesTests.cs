@@ -103,7 +103,7 @@ namespace Convergence.Tests
 
             var runner = SideStories.Begin(db, s, meet);
             Assert.That(runner.Hero, Is.EqualTo(hero));
-            Assert.That(Quests.Start(db, s, first.Id).Ok, Is.True);
+            Assert.That(Quests.State(db, s, first), Is.EqualTo(QuestState.Active), "the meeting's opening line starts the first quest");
             Assert.That(SideStories.Meetings(db, s, region.Id), Does.Not.Contain(meet), "taken: the journal carries the story now");
 
             s.Flags.Add(first.Objective.Id);
