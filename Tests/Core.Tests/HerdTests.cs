@@ -214,7 +214,11 @@ namespace Convergence.Tests
             Assert.That(run, Is.Not.Null, "raging, the bull runs the line itself");
             Assert.That(run.Path, Is.Not.Empty);
             Assert.That(run.Trampled, Does.Not.Contain(cleric.Id), "a hero off the line is untouched");
-            if (gorer.Alive) Assert.That(gorer.Pos, Is.EqualTo(run.Path.Last()), "it ends where its run did");
+            // The clock runs on to the party's next turn inside the same command, and the bull's own next turn can step it
+            // toward the hero it knocked aside, so its landing is its last step before that turn starts.
+            var landed = seen.SkipWhile(e => e != run).TakeWhile(e => !(e is TurnStartedEvent))
+                .OfType<SteppedEvent>().LastOrDefault(e => e.UnitId == gorer.Id);
+            if (gorer.Alive) Assert.That(landed?.To, Is.EqualTo(run.Path.Last()), "it ends where its run did");
             Assert.That(gorer.Pos, Is.Not.EqualTo(run.From), "it actually travelled");
             var line = seen.OfType<CastQueuedEvent>().First(e => e.AbilityId == "charge_bull_rush").LineTiles;
             Assert.That(run.Path.Last(), Is.EqualTo(line.Last()), "nothing in the way: to the board's edge");
