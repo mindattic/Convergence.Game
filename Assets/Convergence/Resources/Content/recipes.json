@@ -21589,5 +21589,203 @@
     "Result": "eq_dreadwyrm_gloves",
     "ResultCount": 1,
     "Tier": 3
+  },
+  {
+    "Id": "recipe_tan_deer_hide",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_deer_hide",
+        "Count": 1
+      }
+    ],
+    "Gold": 2,
+    "BaseItem": null,
+    "Result": "mat_leather",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_tan_boar_hide",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_boar_hide",
+        "Count": 1
+      }
+    ],
+    "Gold": 2,
+    "BaseItem": null,
+    "Result": "mat_leather",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_tan_fox_pelt",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_fox_pelt",
+        "Count": 1
+      }
+    ],
+    "Gold": 2,
+    "BaseItem": null,
+    "Result": "mat_leather",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_tan_rabbit_pelts",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_rabbit_pelt",
+        "Count": 2
+      }
+    ],
+    "Gold": 2,
+    "BaseItem": null,
+    "Result": "mat_leather",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_weave_squirrel_tails",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_squirrel_tail",
+        "Count": 2
+      }
+    ],
+    "Gold": 2,
+    "BaseItem": null,
+    "Result": "mat_cloth",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_grind_boar_tusk",
+    "Station": "Alchemy",
+    "Inputs": [
+      {
+        "Item": "mat_boar_tusk",
+        "Count": 1
+      }
+    ],
+    "Gold": 4,
+    "BaseItem": null,
+    "Result": "mat_bone_dust",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_grind_antlers",
+    "Station": "Alchemy",
+    "Inputs": [
+      {
+        "Item": "mat_antler",
+        "Count": 2
+      }
+    ],
+    "Gold": 4,
+    "BaseItem": null,
+    "Result": "mat_bone_dust",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_grind_goat_horns",
+    "Station": "Alchemy",
+    "Inputs": [
+      {
+        "Item": "mat_goat_horn",
+        "Count": 2
+      }
+    ],
+    "Gold": 4,
+    "BaseItem": null,
+    "Result": "mat_bone_dust",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_grind_sharp_claws",
+    "Station": "Alchemy",
+    "Inputs": [
+      {
+        "Item": "mat_sharp_claw",
+        "Count": 3
+      }
+    ],
+    "Gold": 4,
+    "BaseItem": null,
+    "Result": "mat_bone_dust",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_grind_small_skulls",
+    "Station": "Alchemy",
+    "Inputs": [
+      {
+        "Item": "mat_small_skull",
+        "Count": 5
+      }
+    ],
+    "Gold": 4,
+    "BaseItem": null,
+    "Result": "mat_bone_dust",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_fletch_game_feathers",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_game_feather",
+        "Count": 3
+      }
+    ],
+    "Gold": 2,
+    "BaseItem": null,
+    "Result": "mat_vulture_feather",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_fletch_quills",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_quill",
+        "Count": 2
+      }
+    ],
+    "Gold": 2,
+    "BaseItem": null,
+    "Result": "mat_vulture_feather",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "recipe_bottle_antidote_spore",
+    "Station": "Alchemy",
+    "Inputs": [
+      {
+        "Item": "empty_bottle",
+        "Count": 1
+      },
+      {
+        "Item": "mat_spore_cap",
+        "Count": 2
+      }
+    ],
+    "Gold": 0,
+    "BaseItem": null,
+    "Result": "antidote",
+    "ResultCount": 1
   }
 ]
