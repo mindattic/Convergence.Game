@@ -206,7 +206,7 @@ namespace Convergence.Core.Battle
         {
             if (PreviewOnly || u.Team != Team.Enemy || u.IsCorpse || u.IsSnakeSegment || u.IsRemains || u.IsEgg) return;
             if (killer != null && killer.Team == Team.Hero) EmitCombo(S.Combo.Credit(killer, ComboKind.Kill, u.Def?.Id, "Kill"));
-            else if (killer == null && hazardDamageDepth > 0 && shovedByHero.TryGetValue(u.Id, out var shover))
+            else if (HazardKillBy(u, killer) is Unit shover)
                 EmitCombo(S.Combo.Credit(shover, ComboKind.TileKill, u.Def?.Id, "Tile kill"));
         }
 

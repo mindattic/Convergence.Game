@@ -854,9 +854,14 @@ namespace Convergence.Core.Battle
                 float f = BattleConfig.ClutchLastStandHpFraction;
                 if (f > 0f && killer.Alive && killer.Hp <= killer.MaxHp * f) Clutch(killer, ClutchKind.LastStand);
             }
-            else if (killer == null && hazardDamageDepth > 0 && shovedByHero.TryGetValue(u.Id, out var shover))
+            else if (HazardKillBy(u, killer) is Unit shover)
                 Clutch(shover, ClutchKind.HazardKill);
         }
+
+        /// <summary>The hero that shoved <paramref name="u"/> into the region danger that just felled it (no killer, inside a
+        /// hazard's damage), or null: the HazardKill clutch and the combo's TileKill both credit it.</summary>
+        private Unit HazardKillBy(Unit u, Unit killer) =>
+            killer == null && hazardDamageDepth > 0 && shovedByHero.TryGetValue(u.Id, out var shover) ? shover : null;
 
         /// <summary>GG-T571: the wave just cleared (or the battle was won): a Finisher when a hero's blow felled the last foe.</summary>
         private void ClutchFinisher()
