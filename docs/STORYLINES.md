@@ -8,6 +8,8 @@ runner that plays any storyline is GG-T2926, the Pioneer Pack carry-over is GG-T
 the same validator and (once GG-T2926 lands) played by the same runner. A new story is data plus Prose words, not code.
 *Why:* the demo and the full game were growing two parallel systems (demo presets, demo gate, campaign chapters); one
 format means a sequel costs a JSON file and its writing, and nothing the demo learns has to be rebuilt for the main game.
+*Names:* `cdos-demo` is the free demo, Convergence: Prologue, and `cdos` the paid full game, Convergence: Fall of Somnolith
+(owner 2026-12-15, GG-T3084); the ids are kept from an earlier title and are not shown to the player.
 
 Code: `Assets/Convergence/Core/Content/Storylines.cs` (types, loader, validator). Data:
 `Assets/Convergence/Resources/Content/storylines/`. A storyline plays **regions** that already exist as `campaign.json`

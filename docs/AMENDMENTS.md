@@ -18,6 +18,11 @@ updated: 2026-10-09
 > **Amended 2026-12-10 (GG-T2907):** the owner retitled the game **Convergence: Descent of Somnolith** (CDOS): $4.99
 > one-time, with a free 20-30 minute vertical-slice demo (docs/DEMO.md). Older entries keep "Fall of Somnolith".
 >
+> **Amended 2026-12-15 (GG-T3057, GG-T3083, GG-T3084):** the owner renamed it back: two products from one codebase, the
+> free demo **Convergence: Prologue** and the paid game **Convergence: Fall of Somnolith** ($4.99, up front). The 2026-12-10
+> title above is retired; "CDOS" in prose now means the full game, Fall of Somnolith, and the storyline ids `cdos` and
+> `cdos-demo` stay as they are (ids, not names). Entries dated 2026-12-10 to 2026-12-15 keep the name they were written with.
+>
 > **Retired lore (GG-T946):** entries below that name the Pale Concord, the Somnolith or aether are historical and superseded by GG-T577 (no Concord) and GG-T675 (the Manalith, mana). They are kept as written, not rewritten.
 > Every deliberate deviation of Convergence from the GridGame2026 `docs/BIBLE.md`, one bullet
 > each, with rationale. The [BIBLE](BIBLE.md) marks each inline as **Amended 2026-10-09:**. Items

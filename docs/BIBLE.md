@@ -9,8 +9,9 @@ updated: 2026-10-21
 
 # Convergence — Project Bible
 
-> **Naming history.** The game is **Convergence: Descent of Somnolith**, the first entry in the series "Convergence"
-> (owner, GG-T2195). It was built under the working titles "GridGame Gaiden" and then "GridGame" (GG-T694 dropped
+> **Naming history.** The game is **Convergence: Fall of Somnolith** ($4.99, paid up front), the first entry in the series
+> "Convergence" (owner, GG-T2195), and its free demo is **Convergence: Prologue** (owner 2026-12-15, GG-T3057, GG-T3084;
+> the 2026-12-10 retitle, GG-T2907, is undone, and its storyline ids `cdos` and `cdos-demo` are kept as ids). It was built under the working titles "GridGame Gaiden" and then "GridGame" (GG-T694 dropped
 > "Gaiden", 2026-11-23); GG-T2194 (2026-11-29) named the shipping title and called "GridGame" the internal dev codename.
 > **Amended 2026-11-29 (GG-T2254):** the codename is retired (epic GG-T2198) and this bible says Convergence. "GridGame"
 > still appears, deliberately, where it is a record or a name that exists: dated Amended markers, owner quotes, ticket

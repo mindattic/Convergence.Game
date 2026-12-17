@@ -90,7 +90,7 @@ namespace Convergence.Tests
         public void The_ending_is_due_once_after_the_final_victory_and_new_game_plus_restores_it()
         {
             var s = Progression.NewGame(Real, "T");
-            Assert.That(Story.EndingStage(Real), Is.EqualTo("cathedral-03"), "GG-T2933: the cdos storyline's last chapter's exit");
+            Assert.That(Story.EndingStage(Real), Is.EqualTo("cathedral-03"), "GG-T2933: the full game's (cdos, Fall of Somnolith) last chapter's exit");
             Assert.That(Story.EndingCard(Real), Is.SameAs(Real.Campaign.Ending), "End.Card crawl:ending");
             Assert.That(Story.OpeningCard(Real), Is.SameAs(Real.Campaign.Opening), "Open crawl:opening/1");
             Assert.That(Story.EndingDue(Real, s, false, "cathedral-03"), Is.False, "not on a defeat");
