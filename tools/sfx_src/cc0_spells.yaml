@@ -11,6 +11,8 @@
 # tools/sfx_src/SOURCES.md (that table has its own columns: never point --sources at it). status.buff plays when a buff
 # takes hold (vfxstyle.json Statuses rows, BattleScreen.Fx); status.expire, quieter, when a status runs out or is
 # cleansed (BattleScreen.Playback.Status StatusGoneText).
+# GG-T2899's spell, element and status cues follow: cast.<element> plays when a spell is queued
+# (BattleScreen.Playback.Spells CastCue), element.<element> where it lands.
 
 defaults:
   pack: freesound-cc0
@@ -25,3 +27,27 @@ classes:
 cues:
   status.buff:         {class: spell, variants: 4, files: ["freesound/390373_Josethehedgehog_Fortificacion-de-escudo.ogg", "freesound/523745_LilMati_Armor-02.ogg", "freesound/878614_Qvantor_Gem-Sparkle.ogg", "freesound/815094_SwitchDs_SFX-Rise2.ogg"]}
   status.expire:       {class: fade, variants: 3, files: ["freesound/802472_Sadiquecat_Whoosh-Magic-disappear.ogg", "freesound/571120_elfstonepress_Vanishing-SFX.ogg", "freesound/879801_Qvantor_Celesta-Chime-Descending.ogg"]}
+  battle.cast:         {class: spell, variants: 4, files: ["freesound/880759_Qvantor_Magic-Spell-Cast.ogg", "freesound/817466_qubodup_Cliche-Magic-Spell-Sound.ogg", "freesound/241809_suntemple_Magic-SFX-for-Games.ogg", "freesound/105986_joe93barlow_Protego.ogg"]}
+  battle.channel:      {class: spell, variants: 2, files: ["freesound/880762_Qvantor_Magic-Shield.ogg", "freesound/172631_qubodup_Power-Up-Charge-Remix-of-LegoLunatic-s-C.ogg"]}
+  battle.heal:         {class: spell, variants: 4, files: ["freesound/562292_colorsCrimsonTears_Heal-Rpg.ogg", "freesound/876169_Assetsmith_Healing-Spell-Chime-Fantasy-RPG.ogg", "freesound/715067_SkySpeira_achievement-sparkle.ogg", "freesound/578803_nomiqbomi_Sparkle.ogg"]}
+  battle.powerup:      {class: spell, variants: 4, files: ["freesound/420676_SypherZent_Spell-Cast-Buff-High-Tone.ogg", "freesound/420677_SypherZent_Spell-Cast-Buff-Deep-Tone.ogg", "freesound/577965_colorsCrimsonTears_rpgPowerup.ogg", "freesound/683185_NearTheAtmoshphere_Power-Up.ogg"]}
+  status.debuff:       {class: spell, variants: 4, files: ["freesound/788603_el_boss_Debuff-Applied-Enemy-Game-Ping.ogg", "freesound/827664_qubodup_Negative-Spell-Effect.ogg", "freesound/609025_colorsCrimsonTears_Power-down-2-Rpg.ogg", "freesound/577960_colorsCrimsonTears_Power-down-Rpg.ogg"]}
+  status.bubble:       {class: spell, variants: 3, files: ["freesound/51745_erkanozan_Bubbles.ogg", "freesound/16738_kijjaz_bubbles-03.ogg", "freesound/96125_BMacZero_Bubbles-Single2.ogg"]}
+  status.sleep:        {class: spell, variants: 2, files: ["freesound/528254_LilMati_Sleep.ogg", "freesound/446581_Nicolas4677_Snoring.ogg"]}
+  element.fire:        {class: spell, variants: 4, files: ["freesound/442872_qubodup_Fire-Magic.ogg", "freesound/442871_qubodup_Fire-Spell.ogg", "freesound/539972_Za-Games_Fire-Burst-Flash.ogg", "freesound/563540_colorsCrimsonTears_Fire-2-Rpg.ogg"]}
+  element.ice:         {class: spell, variants: 4, files: ["freesound/262635_j_p_higgins_Ice-Crack-1.ogg", "freesound/624163_wwstudioswastaken_ice-cracking-01.ogg", "freesound/177225_ecfike_Ice-Hit-8.ogg", "freesound/719973_InMotionAudio_ICEBrk-Break04-InMotionAudio-FREESampleS.ogg"]}
+  element.lightning:   {class: spell, variants: 4, files: ["freesound/136542_JoelAudio_ELECTRIC-ZAP-001.ogg", "freesound/536741_egomassive_Zap.ogg", "freesound/657823_The-Sacha-Rush_Electric-Shock-5-Hit.ogg", "freesound/535952_doudar41_Electro-Hit-04.ogg"]}
+  element.poison:      {class: spell, variants: 3, files: ["freesound/773909_moogleoftheages_Poison-Squelch.ogg", "freesound/752232_qubodup_Poison-Burp-Glitch-Disruptor-from-fleurx.ogg", "freesound/592947_igroglaz_poison.ogg"]}
+  element.water:       {class: spell, variants: 3, files: ["freesound/398032_swordofkings128_Splash.ogg", "freesound/186748_rombart_Splash-eau-goudron1.ogg", "freesound/410335_bxyorna_Water-drop-Splash.ogg"]}
+  element.arcane:      {class: spell, variants: 4, files: ["freesound/406063_Aleks41_Magic-Strike.ogg", "freesound/442774_qubodup_Magic-Spell.ogg", "freesound/817464_qubodup_Magic-Dispell.ogg", "freesound/249817_spookymodem_Magic-Missiles.ogg"]}
+  element.holy:        {class: spell, variants: 3, files: ["freesound/444491_Breviceps_Short-Choir.ogg", "freesound/444455_punisherdan_Magic-chorus.ogg", "freesound/363478_be_to1220_Angelical.ogg"]}
+  element.shadow:      {class: spell, variants: 3, files: ["freesound/442825_qubodup_Dark-Magic-Loop.ogg", "freesound/523204_LilMati_Magic-Spell-09.ogg", "freesound/455207_LilMati_Magic-Spell-04.ogg"]}
+  element.steam:       {class: spell, variants: 3, files: ["freesound/90143_pengo_au_steam-burst.ogg", "freesound/234782_wubitog_Steam-hiss.ogg", "freesound/442671_qubodup_Steam.ogg"]}
+  element.crackle:     {class: spell, variants: 2, files: ["freesound/188038_AntumDeluge_Fire-Crackling.ogg", "freesound/422742_KieranKeegan_Fire-Crackle-1.ogg"]}
+  cast.fire:           {class: spell, variants: 3, files: ["freesound/267887_wjl_Short-Fireball-Woosh.ogg", "freesound/683179_NearTheAtmoshphere_Fireball.ogg", "freesound/346917_Julien_Matthey_JM-FX-Fireball-02.ogg"]}
+  cast.ice:            {class: spell, variants: 3, files: ["freesound/160420_Relenzo2_iceSpell.ogg", "freesound/683180_NearTheAtmoshphere_Iceball.ogg", "freesound/691005_DustyWind_Icy-Magic-Cast.ogg"]}
+  cast.lightning:      {class: spell, variants: 3, files: ["freesound/530356_danielpodlovics_Electricity.ogg", "freesound/367960_TRNGLE_Zap.ogg", "freesound/108859_FireSail_Labs_Electro-Static.ogg"]}
+  cast.poison:         {class: spell, variants: 3, files: ["freesound/202094_spookymodem_Acid-Bubbling.ogg", "freesound/777552_IndyArts_Synthesized-Goopy-Sound.ogg", "freesound/188384_wubitog_Slime-attack-or-movement.ogg"]}
+  cast.arcane:         {class: spell, variants: 3, files: ["freesound/264981_renatalmar_SFX-Magic.ogg", "freesound/876167_Assetsmith_Soft-Magic-Spell-Cast-Whoosh-Fantasy-RPG.ogg", "freesound/715784_DustyWind_Magic-Whoosh.ogg"]}
+  cast.holy:           {class: spell, variants: 2, files: ["freesound/727105_NovaSoundTechnology_Free-Art-CST-Holy-Reverse-FX-Nova-Sound.ogg", "freesound/462095_LilMati_Sparkling-Star-01.ogg"]}
+  cast.shadow:         {class: spell, variants: 2, files: ["freesound/659762_LilMati_Magic-Spell-05-Remastered.ogg", "freesound/657937_LilMati_Retro-Vampire-Apparition-or-Vampire-Awak.ogg"]}

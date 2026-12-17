@@ -50,3 +50,78 @@ per-play jitter on top (Audio.PitchJitter, Audio.GainJitterDb).
 | status-expire-00.ogg | 802472_Sadiquecat_Whoosh-Magic-disappear.ogg | "Whoosh - Magic disappear" by Sadiquecat (Freesound, https://freesound.org/s/802472/) | CC0 1.0 | Freesound HQ preview; trimmed, mono, loudness-normalized (-22 LUFS) |
 | status-expire-01.ogg | 571120_elfstonepress_Vanishing-SFX.ogg | "Vanishing-SFX.mp3" by elfstonepress (Freesound, https://freesound.org/s/571120/) | CC0 1.0 | Freesound HQ preview; trimmed, mono, loudness-normalized (-22 LUFS) |
 | status-expire-02.ogg | 879801_Qvantor_Celesta-Chime-Descending.ogg | "Celesta Chime Descending" by Qvantor (Freesound, https://freesound.org/s/879801/) | CC0 1.0 | Freesound HQ preview; trimmed, mono, loudness-normalized (-22 LUFS) |
+| battle-cast-00.ogg | 880759 "Magic Spell Cast" | Freesound, by Qvantor (https://freesound.org/s/880759/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-cast-01.ogg | 817466 "Cliche Magic Spell Sound" | Freesound, by qubodup (https://freesound.org/s/817466/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-cast-02.ogg | 241809 "Magic SFX for Games " | Freesound, by suntemple (https://freesound.org/s/241809/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-cast-03.ogg | 105986 "Protego.mp3" | Freesound, by joe93barlow (https://freesound.org/s/105986/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-channel-00.ogg | 880762 "Magic Shield" | Freesound, by Qvantor (https://freesound.org/s/880762/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-channel-01.ogg | 172631 "Power Up Charge [Remix of LegoLunatic's Charged laser 151243]" | Freesound, by qubodup (https://freesound.org/s/172631/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-heal-00.ogg | 562292 "Heal - Rpg" | Freesound, by colorsCrimsonTears (https://freesound.org/s/562292/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-heal-01.ogg | 876169 "Healing Spell Chime (Fantasy RPG)" | Freesound, by Assetsmith (https://freesound.org/s/876169/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-heal-02.ogg | 715067 "achievement-sparkle" | Freesound, by SkySpeira (https://freesound.org/s/715067/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-heal-03.ogg | 578803 "Sparkle" | Freesound, by nomiqbomi (https://freesound.org/s/578803/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-powerup-00.ogg | 420676 "Spell Cast / Buff / High Tone" | Freesound, by SypherZent (https://freesound.org/s/420676/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-powerup-01.ogg | 420677 "Spell Cast / Buff / Deep Tone" | Freesound, by SypherZent (https://freesound.org/s/420677/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-powerup-02.ogg | 577965 "rpgPowerup.wav" | Freesound, by colorsCrimsonTears (https://freesound.org/s/577965/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| battle-powerup-03.ogg | 683185 "Power Up" | Freesound, by NearTheAtmoshphere (https://freesound.org/s/683185/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-arcane-00.ogg | 264981 "SFX Magic" | Freesound, by renatalmar (https://freesound.org/s/264981/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-arcane-01.ogg | 876167 "Soft Magic Spell Cast Whoosh (Fantasy RPG)" | Freesound, by Assetsmith (https://freesound.org/s/876167/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-arcane-02.ogg | 715784 "Magic Whoosh" | Freesound, by DustyWind (https://freesound.org/s/715784/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-fire-00.ogg | 267887 "Short-Fireball-Woosh.flac" | Freesound, by wjl (https://freesound.org/s/267887/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-fire-01.ogg | 683179 "Fireball" | Freesound, by NearTheAtmoshphere (https://freesound.org/s/683179/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-fire-02.ogg | 346917 "JM_FX_Fireball 02.wav" | Freesound, by Julien_Matthey (https://freesound.org/s/346917/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-holy-00.ogg | 727105 "Free Art CST Holy Reverse FX - Nova Sound" | Freesound, by NovaSoundTechnology (https://freesound.org/s/727105/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-holy-01.ogg | 462095 "Sparkling Star 01.wav" | Freesound, by LilMati (https://freesound.org/s/462095/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-ice-00.ogg | 160420 "iceSpell.wav" | Freesound, by Relenzo2 (https://freesound.org/s/160420/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-ice-01.ogg | 683180 "Iceball" | Freesound, by NearTheAtmoshphere (https://freesound.org/s/683180/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-ice-02.ogg | 691005 "Icy Magic Cast" | Freesound, by DustyWind (https://freesound.org/s/691005/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-lightning-00.ogg | 530356 "Electricity.wav" | Freesound, by danielpodlovics (https://freesound.org/s/530356/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-lightning-01.ogg | 367960 "Zap.wav" | Freesound, by TRNGLE (https://freesound.org/s/367960/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-lightning-02.ogg | 108859 "Electro_Static.mp3" | Freesound, by FireSail_Labs (https://freesound.org/s/108859/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-poison-00.ogg | 202094 "Acid Bubbling.wav" | Freesound, by spookymodem (https://freesound.org/s/202094/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-poison-01.ogg | 777552 "Synthesized Goopy Sound" | Freesound, by IndyArts (https://freesound.org/s/777552/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-poison-02.ogg | 188384 "Slime attack or movement" | Freesound, by wubitog (https://freesound.org/s/188384/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-shadow-00.ogg | 659762 "Magic Spell 05 Remastered.wav" | Freesound, by LilMati (https://freesound.org/s/659762/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| cast-shadow-01.ogg | 657937 "Retro, Vampire Apparition, or Vampire Awakening.wav" | Freesound, by LilMati (https://freesound.org/s/657937/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-arcane-00.ogg | 406063 "Magic Strike.wav" | Freesound, by Aleks41 (https://freesound.org/s/406063/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-arcane-01.ogg | 442774 "Magic Spell" | Freesound, by qubodup (https://freesound.org/s/442774/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-arcane-02.ogg | 817464 "Magic Dispell" | Freesound, by qubodup (https://freesound.org/s/817464/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-arcane-03.ogg | 249817 "Magic Missiles.wav" | Freesound, by spookymodem (https://freesound.org/s/249817/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-crackle-00.ogg | 188038 "Fire Crackling" | Freesound, by AntumDeluge (https://freesound.org/s/188038/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-crackle-01.ogg | 422742 "Fire_Crackle_1.wav" | Freesound, by KieranKeegan (https://freesound.org/s/422742/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-fire-00.ogg | 442872 "Fire Magic" | Freesound, by qubodup (https://freesound.org/s/442872/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-fire-01.ogg | 442871 "Fire Spell" | Freesound, by qubodup (https://freesound.org/s/442871/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-fire-02.ogg | 539972 "Fire Burst Flash" | Freesound, by Za-Games (https://freesound.org/s/539972/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-fire-03.ogg | 563540 "Fire 2 - Rpg" | Freesound, by colorsCrimsonTears (https://freesound.org/s/563540/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-holy-00.ogg | 444491 "Short Choir" | Freesound, by Breviceps (https://freesound.org/s/444491/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-holy-01.ogg | 444455 "Magic chorus" | Freesound, by punisherdan (https://freesound.org/s/444455/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-holy-02.ogg | 363478 "Angelical.wav" | Freesound, by be_to1220 (https://freesound.org/s/363478/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-ice-00.ogg | 262635 "Ice Crack 1" | Freesound, by j_p_higgins (https://freesound.org/s/262635/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-ice-01.ogg | 624163 "ice_cracking_01.flac" | Freesound, by wwstudioswastaken (https://freesound.org/s/624163/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-ice-02.ogg | 177225 "Ice Hit 8.wav" | Freesound, by ecfike (https://freesound.org/s/177225/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-ice-03.ogg | 719973 "ICEBrk_Break04_InMotionAudio_FREESampleSunday" | Freesound, by InMotionAudio (https://freesound.org/s/719973/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-lightning-00.ogg | 136542 "ELECTRIC_ZAP_001.wav" | Freesound, by JoelAudio (https://freesound.org/s/136542/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-lightning-01.ogg | 536741 "Zap.ogg" | Freesound, by egomassive (https://freesound.org/s/536741/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-lightning-02.ogg | 657823 "Electric Shock 5 Hit" | Freesound, by The-Sacha-Rush (https://freesound.org/s/657823/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-lightning-03.ogg | 535952 "Electro_Hit_04.wav" | Freesound, by doudar41 (https://freesound.org/s/535952/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-poison-00.ogg | 773909 "Poison Squelch" | Freesound, by moogleoftheages (https://freesound.org/s/773909/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-poison-01.ogg | 752232 "Poison Burp Glitch Disruptor from fleurx_improv_00 by vekoN" | Freesound, by qubodup (https://freesound.org/s/752232/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-poison-02.ogg | 592947 "poison.mp3" | Freesound, by igroglaz (https://freesound.org/s/592947/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-shadow-00.ogg | 442825 "Dark Magic Loop" | Freesound, by qubodup (https://freesound.org/s/442825/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-shadow-01.ogg | 523204 "Magic Spell 09.wav" | Freesound, by LilMati (https://freesound.org/s/523204/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-shadow-02.ogg | 455207 "Magic Spell 04.wav" | Freesound, by LilMati (https://freesound.org/s/455207/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-steam-00.ogg | 90143 "steam_burst.wav" | Freesound, by pengo_au (https://freesound.org/s/90143/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-steam-01.ogg | 234782 "Steam/hiss" | Freesound, by wubitog (https://freesound.org/s/234782/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-steam-02.ogg | 442671 "Steam" | Freesound, by qubodup (https://freesound.org/s/442671/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-water-00.ogg | 398032 "Splash" | Freesound, by swordofkings128 (https://freesound.org/s/398032/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-water-01.ogg | 186748 "Splash-eau-goudron1.wav" | Freesound, by rombart (https://freesound.org/s/186748/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| element-water-02.ogg | 410335 "Water drop / Splash" | Freesound, by bxyorna (https://freesound.org/s/410335/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| status-bubble-00.ogg | 51745 "Bubbles.wav" | Freesound, by erkanozan (https://freesound.org/s/51745/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| status-bubble-01.ogg | 16738 "bubbles-03.aif" | Freesound, by kijjaz (https://freesound.org/s/16738/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| status-bubble-02.ogg | 96125 "Bubbles_Single2.wav" | Freesound, by BMacZero (https://freesound.org/s/96125/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| status-debuff-00.ogg | 788603 "Debuff Applied Enemy Game Ping" | Freesound, by el_boss (https://freesound.org/s/788603/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| status-debuff-01.ogg | 827664 "Negative Spell Effect" | Freesound, by qubodup (https://freesound.org/s/827664/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| status-debuff-02.ogg | 609025 "Power down 2 - Rpg" | Freesound, by colorsCrimsonTears (https://freesound.org/s/609025/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| status-debuff-03.ogg | 577960 "Power down - Rpg" | Freesound, by colorsCrimsonTears (https://freesound.org/s/577960/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| status-sleep-00.ogg | 528254 "Sleep" | Freesound, by LilMati (https://freesound.org/s/528254/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |
+| status-sleep-01.ogg | 446581 "Snoring" | Freesound, by Nicolas4677 (https://freesound.org/s/446581/) | CC0 1.0 | HQ preview; trimmed, mono, cut to 1.6 s, loudness-normalized |

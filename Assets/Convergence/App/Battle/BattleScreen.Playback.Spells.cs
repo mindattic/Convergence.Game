@@ -267,7 +267,7 @@ namespace Convergence.App
         {
             unplayedCasts.Remove(cq.EntryId); // from this beat on the cast rides the bar, born at its cast time
             SyncTimeline(null);
-            App.Audio.Sfx("battle.cast");
+            App.Audio.Sfx(CastCue(App.Content.TryAbility(cq.AbilityId)));
             var caster = State.UnitById(cq.CasterId);
             if (cq.LineTiles != null) foreach (var t in cq.LineTiles) board.Mark(t, Palette.Vfx.LineDanger, 0.4f);
             string what = App.Content.TryAbility(cq.AbilityId)?.Name ?? UiText.Get("cast/spell");
@@ -484,6 +484,23 @@ namespace Convergence.App
         {
             yield return Tween.Wait(s);
             if (TargetingSlot < 0) board.ClearMarks();
+        }
+
+        /// <summary>The wind-up cue a queued spell plays: its element's cast.&lt;element&gt; (GG-T2899), the generic battle.cast for heals, physical skills and unknown ids.</summary>
+        private static string CastCue(AbilityDef a)
+        {
+            if (a == null || a.BaseHeal > 0 || a.DamageType == DamageType.Physical) return "battle.cast";
+            switch (a.DamageType)
+            {
+                case DamageType.Fire: return "cast.fire";
+                case DamageType.Ice: return "cast.ice";
+                case DamageType.Lightning: return "cast.lightning";
+                case DamageType.Poison: return "cast.poison";
+                case DamageType.Holy: return "cast.holy";
+                case DamageType.Arcane: return "cast.arcane";
+                case DamageType.Dark: return "cast.shadow";
+                default: return "battle.cast";
+            }
         }
 
         /// <summary>The colour a spell's energy reads as: its element (fire orange, poison green…), heals green, status spells their status colour.</summary>
