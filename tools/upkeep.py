@@ -23,6 +23,10 @@ Reads only; it never builds, restores or runs a test. Checks:
                   dotnet build output (the nightly's suite.log) for CS0618, CS0612 and SYSLIB obsolete warnings and
                   Unity's own "X is obsolete" notices; one finding per API and file, with every line it is used on
                   (GG-T3100).
+  test_gaps       `tools/test_gaps.py --json` (a static scan, no test runs) compared with the newest earlier night's
+                  report: one finding per gap that is new since then (an unreferenced Core/Meta method, a type the tests
+                  never name, an App screen id harness/uicheck never reach); the section keeps the full gap list for
+                  the next night. The first night records a baseline and reports none (GG-T3101).
 
 Writes artifacts/upkeep/<yyyy-mm-dd>/report.json: one section per check with its findings (each finding has a
 stable "signature" for the dedup in GG-T3102) and an "error" when the check could not run. A failed check never
@@ -453,6 +457,76 @@ def check_obsolete_api(timeout):
     return out
 
 
+def gap_entries(rep):
+    """Every gap in a tools/test_gaps.py --json report as {signature tail: fields}: one per untested Core/Meta method,
+    per type the tests never name, per App screen id harness/uicheck never quote, per screen with no literal id."""
+    gaps = {}
+    for r in rep.get("code", []):
+        base = {"kind": "code", "layer": r["layer"], "type": r["type"], "file": r["file"], "line": r["line"],
+                "risk": r["risk"], "weight": r["weight"]}
+        if not r["named_in_tests"]:
+            gaps[f"type:{r['layer']}.{r['type']}"] = {**base, "gap": "type never named in tests",
+                                                      "methods": r["methods"]}
+        for m in r["untested_methods"]:
+            gaps[f"method:{r['layer']}.{r['type']}.{m}"] = {**base, "gap": "method unreferenced", "method": m}
+    for r in rep.get("screens", []):
+        if r["status"] == "covered":
+            continue
+        base = {"kind": "screen", "screen": r["screen"], "file": r["file"], "line": r["line"], "risk": r["risk"],
+                "weight": r["weight"], "status": r["status"]}
+        if r["status"] == "dynamic":
+            gaps[f"screen:{r['screen']}:dynamic"] = {**base, "gap": "screen id has no literal", "expr": r["expr"]}
+        for i in r["missing_ids"]:
+            gaps[f"screen:{r['screen']}:{i}"] = {**base, "gap": "screen id not quoted by harness/uicheck", "id": i}
+    return gaps
+
+
+def previous_test_gaps(today):
+    """The newest earlier nightly report (artifacts/upkeep/<date>/report.json, date before today) whose test_gaps
+    check ran: (its date, its set of gap signature tails), or (None, None) when there is none yet."""
+    root = os.path.join(REPO, "artifacts", "upkeep")
+    days = sorted((d for d in os.listdir(root) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) and d < today),
+                  reverse=True) if os.path.isdir(root) else []
+    for day in days:
+        try:
+            with open(os.path.join(root, day, "report.json"), encoding="utf-8") as f:
+                section = (json.load(f).get("checks") or {}).get("test_gaps") or {}
+        except (OSError, ValueError):
+            continue
+        if not section.get("error") and isinstance(section.get("gaps"), list):
+            return day, set(section["gaps"])
+    return None, None
+
+
+def check_test_gaps(timeout):
+    out = {"findings": [], "error": None}
+    script = os.path.join(REPO, "tools", "test_gaps.py")
+    try:  # static: reads source only, runs no test; --out - leaves docs/TEST_GAPS.md alone
+        p = subprocess.run([sys.executable, "-I", script, REPO, "--out", "-", "--json", "-"], cwd=REPO,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=max(timeout, CMD_TIMEOUT))
+        if p.returncode != 0:
+            raise RuntimeError(f"test_gaps.py exited {p.returncode}: {p.stderr.strip()[-500:]}")
+        rep = json.loads(p.stdout)
+    except (OSError, subprocess.TimeoutExpired, ValueError, RuntimeError) as e:
+        out["error"] = str(e)
+        return out
+    gaps = gap_entries(rep)
+    out["totals"] = rep.get("totals")
+    out["gaps"] = sorted(gaps)  # the full set, so tomorrow's run can tell what is new
+    since, before = previous_test_gaps(dt.date.today().isoformat())
+    out["since"] = since
+    if before is None:
+        out["baseline"] = True  # first night: everything is new, so report nothing rather than every gap at once
+        return out
+    new = [k for k in gaps if k not in before]
+    out["closed"] = len(before - set(gaps))
+    # highest risk first, then by file, so the report reads like docs/TEST_GAPS.md
+    for k in sorted(new, key=lambda k: (-gaps[k]["weight"], gaps[k]["file"], k)):
+        out["findings"].append(finding("test_gaps", k, **gaps[k]))
+    return out
+
+
 CHECKS = {
     "unity_packages": check_unity_packages,
     "unity_editor": check_unity_editor,
@@ -463,6 +537,7 @@ CHECKS = {
     "npm_audit": check_npm_audit,
     "dependabot": check_dependabot,
     "obsolete_api": check_obsolete_api,
+    "test_gaps": check_test_gaps,
 }
 
 
