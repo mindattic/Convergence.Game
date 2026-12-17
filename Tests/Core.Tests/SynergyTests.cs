@@ -330,7 +330,10 @@ namespace Convergence.Tests
                 string key = string.Join("|", d.Brain, EnemyPlanner.TargetingOf(new Unit { Def = d, Team = Team.Enemy, LevelStats = d.BaseStats.Clone() }), d.MoveRange, d.AttackRange,
                     d.ChargeAbility, d.Trap, d.Trail, d.OnHitBuff, d.DeathBurst, string.Join(",", d.Abilities.OrderBy(x => x)),
                     // A death rule (the Bloated Drowner floods its tiles and hurries the tide, GG-T444) is a mechanic too.
-                    string.Join(",", d.OnDeathRule.Select(r => $"{r.Kind}:{r.State}")));
+                    string.Join(",", d.OnDeathRule.Select(r => $"{r.Kind}:{r.State}")),
+                    // So are a boss's phases (the Moor Captain rallies at half HP) and its walls (GG-T3292).
+                    string.Join(",", d.BossPhases.Select(b => $"{b.HpThreshold}:{b.PrefersCharge}:{b.OnEnterAbility}")),
+                    string.Join(",", d.Plates.Select(w => $"{w.Side}{w.Pips}{(w.Unyielding ? "u" : "")}")));
                 if (sig.TryGetValue(key, out var other) && other != fam) Assert.Fail($"{fam} plays exactly like {other}: {key}");
                 sig[key] = fam;
             }
