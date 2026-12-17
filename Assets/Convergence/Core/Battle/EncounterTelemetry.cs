@@ -26,8 +26,24 @@ namespace Convergence.Core.Battle
     /// <code>
     /// "plates": [{ "unitId": 7, "classId": "ceramicknight00", "platePipsMax": 11, "unyielding": false,
     ///              "stripped": { "strike:Dagger": 3, "shred": 1, "sunder:sundering_blow": 2, "shatter": 5 },
-    ///              "clangs": 0, "spill": 14, "actionsToBreak": 4 }]
+    ///              "clangs": 0, "spill": 14, "actionsToBreak": 4,
+    ///              "walls": [{ "side": "Front", "max": 5, "stripped": { "shatter": 5 }, "broken": true, "actionsToBreak": 4, "clangs": 0 },
+    ///                        { "side": "Left", "max": 3, "stripped": { "strike:Dagger": 3 }, "broken": true, "actionsToBreak": 1, "clangs": 0 },
+    ///                        { "side": "Right", "max": 3, "stripped": {}, "broken": false, "clangs": 0 }],
+    ///              "bodyHits": { "Back": 3, "Left": 1 }, "refusedSlides": 2, "knockbacksHeld": 1, "turns": 3 }]
     /// </code>
+    /// GG-T3295: per foe, <c>walls</c> lists each wall by its side relative to the foe's facing (Front/Right/Back/Left)
+    /// with its max pips, pips stripped by source (the same keys; there is no crack source yet), whether it broke, the party
+    /// actions from arrival to its break, and its clangs (from <see cref="PlateHitEvent.Side"/> and
+    /// <see cref="PlateBrokenEvent.Side"/>; a shatter counts through its Source Shatter hit). <c>bodyHits</c> counts the
+    /// party's landed hits on the body by the relative side they came from (the open side the party used, or a wall's side
+    /// once it broke; a breaking strike's spill is not a body hit), its facing tracked through
+    /// <see cref="FacingChangedEvent"/> and the striker's tile after the command. <c>refusedSlides</c> counts slides its
+    /// walls refused (<see cref="StepBlockedEvent"/> "plate" whose "walled" callout names another mover: a hero drag or a
+    /// pushback swap), <c>knockbacksHeld</c> the shoves its wall held (the callout names the foe itself), <c>turns</c> its
+    /// facing changes. The knobs these read against: classes.json <c>Plates</c> per side and BattleConfig's PlateFacing
+    /// weights (<see cref="BattleConfig.WallThreatTouching"/>, <see cref="BattleConfig.WallThreatNear"/>,
+    /// <see cref="BattleConfig.WallThreatTarget"/>).
     /// <c>stripped</c> counts pips knocked off by source (<see cref="PlateHitEvent.Source"/>: <c>strike:&lt;WeaponType&gt;</c>
     /// of the striker's weapon, <c>shred</c>, <c>sunder:&lt;abilityId&gt;</c>, <c>shatter</c>); <c>clangs</c> the blows an
     /// unyielding wall turned for 0; <c>spill</c> the damage that reached the body from strikes left over when a wall broke;
@@ -53,6 +69,8 @@ namespace Convergence.Core.Battle
         private readonly Dictionary<int, int> plateSince = new Dictionary<int, int>();
         private readonly Dictionary<int, string> weaponTypes = new Dictionary<int, string>();
         private (int unit, int attacker)? spillFrom;
+        private readonly Dictionary<int, Coord> facings = new Dictionary<int, Coord>();
+        private (int mover, Coord at)? refusal;
         private int currentWave;
         private string context;
         private bool built;
@@ -193,8 +211,11 @@ namespace Convergence.Core.Battle
             return Round(s);
         }
 
+        private BattleState lastState;
+
         private void Tally(IEnumerable<BattleEvent> events, BattleState state, double nowSeconds)
         {
+            lastState = state;
             int heroChain = 0, enemyChain = 0;
             foreach (var e in events)
             {
@@ -208,8 +229,26 @@ namespace Convergence.Core.Battle
                         break;
                     case PlateHitEvent ph: PlateHit(ph, state); break;
                     case PlateBrokenEvent pb:
-                        if (plates.TryGetValue(pb.UnitId, out var broke) && broke.ActionsToBreak == null && state.UnitById(pb.UnitId)?.HasPlate == false)
-                            broke.ActionsToBreak = (state.Results?.ActionsTaken ?? 0) - (plateSince.TryGetValue(pb.UnitId, out var since) ? since : 0);
+                        if (plates.TryGetValue(pb.UnitId, out var broke))
+                        {
+                            int taken = (state.Results?.ActionsTaken ?? 0) - (plateSince.TryGetValue(pb.UnitId, out var since) ? since : 0);
+                            if (broke.Walls.Find(w => w.Side == pb.Side) is WallTally bw && !bw.Broken) { bw.Broken = true; bw.ActionsToBreak = taken; }
+                            if (broke.ActionsToBreak == null && broke.Walls.All(w => w.Broken)) broke.ActionsToBreak = taken;
+                        }
+                        break;
+                    case FacingChangedEvent fc:
+                        if (plates.TryGetValue(fc.UnitId, out var turned)) { turned.Turns++; facings[fc.UnitId] = fc.Facing; }
+                        break;
+                    case StepBlockedEvent sb:
+                        refusal = sb.Reason == "plate" ? (sb.UnitId, sb.At) : ((int, Coord)?)null;
+                        break;
+                    case AnnounceEvent an when an.Id == "walled" && refusal is (int mover, Coord _):
+                        if (plates.TryGetValue(an.UnitId, out var walled))
+                        {
+                            if (an.UnitId == mover) walled.KnockbacksHeld++;
+                            else walled.RefusedSlides++;
+                        }
+                        refusal = null;
                         break;
                     case AbilityResolvedEvent ar: context = ar.AbilityId; break;
                     case AttackEvent at: context = at.IsSupport ? "support-attack" : "attack"; break;
@@ -289,8 +328,13 @@ namespace Convergence.Core.Battle
             foreach (var u in state.Units)
             {
                 if (u.Walls.Count == 0 || u.IsHero || plates.ContainsKey(u.Id)) continue;
-                plates[u.Id] = new PlateTally { UnitId = u.Id, ClassId = u.Def?.Id, PlatePipsMax = u.PlatePipsMax, Unyielding = u.Walls.Exists(w => w.Unyielding) };
+                plates[u.Id] = new PlateTally
+                {
+                    UnitId = u.Id, ClassId = u.Def?.Id, PlatePipsMax = u.PlatePipsMax, Unyielding = u.Walls.Exists(w => w.Unyielding),
+                    Walls = u.Walls.Select(w => new WallTally { Side = w.Side, Max = w.Max }).ToList(),
+                };
                 plateSince[u.Id] = state.Results?.ActionsTaken ?? 0;
+                facings[u.Id] = u.Facing;
             }
         }
 
@@ -302,8 +346,10 @@ namespace Convergence.Core.Battle
                 NotePlates(state);
                 if (!plates.TryGetValue(ph.UnitId, out t)) return;
             }
-            if (ph.Amount == 0) { t.Clangs++; return; }
+            var wall = t.Walls.Find(w => w.Side == ph.Side);
+            if (ph.Amount == 0) { t.Clangs++; if (wall != null) wall.Clangs++; return; }
             Add(t.Stripped, PlateSourceKey(ph), ph.Amount);
+            if (wall != null) Add(wall.Stripped, PlateSourceKey(ph), ph.Amount);
             if (ph.Source == PlateSource.Strike && ph.Left == 0 && ph.Strikes > ph.Amount) spillFrom = (ph.UnitId, ph.AttackerId);
         }
 
@@ -329,6 +375,7 @@ namespace Convergence.Core.Battle
                 if (d.Hit != HitKind.Miss && d.Amount > 0 && plates.TryGetValue(su, out var spilled)) spilled.Spill += d.Amount;
                 spillFrom = null;
             }
+            else BodyHit(d);
             if (d.Hit == HitKind.Miss || d.Amount <= 0) return;
             string key = context ?? "other";
             bool byHero = heroes.ContainsKey(d.SourceId);
@@ -351,6 +398,20 @@ namespace Convergence.Core.Battle
                 record.DamageTaken += d.Amount;
                 wave.DamageTaken += d.Amount;
             }
+        }
+
+        /// <summary>GG-T3295: a party hit that landed on a plated foe's body, by the side of the foe (relative to its facing
+        /// then) the striker stands on after the command.</summary>
+        private void BodyHit(DamagedEvent d)
+        {
+            if (d.Hit == HitKind.Miss || d.Amount <= 0 || !heroes.ContainsKey(d.SourceId) || !plates.TryGetValue(d.TargetId, out var t)) return;
+            var target = lastState?.UnitById(d.TargetId);
+            var src = lastState?.UnitById(d.SourceId);
+            if (target == null || src == null || src.Pos == target.Pos) return;
+            var facing = facings.TryGetValue(d.TargetId, out var f) ? f : target.Facing;
+            var edge = BattleRunner.SideOf(target, src, facing);
+            foreach (PlateSide side in Enum.GetValues(typeof(PlateSide)))
+                if (ArmorWalls.Edge(facing, side) == edge) { Add(t.BodyHits, side.ToString(), 1); return; }
         }
 
         private AbilityTally Ability(string key)
@@ -454,6 +515,29 @@ namespace Convergence.Core.Battle
         public int Spill;
         /// <summary>Party actions from its arrival until its last wall fell; null if it never broke.</summary>
         public int? ActionsToBreak;
+        /// <summary>GG-T3295: each wall by its side relative to the foe's facing.</summary>
+        public List<WallTally> Walls = new List<WallTally>();
+        /// <summary>GG-T3295: the party's landed body hits by the relative side they came from.</summary>
+        public Dictionary<string, int> BodyHits = new Dictionary<string, int>();
+        /// <summary>GG-T3295: slides its walls refused (a hero drag, a pushback swap).</summary>
+        public int RefusedSlides;
+        /// <summary>GG-T3295: shoves a standing wall held.</summary>
+        public int KnockbacksHeld;
+        /// <summary>GG-T3295: facing changes (<see cref="FacingChangedEvent"/>).</summary>
+        public int Turns;
+    }
+
+    /// <summary>GG-T3295: one wall of a plated foe over the battle.</summary>
+    public sealed class WallTally
+    {
+        public PlateSide Side;
+        public int Max;
+        /// <summary>Pips knocked off by source key.</summary>
+        public Dictionary<string, int> Stripped = new Dictionary<string, int>();
+        public bool Broken;
+        /// <summary>Party actions from the foe's arrival until this wall broke; null while it stands.</summary>
+        public int? ActionsToBreak;
+        public int Clangs;
     }
 
     public sealed class WaveTally

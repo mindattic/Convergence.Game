@@ -9,7 +9,7 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>GG-T3233: the encounter record's <c>plates</c> block says what broke each plated foe's plate and how fast;
-    /// a battle with no plate writes no block.</summary>
+    /// a battle with no plate writes no block. GG-T3295: per wall by relative side, body hits by side, refused slides.</summary>
     public class EncounterTelemetryTests
     {
         private static ContentDb Plated(int pips)
@@ -73,7 +73,68 @@ namespace Convergence.Tests
             var record = t.Build(s, 2);
             Assert.That(record.Plates, Is.Null);
             Assert.That(record.Party.All(h => h.WeaponType == null), Is.True);
-            Assert.That(Newtonsoft.Json.JsonConvert.SerializeObject(record, new Newtonsoft.Json.JsonSerializerSettings { NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore }), Does.Not.Contain("Plates"));
+            string json = Newtonsoft.Json.JsonConvert.SerializeObject(record, new Newtonsoft.Json.JsonSerializerSettings { NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore });
+            Assert.That(json, Does.Not.Contain("Plates"));
+            Assert.That(json, Does.Not.Contain("Walls"));
+        }
+
+        // ── GG-T3295: per side ──
+
+        /// <summary>The goblin at (2,3) faces +Y with the given walls: its Front edge is (2,4), Left (3,3), Right (1,3), Back (2,2).</summary>
+        private static (BattleState s, EncounterTelemetry t, Unit gob) Walled(ContentDb db, PlateDef[] walls, params (string cls, int x, int y)[] heroes)
+        {
+            db.Classes["goblin"].Plates = walls.ToList();
+            var (s, initial) = Battle(db, Stage(("goblin", 2, 3), ("tank", 0, 0)), heroes);
+            var gob = s.Units.Single(u => u.Def.Id == "goblin");
+            gob.Facing = new Coord(0, 1);
+            return (s, new EncounterTelemetry(db, null, s, initial, null, 0), gob);
+        }
+
+        private static PlateDef W(PlateSide side, int pips) => new PlateDef { Side = side, Pips = pips };
+
+        [Test]
+        public void A_left_flank_dagger_break_records_the_left_wall_stripped_by_strike_dagger_in_one_action()
+        {
+            var db = Plated(0);
+            var (s, t, gob) = Walled(db, new[] { W(PlateSide.Front, 3), W(PlateSide.Left, 3) }, ("knight", 3, 3), ("cleric", 1, 0));
+            Hero(s, "knight").WeaponId = "test_dagger";
+            t = new EncounterTelemetry(db, null, s, new List<BattleEvent>(), null, 0); // the dagger is in hand at the start
+            var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((1, 1), (1, 2), (1, 3)) });
+            t.Observe(ev, s, 1);
+            var plate = t.Build(s, 2).Plates.Single(p => p.UnitId == gob.Id);
+            var left = plate.Walls.Single(w => w.Side == PlateSide.Left);
+            Assert.That(left.Max, Is.EqualTo(3));
+            Assert.That(left.Stripped["strike:Dagger"], Is.EqualTo(3));
+            Assert.That(left.Broken, Is.True);
+            Assert.That(left.ActionsToBreak, Is.EqualTo(1));
+            var front = plate.Walls.Single(w => w.Side == PlateSide.Front);
+            Assert.That(front.Broken, Is.False);
+            Assert.That(front.Stripped, Is.Empty);
+            Assert.That(plate.ActionsToBreak, Is.Null, "the front still stands");
+            Assert.That(plate.BodyHits.TryGetValue("Right", out var right) ? right : 0, Is.GreaterThan(0), "the cleric came in from the open right");
+        }
+
+        [Test]
+        public void A_hit_from_behind_counts_a_back_body_hit()
+        {
+            var (s, t, gob) = Walled(Plated(0), new[] { W(PlateSide.Front, 3) }, ("knight", 2, 2), ("cleric", 3, 4));
+            var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((2, 4)) });
+            t.Observe(ev, s, 1);
+            var plate = t.Build(s, 2).Plates.Single(p => p.UnitId == gob.Id);
+            Assert.That(plate.BodyHits["Back"], Is.GreaterThanOrEqualTo(1));
+            Assert.That(plate.BodyHits.ContainsKey("Front"), Is.False, "the front blow met the wall");
+        }
+
+        [Test]
+        public void A_refused_drag_counts_one_refused_slide()
+        {
+            var (s, t, gob) = Walled(Plated(0), new[] { W(PlateSide.Front, 3) }, ("knight", 5, 7), ("cleric", 2, 5));
+            var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((2, 4), (2, 3)) });
+            Assert.That(ev.Any(e => e is StepBlockedEvent b && b.Reason == "plate"), Is.True);
+            t.Observe(ev, s, 1);
+            var plate = t.Build(s, 2).Plates.Single(p => p.UnitId == gob.Id);
+            Assert.That(plate.RefusedSlides, Is.EqualTo(1));
+            Assert.That(plate.KnockbacksHeld, Is.EqualTo(0));
         }
     }
 }
