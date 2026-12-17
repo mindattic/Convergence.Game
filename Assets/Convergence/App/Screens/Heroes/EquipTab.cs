@@ -103,6 +103,9 @@ namespace Convergence.App
                 if (!string.IsNullOrEmpty(thenItem?.PassiveName) && thenId != curId)
                     GlossaryText.Create(UiText.Get("equip/then", ("name", thenItem.PassiveName), ("text", thenItem.PassiveDescription)), "kit-text gold", cmp);
             }
+            // GG-T3231: the moves a piece grants while worn, the worn one's dim and the previewed one's gold, as with passives.
+            ItemUi.Grants(cmp, curItem, C, "dim");
+            if (thenId != curId) ItemUi.Grants(cmp, thenItem, C, "gold");
             // GG-T179: the worn piece's armor enchant goes with it if it's swapped out.
             if (h.Armor.TryGetValue(slot, out var cur) && ArmorEnchanting.PassiveOf(C, cur.Enchant) is AbilityDef ench)
                 GlossaryText.Create(UiText.Get("equip/enchanted", ("name", ench.Name), ("text", ench.Description)), "kit-text gold", RowIcon.Line("itemcat-enchanted", cmp));

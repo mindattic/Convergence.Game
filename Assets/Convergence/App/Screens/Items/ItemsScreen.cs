@@ -87,6 +87,7 @@ namespace Convergence.App
             if (st.Length > 0) GlossaryText.Create(st, "kit-text gold", w);
             // GG-T301: a Tome names the passive it teaches as its generated rule sentence.
             if (RewardCatalog.TaughtBy(c, i) is AbilityDef taught) GlossaryText.Create(TomeUi.Sentence(c, taught), "kit-text gold", w);
+            Grants(w, i, c, "gold");
             var set = c?.TryArmorSetOf(i.Id);
             if (set != null)
             {
@@ -94,6 +95,22 @@ namespace Convergence.App
                 foreach (var b in set.Bonuses) Ui.Para(UiText.Get("items/set-tier", ("n", b.Pieces), ("text", ArmorSets.Describe(b, c))), w, "dim");
             }
             WhereToFarm(w, i, c);
+        }
+
+        /// <summary>GG-T3231: "Grants: Sundering Blow", one line per ability a piece of gear gives while worn
+        /// (<see cref="AbilitySources.Granted"/>: its weapon type's grants, then its own). A tap reads the ability's card,
+        /// which names the piece it comes from. A piece that grants nothing shows nothing.</summary>
+        public static void Grants(VisualElement w, ItemDef i, ContentDb c, string tone = null)
+        {
+            if (i == null || c == null || i.Type != ItemType.Equipment) return;
+            foreach (var id in AbilitySources.Granted(c, i))
+            {
+                if (!(c.TryAbility(id) is AbilityDef a)) continue;
+                var line = Ui.Caption(UiText.Get("equip/grants", ("name", a.Name)), w, tone);
+                line.name = "grants-" + a.Id;
+                line.style.whiteSpace = WhiteSpace.Normal;
+                InspectCard.Attach(line, body => InspectCard.Ability(body, a, note: UiText.Get("abilities/gear-from", ("item", i.Name))), tap: true);
+            }
         }
 
         /// <summary>GG-T2626: for an item some campaign stage's foes drop (<see cref="RequestCatalog.Drops"/>), "Where to
