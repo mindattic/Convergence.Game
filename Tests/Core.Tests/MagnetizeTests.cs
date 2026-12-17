@@ -116,9 +116,9 @@ namespace Convergence.Tests
             Assert.That(SwungTo(ev, left), Is.EqualTo(new Coord(1, 0)), "the plate still swings to the tile");
             Assert.That(SwungTo(ev, right), Is.EqualTo(new Coord(-1, 0)));
 
-            // Floating lifts the Heavy one; a Rooted one holds and still turns.
+            // Floating lifts the Heavy one; a Rooted one holds and still turns (rooted only: GG-T859, roots find no ground
+            // under a floater).
             left.Buffs.Add(new BuffInstance { Def = s.Content.Buffs["floating"], Remaining = 3 });
-            right.Buffs.Add(new BuffInstance { Def = s.Content.Buffs["floating"], Remaining = 3 });
             right.Buffs.Add(new BuffInstance { Def = s.Content.Buffs["rooted"], Remaining = 3 });
             right.Facing = new Coord(0, 1);
             var mage = Hero(s, "mage");
