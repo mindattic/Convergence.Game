@@ -138,14 +138,16 @@ namespace Convergence.Tests
             s.Timeline.RemoveAll(e => e.Kind == TimelineKind.Cast);
             var cast = Charge(s, gremlin);
             int before = cast.RemainingTicks;
+            var clock = s.Clock;
             var ev = Pulse(s, new Coord(2, 3));
+            int passed = (int)(s.Clock - clock); // the clock runs on to the next actor after the knight's pulse
             int slip = Formulas.SecondsToTicks(s.Content.TryAbility("emp").CastStagger);
             var st = ev.OfType<CastStaggeredEvent>().SingleOrDefault(x => x.CasterId == gremlin.Id);
             Assert.That(st, Is.Not.Null, "the gremlin's charge slips");
             Assert.That(st.DelayTicks, Is.EqualTo(slip));
             Assert.That(st.Resisted, Is.False, "no Wisdom shrug");
             Assert.That(s.Timeline.Contains(cast), Is.True, "slipped, not cancelled");
-            Assert.That(cast.RemainingTicks, Is.EqualTo(before + slip));
+            Assert.That(cast.RemainingTicks, Is.EqualTo(before + slip - passed));
             Assert.That(ev.OfType<CastStaggeredEvent>().Any(x => x.CasterId == Foe(s, "witch").Id), Is.False, "the witch is no machine");
         }
 

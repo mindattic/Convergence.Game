@@ -3907,7 +3907,7 @@
  {
   "Id": "technician_emp",
   "Name": "EMP Pulse",
-  "Description": "A burst of static over a 3x3 area that touches only tech foes (gremlins, cyber zombies, mecha, prototypes): each is [Silenced] and its charging cast slips 1.5 s, cancelled if that runs it past its own length. Every [hidden] [mine] in the burst shows, and every mine in it is set off. The answer to sappers and machines.",
+  "Description": "A burst of static over a 3x3 area that touches only tech foes (gremlins, cyber zombies, mecha, prototypes): each is [Silenced] and its charging cast slips 1.5 s (a [Stagger]; it still goes off). Every [hidden] [mine] in the burst shows, and every mine in it is set off. The answer to sappers and machines.",
   "Kind": "Spell",
   "Requires": { "Intelligence": 4 },
   "Cost": 2,
