@@ -623,7 +623,6 @@ namespace Convergence.Tests
         public void Spells_never_miss_and_can_crit_for_a_bonus_orb()
         {
             var db = Mini();
-            db.Classes["mage"].BaseStats.Luck = 200;
             int crits = 0, misses = 0;
             for (int seed = 1; seed <= 60; seed++)
             {
@@ -631,6 +630,7 @@ namespace Convergence.Tests
                 setup.Party.Add(new HeroSpec { ClassId = "mage", Start = new Coord(4, 7), Bar = new List<string> { "fireball" } });
                 setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(5, 7) });
                 var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
+                Hero(s, "mage").GearStats.Luck = 200; // Luck is level plus gear, never the class's (GG-T1028)
                 GrantAbilityCurrency(s, 2);
                 var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = Hero(s, "mage").Id, Slot = 0, Target = new Coord(2, 2) });
                 var d = ev.OfType<DamagedEvent>().First(x => x.SourceId == Hero(s, "mage").Id);

@@ -413,6 +413,8 @@ namespace Convergence.Tests
         {
             var db = Mini();
             var (s, _) = Battle(db, Stage(("goblin", 3, 3), ("goblin", 4, 3)), ("cleric", 2, 3), ("knight", 5, 3));
+            var foe = At(s, 3, 3);
+            foe.MaxHp = foe.Hp = 500; // a Mini goblin falls to the knight's first blow, and the cleric must strike too
             if (charge > 0) { s.Amplifier = new Coord(4, 4); s.AmplifierCharge = charge; }
             var knight = Hero(s, "knight");
             var cleric = Hero(s, "cleric");

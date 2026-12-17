@@ -32,6 +32,9 @@ namespace Convergence.Tests
         public void Soulfire_catches_every_hero_in_the_three_by_three()
         {
             var (s, _) = Battle(Real, Stage(("lich", 2, 0)), ("paladin", 2, 6), ("cleric", 3, 6), ("barbarian", 5, 2));
+            // The lich goes for the weakest hero; heroes open on equal HP (GG-T1059), so wound the cleric to aim it at the pair.
+            var cleric = s.Units.Single(u => u.Def.Id == "cleric");
+            cleric.Hp = cleric.MaxHp / 2;
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_soulfire") && !s.IsOver; i++)
                 seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
