@@ -22,8 +22,9 @@ launch flag), so `tools/scenario.py` opens rooms without touching the device's D
 | Room | Ticket | What it is for |
 | --- | --- | --- |
 | `lab:empty` | GG-T3348 | The bare frame: a seeded board whose tiles flash on a tap, the dial panel, the readouts. Each new room starts as a copy. |
+| `lab:turn` | GG-T3351 | 3 heroes vs 3 foes under either arm (Today / Momentum): taps and seconds per party turn, latency, the Momentum dials. See [Turn Lab](#turn-lab). |
 
-Planned: Hit Lab (GG-T3349), Turn Lab (GG-T3351), Grid Lab (GG-T3381) and Reveal Lab
+Planned: Hit Lab (GG-T3349), Grid Lab (GG-T3381) and Reveal Lab
 (GG-T3405). To add a room, subclass `LabRoom` and add one line to `LabRooms.Rooms`.
 
 ## The room frame
@@ -83,8 +84,9 @@ use **a dev-only override table read only in labs**. They do not use `CONVERGENC
   `FeelDials.RestoreCore()` puts back the values the fields held before. Outside a lab, the engine always plays the
   shipped numbers, even on a device with tuned dials.
 - A Core dial needs a field that is `static` and neither `const` nor `readonly`, of type float, int or bool. The
-  Momentum constants (`AbilityCurrencySegments`, `WeakHitCharge` and the rest) are `const` today. Turn one into a
-  `static` field in the ticket that first tunes it (the Turn Lab), as GG-T306 did for the pushback numbers.
+  Momentum numbers became `static` fields in the Turn Lab (GG-T3351), as GG-T306 did for the pushback numbers;
+  `AbilityCurrencySegmentPoints` stays a `const` (it is also the 100-point grant unit) and `MaxAbilityCurrencyCost` now
+  follows `AbilityCurrencySegments`.
 
 ## Side-by-side replay
 
@@ -107,6 +109,47 @@ other. An arm is an action economy (`--arms Today,SharedBar`, SharedBar being Mo
   (every pair, one row each) and `side-by-side.mp4` when ffmpeg is on PATH.
 - `--dry-run` prints each arm and the frames it would take and launches nothing. A real run launches a player, so it
   is the owner's to run (or a scenario run the owner asks for).
+
+## Turn Lab
+
+    python tools/scenario.py lab:turn
+
+`lab:turn` (`App/Dev/Lab/TurnLabRoom.cs`) compares the two arms of the action economy on one fixed battle. The board
+previews it: the three foes on the top row, the three heroes on the bottom one.
+
+- **The battle.** `TurnLab.Setup`: the save's first three heroes, built by `BattleFactory` as a real battle builds them,
+  against the first campaign wave that fields three foes at once (its first three), on a one-wave copy of that stage
+  (`lab-turn`, in memory only) at its recommended level, seed 3351. No wanderer, bounty, shard, carried mana, guest or
+  recruitable, so only the arm and the dials change between Plays. It never touches the save.
+- **Arm.** Today or Momentum (`ActionEconomy.SharedBar`), the same Developer setting as Settings > Developer > Action
+  economy. **Play** opens the battle under the arm shown in gold.
+- **Overlay.** The battle carries a readout at its top left: the arm and its running averages, the open turn's taps,
+  seconds and actions, the bar (Momentum as `segments / of (+points)`, Today as mana points), the latency, and the
+  "Turn continues" cue.
+- **What counts.** A party turn starts on the first frame the player may command after the battle opens or a turn
+  boundary passes, and ends at its last action (`BattleResults.ActionsTaken`), so the foes' playback after it is not the
+  player's time. Its taps are the pointer-downs on the battle screen between the two; a turn with no action is not
+  counted. The latency is pointer-down to the end of the first frame drawn after it, every tap in the battle.
+- **Stats.** Taps and seconds per turn and the latency, per arm, kept while the app runs; **Clear stats** zeroes them.
+  The room's own Reset rebuilds the preview board only.
+
+| Dial | Kind | Range (step) | Shipped | Drives |
+| --- | --- | --- | --- | --- |
+| `core.momentum-segments` | Core | 4 to 24 (1) | `BattleConfig.AbilityCurrencySegments` 12 | Segments in the bar; also the price cap. |
+| `core.momentum-start` | Core | 0 to 12 (1) | `BattleConfig.AbilityCurrencyStartSegments` 1 | Segments a battle opens with. |
+| `core.momentum-pincer` | Core | 0 to 4 (0.1) | `BattleConfig.AbilityCurrencyPincerChargeScale` 1 | Scale on a pincer's charge under Momentum. |
+| `core.momentum-kill` | Core | 0 to 200 (5) | `BattleConfig.AbilityCurrencyKillCharge` 15 | Points a kill pays under Momentum (Today keeps `KillCharge`). |
+| `core.momentum-weak-hit` | Core | 0 to 200 (5) | `BattleConfig.WeakHitCharge` 50 | Points a weak hit pays (Momentum only). |
+| `core.momentum-guard` | Core | 0 to 5 (0.1) | `BattleConfig.AbilityCurrencyGuardChargeScale` 1 | Scale on what Guard banks under Momentum. |
+| `core.momentum-cost-skill` / `-spell` / `-item` | Core | 0 to 12 (1) | `BattleConfig.AbilityCurrencyCost{Skill,Spell,Item}` 0 | A flat price per kind; 0 keeps each ability's content price. |
+| `momentum.turn-continues` | Presentation | 0.1 to 2 (0.05) | `MomentumTiming.TurnContinuesCueSeconds` 0.6 | How long the "turn continues" cue holds. |
+| `momentum.segment-fill` | Presentation | 0.05 to 1.5 (0.05) | `MomentumTiming.SegmentFillSeconds` 0.25 | Seconds a gain takes to fill in. |
+| `momentum.segment-drain` | Presentation | 0.05 to 1.5 (0.05) | `MomentumTiming.SegmentDrainSeconds` 0.7 | Seconds a spend takes to drain out. |
+
+The Core dials reach the engine through `TurnRules.EarnedCharge` and `TurnRules.AbilityCurrencyPrice`, and change
+nothing at their shipped values or under Today. A Core dial applies to the next Play (the bar's segments and start are
+read when a battle opens). The `momentum.*` dials drive the lab's readout now; the segmented bar (GG-T3358) reads the
+same ones. Core.Tests `MomentumDialTests` cover the dials' reach.
 
 ## Ticking "tuned in lab, owner signed off"
 
