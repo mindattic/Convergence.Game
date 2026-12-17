@@ -124,6 +124,10 @@ namespace Convergence.Meta
         /// higher-rarity inputs — e.g. a Pure Slime Gel in place of a plain one brews a Greater Healing Potion.</summary>
         public static bool HasPotencyInputs(SaveData s, RecipeDef r) => r.PotencyResult != null && HasInputs(s, r, r.PotencyInputs);
 
+        /// <summary>GG-T3087: the balance <c>craft.station</c> of a recipe (an Alchemy recipe is a brew).</summary>
+        static string CraftStationId(RecipeDef r) =>
+            r.Station == CraftStation.Forge ? "forge" : r.Station == CraftStation.Enchant ? "enchant" : "brew";
+
         public static Result Craft(ContentDb c, SaveData s, RecipeDef r, bool potency = false, Rng rng = null, bool lucky = false)
         {
             if (!IsUnlocked(s, r)) return Result.Fail(c.Ui("result/requires", ("rank", StationProgress.TierName(r.Tier))));
@@ -145,6 +149,7 @@ namespace Convergence.Meta
             float masterworkChance = MasterworkChance(c, s, lucky);
             if (lucky && !DiamondExchange.Pay(c, s, LuckyDiamondCost, r.Gold).Ok) return Result.Fail(c.Ui("result/shards-short-lucky", ("shards", ShardText.Plural)));
             s.Gold -= r.Gold;
+            BalanceLog.GoldSpent(c, s, r.Gold, "craft", r.Id);
             foreach (var ic in inputs) s.AddItem(ic.Item, -ic.Count);
             if (r.BaseItem != null) s.AddItem(r.BaseItem, -1);
             s.AddItem(result.Id, resultCount);
@@ -162,6 +167,14 @@ namespace Convergence.Meta
                     if (!s.Worn.TryGetValue(result.Id, out var list)) s.Worn[result.Id] = list = new List<WornGear>();
                     list.Add(new WornGear { Durability = durability, Repairs = 0, Mastery = mastery });
                 }
+            }
+            if (BalanceLog.Enabled)
+            {
+                var used = new Dictionary<string, int>();
+                foreach (var ic in inputs) { used.TryGetValue(ic.Item, out var n); used[ic.Item] = n + ic.Count; }
+                if (r.BaseItem != null) { used.TryGetValue(r.BaseItem, out var n); used[r.BaseItem] = n + 1; }
+                BalanceLog.Craft(c, s, CraftStationId(r), r.Id, result.Id, resultCount, r.Tier, used, r.Gold,
+                    lucky ? LuckyDiamondCost : 0, potency, lucky, masterwork);
             }
             if (lucky && !masterwork) return Result.Success(c.Ui("result/made-unlucky", ("name", result.Name), ("shards", ShardText.Plural)));
             return Result.Success(c.Ui(masterwork ? "result/made-masterwork" : "result/made", ("name", result.Name)));

@@ -49,7 +49,7 @@ namespace Convergence.Meta
         public static Result Buy(ContentDb c, SaveData s, SettlementVendorDef vendor, Dictionary<string, int> cart)
         {
             if (vendor == null || cart == null) return Result.Fail(c.Ui("result/no-one-here-sells-that"));
-            return Shop.BuyLines(c, s, cart, c.Ui("result/no-one-here-sells-that"), i => Sells(c, vendor, i) ? null : c.Ui("result/no-one-here-sells-that"));
+            return Shop.BuyLines(c, s, cart, c.Ui("result/no-one-here-sells-that"), i => Sells(c, vendor, i) ? null : c.Ui("result/no-one-here-sells-that"), vendor: vendor.Id);
         }
 
         /// <summary>The vendor's shown name: its Name when it is already words, else its Role made readable (the Prose

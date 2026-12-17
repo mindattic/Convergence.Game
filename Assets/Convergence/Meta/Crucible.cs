@@ -186,11 +186,11 @@ namespace Convergence.Meta
             foreach (var kv in r.ItemsConsumed) s.AddItem(kv.Key, -kv.Value);
             foreach (var id in r.Seen) BattleFactory.Entry(s, id).Seen = true;
 
-            BattleFactory.PayCoins(s, rep, r.Coins);
+            BattleFactory.PayCoins(c, s, rep, r.Coins, "battle", battle.Stage.Id);
             BattleFactory.GrantItems(c, s, rep, r.Items);
             foreach (var kv in r.Kills) BattleFactory.Entry(s, kv.Key).Defeated += kv.Value;
 
-            BattleFactory.GrantXp(s, battle, r, rep, catchUp: false);
+            BattleFactory.GrantXp(s, battle, r, rep, catchUp: false, source: "crucible", c: c);
             foreach (var u in battle.Units.Where(u => u.IsHero && !u.IsGuest && !u.IsVisitor))
                 if (s.Hero(u.Def.Id) is HeroSave h) BattleFactory.SyncGear(s, h, u, r);
             BattleFactory.KeepBrokenFragments(s, r);

@@ -70,7 +70,7 @@ namespace Convergence.Meta
             if (c == null || s == null || cart == null) return Result.Fail(c.Ui("result/nothing-to-buy"));
             var stock = Stock(c, s, station);
             string none = c.Ui("restock/none", ("vendor", VendorName(c, station)));
-            return Shop.BuyLines(c, s, cart, none, i => stock.Contains(i) ? null : none);
+            return Shop.BuyLines(c, s, cart, none, i => stock.Contains(i) ? null : none, vendor: "caravan:" + station.ToString().ToLowerInvariant());
         }
 
         /// <summary>GG-T2965: the station vendor's Buy row caption (<see cref="VendorMenuSpec.BuyCaption"/>), or null while

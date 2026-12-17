@@ -94,6 +94,7 @@ namespace Convergence.Meta
             if (Pending(s, kind) != null) return Result.Fail(c.Ui("result/already-under-way"));
             int cost = Cost(kind, s);
             if (Purse.Pay(c, s, cost) is var paid && !paid.Ok) return paid;
+            BalanceLog.GoldSpent(c, s, cost, kind == PaywallKind.Summon ? "summon" : "paywall", kind == PaywallKind.Summon ? arg : kind.ToString());
             job = new PaywallJob { Kind = kind, Arg = arg, StartedUtc = now, Seconds = Duration(kind, s), Paid = cost };
             s.Jobs.Add(job);
             return Result.Success();
@@ -120,7 +121,7 @@ namespace Convergence.Meta
             {
                 case PaywallKind.Summon:
                     if (job.Batch != null) return Gacha.Land(c, s, job);
-                    var arrived = Summon.Arrive(c, s, job.Arg);
+                    var arrived = Summon.Arrive(c, s, job.Arg, job.Tickets > 0 ? "ticket" : "gold", job.Paid, job.Diamonds, job.Tickets, (int)job.Seconds);
                     // A fizzled draw gives its whole Diamond price back as Diamonds, however it was paid (GG-T455: any gold
                     // part was exchanged into Diamonds on the way in).
                     if (!arrived.Ok && job.Tickets > 0) SummonTickets.Earn(s, job.Tickets);
@@ -129,6 +130,7 @@ namespace Convergence.Meta
                     else if (!arrived.Ok && job.Paid > 0)
                     {
                         s.Gold += job.Paid;
+                        BalanceLog.GoldEarned(c, s, job.Paid, "refund", job.Arg);
                         return Result.Fail(c.Ui("paywall/refunded", ("why", arrived.Message ?? c.Ui("paywall/fizzled")), ("gold", PlayerFormat.Count(job.Paid))));
                     }
                     return arrived;
@@ -137,6 +139,7 @@ namespace Convergence.Meta
                     // Retired (GG-T455): an old save's pending one-shard purchase is refunded in full; the exchange
                     // sells them now, at a far better rate for the same gold.
                     s.Gold += job.Paid;
+                    BalanceLog.GoldEarned(c, s, job.Paid, "refund", job.Kind.ToString());
                     return Result.Success(c.Ui("paywall/lucky-refunded", ("short", ShardText.Name), ("gold", PlayerFormat.Count(job.Paid)),
                         ("shards", ShardText.Plural), ("store", ShardText.Store)));
                 default: return Result.Success();

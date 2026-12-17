@@ -215,6 +215,7 @@ namespace Convergence.Meta
             if (lost.Count > 0 && !unequipUnusable)
                 return Result.Fail(c.Ui("result/respec-gear-lost", ("list", string.Join(", ", lost.Select(g => c.ItemName(g.ItemId))))));
             s.Gold -= cost;
+            BalanceLog.GoldSpent(c, s, cost, "skillhex", h.ClassId);
             var forget = RespecForgets(c, h);
             var gone = new HashSet<string>(refunded.Select(Key));
             h.HexNodes.RemoveAll(gone.Contains);

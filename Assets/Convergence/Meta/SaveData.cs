@@ -250,6 +250,9 @@ namespace Convergence.Meta
         public int Hungry;
         /// <summary>Hunts taken per region, keyed by region id (<see cref="LibraryBattles"/>).</summary>
         public Dictionary<string, int> HuntCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>GG-T3087: battles fought per stage id, every outcome, this one included (<see cref="BattleFactory.CountAttempt"/>):
+        /// the balance <c>stage.result.attempt</c> (docs/BALANCE_DATA.md), so first-try win rate survives a relaunch.</summary>
+        public Dictionary<string, int> StageAttempts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.</summary>
         public bool Camped = true;
         /// <summary>GG-T1785, GG-T1927: the party mana pool's points after the last battle won on the road (§3.1.0); they start

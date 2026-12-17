@@ -345,6 +345,8 @@ namespace Convergence.Meta
                     int delta = e.Amount < 0 ? -Math.Min(s.Gold, -e.Amount) : e.Amount; // never below zero
                     s.Gold += delta;
                     if (delta > 0) s.LifetimeCoins += delta;
+                    if (delta > 0) BalanceLog.GoldEarned(c, s, delta, "dialogue", dialogueId);
+                    else BalanceLog.GoldSpent(c, s, -delta, "dialogue", dialogueId);
                     return delta == 0 ? null : (delta > 0 ? $"+{delta} G" : $"{delta} G");
                 }
                 case DialogueEffectType.GrantItem:

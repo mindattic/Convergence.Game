@@ -36,8 +36,10 @@ namespace Convergence.Meta
         {
             var ok = CanRecruit(c, s, classId);
             if (!ok.Ok) return ok;
-            s.Gold -= Price(c, s);
-            return Arrive(c, s, classId);
+            int price = Price(c, s);
+            s.Gold -= price;
+            BalanceLog.GoldSpent(c, s, price, "summon", classId);
+            return Arrive(c, s, classId, "gold", gold: price);
         }
 
         /// <summary>The player's path: pays and starts the summoning job; <see cref="Paywall.Finish"/> brings the hero.</summary>
@@ -48,11 +50,14 @@ namespace Convergence.Meta
             return ok.Ok ? Paywall.Start(c, s, PaywallKind.Summon, classId, now, out job) : ok;
         }
 
-        internal static Result Arrive(ContentDb c, SaveData s, string classId)
+        /// <summary>A summoned hero arrives. GG-T3087: <paramref name="method"/> and the costs go on the balance <c>summon</c>.</summary>
+        internal static Result Arrive(ContentDb c, SaveData s, string classId, string method = "gold", int gold = 0, int shards = 0,
+            int tickets = 0, int waitSeconds = 0)
         {
             if (c.TryClass(classId) == null || s.Hero(classId) != null) return Result.Fail(c.Ui("result/the-summoning-fizzles"));
             s.Recruits++;
             Join(c, s, classId);
+            BalanceLog.Summon(c, s, classId, method, gold, shards, tickets, waitSeconds);
             return Result.Success(c.Ui("variant/joins", ("name", c.Class(classId).Name)));
         }
 

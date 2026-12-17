@@ -237,7 +237,7 @@ namespace Convergence.Meta
                         : c.Ui("result/pull-fragments", ("name", name), ("n", fragments), ("fragments", TicketText.Fragments)));
                     continue;
                 }
-                var arrived = Summon.Arrive(c, s, id);
+                var arrived = Summon.Arrive(c, s, id, i < job.TicketPulls ? "ticket" : "draw", waitSeconds: (int)job.Seconds);
                 if (arrived.Ok) { lines.Add(arrived.Message); continue; }
                 if (i < job.TicketPulls)
                 {

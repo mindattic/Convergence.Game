@@ -118,6 +118,7 @@ namespace Convergence.Meta
             paid = Quote(s, price);
             if (paid.diamonds > 0) Add(s, -paid.diamonds);
             s.Gold -= paid.gold;
+            BalanceLog.GoldSpent(c, s, paid.gold, "exchange");
             return Result.Success();
         }
 
@@ -144,6 +145,7 @@ namespace Convergence.Meta
             long gold = GoldForLong(diamonds);
             if (diamonds > MaxBuy(c, s)) return Result.Fail(c.Ui("result/gold-short-for", ("gold", PlayerFormat.Count(gold)), ("amount", ShardText.Of(diamonds))));
             s.Gold -= (int)gold;
+            BalanceLog.GoldSpent(c, s, (int)gold, "exchange", "shards");
             Add(s, diamonds);
             return Result.Success(c.Ui("result/exchanged", ("gold", PlayerFormat.Count(gold)), ("amount", ShardText.Of(diamonds))));
         }

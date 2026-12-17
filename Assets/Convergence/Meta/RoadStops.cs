@@ -100,6 +100,7 @@ namespace Convergence.Meta
                     p.Kind = RoadDotKind.Treasure;
                     Treasure(c, region, dot, p);
                     s.Gold += p.Gold;
+                    BalanceLog.GoldEarned(c, s, p.Gold, "road", dot.Id, region.Id);
                     foreach (var it in p.Items) s.AddItem(it.Item, it.Count);
                     st.Paid.Add(dot.Id);
                     canFind = true;
@@ -123,7 +124,7 @@ namespace Convergence.Meta
                 case RoadDotKind.Gather:
                 case RoadDotKind.Grind:
                     if (st.Harvested.TryGetValue(dot.Id, out int last) && step - last < RegrowSteps) { p.Regrowing = true; break; }
-                    bool paid = dot.Kind == RoadDotKind.Gather ? Gather(c, s, region, dot, last, p) : Grind(s, p);
+                    bool paid = dot.Kind == RoadDotKind.Gather ? Gather(c, s, region, dot, last, p) : Grind(c, s, region.Id, p);
                     if (paid)
                     {
                         p.Kind = dot.Kind;
@@ -182,6 +183,7 @@ namespace Convergence.Meta
                 Treasure(c, region, dot, p);
                 p.Gold = Math.Max(1, p.Gold / 2); // a cache, not a chest
                 s.Gold += p.Gold;
+                BalanceLog.GoldEarned(c, s, p.Gold, "road", dot.Id, region.Id);
                 foreach (var it in p.Items) s.AddItem(it.Item, it.Count);
             }
             else if (roll < ExploreFindChance + ExploreSkillChance)
@@ -241,7 +243,7 @@ namespace Convergence.Meta
             return true;
         }
 
-        private static bool Grind(SaveData s, RoadPayout p)
+        private static bool Grind(ContentDb c, SaveData s, string regionId, RoadPayout p)
         {
             bool any = false;
             foreach (var hid in s.Party)
@@ -249,7 +251,7 @@ namespace Convergence.Meta
                 var h = s.Hero(hid);
                 if (h == null) continue;
                 any = true;
-                var (before, after) = Progression.GrantXp(h, GrindXp);
+                var (before, after) = BalanceLog.GrantXp(c, s, h, GrindXp, GrindXp, "grind", regionId);
                 if (after > before) p.LevelUps.Add((h.ClassId, before, after));
             }
             if (any) p.XpEach = GrindXp;

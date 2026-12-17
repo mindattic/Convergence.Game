@@ -33,6 +33,7 @@ namespace Convergence.Meta
             var next = NextLevel(c, s, id);
             if (next == null) return Result.Fail(c.Ui("result/fully-upgraded"));
             if (Purse.Pay(c, s, next.Cost) is var paid && !paid.Ok) return paid;
+            BalanceLog.GoldSpent(c, s, next.Cost, "caravan", id);
             s.Caravan[id] = Level(s, id) + 1;
             return Result.Success(c.Ui("result/caravan-upgraded", ("name", def.Name), ("upgrade", next.Text)));
         }

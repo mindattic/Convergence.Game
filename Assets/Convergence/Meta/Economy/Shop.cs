@@ -91,13 +91,17 @@ namespace Convergence.Meta
         public static Result Buy(ContentDb c, SaveData s, Dictionary<string, int> cart) =>
             BuyLines(c, s, cart, "The Merchant doesn't sell that",
                 i => VendorTiers.OnShelf(c, s, i) ? null : $"{i.Name} isn't in stock yet ({VendorTiers.OpensHint(c, VendorTiers.ShopTier(i))})",
-                i => s.ShopBought?.Add(i.Id));
+                i => s.ShopBought?.Add(i.Id), Merchant);
+
+        /// <summary>GG-T3087: the Merchant's vendor id on the balance <c>shop.purchase</c> (its gold is the <c>shop</c> sink).</summary>
+        public const string Merchant = "merchant";
 
         /// <summary>Buys a cart at <see cref="ItemDef.BaseCost"/> each, for every vendor: <paramref name="unknown"/> when a key names
         /// no item or a quantity is negative; <paramref name="offShelf"/> gives the refusal for a line this vendor doesn't stock
-        /// (null when it does); every line must fit the bag (<see cref="MaxBuy"/>). <paramref name="bought"/> sees each item bought.</summary>
+        /// (null when it does); every line must fit the bag (<see cref="MaxBuy"/>). <paramref name="bought"/> sees each item bought.
+        /// GG-T3087: <paramref name="vendor"/> names the vendor on the balance <c>gold.spent</c> and <c>shop.purchase</c>.</summary>
         internal static Result BuyLines(ContentDb c, SaveData s, Dictionary<string, int> cart, string unknown,
-            Func<ItemDef, string> offShelf, Action<ItemDef> bought = null)
+            Func<ItemDef, string> offShelf, Action<ItemDef> bought = null, string vendor = Merchant)
         {
             var lines = Lines(c, cart);
             if (lines == null) return Result.Fail(unknown);
@@ -113,6 +117,9 @@ namespace Convergence.Meta
             }
             s.Gold -= total;
             foreach (var kv in lines) { s.AddItem(kv.Key.Id, kv.Value); if (kv.Value > 0) bought?.Invoke(kv.Key); }
+            BalanceLog.GoldSpent(c, s, total, vendor == Merchant ? "shop" : "vendor", vendor);
+            if (BalanceLog.Enabled)
+                BalanceLog.ShopPurchase(c, s, vendor, lines.Where(kv => kv.Value > 0).Select(kv => (kv.Key.Id, kv.Value, kv.Key.BaseCost)), total);
             return Result.Success(c.Ui("result/bought-for", ("gold", total)));
         }
 
@@ -129,6 +136,7 @@ namespace Convergence.Meta
             if (total <= 0) return Result.Fail(c.Ui("result/nothing-to-sell"));
             foreach (var kv in lines) s.AddItem(kv.Key.Id, -kv.Value);
             s.Gold += total;
+            BalanceLog.GoldEarned(c, s, total, "sell", string.Join(",", lines.Where(kv => kv.Value > 0).Select(kv => kv.Key.Id)));
             return Result.Success(c.Ui("result/sold-for", ("gold", total)));
         }
 

@@ -62,6 +62,7 @@ namespace Convergence.Meta
             int gold = GoldFor(dust);
             if (Purse.Pay(c, s, gold, c.Ui("result/gold-short-for-dust", ("gold", PlayerFormat.Count(gold)), ("n", PlayerFormat.Count(dust)), ("dust", DustName))) is var paid && !paid.Ok) return paid;
             s.AddItem(DustId, dust);
+            BalanceLog.GoldSpent(c, s, gold, "dust", DustId);
             return Result.Success(c.Ui("result/exchanged-dust", ("gold", PlayerFormat.Count(gold)), ("n", PlayerFormat.Count(dust)), ("dust", DustName)));
         }
 

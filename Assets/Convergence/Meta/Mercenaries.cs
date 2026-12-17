@@ -99,6 +99,7 @@ namespace Convergence.Meta
             if (!m.Terms.Contains(term)) return Result.Fail(c.Ui("result/not-a-term-they-offer"));
             int price = Price(c, s, classId, term);
             if (Purse.Pay(c, s, price) is var paid && !paid.Ok) return paid;
+            BalanceLog.GoldSpent(c, s, price, "mercenary", classId);
             s.Mercenaries.Hires++;
             // The contract goes in first, so the hire joins as a mercenary and gets no Trust (Bonds.HasTrust).
             s.Mercenaries.Contracts.Add(new MercContract { ClassId = m.Class, BattlesLeft = term, Term = term, Rate = PerBattle(m, term, HaggleAdjust(s, classId)) });
@@ -180,6 +181,7 @@ namespace Convergence.Meta
             if (!m.Terms.Contains(term)) return Result.Fail(c.Ui("result/not-a-term-they-offer"));
             int price = RenewalPrice(c, s, classId, term);
             if (Purse.Pay(c, s, price) is var paid && !paid.Ok) return paid;
+            BalanceLog.GoldSpent(c, s, price, "mercenary", classId);
             k.Rate = PerBattle(m, term, 0, Loyalty(k));
             k.Renewals++;
             k.BattlesLeft += term;

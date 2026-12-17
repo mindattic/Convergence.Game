@@ -150,6 +150,7 @@ namespace Convergence.Meta
             if (cost == 0) return Result.Fail(c.Ui("result/already-in-top-shape"));
             if (!CanRepairHere(c, s)) return Result.Fail(c.Ui("repair/not-here"));
             if (Purse.Pay(c, s, cost) is var paid && !paid.Ok) return paid;
+            BalanceLog.GoldSpent(c, s, cost, "repair", h.ClassId);
             int full = EffectiveMax(p.Item, p.Repairs + 1, p.Mastery);
             if (slot == EquipmentSlot.Weapon) { h.WeaponRepairs++; h.WeaponDurability = full; }
             else { var piece = h.Armor[slot]; piece.Repairs++; piece.Durability = full; }

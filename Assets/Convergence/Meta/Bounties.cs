@@ -140,6 +140,7 @@ namespace Convergence.Meta
             if (b == null || !s.Bounty.Slain.Contains(b.Id)) return Result.Fail(c.Ui("result/not-slain-yet"));
             int gold = RewardGold(c, b);
             s.Gold += gold;
+            BalanceLog.GoldEarned(c, s, gold, "bounty", b.Id);
             if (b.RewardItem != null) s.AddItem(b.RewardItem, 1);
             int sp = SkillPointsPaid(b);
             if (sp > 0)

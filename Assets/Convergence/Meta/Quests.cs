@@ -234,9 +234,9 @@ namespace Convergence.Meta
             if (!IsReady(c, s, q)) return Result.Fail(c.Ui("result/not-finished-yet"));
             if (TravelRules.OnTheRoad(s)) return Result.Fail(c.Ui("result/hand-it-in-at-camp")); // GG-T2752
             if (q.Objective.Kind == QuestObjectiveKind.Bring) s.AddItem(q.Objective.Id, -Goal(q));
-            if (q.Objective.Kind == QuestObjectiveKind.PayGold) s.Gold -= Goal(q);
+            if (q.Objective.Kind == QuestObjectiveKind.PayGold) { s.Gold -= Goal(q); BalanceLog.GoldSpent(c, s, Goal(q), "quest", q.Id); }
             var paid = new List<string>();
-            if (q.RewardGold > 0) { s.Gold += q.RewardGold; s.LifetimeCoins += q.RewardGold; paid.Add(c.Ui("result/paid-gold", ("gold", q.RewardGold))); }
+            if (q.RewardGold > 0) { s.Gold += q.RewardGold; s.LifetimeCoins += q.RewardGold; BalanceLog.GoldEarned(c, s, q.RewardGold, "quest", q.Id); paid.Add(c.Ui("result/paid-gold", ("gold", q.RewardGold))); }
             if (q.RewardItem != null)
             {
                 int n = Math.Max(1, q.RewardItemCount);

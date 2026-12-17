@@ -104,7 +104,14 @@ namespace Convergence.Meta
             if (!HasInputs(s, e)) return Result.Fail(c.Ui("result/missing-materials"));
             int gold = Gold(c, s, e);
             if (Purse.Pay(c, s, gold) is var paid && !paid.Ok) return paid;
+            BalanceLog.GoldSpent(c, s, gold, "enchant", e.Id);
             foreach (var ic in e.Inputs) s.AddItem(ic.Item, -ic.Count);
+            if (BalanceLog.Enabled)
+            {
+                var used = new Dictionary<string, int>();
+                foreach (var ic in e.Inputs) { used.TryGetValue(ic.Item, out var n); used[ic.Item] = n + ic.Count; }
+                BalanceLog.Craft(c, s, "enchant", e.Id, piece.ItemId, 1, e.Tier, used, gold);
+            }
             string replaced = c.TryArmorEnchant(piece.Enchant)?.Name;
             piece.Enchant = e.Id;
             StationProgress.Gain(s, StationKind.Alchemist, Crafting.CraftXp);

@@ -75,6 +75,8 @@ namespace Convergence.Meta
             if (s.Count(itemId) >= offer.Item.MaxStack) return Result.Fail(c.Ui("result/cant-carry-more"));
             if (Purse.Pay(c, s, offer.Price) is var paid && !paid.Ok) return paid;
             s.AddItem(itemId, 1);
+            BalanceLog.GoldSpent(c, s, offer.Price, "bargain", itemId);
+            BalanceLog.ShopPurchase(c, s, "bargain", new[] { (itemId, 1, offer.Price) }, offer.Price);
             (s.BargainsBought ??= new HashSet<string>()).Add(offer.Item.Id);
             // Marks the copy as worn on arrival so equipping it pulls this rolled durability, not factory-fresh.
             if (!s.Worn.TryGetValue(itemId, out var list)) s.Worn[itemId] = list = new List<WornGear>();

@@ -195,6 +195,7 @@ namespace Convergence.Meta
                     if (s.Hero(hid) is HeroSave h) h.SkillPoints += haul.SkillPoints;
             }
             s.Gold += haul.Gold;
+            BalanceLog.GoldEarned(c, s, haul.Gold, "passive", itemId);
             var rep = new BattleReport();
             BattleFactory.GrantItems(c, s, rep, haul.Items);
             var names = haul.Items.Select(kv => (c.ItemName(kv.Key)) + (kv.Value > 1 ? $" ×{kv.Value}" : "")).ToList();

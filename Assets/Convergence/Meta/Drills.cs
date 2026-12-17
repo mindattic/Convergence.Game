@@ -91,11 +91,9 @@ namespace Convergence.Meta
             foreach (var kv in r.Kills) BattleFactory.Entry(s, kv.Key).Defeated += kv.Value;
             if (rep.Victory && prologue)
             {
-                rep.Gold = r.Coins;
-                s.Gold += r.Coins;
-                s.LifetimeCoins += r.Coins;
+                BattleFactory.PayCoins(c, s, rep, r.Coins, "battle", battle.Stage.Id);
                 BattleFactory.GrantItems(c, s, rep, r.Items);
-                BattleFactory.GrantXp(s, battle, r, rep);
+                BattleFactory.GrantXp(s, battle, r, rep, source: "drill", c: c);
             }
             if (rep.Victory || (rep.Withdrawn && prologue))
             {

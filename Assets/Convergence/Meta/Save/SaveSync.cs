@@ -83,6 +83,7 @@ namespace Convergence.Meta
             s.ClearedDrills ??= new HashSet<string>();
             s.Onboarding ??= new OnboardingSave { Step = OnboardingStep.Done };
             s.HuntCounts ??= new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            s.StageAttempts ??= new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
             s.CampKitsEarned ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             s.CampKitCount = MathUtil.Clamp(s.CampKitCount, 0, CampKits.Cap);
             s.Requests ??= new Dictionary<string, RequestSave>(StringComparer.OrdinalIgnoreCase);

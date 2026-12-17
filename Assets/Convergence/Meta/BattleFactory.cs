@@ -144,12 +144,37 @@ namespace Convergence.Meta
                 if (s.Hero(id) is HeroSave h) h.SkillPoints += Formulas.FoundSkillPoints;
         }
 
-        /// <summary>Commits a finished battle into the save (XP, gold, loot, wounds, durability, kills, bestiary, unlocks).</summary>
+        /// <summary>Commits a finished battle into the save (XP, gold, loot, wounds, durability, kills, bestiary, unlocks).
+        /// GG-T3087: counts the try (<see cref="SaveData.StageAttempts"/>) and writes the balance <c>stage.result</c>.</summary>
         public static BattleReport Commit(ContentDb c, SaveData s, BattleState battle)
+        {
+            int attempt = CountAttempt(s, battle.Stage.Id);
+            var partyLevels = BalanceLog.Enabled ? BalanceLog.PartyLevels(s) : Array.Empty<int>();
+            var rep = CommitBattle(c, s, battle);
+            BalanceLog.StageResult(c, s, battle, rep, attempt, partyLevels);
+            return rep;
+        }
+
+        /// <summary>GG-T3087 (BALANCE_DATA.md stage.result.attempt): one more try of <paramref name="stageId"/> on this save,
+        /// this one included; kept on the save so it survives a relaunch.</summary>
+        public static int CountAttempt(SaveData s, string stageId)
+        {
+            if (stageId == null) return 0;
+            s.StageAttempts ??= new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            s.StageAttempts.TryGetValue(stageId, out var n);
+            return s.StageAttempts[stageId] = n + 1;
+        }
+
+        private static BattleReport CommitBattle(ContentDb c, SaveData s, BattleState battle)
         {
             if (Drills.IsDrill(battle.Stage)) return Drills.Commit(c, s, battle);
             // Gold paid to a recruitable mid-battle (GG-T132) left the purse at that moment, whatever the outcome.
-            if (battle.Results.CoinsSpent > 0) s.Gold = Math.Max(0, s.Gold - battle.Results.CoinsSpent);
+            if (battle.Results.CoinsSpent > 0)
+            {
+                int took = Math.Min(s.Gold, battle.Results.CoinsSpent);
+                s.Gold -= took;
+                BalanceLog.GoldSpent(c, s, took, "inbattle", battle.Stage.Id, battle.Stage.Id);
+            }
             Mercenaries.CountBattle(s); // every contract loses a battle, fought in or not (GG-T233)
             if (Crucible.IsStage(battle.Stage.Id))
             {
@@ -184,7 +209,7 @@ namespace Convergence.Meta
 
             if (rep.Victory)
             {
-                PayCoins(s, rep, r.Coins);
+                PayCoins(c, s, rep, r.Coins, "battle", battle.Stage.Id);
                 GrantItems(c, s, rep, r.Items);
                 foreach (var kv in r.Kills) Entry(s, kv.Key).Defeated += kv.Value;
                 foreach (var kv in r.Kills) if (c.TryClass(kv.Key) is ClassDef k) rep.Meat += Math.Max(0, k.Meat) * kv.Value; // GG-T2993
@@ -196,7 +221,7 @@ namespace Convergence.Meta
                 {
                     var h = s.Hero(u.Def.Id);
                     if (h == null) continue;
-                    var (before, after) = Progression.GrantXp(h, Formulas.CatchUpXp(rep.XpEach, Progression.Level(h), foeLevel));
+                    var (before, after) = BalanceLog.GrantXp(c, s, h, rep.XpEach, Formulas.CatchUpXp(rep.XpEach, Progression.Level(h), foeLevel), "battle", battle.Stage.Id);
                     if (after > before) rep.LevelUps.Add((h.ClassId, before, after));
                     // Wounds carry; a hero who fell revives at 1 HP; a level-up refreshes to full.
                     h.Hp = after > before ? 0 : (u.Alive ? (u.Hp >= u.MaxHp ? 0 : u.Hp) : 1);
@@ -257,7 +282,7 @@ namespace Convergence.Meta
                 // party can always go on without a Camp Kit.
                 CarryWounds(s, battle);
                 CampKits.ApplyRetreatFloor(c, s);
-                PayCoins(s, rep, (int)Math.Floor(r.Coins * BattleConfig.RetreatKeepFraction));
+                PayCoins(c, s, rep, (int)Math.Floor(r.Coins * BattleConfig.RetreatKeepFraction), "retreat", battle.Stage.Id);
                 var kept = new Dictionary<string, int>();
                 foreach (var kv in r.Items)
                 {
@@ -265,14 +290,14 @@ namespace Convergence.Meta
                     if (n > 0) kept[kv.Key] = n;
                 }
                 GrantItems(c, s, rep, kept);
-                GrantHardWonXp(s, battle, r, rep);
+                GrantHardWonXp(c, s, battle, r, rep);
             }
             else
             {
                 // GG-T2981 (owner): a wipe costs only this fight: HP stays as the save held it when the fight began, nothing relocks
                 var wipeRegion = c.ThemeOf(battle.Stage.Id);
                 if (wipeRegion != null) Checkpoints.Wipe(c, s, wipeRegion.Id);
-                GrantHardWonXp(s, battle, r, rep);
+                GrantHardWonXp(c, s, battle, r, rep);
             }
             // Guests: standing at a victory (a revived guest counts) → they join the caravan. Down at the end → they're
             // NOT lost (GG-T114): the offer stays open and they turn up again on that stage. Only permadeath — off in the
@@ -288,6 +313,7 @@ namespace Convergence.Meta
                 if (!rep.Victory || s.Hero(g.Def.Id) != null) continue;
                 JoinRoster(c, s, g.Def.Id, g.Level, g.Hp, g.MaxHp, JoinRoute.Hire);
                 rep.GuestsJoined.Add(g.Def.Id);
+                BalanceLog.Summon(c, s, g.Def.Id, "guest");
             }
             // A wanderer (GG-T342, GG-T2712): standing at a victory with full trust it joins, no talk; anything less sends it
             // back to the road — nothing recorded, still in the pool.
@@ -350,12 +376,14 @@ namespace Convergence.Meta
             foreach (var list in r.BrokenArmors.Values) foreach (var id in list) s.AddBroken(id, 1);
         }
 
-        /// <summary>Pays <paramref name="coins"/> of a battle's gold into the save and the report.</summary>
-        internal static void PayCoins(SaveData s, BattleReport rep, int coins)
+        /// <summary>Pays <paramref name="coins"/> of a battle's gold into the save and the report.
+        /// GG-T3087: writes <c>gold.earned</c> with <paramref name="source"/> (battle or retreat) and the stage.</summary>
+        internal static void PayCoins(ContentDb c, SaveData s, BattleReport rep, int coins, string source, string stageId)
         {
             rep.Gold = coins;
             s.Gold += coins;
             s.LifetimeCoins += coins;
+            BalanceLog.GoldEarned(c, s, coins, source, stageId, stageId);
         }
 
         /// <summary>A non-victory end's HP: wounds carry, a hero who fell is back at 1 HP.</summary>
@@ -399,22 +427,24 @@ namespace Convergence.Meta
                     rep.Items[kv.Key] = keep;
                     if (firstEver) RecipeDiscovery.OnItemAcquired(c, s, kv.Key);
                 }
-                if (extra > 0 && def != null) { int g = extra * Shop.SellPrice(def); s.Gold += g; rep.Gold += g; rep.AutoSold += extra; }
+                if (extra > 0 && def != null) { int g = extra * Shop.SellPrice(def); s.Gold += g; rep.Gold += g; rep.AutoSold += extra; BalanceLog.GoldEarned(c, s, g, "autosell", kv.Key, rep.StageId); }
             }
         }
 
         /// <summary>Hard-won experience (amended 2026-10-11): the XP of every foe felled is kept on a non-victory
         /// end, so each retry of a long gauntlet leaves the party stronger. Shared by Defeat and Retreat.</summary>
-        private static void GrantHardWonXp(SaveData s, BattleState battle, BattleResults r, BattleReport rep)
+        private static void GrantHardWonXp(ContentDb c, SaveData s, BattleState battle, BattleResults r, BattleReport rep)
         {
-            GrantXp(s, battle, r, rep);
+            GrantXp(s, battle, r, rep, source: "hardwon", c: c);
             foreach (var kv in r.Kills) Entry(s, kv.Key).Defeated += kv.Value;
         }
 
         /// <summary>The battle's XP to each of the party's own heroes (no guest or visitor), with their level-ups and skill
         /// points. Shared by Defeat, Retreat, a prologue battle's win (GG-T2138) and the Crucible, which pays no catch-up
-        /// (<paramref name="catchUp"/> false: every hero takes the same XP).</summary>
-        internal static void GrantXp(SaveData s, BattleState battle, BattleResults r, BattleReport rep, bool catchUp = true)
+        /// (<paramref name="catchUp"/> false: every hero takes the same XP).
+        /// GG-T3087: <paramref name="source"/> names it on the balance <c>xp.earned</c> (hardwon, crucible, drill).</summary>
+        internal static void GrantXp(SaveData s, BattleState battle, BattleResults r, BattleReport rep, bool catchUp = true,
+            string source = "hardwon", ContentDb c = null)
         {
             var heroes = battle.Units.Where(u => u.IsHero && !u.IsGuest && !u.IsVisitor).ToList();
             rep.XpEach = heroes.Count > 0 ? r.Xp : 0;
@@ -424,12 +454,14 @@ namespace Convergence.Meta
                 var h = s.Hero(u.Def.Id);
                 if (h == null || rep.XpEach <= 0) continue;
                 int xp = catchUp ? Formulas.CatchUpXp(rep.XpEach, Progression.Level(h), foeLevel) : rep.XpEach;
-                var (before, after) = Progression.GrantXp(h, xp);
+                var (before, after) = BalanceLog.GrantXp(c, s, h, rep.XpEach, xp, source, battle.Stage?.Id);
                 if (after > before) rep.LevelUps.Add((h.ClassId, before, after));
             }
         }
 
         /// <summary>The level of the strongest foe in the battle: what catch-up XP measures a hero against (GG-T474).</summary>
+        internal static int TopFoeLevelOf(BattleState battle) => TopFoeLevel(battle);
+
         private static int TopFoeLevel(BattleState battle) =>
             battle.Units.Where(u => !u.IsHero).Select(u => u.Level).DefaultIfEmpty(0).Max();
 

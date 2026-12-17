@@ -122,7 +122,7 @@ namespace Convergence.Meta
             if (CantClaim(c, s, w, tier, track, utc) != null) return null;
             var r = Reward(Current(c, utc), tier, track);
             (track == PassTrack.Free ? s.Pass.ClaimedFree : s.Pass.ClaimedPremium).Add(tier);
-            if (r.Gold > 0) s.Gold += r.Gold;
+            if (r.Gold > 0) { s.Gold += r.Gold; BalanceLog.GoldEarned(c, s, r.Gold, "seasonpass", tier.ToString()); }
             if (!string.IsNullOrEmpty(r.Item) && r.Count > 0) s.AddItem(r.Item, r.Count);
             SummonTickets.Earn(s, r.Tickets);
             if (r.Shards > 0) DiamondExchange.Add(s, r.Shards);
