@@ -15,6 +15,10 @@ Original sounds synthesized for this game by MindAttic.
 Battle-flow sounds (turn, wave, boss, victory, defeat, wipe, critical hit, knockout, revive, pincer, focus mark) from
 "100 CC0 SFX", "100 CC0 SFX #2" and "80 CC0 RPG SFX" by rubberduck (opengameart.org) — CC0 1.0 (public domain
 dedication); trimmed, normalized and pitch-varied. Per-file list: tools/sfx_src/SOURCES.md.
+Weapon and creature hit sounds (slash, pierce, blunt, slam, claw, bite, sting, lash, projectile, magic) built from
+CC0 1.0 sounds by Kenney (Impact Sounds, RPG Audio), rubberduck, StarNinjas, artisticdude, Antum Deluge, fvcalderan,
+CoMiGo, Kronbits and lentikula, gathered by untamedpixels (opengameart.org); layered, trimmed and normalized.
+Per-file list: tools/sfx_src/hits_cc0_sources.md.
 
 FONTS
 M PLUS Rounded 1c — SIL Open Font License 1.1
