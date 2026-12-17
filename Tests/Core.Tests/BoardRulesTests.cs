@@ -302,11 +302,14 @@ namespace Convergence.Tests
                         Assert.That(ev.IndexOf(act), Is.LessThan(ev.FindIndex(e => e is AttackEvent)), $"{why}: the edge is lent before the blows"); break;
                     case SupportEffect.Cast:
                         Assert.That(ev.Any(e => e is DamagedEvent d && d.SourceId == mage.Id && act.Targets.Contains(d.TargetId)), Is.True, why); break;
+                    case SupportEffect.Volley: // a thrown follow-up is a real hit on the trapped foes (GG-T834)
+                        Assert.That(act.Targets.All(t => s.UnitById(t).Team == Team.Enemy), Is.True, $"{why}: lands on the trapped foes");
+                        Assert.That(ev.Any(e => e is AttackEvent a && a.AttackerId == mage.Id), Is.True, $"{why}: it throws"); break;
                     case SupportEffect.Status:
                     case SupportEffect.Pushback:
                         Assert.That(act.Targets.All(t => s.UnitById(t).Team == Team.Enemy), Is.True, $"{why}: lands on the trapped foes"); break;
                 }
-                if (def.Effect != SupportEffect.Strike)
+                if (def.Effect != SupportEffect.Strike && def.Effect != SupportEffect.Volley)
                     Assert.That(ev.Any(e => e is AttackEvent a && a.AttackerId == mage.Id), Is.False, $"{why}: only strikers strike in support");
                 checkedClasses++;
             }

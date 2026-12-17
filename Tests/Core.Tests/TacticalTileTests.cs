@@ -419,7 +419,8 @@ namespace Convergence.Tests
             Assert.That(a.Filter, Is.EqualTo(TargetFilter.EmptyOnly));
             Assert.That(a.RuleEffects.Any(fx => fx.Kind == RuleEffectKind.MarkTiles && fx.Area == RuleArea.Target && fx.State == "buriedmine"), Is.True, "the Engineer's buriedmine");
             Assert.That(Real.Classes["spireburrower"].Abilities, Does.Contain("sapper_buried_charge"));
-            var underspire = Real.Stages.Values.Where(st => st.Name != null && st.Name.Contains("Underspire")).ToList();
+            // The Underspire's two stages, folded into Halcyon (GG-T2780) and renamed Halcyon IV-V (ce7da486), as UnderspireTests has them.
+            var underspire = new[] { "cityruins-04", "cityruins-05" }.Select(id => Real.Stages[id]).ToList();
             Assert.That(underspire, Is.Not.Empty);
             Assert.That(underspire.Any(st => st.Waves.Any(w => w.Enemies.Any(e => e.Class == "spireburrower"))), Is.True, "a sapper fights on an Underspire stage");
         }
