@@ -19,6 +19,10 @@ Reads only; it never builds, restores or runs a test. Checks:
   npm_audit       `npm audit --json` in tools/: one finding per vulnerable package (GG-T3099).
   dependabot      the repo's open Dependabot alerts via `gh api` (needs gh signed in with access to the repo's
                   security alerts); one finding per alert (GG-T3099).
+  obsolete_api    the newest Unity build log (Logs/*build*.log), compile log (Logs/*compile*.log), Editor.log and
+                  dotnet build output (the nightly's suite.log) for CS0618, CS0612 and SYSLIB obsolete warnings and
+                  Unity's own "X is obsolete" notices; one finding per API and file, with every line it is used on
+                  (GG-T3100).
 
 Writes artifacts/upkeep/<yyyy-mm-dd>/report.json: one section per check with its findings (each finding has a
 stable "signature" for the dedup in GG-T3102) and an "error" when the check could not run. A failed check never
@@ -26,6 +30,7 @@ stops the others. Exit code 0 whenever the report was written.
 """
 import argparse
 import datetime as dt
+import glob
 import json
 import os
 import re
@@ -363,6 +368,91 @@ def check_dependabot(timeout):
     return out
 
 
+# Obsolete-API warnings (GG-T3100). Each group is one kind of log; only its newest file is read, since older logs
+# describe code that has since moved on.
+OBSOLETE_SOURCES = {
+    "unity_build": [os.path.join(REPO, "Logs", "*build*.log")],
+    "unity_compile": [os.path.join(REPO, "Logs", "*compile*.log")],
+    "unity_editor": [os.path.join(os.environ.get("LOCALAPPDATA", ""), "Unity", "Editor", "Editor.log")]
+                    if os.environ.get("LOCALAPPDATA") else [],
+    "dotnet_build": [os.path.join(REPO, "artifacts", "nightly", "*", "suite.log")],  # tools/nightly.ps1's dotnet test
+}
+# path(line,col): warning CS0618: 'Api' is obsolete: 'message' [project.csproj]   (CS0612 has no message; SYSLIB
+# obsoletions are .NET's own [Obsolete] diagnostics and read the same way)
+COMPILER_OBSOLETE = re.compile(
+    r"^(?P<path>.+?)\((?P<line>\d+),(?P<col>\d+)\): warning (?P<code>CS0618|CS0612|SYSLIB\d{4}): "
+    r"'(?P<api>.+?)' is obsolete(?:: '(?P<msg>.*)')?\.?(?:\s+\[[^\]]+\])?\s*$")
+# Unity's own obsolete-API notices, e.g. "MaterialLocation.External is obsolete. External Material Location is no
+# longer supported. (Assets/Vfx/Mesh/Slash.FBX)"
+UNITY_OBSOLETE = re.compile(
+    r"^(?P<api>[A-Za-z_][\w.]*(?:\(\))?) is (?:obsolete|deprecated)\b[.:]?\s*(?P<msg>.*?)"
+    r"(?:\s+\((?P<path>(?:Assets|Packages)/[^)]+)\))?\s*$")
+REPO_ROOTS = ("Assets/", "Packages/", "Library/PackageCache/", "Tests/", "tools/")
+
+
+def newest_file(patterns):
+    files = [f for p in patterns for f in glob.glob(p) if os.path.isfile(f)]
+    return max(files, key=os.path.getmtime) if files else None
+
+
+def repo_path(path):
+    """A warning's path as a stable repo-relative path: absolute paths, the nightly's throwaway worktree and
+    PackageCache content hashes (com.unity.x@9532b49736f4) all collapse to the same key."""
+    p = path.strip().replace("\\", "/")
+    starts = [i for i in range(len(p)) if (i == 0 or p[i - 1] == "/") and p.startswith(REPO_ROOTS, i)]
+    if starts:
+        p = p[starts[0]:]
+    return re.sub(r"^(Library/PackageCache/[^/@]+)@[^/]+", r"\1", p)
+
+
+def check_obsolete_api(timeout):
+    out = {"sources": {}, "findings": [], "error": None}
+    groups, errors = {}, []
+    for kind, patterns in OBSOLETE_SOURCES.items():
+        path = newest_file(patterns)
+        if not path:
+            out["sources"][kind] = None
+            continue
+        out["sources"][kind] = {"path": path.replace("\\", "/"), "modified": dt.datetime.fromtimestamp(
+            os.path.getmtime(path)).isoformat(timespec="seconds")}
+        try:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                lines = f.readlines()
+        except OSError as e:
+            errors.append(f"{kind}: {e}")
+            continue
+        for raw in lines:
+            text = raw.strip()
+            m = COMPILER_OBSOLETE.match(text)
+            if m:
+                code, api, msg = m["code"], m["api"], m["msg"]
+                file, where = repo_path(m["path"]), f"{m['line']},{m['col']}"
+            else:
+                m = UNITY_OBSOLETE.match(text)
+                if not m or "warning CS" in text or "error CS" in text:
+                    continue
+                code, api, msg = "unity", m["api"], m["msg"] or None
+                file, where = (repo_path(m["path"]) if m["path"] else None), None
+            g = groups.setdefault((code, api, file), {"message": msg, "where": set(), "logs": set(), "hits": 0})
+            g["hits"] += 1
+            g["logs"].add(kind)
+            if where:
+                g["where"].add(where)
+            if msg and not g["message"]:
+                g["message"] = msg
+    for (code, api, file), g in sorted(groups.items(), key=lambda kv: (kv[0][1], kv[0][2] or "", kv[0][0])):
+        out["findings"].append(finding(
+            "obsolete_api", f"{code}:{api}:{file or '-'}", code=code, api=api, file=file,
+            third_party=bool(file) and not file.startswith(("Assets/", "Tests/", "tools/")),
+            message=g["message"], locations=sorted(g["where"], key=lambda w: tuple(int(n) for n in w.split(","))),
+            hits=g["hits"], logs=sorted(g["logs"])))
+    out["apis"] = len({f["api"] for f in out["findings"]})
+    if not any(out["sources"].values()):
+        errors.append("no Unity or dotnet build log found")
+    out["error"] = "; ".join(errors) or None
+    return out
+
+
 CHECKS = {
     "unity_packages": check_unity_packages,
     "unity_editor": check_unity_editor,
@@ -372,6 +462,7 @@ CHECKS = {
     "dotnet_vulnerable": check_dotnet_vulnerable,
     "npm_audit": check_npm_audit,
     "dependabot": check_dependabot,
+    "obsolete_api": check_obsolete_api,
 }
 
 
