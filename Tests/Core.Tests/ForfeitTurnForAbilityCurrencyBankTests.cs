@@ -28,6 +28,11 @@ namespace Convergence.Tests
         private static AbilityCurrencyGainedEvent ForfeitTurnForAbilityCurrencyGain(List<BattleEvent> ev) =>
             ev.OfType<AbilityCurrencyGainedEvent>().SingleOrDefault(g => g.Reason == "guard");
 
+        /// <summary>What else reached the pool after the bank: the clock runs out the window Guard gave up, so time regen
+        /// (GG-T673) ticks in on the way to the enemy turn.</summary>
+        private static int OtherGains(List<BattleEvent> ev) =>
+            ev.OfType<AbilityCurrencyGainedEvent>().Where(g => g.Reason != "guard").Sum(g => g.Amount);
+
         [Test]
         public void Guard_conversion_is_proportional_to_time_left_and_capped()
         {
@@ -68,7 +73,7 @@ namespace Convergence.Tests
             Assert.That(g.Kind, Is.EqualTo(AbilityCurrencyGainKind.Earned));
             Assert.That(g.Amount, Is.EqualTo(expected));
             Assert.That((g.Before, g.After, g.Capacity, g.Wasted), Is.EqualTo((0, expected, BattleConfig.PartyAbilityCurrencyCapacity, 0)));
-            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(expected), "one gain into the one pool");
+            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(expected + OtherGains(ev)), "one gain into the one pool");
             Assert.That(ev.Any(e => e is AbilityCurrencyGainedEvent m && m.Kind == AbilityCurrencyGainKind.Grant), Is.False, "Guard grants no orb");
         }
 
@@ -97,7 +102,7 @@ namespace Convergence.Tests
             Assert.That(g.Kind, Is.EqualTo(AbilityCurrencyGainKind.Earned));
             Assert.That(g.Amount, Is.EqualTo(expected));
             Assert.That((g.Before, g.After), Is.EqualTo((before, before + expected)));
-            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(before + expected));
+            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(before + expected + OtherGains(ev)));
         }
 
         [Test]

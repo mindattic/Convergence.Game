@@ -236,7 +236,8 @@ namespace Convergence.Tests
             int earned = ev.OfType<AbilityCurrencyGainedEvent>().Where(x => x.Reason == "pincer").Sum(x => x.Amount);
             Assert.That(earned, Is.GreaterThan(0));
             Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Any(g => g.Reason == "pincer"), Is.True);
-            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(before + earned));
+            // The kill (GG-T673) and Clutch! (GG-T566) charges land in the same pool in the same action.
+            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(before + ev.OfType<AbilityCurrencyGainedEvent>().Sum(x => x.Amount)));
         }
 
         [Test]
@@ -248,7 +249,10 @@ namespace Convergence.Tests
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 3)) });
             Assert.That(ev.Any(e => e is DiedEvent), Is.True);
             var charge = ev.OfType<AbilityCurrencyGainedEvent>().Single(c => c.Reason == "pincer");
-            Assert.That(charge.Amount, Is.EqualTo((int)System.Math.Round(BattleConfig.PincerChargePerHp))); // the whole foe: share 1, two heroes ×1
+            // The whole foe: share 1, two heroes ×1, damped (GG-T247) by the kill charge (GG-T673) the blow already earned.
+            float damping = 1f - BattleConfig.ChargeFullnessDamping * (charge.Before / (float)BattleConfig.PartyAbilityCurrencyCapacity);
+            int whole = (int)System.Math.Round(BattleConfig.PincerChargePerHp);
+            Assert.That(charge.Amount, Is.EqualTo(System.Math.Max(1, (int)System.Math.Round(whole * damping))));
             Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Count(g => g.Reason == "pincer"), Is.EqualTo(1)); // one gain, not one per hero
         }
 

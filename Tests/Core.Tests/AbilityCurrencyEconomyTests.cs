@@ -192,7 +192,8 @@ namespace Convergence.Tests
             ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = c.Id, Slot = 0, Target = tank.Pos });
             Assert.That(ev.OfType<CastQueuedEvent>().Any(), Is.True, "Meteor has a cast time");
             Assert.That(ev.OfType<SpellAbilityCurrencySpentEvent>().Single().Points, Is.EqualTo(meteorPrice));
-            Assert.That(AbilityCurrencyIn(s), Is.EqualTo(0), "the price is paid when the cast starts, not when it lands");
+            // Both heroes have acted, so the clock runs on to the enemy turn and time regen (GG-T673) ticks in after the spend.
+            Assert.That(AbilityCurrencyIn(s) - ev.OfType<AbilityCurrencyGainedEvent>().Sum(g => g.Amount), Is.EqualTo(0), "the price is paid when the cast starts, not when it lands");
         }
 
         [Test]

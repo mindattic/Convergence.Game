@@ -44,6 +44,7 @@ namespace Convergence.Tests
         {
             var (s, _) = Battle(Real, Stage(("heavytrooper03", 2, 0)), ("paladin", 2, 6), ("redmage", 4, 7));
             var siphoner = s.Units.Single(u => u.Def.Id == "heavytrooper03");
+            Hero(s, "redmage").GearStats.Intelligence += 10; // every hero opens on the same stats (GG-T1059), so make the caster plain
             GrantAbilityCurrency(s, 4);
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_aether_siphon") && !s.IsOver; i++)
@@ -77,7 +78,7 @@ namespace Convergence.Tests
                 turn = null;
             }
             Assert.That(turn, Is.Not.Null, "the siphoner charges and lands its siphon");
-            int landed = turn.FindIndex(e => e is AnnounceEvent a && a.UnitId == siphoner.Id && (a.Id == "no-mana-to-take" || a.Text?.StartsWith("Siphoned") == true));
+            int landed = turn.FindIndex(e => e is AnnounceEvent a && a.UnitId == siphoner.Id && (a.Id == "no-mana-to-take" || a.Id == "siphoned"));
             Assert.That(landed, Is.GreaterThanOrEqualTo(0));
             var siphon = turn.OfType<AbilityCurrencyGainedEvent>().Where(e => e.Kind == AbilityCurrencyGainKind.Siphon).ToList();
             int held = turn.Take(landed).OfType<AbilityCurrencyGainedEvent>().Where(e => e.Kind != AbilityCurrencyGainKind.Siphon).Sum(e => e.Amount);
