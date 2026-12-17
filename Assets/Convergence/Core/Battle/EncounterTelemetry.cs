@@ -19,6 +19,24 @@ namespace Convergence.Core.Battle
     /// "support-attack"), <see cref="TrapTriggeredEvent"/> ("trap:id"), <see cref="BuffTickedEvent"/> ("buff:id")
     /// or <see cref="WeaponShatteredEvent"/> ("shatter") sets the key, and a turn or timeline boundary clears it
     /// (anything left over is "other").
+    ///
+    /// GG-T3233: plates. When any foe with plate walls takes the board, the record gains <c>plates</c>, one object per
+    /// plated foe, and each hero in <c>party</c> gains <c>weaponType</c> (the weapon type in hand at the start); a battle
+    /// with no plate writes neither (nulls are not serialized):
+    /// <code>
+    /// "plates": [{ "unitId": 7, "classId": "ceramicknight00", "platePipsMax": 11, "unyielding": false,
+    ///              "stripped": { "strike:Dagger": 3, "shred": 1, "sunder:sundering_blow": 2, "shatter": 5 },
+    ///              "clangs": 0, "spill": 14, "actionsToBreak": 4 }]
+    /// </code>
+    /// <c>stripped</c> counts pips knocked off by source (<see cref="PlateHitEvent.Source"/>: <c>strike:&lt;WeaponType&gt;</c>
+    /// of the striker's weapon, <c>shred</c>, <c>sunder:&lt;abilityId&gt;</c>, <c>shatter</c>); <c>clangs</c> the blows an
+    /// unyielding wall turned for 0; <c>spill</c> the damage that reached the body from strikes left over when a wall broke;
+    /// <c>actionsToBreak</c> the party actions (<see cref="BattleResults.ActionsTaken"/>) from its arrival until its last
+    /// wall fell, absent if it never broke. Granted abilities (weapon Grants) tally by their id in <c>byAbility</c> like
+    /// any other, since a granted slot resolves through the same <see cref="AbilityResolvedEvent"/>. The tuning knobs these
+    /// read against: classes.json <c>Plates</c> (pips per wall), weapons' <c>Strikes</c> and <c>Grants</c> (items.json),
+    /// sundering_blow's <c>SunderPips</c>, <c>BaseDamage</c> and <c>CooldownTurns</c> (abilities.json), and the shredded
+    /// buff's <c>PlateChip</c> (buffs.json).
     /// </summary>
     public sealed class EncounterTelemetry
     {
@@ -31,6 +49,10 @@ namespace Convergence.Core.Battle
         private readonly Dictionary<int, UnitInfo> units = new Dictionary<int, UnitInfo>();
         private readonly Dictionary<int, HeroTally> heroes = new Dictionary<int, HeroTally>();
         private readonly Dictionary<int, WaveTally> waves = new Dictionary<int, WaveTally>();
+        private readonly Dictionary<int, PlateTally> plates = new Dictionary<int, PlateTally>();
+        private readonly Dictionary<int, int> plateSince = new Dictionary<int, int>();
+        private readonly Dictionary<int, string> weaponTypes = new Dictionary<int, string>();
+        private (int unit, int attacker)? spillFrom;
         private int currentWave;
         private string context;
         private bool built;
@@ -87,7 +109,9 @@ namespace Convergence.Core.Battle
                     MaxHp = u.MaxHp,
                     HpStart = u.Hp,
                 };
+                weaponTypes[u.Id] = db?.TryItem(u.WeaponId)?.WeaponType;
             }
+            NotePlates(state);
 
             currentWave = state.Wave;
             Wave(currentWave).StartedSeconds = 0;
@@ -100,6 +124,7 @@ namespace Convergence.Core.Battle
         {
             if (built) return;
             Remember(state);
+            NotePlates(state);
             Wave(currentWave).Turns++;
             record.Turns++;
             Tally(events, state, nowSeconds);
@@ -132,6 +157,11 @@ namespace Convergence.Core.Battle
                 h.Alive = u != null && u.Alive;
             }
             record.Party = heroes.Values.OrderBy(h => h.UnitId).ToList();
+            if (plates.Count > 0)
+            {
+                record.Plates = plates.Values.OrderBy(p => p.UnitId).ToList();
+                foreach (var h in record.Party) h.WeaponType = weaponTypes.TryGetValue(h.UnitId, out var wt) ? wt : null;
+            }
             record.PartyGearScore = Round(record.Party.Sum(h => h.GearScore));
             record.PartyLevelMin = record.Party.Count > 0 ? record.Party.Min(h => h.Level) : 0;
             record.PartyLevelMax = record.Party.Count > 0 ? record.Party.Max(h => h.Level) : 0;
@@ -174,6 +204,12 @@ namespace Convergence.Core.Battle
                     case TimelineAdvancedEvent _:
                     case PlayerControlEvent _:
                         context = null;
+                        spillFrom = null;
+                        break;
+                    case PlateHitEvent ph: PlateHit(ph, state); break;
+                    case PlateBrokenEvent pb:
+                        if (plates.TryGetValue(pb.UnitId, out var broke) && broke.ActionsToBreak == null && state.UnitById(pb.UnitId)?.HasPlate == false)
+                            broke.ActionsToBreak = (state.Results?.ActionsTaken ?? 0) - (plateSince.TryGetValue(pb.UnitId, out var since) ? since : 0);
                         break;
                     case AbilityResolvedEvent ar: context = ar.AbilityId; break;
                     case AttackEvent at: context = at.IsSupport ? "support-attack" : "attack"; break;
@@ -246,8 +282,53 @@ namespace Convergence.Core.Battle
             record.Pincers.LongestEnemyChain = Math.Max(record.Pincers.LongestEnemyChain, enemyChain);
         }
 
+        /// <summary>GG-T3233: every plated foe on the board gets its tally the first time it is seen, stamped with the party
+        /// actions so far.</summary>
+        private void NotePlates(BattleState state)
+        {
+            foreach (var u in state.Units)
+            {
+                if (u.Walls.Count == 0 || u.IsHero || plates.ContainsKey(u.Id)) continue;
+                plates[u.Id] = new PlateTally { UnitId = u.Id, ClassId = u.Def?.Id, PlatePipsMax = u.PlatePipsMax, Unyielding = u.Walls.Exists(w => w.Unyielding) };
+                plateSince[u.Id] = state.Results?.ActionsTaken ?? 0;
+            }
+        }
+
+        private void PlateHit(PlateHitEvent ph, BattleState state)
+        {
+            spillFrom = null;
+            if (!plates.TryGetValue(ph.UnitId, out var t))
+            {
+                NotePlates(state);
+                if (!plates.TryGetValue(ph.UnitId, out t)) return;
+            }
+            if (ph.Amount == 0) { t.Clangs++; return; }
+            Add(t.Stripped, PlateSourceKey(ph), ph.Amount);
+            if (ph.Source == PlateSource.Strike && ph.Left == 0 && ph.Strikes > ph.Amount) spillFrom = (ph.UnitId, ph.AttackerId);
+        }
+
+        /// <summary>GG-T3233: what took the pips: <c>strike:&lt;WeaponType&gt;</c> of the striker's weapon ("none" without
+        /// one), <c>shred</c>, <c>sunder:&lt;abilityId&gt;</c> or <c>shatter</c>.</summary>
+        private string PlateSourceKey(PlateHitEvent ph)
+        {
+            switch (ph.Source)
+            {
+                case PlateSource.Strike:
+                    var type = weaponTypes.TryGetValue(ph.AttackerId, out var wt) ? wt : null;
+                    return "strike:" + (type ?? "none");
+                case PlateSource.Shred: return "shred";
+                case PlateSource.Sunder: return "sunder:" + ph.AbilityId;
+                default: return "shatter";
+            }
+        }
+
         private void Damage(DamagedEvent d)
         {
+            if (spillFrom is (int su, int sa) && d.TargetId == su && d.SourceId == sa)
+            {
+                if (d.Hit != HitKind.Miss && d.Amount > 0 && plates.TryGetValue(su, out var spilled)) spilled.Spill += d.Amount;
+                spillFrom = null;
+            }
             if (d.Hit == HitKind.Miss || d.Amount <= 0) return;
             string key = context ?? "other";
             bool byHero = heroes.ContainsKey(d.SourceId);
@@ -353,6 +434,26 @@ namespace Convergence.Core.Battle
         public int AbilityCurrencyWasted;
         public List<WeaponShatter> WeaponShatters = new List<WeaponShatter>();
         public Dictionary<string, int> ItemsUsed = new Dictionary<string, int>();
+        /// <summary>GG-T3233: one tally per plated foe; null (not written) when no plated foe took the board.</summary>
+        public List<PlateTally> Plates;
+    }
+
+    /// <summary>GG-T3233: one plated foe's armor over the battle (see <see cref="EncounterTelemetry"/>'s summary).</summary>
+    public sealed class PlateTally
+    {
+        public int UnitId;
+        public string ClassId;
+        /// <summary>Pips over every wall at arrival.</summary>
+        public int PlatePipsMax;
+        /// <summary>Any of its walls is unyielding.</summary>
+        public bool Unyielding;
+        /// <summary>Pips knocked off by source key.</summary>
+        public Dictionary<string, int> Stripped = new Dictionary<string, int>();
+        public int Clangs;
+        /// <summary>Damage strikes left over carried to the body when a wall broke.</summary>
+        public int Spill;
+        /// <summary>Party actions from its arrival until its last wall fell; null if it never broke.</summary>
+        public int? ActionsToBreak;
     }
 
     public sealed class WaveTally
@@ -393,6 +494,8 @@ namespace Convergence.Core.Battle
         public int HealingDone;
         public int HealingReceived;
         public int ItemsUsed;
+        /// <summary>GG-T3233: the weapon type in hand at the start; set only when the battle had plate.</summary>
+        public string WeaponType;
         public Dictionary<string, int> DealtByAbility = new Dictionary<string, int>();
         public Dictionary<string, int> TakenByAbility = new Dictionary<string, int>();
     }
