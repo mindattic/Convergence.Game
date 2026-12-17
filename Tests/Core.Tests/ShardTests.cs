@@ -480,9 +480,13 @@ namespace Convergence.Tests
             Assert.That(at, Is.GreaterThan(ev.IndexOf(prep)), "in the Prep phase");
             Assert.That(ev.Take(at).OfType<DamagedEvent>().Any(d => d.TargetId == tank.Id), Is.False, "before any blow");
 
-            int plain = BlowsBy(s0, ev0, "knight", tank0), boosted = BlowsBy(s, ev, "knight", tank);
-            Assert.That(plain, Is.GreaterThan(0));
-            Assert.That(boosted / (float)plain, Is.EqualTo(1f + BattleConfig.ShardAttackBonus).Within(0.15f), "the knight's blows +50%");
+            // Blow by blow: each of the knight's hits is +50%, give or take the whole-HP rounding of a small hit (3 → 4.5 → 5).
+            int[] Blows(BattleState st, List<BattleEvent> e, Unit t) => e.OfType<DamagedEvent>().Where(d => d.TargetId == t.Id && d.SourceId == Hero(st, "knight").Id).Select(d => d.Amount).ToArray();
+            var plain = Blows(s0, ev0, tank0); var boosted = Blows(s, ev, tank);
+            Assert.That(plain.Length, Is.GreaterThan(0));
+            Assert.That(boosted.Length, Is.EqualTo(plain.Length));
+            for (int i = 0; i < plain.Length; i++)
+                Assert.That(boosted[i], Is.EqualTo(plain[i] * (1f + BattleConfig.ShardAttackBonus)).Within(1f), "the knight's blows +50%");
             Assert.That(BlowsBy(s, ev, "cleric", tank), Is.EqualTo(BlowsBy(s0, ev0, "cleric", tank0)), "the unaligned end is not");
             Assert.That(ev.OfType<DamagedEvent>().Any(d => d.Note == "Shard Strike"), Is.False, "no bonus hits");
         }
@@ -545,7 +549,7 @@ namespace Convergence.Tests
             Assert.That(Shards.PreviewEmpowered(s, plain), Is.Empty);
             Landed(s, 4, 5);
             var pv = BattleEngine.PreviewMove(s, knight.Id, P((4, 3)));
-            Assert.That(Shards.PreviewEmpowered(s, pv).Select(e => e.End), Is.EqualTo(new[] { knight }));
+            Assert.That(Shards.PreviewEmpowered(s, pv).Select(e => e.End.Id), Is.EqualTo(new[] { knight.Id }), "the preview runs on a copy of the battle, so it names the knight by id");
             Assert.That(HeroBot.ShardValue(s, pv, knight), Is.GreaterThan(BattleConfig.ShardComboValue), "the combo and its mana");
             s.SetPartyAbilityCurrency(BattleConfig.PartyAbilityCurrencyCapacity);
             Assert.That(HeroBot.ShardValue(s, pv, knight), Is.EqualTo(BattleConfig.ShardComboValue).Within(1e-4f), "a full pool takes no mana");
