@@ -25,8 +25,14 @@ namespace Convergence.Core.Rules
     /// </summary>
     public static class AbilitySources
     {
-        /// <summary>Boss-phase abilities only an enemy fires (an <c>OnEnterAbility</c>): free, so never a hero's.</summary>
-        private static readonly HashSet<string> EnemyOnly = new HashSet<string> { "enrage", "chrono_rewind", "lich_soul_harvest", "stampede_rush", "hierarch_open_reservoir" };
+        /// <summary>Abilities only an enemy fires: boss-phase moves (an <c>OnEnterAbility</c>, free) and enemy kit skills no hero
+        /// class, hex node, tome or weapon offers (the Choir's rune, the scorpion's burrow, the spire burrower's charge, the
+        /// gremlin's sabotage).</summary>
+        private static readonly HashSet<string> EnemyOnly = new HashSet<string>
+        {
+            "enrage", "chrono_rewind", "lich_soul_harvest", "stampede_rush", "hierarch_open_reservoir",
+            "choir_rune", "scorpion_burrow", "sapper_buried_charge", "gremlin_sabotage",
+        };
 
         /// <summary>A Skill or Spell a hero can put on the bar: no passives, no charge-ups, no enemy-only boss moves.</summary>
         public static bool IsHeroUsable(AbilityDef a) => a.Kind != AbilityKind.Passive &&

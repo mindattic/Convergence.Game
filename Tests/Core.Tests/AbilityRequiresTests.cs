@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
@@ -14,7 +15,9 @@ namespace Convergence.Tests
         [Test]
         public void Every_learnable_hero_ability_has_a_requirement()
         {
-            var missing = Real.Abilities.Values.Where(a => AbilitySources.IsHeroUsable(a) && !a.HasRequires).Select(a => a.Id).ToList();
+            // A move a weapon grants comes with the gear (GG-T3228), not learned, so it needs no requirement.
+            var granted = Real.Weapons.Types.Values.SelectMany(t => t.Grants ?? new List<string>()).ToHashSet();
+            var missing = Real.Abilities.Values.Where(a => AbilitySources.IsHeroUsable(a) && !a.HasRequires && !granted.Contains(a.Id)).Select(a => a.Id).ToList();
             Assert.That(missing, Is.Empty, "hero-usable abilities with no Requires: " + string.Join(", ", missing));
         }
 
