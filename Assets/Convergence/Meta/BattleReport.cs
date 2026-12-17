@@ -48,6 +48,8 @@ namespace Convergence.Meta
         /// defeat and no costs, the story goes on; <see cref="WithdrawLine"/> is the party's line to the Commander.</summary>
         public bool Withdrawn;
         public string WithdrawLine;
+        /// <summary>GG-T3472: a wipe stepped the party back one road space (<see cref="Checkpoints.Wipe"/>).</summary>
+        public bool SteppedBack;
         public string StageId;
         /// <summary>The stage's name and theme as fought, copied at commit so the results flow never has to look the
         /// stage up again: a generated stage (a harness skirmish, a Crucible run) can be pruned from the ContentDb

@@ -93,7 +93,7 @@ namespace Convergence.Meta
                 s.CampKitCount = CampKits.Count(s) - 1;
                 TravelRules.MakeCamp(c, s, region.Id, entry);
             }
-            var rest = Rest(c, s, region.Id, CampEntry(after));
+            var rest = Rest(c, s, region.Id, CampEntry(after), out _, placed);
             if (!rest.Ok) return rest;
             return Result.Success(c.Ui(placed ? "result/camp-made-fully-rested" : "result/the-party-rests-at-camp"));
         }
@@ -105,7 +105,12 @@ namespace Convergence.Meta
         /// <summary><see cref="Rest(ContentDb, SaveData, string, EntryDef)"/> that also gives what the rest said after the
         /// rested line (the true wounds healed, what was restocked; "" when nothing), so a caller with its own lead composes
         /// the message with <see cref="RestedMessage"/> (HubScreen's Inn night).</summary>
-        public static Result Rest(ContentDb c, SaveData s, string regionId, EntryDef at, out string news)
+        public static Result Rest(ContentDb c, SaveData s, string regionId, EntryDef at, out string news) =>
+            Rest(c, s, regionId, at, out news, false);
+
+        /// <summary>GG-T3472: the rest, with <paramref name="campMade"/> (a new camp placed, a Camp Kit spent) for the balance
+        /// <c>camp.rest</c>.</summary>
+        private static Result Rest(ContentDb c, SaveData s, string regionId, EntryDef at, out string news, bool campMade)
         {
             news = "";
             var region = Progression.Region(c, regionId);
@@ -123,17 +128,26 @@ namespace Convergence.Meta
                 default:
                     return Result.Fail(c.Ui("result/rest-only-at-a-camp-or-a-settlement"));
             }
-            HealAll(s, eat: at.Kind != EntryKind.Settlement); // an Inn serves its own meal (CampRestService.InnNight)
+            int hpHealed = BalanceLog.PartyMissingHp(c, s);
+            bool ate = HealAll(s, eat: at.Kind != EntryKind.Settlement); // an Inn serves its own meal (CampRestService.InnNight)
             string healed = null;
+            int woundsHealed = 0;
+            bool wellRested = false;
             if (at.Kind == EntryKind.Settlement)
             {
                 // GG-T2685 (§34.5.6, §34.7): only a settlement heals true wounds; GG-T2687: the arrival names them
-                healed = TrueWoundRules.HealedLine(c, TrueWoundRules.HealAll(s));
-                CampRestService.InnNight(s); // GG-T2771 (§34.5): a night at the settlement Inn leaves the party Well Rested
+                var wounds = TrueWoundRules.HealAll(s);
+                woundsHealed = wounds.Sum(w => w.Wounds);
+                healed = TrueWoundRules.HealedLine(c, wounds);
+                wellRested = CampRestService.InnNight(s); // GG-T2771 (§34.5): a night at the settlement Inn leaves the party Well Rested
+                ate = ate || wellRested; // the Inn serves the chosen meal
             }
             TravelRules.MakeCamp(s);
             s.RegionCheckpoint[region.Id] = Progression.EntryKey(at);
+            int relocked = BalanceLog.Enabled ? RelockCount(c, s, region, anchor) : 0;
             Progression.Relock(c, s, region.Id, anchor);
+            BalanceLog.CampRest(c, s, region.Id, at.Kind == EntryKind.Settlement ? "settlement" : "camp", Progression.EntryKey(at),
+                campMade, hpHealed, woundsHealed, wellRested, relocked, ate); // GG-T3472
             // GG-T2839: the road follows the rest: the party stands on the rested entry's spot, now the road's checkpoint.
             if (RoadPosition(RegionRoad.Build(c, s, region.Id), Progression.EntryKey(at)) is string pos)
             {
@@ -246,10 +260,14 @@ namespace Convergence.Meta
                 s.CampKitCount = CampKits.Count(s) - 1;
                 st.Camp = dot.Id;
             }
-            HealAll(s);
+            int hpHealed = BalanceLog.PartyMissingHp(c, s);
+            bool ate = HealAll(s);
             TravelRules.MakeCamp(s);
             st.Checkpoint = dot.Id;
-            Progression.Relock(c, s, region.Id, RoadAnchor(region, road, dot.Id));
+            int anchor = RoadAnchor(region, road, dot.Id);
+            int relocked = BalanceLog.Enabled ? RelockCount(c, s, region, anchor) : 0;
+            Progression.Relock(c, s, region.Id, anchor);
+            BalanceLog.CampRest(c, s, region.Id, "camp", dot.Id, !free, hpHealed, 0, false, relocked, ate); // GG-T3472
             return Result.Success(c.Ui(free ? "result/the-party-rests-at-camp" : "result/camp-made-fully-rested"));
         }
 
@@ -293,18 +311,21 @@ namespace Convergence.Meta
         /// than what you had at the beginning of a fight"): a party wipe in <paramref name="regionId"/> costs only that fight.
         /// Nothing is relocked and the party is not sent back to a camp; its HP stays what the save held when the fight began
         /// (a fight writes HP only when it is won or left), and heroes down at the end still take their true wounds. A party
-        /// that fell on a stage's own space steps back one space, so the stage is fought again by walking onto it.</summary>
-        public static void Wipe(ContentDb c, SaveData s, string regionId)
+        /// that fell on a stage's own space steps back one space, so the stage is fought again by walking onto it. Returns
+        /// whether it stepped back (GG-T3472: the balance <c>wipe</c>'s <c>steppedBack</c>).</summary>
+        public static bool Wipe(ContentDb c, SaveData s, string regionId)
         {
             var region = Progression.Region(c, regionId);
-            if (s == null || region == null) return;
+            if (s == null || region == null) return false;
             var road = RegionRoad.Build(c, s, region.Id);
             var st = RegionRoad.State(s, region.Id);
             if (road.Major(st.At) is RoadMajor m && m.Kind == RoadNodeKind.Battle)
             {
                 int i = road.PositionIndex(st.At);
                 st.At = i > 0 ? road.Positions()[i - 1] : "";
+                return true;
             }
+            return false;
         }
 
         /// <summary>GG-T2677: how many of the region's entries a rest anchored at content index <paramref name="anchor"/>
@@ -326,14 +347,17 @@ namespace Convergence.Meta
             Math.Min(Progression.Frontier(c, s, region) + 1, region.Entries.Count);
 
         /// <summary>Every hero on the roster to max HP (0 is full in the save).</summary>
-        private static void HealAll(SaveData s, bool eat = true)
+        /// <summary>Returns whether the party ate a camp meal.</summary>
+        private static bool HealAll(SaveData s, bool eat = true)
         {
             // GG-T2983: a camp rest feeds the party its chosen meal when the Food allows
             int cost = Convergence.Core.World.CampRest.MealCost(s.Party.Count);
-            if (eat && s.Food >= cost) { s.Food -= cost; Meals.Ate(s); }
+            bool ate = eat && s.Food >= cost;
+            if (ate) { s.Food -= cost; Meals.Ate(s); }
             s.HealRoster();
             // GG-T2980: a rest at a camp or settlement brings every road's foes back to their starting odds
             foreach (var road in s.Roads.Values) road?.Quelled?.Clear();
+            return ate;
         }
     }
 }

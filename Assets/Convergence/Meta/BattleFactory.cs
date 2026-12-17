@@ -296,7 +296,7 @@ namespace Convergence.Meta
             {
                 // GG-T2981 (owner): a wipe costs only this fight: HP stays as the save held it when the fight began, nothing relocks
                 var wipeRegion = c.ThemeOf(battle.Stage.Id);
-                if (wipeRegion != null) Checkpoints.Wipe(c, s, wipeRegion.Id);
+                if (wipeRegion != null) rep.SteppedBack = Checkpoints.Wipe(c, s, wipeRegion.Id);
                 GrantHardWonXp(c, s, battle, r, rep);
             }
             // Guests: standing at a victory (a revived guest counts) → they join the caravan. Down at the end → they're

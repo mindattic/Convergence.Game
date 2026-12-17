@@ -119,6 +119,7 @@ namespace Convergence.Meta
                 {
                     BattleFactory.JoinRoster(c, s, u.Def.Id, u.Level, u.Hp, u.MaxHp, JoinRoute.Rapport);
                     rep.WandererJoined = true;
+                    BalanceLog.Summon(c, s, u.Def.Id, "wanderer"); // GG-T3472
                     rep.WandererGave = req.Item; // GG-T2622: the results row plays the hand-over
                     return;
                 }
@@ -129,6 +130,7 @@ namespace Convergence.Meta
             if (u.Trust < u.TrustNeeded) return;
             BattleFactory.JoinRoster(c, s, u.Def.Id, u.Level, u.Hp, u.MaxHp, JoinRoute.Rapport);
             rep.WandererJoined = true;
+            BalanceLog.Summon(c, s, u.Def.Id, "wanderer"); // GG-T3472
         }
 
         /// <summary>The request (GG-T2621) whose hero is this battle's wanderer at its entry stage, if any.</summary>

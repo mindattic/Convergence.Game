@@ -121,7 +121,7 @@ namespace Convergence.Meta
             {
                 case PaywallKind.Summon:
                     if (job.Batch != null) return Gacha.Land(c, s, job);
-                    var arrived = Summon.Arrive(c, s, job.Arg, job.Tickets > 0 ? "ticket" : "gold", job.Paid, job.Diamonds, job.Tickets, (int)job.Seconds);
+                    var arrived = Summon.Arrive(c, s, job.Arg, job.Tickets > 0 ? "ticket" : job.Diamonds > 0 ? "draw" : "gold", job.Paid, job.Diamonds, job.Tickets, (int)job.Seconds);
                     // A fizzled draw gives its whole Diamond price back as Diamonds, however it was paid (GG-T455: any gold
                     // part was exchanged into Diamonds on the way in).
                     if (!arrived.Ok && job.Tickets > 0) SummonTickets.Earn(s, job.Tickets);

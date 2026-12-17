@@ -36,6 +36,7 @@ namespace Convergence.App
                 if (u.Alive) { if (u.IsHero) heroes++; else foes++; }
             CaptureUnity.Raise("battle-end", new CaptureData { ["stage"] = State.Stage.Id, ["result"] = "stalled" });
             SaveRecord();
+            BalanceLog.StageStalled(App.Content, App.Save, State); // GG-T3472: stage.result, outcome "stalled"
             TelemetryUnity.RecordEvent("stalled", new TelemetryData
             {
                 ["reason"] = reason, ["seconds"] = Mathf.Round(realSeconds),

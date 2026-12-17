@@ -100,31 +100,49 @@ namespace Convergence.Meta
 
         // ---- activity ----
 
-        /// <summary><c>stage.result</c>, from <see cref="BattleFactory.Commit"/> once the report is built.</summary>
+        /// <summary><c>stage.result</c>, from <see cref="BattleFactory.Commit"/> once the report is built. GG-T3472: a wipe's
+        /// <c>wipe</c> event carries <see cref="BattleReport.SteppedBack"/>.</summary>
         public static void StageResult(ContentDb c, SaveData s, BattleState battle, BattleReport rep, int attempt, int[] partyLevels)
         {
             if (!Enabled || s == null || battle?.Stage == null || rep == null) return;
             string stage = battle.Stage.Id;
             string outcome = rep.Victory ? "win" : rep.Withdrawn ? "withdrawn" : rep.Escaped ? "escape" : rep.Retreated ? "retreat" : "wipe";
-            Write("stage.result", c, s, stage, new Dictionary<string, object>
-            {
-                ["stage"] = stage, ["kind"] = StageKind(c, battle.Stage), ["outcome"] = outcome, ["attempt"] = attempt,
-                ["firstClear"] = rep.FirstClear, ["difficulty"] = rep.Difficulty,
-                ["partyTurns"] = battle.Results.PartyTurns, ["rounds"] = battle.Results.Rounds, ["seconds"] = null,
-                ["partyLevels"] = partyLevels, ["foeLevel"] = BattleFactory.TopFoeLevelOf(battle),
-                ["heroesDown"] = battle.Units.Count(u => u.IsHero && !u.IsGuest && !u.IsVisitor && !u.Alive),
-                ["trueWounds"] = rep.TrueWounded?.Count ?? 0,
-                ["goldPaid"] = rep.Gold, ["xpEach"] = rep.XpEach,
-                ["items"] = new Dictionary<string, int>(rep.Items), ["wellRested"] = rep.WellRestedLeft >= 0,
-            });
+            WriteStageResult(c, s, battle, outcome, attempt, rep.FirstClear, rep.Difficulty, partyLevels,
+                rep.TrueWounded?.Count ?? 0, rep.Gold, rep.XpEach, new Dictionary<string, int>(rep.Items), rep.WellRestedLeft >= 0);
             if (outcome == "wipe")
                 Write("wipe", c, s, stage, new Dictionary<string, object>
                 {
                     ["stage"] = stage, ["attempt"] = attempt, ["wave"] = battle.Wave, ["partyTurns"] = battle.Results.PartyTurns,
                     ["partyLevels"] = partyLevels, ["foeLevel"] = BattleFactory.TopFoeLevelOf(battle),
                     ["xpKept"] = rep.XpEach * partyLevels.Length, ["goldForgone"] = battle.Results.Coins,
-                    ["steppedBack"] = null, ["trueWounds"] = rep.TrueWounded?.Count ?? 0,
+                    ["steppedBack"] = rep.SteppedBack, ["trueWounds"] = rep.TrueWounded?.Count ?? 0,
                 });
+        }
+
+        /// <summary>GG-T3472: <c>stage.result</c> with outcome <c>stalled</c>, for a battle the endless stall guard ended
+        /// (<c>BattleScreen.EndStalled</c>): nothing is committed or paid, but the try counts.</summary>
+        public static void StageStalled(ContentDb c, SaveData s, BattleState battle)
+        {
+            if (!Enabled || s == null || battle?.Stage == null) return;
+            int attempt = BattleFactory.CountAttempt(s, battle.Stage.Id);
+            WriteStageResult(c, s, battle, "stalled", attempt, false, battle.Difficulty, PartyLevels(s), 0, 0, 0,
+                new Dictionary<string, int>(), s.WellRested > 0);
+        }
+
+        static void WriteStageResult(ContentDb c, SaveData s, BattleState battle, string outcome, int attempt, bool firstClear,
+            int difficulty, int[] partyLevels, int trueWounds, int gold, int xpEach, Dictionary<string, int> items, bool wellRested)
+        {
+            string stage = battle.Stage.Id;
+            Write("stage.result", c, s, stage, new Dictionary<string, object>
+            {
+                ["stage"] = stage, ["kind"] = StageKind(c, battle), ["outcome"] = outcome, ["attempt"] = attempt,
+                ["firstClear"] = firstClear, ["difficulty"] = difficulty,
+                ["partyTurns"] = battle.Results.PartyTurns, ["rounds"] = battle.Results.Rounds, ["seconds"] = null,
+                ["partyLevels"] = partyLevels, ["foeLevel"] = BattleFactory.TopFoeLevelOf(battle),
+                ["heroesDown"] = battle.Units.Count(u => u.IsHero && !u.IsGuest && !u.IsVisitor && !u.Alive),
+                ["trueWounds"] = trueWounds, ["goldPaid"] = gold, ["xpEach"] = xpEach,
+                ["items"] = items, ["wellRested"] = wellRested,
+            });
         }
 
         /// <summary><c>shop.purchase</c>: one bought cart. <paramref name="lines"/> are (item, n, price each).</summary>
@@ -171,6 +189,30 @@ namespace Convergence.Meta
             });
         }
 
+        /// <summary>GG-T3472: <c>camp.rest</c>, one rest (BALANCE_DATA.md 4), from <see cref="Checkpoints.Rest(ContentDb, SaveData, string, EntryDef, out string)"/>
+        /// and <see cref="Checkpoints.MakeCampOnDot"/>. <paramref name="where"/> is <c>camp</c> or <c>settlement</c>.</summary>
+        public static void CampRest(ContentDb c, SaveData s, string regionId, string where, string entry, bool campMade, int hpHealed,
+            int trueWoundsHealed, bool wellRested, int relocked, bool ate)
+        {
+            if (!Enabled || s == null) return;
+            Write("camp.rest", c, s, regionId, new Dictionary<string, object>
+            {
+                ["where"] = where, ["entry"] = entry, ["campMade"] = campMade, ["kitsLeft"] = CampKits.Count(s),
+                ["hpHealed"] = hpHealed, ["trueWoundsHealed"] = trueWoundsHealed, ["wellRested"] = wellRested,
+                ["relocked"] = relocked, ["ate"] = ate,
+            });
+        }
+
+        /// <summary>HP the party is missing now (what a full heal restores), for <c>camp.rest</c>'s <c>hpHealed</c>.</summary>
+        public static int PartyMissingHp(ContentDb c, SaveData s)
+        {
+            if (!Enabled || s?.Party == null) return 0;
+            int sum = 0;
+            foreach (var id in s.Party)
+                if (s.Hero(id) is HeroSave h) sum += Inn.MissingHp(c, s, h);
+            return sum;
+        }
+
         // ---- shared ----
 
         /// <summary>The party's own heroes' levels (for <c>partyLevels</c>).</summary>
@@ -183,13 +225,16 @@ namespace Convergence.Meta
             return levels.Length == 0 ? 0 : Math.Round(levels.Average(), 1);
         }
 
-        /// <summary>BALANCE_DATA.md <c>stage.result.kind</c>. A bounty fight reads as its region's kind (campaign or road).</summary>
-        static string StageKind(ContentDb c, StageDef stage)
+        /// <summary>BALANCE_DATA.md <c>stage.result.kind</c>. GG-T3472: a fight carrying a hunted bounty's marked target
+        /// (<see cref="BattleState.Bounties"/>) is <c>bounty</c>.</summary>
+        static string StageKind(ContentDb c, BattleState battle)
         {
+            var stage = battle.Stage;
             if (Drills.IsDrill(stage)) return "drill";
             if (Crucible.IsStage(stage.Id)) return "crucible";
             if (LibraryBattles.IsStage(stage.Id)) return "library";
             if (stage.Id.StartsWith(EncounterGenerator.IdPrefix, StringComparison.Ordinal)) return "endless";
+            if (battle.Bounties != null && battle.Bounties.Count > 0) return "bounty";
             return c != null && c.CampaignStages().Exists(x => IdMatch.Same(x.Id, stage.Id)) ? "campaign" : "road";
         }
 

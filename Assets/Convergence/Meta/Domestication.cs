@@ -60,6 +60,7 @@ namespace Convergence.Meta
             var def = c.Class(o.ClassId);
             var h = new HeroSave { ClassId = def.Id, Domesticated = true, TotalXp = Formulas.TotalXpForLevel(Math.Max(1, Math.Min(LevelCap, o.Level))) };
             bool party = Progression.Admit(s, h, null);
+            BalanceLog.Summon(c, s, def.Id, "tame"); // GG-T3472
             return Result.Success(c.Ui(party ? "result/joins-the-party" : "result/joins-reserve", ("name", def.Name)));
         }
 

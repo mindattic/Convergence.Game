@@ -360,6 +360,7 @@ namespace Convergence.Meta
                     if (c.TryClass(e.Id) == null) return null;
                     bool had = s.Hero(e.Id) != null;
                     Summon.Join(c, s, e.Id);
+                    if (!had) BalanceLog.Summon(c, s, e.Id, "dialogue"); // GG-T3472
                     return had ? null : $"{c.Class(e.Id).Name} joins you";
                 }
                 case DialogueEffectType.JoinNpc:
@@ -444,6 +445,7 @@ namespace Convergence.Meta
         {
             if (classId == null || c.TryClass(classId) == null || s.Hero(classId) != null) return null;
             Summon.Join(c, s, classId, JoinRoute.StoryRecruit);
+            BalanceLog.Summon(c, s, classId, "story"); // GG-T3472
             return s.Party.Contains(classId) ? $"{c.Class(classId).Name} joins the party" : $"{c.Class(classId).Name} joins you (in reserve)";
         }
 
