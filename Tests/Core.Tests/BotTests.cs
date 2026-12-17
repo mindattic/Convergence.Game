@@ -257,6 +257,7 @@ namespace Convergence.Tests
         {
             var save = Convergence.Meta.Progression.NewGame(db, "ModeC");
             var setup = Convergence.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, seed, 1, TurnMode.HeroTimeline);
+            setup.TurnMode = TurnMode.HeroTimeline; // retired from play (GG-T2445), so Build resolves it to Mode A; its rules stay for these tests
             var commands = new List<BattleCommand>();
             var played = new StringBuilder();
             int heroActions = 0;

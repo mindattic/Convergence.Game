@@ -252,7 +252,7 @@ namespace Convergence.Tests
 
             long clock = s.Clock;
             var dest = new Coord(active.Pos.X, active.Pos.Y - 1);
-            var move = new MoveCommand { HeroId = active.Id, Path = new List<Coord> { active.Pos, dest }, HeldSeconds = 1f };
+            var move = new MoveCommand { HeroId = active.Id, Path = new List<Coord> { dest }, HeldSeconds = 1f }; // a path lists the tiles stepped onto, not the start
             Assert.That(TurnRules.SpendsClock(s, move), Is.False, "the action's time never runs the clock");
             var ev = BattleEngine.Apply(s, move);
             Assert.That(ev.OfType<AbilityRefusedEvent>(), Is.Empty);
@@ -283,7 +283,7 @@ namespace Convergence.Tests
             var fast = Hero(s, "sprinter");
             ArriveIn(s, Foe(s), 1);
             Assert.That(TurnRules.TooLittleTime(s), Is.False, "GG-T1171: the frozen turn always holds an action");
-            var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = fast.Id, Path = P((0, 6), (0, 5)) });
+            var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = fast.Id, Path = P((0, 5)) }); // the tiles stepped onto, not the start
             Assert.That(ev.OfType<AbilityRefusedEvent>(), Is.Empty);
             Assert.That(fast.Pos, Is.EqualTo(new Coord(0, 5)));
         }

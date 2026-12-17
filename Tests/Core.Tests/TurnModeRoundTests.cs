@@ -369,6 +369,7 @@ namespace Convergence.Tests
         {
             var save = Convergence.Meta.Progression.NewGame(db, "ModeB");
             var setup = Convergence.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, seed, 1, TurnMode.UnmovedThisRound);
+            setup.TurnMode = TurnMode.UnmovedThisRound; // retired from play (GG-T2445), so Build resolves it to Mode A; its rules stay for these tests
             var commands = new List<BattleCommand>();
             var played = new StringBuilder();
             var final = BotRunner.Play(db, setup, bot, 3000, (cmd, ev, st) =>
@@ -411,6 +412,7 @@ namespace Convergence.Tests
             var db = Real;
             var save = Convergence.Meta.Progression.NewGame(db, "ModeB");
             var setup = Convergence.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, 17, 1, TurnMode.UnmovedThisRound);
+            setup.TurnMode = TurnMode.UnmovedThisRound; // retired from play (GG-T2445), so Build resolves it to Mode A; its rules stay for these tests
             var a = new List<string>();
             var b = new List<string>();
             BotRunner.Play(db, setup, new HeroBot(17), 200, (cmd, ev, st) => { if (cmd != null) a.Add(cmd.ToString()); });
@@ -469,11 +471,19 @@ namespace Convergence.Tests
             return candidates.Select(c => c.score).ToArray();
         }
 
+        /// <summary>Mid-round: <paramref name="hero"/> took an earlier party turn of this round. Marking it spends the current
+        /// turn too (one action per turn), so the turn boundary that follows is run as the battle runs it.</summary>
+        private static void ActedLastTurn(BattleState s, Unit hero)
+        {
+            TurnRules.MarkActed(s, hero);
+            TurnRules.ResetTurn(s);
+        }
+
         [Test]
         public void Mid_round_the_planner_saves_the_hero_with_prospects_and_spends_the_one_without()
         {
             var s = SaveBoard(TurnMode.UnmovedThisRound);
-            TurnRules.MarkActed(s, Hero(s, "knight"));
+            ActedLastTurn(s, Hero(s, "knight"));
             Assert.That(Hero(s, "knight").ActedThisRound, Is.True, "mid-round");
             Assert.That(TurnRules.HeroesLeftToAct(s).Count, Is.EqualTo(2));
 
@@ -489,7 +499,7 @@ namespace Convergence.Tests
         {
             var s = SaveBoard(TurnMode.UnmovedThisRound);
             var cleric = Hero(s, "cleric");
-            TurnRules.MarkActed(s, Hero(s, "knight"));
+            ActedLastTurn(s, Hero(s, "knight"));
             var cmd = new HeroBot(7).Decide(s);
             Assert.That(cmd, Is.InstanceOf<MoveCommand>(), cmd?.ToString());
             var move = (MoveCommand)cmd;
@@ -509,8 +519,8 @@ namespace Convergence.Tests
         public void With_one_hero_left_unmoved_nothing_is_charged()
         {
             var s = SaveBoard(TurnMode.UnmovedThisRound);
-            TurnRules.MarkActed(s, Hero(s, "knight"));
-            TurnRules.MarkActed(s, Hero(s, "mage"));
+            ActedLastTurn(s, Hero(s, "knight"));
+            ActedLastTurn(s, Hero(s, "mage"));
             Assert.That(TurnRules.HeroesLeftToAct(s), Is.EquivalentTo(new[] { Hero(s, "cleric") }), "the round's last unmoved hero");
             Assert.That(Saved(s), Is.EqualTo(new[] { 10f, 5f, 12f }));
         }
