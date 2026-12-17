@@ -12,6 +12,8 @@ Checks, over Assets/Convergence/Resources/Content/*.json (+ Content/Text/*.json)
   missing-name     an empty Name / Title / Description / Card / Term / Definition
   placeholder-art  a class portrait, item icon or ability icon whose file is missing (the game draws the mannequin,
                    the pouch emblem or the purple placeholder square instead)
+  engine-literal   a title literal (storyline id, region, content id, product, Somnolith) in Core/Meta/App code that
+                   tools/engine_boundary_baseline.json does not accept (GG-T3105, docs/ENGINE_COUPLING.md)
 
 Story text tracked by GG-T497 (the crawls and conversations that are lorem until the story lands) is reported in its
 own "known: GG-T497" bucket and is not a failure. The exit code is always 0.
@@ -25,6 +27,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asset_names  # noqa: E402
+import engine_boundary  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "Assets", "Convergence", "Resources")
@@ -154,6 +157,12 @@ def scan_app(findings):
                         findings.append(("lorem" if LOREM.search(s) else "placeholder", rel(p), f"line {n}", s[:70]))
 
 
+def scan_engine_boundary(findings):
+    """New title literals in engine code: tools/engine_boundary.py --check, as rows (GG-T3105)."""
+    for cat, f, ln, lit in engine_boundary.new_findings(engine_boundary.scan(), engine_boundary.load_baseline()):
+        findings.append(("engine-literal", f, f"line {ln} ({cat})", lit[:70]))
+
+
 def run():
     findings, known, contents = [], [], {}
     for p in sorted(glob.glob(os.path.join(CONTENT, "*.json"))):
@@ -168,6 +177,7 @@ def run():
     scan_test_stages(findings, contents)
     scan_art(findings, contents)
     scan_app(findings)
+    scan_engine_boundary(findings)
     return findings, known
 
 
@@ -183,7 +193,7 @@ def main():
     by = defaultdict(list)
     for f in findings:
         by[f[0]].append(f)
-    for chk in ("lorem", "placeholder", "test-stage", "missing-name", "placeholder-art"):
+    for chk in ("lorem", "placeholder", "test-stage", "missing-name", "placeholder-art", "engine-literal"):
         fl = by.get(chk, [])
         print(f"{chk:<16}{len(fl):>9}   " + ", ".join(f"{k} ({v})" for k, v in Counter(f[1] for f in fl).most_common(4)))
     print(f"{'known: GG-T497':<16}{len(known):>9}   " + ", ".join(f"{k} ({v})" for k, v in Counter(f[1] for f in known).most_common(4)))
