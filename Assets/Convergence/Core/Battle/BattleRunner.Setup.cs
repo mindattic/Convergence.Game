@@ -169,7 +169,7 @@ namespace Convergence.Core.Battle
                 foreach (var id in spec.Passives)
                     if (id != null && !u.Passives.Contains(id)) u.Passives.Add(id); // learned passives/reactives (GG-T296)
 
-            var counts = new Dictionary<string, int>(spec.ItemCounts); // local copy: MakeSlot draws it down, the caller setup must stay replayable (GG-T1243)
+            var counts = ItemPool(spec.ItemCounts);
             for (int s = 0; s < MaxSlots; s++)
             {
                 string entry = s < spec.Bar.Count ? spec.Bar[s] : null;
@@ -205,6 +205,19 @@ namespace Convergence.Core.Battle
                 u.Bar.Add(new AbilitySlot { AbilityId = g.AbilityId, GrantedBy = by });
             }
         }
+
+        /// <summary>The working copy of <paramref name="source"/> that item slots draw down. Heroes whose specs share one owned
+        /// dictionary (BattleFactory's party bag, GG-T285) share one copy, so five owned potions are five charges across
+        /// the party; the setup's own dictionary is never touched, so the same BattleSetup replays (GG-T1243).</summary>
+        private Dictionary<string, int> ItemPool(Dictionary<string, int> source)
+        {
+            if (source == null) return new Dictionary<string, int>();
+            foreach (var (from, copy) in itemPools) if (ReferenceEquals(from, source)) return copy;
+            var made = new Dictionary<string, int>(source);
+            itemPools.Add((source, made));
+            return made;
+        }
+        private readonly List<(Dictionary<string, int> From, Dictionary<string, int> Copy)> itemPools = new List<(Dictionary<string, int>, Dictionary<string, int>)>();
 
         private AbilitySlot MakeSlot(string entry, Dictionary<string, int> counts)
         {

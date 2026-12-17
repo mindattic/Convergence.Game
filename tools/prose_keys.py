@@ -1150,6 +1150,7 @@ UI_LINES = (
     "saves/import-in-use",
     "saves/import-no-space",
     "settings/px",
+    "result/rest-on-road",
     "paywall/retired",
     "paywall/lucky-refunded",
     "tutorial/walls/title",

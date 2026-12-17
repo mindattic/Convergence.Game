@@ -172,6 +172,8 @@ namespace Convergence.Meta
         {
             outcome = new Outcome();
             if (s == null) return Result.Fail(c.Ui("result/nowhere-to-rest"));
+            // A camp rest needs a camp (the Hub and the bots make one first; an Inn night is Checkpoints.Rest).
+            if (TravelRules.OnTheRoad(s)) return Result.Fail(c.Ui("result/rest-on-road"));
             var night = Night(s);
             var clock = Clock(s, time);
             outcome.Ate = night.AteMeal || CampRest.Eat(night, s.Party.Count, config);

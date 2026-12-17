@@ -52307,6 +52307,20 @@
         "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
       }
     },
+    "ui:result/rest-on-road": {
+      "key": "ui:result/rest-on-road",
+      "id": "description-ui-result-rest-on-road",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c486489d53ccf15fdb9dea3bcce2f1ff4fb7429e7bbfa488c02cf0457106f2b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the road: set up camp to rest.",
+        "context": "refusal when the party tries a camp rest while travelling"
+      }
+    },
     "ui:result/rest-only-at-a-camp-or-a-settlement": {
       "key": "ui:result/rest-only-at-a-camp-or-a-settlement",
       "id": "description-ui-result-rest-only-at-a-camp-or-a-settlement",
