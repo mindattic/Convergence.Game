@@ -58,9 +58,7 @@ namespace Convergence.Tests
             var c = Real;
             foreach (ArmorWeight w in System.Enum.GetValues(typeof(ArmorWeight)))
                 Assert.That(c.ArmorSetOrder.Count(s => s.Weight == w), Is.GreaterThanOrEqualTo(5), $"too few {w} sets");
-            int campaignLevels = c.CampaignStages().Count;
             Assert.That(c.ArmorSetOrder.Min(s => s.Level), Is.EqualTo(1));
-            Assert.That(c.ArmorSetOrder.Max(s => s.Level), Is.EqualTo(campaignLevels));
             // GG-T357: the top set also tracks the campaign's last level (Ashfells III), not just its length.
             var lastStage = c.CampaignStages().Last();
             Assert.That(c.ArmorSetOrder.Max(s => s.Level), Is.EqualTo(Progression.StageRecommendedLevel(c, Progression.NewGame(c, "T"), lastStage)));

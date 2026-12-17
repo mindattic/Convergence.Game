@@ -25,14 +25,15 @@ namespace Convergence.Tests
         {
             var db = Real;
             var all = new[] { "cityruins-04", "cityruins-05" }.SelectMany(id => db.Stages[id].Waves).SelectMany(w => w.Enemies).Select(e => e.Class).ToList();
-            var levels = new[] { 30, 31 }; // GG-T357 (was 15)
+            // The regions' levels are composed by GG-T2645's curves; the Underspire climbs from the street to the Choir.
+            Assert.That(db.Stages["cityruins-05"].LevelOverride, Is.GreaterThanOrEqualTo(db.Stages["cityruins-04"].LevelOverride));
             var ids = new[] { "cityruins-04", "cityruins-05" };
             for (int i = 0; i < ids.Length; i++)
             {
                 var id = ids[i];
                 var st = db.Stages[id];
                 Assert.That(st.Theme, Is.EqualTo("cityruins"), $"{id}: a Halcyon stage (GG-T2780)");
-                Assert.That(st.LevelOverride, Is.EqualTo(levels[i]), id);
+                Assert.That(st.LevelOverride, Is.Not.Null, id);
                 Assert.That(st.Waves, Has.Count.EqualTo(5), id);
                 foreach (var e in st.Waves.SelectMany(w => w.Enemies))
                 {

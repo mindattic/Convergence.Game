@@ -36,7 +36,8 @@ namespace Convergence.Tests
             string Profile(ItemDef w)
             {
                 var s = w.Stats;
-                return string.Join(",", s.Strength, s.Vitality, s.Agility, s.Speed, s.Intelligence, s.Wisdom, s.Luck,
+                // Who can wield it is a trait too: a Simple pitchfork any hero holds is not a Martial spear (GG-T52).
+                return string.Join(",", w.WeaponClass, s.Strength, s.Vitality, s.Agility, s.Speed, s.Intelligence, s.Wisdom, s.Luck,
                     w.PincerDamageBonus, w.RegenPerTurn, w.StartsProtected, w.BattleStartAbilityCurrency100s,
                     w.PincerApplyBuff, w.PincerApplyBuffChance, w.LifestealFraction, w.AdjacentAllyDamageReduction,
                     string.Join("/", w.Resistances.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}{kv.Value}")));
