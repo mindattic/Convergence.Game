@@ -172,5 +172,28 @@ namespace Convergence.Meta
     {
         public int Level = DifficultyTable.Default;
 
+        /// <summary>The level an old §22.9 preset becomes. Its multipliers were pinned at 1.0 (inert), so every player
+        /// actually fought the designed game — level 10 — except one who chose a lower setting on purpose: Easy → 5, and
+        /// a Custom whose enemy HP/damage averaged below ×1 → the level whose enemy side is nearest that average.
+        /// Normal, Hard, a Custom at ×1 or above, and anything unknown → 10.</summary>
+        public static int FromLegacyPreset(string preset, float enemyHp = 1f, float enemyDamage = 1f)
+        {
+            switch ((preset ?? "").Trim().ToLowerInvariant())
+            {
+                case "easy": return 5;
+                case "custom":
+                    float want = (enemyHp + enemyDamage) / 2f;
+                    if (!(want < 1f)) return DifficultyTable.Default;
+                    int best = DifficultyTable.Min;
+                    float bestGap = float.MaxValue;
+                    foreach (var r in DifficultyTable.Rows)
+                    {
+                        float gap = Math.Abs((r.EnemyHp + r.EnemyDamage) / 2f - want);
+                        if (gap < bestGap) { bestGap = gap; best = r.Level; }
+                    }
+                    return best;
+                default: return DifficultyTable.Default;
+            }
+        }
     }
 }

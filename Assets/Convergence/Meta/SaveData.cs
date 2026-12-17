@@ -256,7 +256,7 @@ namespace Convergence.Meta
         /// the next battle while the caravan stays on the road (<see cref="TravelRules.StartAbilityCurrency"/>). 0 at camp.</summary>
         public int CarriedAbilityCurrency;
         /// <summary>GG-T2616 (§34.3): Camp Kits held, 0..<see cref="CampKits.Cap"/>. Placing a new camp spends one
-        /// (<see cref="CampKits.MakeCamp"/>).</summary>
+        /// (<see cref="CampKits.MakeCamp"/>). Save v35: an older save starts with <see cref="CampKits.MigratedStart"/>.</summary>
         public int CampKitCount;
         /// <summary>GG-T2616: Camp Kit earns already paid, by key ("region:&lt;id&gt;", "milestone:&lt;stage&gt;"), so a
         /// replay or a checkpoint reset never pays one twice.</summary>
@@ -266,7 +266,7 @@ namespace Convergence.Meta
         /// <summary>GG-T1462: the season pass (<see cref="SeasonPass"/>).</summary>
         public PassSave Pass = new PassSave();
         // Settings no longer live in a save slot (GG-T99): they belong to the player profile's settings.json
-        // (PlayerProfiles.cs).
+        // (PlayerProfiles.cs). An older slot's "Settings" block is ignored on load; LegacySaveMigration reads it once.
 
         public HeroSave Hero(string classId) => Roster.Find(h => IdMatch.Same(h.ClassId, classId));
 

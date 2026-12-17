@@ -759,8 +759,8 @@ namespace Convergence.Meta
 
         public static bool Joined(SaveData s, string npcId) => s != null && DialogueRunner.NpcJoined(s, npcId);
 
-        /// <summary>Every NPC joins at once: a Test Mode save (it never plays story), the sweep's preview save, and the
-        /// all-features dev scenarios.</summary>
+        /// <summary>Every NPC joins at once — a Test Mode save (it never plays story), the sweep's preview save, and
+        /// the v4 migration of a save from before NPCs had to be met (they'd been using every service already).</summary>
         public static void JoinAll(SaveData s)
         {
             foreach (var n in DialogueDef.Npcs) s.Flags.Add(ContentLoader.NpcFlagPrefix + n);

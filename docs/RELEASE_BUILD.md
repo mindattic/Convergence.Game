@@ -39,15 +39,19 @@ build is uploaded, or the stores treat it as a different app and phone saves are
 upload: `com.mindattic.gridgame` became `com.mindattic.convergence` (GG-T2250); on a test phone that still has the old
 build, `adb uninstall com.mindattic.gridgame` first (its saves under the old package are not carried over).
 
-Until GG-T2249 the Windows folder and key were `LocalLow\MindAttic\GridGame` and `HKCU\Software\MindAttic\GridGame`; the
-game is unreleased, so nothing is copied from them (GG-T3024 deleted the one-time copy). `tools/import_feedback.py` reads `LocalLow\MindAttic\Convergence\feedback`, falling back to the GridGame folder.
+Until GG-T2249 the Windows folder and key were `LocalLow\MindAttic\GridGame` and `HKCU\Software\MindAttic\GridGame`. On the
+first Windows launch as Convergence, `ProductRenameMigration` (Meta, called from `GameApp.OpenProfiles`, GG-T2248) copies
+the four folders from the GridGame folder when the Convergence folder has no profiles (Profiles through a staging folder,
+each file checked; files already in the new folder kept; the old folder never changed), copies the dev-options prefs from
+the old key, logs what it copied (`[Profiles] copied N files from ...`) and writes `migrated-from-GridGame.txt` so it runs
+once. `tools/import_feedback.py` reads `LocalLow\MindAttic\Convergence\feedback`, falling back to the GridGame folder.
 Unity's own crash reports likewise move from `%TEMP%\MindAttic\GridGame\Crashes` to `%TEMP%\MindAttic\Convergence\Crashes`.
 
 ## Android (Google Play)
 
 **What the bundle is.** Package `com.mindattic.convergence`, min SDK 31 (Android 12; the dev APK stays at 26), target SDK = the highest
-platform installed with Unity (37 with Unity 7000.0.0b1; Play's minimum target rises every August), IL2CPP with
-"optimize speed" code generation, ARM64 only (every Play device since 2019; Unity 7 builds no x86_64),
+platform installed with Unity (36 with Unity 6000.4.3f1; Play's minimum target rises every August), IL2CPP with
+"optimize speed" code generation, ARM64 only (every Play device since 2019; x86_64 is only for the emulator APK),
 Unity's default graphics APIs (Vulkan with a GLES3 fallback), portrait.
 
 **Target devices (GG-T724, BIBLE §26.3).** Flagship iPhone, Samsung Galaxy (S, Z Fold, Z Flip) and Google Pixel

@@ -20,6 +20,8 @@ namespace Convergence.Meta
         public const int MilestoneEvery = 5;
         /// <summary>Chance a replayed clear drops a kit: rare, about one in eight replays (BIBLE §34.3).</summary>
         public const float ReplayDropChance = 0.125f;
+        /// <summary>Kits an older save (before v35) starts with: one, so a returning player can camp once at once (BIBLE §34.3).</summary>
+        public const int MigratedStart = 1;
         /// <summary>A voluntary retreat leaves each party hero at no less than this share of max HP (§34.3.4).</summary>
         public const float RetreatFloor = 0.25f;
 

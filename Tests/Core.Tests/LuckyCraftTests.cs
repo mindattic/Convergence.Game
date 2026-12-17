@@ -37,6 +37,22 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void The_old_one_diamond_paywall_job_is_retired_and_an_old_saves_pending_one_is_refunded()
+        {
+            var c = Real; var s = Rich(c);
+            int gold = s.Gold;
+            Assert.That(Paywall.Start(c, s, PaywallKind.LuckyDiamond, Crafting.DiamondId, T0, out _).Ok, Is.False, "the exchange sells shards now");
+            Assert.That(s.Gold, Is.EqualTo(gold));
+            // A save from before GG-T455 with the 600 g purchase still pending.
+            var old = new PaywallJob { Kind = PaywallKind.LuckyDiamond, Arg = Crafting.DiamondId, StartedUtc = T0, Seconds = 1, Paid = 600 };
+            s.Jobs.Add(old);
+            var r = Paywall.FinishReady(c, s, T0.AddSeconds(5)).Single();
+            Assert.That(r.Ok, Is.True);
+            Assert.That(s.Gold, Is.EqualTo(gold + 600), "refunded in full");
+            Assert.That(s.Jobs, Is.Empty);
+        }
+
+        [Test]
         public void A_lucky_craft_raises_the_masterwork_chance_up_to_its_own_cap()
         {
             var c = Real; var s = Progression.NewGame(c, "Lucky2");
@@ -152,6 +168,7 @@ namespace Convergence.Tests
             var c = Real; var s = Rich(c);
             CampRoutine.Run(c, s);
             Assert.That(s.Count(Crafting.DiamondId), Is.EqualTo(0));
+            Assert.That(s.Jobs.Any(j => j.Kind == PaywallKind.LuckyDiamond), Is.False);
         }
     }
 }

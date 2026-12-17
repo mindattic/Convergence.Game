@@ -11,6 +11,9 @@ namespace Convergence.Meta
     public sealed class BestiaryEntry
     {
         public bool Seen;
+        /// <summary>Retired with the Scan ability (GG-T290). Never set any more; an older save that scanned this enemy
+        /// keeps at least the stats tier through <see cref="BestiaryKnowledge.Tier"/>.</summary>
+        public bool Scanned;
         public int Defeated;
     }
 
@@ -22,13 +25,15 @@ namespace Convergence.Meta
         public const int None = 0, Description = 1, Speed = 2, Stats = 3, Elements = 4, Abilities = 5;
         public const int DefeatsForSpeed = 1, DefeatsForStats = 3, DefeatsForElements = 6, DefeatsForAbilities = 10;
 
-        /// <summary>The highest tier <paramref name="e"/> has reached.</summary>
+        /// <summary>The highest tier <paramref name="e"/> has reached. A pre-GG-T290 Scanned entry counts as at least Stats.</summary>
         public static int Tier(BestiaryEntry e)
         {
             if (e == null) return None;
             int d = Math.Max(0, e.Defeated);
-            return d >= DefeatsForAbilities ? Abilities : d >= DefeatsForElements ? Elements : d >= DefeatsForStats ? Stats
+            int t = d >= DefeatsForAbilities ? Abilities : d >= DefeatsForElements ? Elements : d >= DefeatsForStats ? Stats
                 : d >= DefeatsForSpeed ? Speed : e.Seen ? Description : None;
+            if (e.Scanned && t < Stats) t = Stats;
+            return t;
         }
 
         public static int Tier(SaveData s, string classId) =>

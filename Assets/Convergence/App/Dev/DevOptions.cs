@@ -20,6 +20,9 @@ namespace Convergence.App.Dev
         private const string CheatsKey = "convergence.dev.cheats";
         private const string InstantTurnsKey = "convergence.dev.instant-turns";
         private const string ActionEconomyKey = "convergence.dev.action-economy";
+
+        /// <summary>Every Developer PlayerPrefs key; GG-T2248 copies them across when productName changes.</summary>
+        public static readonly string[] PrefKeys = { UnlockedKey, CheatsKey, InstantTurnsKey, ActionEconomyKey, PerfStats.HudKey };
         public const int TapsToUnlock = 7;
         /// <summary>A pause longer than this between taps starts the count again.</summary>
         private const float TapGapSeconds = 2f;

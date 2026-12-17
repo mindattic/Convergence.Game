@@ -42,7 +42,7 @@ namespace Convergence.Meta
 
         /// <summary>The Blacksmith's Forge, Upgrade and Salvage tabs (GG-T175, §25.0.4). He joins to mend worn gear, so
         /// Repair is his only tab at first; the workshop opens a step later in the onboarding chain — once the Alchemist
-        /// has joined (GG-T177 hands it the first forge).</summary>
+        /// has joined (GG-T177 hands it the first forge). Old saves joined everyone (v4 migration), so they keep it.</summary>
         public static bool SmithWorkshopOpen(SaveData s) => s != null && (Veteran(s) || CampNpcs.Joined(s, CampNpcs.Alchemist));
 
         /// <summary>The locked workshop tab's hint: "Opens when the Alchemist joins at &lt;entry name&gt;" (GG-T2741: the

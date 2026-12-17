@@ -46973,6 +46973,20 @@
         "context": "summon refund reason"
       }
     },
+    "ui:paywall/lucky-refunded": {
+      "key": "ui:paywall/lucky-refunded",
+      "id": "description-ui-paywall-lucky-refunded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5abd1e282bbaf270d0deddde8ffa32de9e8824e9c13dd7bb64cbcc5d74872084",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The old {short} order was refunded: {gold} G. {shards} come from the {store} now.",
+        "context": "an old save's retired one-shard order is refunded on load; {short} is the currency's short name"
+      }
+    },
     "ui:paywall/next": {
       "key": "ui:paywall/next",
       "id": "description-ui-paywall-next",
@@ -47125,6 +47139,20 @@
       "payload": {
         "short": "Resting the party",
         "context": "refill job label"
+      }
+    },
+    "ui:paywall/retired": {
+      "key": "ui:paywall/retired",
+      "id": "description-ui-paywall-retired",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:72137db43d5a957e68fb72212eaefd2e19138f5b229704309d0eb9569c62b9f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{shards} come from the {store} now.",
+        "context": "refusal when an old save tries a retired paid hook; {shards} is the premium currency's plural, {store} the shop's name"
       }
     },
     "ui:paywall/secs": {

@@ -29,7 +29,11 @@ namespace Convergence.Tests
         {
             Assert.That(CloudSave.SnapshotName("Default", 0), Is.EqualTo("Default-slot1"));
             Assert.That(CloudSave.SnapshotName("Default", 2), Is.EqualTo("Default-slot3"));
-            Assert.That(CloudSave.SnapshotName("Ann Marie!", 1), Is.EqualTo("Ann_Marie_-slot2"));
+            // GG-T1244: a replaced character adds a stable hash of the real name, so "Ann Marie!" and "Ann Marie?" differ.
+            var ann = CloudSave.SnapshotName("Ann Marie!", 1);
+            Assert.That(ann, Does.StartWith("Ann_Marie_-").And.EndWith("-slot2"));
+            Assert.That(ann, Is.EqualTo(CloudSave.SnapshotName("Ann Marie!", 1)));
+            Assert.That(ann, Is.Not.EqualTo(CloudSave.SnapshotName("Ann Marie?", 1)));
             Assert.That(CloudSave.SnapshotName(null, 0), Is.EqualTo("Default-slot1"));
             var longName = CloudSave.SnapshotName(new string('x', 300), 0);
             Assert.That(longName.Length, Is.LessThanOrEqualTo(CloudSave.MaxNameLength));

@@ -56,7 +56,9 @@ namespace Convergence.Tests
         {
             var code = SaveTransfer.Pack(Game());
             Assert.That(SaveTransfer.TryUnpack("GGS9" + code.Substring(4), out _, out var why), Is.False);
-            Assert.That(why, Does.Contain("newer version"));
+            // TryUnpack hands back a ui:save-code/* id (GG-T3330); TryImport turns it into the player's words.
+            Assert.That(why, Is.EqualTo("save-code/newer"));
+            Assert.That(Real.Ui(why), Does.Contain("newer version"));
 
             var future = Game();
             future.Version = SaveData.CurrentVersion + 1;

@@ -26,7 +26,7 @@ namespace Convergence.Tests
         public void Migrate_rejects_a_version_newer_than_current()
         {
             var s = new SaveData { Version = SaveData.CurrentVersion + 1 };
-            var ex = Assert.Throws<InvalidOperationException>(() => SaveSync.Sync(s));
+            var ex = Assert.Catch<InvalidOperationException>(() => SaveSync.Sync(s)); // SaveVersionException is one
             Assert.That(ex.Message, Does.Contain(s.Version.ToString()));
         }
 

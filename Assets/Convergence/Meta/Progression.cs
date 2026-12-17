@@ -192,7 +192,7 @@ namespace Convergence.Meta
             return Math.Min(MaxBarSlots, n);
         }
 
-        /// <summary>The campaign-index rule (no content to read entries from): everything up to the stage after the
+        /// <summary>The legacy campaign-index rule (no content to read entries from): everything up to the stage after the
         /// furthest cleared. The content overload answers from region entries (GG-T2607).</summary>
         public static bool IsStageUnlocked(SaveData s, int campaignIndex) => campaignIndex <= s.HighestClearedStage + 1;
 

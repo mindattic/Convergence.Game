@@ -137,6 +137,7 @@ namespace Convergence.App.Automation
                     if (InBattle(app, out var dwin)) return new { ok = dwin.DevWin() };
                     return NotInBattle;
                 case "devwanderer":
+                case "devcaptive": // the GG-T241 name, kept for old harness scripts
                     // GG-T342: the next player-launched battle holds this wanderer (skips the 25% roll).
                     BattleScreen.DevNextWanderer = q["class"] ?? Wanderers.Pool(app.Content, app.Save).FirstOrDefault();
                     return new { ok = BattleScreen.DevNextWanderer != null, wanderer = BattleScreen.DevNextWanderer };
