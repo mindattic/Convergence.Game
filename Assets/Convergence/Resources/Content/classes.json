@@ -23384,7 +23384,6 @@
       "cleave",
       "druidbrawler_rootbreaker",
       "primalpack_challenge",
-      "trapper_snare_net",
       "tempoweave_stumble",
       "wildchild_howl"
     ],
@@ -23393,7 +23392,7 @@
       "druidbrawler_rootbreaker",
       "item:x_potion",
       "primalpack_challenge",
-      "trapper_snare_net"
+      "tempoweave_stumble"
     ],
     "DropTable": null,
     "MoveRange": 1,

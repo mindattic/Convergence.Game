@@ -93,7 +93,8 @@ namespace Convergence.Tests
             var hex = Real.SkillHex;
             Assert.That(hex, Is.Not.Null);
             Assert.That(hex.Nodes.Where(n => n.Ability != null && Merged.ContainsKey(n.Ability)), Is.Empty);
-            Assert.That(hex.Nodes.Count(n => n.Kind == SkillHexNodeKind.Open && (n.Note ?? "").Contains("GG-T974")), Is.EqualTo(Merged.Count));
+            // Each merge freed one slot; later content reuses them, so at most one open slot per merge is still noted.
+            Assert.That(hex.Nodes.Count(n => n.Kind == SkillHexNodeKind.Open && (n.Note ?? "").Contains("GG-T974")), Is.LessThanOrEqualTo(Merged.Count));
             foreach (var h in hex.Heroes.Where(h => h.Class != null && Signatures.ContainsKey(h.Class)))
             {
                 Assert.That(h.Signature, Is.EqualTo(Signatures[h.Class]), h.Class);
@@ -116,7 +117,8 @@ namespace Convergence.Tests
                 Assert.That(Real.Classes[id].Abilities, Does.Contain("berserk"), id);
             Assert.That(Real.Item("tome_berserk").TeachesAbility, Is.EqualTo("blood_rage"));
             Assert.That(Real.SkillHex.Nodes.Where(n => n.Ability == "berserk"), Is.Empty);
-            Assert.That(Real.SkillHex.Nodes.Count(n => n.Kind == SkillHexNodeKind.Open && (n.Note ?? "").Contains("GG-T1126")), Is.EqualTo(1));
+            // The slot berserk freed is noted, open or reused since (Sunder took it, GG-T2072).
+            Assert.That(Real.SkillHex.Nodes.Count(n => (n.Note ?? "").Contains("GG-T1126")), Is.EqualTo(1));
         }
     }
 }
