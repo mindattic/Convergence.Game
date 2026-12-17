@@ -24,6 +24,123 @@ checkout the build stops with instructions; `-SkipPrivateAssets` / `GG_SKIP_PRIV
 placeholders only, `MINDATTIC_ASSETS` points elsewhere, `-DryRun` lists what would change. Run it by hand
 (`pwsh tools/private-assets.ps1`) to hear new imports in the editor.
 
+## Cue inventory (GG-T2898, 2026-12-17)
+
+Every cue the game code fires and what plays for it now, read from the code (`Audio.Sfx("...")` literals, the style
+and support tables in `Audio`, `Cue = "..."` in the VFX styles) plus the ten typed hits `battle.hit.<type>`, whose
+keys are built from `Content/attacktypes.json` (`BattleScreen.HitFx`). "Plays now" is the `Resources/Audio/Sfx`
+files the cue resolves to (`Audio.Cue`): every cue picks one of its `-NN` variants at random and each play adds
+±5% pitch and ±2 dB gain jitter (`Audio.PitchJitter`, `Audio.GainJitterDb`). "(shared)" means the cue borrows
+another cue's files (`Audio.Cue`'s switch, `tools/check_assets.py` `SPECIAL`). Sounds that are not synthesized
+(CC0 downloads) are listed file by file in `tools/sfx_src/SOURCES.md` and its siblings (`hits_cc0_sources.md` for the typed hits). Not listed: `combo.rank.<rank>` (keys built
+at runtime, no files yet, see the battle table) and the travel bed's own player (see Caravan travel bed below).
+
+| Cue | Plays now | Fired from (App/) |
+|---|---|---|
+| `battle.boss` | `battle-boss-00`..`-01` (2) | BattleScreen |
+| `battle.cast` | `battle-cast-00`..`-03` (4) | Audio, BattleScreen.CutIns, BattleScreen.Fx, BattleScreen.PincerBeats ... |
+| `battle.channel` | `battle-channel-00`..`-01` (2) | Audio, BattleScreen.Choir, BattleScreen.EnemyBeats, BattleScreen.Fx ... |
+| `battle.clang` | `battle-clang-00` | Audio, BattleScreen.AnchorStance, BattleScreen.Fx, BattleScreen.Playback.Combat ... |
+| `battle.clank` | `battle-clank-00` | BattleScreen.AnchorStance, BattleScreen.Region, BattleScreen.Sabotage |
+| `battle.clutch` | `battle-clutch-00`..`-01` (2) | BattleScreen.Playback.Spells |
+| `battle.crit` | `battle-crit-00`..`-03` (4) | Audio, BattleScreen.Playback.Combat, BattleScreen.Playback.Move, BattleScreen.Playback.Waves ... |
+| `battle.crucible_best` | `battle-crucible-best-00` | Audio, PostBattleScreen |
+| `battle.crucible_enter` | `battle-crucible-enter-00` | Audio, CrucibleLauncher |
+| `battle.crucible_wave` | `battle-crucible-wave-00` | Audio, BattleScreen.Playback.Waves |
+| `battle.dash` | `battle-dash-00` | Audio, BattleScreen.Choir, BattleScreen.CutIns, BattleScreen.Fx ... |
+| `battle.death` | `battle-death-00` | Audio, BattleScreen.Playback.Combat |
+| `battle.defeat` | `battle-defeat-00` | Audio, BattleScreen.Playback |
+| `battle.explosion` | `battle-explosion-00` | Audio, BattleScreen.Playback.Waves, BattleScreen.Region, BattleScreen.RuleBreak ... |
+| `battle.fizzle` | `battle-fizzle-00` | Audio, BattleScreen.Emp, BattleScreen.Playback, BattleScreen.Region |
+| `battle.focus.clear` | `battle-fizzle-00` (shared) | Audio, BattleScreen.Orders |
+| `battle.focus.mark` | `battle-focus-mark-00`..`-02` (3) | BattleScreen.Orders |
+| `battle.glass` | `battle-glass-00` | Audio, BattleScreen.Fx, BattleScreen.Shards |
+| `battle.glug` | `battle-glug-00` | Audio, BattleScreen.Fx, BlacksmithScreen |
+| `battle.heal` | `battle-heal-00`..`-03` (4) | Audio, BattleScreen.Playback.Combat, BattleScreen.Playback.Spells, HubScreen |
+| `battle.hit` | `battle-hit-00`..`-06` (7) | Audio, BattleScreen.HitFx, BattleScreen.Playback.Combat, BattleScreen.Substitution ... |
+| `battle.hit.bite` | `battle-hit-bite-00..02` (3, CC0) | attacktypes.json via HitFx |
+| `battle.hit.blunt` | `battle-hit-blunt-00..03` (4, CC0) | attacktypes.json via HitFx |
+| `battle.hit.claw` | `battle-hit-claw-00..03` (4, CC0) | attacktypes.json via HitFx |
+| `battle.hit.lash` | `battle-hit-lash-00..02` (3, CC0) | attacktypes.json via HitFx |
+| `battle.hit.magic` | `battle-hit-magic-00..03` (4, CC0) | attacktypes.json via HitFx |
+| `battle.hit.pierce` | `battle-hit-pierce-00..03` (4, CC0) | attacktypes.json via HitFx |
+| `battle.hit.projectile` | `battle-hit-projectile-00..03` (4, CC0) | attacktypes.json via HitFx |
+| `battle.hit.slam` | `battle-hit-slam-00..02` (3, CC0) | attacktypes.json via HitFx |
+| `battle.hit.slash` | `battle-hit-slash-00..03` (4, CC0) | attacktypes.json via HitFx |
+| `battle.hit.sting` | `battle-hit-sting-00..02` (3, CC0) | attacktypes.json via HitFx |
+| `battle.ko` | `battle-ko-00`..`-03` (4) | BattleScreen.Playback.Combat |
+| `battle.miss` | `battle-miss-00` | Audio, BattleScreen.Fx, BattleScreen.Playback.Combat, BattleScreen.Tame |
+| `battle.move` | `battle-move-00`..`-05` (6) | Audio, BattleScreen.Input, BattleScreen.Playback, BattleScreen.Playback.Move ... |
+| `battle.orb` | `battle-orb-00` | Audio, BattleScreen.Fx, BattleScreen.Playback.Combat, BattleScreen.Playback.Move ... |
+| `battle.order.focus` | `battle-taunt-00` (shared) | Audio |
+| `battle.order.hold` | `battle-clang-00` (shared) | Audio |
+| `battle.order.rally` | `battle-warcry-00` (shared) | Audio |
+| `battle.order.refused` | `ui-error-00` (shared) | Audio, BattleScreen.Orders |
+| `battle.order.regroup` | `battle-whoosh-00` (shared) | Audio |
+| `battle.pickup` | `battle-pickup-00` | Audio, BattleScreen.Bounty, BattleScreen.CutIns, BattleScreen.Fx ... |
+| `battle.pincer` | `battle-pincer-00`..`-03` (4) | Audio, BattleScreen.Playback.Move |
+| `battle.powerup` | `battle-powerup-00`..`-03` (4) | AbilitiesTab, Audio, BattleScreen.Choir, BattleScreen.Combo ... |
+| `battle.revive` | `battle-revive-00`..`-02` (3) | BattleScreen.Playback.Waves |
+| `battle.shatter` | `battle-shatter-00` | Audio, BattleScreen.Afterimage, BattleScreen.Fx, BattleScreen.Playback ... |
+| `battle.slide` | `battle-slide-00` | Audio, BattleScreen.Afterimage, BattleScreen.Choir, BattleScreen.Input ... |
+| `battle.slosh` | `alchemist-slosh-00` (shared) | Audio, BattleScreen.Region |
+| `battle.squish` | `slime-squish-00` (shared) | Audio, BattleScreen.Region, BattleScreen.Shards |
+| `battle.taunt` | `battle-taunt-00` | Audio, BattleScreen.Fx, BattleScreen.Intimidate |
+| `battle.trap` | `battle-trap-00` | Audio, BattleScreen.Playback, BattleScreen.Playback.Waves, BattleScreen.Region |
+| `battle.turn` | `battle-turn-00`..`-03` (4) | Audio, BattleScreen.Fx, BattleScreen.Playback.Spells |
+| `battle.victory` | `battle-victory-00`..`-01` (2) | Audio, BattleScreen.Playback, BattleScreen.Recruit, PostBattleScreen ... |
+| `battle.vomit` | `slime-vomit-00` (shared) | Audio, BattleScreen.Region |
+| `battle.warcry` | `battle-warcry-00` | Audio, BattleScreen.Bounty, BattleScreen.Fx, BattleScreen.Intimidate ... |
+| `battle.wave` | `battle-wave-00`..`-01` (2) | BattleScreen.Playback.Waves |
+| `battle.whoosh` | `battle-whoosh-00` | Audio, BattleScreen.AnchorStance, BattleScreen.Bramble, BattleScreen.Float ... |
+| `battle.wipe` | `battle-wipe-00`..`-01` (2) | BattleScreen.Playback.Combat |
+| `camp.bump` | **no file**: silent or a coded stand-in | Audio |
+| `camp.caravan` | `camp-caravan-00` | CaravanScreen |
+| `camp.repair` | `camp-repair-00` | BlacksmithScreen |
+| `camp.summon` | `camp-summon-00` | BattleScreen.Choir, SummonReveal, VariantPicker |
+| `camp.travel` | **no file**: silent or a coded stand-in | Audio |
+| `cast.arcane` | `cast-arcane-00`..`-02` (3) | BattleScreen.Playback.Spells |
+| `cast.fire` | `cast-fire-00`..`-02` (3) | BattleScreen.Playback.Spells |
+| `cast.holy` | `cast-holy-00`..`-01` (2) | BattleScreen.Playback.Spells |
+| `cast.ice` | `cast-ice-00`..`-02` (3) | BattleScreen.Playback.Spells |
+| `cast.lightning` | `cast-lightning-00`..`-02` (3) | BattleScreen.Playback.Spells |
+| `cast.poison` | `cast-poison-00`..`-02` (3) | BattleScreen.Playback.Spells |
+| `cast.shadow` | `cast-shadow-00`..`-01` (2) | BattleScreen.Playback.Spells |
+| `element.arcane` | `element-arcane-00`..`-03` (4) | Audio, BattleScreen.Choir, BattleScreen.GravityWell, BattleScreen.Link ... |
+| `element.crackle` | `element-crackle-00`..`-01` (2) | BattleScreen.Region |
+| `element.fire` | `element-fire-00`..`-03` (4) | Audio, BattleScreen.Region |
+| `element.ice` | `element-ice-00`..`-03` (4) | Audio |
+| `element.lightning` | `element-lightning-00`..`-03` (4) | Audio, BattleScreen.Emp, BattleScreen.Magnet, BattleScreen.Sabotage |
+| `element.poison` | `element-poison-00`..`-02` (3) | Audio |
+| `element.steam` | `element-steam-00`..`-02` (3) | BattleScreen.Playback, BattleScreen.Rage |
+| `element.water` | `element-water-00`..`-02` (3) | Audio, BattleScreen.Fx, BattleScreen.Playback.Spells, BattleScreen.Region |
+| `minotaur.steamtrain` | **no file**: silent or a coded stand-in | BattleScreen.Rage |
+| `road.arrive` | `road-arrive-00`..`-02` (3) | RegionTravelScreen.Dots |
+| `road.camp` | `road-camp-00`..`-01` (2) | RegionScreen |
+| `road.rest` | `road-rest-00`..`-01` (2) | RegionScreen |
+| `road.step` | `road-step-00`..`-04` (5) | RegionTravelScreen.Dots |
+| `status.bubble` | `status-bubble-00`..`-02` (3) | Audio |
+| `status.debuff` | `status-debuff-00`..`-02` (3) | Audio, BattleScreen.Fx, BattleScreen.Link, BattleScreen.Playback.Combat ... |
+| `status.sleep` | `status-sleep-00` | BattleScreen.Playback |
+| `story.level_up` | `story-level-up-00`..`-02` (3) | LevelUpScreen |
+| `story.quest_accept` | `story-quest-accept-00` | Audio, QuestScreen |
+| `story.quest_complete` | `story-quest-complete-00` | Audio, QuestScreen |
+| `story.skill_find` | `story-skill-find-00`..`-01` (2) | PostBattleScreen |
+| `ui.back` | `ui-click-00`..`-04` (5) (shared) | Audio, BattleScreen.AbilitySheet, EnchantressScreen |
+| `ui.buy` | `ui-buy-00`..`-01` (2) | AetheristScreen, BattleScreen.Playback.Status, BattleScreen.Playback.Waves, CharacterSelectScreen ... |
+| `ui.cancel` | `ui-cancel-00`..`-02` (3) | ArtPreview, BattleScreen, BattleScreen.InfoModal, BattleScreen.Inspect ... |
+| `ui.click` | `ui-click-00`..`-04` (5) | ArtPreview, Audio, BattleScreen.InfoModal, BattleScreen.Input ... |
+| `ui.confirm` | `ui-confirm-00`..`-02` (3) | BattleScreen, BattleScreen.TapMove, CreditsScreen, DialogueScreen ... |
+| `ui.diamond` | `ui-diamond-00` | AetheristScreen, BattleScreen.Combo, DiamondStoreScreen, SeasonPassScreen ... |
+| `ui.equip` | `ui-equip-00`..`-02` (3) | EquipTab, PioneerCardScreen, WardrobeScreen |
+| `ui.error` | `ui-error-00` | AetheristScreen, Audio, BattleScreen, BattleScreen.AbilitySheet ... |
+| `ui.hex.add` | `ui-hex-add-00`..`-02` (3) | SkillHexScreen |
+| `ui.hex.buy` | `ui-hex-buy-00`..`-01` (2) | SkillHexScreen |
+| `ui.menu.close` | `ui-menu-close-00`..`-02` (3) | Ui.Overlays |
+| `ui.menu.open` | `ui-menu-open-00`..`-02` (3) | Ui.Overlays |
+| `ui.press` | `ui-press-00` | MercenaryScreens, Ui |
+| `ui.select` | `ui-select-00`..`-04` (5) | AbilitiesTab.Tree, BattleScreen, BattleScreen.AbilitySheet, BattleScreen.Input ... |
+
 ## New cues (GG-T465)
 
 | Cue | Sound | Plays on |
@@ -65,7 +182,7 @@ sound exists (`Resources/Audio/Sfx/<group>-<name>-00.ogg`).
 | RespiteEvent | `battle.whoosh` (GG-T465) | |
 | AttackEvent | `element.arcane` (spell bolt) + the hit's damage cue | |
 | SupportActionEvent | per effect (`SupportSfx`), `battle.pickup` card pop | |
-| DamagedEvent | the ability style's cue / `battle.crit` / `status.debuff` (DoT) / `battle.miss` | weapon-specific hits (sword, axe, bow, claw) |
+| DamagedEvent | physical: `battle.hit.<type>` by weapon / foe / skill (docs/AUDIO_ATTACK_TYPES.md, CC0 files since GG-T2898); else the ability style's cue / `battle.crit` / `status.debuff` (DoT) / `battle.miss` | |
 | HealedEvent, ClutchEvent, RevivedEvent | `battle.heal` | |
 | DiedEvent | `battle.death` | per-family death cries |
 | LootEvent, WaveClearedEvent | `ui.buy` (coin burst) | coins scatter |

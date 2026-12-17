@@ -52,7 +52,11 @@ doesn't fail) while slots are still empty.
 | **projectile** | An arrow, bolt, dart, thrown spear or round arriving: a short incoming zip and a hard thunk into the target. | Bow, Crossbow, Dart, Javelin | Bulwark Rifleman, Bulwark Siege Gunner, Harpy Spotter, Hex Sniper, Hex Stalker, Hold Marksman | Quickshot, Called Shot, Suppressing Fire, Deadeye Shot, Piercing Volley, Execution Shot, Binding Shot, Snare Net, Covering Volley, Retreat Shot, Rapid Barrage, Pinning Shot, Turret Barrage | `battle-hit-projectile-00` .. `-03` (4) |
 | **magic** | A focus (orb, wand, tome, staff) striking: a bright arcane zap-pop with a shimmering tail, no physical impact. | Orb, Rod, Scepter, Skullstaff, Staff, Tome, Totem, Wand | Bulwark Siphoner, Choir Cantor / Psalmist / Confessor, Chronomancer, Ghost, Gloom Mender, Hag (ranged), Hex Warden, Infernalist Pyromancer, Infernalist Bloodbinder, Lamp Snuffer, Lich, Phantom, Shardcaller, Stormcaller, The Hierarch, Void Sentinel | (none) | `battle-hit-magic-00` .. `-03` (4) |
 
-**36 files in all.** Coverage: 39 of 39 weapon types (slash 11, blunt 9, magic 8, pierce 5, projectile 4, lash 2);
+**36 files in all, all present since GG-T2898**: built from CC0 sounds (Kenney Impact Sounds and RPG Audio via
+untamedpixels' "150 Combat Sound Effects", rubberduck's CC0 packs, StarNinjas, artisticdude, Antum Deluge, fvcalderan,
+CoMiGo, Kronbits, lentikula; all via opengameart.org) by `tools/sfx_src/hits_cc0.py`, which layers, pitches, trims and normalizes them to
+−16 LUFS. Every file and its sources: `tools/sfx_src/hits_cc0_sources.md`.
+Coverage: 39 of 39 weapon types (slash 11, blunt 9, magic 8, pierce 5, projectile 4, lash 2);
 169 of 169 enemy classes (claw 44, slam 35, slash 33, magic 19, bite 11, blunt 7, lash 7, projectile 6, sting 4,
 pierce 3, counting every numbered variant); 48 skills carry their own type, and every other physical skill sounds
 like its user's weapon.
