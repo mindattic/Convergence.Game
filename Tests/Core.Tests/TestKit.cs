@@ -199,6 +199,7 @@ namespace Convergence.Tests
         public static void ActsAfterAction(BattleState s, Unit u)
         {
             var e = s.TurnEntryOf(u.Id);
+            if (e == null) { u.ActedThisWindow = false; return; } // a party-turn mode holds no icon for a hero that has acted: clearing its mark lets it act
             e.StunTicks = 0;
             int need = BattleEngine.NeedTicks(Math.Max(BattleConfig.HeroActionSeconds, BattleEngine.MinDragSeconds));
             e.Ip = Math.Max(0, BattleConfig.BarLength - BattleEngine.TurnRatePerTick(s, u) * need);
