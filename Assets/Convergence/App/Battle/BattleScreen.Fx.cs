@@ -157,7 +157,7 @@ namespace Convergence.App
             var at = v.Center();
             var color = Palette.Hex(def.Color, def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
             if (!ReduceMotion) yield return StatusBurst(def.Id, at, color, v);
-            else App.Audio.Sfx(def.Kind == BuffKind.Buff ? "battle.cast" : "status.debuff", 0.6f);
+            else App.Audio.Sfx(def.Kind == BuffKind.Buff ? "status.buff" : "status.debuff", 0.6f); // GG-T3473: buffs have their own cue
             RefreshUnit(u.Id);
             App.StartCoroutine(Tween.Pop(v.Buffs, 1.6f, 0.28f));
             var aura = AuraFor(u);

@@ -19,6 +19,9 @@ Weapon and creature hit sounds (slash, pierce, blunt, slam, claw, bite, sting, l
 CC0 1.0 sounds by Kenney (Impact Sounds, RPG Audio), rubberduck, StarNinjas, artisticdude, Antum Deluge, fvcalderan,
 CoMiGo, Kronbits and lentikula, gathered by untamedpixels (opengameart.org); layered, trimmed and normalized.
 Per-file list: tools/sfx_src/hits_cc0_sources.md.
+Status sounds (a buff taking hold, a status running out) from Freesound sounds released under CC0 1.0 by
+Josethehedgehog, LilMati, Qvantor, SwitchDs, Sadiquecat and elfstonepress (freesound.org); trimmed and normalized.
+Per-file list: tools/sfx_src/SOURCES.md.
 
 FONTS
 M PLUS Rounded 1c — SIL Open Font License 1.1

@@ -1,0 +1,27 @@
+# CC0 status cues for tools/sfx_import.py (GG-T3473). This repo is public, so unlike cues.yaml (licensed packs, output
+# to the private MindAttic.Assets) everything here is CC0 1.0 and its output is committed into Resources/Audio/Sfx.
+# Sources are Freesound sounds filtered to CC0 (licence checked on each sound page), fetched as Freesound's HQ OGG
+# previews into a library folder outside the repo (freesound/<id>_<user>_<title>.ogg; https://freesound.org/s/<id>/).
+# Rebuild with:
+#
+#   py -3.12 -I tools/sfx_import.py --cues tools/sfx_src/cc0_spells.yaml --library <dl> --out <tmp>/Sfx \
+#       --sources <tmp>/SOURCES.md --force
+#
+# then copy <tmp>/Sfx/freesound-cc0/*.ogg into Assets/Convergence/Resources/Audio/Sfx and keep each file's row in
+# tools/sfx_src/SOURCES.md (that table has its own columns: never point --sources at it). status.buff plays when a buff
+# takes hold (vfxstyle.json Statuses rows, BattleScreen.Fx); status.expire, quieter, when a status runs out or is
+# cleansed (BattleScreen.Playback.Status StatusGoneText).
+
+defaults:
+  pack: freesound-cc0
+  licence: "CC0 1.0 (public domain), Freesound"
+  quality: 4
+  class: spell
+
+classes:
+  spell:    {lufs: -16, max: 1.6}
+  fade:     {lufs: -22, max: 0.9}
+
+cues:
+  status.buff:         {class: spell, variants: 4, files: ["freesound/390373_Josethehedgehog_Fortificacion-de-escudo.ogg", "freesound/523745_LilMati_Armor-02.ogg", "freesound/878614_Qvantor_Gem-Sparkle.ogg", "freesound/815094_SwitchDs_SFX-Rise2.ogg"]}
+  status.expire:       {class: fade, variants: 3, files: ["freesound/802472_Sadiquecat_Whoosh-Magic-disappear.ogg", "freesound/571120_elfstonepress_Vanishing-SFX.ogg", "freesound/879801_Qvantor_Celesta-Chime-Descending.ogg"]}

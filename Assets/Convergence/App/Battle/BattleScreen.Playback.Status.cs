@@ -381,13 +381,16 @@ namespace Convergence.App
             StatusGoneText(lifted);
         }
 
-        /// <summary>GG-T830, GG-T3144: a status running out, cleansed, cured or broken pops its slashed badge on its bearer.</summary>
+        /// <summary>GG-T830, GG-T3144: a status running out, cleansed, cured or broken pops its slashed badge on its bearer.
+        /// GG-T3473: with a quiet status.expire cue (low volume: several statuses often end on the same beat).</summary>
         private void StatusGoneText(BuffRemovedEvent br)
         {
             var u = State.UnitById(br.UnitId);
             if (u == null || !u.Alive || !board.Units.TryGetValue(br.UnitId, out var v) || v.Dead) return;
             var def = App.Content.TryBuff(br.BuffId);
-            if (def != null) Text.StatusGone(v, def.Id, StatusGlyph(def), StatusColor(def));
+            if (def == null) return;
+            Text.StatusGone(v, def.Id, StatusGlyph(def), StatusColor(def));
+            App.Audio.Sfx("status.expire", 0.45f);
         }
 
         private IEnumerator FloatAway(Label l, float seconds)

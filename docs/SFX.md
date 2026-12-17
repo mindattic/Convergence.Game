@@ -120,7 +120,9 @@ at runtime, no files yet, see the battle table) and the travel bed's own player 
 | `road.rest` | `road-rest-00`..`-01` (2) | RegionScreen |
 | `road.step` | `road-step-00`..`-04` (5) | RegionTravelScreen.Dots |
 | `status.bubble` | `status-bubble-00`..`-02` (3) | Audio |
+| `status.buff` | `status-buff-00`..`-03` (4) | BattleScreen.Fx, vfxstyle.json Statuses (GG-T3473) |
 | `status.debuff` | `status-debuff-00`..`-02` (3) | Audio, BattleScreen.Fx, BattleScreen.Link, BattleScreen.Playback.Combat ... |
+| `status.expire` | `status-expire-00`..`-02` (3) | BattleScreen.Playback.Status (GG-T3473) |
 | `status.sleep` | `status-sleep-00` | BattleScreen.Playback |
 | `story.level_up` | `story-level-up-00`..`-02` (3) | LevelUpScreen |
 | `story.quest_accept` | `story-quest-accept-00` | Audio, QuestScreen |
@@ -212,8 +214,8 @@ sound exists (`Resources/Audio/Sfx/<group>-<name>-00.ogg`).
 | PlateBrokenEvent, WeaponShatteredEvent, ArmorBrokenEvent | `battle.shatter` | metal snap for weapons |
 | PickupDroppedEvent, PickupCollectedEvent | `battle.powerup` | |
 | PickupExpiredEvent | `battle.miss` | |
-| BuffAppliedEvent | the status's cue / `battle.cast` / `status.debuff` / `battle.taunt` | per-status cues |
-| BuffRemovedEvent | `element.steam` when steam (GG-T465); otherwise silent (the bar icon fades) | |
+| BuffAppliedEvent | the status's cue (buffs `status.buff`, GG-T3473) / `status.debuff` / `battle.taunt` | per-status cues |
+| BuffRemovedEvent | `element.steam` when steam (GG-T465); otherwise a quiet `status.expire` with the slashed badge (GG-T3473) | |
 | TriggeredEvent | the passive's cue | |
 | DodgedEvent | `battle.whoosh` | |
 | TrapPlacedEvent, TrapTriggeredEvent, TrapClearedEvent | `battle.trap` | |
