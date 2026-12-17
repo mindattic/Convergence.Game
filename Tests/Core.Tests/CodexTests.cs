@@ -126,7 +126,10 @@ namespace Convergence.Tests
             Assert.That(kw.Body, Is.EqualTo(g.Text));
             var npc = c.CodexEntry(CodexKinds.Character, "merchant");
             Assert.That(npc.Title, Is.EqualTo("Lantern Merchant"), "codex.json's Title wins");
-            Assert.That(npc.Body, Is.EqualTo(c.NpcBlurbs["merchant"]));
+            Assert.That(npc.Body, Is.Not.EqualTo(c.NpcBlurbs["merchant"]).And.Not.StartWith("(missing text"), "its own Prose codex body wins over the camp blurb");
+            var bare = c.CodexEntry(CodexKinds.Character, "alchemist"); // the one camp NPC with no codex body of its own
+            Assert.That(bare.Exists, Is.True);
+            Assert.That(bare.Body, Is.EqualTo(c.NpcBlurbs["alchemist"]), "with none, the camp blurb");
             var unknown = c.CodexEntry(CodexKinds.Foe, "no-such-foe");
             Assert.That(unknown.Exists, Is.False);
             Assert.That(unknown.Body, Does.StartWith("(missing text: codex:foe/no-such-foe"));
