@@ -241,7 +241,7 @@ namespace Convergence.Tests
         public void Support_projectile_and_sfx_must_exist()
         {
             var db = ValidDb();
-            db.VfxPrefabs.Effects.Add(new VfxPrefabDef { Id = "Shuriken", Mode = VfxMode.Loop });
+            db.VfxPrefabs.Effects.Add(new VfxPrefabDef { Id = "Shuriken", Mode = VfxMode.Loop, Source = "GridGame2026 (owned)" });
             db.Classes["knight"].Support = new SupportDef { Effect = SupportEffect.Heal, Magnitude = 0.2f, Projectile = "Shuriken", Motion = SupportMotion.Spin, Sfx = "battle.heal" };
             Assert.That(ContentLoader.Validate(db), Is.Empty);
 
@@ -279,6 +279,7 @@ namespace Convergence.Tests
                 db.GlossaryOrder.Add(new GlossaryEntry { Id = "supporter", Term = "Supporter", Text = "Backs a pincer." });
                 foreach (var k in Convergence.Core.Rules.KeywordText.Keywords)
                     if (k != leaveOut) db.GlossaryOrder.Add(new GlossaryEntry { Id = k.ToLowerInvariant().Replace(' ', '_'), Term = k, Text = "A keyword." });
+                db.UiLines["keyword/heavy-line"] = "[Heavy]: no drag, shove, pull or swap moves it.";
                 Glossary.Index(db);
                 return db;
             }

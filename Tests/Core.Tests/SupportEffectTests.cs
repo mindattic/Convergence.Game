@@ -287,7 +287,7 @@ namespace Convergence.Tests
         [Test]
         public void Validation_rejects_bad_support_magnitudes()
         {
-            var db = Real;
+            var db = FreshReal(); // the probe edits a class, so never the shared Real (GG-T527)
             var probe = db.Classes.Values.First(c => c.Team == Team.Hero && c.Support != null);
             var keep = probe.Support;
             string Check(SupportDef d)
