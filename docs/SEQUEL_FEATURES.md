@@ -4,6 +4,8 @@ The owner's running list of features wanted for Convergence but too much work fo
 
 This game's canon loop is the stage list (BIBLE §34). Nothing here is in scope for it.
 
+How a sequel is built (what is engine and what is title, engine tags, the UPM package a sequel pins, fixes-only on a shipped title, each title's own save format): [ENGINE.md](ENGINE.md).
+
 ## The overworld map and the travelling caravan
 
 *Shelved 2026-12-09 (owner, GG-T2597).* The stage list replaces it. A sideways road over the map's relief and clouds was tried on 2026-12-11 (GG-T2969) and put back on the backburner the same day (owner, GG-T2978): a region is a plain top-to-bottom list of spaces ending at its boss. An overworld is what lost Terra Battle 2 its players, who mostly wanted to battle.
