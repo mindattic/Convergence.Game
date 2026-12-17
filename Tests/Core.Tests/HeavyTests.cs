@@ -135,7 +135,7 @@ namespace Convergence.Tests
         public void A_rule_MoveUnits_skips_a_Heavy_unit()
         {
             var db = HeavyDb();
-            var hook = new RuleHookDef { On = RuleHook.BattleStart };
+            var hook = new RuleHookDef { On = RuleHook.WaveSpawn }; // after the foes are placed: BattleStart runs before wave 1 spawns
             hook.Effects.Add(new RuleEffectDef { Kind = RuleEffectKind.MoveUnits, Units = RuleUnits.All, Team = RuleTeam.Enemy, Move = RuleMove.Down, Amount = 2 });
             var rule = new RegionRuleDef { Id = "heavy-rule" };
             rule.Hooks.Add(hook);
