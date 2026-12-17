@@ -155,6 +155,14 @@ namespace Convergence.Core.Battle
         public const float SupportMaxSupportedCritPercent = 75f;
         /// <summary>Largest spell power fraction a Cast support may use (GG-T298).</summary>
         public const float SupportMaxCastPower = 1f;
+        /// <summary>GG-T3259 (§1.2.3 Supporter passives): Grant Extra Attack from several supporters stacks to this many extra
+        /// strikes per attacker per pincer; a further one announces Capped and does nothing.</summary>
+        public const int PassiveMaxExtraStrikes = 2;
+        /// <summary>GG-T3259: Accuracy passives add, capped at this many points per attacker per pincer (also the most one
+        /// Accuracy passive may give).</summary>
+        public const float PassiveMaxAccuracy = 40f;
+        /// <summary>GG-T3259: the most pips one Sunder passive (Crack Armor) may knock off.</summary>
+        public const int PassiveMaxSunderPips = 3;
 
         // ── Shield (§2.5) ───────────────────────────────────────────────────────────
         public const string ShieldBuffId = "protection";

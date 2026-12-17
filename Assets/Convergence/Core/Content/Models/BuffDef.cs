@@ -80,6 +80,15 @@ namespace Convergence.Core.Content
         /// <summary>GG-T667: buffs this one removes from the bearer when it lands, so the newest wins (Burning and Frozen
         /// cancel each other). A plain removal: the cancelled buff's OnExpireApply chain doesn't run.</summary>
         public List<string> Cancels = new List<string>();
+        /// <summary>GG-T3259 (Whetstone): a debuff that fouls the bearer's weapon (acid Corroded, GG-T3239). The Hone passive
+        /// strips every such status from the attacker it supports. Debuffs only.</summary>
+        public bool WeaponDebuff;
+        /// <summary>GG-T3259 (honed): physical damage the bearer deals is raised by this fraction (0.15 = +15%), 0..1.
+        /// Validated now; the battle reads it from the Whetstone task.</summary>
+        public float PhysicalDamageDealtBonus;
+        /// <summary>GG-T3259 (steadfast): buff ids this one shields the bearer from while it lasts (a warded status is not
+        /// applied). Buffs only; validated now, read by the battle from the Steady Nerves task.</summary>
+        public List<string> Wards = new List<string>();
         public BuffStacking Stacking = BuffStacking.Refresh;
         /// <summary>Cap for Stack buffs (0 = unlimited). Burning stacks to 3.</summary>
         public int MaxStacks;

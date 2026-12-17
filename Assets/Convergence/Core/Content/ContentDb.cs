@@ -90,7 +90,8 @@ namespace Convergence.Core.Content
         public readonly Dictionary<string, StorylineDef> Storylines = new Dictionary<string, StorylineDef>(StringComparer.OrdinalIgnoreCase);
         public readonly List<StorylineDef> StorylineOrder = new List<StorylineDef>();
         public StorylineDef TryStoryline(string id) => id != null && Storylines.TryGetValue(id, out var s) ? s : null;
-        /// <summary>GG-T2925: the full game's storyline id. Its chapters, one per region, are the campaign's region order.</summary>
+        /// <summary>GG-T2925: the full game's storyline id. Its chapters, one per region, are the campaign's region order.
+        /// "cdos" is kept from the old title; the full game is Fall of Somnolith since GG-T3083 (ids and Prose keys stay).</summary>
         public const string FullGameId = "cdos";
         /// <summary>GG-T2925: the full game as a storyline (storylines/cdos.json), or null when not loaded (test fixtures).</summary>
         public StorylineDef FullGame => TryStoryline(FullGameId);
@@ -155,6 +156,12 @@ namespace Convergence.Core.Content
                 if (d.Support != null && tier >= d.Tier && d.Names(a, b)) return d.Support;
             return null;
         }
+
+        /// <summary>passives.json (§1.2.3 Supporter passives, GG-T3259): the supporter passive catalogue, in file order.</summary>
+        public readonly List<PassiveDef> Passives = new List<PassiveDef>();
+        /// <summary>The passive with id <paramref name="id"/> (case-insensitive), or null.</summary>
+        public PassiveDef TryPassive(string id) =>
+            id == null ? null : Passives.Find(x => string.Equals(x?.Id, id.Trim(), StringComparison.OrdinalIgnoreCase));
 
         /// <summary>regionrules.json (GG-T359), in file order, and by id; their tile states and events by id (ids are
         /// shared across rules), each with the rule that owns it.</summary>

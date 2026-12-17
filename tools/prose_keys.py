@@ -50,6 +50,10 @@
                                                                                         lines may use {hero} and {ability})
     description   ui:<id>                          description-ui-<id>                  UI_LINES (GG-T3159: toasts, hints, help;
                                                                                         ProseText.UiIds; payload "short", any {token})
+    description   ui:passive/<id>/name|short|tip   description-ui-passive-<id>-<part>   passives.json (GG-T3259: a supporter passive's
+                                                                                        name, float and counters tip; payload "short")
+    description   ui:passive/rule/<effect>         description-ui-passive-rule-<effect> passives.json (GG-T3259: one rule sentence per
+                                                                                        effect a passive uses; payload "short")
     description   codex:<kind>/<id>                description-codex-<kind>-<id>        codex.json Key "<kind>:<id>" (GG-T936: a
                                                                                         Codex entry's body, payload "long"; OPTIONAL,
                                                                                         the entry falls back to its record's words)
@@ -1894,6 +1898,7 @@ UI_LINES = (
     "equip/plan-line",
     "equip/now",
     "equip/then",
+    "equip/grants",
     "equip/enchanted",
     "equip/bag",
     "equip/remove",
@@ -3078,12 +3083,13 @@ def load_content(content_dir: str = CONTENT_DIR) -> dict:
     (campaign: an empty object), so a partial fixture still loads."""
     out = {}
     for name in ("classes", "factions", "campaign", "stages", "dialogues", "quests", "glossary", "caravan",
-                 "mercenaries", "items", "armorsets", "regionrules", "codex", "orders", "duos", "settlements"):
+                 "mercenaries", "items", "armorsets", "regionrules", "codex", "orders", "duos", "settlements",
+                 "passives"):
         path = os.path.join(content_dir, name + ".json")
         if os.path.isfile(path):
             out[name] = load(path)
         else:
-            out[name] = {} if name == "campaign" else []
+            out[name] = {} if name in ("campaign", "passives") else []  # GG-T3259: passives.json is a sheet object
     # GG-T2929: storylines/index.json names each storylines/<id>.json (ContentDb.StorylineOrder)
     out["storylines"] = []
     index = os.path.join(content_dir, "storylines", "index.json")
@@ -3156,6 +3162,27 @@ def npc_id_for(name_or_id: str):
 
 # ------------------------------------------------------------------------------------------------ keys
 
+# GG-T3259: the effects a supporter passive may use, in order (PassiveDef.Effects); a used one has a rule line.
+PASSIVE_EFFECTS = ("ExtraStrike", "Accuracy", "Hone", "Sunder", "Cleanse", "Buff", "Status", "AbilityCurrency")
+
+
+def passive_ui_ids(content: dict) -> list:
+    """The ui line ids (no "ui:") passives.json needs, as PassiveDef.UiIds: passive/<id>/name|short|tip for each
+    passive, then passive/rule/<effect> (lower case) for each effect any of them uses."""
+    sheet = content.get("passives") or {}
+    passives = sheet.get("Passives") or [] if isinstance(sheet, dict) else []
+    ids, used = [], set()
+    for p in passives:
+        if not isinstance(p, dict) or not (p.get("Id") or "").strip():
+            continue
+        ids += [f"passive/{p['Id']}/name", f"passive/{p['Id']}/short", f"passive/{p['Id']}/tip"]
+        support = p.get("Support")
+        if isinstance(support, dict):
+            used.add(support.get("Effect") or "Strike")
+    ids += [f"passive/rule/{e.lower()}" for e in PASSIVE_EFFECTS if e in used]
+    return ids
+
+
 def game_keys(content: dict) -> dict:
     """Every text key the gameplay data defines -> its kind. A text with any other key is an orphan."""
     keys = {}
@@ -3198,6 +3225,8 @@ def game_keys(content: dict) -> dict:
     for a in COMMANDER_ADVICE:  # GG-T1461
         keys["bark:commander/advice/" + a] = "bark"
     for u in UI_LINES:  # GG-T3159
+        keys["ui:" + u] = "description"
+    for u in passive_ui_ids(content):  # GG-T3259: each passive's name, short, tip; each used effect's rule
         keys["ui:" + u] = "description"
     for key in description_keys(content).values():  # GG-T374: places, factions, crew
         keys[key] = "description"

@@ -954,6 +954,26 @@
     "LinkId": "prone"
   },
   {
+    "Id": "honed",
+    "Term": "Honed",
+    "Aliases": ["Hone", "Hones"],
+    "LinkKind": "Buff",
+    "LinkId": "honed"
+  },
+  {
+    "Id": "marked",
+    "Term": "Marked",
+    "Aliases": ["Mark", "Marks"],
+    "LinkKind": "Buff",
+    "LinkId": "marked"
+  },
+  {
+    "Id": "steadfast",
+    "Term": "Steadfast",
+    "LinkKind": "Buff",
+    "LinkId": "steadfast"
+  },
+  {
     "Id": "heavy",
     "Term": "Heavy"
   },

@@ -34,7 +34,10 @@
     { "Id": "linked", "Core": "#B36BFF", "Glow": "#E6D2FF", "Shape": "rune", "Motion": "pulse", "Cue": "status.debuff", "Count": 8, "Size": 16, "Reach": 130, "Time": "Standard" },
     { "Id": "floating", "Core": "#9FD3F0", "Glow": "#E0F6FF", "Shape": "mote", "Motion": "drift", "Cue": "battle.whoosh", "Count": 8, "Size": 14, "Reach": 110, "Time": "Standard" },
     { "Id": "anchored", "Core": "#7A8FA6", "Glow": "#C2CEDB", "Shape": "rune", "Motion": "pulse", "Cue": "battle.cast", "Count": 6, "Size": 14, "Reach": 110, "Time": "Standard", "Ring": true },
-    { "Id": "prone", "Core": "#8A7F70", "Glow": "#C9BFAF", "Shape": "smoke", "Motion": "fall", "Cue": "battle.slide", "Count": 6, "Size": 34, "Reach": 70, "Time": "Standard" }
+    { "Id": "prone", "Core": "#8A7F70", "Glow": "#C9BFAF", "Shape": "smoke", "Motion": "fall", "Cue": "battle.slide", "Count": 6, "Size": 34, "Reach": 70, "Time": "Standard" },
+    { "Id": "honed", "Core": "#BFD7EA", "Glow": "#FFFFFF", "Accent": "#7FB2D9", "Shape": "shard", "Motion": "rise", "Cue": "battle.clang", "Count": 8, "Size": 14, "Reach": 120, "Time": "Standard" },
+    { "Id": "marked", "Core": "#E0483E", "Glow": "#FF9C8F", "Accent": "#FFFFFF", "Shape": "rune", "Motion": "contract", "Cue": "status.debuff", "Count": 6, "Size": 15, "Reach": 110, "Time": "Standard", "Ring": true, "Tint": "#F2B8B1" },
+    { "Id": "steadfast", "Core": "#D9B44A", "Glow": "#FFE9A8", "Shape": "rune", "Motion": "pulse", "Cue": "battle.powerup", "Count": 6, "Size": 14, "Reach": 110, "Time": "Standard", "Ring": true }
   ],
   "Tiers": [
     { "Tier": "Minor", "Count": 0.75, "Size": 0.9, "Shake": 0, "HitStop": 0, "Prefab": null },

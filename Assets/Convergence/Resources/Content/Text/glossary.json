@@ -1743,6 +1743,26 @@
         ]
       }
     },
+    "glossary:honed": {
+      "key": "glossary:honed",
+      "id": "glossary-honed",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:7194d69168d60b076aa3195f90ac719f86cc62baeb6feb99a35537b80d7e93e1",
+      "about": [
+        "concept-honed"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Honed",
+        "definition": "Its weapon is freshly edged: it deals 15% more physical damage for 2 turns.",
+        "aliases": [
+          "Hone",
+          "Hones"
+        ]
+      }
+    },
     "glossary:hp": {
       "key": "glossary:hp",
       "id": "glossary-hp",
@@ -1997,6 +2017,26 @@
         "definition": "Halcyon's old batteries, retired as something to collect. In battle the party shares one thin {AbilityCurrency} bar, counted in points: every action fills it and spells spend from it.",
         "aliases": [
           "Aura Orbs"
+        ]
+      }
+    },
+    "glossary:marked": {
+      "key": "glossary:marked",
+      "id": "glossary-marked",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:362e6616d60a238da08044ae97556589da02b8fd7e6ff8ec6906338b072bff37",
+      "about": [
+        "concept-marked"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Marked",
+        "definition": "Its weak spot is marked: it takes 15% more damage for 2 turns, and the mark strips its Protection and Ward.",
+        "aliases": [
+          "Mark",
+          "Marks"
         ]
       }
     },
@@ -3002,6 +3042,23 @@
       "payload": {
         "term": "Stampede",
         "definition": "The Herd's loyalty: when any of their crew falls, every bull still standing charges, and its next turn comes sooner. Watch the bar, or [Pushback] them after."
+      }
+    },
+    "glossary:steadfast": {
+      "key": "glossary:steadfast",
+      "id": "glossary-steadfast",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:8023dee8babcc6ea5dbd6671aa17aa8b2df7b2407927133cf9e83de787ca2565",
+      "about": [
+        "concept-steadfast"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Steadfast",
+        "definition": "Its nerve holds: for 2 turns it can't be Frightened or put to sleep, and allies beside it can't be shoved.",
+        "aliases": []
       }
     },
     "glossary:str": {

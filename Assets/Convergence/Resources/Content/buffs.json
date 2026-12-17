@@ -425,5 +425,40 @@
     "EndsOnAction": true,
     "Letter": "P",
     "Color": "#5E6B7A"
+  },
+  {
+    "Id": "honed",
+    "Name": "Honed",
+    "Kind": "Buff",
+    "Unit": "Turns",
+    "Duration": 2,
+    "Stacking": "Refresh",
+    "PhysicalDamageDealtBonus": 0.15,
+    "Letter": "N",
+    "Color": "#BFD7EA"
+  },
+  {
+    "Id": "marked",
+    "Name": "Marked",
+    "Kind": "Debuff",
+    "Unit": "Turns",
+    "Duration": 2,
+    "Stacking": "Refresh",
+    "IncomingDamageMultiplier": 1.15,
+    "Cancels": ["protection", "ward"],
+    "Letter": "K",
+    "Color": "#E0483E"
+  },
+  {
+    "Id": "steadfast",
+    "Name": "Steadfast",
+    "Kind": "Buff",
+    "Unit": "Turns",
+    "Duration": 2,
+    "Stacking": "Refresh",
+    "Braces": true,
+    "Wards": ["frightened", "sleep"],
+    "Letter": "Q",
+    "Color": "#D9B44A"
   }
 ]

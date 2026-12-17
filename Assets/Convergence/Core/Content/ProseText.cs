@@ -107,6 +107,7 @@ namespace Convergence.Core.Content
             foreach (var b in DialogueDef.ShopBarks) k["bark:shop/" + b] = "bark"; // GG-T570
             foreach (var a in AdviceKinds) k[AdviceKey + a] = "bark"; // GG-T1461
             foreach (var u in UiIds) k[UiKey + u] = "description"; // GG-T3159
+            foreach (var u in PassiveDef.UiIds(db.Passives)) k[UiKey + u] = "description"; // GG-T3259: a passive's name, short, tip; its effect's rule
             foreach (var key in DescribedKeys(db).Values) k[key] = "description"; // GG-T374
             k[CommanderKey] = "description"; // GG-T1591
             foreach (var r in db.RegionRuleOrder) k["rule:" + r.Id] = "description"; // GG-T359: payload name + short
@@ -466,7 +467,7 @@ namespace Convergence.Core.Content
             "abilities/cast-secs", "bonds/trust", "bonds/tier-trust", "bonds/now", "bonds/bonds", "bonds/none",
             "bonds/tier", "bonds/per-tier", "bonds/top", "bonds/resolve", "bonds/scene", "bonds/next",
             "bonds/cohesion", "bonds/pair", "equip/best-gear-on", "equip/auto", "equip/plan-line", "equip/now",
-            "equip/then", "equip/enchanted", "equip/bag", "equip/remove", "equip/no-fit", "party/active",
+            "equip/then", "equip/grants", "equip/enchanted", "equip/bag", "equip/remove", "equip/no-fit", "party/active",
             "party/reserve", "party/hp", "hero/change-look", "hero/hp", "hero/level", "hero/next-xp",
             "hero/skill-points", "hero/base", "hero/talents", "hero/gear", "hero/total", "hero/weapon", "hero/lore",
             "hero/armor-sets", "hero/no-sets", "hero/known", "hero/none-learned", "hero/proficiencies",
@@ -942,6 +943,14 @@ namespace Convergence.Core.Content
                 db.ShopBarks[b] = Lines(Get(key, "bark"), key);
             }
             foreach (var u in UiIds) db.UiLines[u] = Need(Get(UiKey + u, "description"), "short", UiKey + u); // GG-T3159
+            foreach (var u in PassiveDef.UiIds(db.Passives)) db.UiLines[u] = Need(Get(UiKey + u, "description"), "short", UiKey + u); // GG-T3259
+            foreach (var ps in db.Passives)
+            {
+                // GG-T3259: a passive's support label (cut-in and float) is its Prose name, never the JSON's.
+                if (ps?.Support == null || string.IsNullOrWhiteSpace(ps.Id)) continue;
+                Leftover(ps.Support.Label, $"passives.json {ps.Id} Support Label");
+                ps.Support.Label = db.UiLines[PassiveDef.NameId(ps.Id)];
+            }
             foreach (var a in AdviceKinds) db.AdviceBarks[a] = Lines(Get(AdviceKey + a, "bark"), AdviceKey + a); // GG-T1461
             foreach (var kv in DescribedKeys(db))
             {

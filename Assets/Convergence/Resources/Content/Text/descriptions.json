@@ -38443,7 +38443,7 @@
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Convergence: Descent of Somnolith",
+        "short": "Convergence: Fall of Somnolith",
         "context": "demo buy page title tip term"
       }
     },
@@ -38683,6 +38683,20 @@
       "payload": {
         "short": "Enchanted: {name} — {text}",
         "context": "Equip compare enchant"
+      }
+    },
+    "ui:equip/grants": {
+      "key": "ui:equip/grants",
+      "id": "description-ui-equip-grants",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4efe1002430e8a2f4aa07568fcc7b8e2daa7f3ce49bd5bc4e437276d9f7dd083",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Grants: {name}",
+        "context": "Equip compare and item detail: a move this piece gives while worn; tap reads its card"
       }
     },
     "ui:equip/no-fit": {
@@ -46551,6 +46565,496 @@
       "payload": {
         "short": "Reserve",
         "context": "Party tab section"
+      }
+    },
+    "ui:passive/aura_well/name": {
+      "key": "ui:passive/aura_well/name",
+      "id": "description-ui-passive-aura-well-name",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:4cfa897d8dc19527a8c63d025eaf166c09a2d86137b8d18a1bd06cbfbbfba4d2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Aura Well",
+        "context": "a supporter passive's name (chip, cut-in label)"
+      }
+    },
+    "ui:passive/aura_well/short": {
+      "key": "ui:passive/aura_well/short",
+      "id": "description-ui-passive-aura-well-short",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:7a5716717c9f6156e639858fd4757c9bfda6664ba50f2486c3ac8b57dcbba3be",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} {AbilityCurrency}",
+        "context": "the passive's float when it lands; {n} is its amount"
+      }
+    },
+    "ui:passive/aura_well/tip": {
+      "key": "ui:passive/aura_well/tip",
+      "id": "description-ui-passive-aura-well-tip",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:e6830be9eb0e19322c7daa3d9eca0bd049c3ff53d6d7ffac10a80f9618193e18",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Answers foes that siphon {AbilityCurrency}, and parties hungry for spells.",
+        "context": "the passive chip's tap-tip: what it counters"
+      }
+    },
+    "ui:passive/cheer/name": {
+      "key": "ui:passive/cheer/name",
+      "id": "description-ui-passive-cheer-name",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:2d1c9d662528f6de2f5b589cbfbc86f0c9a9562c070bf5af5023d103e9cda75a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cheer!",
+        "context": "a supporter passive's name (chip, cut-in label)"
+      }
+    },
+    "ui:passive/cheer/short": {
+      "key": "ui:passive/cheer/short",
+      "id": "description-ui-passive-cheer-short",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:8aa0f0500d5b3866c6008da505630bec24d123fb6d3b44d4dfcf67c04ce20bd8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cheer! +{n} Hit",
+        "context": "the passive's float when it lands; {n} is its amount"
+      }
+    },
+    "ui:passive/cheer/tip": {
+      "key": "ui:passive/cheer/tip",
+      "id": "description-ui-passive-cheer-tip",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:759a2e6df30290b338ff394fc49fa42eed2c7bd89e5cfe3460f262b0e4c9b9b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Answers Agile foes that dodge, and an attacker who has been Blinded.",
+        "context": "the passive chip's tap-tip: what it counters"
+      }
+    },
+    "ui:passive/crack_armor/name": {
+      "key": "ui:passive/crack_armor/name",
+      "id": "description-ui-passive-crack-armor-name",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:44e443aa2fea95cd77b3b1e7ed52c715a2ce93a8da9310a29d9598d6935956b1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Crack Armor",
+        "context": "a supporter passive's name (chip, cut-in label)"
+      }
+    },
+    "ui:passive/crack_armor/short": {
+      "key": "ui:passive/crack_armor/short",
+      "id": "description-ui-passive-crack-armor-short",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:52cb9abba59be78541fd9fd26f1b9946b715fe7c1b05fc3c6b944eaccb037ca2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Crack!",
+        "context": "the passive's float when it lands; {n} is its amount"
+      }
+    },
+    "ui:passive/crack_armor/tip": {
+      "key": "ui:passive/crack_armor/tip",
+      "id": "description-ui-passive-crack-armor-tip",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:e4badc061bda823766ef7c98c3329ff512fd875cf62bceae2fb63ecd3eaf1692",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Answers plated foes, even ones turned away from you.",
+        "context": "the passive chip's tap-tip: what it counters"
+      }
+    },
+    "ui:passive/grant_extra_attack/name": {
+      "key": "ui:passive/grant_extra_attack/name",
+      "id": "description-ui-passive-grant-extra-attack-name",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:823fb575cef60468efbbf3dadb4de2f50e8f0311d2eddf9df34f9816cab50810",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Grant Extra Attack",
+        "context": "a supporter passive's name (chip, cut-in label)"
+      }
+    },
+    "ui:passive/grant_extra_attack/short": {
+      "key": "ui:passive/grant_extra_attack/short",
+      "id": "description-ui-passive-grant-extra-attack-short",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:de4a6621f0325c7e4fac1add62a1799dc8b88618665caf5918e2d8fd46abeb66",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Extra Attack!",
+        "context": "the passive's float when it lands; {n} is its amount"
+      }
+    },
+    "ui:passive/grant_extra_attack/tip": {
+      "key": "ui:passive/grant_extra_attack/tip",
+      "id": "description-ui-passive-grant-extra-attack-tip",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:449312eb7828284844102d37231feafc337d3c1adf0c3a0a5cc3513d47d52c40",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Answers armored plates and tough foes: one more strike on each, one more pip off its plate.",
+        "context": "the passive chip's tap-tip: what it counters"
+      }
+    },
+    "ui:passive/mark_weakness/name": {
+      "key": "ui:passive/mark_weakness/name",
+      "id": "description-ui-passive-mark-weakness-name",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:b50da8ec1a691c99abf77b50c1850286402b3600c4a22d19306d069283667d38",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mark Weakness",
+        "context": "a supporter passive's name (chip, cut-in label)"
+      }
+    },
+    "ui:passive/mark_weakness/short": {
+      "key": "ui:passive/mark_weakness/short",
+      "id": "description-ui-passive-mark-weakness-short",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:d85118b9ed98df7c8d031a3c18f363a9adc1c3dbd4dc8030f80f587c41f8b719",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Marked!",
+        "context": "the passive's float when it lands; {n} is its amount"
+      }
+    },
+    "ui:passive/mark_weakness/tip": {
+      "key": "ui:passive/mark_weakness/tip",
+      "id": "description-ui-passive-mark-weakness-tip",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:a02c4679ad3dfa00a7c5f06621874c0f29edd65388dec2b46688740083af8046",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Answers foes that shield each other: the mark strips their Protection and Ward.",
+        "context": "the passive chip's tap-tip: what it counters"
+      }
+    },
+    "ui:passive/purify/name": {
+      "key": "ui:passive/purify/name",
+      "id": "description-ui-passive-purify-name",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:692b9400956278a083a4c2b054b6ebef5a83c14a2b38d34ea0a6565c8fb9aa66",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Purify",
+        "context": "a supporter passive's name (chip, cut-in label)"
+      }
+    },
+    "ui:passive/purify/short": {
+      "key": "ui:passive/purify/short",
+      "id": "description-ui-passive-purify-short",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:a03b7e259e0d2795d1cb29109228ce07771c19b39b22cc67c47f174f3d6a89a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Purified!",
+        "context": "the passive's float when it lands; {n} is its amount"
+      }
+    },
+    "ui:passive/purify/tip": {
+      "key": "ui:passive/purify/tip",
+      "id": "description-ui-passive-purify-tip",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:65669a033f7a1e728fd42368422aca0e2c1e29ac6d6e7c92a8ba954412e174f7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Answers poison, burns, blindness, slows and silence.",
+        "context": "the passive chip's tap-tip: what it counters"
+      }
+    },
+    "ui:passive/rule/abilitycurrency": {
+      "key": "ui:passive/rule/abilitycurrency",
+      "id": "description-ui-passive-rule-abilitycurrency",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:be4b7d3cd395f737ffa5c451eece5b8935f7fcd7adedade8ab0bc617b8cf695c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Adds {n} {AbilityCurrency} charge as the pincer starts.",
+        "context": "a supporter passive's rule sentence; {n} is its amount, {buff} the status it names"
+      }
+    },
+    "ui:passive/rule/accuracy": {
+      "key": "ui:passive/rule/accuracy",
+      "id": "description-ui-passive-rule-accuracy",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:b791319be04a25b088e6a70df746a9098d7e0b6ff83ecbfd3846e8368c938669",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The attacker's blows this pincer get +{n} Hit, taken off the foe's Evasion first.",
+        "context": "a supporter passive's rule sentence; {n} is its amount, {buff} the status it names"
+      }
+    },
+    "ui:passive/rule/buff": {
+      "key": "ui:passive/rule/buff",
+      "id": "description-ui-passive-rule-buff",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:72316b5427f15ecebc465e0aacf7689901bbab55d4f39044e17da1d388f18c19",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gives the attacker {buff} before it strikes.",
+        "context": "a supporter passive's rule sentence; {n} is its amount, {buff} the status it names"
+      }
+    },
+    "ui:passive/rule/cleanse": {
+      "key": "ui:passive/rule/cleanse",
+      "id": "description-ui-passive-rule-cleanse",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:296063996db35a8ee4aa8443be088f170068bd1818daf554e496c698fc5be891",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Clears every debuff from the attacker before it strikes.",
+        "context": "a supporter passive's rule sentence; {n} is its amount, {buff} the status it names"
+      }
+    },
+    "ui:passive/rule/extrastrike": {
+      "key": "ui:passive/rule/extrastrike",
+      "id": "description-ui-passive-rule-extrastrike",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:572bccfcd0ac78a8996ee5394bbffa0f984a689cfd76905a3da4c02d134dafb4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The attacker strikes each trapped foe once more at {n}% power, and each extra strike knocks a pip off its plate.",
+        "context": "a supporter passive's rule sentence; {n} is its amount, {buff} the status it names"
+      }
+    },
+    "ui:passive/rule/hone": {
+      "key": "ui:passive/rule/hone",
+      "id": "description-ui-passive-rule-hone",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:eb65a2ce34d6d69782e319fc84be9095fb7af78047e6f3a8fbc7298f636474fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Clears every weapon debuff from the attacker, then gives it {buff}.",
+        "context": "a supporter passive's rule sentence; {n} is its amount, {buff} the status it names"
+      }
+    },
+    "ui:passive/rule/status": {
+      "key": "ui:passive/rule/status",
+      "id": "description-ui-passive-rule-status",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:358a4a3912a08772d2c38391ac85601590f4cdf2929ddf8686f312c293f3d017",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Inflicts {buff} on each trapped foe before the blows.",
+        "context": "a supporter passive's rule sentence; {n} is its amount, {buff} the status it names"
+      }
+    },
+    "ui:passive/rule/sunder": {
+      "key": "ui:passive/rule/sunder",
+      "id": "description-ui-passive-rule-sunder",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:204f01c9fd52dcf3debbb7a03309d9bbb7ac77e5e69ab3a750b60635bbd151c3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Knocks {n} pip off each trapped foe's plate, from any side, before the blows.",
+        "context": "a supporter passive's rule sentence; {n} is its amount, {buff} the status it names"
+      }
+    },
+    "ui:passive/shield_ally/name": {
+      "key": "ui:passive/shield_ally/name",
+      "id": "description-ui-passive-shield-ally-name",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:77e1c7390cfbeb46ed5cf652422dd457154010f4611c4b8f257fcd4f0b0b4986",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shield Ally",
+        "context": "a supporter passive's name (chip, cut-in label)"
+      }
+    },
+    "ui:passive/shield_ally/short": {
+      "key": "ui:passive/shield_ally/short",
+      "id": "description-ui-passive-shield-ally-short",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:ff55c1e4e4146813741b876ac6c404125eabfd823184e636d16105c9eaf20500",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shielded!",
+        "context": "the passive's float when it lands; {n} is its amount"
+      }
+    },
+    "ui:passive/shield_ally/tip": {
+      "key": "ui:passive/shield_ally/tip",
+      "id": "description-ui-passive-shield-ally-tip",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:0981b9b84d9c09930fca6e2eff154b8fc91040e802ecae0c7009777ae7f9f167",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Answers heavy hitters and the counter-hit after a pincer.",
+        "context": "the passive chip's tap-tip: what it counters"
+      }
+    },
+    "ui:passive/steady_nerves/name": {
+      "key": "ui:passive/steady_nerves/name",
+      "id": "description-ui-passive-steady-nerves-name",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:3669c9aaaeb8330b7f4e1508ba9202731f8096415b20f576b52ceacc57f97e02",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Steady Nerves",
+        "context": "a supporter passive's name (chip, cut-in label)"
+      }
+    },
+    "ui:passive/steady_nerves/short": {
+      "key": "ui:passive/steady_nerves/short",
+      "id": "description-ui-passive-steady-nerves-short",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:53cddcbd0191da83ccabbbec4fbb001efbde6246b4efba2e93a3493566bf75bd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Steady!",
+        "context": "the passive's float when it lands; {n} is its amount"
+      }
+    },
+    "ui:passive/steady_nerves/tip": {
+      "key": "ui:passive/steady_nerves/tip",
+      "id": "description-ui-passive-steady-nerves-tip",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:2cf9a535afe479f102a7d1d2449d8a1a3cd941acdb34626177c551102f342172",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Answers fear, sleep and shoves.",
+        "context": "the passive chip's tap-tip: what it counters"
+      }
+    },
+    "ui:passive/whetstone/name": {
+      "key": "ui:passive/whetstone/name",
+      "id": "description-ui-passive-whetstone-name",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:d851256b5cacfe88218219be69ecd7ff4cf10088671b5dcc64075f087deaebce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Whetstone",
+        "context": "a supporter passive's name (chip, cut-in label)"
+      }
+    },
+    "ui:passive/whetstone/short": {
+      "key": "ui:passive/whetstone/short",
+      "id": "description-ui-passive-whetstone-short",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:87cbe497ac2bd87719017866b659579b2a05ecc7f358ef3c9f2da328266624aa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Honed!",
+        "context": "the passive's float when it lands; {n} is its amount"
+      }
+    },
+    "ui:passive/whetstone/tip": {
+      "key": "ui:passive/whetstone/tip",
+      "id": "description-ui-passive-whetstone-tip",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:0f1bdacfcc9937db660ee8809a3a0d7544f406719fb35f38e278b0f973ef3cdb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Answers acid and anything else that fouls a weapon.",
+        "context": "the passive chip's tap-tip: what it counters"
       }
     },
     "ui:pause-dev/heal": {

@@ -1,0 +1,49 @@
+{
+  "Passives": [
+    {
+      "Id": "grant_extra_attack",
+      "Support": { "Effect": "ExtraStrike", "Magnitude": 0.5, "Target": "Attacker", "Projectile": "Shuriken", "Motion": "Spin", "Sfx": "battle.whoosh" },
+      "Counters": ["plates", "tough"]
+    },
+    {
+      "Id": "cheer",
+      "Support": { "Effect": "Accuracy", "Magnitude": 15, "Target": "Attacker", "Projectile": "GoldSparkle", "Motion": "Arc", "Sfx": "battle.warcry" },
+      "Counters": ["evasion", "blinded"]
+    },
+    {
+      "Id": "whetstone",
+      "Support": { "Effect": "Hone", "Magnitude": 0, "Target": "Attacker", "Buff": "honed", "Projectile": "BlueSlash1", "Motion": "Straight", "Sfx": "battle.clang" },
+      "Counters": ["weapon-debuff"]
+    },
+    {
+      "Id": "mark_weakness",
+      "Support": { "Effect": "Status", "Magnitude": 1, "Target": "Attacker", "Buff": "marked", "Projectile": "ScanRays", "Motion": "Straight", "Sfx": "status.debuff" },
+      "Counters": ["protection", "ward"]
+    },
+    {
+      "Id": "crack_armor",
+      "Support": { "Effect": "Sunder", "Magnitude": 1, "Target": "Attacker", "Projectile": "RotaryKnife", "Motion": "Spin", "Sfx": "battle.shatter" },
+      "Counters": ["plates"]
+    },
+    {
+      "Id": "purify",
+      "Support": { "Effect": "Cleanse", "Magnitude": 0, "Target": "Attacker", "Projectile": "AntidoteSparkle", "Motion": "Arc", "Sfx": "battle.heal" },
+      "Counters": ["poisoned", "burning", "blinded", "slowed", "silenced"]
+    },
+    {
+      "Id": "steady_nerves",
+      "Support": { "Effect": "Buff", "Magnitude": 0, "Target": "Attacker", "Buff": "steadfast", "Projectile": "GoldBuff", "Motion": "Arc", "Sfx": "battle.powerup" },
+      "Counters": ["frightened", "sleep", "shove"]
+    },
+    {
+      "Id": "shield_ally",
+      "Support": { "Effect": "Buff", "Magnitude": 0, "Target": "Attacker", "Buff": "ward", "Projectile": "HexShield", "Motion": "Arc", "Sfx": "battle.cast" },
+      "Counters": ["heavy-hitter", "counter-hit"]
+    },
+    {
+      "Id": "aura_well",
+      "Support": { "Effect": "AbilityCurrency", "Magnitude": 20, "Target": "Attacker", "Projectile": "BlueGlow", "Motion": "Arc", "Sfx": "battle.orb" },
+      "Counters": ["siphon"]
+    }
+  ]
+}

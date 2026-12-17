@@ -90,6 +90,7 @@ namespace Convergence.Core.Content
             db.GlossaryOrder.AddRange(ReadList<GlossaryEntry>(readText, "glossary"));
             AddOrdered(db.Orders, db.OrderOrder, ReadList<OrderDef>(readText, "orders"), x => x.Id); // GG-T1465
             db.Duos.AddRange(ReadList<DuoDef>(readText, "duos")); // GG-T1310
+            if (ReadOne<PassiveSheet>(readText, "passives")?.Passives is List<PassiveDef> passives) db.Passives.AddRange(passives); // GG-T3259
             RegionRuleCatalog.Index(db, ReadList<RegionRuleDef>(readText, "regionrules")); // GG-T359
             // GG-T936: the Codex's entries; a key listed twice keeps the first, Validate reports the clash.
             foreach (var e in ReadList<CodexDef>(readText, "codex"))
@@ -234,6 +235,7 @@ namespace Convergence.Core.Content
             CodexValidator.Validate(db, p); // GG-T936
             OrderValidator.Validate(db, p); // GG-T1465
             DuoValidator.Validate(db, p); // GG-T1310
+            PassiveValidator.Validate(db, p); // GG-T3259
             SettlementValidator.Validate(db, p); // GG-T2678
             Storylines.Validate(db, p); // GG-T2929: storylines' regions, stages, presets and crawl keys
             p.AddRange(db.TextProblems); // GG-T355: every key resolves, no story text in gameplay JSON, right-answer tags

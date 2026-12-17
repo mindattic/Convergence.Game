@@ -232,6 +232,20 @@ namespace Convergence.Core.Content
         /// <see cref="SupportDef.Magnitude"/> x damage that, where it lands, inflicts <see cref="SupportDef.Buff"/> with
         /// chance <see cref="SupportDef.Chance"/>. Resolves in the Follow-up phase.</summary>
         Volley,
+        /// <summary>GG-T3259 (passive, §1.2.3 "Supporter passives"): the attacker strikes each trapped foe once more right
+        /// after its own blow, at <see cref="SupportDef.Magnitude"/> x damage; one extra strike knocks one plate pip.
+        /// Stacks to <see cref="Battle.BattleConfig.PassiveMaxExtraStrikes"/>. Runtime lands with the Prep task.</summary>
+        ExtraStrike,
+        /// <summary>GG-T3259 (passive): +<see cref="SupportDef.Magnitude"/> accuracy points on the attacker's blows this
+        /// pincer, taken off the defender's Evasion first; several add, capped at
+        /// <see cref="Battle.BattleConfig.PassiveMaxAccuracy"/>.</summary>
+        Accuracy,
+        /// <summary>GG-T3259 (passive, Whetstone): strips every <see cref="BuffDef.WeaponDebuff"/> status from the attacker,
+        /// then gives it buff <see cref="SupportDef.Buff"/> (honed).</summary>
+        Hone,
+        /// <summary>GG-T3259 (passive, Crack Armor): knocks <see cref="SupportDef.Magnitude"/> pips off each trapped plated
+        /// foe's plate, from any side, before the blows.</summary>
+        Sunder,
     }
 
     /// <summary>GG-T834: how a support's thrown projectile travels in playback.</summary>
@@ -384,6 +398,9 @@ namespace Convergence.Core.Content
         /// <summary>Support action (§1.2.3, GG-T187) this class performs when chained to a pincer attacker; null = the
         /// default 50% strike from an adjacent tile (<see cref="SupportDef.Default"/>).</summary>
         public SupportDef Support;
+        /// <summary>GG-T3259 (§1.2.3 "Supporter passives"): the passives.json ids this class lends the attacker it supports
+        /// in a pincer, resolved in Prep in list order; at most <see cref="PassiveDef.MaxPerClass"/>.</summary>
+        public List<string> Passives = new List<string>();
         /// <summary>Hero family id (families.json, GG-T971, BIBLE §25.6.6): the loose collection of classes this one
         /// shares a fantasy and moves with. Hero-only; required for Team.Hero, left null for Team.Enemy.</summary>
         public string Family;

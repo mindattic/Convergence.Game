@@ -18,6 +18,19 @@ namespace Convergence.Core.Content
                     need.Buff(c, $"buff {b.Id} Cancels");
                     if (string.Equals(c, b.Id, StringComparison.OrdinalIgnoreCase)) p.Add($"buff {b.Id}: Cancels itself (GG-T667)");
                 }
+                // GG-T3259: Whetstone's weapon debuffs, honed's physical bonus and steadfast's wards.
+                if (b.WeaponDebuff && b.Kind != BuffKind.Debuff) p.Add($"buff {b.Id}: WeaponDebuff must be a Debuff (GG-T3259)");
+                if (!(b.PhysicalDamageDealtBonus >= 0f && b.PhysicalDamageDealtBonus <= 1f))
+                    p.Add($"buff {b.Id}: PhysicalDamageDealtBonus {b.PhysicalDamageDealtBonus} outside 0..1 (GG-T3259)");
+                if (b.Wards != null && b.Wards.Count > 0)
+                {
+                    if (b.Kind != BuffKind.Buff) p.Add($"buff {b.Id}: Wards must be on a Buff (GG-T3259)");
+                    foreach (var w in b.Wards)
+                    {
+                        need.Buff(w, $"buff {b.Id} Wards");
+                        if (string.Equals(w, b.Id, StringComparison.OrdinalIgnoreCase)) p.Add($"buff {b.Id}: Wards itself (GG-T3259)");
+                    }
+                }
                 if (b.Intercepts && b.Kind != BuffKind.Buff) p.Add($"buff {b.Id}: Intercepts must be a Buff (GG-T533)");
                 if (b.Hides && (b.Kind != BuffKind.Buff || !b.EndsOnAction)) p.Add($"buff {b.Id}: Hides must be a Buff that EndsOnAction (GG-T2440)");
                 if (b.Frightens && b.Kind != BuffKind.Debuff) p.Add($"buff {b.Id}: Frightens must be a Debuff (GG-T917)");
