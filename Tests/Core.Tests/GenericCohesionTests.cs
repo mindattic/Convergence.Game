@@ -70,7 +70,10 @@ namespace Convergence.Tests
         public void Two_different_heroes_is_only_for_class_ids()
         {
             Assert.That(Problems(Scene("g", "knight", "knight")), Has.Some.Contains("two different heroes"));
-            Assert.That(Problems(Scene("g", "knight", "mage")), Is.Empty);
+            // "$hero" binds only in a generic scene (DialogueValidator bindsHero); a class-id pair names its second hero by class.
+            var pair = Scene("g", "knight", "mage");
+            pair.Speakers[1].Class = "mage";
+            Assert.That(Problems(pair), Is.Empty);
         }
 
         [Test]

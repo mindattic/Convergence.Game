@@ -183,7 +183,8 @@ namespace Convergence.Tests
                         break;
                     case "Healer": Assert.That(bar, Does.Contain("heal")); break;
                     case "Mage": Assert.That(bar.Count(x => c.Abilities[x].Kind == AbilityKind.Spell && c.Abilities[x].BaseDamage > 0) >= 2, Is.True, h.Id); break;
-                    case "Striker": Assert.That(bar, Does.Contain("cleave")); break;
+                    // GG-T1137 (75967738, f0b09ca3): a minted signature took cleave's bar slot (odachi, streetfighter); cleave stays in the kit.
+                    case "Striker": Assert.That(bar.Contains("cleave") || (h.Abilities.Contains("cleave") && bar.Any(x => c.Abilities[x].BaseDamage > 0)), Is.True, h.Id); break;
                     case "Support": Assert.That(bar.Contains("quicken") || bar.Contains("regen"), Is.True, h.Id); break;
                     case "Ranged": Assert.That(bar.All(x => !c.Abilities[x].AdjacentOnly), Is.True, h.Id); break;
                 }

@@ -23385,7 +23385,8 @@
       "druidbrawler_rootbreaker",
       "primalpack_challenge",
       "tempoweave_stumble",
-      "wildchild_howl"
+      "wildchild_howl",
+      "blood_rage"
     ],
     "DefaultLoadout": [
       "cleave",
@@ -30483,7 +30484,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -30552,7 +30553,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -30622,7 +30623,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -30692,7 +30693,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -30762,7 +30763,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -30831,7 +30832,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -30901,7 +30902,7 @@
       "Strength": 8,
       "Vitality": 9,
       "Agility": 18,
-      "Speed": 21,
+      "Speed": 18,
       "Intelligence": 5,
       "Wisdom": 8
     },
@@ -30971,7 +30972,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -31041,7 +31042,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -31112,7 +31113,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -31184,7 +31185,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -31256,7 +31257,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -31328,7 +31329,7 @@
       "Strength": 16,
       "Vitality": 18,
       "Agility": 8,
-      "Speed": 10,
+      "Speed": 11,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -31397,7 +31398,7 @@
       "Strength": 16,
       "Vitality": 18,
       "Agility": 8,
-      "Speed": 10,
+      "Speed": 11,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -31467,7 +31468,7 @@
       "Strength": 16,
       "Vitality": 18,
       "Agility": 8,
-      "Speed": 10,
+      "Speed": 11,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -31537,7 +31538,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -31606,7 +31607,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -31746,7 +31747,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -31816,7 +31817,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -31885,7 +31886,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -32025,7 +32026,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -32095,7 +32096,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -32113,7 +32114,7 @@
     "DefaultLoadout": [],
     "DropTable": "wildgoat",
     "MoveRange": 2,
-    "Targeting": "Closest",
+    "Targeting": "Threat",
     "XpReward": 6,
     "BossPhases": [],
     "ChargeAbility": null,
@@ -32164,7 +32165,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -32182,7 +32183,7 @@
     "DefaultLoadout": [],
     "DropTable": "wildgoat",
     "MoveRange": 2,
-    "Targeting": "Closest",
+    "Targeting": "Threat",
     "XpReward": 6,
     "BossPhases": [],
     "ChargeAbility": null,
@@ -32252,7 +32253,7 @@
     "DefaultLoadout": [],
     "DropTable": "wildgoat",
     "MoveRange": 2,
-    "Targeting": "Closest",
+    "Targeting": "Threat",
     "XpReward": 9,
     "BossPhases": [],
     "ChargeAbility": null,
@@ -32322,7 +32323,7 @@
     "DefaultLoadout": [],
     "DropTable": "wildgoat",
     "MoveRange": 2,
-    "Targeting": "Closest",
+    "Targeting": "Threat",
     "XpReward": 9,
     "BossPhases": [],
     "ChargeAbility": null,
@@ -32374,7 +32375,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -32443,7 +32444,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -32513,7 +32514,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -32583,7 +32584,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -32653,7 +32654,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -32678,7 +32679,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Flee",
+    "Brain": "Kiter",
     "Remains": "corpse",
     "Meat": 1
   },
@@ -32722,7 +32723,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -32747,7 +32748,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Flee",
+    "Brain": "Kiter",
     "Remains": "corpse",
     "PortraitVariant": 1,
     "Meat": 1
@@ -32792,7 +32793,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -32817,7 +32818,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Flee",
+    "Brain": "Kiter",
     "Remains": "corpse",
     "PortraitVariant": 4,
     "Meat": 1
@@ -32862,7 +32863,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -32887,7 +32888,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Flee",
+    "Brain": "Kiter",
     "Remains": "corpse",
     "Meat": 1,
     "PortraitVariant": 7
@@ -32932,7 +32933,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -32957,7 +32958,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Guardian",
+    "Brain": "Sentinel",
     "Remains": "corpse",
     "PortraitVariant": 1,
     "Meat": 1
@@ -33002,7 +33003,7 @@
       "Strength": 8,
       "Vitality": 9,
       "Agility": 18,
-      "Speed": 21,
+      "Speed": 18,
       "Intelligence": 5,
       "Wisdom": 8
     },
@@ -33027,7 +33028,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Guardian",
+    "Brain": "Sentinel",
     "Remains": "corpse",
     "PortraitVariant": 2,
     "Meat": 2
@@ -33072,7 +33073,7 @@
       "Strength": 8,
       "Vitality": 9,
       "Agility": 18,
-      "Speed": 21,
+      "Speed": 18,
       "Intelligence": 5,
       "Wisdom": 8
     },
@@ -33097,7 +33098,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Guardian",
+    "Brain": "Sentinel",
     "Remains": "corpse",
     "PortraitVariant": 3,
     "Meat": 2
@@ -33142,7 +33143,7 @@
       "Strength": 8,
       "Vitality": 9,
       "Agility": 18,
-      "Speed": 21,
+      "Speed": 18,
       "Intelligence": 5,
       "Wisdom": 8
     },
@@ -33167,7 +33168,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Guardian",
+    "Brain": "Sentinel",
     "Remains": "corpse",
     "PortraitVariant": 5,
     "Meat": 2
@@ -33212,7 +33213,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -33237,7 +33238,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Hopper",
+    "Brain": "Ambusher",
     "Remains": "corpse",
     "Meat": 1
   },
@@ -33281,7 +33282,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -33306,7 +33307,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Hopper",
+    "Brain": "Ambusher",
     "Remains": "corpse",
     "PortraitVariant": 1,
     "Meat": 1
@@ -33351,7 +33352,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -33376,7 +33377,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Hopper",
+    "Brain": "Ambusher",
     "Remains": "corpse",
     "Meat": 1,
     "PortraitVariant": 3
@@ -33421,7 +33422,7 @@
       "Strength": 6,
       "Vitality": 7,
       "Agility": 14,
-      "Speed": 16,
+      "Speed": 15,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -33446,7 +33447,7 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
-    "Brain": "Hopper",
+    "Brain": "Ambusher",
     "Remains": "corpse",
     "Meat": 1,
     "PortraitVariant": 5
@@ -33491,7 +33492,7 @@
       "Strength": 16,
       "Vitality": 18,
       "Agility": 8,
-      "Speed": 10,
+      "Speed": 11,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -33560,7 +33561,7 @@
       "Strength": 16,
       "Vitality": 18,
       "Agility": 8,
-      "Speed": 10,
+      "Speed": 11,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -33630,7 +33631,7 @@
       "Strength": 16,
       "Vitality": 18,
       "Agility": 8,
-      "Speed": 10,
+      "Speed": 11,
       "Intelligence": 4,
       "Wisdom": 6
     },
@@ -33700,7 +33701,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -33769,7 +33770,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -33839,7 +33840,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },
@@ -33909,7 +33910,7 @@
       "Strength": 11,
       "Vitality": 11,
       "Agility": 13,
-      "Speed": 14,
+      "Speed": 15,
       "Intelligence": 5,
       "Wisdom": 7
     },

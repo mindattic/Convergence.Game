@@ -140,7 +140,11 @@ namespace Convergence.Tests
         [Test]
         public void In_battle_the_wearer_fires_its_own_variant()
         {
-            var (s, _) = Battle(Real, Stage(("wraithknight01", 2, 2)), ("redninja", 2, 7), ("blackninja", 4, 7));
+            // TestKit.Battle leaves every bar empty, so the heroes carry their class's starting bar here.
+            var setup = new BattleSetup { Stage = Stage(("wraithknight01", 2, 2)), Seed = 7, UnlockedSlots = 5 };
+            foreach (var (cls, x, y) in new[] { ("redninja", 2, 7), ("blackninja", 4, 7) })
+                setup.Party.Add(new HeroSpec { ClassId = cls, Start = new Coord(x, y), Bar = new List<string>(Real.Classes[cls].DefaultLoadout) });
+            var s = BattleEngine.Create(Real, setup, new List<BattleEvent>());
             var red = Hero(s, "redninja");
             var edge = Triggers.Sources(Real, red).Single(a => a.Id == "ninja_edge");
             Assert.That(edge.Trigger.Effects.Single(e => e.Kind == TriggerEffectKind.ApplyBuff).Buff, Is.EqualTo("burning"));

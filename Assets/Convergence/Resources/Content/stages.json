@@ -5570,7 +5570,7 @@
       {
         "Enemies": [
           {
-            "Class": "anchorhulk",
+            "Class": "ironbarkgolem",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8136,7 +8136,13 @@
             "Y": -1
           },
           {
-            "Class": "ironbarkgolem",
+            "Class": "flyingmonkey",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "treegolem03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -12173,7 +12179,7 @@
       {
         "Enemies": [
           {
-            "Class": "anchorhulk",
+            "Class": "ironbarkgolem",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -12234,7 +12240,7 @@
       {
         "Enemies": [
           {
-            "Class": "anchorhulk",
+            "Class": "ironbarkgolem",
             "Level": 1,
             "X": -1,
             "Y": -1

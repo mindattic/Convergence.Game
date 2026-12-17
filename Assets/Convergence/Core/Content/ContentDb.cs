@@ -230,6 +230,8 @@ namespace Convergence.Core.Content
         public readonly Dictionary<string, string> FactionBlurbs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         /// <summary>GG-T374: each caravan crew member's description (Prose "character:&lt;slug&gt;"), by caravan upgrade id.</summary>
         public readonly Dictionary<string, string> CrewBlurbs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>GG-T1591: the Commander's description (Prose "character:commander"); null in a hand-built fixture.</summary>
+        public string CommanderBlurb;
         /// <summary>A described thing's words, or null when the map has none (a hand-built fixture).</summary>
         public static string Blurb(Dictionary<string, string> map, string id) => id != null && map.TryGetValue(id, out var b) ? b : null;
 

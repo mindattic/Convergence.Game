@@ -35487,8 +35487,8 @@
     "BaseDamage": 0,
     "Stats": {
       "Strength": 0,
-      "Vitality": 8,
-      "Agility": 0,
+      "Vitality": 9,
+      "Agility": -1,
       "Speed": 0,
       "Intelligence": 0,
       "Wisdom": 0,
@@ -35922,8 +35922,8 @@
     "BaseDamage": 0,
     "Stats": {
       "Strength": 0,
-      "Vitality": 9,
-      "Agility": 0,
+      "Vitality": 10,
+      "Agility": -1,
       "Speed": 0,
       "Intelligence": 0,
       "Wisdom": 0,

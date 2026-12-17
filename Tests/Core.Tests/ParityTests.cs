@@ -520,9 +520,12 @@ namespace Convergence.Tests
             var save = Progression.NewGame(c, "L");
             var stages = c.CampaignStages();
             var setup = BattleFactory.Build(c, save, stages[5].Id, 1);
-            Assert.That(setup.RecommendedLevel, Is.EqualTo(6));
+            // GG-T2915 (d18902de): every campaign stage carries its region band's LevelOverride, no longer index + 1.
+            int rec = stages[5].LevelOverride ?? Progression.RecommendedLevel(5);
+            Assert.That(rec, Is.GreaterThan(1), "a floor that lifts level-1 foes");
+            Assert.That(setup.RecommendedLevel, Is.EqualTo(rec));
             var s = BattleEngine.Create(c, setup, new List<BattleEvent>());
-            foreach (var u in s.Units.Where(u => !u.IsHero)) Assert.That(u.Level >= 6, Is.True);
+            foreach (var u in s.Units.Where(u => !u.IsHero)) Assert.That(u.Level >= rec, Is.True);
         }
 
         [Test] // US-225

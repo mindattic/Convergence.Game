@@ -127,9 +127,19 @@ namespace Convergence.Tests
             var npc = c.CodexEntry(CodexKinds.Character, "merchant");
             Assert.That(npc.Title, Is.EqualTo("Lantern Merchant"), "codex.json's Title wins");
             Assert.That(npc.Body, Is.Not.EqualTo(c.NpcBlurbs["merchant"]).And.Not.StartWith("(missing text"), "its own Prose codex body wins over the camp blurb");
-            var bare = c.CodexEntry(CodexKinds.Character, "alchemist"); // the one camp NPC with no codex body of its own
+            // character:alchemist is the Fendark hero (a hero class wins the id over the camp NPC), and it has no codex body:
+            // the hero's own Lore. Every camp NPC now has its own body, so the blurb fallback is checked on a fresh load
+            // with the merchant's body taken away.
+            var bare = c.CodexEntry(CodexKinds.Character, "alchemist");
             Assert.That(bare.Exists, Is.True);
-            Assert.That(bare.Body, Is.EqualTo(c.NpcBlurbs["alchemist"]), "with none, the camp blurb");
+            Assert.That(bare.Body, Is.EqualTo(c.Class("alchemist").Lore), "with none, the hero's own words");
+            var fresh = ContentLoader.Load(name =>
+            {
+                var p = System.IO.Path.Combine(TestKit.ContentDir, name + ".json");
+                return System.IO.File.Exists(p) ? System.IO.File.ReadAllText(p) : null;
+            });
+            fresh.TryCodex("character:merchant").Body = null;
+            Assert.That(fresh.CodexEntry(CodexKinds.Character, "merchant").Body, Is.EqualTo(fresh.NpcBlurbs["merchant"]), "with none, the camp blurb");
             var unknown = c.CodexEntry(CodexKinds.Foe, "no-such-foe");
             Assert.That(unknown.Exists, Is.False);
             Assert.That(unknown.Body, Does.StartWith("(missing text: codex:foe/no-such-foe"));

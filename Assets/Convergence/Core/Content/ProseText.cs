@@ -952,6 +952,7 @@ namespace Convergence.Core.Content
                 var map = what == "faction" ? db.FactionBlurbs : what == "crew" ? db.CrewBlurbs : db.PlaceBlurbs;
                 map[id] = words;
             }
+            db.CommanderBlurb = Need(Get(CommanderKey, "description"), "short", CommanderKey); // GG-T1591: the Commander's own description
             foreach (var r in db.RegionRuleOrder)
             {
                 // GG-T359: a region rule's name and description are its Prose description ("name", "short").

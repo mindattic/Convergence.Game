@@ -105,7 +105,8 @@ namespace Convergence.Tests
             Assert.That(Problems(d), Has.Some.Contains("unknown speaker 'ghost'"));
             d = Valid(); d.Speakers[0].Class = "nobody";
             Assert.That(Problems(d), Has.Some.Contains("unknown class 'nobody'"));
-            Assert.That(Problems(Valid(), id => id != "smith"), Has.Some.Contains("missing portrait 'smith'"));
+            // GG-T570: a Portrait that names no class must be a Portraits/ file of its own; the validator says so in those words.
+            Assert.That(Problems(Valid(), id => id != "smith"), Has.Some.Contains("portrait 'smith' is not a class or a portrait file"));
             d = Valid(); d.Speakers[1].Name = null;
             Assert.That(Problems(d), Has.Some.Contains("needs a Class, or a Name and a Portrait"));
             d = Valid(); d.Speakers[0].Class = "$with";

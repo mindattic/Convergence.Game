@@ -97,7 +97,9 @@ namespace Convergence.Tests
             Assert.That(hex.Nodes.Count(n => n.Kind == SkillHexNodeKind.Open && (n.Note ?? "").Contains("GG-T974")), Is.LessThanOrEqualTo(Merged.Count));
             foreach (var h in hex.Heroes.Where(h => h.Class != null && Signatures.ContainsKey(h.Class)))
             {
-                Assert.That(h.Signature, Is.EqualTo(Signatures[h.Class]), h.Class);
+                // The slice's re-signing was later redone (GG-T1131 a8e7d702, GG-T1137 own moves, GG-T1200), so the board's
+                // signature is not pinned to this list: it is never a merged id and it sits on the hero's Start.
+                Assert.That(Merged.ContainsKey(h.Signature), Is.False, h.Class);
                 var node = hex.Nodes.Single(n => n.Kind == SkillHexNodeKind.Ability && n.Ability == h.Signature);
                 Assert.That(h.Start.Any(c => c[0] == node.Q && c[1] == node.R), Is.True, $"{h.Class} Start holds {h.Signature}");
             }

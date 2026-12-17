@@ -36,8 +36,8 @@ namespace Convergence.Tests
             Assert.That(k.DefaultLoadout, Does.Contain(signature), "the signature is on the starting bar");
             Assert.That(k.DefaultLoadout, Has.Count.EqualTo(5));
             Assert.That(k.Support, Is.Not.Null, "backs pincers like every hero");
-            // The Speed tier of the role: every healer and support but the White Ninja runs at 12.
-            Assert.That(k.BaseStats.Speed, Is.EqualTo(12f));
+            // GG-T1059 (owner, ae34b87a): every hero class shares BaseStats 8; identity comes from passives and routes, not a Speed tier.
+            Assert.That(k.BaseStats.Speed, Is.EqualTo(8f));
         }
 
         private static void AssertWanderer(string id, string faction)

@@ -160,7 +160,8 @@ namespace Convergence.Tests
             if (t.Source == ProseText.Seed) { Assert.That(t.Version, Is.EqualTo(0)); Assert.That(t.Guid, Is.Null, "a seed was never in Prose's hands"); }
             else { Assert.That(t.Source, Is.EqualTo("prose")); Assert.That(t.Version, Is.GreaterThanOrEqualTo(1)); }
             Assert.That(Real.TryText("class:" + Real.Classes.Values.First().Id)?.Id, Does.StartWith("description-class-"));
-            Assert.That(Real.Texts.Values.All(x => x.Hash != null && x.Hash.StartsWith("sha256:")), Is.True, "every text carries its hash");
+            // GG-T936: an optional key with no text yet (a Codex body) is recorded as Missing with nothing to hash.
+            Assert.That(Real.Texts.Values.Where(x => !x.Missing).All(x => x.Hash != null && x.Hash.StartsWith("sha256:")), Is.True, "every text carries its hash");
         }
 
         // ── the join under damage ──────────────────────────────────────────────
