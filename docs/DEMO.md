@@ -1,4 +1,4 @@
-# The demo: "Convergence: Descent of Somnolith" - The Last Year
+# The demo: "Convergence: Prologue" - The Last Year
 
 Status: **Design**, GG-T2912 (story GG-T2911). Owner direction 2026-12-10: the free demo is a 20-30 minute vertical
 slice that skips around the whole game and tells a parallel story based on the prequel novella (GG-T2731), so it raises
