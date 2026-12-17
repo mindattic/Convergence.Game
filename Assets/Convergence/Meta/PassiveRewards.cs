@@ -94,7 +94,12 @@ namespace Convergence.Meta
             var cls = c.TryClass(heroId);
             if (h == null || cls == null) return c.Ui("tome/why/no-such-hero");
             if (h.Domesticated) return c.Ui("tome/why/tamed-cant-read"); // GG-T303
-            if (PassiveLoadout.IsInnate(c, h, a.Id) || h.Known.Contains(a.Id)) return c.Ui("tome/why/already-knows");
+            // A kit passive is innate; a kit Spell or Skill is only one the class may learn (RewardCatalog.AllowedFor reads the
+            // same list), so it is known once the hero owns it: learned, or on a board node it holds (its Start path).
+            bool knows = a.Kind == AbilityKind.Spell || a.Kind == AbilityKind.Skill
+                ? h.Known.Contains(a.Id) || HeroBoard.OwnedAbilities(c, h).Contains(a.Id)
+                : PassiveLoadout.IsInnate(c, h, a.Id) || h.Known.Contains(a.Id);
+            if (knows) return c.Ui("tome/why/already-knows");
             if (!RewardCatalog.AllowedFor(a, cls)) return a.Kind == AbilityKind.Spell ? c.Ui("tome/why/cant-cast", ("class", cls.Name), ("name", a.Name))
                 : c.Ui("tome/why/only-for", ("classes", string.Join("/", a.LearnableBy)));
             return null;
