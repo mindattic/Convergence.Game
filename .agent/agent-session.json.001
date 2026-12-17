@@ -1,19 +1,31 @@
 ﻿{
-    "protocolVersion":  "1.2",
-    "code":  "epic-robins",
-    "updatedAt":  "2026-11-24T21:26:04.3645143Z",
-    "savedBy":  "shampoo1232@mindattic.com",
+    "protocolVersion":  "1.3",
+    "code":  "super-sloths",
+    "updatedAt":  "2026-12-17T02:48:20.4112834Z",
+    "savedBy":  "ryand",
     "repo":  {
-                 "name":  "GridGame.Unity",
-                 "path":  "D:\\Projects\\MindAttic\\GridGame.Unity",
+                 "name":  "Convergence.Game",
+                 "path":  "D:\\Projects\\MindAttic\\Convergence.Game",
                  "worktree":  false,
-                 "mainRepo":  "D:\\Projects\\MindAttic\\GridGame.Unity",
+                 "mainRepo":  "D:\\Projects\\MindAttic\\Convergence.Game",
                  "branch":  "main"
              },
-    "task":  "GridGame.Unity /allocate loop plus the skill-hex design: the skill hexagon (six stats VIT STR AGI SPD WIS INT, six family wedges Martial Brawn Shadow Wild Brains Grace, a lattice of abilities ringed by stat passives, heroes as starting paths) becomes the template for every hero. Epic GG-T1015.",
-    "decisions":  "Owner signed off on the skill hexagon page exactly as drawn, colours included. Stamina is eliminated; Luck leaves hero identity. 66-hero roster: cut Basher, Operative, Technician, Tinkerer; one new Wild druid-brawler (WIS2 STR1 SPD1). Golden rule: every artifact is also saved as a self-contained html/css/js page under docs/design/\u003cname\u003e/ (added to MINDATTIC_AGENT.md and memory). Old family-tree tickets GG-T954, T956-T959 parked as superseded by skill-hex. Commit rule for agents: temp index on a pinned origin/main SHA, never from the shared checkout.",
-    "state":  "Landed: design pages docs/design/family-wheel, stat-hexagon, skill-hexagon (artifacts AJfvczkh..., PZzLEhJX..., PyBk3i2j...). Canonical board Assets/GridGame/Resources/Content/skillhex.json (817 nodes: 249 abilities, 546 passives, 22 open; 65 placed heroes, 4 cut, 1 new), schema docs/design/skill-hexagon/skillhex.schema.json, PLAN.md, GAPS.md, SIGNATURES.md, tools/skillhex (validate, sync, regenerate), page editor (bf40ab76), ContentDb.SkillHex loader and ValidateSkillHex (6cdf698c). Earlier this session: battle-feel epic, Codex, keyword text, coach lessons, Ironbark golems, Drifter Float, family-tree engine GG-T977..T980, ability alias migration. /allocate is off.",
-    "next":  "Turn /allocate on to run approved GG-T1023 (SkillHex runtime) and GG-T1051 (editor follow-ups: GAPS link, Copy JSON, README). Owner decisions in GG-T1025 gate stats, progression, saves and roster tickets (SP economy, Luck, stat growth, healing stat INT vs WIS, cut-class conversions, new Wild hero, open slots, signatures). Still waiting on owner: run the soaks (GG-T790 turn modes, GG-T921, GG-T276), merge audit approval (GG-T974), XP wall pick (GG-T474).",
+    "tickets":  [
+                    "GG-T3447",
+                    "GG-T3448",
+                    "GG-T3449",
+                    "GG-T3450",
+                    "GG-T3451",
+                    "GG-T3452",
+                    "GG-T3453",
+                    "GG-T3454",
+                    "GG-T3455",
+                    "GG-T3290"
+                ],
+    "task":  "Unity 7 (7000.0.0b1) migration of Convergence.Game to flawless, plus full code review and duplicate-logic cleanup (GG-T3455). Fix the remaining failures of the 6dba57dd Core.Tests run (196 failed); tests may only be run when the owner asks.",
+    "decisions":  "Owner retracted the no-backcompat rule: restore migrations, fix what is broken. Item suitability = cosine vs skill-hex BoardStats (GG-T3454, closed). Conditional moves grey out as NoTargets (7c3b9537). Kit spells are learnable, not innate, for Tomes (2b7cb075). Crucible report deliberately left out of BattleReport.From. All player text via Prose ui keys. Never touch foreign uncommitted files: BoardView.cs, BattleScreen.Playback.Status.cs, docs/BIBLE.md, docs/USER_STORIES.md, Assets/Resources.meta. Never delete .git/index.lock.",
+    "state":  "Pushed GG-T3455 cleanup: 01d9359d, 210f398c, 158e30bc, 387b1b4d, 3f2e991c, 731e7211, 7b036190, 58da3a1d. NOT landed: Assets/Convergence/App/UI/ShardRig.cs (AddBranches extraction) is modified, its commit was queued behind another process .git/index.lock. Block-level duplicate scan is clean. Unity 7 CompileCheck killed for low memory, never finished; app_compile_check 0 errors, Core.Tests builds. GG-T3452/53/54 closed.",
+    "next":  "1. If ShardRig.cs is still uncommitted, commit it by path under GG-T3455 (message: ShardRig branch loop extracted to AddBranches, same generator order), push, then close GG-T3455. 2. Ask the owner for \"run the tests\" (filtered per class, then full /test) and \"retry the Unity compile\" (pwsh tools/unity.ps1 -Method Convergence.EditorTools.ConvergenceBuild.CompileCheck -Log compilecheck -NoGraphics). 3. Ask the owner on GG-T3451: keep refusing old saves or rebuild the upgrade chain incl. gear grandfathering. 4. BIBLE affinity text and GG-T3290 wait on the other session committing BIBLE.md/BoardView.cs.",
     "queued":  [
 
                ],

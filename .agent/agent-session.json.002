@@ -1,19 +1,27 @@
 ﻿{
-    "protocolVersion":  "1.2",
-    "code":  "fresh-moles",
-    "updatedAt":  "2026-11-23T20:22:15.2052592Z",
-    "savedBy":  "shampoo1232@mindattic.com",
+    "protocolVersion":  "1.3",
+    "code":  "epic-kittens",
+    "updatedAt":  "2026-12-17T02:48:00.8002027Z",
+    "savedBy":  "ryand",
     "repo":  {
-                 "name":  "GridGame.Unity",
-                 "path":  "D:\\Projects\\MindAttic\\GridGame.Unity",
+                 "name":  "Convergence.Game",
+                 "path":  "D:\\Projects\\MindAttic\\Convergence.Game",
                  "worktree":  false,
-                 "mainRepo":  "D:\\Projects\\MindAttic\\GridGame.Unity",
+                 "mainRepo":  "D:\\Projects\\MindAttic\\Convergence.Game",
                  "branch":  "main"
              },
-    "task":  "Ran /allocate on GridGame.Unity: worked approved leaf tickets via subagents until the owner said stop spawning instances (RAM low); /allocate is now off.",
-    "decisions":  "Owner approved all 43 proposed tickets, then 21 owner-bound or device-bound ones were set back to proposed (GG-T276/T596 balance targets + soak OK; GG-T648 Morrow names; GG-T678 Manapunk verdict; GG-T474; GG-T573; GG-T277/T498/T577/T578; GG-T406; GG-T608 Play Console id; GG-T462/T463/T471/T492/T488/T479; GG-T481/T466). GG-T168 auto-closed after its tasks GG-T590..T593 landed, so it never got its mockup review. GG-T613 (repo/folder rename) runs only when no agent is working in the checkout. GG-T706: valid aspect range 9:23..9:16, anything outside is letterboxed at the nearest valid shape inside an animated blue mystic fog (BIBLE 26.3), which reverses GG-T398. Owner: no new game-player instances without permission.",
-    "state":  "Landed: GG-T695, T693, T692, T689, T690, T656, T700 (unbuilt), T701, T620, T621, T702, T622 (covered by T702), T590, T591, T592, T593, T703 (stale build, no change), T706 (831dcc2f, not seen on screen), T704 partial f7f166ef (stages 6-10), T476 partial 739883ff (stages 1-5), T698 eded80c7 (default aspect only). Open: GG-T273/T705/T698 need one full-aspect polish pass (about 10 players, never completed: port collisions); GG-T707 needs tablet fog screenshots (scratch player built at D:\\Projects\\MindAttic.worktrees\\.scratch\\GG-T707\\player, cap.py ready; uncommitted -buildOutput change in Assets/GridGame/Editor/GridGameBuild.cs); GG-T710 resumes the playthrough at Swamp II (native UnityPlayer crash at battle start, dumps in R:/Temp/MindAttic/GridGame/Crashes); GG-T699 waits on T698+T706; new GG-T708 (Talents stat-point buttons edge 12 px vs 24) and GG-T709 (Mercenaries text run-on). Orphan GridGame PID 23848 cannot be killed. GridGame.App/Meta csproj files are stale (BotStatSpend.cs, MysticFog.cs) until Unity regenerates them.",
-    "next":  "Ask the owner before launching game players. Then: one solo full-aspect polish pass on a free port to settle GG-T273/T705/T698; run GG-T707 cap.py one aspect at a time; GG-T710 starting with the Swamp II crash; GG-T708 and GG-T709; GG-T613 rename while the checkout is idle. Get owner answers on the parked decision tickets.",
+    "tickets":  [
+                    "GG-T3449",
+                    "GG-T3452",
+                    "GG-T3455",
+                    "GG-T3451",
+                    "GG-T3447",
+                    "GG-T3290"
+                ],
+    "task":  "Unity 7 (7000.0.0b1) migration of Convergence.Game to flawless, plus full code review and duplicate-logic cleanup. Fixing the 196 failures from the 6dba57dd Core.Tests run by reading code (tests may not be run unless the owner asks).",
+    "decisions":  "Owner retracted the no-backcompat rule: restore migrations, fix what is broken (ae718b9c, 02af841c). Item suitability = cosine vs skill-hex BoardStats (GG-T3454). Conditional moves grey out as NoTargets with nothing to act on (7c3b9537). Kit spells are learnable, not innate, for Tomes (2b7cb075). Crucible report deliberately not folded into BattleReport.From (would add combo rank/difficulty to its results). All player text via Prose ui keys (store/offer-open added 731e7211).",
+    "state":  "Since 6dba57dd: many test and product fixes pushed (GG-T3449/3450/3448), GG-T3452/53/54 closed. GG-T3455 cleanup: 01d9359d, 210f398c, 158e30bc, 387b1b4d, 3f2e991c, 731e7211, 7b036190, 58da3a1d pushed; ShardRig AddBranches commit was queued behind another process .git/index.lock (background job b4bmcye04): check git log, commit ShardRig.cs by path if it did not land. Block-level duplicate scan now clean. Unity 7 CompileCheck was killed for low memory, never finished. app_compile_check: 0 errors; Core.Tests builds. Foreign uncommitted files (never touch): BoardView.cs, BattleScreen.Playback.Status.cs, docs/BIBLE.md, docs/USER_STORIES.md, Assets/Resources.meta.",
+    "next":  "Owner must say \"run the tests\" (filtered runs per class, then full /test) and \"retry the Unity compile\" (pwsh tools/unity.ps1 -Method Convergence.EditorTools.ConvergenceBuild.CompileCheck -Log compilecheck -NoGraphics). Ask the owner on GG-T3451: keep refusing old saves (12-10 decision) or rebuild the upgrade chain incl. gear grandfathering (LoadoutAndProgressionTests grandfather test depends on it). Remaining unrun leads noted on GG-T3447/48/49/50. BIBLE §25 affinity text and GG-T3290 wait on the other session committing BIBLE.md/BoardView.cs.",
     "queued":  [
 
                ],
