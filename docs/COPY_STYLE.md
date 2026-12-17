@@ -29,10 +29,11 @@ Both are being written alongside this one; the links resolve once they land.
 3. **The commit button names the move type:** **Perform** (a skill or a weapon move), **Cast** (a spell), **Use**
    (an item). Never "Go", "OK" or "Confirm".
 4. **Tabs:** **Recruit** (was Summon) and **Journey** (was Campaign). Approved, GG-T1964.
-5. **The currency is "Mana Shards"** (singular "Mana Shard"), GG-T1974. Never Diamonds, Shards on its own, or
-   Aetherite.
-6. **Mana is the party mana bar:** the one thin bar the whole party shares (BIBLE GG-LAW-6, §3.1.0). "Mana" means
-   that bar and its points, nothing else. Grants are worded in points ("+200 mana"), never orbs.
+5. **The currency is "Aura Shards"** (singular "Aura Shard"), GG-T1974, renamed from Mana Shards by GG-T3241. Never
+   Diamonds, Shards on its own, or Aetherite.
+6. **The battle bar has one lore name, written as a token:** the one thin bar the whole party shares (BIBLE GG-LAW-6,
+   §3.1.0) is `{AbilityCurrency}` in every text (owner, 2026-12-16, GG-T3431: its friendly name lives only in Prose
+   `ui:lore/*`). Never "mana" or orbs. Grants are worded in points ("+200 {AbilityCurrency}").
 
 ## 2. Voice: the Commander, in the second person
 
@@ -57,6 +58,9 @@ The player is the Commander (BIBLE §9.2, §25.11.2.2). The interface talks to t
 | Body, rows, captions, toasts, confirms, empty states | Sentence case | Wounds carry to the next battle. |
 | Proper names (heroes, classes, places, items, abilities) | As named | Tithe Moors, Counter Attack |
 | Stat abbreviations | Capitals | HP, ATK, EVA |
+| A toggle's value | Capitals | Auto battle: ON, Reduce Motion: OFF |
+| Battle display face: HUD markers, the unit card's stat labels, combat callouts | Capitals, as designed (BIBLE §9.0, §9.1) | YOUR TURN, YOU, NOW, BOSS, HEALTH, RULE BREAKER |
+| Role pills | As named | Tank, Healer, Striker |
 
 Title Case keeps short words lower case unless first: a, an, and, at, by, for, in, of, on, or, the, to (except the
 "To" that starts a destination button).
@@ -93,15 +97,15 @@ One verb per job. A button starts with its verb; the exits are fixed words.
 
 | Concept | Use | Never | Status |
 | --- | --- | --- | --- |
-| Premium currency | Mana Shards (1 Mana Shard) | Diamonds, Shards, Aetherite | Decided, GG-T1974 (`ShardText`) |
-| Its store | Mana Shard Store | Diamond Store, Shard Store | Decided, GG-T1974 |
+| Premium currency | Aura Shards (1 Aura Shard) | Diamonds, Shards, Aetherite, Mana Shards | Decided, GG-T1974, renamed GG-T3241 (`ShardText`) |
+| Its store | Aura Shard Store | Diamond Store, Shard Store, Mana Shard Store | Decided, GG-T1974, renamed GG-T3241 |
 | Soft currency | gold, printed "1,250 G" | coins, money | As built (`Ui.Gold`) |
 | Summon currency | Summon Tickets (1 Summon Ticket) | Tickets on its own | Default, section 11 |
-| Battle resource | mana: the party mana bar, in points | orbs, MP, per-hero mana | Decided, GG-LAW-6 |
+| Battle resource | the `{AbilityCurrency}` token: the party bar, in points | mana, orbs, MP, per-hero pools | Decided, GG-LAW-6, GG-T3431 |
 | Road energy pool | Rested (unchanged for now) | Energy | **Pending owner, GG-T1706** proposes Stamina |
 | Camp buff | Well Rested | Rested on its own | Follows GG-T1706 |
 | Hero progression board | Talents | Board, Skill Board, Skill Hex | Default, section 11 |
-| A hero's moves | Skills (moves on cooldown), Spells (cost mana), Items | Abilities, as a player word | Default, section 11 |
+| A hero's moves | Abilities: the battle button, its sheet and the Heroes tab; Skills, Spells, Items are its folders | Moves, Actions | Decided, owner 2026-11-28 (GG-T1924, BIBLE §9.0) |
 | Map and stages tab | Journey | Campaign, Adventure | Decided, GG-T1964 |
 | Gacha and mercenaries tab | Recruit | Summon, Summon Circle | Decided, GG-T1964 |
 | The player | the Commander, "you" | player, user | Decided, section 2 |
@@ -203,7 +207,7 @@ Square brackets mark a tap term (BIBLE §9, GG-T300): the brackets are hidden an
 | --- | --- | --- |
 | Rested renamed Stamina (GG-T1706) | Keep **Rested** | Waiting on the owner; no change until it lands |
 | Talents, Board, Skill Board or Skill Hex | **Talents** | UX review §3; one name on Status, Abilities and Respec |
-| "Abilities" as a player word, or Skills / Spells / Items | **Skills, Spells, Items**; "Abilities" stays internal | Matches the Perform / Cast / Use split |
+| "Abilities" as a player word, or Skills / Spells / Items | **Abilities** (settled) | The owner named the battle button "Abilities (Skill/Spells/Consumables)" and approved the row [Abilities][Info][GUARD] (GG-T1924, BIBLE §9.0); its folders keep Skills, Spells, Items |
 | The pull button once the tab is Recruit | **Summon** | The act is still a summon; Recruit names the tab and hiring a mercenary |
 | Summon Tickets once the tab is Recruit | **Summon Tickets** | Same reason; never "Tickets" alone |
 | GUARD in capitals or Guard | **GUARD** on the button, "Guard" in sentences | As built and taught by the lesson |

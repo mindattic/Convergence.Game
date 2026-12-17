@@ -17,7 +17,7 @@ Checks (rule ids on the page):
   LBL-N1  a concept under a name the guide retired               COPY_STYLE 5
   LBL-V1  a button that says OK, Yes, No, Go or Confirm          COPY_STYLE 4
   LBL-C1  casing against the label's role                        COPY_STYLE 3 (needs the classes in the dump)
-  LBL-C2  a word in capitals that is not a stat or GUARD         COPY_STYLE 3
+  LBL-C2  a word in capitals that is not a stat, GUARD or ON/OFF  COPY_STYLE 3 (battle screens exempt: display face)
   LBL-X1  an exclamation mark outside battle                     COPY_STYLE 2
   ICO-G1  a Unicode glyph standing in for an icon                ICONS.md, the style
   ICO-M1  a control with no icon where its siblings have one     ICONS.md (needs the icons in the dump)
@@ -59,13 +59,14 @@ RULES = [
 
 # COPY_STYLE section 5 (and GG-T2198 for the game's own name): pattern, the name to use, the concept.
 NAMES = [
-    (r"\bDiamonds?\b|\bAetherite\b|(?<!Mana )\bShards?\b", "Mana Shards", "premium currency"),
+    # GG-T3241 renamed the currency Aura Shards; a Somnolith shard in battle (Shard Combo, Shard crush) is not it.
+    (r"\bDiamonds?\b|\bAetherite\b|\bMana Shards?\b|(?<!Aura )(?<!Mana )\bShards?\b(?! (?:Combo|crush))", "Aura Shards",
+     "premium currency"),
     (r"(?<!Summon )\bTickets?\b", "Summon Tickets", "summon currency"),
     (r"(?i)\bcoins?\b|\bmoney\b", "gold, printed \"1,250 G\"", "soft currency"),
     (r"\b[Oo]rbs?\b|\bMP\b", "mana, in points", "battle resource"),
     (r"\bEnergy\b", "Rested", "road energy pool"),
     (r"(?i)\bskill[ -](board|hex|tree)\b", "Talents", "hero progression board"),
-    (r"\bAbilit(y|ies)\b", "Skills, Spells, Items", "a hero's moves"),
     (r"\bCampaign\b|\bAdventure\b", "Journey", "map and stages tab"),
     (r"\bSummon Circle\b", "Recruit", "gacha and mercenaries tab"),
     (r"(?i)\b(player|user)s?\b", "the Commander, \"you\"", "the player"),
@@ -75,7 +76,7 @@ NAMES = [
 BAD_VERBS = {"ok", "okay", "yes", "no", "go", "confirm"}
 SMALL = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"}
 CAPS_OK = {"HP", "ATK", "DEF", "EVA", "STR", "VIT", "AGI", "SPD", "INT", "WIS", "LCK", "CD", "XP", "GUARD", "CONVERGENCE",
-           "LLC", "OK", "MP"}
+           "LLC", "OK", "MP", "ON", "OFF"}  # ON/OFF: a toggle's value (COPY_STYLE 3)
 ROMAN = re.compile(r"^[IVXLC]+$")
 CALLOUT_SCREENS = ("battle", "results", "levelup")
 # Pictures that are a control's frame or a wash behind it, not an icon.
@@ -217,7 +218,9 @@ def audit_screen(name, s, device_icons):
         c = casing(text, role) if role else None
         if c:
             add("LBL-C1", c)
-        caps = [w for w in re.findall(r"\b[A-Z]{3,}\b", text) if w not in CAPS_OK and not ROMAN.match(w)]
+        # Battle, results and level-up speak in the display face: HUD markers (YOUR TURN, YOU, NOW, BOSS), the unit
+        # card's stat labels and combat callouts (RULE BREAKER) are capitals by design (COPY_STYLE 3, BIBLE 9.0, 9.1).
+        caps = [] if callouts else [w for w in re.findall(r"\b[A-Z]{3,}\b", text) if w not in CAPS_OK and not ROMAN.match(w)]
         if caps:
             add("LBL-C2", "in capitals: " + ", ".join(sorted(set(caps))))
         if "!" in text and len(text) > 1 and not callouts:

@@ -1007,15 +1007,16 @@ namespace Convergence.App
 
         /// <summary>A coloured pill naming a hero's role, at the one GUI size (GG-T770). GG-T2789: it explains itself
         /// (<see cref="RoleEntry"/>); pass <paramref name="acts"/> true when it sits in a card whose tap already does
-        /// something, so the card opens on a long-press instead.</summary>
+        /// something, so the card opens on a long-press instead. GG-T2096: the pill reads the role as named ("Tank",
+        /// its glossary headword when it has one), not in capitals: COPY_STYLE 3 keeps capitals for stats.</summary>
         public static Label RoleBadge(string role, VisualElement parent, bool? acts = null)
         {
             var c = RoleColor(role);
-            var l = Text((role ?? "").ToUpperInvariant(), "role-badge", parent);
+            var entry = RoleEntry(role);
+            var l = Text(entry?.Term ?? role ?? "", "role-badge", parent);
             l.style.fontSize = TypeScale.Base;
             l.style.color = c;
             l.style.borderTopColor = l.style.borderBottomColor = l.style.borderLeftColor = l.style.borderRightColor = c;
-            var entry = RoleEntry(role);
             return entry == null ? l : TapTip(l, entry, acts);
         }
 

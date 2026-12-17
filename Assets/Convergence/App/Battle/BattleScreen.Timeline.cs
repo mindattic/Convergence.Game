@@ -610,9 +610,12 @@ namespace Convergence.App
             var tag = new Label("BOSS") { name = "tl-boss", pickingMode = PickingMode.Ignore };
             tag.AddToClassList("shadow");
             tag.style.position = Position.Absolute;
-            tag.style.left = tag.style.right = Space.S0; tag.style.bottom = Space.S0;
+            // GG-T2096: never under the TypeFloor (the tile label size, 25.5 px, read 26 px against a 30 px floor); the
+            // tag may overhang the diamond's sides so the bigger word is never cut.
+            tag.style.left = tag.style.right = -Space.S16; tag.style.bottom = Space.S0;
             tag.style.unityTextAlign = TextAnchor.MiddleCenter;
-            tag.style.fontSize = BoardView.TileLabelFont; Fonts.UseHeavy(tag);
+            tag.style.whiteSpace = WhiteSpace.NoWrap;
+            tag.style.fontSize = Mathf.Max(BoardView.TileLabelFont, TypeFloor.ShrinkFloor); Fonts.UseHeavy(tag);
             tag.style.color = Palette.TeamBoss;
             icon.Add(tag);
         }
