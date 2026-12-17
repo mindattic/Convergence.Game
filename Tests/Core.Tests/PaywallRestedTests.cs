@@ -64,7 +64,7 @@ namespace Convergence.Tests
             var s = Fresh();
             for (int i = 0; i < RestedPool.Max; i++) Assert.That(RestedPool.Spend(TestKit.Real, s, T0).Ok, Is.True);
             Assert.That(RestedPool.CanLaunch(TestKit.Real, s, T0, out var why), Is.False);
-            Assert.That(why, Does.Contain("Rested").And.Contain("10:00"));
+            Assert.That(why, Does.Contain("Stamina").And.Contain("10:00"));
             Assert.That(RestedPool.Spend(TestKit.Real, s, T0).Ok, Is.False);
             Assert.That(s.Rested.Points, Is.EqualTo(0));
         }
@@ -125,7 +125,7 @@ namespace Convergence.Tests
             var s = Fresh();
             RestedPool.Spend(TestKit.Real, s, T0);
             s.Gold = DiamondExchange.GoldFor(RestedPool.DiamondRefillPrice) - 1;
-            Assert.That(RestedPool.DiamondRefill(TestKit.Real, s, T0).Message, Does.Contain("Diamonds"));
+            Assert.That(RestedPool.DiamondRefill(TestKit.Real, s, T0).Message, Does.Contain(ShardText.Plural));
             Assert.That(s.Rested.Points, Is.EqualTo(RestedPool.Max - 1));
             Assert.That(s.Gold, Is.EqualTo(DiamondExchange.GoldFor(RestedPool.DiamondRefillPrice) - 1), "nothing taken");
         }

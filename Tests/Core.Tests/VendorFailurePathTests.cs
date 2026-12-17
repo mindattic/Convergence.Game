@@ -425,9 +425,12 @@ namespace Convergence.Tests
             Assert.That(lost, Is.EqualTo(0), "no wagon medic after a loss");
             Assert.That(Inn.MissingHp(c, s, hero), Is.EqualTo(missing));
 
+            // GG-T2617: a partial patch, never a rest: it stops at MedicWagon.Ceiling of max HP.
+            int cap = Math.Min(max - 1, (int)Math.Floor(max * MedicWagon.Ceiling));
+            int expected = Math.Min(cap - hero.Hp, missing);
             TravelRules.AfterBattle(c, s, true, 0, out int atCamp);
-            Assert.That(atCamp, Is.EqualTo(missing), "GG-T2058: the wagon patches at camp too");
-            Assert.That(hero.Hp, Is.EqualTo(0));
+            Assert.That(atCamp, Is.EqualTo(expected), "GG-T2058: the wagon patches at camp too");
+            Assert.That(hero.Hp, Is.EqualTo(max - missing + expected));
         }
     }
 }

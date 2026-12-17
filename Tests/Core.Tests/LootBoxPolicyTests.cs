@@ -7,6 +7,7 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>§25.10.4 (GG-T1433): paid random items by storefront country; earned Summon Tickets stay allowed.</summary>
+    [NonParallelizable] // sets the process-wide LootBoxPolicy country/store flags, which every Summon/Gacha fixture reads
     public class LootBoxPolicyTests
     {
         private static BannerDef Banner => Gacha.Standard(Real);

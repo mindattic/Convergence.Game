@@ -20,8 +20,10 @@ namespace Convergence.Tests
         {
             var c = Real;
             var shelf = Shop.Stock(c, new SaveData());
-            Assert.That(shelf.Count, Is.InRange(10, 22), string.Join(", ", shelf.Select(i => i.Id)));
-            Assert.That(shelf.Count, Is.LessThan(Shop.Stock(c).Count / 3));
+            // The common crafting materials (GG-T2987) are sold from tier 1 on purpose; "small" is about the goods.
+            var goods = shelf.Where(i => i.Type != ItemType.CraftingMaterial).ToList();
+            Assert.That(goods.Count, Is.InRange(10, 22), string.Join(", ", shelf.Select(i => i.Id)));
+            Assert.That(goods.Count, Is.LessThan(Shop.Stock(c).Count(i => i.Type != ItemType.CraftingMaterial) / 3));
             foreach (var id in new[] { "healing_potion_basic", ContentLoader.EmptyBottle, "cons_purifying_salts", "cons_disarm_kit" })
                 Assert.That(shelf, Does.Contain(c.Item(id)), id);
             Assert.That(shelf.Count(i => i.Slot == EquipmentSlot.Weapon), Is.GreaterThanOrEqualTo(3), "a starter weapon per weapon class");

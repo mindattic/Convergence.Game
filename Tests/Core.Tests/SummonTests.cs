@@ -31,7 +31,7 @@ namespace Convergence.Tests
         {
             var s = WithDiamonds("D1", 2);
             s.Gold = 500;
-            Assert.That(DiamondSummon.Tag(Real, s), Is.EqualTo($"{DiamondSummon.Price} Diamonds (or {DiamondExchange.GoldFor(DiamondSummon.Price):N0} G)")); // GG-T519: no bare "· 1s"
+            Assert.That(DiamondSummon.Tag(Real, s), Is.EqualTo($"{DiamondSummon.Price} {ShardText.Plural} (or {DiamondExchange.GoldFor(DiamondSummon.Price):N0} G)")); // GG-T519: no bare "· 1s"
             Assert.That(DiamondSummon.Begin(Real, s, T0, out var job).Ok, Is.True);
             Assert.That(s.Count(Crafting.DiamondId), Is.EqualTo(DiamondSummon.Price));
             Assert.That(s.Gold, Is.EqualTo(500), "Diamonds, not gold");
@@ -134,7 +134,7 @@ namespace Convergence.Tests
         {
             var none = WithDiamonds("D4", 0);
             none.Gold = DiamondExchange.GoldFor(DiamondSummon.Price) - 1;
-            Assert.That(DiamondSummon.Begin(Real, none, T0, out _).Message, Does.Contain("Diamonds"));
+            Assert.That(DiamondSummon.Begin(Real, none, T0, out _).Message, Does.Contain(ShardText.Plural));
             Assert.That(none.Jobs, Is.Empty);
 
             var s = WithDiamonds("D5", 3);

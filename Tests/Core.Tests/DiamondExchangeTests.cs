@@ -21,7 +21,7 @@ namespace Convergence.Tests
         public void The_rate_keeps_the_old_one_diamond_gold_price_for_a_hundred()
         {
             Assert.That(DiamondExchange.GoldFor(100), Is.EqualTo(600));
-            Assert.That(DiamondExchange.Label(RestedPool.DiamondRefillPrice), Is.EqualTo($"{RestedPool.DiamondRefillPrice} Diamonds (or {RestedPool.DiamondRefillPrice * DiamondExchange.GoldPerDiamond} G)"));
+            Assert.That(DiamondExchange.Label(RestedPool.DiamondRefillPrice), Is.EqualTo($"{RestedPool.DiamondRefillPrice} {ShardText.Plural} (or {RestedPool.DiamondRefillPrice * DiamondExchange.GoldPerDiamond} G)"));
             Assert.That(Real.Item(Crafting.DiamondId).MaxStack, Is.GreaterThanOrEqualTo(10000), "the bag holds thousands");
         }
 
@@ -53,7 +53,7 @@ namespace Convergence.Tests
             var s = Save(10, 15 * DiamondExchange.GoldPerDiamond - 1);
             var r = DiamondExchange.Pay(Real, s, 25);
             Assert.That(r.Ok, Is.False);
-            Assert.That(r.Message, Does.Contain("Diamonds").And.Contain("15 more"));
+            Assert.That(r.Message, Does.Contain(ShardText.Plural).And.Contain("15 more"));
             Assert.That(s.Count(Crafting.DiamondId), Is.EqualTo(10));
             Assert.That(s.Gold, Is.EqualTo(15 * DiamondExchange.GoldPerDiamond - 1));
             Assert.That(DiamondExchange.CanPay(Real, Save(0, 1000), 100, keepGold: 500).Ok, Is.False, "gold kept back for the rest of the action");
