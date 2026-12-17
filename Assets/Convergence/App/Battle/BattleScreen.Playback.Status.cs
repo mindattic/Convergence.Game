@@ -276,7 +276,7 @@ namespace Convergence.App
             var u = State.UnitById(id);
             if (u != null && board.Units.TryGetValue(id, out var v))
             {
-                v.SetPlate(u.Facing, u.PlatePips, u.PlatePipsMax);
+                v.SetWalls(u);
                 v.SetBuffs(u, Colorblind, State.TurnEntryOf(u.Id)?.StunTicks > 0);
                 v.SetHp(u.Hp, u.MaxHp);
                 if (!u.HasBuff("frozen")) v.Art.style.unityBackgroundImageTintColor = Palette.White; // the frost tint thaws with the status

@@ -351,24 +351,28 @@ namespace Convergence.App
 
         // ── Armor plates (§13.5): the blow rings off the steel; enough of them and it shatters ──
 
-        private Vector2 PlateEdge(UnitView v, Coord facing)
+        /// <summary>The middle of <paramref name="v"/>'s wall on absolute edge <paramref name="edge"/>.</summary>
+        private Vector2 PlateEdge(UnitView v, Coord edge)
         {
             var c = v.Center();
-            return c + new Vector2(facing.X * BoardView.Tile * 0.45f * v.W, facing.Y * BoardView.Tile * 0.45f * v.H);
+            return c + new Vector2(edge.X * BoardView.Tile * 0.45f * v.W, edge.Y * BoardView.Tile * 0.45f * v.H);
         }
 
         /// <summary>GG-T3226: one stud pops off the wall per pip lost, a clink and a spark each, in the attacker's strike
         /// rhythm (its hit-fx stagger) so a dagger's three cuts knock three studs; any spill to the body plays after the last.
-        /// An unyielding plate rings and holds: sparks and a shaken wall, no stud lost. Reduce Motion: the studs go dark.</summary>
+        /// An unyielding plate rings and holds: sparks and a shaken wall, no stud lost. Reduce Motion: the studs go dark.
+        /// GG-T3290: all of it on the wall the blow struck (the event's edge), never the unit's facing now, which may have
+        /// turned later in the same playback.</summary>
         private IEnumerator PlateHitAnim(PlateHitEvent e)
         {
             var u = State.UnitById(e.UnitId);
             if (e.Source == PlateSource.Shatter) yield break; // GG-T3225: PlateShatteredAnim has the crack
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
-            var at = PlateEdge(v, u.Facing);
+            var edge = e.Edge;
+            var at = PlateEdge(v, edge);
             int before = Mathf.Clamp(e.Left + e.Amount, 1, Mathf.Max(e.Max, 1));
-            v.SetPlate(u.Facing, before, e.Max);
-            var wall = v.WallOn(u.Facing);
+            v.SetWall(edge, before, e.Max, u.Walls.Find(w => w.Side == e.Side)?.Unyielding);
+            var wall = v.WallOn(edge);
             Text.Show(at + new Vector2(0, -30), CombatTextKind.Resist, e.Amount > 0 ? UiText.Get("callout/clang-n", ("n", e.Amount)) : UiText.Get("callout/clang"), 0f, Palette.Info); // GG-T2069: an unyielding plate
             if (e.Amount <= 0)
             {
@@ -382,17 +386,17 @@ namespace Convergence.App
             for (int i = 0; i < e.Amount; i++)
             {
                 int idx = before - 1 - i;
-                if (idx >= 0 && idx < wall.Studs.Count) PopStud(wall.Studs[idx], u.Facing);
+                if (idx >= 0 && idx < wall.Studs.Count) PopStud(wall.Studs[idx], edge);
                 App.Audio.Sfx("battle.clang", 0.75f, 1.1f + 0.12f * i);
                 if (i < e.Amount - 1) yield return Tween.Wait(beat);
             }
             yield return Tween.Wait(Timing.Quick);
-            v.SetPlate(u.Facing, e.Left, e.Max);
+            v.SetWall(edge, e.Left, e.Max);
         }
 
         /// <summary>GG-T3226: the stud goes dark in its socket and, unless Reduce Motion, a lit chip of it flies off the plated
         /// side with a spark.</summary>
-        private void PopStud(VisualElement stud, Coord facing)
+        private void PopStud(VisualElement stud, Coord edge)
         {
             var at = board.FxLayer.WorldToLocal(stud.worldBound.center);
             UnitView.SetStud(stud, false);
@@ -401,7 +405,7 @@ namespace Convergence.App
             var chip = UnitView.NewStud();
             chip.style.position = Position.Absolute;
             board.FxLayer.Add(chip);
-            var out_ = new Vector2(facing.X, facing.Y);
+            var out_ = new Vector2(edge.X, edge.Y);
             var vel = out_ * Random.Range(160f, 240f) + new Vector2(Random.Range(-90f, 90f), Random.Range(-260f, -160f));
             float spin = Random.Range(-540f, 540f), half = Size.HpBar * 0.5f;
             App.StartCoroutine(Tween.Run(Timing.Emphasis, k =>
@@ -419,8 +423,8 @@ namespace Convergence.App
             var u = State.UnitById(e.UnitId);
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
             App.Audio.Sfx("battle.shatter", 1f, 0.65f);
-            if (!ReduceMotion) Sparks(PlateEdge(v, u.Facing), 16, Palette.Vfx.Spark);
-            Text.Show(PlateEdge(v, u.Facing) + new Vector2(0, -30), CombatTextKind.Callout, UiText.Get("callout/shattered"), 0.8f, Palette.Vfx.Shatter);
+            if (!ReduceMotion) Sparks(PlateEdge(v, e.Edge), 16, Palette.Vfx.Spark); // GG-T3290: on the wall it shattered
+            Text.Show(PlateEdge(v, e.Edge) + new Vector2(0, -30), CombatTextKind.Callout, UiText.Get("callout/shattered"), 0.8f, Palette.Vfx.Shatter);
             yield return Tween.Wait(Timing.Quick);
         }
 
@@ -428,12 +432,12 @@ namespace Convergence.App
         {
             var u = State.UnitById(e.UnitId);
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
-            var at = PlateEdge(v, u.Facing);
+            var at = PlateEdge(v, e.Edge); // GG-T3290: the edge it broke on, not today's facing
             // GG-T3226: the wall bursts into shrapnel thrown out from the side that broke, under a heavy double crash.
             App.Audio.Sfx("battle.shatter", 1f, 0.6f);
             App.Audio.Sfx("battle.clang", 0.8f, 0.55f);
-            v.SetPlate(u.Facing, 0, 1);
-            var out_ = new Vector2(u.Facing.X, u.Facing.Y);
+            v.SetWall(e.Edge, 0, 1);
+            var out_ = new Vector2(e.Edge.X, e.Edge.Y);
             var along = new Vector2(-out_.y, out_.x);
             if (!ReduceMotion)
                 for (int i = 0; i < 14; i++)
@@ -454,6 +458,66 @@ namespace Convergence.App
                 }
             App.StartCoroutine(Tween.Shake(shake, 10f * Fx, Timing.Standard));
             yield return FloatText(u.Id, CombatTextKind.Debuff, UiText.Get("callout/armor-broken"), 0.3f, 0.15f, Palette.Vfx.Shatter);
+        }
+
+        /// <summary>GG-T3290 (law 4): an armored unit turned, and its walls swing round with it as one set over a short
+        /// tween, under the turn sound; each keeps its studs. Reduce Motion: they snap to the new edges.</summary>
+        private IEnumerator WallsTurnAnim(FacingChangedEvent e)
+        {
+            var u = State.UnitById(e.UnitId);
+            if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
+            var from = v.WallFacing;
+            bool shown = v.PlateWalls.Exists(w => w.Wall.style.display != DisplayStyle.None);
+            if (!shown || from == e.Facing) { v.TurnWalls(e.Facing); yield break; }
+            App.Audio.Sfx("battle.turn", 0.7f);
+            float delta = Mathf.DeltaAngle(Mathf.Atan2(from.Y, from.X) * Mathf.Rad2Deg, Mathf.Atan2(e.Facing.Y, e.Facing.X) * Mathf.Rad2Deg);
+            if (!ReduceMotion) yield return Tween.Run(Timing.Standard, k => v.Plates.style.rotate = new Rotate(delta * k), Ease.Cubic);
+            v.TurnWalls(e.Facing);
+        }
+
+        /// <summary>GG-T3290: a slide a wall refused, from playback (a knockback the wall held, a pushed foe whose far wall
+        /// refused the unit behind, a bot's drag). The wall is on the edge between the mover's tile and <c>At</c>: the
+        /// unit at <c>At</c> walled on that edge, else the mover's own wall (the knockback case). The "walled" announce that
+        /// follows carries the callout.</summary>
+        private IEnumerator WalledAnim(StepBlockedEvent e)
+        {
+            if (!board.Units.TryGetValue(e.UnitId, out var mover) || mover.Dead) yield break;
+            var edge = new Coord(System.Math.Sign(mover.Tile.X - e.At.X), System.Math.Sign(mover.Tile.Y - e.At.Y));
+            UnitView walled = null;
+            foreach (var kv in board.Units)
+                if (kv.Key != e.UnitId && !kv.Value.Dead && kv.Value.Tile == e.At && kv.Value.ShownWallOn(edge) != null) { walled = kv.Value; break; }
+            if (walled == null) { walled = mover; edge = new Coord(-edge.X, -edge.Y); }
+            WallBump(mover, walled, edge, new Coord(e.At.X - mover.Tile.X, e.At.Y - mover.Tile.Y), false);
+            yield return Tween.Wait(Timing.Standard);
+        }
+
+        /// <summary>GG-T3290: a wall held: the mover bumps toward it (<paramref name="toward"/>) and rocks back, the wall on
+        /// <paramref name="walled"/>'s edge <paramref name="edge"/> flashes and shakes and throws sparks, under a clank;
+        /// <paramref name="callout"/> adds "Walled!" over the wall (the live drag, which plays no announce). Reduce Motion
+        /// keeps the clank and the callout.</summary>
+        private void WallBump(UnitView mover, UnitView walled, Coord edge, Coord toward, bool callout)
+        {
+            App.Audio.Sfx("battle.clang", 0.85f, 0.7f);
+            var pw = walled?.ShownWallOn(edge);
+            Vector2? at = walled != null && !walled.Dead ? PlateEdge(walled, edge) : (Vector2?)null;
+            if (callout && at.HasValue) Text?.Show(at.Value + new Vector2(0, -30), CombatTextKind.Callout, UiText.Get("announce/walled"), 0.3f, HeavyTint);
+            if (ReduceMotion) return;
+            if (at.HasValue) Sparks(at.Value, 10, Palette.Vfx.Spark);
+            if (pw != null)
+            {
+                var steel = pw.Unyielding ? Palette.Vfx.SteelShadow : Palette.Vfx.Steel;
+                var wall = pw.Wall;
+                App.StartCoroutine(Tween.Run(Timing.Standard, k => wall.style.backgroundColor = Color.Lerp(Palette.Vfx.Spark, steel, k)));
+                App.StartCoroutine(Tween.Shake(wall, 6f * Fx, Timing.Quick));
+            }
+            if (mover == null || mover.Dead) return;
+            var root = mover.Root;
+            var dir = new Vector2(toward.X, toward.Y) * (BoardView.Tile * 0.12f * Fx);
+            App.StartCoroutine(Tween.Run(Timing.Standard, k =>
+            {
+                float a = k >= 1f ? 0f : Ease.Arc(k);
+                root.style.translate = new Translate(dir.x * a, dir.y * a);
+            }));
         }
 
         // ── Pickups (§13.3.1) ──

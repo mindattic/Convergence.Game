@@ -229,7 +229,7 @@ namespace Convergence.App
                 case PlateHitEvent ph: return PlateHitAnim(ph);
                 case PlateBrokenEvent pbk: return PlateBrokenAnim(pbk);
                 case PlateShatteredEvent pse: return PlateShatteredAnim(pse);
-                case FacingChangedEvent fc: { var fu = State.UnitById(fc.UnitId); if (fu != null && board.Units.TryGetValue(fu.Id, out var fv)) { fv.SetPlate(fc.Facing, fu.PlatePips, fu.PlatePipsMax); App.StartCoroutine(Tween.Pop(fv.WallOn(fc.Facing).Wall, 1.2f, 0.18f)); } return null; }
+                case FacingChangedEvent fc: return WallsTurnAnim(fc); // GG-T3290: the walls swing round as a set
                 case PickupDroppedEvent pd: return PickupDropAnim(pd);
                 case PickupCollectedEvent pc: return PickupCollectAnim(pc);
                 case PickupExpiredEvent pe: return PickupExpiredAnim(pe);
@@ -244,6 +244,7 @@ namespace Convergence.App
                 case AnnounceEvent an when an.Id == "blocked-wall": wallBlocked = true; return null; // GG-T935: shown on the wall by its hit
                 case AnnounceEvent an when an.Id == "too-heavy": return TooHeavyAnim(an.UnitId, null); // GG-T892: a fizzled shove, pull or swap
                 case StepBlockedEvent sbh when sbh.Reason == "heavy": return TooHeavyAnim(-1, sbh.At); // GG-T892: a bot's drag step refused
+                case StepBlockedEvent sbw when sbw.Reason == "plate": return WalledAnim(sbw); // GG-T3290: a wall held a slide or a knockback
                 case AnnounceEvent an: ShowBanner(an.Id != null ? UiText.Get((an.Refusal ? "refuse/" : an.Untameable ? "tame/why/" : "announce/") + an.Id, an.Args.Select(a => (a.Token, a.Value is UnitRef ur ? State.UnitById(ur.Id)?.Name : a.Value)).ToArray()) : an.Text); return Tween.Wait(Timing.Standard);
                 case TriggeredEvent tr: return TriggeredAnim(tr);
                 case DodgedEvent dg: return DodgeAnim(dg);

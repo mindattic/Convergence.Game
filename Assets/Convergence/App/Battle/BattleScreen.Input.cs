@@ -585,7 +585,18 @@ namespace Convergence.App
                 var pos = at != null && at.TryGetValue(u.Id, out var p) ? p : u.Pos;
                 if (pos == blocked) { occ = u; break; }
             }
-            if (occ != null && !occ.IsHeavy && ArmorWalls.Blocks(occ, dragTile)) WallHint();
+            if (occ != null && !occ.IsHeavy && ArmorWalls.Blocks(occ, dragTile))
+            {
+                WallHint();
+                // GG-T3290: the hero bumps the wall with a clank, the wall flashes, "Walled!" over it (once per push).
+                if (heavyBumpAt == blocked && Time.unscaledTime - heavyBumpTime < 0.8f) { heavyBumpTime = Time.unscaledTime; return; }
+                heavyBumpAt = blocked; heavyBumpTime = Time.unscaledTime;
+                board.Units.TryGetValue(dragHeroId, out var hv);
+                board.Units.TryGetValue(occ.Id, out var ov);
+                var toward = new Coord(Math.Sign(blocked.X - dragTile.X), Math.Sign(blocked.Y - dragTile.Y));
+                WallBump(hv, ov, new Coord(-toward.X, -toward.Y), toward, true);
+                return;
+            }
             if (occ == null || !occ.IsHeavy) return;
             if (heavyBumpAt == blocked && Time.unscaledTime - heavyBumpTime < 0.8f) { heavyBumpTime = Time.unscaledTime; return; }
             heavyBumpAt = blocked; heavyBumpTime = Time.unscaledTime;
