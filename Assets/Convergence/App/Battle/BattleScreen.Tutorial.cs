@@ -117,6 +117,10 @@ namespace Convergence.App
             new Lesson { Id = "plate", Patience = 2, Waits = true, Scene = "plate",
                 Done = (b, c, e) => e.Exists(x => x is PlateBrokenEvent),
                 Marks = b => b.PlateMarks() },
+            // GG-T3293: a foe walled on two or more sides: walls stop slides; come in from the open side.
+            new Lesson { Id = "walls", Patience = 2, Waits = true, Scene = "walls",
+                Done = (b, c, e) => e.Exists(x => x is PlateBrokenEvent),
+                Marks = b => b.WallsMarks() },
             // GG-T2081: the Sleeping Stone's lessons: Info shows the Ward-Engine's immunities, then the Red Mage casts Bolt.
             new Lesson { Id = "immune", Patience = 3, Waits = true,
                 Done = (b, c, e) => false,
@@ -220,6 +224,7 @@ namespace Convergence.App
             if (Coach.InSteps) coachCommitted = true;
             if (events.Exists(x => x is ReinforcementsArrivedEvent)) reinforcementsArrived = events.OfType<ReinforcementsArrivedEvent>().SelectMany(r => r.Spawned).ToList();
             if (events.Exists(x => x is PlateShatteredEvent p && State.UnitById(p.UnitId)?.Def?.Id == CollectorClass)) collectorPlateShattered = true;
+            if (cmd is MoveCommand && events.Exists(x => x is StepBlockedEvent sb && sb.Reason == "plate")) WallHint();
             if (!TutorialActive) { NoteComboRank(events); return; }
             var l = CurrentLesson;
             if (LessonWaiting) return;
@@ -596,7 +601,7 @@ namespace Convergence.App
 
         /// <summary>GG-T1960: the drill lessons that left the drills (UX review §4.4), each taught the first time its situation
         /// is on the board in a real stage, at most one per <see cref="JustInTimeGapSeconds"/>.</summary>
-        private static readonly string[] JustInTimeLessons = { "support", "shove", "buffs", "taunt", "pickup", "interrupt", "plate" };
+        private static readonly string[] JustInTimeLessons = { "support", "shove", "buffs", "taunt", "pickup", "interrupt", "plate", "walls" };
 
         private const float JustInTimeGapSeconds = 60f;
         private float lastJustInTimeAt = float.NegativeInfinity;
@@ -614,6 +619,15 @@ namespace Convergence.App
                 RunSystem("battle-" + id, l.Title, l.Short, marks);
                 return;
             }
+        }
+
+        /// <summary>GG-T3293: the first slide a wall refuses (<see cref="StepBlockedEvent"/> "plate", or the drag held at a
+        /// wall) puts one line on the Commander card, once per profile; the flag is spent only when it shows.</summary>
+        private void WallHint()
+        {
+            if (AutoPlay || App.Save == null || App.Save.TestMode || !Coach.TakeWallHint(App.Save)) return;
+            App.Persist();
+            Advise(UiText.Get("panel/hint-walls"));
         }
 
         /// <summary>GG-T1960: Taunt is taught once a foe has reached the party's Healer.</summary>
@@ -1048,6 +1062,35 @@ namespace Convergence.App
             {
                 new CoachStep { Caption = UiText.Get("coach/plate", ("unit", u.Name)), Area = () => UnitRect(id), Info = true },
             };
+        }
+
+        /// <summary>GG-T3293: the foe the walls lesson points at: the first living foe in plain sight with two or more standing
+        /// walls (a Front-only shield never qualifies), or null.</summary>
+        public static Unit WallsLessonFoe(BattleState s) =>
+            s.Units.FirstOrDefault(x => x.Alive && x.Team == Team.Enemy && x.Walls.Count(w => w.Standing) >= 2 && !RegionBoard.Hidden(s, x));
+
+        /// <summary>GG-T3293: the first foe with two or more standing walls in plain sight: one mark on its walls, then one
+        /// on the tile beyond an open side (none for a shell walled all round).</summary>
+        private List<CoachStep> WallsMarks()
+        {
+            var u = WallsLessonFoe(State);
+            if (u == null) return null;
+            int id = u.Id;
+            Func<bool> alive = () => State.UnitById(id) is Unit x && x.Alive;
+            var marks = new List<CoachStep>
+            {
+                new CoachStep { Caption = UiText.Get("coach/walls", ("unit", u.Name), ("count", u.Walls.Count(w => w.Standing))), Area = () => UnitRect(id), Info = true, Valid = alive },
+            };
+            if (u.IsMultiTile) return marks; // nothing slides into a 2x2; its walls only gate blows
+            foreach (PlateSide side in Enum.GetValues(typeof(PlateSide)))
+            {
+                if (u.Walls.Exists(w => w.Side == side && w.Standing)) continue;
+                var open = u.Pos + u.EdgeOf(side);
+                if (!BattleState.InBounds(open)) continue;
+                marks.Add(new CoachStep { Caption = UiText.Get("coach/walls-open"), Area = () => TileRect(open), Info = true, Valid = alive });
+                break;
+            }
+            return marks;
         }
 
         private List<CoachStep> ReinforceMarks(List<int> ids)

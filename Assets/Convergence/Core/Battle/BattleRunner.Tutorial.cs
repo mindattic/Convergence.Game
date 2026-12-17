@@ -30,7 +30,8 @@ namespace Convergence.Core.Battle
                 case "chain": StageChain(); break;
                 case "interrupt": StageInterrupt(); break;
                 case "pickup": StagePickup(); break;
-                case "plate": StagePlate(); break;
+                case "plate": StageWalled("plate", 1); break;
+                case "walls": StageWalled("walls", 2); break; // GG-T3293: a harness foe, walled on several sides
                 case "taunt": StageTaunt(); break;
                 case "spell": StageAbilityCurrency(); break;
                 case "buffs": StageBuff(); break;
@@ -315,11 +316,12 @@ namespace Convergence.Core.Battle
             }
         }
 
-        /// <summary>A plated foe on the board, unless one already stands there with its plate whole.</summary>
-        private void StagePlate()
+        /// <summary>A foe with at least <paramref name="minWalls"/> standing walls on the board (the scene's class), unless one
+        /// already stands there.</summary>
+        private void StageWalled(string scene, int minWalls)
         {
-            foreach (var f in S.LivingList(Team.Enemy)) if (f.HasPlate) return;
-            var sc = SceneDef("plate");
+            foreach (var f in S.LivingList(Team.Enemy)) if (f.Walls.FindAll(w => w.Standing).Count >= minWalls) return;
+            var sc = SceneDef(scene);
             var def = C.TryClass(sc?.Class);
             if (def == null) return;
             var tiles = SceneTiles(S);

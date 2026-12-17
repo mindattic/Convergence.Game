@@ -585,6 +585,7 @@ namespace Convergence.App
                 var pos = at != null && at.TryGetValue(u.Id, out var p) ? p : u.Pos;
                 if (pos == blocked) { occ = u; break; }
             }
+            if (occ != null && !occ.IsHeavy && ArmorWalls.Blocks(occ, dragTile)) WallHint();
             if (occ == null || !occ.IsHeavy) return;
             if (heavyBumpAt == blocked && Time.unscaledTime - heavyBumpTime < 0.8f) { heavyBumpTime = Time.unscaledTime; return; }
             heavyBumpAt = blocked; heavyBumpTime = Time.unscaledTime;

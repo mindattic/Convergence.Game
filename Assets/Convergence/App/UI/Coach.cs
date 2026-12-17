@@ -134,12 +134,18 @@ namespace Convergence.App
         /// <summary>The battle's one-time "hold a unit to inspect it" tip has shown on this save (GG-T252).</summary>
         public const string InspectHintFlag = "hint:inspect";
 
+        /// <summary>The battle's one-time "walls block slides" hint has shown on this save (GG-T3293).</summary>
+        public const string WallHintFlag = "hint:walls";
+
+        /// <summary>Spends the walls hint: true the first time on this save, false ever after (until Replay tutorials).</summary>
+        public static bool TakeWallHint(SaveData s) => s != null && s.Flags.Add(WallHintFlag);
+
         /// <summary>Settings › How to play › Replay tutorials: every lesson, the first battle's and Camp's, shows again,
-        /// and so does the inspect tip (GG-T2582).</summary>
+        /// and so do the inspect tip (GG-T2582) and the walls hint (GG-T3293).</summary>
         public static void ResetAll(SaveData s)
         {
             if (s == null) return;
-            s.Flags.RemoveWhere(f => f.StartsWith(SeenPrefix) || f == OffFlag || f == InspectHintFlag);
+            s.Flags.RemoveWhere(f => f.StartsWith(SeenPrefix) || f == OffFlag || f == InspectHintFlag || f == WallHintFlag);
             s.TutorialDone = false;
             CampTips.ResetAll(s);
         }

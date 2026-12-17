@@ -14,7 +14,8 @@
       { "Id": "taunt", "Class": "goblinthug00", "Level": 1 },
       { "Id": "pickup", "Pickup": "pk_potion" },
       { "Id": "interrupt", "Class": "wolf00", "Level": 1 },
-      { "Id": "plate", "Class": "soldier00", "Level": 1 }
+      { "Id": "plate", "Class": "soldier00", "Level": 1 },
+      { "Id": "walls", "Class": "ceramicknight00", "Level": 1 }
     ],
     "Waves": [
       {

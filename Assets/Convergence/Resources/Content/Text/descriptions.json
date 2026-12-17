@@ -36675,11 +36675,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2cc68a2ff690eaee4e2e4c4a7fdc311edef327e6e1bf1c2271affe71b0ff081a",
+      "hash": "sha256:4c48f5550fef2414097e74fbd827e2183081e27d5c62a8009943f5b3e1be1430",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "The thick studded edge on the {unit} is its plate. Each blow into it knocks off one pip; strike from the other sides to reach the body (tap it).",
+        "short": "The thick studded edge on the {unit} is a wall. Each blow into it knocks off one pip; strike from an open side to reach the body (tap it).",
         "context": "battle coach caption on a plated foe"
       }
     },
@@ -36905,6 +36905,34 @@
       "payload": {
         "short": "Turn off every tutorial lesson? You can replay them from Settings › How to play.",
         "context": "Confirm when turning the tutorial lessons off"
+      }
+    },
+    "ui:coach/walls": {
+      "key": "ui:coach/walls",
+      "id": "description-ui-coach-walls",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf80cec1dd413d14d0e24d553f82842f70a6c990a474ccf25d6ec8a34a4f79c8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The {unit} is walled on {count} sides: you can't slide through a wall.",
+        "context": "battle coach caption on a foe with two or more standing walls ({count} is a number)"
+      }
+    },
+    "ui:coach/walls-open": {
+      "key": "ui:coach/walls-open",
+      "id": "description-ui-coach-walls-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:394377f94731941ffe163fdac6a9f65e62a69a590abf8c8291a54628c3a877bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This side is open: come in from here.",
+        "context": "battle coach caption marking the open side of a walled foe"
       }
     },
     "ui:codex/new-entries": {
@@ -46285,6 +46313,20 @@
       "payload": {
         "short": "Open Abilities: {hero} can use {ability}",
         "context": "battle description panel hint"
+      }
+    },
+    "ui:panel/hint-walls": {
+      "key": "ui:panel/hint-walls",
+      "id": "description-ui-panel-hint-walls",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e69ebdf2244f2c8910018792e3511a4580884a1aae4ff41b0162b03cfb2a2ca7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Walls block slides. Find its open side.",
+        "context": "one-time battle hint, once per profile, the first time a foe's armor wall refuses a hero's slide"
       }
     },
     "ui:panel/info-tip": {
@@ -64899,11 +64941,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7abbfda3e301085c67b34b8037aba26903b1ab232995250546716ab189fe2aa9",
+      "hash": "sha256:be01df98d9f18587a712675cd486915425ed767a0b535b2a44756694e5743400",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Example: hold an armored foe later on to see its pips and which way it faces.",
+        "short": "Example: hold an armored foe later on to see each wall's pips and which way it faces.",
         "context": "battle tutorial, the plate lesson: its example line"
       }
     },
@@ -64913,11 +64955,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a57b97c1aa9ea1985e139fb9191b5da454fb994a3b1bd75f88b1af74ee59ff97",
+      "hash": "sha256:d6a32d686f41d3126c6b5dd779bfd70c195fa0b6126fd53a553f2a0a91eb5d0b",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, a thick studded edge on a foe is an armor plate. Each blow into it knocks off one pip: send us at its sides, or knock every pip off head-on.",
+        "short": "Commander, a thick studded edge on a foe is an armor wall, and it guards its own side. Strike the wall to knock its pips off, or come in from an open side to hit flesh. We can't slide through a wall.",
         "context": "battle tutorial, the plate lesson: the popup's one or two lines"
       }
     },
@@ -64927,11 +64969,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cec0bf1f330ac6829fce45659531bd42aa4351ea2e11063c3783d066a6523d4f",
+      "hash": "sha256:6929db34c42f817f459e1766e41bf5dc8b199eaab441eae74f43945d6a8d957c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, some foes wear an armor plate on one side, drawn as a thick edge studded with pips. Each blow into the plate knocks off one pip, whatever its damage, and spares the foe until the last pip falls. Send us at its sides, or knock every pip off head-on: daggers, quick blades and multi-hit skills and spells strike more than once.",
+        "short": "Commander, some foes wear armor walls, each a thick edge studded with pips that guards only its own side. Each blow into a wall knocks off one pip, whatever its damage, and spares the foe until that wall's last pip falls; daggers, quick blades and multi-hit skills and spells strike more than once. A blow from an open side hits flesh as usual. And no one slides through a wall: to swap past a walled foe, come at it from an open side.",
         "context": "battle tutorial, the plate lesson: the description panel's full text"
       }
     },
@@ -65605,6 +65647,62 @@
       "payload": {
         "short": "Watch the timeline",
         "context": "battle tutorial, the timeline lesson: its title"
+      }
+    },
+    "ui:tutorial/walls/example": {
+      "key": "ui:tutorial/walls/example",
+      "id": "description-ui-tutorial-walls-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d69e8c2bae69ab6c7dbe9b278df14dd67a138d861fcdab62ee0d12ffe3be3b34",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: hold a walled foe to see which sides are walled and which is open.",
+        "context": "battle tutorial, the walls lesson: its example line"
+      }
+    },
+    "ui:tutorial/walls/short": {
+      "key": "ui:tutorial/walls/short",
+      "id": "description-ui-tutorial-walls-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4aa56366f7172eef638537f43536b2297a00ee2c70eda216ca42125f09d10d16",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, walls on three sides: we can't slide through a wall. Come in from the open side.",
+        "context": "battle tutorial, the walls lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/walls/text": {
+      "key": "ui:tutorial/walls/text",
+      "id": "description-ui-tutorial-walls-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:48f6a4129f1de2603ac526ddb2478a7d26aad95f90bc42fe59cbe24587a0fdce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, some foes wear walls on several sides, each with its own pips. A wall stops any slide into it, ours and theirs, and takes the blows that come from its side. Come in from the open side: a slide from there swaps past the foe, and a blow from there hits flesh. Break a wall and that side opens too.",
+        "context": "battle tutorial, the walls lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/walls/title": {
+      "key": "ui:tutorial/walls/title",
+      "id": "description-ui-tutorial-walls-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ad518e3b089d63984d759d133a461f692d6bcff96663d52d2a7a68f811471a6f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Walls block slides",
+        "context": "battle tutorial, the walls lesson (a foe with walls on two or more sides): its title"
       }
     },
     "ui:variant/female": {

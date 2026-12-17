@@ -128,7 +128,7 @@ namespace Convergence.Core.Content
         public static readonly string[] Ids =
         {
             "pincer", "read", "shove", "hold", "chain", "support", "spell", "buffs", "timeline",
-            "taunt", "guard", "pickup", "interrupt", "plate", "immune", "bolt",
+            "taunt", "guard", "pickup", "interrupt", "plate", "walls", "immune", "bolt",
         };
     }
 
