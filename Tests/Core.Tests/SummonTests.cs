@@ -280,7 +280,7 @@ namespace Convergence.Tests
         public void A_draw_spends_an_earned_Ticket_then_a_wallet_Ticket_then_Shards()
         {
             var s = WithDiamonds("T8", 3);
-            var wallet = new AccountWallet { Tickets = 1 };
+            var wallet = new AccountWallet { Tickets = 1, Diamonds = DiamondSummon.Price }; // a bound wallet holds the Shards (DiamondExchange.Have)
             var oldWallet = DiamondExchange.Wallet;
             DiamondExchange.Wallet = wallet;
             try
