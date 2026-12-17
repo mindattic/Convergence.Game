@@ -75,7 +75,8 @@ namespace Convergence.Meta
         }
 
         /// <summary>Enemy families (grouped by ClassDef.DropTable) the run may draw from: every ordinary enemy the save
-        /// has met (Bestiary) or that fights in the campaign so far. Bosses and multi-tile foes stay in their stages.</summary>
+        /// has met (Bestiary) or that fights in the campaign so far, as <see cref="EncounterCatalog.IsGroupable"/> has it
+        /// (bosses, multi-tile foes, snakes, egg layers and game animals stay in their own battles).</summary>
         public static List<List<ClassDef>> Families(ContentDb c, SaveData s)
         {
             var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -84,8 +85,7 @@ namespace Convergence.Meta
                 foreach (var w in st.Waves)
                     foreach (var e in w.Enemies) known.Add(e.Class);
             return known.Select(c.TryClass)
-                .Where(d => d != null && d.Team == Team.Enemy && !string.IsNullOrEmpty(d.DropTable) && d.BossPhases.Count == 0
-                            && !d.Tags.Contains("Boss") && (d.Footprint?.W ?? 1) <= 1 && (d.Footprint?.H ?? 1) <= 1)
+                .Where(EncounterCatalog.IsGroupable)
                 .GroupBy(d => d.DropTable, StringComparer.OrdinalIgnoreCase)
                 .OrderBy(g => g.Key, StringComparer.Ordinal)
                 .Select(g => g.OrderBy(d => d.Id, StringComparer.Ordinal).ToList())

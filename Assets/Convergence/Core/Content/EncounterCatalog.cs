@@ -20,11 +20,15 @@ namespace Convergence.Core.Content
         public const int EnemyRows = 5;
 
         /// <summary>A class a group may hold: an ordinary one-tile enemy with a family (drop table). Bosses, multi-tile
-        /// foes, snakes and egg layers stay in their own hand-authored stages.</summary>
+        /// foes, snakes and egg layers stay in their own hand-authored stages; game animals (GG-T2986) are hunt prey,
+        /// met only in the authored hunt battles, never in a generated or Crucible wave.</summary>
         public static bool IsGroupable(ClassDef c) =>
             c != null && c.Team == Team.Enemy && !string.IsNullOrEmpty(c.DropTable) && c.BossPhases.Count == 0
-            && !c.Tags.Contains("Boss") && (c.Footprint?.W ?? 1) <= 1 && (c.Footprint?.H ?? 1) <= 1
+            && !c.Tags.Contains("Boss") && !c.Tags.Contains(GameAnimalTag) && (c.Footprint?.W ?? 1) <= 1 && (c.Footprint?.H ?? 1) <= 1
             && c.SnakeSegments <= 0 && string.IsNullOrEmpty(c.LaysEgg);
+
+        /// <summary>The tag classes.json gives the hunt's game animals (GG-T2987).</summary>
+        public const string GameAnimalTag = "GameAnimal";
 
         /// <summary>The group's foes as wave spawns at <paramref name="level"/>, each on its formation tile.</summary>
         public static List<SpawnDef> Spawns(EncounterGroupDef g, int level) =>

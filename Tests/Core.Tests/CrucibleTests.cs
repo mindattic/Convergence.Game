@@ -85,10 +85,14 @@ namespace Convergence.Tests
             Assert.That(Crucible.Generate(c, s, 9).Waves.Select(w => Family(c, w)).Distinct(), Is.SubsetOf(reached));
 
             // Meeting a new family (the Bestiary) opens it up — and drops it brings are then relevant mats.
-            var newcomer = c.Classes.Values.First(d => d.Team == Team.Enemy && d.DropTable != null && !reached.Contains(d.DropTable) && d.BossPhases.Count == 0 && !d.Tags.Contains("Boss"));
+            var newcomer = c.Classes.Values.First(d => EncounterCatalog.IsGroupable(d) && !reached.Contains(d.DropTable));
             s.Bestiary[newcomer.Id] = new BestiaryEntry { Seen = true };
             Assert.That(Crucible.Families(c, s).Select(f => f[0].DropTable), Does.Contain(newcomer.DropTable));
             Assert.That(Crucible.Families(c, s).SelectMany(f => f).Any(d => d.BossPhases.Count > 0 || d.Tags.Contains("Boss")), Is.False);
+            // A game animal met on a hunt stays hunt prey (GG-T2986).
+            var prey = c.Classes.Values.First(d => d.Tags.Contains(EncounterCatalog.GameAnimalTag));
+            s.Bestiary[prey.Id] = new BestiaryEntry { Seen = true };
+            Assert.That(Crucible.Families(c, s).SelectMany(f => f).Any(d => d.Tags.Contains(EncounterCatalog.GameAnimalTag)), Is.False);
         }
 
         [Test]

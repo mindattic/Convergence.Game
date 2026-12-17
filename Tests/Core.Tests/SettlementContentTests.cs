@@ -20,7 +20,7 @@ namespace Convergence.Tests
             db.DropTables["wolves"] = new DropTableDef { Id = "wolves", Entries = { new DropEntry { Item = "ore" }, new DropEntry { Item = "herb" } } };
             db.Classes["wolf"] = new ClassDef { Id = "wolf", DropTable = "wolves" };
             db.Stages["s1"] = new StageDef { Id = "s1", Name = "S1" };
-            db.Stages["s1"].Waves.Add(new WaveDef { Enemies = { new SpawnDef { Class = "wolf" } } });
+            for (int w = 0; w < 5; w++) db.Stages["s1"].Waves.Add(new WaveDef { Enemies = { new SpawnDef { Class = "wolf" } } }); // a campaign stage has exactly 5 waves
             var t1 = new ThemeDef { Id = "t1", Name = "T1" };
             t1.Entries.Add(new EntryDef { Kind = EntryKind.Stage, Id = "s1" });
             t1.Entries.Add(new EntryDef { Kind = EntryKind.Settlement, Id = "millbrook" });
