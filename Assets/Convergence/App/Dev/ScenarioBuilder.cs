@@ -8,9 +8,10 @@ using Convergence.Meta;
 
 namespace Convergence.App.Dev
 {
-    public enum ScenarioKind { Battle, Screen, Camp }
+    public enum ScenarioKind { Battle, Screen, Camp, Lab }
 
-    /// <summary>Where a scenario lands: a battle (a stage, from one wave), a screen, or Camp (on the road).</summary>
+    /// <summary>Where a scenario lands: a battle (a stage, from one wave), a screen, Camp (on the road) or (GG-T3348, dev
+    /// builds only) a feel lab room.</summary>
     public sealed class ScenarioTarget
     {
         public ScenarioKind Kind;
@@ -30,6 +31,8 @@ namespace Convergence.App.Dev
         /// <summary>GG-T2963: a settlement target's settlements.json id (Screen "settlement:&lt;id&gt;"): the party arrives there
         /// (<see cref="Checkpoints.Arrive"/>), camped, and lands on the hub showing its camp-settlement section.</summary>
         public string Settlement;
+        /// <summary>GG-T3348: a lab target's room (<c>lab:&lt;room&gt;</c>, <see cref="LabRooms"/>); dev builds and the editor only.</summary>
+        public string Lab;
     }
 
     /// <summary>What <see cref="ScenarioBuilder.Build"/> made: the save and how each gap was filled.</summary>
@@ -43,7 +46,7 @@ namespace Convergence.App.Dev
 
         public object Summary(ContentDb c) => new
         {
-            target = new { kind = Target.Kind.ToString(), stage = Target.StageId, stageIndex = Target.StageIndex, wave = Target.Wave, boss = Target.BossClass, screen = Target.Screen, region = Target.Region, entry = Target.Entry },
+            target = new { kind = Target.Kind.ToString(), stage = Target.StageId, stageIndex = Target.StageIndex, wave = Target.Wave, boss = Target.BossClass, screen = Target.Screen, region = Target.Region, entry = Target.Entry, lab = Target.Lab },
             level = Level,
             party = Save.Party.Select(id => new { hero = id, level = Progression.Level(Save.Hero(id)) }).ToList(),
             reserve = Save.Roster.Where(h => !Save.Party.Contains(h.ClassId)).Select(h => h.ClassId).ToList(),
@@ -212,6 +215,21 @@ namespace Convergence.App.Dev
                 }
                 case "camp":
                     return Camp(CampUnlocks.StagesBeforeStation(c, CampUnlocks.Caravan));
+                case "lab":
+                {
+                    // GG-T3348: "lab:<room>" - a feel lab room (docs/FEEL_LAB.md) over a camp-standing save; dev builds only.
+#if CONVERGENCE_DEV || UNITY_EDITOR
+                    string room = string.IsNullOrWhiteSpace(arg) ? "empty" : arg.Trim();
+                    if (!LabRooms.Has(room)) throw new ArgumentException($"no lab room '{room}' (one of {LabRooms.Names})");
+                    var lab = Camp(CampUnlocks.StagesBeforeStation(c, CampUnlocks.Caravan));
+                    lab.Kind = ScenarioKind.Lab;
+                    lab.Lab = room.ToLowerInvariant();
+                    lab.Screen = "lab:" + lab.Lab;
+                    return lab;
+#else
+                    throw new ArgumentException("lab rooms exist in dev builds only");
+#endif
+                }
                 default:
                     throw new ArgumentException($"unknown scenario target '{target}'");
             }

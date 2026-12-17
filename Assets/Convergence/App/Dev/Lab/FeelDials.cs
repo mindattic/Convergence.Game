@@ -1,0 +1,270 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using Convergence.Core.Battle;
+using UnityEngine;
+
+namespace Convergence.App.Dev
+{
+    /// <summary>GG-T3348: what a <see cref="FeelDial"/> drives. A Presentation dial is read by App code through
+    /// <see cref="FeelDials.Get(string)"/>; a Core dial stands for a tunable <see cref="BattleConfig"/> static field and only
+    /// reaches the engine while a lab room is open (<see cref="FeelDials.ApplyCore"/>).</summary>
+    public enum FeelDialKind { Presentation, Core }
+
+    /// <summary>GG-T3348: one named feel dial: its range, its step, the shipped constant it stands in for
+    /// (<see cref="Default"/>, written at <see cref="Constant"/>) and a line on what it drives (the dial panel's tap-tip).</summary>
+    public sealed class FeelDial
+    {
+        public string Id, Label, Drives;
+        /// <summary>Where the shipped value lives in code ("LabTiming.ResponseFlashSeconds", "BattleConfig.PincerPushbackSeconds"):
+        /// the left-hand side of the Copy values snippet.</summary>
+        public string Constant;
+        public float Min, Max, Step, Default;
+        public FeelDialKind Kind;
+        /// <summary>Core dials: the <see cref="BattleConfig"/> static field the lab sets (static, not const or readonly).</summary>
+        public string CoreField;
+
+        /// <summary><paramref name="v"/> inside [<see cref="Min"/>, <see cref="Max"/>], on the nearest <see cref="Step"/> from
+        /// <see cref="Min"/>; NaN or infinity reads as <see cref="Default"/>.</summary>
+        public float Clamp(float v)
+        {
+            if (float.IsNaN(v) || float.IsInfinity(v)) v = Default;
+            v = Mathf.Clamp(v, Min, Max);
+            if (Step > 0f)
+            {
+                v = Min + Mathf.Round((v - Min) / Step) * Step;
+                v = Mathf.Clamp(v, Min, Max);
+            }
+            // Trim float noise from the step sum (0.1 + 0.2), so stored and copied values read cleanly.
+            return (float)Math.Round(v, 4);
+        }
+
+        /// <summary>Whole-number dial (every value an integer): the snippet writes it without the f suffix.</summary>
+        public bool Whole => Step >= 1f && Mathf.Approximately(Step, Mathf.Round(Step)) && Mathf.Approximately(Min, Mathf.Round(Min));
+    }
+
+    /// <summary>GG-T3348: the lab room frame's shipped feel constants (the room frame itself is dev builds only).</summary>
+    public static class LabTiming
+    {
+        /// <summary>Seconds a lab tile stays lit after a tap (dial <c>lab.response-flash</c>).</summary>
+        public const float ResponseFlashSeconds = 0.12f;
+    }
+
+    /// <summary>GG-T3348: where tuned dial values live. <see cref="FeelDials"/> uses this device's PlayerPrefs; tests swap in
+    /// <see cref="MemoryFeelDialStore"/>.</summary>
+    public interface IFeelDialStore
+    {
+        bool TryGet(string id, out float value);
+        void Set(string id, float value);
+        void Clear(string id);
+    }
+
+    /// <summary>GG-T3348: dev prefs per device (PlayerPrefs, never a save): <c>convergence.dev.dial.&lt;id&gt;</c>.</summary>
+    public sealed class PlayerPrefsFeelDialStore : IFeelDialStore
+    {
+        public const string Prefix = "convergence.dev.dial.";
+
+        public bool TryGet(string id, out float value)
+        {
+            value = 0f;
+            if (!PlayerPrefs.HasKey(Prefix + id)) return false;
+            value = PlayerPrefs.GetFloat(Prefix + id);
+            return true;
+        }
+
+        public void Set(string id, float value) { PlayerPrefs.SetFloat(Prefix + id, value); PlayerPrefs.Save(); }
+        public void Clear(string id) { PlayerPrefs.DeleteKey(Prefix + id); PlayerPrefs.Save(); }
+    }
+
+    /// <summary>GG-T3348: an in-memory store, for tests.</summary>
+    public sealed class MemoryFeelDialStore : IFeelDialStore
+    {
+        private readonly Dictionary<string, float> values = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+        public bool TryGet(string id, out float value) => values.TryGetValue(id, out value);
+        public void Set(string id, float value) => values[id] = value;
+        public void Clear(string id) => values.Remove(id);
+    }
+
+    /// <summary>
+    /// GG-T3348 (epic GG-T3335 decision 7, GOLDEN RULE: feel is hand-tuned in test rooms): the one table of feel dials.
+    /// Presentation code reads <see cref="Get(string)"/> where it used to read its constant; with no tuned value, or in a
+    /// build where the dials are off (<see cref="Live"/>: never a release build, never a store build), that is the shipped
+    /// constant (<see cref="FeelDial.Default"/>). The lab's dial panel (<see cref="FeelDialPanel"/>) sets values, kept in
+    /// this device's dev prefs, and Copy values (<see cref="Snippet"/>) hands the set back as C# to paste into the constants.
+    /// <para>Core dials (BattleConfig numbers such as Momentum fill and costs) take the dev-only override route, not
+    /// CONVERGENCE_TUNE (a test-runner env var the player never reads): <see cref="ApplyCore"/> writes the tuned values into
+    /// BattleConfig's static fields when a lab room opens and <see cref="RestoreCore"/> puts the shipped values back when it
+    /// closes, so the engine outside a lab always plays the shipped numbers. A BattleConfig const has to become a static field
+    /// before a dial can drive it (docs/FEEL_LAB.md).</para>
+    /// Add a dial: one line in <see cref="All"/>, then read it with <see cref="Get(string)"/>.
+    /// </summary>
+    public static class FeelDials
+    {
+        public static readonly IReadOnlyList<FeelDial> All = new List<FeelDial>
+        {
+            Presentation("lab.response-flash", "Tap flash", "LabTiming.ResponseFlashSeconds", LabTiming.ResponseFlashSeconds, 0.02f, 0.5f, 0.01f,
+                "Seconds a lab tile stays lit after a tap: the room frame's own visible response, the one its latency readout times."),
+            Core("core.pincer-pushback", "Pincer pushback", nameof(BattleConfig.PincerPushbackSeconds), 0f, 4f, 0.1f,
+                "Seconds a pincer shoves every foe it hits back on the bar (BattleConfig, in lab rooms only)."),
+        };
+
+        /// <summary>Where values live; tests set a <see cref="MemoryFeelDialStore"/>.</summary>
+        public static IFeelDialStore Store = new PlayerPrefsFeelDialStore();
+
+        /// <summary>Tests force the dials on or off; null follows the build (<see cref="Live"/>).</summary>
+        public static bool? LiveOverride;
+
+        /// <summary>Tuned values are read at all: editor and dev builds only, never a store build (<see cref="DevOptions.Available"/>).
+        /// Elsewhere every <see cref="Get(string)"/> is the shipped constant.</summary>
+        public static bool Live
+        {
+            get
+            {
+                if (LiveOverride.HasValue) return LiveOverride.Value;
+#if CONVERGENCE_DEV || UNITY_EDITOR
+                return DevOptions.Available;
+#else
+                return false;
+#endif
+            }
+        }
+
+        /// <summary>A dial changed (its id), for readouts that follow it live.</summary>
+        public static event Action<string> Changed;
+
+        private static readonly HashSet<string> warned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static Dictionary<string, object> coreShipped;
+
+        public static FeelDial Find(string id) =>
+            id == null ? null : All.FirstOrDefault(d => string.Equals(d.Id, id, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>The dial's value now: the tuned one (clamped to the dial) while <see cref="Live"/>, else the shipped
+        /// constant. An unknown id logs once and reads 0; use <see cref="Get(string, float)"/> to name a fallback.</summary>
+        public static float Get(string id)
+        {
+            var d = Find(id);
+            if (d != null) return Value(d);
+            if (warned.Add(id ?? "")) Debug.LogWarning($"[FeelDials] no dial '{id}'");
+            return 0f;
+        }
+
+        /// <summary>The dial's value, or <paramref name="shipped"/> when no dial has that id.</summary>
+        public static float Get(string id, float shipped)
+        {
+            var d = Find(id);
+            return d == null ? shipped : Value(d);
+        }
+
+        public static int GetInt(string id) => Mathf.RoundToInt(Get(id));
+
+        public static float Value(FeelDial d)
+        {
+            if (d == null) return 0f;
+            return Live && Store.TryGet(d.Id, out var v) ? d.Clamp(v) : d.Default;
+        }
+
+        /// <summary>The dial holds a tuned value that differs from the shipped one.</summary>
+        public static bool Tuned(FeelDial d) => d != null && !Mathf.Approximately(Value(d), d.Default);
+
+        /// <summary>Tunes <paramref name="id"/> to <paramref name="value"/> (clamped and stepped); the shipped value clears
+        /// the stored one. Returns the value kept. Unknown ids throw.</summary>
+        public static float Set(string id, float value)
+        {
+            var d = Find(id) ?? throw new ArgumentException($"no feel dial '{id}'");
+            float v = d.Clamp(value);
+            if (Mathf.Approximately(v, d.Default)) Store.Clear(d.Id);
+            else Store.Set(d.Id, v);
+            if (d.Kind == FeelDialKind.Core && coreShipped != null) WriteCore(d, v);
+            Changed?.Invoke(d.Id);
+            return v;
+        }
+
+        /// <summary>Every dial back to its shipped value.</summary>
+        public static void ResetAll()
+        {
+            foreach (var d in All) Set(d.Id, d.Default);
+        }
+
+        /// <summary>Copy values: the current set as C# to paste over the constants, one line per dial, the tuned ones first
+        /// with their shipped value in the comment.</summary>
+        public static string Snippet(string room = null)
+        {
+            var sb = new StringBuilder();
+            sb.Append("// Feel dials").Append(room != null ? $" from lab:{room}" : "").Append(", ")
+              .Append(DateTime.Now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)).Append(" (GG-T3348 Copy values)\n");
+            foreach (var d in All.OrderBy(x => Tuned(x) ? 0 : 1))
+            {
+                float v = Value(d);
+                sb.Append(d.Constant).Append(" = ").Append(Literal(d, v)).Append("; // ").Append(d.Id)
+                  .Append(Tuned(d) ? $" (shipped {Literal(d, d.Default)})" : " (shipped)").Append('\n');
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>Puts <see cref="Snippet"/> on the clipboard and in the log; returns it.</summary>
+        public static string CopyValues(string room = null)
+        {
+            var s = Snippet(room);
+            GUIUtility.systemCopyBuffer = s;
+            Debug.Log("[FeelDials] Copy values\n" + s);
+            return s;
+        }
+
+        public static string Literal(FeelDial d, float v) =>
+            d.Whole ? Mathf.RoundToInt(v).ToString(CultureInfo.InvariantCulture) : v.ToString("0.####", CultureInfo.InvariantCulture) + "f";
+
+        /// <summary>A lab room opened: write each Core dial's value into its BattleConfig field, keeping the shipped one to
+        /// put back. Nothing while the dials are off.</summary>
+        public static void ApplyCore()
+        {
+            if (!Live) return;
+            if (coreShipped == null)
+            {
+                coreShipped = new Dictionary<string, object>();
+                foreach (var d in All.Where(x => x.Kind == FeelDialKind.Core))
+                    if (CoreFieldOf(d) is FieldInfo f) coreShipped[d.Id] = f.GetValue(null);
+            }
+            foreach (var d in All.Where(x => x.Kind == FeelDialKind.Core)) WriteCore(d, Value(d));
+        }
+
+        /// <summary>The lab room closed: every Core field back to what it held before <see cref="ApplyCore"/>.</summary>
+        public static void RestoreCore()
+        {
+            if (coreShipped == null) return;
+            foreach (var d in All.Where(x => x.Kind == FeelDialKind.Core))
+                if (coreShipped.TryGetValue(d.Id, out var v) && CoreFieldOf(d) is FieldInfo f) f.SetValue(null, v);
+            coreShipped = null;
+        }
+
+        private static void WriteCore(FeelDial d, float v)
+        {
+            var f = CoreFieldOf(d);
+            if (f == null) return;
+            f.SetValue(null, f.FieldType == typeof(int) ? (object)Mathf.RoundToInt(v) : f.FieldType == typeof(bool) ? (object)(v >= 0.5f) : v);
+        }
+
+        /// <summary>The tunable BattleConfig field a Core dial names (static, not const or readonly, float, int or bool).</summary>
+        public static FieldInfo CoreFieldOf(FeelDial d)
+        {
+            if (d?.CoreField == null) return null;
+            var f = typeof(BattleConfig).GetField(d.CoreField, BindingFlags.Public | BindingFlags.Static);
+            return f != null && !f.IsLiteral && !f.IsInitOnly && (f.FieldType == typeof(float) || f.FieldType == typeof(int) || f.FieldType == typeof(bool)) ? f : null;
+        }
+
+        private static FeelDial Presentation(string id, string label, string constant, float shipped, float min, float max, float step, string drives) =>
+            new FeelDial { Id = id, Label = label, Constant = constant, Default = shipped, Min = min, Max = max, Step = step, Drives = drives, Kind = FeelDialKind.Presentation };
+
+        /// <summary>A Core dial over BattleConfig.<paramref name="field"/>; its shipped value is the field's value at load,
+        /// before any lab has written it.</summary>
+        private static FeelDial Core(string id, string label, string field, float min, float max, float step, string drives)
+        {
+            var d = new FeelDial { Id = id, Label = label, Constant = "BattleConfig." + field, CoreField = field, Min = min, Max = max, Step = step, Drives = drives, Kind = FeelDialKind.Core };
+            var f = CoreFieldOf(d);
+            d.Default = f == null ? min : Convert.ToSingle(f.GetValue(null), CultureInfo.InvariantCulture);
+            return d;
+        }
+    }
+}

@@ -17,7 +17,7 @@ namespace Convergence.App.Dev
         /// "region:&lt;theme&gt;" or "region:&lt;theme&gt;:&lt;entry&gt;" (GG-T2635: that region's list, scrolled to the entry, a stage id
         /// or entry key, every stage before it cleared; the first stage by default), "screen:&lt;StartScreens id&gt;" (screen:region:&lt;theme&gt;
         /// is the region list as the save stands; GG-T2963: screen:settlement:&lt;id&gt; is the camped hub at that Settlement entry, every
-        /// stage before it cleared) or "camp" (the default: the hub).</summary>
+        /// stage before it cleared), "lab:&lt;room&gt;" (GG-T3348, dev builds only: a feel lab room, docs/FEEL_LAB.md) or "camp" (the default: the hub).</summary>
         public string Target;
         public string Name;
         /// <summary>Class ids for the party; the default is the starting trio plus the story recruits due by then.</summary>
