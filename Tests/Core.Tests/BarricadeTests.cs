@@ -87,12 +87,14 @@ namespace Convergence.Tests
             var s = Setup(Db(), Stage(("tank", 5, 0)), (2, 5), (4, 7));
             var knight = Hero(s, "knight");
             var spot = new Coord(2, 4);
+            long raisedAt = s.Clock;
             var ev = Raise(s, spot);
             var m = s.Region.At(spot);
             Assert.That(m?.State, Is.EqualTo(State));
             Assert.That(m.OwnerTeam, Is.EqualTo(Team.Hero));
             Assert.That(m.Blocks, Is.True);
-            Assert.That(m.LifeTicks, Is.EqualTo((int)System.Math.Round(20f * BattleConfig.TicksPerSecond)));
+            // 20 s from the moment it rises; the clock runs on to the next actor inside the same command.
+            Assert.That(m.LifeTicks + (s.Clock - raisedAt), Is.EqualTo((int)System.Math.Round(20f * BattleConfig.TicksPerSecond)));
             Assert.That(s.Region.Rules, Does.Contain("machinist-barricade"));
             Assert.That(ev.OfType<RegionRuleEvent>().Any(), Is.False, "a hero-raised wall announces no rule");
             Assert.That(s.Walkable(spot), Is.False);
@@ -189,9 +191,9 @@ namespace Convergence.Tests
         {
             var s = Setup(Db(), Stage(("tank", 5, 0)), (0, 7), (5, 7));
             var spot = new Coord(2, 4);
+            long start = s.Clock;
             Raise(s, spot);
             Assume.That(s.Region.At(spot)?.State, Is.EqualTo(State));
-            long start = s.Clock;
             GuardUntil(s, () => s.Region.At(spot) == null, 400);
             Assert.That(s.Region.At(spot), Is.Null, "it crumbles when its 20 s run out");
             Assert.That(s.Clock - start, Is.GreaterThanOrEqualTo((long)(20f * BattleConfig.TicksPerSecond) - 1), "not before");

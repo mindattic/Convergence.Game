@@ -23,7 +23,8 @@ namespace Convergence.Tests
             var problems = ContentLoader.Validate(db).Where(p => p.Contains("wraithknight") || p.Contains("anchorwatch") || p.Contains("rime_riposte")
                                                                  || p.Contains("oathbound") || p.Contains("ember_vigil")).ToList();
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
-            var wastes = db.Campaign.Themes.Where(t => t.Id == "cave").SelectMany(t => t.Stages).ToList();
+            // GG-T2645 recomposed the regions: the Watch now keeps its posts wherever the campaign fields it (Morrow's Shadow).
+            var campaign = db.CampaignStages().Select(s => s.Id).ToList();
             foreach (var id in Family)
             {
                 var c = db.Classes[id];
@@ -32,7 +33,7 @@ namespace Convergence.Tests
                 Assert.That(c.Remains, Is.EqualTo("gravestone"), $"{id}: the Watch rises unless its grave is smashed");
                 Assert.That(c.Resistances[DamageType.Ice], Is.LessThan(1f), $"{id}: cold");
                 Assert.That(c.Resistances[DamageType.Fire], Is.GreaterThan(1f), $"{id}: fire undoes them");
-                Assert.That(wastes.Any(s => db.Stages[s].Waves.Any(w => w.Enemies.Any(e => e.Class == id))), $"{id} guards the Hoarfrost");
+                Assert.That(campaign.Any(s => db.Stages[s].Waves.Any(w => w.Enemies.Any(e => e.Class == id))), $"{id} keeps a post somewhere in the campaign");
             }
             Assert.That(Family.Select(id => db.Classes[id].Brain).Distinct().Count(), Is.EqualTo(3), "three roles");
             Assert.That(db.Classes["wraithknight01"].Brain, Is.EqualTo(Brain.Sentinel), "the Sentry holds its post");
