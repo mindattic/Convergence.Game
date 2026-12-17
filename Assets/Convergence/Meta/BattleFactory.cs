@@ -158,27 +158,10 @@ namespace Convergence.Meta
                 return run;
             }
             var r = battle.Results;
-            var rep = new BattleReport
-            {
-                Victory = battle.Phase == BattlePhase.Victory,
-                Escaped = battle.Phase == BattlePhase.Escaped,
-                Retreated = battle.Phase == BattlePhase.Retreated,
-                Withdrawn = battle.Phase == BattlePhase.Withdrawn,
-                WithdrawLine = battle.Phase == BattlePhase.Withdrawn ? battle.Stage.Withdraw?.Line : null,
-                StageId = battle.Stage.Id,
-                StageName = battle.Stage.Name,
-                StageTheme = battle.Stage.Theme,
-                Difficulty = battle.Difficulty,
-                AbilityCurrencyLeft = battle.PartyAbilityCurrency,
-                BestComboRank = r.BestComboRank,
-                BestComboScore = r.BestComboScore,
-                ComboAttackerPoints = new Dictionary<string, int>(r.ComboAttackerPoints),
-                ComboSupporterPoints = new Dictionary<string, int>(r.ComboSupporterPoints),
-                PartyTurns = r.PartyTurns,
-                Actions = r.ActionsTaken,
-                Rounds = r.Rounds,
-                HeroTurns = r.HeroTurns,
-            };
+            var rep = BattleReport.From(battle);
+            rep.AbilityCurrencyLeft = battle.PartyAbilityCurrency;
+            rep.ComboAttackerPoints = new Dictionary<string, int>(r.ComboAttackerPoints);
+            rep.ComboSupporterPoints = new Dictionary<string, int>(r.ComboSupporterPoints);
             // GG-T2680 (§34.5.3): Well Rested was in this battle (Build); it lasts a number of stages fought, whatever the
             // outcome, counted here before a wipe's checkpoint can rest anywhere.
             if (s.WellRested > 0) rep.WellRestedLeft = CampRestService.AfterStage(s);

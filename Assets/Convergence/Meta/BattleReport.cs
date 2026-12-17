@@ -14,6 +14,32 @@ namespace Convergence.Meta
 
     public sealed class BattleReport
     {
+        /// <summary>The report's header straight from a finished battle: the outcome, the stage, the difficulty, the best
+        /// combo and the turn counts. The campaign's commit and a drill's report both start here; what the save paid and
+        /// earned is filled in by the caller.</summary>
+        public static BattleReport From(BattleState battle)
+        {
+            var r = battle.Results;
+            return new BattleReport
+            {
+                Victory = battle.Phase == BattlePhase.Victory,
+                Escaped = battle.Phase == BattlePhase.Escaped,
+                Retreated = battle.Phase == BattlePhase.Retreated,
+                Withdrawn = battle.Phase == BattlePhase.Withdrawn,
+                WithdrawLine = battle.Phase == BattlePhase.Withdrawn ? battle.Stage.Withdraw?.Line : null,
+                StageId = battle.Stage.Id,
+                StageName = battle.Stage.Name,
+                StageTheme = battle.Stage.Theme,
+                Difficulty = battle.Difficulty,
+                BestComboRank = r.BestComboRank,
+                BestComboScore = r.BestComboScore,
+                PartyTurns = r.PartyTurns,
+                Actions = r.ActionsTaken,
+                Rounds = r.Rounds,
+                HeroTurns = r.HeroTurns,
+            };
+        }
+
         public bool Victory;
         public bool Escaped;
         /// <summary>A voluntary pause-menu Retreat (FFIV-style partial loss, §22.2) — distinct from Defeat.</summary>

@@ -119,25 +119,7 @@ namespace Convergence.Meta
         /// <summary>GG-T1647: a finished drill's report, written nowhere (a practice drill from Settings leaves the save as it was).</summary>
         public static BattleReport Report(BattleState battle)
         {
-            var r = battle.Results;
-            return new BattleReport
-            {
-                Victory = battle.Phase == BattlePhase.Victory,
-                Escaped = battle.Phase == BattlePhase.Escaped,
-                Retreated = battle.Phase == BattlePhase.Retreated,
-                Withdrawn = battle.Phase == BattlePhase.Withdrawn,
-                WithdrawLine = battle.Phase == BattlePhase.Withdrawn ? battle.Stage.Withdraw?.Line : null,
-                StageId = battle.Stage.Id,
-                StageName = battle.Stage.Name,
-                StageTheme = battle.Stage.Theme,
-                Difficulty = battle.Difficulty,
-                BestComboRank = r.BestComboRank,
-                BestComboScore = r.BestComboScore,
-                PartyTurns = r.PartyTurns,
-                Actions = r.ActionsTaken,
-                Rounds = r.Rounds,
-                HeroTurns = r.HeroTurns,
-            };
+            return BattleReport.From(battle);
         }
     }
 }
