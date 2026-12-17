@@ -87,26 +87,29 @@ namespace Convergence.Tests
         [Test]
         public void Defeat_quests_count_kills_on_victory_only_and_hand_in_pays_once()
         {
+            // The wolves are pinned to one stage and done in one clear of it (1c35f3d6: Count 1 on greenvalley-03).
             var s = NewSave();
             var q = Real.TryQuest("q_wells_wolves");
-            Quests.Start(Real, s, q.Id);
-            var lost = Won(s, "greenvalley-01");
+            string pinned = q.Objective.Stage;
+            Assert.That(pinned, Is.Not.Null);
+            Assert.That(Quests.Start(Real, s, q.Id).Ok, Is.True);
+            var lost = Won(s, pinned);
             lost.Phase = BattlePhase.Defeat;
             lost.Results.Kills[q.Objective.Id] = 3;
             BattleFactory.Commit(Real, s, lost);
             Assert.That(Quests.Progress(s, q), Is.EqualTo(0), "a defeat counts nothing");
 
-            var win = Won(s, "greenvalley-01");
-            win.Results.Kills[q.Objective.Id] = 3;
-            var rep = BattleFactory.Commit(Real, s, win);
-            Assert.That(Quests.Progress(s, q), Is.EqualTo(3));
-            Assert.That(rep.QuestProgress, Has.Some.Contains("3/"));
+            var elsewhere = Won(s, Real.CampaignStages().First(st => !Convergence.Core.IdMatch.Same(st.Id, pinned)).Id);
+            elsewhere.Results.Kills[q.Objective.Id] = 3;
+            BattleFactory.Commit(Real, s, elsewhere);
+            Assert.That(Quests.Progress(s, q), Is.EqualTo(0), "kills on another stage don't count");
             Assert.That(Quests.TurnIn(Real, s, q.Id).Ok, Is.False, "not finished yet");
 
-            var win2 = Won(s, "greenvalley-01", 8);
-            win2.Results.Kills[q.Objective.Id] = 9;
-            BattleFactory.Commit(Real, s, win2);
+            var win = Won(s, pinned, 8);
+            win.Results.Kills[q.Objective.Id] = 9;
+            var rep = BattleFactory.Commit(Real, s, win);
             Assert.That(Quests.Progress(s, q), Is.EqualTo(Quests.Goal(q)), "capped at the goal");
+            Assert.That(rep.QuestProgress, Has.Some.Contains(q.Name));
             Assert.That(Quests.ReadyCount(Real, s), Is.EqualTo(1));
 
             int gold = s.Gold, potions = s.Count(q.RewardItem);
