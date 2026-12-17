@@ -116,14 +116,17 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Before_any_camp_a_wipe_falls_back_to_the_region_start()
+        public void Before_any_camp_a_wipe_costs_only_that_fight()
         {
+            // GG-T2981 (owner): no fall-back to the region start, no heal, nothing relocks.
             var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
             Pass(c, s, r, 3);
+            var open = Enumerable.Range(0, r.Entries.Count).Select(i => Progression.IsStageEntryOpen(c, s, r, i)).ToList();
+            var hp = s.Roster.Select(h => h.Hp).ToList();
             Checkpoints.Wipe(c, s, r.Id);
-            Assert.That(Progression.IsStageEntryOpen(c, s, r, 0), Is.True);
-            Assert.That(Progression.IsStageEntryOpen(c, s, r, 1), Is.False);
-            Assert.That(s.Roster.All(h => h.Hp == 0));
+            Assert.That(Enumerable.Range(0, r.Entries.Count).Select(i => Progression.IsStageEntryOpen(c, s, r, i)), Is.EqualTo(open));
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, 1), Is.True);
+            Assert.That(s.Roster.Select(h => h.Hp), Is.EqualTo(hp));
         }
     }
 }

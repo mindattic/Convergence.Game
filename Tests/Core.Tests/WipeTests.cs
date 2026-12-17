@@ -44,7 +44,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_wipe_two_stages_past_a_camp_falls_back_to_it_healed_with_only_the_next_entry_open()
+        public void A_wipe_two_stages_past_a_camp_costs_only_that_fight()
         {
             var c = Real;
             var s = Veterans(c, "Wipe1");
@@ -72,14 +72,11 @@ namespace Convergence.Tests
             Assert.That(rep.FirstClear, Is.False, "the lost stage pays no first-clear reward");
             Assert.That(rep.CampKitsEarned, Is.EqualTo(0));
             Assert.That(s.ClearedStages, Does.Not.Contain(lost));
-            Assert.That(TravelRules.OnTheRoad(s), Is.False, "back at camp");
-            foreach (var id in s.Party) Assert.That(s.Hero(id).Hp, Is.EqualTo(0), id + " is fully healed");
-
-            // At the camp with the same re-lock a rest makes: only the next entry (the first stage) is open.
-            Assert.That(s.RegionCheckpoint[r.Id], Is.EqualTo(Progression.EntryKey(Checkpoints.CampEntry(Progression.EntryKey(r.Entries[campAfter])))));
-            Assert.That(Progression.IsStageEntryOpen(c, s, r, stages[0]), Is.True, "the entry after the camp is open");
-            Assert.That(Progression.IsStageEntryOpen(c, s, r, stages[1]), Is.False);
-            Assert.That(Progression.IsStageEntryOpen(c, s, r, stages[2]), Is.False);
+            // GG-T2981 (owner): a loss costs only that fight: no heal, no fall-back to the camp, nothing relocks.
+            foreach (var id in s.Party) Assert.That(s.Hero(id).Hp, Is.EqualTo(5), id + " keeps the HP it began the fight with");
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, stages[0]), Is.True);
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, stages[1]), Is.True);
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, stages[2]), Is.True, "the lost stage can be tried again");
 
             // Everything the party holds is kept.
             Assert.That(s.Gold, Is.EqualTo(gold));

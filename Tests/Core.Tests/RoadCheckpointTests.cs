@@ -52,7 +52,7 @@ namespace Convergence.Tests
         private static ThemeDef Region(ContentDb c) => Progression.Region(c, RegionId());
 
         [Test]
-        public void A_won_set_piece_is_a_checkpoint_without_a_heal_and_a_wipe_returns_there_healed()
+        public void A_won_set_piece_is_a_checkpoint_without_a_heal_and_a_wipe_steps_back_one_space()
         {
             var c = Db(); var s = Save();
             Clear(c, s, "s1");
@@ -70,13 +70,15 @@ namespace Convergence.Tests
             Assert.That(s.Roster[0].Hp, Is.EqualTo(4), "a won set piece does not heal");
             Assert.That(Checkpoints.WinSetPiece(c, s, RegionId(), road.Majors[0].Key).Ok, Is.False, "only a set piece dot");
 
+            // GG-T2981 (owner): a party that falls on a stage's space steps back one space, unhealed; no return to the checkpoint.
             st.At = "Stage:s2";
             s.Roster[0].Hp = 9;
+            var positions = road.Positions();
+            string before = positions[positions.IndexOf("Stage:s2") - 1];
             Checkpoints.Wipe(c, s, RegionId());
 
-            Assert.That(st.At, Is.EqualTo(piece.Id), "back on the set piece");
-            Assert.That(s.Roster[0].Hp, Is.EqualTo(0), "fully healed");
-            Assert.That(TravelRules.OnTheRoad(s), Is.False);
+            Assert.That(st.At, Is.EqualTo(before), "one space back from where it fell");
+            Assert.That(s.Roster[0].Hp, Is.EqualTo(9), "no heal");
             Assert.That(Checkpoints.RoadAnchor(Region(c), road, piece.Id), Is.EqualTo(0), "a generated dot anchors at the major it leaves");
             Assert.That(Progression.IsEntryOpen(c, s, Region(c), 1), Is.True, "the entry after s1 is open");
             Assert.That(Progression.IsEntryOpen(c, s, Region(c), 2), Is.False, "the settlement locks again");
@@ -121,7 +123,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_legacy_wipe_with_no_road_checkpoint_falls_back_to_the_region_checkpoint_as_before()
+        public void A_wipe_with_no_road_state_costs_only_that_fight()
         {
             var c = Db(); var s = Save();
             s.CampKitCount = 1;
@@ -136,13 +138,15 @@ namespace Convergence.Tests
             s.Roads.Remove(RegionId()); // an older save: no road state at all
             Clear(c, s, "s2");
             s.Roster[0].Hp = 8;
+            bool second = Progression.IsEntryOpen(c, s, Region(c), 2);
             Checkpoints.Wipe(c, s, RegionId());
 
+            // GG-T2981 (owner): no fall-back to the camp, no heal, nothing relocks.
             var st = RegionRoad.State(s, RegionId());
-            Assert.That(st.At, Is.EqualTo(campSpot));
-            Assert.That(s.Roster[0].Hp, Is.EqualTo(0));
+            Assert.That(st.At, Is.Not.EqualTo(campSpot), "no return to the camp");
+            Assert.That(s.Roster[0].Hp, Is.EqualTo(8));
             Assert.That(Progression.IsEntryOpen(c, s, Region(c), 1), Is.True);
-            Assert.That(Progression.IsEntryOpen(c, s, Region(c), 2), Is.False);
+            Assert.That(Progression.IsEntryOpen(c, s, Region(c), 2), Is.EqualTo(second));
             Assert.That(Checkpoints.RoadPosition(road, "Settlement:town"), Is.EqualTo("Settlement:town"));
         }
     }

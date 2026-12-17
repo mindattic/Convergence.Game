@@ -49,12 +49,14 @@ namespace Convergence.Tests
         {
             var c = TestKit.Real;
             var stages = c.CampaignStages();
-            foreach (var (station, above) in new[] { (CampUnlocks.Summon, 5), (CampUnlocks.Bounties, 6), (CampUnlocks.Crucible, 7), (CampUnlocks.Caravan, 11) })
+            // Where each beat sits is authored per region in campaign.json (GG-T2683); the count follows its stage.
+            foreach (var station in new[] { CampUnlocks.Summon, CampUnlocks.Bounties, CampUnlocks.Crucible, CampUnlocks.Caravan })
             {
                 var beat = CampUnlocks.StationBeat(c, station);
                 Assert.That(CampUnlocks.EntryName(c, beat), Is.EqualTo(beat.Title), station + " is listed in campaign.json");
+                int above = stages.FindIndex(st => Convergence.Core.IdMatch.Same(st.Id, beat.Trigger.Id)) + 1;
+                Assert.That(above, Is.GreaterThan(0), station + ": its beat follows a campaign stage");
                 Assert.That(CampUnlocks.StagesBeforeStation(c, station), Is.EqualTo(above), station);
-                Assert.That(beat.Trigger.Id, Is.EqualTo(stages[above - 1].Id), station);
             }
         }
 
