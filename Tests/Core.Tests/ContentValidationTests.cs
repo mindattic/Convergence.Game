@@ -85,11 +85,12 @@ namespace Convergence.Tests
                         Guests = { new SpawnDef { Class = "goblin" } },
                         SurpriseSpeaker = "goblin",
                     },
-                    // GG-T2606: a campaign stage has exactly five waves.
-                    new WaveDef { Enemies = { new SpawnDef { Class = "goblin" } } },
-                    new WaveDef { Enemies = { new SpawnDef { Class = "goblin" } } },
-                    new WaveDef { Enemies = { new SpawnDef { Class = "goblin" } } },
-                    new WaveDef { Enemies = { new SpawnDef { Class = "goblin" } } },
+                    // GG-T2606: a campaign stage has exactly five waves; no two campaign waves may be the same foes, levels
+                    // and tiles (EncounterCatalog), so each one's goblin is a level higher.
+                    new WaveDef { Enemies = { new SpawnDef { Class = "goblin", Level = 2 } } },
+                    new WaveDef { Enemies = { new SpawnDef { Class = "goblin", Level = 3 } } },
+                    new WaveDef { Enemies = { new SpawnDef { Class = "goblin", Level = 4 } } },
+                    new WaveDef { Enemies = { new SpawnDef { Class = "goblin", Level = 5 } } },
                 },
             };
             db.StageOrder.Add(db.Stages["s1"]);
