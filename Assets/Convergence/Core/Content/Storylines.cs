@@ -90,7 +90,8 @@ namespace Convergence.Core.Content
         public StoryEndDef End = new StoryEndDef();
         public List<string> CarryOver = new List<string>();
         /// <summary>GG-T2937: the crawl key of the Pioneer Pack thank-you words shown when the pack is claimed in this
-        /// storyline (optional; the full game's own, e.g. crawl:story/cdos/pioneer; payload paragraphs in order).</summary>
+        /// storyline (optional; the full game's own, e.g. crawl:story/cdos/pioneer; payload paragraphs in order). The "cdos" in
+        /// keys and storyline ids is kept from the old title; the full game is Fall of Somnolith (GG-T3083).</summary>
         public string Pioneer;
 
         /// <summary>Every crawl key the storyline names (opening, chapter cards, last card, buy page, Pioneer Pack

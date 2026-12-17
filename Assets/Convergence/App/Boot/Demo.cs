@@ -57,7 +57,8 @@ namespace Convergence.App
         /// <summary>The full game's one-time price, shown on the buy page (memory: premium, $4.99, no IAP).</summary>
         public const string Price = "$4.99";
 
-        /// <summary>GG-T2929: the demo's storyline id (Resources/Content/storylines/cdos-demo.json).</summary>
+        /// <summary>GG-T2929: the demo's storyline id (Resources/Content/storylines/cdos-demo.json). "cdos" is kept from the
+        /// old title's initials; the game is Fall of Somnolith since GG-T3083, but ids and Prose keys stay.</summary>
         public const string StorylineId = "cdos-demo";
 
         /// <summary>The demo's storyline: its chapters (DEMO.md §3, in play order, each with its stage, region, card key and

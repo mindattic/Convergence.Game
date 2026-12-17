@@ -11,7 +11,7 @@ namespace Convergence.App
     /// GG-T2938 (GG-T2921 part 3): the Pioneer Pack thank-you card. Shown once, on the full game's first campaign start (or
     /// load) after the demo was finished on this login, before the first road: <see cref="ShowIfDue"/> claims the pack
     /// (<see cref="PioneerPack.Claim"/>) and persists the wallet and the save, then this card shows the thank-you words
-    /// (the full game storyline's Pioneer crawl, crawl:story/cdos/pioneer, from the Prose snapshot), each granted item with
+    /// (Fall of Somnolith's Pioneer crawl, crawl:story/cdos/pioneer, from the Prose snapshot; "cdos" is the kept id), each granted item with
     /// its icon and count (tap: the item's card), the Camp Kit and the Pioneer frame badge (tap: what it is; Equip puts it
     /// on now, the Wardrobe keeps it). Never in the demo. Continue sits right; Android Back answers Continue. Single lines
     /// marquee; story paragraphs wrap.
