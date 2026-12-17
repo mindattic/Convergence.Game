@@ -325,25 +325,15 @@ namespace Convergence.App
         private static Mesh[] RockMeshes(int n)
         {
             var rnd = new System.Random(Seed);
-            float p = (1f + Mathf.Sqrt(5f)) / 2f;
-            var v = new[]
-            {
-                new Vector3(-1, p, 0), new Vector3(1, p, 0), new Vector3(-1, -p, 0), new Vector3(1, -p, 0),
-                new Vector3(0, -1, p), new Vector3(0, 1, p), new Vector3(0, -1, -p), new Vector3(0, 1, -p),
-                new Vector3(p, 0, -1), new Vector3(p, 0, 1), new Vector3(-p, 0, -1), new Vector3(-p, 0, 1),
-            };
-            int[] f =
-            {
-                0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8,
-                3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1,
-            };
+            var v = Icosahedron.Vertices;
+            var f = Icosahedron.Faces;
             var meshes = new Mesh[n];
             for (int k = 0; k < n; k++)
             {
                 var squash = new Vector3(1f, Range(rnd, 0.6f, 1f), Range(rnd, 0.7f, 1f));
                 var pts = new Vector3[v.Length];
                 for (int i = 0; i < v.Length; i++)
-                    pts[i] = Vector3.Scale(v[i].normalized * 0.5f * Range(rnd, 0.75f, 1.15f), squash);
+                    pts[i] = Vector3.Scale(v[i] * 0.5f * Range(rnd, 0.75f, 1.15f), squash);
                 var verts = new Vector3[f.Length];
                 var tris = new int[f.Length];
                 for (int i = 0; i < f.Length; i++) { verts[i] = pts[f[i]]; tris[i] = i; }

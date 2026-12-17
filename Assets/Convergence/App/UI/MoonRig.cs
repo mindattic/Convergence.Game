@@ -192,18 +192,8 @@ namespace Convergence.App
         {
             var rnd = new System.Random(Seed + 1);
             float Rand(float a, float b) => a + (float)rnd.NextDouble() * (b - a);
-            float p = (1f + Mathf.Sqrt(5f)) / 2f;
-            var ico = new[]
-            {
-                new Vector3(-1, p, 0), new Vector3(1, p, 0), new Vector3(-1, -p, 0), new Vector3(1, -p, 0),
-                new Vector3(0, -1, p), new Vector3(0, 1, p), new Vector3(0, -1, -p), new Vector3(0, 1, -p),
-                new Vector3(p, 0, -1), new Vector3(p, 0, 1), new Vector3(-p, 0, -1), new Vector3(-p, 0, 1),
-            };
-            int[] f =
-            {
-                0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8,
-                3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1,
-            };
+            var ico = Icosahedron.Vertices;
+            var f = Icosahedron.Faces;
             var verts = new List<Vector3>();
             var cols = new List<Color>();
             var tris = new List<int>();
@@ -218,7 +208,7 @@ namespace Convergence.App
                 var squash = new Vector3(1f, Rand(0.5f, 1f), Rand(0.6f, 1f));
                 var turn = Quaternion.Euler(Rand(0f, 360f), Rand(0f, 360f), Rand(0f, 360f));
                 for (int i = 0; i < ico.Length; i++)
-                    pts[i] = at + turn * Vector3.Scale(ico[i].normalized * 0.5f * size * Rand(0.75f, 1.15f), squash);
+                    pts[i] = at + turn * Vector3.Scale(ico[i] * 0.5f * size * Rand(0.75f, 1.15f), squash);
                 var flag = Rand(0f, 1f) < RingGlowShare ? Palette.White : Palette.Black;
                 for (int i = 0; i < f.Length; i++)
                 {
