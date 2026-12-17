@@ -86,7 +86,7 @@ namespace Convergence.Core.Content
                     if (trigger.Level < 1 || trigger.Level > MaxBondTier) p.Add($"{w}: {trigger.Kind} needs a tier Level of 1-{MaxBondTier}, has {trigger.Level}");
                     break;
                 case DialogueTriggerKind.Founding:
-                    // GG-T1318: once, after the opening crawl, with the starting party ("$party:N").
+                    // GG-T1318: once, after the opening crawl, with the starting party ("$party_N").
                     if (trigger.Id != null) p.Add($"{w}: Founding takes no Id, has '{trigger.Id}'");
                     break;
                 case DialogueTriggerKind.Joined:
@@ -135,7 +135,7 @@ namespace Convergence.Core.Content
             {
                 bool ok = id == "$with" ? talkWithHero : id == "$recruit" ? joinsHero : id == "$hero" ? bindsHero
                     : id == TrustedToken || PartySlot(id) > 0 || IsHero(id);
-                if (!ok) p.Add($"{where}: {what} needs a hero class, \"$party:1\"-\"$party:{MaxPartySlots}\", \"$trusted\", or \"$with\" / \"$recruit\" / \"$hero\" where this dialogue binds it, has '{id}'");
+                if (!ok) p.Add($"{where}: {what} needs a hero class, \"$party_1\"-\"$party_{MaxPartySlots}\", \"$trusted\", or \"$with\" / \"$recruit\" / \"$hero\" where this dialogue binds it, has '{id}'");
                 return ok;
             }
             void BondPair(string a, string b, string where, string what)

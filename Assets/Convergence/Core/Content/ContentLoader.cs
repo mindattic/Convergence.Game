@@ -265,14 +265,14 @@ namespace Convergence.Core.Content
         public const string TownTalkPrefix = "town:";
         /// <summary>GG-T1575: the speaker class of the Commander (the player); a speaker only, never a bond hero.</summary>
         public const string CommanderToken = "$commander";
-        /// <summary>GG-T1575: "$party:N" is the Nth party member (1-based) when the dialogue opens.</summary>
-        public const string PartyTokenPrefix = "$party:";
+        /// <summary>GG-T1575: "$party_N" is the Nth party member (1-based) when the dialogue opens.</summary>
+        public const string PartyTokenPrefix = "$party_";
         /// <summary>GG-T1575: the party hero who trusts the Commander most when the dialogue opens.</summary>
         public const string TrustedToken = "$trusted";
-        /// <summary>The highest N a "$party:N" token may name: the party cap (Meta's Progression.MaxPartySize).</summary>
+        /// <summary>The highest N a "$party_N" token may name: the party cap (Meta's Progression.MaxPartySize).</summary>
         public const int MaxPartySlots = 6;
 
-        /// <summary>N for a "$party:N" token with N in 1..<see cref="MaxPartySlots"/>, else 0.</summary>
+        /// <summary>N for a "$party_N" token with N in 1..<see cref="MaxPartySlots"/>, else 0.</summary>
         public static int PartySlot(string token) =>
             token != null && token.StartsWith(PartyTokenPrefix, StringComparison.Ordinal)
             && int.TryParse(token.Substring(PartyTokenPrefix.Length), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int n)

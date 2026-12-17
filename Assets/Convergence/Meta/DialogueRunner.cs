@@ -60,7 +60,7 @@ namespace Convergence.Meta
         /// the face that speaks is the hero who joins (GG-T118); null if it has none or nobody is left to join.</summary>
         public string Recruit => recruits.Values.FirstOrDefault(v => v != null);
         private readonly Dictionary<DialogueEffect, string> recruits = new Dictionary<DialogueEffect, string>();
-        /// <summary>The party as it stood when the dialogue opened ("$party:N" is its Nth member, 1-based).</summary>
+        /// <summary>The party as it stood when the dialogue opened ("$party_N" is its Nth member, 1-based).</summary>
         private readonly List<string> party;
         /// <summary>The party hero who trusts the Commander most ("$trusted"), fixed when the dialogue opens; null if none
         /// has Trust.</summary>
@@ -141,7 +141,7 @@ namespace Convergence.Meta
         public static string PairSceneFlag(string dialogueId, string a, string b) =>
             Bonds.PairKey(a, b) is string key ? $"{ContentLoader.PairSceneFlagPrefix}{dialogueId}:{key}" : null;
 
-        /// <summary>A speaker's display name and portrait id, with "$lead"/"$with"/"$party:N"/"$trusted" bound to this
+        /// <summary>A speaker's display name and portrait id, with "$lead"/"$with"/"$party_N"/"$trusted" bound to this
         /// save's heroes and "$commander" to the <see cref="Commander"/> (GG-T2189: no portrait, ever).</summary>
         public (string name, string portrait) Resolve(DialogueSpeaker sp)
         {
@@ -152,7 +152,7 @@ namespace Convergence.Meta
             return (sp.Name ?? def?.Name ?? sp.Id, sp.Portrait ?? def?.Id);
         }
 
-        /// <summary>The hero a bond effect or condition names: "$with", "$recruit", "$hero", "$party:N" and "$trusted" bound
+        /// <summary>The hero a bond effect or condition names: "$with", "$recruit", "$hero", "$party_N" and "$trusted" bound
         /// like speakers, else the class id as written.</summary>
         public string Who(string id)
         {
@@ -180,7 +180,7 @@ namespace Convergence.Meta
             return best;
         }
 
-        /// <summary>False when <paramref name="def"/> names a "$party:N" or "$trusted" hero (as a speaker or in a bond effect
+        /// <summary>False when <paramref name="def"/> names a "$party_N" or "$trusted" hero (as a speaker or in a bond effect
         /// or condition) this save can't fill, so the dialogue isn't offered. A "$trusted" that appears only behind a
         /// TrustAtLeast "$trusted" choice (that choice and the nodes only it reaches) doesn't count: with nobody trusted the
         /// choice is simply not offered (GG-T1631).</summary>
@@ -668,7 +668,7 @@ namespace Convergence.Meta
         }
 
         /// <summary>GG-T1318: the Founding scene to play after the opening crawl, or null: the first one (file order) not yet
-        /// seen whose conditions hold and whose "$party:N" speakers this party fills. Never on a Test Mode save.</summary>
+        /// seen whose conditions hold and whose "$party_N" speakers this party fills. Never on a Test Mode save.</summary>
         public static DialogueDef PendingFounding(ContentDb c, SaveData s) =>
             s == null || s.TestMode ? null : c.DialogueOrder.FirstOrDefault(d => d.Trigger?.Kind == DialogueTriggerKind.Founding
                 && !s.SeenDialogues.Contains(d.Id) && All(c, s, d.Conditions) && CanBind(s, d));

@@ -989,7 +989,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:953d4a4fa485921cabd1d23164d241e243f64dc8a3df8bf688b8589ad1188eac",
+      "hash": "sha256:b4a0f0442f51b8dd7a90039e023aa09c12d67ac1c5d6d99de0dc2b6b75160826",
       "about": [
         "character-commander",
         "place-cave"
@@ -997,7 +997,7 @@
       "speakers": [
         "$recruit",
         "character-commander",
-        "$party:2"
+        "$party_2"
       ],
       "payload": {
         "title": "A guard on the ice",
@@ -1087,7 +1087,7 @@
           },
           {
             "id": "backer",
-            "speaker": "$party:2",
+            "speaker": "$party_2",
             "line": "It's no story. The Commander pulled the tithe out of the white wagon at Saltmoss, and the orb woke in their hand. Show them, Commander.",
             "next": "orb"
           },
@@ -1166,7 +1166,7 @@
           },
           {
             "id": "credit",
-            "speaker": "$party:2",
+            "speaker": "$party_2",
             "line": "You were going to swing that hammer. I'd rather it swung for us.",
             "next": "thanks"
           },
@@ -1297,7 +1297,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d8c13d8ee124a928fd90cc038d304554c12b7c5107573fd6481a289174845bfc",
+      "hash": "sha256:d864a4af8d9b8babc6b9e80189da8f887de10c1f34560759e93d2fea3116d9cc",
       "about": [
         "character-commander",
         "place-cityruins"
@@ -1305,7 +1305,7 @@
       "speakers": [
         "$recruit",
         "character-commander",
-        "$party:2"
+        "$party_2"
       ],
       "payload": {
         "title": "A healer in the underspire",
@@ -1395,7 +1395,7 @@
           },
           {
             "id": "backer",
-            "speaker": "$party:2",
+            "speaker": "$party_2",
             "line": "Because the Commander came out of the Still, and the orbs wake when they're near. We've been mended by worse hands than yours, and we're still walking.",
             "next": "orb"
           },
@@ -1474,7 +1474,7 @@
           },
           {
             "id": "credit",
-            "speaker": "$party:2",
+            "speaker": "$party_2",
             "line": "Someone had to. And I could use the mending, after the Still.",
             "next": "thanks"
           },
@@ -5747,7 +5747,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b8135100a09cfb1362f8c435723298207f9a350514b015b06157c3502f08de96",
+      "hash": "sha256:0fe6c8dc39252611836f0948a095e67945cde77fbb148f67d50eee0e5584557d",
       "about": [
         "character-commander",
         "class-barbarian",
@@ -5756,9 +5756,9 @@
       ],
       "speakers": [
         "character-commander",
-        "$party:1",
-        "$party:2",
-        "$party:3",
+        "$party_1",
+        "$party_2",
+        "$party_3",
         "class-knight",
         "class-barbarian",
         "class-cleric"
@@ -5775,7 +5775,7 @@
           },
           {
             "id": "first_word",
-            "speaker": "$party:1",
+            "speaker": "$party_1",
             "line": "The Captain's riders turned back at the ford. They'll be out again at first light, with more of them. Before then I'd like to know who I just stole a wagon for.",
             "next": "who"
           },
@@ -5800,19 +5800,19 @@
           },
           {
             "id": "truth",
-            "speaker": "$party:2",
+            "speaker": "$party_2",
             "line": "Died. In the Still. And walked out. Every child on the moors has a story about that vault, and none of them end with somebody walking out.",
             "next": "watch"
           },
           {
             "id": "pieces",
-            "speaker": "$party:1",
+            "speaker": "$party_1",
             "line": "Pieces. Fine. I'll take a straight answer with holes in it over a whole one that's lying.",
             "next": "watch"
           },
           {
             "id": "guarded",
-            "speaker": "$party:3",
+            "speaker": "$party_3",
             "line": "Good. What we don't know, the Captain can't squeeze out of us. Keep the rest until we're somewhere with walls.",
             "next": "watch"
           },
@@ -5868,19 +5868,19 @@
           },
           {
             "id": "watch_self",
-            "speaker": "$party:3",
+            "speaker": "$party_3",
             "line": "A commander who stands watch. Where I'm from, the ones giving orders sleep warm. I'll sit up with you a while anyway.",
             "next": "plan"
           },
           {
             "id": "plan",
-            "speaker": "$party:2",
+            "speaker": "$party_2",
             "line": "At first light we run hard down the moor road. It's fast, and every hour we stay near Saltmoss is an hour the Captain gets closer.",
             "next": "plan_other"
           },
           {
             "id": "plan_other",
-            "speaker": "$party:3",
+            "speaker": "$party_3",
             "line": "And every rider the Captain has knows that road. The peat cuts are slow, but no white wagon has ever gone that way. Nobody would think to look.",
             "next": "decide"
           },
@@ -5905,25 +5905,25 @@
           },
           {
             "id": "road",
-            "speaker": "$party:2",
+            "speaker": "$party_2",
             "line": "That's the answer I wanted. Get the wheels greased; we're gone before the frost lifts.",
             "next": "close"
           },
           {
             "id": "cuts",
-            "speaker": "$party:3",
+            "speaker": "$party_3",
             "line": "Then pack light. The peat swallows anything heavy, and I'd rather it didn't swallow us.",
             "next": "close"
           },
           {
             "id": "both",
-            "speaker": "$party:1",
+            "speaker": "$party_1",
             "line": "Riding at night with a stolen wagon. Either that's very clever or we'll find out soon that it isn't.",
             "next": "close"
           },
           {
             "id": "close",
-            "speaker": "$party:1",
+            "speaker": "$party_1",
             "line": "Whatever we are now, a crew, a caravan, a band of thieves, we're it. We may as well make a proper camp of it.",
             "next": "camp"
           },
@@ -6117,7 +6117,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d94e60ee580bfc0bd45acc05f9f0db49a6c1575f20549a672dc9564b13fc7c12",
+      "hash": "sha256:5da32fe97f54a9310e5c4e60e61f9fcf1fd9014d7134bd624d3581fac87b1454",
       "about": [
         "character-commander",
         "place-greenvalley-01"
@@ -6125,7 +6125,7 @@
       "speakers": [
         "$recruit",
         "character-commander",
-        "$party:2"
+        "$party_2"
       ],
       "payload": {
         "title": "A caster on the ridge",
@@ -6215,7 +6215,7 @@
           },
           {
             "id": "backer",
-            "speaker": "$party:2",
+            "speaker": "$party_2",
             "line": "Show them the orb, Commander. Out here an orb is a dead stone, but near you they wake. We saw it at Saltmoss.",
             "next": "orb"
           },
@@ -6294,7 +6294,7 @@
           },
           {
             "id": "credit",
-            "speaker": "$party:2",
+            "speaker": "$party_2",
             "line": "Someone had to. You'd have talked yourself out of it otherwise.",
             "next": "thanks"
           },
