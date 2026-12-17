@@ -23,7 +23,7 @@ namespace Convergence.App
         /// (set at build time, docs/RELEASE_BUILD.md "Product name"). ProjectSettings' productName is also "Convergence"
         /// (no subtitle: on Windows it names the save folder and PlayerPrefs key, GG-T2249).</summary>
         public const string Series = "Convergence";
-        public const string Subtitle = "Descent of Somnolith";
+        public const string Subtitle = "Fall of Somnolith";
         public const string Title = Series + ": " + Subtitle;
 
         /// <summary>The minimum stage: every screen is laid out to fit at least this (19.5:9 portrait).</summary>
@@ -495,7 +495,11 @@ namespace Convergence.App
             else ResumeFromBackground();
         }
 
-        private void OnApplicationQuit() { Persist(); Cloud?.Flush(); }
+        /// <summary>GG-T3116: the dev player was seen to vanish with no log line. Every orderly quit (Back-confirm, the
+        /// automation "quit", the endless demo's end, the OS closing the window) now leaves this line, so a log that ends
+        /// without it means the process was killed from outside (the OS or a memory guard under low RAM, or a harness
+        /// taskkill), not that the game quit itself.</summary>
+        private void OnApplicationQuit() { Debug.Log("[App] quitting (orderly: the process was asked to exit)"); Persist(); Cloud?.Flush(); }
 
         private void Suspend(bool flushSave)
         {

@@ -133,7 +133,7 @@ namespace Convergence.App.Automation
                     StartCoroutine(Resized(w, h, GameApp.Relayouts, reply, app));
                     return Pending;
                 }
-                case "quit": Application.Quit(); return new { ok = true };
+                case "quit": Debug.Log("[Automation] quit requested by the harness"); Application.Quit(); return new { ok = true };
             }
             return Unrouted;
         }
