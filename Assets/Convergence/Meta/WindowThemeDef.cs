@@ -218,6 +218,6 @@ namespace Convergence.Meta
 
         public static string Hex(int r, int g, int b) => $"#{Clamp(r):X2}{Clamp(g):X2}{Clamp(b):X2}";
 
-        private static int Clamp(int v) => v < 0 ? 0 : v > 255 ? 255 : v;
+        private static int Clamp(int v) => Convergence.Core.MathUtil.Clamp(v, 0, 255);
     }
 }

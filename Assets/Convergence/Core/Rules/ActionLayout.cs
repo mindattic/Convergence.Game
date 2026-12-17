@@ -155,7 +155,7 @@ namespace Convergence.Core.Rules
         private ActionFolder Folder(int tab, string name) =>
             name == null ? null : Folders.FirstOrDefault(f => f.Tab == tab && f.Name == name);
 
-        private static int Clamp(int i, int count) => i < 0 ? 0 : i > count ? count : i;
+        private static int Clamp(int i, int count) => MathUtil.Clamp(i, 0, count);
 
         /// <summary>The tab's top level: each named folder, and each loose move key, in order.</summary>
         private List<object> Root(int tab)
