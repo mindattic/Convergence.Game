@@ -58,14 +58,14 @@ namespace Convergence.Tests
         public void Outside_test_mode_enemy_level_ignores_party_level()
         {
             var s = Progression.NewGame(Real, "Normal");
-            var stages = Real.CampaignStages();
-            int idx = stages.FindIndex(x => x.LevelOverride == null);
-            string stage = stages[idx].Id;
+            // Every campaign stage carries its level (GG-T2645's curves), so any one shows it.
+            var def = Real.CampaignStages()[0];
+            string stage = def.Id;
             SetPartyLevel(s, 1);
             var low = SpawnedEnemyLevels(s, stage);
             SetPartyLevel(s, 12);
             var high = SpawnedEnemyLevels(s, stage);
-            Assert.That(BattleFactory.Build(Real, s, stage, 1).RecommendedLevel, Is.EqualTo(Progression.RecommendedLevel(idx)));
+            Assert.That(BattleFactory.Build(Real, s, stage, 1).RecommendedLevel, Is.EqualTo(Progression.StageRecommendedLevel(Real, s, def)));
             Assert.That(high.OrderBy(x => x), Is.EqualTo(low.OrderBy(x => x)));
         }
 

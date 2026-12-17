@@ -310,12 +310,14 @@ namespace Convergence.Meta
             return boss != null && IdMatch.Same(boss.Id, stageId) ? NextRegion(c, region) : null;
         }
 
+        /// <summary>A region is done when its boss (its last Stage entry) was ever cleared, as <see cref="RegionOpenedBy"/>
+        /// has it. Only a region with no stage at all goes by its last entry being seen: a chapter crawl after the boss is
+        /// seen in other ways too (Test Mode marks every chapter seen, GG-T386), and must not open the next region alone.</summary>
         private static bool RegionDone(SaveData s, ThemeDef region, HashSet<string> cleared)
         {
             var list = region.Entries;
-            if (EverDone(s, cleared, list[list.Count - 1])) return true;
             int lastStage = list.FindLastIndex(e => e != null && e.Kind == EntryKind.Stage);
-            return lastStage >= 0 && cleared.Contains(list[lastStage].Id ?? "");
+            return lastStage >= 0 ? cleared.Contains(list[lastStage].Id ?? "") : EverDone(s, cleared, list[list.Count - 1]);
         }
 
         /// <summary>An entry is open when its region is open and it is at or above the region's <see cref="Frontier"/>.</summary>
