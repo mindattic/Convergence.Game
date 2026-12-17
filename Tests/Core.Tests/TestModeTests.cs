@@ -276,8 +276,11 @@ namespace Convergence.Tests
             Assert.That(walk.Wiped, Is.True, "a defeat wipes the party");
             Assert.That(walk.Fights, Is.EqualTo(1));
             Assert.That(walk.Steps, Is.LessThanOrEqualTo(50));
-            // GG-T2981: a loss costs only that fight: the party stays where it fell (a set piece is no stage space).
-            Assert.That(RegionRoad.State(s, WalkRegion()).At, Is.EqualTo(piece.Id), "the party stands where it fell");
+            // GG-T2981: a loss costs only that fight; the party steps one space back along the road (RoadBattles.Retreat to
+            // RetreatTo, as the travel screen does), so the set piece is fought again by walking on.
+            var positions = RegionRoad.Build(c, s, WalkRegion()).Positions();
+            int at = positions.IndexOf(piece.Id);
+            Assert.That(RegionRoad.State(s, WalkRegion()).At, Is.EqualTo(at > 0 ? positions[at - 1] : ""), "one space back from the set piece");
 
             int losses = TestLoop.LossesBeforeStepBack;
             string farm = TestLoop.PickStage(c, s, losses);
@@ -296,6 +299,8 @@ namespace Convergence.Tests
         private static ContentDb TownDb()
         {
             var db = WalkDb();
+            // The walk's settlement errands report through ui:result/* lines (77a3a010); lend this small db the real ones.
+            foreach (var kv in Real.UiLines) db.UiLines[kv.Key] = kv.Value;
             var t = db.Campaign.Themes.First(r => r.Id == WalkRegion());
             t.Entries.Insert(1, new EntryDef { Kind = EntryKind.Settlement, Id = "tw-town" });
             t.Entries.RemoveAt(t.Entries.Count - 1); // s1, tw-town, s2

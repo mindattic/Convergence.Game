@@ -23,6 +23,10 @@ namespace Convergence.Meta
             public SaveVersionException(string why) : base($"Save is from an older build: {why}") { }
         }
 
+        /// <summary>Ability ids removed from content with nothing to become; a save still holding one drops it on load
+        /// (GG-T290: Scan, retired when the Bestiary began learning from defeats).</summary>
+        public static readonly HashSet<string> RetiredAbilities = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "scan" };
+
         /// <summary>Null-fills <paramref name="s"/> in place and syncs it with content. A save of any other version throws
         /// <see cref="SaveVersionException"/>. <paramref name="c"/> is optional: without it only the null-fill runs.
         /// <paramref name="profileName"/> names the Commander of a save with no name.</summary>
@@ -56,6 +60,10 @@ namespace Convergence.Meta
             {
                 h.Bar ??= new List<string>();
                 while (h.Bar.Count < 5) h.Bar.Add(null);
+                // A retired ability leaves the known list and the bar (idempotent; restored after 1ca80b25 dropped it).
+                h.Known?.RemoveAll(id => RetiredAbilities.Contains(id));
+                for (int i = 0; i < h.Bar.Count; i++)
+                    if (h.Bar[i] != null && RetiredAbilities.Contains(h.Bar[i])) h.Bar[i] = null;
                 h.TrueWounds = MathUtil.Clamp(h.TrueWounds, 0, TrueWoundRules.MaxCount);
                 h.Actions ??= new ActionLayout();
                 h.Actions.Sanitize();

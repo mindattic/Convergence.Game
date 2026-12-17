@@ -81,7 +81,7 @@ namespace Convergence.Tests
             Assert.That(s.Roster[0].Hp, Is.EqualTo(9), "no heal");
             Assert.That(Checkpoints.RoadAnchor(Region(c), road, piece.Id), Is.EqualTo(0), "a generated dot anchors at the major it leaves");
             Assert.That(Progression.IsEntryOpen(c, s, Region(c), 1), Is.True, "the entry after s1 is open");
-            Assert.That(Progression.IsEntryOpen(c, s, Region(c), 2), Is.False, "the settlement locks again");
+            Assert.That(Progression.IsEntryOpen(c, s, Region(c), 2), Is.True, "nothing locks again (GG-T2981: no relock)");
         }
 
         [Test]

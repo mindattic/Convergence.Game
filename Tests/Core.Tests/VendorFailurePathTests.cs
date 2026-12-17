@@ -413,8 +413,10 @@ namespace Convergence.Tests
             var c = BuildContent();
             var hero = Progression.NewHero(c, "knight");
             int max = Progression.Preview(c, hero).MaxHp;
-            int missing = Math.Min(15, max - 1);
-            hero.Hp = max - missing;
+            // Wounded well under the wagon's ceiling (GG-T2617), so its patch has room to show.
+            int cap = Math.Min(max - 1, (int)Math.Floor(max * MedicWagon.Ceiling));
+            hero.Hp = Math.Max(1, cap / 2);
+            int missing = max - hero.Hp;
             var s = NewSave(0);
             s.Roster.Add(hero);
             s.Party.Add(hero.ClassId);
@@ -426,7 +428,6 @@ namespace Convergence.Tests
             Assert.That(Inn.MissingHp(c, s, hero), Is.EqualTo(missing));
 
             // GG-T2617: a partial patch, never a rest: it stops at MedicWagon.Ceiling of max HP.
-            int cap = Math.Min(max - 1, (int)Math.Floor(max * MedicWagon.Ceiling));
             int expected = Math.Min(cap - hero.Hp, missing);
             TravelRules.AfterBattle(c, s, true, 0, out int atCamp);
             Assert.That(atCamp, Is.EqualTo(expected), "GG-T2058: the wagon patches at camp too");
