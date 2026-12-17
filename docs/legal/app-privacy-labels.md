@@ -2,7 +2,7 @@
 
 > **DRAFT for the owner's review (GG-T1540, 2026-11-27).** The answers to enter in App Store Connect > App Privacy
 > (the "nutrition label") and the privacy-policy URL field, based on what the iOS build does at the commit that adds
-> this file. They are kept consistent with [play-data-safety.md](play-data-safety.md); where the two differ the reason is
+> this file, for both apps (GG-T3085). They are kept consistent with [play-data-safety.md](play-data-safety.md); where the two differ the reason is
 > given. Apple holds the developer responsible for SDK behaviour too: confirm the Unity IAP item below before
 > submitting, and re-check whenever a package, SDK or network feature is added.
 
@@ -10,7 +10,7 @@
 
 | Area | iOS build behaviour |
 |---|---|
-| App record | Name **Convergence: Descent of Somnolith**, bundle id `com.mindattic.convergence` (same as the Play package; `ConvergenceBuild.IosBundleId`). |
+| App record | Two records, one per app: **Convergence: Fall of Somnolith**, bundle id `com.mindattic.convergence`, and **Convergence: Prologue**, bundle id `com.mindattic.convergence.prologue` (each the same as its Play package; `ConvergenceBuild.IosBundleId`). Enter these answers in both; with in-app purchases off (GG-T3055) neither uses StoreKit for Shards, so the Purchases and IAP-diagnostics rows apply only once the switch is on. |
 | Accounts / sign-in | None. The iCloud save has no in-game sign-in; it uses the device's iCloud account. |
 | Ads / tracking | None. No ad SDK, no IDFA, no App Tracking Transparency prompt. |
 | Analytics / crash reporting | None of ours at present. Crash-reporting choice O_C2 is open (see "If a crash service is adopted"). Unity Analytics and Cloud Diagnostics are off. MindAttic.Telemetry and MindAttic.Media.Capture are inert in release builds. |

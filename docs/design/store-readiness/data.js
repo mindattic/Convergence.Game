@@ -162,7 +162,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Listing copy (name, short and full description)",
       "status": "partial",
-      "evidence": "`docs/STORE_LISTING.md` has the copy and measured limits; the name is chosen: Convergence: Descent of Somnolith (GG-T2195)",
+      "evidence": "`docs/STORE_LISTING.md` has two listings with measured limits (GG-T3085): Convergence: Fall of Somnolith (30 characters, US$4.99 up front) and the free Convergence: Prologue (21); no in-app purchases at launch (GG-T3055)",
       "gaps": [
         "GG-T1523",
         "GG-T573",
@@ -233,10 +233,12 @@ window.StoreReadiness = {
     {
       "id": "I1",
       "area": "iOS",
-      "item": "Bundle id `com.mindattic.convergence`",
-      "status": "done",
-      "evidence": "`ConvergenceBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS`",
-      "gaps": [],
+      "item": "Bundle ids `com.mindattic.convergence` (Fall of Somnolith) and `com.mindattic.convergence.prologue` (Prologue)",
+      "status": "partial",
+      "evidence": "`ConvergenceBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS`, is the full game's; the Prologue's id comes from the per-product config (GG-T3078)",
+      "gaps": [
+        "GG-T3078"
+      ],
       "recheck": []
     },
     {
@@ -613,9 +615,11 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "Game name",
       "status": "owner",
-      "evidence": "Chosen: Convergence: Descent of Somnolith (GG-T2195); app name and docs say it (GG-T2249, GG-T2254); trademark search and package id (GG-T2239) remain",
+      "evidence": "Chosen (owner 2026-12-15, GG-T3057): Convergence: Fall of Somnolith (full game) and Convergence: Prologue (free demo); store copy and legal pages say them (GG-T3085), the game and docs follow (GG-T3083, GG-T3084); trademark searches for both names remain",
       "gaps": [
-        "GG-T573"
+        "GG-T573",
+        "GG-T3083",
+        "GG-T3084"
       ],
       "recheck": []
     },

@@ -1,25 +1,51 @@
-# Store listing copy (GG-T489, launch update GG-T1523, 2026-11-27)
+# Store listing copy (GG-T489, launch update GG-T1523, 2026-11-27; two listings GG-T3085, 2026-12-17)
 
-Launch copy for the Google Play and App Store listings (GG-T1256 slices: Commander story, front door and onboarding, Summon). It describes only systems that ship: the **KEEP** rows of
+Launch copy for the Google Play and App Store listings of both products (section 0), from the GG-T1256 slices (Commander story, front door and onboarding, Summon) and the demo design in [DEMO.md](DEMO.md). It describes only systems that ship: the **KEEP** rows of
 [RELEASE_SCOPE.md](RELEASE_SCOPE.md) "Verdicts". Hidden or disabled systems are never mentioned: the Enchantress, taming,
 the menu-theme/font presets and the Inn respec row. Story lines stay inside the Commander premise of
 [STORY_OUTLINE.md](STORY_OUTLINE.md) and BIBLE 25.11.2.2 (GG-T1305) and are marked *(pending the story pass)*, because every player-facing story
 word is still being written in Prose (BIBLE §27.2). Region and faction names are current game data, and the writer may
-rename them. No other game is named or imitated anywhere in the copy.
+rename them. Monetized surfaces (Mana Shards, Shard packs, the Shard Store) are off at launch (GG-T3055) and are not
+mentioned. No other game is named or imitated anywhere in the copy.
 
 Character counts were measured with Python `len()` on the exact strings below. Re-measure after any edit.
 
+## 0. Two products (GG-T3057, GG-T3085)
+
+The game ships as **two apps built from one codebase** (owner, 2026-12-15), each with its own store record and listing:
+
+| | Convergence: Fall of Somnolith | Convergence: Prologue |
+|---|---|---|
+| What it is | The full game | The free demo: six short chapters set in the last year before the waking ([DEMO.md](DEMO.md)) |
+| Store name (max 30) | `Convergence: Fall of Somnolith` (30) | `Convergence: Prologue` (21) |
+| Price | **US$4.99, paid up front** (Play price and App Store price point $4.99; other countries take the store's own equivalent) | **Free** |
+| In-app purchases | None at launch (the switch is off, GG-T3055) | None |
+| Android package / iOS bundle id | `com.mindattic.convergence` | `com.mindattic.convergence.prologue` |
+| Storyline | `cdos` | `cdos-demo` |
+| Listing | sections 1 to 8 below | section 9 below |
+
+The package and bundle ids, launcher labels and the store link from the Prologue's buy page to the full game are
+decided in docs/PRODUCTS.md (GG-T3077) and set per build by the product config (GG-T3078); the full game keeps
+`com.mindattic.convergence` because the docs, tools and cloud-save setup already use it. Apple's guideline 2.2 frowns
+on demos listed as their own apps: the Prologue's review notes should present it as a complete short story with its
+own ending, which it is (GG-T3077 records the risk). Both listings share the developer name, the legal pages and the
+contact details in 7b.
+
+# Convergence: Fall of Somnolith (the full game)
+
 ## 1. App name
 
-**The name is chosen (owner, 2026-11-29, GG-T2195): `Convergence: Descent of Somnolith`** (30 characters, exactly the store
-limit). "Convergence" is the series name, "Descent of Somnolith" this entry's subtitle. Enter the full title in the store
-name field on both stores; the phone's home-screen label is the short form **Convergence** (11). "GridGame" was the
-internal codename, now retired: `productName` is Convergence too (GG-T2249); company `MindAttic` is unchanged and the
-package is `com.mindattic.convergence` (was `com.mindattic.gridgame` until GG-T2250); neither is shown to players in the store (see [RELEASE_BUILD.md](RELEASE_BUILD.md) "Product name"). No copy in
-sections 2 to 7 contains the name, so nothing else needs rewording. The owner should still run a trademark search
-(USPTO/EUIPO) and an exact-name search in both store consoles before submitting. A web search is not a clearance.
+**The name is chosen (owner, 2026-12-15, GG-T3057): `Convergence: Fall of Somnolith`** (30 characters, exactly the
+store limit). "Convergence" is the series name, "Fall of Somnolith" this entry's subtitle; it replaces the 2026-12-10
+title (GG-T2907) and the 2026-11-29 one (GG-T2195). Enter the full title in the store name field on both stores; the
+phone's home-screen label is the short form **Convergence** (11). "GridGame" was the internal codename, now retired:
+`productName` is Convergence too (GG-T2249); company `MindAttic` is unchanged and the package is
+`com.mindattic.convergence` (was `com.mindattic.gridgame` until GG-T2250); neither is shown to players in the store
+(see [RELEASE_BUILD.md](RELEASE_BUILD.md) "Product name"). No copy in sections 2 to 7 contains the name, so nothing
+else needs rewording. The owner should still run a trademark search (USPTO/EUIPO) and an exact-name search in both
+store consoles for both names before submitting. A web search is not a clearance.
 
-The candidates considered before the choice (kept for the record):
+The candidates considered before the series name was chosen (kept for the record):
 
 | Candidate | Length | Conflict check (web search, 2026-11-20) | Notes |
 |---|---|---|---|
@@ -29,7 +55,7 @@ The candidates considered before the choice (kept for the record):
 | **Under Morrow** | 12 | No exact match. A "Morrow" survival RPG on Steam and an "Overmorrow" listing exist | It was the retired story's title. Morrow is still current data (Morrow's Shadow), but the name is *pending the story pass* |
 | **Pincer Moon: Tactics** | 20 | As Pincer Moon | Spells out the genre where the store shows only the name |
 
-The earlier recommendation was **Pincer Moon**; the owner chose Convergence: Descent of Somnolith instead.
+The earlier recommendation was **Pincer Moon**; the owner chose the Convergence series name instead.
 
 ## 2. Subtitle (App Store, max 30)
 
@@ -47,7 +73,7 @@ Measured 2026-11-27: 30, 29, 29. If the name is Pincer Moon, the third repeats i
 ## 4. Promotional text (App Store, max 170, editable without review)
 
 `Trap foes between two heroes, push their turns back on the timeline and break rule-bending bosses. 40 stages, 69
-heroes, an endless horde mode, no ads.` (151, as one line)
+heroes, endless horde mode. No ads, no in-app purchases.` (169, as one line)
 
 ## 5. Full description (max 4000)
 
@@ -107,12 +133,12 @@ PLAY YOUR WAY
 
 Portrait mode, one hand, in short sessions. Adjustable battle speed, an optional drag timer, a colour-blind mode, reduced motion and skippable cut-ins. No account and no ads. Plays offline.
 
-FAIR TO YOUR WALLET
+ONE PRICE, THE WHOLE GAME
 
-Everything in the game can be earned with gold. Mana Shards are an optional shortcut: a random hero draw at the Summon Circle, a lucky forge craft, or an instant refill of the party's Rested energy. Every Shard price can also be paid in gold.
+Pay once and everything is yours to earn by playing. No in-app purchases.
 ```
 
-*(3,920 characters. Re-check before submitting that the boss rule examples (TwinTurn, Undying, AxisWard) are still in stage content, and that the story block matches the Prose-approved text once the story pass lands; drop the marker line then.)*
+*(3,757 characters. Re-check before submitting that the boss rule examples (TwinTurn, Undying, AxisWard) are still in stage content, and that the story block matches the Prose-approved text once the story pass lands; drop the marker line then.)*
 
 ## 6. Feature bullets (for screenshots, the website or press)
 
@@ -125,7 +151,7 @@ Everything in the game can be earned with gold. Mana Shards are an optional shor
 7. 40 stages, a postgame, New Game+.
 8. The Crucible: an endless horde mode.
 9. Bounty hunts and 33 side quests.
-10. Offline, portrait, one hand, no ads.
+10. Offline, portrait, one hand, no ads, no in-app purchases.
 
 ## 7. Keywords (App Store, 100 characters, comma-separated, no spaces)
 
@@ -163,15 +189,15 @@ picks the host (docs/release/StoreReadiness.md, "Legal pages hosting"); fetch ea
 | Marketing URL | App Store (optional) | *owner to supply* |
 | Terms URL | App Store EULA field (optional) | `https://mindattic.github.io/Convergence.Game/legal/#terms` (placeholder until hosted) |
 
-## 7c. Limits re-measured (GG-T1523, Python `len()`, 2026-11-27)
+## 7c. Limits re-measured (GG-T1523, Python `len()`, 2026-11-27; GG-T3085, 2026-12-17)
 
 | Field | Limit | Used |
 |---|---|---|
-| App name | 30 | 30 (Convergence: Descent of Somnolith, GG-T2195) |
+| App name | 30 | 30 (Convergence: Fall of Somnolith, GG-T3057) |
 | Subtitle (App Store) | 30 | 30 |
 | Short description (Play) | 80 | 77 |
-| Promotional text (App Store) | 170 | 151 |
-| Full description | 4000 | 3,920 |
+| Promotional text (App Store) | 170 | 169 |
+| Full description | 4000 | 3,757 |
 | Keywords (App Store) | 100 | 97 |
 | What's new (Play) | 500 | 246 |
 
@@ -180,25 +206,118 @@ picks the host (docs/release/StoreReadiness.md, "Legal pages hosting"); fetch ea
 These match the drafts in [legal/age-ratings.md](legal/age-ratings.md) and
 [legal/play-data-safety.md](legal/play-data-safety.md), and those files win where they differ.
 
-- **In-app purchases: yes.** Mana Shards (the premium currency, called Diamonds until GG-T568) are consumables
-  sold in four packs at a flat rate of **100 Mana Shards for $1.00**: `diamonds_100` "100 Mana Shards" $1.00,
-  `diamonds_500` "500 Mana Shards" $5.00, `diamonds_1000` "1,000 Mana Shards" $10.00, `diamonds_2500` "2,500
-  Mana Shards" $25.00 (product ids keep the old word; `DiamondPack`, Unity IAP, Google Play Billing / StoreKit).
-  There are no subscriptions and no bonus-tiered "best value" packs.
-- **Gold exchange.** Every Shard price can be paid in gold at 6 G per Shard (`DiamondExchange`), so nothing is
-  locked behind real money.
-- **What Shards buy:** a random hero draw at the Summon Circle (100 Shards), a lucky craft that raises the
-  masterwork chance at the forge (50 Shards), and an instant Rested refill (25 Shards).
-- **Random items: yes.** The Shard summon is a randomised reward that can be paid for with purchased currency. Answer
-  the loot-box / "includes random items" questions **yes**. Expect the "In-Game Purchases (Includes Random Items)"
-  descriptor. The odds have to be shown before purchase where a store or region requires it (Apple guideline 3.1.1).
-  Confirm the Summon Circle shows them.
-- **Energy:** the Rested pool (10 points; each stage launch spends 1, and 1 point comes back every 10 minutes) can be
-  refilled with gold or Mana Shards. If the description mentions energy, describe it plainly.
+- **Price: US$4.99, paid up front** (GG-T3057). Play: a paid app at $4.99 (Play Console > Monetize > App pricing);
+  App Store: the $4.99 price point. A paid app needs the Play payments profile (GG-T1524) and Apple's Paid Apps
+  agreement (GG-T1536). The free Prologue (section 9) is the way to try it.
+- **In-app purchases: none at launch.** Mana Shards (the premium currency), the Shard packs (`diamonds_100` to
+  `diamonds_2500`, flat 100 Shards per $1.00), the Starter pack and the Shard summon stay in the code behind one
+  per-product switch that is **off** in both products (GG-T3055; owner 2026-12-15: kept, never deleted). Until it is
+  on, answer the consoles' in-app purchase and "includes random items" questions **no**, and create no IAP products.
+  If the switch is ever turned on, re-walk the age-rating, Data safety and App Privacy answers first (the purchase
+  answers in docs/legal describe the switched-on game) and add an IAP line here.
 - **Ads: none.** There is no ad SDK and no advertising id.
 - **Online and data:** no account, no chat, no user-generated content and no online play. The only network traffic is
-  the store's billing.
+  the optional cloud save (Google Play Games, iCloud) and, for the full game, the store's own purchase of the app.
 - **Violence:** stylised fantasy combat with no blood or gore. Expected rating around PEGI 7 / ESRB E10+ / Apple 9+.
-- **Release-state caveat:** RELEASE_SCOPE still says release builds show "Store not connected yet". GG-T468 has since
-  wired Unity IAP for Android and iOS release builds. Confirm a release build sells a pack, and that the four product
-  ids exist in both consoles, before publishing the IAP lines.
+- **Energy:** the Rested pool (10 points; each stage launch spends 1, and 1 point comes back every 10 minutes) can be
+  refilled with gold. If the description mentions energy, describe it plainly.
+
+# Convergence: Prologue (the free demo)
+
+The Prologue is its own short story, not a cut of the main one ([DEMO.md](DEMO.md) section 1): six chapters in six
+lands on the last day before the Choir's decree reaches each one, about 25 minutes in all, ending on the buy page for
+the full game. Its copy must not spoil what DEMO.md section 2 protects (the Commander never appears or is named). The
+decree's own name and the six point-of-view characters are Prose proposals, so the copy names neither.
+
+## 9. Prologue listing
+
+**Name:** `Convergence: Prologue` (21). **Price:** free, no in-app purchases, no ads. **Category:** as the full game
+(Role Playing, Strategy). **Contact, URLs, legal pages:** the same as 7b; the privacy policy and terms cover both apps.
+
+### 9.1 Subtitle (App Store, max 30)
+
+- **`Six lands before the waking`** (27) ← recommended
+- `Pincer tactics in six tales` (27)
+
+Store rules keep prices out of names and subtitles, so neither says "free".
+
+### 9.2 Short description (Google Play, max 80)
+
+- **`Six lands, six short chapters: pincer tactics on a timeline that waits for you.`** (79) ← recommended
+
+### 9.3 Promotional text (App Store, max 170)
+
+`The last year before the waking, told in six short chapters across six lands. Every core system of Convergence in
+about 25 minutes. No ads, no purchases.` (153, as one line)
+
+### 9.4 Full description (max 4000)
+
+> Paste as plain text. Lines in *(italics)* are notes for us and are not part of the copy.
+
+```
+THE LAST YEAR BEFORE THE WAKING
+(pending the story pass)
+
+The second moon hangs lower every season, and the white Choir says only a heavier tithe will hold it up. This year it demands more, and its decree travels east along the Long Road, read aloud in every land it reaches. Follow it through six lands in six short chapters, each seen by someone who lives there, each answering the decree in their own way.
+
+THE WHOLE GAME IN HALF AN HOUR
+
+Six chapters, about 25 minutes in all. Each chapter takes a few minutes and is its own checkpoint, so you can play one at a bus stop. Every chapter opens one more part of the game:
+- Travel a region's road and fight a five-wave battle
+- Rest at an inn, shop, and forge a weapon in a market town
+- Spend skill points on the Skill Hex and hire a hero at the Summon Circle
+- Make camp in the wilds and carry your wounds between fights
+- Face a boss in a trial pit, the hardest fight of the demo
+- Finish at the top of the curve with a level 37 party
+
+POSITION IS YOUR ONLY WEAPON
+
+Moving never deals damage. Drag a hero across the grid one tile at a time and slide anyone in your way aside. Then close the trap: when two of your heroes flank an unbroken line of enemies, everyone on that line takes the hit.
+
+A TIMELINE THAT WAITS FOR YOU, UNTIL YOU MOVE
+
+Every turn and every spell rides a single timeline. The clock stands still while you look. Pick up a hero and it runs in real time until the next enemy reaches the front. Pincers push your foes' turns back.
+
+NOTHING TO LOSE
+
+A lost battle restarts at full health, so the demo never takes your progress away. Replay any chapter once you reach the end. No ads, no purchases, no account. Plays offline, in portrait, with one hand.
+
+THEN THE FULL GAME
+
+When the decree reaches the end of the road, Convergence: Fall of Somnolith begins: the whole Long Road, from the moors to the spire, for one price and no in-app purchases.
+```
+
+*(1,916 characters. The story block follows DEMO.md and stays marked until the Prose pass approves it; the system list
+follows DEMO.md section 3's segment table, so re-check it if a segment changes.)*
+
+### 9.5 Keywords (App Store, 100, comma-separated, no spaces)
+
+`tactics,rpg,strategy,grid,timeline,pincer,heroes,fantasy,offline,party,demo,story,turn` (86)
+
+The name and subtitle are indexed already, so no keyword repeats them.
+
+### 9.6 What's new (launch)
+
+```
+The first release of Convergence: Prologue: six short chapters, six lands, and the road to the full game.
+```
+
+(105 characters.)
+
+### 9.7 Limits measured (GG-T3085, Python `len()`, 2026-12-17)
+
+| Field | Limit | Used |
+|---|---|---|
+| App name | 30 | 21 |
+| Subtitle (App Store) | 30 | 27 |
+| Short description (Play) | 80 | 79 |
+| Promotional text (App Store) | 170 | 153 |
+| Full description | 4000 | 1,916 |
+| Keywords (App Store) | 100 | 86 |
+| What's new (Play) | 500 | 105 |
+
+### 9.8 Content rating
+
+The same game content as the full game, a subset of it, so the same answers in
+[legal/age-ratings.md](legal/age-ratings.md) apply with in-app purchases and random items answered **no**: the
+Prologue sells nothing. The Summon Circle hire in chapter 3 is paid in gold. Expected rating: as the full game.

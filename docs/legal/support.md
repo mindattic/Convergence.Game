@@ -4,7 +4,13 @@
 > with the same values as [privacy-policy.md](privacy-policy.md) and [terms.md](terms.md). Published, with those two,
 > as the self-contained page in `docs/design/legal-pages/` at the URLs in `Assets/Convergence/Meta/StoreLinks.cs`.
 
-**App:** Convergence: Descent of Somnolith (Android package and iOS bundle id both `com.mindattic.convergence`)
+> **Amended 2026-12-17 (GG-T3085):** this document covers both apps: **Convergence: Fall of Somnolith** (the full game,
+> US$4.99 up front, Android package and iOS bundle id `com.mindattic.convergence`) and **Convergence: Prologue** (the
+> free demo, `com.mindattic.convergence.prologue`). Both are built from the same code and do the same things with data.
+> In-app purchases are switched off in both at launch (GG-T3055): the Mana Shard and purchase passages describe the
+> game with that switch on, and apply only once it is.
+
+**Apps:** Convergence: Fall of Somnolith (Android package and iOS bundle id `com.mindattic.convergence`) and Convergence: Prologue, its free demo (`com.mindattic.convergence.prologue`). This page covers both.
 **Developer:** MindAttic, [legal entity name, address, country]
 **Contact:** [support email, owner decision GG-T1558]
 

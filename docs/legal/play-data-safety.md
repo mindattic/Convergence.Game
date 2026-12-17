@@ -6,6 +6,13 @@
 > Dashboard Developer Data settings and Unity's own Data safety guidance for the IAP package version in
 > `Packages/manifest.json` (com.unity.purchasing 5.4.4).
 
+> **Amended 2026-12-17 (GG-T3085):** this document covers both apps: **Convergence: Fall of Somnolith** (the full game,
+> US$4.99 up front, Android package and iOS bundle id `com.mindattic.convergence`) and **Convergence: Prologue** (the
+> free demo, `com.mindattic.convergence.prologue`). Both are built from the same code and do the same things with data.
+> In-app purchases are switched off in both at launch (GG-T3055): the Mana Shard and purchase passages describe the
+> game with that switch on, and apply only once it is.
+> Enter the same answers for both app records.
+
 ## What the release build does
 
 | Area | Release build behaviour |
@@ -17,7 +24,7 @@
 | Error log | Unhandled exceptions written to an on-device file (GG-T484 `CrashReporter`: time, version, platform, OS, device model, scrubbed error text). Not uploaded, so not "collected". Android vitals crash/ANR data is collected by Google Play itself, not declared by the developer. |
 | Saves | On device (app-private storage), included in Android Auto Backup. Also uploaded to Google Play Games Saved Games when signed in: one snapshot per slot holding the Transfer save code (hero, item, progress and Shard data, purchase transaction ids, profile name), play time and a description. |
 | Transfer save code | Settings > Transfer save / Import save: text the user copies and pastes; the game sends it nowhere. |
-| Permissions | `INTERNET`, `ACCESS_NETWORK_STATE` and `com.android.vending.BILLING` (added by Unity IAP) and the app's own `com.mindattic.convergence.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (AndroidX, unexported receivers). No location, camera, microphone, contacts or storage permissions. `tools/check_aab.py` reads the backticked names in this row as its allowlist and fails a build whose merged manifest asks for anything else. |
+| Permissions | `INTERNET`, `ACCESS_NETWORK_STATE` and `com.android.vending.BILLING` (added by Unity IAP) and the app's own `com.mindattic.convergence.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (Fall of Somnolith) or `com.mindattic.convergence.prologue.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (Prologue) (AndroidX, unexported receivers). No location, camera, microphone, contacts or storage permissions. `tools/check_aab.py` reads the backticked names in this row as its allowlist and fails a build whose merged manifest asks for anything else. |
 
 ## Questionnaire answers
 

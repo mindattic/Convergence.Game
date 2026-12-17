@@ -1,6 +1,6 @@
 # Store readiness (GG-T1509)
 
-What still stands between `main` and Google Play and the App Store: one row per item, with the status found in the
+What still stands between `main` and Google Play and the App Store, for both apps (Convergence: Fall of Somnolith and the free Convergence: Prologue, `docs/STORE_LISTING.md` section 0): one row per item, with the status found in the
 repo on 2026-11-27. The final re-audit before submission is GG-T1510. Release-candidate gates stay in
 [RELEASE_CHECKLIST](../RELEASE_CHECKLIST.md); how to build is [RELEASE_BUILD](../RELEASE_BUILD.md).
 Filterable page: [design/store-readiness](../design/store-readiness/index.html) (regenerate its data with `python tools/store_readiness_page.py` after editing the tables here).
@@ -9,7 +9,7 @@ Status: **done** (in the repo, verified by reading it), **partial** (started, a 
 (nothing yet), **owner** (only the owner can do it: an account, a console, a device or a decision). Every row that is
 not done names its ticket; "Re-check after" names the sibling slice of GG-T1256 that can change the answer.
 
-Today: 52 rows, 6 missing, 21 partial, 11 owner, 14 done.
+Today: 52 rows, 6 missing, 22 partial, 11 owner, 13 done (I1 reopened for the Prologue's bundle id, GG-T3085).
 
 ## Android (Google Play)
 
@@ -28,7 +28,7 @@ Today: 52 rows, 6 missing, 21 partial, 11 owner, 14 done.
 | A11 | Store icon 512x512 | **done** | `Assets/Convergence/AppIcon/app-icon-store-00.png` (512x512 PNG; Play accepts 32-bit with alpha) | - | - |
 | A12 | Feature graphic 1024x500 | **missing** | No feature graphic in the repo | GG-T1521 | - |
 | A13 | Phone screenshots | **partial** | `docs/store/screenshots/1080x1920/` (8 shots) predate the hub UX, front door and Summon slices | GG-T1522 | GG-T1258, GG-T1289 |
-| A14 | Listing copy (name, short and full description) | **partial** | `docs/STORE_LISTING.md` has the copy and measured limits; the name is chosen: Convergence: Descent of Somnolith (GG-T2195) | GG-T1523, GG-T573, GG-T1530 | GG-T1258, GG-T1270, GG-T1289 |
+| A14 | Listing copy (name, short and full description) | **partial** | `docs/STORE_LISTING.md` has two listings with measured limits (GG-T3085): Convergence: Fall of Somnolith (30 characters, US$4.99 up front) and the free Convergence: Prologue (21); no in-app purchases at launch (GG-T3055) | GG-T1523, GG-T573, GG-T1530 | GG-T1258, GG-T1270, GG-T1289 |
 | A15 | Internal and closed testing (12 testers x 14 days) | **owner** | Nothing uploaded yet; new personal developer accounts must run a closed test with 12+ opted-in testers for 14 days before applying for production | GG-T1526, GG-T1527, GG-T1123 | - |
 | A16 | Android 12+ system splash | **missing** | Unity's splash is off (`EnsureScene`: `SplashScreen.show = false`), so the OS shows its default splash on every cold start | GG-T1519 | - |
 | A17 | Adaptive icon | **done** | GG-T486 (closed): `ConvergenceBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/Convergence/AppIcon/` | - | - |
@@ -39,7 +39,7 @@ Today: 52 rows, 6 missing, 21 partial, 11 owner, 14 done.
 
 | # | Item | Status | Evidence | Gap ticket | Re-check after |
 |---|---|---|---|---|---|
-| I1 | Bundle id `com.mindattic.convergence` | **done** | `ConvergenceBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS` | - | - |
+| I1 | Bundle ids `com.mindattic.convergence` (Fall of Somnolith) and `com.mindattic.convergence.prologue` (Prologue) | **partial** | `ConvergenceBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS`, is the full game's; the Prologue's id comes from the per-product config (GG-T3078) | GG-T3078 | - |
 | I2 | Signing and provisioning | **owner** | `BuildIOS` turns on automatic signing for `GG_IOS_TEAM_ID` when set (RELEASE_BUILD 'iOS'); needs an Apple Developer account and a Mac | GG-T1535, GG-T479 | - |
 | I3 | App Store Connect record, Paid Apps agreement | **owner** | No App ID or app record yet | GG-T1537, GG-T1536 | - |
 | I4 | App Privacy labels | **missing** | `docs/legal/app-privacy-labels.md` does not exist yet | GG-T1540, GG-T1539 | GG-T1289 |
@@ -75,7 +75,7 @@ Today: 52 rows, 6 missing, 21 partial, 11 owner, 14 done.
 | S13 | Release pipeline | **partial** | `tools/build.ps1` builds each platform; no one-command release with gates and no scripted upload | GG-T1513, GG-T1514 | - |
 | S14 | Support contact | **partial** | Support page written (`docs/legal/support.md`: contact, purchases and refunds, cloud save, Transfer save, deleting data) and its URL is `StoreLinks.Support`; the support email is still the owner's (`docs/STORE_LISTING.md` 7b); Settings > About links it (GG-T1543) | GG-T1541, GG-T1542, GG-T1543 | GG-T1258 |
 | S15 | Stale `Editor/GaidenBuild.cs` duplicate | **missing** | `Assets/Convergence/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook) | GG-T1511 | - |
-| S16 | Game name | **owner** | Chosen: Convergence: Descent of Somnolith (GG-T2195); app name and docs say it (GG-T2249, GG-T2254); trademark search and package id (GG-T2239) remain | GG-T573 | - |
+| S16 | Game name | **owner** | Chosen (owner 2026-12-15, GG-T3057): Convergence: Fall of Somnolith (full game) and Convergence: Prologue (free demo); store copy and legal pages say them (GG-T3085), the game and docs follow (GG-T3083, GG-T3084); trademark searches for both names remain | GG-T573, GG-T3083, GG-T3084 | - |
 | S17 | Story text published from Prose | **owner** | The slice's crawls, descriptions and barks wait for the owner's approval in Prose | GG-T1520 | GG-T1270 |
 
 ## Legal pages hosting (GG-T1542, checked 2026-12-07)

@@ -4,11 +4,17 @@
 > commit that adds it. Fill in the bracketed fields, have it reviewed, then host it at a public URL (both stores need
 > one). Re-check it whenever a package, SDK or network feature is added.
 
+> **Amended 2026-12-17 (GG-T3085):** this document covers both apps: **Convergence: Fall of Somnolith** (the full game,
+> US$4.99 up front, Android package and iOS bundle id `com.mindattic.convergence`) and **Convergence: Prologue** (the
+> free demo, `com.mindattic.convergence.prologue`). Both are built from the same code and do the same things with data.
+> In-app purchases are switched off in both at launch (GG-T3055): the Mana Shard and purchase passages describe the
+> game with that switch on, and apply only once it is.
+
 **Effective date:** [date of first release]
 **Developer:** MindAttic ("we", "us")
 **Contact:** [privacy contact email, owner decision GG-T1558]
 **Policy URL:** [public URL, owner decision GG-T1558]
-**App:** Convergence: Descent of Somnolith (Android package and iOS bundle id both `com.mindattic.convergence`)
+**Apps:** Convergence: Fall of Somnolith (Android package and iOS bundle id `com.mindattic.convergence`) and Convergence: Prologue, its free demo (`com.mindattic.convergence.prologue`). This policy covers both; they handle data the same way.
 
 ## The short version
 

@@ -4,13 +4,19 @@
 > reviewed before release; host it at a public URL and link it from the store listings (and in-game, from Settings or
 > the Shard Store, if you want it one tap away).
 
+> **Amended 2026-12-17 (GG-T3085):** this document covers both apps: **Convergence: Fall of Somnolith** (the full game,
+> US$4.99 up front, Android package and iOS bundle id `com.mindattic.convergence`) and **Convergence: Prologue** (the
+> free demo, `com.mindattic.convergence.prologue`). Both are built from the same code and do the same things with data.
+> In-app purchases are switched off in both at launch (GG-T3055): the Mana Shard and purchase passages describe the
+> game with that switch on, and apply only once it is.
+
 **Effective date:** [date of first release]
 **Developer:** MindAttic, [legal entity name, address, country]
 **Contact:** [support email, owner decision GG-T1558]
 
 ## 1. The game
 
-Convergence: Descent of Somnolith ("the Game") is a single-player game licensed, not sold, to you for personal, non-commercial use on
+Convergence: Fall of Somnolith and its free demo Convergence: Prologue (each "the Game") are single-player games licensed, not sold, to you for personal, non-commercial use on
 devices you own or control, under these terms and the terms of the store you got it from (Google Play's Terms of
 Service or Apple's Licensed Application End User License Agreement, which also apply). If these terms conflict with
 the store's mandatory terms, the store's terms win.
@@ -60,7 +66,7 @@ play as you like; we don't police them, but we can't help with saves that were e
 
 We may update, change or stop offering the Game or any feature. The Game is provided "as is", to the extent the law
 allows, without warranties. To the extent the law allows, our total liability to you is limited to the amount you paid
-for Mana Shards in the 12 months before the claim.
+for the Game and for Mana Shards in the 12 months before the claim.
 
 ## 6. Privacy
 

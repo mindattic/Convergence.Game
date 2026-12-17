@@ -2,7 +2,15 @@
 
 > **GG-T694 (2026-11-23):** the working title dropped "Gaiden"; this document now says GridGame throughout.
 >
-> **Amended 2026-11-29 (GG-T2254):** the game is Convergence: Descent of Somnolith (GG-T2195); the codename GridGame is retired.
+> **Amended 2026-11-29 (GG-T2254):** the game is named in the Convergence series (GG-T2195); the codename GridGame is retired.
+
+> **Amended 2026-12-17 (GG-T3085):** this document covers both apps: **Convergence: Fall of Somnolith** (the full game,
+> US$4.99 up front, Android package and iOS bundle id `com.mindattic.convergence`) and **Convergence: Prologue** (the
+> free demo, `com.mindattic.convergence.prologue`). Both are built from the same code; the Prologue's content is a subset of the full game's.
+> In-app purchases are switched off in both at launch (GG-T3055): the Mana Shard and purchase passages describe the
+> game with that switch on, and apply only once it is.
+> For the Prologue, and for the full game while the switch is off, answer the in-app purchase, digital purchase and
+> random-item (loot box) questions **no**; the summons are then paid only in gold and earned tickets.
 
 > **Amended 2026-12-08 (GG-T2449):** the Summon slice (banners, x10 pulls, Summon Tickets, the starter pack) and the spending controls (age band, monthly limit, parental gate) are now covered below, and the Apple section follows Apple's 2025 age-rating form. The owner still has to walk that form in App Store Connect and confirm the recorded answers.
 
