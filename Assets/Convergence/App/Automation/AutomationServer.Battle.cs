@@ -208,6 +208,7 @@ namespace Convergence.App.Automation
                     StartCoroutine(WaitIdle(0, reply));
                     return Pending;
                 }
+                case "replay": return ReplayRoute(q, reply, app); // GG-T3350: tools/feel_capture.py plays one record twice
                 case "suggest":
                 {
                     if (!InBattle(app, out var sb2)) return NotInBattle;
@@ -230,6 +231,87 @@ namespace Convergence.App.Automation
                 }
             }
             return Unrouted;
+        }
+
+        /// <summary>GG-T3350: the dials <c>replay&amp;op=start</c> turned, with the value each held before, so <c>op=end</c> puts
+        /// the device's own tuning back.</summary>
+        private static readonly Dictionary<string, float> replayDialsBefore = new Dictionary<string, float>();
+
+        /// <summary>
+        /// GG-T3350: replay a recorded battle, one command at a time, for tools/feel_capture.py (docs/FEEL_LAB.md).
+        /// <c>op=start&amp;stage=&amp;seed=[&amp;economy=][&amp;turnmode=][&amp;difficulty=][&amp;dials=id:v,id:v]</c> builds the stage
+        /// on the loaded save with the record's seed, action economy and turn mode, turns the named feel dials (Core dials
+        /// reach BattleConfig until op=end) and pushes the battle; it replies once the opening has played.
+        /// <c>op=cmd&amp;json=</c> commits one recorded command (the record's "command" object, CommandCodec's shape) and
+        /// replies with the state once it has played out. <c>op=end</c> puts the dials back and leaves the battle.
+        /// The party is the loaded save's, not the record's, so both arms of a comparison fight with the same heroes.
+        /// </summary>
+        private object ReplayRoute(System.Collections.Specialized.NameValueCollection q, Action<object> reply, GameApp app)
+        {
+            switch (q["op"])
+            {
+                case "start":
+                {
+                    if (app.Save == null) { app.Save = Progression.NewGame(app.Content, "Bot"); app.Slot = 2; }
+                    var stage = app.Content.TryStage(q["stage"] ?? "");
+                    if (stage == null) return new { error = "unknown stage " + q["stage"] };
+                    if (!int.TryParse(q["seed"], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var seed)) return new { error = "seed is a whole number" };
+                    var mode = app.Settings?.TurnMode ?? TurnModes.Default;
+                    if (!string.IsNullOrEmpty(q["turnmode"]) && !TurnModeSetting.TryParseBuilt(q["turnmode"], out mode, out var tmError)) return new { error = tmError };
+                    var economy = ActionEconomy.Today;
+                    if (!string.IsNullOrEmpty(q["economy"]))
+                    {
+                        try { economy = CodecEconomy(q["economy"]); }
+                        catch (NotSupportedException e) { return new { error = e.Message }; }
+                    }
+                    var dials = new Dictionary<string, float>();
+                    foreach (var pair in (q["dials"] ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        var kv = pair.Split(':');
+                        if (kv.Length != 2 || Dev.FeelDials.Find(kv[0]) == null) return new { error = "bad dial " + pair };
+                        dials[kv[0]] = F(kv[1]);
+                    }
+                    RestoreReplayDials();
+                    foreach (var kv in dials)
+                    {
+                        replayDialsBefore[kv.Key] = Dev.FeelDials.Value(Dev.FeelDials.Find(kv.Key));
+                        Dev.FeelDials.Set(kv.Key, kv.Value);
+                    }
+                    if (dials.Count > 0) Dev.FeelDials.ApplyCore(); // a dial-set arm reaches BattleConfig as a lab does; a plain replay plays shipped numbers
+                    var setup = BattleFactory.Build(app.Content, app.Save, stage, seed,
+                        q["difficulty"] != null ? I(q, "difficulty") : app.Settings?.Difficulty?.Level ?? DifficultyTable.Default, mode);
+                    setup.ActionEconomy = economy;
+                    app.Router.Push(new BattleScreen(setup));
+                    StartCoroutine(WaitIdle(1.5f, reply));
+                    return Pending;
+                }
+                case "cmd":
+                {
+                    if (!InBattle(app, out var b)) return NotInBattle;
+                    if (!b.CanCommand()) return new { error = "busy" };
+                    BattleCommand cmd;
+                    try { cmd = CommandCodec.FromJson(q["json"] ?? ""); }
+                    catch (Exception e) { return new { error = "bad command: " + e.Message }; }
+                    b.Commit(cmd);
+                    StartCoroutine(WaitIdle(0, reply));
+                    return Pending;
+                }
+                case "end":
+                    RestoreReplayDials();
+                    if (InBattle(app, out _)) app.Router.Back();
+                    return new { ok = true };
+            }
+            return new { error = "op is start, cmd or end" };
+        }
+
+        private static ActionEconomy CodecEconomy(string name) =>
+            CommandCodec.ReadActionEconomy(new Newtonsoft.Json.Linq.JObject { [CommandCodec.ActionEconomyKey] = name });
+
+        private static void RestoreReplayDials()
+        {
+            foreach (var kv in replayDialsBefore) Dev.FeelDials.Set(kv.Key, kv.Value);
+            replayDialsBefore.Clear();
+            Dev.FeelDials.RestoreCore();
         }
 
         /// <summary>The party mana pool (§3.1.0): its points, its capacity, and the living heroes' costed spells it can pay for now.</summary>

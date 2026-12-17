@@ -23,7 +23,7 @@ launch flag), so `tools/scenario.py` opens rooms without touching the device's D
 | --- | --- | --- |
 | `lab:empty` | GG-T3348 | The bare frame: a seeded board whose tiles flash on a tap, the dial panel, the readouts. Each new room starts as a copy. |
 
-Planned: Hit Lab (GG-T3349), side-by-side replay (GG-T3350), Turn Lab (GG-T3351), Grid Lab (GG-T3381) and Reveal Lab
+Planned: Hit Lab (GG-T3349), Turn Lab (GG-T3351), Grid Lab (GG-T3381) and Reveal Lab
 (GG-T3405). To add a room, subclass `LabRoom` and add one line to `LabRooms.Rooms`.
 
 ## The room frame
@@ -85,6 +85,28 @@ use **a dev-only override table read only in labs**. They do not use `CONVERGENC
 - A Core dial needs a field that is `static` and neither `const` nor `readonly`, of type float, int or bool. The
   Momentum constants (`AbilityCurrencySegments`, `WeakHitCharge` and the rest) are `const` today. Turn one into a
   `static` field in the ticket that first tunes it (the Turn Lab), as GG-T306 did for the pushback numbers.
+
+## Side-by-side replay
+
+`tools/feel_capture.py` (GG-T3350) plays one recorded battle twice, once per arm, and puts the two runs next to each
+other. An arm is an action economy (`--arms Today,SharedBar`, SharedBar being Momentum) or a dial set
+(`--dials-a id=v,... --dials-b id=v,...`); `--record-b` gives arm B its own record.
+
+    python tools/feel_capture.py play RECORD.json --arms Today,SharedBar --every 2 --dry-run
+    python tools/feel_capture.py compose FRAMES_A FRAMES_B --labels Today,SharedBar
+    python tools/feel_capture.py selfcheck
+
+- **Input.** A `BattleRecorder` record, or a spec with `stage`, `seed`, `actionEconomy`, `turnMode` and `commands`
+  (the record's `command` objects, CommandCodec's shape).
+- **Replay.** The automation server's `replay` route (dev builds only): `op=start` builds the record's stage, seed,
+  turn mode and economy on the loaded save and turns the arm's dials (Core dials reach `BattleConfig` as in a lab);
+  `op=cmd` commits one command and waits for it to play out; `op=end` puts the dials back. The party is the save's,
+  not the record's, so both arms fight with the same heroes. A command the replay refuses is logged and skipped.
+- **Frames.** A frame after the opening, every `--every` commands and the last one (`--max-steps` stops early).
+- **Output.** `artifacts/feel/<date>/<name>/`: each arm's frames, `pairs/` (A left, B right, labelled), `strip.png`
+  (every pair, one row each) and `side-by-side.mp4` when ffmpeg is on PATH.
+- `--dry-run` prints each arm and the frames it would take and launches nothing. A real run launches a player, so it
+  is the owner's to run (or a scenario run the owner asks for).
 
 ## Ticking "tuned in lab, owner signed off"
 
