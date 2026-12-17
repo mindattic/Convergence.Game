@@ -11,6 +11,9 @@ namespace Convergence.Tests
     /// <summary>GG-T64: `-demo -endless -seed S -count 1` reproduces one flagged encounter, and Core can replay it headless.</summary>
     public class EndlessEncounterTests
     {
+        // Each build registers its stage in the db it's given, so these tests use their own load, never the shared Real.
+        private readonly ContentDb Db = FreshReal();
+
         private static readonly JsonSerializerSettings Json = new JsonSerializerSettings { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
 
         private static string Fingerprint(BattleSetup s) =>
@@ -21,7 +24,7 @@ namespace Convergence.Tests
         [TestCase(-41)]
         public void Two_generations_from_one_seed_are_identical(int seed)
         {
-            var db = Real;
+            var db = Db;
             try
             {
                 var a = EndlessEncounter.Build(db, seed);
@@ -41,7 +44,7 @@ namespace Convergence.Tests
         [TestCase(31337)]
         public void Headless_replay_of_a_seed_gives_the_same_outcome_and_turn_count(int seed)
         {
-            var db = Real;
+            var db = Db;
             var first = EndlessEncounter.Replay(db, seed);
             var second = EndlessEncounter.Replay(db, seed);
 

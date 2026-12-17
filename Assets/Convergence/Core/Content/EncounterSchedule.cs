@@ -77,7 +77,7 @@ namespace Convergence.Core.Content
                 .Select(c => c.Id).OrderBy(id => id, StringComparer.Ordinal).ToList();
             if (heroIds.Count == 0) throw new InvalidOperationException("EncounterSchedule: no hero class to draw from");
 
-            var donors = db.Stages.Values.Where(s => !s.IsTest && s.Waves.Count > 0)
+            var donors = db.Stages.Values.Where(s => !s.IsTest && !EncounterGenerator.IsGenerated(s) && s.Waves.Count > 0)
                 .OrderBy(s => s.Id, StringComparer.Ordinal).ToList();
             if (donors.Count == 0) throw new InvalidOperationException("EncounterSchedule: no real stage to borrow location/blocks from");
             var byBiome = donors.GroupBy(s => BiomeOf(s), StringComparer.Ordinal)

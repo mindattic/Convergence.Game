@@ -37,7 +37,11 @@ namespace Convergence.Tests
         }
 
         private static ContentDb real;
-        public static ContentDb Real => real ??= ContentLoader.Load(name =>
+        public static ContentDb Real => real ??= FreshReal();
+
+        /// <summary>A private load of the real content, for a test that registers a stage or def: <see cref="Real"/> is shared by
+        /// fixtures running side by side, so nothing may write to it (GG-T527).</summary>
+        public static ContentDb FreshReal() => ContentLoader.Load(name =>
         {
             // GG-T276: a balance experiment can point CONVERGENCE_CONTENT_OVERRIDE_DIR at scratch copies of some content files
             // (e.g. an abilities.json with other costs); any file there wins over the repo's, the rest load as usual.

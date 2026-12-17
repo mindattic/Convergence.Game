@@ -161,8 +161,7 @@ namespace Convergence.Tests
             var save = Progression.NewGame(c, "Turns");
             Assert.That(BattleFactory.Build(c, save, stage, 1).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn));
             Assert.That(BattleFactory.Build(c, save, stage, 1, profileTurnMode: TurnMode.HeroTimeline).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn));
-            try { Assert.That(EndlessEncounter.Build(c, 1).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn)); }
-            finally { EndlessEncounter.Prune(c); }
+            Assert.That(EndlessEncounter.Build(TestKit.FreshReal(), 1).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn));
         }
 
         [Test]

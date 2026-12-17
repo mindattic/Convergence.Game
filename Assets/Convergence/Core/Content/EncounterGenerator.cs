@@ -17,11 +17,15 @@ namespace Convergence.Core.Content
         public const int WaveCount = 5;
         public const string IdPrefix = "endless-";
 
+        /// <summary>An encounter this generator made, registered by a caller for its battle. Never a donor: a seed
+        /// borrows only authored stages, so whatever endless stage another caller holds right now can't change it.</summary>
+        public static bool IsGenerated(StageDef s) => s.Id != null && s.Id.StartsWith(IdPrefix, StringComparison.Ordinal);
+
         public static StageDef Generate(ContentDb db, int seed)
         {
             var rng = new Rng(seed);
 
-            var donors = db.Stages.Values.Where(s => !s.IsTest && s.Waves.Count > 0)
+            var donors = db.Stages.Values.Where(s => !s.IsTest && !IsGenerated(s) && s.Waves.Count > 0)
                 .OrderBy(s => s.Id, StringComparer.Ordinal).ToList();
             if (donors.Count == 0) throw new InvalidOperationException("EncounterGenerator: no real stage to borrow location/blocks from");
             var donor = rng.Pick(donors);
