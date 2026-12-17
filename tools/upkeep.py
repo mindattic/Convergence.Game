@@ -1,7 +1,8 @@
 """Nightly upkeep: what in the toolchain has a newer version or a known vulnerability (GG-T3098, GG-T3099;
 part of the upkeep job GG-T3073).
 
-    python tools/upkeep.py [--out DIR] [--timeout SECONDS] [--print]
+    python tools/upkeep.py [--out DIR] [--timeout SECONDS] [--print] [--dry-run] [--report FILE]
+                           [--max-tickets N] [--no-file]
 
 Reads only; it never builds, restores or runs a test. Checks:
 
@@ -29,8 +30,18 @@ Reads only; it never builds, restores or runs a test. Checks:
                   the next night. The first night records a baseline and reports none (GG-T3101).
 
 Writes artifacts/upkeep/<yyyy-mm-dd>/report.json: one section per check with its findings (each finding has a
-stable "signature" for the dedup in GG-T3102) and an "error" when the check could not run. A failed check never
-stops the others. Exit code 0 whenever the report was written.
+stable "signature") and an "error" when the check could not run. A failed check never stops the others.
+
+Filing (GG-T3102): every finding not seen before becomes one proposed ticket, filed with
+`tickets ticket new --source auto --parent GG-T2397` (part-of Intake, so a person approves it before anyone works
+it). A finding counts as seen when its signature is in artifacts/upkeep/seen.json or an open ticket's summary names
+it ("[upkeep <signature>]", which every filed summary ends with). Filed and matched signatures are added to
+seen.json, so a finding is filed once however many nights it stays. --max-tickets caps one night's filing (the rest
+stay unseen and file the next night). --dry-run lists what would be filed and changes neither the tickets nor
+seen.json; --no-file skips filing; --report FILE files from an earlier report.json instead of running the checks.
+
+Also writes summary.md beside report.json: per check its count and error, then what was filed (or would be).
+Exit code 0 whenever the report was written; a failed filing is listed in summary.md, not fatal.
 """
 import argparse
 import datetime as dt
@@ -51,6 +62,8 @@ UA = "convergence-upkeep/1.0"
 UNITY_REGISTRY = "https://packages.unity.com/"
 UNITY_RELEASES = "https://services.api.unity.com/unity/editor/release/v1/releases"
 PLAY_TARGET_PAGE = "https://developer.android.com/google/play/requirements/target-sdk"
+INTAKE_PARENT = "GG-T2397"  # Intake: where unasked tickets are seated until someone plans them
+SEEN_PATH = os.path.join(REPO, "artifacts", "upkeep", "seen.json")
 CMD_TIMEOUT = 240  # dotnet/npm query every feed per package: give them longer than one HTTP call
 BUILD_CS = os.path.join(REPO, "Assets", "Convergence", "Editor", "ConvergenceBuild.cs")
 
@@ -541,13 +554,226 @@ CHECKS = {
 }
 
 
+# --- filing (GG-T3102) ---------------------------------------------------------------------------------------------
+
+# check -> ticket type: vulnerabilities are fixes, the rest is upkeep.
+TICKET_TYPE = {"dotnet_vulnerable": "fix", "npm_audit": "fix", "dependabot": "fix"}
+SIG_TAG = re.compile(r"\[upkeep ([^\]]+)\]")
+
+
+def ticket_text(f):
+    """(name, one-line summary) for a finding; the summary ends with its signature tag so open tickets dedup it."""
+    c = f["check"]
+    if c in ("unity_packages", "dotnet", "npm"):
+        where = f" in {f['project']}" if f.get("project") else ""
+        name, line = f"Update {f['package']}", f"Update {f['package']} {f.get('current')} -> {f['latest']}{where} ({c})"
+    elif c == "unity_editor":
+        name, line = "Update Unity editor", f"Unity editor {f['current']} -> {f['latest']}: {f.get('note')}"
+    elif c == "play_target_sdk":
+        name, line = "Raise Play target SDK", f"Play needs API level {f['latest']} (ours {f['current']}): {f.get('note')}"
+    elif c == "dotnet_vulnerable":
+        name = f"Vulnerable {f['package']}"
+        line = (f"{f['package']} {f.get('resolved')} in {f['project']} has a {f.get('severity') or '?'} advisory "
+                f"{f.get('advisory') or ''}{' (transitive)' if f.get('transitive') else ''}")
+    elif c == "npm_audit":
+        name = f"Vulnerable {f['package']}"
+        line = f"npm {f['package']} {f.get('range')} in tools/ is {f.get('severity') or '?'} vulnerable via {', '.join(map(str, f.get('via') or []))}"
+    elif c == "dependabot":
+        name = f"Vulnerable {f.get('package')}"
+        line = (f"Dependabot #{f.get('number')}: {f.get('ecosystem')} {f.get('package')} in {f.get('manifest')} "
+                f"({f.get('severity')}, {f.get('advisory')}): {f.get('summary')}")
+    elif c == "obsolete_api":
+        name = "Replace obsolete API"
+        line = (f"{f['api']} is obsolete ({f['code']}) in {f.get('file') or 'an unnamed file'}"
+                f"{': ' + f['message'] if f.get('message') else ''}")
+    elif c == "test_gaps":
+        name = "Close a test gap"
+        subject = (f"{f['layer']}.{f['type']}.{f['method']}" if f.get("method") else
+                   f"{f['layer']}.{f['type']}" if f["kind"] == "code" else f"screen {f['screen']} {f.get('id', '')}")
+        line = f"Test gap ({f['risk']}): {subject} - {f['gap']} ({f['file']}:{f['line']})"
+    else:
+        name, line = f"Upkeep {c}", f"Upkeep {c} finding"
+    line = re.sub(r"\s+", " ", line).strip()
+    if len(line) > 300:
+        line = line[:297] + "..."
+    return name[:60], f"{line} [upkeep {f['signature']}]"
+
+
+def ticket_description(f, report_path):
+    fields = {k: v for k, v in f.items() if k not in ("check", "signature")}
+    return (f"Filed unasked by tools/upkeep.py, the nightly upkeep job (GG-T3073), from check `{f['check']}`.\n\n"
+            f"Signature: `{f['signature']}`\n\nReport: `{os.path.relpath(report_path, REPO)}`\n\n"
+            f"```json\n{json.dumps(fields, indent=2)}\n```\n")
+
+
+def load_seen(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        return doc if isinstance(doc, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_seen(path, seen):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(seen.items())), f, indent=2)
+    os.replace(tmp, path)
+
+
+def open_ticket_signatures(timeout):
+    """{signature: ticket id} named by open tickets' summaries in this repo."""
+    code, so, se = run(["tickets", "ticket", "list", "--repo", os.path.basename(REPO), "--status", "open", "--json"],
+                       REPO, max(timeout, CMD_TIMEOUT))
+    if code != 0:
+        raise RuntimeError(f"tickets ticket list exit {code}: {(se or so).strip()[:300]}")
+    out = {}
+    for t in json.loads(so):
+        for sig in SIG_TAG.findall(t.get("summary") or ""):
+            out.setdefault(sig.strip(), t.get("id"))
+    return out
+
+
+def file_ticket(f, report_path, timeout):
+    name, summary = ticket_text(f)
+    code, so, se = run(["tickets", "ticket", "new", "--repo", os.path.basename(REPO),
+                        "--type", TICKET_TYPE.get(f["check"], "chore"), "--level", "task", "--source", "auto",
+                        "--parent", INTAKE_PARENT, "--name", name, "--summary", summary,
+                        "--description", ticket_description(f, report_path)], REPO, max(timeout, CMD_TIMEOUT))
+    m = re.search(r"\b[A-Z][A-Z0-9.]*-T\d+\b", so or "")
+    if code != 0 or not m:
+        raise RuntimeError(f"tickets ticket new exit {code}: {(se or so).strip()[:300]}")
+    return m.group(0)
+
+
+def file_findings(report, report_path, args):
+    """Files a ticket per unseen finding (or lists them with --dry-run). Returns the filing section for summary.md."""
+    out = {"dry_run": args.dry_run, "filed": [], "would_file": [], "seen": 0, "deferred": 0, "failed": [],
+           "error": None}
+    seen = load_seen(args.seen)
+    try:
+        open_sigs = open_ticket_signatures(args.timeout)
+    except (OSError, subprocess.TimeoutExpired, ValueError, RuntimeError) as e:
+        # Without the open list a finding could be filed twice; seen.json alone still dedups, so carry on but say so.
+        open_sigs = {}
+        out["error"] = f"open tickets not read, dedup by seen.json only: {e}"
+    now = dt.datetime.now().isoformat(timespec="seconds")
+    changed, filed_count = False, 0
+    for f in report["findings"]:
+        sig = f["signature"]
+        if sig in seen:
+            out["seen"] += 1
+            if not args.dry_run:
+                seen[sig]["last_seen"] = report["date"]
+                changed = True
+            continue
+        if sig in open_sigs:
+            out["seen"] += 1
+            if not args.dry_run:
+                seen[sig] = {"ticket": open_sigs[sig], "first_seen": report["date"], "last_seen": report["date"],
+                             "how": "open ticket"}
+                changed = True
+            continue
+        if filed_count >= args.max_tickets:
+            out["deferred"] += 1
+            continue
+        filed_count += 1
+        name, summary = ticket_text(f)
+        if args.dry_run:
+            out["would_file"].append({"signature": sig, "type": TICKET_TYPE.get(f["check"], "chore"), "name": name,
+                                      "summary": summary})
+            continue
+        try:
+            tid = file_ticket(f, report_path, args.timeout)
+        except (OSError, subprocess.TimeoutExpired, RuntimeError) as e:
+            out["failed"].append({"signature": sig, "error": str(e)})
+            continue
+        seen[sig] = {"ticket": tid, "first_seen": report["date"], "last_seen": report["date"], "filed": now}
+        save_seen(args.seen, seen)  # after each ticket, so a crash mid-run never files the same one twice
+        out["filed"].append({"signature": sig, "ticket": tid, "summary": summary})
+    if changed:
+        save_seen(args.seen, seen)
+    return out
+
+
+def md_cell(text):
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def write_summary(report, filing, path):
+    lines = [f"# Upkeep {report['date']}", "", f"Generated {report.get('generated')} by tools/upkeep.py.", "",
+             "| Check | Findings | Status |", "|---|---|---|"]
+    for name, s in report["checks"].items():
+        status = f"error: {md_cell(s['error'])}" if s.get("error") else "ok"
+        if s.get("baseline"):
+            status += f" (baseline: {len(s.get('gaps') or [])} gaps recorded, none reported)"
+        lines.append(f"| {name} | {len(s.get('findings') or [])} | {status} |")
+    lines += ["", f"{len(report['findings'])} finding(s) in all.", ""]
+    if filing is None:
+        lines += ["Filing skipped (--no-file).", ""]
+    else:
+        lines += ["## Tickets" + (" (dry run: nothing filed)" if filing["dry_run"] else ""), ""]
+        if filing.get("error"):
+            lines += [f"Warning: {filing['error']}", ""]
+        lines.append(f"{filing['seen']} already seen, {len(filing['filed']) or len(filing['would_file'])} "
+                     f"{'would be filed' if filing['dry_run'] else 'filed'}, {filing['deferred']} deferred to the "
+                     f"next night (--max-tickets), {len(filing['failed'])} failed.")
+        lines.append("")
+        for t in filing["filed"]:
+            lines.append(f"- {t['ticket']}: {t['summary']}")
+        for t in filing["would_file"]:
+            lines.append(f"- ({t['type']}) {t['summary']}")
+        for t in filing["failed"]:
+            lines.append(f"- FAILED `{t['signature']}`: {t['error']}")
+        lines.append("")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--out", help="report folder (default artifacts/upkeep/<today>)")
+    ap.add_argument("--out", help="report folder (default artifacts/upkeep/<today>, or the --report file's folder)")
     ap.add_argument("--timeout", type=int, default=60, help="seconds per network call or command")
     ap.add_argument("--print", action="store_true", help="also print the report to stdout")
+    ap.add_argument("--dry-run", action="store_true", help="list the tickets that would be filed; file none")
+    ap.add_argument("--no-file", action="store_true", help="write the report and summary only")
+    ap.add_argument("--report", help="file from this earlier report.json instead of running the checks")
+    ap.add_argument("--max-tickets", type=int, default=25, help="most tickets filed in one run (default 25)")
+    ap.add_argument("--seen", default=SEEN_PATH, help="the seen-signature file (default artifacts/upkeep/seen.json)")
     args = ap.parse_args()
 
+    if args.report:
+        with open(args.report, encoding="utf-8") as f:
+            report = json.load(f)
+        out_dir = args.out or os.path.dirname(os.path.abspath(args.report))
+        os.makedirs(out_dir, exist_ok=True)
+        path = os.path.abspath(args.report)
+        print(f"{len(report['findings'])} finding(s) <- {args.report}")
+    else:
+        report, out_dir, path = run_checks(args)
+    filing = None if args.no_file else file_findings(report, path, args)
+    if filing:
+        if filing.get("error"):
+            print(f"warning: {filing['error']}")
+        for t in filing["would_file"]:
+            print(f"would file ({t['type']}): {t['summary']}")
+        for t in filing["filed"]:
+            print(f"filed {t['ticket']}: {t['summary']}")
+        for t in filing["failed"]:
+            print(f"FAILED {t['signature']}: {t['error']}")
+        print(f"{filing['seen']} seen, {len(filing['filed'])} filed, {len(filing['would_file'])} would file, "
+              f"{filing['deferred']} deferred, {len(filing['failed'])} failed")
+    summary = os.path.join(out_dir, "summary.md")
+    write_summary(report, filing, summary)
+    print(f"summary -> {summary}")
+    if args.print:
+        print(json.dumps(report, indent=2))
+    return 0
+
+
+def run_checks(args):
     today = dt.date.today().isoformat()
     out_dir = args.out or os.path.join(REPO, "artifacts", "upkeep", today)
     os.makedirs(out_dir, exist_ok=True)
@@ -567,9 +793,7 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
     print(f"{len(report['findings'])} finding(s) -> {os.path.relpath(path, REPO)}")
-    if args.print:
-        print(json.dumps(report, indent=2))
-    return 0
+    return report, out_dir, path
 
 
 if __name__ == "__main__":
