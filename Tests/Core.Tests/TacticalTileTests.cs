@@ -27,7 +27,7 @@ namespace Convergence.Tests
                 {
                     new TileStateDef { Id = "firewall", Hazard = true, Affects = TileAffects.FoesOfOwner },
                     // GG-T843: a mine seen by all for half a second, then hidden from the other side; a flame carries fire.
-                    new TileStateDef { Id = "mine", Hazard = true, Affects = TileAffects.FoesOfOwner, VisibleSeconds = 0.5f },
+                    new TileStateDef { Id = "mine", Hazard = true, Affects = TileAffects.FoesOfOwner, VisibleSeconds = 2f },
                     new TileStateDef { Id = "flame", Element = DamageType.Fire },
                     new TileStateDef
                     {

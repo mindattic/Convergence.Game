@@ -5640,7 +5640,7 @@
   "AbilityCurrencyCost": 1,
   "CastTime": 0.0,
   "CooldownTurns": 3,
-  "Shape": "Plus",
+  "Shape": "Cross",
   "Radius": 1,
   "Mode": "PickTile",
   "Filter": "EmptyOnly",

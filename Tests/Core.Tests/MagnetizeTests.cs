@@ -128,7 +128,8 @@ namespace Convergence.Tests
 
             Assert.That(left.Pos, Is.EqualTo(new Coord(2, 2)), "floating, it is dragged 2 tiles onto the tile");
             Assert.That(right.Pos, Is.EqualTo(new Coord(5, 2)), "rooted, it holds");
-            Assert.That(ev.OfType<StepBlockedEvent>().Any(b => b.UnitId == right.Id && b.Reason == "rooted"), Is.True);
+            // A displacement's StepBlocked names the one doing the moving (HeldFast: by ?? u), here the caster; At is the held tile.
+            Assert.That(ev.OfType<StepBlockedEvent>().Any(b => b.UnitId == mage.Id && b.At == right.Pos && b.Reason == "rooted"), Is.True);
             Assert.That(SwungTo(ev, right), Is.EqualTo(new Coord(-1, 0)));
         }
 

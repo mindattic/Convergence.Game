@@ -73,7 +73,8 @@ namespace Convergence.Tests
             Assert.That(ally.HasBuff("burning") || ally.HasBuff("hushed"), Is.False, "the ally is cleansed");
             Assert.That(ally.HasBuff("protection"), Is.True, "only debuffs flow");
             Assert.That(tank.HasBuff("burning") && tank.HasBuff("hushed"), Is.True, "the foe beside the monk takes them");
-            Assert.That(tank.Buffs.Find(b => b.Def.Id == "burning").Remaining, Is.EqualTo(3), "the time it had left comes along");
+            // Read where it lands: the action's own second of clock then ticks the time-based burn once more on the foe.
+            Assert.That(ev.OfType<BuffAppliedEvent>().Single(b => b.UnitId == tank.Id && b.BuffId == "burning").Duration, Is.EqualTo(3), "the time it had left comes along");
             var moved = ev.OfType<DebuffsRedirectedEvent>().Single();
             Assert.That((moved.FromId, moved.ToId), Is.EqualTo((ally.Id, tank.Id)));
             Assert.That(moved.BuffIds, Is.EquivalentTo(new[] { "burning", "hushed" }));

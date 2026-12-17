@@ -57,6 +57,12 @@ namespace Convergence.Tests
             return all;
         }
 
+        /// <summary>With the mage the only hero to act, a cast passes the party's turn and the clock runs on to the next foe
+        /// turn (6 s here, past the bomb's 4 s), so a test that needs the bomb still ticking after a cast brings
+        /// <paramref name="foe"/>'s turn to 1 s away first.</summary>
+        private static void FoeTurnInASecond(BattleState s, Unit foe) =>
+            s.TurnEntryOf(foe.Id).Ip = BattleConfig.BarLength - BattleEngine.TurnRatePerTick(s, foe) * BattleConfig.TicksPerSecond;
+
         private static TimelineEntry Bomb(BattleState s) => s.Timeline.SingleOrDefault(e => e.Kind == TimelineKind.Hazard && e.RuleEvent == "timebomb");
 
         /// <summary>The tiles a bomb on <paramref name="u"/> covers: its tile and the four beside it, on the board.</summary>
@@ -93,7 +99,8 @@ namespace Convergence.Tests
         [Test]
         public void Planting_queues_a_four_second_bomb_riding_the_foe()
         {
-            var (s, m, a, _) = Board();
+            var (s, m, a, b) = Board();
+            FoeTurnInASecond(s, b);
             var ev = Cast(s, m, 0, a);
             var q = ev.OfType<HazardQueuedEvent>().Single(x => x.EventId == "timebomb");
             Assert.That(q.CarrierId, Is.EqualTo(a.Id));
@@ -109,9 +116,11 @@ namespace Convergence.Tests
         [Test]
         public void The_bomb_follows_its_carrier_when_it_is_moved()
         {
-            var (s, m, a, _) = Board();
+            var (s, m, a, b) = Board();
+            FoeTurnInASecond(s, b);
             Cast(s, m, 0, a);
             a.Pos = new Coord(3, 4); // shoved
+            FoeTurnInASecond(s, b);
             var ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             var bomb = Bomb(s);
             Assume.That(bomb, Is.Not.Null, "still ticking");
@@ -143,10 +152,12 @@ namespace Convergence.Tests
         [Test]
         public void A_carrier_that_falls_drops_the_bomb_where_it_fell()
         {
-            var (s, m, a, _) = Board();
+            var (s, m, a, b) = Board();
+            FoeTurnInASecond(s, b);
             Cast(s, m, 0, a);
             var fell = a.Pos;
             a.Hp = 1;
+            FoeTurnInASecond(s, b);
             var ev = Cast(s, m, 1, a);
             Assert.That(a.Alive, Is.False);
             var bomb = Bomb(s);

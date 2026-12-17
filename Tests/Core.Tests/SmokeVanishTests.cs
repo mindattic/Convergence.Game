@@ -99,12 +99,20 @@ namespace Convergence.Tests
             var ninja = Hero(s, "knight");
             var from = ninja.Pos;
 
-            Vanish(s, ninja);
+            // With no other hero left to act the party's turn passes at once, so the foe's turn and the ninja's next turn
+            // (where it reappears) both resolve inside this command: what it was while hidden is read off the events.
+            var ev = Vanish(s, ninja);
 
-            Assert.That(ninja.Alive, Is.False, "nothing can aim at it");
-            Assert.That(s.UnitAt(from), Is.Null, "no unit on the tile it left");
-            Assert.That(s.LivingList(Team.Hero), Does.Not.Contain(ninja));
-            Assert.That(s.Phase, Is.Not.EqualTo(BattlePhase.Defeat), "the party's only hero is hiding, not fallen");
+            int gone = ev.FindIndex(e => e is VanishedEvent), back = ev.FindIndex(e => e is ReappearedEvent);
+            Assert.That(gone, Is.GreaterThanOrEqualTo(0));
+            Assert.That(back, Is.GreaterThan(gone), "it stays hidden until its next turn");
+            var hidden = ev.GetRange(gone, back - gone);
+            Assert.That(hidden.OfType<TurnStartedEvent>().Any(t => t.UnitId != ninja.Id), Is.True, "the foe took its turn while the ninja hid");
+            Assert.That(hidden.OfType<DamagedEvent>().Any(d => d.TargetId == ninja.Id), Is.False, "nothing can aim at it");
+            Assert.That(hidden.OfType<BattleEndedEvent>(), Is.Empty, "the party's only hero is hiding, not fallen");
+            Assert.That(s.Phase, Is.Not.EqualTo(BattlePhase.Defeat));
+            Assert.That(ninja.Alive && ninja.OnBoard, Is.True);
+            Assert.That(ninja.Pos, Is.Not.EqualTo(from));
         }
 
         [Test]
@@ -171,6 +179,10 @@ namespace Convergence.Tests
 
             Assert.That(RegionBoard.ObscuredAim(s, tank, mage), Is.EqualTo(0.6f), "a foe aiming at the mage in the smoke is Blind");
             Assert.That(RegionBoard.ObscuredAim(s, mage, tank), Is.EqualTo(1f), "the party's own smoke never fouls the party");
+            // An ability spends the bar, not the turn (GG-T3340), so the ninja stays hidden while the mage still has its
+            // action; the mage gives the turn up and the ninja reappears on its next turn, clear of the cloud.
+            BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
+            Assert.That(ninja.OnBoard, Is.True, "back on the board");
             Assert.That(RegionBoard.ObscuredAim(s, tank, ninja), Is.EqualTo(1f), "the ninja stands clear now");
             tank.Buffs.Add(new BuffInstance { Def = s.Content.Buffs["blinded"], Remaining = 2 });
             Assert.That(RegionBoard.ObscuredAim(s, tank, mage), Is.EqualTo(1f), "never stacked on a real Blind");

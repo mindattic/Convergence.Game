@@ -94,7 +94,7 @@ namespace Convergence.Tests
             Assert.That(a.Kind, Is.EqualTo(AbilityKind.Skill));
             Assert.That(a.Mode, Is.EqualTo(TargetMode.PickTile));
             Assert.That(a.Filter, Is.EqualTo(TargetFilter.EmptyOnly));
-            Assert.That(a.Shape, Is.EqualTo(TargetShape.Plus));
+            Assert.That(a.Shape, Is.EqualTo(TargetShape.Cross));
             Assert.That(a.Radius, Is.EqualTo(1));
             Assert.That(a.BaseDamage, Is.EqualTo(0));
             Assert.That(a.RuleEffects.Any(fx => fx.Kind == RuleEffectKind.MarkTiles && fx.Area == RuleArea.EventTiles && fx.State == "oil"), Is.True);
