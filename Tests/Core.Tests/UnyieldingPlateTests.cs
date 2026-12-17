@@ -138,10 +138,11 @@ namespace Convergence.Tests
         [Test]
         public void Validation_wants_a_plate_under_unyielding_and_a_foe_for_a_shatter()
         {
+            // Since the walls model (f818a61b) Unyielding belongs to a wall, so "unyielding with no plate" can't be written;
+            // a shatter still needs a foe to aim at.
             var db = Unyielding(plate: 0);
             db.Abilities["sunder"].Filter = TargetFilter.AllyOnly;
             var p = ContentLoader.Validate(db).Where(x => x.Contains("GG-T2069")).ToList();
-            Assert.That(p.Any(x => x.StartsWith("class goblin")), Is.True);
             Assert.That(p.Any(x => x.StartsWith("ability sunder")), Is.True);
             Assert.That(ContentLoader.Validate(Real).Where(x => x.Contains("GG-T2069")), Is.Empty);
         }

@@ -36,7 +36,9 @@ namespace Convergence.Tests
         private static (BattleState s, Unit gob) Setup(bool unyieldingFront = false)
         {
             var (s, _) = Battle(Cup(unyieldingFront), Stage(("goblin", 2, 3), ("tank", 0, 0)), ("knight", 2, 4), ("mage", 2, 0), ("cleric", 5, 3));
-            return (s, s.Units.First(u => u.Def.Id == "goblin" && u.Alive));
+            var gob = s.Units.First(u => u.Def.Id == "goblin" && u.Alive);
+            gob.Facing = new Coord(0, 1); // walls are read against facing: front (0,1), left (1,0)
+            return (s, gob);
         }
 
         private static List<BattleEvent> Use(BattleState s, Unit gob, string hero, string ability)
