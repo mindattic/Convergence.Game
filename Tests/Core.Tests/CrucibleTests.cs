@@ -152,7 +152,7 @@ namespace Convergence.Tests
 
         /// <summary>A Crucible battle ended with a given haul — the meta rules don't care how it played out.</summary>
         private static BattleState Ended(ContentDb c, SaveData s, BattlePhase phase, int wave, int coins, int xp, string item,
-            TurnMode mode = TurnMode.PartyWindow)
+            TurnMode mode = TurnModes.Default)
         {
             var st = Crucible.Generate(c, s, 42);
             var b = BattleEngine.Create(c, BattleFactory.Build(c, s, st, 42, profileTurnMode: mode), new List<BattleEvent>());
@@ -194,7 +194,7 @@ namespace Convergence.Tests
             Assert.That(s.Bestiary["slime00"].Defeated, Is.EqualTo(4));
             Assert.That(rep.CrucibleWaves, Is.EqualTo(4));
             Assert.That(rep.CrucibleNewBest, Is.True);
-            Assert.That(s.Crucible.Best, Is.EqualTo(4));
+            Assert.That(s.Crucible.BestFor(TurnModes.Default), Is.EqualTo(4));
             Assert.That(s.Crucible.Runs, Is.EqualTo(1));
 
             // The same ending outside the Crucible keeps nothing but hard-won XP (the exception is Crucible-only).
@@ -217,7 +217,7 @@ namespace Convergence.Tests
             Assert.That(rep.CrucibleWaves, Is.EqualTo(2));
             Assert.That(rep.CrucibleNewBest, Is.False);
             Assert.That(rep.CrucibleBest, Is.EqualTo(7));
-            Assert.That(s.Crucible.Best, Is.EqualTo(7));
+            Assert.That(s.Crucible.BestFor(TurnModes.Default), Is.EqualTo(7));
             Assert.That(s.Crucible.Runs, Is.EqualTo(2));
             Assert.That(s.Crucible.TotalWaves, Is.EqualTo(9));
         }
@@ -229,9 +229,9 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Cru");
             BattleFactory.Commit(c, s, Ended(c, s, BattlePhase.Defeat, 5, 400, 10, "healing_potion"));
-            Assert.That(s.Crucible.BestGold, Is.EqualTo(400));
+            Assert.That(s.Crucible.BestGoldFor(TurnModes.Default), Is.EqualTo(400));
             BattleFactory.Commit(c, s, Ended(c, s, BattlePhase.Retreated, 2, 90, 10, "healing_potion"));
-            Assert.That(s.Crucible.BestGold, Is.EqualTo(400));
+            Assert.That(s.Crucible.BestGoldFor(TurnModes.Default), Is.EqualTo(400));
         }
 
         /// <summary>GG-T945 (§2.13.1): a Crucible run plays the save's resolved turn mode like any battle (the lock, else the
@@ -256,31 +256,30 @@ namespace Convergence.Tests
         {
             var c = Real;
             var s = Progression.NewGame(c, "Cru");
-            var pw = BattleFactory.Commit(c, s, Ended(c, s, BattlePhase.Defeat, 7, 400, 10, "healing_potion"));
-            Assert.That(pw.CrucibleMode, Is.EqualTo(TurnMode.PartyWindow));
-            Assert.That(pw.CrucibleBestGold, Is.EqualTo(400));
-            Assert.That(s.Crucible.ByMode, Is.Null, "a PartyWindow run leaves the save's shape as it was");
+            // An older save's record from the retired PartyWindow mode (GG-T2445: no run plays it now) stays in Best/BestGold.
+            s.Crucible.Record(TurnMode.PartyWindow, 7, 400);
+            Assert.That(s.Crucible.ByMode, Is.Null, "a PartyWindow record leaves the save's shape as it was");
 
-            var a = BattleFactory.Commit(c, s, Ended(c, s, BattlePhase.Defeat, 3, 100, 10, "healing_potion", TurnMode.AnyHeroEveryTurn));
-            Assert.That(a.CrucibleMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn));
+            var a = BattleFactory.Commit(c, s, Ended(c, s, BattlePhase.Defeat, 3, 100, 10, "healing_potion"));
+            Assert.That(a.CrucibleMode, Is.EqualTo(TurnModes.Default));
             Assert.That(a.CrucibleNewBest, Is.True, "3 waves is the mode's first record, though PartyWindow's is 7");
             Assert.That(a.CrucibleBest, Is.EqualTo(3));
             Assert.That(a.CrucibleBestGold, Is.EqualTo(100));
             Assert.That(s.Crucible.Best, Is.EqualTo(7), "PartyWindow's record untouched");
             Assert.That(s.Crucible.BestGold, Is.EqualTo(400));
-            Assert.That(s.Crucible.BestFor(TurnMode.AnyHeroEveryTurn), Is.EqualTo(3));
-            Assert.That(s.Crucible.BestGoldFor(TurnMode.AnyHeroEveryTurn), Is.EqualTo(100));
+            Assert.That(s.Crucible.BestFor(TurnModes.Default), Is.EqualTo(3));
+            Assert.That(s.Crucible.BestGoldFor(TurnModes.Default), Is.EqualTo(100));
             Assert.That(s.Crucible.Runs, Is.EqualTo(2));
             Assert.That(s.Crucible.TotalWaves, Is.EqualTo(10));
 
-            var a2 = BattleFactory.Commit(c, s, Ended(c, s, BattlePhase.Retreated, 2, 50, 10, "healing_potion", TurnMode.AnyHeroEveryTurn));
+            var a2 = BattleFactory.Commit(c, s, Ended(c, s, BattlePhase.Retreated, 2, 50, 10, "healing_potion"));
             Assert.That(a2.CrucibleNewBest, Is.False);
             Assert.That(a2.CrucibleBest, Is.EqualTo(3));
             Assert.That(a2.CrucibleBestGold, Is.EqualTo(100), "a poorer run never lowers the mode's best haul");
 
-            var pw2 = BattleFactory.Commit(c, s, Ended(c, s, BattlePhase.Defeat, 5, 10, 10, "healing_potion"));
-            Assert.That(pw2.CrucibleNewBest, Is.False, "5 waves beats Any hero's 3 but not PartyWindow's 7");
-            Assert.That(pw2.CrucibleBest, Is.EqualTo(7));
+            var a3 = BattleFactory.Commit(c, s, Ended(c, s, BattlePhase.Defeat, 5, 10, 10, "healing_potion"));
+            Assert.That(a3.CrucibleNewBest, Is.True, "5 beats Mode A's 3; PartyWindow's 7 is its own record");
+            Assert.That(s.Crucible.Best, Is.EqualTo(7));
             Assert.That(s.Crucible.BestFor(TurnMode.UnmovedThisRound), Is.EqualTo(0), "a mode never run has no record");
         }
 
@@ -417,7 +416,7 @@ namespace Convergence.Tests
             Assert.That(s.Gold, Is.GreaterThanOrEqualTo(gold + coins));
             Assert.That(rep.XpEach, Is.EqualTo(xp));
             Assert.That(xp, Is.GreaterThan(0));
-            Assert.That(s.Crucible.Best, Is.EqualTo(rep.CrucibleWaves));
+            Assert.That(s.Crucible.BestFor(rep.CrucibleMode), Is.EqualTo(rep.CrucibleWaves));
             foreach (var id in s.Party) Assert.That(s.Hero(id).Hp, Is.EqualTo(0));
             Assert.That(s.HighestClearedStage, Is.EqualTo(level - 1));
         }
