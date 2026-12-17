@@ -375,7 +375,7 @@ namespace Convergence.App
         {
             var w = Weights(pos - centre);
             if (w.O > 0.8f) return Fg;
-            return statColors[w.A >= w.B ? w.K : (w.K + 1) % 6];
+            return statColors[w.A >= w.B - 1e-5f ? w.K : (w.K + 1) % 6];
         }
 
         private Color PassiveColor(SkillHexNodeDef node)

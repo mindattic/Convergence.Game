@@ -10,7 +10,7 @@ namespace Convergence.Tests
     /// SkillHexView colours it by), so an INT-wedge move hits with INT and a STR-wedge move with STR.</summary>
     public class SkillHexPowerStatTests
     {
-        [TestCase("shock_wave", "INT")]
+        [TestCase("engineer_overclock", "INT")] // shock_wave sits exactly on the INT/VIT line, so it takes the wedge's first corner
         [TestCase("cleave", "STR")]
         [TestCase("speedster_blitz", "SPD")]
         [TestCase("ninja_fang", "AGI")]

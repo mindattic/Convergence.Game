@@ -126,7 +126,9 @@ namespace Convergence.Core.Content
             double det = cax * cby - cay * cbx, x = vx / hex.Radius, y = vy / hex.Radius;
             double wa = Math.Max(0, (x * cby - y * cbx) / det), wb = Math.Max(0, (cax * y - cay * x) / det);
             if (Math.Max(0, 1 - wa - wb) > CentreWeight) return null;
-            return stats[wa >= wb ? k : (k + 1) % 6]?.Id;
+            // A point on the line between two corners (weights equal but for float noise) takes the wedge's first corner, so
+            // the same board gives the same stat on every platform and in SkillHexView.
+            return stats[wa >= wb - 1e-9 ? k : (k + 1) % 6]?.Id;
         }
 
         /// <summary>GG-T2968: sets every placed ability's <see cref="AbilityDef.PowerStat"/> to its <see cref="HomeStat"/>

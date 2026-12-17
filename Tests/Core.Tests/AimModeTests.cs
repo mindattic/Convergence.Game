@@ -87,7 +87,7 @@ namespace Convergence.Tests
         [Test]
         public void Direction_tiles_are_the_four_neighbours_past_the_footprint()
         {
-            var s = Setup("sweep", (3, 4), ("tank", 0, 0), ("boss", 4, 0));
+            var s = Setup("sweep", (3, 4), ("tank", 0, 0), ("boss", 2, 0));
             var knight = Hero(s, "knight");
             Assert.That(TargetResolver.DirectionTile(knight, Coord.Up), Is.EqualTo(new Coord(3, 3)));
             Assert.That(TargetResolver.DirectionTile(knight, Coord.Right), Is.EqualTo(new Coord(4, 4)));
