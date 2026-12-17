@@ -45,6 +45,7 @@ namespace Convergence.App
                 if (State.UnitById(id) is Unit u && u.RuleBreak != RuleBreak.None && u.BountyId == null) { boss = true; break; }
             if (!boss) return;
             bossMusic = true;
+            App.Audio.Sfx("battle.boss"); // GG-T2901: the boss's entrance roar, once, as its music takes over
             var camp = App.Content.Campaign;
             string track = global::Convergence.Meta.Story.EndingStage(App.Content) == stageId ? App.Playlist.Moment(camp, MusicPlaylist.FinalBoss) : null;
             track ??= App.Playlist.Moment(camp, MusicPlaylist.Boss);

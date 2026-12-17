@@ -18,7 +18,8 @@ SPECIAL = {"ui.back": "ui-click-00", "battle.move": "battle-move-00", "battle.hi
            # Audio.Cue shares files between cues (GG-T2891)
            "battle.order.rally": "battle-warcry-00", "battle.order.hold": "battle-clang-00",
            "battle.order.focus": "battle-taunt-00", "battle.order.regroup": "battle-whoosh-00",
-           "battle.order.refused": "ui-error-00", "battle.focus.mark": "battle-pincer-00",
+           "battle.order.refused": "ui-error-00",
+           # battle.focus.mark has its own CC0 files since GG-T2901 (battle-focus-mark-NN)
            "battle.focus.clear": "battle-fizzle-00", "battle.slosh": "alchemist-slosh-00",
            "battle.squish": "slime-squish-00", "battle.vomit": "slime-vomit-00"}
 

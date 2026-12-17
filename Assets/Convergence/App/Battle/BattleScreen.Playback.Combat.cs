@@ -310,7 +310,17 @@ namespace Convergence.App
             if (!board.Units.TryGetValue(d.UnitId, out var v)) yield break;
             var du = State.UnitById(d.UnitId);
             if (du != null) Feed(UiText.Get("combat/feed-defeated", ("name", du.Name)), du.IsHero ? Palette.Vfx.HeroDown : Palette.Gold);
-            App.Audio.Sfx("battle.death");
+            // GG-T2901: a fallen hero thuds (battle.ko) instead of the foe's death cry; the last hero to fall adds the wipe.
+            if (du != null && du.IsHero)
+            {
+                App.Audio.Sfx("battle.ko");
+                // Playback's own board, not the end State: in a chain only the last hero's fall is the wipe.
+                bool anyStanding = false;
+                foreach (var kv in board.Units)
+                    if (kv.Key != du.Id && !kv.Value.Dead && State.UnitById(kv.Key) is Unit o && o.IsHero) { anyStanding = true; break; }
+                if (!anyStanding) App.Audio.Sfx("battle.wipe");
+            }
+            else App.Audio.Sfx("battle.death");
             // GridGame2026's death-portrait dissolve (GG-T96): the token goes at once and the unit's whole,
             // uncropped artwork takes its place over the board, shuddering, shrinking and fading on its own —
             // playback carries straight on (loot burst, the next kill in the chain) while it plays out.

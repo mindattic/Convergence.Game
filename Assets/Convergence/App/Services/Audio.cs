@@ -442,7 +442,9 @@ namespace Convergence.App
         /// random-pick pool (GG-T2908): it plays a random <c>&lt;stem&gt;-NN</c> that exists (see <see cref="Pick"/>),
         /// so a tools/sfx_import.py import of more variants needs no code change. The exceptions are cues that share
         /// another cue's files and typed hits (battle.hit.&lt;type&gt;), which fall back to the generic hits. Keep game
-        /// code speaking in cues, not filenames.</summary>
+        /// code speaking in cues, not filenames. GG-T2901's battle-flow cues (battle.turn, .wave, .boss, .victory, .defeat,
+        /// .wipe, .crit, .ko, .revive, .pincer, .focus.mark) are CC0 files named by the rule, so they need no case here;
+        /// battle.focus.mark has its own files now instead of borrowing battle.pincer's (sources: tools/sfx_src/SOURCES.md).</summary>
         private string Cue(string key)
         {
             switch (key)
@@ -453,7 +455,6 @@ namespace Convergence.App
                 case "battle.order.focus": return Pick(StemOf("battle.taunt"));
                 case "battle.order.regroup": return Pick(StemOf("battle.whoosh"));
                 case "battle.order.refused": return Pick(StemOf("ui.error"));
-                case "battle.focus.mark": return Pick(StemOf("battle.pincer"));
                 case "battle.focus.clear": return Pick(StemOf("battle.fizzle"));
                 case "battle.slosh": return Pick(AssetNames.Stem("alchemist", "slosh")); // GG-T2891: the existing alchemist/slime files
                 case "battle.squish": return Pick(AssetNames.Stem("slime", "squish"));

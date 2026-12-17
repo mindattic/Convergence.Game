@@ -321,7 +321,7 @@ namespace Convergence.App
             if (v.Dead) { board.UnitLayer.Add(v.Root); v.Dead = false; }
             board.Place(v, rv.At);
             v.SetHp(rv.Hp, u.MaxHp);
-            App.Audio.Sfx("battle.heal");
+            App.Audio.Sfx("battle.revive"); // GG-T2901: its own rising chime, not the plain heal
             yield return Tween.Run(Timing.Emphasis, k => { v.Root.style.opacity = k; v.Root.style.scale = new Scale(Vector2.one * (0.6f + 0.4f * k)); });
             yield return FloatText(u.Id, CombatTextKind.Heal, UiText.Get("callout/revived"), 0.2f, 0.6f);
         }
