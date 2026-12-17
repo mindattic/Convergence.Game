@@ -689,6 +689,11 @@ namespace Convergence.Meta
         public RoadMajor Major(string key) =>
             string.IsNullOrEmpty(key) ? null : Majors.Find(m => IdMatch.Same(m.Key, key));
 
+        /// <summary><see cref="CanMove(string, string, Func{string, bool}, Func{string, bool})"/> against this save: dots this
+        /// party has won, and a major passed once its checkpoint anchor is (the walk and the travel screen share it).</summary>
+        public bool CanMove(ContentDb c, SaveData s, ThemeDef region, string from, string to) =>
+            CanMove(from, to, Passed(s), key => Major(key) is RoadMajor m && Progression.IsPassed(c, s, region, Checkpoints.Anchor(region, m.Entry)));
+
         /// <summary>The party may step from <paramref name="from"/> to <paramref name="to"/>: adjacent positions only; back is
         /// always open; forward needs the spot it leaves passable: the start always, a dot by <see cref="CanPass"/>
         /// (<paramref name="won"/> by dot id), a Settlement always, a Battle once <paramref name="majorPassed"/> (by key) says
@@ -727,8 +732,7 @@ namespace Convergence.Meta
             var road = Build(c, s, regionId);
             var st = State(s, region.Id);
             string from = road.PositionIndex(st.At) == -2 ? "" : st.At;
-            if (!road.CanMove(from, to, road.Passed(s),
-                    key => road.Major(key) is RoadMajor m && Progression.IsPassed(c, s, region, Checkpoints.Anchor(region, m.Entry))))
+            if (!road.CanMove(c, s, region, from, to))
                 return Result.Fail(c.Ui("travel/road-closed"));
 
             var positions = road.Positions();
