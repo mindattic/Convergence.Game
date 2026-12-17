@@ -1,0 +1,140 @@
+# Balance targets
+
+Status: **Adopted design**, GG-T3091 (with GG-T3086 to GG-T3093, the balance loop). The owner delegates design calls:
+each target below says why. This file says what "balanced" means as numbers that can be checked. It does not change
+any content. `tools/balance_report.py` (GG-T3092) computes every metric here from BalanceSim runs (GG-T3089, GG-T3090)
+and player Telemetry sessions, and marks each one in or out of band; `tools/balance_fit.py` (GG-T3093) proposes
+content changes that bring the out-of-band ones back in. The events the metrics are built from are in
+[BALANCE_DATA.md](BALANCE_DATA.md) (GG-T3086).
+
+The golden rule still stands: good gameplay is hand-tuned feel in test rooms. These targets catch drift across the
+whole campaign (a region that over-levels the party, a gold wall, a Guardian that wins nine times in ten). They do not
+replace playing the fight. When a target and the feel of a fight disagree, the fight wins, and this file is amended
+with the reason.
+
+## 1. Conditions every target is measured under
+
+| Condition | Value | Why |
+|---|---|---|
+| Monetization | **Off.** The product's monetization switch (GG-T3055) is off; until that switch lands, `Features.DiamondStore = false`. No Diamond pack, IAP, offer, season pass or paywall is bought or granted. A Diamond price paid with gold counts as gold spent. | Both products ship with monetization off (owner 2026-12-15). The game must balance fully without it, so no metric may lean on a real-money path. |
+| Difficulty | **10 (Intended)** for every target. Level 5 is a spot check only: it must be at least as easy on every metric. | Level 10 is the designed game (BIBLE 22.9); lower levels only soften it. |
+| Storyline | `cdos` (Fall of Somnolith) from a fresh save; `cdos-demo` (Prologue) from each chapter's preset. | The two products are balanced separately: the full game on a carried save, the Prologue on presets (DEMO.md 3.1). |
+| Profiles | `steady` is the designed player. `casual` (spends late, retries less) and `greedy` (spends everything, retries more) bound it (GG-T3090). | One target band, tested from both sides: the casual floor must still progress, the greedy ceiling must not run away. |
+| Sample | At least 20 seeds per profile for sim runs; a band's win rate needs at least 100 battles before it is marked. Fewer, and the report marks it "too few" rather than in or out. | Enough samples that one unlucky seed cannot move a verdict. |
+| Sources | Sim runs (`source=sim`) for every metric but minutes. Minutes come from player and playtest sessions (`source=player`). Bot runs (`source=bot`) are reported but never decide a verdict. | A sim has no wall clock and plays without reading; a bot plays the real build but not like a person. |
+
+**Shared terms.** *Party level* is the active party's average hero level, rounded (`Progression.PartyLevel`). *Band
+start* of region *n* is `5(n-1)+1` (REGIONS.md rule 7: 1, 6, 11, 16, 21, 26, 31, 36). A *first try* is the first
+`stage.result` for a stage on that save. A *replay* is any battle on a stage already won, or a road grind space fought
+again after its first clear.
+
+## 2. Arrival level per region
+
+| Metric | Target (steady) | Casual / greedy | Why |
+|---|---|---|---|
+| Party level on the first `stage.result` of a region's stage 1 | band start, within **-1 / +1** | casual no lower than band start -2; greedy no higher than band start +2 | Every campaign stage's foes are fixed at `LevelOverride` = region start + list position / 2 (GG-T2915). Foe stats scale by about 1.07 per level of difference, so -2 is about 13% harder and +2 about 13% easier: past that the fight the stage was tuned for is not the one being played. |
+| Party level when the region's stage 10 is won | band end (band start + 4), within **-1 / +1** | same as above | The Guardian sits at band end. A party that reaches it under-levelled hits a wall; one well over it skips the region's hardest fight. |
+| Final party level (after `cathedral-03`) | **38 to 42** | casual 36+; greedy 43 at most | REGIONS.md rule 7: the game ends near level 40. |
+
+The XP curve, not the stage list, is what moves these: XP per kill, `XpToNext` and the road's grind spaces. Region 1
+counts from the vault (level 1) and has no arrival check.
+
+## 3. First-try win rate per stage band
+
+Bands follow REGIONS.md's layout: every region has an opening, a middle with a mid-region boss (a named stage, e.g.
+`swamp-03`), and a Guardian at stage 10.
+
+| Band | Stages | First-try win rate (steady) | Why |
+|---|---|---|---|
+| Opening | stages 1 to 4 of each region | **85% to 95%** | The player is meeting a new biome and new foes; losing here teaches nothing yet. Not 100%: a fight that can never be lost is not a fight. |
+| Middle | stages 5 to 9, not a boss | **75% to 90%** | The region's foes are known now; some losses come from not preparing. |
+| Mid-region boss | the stages REGIONS.md names as mid-region | **60% to 80%** | A boss tests what the region taught (prepare or brute force: every foe has a preparable counter). |
+| Guardian | stage 10 of each region | **50% to 70%** | The region's exam. A first loss is expected often enough that the counter is worth finding; a second try with the counter, or a level more, should win (section 5). |
+| Final battle | `cathedral-03` | **45% to 65%** | The game's hardest fight, at the top of the curve. |
+
+Casual may sit up to 10 points under each band and greedy up to 10 points over it. A band whose win rate is above its
+top is out of band too: the fight is not asking anything. Region 1's opening is also held to **no wipe on stages 1 and
+2** for every profile, since the tutorial runs there.
+
+**Retry check:** for every Guardian and boss, at least **90%** of first-try losses are won within two more tries by
+the same profile, without a replay of another stage in between. *Why:* losing should teach, and gear is fixed at
+battle start, so the second try's change is the player's preparation, not grinding.
+
+## 4. Minutes
+
+Battles are 2 to 5 minutes and sessions 20 to 30 (SPEC.md, the play-anywhere pillar). Minutes are wall clock from
+player sessions, from the first event of a stage (or chapter) to its `stage.result` win, including road spaces,
+settlements, camp and story between them; menus left idle for more than 2 minutes do not count.
+
+| Metric | Target | Why |
+|---|---|---|
+| One stage battle (median) | **2 to 5 min**, median about 3.5 | SPEC.md's session shape: one battle fits a bus stop. |
+| One region, stage 1 to the Guardian win (median) | **60 to 90 min**; region 1 up to **100** | Ten battles plus the road, a settlement and two camps: two to four sessions per region. Region 1 carries the tutorial. |
+| Whole campaign (median) | **8 to 12 hours** | Eight regions at the band above. Long enough to earn a one-time price, short enough to finish in a few weeks of sessions. |
+| No region | more than **1.5x** the median region | One slow region (too many grind spaces, too long a road) is a pacing hole even if the total is fine. |
+
+### Prologue chapters
+
+| Chapter (DEMO.md 3) | Minutes (median) | First-try win rate | Why |
+|---|---|---|---|
+| 1 The Tithe Moors | **3 to 5** | 90%+ | First contact; the tutorial runs here. |
+| 2 The Reddenwood | **3 to 5** | 90%+ | Town, shop and forge: the fight is the short part. |
+| 3 The Lantern Road | **4 to 6** | 70% to 85% | The Oni needs the hire and the Skill Hex node (DEMO.md 4.1). |
+| 4 The Arkgrave | **3 to 5** | 75% to 90% | The Camp Kit is the point: skipping it should lose. |
+| 5 The Ember Reach | **4 to 6** | 55% to 75% | The demo's hardest fight, by design. |
+| 6 Halcyon | **3 to 5** | 90%+ | The power fantasy ending. |
+| **Total**, cards and buy page included | **22 to 28** | | DEMO.md: 28 as authored, about 22 for a player who skips every card. Inside the 30-minute promise with room for one retry. |
+
+A lost Prologue battle retries at full HP (DEMO.md 4), so a chapter's minutes include its retries.
+
+## 5. Replays to keep level
+
+| Metric | Target | Why |
+|---|---|---|
+| Replays per region needed to meet the next region's arrival level (section 2) | **at most 1** for steady and casual; **0** expected for greedy | The road and the ten stages should carry the party through the band on their own. One replay (or one extra grind space) is fine for a player who fell behind; needing more is grinding, which the play-anywhere pillar rules out. |
+| Replays before a Guardian win | **at most 1** | The counter, not levels, should win a Guardian (prepare or brute force). |
+| Whole campaign | **at most 8** replays for steady | One per region at most, and most regions need none. |
+
+Replays a profile chooses for loot (greedy) are counted but do not fail the target; only the replays the profile
+needed to reach the arrival level do. BalanceSim's profiles tag which replays were for level (GG-T3090).
+
+## 6. Gear tier affordable
+
+A *gear tier* is the armor set ladder in `armorsets.json` (twenty sets, each with a `Level`, 1 to 40) and the weapon
+step that matches it (the Forge's Apprentice, Journeyman and Master recipes, and the Merchant's Common stock). A tier
+*opens* when the party level reaches its set's `Level` and its recipe is open (BIBLE 25.0.6 and 25.12.2).
+
+| Metric | Target (steady) | Why |
+|---|---|---|
+| Stages from a tier opening to the first piece of it bought or forged | **at most 3** | New gear is the reward for a new level; waiting a whole region for it breaks the climb. |
+| Stages from a tier opening to a full five-piece set for one hero | **at most 8** | One full set per tier gives the set bonus inside the region it belongs to. |
+| Gold short at the moment a tier opens | none: the bank holds the first piece's **gold** cost (forge gold or Merchant price) at most **2 stages** after it opens | When a piece is late, it should be late for its materials (an enemy to hunt), never for gold. |
+| Weapon upgrade | each active hero's weapon is no more than **one tier** behind the party's armor tier at every Guardian | A hero on a starter weapon at the Guardian is a gear wall the player did not see coming. |
+
+Casual may take up to 2 more stages on each count; greedy should be inside steady's numbers.
+
+## 7. Gold is never the wall
+
+Gold is a sink and a choice, never what stops progress. Materials, levels and preparation are the gates.
+
+| Metric | Target | Why |
+|---|---|---|
+| Purchases and crafts the profile wanted but skipped, by reason | gold-blocked skips are **at most 10%** of all skips; the rest are materials, tier or bag | If gold is the reason most of the time, gold is the wall. |
+| Gold at every stage start, after repairs | always covers **repairing the party and one potion per hero** | A player must never enter a fight under-repaired or with no potion because the bank is empty. |
+| Gold after a wipe | the next try's repairs and potions are still affordable (wipe, then `gold.spent`) | Losing teaches; it must not also bankrupt. |
+| Gold bank at each Guardian | between **0.5x and 3x** the cost of the region's newest set piece | Under 0.5x is a wall; over 3x means gold has stopped being a choice (nothing worth buying). |
+| Share of gold from replays | **at most 15%** of gold earned per region | Gold should come from the road and first clears, not farming. |
+| Summon Circle | one hire per region is affordable by its last stage without skipping a tier piece | Hiring is a real choice, not one that costs the party its gear. |
+
+Diamond prices paid in gold (Features.DiamondStore off) are part of gold spent and count against these numbers like
+any other price.
+
+## 8. How the report reads these
+
+`balance_report.py` writes one row per metric per profile per region (and per Prologue chapter): the measured value,
+the band, and **in**, **out** (with the side: low or high) or **too few**. A run passes when every steady row is in
+band and no casual or greedy row is outside its wider band. Out-of-band rows are what `balance_fit.py` works on; the
+knobs it may turn are BalanceSim's overrides (enemy HP and strike, gold rewards, XP rewards and `XpToNext`, shop price
+tiers, GG-T3090), never these targets.
+
+Changing a target is a design change: amend this file with the new number, the date and why.
