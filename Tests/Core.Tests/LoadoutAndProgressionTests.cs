@@ -294,31 +294,6 @@ namespace Convergence.Tests
             Assert.That(Equipment.Candidates(c, s, EquipmentSlot.Weapon, cleric).Select(i => i.Id), Does.Not.Contain(sword.Id));
         }
 
-        /// <summary>GG-T52: a save written before gear gating existed may already have a hero wearing something
-        /// their class isn't nominally trained for; migration must grandfather the proficiency in rather than
-        /// strip the gear out from under a returning player.</summary>
-        [Test]
-        public void SaveMigrations_grandfathers_a_proficiency_for_already_equipped_gear()
-        {
-            var c = Real;
-            var s = Progression.NewGame(c, "Prof4");
-            var cleric = s.Hero("cleric");
-            var sword = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon && i.WeaponClass == WeaponClass.Martial);
-            var plate = c.Items.Values.First(i => i.Slot == EquipmentSlot.Torso && i.ArmorWeight == ArmorWeight.Heavy);
-            // Simulate a pre-GG-T52 save: gear equipped directly, bypassing today's Equipment.Equip gate.
-            cleric.WeaponId = sword.Id;
-            cleric.Armor[EquipmentSlot.Torso] = new EquippedArmor { ItemId = plate.Id };
-            Assert.That(Equipment.ProficiencyGate(c, cleric, sword), Is.Not.Null);
-            Assert.That(Equipment.ProficiencyGate(c, cleric, plate), Is.Not.Null);
-
-            SaveSync.Sync(s, c);
-
-            Assert.That(cleric.Known, Does.Contain("martial_weapons_proficiency"));
-            Assert.That(cleric.Known, Does.Contain("heavy_armor_proficiency"));
-            Assert.That(Equipment.ProficiencyGate(c, cleric, sword), Is.Null);
-            Assert.That(Equipment.ProficiencyGate(c, cleric, plate), Is.Null);
-        }
-
         [Test]
         public void SaveMigrations_without_content_skips_the_grandfather_clause_instead_of_throwing()
         {

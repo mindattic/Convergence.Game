@@ -215,10 +215,10 @@ namespace Convergence.Tests
             Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins at A splice-cutter"));
         }
 
-        /// <summary>GG-T537: a save from before vendors joined on stage clears gets every vendor whose entry it is past on
-        /// load, with those scenes taken as told; GG-T2741: a current save past a beat's region entry (a later stage
-        /// cleared) gets the vendor too, while one whose entry still lies ahead waits for it; nobody met under the old
-        /// triggers leaves.</summary>
+        /// <summary>GG-T537: a save gets every vendor whose entry it is past on load; GG-T2741: a current save past a
+        /// beat's region entry (a later stage cleared) gets the vendor too, while one whose entry still lies ahead waits
+        /// for it; nobody met under the old triggers leaves. Marking the passed scenes told ran only for saves older than
+        /// version 12, and pre-release saves of another version are refused (owner 2026-12-17, GG-T3451).</summary>
         [Test]
         public void Saves_past_a_vendor_beat_get_the_vendor_on_load()
         {
@@ -229,8 +229,7 @@ namespace Convergence.Tests
             SaveSync.Sync(old, Real);
             Assert.That(Npcs.Where(n => CampNpcs.Joined(old, n)), Is.EquivalentTo(new[] { CampNpcs.Merchant, CampNpcs.Innkeeper, CampNpcs.Blacksmith, CampNpcs.Alchemist }),
                 "the Innkeeper and Blacksmith arrive; the early Alchemist stays");
-            Assert.That(old.SeenDialogues, Does.Contain("greenvalley_smith").And.Contain("greenvalley_after_first"));
-            Assert.That(DialogueRunner.PendingVendorBeat(Real, old), Is.Null, "no run of join scenes at the next Camp");
+            Assert.That(DialogueRunner.PendingVendorBeat(Real, old), Is.Null, "GG-T2741: no scene auto-plays; the entries hold them");
 
             var current = Progression.NewGame(Real, "Now");
             SaveSync.Sync(current, Real);
