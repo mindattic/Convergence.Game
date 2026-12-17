@@ -63,7 +63,27 @@ namespace Convergence.App
         public static void OfferStore(string why)
         {
             GameApp.I.Audio.Sfx("ui.error");
-            Confirm.Show($"{why}\nOpen the {ShardText.Store}?", ShardText.Store, Open);
+            Confirm.Show(UiText.Get("store/offer-open", ("why", why), ("store", ShardText.Store)), ShardText.Store, Open);
+        }
+
+        /// <summary>Starts buying <paramref name="product"/> unless a purchase is already under way: marks it in flight (the
+        /// lockout every store screen honours, GG-T470), redraws the caller, and hands the answer to
+        /// <paramref name="answer"/> once the store replies.</summary>
+        public static void Buy(IDiamondStore store, StoreProduct product, Action refresh, Action<PurchaseResult> answer)
+        {
+            if (InFlight != null) return;
+            InFlight = product.Id;
+            GameApp.I.Audio.Sfx("ui.select");
+            refresh?.Invoke();
+            store.Purchase(GameApp.I.Content, GameApp.I.Save, product, r => { InFlight = null; answer?.Invoke(r); });
+        }
+
+        /// <summary>A purchase answer's toast and sound, shared by every store screen: a chime when it went through, a soft
+        /// tick for one pending or cancelled, an error otherwise.</summary>
+        public static void Announce(PurchaseResult r)
+        {
+            GameApp.I.Toast(r.Message, r.Ok ? 2.2f : 3f);
+            GameApp.I.Audio.Sfx(r.Ok ? "ui.diamond" : r.Kind == PurchaseKind.Pending || r.Kind == PurchaseKind.Cancelled ? "ui.select" : "ui.error");
         }
     }
 
@@ -347,8 +367,7 @@ namespace Convergence.App
         {
             if (r == null) return;
             last = r;
-            App.Toast(r.Message, r.Ok ? 2.2f : 3f);
-            App.Audio.Sfx(r.Ok ? "ui.diamond" : r.Kind == PurchaseKind.Pending || r.Kind == PurchaseKind.Cancelled ? "ui.select" : "ui.error");
+            DiamondStores.Announce(r);
             if (r.Ok) App.Persist();
             var current = App.Router.Current;
             if (current == this || (TabHost != null && current == TabHost)) Refresh();

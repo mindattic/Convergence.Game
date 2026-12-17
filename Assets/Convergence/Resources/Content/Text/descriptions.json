@@ -60707,6 +60707,20 @@
         "context": "pack note; {shard} is the shard name"
       }
     },
+    "ui:store/offer-open": {
+      "key": "ui:store/offer-open",
+      "id": "description-ui-store-offer-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fdf25d4d82f0a4d8481380a2f30f584591ca9861fa2fe2a4c906ee5ba8e27d04",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{why}\nOpen the {store}?",
+        "context": "Asked when a Shard price could not be paid: {why} is the reason given, {store} the Shard Store's name. Yes opens the store."
+      }
+    },
     "ui:store/paid-summons-awaiting": {
       "key": "ui:store/paid-summons-awaiting",
       "id": "description-ui-store-paid-summons-awaiting",

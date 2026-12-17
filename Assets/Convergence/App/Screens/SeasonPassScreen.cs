@@ -211,19 +211,12 @@ namespace Convergence.App
         }
 
         private void Purchase(IDiamondStore store, StoreProduct product)
-        {
-            if (DiamondStores.InFlight != null) return;
-            DiamondStores.InFlight = product.Id;
-            App.Audio.Sfx("ui.select");
-            Refresh();
-            store.Purchase(C, S, product, r => { DiamondStores.InFlight = null; Answer(r); });
-        }
+            => DiamondStores.Buy(store, product, Refresh, Answer);
 
         private void Answer(PurchaseResult r)
         {
             if (r == null) return;
-            App.Toast(r.Message, r.Ok ? 2.2f : 3f);
-            App.Audio.Sfx(r.Ok ? "ui.diamond" : r.Kind == PurchaseKind.Pending || r.Kind == PurchaseKind.Cancelled ? "ui.select" : "ui.error");
+            DiamondStores.Announce(r);
             if (r.Ok && DiamondExchange.WalletDirty) App.PersistWallet();
             if (App.Router.Current == this || App.Router.Current == TabHost) Refresh();
         }
