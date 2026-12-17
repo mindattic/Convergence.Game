@@ -15,6 +15,7 @@ namespace Convergence.App
         private readonly BattleReport report;
         private readonly string stageId;
         private readonly List<Coroutine> reveals = new List<Coroutine>();
+        private bool skillFindVoiced; // GG-T2900: the skill find chimes once, not on every rebuild
         public PostBattleScreen(BattleReport report, string stageId) { this.report = report; this.stageId = stageId; }
         public override string Id => "postbattle";
         /// <summary>GG-T458: campaign.json MomentMusic.victory (a Crucible run's results too) or .defeat.</summary>
@@ -180,6 +181,7 @@ namespace Convergence.App
             {
                 var sf = Ui.MenuRow(UiText.Get("results/skill-find"), UiText.Get("results/skill-find-value", ("n", report.SkillFindEach)), null, list).WithKindIcon(RowKind.Hero);
                 sf.name = "results-skill-find";
+                if (!skillFindVoiced) { skillFindVoiced = true; App.Audio.Sfx("story.skill_find"); }
                 sf.Q<Label>("label")?.AddToClassList("gold");
                 Ui.TapTip(sf, "skill-points", acts: false);
             }

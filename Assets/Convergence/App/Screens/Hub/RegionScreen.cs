@@ -42,10 +42,12 @@ namespace Convergence.App
 
         /// <summary>After a camp or settlement rest: a refusal toasts why; a rest saves, says so and opens the caravan hub
         /// for that visit (GG-T2618, §34.3.1: the caravan is reached at a camp or settlement). The hub's Break camp brings
-        /// the road back; <paramref name="back"/> is what replaces the page when there is no hub to go home to.</summary>
-        internal static void Rested(Result r, System.Func<GameScreen> back)
+        /// the road back; <paramref name="back"/> is what replaces the page when there is no hub to go home to.
+        /// GG-T2900: voiced as a rest (road.rest), or as pitching a new camp (road.camp) when <paramref name="camp"/>.</summary>
+        internal static void Rested(Result r, System.Func<GameScreen> back, bool camp = false)
         {
             if (!r.Ok) { App.Toast(r.Message ?? UiText.Get("region/cant-rest")); App.Audio.Sfx("ui.error"); return; }
+            App.Audio.Sfx(camp ? "road.camp" : "road.rest");
             App.Persist();
             App.Toast(r.Message ?? UiText.Get("region/rested"));
             if (!App.Router.Home()) App.Router.Replace(back());

@@ -97,7 +97,7 @@ namespace Convergence.App
             sheet.userData = onClose;
             veil.userData = (Action)(() => CloseSheet(sheet));
             veil.RegisterCallback<ClickEvent>(e => { if (e.target == veil) CloseSheet(sheet); });
-            app.Audio?.Sfx("ui.select");
+            app.Audio?.Sfx("ui.menu.open"); // GG-T2900
             if (!Tween.Calm)
             {
                 float h = (full ? Fit.Height : Fit.H(heightPct)) + GameApp.SafeBottom + Space.S16;
@@ -121,6 +121,7 @@ namespace Convergence.App
             var onClose = sheet.userData as Action;
             sheet.userData = null;
             veil.name = null; // no longer a Back target while it falls
+            if (animate) GameApp.I?.Audio?.Sfx("ui.menu.close"); // GG-T2900: a player close, not a silent teardown
             if (!animate || Tween.Calm) { veil.RemoveFromHierarchy(); onClose?.Invoke(); return; }
             veil.pickingMode = PickingMode.Ignore;
             float h = sheet.layout.height + GameApp.SafeBottom + Space.S16;

@@ -215,7 +215,7 @@ namespace Convergence.App
             // (bar fills, "Lv N" pops, resets) before a true partial fill for the level landed on.
             for (int lvl = from; lvl < to; lvl++)
             {
-                App.Audio.Sfx("battle.crit", 0.6f, 0.8f + 0.1f * (lvl - from));
+                App.Audio.Sfx("story.level_up", 0.8f, 1f + 0.06f * (lvl - from)); // GG-T2900: a bell per level, rising
                 yield return Tween.Run(Timing.Standard, k => Ui.SetProgress(xpBar, k));
                 levelLabel.text = UiText.Get("common/level", ("n", lvl + 1));
                 reveals.Add(App.StartCoroutine(Tween.Pop(levelLabel, 1.3f, 0.2f)));

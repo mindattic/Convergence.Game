@@ -140,7 +140,7 @@ namespace Convergence.App
             var b = RowIcon.IconButton(App.Save.Count(chest.Id) > 1 ? $"Open ({App.Save.Count(chest.Id)})" : "Open", RowKind.Item, () =>
             {
                 var r = Chests.Open(App.Content, App.Save, chest.Id, out var haul);
-                Ui.Voice(r, "battle.pickup", 2.8f);
+                Ui.Voice(r, "item.chest", 2.8f); // GG-T2900
                 opened?.Invoke(r, haul);
             }, "btn--small btn--primary", parent);
             b.name = "open-" + chest.Id;

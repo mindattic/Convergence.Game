@@ -295,7 +295,7 @@ namespace Convergence.App
                 var camp = RowIcon.IconButton(UiText.Get("road/camp-here"), RowKind.Home, () =>
                 {
                     CloseDotSheet();
-                    RegionScreen.Rested(Checkpoints.MakeCampOnDot(C, S, rid, d.Id), () => new RegionTravelScreen(rid, d.Id));
+                    RegionScreen.Rested(Checkpoints.MakeCampOnDot(C, S, rid, d.Id), () => new RegionTravelScreen(rid, d.Id), camp: true);
                 }, null, foot, confirmTap: true);
                 camp.name = "travel-dot-camp";
                 // GG-T2960: the commit line names how many stops past this camp lock again
@@ -369,6 +369,7 @@ namespace Convergence.App
             veil?.RemoveFromHierarchy();
             walker?.RemoveFromHierarchy();
             walking = false;
+            if (last != null && !last.Failed) App.Audio.Sfx("road.arrive"); // GG-T2900: the party settles on its stop
             EndWalk(region, at, last, notes);
         }
 
@@ -499,9 +500,12 @@ namespace Convergence.App
             if (b == null) yield break;
             var a = Spot(from) ?? b.Value;
             float t = 0f;
+            bool second = false;
+            if (!skipWalk) App.Audio.Sfx("road.step", 0.7f); // GG-T2900: two footfalls a stride
             while (true)
             {
                 float k = skipWalk ? 1f : Mathf.Clamp01(t / StrideSeconds);
+                if (!second && k >= 0.5f && !skipWalk) { second = true; App.Audio.Sfx("road.step", 0.6f); }
                 var p = Vector2.Lerp(a, b.Value, Ease.InOut(k));
                 Place(walker, p);
                 CentreOn(p.y);

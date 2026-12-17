@@ -217,7 +217,7 @@ namespace Convergence.App
                 }
                 var r = SkillHexProgress.BuyPlan(C, h, cart.Plan());
                 cart.Reroute(board, HeroBoard.Owned(C, h).Nodes); // bought nodes drop off; what's left still connects
-                Done(r);
+                Done(r, cue: "ui.hex.buy"); // GG-T2900
             }, "btn--primary btn--small", top);
             buy.name = "hex-cart-buy";
             buy.style.marginLeft = Space.S8;
@@ -387,7 +387,7 @@ namespace Convergence.App
                         .GroupBy(n => n).Select(n => n.Count() > 1 ? $"{n.Key} ×{n.Count()}" : n.Key).ToList();
                     r = Result.Success(on == null || on.Count == 0 ? UiText.Get("hex/added", ("name", toName)) : UiText.Get("hex/added-with", ("name", toName), ("list", string.Join(", ", on))));
                 }
-                Done(r, false, "ui.select");
+                Done(r, false, "ui.hex.add"); // GG-T2900
             }, "btn--primary btn--small", foot, false);
             add.name = "hex-cart-add";
             Ui.SetEnabled(add, isSelected);

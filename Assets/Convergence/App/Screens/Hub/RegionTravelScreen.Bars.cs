@@ -8,7 +8,7 @@ namespace Convergence.App
     /// <summary>GG-T2844: a revealed major bar's sheet, carrying what the old region list's row showed. A battle: its
     /// level and waves (or Replay once cleared), its farmable drops (<see cref="RegionScreen.StageDrops"/>), any open request
     /// tied to it, and Enter (<see cref="StageConfirmScreen"/>) once reached. A settlement: Arrive the first time, Rest after
-    /// (<see cref="RegionScreen.Rested(Result, System.Func{GameScreen})"/>). A camp placed at the bar: Rest there free; standing
+    /// (<see cref="RegionScreen.Rested(Result, System.Func{GameScreen}, bool)"/>). A camp placed at the bar: Rest there free; standing
     /// on a passed battle with no camp: Make camp (a Camp Kit). Travel here when the party stands next to it
     /// (<see cref="RegionRoad.CanMove"/>, then <see cref="RegionRoad.Move"/>). Every control explains itself on tap.</summary>
     public sealed partial class RegionTravelScreen
@@ -115,7 +115,7 @@ namespace Convergence.App
             if (at == null || at.Kind == EntryKind.Settlement || Checkpoints.HasCamp(S, region.Id, Progression.EntryKey(at))) return false;
             string rid = region.Id, key = Progression.EntryKey(at);
             CloseBarSheet();
-            RegionScreen.Rested(Checkpoints.MakeCamp(C, S, rid, index), () => new RegionTravelScreen(rid, key));
+            RegionScreen.Rested(Checkpoints.MakeCamp(C, S, rid, index), () => new RegionTravelScreen(rid, key), camp: true);
             return true;
         }
 
@@ -155,7 +155,7 @@ namespace Convergence.App
             var make = RowIcon.IconButton(UiText.Get("road/make-camp"), RowKind.Home, () =>
             {
                 CloseBarSheet();
-                RegionScreen.Rested(Checkpoints.MakeCamp(C, S, rid, index), () => new RegionTravelScreen(rid, key));
+                RegionScreen.Rested(Checkpoints.MakeCamp(C, S, rid, index), () => new RegionTravelScreen(rid, key), camp: true);
             }, null, foot, confirmTap: true);
             make.name = "travel-bar-camp";
             Ui.Commit(make, () => UiText.Get("travel/camp-kit", ("kits", kits)), always: true);
