@@ -343,7 +343,8 @@ namespace Convergence.App
                 {
                     bool hard = s.Scale >= 1.9f;
                     float travel = (hard ? Impact.StrikeDropCrit : Impact.StrikeDrop) * (calm ? Impact.CalmTravel : 1f);
-                    float big = calm ? 1.1f : hard ? Impact.StrikeScaleCrit : Impact.StrikeScale;
+                    // GG-T3349: the pop and the hold read FeelDials (shipped: Impact.StrikeScale and the style's own hold).
+                    float big = calm ? 1.1f : (hard ? Impact.StrikeScaleCrit / Impact.StrikeScale : 1f) * HitFeel.Pop;
                     l.style.top = rest - travel;
                     l.style.scale = new Scale(Vector2.one * big);
                     yield return Tween.Run(hard ? Impact.StrikeInCrit : Impact.StrikeIn, k =>
@@ -354,7 +355,7 @@ namespace Convergence.App
                     });
                     if (calm) l.style.scale = new Scale(Vector2.one);
                     else yield return Tween.Run(Impact.StrikeSettle, k => l.style.scale = new Scale(Vector2.one * Mathf.LerpUnclamped(Impact.StrikeSquash, 1f, Ease.Back(k))));
-                    yield return Tween.Wait(Mathf.Max(0f, d - Impact.StrikeIn - Impact.StrikeSettle - Impact.StrikeOut));
+                    yield return Tween.Wait(Mathf.Max(0f, d - Impact.StrikeIn - Impact.StrikeSettle - Impact.StrikeOut) * HitFeel.PopHold);
                     yield return Tween.Run(Impact.StrikeOut, k =>
                     {
                         l.style.top = rest + Impact.StrikeExitDrop * Ease.Out(k);

@@ -55,6 +55,7 @@ namespace Convergence.App.Dev
             new Dictionary<string, Func<LabRoom>>(StringComparer.OrdinalIgnoreCase)
             {
                 ["empty"] = () => new EmptyLabRoom(),
+                ["hit"] = () => new HitLabRoom(), // GG-T3349
             };
 
         public static bool Allowed => DevOptions.Available && (DevOptions.Enabled || ScenarioMode.Active);

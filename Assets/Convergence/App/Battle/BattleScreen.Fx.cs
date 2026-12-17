@@ -382,15 +382,16 @@ namespace Convergence.App
                 yield break;
             }
             var hit = ResolveHit(State.UnitById(e.AttackerId), null);
-            float beat = Mathf.Max(hit.Fx?.Stagger ?? 0f, Timing.Instant);
+            // GG-T3349: the strip's rhythm, clink gain and hit-stop read FeelDials (shipped: the profile's stagger, 1, none).
+            float beat = Mathf.Max(hit.Fx != null ? HitFxPlayer.Stagger(hit.Fx) : 0f, Timing.Instant);
             for (int i = 0; i < e.Amount; i++)
             {
                 int idx = before - 1 - i;
                 if (idx >= 0 && idx < wall.Studs.Count) PopStud(wall.Studs[idx], edge);
-                App.Audio.Sfx("battle.clang", 0.75f, 1.1f + 0.12f * i);
+                App.Audio.Sfx("battle.clang", 0.75f * HitFeel.Gain(HitFeelKind.PipStrip), 1.1f + 0.12f * i);
                 if (i < e.Amount - 1) yield return Tween.Wait(beat);
             }
-            yield return Tween.Wait(Timing.Quick);
+            yield return Tween.Wait(Timing.Quick + (ReduceMotion ? 0f : HitFeel.StopSeconds(HitFeelKind.PipStrip)));
             v.SetWall(edge, e.Left, e.Max);
         }
 
@@ -434,8 +435,9 @@ namespace Convergence.App
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
             var at = PlateEdge(v, e.Edge); // GG-T3290: the edge it broke on, not today's facing
             // GG-T3226: the wall bursts into shrapnel thrown out from the side that broke, under a heavy double crash.
-            App.Audio.Sfx("battle.shatter", 1f, 0.6f);
-            App.Audio.Sfx("battle.clang", 0.8f, 0.55f);
+            float gain = HitFeel.Gain(HitFeelKind.WallBreak); // GG-T3349: FeelDials, shipped 1
+            App.Audio.Sfx("battle.shatter", gain, 0.6f);
+            App.Audio.Sfx("battle.clang", 0.8f * gain, 0.55f);
             v.SetWall(e.Edge, 0, 1);
             var out_ = new Vector2(e.Edge.X, e.Edge.Y);
             var along = new Vector2(-out_.y, out_.x);
@@ -456,7 +458,8 @@ namespace Convergence.App
                         if (k >= 1f) shard.RemoveFromHierarchy();
                     }));
                 }
-            App.StartCoroutine(Tween.Shake(shake, 10f * Fx, Timing.Standard));
+            App.StartCoroutine(Tween.Shake(shake, 10f * HitFeel.Shake * Fx, Timing.Standard));
+            if (!ReduceMotion && HitFeel.StopSeconds(HitFeelKind.WallBreak) > 0f) yield return Tween.Wait(HitFeel.StopSeconds(HitFeelKind.WallBreak));
             yield return FloatText(u.Id, CombatTextKind.Debuff, UiText.Get("callout/armor-broken"), 0.3f, 0.15f, Palette.Vfx.Shatter);
         }
 

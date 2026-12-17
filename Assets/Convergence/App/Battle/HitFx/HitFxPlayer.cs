@@ -106,7 +106,7 @@ namespace Convergence.App
             if (held != null) Hold(-1f);
             float draw = Seconds(p.Duration) * (reduceMotion ? 0.75f : 1f);
             float linger = (0.14f + 0.32f * p.Trail) * (reduceMotion ? 0.5f : 1f);
-            float strikes = (p.Count - 1) * p.Stagger;
+            float strikes = (p.Count - 1) * Stagger(p);
             float hitU = HitShare(p, from, to, tierScale);
             float impact = draw * TimeAt(Easing(p.Ease), hitU);
             float marks = p.Mark == "none" ? 0f : reduceMotion ? 0.2f : 0.45f;
@@ -134,6 +134,9 @@ namespace Convergence.App
             MarkDirtyRepaint();
             return new HitFxBeat(life, impact, p.HitStop, reduceMotion ? 0f : p.Shake, hit.Accent);
         }
+
+        /// <summary>GG-T3349: seconds between <paramref name="p"/>'s strokes, its Stagger scaled by the multi-hit spacing dial.</summary>
+        public static float Stagger(HitFxProfile p) => p.Stagger * HitFeel.Spacing;
 
         private void Tick()
         {
@@ -519,7 +522,7 @@ namespace Convergence.App
                 var b = new Particle
                 {
                     Live = true, Kind = kind, P0 = Vector2.Lerp(at, h.To, 0.5f) + d * Rand(0f, 10f),
-                    T0 = h.T0 + strike * p.Stagger + h.Impact, Rot0 = Rand(0f, Mathf.PI * 2f), Spin = Rand(-12f, 12f),
+                    T0 = h.T0 + strike * Stagger(p) + h.Impact, Rot0 = Rand(0f, Mathf.PI * 2f), Spin = Rand(-12f, 12f),
                 };
                 switch (kind)
                 {
@@ -627,7 +630,7 @@ namespace Convergence.App
             int tines = p.Motion == HitFxMotion.Prongs ? 1 : 0;
             for (int i = 0; i < p.Count; i++)
             {
-                float ti = t - i * p.Stagger;
+                float ti = t - i * Stagger(p);
                 if (ti < 0f) continue;
                 float draw = Mathf.Clamp01(ti / h.Draw), fade = ti <= h.Draw ? 0f : Mathf.Clamp01((ti - h.Draw) / h.Linger);
                 if (fade >= 1f) continue;

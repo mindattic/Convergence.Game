@@ -109,7 +109,36 @@ namespace Convergence.App.Dev
                 "Seconds a lab tile stays lit after a tap: the room frame's own visible response, the one its latency readout times."),
             Core("core.pincer-pushback", "Pincer pushback", nameof(BattleConfig.PincerPushbackSeconds), 0f, 4f, 0.1f,
                 "Seconds a pincer shoves every foe it hits back on the bar (BattleConfig, in lab rooms only)."),
+            // GG-T3349: the Hit Lab's dials (lab:hit). Hit-stop extras sit on top of the tier's and the profile's own stop.
+            HitStop(HitFeelKind.Normal, "Hit-stop: normal", "HitFeel.NormalStopMs", "a plain blow"),
+            HitStop(HitFeelKind.Weak, "Hit-stop: weak", "HitFeel.WeakStopMs", "a blow the target is weak to"),
+            HitStop(HitFeelKind.MultiHit, "Hit-stop: multi-hit step", "HitFeel.MultiHitStepStopMs", "a multi-stroke blow, once per stroke after the first"),
+            HitStop(HitFeelKind.PipStrip, "Hit-stop: pip strip", "HitFeel.PipStripStopMs", "a blow that knocks studs off a plate wall"),
+            HitStop(HitFeelKind.WallBreak, "Hit-stop: wall break", "HitFeel.WallBreakStopMs", "a plate wall breaking"),
+            HitStop(HitFeelKind.Kill, "Hit-stop: kill", "HitFeel.KillStopMs", "a killing blow"),
+            Presentation(HitFeel.ShakeDial, "Screen shake", "HitFeel.ShakeScale", HitFeel.ShakeScale, 0f, 3f, 0.05f,
+                "Scale on a hit's screen shake (its tier's shake times its hit-fx profile's). 0 turns it off."),
+            Presentation(HitFeel.PopScaleDial, "Number pop scale", "HitFeel.PopScale", HitFeel.PopScale, 1f, 3f, 0.05f,
+                "How big a damage number slams in before it squashes to rest; a crit keeps its ratio over it."),
+            Presentation(HitFeel.PopHoldDial, "Number hold", "HitFeel.PopHoldScale", HitFeel.PopHoldScale, 0f, 3f, 0.05f,
+                "Scale on how long a slammed damage number holds still before it drops away."),
+            Presentation(HitFeel.SpacingDial, "Multi-hit spacing", "HitFeel.MultiHitSpacingScale", HitFeel.MultiHitSpacingScale, 0f, 3f, 0.05f,
+                "Scale on the gap between a multi-hit's strokes (its hitfx.json Stagger) and between the studs a pip strip knocks off."),
+            HitGain(HitFeelKind.Normal, "Gain: normal", "HitFeel.NormalGain", "a plain blow's hit sound"),
+            HitGain(HitFeelKind.Weak, "Gain: weak", "HitFeel.WeakGain", "a weak hit's sound"),
+            HitGain(HitFeelKind.MultiHit, "Gain: multi-hit", "HitFeel.MultiHitGain", "a multi-stroke blow's hit sound"),
+            HitGain(HitFeelKind.PipStrip, "Gain: pip strip", "HitFeel.PipStripGain", "each stud's clink as a plate wall is stripped"),
+            HitGain(HitFeelKind.WallBreak, "Gain: wall break", "HitFeel.WallBreakGain", "the crash of a plate wall breaking"),
+            HitGain(HitFeelKind.Kill, "Gain: kill", "HitFeel.KillGain", "the killing blow's sound and the death cry"),
         };
+
+        private static FeelDial HitStop(HitFeelKind k, string label, string constant, string what) =>
+            Presentation(HitFeel.StopDial(k), label, constant, HitFeel.ShippedStopMs(k), 0f, 250f, 5f,
+                $"Extra ms the frame holds on {what}, on top of the tier's and the hit-fx profile's own hit-stop. Reduce Motion skips it.");
+
+        private static FeelDial HitGain(HitFeelKind k, string label, string constant, string what) =>
+            Presentation(HitFeel.GainDial(k), label, constant, HitFeel.ShippedGain(k), 0f, 2f, 0.05f,
+                $"Gain on {what} (1 = as mixed).");
 
         /// <summary>Where values live; tests set a <see cref="MemoryFeelDialStore"/>.</summary>
         public static IFeelDialStore Store = new PlayerPrefsFeelDialStore();

@@ -232,8 +232,11 @@ namespace Convergence.App
             }
             string cue = d.SourceId < 0 ? "status.debuff" : crit ? "battle.crit" : style.Cue;
             if (cue == "battle.hit") cue = hit.Cue ?? cue;
+            // GG-T3349: the blow's feel kind picks its hit-stop extra and sound gain (FeelDials; shipped: none and 1).
+            int strokes = blow ? Mathf.Max(1, hit.Fx.Count) : 1;
+            var feel = HitFeel.KindOf(d.HpAfter <= 0 && d.Amount > 0, d.Effectiveness, strokes);
             var burn = d.Amount > 0 ? FireTileBurn(d, v.Tile) : null; // GG-T933: scorched by a firewall
-            if (burn != null) FireCrackle(0.9f); else App.Audio.Sfx(cue);
+            if (burn != null) FireCrackle(0.9f); else App.Audio.Sfx(cue, d.SourceId < 0 ? 1f : HitFeel.Gain(feel));
             Feed(UiText.Get(src != null ? "combat/feed-hit-from" : "combat/feed-hit", ("mark", d.SourceId < 0 ? "☠" : "†"), ("source", src?.Name), ("target", t.Name), ("amount", d.Amount), ("crit", crit ? " " + UiText.Get("combat/crit") : ""), ("note", note != null ? " " + UiText.Get("combat/note", ("note", note)) : "")), t.IsHero ? Palette.Vfx.HeroHurtFeed : Palette.White.WithA(0.9f));
             // Anticipation (POL-E6): the target braces for a beat before the hit lands.
             if (!ReduceMotion) yield return Tween.Run(Timing.Instant, k => v.Root.style.scale = new Scale(Vector2.one * (1f - 0.06f * Ease.Out(k))));
@@ -272,10 +275,10 @@ namespace Convergence.App
             if (crit) ShakeTurnIcon(t.Id); // GG-T668: a crit jolts the target's timeline icon too
             // GG-T3134: a drawn blow scales its tier's shake and hit-stop by its profile's (a hammer lands harder than a dart).
             float shakeBy = blow ? beat.Shake : 1f, stopBy = blow ? beat.HitStop : 1f;
-            if (tier.Shake * shakeBy > 0f) App.StartCoroutine(Tween.Shake(shake, tier.Shake * shakeBy * Fx, Timing.Standard));
+            if (tier.Shake * shakeBy > 0f) App.StartCoroutine(Tween.Shake(shake, tier.Shake * shakeBy * HitFeel.Shake * Fx, Timing.Standard));
             // Impact: the hit-stop holds the frame, longer for heavier tiers (POL-E5/E6); Reduce Motion skips it.
             // GG-T827: a crit slams: it holds the frame a beat longer than its tier alone would.
-            yield return Tween.Wait(Timing.Instant + (ReduceMotion ? 0f : tier.HitStop * stopBy + (crit ? CombatText.CritHitStop : 0f)));
+            yield return Tween.Wait(Timing.Instant + (ReduceMotion ? 0f : tier.HitStop * stopBy + (crit ? CombatText.CritHitStop : 0f) + (d.SourceId < 0 ? 0f : HitFeel.StopSeconds(feel, strokes))));
             // Follow-through: the target recoils back past rest and settles.
             if (!ReduceMotion) App.StartCoroutine(Tween.Run(Timing.Quick, k => v.Root.style.scale = new Scale(Vector2.one * Mathf.LerpUnclamped(0.94f, 1f, Ease.Back(k)))));
             HurtFlash(v, null);
@@ -320,7 +323,7 @@ namespace Convergence.App
                     if (kv.Key != du.Id && !kv.Value.Dead && State.UnitById(kv.Key) is Unit o && o.IsHero) { anyStanding = true; break; }
                 if (!anyStanding) App.Audio.Sfx("battle.wipe");
             }
-            else App.Audio.Sfx("battle.death");
+            else App.Audio.Sfx("battle.death", HitFeel.Gain(HitFeelKind.Kill)); // GG-T3349
             // GridGame2026's death-portrait dissolve (GG-T96): the token goes at once and the unit's whole,
             // uncropped artwork takes its place over the board, shuddering, shrinking and fading on its own —
             // playback carries straight on (loot burst, the next kill in the chain) while it plays out.
