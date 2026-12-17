@@ -23,8 +23,9 @@ launch flag), so `tools/scenario.py` opens rooms without touching the device's D
 | --- | --- | --- |
 | `lab:empty` | GG-T3348 | The bare frame: a seeded board whose tiles flash on a tap, the dial panel, the readouts. Each new room starts as a copy. |
 | `lab:turn` | GG-T3351 | 3 heroes vs 3 foes under either arm (Today / Momentum): taps and seconds per party turn, latency, the Momentum dials. See [Turn Lab](#turn-lab). |
+| `lab:hit` | GG-T3349 | Hit feel: a hero pair, a fire-weak, an Agile and a plated dummy; buttons fire a pincer, a multi-hit, a weak hit, a resisted hit, a pip strip, a wall break and a kill. See [Hit Lab](#hit-lab). |
 
-Planned: Hit Lab (GG-T3349), Grid Lab (GG-T3381) and Reveal Lab
+Planned: Grid Lab (GG-T3381) and Reveal Lab
 (GG-T3405). To add a room, subclass `LabRoom` and add one line to `LabRooms.Rooms`.
 
 ## The room frame
@@ -150,6 +151,38 @@ The Core dials reach the engine through `TurnRules.EarnedCharge` and `TurnRules.
 nothing at their shipped values or under Today. A Core dial applies to the next Play (the bar's segments and start are
 read when a battle opens). The `momentum.*` dials drive the lab's readout now; the segmented bar (GG-T3358) reads the
 same ones. Core.Tests `MomentumDialTests` cover the dials' reach.
+
+## Hit Lab
+
+    python tools/scenario.py lab:hit
+
+`lab:hit` (`App/Dev/Lab/HitLabRoom.cs`) is a three-row strip of a real board: a hero pair (Fighter, Fencer) flanks a
+fire-weak dummy (it shrugs off ice) and an Agile dummy (it dodges a pincer blow), and a plated dummy with a front and a
+side wall (`UnitView.SetWalls`) stands under the Fighter.
+
+- **Blows.** One button each: a pincer (Major tier; the Agile dummy dodges the Fencer's blow), a multi-hit (dagger), a
+  weak hit (fire), a resisted hit (ice), a pip strip (two studs off the front wall), a wall break and a kill (with
+  OVERKILL). **Repeat** fires the last one again and again; a tap on the board fires it too and is timed. A press while
+  a blow plays queues it. The dummies stand back up, at full HP with their walls whole, before every blow.
+- **What plays.** The battle's own pieces: the hit-fx profile through `HitFxPlayer`, the number through `CombatText`,
+  the tier's shake and hit-stop from vfxstyle.json, and the `HitFeel` dials on top, read as the blow lands. The readout
+  under the buttons shows the dials the selected blow reads.
+- **The battle reads the same dials** (`App/Battle/HitFeel.cs`): `DamageAnim` (stop and gain by the blow's kind, the
+  shake), the death cry (kill gain), `CombatText`'s slam (pop scale and hold), `HitFxPlayer` (stroke spacing) and the
+  plate beats in `BattleScreen.Fx` (pip strip and wall break stop and gain, the strip's rhythm, the break's shake). A
+  blow's kind is a kill over a weak hit over a multi-stroke blow over a plain one (`HitFeel.KindOf`). Damage-over-time
+  ticks read none of them. Every shipped value plays the battle as it was before the dials.
+
+| Dial | Kind | Range (step) | Shipped | Drives |
+| --- | --- | --- | --- | --- |
+| `hit.stop.<kind>` | Presentation | 0 to 250 ms (5) | `HitFeel.<Kind>StopMs` 0 | Extra hit-stop on top of the tier's and the profile's, for `normal`, `weak`, `multi-step` (once per stroke after the first), `pip-strip`, `wall-break` and `kill`. Reduce Motion skips it. |
+| `hit.shake` | Presentation | 0 to 3 (0.05) | `HitFeel.ShakeScale` 1 | Scale on a hit's screen shake and a wall break's. |
+| `hit.pop-scale` | Presentation | 1 to 3 (0.05) | `HitFeel.PopScale` 1.45 (`Impact.StrikeScale`) | How big a damage number slams in; a crit keeps its ratio over it. |
+| `hit.pop-hold` | Presentation | 0 to 3 (0.05) | `HitFeel.PopHoldScale` 1 | Scale on how long a slammed number holds before it drops. |
+| `hit.multi-spacing` | Presentation | 0 to 3 (0.05) | `HitFeel.MultiHitSpacingScale` 1 | Scale on the gap between a multi-hit's strokes (hitfx.json Stagger) and a pip strip's studs. |
+| `hit.gain.<kind>` | Presentation | 0 to 2 (0.05) | `HitFeel.<Kind>Gain` 1 | Gain on each kind's sound (the kill gain also drives the death cry). |
+
+App EditMode `HitFeelTests` cover the dials' shipped values, their reach and the kind order.
 
 ## Ticking "tuned in lab, owner signed off"
 
