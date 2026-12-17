@@ -16,9 +16,9 @@ namespace Convergence.App
         {
             var disc = new VisualElement { pickingMode = PickingMode.Ignore };
             disc.style.width = disc.style.height = size;
-            Ui.Round(disc, size / 2f);
+            Ui.Circle(disc);
             disc.style.backgroundColor = Fill;
-            disc.style.borderTopWidth = disc.style.borderBottomWidth = disc.style.borderLeftWidth = disc.style.borderRightWidth = 2;
+            disc.style.borderTopWidth = disc.style.borderBottomWidth = disc.style.borderLeftWidth = disc.style.borderRightWidth = Size.Underline; // GG-T2088: the token, not a literal
             disc.style.borderTopColor = disc.style.borderBottomColor = disc.style.borderLeftColor = disc.style.borderRightColor = Palette.Bad;
             disc.style.alignItems = Align.Center;
             disc.style.justifyContent = Justify.Center;

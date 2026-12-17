@@ -30,7 +30,7 @@ namespace Convergence.App
             var list = Ui.ListPanel(body, UiText.Get("bounty/wanted"), "bounty-board");
             Ui.Para(UiText.Get("bounty/help"), list, "dim");
             var board = Bounties.Board(C, S);
-            if (board.Count == 0) Ui.Empty(UiText.Get("bounty/empty"), list);
+            if (board.Count == 0) Ui.EmptyState(list, RowKind.Bounty, UiText.Get("bounty/empty"), "bounty-empty"); // GG-T2088
             foreach (var b in board) Poster(b, list);
         }
 

@@ -45,7 +45,7 @@ namespace Convergence.App
             });
             Section(UiText.Get("quests/ask-around"), all.Where(q => Quests.State(C, S, q) == QuestState.Available && !heard.Contains(q)), null);
             Section(UiText.Get("common/done"), all.Where(q => Quests.State(C, S, q) == QuestState.Done), null);
-            if (!any) Ui.Empty(UiText.Get("quests/none"), list);
+            if (!any) Ui.EmptyState(list, RowKind.Quest, UiText.Get("quests/none"), "quests-empty"); // GG-T2088: the kit's empty state, not one line in a full window
         }
 
         private void Card(QuestDef q, VisualElement parent, System.Action<QuestDef, VisualElement> extra)

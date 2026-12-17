@@ -53,7 +53,7 @@ namespace Convergence.App
         public override string Id => "codex";
         /// <summary>GG-T1206: the bestiary's heroes and enemies load into its own Screen art scope, released when it closes.</summary>
         public override bool HoldsScreenArt => true;
-        protected override string Title => "Codex";
+        protected override string Title => UiText.Get("camp/tile/codex"); // GG-T2088: the Camp tile's own word, from Prose
 
         protected override void BuildBody(VisualElement body)
         {
@@ -93,7 +93,11 @@ namespace Convergence.App
                 if (Codex.IsNew(S, t.Kind, id)) RowIcon.Badge(icon, RowKind.New, "codex-new"); // GG-T2767
                 rowIcons[id] = icon;
             }
-            if (open == 0) Ui.Empty(UiText.Get(t.OpenEnded ? "codex/none-found" : "codex/none-yet"), list);
+            // GG-T2088: a tab with nothing at all shows the kit's empty state (its kind's emblem); one with only locked
+            // "???" rows keeps the line among them.
+            string none = UiText.Get(t.OpenEnded ? "codex/none-found" : "codex/none-yet");
+            if (entries.Count == 0) Ui.EmptyState(list, t.Icon, none, "codex-empty");
+            else if (open == 0) Ui.Empty(none, list);
             if (selected != null && Codex.IsUnlocked(S, t.Kind, selected)) Read(selected, detail);
             else Ui.Empty(UiText.Get("codex/pick"), detail);
         }
