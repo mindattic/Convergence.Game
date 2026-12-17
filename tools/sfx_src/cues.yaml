@@ -12,7 +12,7 @@
 # Library files never enter this repo: output goes to the private MindAttic.Assets repo.
 
 defaults:
-  library: R:/Desktop/Assets/Sonniss
+  library: R:/Assets/Sonniss
   pack: sonniss-gdc
   licence: "Sonniss GDC Game Audio Bundle licence: royalty-free, commercial use, no attribution; not to be redistributed as a sound library"
   quality: 4          # OGG Vorbis -q:a

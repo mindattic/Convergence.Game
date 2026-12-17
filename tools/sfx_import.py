@@ -18,7 +18,7 @@ Downloaded libraries are untrusted data: run it isolated, with paths as argument
     py -3.12 -I tools/sfx_import.py --dry-run                      # list what each cue would pick
     py -3.12 -I tools/sfx_import.py                                # import (skips variants already written)
     py -3.12 -I tools/sfx_import.py --cue battle.clang --force     # redo one cue
-    py -3.12 -I tools/sfx_import.py --library R:/Desktop/Assets/Sonniss --out D:/somewhere/Sfx
+    py -3.12 -I tools/sfx_import.py --library R:/Assets/Sonniss --out D:/somewhere/Sfx
 
 Needs ffmpeg on PATH, PyYAML, and numpy + scipy (tools/loudness.py; not needed for --dry-run).
 """
@@ -56,6 +56,15 @@ MAX_VARIANTS = 16  # Audio.MaxVariants: the game looks for <stem>-00 .. -15
 FADE_OUT = 0.03    # seconds of fade where a clip is cut short
 SOURCES_HEADER = ("| Output | Cue | Pack | Source file | Licence |\n"
                   "|---|---|---|---|---|\n")
+
+
+def inside(path, root):
+    """Whether path is root or under it. os.path.commonpath raises on paths on different drives (R: library, D: repo),
+    so that case is simply 'no'."""
+    try:
+        return os.path.commonpath([os.path.abspath(path), os.path.abspath(root)]) == os.path.abspath(root)
+    except ValueError:
+        return False
 
 
 # ── Selection ──
@@ -256,7 +265,7 @@ def main(argv=None):
     if loudness is None and not a.dry_run:
         sys.exit(f"import needs numpy + scipy ({LOUDNESS_ERROR}): py -3.12 -m pip install --user scipy, "
                  "or run it with a Python that has them")
-    if os.path.commonpath([library, ROOT]) == ROOT or os.path.commonpath([out, ROOT]) == ROOT:
+    if inside(library, ROOT) or inside(out, ROOT):
         sys.exit("library and output must both be outside this repo: pack licences forbid redistributing the files")
 
     print(f"library {library}\nout     {out}\n")
@@ -285,7 +294,7 @@ def main(argv=None):
             name = asset_names.file(stem, n)
             rel_out = f"{pack}/{name}.ogg"
             dest = os.path.join(out, pack, name + ".ogg")
-            shown = os.path.relpath(src, library).replace("\\", "/") if os.path.commonpath([src, library]) == library else src
+            shown = os.path.relpath(src, library).replace("\\", "/") if inside(src, library) else src
             if a.dry_run:
                 print(f"  {name}  <- {shown}")
                 n += 1
