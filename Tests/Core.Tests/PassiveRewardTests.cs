@@ -42,7 +42,7 @@ namespace Convergence.Tests
             Assert.That(Real.Campaign.Themes.Count(t => IsTome(t.MilestoneReward)), Is.GreaterThanOrEqualTo(5), "campaign milestones");
             Assert.That(chestTables.Count(t => t.Entries.Any(e => IsTome(e.Item))), Is.EqualTo(chestTables.Count), "every chest can hold a tome");
             Assert.That(enemyTables.Count(t => t.Entries.Any(e => IsTome(e.Item))), Is.GreaterThan(0), "battle-finish loot");
-            Assert.That(enemyTables.All(t => t.Entries.Any(e => e.Item == "chest_wooden")), Is.True, "every enemy family can drop a chest");
+            Assert.That(enemyTables.All(t => t.Entries.Any(e => e.Item != null && e.Item.StartsWith("chest_"))), Is.True, "every enemy family can drop a chest");
 
             // Every committed battle passive has a Tome, and every Tome is reachable from some source.
             foreach (var a in Real.Abilities.Values.Where(a => a.Trigger != null && new[] { "double_attack", "counter_attack", "lifesteal", "tough_hide", "blood_rage", "regenerate", "poison_ward", "steadfast", "thorns", "mana_siphon" }.Contains(a.Id)))
