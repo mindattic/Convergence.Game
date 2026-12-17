@@ -500,6 +500,11 @@ namespace Convergence.Tests
             var s = SaveBoard(TurnMode.UnmovedThisRound);
             var cleric = Hero(s, "cleric");
             ActedLastTurn(s, Hero(s, "knight"));
+            // A 2 s gap: the cleric's one step fits, the mage's six-tile L-drag to (3,3) does not. With the fresh goblin's
+            // full gap the mage walks there and pincers with the cleric behind it as a supporter, which outscores the cleric's bare pincer.
+            var goblin = s.LivingList(Team.Enemy).First();
+            s.TurnEntryOf(goblin.Id).Ip = BattleConfig.BarLength - BattleEngine.TurnRatePerTick(s, goblin) * 20;
+            Assert.That(BattleEngine.MaxDragSteps(s), Is.InRange(1, 5), "the mage cannot reach a tile beside the goblin");
             var cmd = new HeroBot(7).Decide(s);
             Assert.That(cmd, Is.InstanceOf<MoveCommand>(), cmd?.ToString());
             var move = (MoveCommand)cmd;
