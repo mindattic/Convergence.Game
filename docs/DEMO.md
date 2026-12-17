@@ -127,7 +127,7 @@ plus 0.5 per supporter. Neutral difficulty (row 10 = 1.0). "Blows" is the party'
 ## 5. The buy page
 
 One screen, reached after the last card and from the title:
-- The title art, **"Convergence: Descent of Somnolith"**, and one line: *"The waking is where the full game begins."*
+- The title art, **"Convergence: Fall of Somnolith"**, and one line: *"The waking is where the full game begins."*
 - What the demo skipped, in facts: **8 lands, 80 battles, the war council, the Long Road from the moors to the spire**.
 - **"Buy the full game - $4.99"**, a button with the platform's own store link (Google Play first, then the App Store
   and Steam as they ship; one link per build, no web checkout). One-time price: "No ads. No in-app purchases."
@@ -135,29 +135,16 @@ One screen, reached after the last card and from the title:
 - *Why:* store guidelines and player trust: one clear price, the platform's own purchase flow, and a demo that ends on
   the promise of the full road rather than a paywall pop-up.
 
-### Delivery: one app or two, and how the Pioneer Pack finds the player
+### Delivery: two apps, and how the Pioneer Pack finds the player
 
-**Mobile (Google Play, App Store): one app.** Ship the demo and the full game as the same app, free to download, with
-a one-time **$4.99 unlock** (a non-consumable purchase) on the buy page. This is the free-trial pattern Apple's App
-Review Guidelines give for non-subscription apps (3.1.1: a free trial, then a non-consumable full unlock; 2.2: demos
-and trial versions do not belong on the store as their own apps), and Google Play supports it the same way. *Why:*
-the player keeps **the same install, the same save folder and the same device wallet**, so the Pioneer Pack needs no
-transfer at all: the demo records the completion in the wallet, the unlock flips ownership in the same wallet, and
-`PioneerPack.Due` sees both on the next launch. One store page also gathers every rating and review in one place, and
-restore-purchases brings the unlock back on a new device. It is still "no in-app purchases" in spirit: one price,
-bought once, nothing consumable (state it on the store page as "Free to try, $4.99 to unlock the full game").
-
-**If the demo and full game ship as separate apps** (Steam's demo app, or a platform that requires two listings):
-- **Steam (PC):** make both builds read the **same save folder** (same company and product name, so the same
-  `persistentDataPath`), so the full game finds the demo's wallet with `DemoCompletedUtc` set. Steam demos are
-  separate app ids by design and the folder share is the only link they need.
-- **Mobile, two apps:** two apps cannot read each other's storage, so the flag must travel through **cloud save**
-  (Play Games Services saved games / iCloud) under the same store login; the wallet is already per login
-  (`AccountWalletStore.KeyOf`).
-
-*Why the one-app route is the recommendation:* it is the only one where the carry-over cannot fail (no folder naming
-to keep in step, no cloud round trip, no login mismatch), and it costs nothing extra to build; the separate-app routes
-work but each adds one more way for a pioneer to miss the pack they were promised.
+**Two apps, decided (owner 2026-12-15): see [PRODUCTS.md](PRODUCTS.md).** The demo ships as its own free app,
+**Convergence: Prologue** (`com.mindattic.convergence.prologue`), and the full game as **Convergence: Fall of
+Somnolith** (`com.mindattic.convergence`), paid **$4.99 up front**. PRODUCTS.md holds every per-product value (names,
+ids, launcher labels, data folder, storyline, store link, `Monetized` false in both), the Apple guideline 2.2 note and
+how the Pioneer Pack crosses between the two apps (one Play Games Services project with both apps linked on Android, a
+shared iCloud key-value store on iOS, the sibling data folder on Windows). *Why this replaced the earlier one-app
+recommendation:* a single app with a $4.99 unlock is an in-app purchase, and the owner's rule is no in-app purchases at
+all; paid up front needs no billing, unlock or restore flow.
 
 ## 6. New names, proposed for Prose
 
