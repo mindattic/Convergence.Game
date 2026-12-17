@@ -56,18 +56,21 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Caster_power_makes_a_mage_out_hit_a_fighter_and_a_sage_out_heal()
+        public void Caster_power_makes_a_mage_out_hit_a_fighter_and_a_cleric_out_heal()
         {
             var c = Real;
             var fire = c.Abilities["fireball"];
-            var mage = new Unit { Def = c.Classes["redmage"], Team = Team.Hero, LevelStats = c.Classes["redmage"].BaseStats.Clone() };
-            var fighter = new Unit { Def = c.Classes["fighter"], Team = Team.Hero, LevelStats = c.Classes["fighter"].BaseStats.Clone() };
+            // Every hero class starts with the same stats (GG-T1059); what sets them apart is the Skill Hex Start path, which
+            // BattleFactory adds as the hero's StatBonus (GG-T3454).
+            Unit Fresh(string id) => new Unit { Def = c.Classes[id], Team = Team.Hero, LevelStats = c.Classes[id].BaseStats.Clone() + HeroBoard.BoardStats(c, Progression.NewHero(c, id)) };
+            var mage = Fresh("redmage");
+            var fighter = Fresh("fighter");
             Assert.That(Formulas.CasterPower(fire, mage) > 1.2f, Is.True);
             Assert.That(Formulas.CasterPower(fire, fighter) < 1f, Is.True);
             var cleave = c.Abilities["cleave"];
             Assert.That(Formulas.CasterPower(cleave, fighter) > Formulas.CasterPower(cleave, mage), Is.True, "physical skills scale with STR");
-            var sage = new Unit { Def = c.Classes["sage"], Team = Team.Hero, LevelStats = c.Classes["sage"].BaseStats.Clone() };
-            Assert.That(Formulas.HealPower(sage) > Formulas.HealPower(fighter), Is.True);
+            var cleric = Fresh("cleric"); // healing runs on INT (GG-T1025), the Cleric's start path
+            Assert.That(Formulas.HealPower(cleric) > Formulas.HealPower(fighter), Is.True);
             var enemy = new Unit { Def = c.Classes["hag00"], Team = Team.Enemy, LevelStats = c.Classes["hag00"].BaseStats.Clone() };
             Assert.That(Formulas.CasterPower(fire, enemy), Is.EqualTo(1f)); // enemy kits keep their tuned numbers
         }

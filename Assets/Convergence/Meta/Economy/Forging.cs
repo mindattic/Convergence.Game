@@ -38,17 +38,25 @@ namespace Convergence.Meta
         /// <summary>The first forge is behind this save: it has been made, or the save is a bot's or a New Game+.</summary>
         public static bool Done(SaveData s) => s == null || s.TestMode || s.NewGamePlus > 0 || s.Flags.Contains(FirstForgeFlag);
 
-        /// <summary>How well a weapon's stats match a hero's class: its stat bonuses weighted by the class's growth,
-        /// per point — so a Wisdom lantern suits the Cleric and a Strength/Vitality club the Paladin.</summary>
+        /// <summary>How well a piece's stats match a hero (0..1): the cosine between the piece's stat bonuses and the hero's
+        /// own Skill Hex stats (<see cref="HeroBoard.BoardStats"/>: its class Start path, then every node it bought), so a
+        /// Wisdom lantern suits the Cleric and a Strength/Vitality club the Strength-led Barbarian over the all-Vitality Knight.
+        /// GG-T3454: class growth no longer tells heroes apart (every hero class grows the same since GG-T1059; identity
+        /// lives on the board). 0 when either side has no positive stats.</summary>
         public static float Affinity(ContentDb c, HeroSave h, ItemDef item)
         {
-            var g = c.TryClass(h.ClassId)?.Growth;
             var st = item?.Stats;
-            if (g == null || st == null) return 0f;
-            float total = st.Strength + st.Vitality + st.Agility + st.Speed + st.Intelligence + st.Wisdom + st.Luck;
-            if (total <= 0f) return 0f;
-            return (st.Strength * g.Strength + st.Vitality * g.Vitality + st.Agility * g.Agility + st.Speed * g.Speed
-                    + st.Intelligence * g.Intelligence + st.Wisdom * g.Wisdom + st.Luck * g.Luck) / total;
+            if (c == null || h == null || st == null) return 0f;
+            var b = HeroBoard.BoardStats(c, h);
+            float[] x = { st.Strength, st.Vitality, st.Agility, st.Speed, st.Intelligence, st.Wisdom, st.Luck };
+            float[] y = { b.Strength, b.Vitality, b.Agility, b.Speed, b.Intelligence, b.Wisdom, b.Luck };
+            double dot = 0, xx = 0, yy = 0;
+            for (int i = 0; i < x.Length; i++)
+            {
+                float a = Math.Max(0f, x[i]), w = Math.Max(0f, y[i]); // a stat penalty is no match
+                dot += a * w; xx += a * a; yy += w * w;
+            }
+            return xx <= 0 || yy <= 0 ? 0f : (float)(dot / Math.Sqrt(xx * yy));
         }
 
         /// <summary>The party hero a weapon suits: one who can wield it and would be better off with it than with what

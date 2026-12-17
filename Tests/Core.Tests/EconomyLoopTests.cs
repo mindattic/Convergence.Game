@@ -136,12 +136,16 @@ namespace Convergence.Tests
             Assert.That(plan, Is.Not.Null);
             Assert.That(plan.Recipe.Id, Is.EqualTo("recipe_wayfarer_legs"), "the ready set piece");
             Assert.That(plan.Ready, Is.True);
-            Assert.That(plan.Hero.ClassId, Is.EqualTo("barbarian"), "Speed/Luck trousers suit the Barbarian's even growth best");
+            // GG-T3454: the trousers go to the hero they suit (Forging.SuitedWearer); Speed/Luck matches no starter's board, so
+            // the bigger gain, then party order, decides.
+            var wearer = Forging.SuitedWearer(C, s, C.Item("eq_wayfarer_legs"));
+            Assert.That(wearer, Is.Not.Null);
+            Assert.That(plan.Hero, Is.SameAs(wearer));
             int gold = s.Gold;
             var r = Forging.Forge(C, s, plan.Recipe);
             Assert.That(r.Ok, Is.True, r.Message);
-            Assert.That(r.Message, Does.Contain("Barbarian wears it"));
-            Assert.That(Equipment.Equipped(s.Hero("barbarian"), EquipmentSlot.Legs), Is.EqualTo("eq_wayfarer_legs"));
+            Assert.That(r.Message, Does.Contain(C.Class(wearer.ClassId).Name + " wears it"));
+            Assert.That(Equipment.Equipped(wearer, EquipmentSlot.Legs), Is.EqualTo("eq_wayfarer_legs"));
             Assert.That(s.Gold, Is.EqualTo(gold - legs.Gold), "armor costs its gold");
             Assert.That(s.Flags, Does.Contain(Forging.FirstArmorFlag));
             Assert.That(Forging.FirstArmor(C, s), Is.Null, "the first armor is done");
@@ -183,7 +187,7 @@ namespace Convergence.Tests
             s.Gold = 300;
             s.AddItem("mat_leather", 2); s.AddItem("mat_wolf_pelt", 1);
             Forging.Forge(C, s, C.Recipes["recipe_wayfarer_legs"]);
-            var barb = s.Hero("barbarian");
+            var barb = s.Roster.First(h => Equipment.Equipped(h, EquipmentSlot.Legs) == "eq_wayfarer_legs"); // whoever the trousers suit (GG-T3454)
             Assert.That(ArmorEnchanting.First(C, s), Is.Not.Null, "the first enchant is ahead once armor is worn");
             var regen = C.TryArmorEnchant("ae_regeneration");
             Assert.That(ArmorEnchanting.Enchant(C, s, barb, EquipmentSlot.Legs, regen).Ok, Is.False, "materials missing");

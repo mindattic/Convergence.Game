@@ -1,4 +1,5 @@
 using System.Linq;
+using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
@@ -114,7 +115,8 @@ namespace Convergence.Tests
             s.AddItem("mat_leather", 1); s.AddItem("mat_wolf_pelt", 1);
             var ready = CampTips.Resolve(c, s, tip);
             Assert.That(ready.Target, Is.EqualTo(CampTips.CraftButton));
-            Assert.That(ready.Text, Does.Contain("Wayfarer's Trousers").And.Contain("2 Leather").And.Contain("Barbarian").And.Contain("Tap Craft"));
+            string wearer = c.Class(Forging.SuitedWearer(c, s, c.Item("eq_wayfarer_legs")).ClassId).Name; // GG-T3454
+            Assert.That(ready.Text, Does.Contain("Wayfarer's Trousers").And.Contain("2 Leather").And.Contain(wearer).And.Contain("Tap Craft"));
             s.Flags.Add(Forging.FirstArmorFlag);
             Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "after the first armor the tip reads as written");
         }
@@ -140,7 +142,8 @@ namespace Convergence.Tests
             s.AddItem("mat_arcane_dust", 1);
             var ready = CampTips.Resolve(c, s, tip);
             Assert.That(ready.Target, Is.EqualTo(CampTips.CraftButton));
-            Assert.That(ready.Text, Does.Contain("Regeneration").And.Contain("Barbarian").And.Contain("Tap Enchant"));
+            string wearer = c.Class(s.Roster.First(h => Equipment.Equipped(h, EquipmentSlot.Legs) == "eq_wayfarer_legs").ClassId).Name; // GG-T3454
+            Assert.That(ready.Text, Does.Contain("Regeneration").And.Contain(wearer).And.Contain("Tap Enchant"));
             var plan = ArmorEnchanting.First(c, s);
             Assert.That(ArmorEnchanting.Enchant(c, s, plan.Target.Hero, plan.Target.Slot, plan.Enchant).Ok, Is.True);
             Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "after the first enchant the tip reads as written");
