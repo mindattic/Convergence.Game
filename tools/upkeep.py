@@ -1,4 +1,5 @@
-"""Nightly upkeep: what in the toolchain has a newer version (GG-T3098, part of the upkeep job GG-T3073).
+"""Nightly upkeep: what in the toolchain has a newer version or a known vulnerability (GG-T3098, GG-T3099;
+part of the upkeep job GG-T3073).
 
     python tools/upkeep.py [--out DIR] [--timeout SECONDS] [--print]
 
@@ -13,6 +14,11 @@ Reads only; it never builds, restores or runs a test. Checks:
   dotnet          `dotnet list package --outdated --format json` for each project under Tests/ (needs the project
                   restored already; an unrestored project is reported, not restored).
   npm             `npm outdated --json` in tools/.
+  dotnet_vulnerable `dotnet list package --vulnerable --include-transitive --format json` for each project under
+                  Tests/ (restored projects only, as above); one finding per package and advisory (GG-T3099).
+  npm_audit       `npm audit --json` in tools/: one finding per vulnerable package (GG-T3099).
+  dependabot      the repo's open Dependabot alerts via `gh api` (needs gh signed in with access to the repo's
+                  security alerts); one finding per alert (GG-T3099).
 
 Writes artifacts/upkeep/<yyyy-mm-dd>/report.json: one section per check with its findings (each finding has a
 stable "signature" for the dedup in GG-T3102) and an "error" when the check could not run. A failed check never
@@ -189,11 +195,16 @@ def check_play_target_sdk(timeout):
     return out
 
 
-def check_dotnet(timeout):
+def test_projects():
     projects = []
     for root, dirs, files in os.walk(os.path.join(REPO, "Tests")):
         dirs[:] = [d for d in dirs if d not in ("bin", "obj")]
         projects += [os.path.join(root, f) for f in files if f.endswith(".csproj")]
+    return sorted(projects)
+
+
+def check_dotnet(timeout):
+    projects = test_projects()
     out = {"projects": [os.path.relpath(p, REPO).replace("\\", "/") for p in sorted(projects)],
            "findings": [], "error": None}
     errors = []
@@ -246,12 +257,121 @@ def check_npm(timeout):
     return out
 
 
+def check_dotnet_vulnerable(timeout):
+    projects = test_projects()
+    out = {"projects": [os.path.relpath(p, REPO).replace("\\", "/") for p in projects], "findings": [], "error": None}
+    errors = []
+    for proj in projects:
+        rel = os.path.relpath(proj, REPO).replace("\\", "/")
+        if not os.path.exists(os.path.join(os.path.dirname(proj), "obj", "project.assets.json")):
+            errors.append(f"{rel}: not restored (no obj/project.assets.json); upkeep never restores")
+            continue
+        try:
+            code, so, se = run(["dotnet", "list", proj, "package", "--vulnerable", "--include-transitive",
+                                "--format", "json"], REPO, max(timeout, CMD_TIMEOUT))
+            doc = json.loads(so)
+        except (OSError, subprocess.TimeoutExpired, ValueError) as e:
+            errors.append(f"{rel}: {e}")
+            continue
+        for p in doc.get("projects", []):
+            for fw in p.get("frameworks", []):
+                for kind in ("topLevelPackages", "transitivePackages"):
+                    for pkg in fw.get(kind, []) or []:
+                        for vuln in pkg.get("vulnerabilities", []) or []:
+                            url = vuln.get("advisoryurl") or vuln.get("advisoryUrl") or ""
+                            advisory = url.rstrip("/").rsplit("/", 1)[-1] or vuln.get("severity", "?")
+                            out["findings"].append(finding(
+                                "dotnet_vulnerable", f"{rel}:{pkg['id']}@{pkg.get('resolvedVersion')}:{advisory}",
+                                project=rel, framework=fw.get("framework"), package=pkg["id"],
+                                resolved=pkg.get("resolvedVersion"), transitive=(kind == "transitivePackages"),
+                                severity=vuln.get("severity"), advisory=url))
+        for prob in doc.get("problems", []) or []:
+            errors.append(f"{rel}: {prob.get('text', prob)}")
+    out["error"] = "; ".join(errors) or None
+    return out
+
+
+def check_npm_audit(timeout):
+    tools = os.path.join(REPO, "tools")
+    out = {"dir": "tools", "findings": [], "error": None}
+    try:
+        code, so, se = run(["npm", "audit", "--json"], tools, max(timeout, CMD_TIMEOUT))  # exits 1 when anything is found
+        doc = json.loads(so) if so.strip() else {}
+    except (OSError, subprocess.TimeoutExpired, ValueError) as e:
+        out["error"] = str(e)
+        return out
+    if "error" in doc:
+        out["error"] = json.dumps(doc["error"])
+        return out
+    out["summary"] = (doc.get("metadata") or {}).get("vulnerabilities")
+    for name, info in sorted((doc.get("vulnerabilities") or {}).items()):
+        # "via" holds advisory objects (the package's own) and names (vulnerable only through a dependency).
+        advisories = [v for v in info.get("via", []) if isinstance(v, dict)]
+        ids = sorted(str(v.get("source") or v.get("url") or v.get("title")) for v in advisories)
+        fix = info.get("fixAvailable")
+        out["findings"].append(finding(
+            "npm_audit", f"{name}@{info.get('range')}:{','.join(ids) or 'via'}", package=name,
+            severity=info.get("severity"), range=info.get("range"), direct=info.get("isDirect"),
+            via=[v if isinstance(v, str) else v.get("title") for v in info.get("via", [])],
+            advisories=[v.get("url") for v in advisories if v.get("url")],
+            fix_available=fix if isinstance(fix, bool) else {"package": fix.get("name"), "version": fix.get("version"),
+                                                             "major": fix.get("isSemVerMajor")}))
+    return out
+
+
+def json_values(text):
+    """Every JSON value in text: `gh api --paginate` prints one array per page back to back."""
+    dec, i, values = json.JSONDecoder(), 0, []
+    while True:
+        while i < len(text) and text[i].isspace():
+            i += 1
+        if i >= len(text):
+            return values
+        v, i = dec.raw_decode(text, i)
+        values.append(v)
+
+
+def check_dependabot(timeout):
+    out = {"findings": [], "error": None}
+    try:
+        code, so, se = run(["gh", "api", "--paginate", "repos/{owner}/{repo}/dependabot/alerts?state=open&per_page=100"],
+                           REPO, max(timeout, CMD_TIMEOUT))
+    except (OSError, subprocess.TimeoutExpired) as e:
+        out["error"] = str(e)
+        return out
+    if code != 0:
+        out["error"] = f"gh api exit {code}: {(se or so).strip()[:500]}"
+        return out
+    try:
+        pages = json_values(so)
+    except ValueError as e:
+        out["error"] = f"gh api output: {e}"
+        return out
+    alerts = [a for page in pages for a in (page if isinstance(page, list) else [page])]
+    for a in alerts:
+        dep = a.get("dependency") or {}
+        pkg = dep.get("package") or {}
+        adv = a.get("security_advisory") or {}
+        vuln = a.get("security_vulnerability") or {}
+        patched = (vuln.get("first_patched_version") or {}).get("identifier")
+        out["findings"].append(finding(
+            "dependabot", f"{pkg.get('ecosystem')}:{pkg.get('name')}:{adv.get('ghsa_id')}:{dep.get('manifest_path')}",
+            number=a.get("number"), ecosystem=pkg.get("ecosystem"), package=pkg.get("name"),
+            manifest=dep.get("manifest_path"), severity=adv.get("severity"), advisory=adv.get("ghsa_id"),
+            summary=adv.get("summary"), vulnerable_range=vuln.get("vulnerable_version_range"),
+            first_patched=patched, url=a.get("html_url")))
+    return out
+
+
 CHECKS = {
     "unity_packages": check_unity_packages,
     "unity_editor": check_unity_editor,
     "play_target_sdk": check_play_target_sdk,
     "dotnet": check_dotnet,
     "npm": check_npm,
+    "dotnet_vulnerable": check_dotnet_vulnerable,
+    "npm_audit": check_npm_audit,
+    "dependabot": check_dependabot,
 }
 
 
