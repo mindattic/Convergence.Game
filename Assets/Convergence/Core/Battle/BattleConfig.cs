@@ -374,18 +374,35 @@ namespace Convergence.Core.Battle
         // ── Momentum arm (GG-T3340, epic GG-T3335 decisions 3-4; ActionEconomy.SharedBar only, feel dials for the Turn Lab) ──
         /// <summary>Segments in the bar (owner, GG-T3434): 12 splits evenly into 2, 3, 4 and 6 for cost tiers. Only whole
         /// segments pay (<see cref="TurnRules.Spendable"/>) and any spend drains the partial one.</summary>
-        public const int AbilityCurrencySegments = 12;
+        // GG-T3351: a static field, not a const, so the Turn Lab's <c>core.momentum-segments</c> dial can drive it (docs/FEEL_LAB.md).
+        public static int AbilityCurrencySegments = 12;
         /// <summary>Points per segment: the same 100 a spell cost unit and a whole grant use, so Ether and the like still fill one.</summary>
         public const int AbilityCurrencySegmentPoints = 100;
         /// <summary>Segments the bar opens with before battle-start grants: one, so the first turn can already act.</summary>
-        public const int AbilityCurrencyStartSegments = 1;
+        // GG-T3351: static for the Turn Lab dial <c>core.momentum-start</c>.
+        public static int AbilityCurrencyStartSegments = 1;
         /// <summary>Points a hero's blow on a weakness earns: half a segment, so exploiting a weakness feeds the bar.</summary>
-        public const int WeakHitCharge = 50;
+        // GG-T3351: static for the Turn Lab dial <c>core.momentum-weak-hit</c>.
+        public static int WeakHitCharge = 50;
+        /// <summary>GG-T3351: points a hero's kill earns under Momentum (Today keeps <see cref="KillCharge"/>); ships at the same 15.
+        /// Turn Lab dial <c>core.momentum-kill</c>.</summary>
+        public static int AbilityCurrencyKillCharge = KillCharge;
+        /// <summary>GG-T3351: Momentum's scale on a pincer's HP-share charge (<see cref="PincerChargePerHp"/>); 1 = Today's
+        /// amount. Turn Lab dial <c>core.momentum-pincer</c>.</summary>
+        public static float AbilityCurrencyPincerChargeScale = 1f;
+        /// <summary>GG-T3351: Momentum's scale on what Guard banks (<see cref="ForfeitTurnForAbilityCurrencyChargePerSecond"/>,
+        /// capped as Today); 1 = Today's amount. Turn Lab dial <c>core.momentum-guard</c>.</summary>
+        public static float AbilityCurrencyGuardChargeScale = 1f;
+        /// <summary>GG-T3351: segments every Skill / Spell / Item costs under Momentum, whatever its content price; 0 (shipped)
+        /// keeps each ability's own <see cref="Content.AbilityDef.AbilityCurrencyCost"/>. Turn Lab dials <c>core.momentum-cost-*</c>.</summary>
+        public static int AbilityCurrencyCostSkill;
+        public static int AbilityCurrencyCostSpell;
+        public static int AbilityCurrencyCostItem;
         /// <summary>GG-T3341: the most segments one ability may cost (<see cref="Content.AbilityDef.AbilityCurrencyCost"/>). The pricing
         /// rule: 1 for a skill, item, innate or gear move; 2 for a heavy move (Hits 3+, a Square, Diamond or whole-party area,
         /// base damage 21+, a revive, or CooldownTurns 5+); 2 for a spell of Cost 1-2 and 3 for Cost 3-4. GG-T3434: the cap is the
         /// full bar; content keeps those prices until the lab tunes them.</summary>
-        public const int MaxAbilityCurrencyCost = AbilityCurrencySegments;
+        public static int MaxAbilityCurrencyCost => AbilityCurrencySegments;
 
         /// <summary>Global weight on enemy physical strikes (difficulty knob; tuned with BalanceReport after the brains, §14.6).</summary>
         public static float EnemyStrikeMultiplier = 1.2f;

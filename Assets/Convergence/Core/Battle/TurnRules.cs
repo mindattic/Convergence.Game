@@ -183,7 +183,31 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T3340: what a menu action (gear move, innate, skill, spell or item) costs in Momentum segments: its
         /// <see cref="AbilityDef.AbilityCurrencyCost"/>, 0 reading as 1 until content seeds it, so an item's synthesized ability prices 1;
         /// an <see cref="AbilityDef.SpendsTurn"/> action (Meditate) is free, paid for with the hero's action (GG-T3419).</summary>
-        public static int AbilityCurrencyPrice(BattleState s, AbilityDef a) => a == null || a.SpendsTurn ? 0 : Math.Max(1, a.AbilityCurrencyCost);
+        public static int AbilityCurrencyPrice(BattleState s, AbilityDef a) => a == null || a.SpendsTurn ? 0 : Math.Max(1, KindCost(a) > 0 ? KindCost(a) : a.AbilityCurrencyCost);
+
+        /// <summary>GG-T3351: the Turn Lab's flat price for <paramref name="a"/>'s kind (<see cref="BattleConfig.AbilityCurrencyCostSkill"/>,
+        /// Spell, Item); 0, as shipped, leaves the content's own price.</summary>
+        private static int KindCost(AbilityDef a) =>
+            a.Kind == AbilityKind.Spell ? BattleConfig.AbilityCurrencyCostSpell
+            : a.Kind == AbilityKind.Item ? BattleConfig.AbilityCurrencyCostItem
+            : BattleConfig.AbilityCurrencyCostSkill;
+
+        /// <summary>GG-T3351: what an earned charge of <paramref name="reason"/> pays into a Momentum bar: a kill pays
+        /// <see cref="BattleConfig.AbilityCurrencyKillCharge"/>, a pincer and Guard are scaled by
+        /// <see cref="BattleConfig.AbilityCurrencyPincerChargeScale"/> and <see cref="BattleConfig.AbilityCurrencyGuardChargeScale"/>
+        /// (the Turn Lab's fill dials); every other reason, and every charge under Today, is <paramref name="amount"/> unchanged.
+        /// With the shipped values this is always <paramref name="amount"/>.</summary>
+        public static int EarnedCharge(BattleState s, string reason, int amount)
+        {
+            if (!UsesAbilityCurrency(s)) return amount;
+            switch (reason)
+            {
+                case "kill": return BattleConfig.AbilityCurrencyKillCharge;
+                case "pincer": return (int)Math.Round(amount * (double)BattleConfig.AbilityCurrencyPincerChargeScale);
+                case "guard": return (int)Math.Round(amount * (double)BattleConfig.AbilityCurrencyGuardChargeScale);
+                default: return amount;
+            }
+        }
 
         /// <summary>GG-T3340: under Momentum an ability command spends Momentum, not the hero's action, so it neither marks
         /// the hero acted nor ends the party's turn; a move, Guard, Talk and an <see cref="AbilityDef.SpendsTurn"/> action do as in Today.</summary>

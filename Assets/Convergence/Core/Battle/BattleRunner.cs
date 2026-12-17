@@ -608,6 +608,7 @@ namespace Convergence.Core.Battle
         private void EarnAbilityCurrency(int amount, int sourceId, string reason, int participants = 0, int chain = 0)
         {
             if (S.PartyAbilityCurrencyFull || !TurnRules.Earns(S, reason)) return; // GG-T3340: Momentum fills only from its four sources
+            amount = TurnRules.EarnedCharge(S, reason, amount); // GG-T3351: the Turn Lab's Momentum fill dials (shipped: unchanged)
             amount = BattleEngine.DampedCharge(S, amount);
             if (amount <= 0) return;
             GainAbilityCurrency(amount, sourceId, reason, e => { e.Kind = AbilityCurrencyGainKind.Earned; e.Participants = participants; e.Chain = chain; });

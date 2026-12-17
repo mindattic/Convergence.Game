@@ -56,6 +56,7 @@ namespace Convergence.App.Dev
             {
                 ["empty"] = () => new EmptyLabRoom(),
                 ["hit"] = () => new HitLabRoom(), // GG-T3349
+                ["turn"] = () => new TurnLabRoom(), // GG-T3351
             };
 
         public static bool Allowed => DevOptions.Available && (DevOptions.Enabled || ScenarioMode.Active);
