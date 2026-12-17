@@ -20,6 +20,12 @@ namespace Convergence.Meta
             EquipmentSlot.Necklace, EquipmentSlot.Earring1, EquipmentSlot.Earring2, EquipmentSlot.Ring1, EquipmentSlot.Ring2,
         };
 
+        /// <summary>The weapon, then the armor (worn gear that wears and breaks, §24.2).</summary>
+        public static readonly EquipmentSlot[] WornSlots = new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots).ToArray();
+
+        /// <summary>Every gear slot, in the equip screen's order: the weapon, the armor, then the jewelry.</summary>
+        public static readonly EquipmentSlot[] AllSlots = WornSlots.Concat(JewelrySlots).ToArray();
+
         private static bool IsArmorSlot(EquipmentSlot slot) => Array.IndexOf(BattleEngine.ArmorSlots, slot) >= 0;
         private static bool IsJewelrySlot(EquipmentSlot slot) => Array.IndexOf(JewelrySlots, slot) >= 0;
 

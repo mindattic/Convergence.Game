@@ -179,7 +179,7 @@ namespace Convergence.Meta
             var allowed = LootBoxPolicy.Allows(c, s, banner, count);
             if (!allowed.Ok) return allowed;
             if (Pool(c, s, banner).Count == 0) return Result.Fail(c.Ui("result/no-one-is-left-to-answer"));
-            if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail(c.Ui("result/a-summoning-is-already-under-way"));
+            if (Paywall.SummonUnderWay(c, s, out var busy)) return busy;
             var (_, shards) = Price(s, banner, count);
             return shards > 0 ? DiamondExchange.CanPay(c, s, shards) : Result.Success();
         }

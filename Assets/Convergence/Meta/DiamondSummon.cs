@@ -48,7 +48,7 @@ namespace Convergence.Meta
             var allowed = LootBoxPolicy.AllowsDraw(c, s);
             if (!allowed.Ok) return allowed;
             if (Pool(c, s).Count == 0) return Result.Fail(c.Ui("result/no-one-is-left-to-answer"));
-            if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail(c.Ui("result/a-summoning-is-already-under-way"));
+            if (Paywall.SummonUnderWay(c, s, out var busy)) return busy;
             if (SummonTickets.Have(s) > 0) return Result.Success();
             return DiamondExchange.CanPay(c, s, Price);
         }

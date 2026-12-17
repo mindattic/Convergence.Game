@@ -36,8 +36,6 @@ namespace Convergence.Meta
 
         /// <summary>Every equip slot a hero can fill, in the order <see cref="BattleFactory.SpecFor"/> would
         /// read them back out: weapon, the five armor pieces, then the five jewelry (relic) slots.</summary>
-        private static IEnumerable<EquipmentSlot> AllSlots() =>
-            new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots).Concat(Equipment.JewelrySlots);
 
         /// <summary>Builds the party: <see cref="PartySize"/> distinct hero classes drawn deterministically
         /// from <paramref name="seed"/>, each built for <paramref name="level"/> (clamped to at least 1).</summary>
@@ -77,7 +75,7 @@ namespace Convergence.Meta
         {
             var spec = new HeroSpec { ClassId = def.Id, Level = level };
 
-            foreach (var slot in AllSlots())
+            foreach (var slot in Equipment.AllSlots)
             {
                 var item = BestForBand(db.Items.Values.Where(i => Equipment.Fits(i, slot)), band);
                 if (item == null) continue;

@@ -440,7 +440,7 @@ namespace Convergence.App
         /// <summary>The first party hero with an empty slot that a piece in the bag fits (and that the hero may wear).</summary>
         public static (HeroSave, EquipmentSlot, ItemDef)? EquipPlan(ContentDb c, SaveData s)
         {
-            var slots = new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots).Concat(Equipment.JewelrySlots).ToList();
+            var slots = Equipment.AllSlots.ToList();
             foreach (var h in s.Party.Select(s.Hero).Where(x => x != null))
                 foreach (var slot in slots)
                 {

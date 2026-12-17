@@ -329,8 +329,7 @@ namespace Convergence.App.Dev
             foreach (var id in order.Take(order.FindIndex(x => string.Equals(x, stageId, StringComparison.OrdinalIgnoreCase)))) s.ClearedDrills.Add(id);
         }
 
-        private static readonly EquipmentSlot[] GearSlots =
-            new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots).Concat(Equipment.JewelrySlots).ToArray();
+        private static readonly EquipmentSlot[] GearSlots = Equipment.AllSlots;
 
         /// <summary>The weapon family a class is trained in (Martial, Arcane), or Simple for a class trained in neither.</summary>
         public static WeaponClass WeaponFamily(ContentDb c, HeroSave h) =>

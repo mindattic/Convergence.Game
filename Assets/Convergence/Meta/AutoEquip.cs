@@ -22,8 +22,7 @@ namespace Convergence.Meta
         }
 
         /// <summary>Weapon, the five armor pieces, then the five jewelry pieces: the Equip screen's order (§24.2).</summary>
-        public static IEnumerable<EquipmentSlot> Slots =>
-            new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots).Concat(Equipment.JewelrySlots);
+        public static IEnumerable<EquipmentSlot> Slots => Equipment.AllSlots;
 
         /// <summary>The upgrades Auto-equip would make, one per slot at most. A copy picked for one slot is not counted
         /// again for the next (two rings need two copies).</summary>

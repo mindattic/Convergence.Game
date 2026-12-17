@@ -110,7 +110,7 @@ namespace Convergence.Meta
         {
             if (s == null) yield break;
             foreach (var h in s.Roster)
-                foreach (var slot in new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots))
+                foreach (var slot in Equipment.WornSlots)
                     if (Worn(c, h, slot) is WornPiece p) yield return p;
         }
 

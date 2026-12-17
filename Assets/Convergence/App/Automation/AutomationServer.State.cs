@@ -220,7 +220,7 @@ namespace Convergence.App.Automation
                         // GG-T448: every party hero's own equipped-slot map (null where empty), so a gear pass can tell an
                         // empty slot from a worn one without guessing from the (durability-only) "wear" list above.
                         equipped = s.Party.Select(s.Hero).Where(h => h != null).ToDictionary(h => h.ClassId, h =>
-                            new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots).Concat(Equipment.JewelrySlots)
+                            Equipment.AllSlots
                                 .ToDictionary(sl => sl.ToString(), sl => sl == EquipmentSlot.Weapon ? h.WeaponId
                                     : Equipment.JewelrySlots.Contains(sl) ? h.Jewelry.TryGetValue(sl, out var j) ? j : null
                                     : h.Armor.TryGetValue(sl, out var a) ? a.ItemId : null)),

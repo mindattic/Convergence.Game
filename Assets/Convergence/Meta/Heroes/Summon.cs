@@ -26,7 +26,7 @@ namespace Convergence.Meta
             if (def == null || def.Team != Team.Hero || def.Acquire != Acquire.Summon) return Result.Fail(c.Ui("result/not-summonable"));
             if (Permadeath.IsLost(s, classId)) return Result.Fail(c.Ui("result/fell-in-battle-for-good"));
             if (s.Hero(classId) != null) return Result.Fail(c.Ui("result/already-in-your-roster"));
-            if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail(c.Ui("result/a-summoning-is-already-under-way"));
+            if (Paywall.SummonUnderWay(c, s, out var busy)) return busy;
             if (Purse.CanPay(c, s, Price(c, s)) is var gold && !gold.Ok) return gold;
             return Result.Success();
         }

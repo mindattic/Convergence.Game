@@ -77,6 +77,15 @@ namespace Convergence.Meta
 
         public static PaywallJob Pending(SaveData s, PaywallKind kind) => s?.Jobs.FirstOrDefault(j => j.Kind == kind);
 
+        /// <summary>One summoning at a time, whichever circle began it (the gold summon, the Shard draw, a banner pull):
+        /// true, with the refusal to return, while one is under way.</summary>
+        public static bool SummonUnderWay(ContentDb c, SaveData s, out Result refusal)
+        {
+            bool busy = Pending(s, PaywallKind.Summon) != null;
+            refusal = busy ? Result.Fail(c.Ui("result/a-summoning-is-already-under-way")) : default;
+            return busy;
+        }
+
         /// <summary>Takes the gold and starts the clock. One job of each kind at a time.</summary>
         public static Result Start(ContentDb c, SaveData s, PaywallKind kind, string arg, DateTime now, out PaywallJob job)
         {

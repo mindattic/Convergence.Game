@@ -146,7 +146,7 @@ namespace Convergence.Meta
             foreach (var id in s.Party)
             {
                 var h = s.Hero(id);
-                foreach (var slot in new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots))
+                foreach (var slot in Equipment.WornSlots)
                 {
                     float current = Equipment.WornScore(c, h, slot);
                     var owned = MetaHeuristics.BestFirst(Equipment.Candidates(c, s, slot, h)).FirstOrDefault();
