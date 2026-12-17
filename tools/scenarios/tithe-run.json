@@ -1,0 +1,5 @@
+{
+  "target": "region:greenvalley:greenvalley-01",
+  "trueWounds": { "knight": 2, "cleric": 1 },
+  "gold": 5000
+}

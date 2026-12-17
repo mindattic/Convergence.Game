@@ -13,6 +13,9 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py insets [RUN] [--nocapture] [SCREEN ...]  # GG-T2836: every screen, a battle and a Coach lesson with faked top/bottom and left/right insets (portrait, landscape); fails on any visible button overlapping an inset band; shoots a notch-inset set
     python tools/harness.py taptip [SCREEN ...]  # GG-T2766: per-screen icons/badges/gauges with no tap-tip
     python tools/harness.py marquee [RUN] [PRESET]  # GG-T2815: a long stage name (scenario moors-long-name) must be a marquee host wider than its box; PASS/FAIL
+    python tools/harness.py settlement [RUN]  # GG-T2698: settlement-hub, wipe-ready and a Tithe Moors run: true wound on a KO
+                                             #   (results, list, Status), arrive at Tithe, quest, restock + unique buys, Inn,
+                                             #   Break camp, Well Rested in the next battle; a shot and a verdict per step
     python tools/harness.py variants [RUN] [--nocapture]  # GG-T532: new game -> the Warden's female/male picker -> male Warden at Camp -> Change look, recorded
     python tools/harness.py vendortiers [RUN] [--nocapture]  # GG-T538: fresh Merchant shelf, next-tier rows at the Forge and Alchemist, recorded
     python tools/harness.py fullloop [N]     # GG-T136: new game -> bounty -> N battles -> sell/forge/brew/enchant -> claim
@@ -1108,6 +1111,336 @@ def marquee(run="marquee", preset=MARQUEE_PRESET, needle=MARQUEE_TEXT, timeout=9
         _stop_player()
     print("MARQUEE PASS" if not failures else "MARQUEE FAIL", *failures, sep="\n  ")
     return not failures
+
+
+# GG-T2698: the settlement flow, end to end on the Tithe Moors (greenvalley) road.
+SETTLEMENT_TOWN = "tithe"
+
+
+def _preset(name):
+    """A tools/scenarios preset as the absolute path the built player reads (GG-T2591)."""
+    return os.path.join(ROOT, "tools", "scenarios", name + ".json")
+
+
+def _names(prefix):
+    try:
+        r = call("names", prefix=prefix)
+        return r if isinstance(r, list) else []
+    except Exception:
+        return []
+
+
+def _wait_until(pred, timeout=20.0, every=0.4):
+    end = time.time() + timeout
+    while time.time() < end:
+        try:
+            v = pred()
+            if v:
+                return v
+        except Exception:
+            pass
+        time.sleep(every)
+    return None
+
+
+def _settled(screens, timeout=60.0):
+    """The state once the screen is one of `screens` and no transition runs, else None."""
+    def ok():
+        st = call("state")
+        return st if st.get("screen") in screens and not st.get("transitioning") else None
+    return _wait_until(ok, timeout)
+
+
+def _past_story(timeout=40.0):
+    """Skips a crawl and plays a dialogue (the last choice) until neither shows."""
+    end = time.time() + timeout
+    while time.time() < end:
+        scr = call("state").get("screen")
+        if scr == "crawl":
+            call("clicktext", text="Skip"); time.sleep(1.2)
+        elif scr == "dialogue":
+            finish_dialogue(); time.sleep(1.0)
+        else:
+            return scr
+    return call("state").get("screen")
+
+
+def _road_to(needle, actions, steps=40):
+    """GG-T2698: walks the region road (RegionTravelScreen) to the bar whose key holds `needle`, one space at a time
+    (the bar sheet's travel-bar-go when it is the next space, else the step bar's Walk on, travel-step-on, GG-T2972),
+    until its sheet offers one of `actions` (e.g. travel-bar-arrive, travel-bar-enter) and tapping it leaves the road.
+    A story beat met on the way is played through. Returns the action tapped, or None."""
+    for _ in range(steps):
+        scr = call("state").get("screen")
+        if scr in ("crawl", "dialogue"):
+            _past_story(); continue
+        if scr == "battle":  # a fight met on a road space
+            _win_battle(); _to_results(); _goto("region"); _settled({"region"}, 20); continue
+        if scr != "region":
+            return None
+        bars = [n for n in _names("travel-major-") if n != "travel-major-tag" and needle in n.lower()]
+        if not bars:
+            return None
+        call("scrollto", name=bars[0]); time.sleep(0.4)
+        call("click", name=bars[0]); time.sleep(0.9)
+        for a in actions:
+            if _names(a):
+                call("click", name=a); time.sleep(1.5)
+                if call("state").get("screen") != "region" or _names("stage-enter"):
+                    return a
+        if _names("travel-bar-go"):
+            call("click", name="travel-bar-go"); time.sleep(1.8)
+            continue
+        if _names("travel-bar-sheet-close"):
+            call("click", name="travel-bar-sheet-close"); time.sleep(0.5)
+        if not _names("travel-step-on"):
+            return None
+        call("click", name="travel-step-on"); time.sleep(1.8)
+    return None
+
+
+def _buy(item, timeout=6.0):
+    """On a ShopScreen: one of `item` into the cart (cart-plus-<id>) and Buy (shop-commit). True once it is in the bag."""
+    before = _inv().get(item, 0)
+    call("scrollto", name="cart-plus-" + item); time.sleep(0.3)
+    if _tap_failed(call("click", name="cart-plus-" + item)):
+        return False
+    time.sleep(0.5)
+    for _ in range(3):  # Ui.Commit may ask a second tap
+        call("click", name="shop-commit")
+        if _wait_until(lambda: _inv().get(item, 0) > before, timeout / 3):
+            return True
+        for confirm in _names("confirm-yes") + _names("overlay-confirm-yes"):
+            call("click", name=confirm)
+    return _inv().get(item, 0) > before
+
+
+def _battle_ko(timeout=240.0):
+    """In a battle: drops every party hero to 1 HP and lets autoplay fight on until the battle ends (a knock-out, most
+    likely the wipe the wipe-ready preset is set up for). Returns the hero class ids that were down at some point."""
+    if not _settled({"battle"}, 30):
+        return []
+    time.sleep(2.0)
+    heroes = [u for u in (call("state").get("battle") or {}).get("units", []) if u.get("team") == "Hero"]
+    call("autoplay", on=1)
+    down = set()
+    end = time.time() + timeout
+    while time.time() < end:
+        st = call("state")
+        if st.get("screen") != "battle":
+            break
+        living = [u for u in (st.get("battle") or {}).get("units", []) if u.get("team") == "Hero"]
+        down |= {u.get("cls") for u in heroes} - {u.get("cls") for u in living}
+        for u in living:  # held at 1 HP (a wave's start or a heal would lift it), so the next blow knocks out
+            if u.get("Hp", 0) > 1:
+                call("devhp", unit=u.get("Id"), hp=1)
+        time.sleep(1.0)
+    call("autoplay", on=0)
+    if call("state").get("screen") == "battle":
+        _win_battle()
+    return sorted(down)
+
+
+def _into_battle(timeout=60.0):
+    """From a stage's confirm page to its battle: taps Enter (stage-enter) and plays any crawl or story beat on the way.
+    True once the battle screen shows."""
+    end = time.time() + timeout
+    while time.time() < end:
+        scr = call("state").get("screen")
+        if scr == "battle":
+            return True
+        if scr in ("crawl", "dialogue"):
+            _past_story()
+        elif _names("stage-enter"):
+            call("click", name="stage-enter")
+        time.sleep(0.8)
+    return False
+
+
+def _win_battle(timeout=90.0):
+    """Ends the current battle with devwin, retried while playback runs (DevWin refuses mid-playback)."""
+    _wait_until(lambda: call("state").get("screen") != "battle" or (call("devwin") or {}).get("ok"), timeout, 1.0)
+
+
+def _to_results(timeout=30.0):
+    """From a battle's end to the results screen, through any story beat."""
+    def at():
+        scr = call("state").get("screen")
+        if scr in ("crawl", "dialogue"):
+            _past_story()
+        if scr == "levelup":
+            _skip_levelups(call("state"))
+            return None
+        return scr if scr in ("postbattle", "results") else None
+    return _wait_until(at, timeout, 0.6)
+
+
+def settlement(run="settlement"):
+    """GG-T2698: the settlement flow, a screenshot per step in artifacts/<run>/ and a one-line verdict per step.
+      0 settlement-hub preset: the camped hub's settlement section (Inn, a Forge restock).
+      1 wipe-ready preset: a party hero knocked out in a fight takes a true wound, named on the results,
+      2 flagged on the region list (travel-wounds) and
+      3 shown on Status (true-wound-pip / segment).
+      Then a Tithe Moors run (tithe-run preset: Green Valley's road at its first stage, the Knight and Cleric wounded):
+      4 the first stage fought and won, the road walked to Tithe and the party arrives: Tithe is the new checkpoint and
+        every true wound is healed;
+      5 a quest taken from its giver (settlement-quest-*): its offer leaves the list;
+      6 a restocked material bought from a caravan vendor's restock row (settlement-restock-*);
+      7 a settlement vendor's own item bought (settlement-vendor-*);
+      8 a night at the Inn: Well Rested;
+      9 Break camp: the hub is back to the caravan's own vendors (no settlement section, no settlement vendors);
+     10 the next battle shows Well Rested: the battle, then the results' Well Rested tile with one stage spent.
+    Prints SETTLEMENT PASS/FAIL; returns True when every step passed."""
+    verdicts = []
+
+    def step(n, name, ok, detail, shot_name=None):
+        _step(name)
+        if shot_name:
+            time.sleep(0.8)
+            try:
+                shot(f"{n:02d}-{shot_name}")
+            except Exception as e:
+                detail += f" (no screenshot: {e})"
+        line = f"step {n:2d} {name}: {'PASS' if ok else 'FAIL'} - {detail}"
+        print(line, flush=True)
+        verdicts.append((ok, line))
+        return ok
+
+    try:
+        # 0: the settlement-hub preset.
+        launch(run, extra=("-scenario", _preset("settlement-hub")), fresh=True)
+        st = _settled({"hub"}, 90) or {}
+        sec = _names("camp-settlement")
+        restock = _names("settlement-restock-")
+        step(0, "settlement-hub", bool(sec) and bool(restock) and bool(_names("camp-inn")),
+             f"screen {st.get('screen')}, section {bool(sec)}, restock rows {restock}, inn {bool(_names('camp-inn'))}", "settlement-hub")
+
+        # 1-3: the wipe-ready preset, a knock-out.
+        launch(run, extra=("-scenario", _preset("wipe-ready")), fresh=True)
+        st = _settled({"region"}, 90) or {}
+        hero = ((st.get("save") or {}).get("party") or list(STARTING_PARTY))[0]
+        before = dict(st.get("trueWounds") or {})
+        shot("01-wipe-ready-list")
+        call("battle", stage="greenvalley-03")  # a Tithe Moors fight; which one does not matter to the wound
+        down = _battle_ko()
+        scr = _to_results()
+        time.sleep(1.5)
+        after = dict(call("state").get("trueWounds") or {})
+        grew = [h for h in after if after.get(h, 0) > before.get(h, 0)]
+        row = _names("results-true-wound")
+        step(1, "true wound on a knock-out", bool(down) and bool(grew) and set(grew) <= set(down) | {"knight", "cleric"} and bool(row),
+             f"knocked out {down}, results screen {scr}, wounds {before} -> {after}, results rows {len(row)}", "results-true-wound")
+        _goto("region"); _settled({"region"}, 20)
+        flag = _names("travel-wounds")
+        step(2, "wound on the region list", bool(flag), f"travel-wounds flag {bool(flag)}, wounds {after}", "list-wound-flag")
+        _goto("status"); _settled({"status"}, 20)
+        pip = _names("true-wound-pip") + _names("true-wound-segment")
+        step(3, "wound on Status", bool(pip), f"{hero} (wounds {after.get(hero)}) Status shows {sorted(set(pip))}", "status-true-wound")
+
+        # 4-10: a Tithe Moors run.
+        launch(run, extra=("-scenario", _preset("tithe-run")), fresh=True)
+        st = _settled({"region"}, 90) or {}
+        wounds0 = dict(st.get("trueWounds") or {})
+        shot("04a-tithe-road")
+        act = _road_to("greenvalley-01", ("travel-bar-enter",))
+        if _into_battle():
+            time.sleep(1.5)
+            _win_battle()
+        _to_results()
+        _goto("region"); _settled({"region"}, 20)
+        arrive = _road_to(SETTLEMENT_TOWN, ("travel-bar-arrive",))
+        _past_story()
+        st = _settled({"hub"}, 30) or call("state")
+        cp = str(st.get("checkpoint") or "")
+        healed = not any((st.get("trueWounds") or {}).values())
+        step(4, "arrive at Tithe", st.get("screen") == "hub" and SETTLEMENT_TOWN in cp.lower() and healed and bool(_names("camp-settlement")),
+             f"road act {act}, arrive {arrive}, screen {st.get('screen')}, checkpoint {cp}, wounds {wounds0} -> {st.get('trueWounds')}",
+             "tithe-arrival")
+
+        quests = [n for n in _names("settlement-quest-")]
+        taken = None
+        if quests:
+            call("scrollto", name=quests[0]); call("click", name=quests[0]); time.sleep(1.2)
+            if call("state").get("screen") == "dialogue":
+                shot("05a-quest-offer")
+                end = time.time() + 40
+                while time.time() < end and call("state").get("screen") == "dialogue":
+                    ch = sorted(_names("choice-"))
+                    call("click", name=ch[0] if ch else "dlg-skip"); time.sleep(0.7)
+            _settled({"hub"}, 15)
+            taken = quests[0] not in _names("settlement-quest-")
+        step(5, "quest taken from its giver", bool(taken), f"offers {quests}, {quests[0] if quests else '-'} left the list {taken}", "quest-taken")
+
+        gold0 = (call("state").get("save") or {}).get("Gold")
+        bought_mat = None
+        rows = _names("settlement-restock-")
+        if rows:
+            call("scrollto", name=rows[0]); call("click", name=rows[0]); time.sleep(1.2)
+            mats = [n[len("cart-plus-"):] for n in _names("cart-plus-mat_")]
+            want = next((m for m in mats if m in ("mat_pure_slime_gel", "mat_werewolf_fang")), mats[0] if mats else None)
+            if want and _buy(want):
+                bought_mat = want
+        step(6, "restocked material bought", bool(bought_mat), f"restock rows {rows}, bought {bought_mat}, gold {gold0} -> {(call('state').get('save') or {}).get('Gold')}", "restock-bought")
+        _goto("hub"); _settled({"hub"}, 15)
+
+        bought_unique = None
+        vendors = [n for n in _names("settlement-vendor-")]
+        if vendors:
+            call("scrollto", name=vendors[0]); call("click", name=vendors[0]); time.sleep(1.2)
+            buy_row = next((n for n in _names("vendor-") if "buy" in n.lower()), None)
+            if buy_row:
+                call("click", name=buy_row)
+            else:
+                call("clicktext", text="Buy")
+            time.sleep(1.2)
+            wares = [n[len("cart-plus-"):] for n in _names("cart-plus-")]
+            for w in wares:
+                if _buy(w):
+                    bought_unique = w
+                    break
+        step(7, "settlement vendor's unique item bought", bool(bought_unique), f"vendors {vendors}, bought {bought_unique}", "unique-bought")
+        _goto("hub"); _settled({"hub"}, 15)
+
+        if _names("camp-inn"):
+            call("click", name="camp-inn"); time.sleep(1.5)
+        st = call("state")
+        rested = st.get("wellRested") or 0
+        step(8, "a night at the Inn", rested > 0 and bool(_names("camp-well-rested")), f"wellRested {rested}, banner {bool(_names('camp-well-rested'))}", "inn-well-rested")
+
+        if _names("camp-break"):
+            call("click", name="camp-break"); time.sleep(1.5)
+            for c in _names("overlay-confirm-yes") + _names("confirm-yes"):
+                call("click", name=c); time.sleep(1.0)
+        _settled({"region"}, 15)
+        _goto("hub"); _settled({"hub"}, 15)
+        gone = not _names("camp-settlement") and not _names("settlement-vendor-")
+        road = bool((call("state").get("save") or {}).get("onTheRoad"))
+        shot("09a-hub-after-leaving")
+        call("goto", screen="shop"); time.sleep(1.2)
+        shop_scr = call("state").get("screen")
+        step(9, "hub back to the caravan's vendors", gone and road and not _names("settlement-vendor-"),
+             f"settlement section gone {gone}, on the road {road}, Shop opens the caravan's vendors ({shop_scr}) with no settlement vendor",
+             "caravan-shop")
+
+        _goto("region"); _settled({"region"}, 15)
+        act = _road_to("greenvalley-02", ("travel-bar-enter",))
+        in_battle = _into_battle()
+        pool = None
+        if in_battle:
+            time.sleep(2.0)
+            pool = (call("state").get("battle") or {}).get("abilityCurrency")
+            shot("10a-battle-well-rested")
+            _win_battle()
+        _to_results(); time.sleep(1.5)
+        left = call("state").get("wellRested")
+        tile = _names("travel-well-rested")
+        step(10, "Well Rested in the next battle", in_battle and bool(tile) and left == rested - 1,
+             f"road act {act}, battle {in_battle}, opening pool {pool}, wellRested {rested} -> {left}, results tile {bool(tile)}", "results-well-rested")
+    finally:
+        _stop_player()
+    failed = [l for ok, l in verdicts if not ok]
+    print("SETTLEMENT PASS" if not failed and len(verdicts) == 11 else "SETTLEMENT FAIL", *failed, sep="\n  ")
+    return not failed and len(verdicts) == 11
 
 
 def a11y(run="a11y", capture=True, settings=()):
@@ -4644,6 +4977,9 @@ def _dispatch(cmd):
         # marquee [RUN] [PRESET]  (GG-T2815): exits 1 unless the long stage name's label is a marquee host that overflows
         rest = sys.argv[2:]
         sys.exit(0 if marquee(rest[0] if rest else "marquee", preset=rest[1] if len(rest) > 1 else MARQUEE_PRESET) else 1)
+    elif cmd == "settlement":
+        # settlement [RUN]  (GG-T2698): exits 1 unless every step passed
+        sys.exit(0 if settlement(sys.argv[2] if len(sys.argv) > 2 else "settlement") else 1)
     elif cmd == "a11y":
         # a11y [RUN] [--nocapture] [key=value ...]  (GG-T495, e.g. textsize=130 reducemotion=1 colorblind=1)
         rest = [a for a in sys.argv[2:] if a != "--nocapture"]

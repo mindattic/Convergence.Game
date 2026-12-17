@@ -1,0 +1,13 @@
+python tools/harness.py settlement  (GG-T2698), 2026-12-17, player Build/Windows of 2026-12-15 (rebuild blocked by another ticket's uncompiled Assets/Convergence/App/Dev/Lab)
+step  0 settlement-hub: PASS - screen hub, section True, restock rows ['settlement-restock-forge'], inn True
+step  1 true wound on a knock-out: PASS - knocked out ['barbarian', 'cleric', 'knight', 'redmage'], results screen postbattle, wounds {'knight': 2, 'barbarian': 0, 'cleric': 1, 'redmage': 0} -> {'knight': 3, 'barbarian': 1, 'cleric': 2, 'redmage': 1}, results rows 4
+step  2 wound on the region list: PASS - travel-wounds flag True, wounds {'knight': 3, 'barbarian': 1, 'cleric': 2, 'redmage': 1}
+step  3 wound on Status: PASS - knight (wounds 3) Status shows ['true-wound-pip', 'true-wound-segment']
+step  4 arrive at Tithe: PASS - road act travel-bar-enter, arrive travel-bar-arrive, screen hub, checkpoint Settlement:tithe, wounds {'knight': 2, 'barbarian': 0, 'cleric': 1} -> {'knight': 0, 'barbarian': 0, 'cleric': 0}
+step  5 quest taken from its giver: PASS - offers ['settlement-quest-q_moor_slimes', 'settlement-quest-q_wells_wolves'], settlement-quest-q_moor_slimes left the list True
+step  6 restocked material bought: PASS - restock rows ['settlement-restock-forge', 'settlement-restock-alchemy'], bought mat_werewolf_fang, gold 5025 -> 4965
+step  7 settlement vendor's unique item bought: PASS - vendors ['settlement-vendor-herbwife', 'settlement-vendor-weaver'], bought smoke_bomb
+step  8 a night at the Inn: PASS - wellRested 3, banner True
+step  9 hub back to the caravan's vendors: PASS - settlement section gone True, on the road True, Shop opens the caravan's vendors (shop) with no settlement vendor
+step 10 Well Rested in the next battle: PASS - road act travel-bar-enter, battle True, opening pool {'points': 100, 'capacity': 1000, 'affordable': [{'hero': 3, 'slot': 0, 'ability': 'heal', 'price': 100}, {'hero': 3, 'slot': 1, 'ability': 'aegiswardens_preemptiveward', 'price': 100}]}, wellRested 3 -> 2, results tile True
+SETTLEMENT PASS
