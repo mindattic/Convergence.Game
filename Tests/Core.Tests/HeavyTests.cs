@@ -17,7 +17,11 @@ namespace Convergence.Tests
         {
             "heavytrooper02", "mechaarmor00", "mechaarmor01", "mechaarmor02", "mountaintroll", "crystalbrute",
             "anchorhulk", "ironbarkgolem", "minotaur02", "treegolem00", "treegolem01", "treegolem02", "treegolem03", "treegolem04", "treegolem06",
+            "ward_engine",
         };
+
+        /// <summary>Heavy region mini-bosses wider than a tile (commit 173d1b4a, shaped region bosses): the Heartwood Colossus, 2x2.</summary>
+        private static readonly string[] HeavyBigIds = { "heartwoodcolossus" };
 
         private static ContentDb HeavyDb()
         {
@@ -60,7 +64,7 @@ namespace Convergence.Tests
         public void The_listed_classes_are_Heavy_and_no_others_are()
         {
             var heavy = Real.Classes.Values.Where(c => c.Heavy).Select(c => c.Id).OrderBy(x => x).ToList();
-            Assert.That(heavy, Is.EqualTo(HeavyIds.OrderBy(x => x).ToList()));
+            Assert.That(heavy, Is.EqualTo(HeavyIds.Concat(HeavyBigIds).OrderBy(x => x).ToList()));
             foreach (var id in HeavyIds)
                 Assert.That(Real.Classes[id].Footprint.W * Real.Classes[id].Footprint.H, Is.EqualTo(1), id + " is one tile");
         }

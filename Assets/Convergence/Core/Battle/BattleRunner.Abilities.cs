@@ -310,6 +310,16 @@ namespace Convergence.Core.Battle
             // A beneficial buff on a foe-targeting ability is the caster's own (War Stomp/Battle Cry taunt, Opening Jab
             // empowers the next strike), granted once per cast however many foes are caught (GG-T266).
             bool selfGift = false;
+            // The ability's forced moves on one target, after its hit (or after a wall took the hit, GG-T3288).
+            void Displace(Unit t, bool friend)
+            {
+                if (a.Knockback > 0 && t.Alive && !friend) Knockback(caster, t, a.Knockback, a.BaseDamage);
+                if (a.Pull > 0 && t.Alive && t != caster) Pull(caster, t, a.Pull);
+                // GG-T865: a ranged swap (Shadow Swap) is a blink: once both have landed, the party's pincers are scanned
+                // as after a Teleport, so a foe dropped into a pincer line is caught at once.
+                if (a.SwapsPlaces && t.Alive && t != caster && caster.Alive && SwapPlaces(caster, t)
+                    && a.MaxRange > 0 && caster.Alive && caster.IsHero && !S.IsOver) ResolvePincers(Team.Hero, caster);
+            }
             foreach (var t in targets)
             {
                 if (S.IsOver) return;
@@ -365,6 +375,9 @@ namespace Convergence.Core.Battle
                         var rend = C.TryBuff(a.ApplyBuff);
                         if (rend != null && rend.Kind == BuffKind.Debuff && rend.PlateChip > 0 && t.Alive && S.Rng.Chance(a.ApplyBuffChance <= 0f ? 1f : a.ApplyBuffChance))
                             ApplyBuff(t, rend, rend.Duration, caster.Id);
+                        // GG-T3288: the wall takes the blow, not the shove: a pull or swap still moves the foe, and a
+                        // knockback meets the wall (Knockback refuses it with "walled" while the struck side stands).
+                        Displace(t, friend);
                         continue;
                     }
                     int hpBefore = t.Hp;
@@ -382,12 +395,7 @@ namespace Convergence.Core.Battle
                     }
                 }
 
-                if (a.Knockback > 0 && t.Alive && !friend) Knockback(caster, t, a.Knockback, a.BaseDamage);
-                if (a.Pull > 0 && t.Alive && t != caster) Pull(caster, t, a.Pull);
-                // GG-T865: a ranged swap (Shadow Swap) is a blink: once both have landed, the party's pincers are scanned
-                // as after a Teleport, so a foe dropped into a pincer line is caught at once.
-                if (a.SwapsPlaces && t.Alive && t != caster && caster.Alive && SwapPlaces(caster, t)
-                    && a.MaxRange > 0 && caster.Alive && caster.IsHero && !S.IsOver) ResolvePincers(Team.Hero, caster);
+                Displace(t, friend);
 
                 // A heal aimed at a foe (Soul Feast, Blood Harvest) is a drain: it mends the caster, never the foe (GG-T183).
                 if (a.BaseHeal > 0)
