@@ -140,9 +140,9 @@ namespace Convergence.Tests
         [TestCase(12f, 1f)]
         [TestCase(1000f, 1.6f)]
         [TestCase(-1000f, 0.7f)]
-        public void HealPower_scales_with_wisdom_and_clamps_to_caster_power_bounds(float wisdom, float expected)
+        public void HealPower_scales_with_intelligence_and_clamps_to_caster_power_bounds(float intelligence, float expected)
         {
-            var hero = MakeUnit(Team.Hero, 1, new Stats { Wisdom = wisdom });
+            var hero = MakeUnit(Team.Hero, 1, new Stats { Intelligence = intelligence });
             Assert.That(Formulas.HealPower(hero), Is.EqualTo(expected).Within(1e-3));
         }
 
