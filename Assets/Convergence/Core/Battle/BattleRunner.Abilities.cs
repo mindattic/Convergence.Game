@@ -67,6 +67,7 @@ namespace Convergence.Core.Battle
                 case SlotStatus.CannotAct: return Refuse(hero, "cant-act");
                 case SlotStatus.Locked: return Refuse(hero, "locked");
                 case SlotStatus.GearGone: return Refuse(hero, "gear-gone");
+                case SlotStatus.NoTargets: return Refuse(hero, "no-target"); // nothing on the board it could act on (GG-T413)
                 default: return Refuse(hero, "empty");
             }
 

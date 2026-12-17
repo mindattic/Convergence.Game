@@ -256,8 +256,14 @@ namespace Convergence.Core.Battle
                 if (a.CastTime > 0f && s.HeroCastsInFlight >= BattleConfig.MaxHeroCastsInFlight) return SlotStatus.CastCapReached;
             }
             if (TurnRules.UsesAbilityCurrency(s) && !s.CanAfford(s.SlotPrice(h, slot))) return SlotStatus.Unaffordable; // GG-T3340, whole segments (GG-T3434)
+            // GG-T413 for the other conditional moves: a Swipe Boon with no boon to take, a Redirect Flow with no debuff to move,
+            // an EMP with no tech foe, a Magnetize with nothing it can pull: greyed, not offered. Only these pay for the scan.
+            if (NeedsSomethingOnBoard(a) && a.Mode != TargetMode.Auto && ValidTargets(s, heroId, slot).Count == 0) return SlotStatus.NoTargets;
             return SlotStatus.Ready;
         }
+
+        private static bool NeedsSomethingOnBoard(AbilityDef a) =>
+            a.StealsBoon || a.RedirectsDebuffs || a.Magnetizes > 0 || !string.IsNullOrEmpty(a.OnlyVsTag);
 
         // ── The one timeline model (GG-T286, Resonance-style): every icon moves at one linear rate; where it is drawn is
         //    the seconds until it acts. No Zone, no crawl. ──
