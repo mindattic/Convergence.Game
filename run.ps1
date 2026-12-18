@@ -31,6 +31,7 @@ param(
     [switch]$Redeploy,
     [switch]$RunDebug,
     [switch]$RunRelease,
+    [switch]$RunTour,
     [switch]$DryRun,
     [Parameter(ValueFromRemainingArguments = $true)][string[]]$AppArgs = @()
 )
@@ -43,6 +44,7 @@ $Override = @{
     # ReleaseExe  = 'MyApp.exe'
     # DebugArgs   = @('--dev')                  # always passed to Run Debug, before the pass-through arguments
     # ReleaseArgs = @()                         # keep empty for a true standalone run
+    Tour        = @('-enableDebugOptions', '-demo')   # GG-T3488: the self-play loop (DemoMode); a release build takes -demo only with -enableDebugOptions
     PreBuild    = { param($Config, $Out) . "$PSScriptRoot\tools\sibling-links.ps1"; Repair-SiblingPackageLinks $PSScriptRoot }   # GG-T159 package links
     # PostBuild   = 'copy /y extra.json "{out}"'
     # Configs     = @('Debug', 'Release')       # which configs Redeploy builds
@@ -65,5 +67,5 @@ function Find-DeployLib {
 }
 
 . (Find-DeployLib)
-Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -DryRun:$DryRun `
+Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -RunTour:$RunTour -DryRun:$DryRun `
     -AppArgs $AppArgs -Override $Override
