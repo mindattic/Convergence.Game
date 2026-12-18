@@ -18,6 +18,11 @@ namespace Convergence.Core.Battle
         /// </summary>
         public static bool DiagonalSlipEnabled = true;
 
+        /// <summary>GG-T3490 (owner 2026-12-18, "concentrate on just using pincer attacks"): while false no ability is used or
+        /// triggered by anyone (hero slots, items, foe casts and charges, trigger casts, boss-phase casts) and the battle HUD
+        /// hides the Abilities cell and the party mana strip; pincers are the way to fight. Set true to bring abilities back.</summary>
+        public static bool AbilitiesEnabled = false;
+
         // ── Timeline ────────────────────────────────────────────────────────────────
         public const int TicksPerSecond = 10;
         /// <summary>A turn icon fills IP up to BarLength, then acts. At <see cref="BaseIpPerTick"/> a full load is 10 s, so a

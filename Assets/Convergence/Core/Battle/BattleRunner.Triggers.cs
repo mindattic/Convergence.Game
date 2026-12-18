@@ -177,7 +177,7 @@ namespace Convergence.Core.Battle
                 case TriggerEffectKind.CastAbility:
                 {
                     var cast = C.TryAbility(e.Ability);
-                    if (cast == null || !owner.Alive) return false;
+                    if (cast == null || !owner.Alive || !BattleConfig.AbilitiesEnabled) return false;
                     if (cast.Kind == AbilityKind.Spell && owner.IsSilenced) return false;
                     var at = Who(e.Who, owner, ctx, ctx.Attacker ?? ctx.Target ?? owner);
                     if (at != null && !at.Alive) at = null;

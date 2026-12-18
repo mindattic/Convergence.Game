@@ -71,7 +71,8 @@ namespace Convergence.Core.Battle
             if (TryStrikeAfterimage(enemy)) return; // GG-T867: a Speedster's afterimage in reach draws the attack (Taunting)
 
             bool alreadyCasting = S.CastEntryOf(enemy.Id) != null;
-            var charge = alreadyCasting ? null : EnemyPlanner.PlanCast(S, enemy, phase?.PrefersCharge ?? false);
+            bool casts = BattleConfig.AbilitiesEnabled; // GG-T3490
+            var charge = alreadyCasting || !casts ? null : EnemyPlanner.PlanCast(S, enemy, phase?.PrefersCharge ?? false);
             if (charge != null)
             {
                 QueueCharge(enemy, charge);
@@ -79,11 +80,11 @@ namespace Convergence.Core.Battle
                 return;
             }
 
-            if (TrySabotage(enemy)) return; // GG-T903: a tech gremlin turns a hero's gadget, or closes on one it can see
-            if (TryBury(enemy)) { EndEnemyTurn(enemy); return; } // GG-T900: a sapper plants a buried charge on the party's way
-            if (TryRune(enemy)) return; // GG-T902: a Choir singer paints, walks to or holds its rune circle
+            if (casts && TrySabotage(enemy)) return; // GG-T903: a tech gremlin turns a hero's gadget, or closes on one it can see
+            if (casts && TryBury(enemy)) { EndEnemyTurn(enemy); return; } // GG-T900: a sapper plants a buried charge on the party's way
+            if (casts && TryRune(enemy)) return; // GG-T902: a Choir singer paints, walks to or holds its rune circle
             if (TryBurrow(enemy)) { EndEnemyTurn(enemy); return; } // GG-T901: a scorpion goes under and ambushes the nearest hero
-            if (TryLob(enemy)) { EndEnemyTurn(enemy); return; } // GG-T894: a slime vomits a glob instead of closing in
+            if (casts && TryLob(enemy)) { EndEnemyTurn(enemy); return; } // GG-T894: a slime vomits a glob instead of closing in
             if (TryLayTrap(enemy)) { EndEnemyTurn(enemy); return; }
             if (pincerPlan != null) { FollowPincerPlan(enemy, pincerPlan); return; } // set up an end or join as a supporter
 

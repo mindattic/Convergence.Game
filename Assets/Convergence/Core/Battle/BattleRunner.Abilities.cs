@@ -184,6 +184,7 @@ namespace Convergence.Core.Battle
         /// <summary>The dispatcher (§6): per target, cleanse → fire×wet/frozen → steal → damage → blind roll → heal → hasten → buff.</summary>
         private void ResolveAbility(Unit caster, AbilityDef a, Coord anchor, Unit pickedUnit)
         {
+            if (!BattleConfig.AbilitiesEnabled) return;
             a = a.ForCaster(caster?.Def); // GG-T1134: a ninja move lands in its caster's element, with that element's rider
             if (ResolveTileReactions(caster, a, anchor)) return; // GG-T371: a hero's tool or element on the traps it covers
             if (a.Vanishes) { ResolveVanish(caster, a); return; } // GG-T861: its smoke goes down first, then it vanishes

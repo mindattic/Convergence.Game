@@ -284,6 +284,7 @@ namespace Convergence.App
             BuildAbilitiesCell(bar);
             BuildInfoCell(bar);
             BuildForfeitTurnForAbilityCurrencyCell(bar);
+            if (!BattleConfig.AbilitiesEnabled) abilitiesButton.style.display = strip.style.display = DisplayStyle.None; // GG-T3490
         }
 
         /// <summary>The Info cell (GG-T1918): a tap toggles Examine mode (<see cref="ToggleExamine"/>); gold-edged while on.</summary>
