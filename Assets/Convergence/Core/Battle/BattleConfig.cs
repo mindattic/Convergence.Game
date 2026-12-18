@@ -261,9 +261,9 @@ namespace Convergence.Core.Battle
 
         // ── Somnolith shards (§14.26, GG-T3111) ───────────────────────────────────────
         /// <summary>The chance a party turn of a campaign battle telegraphs a shard, in region 1…</summary>
-        public const float ShardChanceBase = 0.08f;
-        /// <summary>…plus this for each region past the first (region 8: 0.36).</summary>
-        public const float ShardChancePerRegion = 0.04f;
+        public const float ShardChanceBase = 0.008f; // GG-T3489: was 0.08, cut 90% (owner)
+        /// <summary>…plus this for each region past the first (region 8: 0.036).</summary>
+        public const float ShardChancePerRegion = 0.004f; // GG-T3489: was 0.04
         /// <summary>The campaign's regions; a higher index plays as the last.</summary>
         public const int ShardRegions = 8;
         /// <summary>Shards on the board at once, telegraphed ones included.</summary>

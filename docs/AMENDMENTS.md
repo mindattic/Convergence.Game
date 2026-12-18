@@ -2452,3 +2452,8 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 - The bot's flat bonus for hitting a tempo-draining charger is halved (6 to 3, 5 to 2.5): the hit only pushes the drain back now.
 
 *(Tests: `A_charge_jammed_again_and_again_still_lands_later_and_each_jam_pays`, `A_slip_past_the_casts_own_length_never_cancels_it`, `Staggering_a_charge_delays_it_and_pays_the_bar`; written, not run.)*
+
+## 2026-12-18 — Somnolith shards fall 90% less often (owner, GG-T3489)
+
+- **Was:** `ShardChanceBase` 0.08, `ShardChancePerRegion` 0.04: a party turn telegraphed a shard 8% of the time in region 1, rising to 36% in region 8.
+- **Now:** 0.008 and 0.004: 0.8% in region 1, 3.6% in region 8 (owner: "reduce shard spawn by 90%"). Magic-shard odds, the board cap and everything else are unchanged. See [BIBLE §14.26](BIBLE.md).
