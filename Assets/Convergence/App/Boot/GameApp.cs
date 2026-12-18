@@ -437,7 +437,11 @@ namespace Convergence.App
 
             // The Input System reports Android's back button (and back gesture) as the Escape key.
             var kb = Keyboard.current;
-            if (kb != null && kb.escapeKey.wasPressedThisFrame) HardwareBack();
+            if (kb != null && kb.escapeKey.wasPressedThisFrame)
+            {
+                if (DemoMode.Tour) Application.Quit();
+                else HardwareBack();
+            }
         }
 
         // ── App lifecycle (GG-T480) ────────────────────────────────────────────────
@@ -857,7 +861,7 @@ namespace Convergence.App
             return null;
         }
 
-        private static bool RawHas(string flag)
+        internal static bool RawHas(string flag)
         {
             foreach (var a in Environment.GetCommandLineArgs())
                 if (string.Equals(a, flag, StringComparison.OrdinalIgnoreCase)) return true;
@@ -874,7 +878,10 @@ namespace Convergence.App
     /// </summary>
     public static class DemoMode
     {
-        public static bool Active => CommandLine.Has("-demo");
+        public static bool Active => Tour || CommandLine.Has("-demo");
+        /// <summary>`--tour` (the filming tour, every MindAttic game): the same loop, read raw so a release build needs no
+        /// debug options; Esc quits.</summary>
+        public static bool Tour => CommandLine.RawHas("--tour");
         /// <summary>`-demo -endless` (GG-T57): see <see cref="EndlessDemo"/>.</summary>
         public static bool Endless => Active && CommandLine.Has("-endless");
 

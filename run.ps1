@@ -44,7 +44,8 @@ $Override = @{
     # ReleaseExe  = 'MyApp.exe'
     # DebugArgs   = @('--dev')                  # always passed to Run Debug, before the pass-through arguments
     # ReleaseArgs = @()                         # keep empty for a true standalone run
-    Tour        = @('-enableDebugOptions', '-demo')   # GG-T3488: the self-play loop (DemoMode); a release build takes -demo only with -enableDebugOptions
+    # Tour: the self-play loop (DemoMode, GG-T3488); --tour is read raw, so a release build needs no debug options
+    Tour        = @('--tour')
     PreBuild    = { param($Config, $Out) . "$PSScriptRoot\tools\sibling-links.ps1"; Repair-SiblingPackageLinks $PSScriptRoot }   # GG-T159 package links
     # PostBuild   = 'copy /y extra.json "{out}"'
     # Configs     = @('Debug', 'Release')       # which configs Redeploy builds

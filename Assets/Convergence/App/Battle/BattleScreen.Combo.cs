@@ -57,8 +57,8 @@ namespace Convergence.App
             return ComboCallout(e);
         }
 
-        /// <summary>The cue for a closing rank (GG-T852): <c>combo.rank.d</c> .. <c>combo.rank.sss</c>, placeholders listed in
-        /// docs/SFX.md (silent until their files land; the rank-up sting and <c>ui.diamond</c> still play).</summary>
+        /// <summary>The cue for a closing rank (GG-T852): <c>combo.rank.d</c> .. <c>combo.rank.sss</c>, synthesized stabs listed in
+        /// docs/SFX.md (tools/sfx_src/combo_rank_synth.py); <c>ui.diamond</c> plays over S and above.</summary>
         private static string ComboRankCue(ComboRank r) => r == ComboRank.None ? null : "combo.rank." + r.ToString().ToLowerInvariant();
 
         /// <summary>The rank callout (GG-T1828): "Combo · A!" floats over the board's upper middle in the rank's colour,

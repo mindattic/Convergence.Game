@@ -33,7 +33,7 @@ files the cue resolves to (`Audio.Cue`): every cue picks one of its `-NN` varian
 ±5% pitch and ±2 dB gain jitter (`Audio.PitchJitter`, `Audio.GainJitterDb`). "(shared)" means the cue borrows
 another cue's files (`Audio.Cue`'s switch, `tools/check_assets.py` `SPECIAL`). Sounds that are not synthesized
 (CC0 downloads) are listed file by file in `tools/sfx_src/SOURCES.md` and its siblings (`hits_cc0_sources.md` for the typed hits). Not listed: `combo.rank.<rank>` (keys built
-at runtime, no files yet, see the battle table) and the travel bed's own player (see Caravan travel bed below).
+at runtime, synthesized by `tools/sfx_src/combo_rank_synth.py`, see the battle table) and the travel bed's own player (see Caravan travel bed below).
 
 | Cue | Plays now | Fired from (App/) |
 |---|---|---|
@@ -138,8 +138,8 @@ at runtime, no files yet, see the battle table) and the travel bed's own player 
 | `ui.error` | `ui-error-00` | AetheristScreen, Audio, BattleScreen, BattleScreen.AbilitySheet ... |
 | `ui.hex.add` | `ui-hex-add-00`..`-02` (3) | SkillHexScreen |
 | `ui.hex.buy` | `ui-hex-buy-00`..`-01` (2) | SkillHexScreen |
-| `ui.menu.close` | `ui-menu-close-00`..`-02` (3) | Ui.Overlays |
-| `ui.menu.open` | `ui-menu-open-00`..`-02` (3) | Ui.Overlays |
+| `ui.menu.close` | `ui-menu-close-00`..`-02` (3) | Ui.Overlays, BattleScreen (pause menu) |
+| `ui.menu.open` | `ui-menu-open-00`..`-02` (3) | Ui.Overlays, BattleScreen (pause menu) |
 | `ui.press` | `ui-press-00` | MercenaryScreens, Ui |
 | `ui.select` | `ui-select-00`..`-04` (5) | AbilitiesTab.Tree, BattleScreen, BattleScreen.AbilitySheet, BattleScreen.Input ... |
 
@@ -235,9 +235,9 @@ sound exists (`Resources/Audio/Sfx/<group>-<name>-00.ogg`).
 | ReinforcementsArrivedEvent | entrance cues (`battle.trap`, `battle.dash`, `status.debuff`, `battle.shatter`); a slime hatching from its glob `battle.crit` high + `element.water` (GG-T895) | |
 | BattleEndedEvent | `battle.victory` / `battle.defeat` / `battle.dash` (escaped) | |
 | ComboChangedEvent | `battle.powerup` on a rank-up, pitch rising with the rank (GG-T851) | a rising sting per rank |
-| ComboEndedEvent | `combo.rank.d` / `combo.rank.c` / `combo.rank.b` / `combo.rank.a` / `combo.rank.s` / `combo.rank.ss` / `combo.rank.sss` with the rank callout banner (GG-T852), plus `ui.diamond` at S and above | **placeholders, no files yet** (`combo-rank-<rank>-00.ogg`; silent until made): an announcer-style stab per rank, hotter from D up to SSS |
+| ComboEndedEvent | `combo.rank.d` / `combo.rank.c` / `combo.rank.b` / `combo.rank.a` / `combo.rank.s` / `combo.rank.ss` / `combo.rank.sss` with the rank callout banner (GG-T852), plus `ui.diamond` at S and above | `combo-rank-<rank>-00` (synthesized chord stabs, `tools/sfx_src/combo_rank_synth.py`): an announcer-style stab per rank, hotter from D up to SSS |
 | ComboChangedEvent | `battle.powerup` on a rank-up, pitch rising with the rank (GG-T851) | a rising sting per rank |
-| ComboEndedEvent | `combo.rank.d` / `combo.rank.c` / `combo.rank.b` / `combo.rank.a` / `combo.rank.s` / `combo.rank.ss` / `combo.rank.sss` with the rank callout banner (GG-T852), plus `ui.diamond` at S and above | **placeholders, no files yet** (`combo-rank-<rank>-00.ogg`; silent until made): an announcer-style stab per rank, hotter from D up to SSS |
+| ComboEndedEvent | `combo.rank.d` / `combo.rank.c` / `combo.rank.b` / `combo.rank.a` / `combo.rank.s` / `combo.rank.ss` / `combo.rank.sss` with the rank callout banner (GG-T852), plus `ui.diamond` at S and above | `combo-rank-<rank>-00` (synthesized chord stabs, `tools/sfx_src/combo_rank_synth.py`): an announcer-style stab per rank, hotter from D up to SSS |
 
 Silent by design (each rides on a neighbour that has its own cue, or has nothing on screen): ActionBeganEvent (the
 action's own cues follow), StepBlockedEvent, FacingChangedEvent (part of a turn), BuffTickedEvent (its

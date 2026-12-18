@@ -286,9 +286,10 @@ namespace Convergence.App
             veil.pickingMode = PickingMode.Position;
             Ui.SafeArea(veil); // GG-T2835
             PauseBattle();
+            App.Audio.Sfx("ui.menu.open");
             var w = Ui.Window(UiText.Get("pause/title"), veil);
             w.style.width = Length.Percent(72);
-            void Close() { veil.RemoveFromHierarchy(); pauseVeil = null; ResumeBattle(); }
+            void Close() { veil.RemoveFromHierarchy(); pauseVeil = null; ResumeBattle(); App.Audio.Sfx("ui.menu.close"); }
             closePause = Close;
             Ui.MenuRow(UiText.Get("pause/resume"), "", Close, w).KindIcon(RowKind.Enter); // GG-T751 (§26.7)
             Ui.MenuRow(UiText.Get(AutoPlay ? "pause/auto-on" : "pause/auto-off"), "", () => { AutoPlay = !AutoPlay; Close(); }, w).KindIcon(RowKind.Settings);
