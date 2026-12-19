@@ -25066,13 +25066,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d4999e0b3ab1c4f12360af85e742ef96f0ff80950b923d7b9cd958a226a33804",
+      "hash": "sha256:5e95bc856203b8ed9a595da3b8fd11bf3aefbd699c9545708a82c25a76ddca3d",
       "about": [
         "item-mat-summon-ticket"
       ],
       "speakers": [],
       "payload": {
-        "short": "A pass the Summon Circle honours in place of Aura Shards: one Ticket pays for one random summon. Earned on the road, never sold on its own."
+        "short": "A pass Recruit honours in place of Aura Shards: one Summon Ticket pays for one random summon. Earned on the road, never sold on its own."
       }
     },
     "item:mat_swamp_ichor": {
@@ -25126,13 +25126,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9a94a99d629860dcb495a1d7a1c28502dc1e92f1b0cff0bf55de7d9e2b6d3279",
+      "hash": "sha256:ce24e0711104bc4663401f585ca4b184a352a784277b90e069bd99c4f433599f",
       "about": [
         "item-mat-ticket-fragment"
       ],
       "speakers": [],
       "payload": {
-        "short": "A torn piece of a Summon Ticket. Enough of them join into a whole Ticket on their own."
+        "short": "A torn piece of a Summon Ticket. Enough of them join into a whole Summon Ticket on their own."
       }
     },
     "item:mat_troll_hide": {
@@ -28331,11 +28331,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d70dcaa051fd3487a4b3257bd8266114de581b5ce37cf120ca66694b56813daf",
+      "hash": "sha256:ef95cc36601729252030cbcaeba904d13f0040e0c9d38c9a05ba435fc1d69c80",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Skill Hex",
+        "short": "Talents",
         "context": "Abilities tab button"
       }
     },
@@ -34379,11 +34379,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9df6fd9f4d081ad9dff9aabbbcac4c807e1c5249da63f50380d0eb158443a783",
+      "hash": "sha256:cbfa0909be2e351aa09a48736935cf500cc9252517f07f89e0635c2d2e0a5e50",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "The Summon Circle is open",
+        "short": "Recruit is open",
         "context": "camp lesson title: the Summon Circle opens"
       }
     },
@@ -34519,11 +34519,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3551221a0686f17c5199a0c85548e381cc3dc70c17349d7f07a02fb7bb87e1cb",
+      "hash": "sha256:dff1700472e4ea4e1ca48f7ddaba9e2bc21ea8038864fd78c5d87b7b435d69ec",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tap Skill Hex.",
+        "short": "Tap Talents.",
         "context": "camp coach caption on the Skill Hex button"
       }
     },
@@ -35051,11 +35051,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:de995087bc0129fb406fd9e438bedb395f3141a8bba79e9f1d0bf1233227d1cf",
+      "hash": "sha256:5750c979809c9f729cf853db8bd3776e5f2837097b806dc1844ce1df0b3d6c90",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Summon Circle",
+        "short": "Recruit",
         "context": "the Summon Circle's camp tile and its coach caption"
       }
     },
@@ -35261,11 +35261,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:52b6ca39d5447b5cc1052640b48c4f77bcf91eb3630b84d24c1214d70f931d9f",
+      "hash": "sha256:195de3ca9c60e643b9503f5cebddc7b01518678c1b1a3ab792e13ed255cb465e",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "! {n} to hand in",
+        "short": "{n} to hand in",
         "context": "the Quests tile's value: quests ready"
       }
     },
@@ -35275,11 +35275,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:606861d9f75d88adba88fda5b2fce6907f82911ae2b6ce334104989a95153d8f",
+      "hash": "sha256:a11c70f3aa4e34a397a1ff6db1d9359cbd07f9ef62a742726687250171063da9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Train a skill!",
+        "short": "Train a skill",
         "context": "the Heroes tile's value during the skill lesson"
       }
     },
@@ -35373,11 +35373,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7f0a05f3b0a52910fbb1199f61294f2bd6a18274c2e774708f42747c50888cc2",
+      "hash": "sha256:472b22b9bac9899c2e512f9f4b77a2c7bb4bfee3c752f838a6723acec39909f2",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Heroes grow new skills on the skill board. The {hero} can take the {skill} node: the first lesson is free, no skill points. Tap Learn.",
+        "short": "Heroes grow new skills in Talents. The {hero} can take the {skill} node: the first lesson is free, no skill points. Tap Learn.",
         "context": "Training camp tip naming the first free skill"
       }
     },
@@ -35387,11 +35387,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bd322042180b216363bd21c2409e603ae7c70ffda624dd32e25c661a6f1d0dc8",
+      "hash": "sha256:ffc84cfda65e123e97fff21868b0dc7b52aca4e7d1e074cbffc506b525b54f7e",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Heroes grow new skills on the skill board. The {hero} can take the {skill} node: the first lesson is free, no skill points and it goes straight onto the battle bar (slot {slot}). Tap Learn.",
+        "short": "Heroes grow new skills in Talents. The {hero} can take the {skill} node: the first lesson is free, no skill points and it goes straight onto the battle bar (slot {slot}). Tap Learn.",
         "context": "Training camp tip naming the first free skill and its battle bar slot"
       }
     },
@@ -35401,11 +35401,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7888900a5018294fa993626f1d172897a0c575f0870e1e0369dcaeb147a87e5a",
+      "hash": "sha256:4d37231df95fcc0ec5fb91304dad27029594d5719f99d2448a46687e702a015f",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Training is open: take a new skill on a hero's skill board, then set it on the battle bar. Tap Learn.",
+        "short": "Training is open: take a new skill in a hero's Talents, then set it on the battle bar. Tap Learn.",
         "context": "Camp tip sentence: the station's one most important action"
       }
     },
@@ -35457,11 +35457,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:92a585ec845ee3c67d75e4e692395aca74863f858ca1a1ad1a1879163b3b0665",
+      "hash": "sha256:7d157a59e86cd55863389f9941b0e13c9b6828e92f6df91e7b1edcafb0d6f4bd",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Your {loot} make a {result}: buy an Empty Bottle from the Merchant for a few coins, then brew it here.",
+        "short": "Your {loot} make a {result}: buy an Empty Bottle from the Merchant for a little gold, then brew it here.",
         "context": "Alchemist camp tip when only the bottle is missing"
       }
     },
@@ -35905,11 +35905,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b28fba9b362fd13aeefc6b672d4b1729e1f7438742dd293511a4d06fecc28bff",
+      "hash": "sha256:2bc84966ccdd34ed3cd657f5c3eb7c4de13827e78b5226bb3e85ad7db096083f",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "The Summon Circle",
+        "short": "Recruit",
         "context": "Camp tip title, shown the first time a station opens"
       }
     },
@@ -38257,11 +38257,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a84c8e0fd7839dc4c1b1925ac4cf6ba70048b710bdd85583de20a7bfc30d1dda",
+      "hash": "sha256:0a7091aa1ec967755aa3cf7d9a605ae56a76379cc0ab5be0f87e3621576b93f2",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A horde that never ends: wave after wave, each one harder, until your team falls or you leave. Wounds, {AbilityCurrency} and items carry from wave to wave, with no camp between. Every wave you clear banks gold, and every coin, drop and point of experience earned is <b>kept</b>, even in defeat. The campaign doesn't move.",
+        "short": "A horde that never ends: wave after wave, each one harder, until your team falls or you leave. Wounds, {AbilityCurrency} and items carry from wave to wave, with no camp between. Every wave you clear banks gold, and all the gold, every drop and point of experience earned is <b>kept</b>, even in defeat. The campaign doesn't move.",
         "context": "the Crucible rules"
       }
     },
@@ -38803,11 +38803,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cfca5c3c0ec2b2313d7d06e6f37dc2ce7554e39ec6330b6dda9336201b092ad4",
+      "hash": "sha256:9c0e2a2c75e5f5a7df2d79bbcc691c9be93f1c818389069f2056f15f6bfad014",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tier {n}!",
+        "short": "Tier {n}",
         "context": "dialogue bond chip, a new tier"
       }
     },
@@ -39405,11 +39405,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f68b05812b6bb18be0dd50f3a9e588f2915e7ec887145df952bc5fb0a02ab47f",
+      "hash": "sha256:a6606ad6010d0ce16d6168fd91bf5b26d852a44a9da4709d37e5feccbaa25732",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "None yet — unlocked through skill-tree passives (Heavy Armor Proficiency, Martial Weapons, Arcane Focus).",
+        "short": "None yet — unlocked through Talents passives (Heavy Armor Proficiency, Martial Weapons, Arcane Focus).",
         "context": "Status sheet note"
       }
     },
@@ -40343,11 +40343,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:93a284396a0ee508352534c602c96b74797cba725d7ac8a52878c4e485362ca8",
+      "hash": "sha256:9599addc6379a150dbc445a50dd74d369805050e55e582512bdc407986395278",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Adds the ability that best fills what your party lacks (healing, control, area damage...) for the skill points it takes to reach, with the cheapest route to it.",
+        "short": "Adds the ability that best fills what your party lacks (healing, control, area damage and more) for the skill points it takes to reach, with the cheapest route to it.",
         "context": "Suggest tap tip"
       }
     },
@@ -42023,11 +42023,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d385986ad223adb226e3889238831381d044bc995cbf6dfeb2e4cf2e79507d66",
+      "hash": "sha256:c23fd826db27cc5e0e828f519a15e92eab045cc48bffb5281004c016d53653b8",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{gains}. Thank you!",
+        "short": "{gains}. Thank you.",
         "context": "In-app purchase toast; {gains} lists what was added"
       }
     },
@@ -45467,11 +45467,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1ce43c4d62d7edfb3cdafb26e63113cc30b9ccaf4ac28b0e82903424cbeda032",
+      "hash": "sha256:eeec72ee7b1fbd5ee1faf37889910c6512f457351b2b1a79e156a03beb7d958f",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "MERC · {n} left",
+        "short": "Merc · {n} left",
         "context": "mercenary tag on a hero row"
       }
     },
@@ -48505,11 +48505,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c0774c609838a2823c40e374cf302c9bb619b426f6b94123eea442520de1aebe",
+      "hash": "sha256:a14b08a339d7ff859dadb4f3a00efb8a3a166fda6637f0f5d5ed75988e9eac82",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A portrait frame only demo players get. Equip it here or any time from the Wardrobe in Settings.",
+        "short": "A portrait frame earned only in the demo. Equip it here or any time from the Wardrobe in Settings.",
         "context": "tap tip"
       }
     },
@@ -49667,11 +49667,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:60bb51a61b4b8715ef43c8840adc19f9c74696246ba684156455c81cec2437d4",
+      "hash": "sha256:2893bb28da166056544f38f21a22f59804c159f6cb9355efe3c822a7fcde796c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{name} — complete!",
+        "short": "{name} — complete",
         "context": "quest hand-in panel title"
       }
     },
@@ -49807,11 +49807,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c683b17d572b3ade211ba53f1739c9bcb03c1afd409c11dc6ed87eb450ee57c5",
+      "hash": "sha256:d73f4ca7cd2e9ed105085718c0edc6fc89583649a92f72c096a7aba592d71c0c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Ready to hand in!",
+        "short": "Ready to hand in",
         "context": "Quests screen section"
       }
     },
@@ -51879,11 +51879,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ef510d039863da5fc695743e016bb7b596426a5bb27ac4a4c204b44c8a5ef5f7",
+      "hash": "sha256:67b1a5fd99404b3df6a1b0df6f5088a2af94bfce2abc7bf3fcc365d6f7410d01",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "★ Masterwork {name}!",
+        "short": "★ Masterwork {name}",
         "context": "Action result toast (Crafting), {tokens} filled in code"
       }
     },
@@ -52999,11 +52999,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:57bac809b12c0e8d51c77c9d7043d1b120b675511cf2c6cf7d71ebdcf9a040f1",
+      "hash": "sha256:00d931f0b3cc827686fc421b12b60c939a74c76846af5c05cb0a9689c0f7abc8",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{name} complete!",
+        "short": "{name} complete",
         "context": "Action result toast (Quests), {tokens} filled in code"
       }
     },
@@ -53013,11 +53013,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:aeccfb0ff16f389eff602f210d3754abc1328d88ec82eb39e8158d9e1ef2ed7d",
+      "hash": "sha256:3c7526ba44bcc1529daebc5e13ebf474303045e897c7573a59db516aeaed318c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{name} complete! {paid}",
+        "short": "{name} complete. {paid}",
         "context": "Action result toast (Quests), {tokens} filled in code"
       }
     },
@@ -54049,11 +54049,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1e598bbb6ede9350b12964990b25c39491b217e96e93a4eb88c5c6fb315e355b",
+      "hash": "sha256:63421c31480a004103a016162026bb77d83542c01871af1756b1cfaaf03ff283",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Campaign complete",
+        "short": "Journey complete",
         "context": "results row"
       }
     },
@@ -54119,11 +54119,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e7cccf1927442dfbe0531341e687fa06cedd627d97270e35d126ac840d0857b3",
+      "hash": "sha256:6721a3389e681e7f9eb4f901359b89be4bd1f06f29b3fc3bd223e4d975040974",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Your party falls in the Crucible, but keeps every coin, drop and point of experience it earned. Everyone recovers.",
+        "short": "Your party falls in the Crucible, but keeps all the gold, every drop and point of experience it earned. Everyone recovers.",
         "context": "Crucible results line, party fell"
       }
     },
@@ -57339,11 +57339,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d4b9ecfe79ee2be975de4d1246a43210453aad74886e65c43a5c2d18744ecfb4",
+      "hash": "sha256:8ef9e556c67db517c30b9fefd2cf46af2826205d59de349a0783cef8f09b6c32",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Couldn't save!",
+        "short": "Couldn't save.",
         "context": "toast: writing the save failed"
       }
     },
@@ -58515,11 +58515,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d1790d88298d893883b85dac193e42822620ad1a049a97cfab1675c44b94b5c3",
+      "hash": "sha256:114f89343a28876f0bfcfc6da4eff85ad87599877f6d344148b18d90e181c1ac",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Perf HUD",
+        "short": "Performance overlay",
         "context": "dev Settings (cheats section): the performance overlay toggle"
       }
     },
@@ -58977,11 +58977,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:13edcc19229157c7fe93c07898d7a3486e473398c294f36a356b8e058a5c43ea",
+      "hash": "sha256:9ea364c306bbf6e5e163e66e2aed6b54861018396a1863971644bb6758ee425f",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "• Drag a hero tile by tile. Anyone in the way swaps into the tile you left.\n• Trap enemies in a straight line between two heroes to PINCER them. Allies next to the attackers join in.\n• Moving never hurts. Only pincers and spells deal damage.\n• Time moves only when you act. Icons flow left; whoever reaches the left edge acts, and speed decides who gets there first.\n• Pincer an enemy to push its icon back on the timeline.\n• Your party shares one thin {AbilityCurrency} bar, just above Abilities, Info and {ForfeitTurnForAbilityCurrencyCaps}. Every action fills it: pincers, chain links, kills, breaking a cast and {ForfeitTurnForAbilityCurrencyCaps}.\n• Spells cost {AbilityCurrency} from that bar, 100 for each point of cost. Skills cost no {AbilityCurrency} and recharge over a few turns. Items come in stacks, and each use spends one.\n• Tap a hero, then Abilities, a move and a target, then Cast. Spells charge on the timeline before they land.\n• Roles need each other: Tanks Taunt so enemies leave your casters alone, Healers mend (WIS), Mages hit hardest with spells (INT), Strikers swing Cleave and War Cry (STR).\n• Fallen enemies sometimes drop a pickup. Walk a hero over it before it fades.\n• {ForfeitTurnForAbilityCurrencyCaps} defends and adds {AbilityCurrency}: it skips to the next enemy turn, shields everyone and pours the unused time into the {AbilityCurrency} bar.",
+        "short": "• Drag a hero tile by tile. Anyone in the way swaps into the tile you left.\n• Trap enemies in a straight line between two heroes to pincer them. Allies next to the attackers join in.\n• Moving never hurts. Only pincers and spells deal damage.\n• Time moves only when you act. Icons flow left; whoever reaches the left edge acts, and speed decides who gets there first.\n• Pincer an enemy to push its icon back on the timeline.\n• Your party shares one thin {AbilityCurrency} bar, just above Abilities, Info and {ForfeitTurnForAbilityCurrencyCaps}. Every action fills it: pincers, chain links, kills, breaking a cast and {ForfeitTurnForAbilityCurrencyCaps}.\n• Spells cost {AbilityCurrency} from that bar, 100 for each point of cost. Skills cost no {AbilityCurrency} and recharge over a few turns. Items come in stacks, and each use spends one.\n• Tap a hero, then Abilities, a move and a target, then Cast. Spells charge on the timeline before they land.\n• Roles need each other: Tanks Taunt so enemies leave your casters alone, Healers mend (WIS), Mages hit hardest with spells (INT), Strikers swing Cleave and War Cry (STR).\n• Fallen enemies sometimes drop a pickup. Walk a hero over it before it fades.\n• {ForfeitTurnForAbilityCurrencyCaps} defends and adds {AbilityCurrency}: it skips to the next enemy turn, shields everyone and pours the unused time into the {AbilityCurrency} bar.",
         "context": "Settings: How to play, the rules in short (GUARD help)"
       }
     },
@@ -59243,11 +59243,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b32422a8dae3ed1ef280ccb125e382f16fbd658336d8d9ade1dc7c28d2bb0748",
+      "hash": "sha256:f9303fe99304d7b3c57c73ddcc02fba08d2f89d043d5c6ab48b617c2e7e2a403",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Couldn't save settings!",
+        "short": "Couldn't save settings.",
         "context": "toast: writing settings failed"
       }
     },
@@ -62505,11 +62505,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8f082f9bb7978e066213275ea68722d7ebc23e97cce7625391f68233ddf707b2",
+      "hash": "sha256:f6ead30ec35b3546e4a1dc07175365ff52a1909e57788add0ed655662c590854",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{n} Shards",
+        "short": "{n} Aura Shards",
         "context": "pull button price in Shards"
       }
     },
@@ -62519,11 +62519,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0943026b812ac7b05f9a7ec8411ae6fef210320d84bc2089c6ece712706a0fbe",
+      "hash": "sha256:4618e5688e77dd5cba97d51d942dec65c04120c942950d65c42a58126baccb25",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{n} Shard",
+        "short": "{n} Aura Shard",
         "context": "pull button price, one Shard"
       }
     },
@@ -62589,11 +62589,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ac3c76ba1b5cbaa232ff5e474cc06845df1782a6b331a334e4280bee4d03d1db",
+      "hash": "sha256:6ff17c8b28bd96110b9e0b68baed40335e5dc7aa1d663d07a59d8db1d588a1bb",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{n} Tickets",
+        "short": "{n} Summon Tickets",
         "context": "pull button price in Tickets"
       }
     },
@@ -62603,11 +62603,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a680cf05a1be69307ae7aa939a88f350ae72321169ad3eccb487eaf921655276",
+      "hash": "sha256:11c768409f1dd57293409e7af2da3725d3582073f31f62bb54d74bdaa05c5fab",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{n} Ticket",
+        "short": "{n} Summon Ticket",
         "context": "pull button price, one Ticket"
       }
     },
@@ -63485,11 +63485,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:df30570e5d8c7e21698ae50c9d65e5217d9767ae5d0a8e5ecc2151efeb7eaa49",
+      "hash": "sha256:0f6af08176c3e62149c671f835c658d3f6b255c8ada26a99f7996a227d93bc6e",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Start Campaign",
+        "short": "Start Journey",
         "context": "Title menu row and new game title"
       }
     },
