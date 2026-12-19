@@ -22,7 +22,8 @@ Checks (see docs/design/skill-hexagon/PLAN.md):
     - warnings: a Signature that another class also has in its Abilities or DefaultLoadout, and a Signature
       node more than --max-sig-distance lattice steps (default 1) from its hero's spot (the stat-hexagon
       spot of its Recipe, placed the way app.js does it on the radius-HERO_RADIUS core, snapped to the nearest
-      lattice point)
+      lattice point), and a Placed hero whose Start path teaches an ability its class does not list in Abilities
+      (joining teaches every ability on the Start path, so a retired ability there is still learned; GG-T3582)
 
 Prints a summary and the Open slot gap list grouped by wedge. Exits 1 when any error is found.
 Standard library only, plus jsonschema when available.
@@ -268,6 +269,24 @@ def check_signatures(doc, heroes, classes, points, placed, stats, max_dist, rep)
                          f'(max {max_dist})')
 
 
+def check_start_extras(heroes, at, classes, rep):
+    """Warn when a Placed hero's Start path teaches an ability its class does not list in Abilities (GG-T3582).
+    SkillHexProgress.Join owns every Start node and learns every ability on it, so the path must hold only the
+    hero's roster actives and kept Passive/Reactive (GG-T3519's exactly-4 rule). Open nodes teach nothing."""
+    for h in heroes:
+        cls = h.get('Class')
+        if h.get('Status') != 'Placed' or cls not in classes:
+            continue
+        own = set(classes[cls].get('Abilities') or [])
+        extra = []
+        for c in h.get('Start') or []:
+            node = at.get(tuple(c)) if isinstance(c, list) and len(c) == 2 else None
+            if node and node.get('Kind') == 'Ability' and node.get('Ability') not in own:
+                extra.append(f'{node["Ability"]} {list(c)}')
+        if extra:
+            rep.warn(f'hero {cls!r}: Start path teaches abilities its class does not list: {", ".join(extra)}')
+
+
 def connected(cells):
     cells = set(cells)
     if not cells:
@@ -368,6 +387,7 @@ def main(argv=None):
     stats, fams = check_stats_families(doc, rep)
     at, points, placed = check_nodes(doc, abilities, stats or STAT_IDS, rep)
     heroes = check_heroes(doc, abilities, classes, points, placed, rep)
+    check_start_extras(heroes, at, classes, rep)
     check_signatures(doc, heroes, classes, points, placed, stats if len(stats) == 6 else STAT_IDS,
                      args.max_sig_distance, rep)
 
