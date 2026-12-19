@@ -259,14 +259,26 @@ Convergence (min SDK 26); BlueStacks 5 (Android 9) can. Run one emulator at a ti
 
 **One-command release (GG-T1513).** `pwsh tools/release.ps1` runs `release_lint`, the release AAB build, a bundletool `get-size total` gate (fails over 190 MB of Play's 200 MB), `tools/check_aab.py`, the target-SDK log check and `tools/release_notes.py`, then writes `Build/AndroidRelease/release.json` (version, buildNumber, sizes, sha256, notes) and tags `v<version>+<build>` locally. `-DryRun` skips the build and the tag.
 
-**Scripted upload (GG-T1514).** `python tools/play_upload.py` sends `Build/AndroidRelease/Convergence.aab` to Play through
+**Per product (GG-T3081).** Every release tool takes the product as `tools/build.ps1 -Product` names it
+(`FallOfSomnolith`, the default, or `Prologue`); `tools/release_products.py` derives all the names from
+`products.json`: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/release.ps1 -Product Prologue [-DryRun]`
+(Windows PowerShell 5.1 is enough) builds `Build/AndroidRelease/<Product>.aab`, gates its base module against the
+product's limit (`$maxMbByProduct` in release.ps1, 190 MB each; `-MaxMB` overrides), runs `check_aab.py --product`
+(which also fails when the manifest package is not the product's `AndroidPackage`), writes the release notes under
+`docs/release/<Product>/` from the commits since that product's last `v*-<Product>` tag, then writes
+`Build/AndroidRelease/<Product>.release.json` (adds `product` and `package`) and tags `v<version>+<build>-<Product>`
+locally. `python tools/play_upload.py --product Prologue` uploads to that product's Play app
+(`com.mindattic.convergence.prologue`) and refuses a release.json for another product or package. `-DryRun` never
+writes release.json, tags, pushes or uploads.
+
+**Scripted upload (GG-T1514).** `python tools/play_upload.py --product <Product>` sends `Build/AndroidRelease/<Product>.aab` to Play through
 the Developer API (edit, bundle, track with the release notes, commit). Setup, once: `pip install
 google-api-python-client google-auth`; in Play Console > Setup > API access link a Google Cloud project, create a
 service account and give it release permission on the app; download its JSON key and keep it outside git
 (`play-service-account*.json` is ignored); point `GG_PLAY_SERVICE_ACCOUNT` at it or put
 `GG_PLAY_SERVICE_ACCOUNT=<path>` in the git-ignored `play-publisher.env`. `--validate` does everything but commit (run
 it first); `--track closed|production` and `--rollout 0.1` pick another track and a staged rollout. It refuses when
-`release.json`'s sha256 does not match the .aab, and names the release `v<version>+<code>`.
+`<Product>.release.json`'s sha256 does not match the .aab, and names the release `v<version>+<code>-<Product>`.
 
 ### Cloud save: Play Games Saved Games (GG-T608)
 

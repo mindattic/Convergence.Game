@@ -1,8 +1,12 @@
 """Upload the Android release bundle to Google Play through the Play Developer API (GG-T1514).
 
-    python tools/play_upload.py --validate              # everything but the commit (internal track)
-    python tools/play_upload.py                         # upload and commit to the internal testing track
-    python tools/play_upload.py --track closed          # or: --track production --rollout 0.1
+    python tools/play_upload.py --product Prologue --validate   # everything but the commit (internal track)
+    python tools/play_upload.py --product Prologue              # upload and commit to the internal testing track
+    python tools/play_upload.py --track closed                  # or: --track production --rollout 0.1
+
+GG-T3081: --product FallOfSomnolith|Prologue (tools/build.ps1 -Product, default FallOfSomnolith) picks the bundle
+Build/AndroidRelease/<Product>.aab, its Build/AndroidRelease/<Product>.release.json and the Play app: the product's
+AndroidPackage in products.json. The upload is refused when release.json names another product or package.
 
 Steps: edits.insert, bundles.upload, tracks.update (release name v<version>+<code> and the release notes), then
 edits.commit. --validate runs edits.validate instead of the commit and deletes the edit, so Play keeps nothing.
@@ -11,9 +15,9 @@ Needs the Google client libraries (pip install google-api-python-client google-a
 JSON, found at $GG_PLAY_SERVICE_ACCOUNT, else at the path named in play-publisher.env (GG_PLAY_SERVICE_ACCOUNT=...,
 git-ignored like android-signing.env), else --key. Never commit that file.
 
-Build/AndroidRelease/release.json (tools/release.ps1) supplies version, build number and sha256; the upload is
+<Product>.release.json (tools/release.ps1 -Product) supplies version, build number and sha256; the upload is
 refused when the sha256 does not match the .aab. Release notes come from its "notes" (text or {lang: text}) or from
---notes FILE, else Build/AndroidRelease/release-notes.txt; they are sent as en-US.
+--notes FILE, else Build/AndroidRelease/<Product>.release-notes.txt; they are sent as en-US.
 """
 import argparse
 import hashlib
@@ -21,9 +25,11 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import release_products  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "Build", "AndroidRelease")
-PACKAGE = "com.mindattic.convergence"
+OUT = release_products.OUT
 ENV_FILE = os.path.join(ROOT, "play-publisher.env")
 ENV_VAR = "GG_PLAY_SERVICE_ACCOUNT"
 SCOPE = "https://www.googleapis.com/auth/androidpublisher"
@@ -64,17 +70,21 @@ def pick(d, *names):
     return None
 
 
-def load_release(aab, notes_file):
-    rj = os.path.join(OUT, "release.json")
+def load_release(aab, notes_file, product, package):
+    rj = release_products.release_json_path(product)
     if not os.path.isfile(rj):
-        die("%s missing: run tools/release.ps1 first" % rj)
-    with open(rj, encoding="utf-8") as f:
+        die("%s missing: run tools/release.ps1 -Product %s first" % (rj, product))
+    with open(rj, encoding="utf-8-sig") as f:
         rel = json.load(f)
+    if pick(rel, "product") not in (None, product):
+        die("%s is for product %s, not %s" % (rj, rel["product"], product))
+    if pick(rel, "package") not in (None, package):
+        die("%s names package %s, but %s is %s in products.json" % (rj, rel["package"], product, package))
     want = pick(rel, "sha256", "aabSha256", "Sha256")
     if not want:
         die("release.json has no sha256")
     if sha256_of(aab).lower() != str(want).lower():
-        die("release.json sha256 does not match %s: rebuild with tools/release.ps1" % aab)
+        die("%s sha256 does not match %s: rebuild with tools/release.ps1 -Product %s" % (os.path.basename(rj), aab, product))
     version = pick(rel, "version", "Version")
     code = pick(rel, "buildNumber", "build", "versionCode", "Build")
     if not version or code is None:
@@ -88,7 +98,7 @@ def load_release(aab, notes_file):
         if isinstance(notes, dict):
             notes = pick(notes, "en-US", "en")
         if not notes:
-            fallback = os.path.join(OUT, "release-notes.txt")
+            fallback = os.path.join(OUT, product + ".release-notes.txt")
             if os.path.isfile(fallback):
                 with open(fallback, encoding="utf-8") as f:
                     notes = f.read()
@@ -97,12 +107,13 @@ def load_release(aab, notes_file):
     notes = str(notes).strip()
     if len(notes) > NOTES_LIMIT:
         die("release notes are %d characters; Play allows %d" % (len(notes), NOTES_LIMIT))
-    return "v%s+%s" % (version, code), notes
+    return release_products.tag(version, code, product), notes
 
 
 def main():
     ap = argparse.ArgumentParser(description="Upload the release .aab to Google Play (GG-T1514).")
-    ap.add_argument("--aab", default=os.path.join(OUT, "FallOfSomnolith.aab"), help="bundle to upload")
+    release_products.product_arg(ap)
+    ap.add_argument("--aab", help="bundle to upload; default Build/AndroidRelease/<Product>.aab")
     ap.add_argument("--track", default="internal", choices=["internal", "closed", "production"],
                     help="Play track (closed is Play's 'alpha'); default internal")
     ap.add_argument("--rollout", type=float, default=None, help="staged rollout fraction, e.g. 0.1 (production)")
@@ -113,9 +124,14 @@ def main():
 
     if args.rollout is not None and not 0 < args.rollout < 1:
         die("--rollout must be between 0 and 1 (leave it off for a full rollout)")
+    try:
+        package = release_products.package(args.product)
+    except ValueError as e:
+        die(str(e))
+    args.aab = args.aab or release_products.aab_path(args.product)
     if not os.path.isfile(args.aab):
         die("bundle not found: " + args.aab)
-    name, notes = load_release(args.aab, args.notes)
+    name, notes = load_release(args.aab, args.notes, args.product, package)
     key = key_path(args.key)
     if not os.path.isfile(key):
         die("service-account key not found: " + key)
@@ -132,11 +148,11 @@ def main():
     edits = api.edits()
     track = {"closed": "alpha"}.get(args.track, args.track)
 
-    edit_id = edits.insert(packageName=PACKAGE, body={}).execute()["id"]
-    print("edit %s opened for %s" % (edit_id, PACKAGE))
+    edit_id = edits.insert(packageName=package, body={}).execute()["id"]
+    print("edit %s opened for %s" % (edit_id, package))
     try:
         media = MediaFileUpload(args.aab, mimetype="application/octet-stream", resumable=True)
-        bundle = edits.bundles().upload(packageName=PACKAGE, editId=edit_id, media_body=media).execute()
+        bundle = edits.bundles().upload(packageName=package, editId=edit_id, media_body=media).execute()
         code = bundle["versionCode"]
         print("bundle uploaded: versionCode %s" % code)
         release = {"name": name, "versionCodes": [str(code)],
@@ -146,19 +162,19 @@ def main():
             release["userFraction"] = args.rollout
         else:
             release["status"] = "completed"
-        edits.tracks().update(packageName=PACKAGE, editId=edit_id, track=track,
+        edits.tracks().update(packageName=package, editId=edit_id, track=track,
                               body={"track": track, "releases": [release]}).execute()
         print("track %s set to %s (%s)" % (args.track, name, release["status"]))
         if args.validate:
-            edits.validate(packageName=PACKAGE, editId=edit_id).execute()
+            edits.validate(packageName=package, editId=edit_id).execute()
             print("validated; nothing committed")
-            edits.delete(packageName=PACKAGE, editId=edit_id).execute()
+            edits.delete(packageName=package, editId=edit_id).execute()
         else:
-            edits.commit(packageName=PACKAGE, editId=edit_id).execute()
+            edits.commit(packageName=package, editId=edit_id).execute()
             print("committed to %s" % args.track)
     except Exception as e:
         try:
-            edits.delete(packageName=PACKAGE, editId=edit_id).execute()
+            edits.delete(packageName=package, editId=edit_id).execute()
         except Exception:
             pass
         die("%s: %s" % (type(e).__name__, e))

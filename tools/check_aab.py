@@ -4,10 +4,16 @@ listed in docs/legal/play-data-safety.md (the backticked names in its Permission
 GG-T2027: also reports the screen values the device matrix needs (max aspect, resizeable activity, display cutout mode)
 and fails when the max aspect is below --min-aspect (default 2.6, the Galaxy Z Fold cover's 23.1:9) on an activity that
 isn't resizeable.
-Usage: python tools/check_aab.py [Build/AndroidRelease/FallOfSomnolith.aab] [--bundletool JAR] [--java EXE]
+GG-T3081: --product FallOfSomnolith|Prologue (tools/build.ps1 -Product) picks Build/AndroidRelease/<Product>.aab and
+fails when the manifest package is not that product's AndroidPackage in products.json, so a bundle can't ship under
+the other product's id. With only a path, the product is read from the file name (<Product>.aab) when it names one.
+Usage: python tools/check_aab.py [AAB] [--product FallOfSomnolith|Prologue] [--bundletool JAR] [--java EXE]
 Without --bundletool/--java, uses the newest Unity Hub editor's AndroidPlayer tools."""
 import argparse, glob, os, re, struct, subprocess, sys, zipfile
 import xml.etree.ElementTree as ET
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import release_products  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOC = os.path.join(ROOT, "docs", "legal", "play-data-safety.md")
@@ -125,11 +131,20 @@ def is_androidx_internal(perm, package):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("aab", nargs="?", default=os.path.join(ROOT, "Build", "AndroidRelease", "FallOfSomnolith.aab"))
+    ap.add_argument("aab", nargs="?", help="default Build/AndroidRelease/<Product>.aab")
+    release_products.product_arg(ap, default=None, help_extra="; default from the AAB name, else "
+                                 + release_products.DEFAULT)
     ap.add_argument("--bundletool")
     ap.add_argument("--java")
     ap.add_argument("--min-aspect", type=float, default=2.6)
     a = ap.parse_args()
+    if a.product is None:
+        stem = os.path.splitext(os.path.basename(a.aab))[0] if a.aab else release_products.DEFAULT
+        try:
+            a.product = release_products.build_name(stem)
+        except ValueError:
+            a.product = None  # a bundle named for no product: no package check
+    a.aab = a.aab or release_products.aab_path(a.product)
     if not os.path.exists(a.aab):
         raise SystemExit(f"no such bundle: {a.aab}")
     java, jar = find_unity_tools()
@@ -142,6 +157,13 @@ def main():
     problems += manifest_screen(root, a.min_aspect)
     perms, allowed = manifest_permissions(root), allowed_permissions()
     package = root.get("package")
+    if a.product:
+        want = release_products.package(a.product)
+        print("product", a.product, "package", package, "" if package == want else "WRONG (expected %s)" % want)
+        if package != want:
+            problems.append(f"manifest package {package} is not {a.product}'s {want} (products.json)")
+    else:
+        print("package", package, "(no product named, package not checked)")
     allowed |= {p for p in perms if is_androidx_internal(p, package)}
     for p in perms:
         print("permission", p, "" if p in allowed else "NOT ALLOWED")

@@ -1,24 +1,41 @@
 # Android release pipeline (GG-T1513): release_lint, the release AAB build, the bundletool size gate, check_aab.py
-# (64-bit, 16 KB, permissions), the target-SDK log check and release notes; then Build/AndroidRelease/release.json
-# (version, buildNumber, sizes, sha256, notes: what tools/play_upload.py reads) and a v<version>+<build> git tag.
-#   pwsh tools/release.ps1 [-DryRun] [-SkipProse] [-MaxMB 190]
-# -DryRun skips the build and the tag; the lint, release notes (printed, not written) and, when a bundle is already in
-# Build/AndroidRelease, the size gate and check_aab run against it, and release.json is not written.
+# (64-bit, 16 KB, permissions, package id), the target-SDK log check and release notes; then
+# Build/AndroidRelease/<Product>.release.json (product, package, version, buildNumber, sizes, sha256, notes: what
+# tools/play_upload.py reads) and a v<version>+<build>-<Product> git tag (local; pushing it is the owner's step).
+#   powershell -NoProfile -ExecutionPolicy Bypass -File tools/release.ps1 -Product Prologue|FallOfSomnolith [-DryRun] [-SkipProse] [-MaxMB 190]
+# GG-T3081: -Product (tools/build.ps1 -Product, default FallOfSomnolith) picks the bundle <Product>.aab, its Play package
+# (AndroidPackage in products.json, which check_aab.py holds the manifest to), its size gate ($maxMbByProduct, -MaxMB
+# overrides), its release notes (docs/release/<Product>/, since its last v*-<Product> tag), release.json and tag.
+# -DryRun skips the build and the tag; the lint, release notes (printed, not written) and, when the product's bundle is
+# already in Build/AndroidRelease, the size gate and check_aab run against it, and release.json is not written. It never
+# uploads or pushes anything (neither does a real run: upload with tools/play_upload.py --product <Product>).
+# Windows PowerShell 5.1 compatible (pwsh is not required).
 param(
+    [ValidateSet("FallOfSomnolith", "Prologue")]
+    [string]$Product = "FallOfSomnolith",
     [switch]$DryRun,
     [switch]$SkipProse,
-    [int]$MaxMB = 190
+    [int]$MaxMB = 0
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $out = Join-Path $root "Build/AndroidRelease"
-$aab = Join-Path $out "FallOfSomnolith.aab"   # GG-T3079: build.ps1's default product
+$aab = Join-Path $out "$Product.aab"   # GG-T3079: build.ps1 names the bundle after the product
 $requiredSdk = 36
+# Base-module size gate per product, in MB of Play's 200 MB cap. Both ship the same data today (the Prologue gates
+# content, not files), so both get 190; lower one here when a product's bundle is trimmed.
+$maxMbByProduct = @{ FallOfSomnolith = 190; Prologue = 190 }
+if ($MaxMB -le 0) { $MaxMB = $maxMbByProduct[$Product] }
 
 function Invoke-Native([string]$Exe, [string[]]$Arguments) {
     $o = & $Exe @Arguments
-    if ($LASTEXITCODE -ne 0) { throw "$Exe $($Arguments -join ' ') failed (exit $LASTEXITCODE)" }
+    if ($LASTEXITCODE -ne 0) {
+        # Show what the tool said (check_aab's FAIL lines) before stopping; the captured output would be lost otherwise.
+        $code = $LASTEXITCODE
+        $o | Out-Host
+        throw "$Exe $($Arguments -join ' ') failed (exit $code)"
+    }
     $o
 }
 
@@ -35,17 +52,25 @@ function Find-AndroidTools {
 $version = (Get-Content (Join-Path $root "version.txt") -Raw).Trim()
 if (-not $version) { throw "version.txt is empty" }
 
+$productsFile = Join-Path $root "Assets/Convergence/Resources/Content/products.json"
+$productKey = $Product.ToLowerInvariant()
+$productRow = @((Get-Content $productsFile -Raw | ConvertFrom-Json).Products |
+    Where-Object { $_.Id -and $_.Id.Replace("-", "").ToLowerInvariant() -eq $productKey }) | Select-Object -First 1
+if (-not $productRow -or -not $productRow.AndroidPackage) { throw "no $Product row with an AndroidPackage in $productsFile" }
+$package = $productRow.AndroidPackage
+Write-Host ("== product {0}: {1} ({2}), bundle {3}" -f $Product, $productRow.Name, $package, (Split-Path -Leaf $aab))
+
 Write-Host "== release_lint"
 Invoke-Native python @("tools/release_lint.py") | Write-Host
 
 if ($DryRun) {
     $build = [int](git rev-list --count HEAD)
     Write-Host "== release notes (dry run, nothing written)"
-    Invoke-Native python @("tools/release_notes.py", "--print") | Write-Host
+    Invoke-Native python @("tools/release_notes.py", "--product", $Product, "--print") | Write-Host
 }
 else {
     Write-Host "== build"
-    & "$PSScriptRoot/build.ps1" -Target Android -SkipProse:$SkipProse
+    & "$PSScriptRoot/build.ps1" -Target Android -Product $Product -SkipProse:$SkipProse
     if ($LASTEXITCODE -ne 0) { throw "Android release build failed (exit $LASTEXITCODE)" }
 
     $log = Join-Path $root "Logs/build-Android.log"
@@ -61,15 +86,15 @@ else {
     $build = [int]$ver.Matches[0].Groups[2].Value
 
     Write-Host "== release notes"
-    Invoke-Native python @("tools/release_notes.py") | Write-Host
+    Invoke-Native python @("tools/release_notes.py", "--product", $Product) | Write-Host
 }
 
 $sizes = $null
 $sha = $null
 if (Test-Path $aab) {
     $tools = Find-AndroidTools
-    Write-Host "== size gate (base module limit $MaxMB MB of Play's 200 MB)"
-    $apks = Join-Path $out "size-check.apks"
+    Write-Host "== size gate ($Product base module limit $MaxMB MB of Play's 200 MB)"
+    $apks = Join-Path $out "$Product.size-check.apks"
     Remove-Item $apks -ErrorAction SilentlyContinue
     Invoke-Native $tools.Java @("-jar", $tools.Jar, "build-apks", "--bundle=$aab", "--output=$apks", "--overwrite") | Out-Null
     # GG-T2434: the game's data is Unity's install-time asset pack (split application binary), so Play's 200 MB cap
@@ -88,7 +113,7 @@ if (Test-Path $aab) {
     if ($baseMax -gt $MaxMB * 1MB) { throw ("base module {0:N1} MB is over the {1} MB gate" -f ($baseMax / 1MB), $MaxMB) }
 
     Write-Host "== check_aab"
-    Invoke-Native python @("tools/check_aab.py", $aab) | Write-Host
+    Invoke-Native python @("tools/check_aab.py", $aab, "--product", $Product) | Write-Host
     $sha = (Get-FileHash $aab -Algorithm SHA256).Hash.ToLower()
 }
 elseif ($DryRun) {
@@ -96,15 +121,18 @@ elseif ($DryRun) {
 }
 else { throw "build finished but $aab is missing" }
 
-$tag = "v$version+$build"
+$tag = "v$version+$build-$Product"
+$releaseJson = Join-Path $out "$Product.release.json"
 if ($DryRun) {
-    Write-Host "dry run: would write release.json and tag $tag"
+    Write-Host "dry run: would write $(Split-Path -Leaf $releaseJson) and tag $tag (nothing uploaded or pushed)"
     exit 0
 }
 
-$notesFile = Join-Path $root "docs/release/whatsnew-play.txt"
+$notesFile = Join-Path $root "docs/release/$Product/whatsnew-play.txt"
 $notes = if (Test-Path $notesFile) { (Get-Content $notesFile -Raw).Trim() } else { "" }
 $release = [ordered]@{
+    product     = $Product
+    package     = $package
     version     = $version
     buildNumber = $build
     commit      = (git rev-parse HEAD).Trim()
@@ -113,7 +141,7 @@ $release = [ordered]@{
     sha256      = $sha
     notes       = $notes
 }
-$release | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $out "release.json") -Encoding utf8
+$release | ConvertTo-Json -Depth 4 | Set-Content $releaseJson -Encoding utf8
 git tag $tag
 if ($LASTEXITCODE -ne 0) { throw "git tag $tag failed" }
-Write-Host "release.json written, tagged $tag (push it with: git push origin $tag)"
+Write-Host "$(Split-Path -Leaf $releaseJson) written, tagged $tag (push it with: git push origin $tag; upload with: python tools/play_upload.py --product $Product --validate)"
