@@ -122,36 +122,36 @@ namespace Convergence.Tests
             var s = Progression.NewGame(C, "T");
             CampNpcs.JoinAll(s);
             s.Gold = 200;
-            s.AddItem("mat_leather", 2); s.AddItem("mat_wolf_pelt", 1);
-            var legs = C.Recipes["recipe_wayfarer_legs"];
-            Assert.That(Forging.IsSetArmor(C, legs), Is.True);
-            Assert.That(Forging.ArmorOpen(C, s, legs), Is.False, "shut before the first forge");
+            s.AddItem("mat_leather", 4); s.AddItem("mat_wolf_pelt", 2);
+            var piece = C.Recipes["recipe_wayfarer_torso"];
+            Assert.That(Forging.IsSetArmor(C, piece), Is.True);
+            Assert.That(Forging.ArmorOpen(C, s, piece), Is.False, "shut before the first forge");
             Assert.That(Forging.FirstArmor(C, s), Is.Null);
-            Assert.That(Crafting.Craft(C, s, legs).Ok, Is.False, "can't be forged yet");
+            Assert.That(Crafting.Craft(C, s, piece).Ok, Is.False, "can't be forged yet");
             Assert.That(Forging.ArmorOpen(C, s, C.Recipes["recipe_boots_leather"]), Is.True, "non-set armor isn't gated");
 
             s.Flags.Add(Forging.FirstForgeFlag);
             Assert.That(Forging.SetArmorRecipes(C).All(r => Forging.ArmorOpen(C, s, r)), Is.True, "open after the first weapon");
             var plan = Forging.FirstArmor(C, s);
             Assert.That(plan, Is.Not.Null);
-            Assert.That(plan.Recipe.Id, Is.EqualTo("recipe_wayfarer_legs"), "the ready set piece");
+            Assert.That(plan.Recipe.Id, Is.EqualTo("recipe_wayfarer_torso"), "the ready set piece");
             Assert.That(plan.Ready, Is.True);
-            // GG-T3454: the trousers go to the hero they suit (Forging.SuitedWearer); Speed/Luck matches no starter's board, so
+            // GG-T3454: the jerkin go to the hero they suit (Forging.SuitedWearer); Speed/Luck matches no starter's board, so
             // the bigger gain, then party order, decides.
-            var wearer = Forging.SuitedWearer(C, s, C.Item("eq_wayfarer_legs"));
+            var wearer = Forging.SuitedWearer(C, s, C.Item("eq_wayfarer_torso"));
             Assert.That(wearer, Is.Not.Null);
             Assert.That(plan.Hero, Is.SameAs(wearer));
             int gold = s.Gold;
             var r = Forging.Forge(C, s, plan.Recipe);
             Assert.That(r.Ok, Is.True, r.Message);
             Assert.That(r.Message, Does.Contain(C.Class(wearer.ClassId).Name + " wears it"));
-            Assert.That(Equipment.Equipped(wearer, EquipmentSlot.Legs), Is.EqualTo("eq_wayfarer_legs"));
-            Assert.That(s.Gold, Is.EqualTo(gold - legs.Gold), "armor costs its gold");
+            Assert.That(Equipment.Equipped(wearer, EquipmentSlot.Torso), Is.EqualTo("eq_wayfarer_torso"));
+            Assert.That(s.Gold, Is.EqualTo(gold - piece.Gold), "armor costs its gold");
             Assert.That(s.Flags, Does.Contain(Forging.FirstArmorFlag));
             Assert.That(Forging.FirstArmor(C, s), Is.Null, "the first armor is done");
-            s.AddItem("mat_leather", 2); s.AddItem("mat_wolf_pelt", 1);
-            Forging.Forge(C, s, legs);
-            Assert.That(s.Count("eq_wayfarer_legs"), Is.EqualTo(1), "later forges go to the bag");
+            s.AddItem("mat_leather", 4); s.AddItem("mat_wolf_pelt", 2);
+            Forging.Forge(C, s, piece);
+            Assert.That(s.Count("eq_wayfarer_torso"), Is.EqualTo(1), "later forges go to the bag");
         }
 
         /// <summary>GG-T179 (§25.0.8): armor enchants grant real Passive abilities; the Apprentice ones take Arcane Dust and
@@ -185,36 +185,36 @@ namespace Convergence.Tests
             CampNpcs.JoinAll(s);
             s.Flags.Add(Forging.FirstForgeFlag);
             s.Gold = 300;
-            s.AddItem("mat_leather", 2); s.AddItem("mat_wolf_pelt", 1);
-            Forging.Forge(C, s, C.Recipes["recipe_wayfarer_legs"]);
-            var barb = s.Roster.First(h => Equipment.Equipped(h, EquipmentSlot.Legs) == "eq_wayfarer_legs"); // whoever the trousers suit (GG-T3454)
+            s.AddItem("mat_leather", 4); s.AddItem("mat_wolf_pelt", 2);
+            Forging.Forge(C, s, C.Recipes["recipe_wayfarer_torso"]);
+            var barb = s.Roster.First(h => Equipment.Equipped(h, EquipmentSlot.Torso) == "eq_wayfarer_torso"); // whoever the jerkin suit (GG-T3454)
             Assert.That(ArmorEnchanting.First(C, s), Is.Not.Null, "the first enchant is ahead once armor is worn");
             var regen = C.TryArmorEnchant("ae_regeneration");
-            Assert.That(ArmorEnchanting.Enchant(C, s, barb, EquipmentSlot.Legs, regen).Ok, Is.False, "materials missing");
+            Assert.That(ArmorEnchanting.Enchant(C, s, barb, EquipmentSlot.Torso, regen).Ok, Is.False, "materials missing");
             s.AddItem("mat_arcane_dust", 2); s.AddItem("mat_frog_gland", 2); s.AddItem("mat_slime_gel", 2);
             int gold = s.Gold;
-            var r = ArmorEnchanting.Enchant(C, s, barb, EquipmentSlot.Legs, regen);
+            var r = ArmorEnchanting.Enchant(C, s, barb, EquipmentSlot.Torso, regen);
             Assert.That(r.Ok, Is.True, r.Message);
             Assert.That(r.Message, Does.Contain("Regenerate"));
             Assert.That(s.Gold, Is.EqualTo(gold), "the first rune is free");
-            Assert.That(barb.Armor[EquipmentSlot.Legs].Enchant, Is.EqualTo("ae_regeneration"));
+            Assert.That(barb.Armor[EquipmentSlot.Torso].Enchant, Is.EqualTo("ae_regeneration"));
             Assert.That(s.Count("mat_frog_gland"), Is.EqualTo(0));
             Assert.That(s.Flags, Does.Contain(ArmorEnchanting.FirstEnchantFlag));
             Assert.That(ArmorEnchanting.First(C, s), Is.Null, "the first enchant is done");
-            Assert.That(BattleFactory.SpecFor(C, barb).Armor[EquipmentSlot.Legs].Enchant, Is.EqualTo("ae_regeneration"), "carried into battle");
+            Assert.That(BattleFactory.SpecFor(C, barb).Armor[EquipmentSlot.Torso].Enchant, Is.EqualTo("ae_regeneration"), "carried into battle");
 
-            Equipment.Unequip(C, s, barb, EquipmentSlot.Legs);
-            Assert.That(barb.Armor.ContainsKey(EquipmentSlot.Legs), Is.False);
-            Assert.That(Equipment.Equip(C, s, barb, EquipmentSlot.Legs, "eq_wayfarer_legs").Ok, Is.True);
-            Assert.That(barb.Armor[EquipmentSlot.Legs].Enchant, Is.EqualTo("ae_regeneration"), "kept through unequip and re-equip");
+            Equipment.Unequip(C, s, barb, EquipmentSlot.Torso);
+            Assert.That(barb.Armor.ContainsKey(EquipmentSlot.Torso), Is.False);
+            Assert.That(Equipment.Equip(C, s, barb, EquipmentSlot.Torso, "eq_wayfarer_torso").Ok, Is.True);
+            Assert.That(barb.Armor[EquipmentSlot.Torso].Enchant, Is.EqualTo("ae_regeneration"), "kept through unequip and re-equip");
 
             var ward = C.TryArmorEnchant("ae_poison_ward");
             gold = s.Gold;
-            r = ArmorEnchanting.Enchant(C, s, barb, EquipmentSlot.Legs, ward);
+            r = ArmorEnchanting.Enchant(C, s, barb, EquipmentSlot.Torso, ward);
             Assert.That(r.Ok, Is.True, r.Message);
             Assert.That(r.Message, Does.Contain("replacing Regeneration"));
             Assert.That(s.Gold, Is.EqualTo(gold - ward.Gold), "later enchants cost their gold");
-            Assert.That(barb.Armor[EquipmentSlot.Legs].Enchant, Is.EqualTo("ae_poison_ward"));
+            Assert.That(barb.Armor[EquipmentSlot.Torso].Enchant, Is.EqualTo("ae_poison_ward"));
         }
 
         /// <summary>GG-T2457: the Enchanter is on again, so the enchant step is back in the chain: step 7 (the guided first

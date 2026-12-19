@@ -108,15 +108,15 @@ namespace Convergence.Tests
             Assert.That(tip, Is.Not.Null, "the Forge has an armor tip");
             Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "before the first weapon there's no armor step");
             s.Flags.Add(Forging.FirstForgeFlag);
-            s.AddItem("mat_leather", 1);
+            s.AddItem("mat_leather", 3);
             var short1 = CampTips.Resolve(c, s, tip);
             Assert.That(short1.Target, Does.StartWith(CampTips.RecipeRowPrefix + "recipe_"));
             Assert.That(short1.Text, Does.Contain("Bring back"));
-            s.AddItem("mat_leather", 1); s.AddItem("mat_wolf_pelt", 1);
+            s.AddItem("mat_leather", 1); s.AddItem("mat_wolf_pelt", 2);
             var ready = CampTips.Resolve(c, s, tip);
             Assert.That(ready.Target, Is.EqualTo(CampTips.CraftButton));
-            string wearer = c.Class(Forging.SuitedWearer(c, s, c.Item("eq_wayfarer_legs")).ClassId).Name; // GG-T3454
-            Assert.That(ready.Text, Does.Contain("Wayfarer's Trousers").And.Contain("2 Leather").And.Contain(wearer).And.Contain("Tap Craft"));
+            string wearer = c.Class(Forging.SuitedWearer(c, s, c.Item("eq_wayfarer_torso")).ClassId).Name; // GG-T3454
+            Assert.That(ready.Text, Does.Contain("Wayfarer's Jerkin").And.Contain("4 Leather").And.Contain(wearer).And.Contain("Tap Craft"));
             s.Flags.Add(Forging.FirstArmorFlag);
             Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "after the first armor the tip reads as written");
         }
@@ -133,16 +133,16 @@ namespace Convergence.Tests
             Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "no armor worn: the tip reads as written");
             s.Flags.Add(Forging.FirstForgeFlag);
             s.Gold = 200;
-            s.AddItem("mat_leather", 2); s.AddItem("mat_wolf_pelt", 1);
-            Assert.That(Forging.Forge(c, s, c.Recipes["recipe_wayfarer_legs"]).Ok, Is.True);
+            s.AddItem("mat_leather", 4); s.AddItem("mat_wolf_pelt", 2);
+            Assert.That(Forging.Forge(c, s, c.Recipes["recipe_wayfarer_torso"]).Ok, Is.True);
             s.AddItem("mat_frog_gland", 2);
             var short1 = CampTips.Resolve(c, s, tip);
             Assert.That(short1.Target, Is.EqualTo(ArmorEnchanting.EnchantRowPrefix + "ae_regeneration"));
-            Assert.That(short1.Text, Does.Contain("Bring back").And.Contain("Arcane Dust").And.Contain("Wayfarer's Trousers"));
+            Assert.That(short1.Text, Does.Contain("Bring back").And.Contain("Arcane Dust").And.Contain("Wayfarer's Jerkin"));
             s.AddItem("mat_arcane_dust", 1);
             var ready = CampTips.Resolve(c, s, tip);
             Assert.That(ready.Target, Is.EqualTo(CampTips.CraftButton));
-            string wearer = c.Class(s.Roster.First(h => Equipment.Equipped(h, EquipmentSlot.Legs) == "eq_wayfarer_legs").ClassId).Name; // GG-T3454
+            string wearer = c.Class(s.Roster.First(h => Equipment.Equipped(h, EquipmentSlot.Torso) == "eq_wayfarer_torso").ClassId).Name; // GG-T3454
             Assert.That(ready.Text, Does.Contain("Regeneration").And.Contain(wearer).And.Contain("Tap Enchant"));
             var plan = ArmorEnchanting.First(c, s);
             Assert.That(ArmorEnchanting.Enchant(c, s, plan.Target.Hero, plan.Target.Slot, plan.Enchant).Ok, Is.True);
