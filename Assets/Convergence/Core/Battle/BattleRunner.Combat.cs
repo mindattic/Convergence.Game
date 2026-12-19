@@ -462,14 +462,18 @@ namespace Convergence.Core.Battle
         private bool Strike(Unit attacker, Unit target, float mult, BlowKind kind, bool followUp = false, bool thrown = false, bool extra = false)
         {
             bool landed = false;
-            Emit(new AttackEvent { AttackerId = attacker.Id, TargetId = target.Id, IsSupport = kind == BlowKind.Support, IsMelee = kind == BlowKind.Melee, IsRanged = kind == BlowKind.Ranged, IsThrown = thrown, IsExtra = extra });
+            var attack = new AttackEvent { AttackerId = attacker.Id, TargetId = target.Id, IsSupport = kind == BlowKind.Support, IsMelee = kind == BlowKind.Melee, IsRanged = kind == BlowKind.Ranged, IsThrown = thrown, IsExtra = extra };
+            Emit(attack);
             // GG-T888 (§14.23): a foe standing in the party's flare light is easier to crit; the edge rides the roll's
             // support crit for this one blow (same draw count), then the lent value comes back exactly.
             float lent = attacker.SupportCritBonus, lit = RegionBoard.CritTakenBonus(S, attacker, target);
             if (lit > 0f) attacker.SupportCritBonus = lent + lit;
             attacker.AimMultiplier = RegionBoard.ObscuredAim(S, attacker, target); // GG-T861: a blow aimed into smoke is Blind
             float share = EvasionShare(kind, target); // GG-T3272: an Agile defender dodges pincer blows too
-            var roll = Formulas.Physical(attacker, target, S.Rng, mult * KitDamageMultiplier(attacker, target) * attacker.OutgoingDamageMultiplier, share > 0f, share);
+            float blowMult = mult * KitDamageMultiplier(attacker, target) * attacker.OutgoingDamageMultiplier;
+            bool bareMiss = MissesWithoutCheer(attacker, target, blowMult, share > 0f, share); // GG-T3536: on a clone, before the roll
+            var roll = Formulas.Physical(attacker, target, S.Rng, blowMult, share > 0f, share);
+            attack.SavedByAccuracy = bareMiss && roll.Hit != HitKind.Miss && !roll.Dodged;
             attacker.AimMultiplier = 1f;
             attacker.SupportCritBonus = lent;
             // GG-T3225: each of the weapon's strikes knocks a pip off a plate it meets; a miss or a dodge knocks none.

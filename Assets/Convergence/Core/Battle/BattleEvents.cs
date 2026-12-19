@@ -255,6 +255,10 @@ namespace Convergence.Core.Battle
         public bool IsThrown;
         /// <summary>GG-T3262: an extra strike Grant Extra Attack lent the attacker (a second, lighter blow on the same foe).</summary>
         public bool IsExtra;
+        /// <summary>GG-T3536: Cheer! saved this blow: it hit and was not dodged, but the same roll without the attacker's
+        /// <see cref="Unit.SupportAccuracy"/> loan would have missed or been dodged. Set at roll time, after the event is
+        /// emitted (the roll follows it).</summary>
+        public bool SavedByAccuracy;
         public override string ToString() => $"Attack {AttackerId}->{TargetId}{(IsSupport ? " (support)" : "")}{(IsMelee ? " (melee)" : "")}{(IsExtra ? " (extra)" : "")}";
     }
 
