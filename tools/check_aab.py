@@ -8,7 +8,9 @@ GG-T3081: --product FallOfSomnolith|Prologue (tools/build.ps1 -Product) picks Bu
 fails when the manifest package is not that product's AndroidPackage in products.json, so a bundle can't ship under
 the other product's id. With only a path, the product is read from the file name (<Product>.aab) when it names one.
 Usage: python tools/check_aab.py [AAB] [--product FallOfSomnolith|Prologue] [--bundletool JAR] [--java EXE]
-Without --bundletool/--java, uses the newest Unity Hub editor's AndroidPlayer tools."""
+Without --bundletool/--java, uses the newest Unity Hub editor's AndroidPlayer tools.
+GG-T3586: lib*.dat.so files (Unity's IL2CPP data, e.g. libil2cpp-global-metadata.dat.so) are metadata packed under a
+.so name, not code, so they are exempt from the ELF/16 KB check by name; every other .so is still checked."""
 import argparse, glob, os, re, struct, subprocess, sys, zipfile
 import xml.etree.ElementTree as ET
 
@@ -64,6 +66,8 @@ def check_libs(aab):
                 continue
             if not lib.endswith(".so"):
                 continue
+            if re.fullmatch(r"lib[^/]*\.dat\.so", os.path.basename(lib)):
+                continue  # GG-T3586: Unity IL2CPP data (libil2cpp-*.dat.so, e.g. global metadata) packed as .so, not code
             aligns = load_segment_aligns(z.read(name))
             if aligns is None:
                 problems.append(f"{name}: not an ELF file")
