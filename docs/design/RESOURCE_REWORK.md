@@ -195,6 +195,43 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
     9. GG-T3622 cast budget: retarget to measure uses per ability and team casts per battle (target: decision 1's
        figures, and casts at most about a tenth of a tough battle's actions) and tune this record's dials; last.
 
+## Content as applied (GG-T3628)
+
+- **Hero actives carry explicit values.** All 280 roster actives (70 heroes x 4) store their number in
+  `abilities.json`, so each is visible and hand-tunable in Studio and the lab: 204 Skills a `RechargeSeconds`
+  (P1 75 s x 181, P2 105 s x 23; no hero skill is P3) and 76 Spells a `LifeCost` (P1 0.15 x 1, P2 0.20 x 56,
+  P3 0.25 x 19), all from decisions 1 and 2 with no hand adjustment (neither this record nor the roster names one).
+  `herald_lifegift` keeps its Essence heal price `LifeCost` 0.12 and gains its recharge. Written by a text insertion
+  after each row's `CooldownTurns` line, so the file's formatting is untouched.
+- **Foe-only and unowned abilities rely on the derived defaults** (`LifeRules.RechargeSeconds`/`LifeCostShare`):
+  their numbers follow the dials until a foe needs tuning, when its row gets its own value.
+- **Passive charges stay `AbilityCurrencyCharge`.** The engine already heals N/400 of max Life while the bar is off
+  and still fills the bar if it is switched back on, so the effect kind is kept (switch off, don't delete); only the
+  descriptions changed: Arcane Harvest heals 2.5%, Blood Price 1%, Arcane Insight 1.25% of max Life.
+- **Descriptions:** "Recharges in N turns" is gone from 20 rows (19 sentences and Cleave's clause; the HUD shows
+  the recharge); Echo Encore says a copied spell costs Life. Rows whose whole point is the team bar (Steal, Meditate,
+  Shakedown, Soul Siphon, Overdrive, Aether Pour, Plunder, Mana Siphon, Aether Siphon, the slime glob squish) do
+  nothing to it while it is off; their re-spec is GG-T3649 rather than text that would not match the engine.
+
+
+## Obsolete or switched off
+
+| Thing | Now |
+|---|---|
+| GG-T3493 full-bar rule (`TurnRules`), the party pool (GG-T1915), `ActionEconomy.SharedBar`, `Ui.PartyManaBar` | off behind `AbilityCurrencyEnabled`, kept |
+| `AbilityCurrencyCost` | kept: it is the power tier P |
+| Bar sources and content (`GrantsMana100s`, `BattleStartAbilityCurrency100s`, `StealsAbilityCurrency`, casks, `CarriedMana`, Well Rested mana, Dust from mana left) | unread, kept |
+| `CooldownTurns` (heroes and foes), `ItemDef.MaxStack`, `WeaponClass` proficiencies | unread, kept |
+| GG-T3354 (delete ActionEconomy, spell Cost, hero cooldowns) | superseded: switch off, don't delete |
+| Skill Hex code, content, tools, Studio pages, skill points | deleted (owner: "remove the code"); idea saved in SEQUEL_FEATURES |
+
+## Names on screen
+
+Code keeps technical ids (`Hp`, `LifeCost`, `RechargeSeconds`, `GuardAction`). Player text goes through `ui:lore`
+tokens: new `{Life}` -> `ui:lore/life` ("Life") for the bar and spell costs; Focus stays `{GuardAction}`. The lore line
+"Life is Aura: the Somnolith is infused with everything" uses Aura as the lore word only. `{AbilityCurrency}`
+(Essence) stays defined but nothing on screen uses it while the bar is off.
+
 ## GG-T3643 swaps
 
 Every retired-gear entry swapped or removed by GG-T3643 (decision 9), as `source: old -> new`.
