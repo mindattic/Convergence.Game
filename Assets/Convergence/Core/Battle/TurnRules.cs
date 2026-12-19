@@ -167,8 +167,9 @@ namespace Convergence.Core.Battle
         /// <summary>The battle's action economy. Nothing else reads <see cref="BattleState.ActionEconomy"/>.</summary>
         public static ActionEconomy Economy(BattleState s) => s.ActionEconomy;
 
-        /// <summary>Does this battle play the Momentum arm (GG-T3340)? Every Momentum rule asks this; Today never changes.</summary>
-        public static bool UsesAbilityCurrency(BattleState s) => s.ActionEconomy == ActionEconomy.SharedBar;
+        /// <summary>Does this battle play the Momentum arm (GG-T3340)? Every Momentum rule asks this; Today never changes.
+        /// GG-T3627: never while the team bar is off (<see cref="BattleConfig.AbilityCurrencyEnabled"/>).</summary>
+        public static bool UsesAbilityCurrency(BattleState s) => BattleConfig.AbilityCurrencyEnabled && s.ActionEconomy == ActionEconomy.SharedBar;
 
         /// <summary>GG-T3434: the part of <paramref name="points"/> a price can draw on. SharedBar: whole segments only
         /// (floor(points / <see cref="BattleConfig.AbilityCurrencySegmentPoints"/>) segments); Today: all of it.</summary>
@@ -191,7 +192,7 @@ namespace Convergence.Core.Battle
 
         /// <summary>GG-T3493: does <paramref name="a"/> cost the whole bar (<see cref="BattleConfig.AbilityCostsWholeBar"/>)? Every
         /// skill or spell does while the dial is on; an item keeps its own price.</summary>
-        public static bool CostsWholeBar(AbilityDef a) => BattleConfig.AbilityCostsWholeBar && a != null && a.Kind != AbilityKind.Item;
+        public static bool CostsWholeBar(AbilityDef a) => BattleConfig.AbilityCurrencyEnabled && BattleConfig.AbilityCostsWholeBar && a != null && a.Kind != AbilityKind.Item;
 
         /// <summary>GG-T3351: the Turn Lab's flat price for <paramref name="a"/>'s kind (<see cref="BattleConfig.AbilityCurrencyCostSkill"/>,
         /// Spell, Item); 0, as shipped, leaves the content's own price.</summary>
@@ -226,8 +227,9 @@ namespace Convergence.Core.Battle
             return hero == null || !(BattleEngine.SlotAbility(s, hero, use.Slot)?.SpendsTurn ?? false);
         }
 
-        /// <summary>GG-T3340: hero skill cooldowns are neither set nor read under Momentum (foes keep theirs).</summary>
-        public static bool HeroCooldowns(BattleState s) => !UsesAbilityCurrency(s);
+        /// <summary>GG-T3340: hero skill cooldowns are neither set nor read under Momentum (foes keep theirs).
+        /// GG-T3627: nor under the Life rules, where skills recharge over battle time instead (<see cref="LifeRules"/>).</summary>
+        public static bool HeroCooldowns(BattleState s) => !UsesAbilityCurrency(s) && !LifeRules.On;
 
         /// <summary>GG-T3340: does an earned charge of this <paramref name="reason"/> feed the pool? Today every one does.
         /// Momentum: only pincer, kill, weak hit, Guard and a foe cast's stagger (GG-T3435: each delay pays, casts never

@@ -1,0 +1,124 @@
+using System;
+using Convergence.Core.Content;
+
+namespace Convergence.Core.Battle
+{
+    /// <summary>
+    /// The resource rework's rules (GG-T3627, BIBLE §3.0, docs/design/RESOURCE_REWORK.md): skills recharge over battle time,
+    /// spells cost their caster's Life, and Life comes back from pincers, hits taken and Focus. They apply while the team bar
+    /// is off (<see cref="BattleConfig.AbilityCurrencyEnabled"/> false). Battle time is the engine clock
+    /// (<see cref="BattleState.Clock"/>), which runs only while the timeline runs, so recharge is deterministic and never
+    /// moves while the game is paused, a menu is open or the player is looking or aiming.
+    /// </summary>
+    public static class LifeRules
+    {
+        /// <summary>Do the Life rules apply (the team bar is off)?</summary>
+        public static bool On => !BattleConfig.AbilityCurrencyEnabled;
+
+        /// <summary>The power tier P: the ability's <see cref="AbilityDef.AbilityCurrencyCost"/>, 0 reading as 1, clamped 1-3.</summary>
+        public static int Tier(AbilityDef a) => Math.Max(1, Math.Min(3, a?.AbilityCurrencyCost ?? 1));
+
+        /// <summary>Decision 1: the row's <see cref="AbilityDef.RechargeSeconds"/>, else base + per-tier x P rounded to 5 s.</summary>
+        public static float RechargeSeconds(AbilityDef a)
+        {
+            if (a == null) return 0f;
+            if (a.RechargeSeconds > 0f) return a.RechargeSeconds;
+            float s = BattleConfig.SkillRechargeBase + BattleConfig.SkillRechargePerTier * Tier(a);
+            return Math.Max(5f, (float)Math.Round(s / 5f) * 5f);
+        }
+
+        /// <summary>Clock ticks a full recharge takes (at least 1).</summary>
+        public static int RechargeTicks(AbilityDef a) =>
+            Math.Max(1, (int)Math.Round(RechargeSeconds(a) * BattleConfig.TicksPerSecond));
+
+        /// <summary>Is <paramref name="a"/> a skill that recharges (a Skill, not an item's synthesized ability)?</summary>
+        public static bool Recharges(AbilityDef a) => On && a != null && a.Kind == AbilityKind.Skill;
+
+        /// <summary>The ticks of charge <paramref name="u"/> holds for <paramref name="a"/>; one it has not charged yet starts
+        /// at <see cref="BattleConfig.SkillStartCharge"/> of a full recharge.</summary>
+        public static int ChargeTicks(Unit u, AbilityDef a)
+        {
+            if (u == null || a == null) return 0;
+            return u.SkillCharge.TryGetValue(a.Id, out var t) ? t : StartTicks(a);
+        }
+
+        /// <summary>The charge a skill starts a battle with.</summary>
+        public static int StartTicks(AbilityDef a) =>
+            Math.Max(0, Math.Min(RechargeTicks(a), (int)Math.Round(RechargeTicks(a) * (double)BattleConfig.SkillStartCharge)));
+
+        /// <summary>0..1, how far <paramref name="u"/>'s recharge of <paramref name="a"/> has come (1 = ready). For the HUD.</summary>
+        public static float RechargeFraction(Unit u, AbilityDef a) =>
+            a == null ? 0f : Math.Min(1f, ChargeTicks(u, a) / (float)RechargeTicks(a));
+
+        /// <summary>Is the skill charged (one charge at most)?</summary>
+        public static bool Charged(Unit u, AbilityDef a) => ChargeTicks(u, a) >= RechargeTicks(a);
+
+        /// <summary>Seconds of battle time until the skill is ready (0 when it is).</summary>
+        public static float SecondsUntilReady(Unit u, AbilityDef a) =>
+            a == null ? 0f : Math.Max(0, RechargeTicks(a) - ChargeTicks(u, a)) / (float)BattleConfig.TicksPerSecond;
+
+        /// <summary>A use empties the charge.</summary>
+        public static void Spend(Unit u, AbilityDef a)
+        {
+            if (u != null && a != null) u.SkillCharge[a.Id] = 0;
+        }
+
+        /// <summary>Starts tracking <paramref name="a"/> on <paramref name="u"/> at its start charge (no-op once tracked).</summary>
+        public static void Track(Unit u, AbilityDef a)
+        {
+            if (u != null && Recharges(a) && !u.SkillCharge.ContainsKey(a.Id)) u.SkillCharge[a.Id] = StartTicks(a);
+        }
+
+        /// <summary>One clock tick of recharge for every skill <paramref name="u"/> tracks (a downed unit's charge holds).</summary>
+        public static void TickRecharge(BattleState s, Unit u)
+        {
+            if (u == null || !u.Alive || u.SkillCharge.Count == 0 || s.Content == null) return;
+            foreach (var id in new System.Collections.Generic.List<string>(u.SkillCharge.Keys))
+            {
+                var a = s.Content.TryAbility(id);
+                int full = a == null ? 1 : RechargeTicks(a);
+                if (u.SkillCharge[id] < full) u.SkillCharge[id]++;
+            }
+        }
+
+        /// <summary>Decision 2: share of max Life a spell costs: its row's <see cref="AbilityDef.LifeCost"/>, else base + per-tier x P.</summary>
+        public static float LifeCostShare(AbilityDef a) =>
+            a == null ? 0f : a.LifeCost > 0f ? a.LifeCost : BattleConfig.SpellLifeBase + BattleConfig.SpellLifePerTier * Tier(a);
+
+        /// <summary>Is <paramref name="a"/> a spell paid in Life?</summary>
+        public static bool CostsLife(AbilityDef a) => On && a != null && a.Kind == AbilityKind.Spell;
+
+        /// <summary>The Life <paramref name="caster"/> pays to cast <paramref name="a"/>: max(1, ceil(MaxHp x share)); 0 for anything but a spell.</summary>
+        public static int LifeCostHp(AbilityDef a, Unit caster)
+        {
+            if (!CostsLife(a) || caster == null) return 0;
+            return Math.Max(1, (int)Math.Ceiling(caster.MaxHp * (double)LifeCostShare(a) - 1e-6));
+        }
+
+        /// <summary>The spell can be paid: its cost is less than current Life, so it never brings its caster to 0.</summary>
+        public static bool CanPayLife(AbilityDef a, Unit caster) => caster != null && LifeCostHp(a, caster) < caster.Hp;
+
+        /// <summary>Decision 3: Life a landed pincer blow gives its attacker (at least 1).</summary>
+        public static int StrikeLife(Unit attacker) =>
+            attacker == null ? 0 : Math.Max(1, (int)Math.Round(attacker.MaxHp * (double)BattleConfig.LifeOnStrike));
+
+        /// <summary>Decision 3: Life a unit hit for <paramref name="lost"/> regains.</summary>
+        public static int HitTakenLife(int lost) => lost <= 0 ? 0 : (int)Math.Floor(lost * (double)BattleConfig.LifeOnHitTaken);
+
+        /// <summary>Decision 5: Life Focus draws, never past <see cref="BattleConfig.FocusLifeCeiling"/> of max.</summary>
+        public static int FocusLife(Unit u)
+        {
+            if (u == null || !u.Alive) return 0;
+            int ceiling = (int)Math.Floor(u.MaxHp * (double)BattleConfig.FocusLifeCeiling);
+            int gain = Math.Max(1, (int)Math.Round(u.MaxHp * (double)BattleConfig.FocusLifeShare));
+            return Math.Max(0, Math.Min(gain, ceiling - u.Hp));
+        }
+
+        /// <summary>Decision 3: Life a passive's mana charge of <paramref name="amount"/> points becomes (N/400 of max, at least 1).</summary>
+        public static int PassiveLife(Unit u, float amount) =>
+            u == null || !(amount > 0f) ? 0 : Math.Max(1, (int)Math.Round(u.MaxHp * (double)amount / BattleConfig.PassiveChargeLifeDivisor));
+
+        /// <summary>Decision 3, no farming: the most Life a spell that cost <paramref name="cost"/> may return to its own party.</summary>
+        public static int RestoreCap(int cost) => Math.Max(0, (int)Math.Floor(cost * (double)BattleConfig.SpellRestoreShare));
+    }
+}

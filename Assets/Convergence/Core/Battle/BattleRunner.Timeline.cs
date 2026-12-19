@@ -94,6 +94,8 @@ namespace Convergence.Core.Battle
             if (BattleConfig.RegenCharge > 0 && S.Clock % (BattleConfig.RegenIntervalSeconds * BattleConfig.TicksPerSecond) == 0)
                 EarnAbilityCurrency(BattleConfig.RegenCharge, -1, "regen");
 
+            if (LifeRules.On) TickRecharge(); // GG-T3627: skills recharge on the battle clock only
+
             if (S.PendingSpawns.Count > 0) { BringReinforcementsForward(); ResolvePendingSpawns(); CheckTilesStrict("reinforcements"); }
             if (S.IsOver) return;
 
@@ -125,6 +127,20 @@ namespace Convergence.Core.Battle
             if (S.IsOver) return;
 
             ResolveArrivals(stopAtHero, ref enemyTurnResolved, ref heroTurn);
+        }
+
+        /// <summary>GG-T3627: one tick of skill recharge. A hero's slotted skills are tracked from the first tick at their start
+        /// charge; a foe's from its first use or plan (<see cref="LifeRules.Track"/>). A downed unit's charge holds.</summary>
+        private void TickRecharge()
+        {
+            foreach (var u in S.Units)
+            {
+                if (!u.Alive) continue;
+                if (u.IsHero)
+                    for (int i = 0; i < u.Bar.Count; i++)
+                        if (!u.Bar[i].IsEmpty && !u.Bar[i].IsItem) LifeRules.Track(u, C.TryAbility(u.Bar[i].AbilityId));
+                LifeRules.TickRecharge(S, u);
+            }
         }
 
         /// <summary>Resolves every arrival due at the current tick (GG-T1083: split out of <see cref="Tick"/> so

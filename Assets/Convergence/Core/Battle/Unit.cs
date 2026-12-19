@@ -95,6 +95,8 @@ namespace Convergence.Core.Battle
 
         public List<BuffInstance> Buffs = new List<BuffInstance>();
         public Dictionary<string, int> Cooldowns = new Dictionary<string, int>();
+        /// <summary>GG-T3627: skill id -> ticks of recharge held (<see cref="LifeRules"/>); full at <see cref="LifeRules.RechargeTicks"/>.</summary>
+        public Dictionary<string, int> SkillCharge = new Dictionary<string, int>();
         /// <summary>Passive/Reactive ability ids this hero learned (skill-tree nodes, rewards), from <see cref="HeroSpec.Passives"/>
         /// (GG-T296). One of the trigger sources (<see cref="Convergence.Core.Rules.Triggers.Sources"/>).</summary>
         public List<string> Passives = new List<string>();
@@ -497,6 +499,7 @@ namespace Convergence.Core.Battle
             u.Buffs = new List<BuffInstance>(Buffs.Count);
             foreach (var b in Buffs) u.Buffs.Add(b.Clone());
             u.Cooldowns = new Dictionary<string, int>(Cooldowns);
+            u.SkillCharge = new Dictionary<string, int>(SkillCharge);
             u.Passives = new List<string>(Passives);
             u.TriggerCooldowns = new Dictionary<string, int>(TriggerCooldowns);
             u.Bar = new List<AbilitySlot>(Bar.Count);

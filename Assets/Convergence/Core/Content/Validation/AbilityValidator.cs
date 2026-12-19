@@ -80,9 +80,10 @@ namespace Convergence.Core.Content
                 if (a.LifeCost != 0f)
                 {
                     if (!(a.LifeCost > 0f && a.LifeCost <= AbilityDef.MaxLifeCost)) p.Add($"ability {a.Id}: LifeCost {a.LifeCost} outside (0, {AbilityDef.MaxLifeCost}]");
-                    if (a.BaseHeal <= 0 || a.Filter != TargetFilter.AllyOnly) p.Add($"ability {a.Id}: a LifeCost pays for an ally heal (BaseHeal > 0, AllyOnly)");
+                    if (a.Kind == AbilityKind.Skill && (a.BaseHeal <= 0 || a.Filter != TargetFilter.AllyOnly)) p.Add($"ability {a.Id}: a skill's LifeCost pays for an ally heal (BaseHeal > 0, AllyOnly)"); // GG-T3627: any spell may carry its Life cost
                     if (a.Kind != AbilityKind.Skill && a.Kind != AbilityKind.Spell) p.Add($"ability {a.Id}: a LifeCost is a Skill or a Spell");
                 }
+                if (a.RechargeSeconds < 0f) p.Add($"ability {a.Id}: RechargeSeconds {a.RechargeSeconds} is negative"); // GG-T3627
                 // GG-T336: a Countermarch reorders one foe's turn, so it picks exactly one foe.
                 if (a.SwapsTurns && (a.Shape != TargetShape.SingleActor || a.Mode != TargetMode.PickActor || a.Filter != TargetFilter.EnemyOnly
                                      || (a.Kind != AbilityKind.Skill && a.Kind != AbilityKind.Spell)))

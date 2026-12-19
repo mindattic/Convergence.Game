@@ -562,6 +562,7 @@ namespace Convergence.Core.Battle
         /// for a slot that isn't a costed spell.</summary>
         public int SpellPrice(Unit h, int slot)
         {
+            if (!BattleConfig.AbilityCurrencyEnabled) return 0; // GG-T3627: the team bar is off; spells cost Life (LifeRules)
             var a = MeteredSpell(h, slot);
             return a == null ? 0 : a.Cost * BattleConfig.AbilityCurrencyPointsPerCost;
         }
@@ -573,6 +574,7 @@ namespace Convergence.Core.Battle
         /// skill, spell or item) costs <see cref="TurnRules.AbilityCurrencyPrice"/> segments; Today: <see cref="SpellPrice"/>.</summary>
         public int SlotPrice(Unit h, int slot)
         {
+            if (!BattleConfig.AbilityCurrencyEnabled) return 0; // GG-T3627: the team bar is off
             if (!TurnRules.UsesAbilityCurrency(this)) return SpellPrice(h, slot);
             if (h == null || slot < 0 || slot >= h.Bar.Count || h.Bar[slot].IsEmpty || Content == null) return 0;
             return TurnRules.AbilityCurrencyPrice(this, BattleRunner.AbilityForSlot(Content, h.Bar[slot], h)) * BattleConfig.AbilityCurrencySegmentPoints;
@@ -601,9 +603,10 @@ namespace Convergence.Core.Battle
         /// <summary>The pool is at capacity: earning stops (§3.1.0).</summary>
         public bool PartyAbilityCurrencyFull => PartyAbilityCurrency >= PartyAbilityCurrencyCapacity;
 
-        /// <summary>Sets the pool, clamped to 0..capacity.</summary>
+        /// <summary>Sets the pool, clamped to 0..capacity.
+        /// GG-T3627: held at 0 while the team bar is off, so no source fills it.</summary>
         public void SetPartyAbilityCurrency(int points) =>
-            PartyAbilityCurrency = System.Math.Max(0, System.Math.Min(PartyAbilityCurrencyCapacity, points));
+            PartyAbilityCurrency = !BattleConfig.AbilityCurrencyEnabled ? 0 : System.Math.Max(0, System.Math.Min(PartyAbilityCurrencyCapacity, points));
 
         public BattleState Clone()
         {

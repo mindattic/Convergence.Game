@@ -98,6 +98,7 @@ namespace Convergence.Core.Battle
             // planted Warden walks again; a command that is then refused puts it back.
             var stanceBearer = S.UnitById(BattleEngine.CommandHeroId(cmd));
             var stances = LiftStances(stanceBearer);
+            lifeStruck.Clear(); // GG-T3627: pincer Life is once per action
             bool acted;
             switch (cmd)
             {
@@ -436,6 +437,9 @@ namespace Convergence.Core.Battle
             // move feeds, so a pending drag remainder is dropped rather than stacked on top.
             S.PendingTimeBankSeconds = 0f;
             EarnAbilityCurrency(TurnRules.ForfeitTurnForAbilityCurrencyCharge(S, cmd.HeldSeconds), -1, "guard"); // §2.13: what Guard banks is the mode's
+            // GG-T3627 (decision 5): Focus draws Life, never past FocusLifeCeiling of max.
+            if (LifeRules.On)
+                foreach (var h in TurnRules.ForfeitTurnForAbilityCurrencyProtects(S)) Heal(h, LifeRules.FocusLife(h), h);
             return true;
         }
 
@@ -763,6 +767,7 @@ namespace Convergence.Core.Battle
             if (echoTo != null) EchoLink(target, echoTo, hpBeforeBlow - target.Hp, source, type); // GG-T873
             if (target.Hp <= 0) { Kill(target, source); ResolveDeathBursts(); return; }
             if (source == null || hit == HitKind.Miss) return;
+            if (LifeRules.On) Heal(target, LifeRules.HitTakenLife(hpBeforeBlow - target.Hp), target); // GG-T3627: a hit taken gives some back
 
             StaggerCasts(target, source);
             if (Triggers.Foes(source, target)) RegionHit(target); // GG-T368: the rules' Hit hooks (a cracked floor cracks)
@@ -811,8 +816,11 @@ namespace Convergence.Core.Battle
         private void Heal(Unit target, int amount, Unit source)
         {
             if (!target.Alive || amount <= 0) return;
+            if (spellRestoreLeft >= 0 && target.Team == spellRestoreTeam) amount = Math.Min(amount, spellRestoreLeft); // GG-T3627: no farming
+            if (amount <= 0) return;
             int before = target.Hp;
             target.Hp = Math.Min(target.MaxHp, target.Hp + amount);
+            if (spellRestoreLeft >= 0 && target.Team == spellRestoreTeam) spellRestoreLeft -= target.Hp - before;
             Emit(new HealedEvent { TargetId = target.Id, SourceId = source?.Id ?? -1, Amount = target.Hp - before, HpAfter = target.Hp });
             if (target.IsNeutral && source != null && source.IsHero) MarkRecruit(target, "healed", source);
             if (target.Wanderer) TrustFromHeal(target, source, target.Hp - before); // GG-T342

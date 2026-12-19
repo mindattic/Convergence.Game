@@ -58,7 +58,7 @@ namespace Convergence.Core.Battle
         /// copied spell costs its full price, Cost x <see cref="BattleConfig.AbilityCurrencyPointsPerCost"/> points; a foe's copy, a
         /// skill and a free spell cost nothing.</summary>
         public static int Price(Unit caster, AbilityDef copy) =>
-            !caster.IsHero || copy.Kind != AbilityKind.Spell || copy.Cost <= 0 ? 0 : copy.Cost * BattleConfig.AbilityCurrencyPointsPerCost;
+            !BattleConfig.AbilityCurrencyEnabled || !caster.IsHero || copy.Kind != AbilityKind.Spell || copy.Cost <= 0 ? 0 : copy.Cost * BattleConfig.AbilityCurrencyPointsPerCost;
 
         /// <summary>The echoer's bar slot the spend is shown against: its first costed spell slot, -1 when it has none or
         /// the copy is free. The price itself comes from the party pool, never from a slot.</summary>

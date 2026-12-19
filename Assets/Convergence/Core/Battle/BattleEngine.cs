@@ -4,7 +4,7 @@ using Convergence.Core.Rules;
 
 namespace Convergence.Core.Battle
 {
-    public enum SlotStatus { Ready, Empty, Locked, Unaffordable, OutOfCharges, Cooldown, Silenced, CastCapReached, CannotAct, NoTargets, Acted, TooLittleTime, GearGone }
+    public enum SlotStatus { Ready, Empty, Locked, Unaffordable, OutOfCharges, Cooldown, Silenced, CastCapReached, CannotAct, NoTargets, Acted, TooLittleTime, GearGone, Recharging, NotEnoughLife }
 
     public sealed class MovePreview
     {
@@ -246,6 +246,7 @@ namespace Convergence.Core.Battle
             var a = s.Content.TryAbility(sl.AbilityId);
             if (a == null) return SlotStatus.Empty;
             if (a.Kind == AbilityKind.Skill && TurnRules.HeroCooldowns(s) && h.Cooldowns.TryGetValue(a.Id, out var cd) && cd > 0) return SlotStatus.Cooldown;
+            if (LifeRules.Recharges(a) && !LifeRules.Charged(h, a)) return SlotStatus.Recharging; // GG-T3627: battle-time recharge
             // GG-T413: a move that needs something on the board says so up front, so the bar greys it instead of offering a
             // tap the engine then refuses: a revive with nobody fallen, an Encore with no ally move it could copy.
             if (a.Revives && !s.Units.Exists(u => u.IsHero && !u.Alive && u.Hp <= 0 && !u.IsWildTamed)) return SlotStatus.NoTargets;
@@ -254,6 +255,7 @@ namespace Convergence.Core.Battle
             {
                 if (h.IsSilenced) return SlotStatus.Silenced;
                 if (!TurnRules.UsesAbilityCurrency(s) && !s.SpellReady(h, slot)) return SlotStatus.Unaffordable; // §3.1.0: its own meter is still charging
+                if (LifeRules.CostsLife(a) && !LifeRules.CanPayLife(a, h)) return SlotStatus.NotEnoughLife; // GG-T3627: cost must be under current Life
                 if (a.CastTime > 0f && s.HeroCastsInFlight >= BattleConfig.MaxHeroCastsInFlight) return SlotStatus.CastCapReached;
             }
             if (TurnRules.UsesAbilityCurrency(s) && !s.CanAfford(s.SlotPrice(h, slot))) return SlotStatus.Unaffordable; // GG-T3340, whole segments (GG-T3434)
@@ -261,6 +263,17 @@ namespace Convergence.Core.Battle
             // an EMP with no tech foe, a Magnetize with nothing it can pull: greyed, not offered. Only these pay for the scan.
             if (NeedsSomethingOnBoard(a) && a.Mode != TargetMode.Auto && ValidTargets(s, heroId, slot).Count == 0) return SlotStatus.NoTargets;
             return SlotStatus.Ready;
+        }
+
+        /// <summary>GG-T3627, for the HUD (<c>BattleScreen.SlotCellReady</c>): the slot's skill recharge (0..1, 1 = ready) and
+        /// its spell's Life cost (0 for anything else). A slot that is neither reads (1, 0).</summary>
+        public static (float Recharge, int LifeCost) SlotResource(BattleState s, int heroId, int slot)
+        {
+            var h = s.UnitById(heroId);
+            if (h == null || slot < 0 || slot >= h.Bar.Count || h.Bar[slot].IsEmpty || h.Bar[slot].IsItem) return (1f, 0);
+            var a = s.Content?.TryAbility(h.Bar[slot].AbilityId);
+            if (LifeRules.Recharges(a)) return (LifeRules.RechargeFraction(h, a), 0);
+            return (1f, LifeRules.LifeCostHp(a, h));
         }
 
         private static bool NeedsSomethingOnBoard(AbilityDef a) =>

@@ -227,6 +227,8 @@ namespace Convergence.Core.Content
         public int AbilityCurrencyCost;
         public float CastTime;
         public int CooldownTurns;
+        /// <summary>GG-T3627: a skill's recharge in seconds of battle time; 0 = derived from its power tier (<c>LifeRules.RechargeSeconds</c>).</summary>
+        public float RechargeSeconds;
         public TargetShape Shape = TargetShape.SingleActor;
         public int Radius;
         public TargetMode Mode = TargetMode.PickActor;
@@ -374,7 +376,8 @@ namespace Convergence.Core.Content
         /// <summary>Own turns a successful <see cref="Tame"/> lasts before the monster breaks free (a full bond keeps it).</summary>
         public int TameTurns;
         /// <summary>Essence (GG-T333, the Herald): once the heal has landed, the caster pays this share of its own max HP
-        /// (at least 1 HP, never its last one). 0 = free. A heal only (BaseHeal &gt; 0, AllyOnly), 0..<see cref="MaxLifeCost"/>.</summary>
+        /// (at least 1 HP, never its last one). 0 = free. On a skill a heal only (BaseHeal &gt; 0, AllyOnly), 0..<see cref="MaxLifeCost"/>.
+        /// GG-T3627: on a spell it is the Life cost paid at cast start (0 = derived, <c>LifeRules.LifeCostShare</c>).</summary>
         public float LifeCost;
         public const float MaxLifeCost = 0.5f;
         /// <summary>GG-T337 (Aether Pour, the Sister's since GG-T570): a mana grant that rides a per-target effect (a heal, a hit, a buff) instead of

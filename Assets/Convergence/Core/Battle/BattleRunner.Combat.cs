@@ -222,6 +222,9 @@ namespace Convergence.Core.Battle
         // ─────────────────────────────────────────────────────────────────────────────
 
         /// <summary>Board-wide pincer scan for <paramref name="team"/>; resolves every pair in chain order.</summary>
+        /// <summary>GG-T3627: attackers whose pincer blow already drew Life this action (cleared per command and enemy turn).</summary>
+        private readonly HashSet<int> lifeStruck = new HashSet<int>();
+
         private void ResolvePincers(Team team, Unit dropped, Unit mustInclude = null)
         {
             var pincers = PincerDetector.Detect(S, team, dropped);
@@ -354,7 +357,10 @@ namespace Convergence.Core.Battle
                     foreach (var target in p.Opponents)
                     {
                         if (!target.Alive || !attacker.Alive || wardedThisPincer.Contains(target)) continue;
+                        int hpWas = target.Hp;
                         Strike(attacker, target, mult * FocusMultiplier(target), BlowKind.Pincer); // its OnAttack (Double Attack) is queued in followUps
+                        // GG-T3627 (decision 3): a landed pincer blow gives its attacker Life, once per action; slides only.
+                        if (LifeRules.On && attacker.Alive && target.Hp < hpWas && lifeStruck.Add(attacker.Id)) Heal(attacker, LifeRules.StrikeLife(attacker), attacker);
                         if (target.Alive) TryWeaponPincerBuff(attacker, target);
                         ExtraStrikes(attacker, target, mult * FocusMultiplier(target)); // GG-T3262: Grant Extra Attack, right after
                     }

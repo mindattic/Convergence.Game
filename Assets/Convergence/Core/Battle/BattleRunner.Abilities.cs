@@ -63,6 +63,8 @@ namespace Convergence.Core.Battle
                 case SlotStatus.Unaffordable: return Refuse(hero, TurnRules.UsesAbilityCurrency(S) ? "no-momentum" : "still-charging");
                 case SlotStatus.CastCapReached: return Refuse(hero, "too-many-spells");
                 case SlotStatus.Cooldown: return Refuse(hero, "recharging");
+                case SlotStatus.Recharging: return Refuse(hero, "recharging"); // GG-T3627
+                case SlotStatus.NotEnoughLife: return Refuse(hero, "not-enough-mana"); // GG-T3627: Life is the mana
                 case SlotStatus.OutOfCharges: return Refuse(hero, "none-left");
                 case SlotStatus.CannotAct: return Refuse(hero, "cant-act");
                 case SlotStatus.Locked: return Refuse(hero, "locked");
@@ -100,6 +102,7 @@ namespace Convergence.Core.Battle
             int points = S.PayAbilityCurrency(Math.Min(S.SpendableAbilityCurrency, S.SlotPrice(hero, cmd.Slot)));
             if (points > 0)
                 Emit(new SpellAbilityCurrencySpentEvent { UnitId = hero.Id, Slot = cmd.Slot, AbilityId = a.Id, Points = points });
+            if (!slot.IsItem) PayResource(hero, a); // GG-T3627: a skill's charge, a spell's Life, as the action starts
 
             if (slot.IsItem)
             {
@@ -187,6 +190,15 @@ namespace Convergence.Core.Battle
         {
             if (!BattleConfig.AbilitiesEnabled && !item) return;
             a = a.ForCaster(caster?.Def); // GG-T1134: a ninja move lands in its caster's element, with that element's rider
+            // GG-T3627: a spell moves Life, it doesn't make it: what it returns to its own party is capped at what it cost.
+            int outerLeft = spellRestoreLeft; Team outerTeam = spellRestoreTeam;
+            if (!item && caster != null && LifeRules.CostsLife(a)) { spellRestoreLeft = LifeRules.RestoreCap(LifeRules.LifeCostHp(a, caster)); spellRestoreTeam = caster.Team; }
+            try { ResolveAbilityBody(caster, a, anchor, pickedUnit); }
+            finally { spellRestoreLeft = outerLeft; spellRestoreTeam = outerTeam; }
+        }
+
+        private void ResolveAbilityBody(Unit caster, AbilityDef a, Coord anchor, Unit pickedUnit)
+        {
             if (ResolveTileReactions(caster, a, anchor)) return; // GG-T371: a hero's tool or element on the traps it covers
             if (a.Vanishes) { ResolveVanish(caster, a); return; } // GG-T861: its smoke goes down first, then it vanishes
             ResolveAbilityEffects(caster, a, anchor, pickedUnit);
@@ -431,7 +443,7 @@ namespace Convergence.Core.Battle
             }
 
             if (a.DrainsAbilityCurrency100s > 0 && targets.Exists(t => t.IsHero && t.Team != caster.Team)) DrainAbilityCurrency(caster, a);
-            if (a.LifeCost > 0f && caster.Alive && !S.IsOver) GiveEssence(caster, a);
+            if (a.LifeCost > 0f && !LifeRules.CostsLife(a) && caster.Alive && !S.IsOver) GiveEssence(caster, a); // GG-T3627: a spell paid at cast start
             // GG-T337: Aether Pour (the Sister's since the Aetherist hero was retired, GG-T570) pours aether in — a mana grant riding a heal lands once it has reached someone.
             if (a.PoursAbilityCurrency && !S.IsOver) GrantAbilityCurrency100s(a.GrantsAbilityCurrency100s, caster.Id, "aether");
             if (a.StepBack > 0 && caster.Alive && !S.IsOver) StepAway(caster, a.StepBack);
@@ -494,6 +506,23 @@ namespace Convergence.Core.Battle
             Emit(new HastenedEvent { EntryId = theirs.Id, UnitId = other.Id, FromU = theirFrom, ToU = BattleEngine.BarU(S, theirs) });
             Callout("countermarch", foe.Id);
         }
+
+        /// <summary>GG-T3627 (RESOURCE_REWORK decisions 1, 2, 6): a use empties a skill's charge; a spell's Life cost leaves its
+        /// caster as the cast starts (never its last Life: castable only when the cost is under current Life) and an interrupted
+        /// cast refunds nothing. A price, not a blow, shown as GiveEssence's is.</summary>
+        private void PayResource(Unit caster, AbilityDef a)
+        {
+            if (caster == null || a == null) return;
+            if (LifeRules.Recharges(a)) { LifeRules.Spend(caster, a); return; }
+            int cost = LifeRules.LifeCostHp(a, caster);
+            if (cost <= 0) return;
+            caster.Hp = Math.Max(1, caster.Hp - cost);
+            Emit(new DamagedEvent { TargetId = caster.Id, SourceId = -1, Amount = cost, Hit = HitKind.Normal, Type = DamageType.Holy, HpAfter = caster.Hp, NoteId = "life-price" });
+        }
+
+        /// <summary>GG-T3627: Life a spell may still return to <see cref="spellRestoreTeam"/> while it resolves; -1 = no spell resolving.</summary>
+        private int spellRestoreLeft = -1;
+        private Team spellRestoreTeam;
 
         /// <summary>GG-T333 (§25.11.2.1): the Herald heals with her own essence. Once the heal has landed she pays
         /// <see cref="AbilityDef.LifeCost"/> of her max HP — never her last one, so a gift can't kill her. It is a price,

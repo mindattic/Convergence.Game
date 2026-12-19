@@ -23,6 +23,34 @@ namespace Convergence.Core.Battle
         /// hides the Abilities cell and the party mana strip; pincers are the way to fight. Set true to bring abilities back.</summary>
         public static bool AbilitiesEnabled = false;
 
+        // ── The resource rework (GG-T3627, BIBLE §3.0, docs/design/RESOURCE_REWORK.md) ─────────────────
+        /// <summary>RESOURCE_REWORK decision 4: false (shipped) switches the team bar off: the party pool neither fills nor
+        /// spends, ActionEconomy.SharedBar and the GG-T3493 whole-bar check are not read, and the Life rules (<see cref="LifeRules"/>)
+        /// apply instead. True brings back the bar and its rules as they were. Turn Lab dial <c>core.team-bar</c>.</summary>
+        public static bool AbilityCurrencyEnabled = false;
+        /// <summary>Decision 1: a skill's recharge is <c>SkillRechargeBase + SkillRechargePerTier x P</c> seconds of battle time
+        /// (rounded to 5 s) unless its row sets <see cref="Content.AbilityDef.RechargeSeconds"/>. Turn Lab dials <c>core.recharge-*</c>.</summary>
+        public static float SkillRechargeBase = 45f;
+        public static float SkillRechargePerTier = 30f;
+        /// <summary>Decision 1: the share of its recharge a skill starts each battle with. Turn Lab dial <c>core.recharge-start</c>.</summary>
+        public static float SkillStartCharge = 0.5f;
+        /// <summary>Decision 2: a spell's Life cost is <c>SpellLifeBase + SpellLifePerTier x P</c> of its caster's max Life unless its
+        /// row sets <see cref="Content.AbilityDef.LifeCost"/>. Turn Lab dials <c>core.spell-life-*</c>.</summary>
+        public static float SpellLifeBase = 0.10f;
+        public static float SpellLifePerTier = 0.05f;
+        /// <summary>Decision 3: share of max Life a landed pincer blow gives its attacker, once per action. Turn Lab dial <c>core.life-on-strike</c>.</summary>
+        public static float LifeOnStrike = 0.02f;
+        /// <summary>Decision 3: share of the Life a hit took that the unit hit regains. Turn Lab dial <c>core.life-on-hit</c>.</summary>
+        public static float LifeOnHitTaken = 0.10f;
+        /// <summary>Decision 3: the most Life a spell may return to its own party, as a share of the Life it cost. Turn Lab dial <c>core.spell-restore</c>.</summary>
+        public static float SpellRestoreShare = 1f;
+        /// <summary>Decision 3: a passive's mana charge of N points heals N / this of max Life (10 -> 2.5%). Turn Lab dial <c>core.passive-life</c>.</summary>
+        public static float PassiveChargeLifeDivisor = 400f;
+        /// <summary>Decision 5: share of max Life Focus draws, never raising Life past <see cref="FocusLifeCeiling"/> of max.
+        /// Turn Lab dials <c>core.focus-life</c>, <c>core.focus-ceiling</c>.</summary>
+        public static float FocusLifeShare = 0.05f;
+        public static float FocusLifeCeiling = 0.5f;
+
         // ── Timeline ────────────────────────────────────────────────────────────────
         public const int TicksPerSecond = 10;
         /// <summary>A turn icon fills IP up to BarLength, then acts. At <see cref="BaseIpPerTick"/> a full load is 10 s, so a

@@ -202,6 +202,12 @@ namespace Convergence.Core.Battle
                     return who.Buffs.Count < before;
                 }
                 case TriggerEffectKind.AbilityCurrencyCharge:
+                    if (LifeRules.On) // GG-T3627: with the team bar off a passive charge is Life, N/PassiveChargeLifeDivisor of max
+                    {
+                        int before = owner.Hp;
+                        Heal(owner, LifeRules.PassiveLife(owner, e.Amount), owner);
+                        return owner.Hp > before;
+                    }
                     if (!owner.IsHero) return false;
                     EarnAbilityCurrency((int)e.Amount, owner.Id, "passive");
                     return true;
