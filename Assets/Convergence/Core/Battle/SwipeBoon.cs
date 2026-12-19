@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 namespace Convergence.Core.Battle
 {
     /// <summary>
-    /// Swipe Boon (§7, GG-T866, the Thief's skill): lifts one boon off an adjacent foe and wears it, with the time it had
+    /// Swipe Boon (§7, GG-T866, the Thief's skill): lifts one boon off an adjacent foe (or one within MaxRange for a ranged swipe, GG-T3584) and wears it, with the time it had
     /// left. The counter to the foes' supporters (Close Ranks' [Protection], Battle Cry's [Empowered], Battle Hymn) and
     /// to their casters' Ward, Regen and Blurred. Only these five boons can be swiped (<see cref="Stealable"/>,
     /// in the order the Thief wants them); of several, the first in that order goes, and of two of the same, the one with
@@ -34,13 +34,23 @@ namespace Convergence.Core.Battle
             return null;
         }
 
-        /// <summary>Can <paramref name="caster"/> swipe from <paramref name="foe"/> right now: a living foe beside it
-        /// carrying a stealable boon?</summary>
-        public static bool Can(BattleState s, Unit caster, Unit foe)
+        /// <summary>Can <paramref name="caster"/> swipe from <paramref name="foe"/> right now: a living foe in reach
+        /// carrying a stealable boon? See <see cref="InReach"/> for what reach means for ability <paramref name="a"/>.</summary>
+        public static bool Can(BattleState s, Unit caster, Unit foe, AbilityDef a = null)
         {
             if (caster == null || foe == null || foe == caster || !caster.Alive || !foe.Alive) return false;
             if (foe.IsNeutral || foe.Team == caster.Team || foe.IsMarker) return false;
-            return caster.IsAdjacentTo(foe) && Pick(foe) != null;
+            return InReach(caster, foe, a) && Pick(foe) != null;
+        }
+
+        /// <summary>GG-T3584: is <paramref name="foe"/> in the swipe's reach? Beside the caster, unless the ability is not
+        /// AdjacentOnly and sets a MaxRange: then within that footprint Manhattan distance, the same measure
+        /// <see cref="Rules.TargetResolver.IsValidPick"/> uses for MaxRange (the Red Mage's Dispel at 3). The Thief's Swipe
+        /// Boon, Raider's Strip and the Dark Templar's Unmake are AdjacentOnly and stay melee; no ability means melee.</summary>
+        public static bool InReach(Unit caster, Unit foe, AbilityDef a = null)
+        {
+            if (a != null && !a.AdjacentOnly && a.MaxRange > 0) return caster.DistanceTo(foe) <= a.MaxRange;
+            return caster.IsAdjacentTo(foe);
         }
 
         /// <summary>How much the Thief wants each boon: a damage boost or a heavy ward most, then the lighter guards, then
@@ -59,12 +69,12 @@ namespace Convergence.Core.Battle
             }
         }
 
-        /// <summary>What the hero bot makes of swiping from <paramref name="foe"/>: nothing unless the foe is beside the
-        /// Thief and carries a stealable boon; otherwise the boon's <see cref="Worth"/> plus a little for the time it has
-        /// left, counted twice (the foe loses it and the Thief gains it).</summary>
-        public static float Value(BattleState s, Unit caster, Unit foe)
+        /// <summary>What the hero bot makes of swiping from <paramref name="foe"/>: nothing unless the foe is in reach
+        /// (<see cref="InReach"/>) and carries a stealable boon; otherwise the boon's <see cref="Worth"/> plus a little for
+        /// the time it has left, counted twice (the foe loses it and the Thief gains it).</summary>
+        public static float Value(BattleState s, Unit caster, Unit foe, AbilityDef a = null)
         {
-            if (!Can(s, caster, foe)) return 0f;
+            if (!Can(s, caster, foe, a)) return 0f;
             var b = Pick(foe);
             int left = b.Def.Unit == DurationUnit.Ticks ? (b.Remaining + 1) / 2 : b.Remaining;
             return 1.5f * (Worth(b.Def) + 2f * Math.Min(3, Math.Max(1, left)));

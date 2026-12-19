@@ -109,6 +109,47 @@ namespace Convergence.Tests
             Assert.That(thief2.Buffs, Is.Empty, "refused: nothing stolen");
         }
 
+        /// <summary>GG-T3584: a ranged swipe (the Red Mage's Dispel: not AdjacentOnly, MaxRange 3) reaches a buffed foe
+        /// within that footprint Manhattan distance and no further; AdjacentOnly still means beside the caster.</summary>
+        [Test]
+        public void A_ranged_swipe_reaches_as_far_as_its_MaxRange()
+        {
+            var db = WithSwipe();
+            db.Abilities["dispel"] = new AbilityDef
+            {
+                Id = "dispel", Name = "Dispel", Kind = AbilityKind.Skill, CooldownTurns = 3, Shape = TargetShape.SingleActor,
+                Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly, MaxRange = 3, StealsBoon = true,
+            };
+            var dispel = db.Abilities["dispel"];
+            var swipe = db.Abilities["swipe"];
+            // The cleric (caster) at (2,5); the tank 3 tiles off at (5,5), the goblin 4 tiles off at (6,5).
+            var (s, _) = Battle(db, Stage(("tank", 5, 5), ("goblin", 6, 5)), ("knight", 2, 0), ("cleric", 2, 5));
+            var caster = Hero(s, "cleric");
+            var tank = s.Units.First(u => u.Def.Id == "tank" && u.Alive);
+            var goblin = s.Units.First(u => u.Def.Id == "goblin" && u.Alive);
+            Grant(tank, db.Buffs["protection"], 2);
+            Grant(goblin, db.Buffs["protection"], 2);
+            Assert.That(caster.DistanceTo(tank), Is.EqualTo(3));
+            Assert.That(caster.DistanceTo(goblin), Is.EqualTo(4));
+
+            Assert.That(SwipeBoon.Can(s, caster, tank, dispel), Is.True, "3 tiles off, MaxRange 3: in reach");
+            Assert.That(TargetResolver.IsValidPick(s, dispel, caster, tank.Pos), Is.True);
+            Assert.That(SwipeBoon.Value(s, caster, tank, dispel), Is.GreaterThan(0f), "the bot sees it too");
+            Assert.That(SwipeBoon.Can(s, caster, goblin, dispel), Is.False, "4 tiles off: refused");
+            Assert.That(TargetResolver.IsValidPick(s, dispel, caster, goblin.Pos), Is.False);
+
+            Assert.That(SwipeBoon.Can(s, caster, tank, swipe), Is.False, "an AdjacentOnly swipe still needs the foe beside it");
+            Assert.That(TargetResolver.IsValidPick(s, swipe, caster, tank.Pos), Is.False);
+            swipe.MaxRange = 3;
+            Assert.That(SwipeBoon.Can(s, caster, tank, swipe), Is.False, "AdjacentOnly wins over a MaxRange");
+            Assert.That(SwipeBoon.Can(s, caster, tank), Is.False, "no ability: melee");
+
+            caster.Bar[0] = new AbilitySlot { AbilityId = "dispel" };
+            Use(s, caster, tank);
+            Assert.That(tank.HasBuff("protection"), Is.False, "lifted at range");
+            Assert.That(caster.HasBuff("protection"), Is.True, "and worn by the caster");
+        }
+
         [Test]
         public void The_bot_values_it_only_against_a_buffed_foe()
         {

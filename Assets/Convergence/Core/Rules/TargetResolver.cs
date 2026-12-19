@@ -151,7 +151,7 @@ namespace Convergence.Core.Rules
             if (a.AdjacentOnly && (occ == null || !caster.IsAdjacentTo(occ))) return false;
             if (a.MaxRange > 0 && PicksUnit(a) && (occ == null || caster.DistanceTo(occ) > a.MaxRange)) return false; // GG-T865
             if (a.RedirectsDebuffs && !RedirectFlow.Can(s, caster, occ)) return false; // GG-T887: an ally with a debuff, a foe to take it
-            if (a.StealsBoon && !SwipeBoon.Can(s, caster, occ)) return false; // GG-T866: a foe beside the Thief wearing a boon
+            if (a.StealsBoon && !SwipeBoon.Can(s, caster, occ, a)) return false; // GG-T866, GG-T3584: a foe in reach wearing a boon
             // A tame (GG-T303) only ever picks a tameable monster: never a Sentient foe, a boss or remains.
             if (a.Tame > 0f && PicksUnit(a) && !Taming.Tameable(occ)) return false;
             if (PicksUnit(a)) return occ != null && Passes(a.Filter, caster, occ);
