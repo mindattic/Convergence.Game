@@ -204,7 +204,7 @@ namespace Convergence.Tests
             Assert.That(c.Ability("berserk").Trigger.Effects[0].Amount, Is.EqualTo(1.35f));
             Assert.That(c.Ability("lifesteal").Trigger.Effects[0].Amount, Is.EqualTo(0.25f), "a quarter of the damage (GG-T282)");
             Assert.That(c.Ability("thorns").Trigger.Effects[0].Amount, Is.EqualTo(0.25f));
-            Assert.That(c.Ability("mana_siphon").Trigger.Effects[0].Amount, Is.EqualTo(5f));
+            Assert.That(c.Ability("mana_siphon").Trigger.Effects[0].Amount, Is.EqualTo(0.1f), "Life Siphon: a tenth of the damage (GG-T3653)");
         }
 
         [Test]
@@ -228,7 +228,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Ability_currency_siphon_charges_the_meter_from_a_landed_blow()
+        public void Life_siphon_heals_the_striker_from_a_landed_blow()
         {
             var db = Mini();
             db.Abilities["mana_siphon"] = Real.Ability("mana_siphon");
@@ -236,8 +236,9 @@ namespace Convergence.Tests
             setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(1, 3), Passives = { "mana_siphon" } });
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(3, 4) });
             var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
+            Hero(s, "knight").Hp = Hero(s, "knight").MaxHp / 2;
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 3)) });
-            Assert.That(ev.OfType<TriggeredEvent>().Any(t => t.AbilityId == "mana_siphon" && t.Effect == TriggerEffectKind.AbilityCurrencyCharge), Is.True);
+            Assert.That(ev.OfType<TriggeredEvent>().Any(t => t.AbilityId == "mana_siphon" && t.Effect == TriggerEffectKind.Lifesteal), Is.True);
         }
 
         [Test]

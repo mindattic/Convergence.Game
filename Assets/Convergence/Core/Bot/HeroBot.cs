@@ -850,7 +850,8 @@ namespace Convergence.Core.Bot
                 }
                 else
                 {
-                    if (a.BaseHeal > 0) score += Math.Min(t.MaxHp - t.Hp, a.BaseHeal) * (t.HpFraction < 0.5f ? 0.9f : 0.2f);
+                    int mend = a.BaseHeal + (a.HealMaxLifeShare > 0f ? Triggers.FloorScaled(t.MaxHp, a.HealMaxLifeShare) : 0);
+                    if (mend > 0) score += Math.Min(t.MaxHp - t.Hp, mend) * (t.HpFraction < 0.5f ? 0.9f : 0.2f);
                     if (a.RemovesDebuffs) foreach (var b in t.Buffs) if (b.Def.Kind == BuffKind.Debuff) score += 4f;
                     if (a.RemovesBuff != null && t.HasBuff(a.RemovesBuff)) score += 5f;
                     if (s.NetTempo < 0)

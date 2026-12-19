@@ -419,6 +419,7 @@ namespace Convergence.Core.Battle
                     if (mended != null && mended.Alive)
                         Heal(mended, a.Kind == AbilityKind.Item ? a.BaseHeal : Math.Max(1, (int)Math.Round(a.BaseHeal * Formulas.HealPower(caster))), caster);
                 }
+                if (a.HealMaxLifeShare > 0f && friend && t.Alive) Heal(t, Triggers.FloorScaled(t.MaxHp, a.HealMaxLifeShare), caster);
 
                 if (a.HastenU > 0f && t.Alive) Hasten(t, a.HastenU, a.Id, a.TempoTurns);
                 float push = a.Pushback + (payoff ? a.BonusVsBuffsPushback : 0f);

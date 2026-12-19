@@ -3165,8 +3165,8 @@
  },
  {
   "Id": "mana_siphon",
-  "Name": "{AbilityCurrency} Siphon",
-  "Description": "Every hit it lands adds a little {AbilityCurrency} to the party bar.",
+  "Name": "Life Siphon",
+  "Description": "Every blow that lands draws a little back: [Lifesteal] 10% of the damage.",
   "Kind": "Passive",
   "Cost": 0,
   "CastTime": 0.0,
@@ -3195,8 +3195,8 @@
    "On": "OnLandedHit",
    "Effects": [
     {
-     "Kind": "AbilityCurrencyCharge",
-     "Amount": 5
+     "Kind": "Lifesteal",
+     "Amount": 0.1
     }
    ]
   }
@@ -4870,7 +4870,7 @@
  },
  {
   "Id": "juggernaut_unstoppable_momentum",
-  "Name": "Unstoppable {AbilityCurrency}",
+  "Name": "Unstoppable Momentum",
   "Description": "Grit your teeth and barrel forward, hitting harder with every reckless step you take.",
   "Kind": "Skill",
   "Requires": { "Strength": 3, "Vitality": 2 },
@@ -5034,8 +5034,8 @@
  {
   "Id": "deathguard_mana_siphon",
   "PowerStat": "VIT",
-  "Name": "{AbilityCurrency} Siphon",
-  "Description": "Drain the arcane strength from a foe, stealing their focus and choking off their next spell.",
+  "Name": "Spellchoke",
+  "Description": "Choke the arcane strength out of a foe: 8 Dark damage, and it cannot cast ([Silenced]).",
   "Kind": "Skill",
   "Requires": { "Vitality": 2, "Intelligence": 3 },
   "Cost": 0,
@@ -5887,7 +5887,7 @@
   "Id": "fieldeng_overdrive",
   "PowerStat": "INT",
   "Name": "Overdrive Tap",
-  "Description": "Taps into a foe's arcane reserves, short-circuiting their spellwork and feeding the stolen charge back to the party's coffers.",
+  "Description": "Overloads a foe with a surge of current: 12 Lightning damage, and its spellwork shorts out ([Silenced]).",
   "Kind": "Spell",
   "Requires": { "Intelligence": 3 },
   "Cost": 2,
@@ -5903,7 +5903,7 @@
   "DamageType": "Lightning",
   "BaseDamage": 12,
   "BaseHeal": 0,
-  "ApplyBuff": null,
+  "ApplyBuff": "silenced",
   "ApplyBuffChance": 1.0,
   "RemovesDebuffs": false,
   "StealsAbilityCurrency": false,
@@ -8190,7 +8190,7 @@
   "Id": "meditate",
   "PowerStat": "AGI",
   "Name": "Meditate",
-  "Description": "Still the breath and gather the field's scattered Aura: +100 {AbilityCurrency} to the party bar.",
+  "Description": "Still the breath and draw the field's scattered Aura inward: the monk heals 20% of their max Life.",
   "Kind": "Skill",
   "Requires": { "Vitality": 4, "Wisdom": 5 },
   "Cost": 0,
@@ -8218,7 +8218,7 @@
   "ImpactVfx": "BlueGlow",
   "LingerVfx": null,
   "Sfx": null,
-  "GrantsAbilityCurrency100s": 1,
+  "HealMaxLifeShare": 0.2,
   "SpendsTurn": true
  },
  {
@@ -9721,9 +9721,8 @@
   "LingerVfx": "BuffLife",
   "Sfx": null,
   "Id": "aetherist_aetherpour",
-  "Name": "{AbilityCurrency} Pour",
-  "Description": "Pours Aura in instead of drawing it out: an ally mends 15 HP and the party bar gains 100 {AbilityCurrency}.",
-  "GrantsAbilityCurrency100s": 1
+  "Name": "Aether Pour",
+  "Description": "Pours the caster's own Aura into an ally, who mends 15 HP."
  },
  {
   "Kind": "Skill",
@@ -13668,7 +13667,7 @@
   "Id": "ritualist_soul_siphon",
   "PowerStat": "AGI",
   "Name": "Soul Siphon",
-  "Description": "Draw the soul out of any foe in sight: 4 Dark damage, and some of its bar flows into the party's.",
+  "Description": "Draw the soul out of any foe in sight: 4 Dark damage, and the ritualist heals as much as it drains.",
   "Kind": "Spell",
   "Requires": {
    "Vitality": 2
@@ -13685,11 +13684,11 @@
   "Motion": "Straight",
   "DamageType": "Dark",
   "BaseDamage": 4,
-  "BaseHeal": 0,
+  "BaseHeal": 4,
   "ApplyBuff": null,
   "ApplyBuffChance": 1,
   "RemovesDebuffs": false,
-  "StealsAbilityCurrency": true,
+  "StealsAbilityCurrency": false,
   "HastenU": 0,
   "IsTeleport": false,
   "Icon": null,

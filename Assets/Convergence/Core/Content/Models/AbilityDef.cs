@@ -237,6 +237,8 @@ namespace Convergence.Core.Content
         public DamageType DamageType = DamageType.Arcane;
         public int BaseDamage;
         public int BaseHeal;
+        /// <summary>GG-T3653: heals each friend it reaches this share of its own max Life (Meditate), on top of BaseHeal.</summary>
+        public float HealMaxLifeShare;
         public string ApplyBuff;
         public float ApplyBuffChance = 1f;
         public bool RemovesDebuffs;
