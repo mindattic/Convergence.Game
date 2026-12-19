@@ -105,6 +105,9 @@ def refuse_or_replace(replace):
     time.sleep(2)
     for pid, _ in harness._other_players():
         subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True)
+    deadline = time.time() + 10
+    while harness._other_players() and time.time() < deadline:
+        time.sleep(0.25)
     time.sleep(1)
 
 
@@ -159,8 +162,21 @@ def start(arg, device, run):
     saves = os.path.join(art, "saves")
     os.makedirs(saves, exist_ok=True)
     log = os.path.join(art, "player.log")
-    if os.path.exists(log):
-        os.remove(log)
+    for attempt in range(5):
+        if not os.path.exists(log):
+            break
+        try:
+            os.remove(log)
+            break
+        except PermissionError:
+            time.sleep(1)
+    else:
+        try:
+            open(log, "w").close()
+            print(f"player.log still locked after retries; truncated {log}")
+        except OSError:
+            log = os.path.join(art, f"player-{int(time.time())}.log")
+            print(f"player.log still locked; logging to {log}")
     ww, wh = window_size(device)
     dw, dh, top, bottom = DEVICES[device]
     cmd = [harness.EXE, "-automation", str(harness.PORT), "-artifacts", art, "-saveRoot", saves,

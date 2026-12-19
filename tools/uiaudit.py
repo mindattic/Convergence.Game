@@ -334,6 +334,10 @@ def stop(proc):
         proc.wait(timeout=15)
     except Exception:
         subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+        try:
+            proc.wait(timeout=10)
+        except Exception:
+            pass
     time.sleep(1)
 
 
