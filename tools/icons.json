@@ -3418,6 +3418,15 @@
    "delapouite/castle",
    "manapunk"
   ],
+  "chrome_max": [
+   "delapouite/plain-arrow",
+   "manapunk",
+   "rot:180"
+  ],
+  "chrome_salvage": [
+   "delapouite/hammer-break",
+   "iron"
+  ],
   "chrome_lore": [
    "lorc/quill-ink",
    "sand"

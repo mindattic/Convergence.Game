@@ -444,7 +444,7 @@ namespace Convergence.App
             if (any)
             {
                 RowIcon.IconButton(UiText.Get("vendor/blacksmith/upgrade"), RowKind.Craft, () => App.Router.Replace(new BlacksmithScreen(true) { tab = UpgradeTab }), "btn--small", next);
-                RowIcon.IconButton(UiText.Get("vendor/blacksmith/salvage"), RowKind.Item, () => { tab = SalvageTab; selected = null; Refresh(); }, "btn--small", next);
+                RowIcon.IconButton(UiText.Get("vendor/blacksmith/salvage"), RowKind.Item, () => { tab = SalvageTab; selected = null; Refresh(); }, "btn--small", next, null, Art.UiIcon("chrome-salvage")); // GG-T3554: its own icon, not the Item bag
             }
             else RowIcon.IconButton(UiText.Get("vendor/blacksmith/forge"), RowKind.Craft, () => App.Router.Replace(new BlacksmithScreen(true)), "btn--small", next);
         }

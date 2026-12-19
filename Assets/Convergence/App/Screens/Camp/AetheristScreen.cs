@@ -59,7 +59,7 @@ namespace Convergence.App
             buyCount.name = "aetherist-buy-amount";
             buyPlus.name = "aetherist-buy-plus";
             Ui.SetEnabled(buyMinus, buyAmount > 1);
-            var maxBuyBtn = RowIcon.IconButton(UiText.Get("vendor/max"), RowKind.Station, () => { buyAmount = Math.Max(1, maxBuy); Refresh(); }, "btn--small", pick);
+            var maxBuyBtn = RowIcon.IconButton(UiText.Get("vendor/max"), RowKind.Enter, () => { buyAmount = Math.Max(1, maxBuy); Refresh(); }, "btn--small", pick, null, Art.UiIcon("chrome-max"));
             maxBuyBtn.name = "aetherist-buy-max";
             Ui.SetEnabled(maxBuyBtn, maxBuy > 0);
             Ui.Field(UiText.Get("vendor/costs"), Ui.Gold(DustEconomy.GoldFor(buyAmount)), buy, S.Gold >= DustEconomy.GoldFor(buyAmount) ? null : "bad", "aetherist-buy-quote");
@@ -79,7 +79,7 @@ namespace Convergence.App
             refineCount.name = "aetherist-refine-amount";
             refinePlus.name = "aetherist-refine-plus";
             Ui.SetEnabled(refineMinus, refineAmount > 1);
-            var maxRefineBtn = RowIcon.IconButton(UiText.Get("vendor/max"), RowKind.Station, () => { refineAmount = Math.Max(1, maxRefine); Refresh(); }, "btn--small", rpick);
+            var maxRefineBtn = RowIcon.IconButton(UiText.Get("vendor/max"), RowKind.Enter, () => { refineAmount = Math.Max(1, maxRefine); Refresh(); }, "btn--small", rpick, null, Art.UiIcon("chrome-max"));
             maxRefineBtn.name = "aetherist-refine-max";
             Ui.SetEnabled(maxRefineBtn, maxRefine > 0);
             Ui.Field(UiText.Get("vendor/needs"), $"{Ui.Count(refineAmount * DustEconomy.DustPerShard)} {DustEconomy.DustName}", refine,
