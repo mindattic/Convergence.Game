@@ -13,7 +13,7 @@ namespace Convergence.App
     /// <summary>The Hero screen's Equip tab (§25.4, GG-T435).</summary>
     internal sealed class EquipTab : HeroTab
     {
-        private EquipmentSlot slot = EquipmentSlot.Weapon;
+        private EquipmentSlot slot = EquipmentSlot.Head;
         private string previewId;
         public override string Id => "equip";
         public override void OnHeroChanged() => previewId = null;

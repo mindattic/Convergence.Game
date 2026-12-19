@@ -17,6 +17,17 @@ namespace Convergence.Core.Content
     /// </summary>
     public enum EquipmentSlot { None, Weapon, Head, Torso, Legs, Gloves, Boots, Necklace, Earring1, Earring2, Ring1, Ring2 }
 
+    /// <summary>GG-T3632 (owner 2026-12-19, RESOURCE_REWORK decision 9): a hero wears exactly Head, Torso, Gloves and Boots.
+    /// Weapon, Legs, Necklace, Earring1/2 and Ring1/2 stay in <see cref="EquipmentSlot"/> so their item rows and old saves
+    /// still load, but nothing can be equipped there and their items sell for full price.</summary>
+    public static class GearSlots
+    {
+        /// <summary>The four slots, in the equip screen's order.</summary>
+        public static readonly EquipmentSlot[] Active = { EquipmentSlot.Head, EquipmentSlot.Torso, EquipmentSlot.Gloves, EquipmentSlot.Boots };
+
+        public static bool IsRetired(EquipmentSlot slot) => slot != EquipmentSlot.None && System.Array.IndexOf(Active, slot) < 0;
+    }
+
     /// <summary>A weapon's proficiency category (GG-T52). Every hero can always wield <c>Simple</c> weapons;
     /// <c>Martial</c> and <c>Arcane</c> are gated by <see cref="ClassDef.WeaponProficiencies"/> (the class's
     /// own home-tree training) or an earned proficiency-unlock passive (Martial Weapons / Arcane Focus).</summary>
@@ -108,7 +119,9 @@ namespace Convergence.Core.Content
         /// this much less damage (the strongest adjacent guardian wins — doesn't stack).</summary>
         public float AdjacentAllyDamageReduction;
 
-        public int EffectiveSellValue => SellValue >= 0 ? SellValue : System.Math.Max(1, BaseCost / 2);
+        /// <summary>GG-T3632: equipment for a slot heroes no longer have; it can't be worn and sells for its full <see cref="BaseCost"/>.</summary>
+        public bool IsRetiredGear => Type == ItemType.Equipment && GearSlots.IsRetired(Slot);
+        public int EffectiveSellValue => IsRetiredGear ? BaseCost : SellValue >= 0 ? SellValue : System.Math.Max(1, BaseCost / 2);
         /// <summary>Content authors always set <c>Slot: "Earring1"</c> for an earring item; this flag (not an
         /// exact slot match) is what lets it fit either Earring1 or Earring2 (GG-T89).</summary>
         public bool IsEarring => Slot == EquipmentSlot.Earring1 || Slot == EquipmentSlot.Earring2;

@@ -16,7 +16,7 @@ namespace Convergence.Meta
     {
         /// <summary>Everything the Merchant ever sells, every stock tier (the catalogue the content checks read).</summary>
         public static List<ItemDef> Stock(ContentDb c) =>
-            c.Items.Values.Where(i => i.SoldByVendor && i.BaseCost > 0).OrderBy(i => i.Type).ThenBy(i => i.BaseCost).ThenBy(i => i.Name).ToList();
+            c.Items.Values.Where(i => i.SoldByVendor && i.BaseCost > 0 && !i.IsRetiredGear).OrderBy(i => i.Type).ThenBy(i => i.BaseCost).ThenBy(i => i.Name).ToList();
 
         /// <summary>GG-T538: this save's shelf, the stock tiers its progress has opened plus anything it bought before
         /// (<see cref="VendorTiers.OnShelf"/>).</summary>
@@ -48,11 +48,11 @@ namespace Convergence.Meta
         public static int MaxBuy(SaveData s, ItemDef i) => Math.Max(0, i.MaxStack - s.Count(i.Id));
 
         /// <summary>GG-T2570: what a worn copy (§24.5) with <paramref name="durability"/> left fetches: its share of
-        /// <see cref="SellPrice"/>, at least 1. A factory-fresh copy, or gear without durability, fetches the full price.</summary>
+        /// <see cref="SellPrice"/>, at least 1. A factory-fresh copy, gear without durability, or retired gear (GG-T3632), fetches the full price.</summary>
         public static int WornSellPrice(ItemDef i, int durability)
         {
             int unit = SellPrice(i);
-            if (unit <= 0 || i.Durability <= 0 || durability >= i.Durability) return unit;
+            if (unit <= 0 || i.Durability <= 0 || durability >= i.Durability || i.IsRetiredGear) return unit;
             return Math.Max(1, (int)((long)unit * Math.Max(0, durability) / i.Durability));
         }
 
@@ -62,7 +62,7 @@ namespace Convergence.Meta
         {
             if (i == null || n <= 0) return 0;
             int unit = SellPrice(i);
-            if (s == null || i.Durability <= 0 || !s.Worn.TryGetValue(i.Id, out var worn) || worn.Count == 0) return n * unit;
+            if (s == null || i.Durability <= 0 || i.IsRetiredGear || !s.Worn.TryGetValue(i.Id, out var worn) || worn.Count == 0) return n * unit;
             int wornLeaving = Math.Min(n, Math.Max(0, worn.Count - (s.Count(i.Id) - n)));
             var leaving = worn.OrderBy(w => w.Enchant != null).ThenBy(w => w.Durability).Take(wornLeaving);
             return (n - wornLeaving) * unit + leaving.Sum(w => WornSellPrice(i, w.Durability));

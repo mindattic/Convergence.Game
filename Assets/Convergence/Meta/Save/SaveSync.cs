@@ -119,6 +119,7 @@ namespace Convergence.Meta
             {
                 DropRetiredHeroes(s, c);
                 ConvertCutHeroes(s, c);
+                ReturnRetiredGear(s, c);
                 DropRetiredBarMoves(s, c);
                 FitLoadouts(s, c);
             }
@@ -169,6 +170,39 @@ namespace Convergence.Meta
                 }
             }
             catch (Exception e) { Notes.Add($"{who} '{h.ClassId}': couldn't clear its gear ({e.Message})"); }
+        }
+
+        /// <summary>GG-T3632: gear worn in a slot heroes no longer have (Weapon, Legs, Necklace, Earrings, Rings) goes back to the
+        /// bag with its wear, where it sells for full price (<see cref="ItemDef.IsRetiredGear"/>): the player didn't choose to lose
+        /// it. Idempotent: a hero wearing only Head/Torso/Gloves/Boots is untouched. Never throws, never drops a hero.</summary>
+        public static void ReturnRetiredGear(SaveData s, ContentDb c)
+        {
+            if (s?.Roster == null || c == null) return;
+            foreach (var h in s.Roster)
+            {
+                if (h == null) continue;
+                var slots = Equipment.WornSlots.Concat(Equipment.JewelrySlots).Where(GearSlots.IsRetired).ToList();
+                h.Armor ??= new Dictionary<EquipmentSlot, EquippedArmor>();
+                h.Jewelry ??= new Dictionary<EquipmentSlot, string>();
+                slots.AddRange(h.Armor.Keys.Concat(h.Jewelry.Keys).Where(sl => GearSlots.IsRetired(sl) && !slots.Contains(sl)));
+                foreach (var slot in slots)
+                {
+                    try
+                    {
+                        string id = Equipment.Equipped(h, slot);
+                        if (id == null) { h.Armor.Remove(slot); h.Jewelry.Remove(slot); continue; }
+                        Equipment.Unequip(c, s, h, slot);
+                        Notes.Add($"hero '{h.ClassId}': {slot} is no longer a gear slot; '{id}' returned to the bag");
+                    }
+                    catch (Exception e)
+                    {
+                        Notes.Add($"hero '{h.ClassId}': couldn't return {slot} gear ({e.Message})");
+                        if (slot == EquipmentSlot.Weapon) h.ClearWeapon();
+                        h.Armor.Remove(slot);
+                        h.Jewelry.Remove(slot);
+                    }
+                }
+            }
         }
 
         /// <summary>GG-T1064: a hero of a class cut from the roster (<see cref="ClassDef.IsCut"/>, GG-T1037) becomes its

@@ -23,8 +23,9 @@ namespace Convergence.Meta
         /// <summary>The weapon, then the armor (worn gear that wears and breaks, §24.2).</summary>
         public static readonly EquipmentSlot[] WornSlots = new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots).ToArray();
 
-        /// <summary>Every gear slot, in the equip screen's order: the weapon, the armor, then the jewelry.</summary>
-        public static readonly EquipmentSlot[] AllSlots = WornSlots.Concat(JewelrySlots).ToArray();
+        /// <summary>Every slot a hero can wear gear in, in the equip screen's order: Head, Torso, Gloves, Boots (GG-T3632).
+        /// <see cref="WornSlots"/> and <see cref="JewelrySlots"/> still name the retired ones so old gear can come off.</summary>
+        public static readonly EquipmentSlot[] AllSlots = GearSlots.Active;
 
         private static bool IsArmorSlot(EquipmentSlot slot) => Array.IndexOf(BattleEngine.ArmorSlots, slot) >= 0;
         private static bool IsJewelrySlot(EquipmentSlot slot) => Array.IndexOf(JewelrySlots, slot) >= 0;
@@ -71,7 +72,7 @@ namespace Convergence.Meta
 
         public static bool Fits(ItemDef item, EquipmentSlot slot)
         {
-            if (item == null || item.Type != ItemType.Equipment) return false;
+            if (item == null || item.Type != ItemType.Equipment || GearSlots.IsRetired(slot)) return false;
             if (slot == EquipmentSlot.Earring1 || slot == EquipmentSlot.Earring2) return item.IsEarring;
             if (slot == EquipmentSlot.Ring1 || slot == EquipmentSlot.Ring2) return item.IsRing;
             return item.Slot == slot;

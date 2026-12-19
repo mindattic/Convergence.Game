@@ -105,14 +105,11 @@ namespace Convergence.App
                     Ui.Text(passive.Name, "kit-field__value " + tone, field);
                 }
             }
-            G(EquipmentSlot.Weapon, UiText.Get("hero/weapon"), h.WeaponId, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery);
-            foreach (var slot in BattleEngine.ArmorSlots)
+            foreach (var slot in Equipment.AllSlots)
             {
                 h.Armor.TryGetValue(slot, out var piece);
-                G(slot, slot.ToString(), piece?.ItemId, piece?.Durability ?? -1, piece?.Repairs ?? 0, piece?.Mastery ?? 1f, piece?.Enchant);
+                G(slot, ItemUi.SlotName(slot), piece?.ItemId, piece?.Durability ?? -1, piece?.Repairs ?? 0, piece?.Mastery ?? 1f, piece?.Enchant);
             }
-            foreach (var slot in Equipment.JewelrySlots)
-                G(slot, ItemUi.SlotName(slot), h.Jewelry.TryGetValue(slot, out var jid) ? jid : null);
             // GG-T1826: a unit's description and lore live here and in the Bestiary, not in battle.
             if (!string.IsNullOrEmpty(def.Description) || !string.IsNullOrEmpty(def.Lore))
             {

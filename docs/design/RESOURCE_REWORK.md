@@ -110,6 +110,13 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
      tier's weapon); Boots <- Boots. Weapon, Legs, Necklace, Earring1/2 and Ring1/2 are retired: equipped items go
      back to the inventory on migration and sell for their **full** price (the player didn't choose to lose them);
      their rows stay in data, unsold and undropped. Set bonuses recount on the four slots.
+   - **Landed (GG-T3632, first piece):** `EquipmentSlot` keeps every value so item rows and old saves load; `GearSlots.Active`
+     (Core/Content) is the four, `Equipment.AllSlots` is that list (Equip and Status tabs, AutoEquip, bots), and
+     `Equipment.Fits` refuses a retired slot, so nothing equips there. `ItemDef.IsRetiredGear` sells at full `BaseCost`
+     whatever its wear (an item-level rule, so no save flag is needed) and leaves the Merchant's stock.
+     `SaveSync.ReturnRetiredGear` unequips retired-slot gear into the bag on every load (idempotent, never throws, no
+     version bump). *Interim:* until Gloves carry the attack line (split task), a hero's blow is Strength plus unarmed
+     power only.
 10. **Order of work** (each lands before the next starts where it is listed as "after"):
     1. GG-T3626 this record.
     2. GG-T3627 engine (recharge, Life cost, Life gains, spell restore cap, Focus, bar switch, foes): first, all
