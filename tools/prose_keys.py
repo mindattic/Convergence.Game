@@ -1248,6 +1248,7 @@ UI_LINES = (
     "announce/knocked-back",
     "keyword/heavy-line",
     "keyword/heavy-floating-line",
+    "keyword/agile-line",
     "buff/does/tick-damage",
     "buff/does/tick-heal",
     "buff/does/immobile",

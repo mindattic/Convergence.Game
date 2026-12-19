@@ -157,6 +157,20 @@
         ]
       }
     },
+    "glossary:agile": {
+      "key": "glossary:agile",
+      "id": "glossary-agile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1213d288f732c125841a7e7b7376da0da6ee4f6a6093603bc2b8bb19c720b73c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Agile",
+        "definition": "Quick on its feet: it can [Dodge] even the [Pincer], [Supporter] and extra blows that other foes always take. A supporter lending Cheer! narrows the dodge."
+      }
+    },
     "glossary:aid": {
       "key": "glossary:aid",
       "id": "glossary-aid",
@@ -1338,14 +1352,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:38f11081bc492b97cabbc9ddb3484f4541ee6f5ed1b46f83dcd44f2607654489",
+      "hash": "sha256:bbe8df6a4bcae051827569af184538fcde102a4ab10fae34801ac21d8520f612",
       "about": [
         "concept-evasion"
       ],
       "speakers": [],
       "payload": {
         "term": "Evasion",
-        "definition": "Points shaved off a foe's hit chance: AGI × 0.2 + LCK × 0.1 (at most 25), plus gear and [Blurred], capped at 40. A blow it slips is a [Dodge]. [Pincer] and [Supporter] blows can't be dodged.",
+        "definition": "Points shaved off a foe's hit chance: AGI × 0.2 + LCK × 0.1 (at most 25), plus gear and [Blurred], capped at 40. A blow it slips is a [Dodge]. [Pincer] and [Supporter] blows can't be dodged, except by an [Agile] foe.",
         "aliases": [
           "Evade",
           "Evades",

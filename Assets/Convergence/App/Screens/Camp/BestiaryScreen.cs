@@ -152,6 +152,7 @@ namespace Convergence.App
             if (!string.IsNullOrEmpty(d.Lore) && d.Lore != d.Description) GlossaryText.Create(d.Lore, "kit-text dim", w);
             Fact(w, "beast-known", UiText.Get("bestiary/known"), Known(tier));
             if (d.Heavy) GlossaryText.Create(Convergence.Core.Rules.KeywordText.HeavyLine(C), "kit-text gold", w).name = "beast-heavy"; // GG-T892: its keyword and counters, once seen
+            if (d.HasTag(Convergence.Core.Content.ClassDef.AgileTag)) GlossaryText.Create(Convergence.Core.Rules.KeywordText.AgileLine(C), "kit-text gold", w).name = "beast-agile"; // GG-T3547: it dodges pincers, and its one counter
             if (d.DropTable != null && C.DropTables.TryGetValue(d.DropTable, out var drops) && drops.Entries.Count > 0)
             {
                 var names = drops.Entries.OrderByDescending(x => x.Chance).Select(de => C.TryItem(de.Item)).Where(it => it != null)

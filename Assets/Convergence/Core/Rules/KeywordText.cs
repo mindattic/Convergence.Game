@@ -16,13 +16,17 @@ namespace Convergence.Core.Rules
     public static class KeywordText
     {
         /// <summary>Glossary terms the cards and generated sentences use that no buff name brings in on its own.</summary>
-        public static readonly string[] Keywords = { "Heavy", "Floating", "Rooted", "Shredded", "Frightened", "Linked", "Volley", "Firewall", "Mine", "Hidden", "Oil", "Slime Glob" };
+        public static readonly string[] Keywords = { "Heavy", "Floating", "Rooted", "Shredded", "Frightened", "Linked", "Volley", "Firewall", "Mine", "Hidden", "Oil", "Slime Glob", "Agile" };
 
         /// <summary>GG-T892: the Heavy keyword line (§1.1.3, §14.2) the unit card and the Bestiary show, with its counters.</summary>
         public static string HeavyLine(ContentDb c) => c.Ui("keyword/heavy-line");
 
         /// <summary>GG-T892: a Heavy unit while it is <see cref="Unit.IsFloating"/>.</summary>
         public static string HeavyFloatingLine(ContentDb c) => c.Ui("keyword/heavy-floating-line");
+
+        /// <summary>GG-T3547: the Agile keyword line (a foe class tagged <see cref="ClassDef.AgileTag"/>, GG-T3272) the unit card and
+        /// the Bestiary show: it dodges pincer, supporter and extra blows, and Cheer! narrows the dodge.</summary>
+        public static string AgileLine(ContentDb c) => c.Ui("keyword/agile-line");
 
         /// <summary>What a buff does, in words, lower-case, no full stop, from Prose (ui:buff/does/*, GG-T3311) ("can't move or be moved, but still acts").</summary>
         public static string Buff(ContentDb c, BuffDef d)

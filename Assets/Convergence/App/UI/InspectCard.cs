@@ -513,6 +513,13 @@ namespace Convergence.App
                 hv.name = "inspect-heavy";
                 hv.style.marginTop = Space.S8;
             }
+            // GG-T3547: an Agile foe (ClassDef.AgileTag, GG-T3272) dodges pincer, supporter and extra blows; Cheer! is its counter.
+            if (!u.IsHero && u.Def != null && u.Def.HasTag(ClassDef.AgileTag) && !u.IsCorpse)
+            {
+                var ag = GlossaryText.Create(KeywordText.AgileLine(GameApp.I.Content), "t-caption", body, false);
+                ag.name = "inspect-agile";
+                ag.style.marginTop = Space.S8;
+            }
             foreach (var b in u.Buffs)
             {
                 var r = Ui.El("row", body);

@@ -44677,6 +44677,20 @@
         "context": "consumable button"
       }
     },
+    "ui:keyword/agile-line": {
+      "key": "ui:keyword/agile-line",
+      "id": "description-ui-keyword-agile-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0c5e94d81c8e498199b5eff74dfadf8de5189d36db293290e1e489972a744283",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Agile]: it can [Dodge] [Pincer], [Supporter] and extra blows. Counter: a supporter lending Cheer!, whose Hit narrows the dodge.",
+        "context": "The Agile keyword line with its counter (unit card, Info modal, Bestiary); bracketed words are glossary links"
+      }
+    },
     "ui:keyword/heavy-floating-line": {
       "key": "ui:keyword/heavy-floating-line",
       "id": "description-ui-keyword-heavy-floating-line",
