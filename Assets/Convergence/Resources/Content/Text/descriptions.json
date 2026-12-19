@@ -34113,11 +34113,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9c7332ab76be2b653381b35258034ad53255c2120416fd92e7f3f93a0f9695d3",
+      "hash": "sha256:fe8fa9c55880d233d37ac0d141efdcfc88c34054cc926ed10e8b9830faadcc93",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "You carry a Camp Kit: make camp where you stand to rest and eat.",
+        "short": "You carry a Camp Kit: set up camp where you stand to rest and eat.",
         "context": "road lesson's last sentence when the party carries a Camp Kit"
       }
     },
@@ -34169,12 +34169,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:59d37b1ccc90c45b5ce2006af51ecb82acfa9e52635b7674c104aab90fa40cfb",
+      "hash": "sha256:d6220c466bdf49fa046fe68eeead14e26ed1cc082e3eb998c4ab7a7eee259d74",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Make camp spends a Camp Kit: the party rests to full and eats.",
-        "context": "road coach caption on a battle's Make camp button"
+        "short": "Set up camp spends a Camp Kit: the party rests to full and eats.",
+        "context": "road coach caption on the road bar's Set up camp button"
       }
     },
     "ui:camp-coach/road/next-stop": {
@@ -34701,11 +34701,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4b96af45e8ab4706026e2a1aaa9ae5ca00e2d4a89a8a68612ea65ec8a90e6e7d",
+      "hash": "sha256:54caf8f1c0efd10d32ccf7e392a95b5d437d6d1a478c1353ab47ca59605314e6",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Make camp to visit",
+        "short": "Set up camp to visit",
         "context": "Why a vendor, crafting keeper, the Caravan or the Home tab is shut on the road"
       }
     },
@@ -36935,6 +36935,146 @@
         "context": "battle coach caption marking the open side of a walled foe"
       }
     },
+    "ui:codex/count": {
+      "key": "ui:codex/count",
+      "id": "description-ui-codex-count",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5cd2e224365cf4def4566acc3ba87f6e1aecd3f8e45087da662a0e93c3a19fc4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{tab}: {open}/{total}",
+        "context": "Codex list heading: {tab} is the tab label, {open} how many entries are unlocked of {total}"
+      }
+    },
+    "ui:codex/count-found": {
+      "key": "ui:codex/count-found",
+      "id": "description-ui-codex-count-found",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f214e27b71f3c8e73bb1e5c30b6c73d49be4d1ef73f815a01c09dff9c472071c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{tab}: {n} found",
+        "context": "Codex list heading on an open-ended tab (items, abilities, keywords): {tab} is the tab label, {n} how many have been found"
+      }
+    },
+    "ui:codex/kind/ability": {
+      "key": "ui:codex/kind/ability",
+      "id": "description-ui-codex-kind-ability",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4172c4dd1a2a45a31e528e8893849fd84d8fa14d73aa9dec4268eb74f39e784e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ability",
+        "context": "Codex caption naming an entry's kind (under its title and on its see-also links): one ability"
+      }
+    },
+    "ui:codex/kind/character": {
+      "key": "ui:codex/kind/character",
+      "id": "description-ui-codex-kind-character",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cda04fb869d3b21899f69ecd71ec16c6ecca64272aaa4bf24ec7b31f043bf3e7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Character",
+        "context": "Codex caption naming an entry's kind (under its title and on its see-also links): one character"
+      }
+    },
+    "ui:codex/kind/faction": {
+      "key": "ui:codex/kind/faction",
+      "id": "description-ui-codex-kind-faction",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c0be5ef1367573af177a7ceff3c7c3fe0e0eee38e4f642a5764801737d228763",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Faction",
+        "context": "Codex caption naming an entry's kind (under its title and on its see-also links): one faction"
+      }
+    },
+    "ui:codex/kind/foe": {
+      "key": "ui:codex/kind/foe",
+      "id": "description-ui-codex-kind-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:443827b4c0428733733e2407fbcef446209139c6974112e95743ffca0196c440",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Foe",
+        "context": "Codex caption naming an entry's kind (under its title and on its see-also links): one foe"
+      }
+    },
+    "ui:codex/kind/item": {
+      "key": "ui:codex/kind/item",
+      "id": "description-ui-codex-kind-item",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5701eabf5f56d67186da8018f86ef58b26ad625044c0349d458f135ccc00231",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Item",
+        "context": "Codex caption naming an entry's kind (under its title and on its see-also links): one item"
+      }
+    },
+    "ui:codex/kind/keyword": {
+      "key": "ui:codex/kind/keyword",
+      "id": "description-ui-codex-kind-keyword",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:298d391613da960836a7ff8086c55b96e46588353d9b653a792afeb0d9550196",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Keyword",
+        "context": "Codex caption naming an entry's kind (under its title and on its see-also links): one keyword"
+      }
+    },
+    "ui:codex/kind/place": {
+      "key": "ui:codex/kind/place",
+      "id": "description-ui-codex-kind-place",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bacbcda8dc57dd2352dd759ef13325a6452c964bff5632af74f6487ce39ea916",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Place",
+        "context": "Codex caption naming an entry's kind (under its title and on its see-also links): one place"
+      }
+    },
+    "ui:codex/kind/story": {
+      "key": "ui:codex/kind/story",
+      "id": "description-ui-codex-kind-story",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:406a12f1f8d092be3b1e0260072c86c5035338dc647a229d91b1d5636b60248a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Story",
+        "context": "Codex caption naming an entry's kind (under its title and on its see-also links): one story"
+      }
+    },
     "ui:codex/new-entries": {
       "key": "ui:codex/new-entries",
       "id": "description-ui-codex-new-entries",
@@ -37031,6 +37171,118 @@
       "payload": {
         "short": "See also",
         "context": "Codex entry heading for related entries"
+      }
+    },
+    "ui:codex/tab/ability": {
+      "key": "ui:codex/tab/ability",
+      "id": "description-ui-codex-tab-ability",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:af3c5a892c80e8633bcfd3d32403d550067ff7e5c99dcfebd3029a47a2ad13a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Abilities",
+        "context": "Codex tab label for the ability entries (also leads the list's count line)"
+      }
+    },
+    "ui:codex/tab/character": {
+      "key": "ui:codex/tab/character",
+      "id": "description-ui-codex-tab-character",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2ac751b4e69cf1a9e04fa7523d74bad0ac7fb1aaffb2744f3fe6ce038804553e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Characters",
+        "context": "Codex tab label for the character entries (also leads the list's count line)"
+      }
+    },
+    "ui:codex/tab/faction": {
+      "key": "ui:codex/tab/faction",
+      "id": "description-ui-codex-tab-faction",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0e464b5ebd763c3e2719f35f4f165eed1d7a77f978166a73e0ed4a45eb7cdb70",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Factions",
+        "context": "Codex tab label for the faction entries (also leads the list's count line)"
+      }
+    },
+    "ui:codex/tab/foe": {
+      "key": "ui:codex/tab/foe",
+      "id": "description-ui-codex-tab-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:858df6e7010d1c117d7278f8d25f16e91ae2bffda1482a46aebe292cef7ed282",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Foes",
+        "context": "Codex tab label for the foe entries (also leads the list's count line)"
+      }
+    },
+    "ui:codex/tab/item": {
+      "key": "ui:codex/tab/item",
+      "id": "description-ui-codex-tab-item",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5ae68e2954cee1bfabc9d8c1496e741e93fbe2778e73d6058a7eecd1f7340763",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Items",
+        "context": "Codex tab label for the item entries (also leads the list's count line)"
+      }
+    },
+    "ui:codex/tab/keyword": {
+      "key": "ui:codex/tab/keyword",
+      "id": "description-ui-codex-tab-keyword",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:34452547d06af148bfcca274d680e2cc2d6a46e005f5c1138602a215899ad086",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Keywords",
+        "context": "Codex tab label for the keyword entries (also leads the list's count line)"
+      }
+    },
+    "ui:codex/tab/place": {
+      "key": "ui:codex/tab/place",
+      "id": "description-ui-codex-tab-place",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e1955459ea80935a5016583af6f8a1f67f4d4eb0c3863d7442fdddcfd03d234",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Places",
+        "context": "Codex tab label for the place entries (also leads the list's count line)"
+      }
+    },
+    "ui:codex/tab/story": {
+      "key": "ui:codex/tab/story",
+      "id": "description-ui-codex-tab-story",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:278e7f065c1fd50a621e36aace6a320c2b84a000869d72fa663960aa5d422a57",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Story",
+        "context": "Codex tab label for the story entries (also leads the list's count line)"
       }
     },
     "ui:combat/armor-broken": {
@@ -40889,11 +41141,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e304b3bbe9bee5e544810cc589616b53eae0d194544fc6383e4d39f61d2bfc3a",
+      "hash": "sha256:e5dadabd145f0a2c730250ae17b578491bc109906faa63e2f53f9ba540aa0e11",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "! {n} to claim",
+        "short": "{n} to claim",
         "context": "Season Pass row value"
       }
     },
@@ -40931,11 +41183,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5e77ebf6c77be5aaea0290e3189df056becbfc23b922c6d5f792a609a01f7b87",
+      "hash": "sha256:bb48205a28d76c4e715c205757f5e5299e64c1ba2c60b6cfcbf6f335dda14e3c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Talk!",
+        "short": "New talk",
         "context": "Camp page Talk button with something new"
       }
     },
@@ -42555,11 +42807,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b30221f5a442d422b4ebf5e2b80dc90c248448432e9794449b5ee131eb282144",
+      "hash": "sha256:d4a37b28c52a2f412c220714ede009054e19e994d8985ab993de7a2907ee3ae9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Dashes up to {n} tiles in a line; the afterimage left behind closes pincers this action and draws foes' attacks until the user's next turn",
+        "short": "Dashes up to {n} tiles in a line; the afterimage left behind closes pincers this action and draws foes' attacks until this unit's next turn",
         "context": "Ability card, what it does"
       }
     },
@@ -42709,11 +42961,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ac4e7b718015a1a1bc7325153fe9b01cbf35a996454cd927ae64f7f4e6770663",
+      "hash": "sha256:d5450949722613ebe2344f026afcbf560cb7c12c2c619248f628083926d4b6e1",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Moves an adjacent ally's debuffs onto a foe beside the user",
+        "short": "Moves an adjacent ally's debuffs onto a foe beside this unit",
         "context": "Ability card, what it does"
       }
     },
@@ -42793,11 +43045,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ba0f2c9590214ddc4d9c4225f061ae5c4cf9a649710a95fc2edd5994ba88e4ae",
+      "hash": "sha256:cd05d0b8ca7e7e842eb43d9b74c21133a21d0a5b773f5b5bfd424350d93e8068",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Leaps over a unit beside the user to the free tile beyond, crossing what lies under it",
+        "short": "Leaps over a unit beside this unit to the free tile beyond, crossing what lies under it",
         "context": "Ability card, what it does"
       }
     },
@@ -47315,11 +47567,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b206d4e903468c4ada6d13ba4d5b0ae7bde25c6d9b1cd7aa67c20117935f417c",
+      "hash": "sha256:c9e682b8491d4e4f4ffdd9698b0249fd6d5639826bbb30b021b4eab10052c01a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Leave the Crucible after {n} waves? You keep every coin, item and point of experience earned so far.",
+        "short": "Leave the Crucible after {n} waves? You keep all the gold, items and experience earned so far.",
         "context": "confirm"
       }
     },
@@ -47329,11 +47581,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e00febd8e16d132fdec90cbee1ffd8bfa21e6658974ce851054d3a7c2a868bf3",
+      "hash": "sha256:645498513a0c6bbf41550d2c3d20042ecd20d14d1a5f090953fb98d5dab75c02",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Leave the Crucible after {n} wave? You keep every coin, item and point of experience earned so far.",
+        "short": "Leave the Crucible after {n} wave? You keep all the gold, items and experience earned so far.",
         "context": "confirm, one wave"
       }
     },
@@ -50171,11 +50423,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7c741b1753a6b8cc261418503385949205e214e622acfc7ced7f09d0f14a13de",
+      "hash": "sha256:799ff93e458d10d99413c150d336b554bc94d27ddbb3af4ad705457fb4bd205f",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "On the road — make camp to respec",
+        "short": "On the road — set up camp to respec",
         "context": "Why the respec is closed while travelling"
       }
     },
@@ -55393,11 +55645,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7511b0a3b3131fd3b104545b4422251e6ca66ae6e97f3e5293a831bc565bbd7a",
+      "hash": "sha256:927b49238a1a359ccf0019ed291cc2c596a2b459328d259702eb495e7e0e443c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Spend a Camp Kit to make camp on this spot: the party rests to full and eats. Buying, crafting and forging stay at camp.",
+        "short": "Spend a Camp Kit to set up camp on this spot: the party rests to full and eats. Buying, crafting and forging stay at camp.",
         "context": "Road glossary card text for Camp here"
       }
     },
@@ -55631,12 +55883,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c70a7f884b2883e13a7a7e71c7b123c7260aa7a7b14046e590ab7343d4081e03",
+      "hash": "sha256:12b0bb57713ec531dcda1e6eab369efc1849bec5fcd0a8508741324707fc8b4b",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Make camp",
-        "context": "Road glossary card term"
+        "short": "Set up camp",
+        "context": "the road bar's camp button: spends a Camp Kit to set up camp where the party stands"
       }
     },
     "ui:road/make-camp/text": {
@@ -55645,11 +55897,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:15895b434c7b01d38fb7d7ad741e0b388ebcfdd19a875be04179d2926ffde5ef",
+      "hash": "sha256:0935ca55782589042437d9236b70165e75fbdfcaecc46f8ec48b08edf66f9648",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Spend a Camp Kit to make camp here: the party rests to full, eats, and is Well Rested.",
+        "short": "Spend a Camp Kit to set up camp here: the party rests to full, eats, and is Well Rested.",
         "context": "Road glossary card text for Make camp"
       }
     },
@@ -59257,11 +59509,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:de3b4286a05507a7fcc75998b49d396809d07511439ec515e902881527dfb09d",
+      "hash": "sha256:1f67ed90114d2db15dc0fe7e24c63a56b00b5c250114de3a41e5d32d4fccb52a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "New!",
+        "short": "New",
         "context": "settlement talk row value"
       }
     },
@@ -62625,6 +62877,20 @@
         "context": "timeline tempo label"
       }
     },
+    "ui:timeline/boss": {
+      "key": "ui:timeline/boss",
+      "id": "description-ui-timeline-boss",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d3e906074b35f148acdb8ff2b5fd1618c2356c76568ca3060316105a0018ce09",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "BOSS",
+        "context": "tag across a boss's turn diamond on the battle timeline"
+      }
+    },
     "ui:timeline/fit-move": {
       "key": "ui:timeline/fit-move",
       "id": "description-ui-timeline-fit-move",
@@ -63093,11 +63359,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ac51469b8d8d74b9aaf63bff2925dd9616d04da01f7f18a3e121c7542b5f6f9d",
+      "hash": "sha256:7c59b010f2bec2969d4c41c8a4f4cf7de38fc74cbecdba455dad0e0896570595",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Ambush!",
+        "short": "Ambush",
         "context": "Road encounter toast"
       }
     },
@@ -63107,11 +63373,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e8a6652fac8deef60ac2e449d3f43d6d186fec0764cec9785dbfc581e200e76f",
+      "hash": "sha256:ada6228f031bfda10a31fb5db8e8c566f393f50179e553f08ae5e2feb041ed02",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Ambush! These are foes a quest of yours asks for.",
+        "short": "Ambush: these are foes a quest of yours asks for.",
         "context": "Road encounter toast"
       }
     },

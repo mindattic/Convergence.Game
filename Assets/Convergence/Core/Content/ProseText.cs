@@ -286,7 +286,7 @@ namespace Convergence.Core.Content
             "orders/aim-two", "orders/aim-swap", "orders/log", "orders/focused", "combat/respite", "combat/armored",
             "combat/dodge", "combat/resolve", "tap-move/strike", "tap-move/pushed", "timeline/round",
             "timeline/fits-both", "timeline/fits-move", "timeline/fits-skill", "timeline/fits-guard",
-            "timeline/one-hero", "timeline/fit-move", "timeline/fit-skill", "pause/title", "pause/resume",
+            "timeline/one-hero", "timeline/fit-move", "timeline/fit-skill", "timeline/boss", "pause/title", "pause/resume",
             "pause/auto-on", "pause/auto-off", "pause/log", "pause/settings", "pause/note", "pause/how-to-play",
             "pause/leave-crucible", "pause/keep-all", "pause/leave-confirm-one", "pause/leave-confirm", "pause/leave",
             "pause/retreat", "pause/keep-pct", "pause/retreat-confirm", "pause/log-empty",
@@ -734,7 +734,10 @@ namespace Convergence.Core.Content
             "trigger/if/lacks-status", "trigger/if/foes-adjacent", "trigger/if/foe-tag", "trigger/if/foe-has-status",
             "trigger/if/foe-hp-below", "trigger/if/fallen-family", "trigger/if/damage-type",
             "inspect/how-it-targets", "inspect/who-it-targets", "settings/profile", "codex/new-entries",
-            "codex/new-entry", "codex/new-entry-named"
+            "codex/new-entry", "codex/new-entry-named", "codex/tab/place", "codex/tab/faction", "codex/tab/character",
+            "codex/tab/foe", "codex/tab/item", "codex/tab/ability", "codex/tab/keyword", "codex/tab/story",
+            "codex/kind/place", "codex/kind/faction", "codex/kind/character", "codex/kind/foe", "codex/kind/item",
+            "codex/kind/ability", "codex/kind/keyword", "codex/kind/story", "codex/count-found", "codex/count"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

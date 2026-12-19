@@ -604,10 +604,10 @@ namespace Convergence.App
             return icon;
         }
 
-        /// <summary>GG-T1952: a boss's turn diamond wears "BOSS" across its lower tip, in the boss purple.</summary>
+        /// <summary>GG-T1952: a boss's turn diamond wears "BOSS" across its lower tip, in the boss purple (GG-T3477: text is ui:timeline/boss).</summary>
         private static void BossTag(VisualElement icon)
         {
-            var tag = new Label("BOSS") { name = "tl-boss", pickingMode = PickingMode.Ignore };
+            var tag = new Label(UiText.Get("timeline/boss")) { name = "tl-boss", pickingMode = PickingMode.Ignore };
             tag.AddToClassList("shadow");
             tag.style.position = Position.Absolute;
             // GG-T2096: never under the TypeFloor (the tile label size, 25.5 px, read 26 px against a 30 px floor); the
