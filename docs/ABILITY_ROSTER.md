@@ -877,3 +877,174 @@ Retired from this hero: `heal`, `mass_heal`, `antidote`, `regen`, `rejuvenate`, 
 - New `myrmidon_spear_cast`: "Spear Cast"; Skill; Physical; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 10 + Pull 1.
 
 Retired from this hero: `taunt`, `shield_bash`, `cleave`, `silence`, `sleep`, `antidote`, `grappling_hook`, `juggernaut_unstoppable_momentum`, `juggernaut_overrun`, `shove`.
+
+## 5.4 Batch 4
+
+GG-T3530. Same conventions as 5.1: 40 rows, 18 seed actives kept, 22 new, none re-homed. Two seeds
+are dropped to keep rule 2 (one S-code): `combobrawler_openingjab` (Pugilist keeps onetwoflurry; the
+jab is its weaker half) and `raider_plunder` (a single-target copy of `mug`, which part 1 gives the
+Raider); both are retired from heroes. Names in quotes are Prose name ideas only; GG-T3515 authors
+names, descriptions and card text in Prose and sets numbers in a test room.
+
+**What this batch adds to the thin themes.** C7 Dark gets two owners (`nighthunter_shadow_shot`,
+`odachi_moonless_draw`): rule 4's four is met. C4 Ice gets two (`operative_cryo_mine`, Panda Girl's
+snowball and avalanche): infernalist and hellspawn stages now have six parties. C2 Ward and immunity
+gets two (Paladin's runeward and `paladin_steadfast_oath`, the first active that grants a status
+immunity: Steadfast `Wards` sleep and frightened; Prizefighter's cover-up). Poison stages get a
+fifth cleanser (`pandagirl_tea_ceremony`).
+
+**Owner counts after batches 1-4** (hero owners, from the rule-check script): C1 9, C2 5, C3 8,
+C4 6, C5 6, C6 6, C7 5, C8 6, C9 5, C10 11, C11 12, C12 14, C13 7, C14 10, C15 12, C16 7, C17 7; S1 5,
+S2 3, S3 6. Every element (C3-C8) now has at least four owners (rule 4).
+
+**Gap 10 (ranged dispel of Regen/Empowered/Blurred).** `redmage_dispel` is `StealsBoon` at range 3:
+the Red Mage lifts Empowered, Ward, Protection, Blurred or Regen off a templar or `cultist03` behind
+their line. **Engine check for GG-T3515:** `SwipeBoon.Can` requires adjacency today; the apply ticket
+lets it honour `MaxRange` (one condition) or moves the active to GG-T3511's new-effect list. Raider
+adds a second melee dispel (`raider_strip`).
+
+**Engine checks.** `Vaults` on a hero other than the Lancer (`redninja_ember_vault`) is the same
+check as 5.1; `ApplyBuff` `steadfast` from an ally-pick Spell and `poisoned` from a Physical Skill
+are new pairings to confirm in a test room.
+
+### nighthunter - cultist and fleeing-foe stages: a festering cut, a hamstring, a Dark shot from the dark, and a step back out of reach
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `opportunist_exploit` | seed | C9 | Big-HP brutes: cyclops, oni, mountaintroll, minotaur, werewolf00, greymane | Everyday tool: staple owned by Night Hunter; not on constructs, golems, cyber zombies |
+| 2 | `nighthunter_hamstring` | new | C15 | Skirmisher, Hopper and Stalker brains (fox, duskstalker, rabbit, wildgoat) held for the pincer | Rooted: the prey stops running |
+| 3 | `nighthunter_shadow_shot` | new | C7 | cultist01-03 (Dark x1.5) at any range; blinds a crit supporter | Dark reach |
+| 4 | `disengage` | seed | C13 | Ambusher brains and telegraphed melee charges: the hunter steps two tiles clear | Slot 4: leaves the charge hitting air |
+
+- New `nighthunter_hamstring`: "Hamstring"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 6 + ApplyBuff `rooted`.
+- New `nighthunter_shadow_shot`: "Shadow Shot"; Skill; Dark; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 10 + ApplyBuff `blinded`.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `poison`, `ninja_fang`, `opportunist_chain_the_opening`, `opportunist_collect_the_debt`.
+
+### odachi - plated and cultist stages: a long draw at two tiles, a guard-breaking blow, a moonless cut, and a bleeding cut for brutes
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `odachi_long_draw` | seed | S3 | Anything at two tiles | Everyday tool: the one brute-force slot |
+| 2 | `brawler_guard_break` | seed | C11 | soldier, ceramicknight, templar, captain, Guardian brains knocked off their guard | Staple owned by Odachi |
+| 3 | `odachi_bleeding_cut` | new | C9 | Big-HP foes: cyclops, oni, minotaur, yeti, demonlord, greatsandmaw | Not on constructs, golems, cyber zombies |
+| 4 | `odachi_moonless_draw` | new | C7 | cultist01-03 (Dark x1.5) at two tiles; blinds a Berserker | Slot 4: Dark long blade |
+
+- New `odachi_bleeding_cut`: "Bleeding Cut"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + ApplyBuff `poisoned`.
+- New `odachi_moonless_draw`: "Moonless Draw"; Skill; Dark; PickActor, SingleActor, EnemyOnly, MaxRange 2; BaseDamage 14 + ApplyBuff `blinded`.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `poison`, `duelist_decisivecut`, `brawler_wide_cleave`, `brawler_second_wind`.
+
+### operative - amphibian, harpy and infernal stages: a storm bolt, a lightning trap line, a cryo mine, and the time bomb
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `bolt` | seed | C5 | frog, toad00, naga00, tidestrider, stormcaller (Aquatic, Lightning x1.5); harpies, minotaurs, heavy troopers | Everyday tool: staple owned by Operative |
+| 2 | `fieldcaster_trapline` | seed | C5 | Hopper and Skirmisher brains down a row Slowed; Aquatic foes x1.5 | Staple owned by Operative |
+| 3 | `operative_cryo_mine` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5) in a 3x3; mire, quicksand and fire tiles cleared | Ice for a tech party |
+| 4 | `operative_timebomb` | seed | C3 | wraithknight01-03, icemauler, yeti, hoarfrostpede, PlantBased foes (Fire x1.5) around the marked foe | Slot 4 |
+
+- New `operative_cryo_mine`: "Cryo Mine"; Spell; Ice; PickTile, Square radius 1, EnemyOnly; BaseDamage 8 + ApplyBuff `frozen` (Ice tile reactions come with the element).
+
+Retired from this hero: `fireball`, `frost`, `meteor`, `shock_wave`, `cross_hit`, `poison`, `sleep`, `slow`, `fieldeng_overdrive`, `fieldeng_mine`, `fieldcaster_resupplydrone`, `disrupt`.
+
+### paladin - undead and sleep stages: mercy that heals and wards, a runeward, a Holy smite, and an oath no sleep or fear breaks
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `aegisguard_hands_of_mercy` | seed | S1 | none in particular (heal and Ward one ally) | Everyday tool: staple owned by Paladin |
+| 2 | `warden_runeward` | seed | C2 | Big single blows on one ally: cyclops, oni, minotaur04 | Ward before the blow |
+| 3 | `paladin_holy_smite` | new | C6 | Undead (Holy x1.5 since GG-T3522): undead, ghost, wraithknight, skelepede; lich x1.75, voidsentinel | Holy in melee for a tank |
+| 4 | `paladin_steadfast_oath` | new | C2 | capling (sleep) and Frightened on one ally; braced against shoves | Slot 4: status immunity as an active |
+
+- New `paladin_holy_smite`: "Holy Smite"; Skill; Holy; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 14.
+- New `paladin_steadfast_oath`: "Steadfast Oath"; Spell; none (support); PickActor, SingleActor, AllyOnly; ApplyBuff `steadfast` (Wards sleep and frightened, Braces).
+
+Retired from this hero: `taunt`, `shield_bash`, `cleave`, `silence`, `sleep`, `antidote`, `heal`, `vanguard_bulwark`, `aegisguard_sacred_challenge`, `aegisguard_judgment_of_warding`.
+
+### pandagirl - infernal and poison stages: a taunting slam, a snowball, a tea break that clears poison, and an avalanche
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `pandagirl_slam` | seed | C16 | Squishy and Weakest hunters (ganger, lurker, scorpion) Taunted onto the panda | Everyday tool |
+| 2 | `pandagirl_snowball` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5) at any range; Slowed | Ice reach |
+| 3 | `pandagirl_tea_ceremony` | new | C1 | Poison and blind on the panda and every ally beside it (frog, toad00, naga00, lurker, ganger, bat) | Poison-stage cleanser for a tank party |
+| 4 | `pandagirl_avalanche` | new | C4 | Ice-weak packs in a 3x3 Frozen; fire tiles cleared, floodwater frozen | Slot 4: the big freeze |
+
+- New `pandagirl_snowball`: "Snowball"; Skill; Ice; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 8 + ApplyBuff `slowed`.
+- New `pandagirl_tea_ceremony`: "Tea Ceremony"; Skill; none (support); Auto, Square radius 1 around the caster, AllyOnly; BaseHeal 6 + RemovesDebuffs.
+- New `pandagirl_avalanche`: "Avalanche"; Skill; Ice; PickTile, Square radius 1, EnemyOnly; BaseDamage 10 + ApplyBuff `frozen`.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `berserker_wildswing`, `berserker_skullrattle`, `berserker_lastmanswinging`, `grappling_hook`.
+
+### prizefighter - berserker stages: calls the brute out, covers up for the blow, and knocks it out
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `second_wind` | seed | S1 | none in particular (self heal) | Everyday tool |
+| 2 | `prizefighter_call_out` | new | C16 | Backline hunters at any range (ganger, steppinrazor, phantom, harpy03) Taunted onto the fighter | Pairs with slot 3 |
+| 3 | `prizefighter_cover_up` | new | C2 | Big single blows of cyclops, oni, minotaur04 on the fighter | Ward on self after the call-out |
+| 4 | `combobrawler_knockoutcombo` | seed | C15 | Berserker brains put to Sleep (not the sleep-immune constructs) | Slot 4: staple owned by Prizefighter |
+
+- New `prizefighter_call_out`: "Call Out"; Skill; Physical; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 0 + ApplyBuff `taunting`.
+- New `prizefighter_cover_up`: "Cover Up"; Skill; none (support); Self, Auto; ApplyBuff `ward`.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `combobrawler_openingjab`, `combobrawler_onetwoflurry`.
+
+### pugilist - plated, charger and crowd stages: the flurry, a hook through the guard, a counter that staggers a cast, and an uppercut
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `combobrawler_onetwoflurry` | seed | S3 | Anything adjacent | Everyday tool: staple owned by Pugilist |
+| 2 | `pugilist_hook` | new | C11 | soldier, ceramicknight, templar, crystalbrute: one plate pip a blow | Guard-break in a fist |
+| 3 | `pugilist_counter` | new | C10 | Held charges in melee: icemauler, templar smite, captain rally, heavytrooper02-04 | Stagger |
+| 4 | `pugilist_uppercut` | new | C12 | A foe knocked two tiles into a wall, hazard or the next pincer (not Heavy) | Slot 4 |
+
+- New `pugilist_hook`: "Hook"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + SunderPips 1.
+- New `pugilist_counter`: "Counter"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + CastStagger 1.0.
+- New `pugilist_uppercut`: "Uppercut"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 12 + Knockback 2.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `combobrawler_openingjab`, `combobrawler_knockoutcombo`.
+
+### raider - plant, templar and runner stages: mugs a crowd, torches the field, strips a boon, and bolas a runner
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `mug` | seed | S2 | none in particular (fills the bar from every adjacent foe) | Everyday tool: staple owned by Raider |
+| 2 | `raider_bola` | new | C15 | Skirmisher and Hopper brains, fliers (bat, harpy01-03) Rooted at any range | Holds a runner for the pincer |
+| 3 | `raider_torch` | new | C3 | PlantBased foes (treegolem, ironbarkgolem, heartwoodcolossus; Fire x1.5), wraithknight; slime, miasma, ice tiles | Fire for a melee party |
+| 4 | `raider_strip` | new | C11 | templar, captain, cultist03: takes Empowered, Ward, Protection, Blurred or Regen off one adjacent foe | Slot 4: melee dispel |
+
+- New `raider_bola`: "Bola"; Skill; Physical; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 4 + ApplyBuff `rooted`.
+- New `raider_torch`: "Torch"; Skill; Fire; PickTile, Cross radius 1, EnemyOnly; BaseDamage 8 + ApplyBuff `burning`.
+- New `raider_strip`: "Strip"; Skill; Physical; PickActor, SingleActor, EnemyOnly (adjacent by rule); StealsBoon.
+
+Retired from this hero: `cleave`, `war_cry`, `steal`, `teleport`, `quicken`, `raider_plunder`, `skirmisher_blindside`, `skirmisher_hitandrun`, `skirmisher_runningriot`, `grappling_hook`.
+
+### redmage - ice-foe, plated and templar stages: the fireball, a firewall, the Arcane spellblade, and a dispel at range
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `fireball` | seed | C3 | wraithknight01-03, icemauler, yeti, hoarfrostpede, PlantBased foes (Fire x1.5) | Everyday tool: staple owned by Red Mage |
+| 2 | `firewall` | seed | C3 | Chargers and Stalkers walled off; oil from `alchemist_oilflask` lights | Fire terrain |
+| 3 | `spellblade_overchannel` | seed | C8 | Plated foes and ward_engine (Arcane goes around plates, beats Physical x0) | Staple owned by Red Mage |
+| 4 | `redmage_dispel` | new | C11 | templar, cultist03 and every Regen, Empowered or Blurred supporter behind its line | Slot 4: closes gap 10 (engine check above) |
+
+- New `redmage_dispel`: "Dispel"; Spell; Arcane; PickActor, SingleActor, EnemyOnly, MaxRange 3; StealsBoon (Empowered, Ward, Protection, Blurred or Regen).
+
+Retired from this hero: `frost`, `bolt`, `meteor`, `shock_wave`, `cross_hit`, `poison`, `sleep`, `slow`, `charge_fireball`, `spellblade_quickstrike`, `spellblade_followthrough`.
+
+### redninja - ice-foe, flier and charger stages: a burning star, a vault over the hazard, a flash that staggers, and the flame lance
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `redninja_cinder_star` | new | C14 | Fliers and kiters: bat, flyingmonkey, vulture, harpy01-03, hag; burns PlantBased ones | Everyday tool |
+| 2 | `redninja_ember_vault` | new | C13 | Mire, quicksand, slime trail and cracking floor between the ninja and the pincer tile | Vaults like the Lancer |
+| 3 | `redninja_flash_powder` | new | C10 | A pack of held charges in a 3x3 (captain rally, heavytrooper02-04, templar smite) | Stagger; Fire clears slime and ice tiles |
+| 4 | `flame_lance` | seed | C3 | wraithknight, icemauler, yeti, hoarfrostpede, PlantBased foes down a row | Slot 4 |
+
+- New `redninja_cinder_star`: "Cinder Star"; Skill; Fire; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 8 + ApplyBuff `burning`.
+- New `redninja_ember_vault`: "Ember Vault"; Skill; none; PickTile, SingleTile, EmptyOnly; IsTeleport + Vaults (as `lancer_polevault`).
+- New `redninja_flash_powder`: "Flash Powder"; Skill; Fire; PickTile, Square radius 1, EnemyOnly; BaseDamage 4 + CastStagger 1.0.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `ninja_fang`, `shadowstep_fade_step`, `shadowstep_smoke_veil`, `shadowstep_vanishing_cut`.
