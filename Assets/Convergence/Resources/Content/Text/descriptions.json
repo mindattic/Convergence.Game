@@ -62877,6 +62877,48 @@
         "context": "timeline tempo label"
       }
     },
+    "ui:terrain/lava": {
+      "key": "ui:terrain/lava",
+      "id": "description-ui-terrain-lava",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0c7e33c854fe5eaae97891524bd77bce29d3e12bdc428f5ce533937a20d24f64",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lava",
+        "context": "Info mode's name for a board tile's terrain (the ground itself, after the tile's unit and ground things): molten ground that burns a unit on it; reserved, no stage uses it yet"
+      }
+    },
+    "ui:terrain/normal": {
+      "key": "ui:terrain/normal",
+      "id": "description-ui-terrain-normal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7baa6f7da2f18e4aa64b8566c8df35a03c1c3a1f5ceb17212ef94e48cce3482c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Normal ground",
+        "context": "Info mode's name for a board tile's terrain (the ground itself, after the tile's unit and ground things): plain ground, the terrain of every tile today"
+      }
+    },
+    "ui:terrain/slow": {
+      "key": "ui:terrain/slow",
+      "id": "description-ui-terrain-slow",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:23429fa053761ae7292cccf7860dc3b46995fb41fe6bd86929e0d03560c040e9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slow ground",
+        "context": "Info mode's name for a board tile's terrain (the ground itself, after the tile's unit and ground things): ground that slows a unit crossing it (mud, snow, shallows); reserved, no stage uses it yet"
+      }
+    },
     "ui:timeline/boss": {
       "key": "ui:timeline/boss",
       "id": "description-ui-timeline-boss",

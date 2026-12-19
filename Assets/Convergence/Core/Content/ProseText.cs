@@ -737,7 +737,8 @@ namespace Convergence.Core.Content
             "codex/new-entry", "codex/new-entry-named", "codex/tab/place", "codex/tab/faction", "codex/tab/character",
             "codex/tab/foe", "codex/tab/item", "codex/tab/ability", "codex/tab/keyword", "codex/tab/story",
             "codex/kind/place", "codex/kind/faction", "codex/kind/character", "codex/kind/foe", "codex/kind/item",
-            "codex/kind/ability", "codex/kind/keyword", "codex/kind/story", "codex/count-found", "codex/count"
+            "codex/kind/ability", "codex/kind/keyword", "codex/kind/story", "codex/count-found", "codex/count",
+            "terrain/normal", "terrain/slow", "terrain/lava"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

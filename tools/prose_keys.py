@@ -3062,6 +3062,9 @@ UI_LINES = (
     "codex/kind/story",
     "codex/count-found",
     "codex/count",
+    "terrain/normal",
+    "terrain/slow",
+    "terrain/lava",
 )
 
 # Choice tags the game's dialogue logic keys on (prose.config.json "tags"):

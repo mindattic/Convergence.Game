@@ -66,6 +66,9 @@ namespace Convergence.Core.Content
         public int? LevelOverride;
         /// <summary>Physical blocks (rocks, pillars, wreckage): tiles no unit may enter, land on, be pushed into or spawn on (§1.1.1).</summary>
         public List<Coord> Blocks = new List<Coord>();
+        /// <summary>GG-T3498: optional per-tile terrain; a tile not listed is <see cref="Battle.TerrainType.Normal"/> (so no stage
+        /// needs it). Read by <see cref="Battle.BattleState.TerrainAt"/> for Info mode only: terrain has no gameplay effect yet.</summary>
+        public List<Battle.TerrainTileDef> Terrain = new List<Battle.TerrainTileDef>();
         public List<WaveDef> Waves = new List<WaveDef>();
         /// <summary>Region rule ids (regionrules.json, GG-T359) this stage plays under, on top of its theme's.</summary>
         public List<string> Rules = new List<string>();

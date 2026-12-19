@@ -425,6 +425,10 @@ namespace Convergence.Core.Battle
 
         public static bool InBounds(Coord c) => c.X >= 0 && c.X < BattleConfig.Cols && c.Y >= 0 && c.Y < BattleConfig.Rows;
 
+        /// <summary>GG-T3498: the terrain of tile <paramref name="c"/> (the stage's <see cref="StageDef.Terrain"/>, else Normal),
+        /// for Info mode to name. No rule reads it: terrain has no gameplay effect yet.</summary>
+        public TerrainType TerrainAt(Coord c) => Terrain.At(Stage, c);
+
         /// <summary>Physical blocks on this board (from the stage). Immutable during a battle, so clones share it.</summary>
         public HashSet<Coord> Blocks = new HashSet<Coord>();
 
