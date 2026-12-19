@@ -38594,7 +38594,7 @@
   },
   {
     "Id": "tome_mana_siphon",
-    "Name": "Tome of {AbilityCurrency} Siphon",
+    "Name": "Tome of Life Siphon",
     "Type": "Tome",
     "Rarity": "Rare",
     "Slot": "None",

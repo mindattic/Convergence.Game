@@ -37,10 +37,10 @@ support tag is useful everywhere but answers nothing in particular.
 | C4 | Ice | Ice damage, Frozen, Slow; clears mire, quicksand and fire tiles; floodwater freezes to ice | `frost`, `drifter_frostnova`, `tempoweave_stumble`, `undertow`, `drench` (soaks, no damage) | Frost Flask |
 | C5 | Lightning | Lightning damage, ×1.5 on Wet; beats Poison and Arcane resistance; sets off shock mines; EMP hits only Tech | `bolt`, `shock_wave`, `fieldcaster_trapline`, `fieldeng_mine`, `technician_emp`, `tinkerer_magnetize` | Storm Flask |
 | C6 | Holy | Holy damage; beats Dark resistance; clears poison cloud | `aegisguard_judgment_of_warding`, `herald_lifegift` (heal) | Blessed Flask, Holy Water (drop) |
-| C7 | Dark | Dark damage, Blinded; beats Holy and Arcane resistance | `blackwitch_shadowbolt`, `hexweaver_curseoffate`, `hex_shot`, `drain_life` | Shadow Flask |
+| C7 | Dark | Dark damage, Blinded; beats Holy and Arcane resistance | `blackwitch_shadowbolt`, `hexweaver_curseoffate`, `hex_shot`, `drain_life`, `ritualist_soul_siphon` | Shadow Flask |
 | C8 | Arcane | Arcane damage goes around armour plates; Silenced; beats Physical resistance | `spellblade_overchannel`, `ninja_fang` (caster's element), `stasis` | Mana Flask |
 | C9 | Poison and wounds | Damage over time for big-HP foes; never on Constructs, golems or cyber zombies | `poison`, `opportunist_exploit`, `attrition_bloodletting`, `hexweaver_festeringmark` | Venom Flask |
-| C10 | Silence and interrupt | Stops a telegraphed charge or a caster: Silenced, or the foe's turn slides back | `silence`, `disrupt`, `duelist_cut_the_casting_hand`, `deathguard_mana_siphon`, `fieldeng_mine`, `pinning_shot`, `stasis` | Mana Flask (fair chance of Silenced) |
+| C10 | Silence and interrupt | Stops a telegraphed charge or a caster: Silenced, or the foe's turn slides back | `silence`, `disrupt`, `duelist_cut_the_casting_hand`, `deathguard_mana_siphon`, `fieldeng_mine`, `fieldeng_overdrive`, `pinning_shot`, `stasis` | Mana Flask (fair chance of Silenced) |
 | C11 | Guard-break | Breaks armour plates, shreds, or pays off on a broken guard | `sunder` (shatters even Unyielding), `ripper_flay`, `slasher_rending_slash`, `brawler_guard_break`, `duelist_decisivecut` | Arcane or element flasks go around plates (validator rule 4) |
 | C12 | Displacement | Shove, pull, swap: drags kiters into a pincer, pushes foes into walls, hazards and each other | `shield_bash`, `shove`, `grappling_hook`, `juggernaut_war_stomp`, `juggernaut_overrun`, `brawler_wide_cleave`, `undertow`; `drifter_float` lets Heavy foes move | none (positional) |
 | C13 | Mobility | Moves the hero over or out of hazards and onto pincer tiles: teleport, vault, dash, prone | `teleport`, `lancer_polevault`, `skirmisher_runningriot`, `skirmisher_hitandrun`, `prone`, `assassain_shadow_swap` | Disarm Kit, Purifying Salts |
@@ -48,8 +48,8 @@ support tag is useful everywhere but answers nothing in particular.
 | C15 | Tempo | Moves turns: Quicken our side, Slow, Sleep or pin theirs | `quicken`, `haste_field`, `slow`, `sleep`, `combobrawler_knockoutcombo`, `tactician_countermarch`, `sprint` | Potions of haste, if any (none sold today) |
 | C16 | Taunt and protect | Forces foes onto a tank so they cannot reach the squishy backline | `taunt`, `primalpack_challenge`, `warlord_battle_cry`, `duelist_guardstance`, `war_cry` (S1-like party buff) | none (positional) |
 | C17 | Blind | Lowers a foe's accuracy: answers crit supporters and berserkers | `shadowstep_smoke_veil`, `berserker_skullrattle`, `skirmisher_blindside`, `wildchild_howl`, `ranged_suppressingfire` | Shadow Flask |
-| S1 | Sustain | Heals and regen; good in every stage, answers no one threat | `heal`, `mass_heal`, `regen`, `aegisguard_hands_of_mercy`, `whiteninja_moonlit` | Healing Potion |
-| S2 | Bar economy | Fills or steals the party's AbilityCurrency bar (Aura is lore only) | `steal`, `mug`, `meditate`, `fieldeng_overdrive` | none |
+| S1 | Sustain | Heals and regen; good in every stage, answers no one threat | `heal`, `mass_heal`, `regen`, `aegisguard_hands_of_mercy`, `whiteninja_moonlit`, `meditate` | Healing Potion |
+| S2 | Bar economy | Steals from foes: with the team bar off (GG-T3627) a won steal drops a battle pickup (GG-T3652); with it on, fills the party bar (Aura is lore only) | `steal`, `mug` | none |
 | S3 | Brute force | Raw damage: the "brute force" half of the pillar | `cleave`, `berserker_wildswing`, `combobrawler_onetwoflurry` | Hand Grenade |
 
 **Why these seventeen.** Each counter maps to something the data already makes foes do (a status
@@ -246,7 +246,7 @@ unique actives there.
 | 34 | `disrupt` | Skill | 5 | **harbinger** | C10 | Turn-slip plus silence: the omen-reader interrupts a charging caster |
 | 35 | `duelist_guardstance` | Skill | 5 | **swordmaster** | C16 | Ward and counterstrike stance for the sword teacher |
 | 36 | `duelist_probingthrust` | Skill | 5 | **fencer** | C15 | Testing thrusts are fencing; slow keeps the foe a step behind |
-| 37 | `fieldeng_overdrive` | Spell | 5 | **machinist** | S2 | Drains a foe's Aura into the party; the Machinist runs the reactor |
+| 37 | `fieldeng_overdrive` | Spell | 5 | **machinist** | C10 | Overloads a foe: Lightning plus Silenced (GG-T3653); the Machinist runs the reactor |
 | 38 | `grappling_hook` | Skill | 5 | **hexwarden** | C14 | Ranged pull drags kiters, hags and fliers into a pincer; the trapper owns it |
 | 39 | `shove` | Skill | 5 | **knight** | C12 | Plain shove without a blade, the Knight's crowd tool (shield_bash is the Defender's) |
 | 40 | `skirmisher_blindside` | Skill | 5 | **streetfighter** | C17 | Dirty blind-side hit fits the street fighter (sucker punch) |
@@ -258,7 +258,7 @@ unique actives there.
 | 46 | `combobrawler_onetwoflurry` | Skill | 4 | **pugilist** | S3 | The boxer's combo engine; Pugilist has no unique |
 | 47 | `combobrawler_openingjab` | Skill | 4 | *retired* (5.4) | S3 | Part 1 gave it to the Pugilist; batch 4 dropped it to keep rule 2 (the weaker half of onetwoflurry) |
 | 48 | `fieldeng_patch` | Skill | 4 | **engineer** | C1 | Patch kit cleanse: a third poison answer in a tech party |
-| 49 | `meditate` | Skill | 4 | **monk** | S2 | Stilled breath for Aura is the Monk |
+| 49 | `meditate` | Skill | 4 | **monk** | S1 | Stilled breath that heals is the Monk (GG-T3653) |
 | 50 | `primalpack_challenge` | Skill | 4 | **bluelion** | C16 | The lion's roar taunt; the beast-side tank |
 | 51 | `skirmishmenders_coveringwithdrawal` | Skill | 4 | **sister** | C1 | Pull an ally clear and clear their head; Sister's rescue |
 | 52 | `skirmishmenders_guardiansrush` | Skill | 4 | *retired* | C12 | Copy of shield_bash on a healer |
@@ -879,7 +879,7 @@ Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicke
 | Slot | Active | New? | Code | Answers | Note |
 |---|---|---|---|---|---|
 | 1 | `machinist_turret` | seed | C14 | Fliers and kiters: up to three of bat, flyingmonkey, vulture, harpy01-03, hag | Everyday tool |
-| 2 | `fieldeng_overdrive` | seed | S2 | none in particular (fills the party bar) | Staple owned by Machinist |
+| 2 | `fieldeng_overdrive` | seed | C10 | Casters and charges at range: 12 Lightning plus Silenced (GG-T3653) | Staple owned by Machinist |
 | 3 | `machinist_barricade` | seed | C16 | Stalker and Squishy hunters walled off the backline; charge_bull_rush and charge_ram_smash stop at it | Protect by terrain |
 | 4 | `machinist_tesla_coil` | new | C5 | harpies, minotaurs, heavy troopers, Wet foes in a 3x3; staggers a held thunder or smite | Slot 4 |
 
@@ -906,7 +906,7 @@ Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicke
 
 | Slot | Active | New? | Code | Answers | Note |
 |---|---|---|---|---|---|
-| 1 | `meditate` | seed | S2 | none in particular (party bar) | Everyday tool: staple owned by Monk |
+| 1 | `meditate` | seed | S1 | none in particular (the monk heals 20% of max Life, GG-T3653) | Everyday tool: staple owned by Monk |
 | 2 | `monk_radiant_palm` | new | C6 | lich, voidsentinel (Holy weak); Undead once GG-T3522 lands | Holy in melee |
 | 3 | `monk_quieting_palm` | new | C10 | Casters and charges adjacent: hag, lich, templar smite, cultists | Silence plus stagger |
 | 4 | `monk_redirectflow` | seed | C1 | Poison, blind, silence, slow on an adjacent ally moved onto a foe (frog, ganger, phantom, slime) | Slot 4: cleanse that also hurts |
@@ -1153,11 +1153,11 @@ Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicke
 | Slot | Active | New? | Code | Answers | Note |
 |---|---|---|---|---|---|
 | 1 | `hexweaver_festeringmark` | seed | C9 | Big-HP foes at range: cyclops, oni, minotaur, yeti, demonlord, greatsandmaw | Everyday tool: staple owned by Ritualist |
-| 2 | `ritualist_soul_siphon` | new | S2 | none in particular (takes bar from a foe at range) | The one S-code |
+| 2 | `ritualist_soul_siphon` | new | C7 | cultist01-03 (Dark x1.5) at range; the drain mends the ritualist (GG-T3653) | Dark drain |
 | 3 | `ritualist_binding_circle` | new | C10 | Casters and charges in a diamond at range: hag, lich, hierarch, cultists, infernalist02/03 | Area silence |
 | 4 | `hexweaver_curseoffate` | seed | C7 | cultist01-03 (Dark x1.5) in a diamond; poisons big-HP foes in it | Slot 4: staple owned by Ritualist |
 
-- New `ritualist_soul_siphon`: "Soul Siphon"; Spell; Dark; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 4 + StealsAbilityCurrency.
+- New `ritualist_soul_siphon`: "Soul Siphon"; Spell; Dark; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 4 + BaseHeal 4 (a drain: it mends the caster, within the spell restore cap; GG-T3653).
 - New `ritualist_binding_circle`: "Binding Circle"; Spell; Dark; PickTile, Diamond radius 1, EnemyOnly; BaseDamage 4 + ApplyBuff `silenced`.
 
 Retired from this hero: `fireball`, `frost`, `bolt`, `meteor`, `shock_wave`, `cross_hit`, `poison`, `sleep`, `slow`, `charge_fireball`, `hexweaver_bloodharvest`.
@@ -1675,11 +1675,11 @@ per-hero uniques), `combobrawler_openingjab`, `raider_plunder` (5.4), `sister_be
 
 ### 6.3 Final owner counts
 
-Hero owners per code: C1 14, C2 14, C3 10, C4 11, C5 11, C6 12, C7 12, C8 11, C9 12, C10 18,
-C11 17, C12 17, C13 13, C14 14, C15 23, C16 14, C17 16; S1 11, S2 6, S3 10. Rules 1-4 hold for every
-hero; every C-code has at least ten owners and every element (C3-C8) at least ten. All 17 threat-map
+Hero owners per code: C1 14, C2 14, C3 10, C4 11, C5 11, C6 12, C7 12, C8 11, C9 12, C10 19,
+C11 17, C12 17, C13 13, C14 14, C15 23, C16 14, C17 16; S1 12, S2 3, S3 10 (GG-T3653 moved `meditate` to S1,
+`fieldeng_overdrive` to C10 and `ritualist_soul_siphon` to C7). Rules 1-4 hold for every hero; every C-code has at least ten owners and every element (C3-C8) at least ten. All 17 threat-map
 codes are owned by at least three heroes. Section 3's thin elements (C3-C6, C8: 1-3 owners) ended at
-10-12 each; the crowded end is C15 (23, six of them seeds) and C10 (18).
+10-12 each; the crowded end is C15 (23, six of them seeds) and C10 (19).
 
 ### 6.4 Threat coverage by family
 

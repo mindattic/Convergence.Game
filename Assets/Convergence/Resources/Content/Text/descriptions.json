@@ -25606,13 +25606,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3b159aeb04cfd348d3196bcdb79d35c1a170e4c75dcd3bb043f2b1825e76a1ee",
+      "hash": "sha256:5e678279782695f169f473e2599d639b925338457e9aeaddbf85cab7dbb6b00f",
       "about": [
         "item-tome-mana-siphon"
       ],
       "speakers": [],
       "payload": {
-        "short": "A dog-eared field manual. Read it to teach one hero the [Passive] {AbilityCurrency} Siphon."
+        "short": "A dog-eared field manual. Read it to teach one hero the [Passive] Life Siphon."
       }
     },
     "item:tome_poison_ward": {
@@ -27649,12 +27649,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d78ad26070628ed5cd012f38b11d2f830a3bc27c9300b7b3baca6e702375823e",
+      "hash": "sha256:b843a4ff353fe6eca596ed77905d6ba9ba2e6cfb13dbace1c3538cfeeb087ab0",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Reed Binder",
-        "short": "Fen-dark tomes bound in reed and eel-skin: Regenerate and {AbilityCurrency} Siphon."
+        "short": "Fen-dark tomes bound in reed and eel-skin: Regenerate and Life Siphon."
       }
     },
     "settlement:keelmoot/vendor/hagwise": {

@@ -94,14 +94,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bd620ef7189507145b66263b3ac3c1e6f38a6bc28f20178e9d0774b07f924393",
+      "hash": "sha256:e47548649d9c87459cc1fa5a3832c5188c65617429e6de9aef2a9e6f4585a726",
       "about": [
         "concept-aether-siphon"
       ],
       "speakers": [],
       "payload": {
-        "term": "{AbilityCurrency} Siphon",
-        "definition": "A Bulwark Siphoner's charge: it hits one hero, and {AbilityCurrency} drains out of the party bar when it lands. Spend your {AbilityCurrency} on spells first, or [Stagger] it."
+        "term": "Aether Siphon",
+        "definition": "A Bulwark Siphoner's charge: it hits one hero and, when it lands, takes a tenth of that hero's max Life into itself (never their last). Spend that Life on spells first, or [Stagger] it."
       }
     },
     "glossary:aetherain": {
