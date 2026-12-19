@@ -186,7 +186,7 @@ namespace Convergence.Tests
         public void Every_recipe_scroll_teaches_a_real_recipe_and_can_be_had()
         {
             var c = Real;
-            foreach (var scroll in c.Items.Values.Where(i => i.TeachesRecipe != null))
+            foreach (var scroll in c.Items.Values.Where(i => i.TeachesRecipe != null && !c.IsRetiredScroll(i)))
             {
                 Assert.That(c.TryRecipe(scroll.TeachesRecipe), Is.Not.Null, $"{scroll.Id} teaches '{scroll.TeachesRecipe}'");
                 Assert.That(Obtainable(c, scroll.Id), Is.True, $"{scroll.Id} never drops, sells or can be made");

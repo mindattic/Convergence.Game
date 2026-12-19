@@ -15,8 +15,8 @@ namespace Convergence.Core.Content
             {
                 if (id == null || !(db.TryItem(id) is ItemDef i)) return;
                 if (i.IsRetiredGear) p.Add($"{where}: hands out '{id}', {i.Slot} gear (a retired slot)");
-                else if (i.Type == ItemType.RecipeScroll && db.TryRecipe(i.TeachesRecipe) is RecipeDef r && db.TryItem(r.Result) is ItemDef made && made.IsRetiredGear)
-                    p.Add($"{where}: hands out '{id}', which teaches '{r.Id}' for {made.Slot} gear (a retired slot)");
+                else if (db.IsRetiredScroll(i))
+                    p.Add($"{where}: hands out '{id}', which teaches '{i.TeachesRecipe}', a recipe for retired-slot gear");
             }
             foreach (var d in db.DropTables.Values)
                 foreach (var e in d.Entries) Check(e?.Item, $"droptable {d.Id}");

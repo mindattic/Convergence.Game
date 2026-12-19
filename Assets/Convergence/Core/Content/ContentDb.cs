@@ -190,6 +190,8 @@ namespace Convergence.Core.Content
         public ClassDef TryClass(string id) => id != null && Classes.TryGetValue(id, out var a) ? a : null;
         public string ClassName(string id) => TryClass(id)?.Name ?? id;
         public RecipeDef TryRecipe(string id) => id != null && Recipes.TryGetValue(id, out var a) ? a : null;
+        /// <summary>GG-T3664: a recipe scroll whose recipe makes retired-slot gear; the row stays so saves load, but nothing hands it out.</summary>
+        public bool IsRetiredScroll(ItemDef i) => i.Type == ItemType.RecipeScroll && TryRecipe(i.TeachesRecipe) is RecipeDef r && TryItem(r.Result) is ItemDef made && made.IsRetiredGear;
 
         /// <summary>GG-T355: every story text key the join resolved (key → its Prose id, GUID, version, source), for
         /// debugging and telemetry. Empty when no Content/Text was loaded (a hand-built fixture).</summary>
