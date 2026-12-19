@@ -27401,12 +27401,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7ec88cc860eb1806eb09b7d4105ef1c5971cc69e1da10fcc4e851a5269b5fa56",
+      "hash": "sha256:5120351f7df287a79f1961a07ee8185ff3cee9b68ccff304ed22644f08f82d73",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Slime Glob",
-        "short": "Slimes do not only leave trails, they lay what will hatch. A glob sits on the floor for 8 seconds, then hatches a slime a level lower than its painter. A hero who steps on it squishes it and gains 15 {AbilityCurrency} charge. Fire burns it away."
+        "short": "Slimes do not only leave trails, they lay what will hatch. A glob sits on the floor for 8 seconds, then hatches a slime a level lower than its painter. A hero who steps on it squishes it and mends 15 {Life}. Fire burns it away."
       }
     },
     "rule:slimetrail": {

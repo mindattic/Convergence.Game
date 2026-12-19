@@ -25027,7 +25027,7 @@
       "Magnitude": 1.0,
       "Target": "Attacker",
       "Range": 2,
-      "Label": "Vent {AbilityCurrency}",
+      "Label": "Vent Steam",
       "Projectile": "BlueGlow",
       "Motion": "Straight",
       "Sfx": "element.steam"

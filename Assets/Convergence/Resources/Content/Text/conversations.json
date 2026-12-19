@@ -5694,7 +5694,7 @@
       "guid": "01a1b972-6cee-78c8-9114-a07b03b27cf0",
       "version": 7,
       "source": "prose",
-      "hash": "sha256:ddee8be331b5c8f726855be526761f065689ca374d999b131ece84aa4a27d641",
+      "hash": "sha256:c0f50fbbbc460b55daef92eb4d4e3effc962e5aedd0d214400652390d8cd4261",
       "about": [
         "character-commander",
         "place-desert"
@@ -5814,13 +5814,13 @@
           {
             "id": "backer",
             "speaker": "$party_2",
-            "line": "It's not only the bench orb. In a fight, {AbilityCurrency} gathers around the Commander. Every drop of it.",
+            "line": "It's not only the bench orb. In a fight, the Somnolith's power gathers around the Commander as {Life}. Every drop of it.",
             "next": "believe"
           },
           {
             "id": "believe",
             "speaker": "$recruit",
-            "line": "{AbilityCurrency} gathering to you in a fight? The dig would kill for that. They're breaking open a fallen shell for a fraction of it.",
+            "line": "{Life} gathering to you in a fight? The dig would kill for that. They're breaking open a fallen shell for a fraction of it.",
             "next": "stakes"
           },
           {
@@ -13618,7 +13618,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:774d36058c32367adf404da4174ddf5427195edacd7e032829cd3aa8f8d3b703",
+      "hash": "sha256:2ae73c109f34a277dcd077cb425d2445e2bd91cd8970645c6a81a38dda9f4846",
       "about": [
         "class-machinist"
       ],
@@ -13632,10 +13632,10 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Dynamo charges {AbilityCurrency} when I back a strike. Why does that matter?",
+            "line": "My Dynamo wins back {Life} when I back a strike. Why does that matter?",
             "choices": [
               {
-                "text": "Because {AbilityCurrency} heals people.",
+                "text": "Because {Life} heals people.",
                 "next": "wrong"
               },
               {
@@ -13643,7 +13643,7 @@
                 "next": "wrong"
               },
               {
-                "text": "Because more {AbilityCurrency} means stronger moves sooner.",
+                "text": "Because more {Life} means stronger moves sooner.",
                 "next": "right",
                 "tags": [
                   "right-answer"
@@ -13654,12 +13654,12 @@
           {
             "id": "right",
             "speaker": "$with",
-            "line": "Right. {AbilityCurrency} is how the big moves come out."
+            "line": "Right. {Life} is how the big moves come out."
           },
           {
             "id": "wrong",
             "speaker": "$with",
-            "line": "It matters. {AbilityCurrency} feeds every big move we have."
+            "line": "It matters. {Life} feeds every big move we have."
           }
         ]
       }
@@ -14294,7 +14294,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c0848210463910df7d5bf413d0e81d40e49ae1fa6c940e4ba2ed3b50c9325217",
+      "hash": "sha256:bc053bc48273b584efc7d9e37f1696925dfe0cce049cc2fe9784cc929f95434e",
       "about": [
         "class-redmage"
       ],
@@ -14308,17 +14308,17 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Focus charges {AbilityCurrency} when I back an attack. Why should you care?",
+            "line": "My Focus wins back {Life} when I back an attack. Why should you care?",
             "choices": [
               {
-                "text": "Because {AbilityCurrency} brings the strongest moves out sooner.",
+                "text": "Because {Life} brings the strongest moves out sooner.",
                 "next": "right",
                 "tags": [
                   "right-answer"
                 ]
               },
               {
-                "text": "Because {AbilityCurrency} heals.",
+                "text": "Because {Life} heals.",
                 "next": "wrong"
               },
               {
@@ -14335,7 +14335,7 @@
           {
             "id": "wrong",
             "speaker": "$with",
-            "line": "You should. Every big move runs on {AbilityCurrency}."
+            "line": "You should. Every big move runs on {Life}."
           }
         ]
       }
@@ -14450,7 +14450,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e408d07b3ac0bc0272e17178be7eb040c608b04f3e829e9fecc5ed7cd5bcc0ae",
+      "hash": "sha256:d64a61f9ccafd8eabe642376046e4421cd5cabd606c6b9be67ccbe484368649e",
       "about": [
         "class-ritualist"
       ],
@@ -14464,7 +14464,7 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Rite charges {AbilityCurrency} when I back an attack. How close must I be?",
+            "line": "My Rite wins back {Life} when I back an attack. How close must I be?",
             "choices": [
               {
                 "text": "Anywhere at all.",
@@ -15230,7 +15230,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:67b3a4b2b6da26e22ee4bf7e09b883579f24a58e087159123c61f480dcb06c23",
+      "hash": "sha256:ba84f2e6abe0d659013c9cc59b039067a2e54b388cbf1ad06d77eb91cf2e1838",
       "about": [
         "class-tinkerer"
       ],
@@ -15244,14 +15244,14 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "My Gadget charges {AbilityCurrency} when I back an attack. Why does that help?",
+            "line": "My Gadget wins back {Life} when I back an attack. Why does that help?",
             "choices": [
               {
                 "text": "Gadgets heal people.",
                 "next": "wrong"
               },
               {
-                "text": "More {AbilityCurrency} means stronger moves, sooner.",
+                "text": "More {Life} means stronger moves, sooner.",
                 "next": "right",
                 "tags": [
                   "right-answer"
@@ -15271,7 +15271,7 @@
           {
             "id": "wrong",
             "speaker": "$with",
-            "line": "It does. {AbilityCurrency} is how the big moves happen."
+            "line": "It does. {Life} is how the big moves happen."
           }
         ]
       }

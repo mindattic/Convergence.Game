@@ -24,14 +24,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:99f0521085ba50d9ba83630c64e2802c922035ad786b99c73e29afc81283ff29",
+      "hash": "sha256:2238ca00d019d735257f0cfa61af624819167df4f06421344ede1bbeec6062ca",
       "about": [
         "concept-active"
       ],
       "speakers": [],
       "payload": {
         "term": "Active",
-        "definition": "Used from Abilities on your turn. A spell spends its cost from the party's {AbilityCurrency} bar; a skill costs no {AbilityCurrency} and recharges over a few turns; an item spends one from its stack.",
+        "definition": "Used from Abilities on your turn. A spell spends its cost in {Life} from the caster; a skill costs no {Life} and recharges over battle time; an item spends one from its stack.",
         "aliases": [
           "Actives"
         ]
@@ -79,12 +79,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1177599528f87a546a9033a51fe8ef52fa4d630a85981f5575c639c4dd55a181",
+      "hash": "sha256:8fc2c8b2b81d1a164d26a32e32dcf5cef62347842361b4ae1d0a88f47acc7677",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Aura",
-        "definition": "The Somnolith gives off Aura, and it imbues people and monsters alike. The Choir's collectors tithe it from every hold, sung up by the Lullaby. Aura is what casts magic; pay too much and you come back Hollow. It is never the battle bar: that is [{AbilityCurrency}].",
+        "definition": "The Somnolith gives off Aura, and it imbues people and monsters alike. The Choir's collectors tithe it from every hold, sung up by the Lullaby. Aura is what casts magic; pay too much and you come back Hollow. In a fight it shows as {Life}: the Somnolith is infused with everything, so Life is the mana.",
         "aliases": []
       }
     },
@@ -623,12 +623,12 @@
       "guid": "01a200eb-72ff-7fee-a810-2bf3d980e6c3",
       "version": 1,
       "source": "prose",
-      "hash": "sha256:8fa07b1ad4c1adb21838dc685460257559d251c6cc669754f11f6ba9c6aedbb0",
+      "hash": "sha256:5b9c644872871d5c3735af97484707b3161e980d272444785f3e65e44b4d40ed",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch",
-        "definition": "A Clutch! is a hero's reward for a really cool moment in battle: a white flash, a \"Clutch!\" call and a burst of bonus {AbilityCurrency} charge, earned at most once per action.",
+        "definition": "A Clutch! is a hero's reward for a really cool moment in battle: a white flash, a \"Clutch!\" call and a burst of bonus {Life}, earned at most once per action.",
         "aliases": [
           "Clutch!"
         ]
@@ -1608,14 +1608,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cb82a436a354b4d5b8efaafcb7008e6874747f3aea9d899c03680253a613c585",
+      "hash": "sha256:e9b064fdddcb55e5a38685350b65e82c758da1dc2182e4d604a1da5d404fef3e",
       "about": [
         "concept-guard"
       ],
       "speakers": [],
       "payload": {
         "term": "{ForfeitTurnForAbilityCurrency}",
-        "definition": "Defends and adds {AbilityCurrency}: ends your turn early with your heroes shielded, and the turn time you didn't use flows into the party's {AbilityCurrency} bar.",
+        "definition": "Defends and draws {Life}: ends your turn early with your heroes shielded, and each hero draws in a little of the Somnolith's power as {Life}, up to half.",
         "aliases": [
           "{ForfeitTurnForAbilityCurrencyThird}",
           "{ForfeitTurnForAbilityCurrencyGerund}",
@@ -2196,14 +2196,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3a57769eb4cd664b7722634ae82f74129b4b11b71b3ae536006cf182ca43d293",
+      "hash": "sha256:83ecb9d873a7b3ef794c9f2342f105fa9d5505cfb173ed52ea775b7b627eb677",
       "about": [
         "concept-passive"
       ],
       "speakers": [],
       "payload": {
         "term": "Passive",
-        "definition": "Always on. A passive never takes a slot, {AbilityCurrency} or a turn.",
+        "definition": "Always on. A passive never takes a slot, {Life} or a turn.",
         "aliases": [
           "Passives"
         ]
@@ -2531,14 +2531,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:987708dd74e934c32bb50a3006e648a4480d70856e6b62dcbfba98b97b93b36f",
+      "hash": "sha256:6cc9ef99db4c1d6474bee912b64403d95585ce007d5fdd9fc15ad1023f29caac",
       "about": [
         "concept-reactive"
       ],
       "speakers": [],
       "payload": {
         "term": "Reactive",
-        "definition": "Goes off by itself when something happens (being hit, an ally falling): no slot, no {AbilityCurrency}, no turn."
+        "definition": "Goes off by itself when something happens (being hit, an ally falling): no slot, no {Life}, no turn."
       }
     },
     "glossary:recipe-ready": {
@@ -2868,12 +2868,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4857c034e565c97211d1167b6d41ad306271921d8788bb6938ceee6bd6e1fd96",
+      "hash": "sha256:11bf64637886eea8e4fc0ecfba12d6b4133ce291bdc0142167f82c4229ac4307",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Slime Glob",
-        "definition": "A glob a slime lobs onto a free tile. Left alone it hatches into a slime; a hero who steps on it squishes it for a little [{AbilityCurrency} charge], and fire burns it away.",
+        "definition": "A glob a slime lobs onto a free tile. Left alone it hatches into a slime; a hero who steps on it squishes it and mends a little {Life}, and fire burns it away.",
         "aliases": [
           "Glob",
           "Globs",
@@ -2924,7 +2924,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:978668bd1cf1fd71afc03b16e6011f3048c8bff5c564fd667129a93211d25b7b",
+      "hash": "sha256:4029154fef4f36928ed94a7ed870effc59696277c98706cfd8e0d1c92a3cdcdf",
       "about": [],
       "speakers": [],
       "payload": {
@@ -2933,7 +2933,7 @@
           "Shard Combo",
           "Magic shard"
         ],
-        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. It stands like a wall: nobody can step onto it, be pushed onto it or see past it. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the combo fills the {AbilityCurrency} bar by half an orb, with a trickle more for each of those supporters. Most shards hold one combo and shatter. A rarer magic shard, commoner deeper in the journey, holds three, empowers harder (75%) and gives twice the {AbilityCurrency}."
+        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. It stands like a wall: nobody can step onto it, be pushed onto it or see past it. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the combo mends each of them a little {Life}. Most shards hold one combo and shatter. A rarer magic shard, commoner deeper in the journey, holds three, empowers harder (75%) and mends twice as much."
       }
     },
     "glossary:soulfire": {
@@ -2977,14 +2977,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:49e993fcfea04ab98e240b7055e53b36b2c828b4d3228c0505f2dcc789542bfc",
+      "hash": "sha256:4e45cbe5b5afb1356b105e92f23f44dd973c2a74936e4b26a7c2e8cd8f22b64c",
       "about": [
         "concept-stagger"
       ],
       "speakers": [],
       "payload": {
         "term": "Stagger",
-        "definition": "A hit on a charging caster that pushes its cast back on the timeline: the attacker's Strength against the caster's Wisdom, which can shrug it off. A cast is never broken, so push it back past your turn, or fell the caster. Each stagger on a foe's cast earns {AbilityCurrency}.",
+        "definition": "A hit on a charging caster that pushes its cast back on the timeline: the attacker's Strength against the caster's Wisdom, which can shrug it off. A cast is never broken, so push it back past your turn, or fell the caster.",
         "aliases": [
           "Staggers",
           "Staggering"
@@ -3484,14 +3484,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7b0c3e5b15cf85ad0d60b5c3067e3b3e5f9d8339f1de7d46128333b3189d50b2",
+      "hash": "sha256:92f67e6499a1961f7821057892d36698e1e8824a940a63f2dc40bae3cb5af3b2",
       "about": [
         "concept-well-rested"
       ],
       "speakers": [],
       "payload": {
         "term": "Well Rested",
-        "definition": "What a night at a settlement's Inn gives the party, until the next nightfall: every battle starts with 100 extra {AbilityCurrency} in the party pool. Resting at a camp heals but never leaves the party Well Rested.",
+        "definition": "What a night at a settlement's Inn gives the party, until the next nightfall: a good night's sleep and a full heart before the road. Resting at a camp heals but never leaves the party Well Rested.",
         "aliases": []
       }
     },
