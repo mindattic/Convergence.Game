@@ -7,7 +7,8 @@ checks:
   * 70 hero classes x 4 = 280 actives, every id on one hero only (rule 1);
   * per hero: exactly 4 rows, >= 3 C-codes, >= 2 distinct C-codes, <= 1 S-code (rules 1-3);
   * across the roster: every C-code >= 3 owning heroes, every element (C3-C8) >= 4 (rule 4);
-  * "seed" and "re-homed" ids exist in abilities.json; "new" ids do not and read <class>_<verb>;
+  * "seed" and "re-homed" ids exist in abilities.json; "new" ids read <class>_<verb> and, once in abilities.json
+    before their hero is applied, are reported as authored and pending (GG-T3569), not failed;
   * each hero's "Retired from this hero" list equals its Skill/Spell actives in classes.json today
     minus its four (until the apply tickets GG-T3512..GG-T3518 rewrite classes.json, after which
     the check reports the hero as applied instead);
@@ -152,6 +153,12 @@ def main():
             bad.append(f"{h}: {len(ss)} S-codes (rule 2)")
         if len(set(cs)) < 2:
             bad.append(f"{h}: fewer than 2 distinct C-codes (rule 3)")
+        # Applied: classes.json already carries exactly this hero's four as its Skill/Spell actives.
+        cls = hero_classes.get(h)
+        actives = [] if cls is None else [x for x in cls.get("Abilities", [])
+                                          if abilities.get(x, {}).get("Kind") in ("Skill", "Spell")]
+        four = {r["id"] for r in rows}
+        applied = cls is not None and set(actives) == four
         for r in rows:
             a = r["id"]
             if a in seen:
@@ -161,8 +168,10 @@ def main():
             kinds[r["new"]] += 1
             if r["new"] == "new":
                 new_by_batch[batch_of[h]].append(a)
-                if a in abilities:
-                    bad.append(f"{h}: {a} marked new but already in abilities.json")
+                # GG-T3569: a new id already in abilities.json is fine - its hero is applied, or the record was
+                # authored ahead of its classes.json apply (e.g. GG-T3567 before GG-T3568): pending, not a failure.
+                if a in abilities and not applied:
+                    notes.append(f"{h}: {a} authored in abilities.json, pending its classes.json apply")
                 if not a.startswith(h + "_"):
                     bad.append(f"{h}: new id {a} is not <class>_<verb> (rule 6)")
             elif r["new"] in ("seed", "re-homed"):
@@ -172,13 +181,9 @@ def main():
                 bad.append(f"{h}: {a} has unknown New? value {r['new']}")
 
         # Retired list vs classes.json today.
-        cls = hero_classes.get(h)
         if cls is None:
             continue
-        actives = [x for x in cls.get("Abilities", [])
-                   if abilities.get(x, {}).get("Kind") in ("Skill", "Spell")]
-        four = {r["id"] for r in rows}
-        if set(actives) == four:
+        if applied:
             notes.append(f"{h}: classes.json already carries its four (applied); retired list not compared")
             continue
         want = sorted(set(actives) - four)

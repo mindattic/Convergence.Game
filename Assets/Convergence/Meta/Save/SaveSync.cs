@@ -117,6 +117,7 @@ namespace Convergence.Meta
             {
                 DropRetiredHeroes(s, c);
                 ConvertCutHeroes(s, c);
+                DropRetiredBarMoves(s, c);
             }
             ReleaseLead(s);
             if (c != null) EnsureVendors(s, c);
@@ -233,6 +234,58 @@ namespace Convergence.Meta
             }
         }
 
+        /// <summary>GG-T3569: the ability roster (docs/ABILITY_ROSTER.md, applied by GG-T3512..GG-T3518) cuts each class's
+        /// Skill/Spell actives in classes.json down to its four, so a saved hero's bar can still hold a move its class no
+        /// longer has. Data-driven, no retired list: a bar ability (never an item) stays when content still has it and it is
+        /// not a Skill or Spell, one of the class's <see cref="ClassDef.Abilities"/>, or taught by a skill board node the
+        /// hero owns (<see cref="HeroBoard.BoardAbilities"/>: a bought node, or the Start path). Anything else leaves the bar,
+        /// and each slot it emptied takes the next class <see cref="ClassDef.DefaultLoadout"/> ability that is not on the bar
+        /// yet (learned if it wasn't), so a hero never loses a slot to a move it can't have. Known is left as it is and so are
+        /// empty slots, item slots and the slot count: the full unlock migration and the 4-slot bar are GG-T3520. Tamed
+        /// heroes keep their bars (an enemy class). Idempotent; never throws.</summary>
+        public static void DropRetiredBarMoves(SaveData s, ContentDb c)
+        {
+            if (s?.Roster == null || c == null) return;
+            foreach (var h in s.Roster)
+            {
+                if (h?.Bar == null || h.Domesticated) continue;
+                var def = h.ClassId == null ? null : c.TryClass(h.ClassId);
+                if (def == null || def.Team != Team.Hero) continue;
+                try
+                {
+                    List<string> board = null;
+                    var emptied = new List<int>();
+                    for (int i = 0; i < h.Bar.Count; i++)
+                    {
+                        var id = h.Bar[i];
+                        if (string.IsNullOrEmpty(id) || id.StartsWith("item:", StringComparison.Ordinal)) continue;
+                        var a = c.TryAbility(id);
+                        if (a != null && ((a.Kind != AbilityKind.Skill && a.Kind != AbilityKind.Spell) || def.Abilities.Contains(id))) continue;
+                        if (a != null && (board ??= HeroBoard.BoardAbilities(c, h)).Contains(id)) continue;
+                        h.Bar[i] = null;
+                        emptied.Add(i);
+                    }
+                    if (emptied.Count == 0) continue;
+                    var refill = def.DefaultLoadout
+                        .Where(e => !string.IsNullOrEmpty(e) && !e.StartsWith("item:", StringComparison.Ordinal) && c.TryAbility(e) != null)
+                        .Distinct().Where(e => !h.Bar.Contains(e)).ToList();
+                    int next = 0;
+                    foreach (int i in emptied)
+                    {
+                        if (next >= refill.Count) break;
+                        var id = refill[next++];
+                        h.Bar[i] = id;
+                        h.Known ??= new List<string>();
+                        if (!h.Known.Contains(id)) h.Known.Add(id);
+                    }
+                    Notes.Add($"hero '{h.ClassId}': {emptied.Count} retired move(s) left the bar, {Math.Min(emptied.Count, refill.Count)} refilled from the class loadout (GG-T3569)");
+                }
+                catch (Exception e)
+                {
+                    Notes.Add($"couldn't tidy hero '{h.ClassId}' bar: {e.Message}");
+                }
+            }
+        }
 
         /// <summary>GG-T1405: tidies the party: each member once, each one a roster hero, no more than the cap (extras step back to the
         /// reserve; no one leaves the roster). Idempotent; never throws.</summary>
