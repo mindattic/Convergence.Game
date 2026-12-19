@@ -306,6 +306,7 @@ namespace Convergence.Core.Content
             {
                 if (!new ValidationRefs(db, problems).RequiredClass(h?.Class, at)) continue;
                 if (h.Weapon != null && db.TryItem(h.Weapon) == null) problems.Add($"{at} {h.Class}: unknown weapon '{h.Weapon}'");
+                else if (h.Weapon != null && db.TryItem(h.Weapon).IsRetiredGear) problems.Add($"{at} {h.Class}: weapon '{h.Weapon}' is retired gear (GG-T3643)");
                 if (h.ArmorSet != null && !db.ArmorSets.ContainsKey(h.ArmorSet)) problems.Add($"{at} {h.Class}: unknown armor set '{h.ArmorSet}'");
                 if (h.ArmorEnchant != null && db.TryArmorEnchant(h.ArmorEnchant) == null) problems.Add($"{at} {h.Class}: unknown armor enchant '{h.ArmorEnchant}'");
                 if (h.TrueWounds < 0) problems.Add($"{at} {h.Class}: negative true wounds");

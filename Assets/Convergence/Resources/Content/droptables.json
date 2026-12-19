@@ -41,13 +41,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_ironwill",
+        "Item": "eq_reaper_boots",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_titan",
+        "Item": "eq_armor_dragonscale",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
@@ -108,19 +108,19 @@
         "Max": 1
       },
       {
-        "Item": "eq_chakram_eclipse",
+        "Item": "eq_dreadwyrm_torso",
         "Chance": 0.04,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_axe_hellforged",
+        "Item": "eq_sanguine_torso",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_tome_ash",
+        "Item": "eq_templar_head",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -138,19 +138,19 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_wyrmheart",
+        "Item": "eq_dreadwyrm_gloves",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_runelord",
+        "Item": "eq_sanguine_head",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_dragon",
+        "Item": "eq_sanguine_boots",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
@@ -235,7 +235,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_warhorn",
+        "Item": "eq_heartwood_head",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -290,13 +290,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_mossheart",
+        "Item": "eq_helm_horned",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_thorn",
+        "Item": "eq_helm_wizard",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -351,7 +351,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_hammer_cyclops",
+        "Item": "eq_onikin_head",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -369,13 +369,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_aegis",
+        "Item": "eq_reaper_boots",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_titan",
+        "Item": "eq_dreadwyrm_boots",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
@@ -460,19 +460,19 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_viper",
+        "Item": "eq_sandstrider_torso",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_venom",
+        "Item": "eq_reaper_gloves",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_sand",
+        "Item": "eq_chitinguard_boots",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -515,25 +515,25 @@
         "Max": 1
       },
       {
-        "Item": "eq_trident_naga",
+        "Item": "eq_fenwalker_torso",
         "Chance": 0.04,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_amulet_viper",
+        "Item": "eq_chitinguard_boots",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_venom",
+        "Item": "eq_reaper_gloves",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_coral",
+        "Item": "eq_chitinguard_gloves",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -594,19 +594,19 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_moonsilver",
+        "Item": "eq_helm_horned",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_bell",
+        "Item": "eq_chitinguard_gloves",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_ghostlight",
+        "Item": "eq_gloves_spellweave",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
@@ -649,13 +649,13 @@
         "Max": 2
       },
       {
-        "Item": "eq_ring_moonsilver",
+        "Item": "eq_gloves_mail",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_wolfking",
+        "Item": "eq_gloves_spellweave",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
@@ -698,7 +698,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_earring_dew",
+        "Item": "eq_gloves_mail",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -747,13 +747,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_wolfking",
+        "Item": "eq_wispweave_torso",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_hunter",
+        "Item": "eq_boots_wind",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -796,7 +796,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_skullstaff_grave",
+        "Item": "eq_fenwalker_torso",
         "Chance": 0.04,
         "Min": 1,
         "Max": 1
@@ -814,7 +814,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_earring_bell",
+        "Item": "eq_cogwright_boots",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -869,13 +869,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_thorn",
+        "Item": "eq_cogwright_boots",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_dew",
+        "Item": "eq_boots_wind",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -912,13 +912,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_knife_bandit",
+        "Item": "eq_chitinguard_torso",
         "Chance": 0.04,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_duelist",
+        "Item": "eq_bonewarden_boots",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -955,13 +955,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_warhorn",
+        "Item": "eq_bonewarden_boots",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_sentinel",
+        "Item": "eq_bonewarden_gloves",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -1010,7 +1010,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_duelist",
+        "Item": "eq_bonewarden_gloves",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -1059,7 +1059,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_earring_fang",
+        "Item": "eq_cogwright_gloves",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -1102,13 +1102,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_sunstone",
+        "Item": "eq_wispweave_torso",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_hunter",
+        "Item": "eq_heartwood_boots",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -1151,13 +1151,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_ember",
+        "Item": "eq_cogwright_gloves",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_sand",
+        "Item": "eq_boots_steel",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -1194,19 +1194,19 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_voidlocket",
+        "Item": "eq_dreadwyrm_gloves",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_scholar",
+        "Item": "eq_heartwood_boots",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_runelord",
+        "Item": "eq_sanguine_torso",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
@@ -1261,13 +1261,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_stormglass",
+        "Item": "eq_heartwood_gloves",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_spark",
+        "Item": "eq_boots_steel",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -1310,25 +1310,25 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_stormglass",
+        "Item": "eq_heartwood_gloves",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_sentinel",
+        "Item": "eq_armor_plate",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_chrono",
+        "Item": "eq_armor_wizard",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_thunder",
+        "Item": "eq_templar_boots",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
@@ -1395,13 +1395,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_earring_coral",
+        "Item": "eq_fenwalker_boots",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_whisper",
+        "Item": "eq_armor_plate",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -1450,7 +1450,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_mossheart",
+        "Item": "eq_armor_wizard",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -1487,7 +1487,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_totem_hag",
+        "Item": "eq_bonewarden_torso",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -1505,13 +1505,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_nightshade",
+        "Item": "eq_templar_gloves",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_scholar",
+        "Item": "eq_frostmaw_boots",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -1548,25 +1548,25 @@
         "Max": 1
       },
       {
-        "Item": "eq_lantern_mistveil",
+        "Item": "eq_cyclopean_head",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_amulet_nightshade",
+        "Item": "eq_wispweave_head",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_whisper",
+        "Item": "eq_frostmaw_boots",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_oracle",
+        "Item": "eq_dreadwyrm_head",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
@@ -1627,7 +1627,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_earring_ash",
+        "Item": "eq_fenwalker_boots",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -1676,25 +1676,25 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_saint",
+        "Item": "eq_fenwalker_gloves",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_amulet_aegis",
+        "Item": "eq_wispweave_head",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_ironwill",
+        "Item": "eq_reaper_head",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_ward",
+        "Item": "eq_frostmaw_gloves",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -1743,19 +1743,19 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_frostheart",
+        "Item": "eq_heartwood_torso",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_frost",
+        "Item": "eq_fenwalker_gloves",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_ward",
+        "Item": "eq_bonewarden_head",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -1798,7 +1798,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_katana_oni",
+        "Item": "eq_porcelain_boots",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -1816,25 +1816,25 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_wyrmheart",
+        "Item": "eq_dreadwyrm_head",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_ember",
+        "Item": "eq_gloves_studded",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_ash",
+        "Item": "eq_helm_steel",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_dragon",
+        "Item": "eq_sanguine_head",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
@@ -1883,13 +1883,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_frostheart",
+        "Item": "eq_heartwood_torso",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_frost",
+        "Item": "eq_gloves_studded",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -1944,25 +1944,25 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_saint",
+        "Item": "eq_helm_steel",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_amulet_reliquary",
+        "Item": "eq_wispweave_boots",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_sunstone",
+        "Item": "eq_wispweave_gloves",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_sanctum",
+        "Item": "eq_reaper_torso",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
@@ -2017,13 +2017,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_spark",
+        "Item": "eq_chitinguard_head",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_thunder",
+        "Item": "eq_wispweave_boots",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
@@ -2066,13 +2066,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_glassheart",
+        "Item": "eq_wispweave_gloves",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_chrono",
+        "Item": "eq_frostmaw_gloves",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -2109,7 +2109,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_totem_phantom",
+        "Item": "eq_templar_torso",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
@@ -2127,19 +2127,19 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_glassheart",
+        "Item": "eq_reaper_boots",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_amulet_voidlocket",
+        "Item": "eq_sanguine_boots",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_ghostlight",
+        "Item": "eq_reaper_gloves",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
@@ -2182,13 +2182,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_scythe_reaper",
+        "Item": "eq_reaper_torso",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_scepter_abyssal",
+        "Item": "eq_dreadwyrm_torso",
         "Chance": 0.008,
         "Min": 1,
         "Max": 1
@@ -2206,19 +2206,19 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_reliquary",
+        "Item": "eq_reaper_gloves",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_eclipse",
+        "Item": "eq_sanguine_gloves",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_oracle",
+        "Item": "eq_armor_dragonscale",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
@@ -2255,13 +2255,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_knife_sanguine",
+        "Item": "eq_templar_head",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_whip_vampire",
+        "Item": "eq_reaper_head",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
@@ -2279,13 +2279,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_bloodpact",
+        "Item": "eq_reaper_boots",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_eclipse",
+        "Item": "eq_sanguine_gloves",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
@@ -2541,7 +2541,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_earring_feather",
+        "Item": "eq_armor_padded",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -2553,13 +2553,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_wand_feather",
+        "Item": "eq_chitinguard_torso",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_scepter_veilwind",
+        "Item": "eq_reaper_torso",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1
@@ -2596,19 +2596,19 @@
         "Max": 2
       },
       {
-        "Item": "eq_amulet_stormglass",
+        "Item": "eq_bonewarden_head",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_sword_shadow",
+        "Item": "eq_templar_head",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_amulet_voidlocket",
+        "Item": "eq_armor_dragonscale",
         "Chance": 0.008,
         "Min": 1,
         "Max": 1
@@ -2663,13 +2663,13 @@
         "Max": 2
       },
       {
-        "Item": "eq_skullstaff_grave",
+        "Item": "eq_cogwright_torso",
         "Chance": 0.06,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_scepter_bone",
+        "Item": "eq_hagbound_head",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -2681,7 +2681,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_nightshade",
+        "Item": "eq_gloves_spellweave",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -2736,25 +2736,25 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_ember",
+        "Item": "eq_chitinguard_head",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_ash",
+        "Item": "eq_cogwright_head",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_bloodstone",
+        "Item": "eq_gloves_spellweave",
         "Chance": 0.008,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_sword_flame",
+        "Item": "eq_reaper_head",
         "Chance": 0.01,
         "Min": 1,
         "Max": 1
@@ -2815,13 +2815,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_sentinel",
+        "Item": "eq_onikin_boots",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_amulet_stormglass",
+        "Item": "eq_onikin_gloves",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
@@ -2894,13 +2894,13 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_frostheart",
+        "Item": "eq_onikin_boots",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_ward",
+        "Item": "eq_onikin_gloves",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
@@ -2961,25 +2961,25 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_saint",
+        "Item": "eq_cogwright_head",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_scholar",
+        "Item": "eq_cyclopean_boots",
         "Chance": 0.03,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_sanctum",
+        "Item": "eq_wispweave_torso",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_amulet_reliquary",
+        "Item": "eq_templar_boots",
         "Chance": 0.008,
         "Min": 1,
         "Max": 1
@@ -3028,7 +3028,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_knuckles_copper",
+        "Item": "eq_bramblehide_torso",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
@@ -3040,7 +3040,7 @@
         "Max": 1
       },
       {
-        "Item": "eq_amulet_warhorn",
+        "Item": "eq_cyclopean_gloves",
         "Chance": 0.015,
         "Min": 1,
         "Max": 1
@@ -3089,19 +3089,19 @@
         "Max": 1
       },
       {
-        "Item": "eq_ring_ember",
+        "Item": "eq_armor_mage",
         "Chance": 0.05,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_earring_fang",
+        "Item": "eq_sandstrider_head",
         "Chance": 0.04,
         "Min": 1,
         "Max": 1
       },
       {
-        "Item": "eq_ring_bloodpact",
+        "Item": "eq_wispweave_torso",
         "Chance": 0.006,
         "Min": 1,
         "Max": 1

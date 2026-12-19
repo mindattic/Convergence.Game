@@ -18,21 +18,21 @@ namespace Convergence.Tests
         // ── Content ─────────────────────────────────────────────────────────────
 
         [Test]
-        public void Twenty_sets_of_five_make_a_hundred_unique_armor_pieces()
+        public void Twenty_sets_of_four_make_eighty_unique_armor_pieces()
         {
             var c = Real;
             Assert.That(c.ArmorSetOrder.Count, Is.EqualTo(20));
             var pieces = c.ArmorSetOrder.SelectMany(s => s.Pieces).ToList();
-            Assert.That(pieces.Count, Is.EqualTo(100));
-            Assert.That(pieces.Distinct().Count(), Is.EqualTo(100), "a piece is listed twice");
-            Assert.That(pieces.Select(id => c.Item(id).Name).Distinct().Count(), Is.EqualTo(100), "two pieces share a name");
+            Assert.That(pieces.Count, Is.EqualTo(80));
+            Assert.That(pieces.Distinct().Count(), Is.EqualTo(80), "a piece is listed twice");
+            Assert.That(pieces.Select(id => c.Item(id).Name).Distinct().Count(), Is.EqualTo(80), "two pieces share a name");
             foreach (var set in c.ArmorSetOrder)
             {
                 var items = set.Pieces.Select(c.Item).ToList();
-                Assert.That(items.Select(i => i.Slot), Is.EquivalentTo(Slots), $"{set.Id} needs one piece per armor slot");
+                Assert.That(items.Select(i => i.Slot), Is.EquivalentTo(GearSlots.Active), $"{set.Id} needs one piece per gear slot");
                 Assert.That(items.All(i => i.ArmorWeight == set.Weight), $"{set.Id} mixes weights");
                 var lines = items.Select(i => ItemStatsKey(i)).Distinct().Count();
-                Assert.That(lines, Is.EqualTo(5), $"{set.Id} has two pieces with the same stat line");
+                Assert.That(lines, Is.EqualTo(4), $"{set.Id} has two pieces with the same stat line");
             }
         }
 
@@ -40,15 +40,15 @@ namespace Convergence.Tests
             $"{i.Stats.Strength},{i.Stats.Vitality},{i.Stats.Agility},{i.Stats.Speed},{i.Stats.Intelligence},{i.Stats.Wisdom},{i.Stats.Luck}";
 
         [Test]
-        public void Every_set_has_a_two_and_a_five_piece_bonus()
+        public void Every_set_has_a_two_and_a_four_piece_bonus()
         {
             foreach (var set in Real.ArmorSetOrder)
             {
-                Assert.That(set.Bonuses.Select(b => b.Pieces), Is.EquivalentTo(new[] { 2, 5 }), set.Id);
-                var five = set.Bonuses.First(b => b.Pieces == 5);
+                Assert.That(set.Bonuses.Select(b => b.Pieces), Is.EquivalentTo(new[] { 2, 4 }), set.Id);
+                var five = set.Bonuses.First(b => b.Pieces == 4);
                 Assert.That(ArmorSets.Describe(five), Is.Not.Empty, set.Id);
                 bool special = five.Resistances.Count > 0 || five.PincerDamageBonus > 0 || five.RegenPerTurn > 0 || five.BattleStartAbilityCurrency100s > 0 || five.StartsProtected;
-                Assert.That(special, $"{set.Id}'s 5-piece bonus should do more than add stats");
+                Assert.That(special, $"{set.Id}'s 4-piece bonus should do more than add stats");
             }
         }
 

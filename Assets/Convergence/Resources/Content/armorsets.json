@@ -7,7 +7,6 @@
     "Pieces": [
       "eq_wayfarer_head",
       "eq_wayfarer_torso",
-      "eq_wayfarer_legs",
       "eq_wayfarer_gloves",
       "eq_wayfarer_boots"
     ],
@@ -19,7 +18,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Agility": 2,
           "Speed": 1
@@ -36,7 +35,6 @@
     "Pieces": [
       "eq_militia_head",
       "eq_militia_torso",
-      "eq_militia_legs",
       "eq_militia_gloves",
       "eq_militia_boots"
     ],
@@ -48,7 +46,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Vitality": 2,
           "Strength": 1
@@ -65,7 +63,6 @@
     "Pieces": [
       "eq_bramblehide_head",
       "eq_bramblehide_torso",
-      "eq_bramblehide_legs",
       "eq_bramblehide_gloves",
       "eq_bramblehide_boots"
     ],
@@ -77,7 +74,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Agility": 2,
           "Luck": 1
@@ -94,7 +91,6 @@
     "Pieces": [
       "eq_gutterscrap_head",
       "eq_gutterscrap_torso",
-      "eq_gutterscrap_legs",
       "eq_gutterscrap_gloves",
       "eq_gutterscrap_boots"
     ],
@@ -106,7 +102,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Strength": 3,
           "Vitality": 1
@@ -123,7 +119,6 @@
     "Pieces": [
       "eq_sandstrider_head",
       "eq_sandstrider_torso",
-      "eq_sandstrider_legs",
       "eq_sandstrider_gloves",
       "eq_sandstrider_boots"
     ],
@@ -135,7 +130,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Agility": 3,
           "Speed": 1
@@ -154,7 +149,6 @@
     "Pieces": [
       "eq_chitinguard_head",
       "eq_chitinguard_torso",
-      "eq_chitinguard_legs",
       "eq_chitinguard_gloves",
       "eq_chitinguard_boots"
     ],
@@ -166,7 +160,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Vitality": 5
         },
@@ -182,7 +176,6 @@
     "Pieces": [
       "eq_cogwright_head",
       "eq_cogwright_torso",
-      "eq_cogwright_legs",
       "eq_cogwright_gloves",
       "eq_cogwright_boots"
     ],
@@ -194,7 +187,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Intelligence": 3,
           "Agility": 2
@@ -214,7 +207,6 @@
     "Pieces": [
       "eq_fenwalker_head",
       "eq_fenwalker_torso",
-      "eq_fenwalker_legs",
       "eq_fenwalker_gloves",
       "eq_fenwalker_boots"
     ],
@@ -226,7 +218,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Wisdom": 4,
           "Vitality": 2
@@ -246,7 +238,6 @@
     "Pieces": [
       "eq_hagbound_head",
       "eq_hagbound_torso",
-      "eq_hagbound_legs",
       "eq_hagbound_gloves",
       "eq_hagbound_boots"
     ],
@@ -258,7 +249,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Intelligence": 4,
           "Wisdom": 2
@@ -278,7 +269,6 @@
     "Pieces": [
       "eq_heartwood_head",
       "eq_heartwood_torso",
-      "eq_heartwood_legs",
       "eq_heartwood_gloves",
       "eq_heartwood_boots"
     ],
@@ -290,7 +280,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Vitality": 4,
           "Wisdom": 2
@@ -307,7 +297,6 @@
     "Pieces": [
       "eq_bonewarden_head",
       "eq_bonewarden_torso",
-      "eq_bonewarden_legs",
       "eq_bonewarden_gloves",
       "eq_bonewarden_boots"
     ],
@@ -319,7 +308,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Vitality": 4,
           "Strength": 2
@@ -338,7 +327,6 @@
     "Pieces": [
       "eq_frostmaw_head",
       "eq_frostmaw_torso",
-      "eq_frostmaw_legs",
       "eq_frostmaw_gloves",
       "eq_frostmaw_boots"
     ],
@@ -350,7 +338,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Vitality": 8
         },
@@ -368,7 +356,6 @@
     "Pieces": [
       "eq_cyclopean_head",
       "eq_cyclopean_torso",
-      "eq_cyclopean_legs",
       "eq_cyclopean_gloves",
       "eq_cyclopean_boots"
     ],
@@ -380,7 +367,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Strength": 5,
           "Vitality": 3
@@ -397,7 +384,6 @@
     "Pieces": [
       "eq_onikin_head",
       "eq_onikin_torso",
-      "eq_onikin_legs",
       "eq_onikin_gloves",
       "eq_onikin_boots"
     ],
@@ -409,7 +395,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Strength": 5,
           "Agility": 3
@@ -429,7 +415,6 @@
     "Pieces": [
       "eq_porcelain_head",
       "eq_porcelain_torso",
-      "eq_porcelain_legs",
       "eq_porcelain_gloves",
       "eq_porcelain_boots"
     ],
@@ -441,7 +426,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Vitality": 8
         },
@@ -457,7 +442,6 @@
     "Pieces": [
       "eq_wispweave_head",
       "eq_wispweave_torso",
-      "eq_wispweave_legs",
       "eq_wispweave_gloves",
       "eq_wispweave_boots"
     ],
@@ -469,7 +453,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Intelligence": 6,
           "Wisdom": 3
@@ -486,7 +470,6 @@
     "Pieces": [
       "eq_templar_head",
       "eq_templar_torso",
-      "eq_templar_legs",
       "eq_templar_gloves",
       "eq_templar_boots"
     ],
@@ -498,7 +481,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Vitality": 6,
           "Wisdom": 4
@@ -518,7 +501,6 @@
     "Pieces": [
       "eq_reaper_head",
       "eq_reaper_torso",
-      "eq_reaper_legs",
       "eq_reaper_gloves",
       "eq_reaper_boots"
     ],
@@ -530,7 +512,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Agility": 7,
           "Luck": 4
@@ -550,7 +532,6 @@
     "Pieces": [
       "eq_sanguine_head",
       "eq_sanguine_torso",
-      "eq_sanguine_legs",
       "eq_sanguine_gloves",
       "eq_sanguine_boots"
     ],
@@ -562,7 +543,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Strength": 7,
           "Vitality": 4
@@ -579,7 +560,6 @@
     "Pieces": [
       "eq_dreadwyrm_head",
       "eq_dreadwyrm_torso",
-      "eq_dreadwyrm_legs",
       "eq_dreadwyrm_gloves",
       "eq_dreadwyrm_boots"
     ],
@@ -591,7 +571,7 @@
         }
       },
       {
-        "Pieces": 5,
+        "Pieces": 4,
         "Stats": {
           "Strength": 8,
           "Vitality": 5

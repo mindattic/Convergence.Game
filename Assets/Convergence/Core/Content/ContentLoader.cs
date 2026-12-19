@@ -204,6 +204,7 @@ namespace Convergence.Core.Content
             EnchantValidator.Validate(db, p);
             DialogueValidator.Validate(db, portraitExists, p);
             ArmorSetValidator.Validate(db, p);
+            RetiredGearValidator.Validate(db, p); // GG-T3643
             EncounterCatalog.Validate(db, p);
             MercenaryContent.Validate(db, p);
             BannerContent.Validate(db, p); // GG-T1418

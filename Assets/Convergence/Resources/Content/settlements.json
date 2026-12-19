@@ -42,8 +42,8 @@
         "Portrait": "courier-female-00",
         "Inventory": [
           "eq_wayfarer_torso",
-          "eq_wayfarer_legs",
-          "eq_sling_leather_plus1"
+          "eq_bramblehide_gloves",
+          "eq_gutterscrap_head"
         ]
       }
     ]
@@ -77,8 +77,8 @@
         "Portrait": "shieldguard-female-00",
         "Inventory": [
           "eq_militia_gloves",
-          "eq_militia_legs",
-          "eq_spear_militia_plus1"
+          "eq_bramblehide_head",
+          "eq_bramblehide_torso"
         ]
       },
       {
@@ -124,8 +124,8 @@
         "Portrait": "warden-female-00",
         "Inventory": [
           "flame_oil",
-          "eq_hatchet_hand_ench_flame",
-          "eq_ring_ember"
+          "eq_cogwright_torso",
+          "eq_helm_wizard"
         ]
       },
       {
@@ -134,9 +134,9 @@
         "Role": "bowyer",
         "Portrait": "tinkerer-male-00",
         "Inventory": [
-          "eq_bow_hunter_plus2",
-          "eq_rod_willow_plus2",
-          "eq_ring_thorn"
+          "eq_gutterscrap_torso",
+          "eq_gutterscrap_gloves",
+          "eq_sandstrider_torso"
         ]
       }
     ]
@@ -172,7 +172,7 @@
         "Role": "lanternwright",
         "Portrait": "monk-female-00",
         "Inventory": [
-          "eq_lantern_mistveil",
+          "eq_cyclopean_head",
           "cons_sleep_dart",
           "hi_ether"
         ]
@@ -183,9 +183,9 @@
         "Role": "swordsmith",
         "Portrait": "sellsword-male-00",
         "Inventory": [
-          "eq_katana_oni",
-          "eq_staff_pilgrim_plus3",
-          "eq_amulet_stormglass"
+          "eq_bonewarden_torso",
+          "eq_hagbound_torso",
+          "eq_heartwood_head"
         ]
       }
     ]
@@ -219,7 +219,7 @@
         "Role": "weaponsmith",
         "Portrait": "tinkerer-female-00",
         "Inventory": [
-          "eq_knife_sandmaw",
+          "eq_onikin_head",
           "eq_chitinguard_torso",
           "eq_chitinguard_head"
         ]
@@ -278,8 +278,8 @@
         "Role": "charm-seller",
         "Portrait": "acolyte-male-00",
         "Inventory": [
-          "eq_totem_hag",
-          "eq_scepter_naga"
+          "eq_porcelain_boots",
+          "eq_cyclopean_boots"
         ]
       }
     ]
@@ -317,7 +317,7 @@
         "Inventory": [
           "eq_frostmaw_torso",
           "eq_frostmaw_head",
-          "eq_glaive_frostbite"
+          "eq_templar_head"
         ]
       },
       {
@@ -326,7 +326,7 @@
         "Role": "fair trader",
         "Portrait": "engineer-female-00",
         "Inventory": [
-          "eq_club_glacier",
+          "eq_reaper_torso",
           "tome_counter_attack"
         ]
       }
@@ -362,8 +362,8 @@
         "Role": "glasscutter",
         "Portrait": "machinist-female-00",
         "Inventory": [
-          "eq_sword_shadow",
-          "eq_scythe_reaper"
+          "eq_reaper_head",
+          "eq_templar_torso"
         ]
       },
       {
@@ -374,7 +374,7 @@
         "Inventory": [
           "tome_lifesteal",
           "tome_thorns",
-          "eq_knife_sanguine"
+          "eq_templar_boots"
         ]
       }
     ]
@@ -409,8 +409,8 @@
         "Role": "tapwright",
         "Portrait": "technician-male-00",
         "Inventory": [
-          "eq_orb_neural",
-          "eq_ring_eclipse"
+          "eq_templar_gloves",
+          "eq_armor_dragonscale"
         ]
       },
       {
@@ -421,7 +421,7 @@
         "Inventory": [
           "tome_double_attack",
           "tome_bolt",
-          "eq_amulet_voidlocket"
+          "eq_dreadwyrm_boots"
         ]
       }
     ]

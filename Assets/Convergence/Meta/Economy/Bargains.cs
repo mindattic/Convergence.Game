@@ -31,8 +31,8 @@ namespace Convergence.Meta
         public const float MinPriceFraction = 0.35f, MaxPriceFraction = 0.60f;
         public const float MinDurabilityFraction = 0.10f, MaxDurabilityFraction = 0.40f;
 
-        private static bool Eligible(ItemDef i) => i.Type == ItemType.Equipment && i.Durability > 0 &&
-            (i.Slot == EquipmentSlot.Weapon || Array.IndexOf(BattleEngine.ArmorSlots, i.Slot) >= 0);
+        /// <summary>GG-T3643: gear for the four slots a hero wears; retired-slot gear is never offered.</summary>
+        private static bool Eligible(ItemDef i) => i.Type == ItemType.Equipment && i.Durability > 0 && Array.IndexOf(GearSlots.Active, i.Slot) >= 0;
 
         /// <summary>
         /// This rotation's stock. Deterministic from <see cref="SaveData.BargainRotation"/> alone, so it
