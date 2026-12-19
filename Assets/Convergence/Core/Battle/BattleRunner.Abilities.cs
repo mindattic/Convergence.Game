@@ -468,7 +468,7 @@ namespace Convergence.Core.Battle
 
         /// <summary>GG-T388: an Echo resolves. It repeats the last Active ability <paramref name="source"/> used, cast by the
         /// echoer from where it stands at the target <see cref="Echo.For"/> chose; a hero echoer pays a copied spell's price from
-        /// the party pool (§3.1.0; a foe's charge copies for free). Nothing to repeat is a miss.</summary>
+        /// the party pool (§3.1.0; a foe's charge copies for free); under <see cref="LifeRules"/> any echoer pays its Life. Nothing to repeat is a miss.</summary>
         private void ResolveEcho(Unit caster, AbilityDef a, Unit source)
         {
             var plan = Echo.For(S, caster, source);
@@ -482,6 +482,11 @@ namespace Convergence.Core.Battle
                 int slot = Echo.PayingSlot(S, caster, copy);
                 S.SetPartyAbilityCurrency(S.PartyAbilityCurrency - points);
                 Emit(new SpellAbilityCurrencySpentEvent { UnitId = caster.Id, Slot = slot, AbilityId = copy.Id, Points = points });
+            }
+            if (LifeRules.CostsLife(copy)) // GG-T3646: under the Life rules the echoer, hero or foe, pays the copied spell's Life
+            {
+                if (!LifeRules.CanPayLife(copy, caster)) { Callout("not-enough-mana", caster.Id); return; }
+                PayResource(caster, copy);
             }
             Callout("echo", caster.Id, ("ability", copy.Name));
             Remember(caster, copy, plan.Value.Anchor);

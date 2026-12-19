@@ -14,6 +14,7 @@ namespace Convergence.Tests
     /// from half, a foe spell costs the foe's own Life as it starts (the life-price float) and the brain skips one whose cost
     /// is not under its current Life; foe CooldownTurns is read only with the team bar on.
     /// </summary>
+    [NonParallelizable] // turns the team bar off, which the rest of the suite plays with on (TestAssemblySetup)
     public class FoeLifeRulesTests
     {
         private bool abilities, bar;

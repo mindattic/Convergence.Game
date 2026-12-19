@@ -18,11 +18,11 @@ namespace Convergence.Core.Battle
     public sealed class BattleRecorder
     {
         /// <summary>The record format's version, written as "schema"; bump it when a field is added.</summary>
-        public const int SchemaVersion = 9;
+        public const int SchemaVersion = 10;
 
-        /// <summary>The battle rules a record was made under. 7 (GG-T3363): the shared-bar economy, its events and fields carry technical names (SharedBar, AbilityCurrency*). 6 (GG-T3339): the action economy is recorded. 5 (GG-T3111): Somnolith shards replace the power sites. 4 (GG-T2141): multi-pick and direction aims. 3 (GG-T1926): one party mana pool (§3.1.0). 2 (GG-T1812):
+        /// <summary>The battle rules a record was made under. 8 (GG-T3627): the team bar is off, skills recharge and spells cost Life. 7 (GG-T3363): the shared-bar economy, its events and fields carry technical names (SharedBar, AbilityCurrency*). 6 (GG-T3339): the action economy is recorded. 5 (GG-T3111): Somnolith shards replace the power sites. 4 (GG-T2141): multi-pick and direction aims. 3 (GG-T1926): one party mana pool (§3.1.0). 2 (GG-T1812):
         /// per-spell mana meters. A record without it was made under the first shared spell bank (1).</summary>
-        public const int RulesVersion = 7;
+        public const int RulesVersion = 8;
         public const string RulesVersionKey = "rulesVersion";
 
         /// <summary>A record made under older rules: shown as it was, never re-simulated (§3.1.0).</summary>
@@ -213,6 +213,7 @@ namespace Convergence.Core.Battle
                     ["w"] = u.W, ["h"] = u.H, ["hp"] = u.Hp, ["maxHp"] = u.MaxHp, ["level"] = u.Level,
                     ["buffs"] = new JArray(u.Buffs.Select(b => new JObject { ["id"] = b.Def.Id, ["remaining"] = b.Remaining })),
                 };
+                if (u.SkillCharge.Count > 0) o["skillCharge"] = JObject.FromObject(new SortedDictionary<string, int>(u.SkillCharge)); // GG-T3646: recharge held, in ticks
                 if (u.IsHero)
                 {
                     o["role"] = u.Def.Role;

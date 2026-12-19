@@ -2,7 +2,10 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
+using Convergence.Core.Bot;
 using Convergence.Core.Content;
+using Convergence.Meta;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using static Convergence.Tests.TestKit;
 
@@ -13,7 +16,9 @@ namespace Convergence.Tests
     /// from half, spells cost their caster's Life and need a cost under current Life, Life comes back from pincers, hits taken,
     /// passives and Focus, and a spell never returns more Life to its party than it cost. Abilities are forced on here
     /// (GG-T3490 ships them off) so the rules are checked as GG-T3524 will play them.
+    /// The suite plays with the bar on (TestAssemblySetup), so this fixture turns it off and runs alone.
     /// </summary>
+    [NonParallelizable]
     public class LifeRulesTests
     {
         private bool abilities, bar;
@@ -45,6 +50,11 @@ namespace Convergence.Tests
             db.Abilities["mend"] = new AbilityDef
             {
                 Id = "mend", Name = "Mend", Kind = AbilityKind.Spell, AbilityCurrencyCost = 2, BaseHeal = 999,
+                Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.AllyOnly,
+            };
+            db.Abilities["encore"] = new AbilityDef
+            {
+                Id = "encore", Name = "Encore", Kind = AbilityKind.Skill, AbilityCurrencyCost = 1, Echoes = true,
                 Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.AllyOnly,
             };
             return db;
@@ -177,5 +187,74 @@ namespace Convergence.Tests
             }, new List<BattleEvent>())), Is.False, "SharedBar is not read");
             Assert.That(TurnRules.CostsWholeBar(s.Content.TryAbility("bash")), Is.False, "the GG-T3493 whole-bar check is skipped");
         }
+
+        /// <summary>GG-T3646: the knight's Encore, charged, copying the cleric's last Mend on the cleric.</summary>
+        private static (BattleState s, Unit k, Unit c) EchoBoard()
+        {
+            var (s, k, c) = Board();
+            k.Bar[0] = new AbilitySlot { AbilityId = "encore" };
+            k.SkillCharge["encore"] = LifeRules.RechargeTicks(s.Content.TryAbility("encore"));
+            c.LastAbilityId = "mend";
+            c.LastAnchor = c.Pos;
+            c.LastTargetUnitId = c.Id;
+            return (s, k, c);
+        }
+
+        [Test]
+        public void An_echo_of_a_spell_costs_the_echoer_that_spells_Life()
+        {
+            var (s, k, c) = EchoBoard();
+            int cost = LifeRules.LifeCostHp(s.Content.TryAbility("mend"), k);
+            Assert.That(cost, Is.GreaterThan(0));
+            var ev = Turn(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = c.Pos });
+            var prices = ev.OfType<DamagedEvent>().Where(d => d.NoteId == "life-price").ToList();
+            Assert.That(prices.Count(d => d.TargetId == k.Id), Is.EqualTo(1), "the echoer pays the copy, once");
+            Assert.That(prices.Single(d => d.TargetId == k.Id).Amount, Is.EqualTo(cost), "the copied Mend's Life cost, at the echoer's max Life");
+            Assert.That(prices.Any(d => d.TargetId == c.Id), Is.False, "the cleric whose Mend was copied pays nothing");
+            Assert.That(ev.OfType<SpellAbilityCurrencySpentEvent>(), Is.Empty, "nothing leaves the party pool");
+        }
+
+        [Test]
+        public void An_echo_the_echoer_cannot_pay_in_Life_is_refused()
+        {
+            var (s, k, c) = EchoBoard();
+            k.Hp = LifeRules.LifeCostHp(s.Content.TryAbility("mend"), k);
+            int hp = k.Hp;
+            var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = c.Pos });
+            Assert.That(ev.OfType<AbilityRefusedEvent>().Any(r => r.CasterId == k.Id && r.Reason == "not-enough-mana"), Is.True);
+            Assert.That(k.Hp, Is.EqualTo(hp), "a refused echo costs nothing");
+            Assert.That(LifeRules.Charged(k, s.Content.TryAbility("encore")), Is.True, "and keeps its charge");
+        }
+
+        [Test]
+        public void A_recorded_battle_replays_with_the_same_skill_charges()
+        {
+            var c = Real;
+            var stage = c.CampaignStages()[0].Id;
+            var setup = BattleFactory.Build(c, Progression.NewGame(c, "Rec"), stage, 5);
+            var opening = new List<BattleEvent>();
+            var s = BattleEngine.Create(c, setup, opening);
+            var rec = new BattleRecorder(s, setup, "bot:greedy", opening);
+            var bot = new HeroBot(5, 0f);
+            for (int i = 0; i < 80 && !s.IsOver; i++) rec.Apply(s, bot.Decide(s));
+            var turns = (JArray)rec.Finish(s)["turns"];
+            Assert.That(turns.Count, Is.GreaterThan(10));
+
+            var replay = BattleEngine.Create(c, BattleFactory.Build(c, Progression.NewGame(c, "Rec"), stage, 5), new List<BattleEvent>());
+            bool charged = false;
+            foreach (var t in turns)
+            {
+                var recorded = Charges((JObject)t["before"]);
+                Assert.That(Charges(BattleRecorder.Snapshot(replay)).ToString(), Is.EqualTo(recorded.ToString()), $"turn {t["index"]}");
+                charged |= recorded.Any(u => u[1].Type == JTokenType.Object);
+                BattleEngine.Apply(replay, CommandCodec.FromJObject((JObject)t["command"]));
+            }
+            Assert.That(charged, Is.True, "the record carries skill charges");
+            Assert.That(Charges(BattleRecorder.Snapshot(replay)).ToString(), Is.EqualTo(Charges(BattleRecorder.Snapshot(s)).ToString()), "the replay ends where the battle did");
+        }
+
+        /// <summary>Each recorded unit's id and its skill charges (null when it tracks none).</summary>
+        private static JArray Charges(JObject snapshot) =>
+            new JArray(((JArray)snapshot["units"]).Select(u => new JArray(u["id"], u["skillCharge"]?.DeepClone() ?? JValue.CreateNull())));
     }
 }

@@ -71,8 +71,9 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>Can <paramref name="caster"/> pay for casting <paramref name="copy"/> as an echo? The pool covers its
-        /// <see cref="Price"/>.</summary>
-        public static bool CanPay(BattleState s, Unit caster, AbilityDef copy) => s.PartyAbilityCurrency >= Price(caster, copy);
+        /// <see cref="Price"/>; under <see cref="LifeRules"/> the echoer has more Life than the copied spell costs (GG-T3646).</summary>
+        public static bool CanPay(BattleState s, Unit caster, AbilityDef copy) =>
+            s.PartyAbilityCurrency >= Price(caster, copy) && (!LifeRules.CostsLife(copy) || LifeRules.CanPayLife(copy, caster));
 
         /// <summary>A legal pick that also reaches somebody (a tile pick must catch a unit).</summary>
         private static bool Valid(BattleState s, AbilityDef a, Unit caster, Coord c) =>
