@@ -10,93 +10,73 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     /// <summary>
-    /// GG-T2431 (owner 2026-12-04, DESIGN_SYSTEM R3 select-then-confirm): select anything on the board, then Info. A tap on
-    /// a hero, foe, neutral, pickup, the Power Amplifier, a queued hazard's tile or a visible region mark picks it (the
-    /// standard white selection outline; picking never acts), and Info opens one kit modal for the pick: a unit's sheet
-    /// with its portrait (a foe gated by what the Bestiary knows), a pickup's definition, the Amplifier's rule, a hazard's
-    /// or mark's rule. The hero-turn clock holds while it is open (§2.0 "looking is free"); Close returns to the same pick.
-    /// With no pick since the last action (or under a coach's steps) Info is Examine mode, as before (GG-T1918).
+    /// GG-T3503 (owner 2026-12-19, GG-T3494): Info mode's modal. The magnifier under the board (<see cref="BuildMagnifier"/>)
+    /// turns Info mode on (the old Examine mode, <see cref="ToggleExamine"/>); while it is on a tap on any tile, blank, trap,
+    /// hero, foe, shard or item, comes here through <see cref="ShowTileInfo"/> and opens one kit modal for that tile; it
+    /// never moves, slides or selects. The select-then-Info pick it replaces (GG-T2431) is retired. The hero-turn clock
+    /// holds while Info mode is on (§2.0 "looking is free") and <see cref="CanCommand"/> stays false, the modal included.
+    /// Closing the modal keeps Info mode on so the next tile can be read straight away; only the magnifier (or Abilities,
+    /// GUARD) turns it off. Until GG-T3504..3506 fill it in, the modal shows the first thing found on the tile (the actor,
+    /// else the ground thing) or, on a blank tile, its terrain.
     /// </summary>
     public sealed partial class BattleScreen
     {
-        private enum InfoKind { None, Unit, Pickup, Amp, Hazard, Mark }
-
-        private InfoKind infoKind;
-        /// <summary>The picked unit's or pickup's id.</summary>
-        private int infoId = -1;
-        /// <summary>The picked hazard's or mark's tile.</summary>
-        private Coord infoTile;
-        /// <summary>The battle's <see cref="BattleResults.ActionsTaken"/> when the pick was made: an action since ends it.</summary>
-        private int infoPickedAt = -1;
         private VisualElement infoModal;
+        /// <summary>The tile an Info-mode press went down on; the release over the same tile reads it (null = none).</summary>
+        private Coord? infoPress;
 
         /// <summary>The Info modal is up: the hero-turn clock holds (<see cref="TickHeroTurn"/>).</summary>
         public bool InfoModalOpen => infoModal != null && infoModal.panel != null;
 
-        /// <summary>Records what a board press landed on as the Info pick; an empty tile clears it.</summary>
-        private void PickInfo(Coord tile, Unit unit)
-        {
-            infoKind = InfoKind.None;
-            infoId = -1;
-            infoPickedAt = State.Results.ActionsTaken;
-            if (unit != null) { infoKind = InfoKind.Unit; infoId = unit.Id; return; }
-            if (State.PickupAt(tile) is Pickup p) { infoKind = InfoKind.Pickup; infoId = p.Id; return; }
-            if (State.Amplifier == tile) { infoKind = InfoKind.Amp; return; }
-            infoTile = tile;
-            if (HazardAt(tile) != null) infoKind = InfoKind.Hazard;
-            else if (RegionBoard.Sees(State.Region?.At(tile), Team.Hero)) infoKind = InfoKind.Mark;
-        }
+        /// <summary>Info mode is on (the magnifier is lit): a board tap reads the tile and never acts.</summary>
+        public bool InfoMode => examining;
 
         private TimelineEntry HazardAt(Coord tile) =>
             State.Timeline.FirstOrDefault(e => e.Kind == TimelineKind.Hazard && e.HazardTiles != null && e.HazardTiles.Contains(tile));
 
-        /// <summary>The live pick's card builder, or null when nothing is picked, the pick is stale (an action since) or it
-        /// is gone from the board (a dead unit, a collected pickup, a spent Amplifier).</summary>
-        private Func<VisualElement, bool> InfoPickCard()
+        /// <summary>GG-T3503: the one entry point for an Info-mode tile tap. Reads the tile into the description panel (the
+        /// coach's steps wait on that, <see cref="ExamineTile"/>) and, outside a coach's steps, opens the tile's modal.
+        /// A no-op with Info mode off, so sliding never reaches it.</summary>
+        public void ShowTileInfo(Coord tile)
         {
-            if (infoKind == InfoKind.None || infoPickedAt != State.Results.ActionsTaken) return null;
-            switch (infoKind)
-            {
-                case InfoKind.Unit:
-                    if (!(State.UnitById(infoId) is Unit u) || !u.Alive) return null;
-                    return b => InfoUnitCard(b, u);
-                case InfoKind.Pickup:
-                    if (!(State.Pickups.FirstOrDefault(x => x.Id == infoId) is Pickup p)) return null;
-                    return b => PickupCard(b, p);
-                case InfoKind.Amp:
-                    return State.Amplifier.HasValue ? AmpCard : (Func<VisualElement, bool>)null;
-                case InfoKind.Hazard:
-                    var he = HazardAt(infoTile);
-                    return he == null ? null : (Func<VisualElement, bool>)(b => BuildHazardCard(b, he));
-                case InfoKind.Mark:
-                    var mark = State.Region?.At(infoTile);
-                    return RegionBoard.Sees(mark, Team.Hero) ? b => MarkCard(b, mark) : (Func<VisualElement, bool>)null;
-            }
-            return null;
+            if (!examining || InfoModalOpen || !BattleState.InBounds(tile)) return;
+            ExamineTile(tile);
+            if (Coach.InSteps) return;
+            OpenTileModal(tile);
         }
 
-        /// <summary>The tile a live board-item pick stands on, for the selection outline (null for a unit pick or none: the
-        /// unit outline is the selected unit's own).</summary>
-        private Coord? InfoTilePick
+        /// <summary>The tile's card for the modal: the unit there (portrait and sheet), else a pickup, the Power Amplifier,
+        /// a Somnolith shard, a queued hazard aimed at it, a visible region mark, else its terrain (GG-T3498).</summary>
+        private Func<VisualElement, bool> TileInfoCard(Coord tile)
         {
-            get
+            if (State.UnitAt(tile) is Unit u && u.Alive)
             {
-                if (infoKind == InfoKind.None || infoKind == InfoKind.Unit || InfoPickCard() == null) return null;
-                if (infoKind == InfoKind.Pickup) return State.Pickups.FirstOrDefault(x => x.Id == infoId)?.At;
-                if (infoKind == InfoKind.Amp) return State.Amplifier;
-                return infoTile;
+                int id = u.Id;
+                return b => State.UnitById(id) is Unit x && x.Alive && InfoUnitCard(b, x);
             }
+            if (State.PickupAt(tile) is Pickup p) return b => PickupCard(b, p);
+            if (State.Amplifier == tile) return AmpCard;
+            if (State.Shards.FirstOrDefault(x => x.At == tile) is Shard sh)
+            {
+                var term = App.Content.TryTerm(sh.Landed ? "somnolith_shard" : "shard_telegraph");
+                if (term != null) return b => InspectCard.Term(b, term);
+            }
+            if (HazardAt(tile) is TimelineEntry he) return b => BuildHazardCard(b, he);
+            var mark = State.Region?.At(tile);
+            if (RegionBoard.Sees(mark, Team.Hero)) return b => MarkCard(b, mark);
+            return b => TerrainCard(b, tile);
         }
 
-        /// <summary>Info with a live pick: opens its modal (true). False leaves Info to Examine mode.</summary>
-        private bool OpenInfoModal()
+        /// <summary>A blank tile: its terrain's name (ui:terrain/&lt;id&gt;) and the empty-tile line.</summary>
+        private bool TerrainCard(VisualElement body, Coord tile) =>
+            InspectCard.Explain(body, null, Convergence.Core.Battle.Terrain.Name(App.Content, State.TerrainAt(tile)), UiText.Get("inspect/terrain"), Palette.Info,
+                UiText.Get("inspect/empty-tile"), Enumerable.Empty<string>());
+
+        /// <summary>Opens the Info modal on <paramref name="tile"/>; false when it can't (one is already up, or nothing built).</summary>
+        private bool OpenTileModal(Coord tile)
         {
-            if (Coach.InSteps || !CanCommand() || InfoModalOpen) return false;
-            var build = InfoPickCard();
-            if (build == null) return false;
-            CancelTargeting();
-            ClearHint();
-            EndBoardInspect();
+            if (InfoModalOpen) return false;
+            var build = TileInfoCard(tile);
             InspectCard.Hide();
             var w = infoModal = Ui.Modal(null, CloseInfoModal, "info-modal");
             w.style.maxHeight = Length.Percent(Ui.SheetHeightPct);
@@ -106,11 +86,10 @@ namespace Convergence.App
             if (!build(scroll.contentContainer)) { CloseInfoModal(); return false; }
             var row = Ui.ModalActions(w);
             RowIcon.IconButton(UiText.Get("battle/close"), RowKind.Close, CloseInfoModal, "btn--primary", row).name = "info-modal-close";
-            App.Audio.Sfx("ui.click");
             return true;
         }
 
-        /// <summary>Closes the Info modal; the pick stays, so Info opens it again.</summary>
+        /// <summary>Closes the Info modal; Info mode stays on for the next tap.</summary>
         private void CloseInfoModal()
         {
             if (infoModal == null) return;

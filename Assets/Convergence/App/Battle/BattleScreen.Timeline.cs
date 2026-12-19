@@ -1102,11 +1102,10 @@ namespace Convergence.App
                 if (iconPulseParts.TryGetValue(kv.Key, out var parts) && parts.sel != null)
                     PickRing(parts.sel, kv.Value, drawn.TryGetValue(kv.Key, out var de) && de.OwnerId == sel);
             if (slotSel != null && timelineSlot != null) PickRing(slotSel, timelineSlot, drawn.TryGetValue(slotEntry, out var sde) && sde.OwnerId == sel);
-            // GG-T2443: a selected unit's outline is drawn on its card; a picked board item keeps the cell outline.
-            bool unitSel = !dragging && InfoTilePick == null && board.Units.TryGetValue(sel, out var sv) && !sv.Dead;
+            // GG-T2443: a selected unit's outline is drawn on its card (GG-T3503 retired the board-item pick's cell outline).
+            bool unitSel = !dragging && board.Units.TryGetValue(sel, out var sv) && !sv.Dead;
             board.SelectUnit(unitSel ? sel : -1, Palette.White);
-            if (!dragging && InfoTilePick is Coord ip) board.SetSelection(ip, 1, 1, Palette.White); // GG-T2431: a picked board item
-            else board.SetSelection(null, 1, 1, Palette.White);
+            board.SetSelection(null, 1, 1, Palette.White);
             // GG-T1948: the selected token stands lifted off its base plate inside the white ring.
             foreach (var kv in board.Units) kv.Value.SetLifted(!dragging && kv.Key == sel && !kv.Value.Dead);
             // GG-T1110: under HeroTimeline the hero whose turn it is wears a hero-blue ring on its tile, the board's half of

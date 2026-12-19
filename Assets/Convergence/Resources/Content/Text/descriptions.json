@@ -31475,6 +31475,34 @@
         "context": "banner when an item is used"
       }
     },
+    "ui:battle/magnifier": {
+      "key": "ui:battle/magnifier",
+      "id": "description-ui-battle-magnifier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:66812ef8f2005ff6da9f84f59bbf55c46a9a1e272a8f602189f36ab0fd6bf236",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Info mode",
+        "context": "battle magnifier button under the board: its name on the long-press card"
+      }
+    },
+    "ui:battle/magnifier-tip": {
+      "key": "ui:battle/magnifier-tip",
+      "id": "description-ui-battle-magnifier-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:37c30a2bb41cd01ade514607492f7d14ebd09ab930c50ad4374fc2e5e6603869",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap to turn Info mode on or off. While it is on, tap any square to see everything on it; nothing moves and the clock stops.",
+        "context": "battle magnifier button: what it does, on the long-press card"
+      }
+    },
     "ui:battle/mana-full-log": {
       "key": "ui:battle/mana-full-log",
       "id": "description-ui-battle-mana-full-log",
@@ -36801,12 +36829,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d16bd8fe31b575f0947392a3a77b15c3324fd304b5ae67ac0bc03baacdc47312",
+      "hash": "sha256:a55a9696654ca3327380d8565686de77206b74aff74287c8e8aa66a4da115663",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tap Info: taps read what they land on, and the clock stops.",
-        "context": "battle coach caption on the Info button"
+        "short": "Tap the magnifier: taps read what they land on, and the clock stops.",
+        "context": "battle coach caption on the magnifier (Info mode) button"
       }
     },
     "ui:coach/tap-tab": {
@@ -43835,6 +43863,20 @@
       "payload": {
         "short": "tap to aim with {name}",
         "context": "slot state part"
+      }
+    },
+    "ui:inspect/terrain": {
+      "key": "ui:inspect/terrain",
+      "id": "description-ui-inspect-terrain",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:09e8c058e641f02e94eb5fc3178d65f6dc8f9405ddf184be78008a8595b46c9d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Terrain",
+        "context": "Info modal: the kind line on a blank square's terrain card"
       }
     },
     "ui:inspect/trust": {

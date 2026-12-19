@@ -33,13 +33,23 @@ namespace Convergence.App
             ClearHint();
             DropAdvice();
             DropRefusal();
-            if (examining) { if (!pressing && !dragging && !OffBoard(evt.localPosition)) ExamineTile(board.TileAt(evt.localPosition)); return; }
+            // GG-T3503: Info mode (the magnifier) owns every board tap: the release over the same tile reads it
+            // (ShowTileInfo), never a move, slide or selection. Off, this line is skipped and the press is as it always was.
+            if (examining)
+            {
+                if (!pressing && !dragging && activePointerId < 0 && !InfoModalOpen && !OffBoard(evt.localPosition))
+                {
+                    activePointerId = evt.pointerId;
+                    infoPress = board.TileAt(evt.localPosition);
+                    board.Root.CapturePointer(evt.pointerId);
+                }
+                return;
+            }
             if (!CanCommand() || pressing || activePointerId >= 0) return; // a second finger never starts a press over the first's
             if (orderAim != null) { if (!OffBoard(evt.localPosition)) OrderTap(board.TileAt(evt.localPosition)); return; } // §9.2.2: an order's target
             activePointerId = evt.pointerId;
             var tile = board.TileAt(evt.localPosition);
             var unit = State.UnitAt(tile);
-            if (TargetingSlot < 0) PickInfo(tile, unit); // GG-T2431: what Info opens; the press still does what it did
             // GG-T1977: with a hero selected, an empty tile is a tap-to-move pick, taken on the release over it.
             if (tapMoveTile != tile) ClearTapMove();
             if (unit == null && TapMoveAllowed(tile))
@@ -191,6 +201,13 @@ namespace Convergence.App
             activePointerId = -1;
             bool wasPressing = pressing;
             if (board.Root.HasPointerCapture(evt.pointerId)) board.Root.ReleasePointer(evt.pointerId);
+            if (infoPress.HasValue) // GG-T3503: an Info-mode tap, read on the release over the tile it went down on
+            {
+                var read = infoPress.Value;
+                infoPress = null;
+                if (!OffBoard(evt.localPosition) && board.TileAt(evt.localPosition) == read) ShowTileInfo(read);
+                return;
+            }
             if (tapMovePress.HasValue)
             {
                 var picked = tapMovePress.Value;
@@ -271,6 +288,7 @@ namespace Convergence.App
             EndBoardInspect();
             pressing = false;
             tapMovePress = null;
+            infoPress = null;
             activePointerId = -1;
         }
 

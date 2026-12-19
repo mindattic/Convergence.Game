@@ -229,14 +229,15 @@ namespace Convergence.App
             SyncAll();
         }
 
-        /// <summary>The action row (named "abilitybar") under the board: Abilities, Info, GUARD (§9.0, GG-T1921).</summary>
+        /// <summary>The action row (named "abilitybar") under the board: Abilities, GUARD (§9.0, GG-T1921; GG-T3503 moved Info
+        /// to the magnifier).</summary>
         private VisualElement abilityBar;
         /// <summary>The host of the party mana bar (GG-T1928): a thin full-width strip above the action row.</summary>
         private VisualElement partyAbilityCurrencyHost;
         /// <summary>The party's one mana bar (§3.1.0), filled by <see cref="SyncPartyAbilityCurrency"/>.</summary>
         private PartyAbilityCurrencyBar partyAbilityCurrencyBar;
-        /// <summary>Row 4's host (GG-T3500), named "magnifier-row": right-aligned (its children sit at the right end) and empty
-        /// for now; GG-T3503 adds the magnifier. It takes no input itself, so its empty width never swallows a tap.</summary>
+        /// <summary>Row 4's host (GG-T3500), named "magnifier-row": right-aligned, it holds the magnifier (GG-T3503,
+        /// <see cref="BuildMagnifier"/>). It takes no input itself, so its empty width never swallows a tap.</summary>
         private VisualElement magnifierRow;
         /// <summary>A hero's bar slots, which the tutorial and automation still address by index (<see cref="TapSlot"/>).</summary>
         private const int BarSlots = Progression.MaxBarSlots;
@@ -299,25 +300,67 @@ namespace Convergence.App
             var bar = abilityBar = Ui.El("row", root);
             bar.name = "abilitybar";
             bar.style.position = Position.Absolute;
-            // GG-T1921 (owner 2026-11-28, §9.0): three big thumb buttons share the row evenly, Abilities, Info, GUARD; even
+            // GG-T1921 (owner 2026-11-28, §9.0): big thumb buttons share the row evenly, Abilities and GUARD (GG-T3503: Info is
+            // the magnifier now); even
             // gutters on the space scale, and the cells, not the gaps, take a wider stage (POL-C1/C8). Laid out by
             // LayoutAbilityBar.
             bar.style.top = BarTop; bar.style.height = BarHeight; // left/right: ApplyStageLayout (the HUD column)
             bar.style.justifyContent = Justify.FlexStart;
             BuildAbilitiesCell(bar);
-            BuildInfoCell(bar);
             BuildForfeitTurnForAbilityCurrencyCell(bar);
+            BuildMagnifier(mag);
             if (!BattleConfig.AbilitiesEnabled) abilitiesButton.style.display = strip.style.display = DisplayStyle.None; // GG-T3490
         }
 
-        /// <summary>The Info cell (GG-T1918): a tap toggles Examine mode (<see cref="ToggleExamine"/>); gold-edged while on.</summary>
-        private void BuildInfoCell(VisualElement bar)
+        /// <summary>The magnifier glyph's ring and handle, tinted by <see cref="TintMagnifier"/>.</summary>
+        private VisualElement magnifierRing, magnifierHandle;
+
+        /// <summary>GG-T3503 (owner 2026-12-19): the magnifier, one square tap target at the right end of the magnifier row
+        /// under the board, named "magnifier" for the coach and automation. A tap toggles Info mode (<see cref="ToggleExamine"/>:
+        /// board taps then read a tile, <see cref="ShowTileInfo"/>); a long-press reads what it does. Lit while on
+        /// (<see cref="SyncInfoButton"/>). It replaces the action row's Info cell; no art in UI/Icons is a magnifier, so the
+        /// glyph is drawn: a ring and a handle at 45 degrees.</summary>
+        private void BuildMagnifier(VisualElement row)
         {
-            var cell = infoButton = HudCell(bar);
-            cell.name = "info";
-            Ui.Pressable(cell);
-            CellFace(cell, cell.KindIcon(RowKind.Eye, Art.UiIcon("battle-info")), UiText.Get("battle/info"));
-            cell.RegisterCallback<ClickEvent>(_ => ToggleExamine());
+            var b = infoButton = Ui.El("col center", row);
+            b.name = "magnifier";
+            b.style.width = b.style.height = MagnifierRowHeight;
+            b.style.flexShrink = 0;
+            Ui.Round(b, Radius.R18);
+            b.style.borderTopWidth = b.style.borderBottomWidth = b.style.borderLeftWidth = b.style.borderRightWidth = 4;
+            b.style.backgroundImage = new StyleBackground(Art.Window);
+            Ui.Pressable(b);
+            float lens = MagnifierRowHeight * 0.42f, stroke = Mathf.Max(3f, lens * 0.14f);
+            var glyph = new VisualElement { name = "magnifier-glyph", pickingMode = PickingMode.Ignore };
+            glyph.style.width = glyph.style.height = lens * 1.5f;
+            b.Add(glyph);
+            var ring = magnifierRing = new VisualElement { name = "magnifier-ring", pickingMode = PickingMode.Ignore };
+            ring.style.position = Position.Absolute;
+            ring.style.left = ring.style.top = Space.S0;
+            ring.style.width = ring.style.height = lens;
+            Ui.Round(ring, Length.Percent(50));
+            ring.style.borderTopWidth = ring.style.borderBottomWidth = ring.style.borderLeftWidth = ring.style.borderRightWidth = stroke;
+            glyph.Add(ring);
+            var handle = magnifierHandle = new VisualElement { name = "magnifier-handle", pickingMode = PickingMode.Ignore };
+            handle.style.position = Position.Absolute;
+            handle.style.width = lens * 0.62f; handle.style.height = stroke * 1.4f;
+            handle.style.left = lens * 0.78f; handle.style.top = lens * 0.92f;
+            handle.style.transformOrigin = new TransformOrigin(0, Length.Percent(50));
+            handle.style.rotate = new Rotate(45f);
+            Ui.Round(handle, stroke);
+            glyph.Add(handle);
+            b.RegisterCallback<ClickEvent>(_ => ToggleExamine());
+            // A long-press reads it (the tap already toggles); its words are Prose's (ui:battle/magnifier, -tip).
+            Ui.TapTip(b, body => InspectCard.Explain(body, null, UiText.Get("battle/magnifier"), UiText.Get("battle/info"), Palette.Info,
+                UiText.Get("battle/magnifier-tip"), Enumerable.Empty<string>()), acts: true);
+            SyncInfoButton();
+        }
+
+        private void TintMagnifier(Color c)
+        {
+            if (magnifierRing != null)
+                magnifierRing.style.borderTopColor = magnifierRing.style.borderBottomColor = magnifierRing.style.borderLeftColor = magnifierRing.style.borderRightColor = c;
+            if (magnifierHandle != null) magnifierHandle.style.backgroundColor = c;
         }
 
         /// <summary>The GUARD cell for <see cref="SyncForfeitTurnForAbilityCurrencyCall"/>'s gold call and Guard's mana motes (<see cref="MintFrom"/>).</summary>

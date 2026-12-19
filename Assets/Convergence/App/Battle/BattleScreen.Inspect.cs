@@ -204,11 +204,11 @@ namespace Convergence.App
             return examining;
         }
 
-        /// <summary>The Info button: opens Examine mode, or closes it when it is already on.</summary>
+        /// <summary>The magnifier (GG-T3503; the Info cell before it): turns Info mode (Examine mode) on, or off when it is
+        /// already on.</summary>
         private void ToggleExamine()
         {
             if (examining) { ExitExamine(); App.Audio.Sfx("ui.cancel"); return; }
-            if (OpenInfoModal()) return; // GG-T2431: with a board pick, Info opens its modal instead
             if (ended || State.IsOver || dragging || Paused) { App.Audio.Sfx("ui.error"); return; }
             CancelTargeting();
             ClearTapMove();
@@ -246,11 +246,15 @@ namespace Convergence.App
             SyncPanel();
         }
 
+        /// <summary>The magnifier's on state (GG-T3503): a gold edge and a gold glyph on an Info-tinted face while Info mode
+        /// is on; the plain window face and a pewter glyph while it is off.</summary>
         private void SyncInfoButton()
         {
             if (infoButton == null) return;
             var edge = examining ? new StyleColor(Palette.Gold) : new StyleColor(StyleKeyword.Null);
             infoButton.style.borderTopColor = infoButton.style.borderBottomColor = infoButton.style.borderLeftColor = infoButton.style.borderRightColor = edge;
+            infoButton.style.backgroundColor = examining ? new StyleColor(Palette.Info.WithA(0.35f)) : new StyleColor(StyleKeyword.Null);
+            TintMagnifier(examining ? Palette.Gold : Palette.PewterLight);
         }
 
         /// <summary>An examine tap on the board: the unit there (its sheet, gated by the Bestiary), else a pickup, else a
