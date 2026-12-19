@@ -131,7 +131,13 @@ Gaps for GG-T3522 (enemy counter tags), GG-T3523 (counter stages) and the batch 
    answered only by damage (S3) or Arcane/element reach. `duskmimic` and `mockingecho` copy or haste
    and have no specific counter.
 9. **Burrowing.** `scorpion_burrow` makes the scorpion untargetable; area hits on its marked tile
-   are the only answer and no active says so on its card.
+   are the only answer and no active says so on its card. Hero half closed (5.7):
+   `hexstalker_flare_shot`'s `RevealTiles` forces a burrowed foe up early.
+10. **Ranged dispel reaches only Protection and Ward.** Found in 5.1. Ranged `marked` (its `Cancels`)
+   takes Protection and Ward off; Empowered, Regen and Blurred come off only through an adjacent
+   `StealsBoon`, so a Regen or Empowered supporter behind its line (templars, `cultist03`) can only be
+   dispelled in melee. Answered in 5.4 by `redmage_dispel` (`StealsBoon` at range 3) if GG-T3515
+   lets `SwipeBoon.Can` honour `MaxRange`.
 
 ## 3. Shared actives: one owner each
 
@@ -204,7 +210,7 @@ unique actives there.
 | 44 | `berserker_lastmanswinging` | Skill | 4 | *retired* | S3 | Copy of wildswing with a low-HP twist |
 | 45 | `berserker_wildswing` | Skill | 4 | **barbarian** | S3 | All-around swing is the Barbarian's brute-force answer to swarms |
 | 46 | `combobrawler_onetwoflurry` | Skill | 4 | **pugilist** | S3 | The boxer's combo engine; Pugilist has no unique |
-| 47 | `combobrawler_openingjab` | Skill | 4 | **pugilist** | S3 | Sets up onetwoflurry; the two together are the Pugilist's chain |
+| 47 | `combobrawler_openingjab` | Skill | 4 | *retired* (5.4) | S3 | Part 1 gave it to the Pugilist; batch 4 dropped it to keep rule 2 (the weaker half of onetwoflurry) |
 | 48 | `fieldeng_patch` | Skill | 4 | **engineer** | C1 | Patch kit cleanse: a third poison answer in a tech party |
 | 49 | `meditate` | Skill | 4 | **monk** | S2 | Stilled breath for Aura is the Monk |
 | 50 | `primalpack_challenge` | Skill | 4 | **bluelion** | C16 | The lion's roar taunt; the beast-side tank |
@@ -307,7 +313,7 @@ serve a counter (mark it retired in its section); it may not move it to another 
 | pandagirl | `pandagirl_slam` | - | 1 |
 | prizefighter | `second_wind` | `combobrawler_knockoutcombo` | 2 |
 | pugilist | - | `combobrawler_onetwoflurry`, `combobrawler_openingjab` | 2 |
-| raider | `raider_plunder` | `mug` | 2 |
+| raider | `raider_plunder` (*retired*, 5.4: a single-target copy of `mug`) | `mug` | 2 |
 | redmage | `firewall` | `fireball`, `spellblade_overchannel` | 3 |
 | redninja | `flame_lance` | - | 1 |
 | ripper | `ripper_flay` | `opportunist_collect_the_debt` | 2 |
@@ -1386,3 +1392,171 @@ Retired from this hero: `heal`, `mass_heal`, `antidote`, `regen`, `silence`, `qu
 - New `whitewitch_blizzard`: "Blizzard"; Spell; Ice; PickTile, Diamond radius 2, EnemyOnly; BaseDamage 6 + ApplyBuff `slowed`.
 
 Retired from this hero: `heal`, `mass_heal`, `antidote`, `regen`, `rejuvenate`, `silence`, `quicken`, `sleep`, `charge_fireball`, `hexmenders_thornedhex`, `hexmenders_harmintohope`, `hexmenders_mirrorcurse`.
+
+## 5.7 Batch 7
+
+GG-T3511. Same conventions as 5.1: 40 rows, 26 seed actives kept, 14 new, none re-homed. Batch-local
+calls: the Tactician drops `echo_encore` (it repeats an ally's action and answers no threat; the
+Tactician's four seeds plus a Blind need the slot) and it is retired from heroes; `herald_lifegift`
+is coded C1 because the apply ticket adds `RemovesDebuffs` (an existing field, as 5.5 did for
+`skirmishmenders_coveringwithdrawal`), so the Herald keeps both seeds under rule 2 (`regen` is its
+one S-code). Hex Warden and Warden keep their four seeds unchanged. Names in quotes are Prose name
+ideas only; GG-T3518 authors names, descriptions and card text in Prose and sets numbers in a test
+room.
+
+**What this batch adds to the thin themes.** As asked after 5.6, it leans on C17, C6 and C7 and adds
+no new C10, C11, C12 or C15 active (the C15 and C10 rows here are all seeds). C17 Blind gets seven
+hero owners (Wild Child, Yellow Ninja, Hex Stalker, Monster Tamer, Druid Brawler, Herald,
+Tactician): crit-supporter and berserker stages now have the widest choice of any element-free
+theme. C6 Holy gets three (Hex Stalker, Druid Brawler, Herald) for the 20 Holy-weak Undead. C7 Dark
+gets three (Hex Sniper, Hex Warden, Monster Tamer) for cultists. C5 Lightning gets two (Wild Child,
+Yellow Ninja).
+
+**Gaps.** Gap 9 (burrowing), the hero half: `hexstalker_flare_shot`'s `RevealTiles` already forces
+a burrowed foe up early (`BattleRunner.Burrow`), so the Hex Stalker is the prepared answer to the
+burrowing scorpion and the card says so; GG-T3534 can close on that or keep the rule half. No new gap
+found.
+
+**Engine checks for GG-T3518.** `RemovesDebuffs` added to `herald_lifegift` (a heal Skill with a
+LifeCost) is a new pairing to confirm. `blinded` from a Holy Spell (`herald_dazzle`) and from a
+damage-free PickTile Skill (`tactician_smoke_signal`) are new pairings. `ward` on Self from a Skill
+(`druidbrawler_barkskin`) extends the `last_stand` pairing. No new engine effect.
+
+**Owner counts after batches 1-7, the finished roster** (hero owners, from the rule-check script:
+70 heroes, 280 rows, every id unique): C1 14, C2 14, C3 10, C4 11, C5 11, C6 12, C7 12, C8 11, C9 12,
+C10 18, C11 17, C12 17, C13 13, C14 14, C15 23, C16 14, C17 16; S1 11, S2 6, S3 10. Every C-code has
+at least ten owners and every element (C3-C8) at least ten (rule 4). C15 rose by six through seeds
+only (`sprint`, `pinning_shot`, `trapper_pitfall_volley`, `tame`, `druidbrawler_rootbreaker`,
+`slow`/`tactician_countermarch`).
+
+### wildchild - flier, hunter-backline and Wet stages: a bramble snare from range, the den mother's ward, a blinding pollen cloud, and a storm call
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `wildchild_bramblesnare` | seed | C14 | Fliers and kiters rooted at range: bat, vulture, harpy01-03, hag, chronomancer | Everyday tool |
+| 2 | `primalpack_denmother` | seed | C2 | Big single blows (cyclops, oni, minotaur04) on a hunted ally: healed and Warded | Staple owned by Wild Child |
+| 3 | `wildchild_pollen_cloud` | new | C17 | Crit supporters and Berserker brains (cyclops, oni, werewolf00, greymane) in a 3x3 at three tiles, Blinded | Blind area |
+| 4 | `wildchild_stormcall` | new | C5 | harpies, minotaurs, heavy troopers, Aquatic and Wet foes (x1.5) at any range | Slot 4: Lightning reach |
+
+- New `wildchild_pollen_cloud`: "Pollen Cloud"; Skill; Physical; PickTile, Square radius 1, MaxRange 3, EnemyOnly; BaseDamage 4 + ApplyBuff `blinded`.
+- New `wildchild_stormcall`: "Storm Call"; Spell; Lightning; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 12.
+
+Retired from this hero: `quicken`, `slow`, `war_cry`, `silence`, `regen`, `rejuvenate`, `frost`, `antidote`, `wildchild_howl`, `primalpack_challenge`, `primalpack_rally`.
+
+### yellowninja - hazard, crit and Wet stages: the sprint, a teleport over hazard ground, a flash bomb, and a thunder fang
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `sprint` | seed | C15 | Skirmisher and Hopper brains outpaced: the ninja acts sooner | Everyday tool |
+| 2 | `teleport` | seed | C13 | Mire, quicksand, slime trail, cracking floor and death marks: steps to any free tile | Staple owned by Yellow Ninja |
+| 3 | `yellowninja_flash_bomb` | new | C17 | Crit supporters and Berserker brains in a cross at three tiles, Blinded | Blind throw |
+| 4 | `yellowninja_thunder_fang` | new | C5 | harpies, minotaurs, heavy troopers, Aquatic and Wet foes (x1.5) adjacent, two hits | Slot 4: Lightning blade |
+
+- New `yellowninja_flash_bomb`: "Flash Bomb"; Skill; Physical; PickTile, Cross radius 1, MaxRange 3, EnemyOnly; BaseDamage 4 + ApplyBuff `blinded`.
+- New `yellowninja_thunder_fang`: "Thunder Fang"; Skill; Lightning; PickActor, SingleActor, EnemyOnly, AdjacentOnly; Hits 2, BaseDamage 6.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `quicken`, `ninja_fang`, `shadowstep_fade_step`, `shadowstep_smoke_veil`, `shadowstep_vanishing_cut`.
+
+### hexsniper - flier, charger and cultist stages: the quick shot, a pinning shot, a hex round, and the execution shot
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `ranged_quickshot` | seed | C14 | Fliers and kiters at any range: bat, flyingmonkey, vulture, harpy01-03, hag, lich | Everyday tool: staple owned by Hex Sniper |
+| 2 | `pinning_shot` | seed | C15 | A charging foe's turn pushed back from range: captain, templar, hag, infernalist02/03 | Staple owned by Hex Sniper |
+| 3 | `hexsniper_hex_round` | new | C7 | cultist01-03 (Dark x1.5) at any range | Dark reach |
+| 4 | `marksman_execution_shot` | seed | S3 | none in particular (one huge shot) | Slot 4: the one S-code |
+
+- New `hexsniper_hex_round`: "Hex Round"; Skill; Dark; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 12.
+
+Retired from this hero: `ranged_calledshot`, `ranged_suppressingfire`, `hex_shot`, `skirmisher_retreat_shot`.
+
+### hexwarden - kiter, cultist and caster stages: the grappling hook, a hex shot, a pitfall volley, and a snare net
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `grappling_hook` | seed | C14 | Kiters and fliers dragged three tiles into a pincer: hag, chronomancer, harpy02/03, lich | Everyday tool: staple owned by Hex Warden |
+| 2 | `hex_shot` | seed | C7 | cultist01-03 (Dark x1.5), Slowed | Staple owned by Hex Warden |
+| 3 | `trapper_pitfall_volley` | seed | C15 | Hopper and Skirmisher packs (frog, rabbit, wildgoat, fox) Slowed in a 3x3 | Area slow |
+| 4 | `trapper_snare_net` | seed | C10 | Casters in a cross: hag, cultists, shardcaller, stormcaller (fair chance of Silenced) | Slot 4: silence net |
+
+Retired from this hero: `ranged_quickshot`, `ranged_calledshot`, `ranged_suppressingfire`, `pinning_shot`.
+
+### hexstalker - flier, berserker, burrower and undead stages: a retreat shot, suppressing fire, the flare, and a dawn arrow
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `skirmisher_retreat_shot` | seed | C14 | Fliers and kiters shot while the stalker steps back from a hunter | Everyday tool: staple owned by Hex Stalker |
+| 2 | `ranged_suppressingfire` | seed | C17 | Crit supporters and Berserker brains down a column (fair chance of Blinded) | Staple owned by Hex Stalker |
+| 3 | `hexstalker_flare_shot` | seed | C14 | Burrowed scorpion forced up early; hidden marks of Ambusher and death-mark foes shown for good | Closes gap 9's hero half |
+| 4 | `hexstalker_dawn_arrow` | new | C6 | The 20 Undead (Holy x1.5; lich x1.75), voidsentinel at any range | Slot 4: Holy reach |
+
+- New `hexstalker_dawn_arrow`: "Dawn Arrow"; Skill; Holy; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 12.
+
+Retired from this hero: `ranged_quickshot`, `ranged_calledshot`, `hex_shot`, `pinning_shot`.
+
+### monstertamer - berserker, big-HP and cultist stages: the howl, a venom fang, a shadow hound, and the tame
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `wildchild_howl` | seed | C17 | Crit supporters and Berserker brains around the tamer, Blinded | Everyday tool: staple owned by Monster Tamer |
+| 2 | `monstertamer_venom_fang` | new | C9 | Big-HP foes adjacent: cyclops, oni, mountaintroll, minotaur, yeti, greymane | Not on constructs, golems, cyber zombies |
+| 3 | `monstertamer_shadow_hound` | new | C7 | cultist01-03 (Dark x1.5) at three tiles | Dark reach |
+| 4 | `tame` | seed | C15 | A brute or beast turned to the party's side for a few turns | Slot 4: the tamer's signature |
+
+- New `monstertamer_venom_fang`: "Venom Fang"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + ApplyBuff `poisoned`.
+- New `monstertamer_shadow_hound`: "Shadow Hound"; Skill; Dark; PickActor, SingleActor, EnemyOnly, MaxRange 3; BaseDamage 12.
+
+Retired from this hero: `primalpack_challenge`, `regen`, `quicken`, `antidote`.
+
+### druidbrawler - runner, berserker, big-blow and undead stages: the rootbreaker, a spore slam, bark skin, and a sun fist
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `druidbrawler_rootbreaker` | seed | C15 | Skirmisher and Hopper brains Rooted; pays off on a Slowed or Rooted foe | Everyday tool |
+| 2 | `druidbrawler_spore_slam` | new | C17 | A crit supporter or Berserker (cyclops, oni, werewolf00, minotaur04) adjacent, Blinded | Blind blow |
+| 3 | `druidbrawler_barkskin` | new | C2 | Big single blows and charges aimed at the brawler: Warded | Self ward |
+| 4 | `druidbrawler_sun_fist` | new | C6 | The 20 Undead (Holy x1.5; lich x1.75), voidsentinel adjacent | Slot 4: Holy fist |
+
+- New `druidbrawler_spore_slam`: "Spore Slam"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + ApplyBuff `blinded`.
+- New `druidbrawler_barkskin`: "Barkskin"; Skill; none; Self, Auto; ApplyBuff `ward`.
+- New `druidbrawler_sun_fist`: "Sun Fist"; Skill; Holy; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 14.
+
+Retired from this hero: `cleave`, `primalpack_challenge`, `tempoweave_stumble`, `wildchild_howl`.
+
+### herald - poison, crit and undead stages: the regen, the life gift, a dazzling proclamation, and the clarion
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `regen` | seed | S1 | none in particular (heal over time) | Everyday tool: staple owned by Herald, the one S-code |
+| 2 | `herald_lifegift` | seed | C1 | Poison, blind, silence on one ally (frog, toad00, naga00, ganger, phantom): healed and cleansed | Apply ticket adds `RemovesDebuffs` |
+| 3 | `herald_dazzle` | new | C17 | Crit supporters and Berserker brains in a cross at three tiles, Blinded | Holy blind |
+| 4 | `herald_clarion` | new | C6 | Undead swarms (undead, ghost, skelepede, wraithknight; Holy x1.5) in a wide diamond around the herald | Slot 4: Holy area |
+
+- New `herald_dazzle`: "Dazzle"; Spell; Holy; PickTile, Cross radius 1, MaxRange 3, EnemyOnly; BaseDamage 4 + ApplyBuff `blinded`.
+- New `herald_clarion`: "Clarion"; Spell; Holy; Auto, Diamond radius 2 around the caster, EnemyOnly; BaseDamage 8.
+
+Retired from this hero: `heal`, `mass_heal`, `antidote`, `rejuvenate`, `silence`, `quicken`, `sleep`, `skirmishmenders_guardiansrush`, `skirmishmenders_flowingcurrent`, `skirmishmenders_coveringwithdrawal`.
+
+### tactician - ailment, tempo and crit stages: the swap, the slow, a smoke signal, and the countermarch
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `tempoweave_swap` | seed | C1 | An ailing ally swapped clear and cleansed (poison, blind, root, slow) | Everyday tool: staple owned by Tactician |
+| 2 | `slow` | seed | C15 | Haste supporters and Skirmisher brains Slowed down a row | Staple owned by Tactician |
+| 3 | `tactician_smoke_signal` | new | C17 | Crit supporters and Berserker brains in a 3x3 at three tiles, Blinded (no damage) | Covers an advance |
+| 4 | `tactician_countermarch` | seed | C15 | A charging foe's turn swapped behind an ally's: captain, hag, lich, demonlord | Slot 4: turn swap |
+
+- New `tactician_smoke_signal`: "Smoke Signal"; Skill; none; PickTile, Square radius 1, MaxRange 3, EnemyOnly; ApplyBuff `blinded`.
+
+Retired from this hero: `quicken`, `war_cry`, `silence`, `regen`, `rejuvenate`, `antidote`, `disrupt`, `echo_encore`, `tempoweave_shortcut`, `tempoweave_stumble`.
+
+### warden - backline-hunter, ailment, pull and big-blow stages: stand guard, the reveille, an anchor stance, and the lantern
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `warden_stand_guard` | seed | C16 | Squishy, Weakest and Stalker hunters meet a guarded ally | Everyday tool |
+| 2 | `warden_reveille` | seed | C1 | Sleep, slow, poison, blind on one ally: cleansed and hastened (capling, slime, frog, ganger) | Wake-up call |
+| 3 | `warden_anchorstance` | seed | C13 | anchorhulk anchor pull, tidestrider tide, knockbacks: the warden is not moved | Holds the tile |
+| 4 | `warden_lantern` | seed | C2 | Charges and ailments on everyone near: allies in a wide diamond Warded and cleansed | Slot 4: party ward |
+
+Retired from this hero: `taunt`, `shield_bash`, `shove`, `antidote`, `aegisguard_hands_of_mercy`.
