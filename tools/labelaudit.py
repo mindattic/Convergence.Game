@@ -81,7 +81,31 @@ CAPS_OK = {"HP", "ATK", "DEF", "EVA", "STR", "VIT", "AGI", "SPD", "INT", "WIS", 
 # player's build; a hidden codex or recipe row reads "???" and has no icon until it is found.
 DEV_CONTROLS = {"Note"}
 DEV_SCREENS = {"components"}
-HIDDEN = re.compile(r"^\?+$")
+HIDDEN = re.compile(r"^(?:\?+|Unexplored)$")
+# GG-T3611: a kind icon (RowIcon.KindIcon) is one ICONS.md concept whatever verb its button names: the X closes, cancels or
+# removes, the arrow goes on, the anvil makes something at any station. Labels that match fold into the concept; any other
+# label under the icon is still a second meaning. A screen prefix in the third place folds every label there (a dialogue
+# reply under the talk icon, a profile's own name under the person icon).
+KIND_CONCEPTS = {
+    "chrome-close-00": ("close", r"cancel|close|clear slot|remove|skip tutorial", ()),
+    "chrome-enter-00": ("go on", r"continue|next|next entry|go to|move right|enter the crucible|walk on|skip", ()),
+    "chrome-back-00": ("back", r"back|back a space|exit|move left", ()),
+    "chrome-save-00": ("save file", r"save|save as new|load|import save|transfer save|slot\W+empty", ()),
+    "chrome-hero-00": ("a person", r"change look|change team|characters|profile", ("profiles",)),
+    "chrome-ability-00": ("abilities", r"abilities|learn|talents", ()),
+    "chrome-menu-00": ("a list", r"arrange sheet|history|rates", ()),
+    "chrome-stage-00": ("drill", r"drill of|play a drill", ()),
+    "chrome-document-00": ("a document", r"privacy policy|terms of service|thirdparty notices", ()),
+    "hub-craft-00": ("craft", r"craft|brew|enchant|forge|repair|upgrade", ()),
+    "hub-talk-00": ("talk", r"talk|new talk|support", ("overlay-dialogue",)),
+    "hub-new-game-plus-00": ("again", r"replay|replay tutorials|retry|reset", ()),
+    "hub-shop-00": ("trade", r"buy|sell", ()),
+    "hub-codex-00": ("reference", r"about|credits and notices|keywords|codex", ()),
+    "set-drag-timer-00": ("drag timer", r"drag timer.*|untimed turns", ()),
+    # The Settings developer rows (cheats, give gold ...) are settings rows of the dev build.
+    "hub-settings-00": ("settings", r"settings|cheats|component gallery|give \w+|party level|performance overlay"
+                                    r"|skip story beats|unlock all \w+", ()),
+}
 # GG-T3603: names kept "as named" besides items and classes (COPY_STYLE 3, 5).
 EXTRA_NAMES = ["Crucible", "Summon Tickets", "Aura Shards"]
 ROMAN = re.compile(r"^[IVXLC]+$")
@@ -153,21 +177,27 @@ def words(text):
 
 _PROPER = None
 _ITEM_ICONS = None
+_ITEM_NAMES = None
+_REGION_TILES = None
 
 
 def is_chrome(src):
     """A frame or wash picture (CHROME), never an item's own icon: mat-essence-shadow-00 names a Shadow Aura, not a drop
     shadow (GG-T3556, the Alchemist row's ICO-M1 false positive)."""
-    global _ITEM_ICONS
     if not src or not CHROME.search(src):
         return False
+    return src.lower() not in item_icons()
+
+
+def item_icons():
+    global _ITEM_ICONS
     if _ITEM_ICONS is None:
         path = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "items.json")
         try:
             _ITEM_ICONS = {i["Id"].replace("_", "-").lower() + "-00" for i in json.load(open(path, encoding="utf-8")) if i.get("Id")}
         except (OSError, ValueError):
             _ITEM_ICONS = set()
-    return src.lower() not in _ITEM_ICONS
+    return _ITEM_ICONS
 
 
 def proper_names():
@@ -236,17 +266,67 @@ def type_floor(screen):
     return max(SHRINK_MIN, need)
 
 
-def norm_label(s):
+def norm_label(s, ordinal=False):
     # GG-T3545: a recipe row reads "<result> — <ingredients>"; the icon is the result's, so two recipes for one result
     # are one meaning.
     # GG-T3603: a hero card's "Lv 20" and a stage or slot ordinal (The Tithe Moors II, Ring I) do not change what it is.
+    # GG-T3611: but for one-label-two-icons the ordinal stays: The Tithe Moors I is a stage, The Tithe Moors the region.
     s = re.sub(r"[\d,.+×%/:\-−]+", "", clean(s).split(" — ")[0])
-    s = re.sub(r"\bLv\b|\s+[IVX]+$", "", s)
+    s = re.sub(r"\bLv\b" if ordinal else r"\bLv\b|\s+[IVX]+$", "", s)
     return " ".join(s.split()).lower()
 
 
-def audit_screen(name, s, device_icons):
-    """(labels, icons, findings) for one captured frame. Findings are (rule, subject, detail)."""
+def meaning_of(src, label, base):
+    """What an icon stands for under this label (GG-T3611): a kind icon's concept, or the label itself."""
+    k = KIND_CONCEPTS.get(src)
+    if k and (re.fullmatch(k[1], label) or base.startswith(k[2])):
+        return k[0]
+    return label
+
+
+def item_names():
+    """Normalised item names from Content/items.json (GG-T3611)."""
+    global _ITEM_NAMES
+    if _ITEM_NAMES is None:
+        path = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "items.json")
+        try:
+            _ITEM_NAMES = {norm_label(i["Name"]) for i in json.load(open(path, encoding="utf-8")) if i.get("Name")}
+        except (OSError, ValueError):
+            _ITEM_NAMES = set()
+    return _ITEM_NAMES
+
+
+def largest_icons(screens):
+    """Per screen, the largest icon under each (host, label), over all its frames. GG-T3603: a card's label covers every
+    icon in it (portrait, stat markers, its abilities); only the largest is what the label names, so the rest never count
+    toward one-icon-two-meanings or one-label-two-icons. GG-T3611: over every frame, since a card scrolled half out of one
+    frame keeps its ability icons there but not its portrait."""
+    own = collections.defaultdict(dict)
+    for name, s in screens.items():
+        base = s.get("of") or re.sub(r"-p\d+$", "", name)
+        for ic in s.get("icons") or []:
+            if ic.get("host") and not is_chrome(ic.get("src")) and not STATE_ICONS.match(ic["src"]):
+                k, area = (ic["host"], clean(ic.get("label"))), (ic.get("w") or 0) * (ic.get("h") or 0)
+                if k not in own[base] or area > own[base][k][0]:
+                    own[base][k] = (area, ic["src"])
+    return own
+
+
+def region_tiles():
+    """The region tiles (<stage Theme>-00) from Content/stages.json (GG-T3611)."""
+    global _REGION_TILES
+    if _REGION_TILES is None:
+        path = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "stages.json")
+        try:
+            _REGION_TILES = {t["Theme"].lower() + "-00" for t in json.load(open(path, encoding="utf-8")) if t.get("Theme")}
+        except (OSError, ValueError):
+            _REGION_TILES = set()
+    return _REGION_TILES
+
+
+def audit_screen(name, s, device_icons, own):
+    """(labels, icons, findings) for one captured frame. Findings are (rule, subject, detail). own: this screen's
+    largest_icons entry."""
     base = s.get("of") or re.sub(r"-p\d+$", "", name)
     floor = type_floor(s)
     pol = (s.get("polish") or {}).get("findings") or []
@@ -304,23 +384,21 @@ def audit_screen(name, s, device_icons):
 
     icons = []
     if s.get("icons") is not None:
-        # GG-T3603: a card's label covers every icon in it (portrait, stat markers, its abilities); only the largest is
-        # what the label names, so the rest never count toward one-icon-two-meanings or one-label-two-icons.
-        own = {}
-        for ic in s["icons"]:
-            if ic.get("host") and not is_chrome(ic.get("src")) and not STATE_ICONS.match(ic["src"]):
-                k, area = (ic["host"], clean(ic.get("label"))), (ic.get("w") or 0) * (ic.get("h") or 0)
-                if k not in own or area > own[k][0]:
-                    own[k] = (area, ic["src"])
         for ic in s["icons"]:
             if is_chrome(ic.get("src")):
                 continue
             label = clean(ic.get("label"))
             hits = []
+            # GG-T3611: an item's icon under a label that is no item's name (an Equip slot, a results reward caption)
+            # stands for the item named beside it, not for the label.
             if ic.get("host") and norm_label(label) and not STATE_ICONS.match(ic["src"]) and base not in DEV_SCREENS \
-                    and own.get((ic["host"], label), (0, None))[1] == ic["src"]:
-                device_icons["by_src"][ic["src"]][norm_label(label)].add(base)
-                device_icons["by_label"][norm_label(label)][ic["src"]].add(base)
+                    and not HIDDEN.match(label) and own.get((ic["host"], label), (0, None))[1] == ic["src"] \
+                    and (ic["src"].lower() not in item_icons() or norm_label(label) in item_names()):
+                device_icons["by_src"][ic["src"]][meaning_of(ic["src"], norm_label(label), base)].add(base)
+                # ICONS.md "real art wins": a stage's list row shows its region's tile, its road space the place
+                # icon (GG-T2973); the tile is the region's picture, not a second icon for the stage.
+                if ic["src"].lower() not in region_tiles():
+                    device_icons["by_label"][norm_label(label, True)][ic["src"]].add(base)
             icons.append({"src": ic["src"], "label": label, "size": [ic.get("w"), ic.get("h")], "rules": hits})
         groups = collections.defaultdict(list)
         for c in s.get("controls") or []:
@@ -346,6 +424,7 @@ def audit_device(device, screens_filter):
     dev_icons = {"by_src": collections.defaultdict(lambda: collections.defaultdict(set)),
                  "by_label": collections.defaultdict(lambda: collections.defaultdict(set))}
     has_roles = has_icons = False
+    own = largest_icons(data.get("screens", {}))
     for name, s in data.get("screens", {}).items():
         if s.get("error") or "text" not in s:
             continue
@@ -354,7 +433,7 @@ def audit_device(device, screens_filter):
             continue
         has_icons = has_icons or s.get("icons") is not None
         has_roles = has_roles or any(i.get("cls") is not None for i in s["text"].get("items") or [])
-        base, labels, icons, findings = audit_screen(name, s, dev_icons)
+        base, labels, icons, findings = audit_screen(name, s, dev_icons, own[base])
         e = per.setdefault(base, {"labels": [], "icons": [], "findings": [], "pages": 0, "png": None})
         e["pages"] += 1
         e["png"] = e["png"] or s.get("png")
@@ -363,6 +442,12 @@ def audit_device(device, screens_filter):
         e["findings"] += findings
     # One concept, one icon: across every screen of this shape.
     for src, by in dev_icons["by_src"].items():
+        # GG-T3611: a label that starts with another of the icon's labels says more about the same thing: a battle feed
+        # row "Alchemist hit Knight" under the Alchemist's portrait, "Save as new" under Save.
+        for lab in sorted(by, key=len, reverse=True):
+            short = next((o for o in by if o != lab and lab.startswith(o + " ")), None)
+            if short:
+                by[short] |= by.pop(lab)
         if len(by) >= 2:
             names = sorted(by)
             for lab, where in by.items():
