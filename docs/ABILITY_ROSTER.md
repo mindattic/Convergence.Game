@@ -385,3 +385,332 @@ Retired from this hero: `a`, `b`, ... (every active it carries today that is not
    `ui:lore/*` tokens.
 7. A batch that closes a gap in 2.2 says which; a batch that finds a new gap adds it to 2.2.
 8. Design only. Applying a batch is GG-T3512..GG-T3518; the validator (4 unique actives) is GG-T3519.
+
+## 5.1 Batch 1
+
+GG-T3508. Batches 1 and 2 together: 80 rows, 44 seed actives kept (uniques and owned staples), 1
+re-homed (`sundering_blow`, on no hero today), 35 new. **No new engine effect:** every new active is
+built from fields `abilities.json` already resolves (`ApplyBuff`, `Hits`, `Knockback`, `Pushback`,
+`CastStagger`, `BonusVsBuffs`, `OnlyVsTag`, `StealsBoon`, `SwapsPlaces`, `Vaults`, `Revives`,
+`RemovesDebuffs`, `TileReaction`, element tile reactions), so GG-T3511 files none for these 20.
+Names in quotes are Prose name ideas only; the apply tickets (GG-T3512, GG-T3513) author names,
+descriptions and card text in Prose and set the numbers in a test room (feel over math).
+
+**What the two batches add to the thin themes.** Elements, counting part 1's owners outside these
+batches: Holy 4 (knight + `chromaninja_radiant_star`, `cleric_turn_undead`, `defender_aegis_flare`),
+Ice 4 (alchemist `drench`, blueninja, dervish, drifter), Arcane 4 (chromaninja, redmage +
+`blackwitch_unravel`, `fencer_needle_point`), Fire 5 (redmage, harbinger + alchemist, chromaninja,
+dervish), Lightning 6 (operative, technician, tinkerer + bluelion, blueninja, drifter). Rule 4's
+"every element at least four" is met for C3-C6 and C8 already; C7 Dark has 4 owners in section 3
+plus Dark Templar here.
+
+Theme counts in batches 1-2 (hero owners): C1 6, C2 3, C3 3, C4 4, C5 3, C6 3, C7 2, C8 3, C9 2,
+C10 5, C11 5, C12 9, C13 4, C14 5, C15 7, C16 2, C17 4; S1 2, S3 4 (no S2 here). C16 and C9 are
+light in these 20 by design: their staple owners (tank, warchief, shieldmaiden, swordmaster;
+greenninja, vampire, ritualist, nighthunter, ripper) sit in later batches.
+
+**Gaps in 2.2 these batches close.**
+
+- Gap 6 (no dispel): three dispel actives from existing effects. `darktemplar_unmake` (melee
+  `StealsBoon`: any of Empowered, Ward, Protection, Blurred, Regen), `blackwitch_unravel` (ranged)
+  and `fencer_bind_blade` (melee) apply `marked`, whose `Cancels` takes Protection and Ward off.
+- Gap 2 (undead not Holy-weak), the hero half: Holy now has four owners, and `cleric_turn_undead`
+  hits only Undead-tagged foes (`OnlyVsTag`), so it reads as the undead answer even before
+  GG-T3522 authors the weakness.
+- Gap 7 (true-wound charges): `prone` (assassain) and `blackninja_smoke_vanish` are named on the
+  card as the answer besides interrupt.
+
+**New gap found (for 2.2, GG-T3522).** 10. Ranged dispel reaches only Protection and Ward (through
+`marked`); Empowered, Regen and Blurred come off only by an adjacent `StealsBoon`. A Regen or
+Empowered supporter behind its line (templars, `cultist03`) can only be dispelled in melee.
+
+**Engine checks for the apply tickets.** Some new actives reuse a field on a shape it has not
+carried before; GG-T3512/3513 confirm in a test room that `OnlyVsTag` filters an `AllEnemies` shape,
+that `SwapsPlaces` with `AllyOnly` honours `MaxRange` 3, that `Vaults` works for a hero other than
+the Lancer, that `CastStagger` lands from a Skill and not only from EMP, and that `Revives` works as
+a Spell. If one does not, the active moves to GG-T3511's new-effect list rather than changing shape.
+
+### alchemist - poison and slime stages: the first cleanser, and the Wet and oil set-ups for elemental partners
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `antidote` | seed | C1 | frog, toad00, lurker, naga00, scorpion, skelepede, hag (poison); bat, ganger (blind) | Everyday tool: strips every debuff from one ally |
+| 2 | `drench` | seed | C4 | frog, naga00, tidestrider, stormcaller (Wet sets up Lightning x1.5); fire tiles | Soaks a 3x3; the partner of every C5 hero |
+| 3 | `alchemist_oilflask` | seed | C15 | Hopper and Skirmisher brains (frog, rabbit, harpy) stepping in are Slowed | Oil becomes a firewall under any Fire, including slot 4 |
+| 4 | `alchemist_firebomb` | new | C3 | slime trails, slime_glob, miasma, venom snare, ice tiles; wraithknight (Fire x1.5) | Lights its own oil: the hero carries both halves of the trap |
+
+- New `alchemist_firebomb`: "Firebomb"; Skill; Fire; PickTile, Cross radius 1, EnemyOnly; BaseDamage 10 + ApplyBuff `burning`; Fire tile reactions (clear slime/miasma/venom snare/ice, oil becomes firewall) come with the element.
+
+Retired from this hero: `heal`, `mass_heal`, `regen`, `rejuvenate`, `silence`, `quicken`, `sleep`, `aegiswardens_preemptiveward`, `aegiswardens_cleansingvigil`, `aegiswardens_sanctuaryrite`.
+
+### assassain - casters and charging bosses: swaps foes into traps, silences, and drops flat under true-wound charges
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `assassain_shadow_swap` | seed | C12 | Kiters out of reach: hag, chronomancer, harpy03, cultist02; swaps them onto mines, firewalls, pincer lines | Everyday tool: positional, so it feeds sliding |
+| 2 | `assassain_venom_edge` | new | C9 | Big-HP brutes: cyclops, oni, mountaintroll, minotaur, werewolf00, greymane, yeti; bosses demonlord, greatsandmaw | Not on constructs, golems, cyber zombies (Poison x0) |
+| 3 | `duelist_cut_the_casting_hand` | seed | C10 | Casters and charges in melee: hag, lich, infernalist02, hellspawn03, templar smite | Arcane cut: also goes around plates |
+| 4 | `prone` | seed | C13 | True-wound charges no ward stops: charge_soulfire (lich), charge_hellfire (infernalist02), charge_hook_line; area charges | Closes gap 7 for this party: the one answer besides interrupt |
+
+- New `assassain_venom_edge`: "Venom Edge"; Skill; Poison; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + ApplyBuff `poisoned`.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `poison`, `duelist_exploit_opening`, `duelist_riposte_thrust`.
+
+### barbarian - Heavy and plated brutes: cracks the floor under Heavy foes, shatters Unyielding plates, throws an axe at fliers
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `berserker_wildswing` | seed | S3 | Swarms around the hero (slime spawn, rabbits, bats that land beside it) | Everyday tool: the one brute-force slot |
+| 2 | `barbarian_hurl_axe` | new | C14 | Fliers and kiters: bat, flyingmonkey, vulture, harpy01-03, hag, lampsnuffer | Reach for a melee hero; strong enough to matter, no rider |
+| 3 | `barbarian_earthsplitter` | seed | C12 | Heavy foes that cannot be shoved: mountaintroll, treegolem, ironbarkgolem, mechaarmor, heavytrooper02, raging minotaurs fall through a crack | Displacement by falling, not pushing |
+| 4 | `sunder` | seed | C11 | collector (Unyielding: sunder is the only answer), soldier, ceramicknight, templar, captain, crystalbrute and every plated foe | Slot 4: the guard-break nobody else has |
+
+- New `barbarian_hurl_axe`: "Hurl Axe"; Skill; Physical; PickActor, SingleActor, EnemyOnly, any foe in sight (no AdjacentOnly); BaseDamage 14.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `barbarian_reckless`, `berserker_skullrattle`, `berserker_lastmanswinging`.
+
+Retired from this hero besides the shared ones: `barbarian_reckless` (a plain 24-damage adjacent hit, the same job as wildswing and cleave; Barbarian may hold one S-code).
+
+### basher - plated lines and chargers: sends a foe flying, knocks plate pips off, stamps out held casts
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `cleave` | seed | S3 | Anything adjacent | Everyday tool: the staple brute hit |
+| 2 | `basher_home_run` | new | C12 | Sentinels to knock off their post (gravestone, bonepile, nagaegg); kiters pinned against walls; foes into hazards | Shield-bash knockback on a bigger swing; no ward |
+| 3 | `sundering_blow` | re-homed | C11 | soldier, ceramicknight, templar, mechaarmor, heavytrooper04, anchorhulk and every plated foe (3 pips) | Not on any hero today; joins Basher under its own id |
+| 4 | `basher_ground_pound` | new | C10 | Telegraphed charges beside it: icemauler, templar smite, captain/moorcaptain rally, heavytrooper02-04 | Area stagger: every adjacent held cast slips |
+
+- New `basher_home_run`: "Home Run"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 14 + Knockback 3 (crash rules as `shield_bash`).
+- New `basher_ground_pound`: "Ground Pound"; Skill; Physical; Auto, Square radius 1 around the caster, EnemyOnly; BaseDamage 8 + CastStagger 1.5 + Pushback 0.5.
+
+Retired from this hero: `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `berserker_skullrattle`, `berserker_wildswing`, `berserker_lastmanswinging`.
+
+### blackninja - crit and berserker stages: smoke blinds the line, a shadow stitch pins a skirmisher, and it vanishes under a charge
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `blackninja_shuriken` | new | C14 | Fliers and kiters: bat, flyingmonkey, vulture, harpy01-03; cultists (Dark x1.5) | Everyday tool: three Dark stars at any foe in sight |
+| 2 | `shadowstep_smoke_veil` | seed | C17 | Crit supporters (77 foes); Berserker brains: cyclops, oni, werewolf00, minotaur04, greymane | Area Blind |
+| 3 | `blackninja_shadow_stitch` | new | C10 | Hoppers and skirmishers (frog, rabbit, harpy) rooted in place; a held cast slips | Root plus stagger on one foe |
+| 4 | `blackninja_smoke_vanish` | seed | C13 | True-wound and area charges (soulfire, hellfire); Stalker brains (fox, duskstalker, phantom) lose their mark | Slot 4: off the board until next turn |
+
+- New `blackninja_shuriken`: "Shadow Shuriken"; Skill; Dark; PickActor, SingleActor, EnemyOnly, any foe in sight; Hits 3, BaseDamage 4.
+- New `blackninja_shadow_stitch`: "Shadow Stitch"; Skill; Dark; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 4 + ApplyBuff `rooted` + CastStagger 1.0.
+
+Retired from this hero: `prone`, `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `ninja_fang`, `shadowstep_fade_step`, `shadowstep_vanishing_cut`.
+
+### blackwitch - cultist and templar stages: Dark that blinds and drains, a curse link to the foe out of reach, and a hex that strips wards
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `blackwitch_shadowbolt` | seed | C7 | cultist01-03 (Dark x1.5); blinds a crit supporter | Everyday tool |
+| 2 | `blackwitch_curselink` | seed | C14 | The foe out of reach (a range-3 kiter or a flier) linked to the one about to be pincered | Reach through the pincer itself |
+| 3 | `hexweaver_bloodharvest` | seed | C7 | cultists down a row; sustains the witch | Pays off curselink |
+| 4 | `blackwitch_unravel` | new | C8 | Protection and Ward supporters (29 + 6 foes), templars, cultist03, ward_engine (Arcane beats Physical x0); goes around plates | Dispel at range: closes half of gap 6 |
+
+- New `blackwitch_unravel`: "Unravel"; Spell; Arcane; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 8 + ApplyBuff `marked` (its `Cancels` takes Protection and Ward off; +15% damage taken for 2 turns).
+
+Retired from this hero: `fireball`, `frost`, `bolt`, `meteor`, `shock_wave`, `cross_hit`, `poison`, `sleep`, `slow`, `charge_fireball`, `hexweaver_festeringmark`, `hexweaver_curseoffate`.
+
+### bluelion - backline-hunter stages: the beast tank roars foes onto itself or away, leaps clear, and its roar thunders
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `primalpack_challenge` | seed | C16 | Squishy, Weakest and Caster hunters: ganger, goblinthug00, scorpion, steppinrazor, hag, lurker, phantom, harpy03 | Everyday tool: taunt every foe in reach |
+| 2 | `bluelion_intimidate` | seed | C12 | Foes beside an ally pushed out of the pincer and into firewalls or mines (not Heavy, not bosses) | Frightened: they back away and do not attack |
+| 3 | `bluelion_pounce` | new | C13 | Surrounded tanks; mire, quicksand, slime trail tiles between it and the pincer tile | Vaults over one unit onto the free tile beyond |
+| 4 | `bluelion_thunder_roar` | new | C5 | harpy01-03, minotaur01-04, heavytrooper01-04, ward_engine (Lightning x1.5); anything Wet around it | Slot 4: Lightning ring around a tank already in the crowd |
+
+- New `bluelion_pounce`: "Pounce"; Skill; none (movement); PickTile, SingleTile, EmptyOnly; IsTeleport + Vaults (as `lancer_polevault`).
+- New `bluelion_thunder_roar`: "Thunder Roar"; Skill; Lightning; Auto, Square radius 1 around the caster, EnemyOnly; BaseDamage 9.
+
+Retired from this hero: `quicken`, `slow`, `war_cry`, `silence`, `regen`, `rejuvenate`, `frost`, `antidote`, `primalpack_rally`, `primalpack_denmother`.
+
+### blueninja - amphibian and swamp stages: soaks foes from range, drags them in, then shocks the Wet line; freezes mire and fire
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `blueninja_water_shuriken` | new | C14 | Fliers and kiters; soaks them Wet for any Lightning | Everyday tool: two water stars at any foe in sight |
+| 2 | `undertow` | seed | C12 | Range-3 kiters dragged two tiles into a pincer: hag, swampmistress00, stormcaller, hookthrower | Also soaks the column |
+| 3 | `blueninja_flash_freeze` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5); mire, quicksand, fire tiles cleared, floodwater turned to ice | Ice tile reactions come with the element |
+| 4 | `blueninja_thunderclap` | new | C5 | frog, toad00, naga00, tidestrider, stormcaller once Wet (x1.5); harpies, minotaurs, heavy troopers | Slot 4: the owner's amphibian answer in one hero (soak, then shock) |
+
+- New `blueninja_water_shuriken`: "Water Shuriken"; Skill; Ice; PickActor, SingleActor, EnemyOnly, any foe in sight; Hits 2, BaseDamage 4 + ApplyBuff `wet`.
+- New `blueninja_flash_freeze`: "Flash Freeze"; Spell; Ice; PickTile, Square radius 1, EnemyOnly; BaseDamage 8 + ApplyBuff `frozen`.
+- New `blueninja_thunderclap`: "Thunderclap"; Spell; Lightning; PickActor, Column, EnemyOnly; BaseDamage 10 (Lightning exploits `wet` already).
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `ninja_fang`, `shadowstep_fade_step`, `shadowstep_smoke_veil`, `shadowstep_vanishing_cut`.
+
+### bruiser - berserker and hopper stages: rattles skulls blind, bear-hugs a hopper still, shrugs off its own ailments
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `bruiser_haymaker` | new | S3 | Anything adjacent; x1.5 on a Blinded foe | Everyday tool: pays off slot 2 |
+| 2 | `berserker_skullrattle` | seed | C17 | Berserker brains (cyclops, oni, werewolf00, minotaur04, holdram); crit supporters | Blind for two turns |
+| 3 | `shake_it_off` | seed | C1 | Its own poison, blind, silence, root, slow (frog, ganger, phantom, treegolem) | Self only: the front liner cleans itself |
+| 4 | `bruiser_bearhug` | new | C15 | Hopper and Skirmisher brains (frog, rabbit, wildgoat, harpy) rooted; Stalkers held off the backline | Root for two turns |
+
+- New `bruiser_haymaker`: "Haymaker"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 18, BonusVsBuffs [`blinded`] x1.5.
+- New `bruiser_bearhug`: "Bear Hug"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 6 + ApplyBuff `rooted`.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `combobrawler_knockoutcombo`, `berserker_wildswing`, `berserker_lastmanswinging`.
+
+### chromaninja - element-check stages: whichever weakness the stage asks, Arcane, Fire or Holy, one ninja carries it
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `feint` | seed | C17 | Crit supporters and Berserker brains adjacent | Everyday tool: light hit plus Blind |
+| 2 | `ninja_fang` | seed | C8 | Plated foes (Arcane and element strikes go around plates); element rider by caster | Staple owned by Chroma Ninja |
+| 3 | `chromaninja_crimson_flash` | new | C3 | wraithknight01-03 (Fire x1.5); slime trails, miasma, venom snare, ice tiles; lights oil | Fire tile reactions come with the element |
+| 4 | `chromaninja_radiant_star` | new | C6 | lich (Holy x1.75), voidsentinel (x1.5); Undead once GG-T3522 authors the weakness | Slot 4: Holy at any range |
+
+- New `chromaninja_crimson_flash`: "Crimson Flash"; Skill; Fire; PickTile, Cross radius 1, EnemyOnly; BaseDamage 8 + ApplyBuff `burning`.
+- New `chromaninja_radiant_star`: "Radiant Star"; Skill; Holy; PickActor, SingleActor, EnemyOnly, any foe in sight; Hits 2, BaseDamage 7.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `shadowstep_fade_step`, `shadowstep_smoke_veil`, `shadowstep_vanishing_cut`.
+
+## 5.2 Batch 2
+
+GG-T3508, continued. Same conventions and totals as 5.1.
+
+### cleric - undead and poison-cloud stages: party-wide cleanse, a Holy rite that finds every Undead, and a line-wide stop
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `heal` | seed | S1 | none in particular (sustain) | Everyday tool: the single-target heal staple |
+| 2 | `aegiswardens_cleansingvigil` | seed | C1 | Poison clouds (hag charge_miasma), blinding swarms (bat, ganger), phantom silence: the whole party at once | Party-wide cleanse plus a small heal |
+| 3 | `cleric_turn_undead` | new | C6 | Every Undead-tagged foe on the board: undead, ghost, wraithknight, skelepede, cyberzombie, bloatdrowner, hoarfrostpede, lich | Holy owner; closes part of gap 2 (the weakness itself is GG-T3522) |
+| 4 | `stasis` | seed | C15 | Haste supporters (mannequin, chronomancer, harpy02), a wave about to act together, bombers (cyberzombie) | Slot 4: every foe slides back |
+
+- New `cleric_turn_undead`: "Turn Undead"; Spell; Holy; Auto, AllEnemies, OnlyVsTag `Undead`; BaseDamage 12 (OnlyVsTag as `technician_emp`).
+
+Retired from this hero: `mass_heal`, `antidote`, `regen`, `rejuvenate`, `silence`, `quicken`, `sleep`, `aegiswardens_preemptiveward`, `aegiswardens_sanctuaryrite`.
+
+### courier - tempo stages: hands out turns, delivers a cure across the board, knocks a flier's turn back
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `quicken` | seed | C15 | Haste races (chronomancer, mockingecho) and any turn the party needs sooner | Everyday tool: staple owned by Courier |
+| 2 | `courier_slingshot` | new | C14 | Fliers and kiters: bat, flyingmonkey, vulture, harpy01-03, lampsnuffer | A pebble at any foe in sight that knocks its turn back |
+| 3 | `courier_care_package` | new | C1 | Poison, blind, silence, sleep on one ally anywhere (frog, ganger, phantom, capling) | The card already says cleanse and aid |
+| 4 | `haste_field` | seed | C15 | Bombers (cyberzombie) reached before they blow; Hopper brains outpaced | Slot 4: the whole party slides forward |
+
+- New `courier_slingshot`: "Slingshot"; Skill; Physical; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 6 + Pushback 0.5.
+- New `courier_care_package`: "Care Package"; Spell; none (support); PickActor, SingleActor, AllyOnly; RemovesDebuffs + BaseHeal 6.
+
+Retired from this hero: `slow`, `war_cry`, `silence`, `regen`, `rejuvenate`, `frost`, `antidote`, `tempoweave_shortcut`, `tempoweave_stumble`, `tempoweave_swap`.
+
+### darktemplar - templar and caster stages: Dark blade for cultists, a gravity well to clump a wave, silences, and tears boons off
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `darktemplar_umbral_blade` | new | C7 | cultist01-03 (Dark x1.5) down a row | Everyday tool: a Dark row hit for a tank |
+| 2 | `darktemplar_gravitywell` | seed | C12 | Scattered waves and kiters pulled one tile together into a pincer line | Heavy and Rooted foes hold |
+| 3 | `deathguard_mana_siphon` | seed | C10 | Casters: hag, lich, hierarch, shardcaller, gloommender, cultists | Silence at range |
+| 4 | `darktemplar_unmake` | new | C11 | templar, captain, cultist03 and every boon-lending foe: takes Empowered, Ward, Protection, Blurred or Regen off one adjacent foe | Slot 4: dispel in melee; closes half of gap 6 |
+
+- New `darktemplar_umbral_blade`: "Umbral Blade"; Skill; Dark; PickActor, Row, EnemyOnly; BaseDamage 10.
+- New `darktemplar_unmake`: "Unmake"; Skill; Dark; PickActor, SingleActor, EnemyOnly (adjacent by rule); StealsBoon (as `thief_swipeboon`: the Templar wears the boon).
+
+Retired from this hero: `taunt`, `shield_bash`, `cleave`, `silence`, `sleep`, `antidote`, `poison`, `blackwitch_shadowbolt`, `attrition_bloodletting`, `deathguard_dark_communion`.
+
+### defender - big-blow and backline-hunter stages: walls the line, bashes foes into walls, a Holy shield flare, and steps in for a hunted ally
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `shield_bash` | seed | C12 | Sentinels and kiters knocked into walls and each other; foes off a pincer round an ally | Everyday tool: staple owned by Defender |
+| 2 | `vanguard_bulwark` | seed | C2 | Big single blows: cyclops, oni, minotaur04 (Berserker); Ward on every adjacent ally | Staple owned by Defender |
+| 3 | `defender_aegis_flare` | new | C6 | lich, voidsentinel (Holy weak); Undead around the Defender once GG-T3522 lands | Holy ring around the tank |
+| 4 | `defender_intercept` | new | C16 | Squishy, Weakest and Stalker hunters (ganger, lurker, fox, duskstalker, phantom): the hunted ally swaps out and the taunting Defender stands in its place | Slot 4: protect at range 3 |
+
+- New `defender_aegis_flare`: "Aegis Flare"; Skill; Holy; Auto, Square radius 1 around the caster, EnemyOnly; BaseDamage 8.
+- New `defender_intercept`: "Intercept"; Skill; none (movement); PickActor, SingleActor, AllyOnly, MaxRange 3; SwapsPlaces (as `tempoweave_swap`, without its cleanse).
+
+Retired from this hero: `taunt`, `cleave`, `silence`, `sleep`, `antidote`, `guard_stance`, `aegisguard_sacred_challenge`, `aegisguard_judgment_of_warding`, `aegisguard_hands_of_mercy`, `shove`.
+
+Retired from this hero besides the shared ones: `guard_stance` (self Ward: the same job as the battle's own Guard action, now on the Guard/Focus row of GG-T3495).
+
+### dervish - infernal and berserker stages: a fire dance, slowing ground, a warding whirl and a blinding sandstorm
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `dervish_whirl` | seed | C2 | Big blows and area charges on the allies around it (Ward) | Everyday tool |
+| 2 | `dervish_flame_dance` | new | C3 | wraithknight01-03 (Fire x1.5); slime, miasma, venom snare and ice tiles around the dancer | Fire tile reactions come with the element |
+| 3 | `tempoweave_stumble` | seed | C4 | Hopper and Skirmisher brains slowed on a 3x3; fire tiles cleared | Staple owned by Dervish |
+| 4 | `dervish_sandstorm` | new | C17 | Crit supporters and Berserker brains around the dancer (desert: steppinrazor, scorpion) | Slot 4: area Blind centred on itself |
+
+- New `dervish_flame_dance`: "Flame Dance"; Skill; Fire; Auto, Cross radius 1 around the caster, EnemyOnly; BaseDamage 8 + ApplyBuff `burning`.
+- New `dervish_sandstorm`: "Sandstorm"; Skill; Physical; Auto, Square radius 1 around the caster, EnemyOnly; BaseDamage 3 + ApplyBuff `blinded`.
+
+Retired from this hero: `quicken`, `slow`, `war_cry`, `silence`, `regen`, `rejuvenate`, `frost`, `antidote`, `tempoweave_shortcut`, `tempoweave_swap`.
+
+### doctor - poison and brute stages: treats wound and ailment at once, puts a heavy hitter under, doses a big foe, and brings a fallen ally back
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `doctor_triage` | seed | C1 | Poison, blind, silence on one ally with a heal (frog, ganger, phantom) | Everyday tool |
+| 2 | `sleep` | seed | C15 | Berserkers and bosses put to sleep for a turn (not the 22 sleep-immune constructs) | Staple owned by Doctor |
+| 3 | `doctor_toxin` | new | C9 | Big-HP foes: cyclops, oni, mountaintroll, yeti, demonlord, greatsandmaw | Not on constructs, golems, cyber zombies |
+| 4 | `doctor_resuscitate` | new | S1 | none in particular: a fallen ally back on a free tile beside the Doctor | Slot 4: the one revive in batches 1-2 |
+
+- New `doctor_toxin`: "Toxin Dart"; Skill; Poison; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 4 + ApplyBuff `poisoned`.
+- New `doctor_resuscitate`: "Resuscitate"; Spell; none (support); PickTile beside the caster; Revives + BaseHeal 15 (as `shieldmaiden_valkyrie`).
+
+Retired from this hero: `heal`, `mass_heal`, `antidote`, `regen`, `rejuvenate`, `silence`, `quicken`, `aegiswardens_preemptiveward`, `aegiswardens_cleansingvigil`, `aegiswardens_sanctuaryrite`.
+
+### drifter - infernal and Heavy stages: freezing area spells, Float that lets Heavy foes be moved, and thundersnow
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `frost` | seed | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5); mire, quicksand, fire tiles | Everyday tool: staple owned by Drifter |
+| 2 | `drifter_float` | seed | C12 | Heavy foes made movable: mechaarmor, ward_engine, mountaintroll, treegolem, ironbarkgolem, heavytrooper02, minotaur02; a hero floats over mines and slime | The key that unlocks every other C12 hero |
+| 3 | `drifter_thundersnow` | new | C5 | harpy01-03, minotaur01-04, heavytrooper01-04 (Lightning x1.5); Wet foes in a 3x3 | Its passive is shock_plating: Lightning fits |
+| 4 | `drifter_frostnova` | seed | C4 | Ice-weak packs in a diamond | Slot 4: the big freeze |
+
+- New `drifter_thundersnow`: "Thundersnow"; Spell; Lightning; PickTile, Square radius 1, EnemyOnly; BaseDamage 8.
+
+Retired from this hero: `fireball`, `bolt`, `meteor`, `shock_wave`, `cross_hit`, `poison`, `sleep`, `slow`, `fieldcaster_trapline`, `fieldeng_mine`, `fieldcaster_resupplydrone`, `disrupt`.
+
+### duelist - guarded and charging foes: opens a guard, ripostes a turn back, disarms a charge, and finishes the broken guard
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `duelist_open_guard` | new | C11 | Plated and guarded foes: soldier, ceramicknight, templar, captain; Shredded chips a plate pip a turn | Everyday tool: sets up slot 4 |
+| 2 | `duelist_riposte` | seed | C15 | Skirmishers and fast brains knocked back on the timeline | Pushback 1.0 |
+| 3 | `duelist_disarm` | new | C10 | Telegraphed charges in melee: icemauler, templar smite, wraithknight03, heavytrooper02-04 | Big stagger on one foe |
+| 4 | `duelist_decisivecut` | seed | C11 | Any foe whose guard is already broken | Slot 4: staple owned by Duelist |
+
+- New `duelist_open_guard`: "Open Guard"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + ApplyBuff `shredded`.
+- New `duelist_disarm`: "Disarm"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + CastStagger 2.0.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `duelist_probingthrust`, `duelist_guardstance`.
+
+### engineer - hazard-ground stages: patches ailments, buries a charge, projects a shield, foams away mire and slime
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `fieldeng_patch` | seed | C1 | Poison, blind, silence on one ally (scorpion, ganger, techgremlin) | Everyday tool: staple owned by Engineer |
+| 2 | `engineer_buried_charge` | seed | S3 | Foes walking a known path (Hopper and Charger lines, the bull rush lane) | Hidden mine; Lightning or Fire arms it |
+| 3 | `engineer_shield_projector` | new | C2 | Big single blows on the allies around the Engineer (cyclops, oni, minotaur04) | Protection on every adjacent ally |
+| 4 | `engineer_foam_sprayer` | new | C13 | marshshambler mire, sandmaw/greatsandmaw quicksand, slime trails, miasma, fire and oil tiles | Slot 4: the Purifying Salts reaction as a hero tool |
+
+- New `engineer_shield_projector`: "Shield Projector"; Skill; none (support); Auto, Cross radius 1 around the caster, AllyOnly; ApplyBuff `protection`.
+- New `engineer_foam_sprayer`: "Foam Sprayer"; Skill; Physical; PickTile, Square radius 1; no damage, TileReaction `cleanse` (elements.json Reactions).
+
+Retired from this hero: `quicken`, `slow`, `war_cry`, `silence`, `regen`, `rejuvenate`, `frost`, `antidote`, `engineer_overclock`, `fieldeng_mine`, `fieldeng_overdrive`.
+
+Retired from this hero besides the shared ones: `engineer_overclock` (Empowered on one ally: the job of `quicken` and `war_cry`, and a second S-code).
+
+### fencer - plated and warded duellists: slowing thrusts, a lunge that swaps places, a bind that strips wards, an Arcane point through plate
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `duelist_probingthrust` | seed | C15 | Skirmishers and fast brains slowed a turn | Everyday tool: staple owned by Fencer |
+| 2 | `fencer_fleche` | seed | C12 | A foe swapped back into the party's pincer line or onto a trap | Lunge through and trade tiles |
+| 3 | `fencer_bind_blade` | new | C11 | Protection and Ward supporters, templars, cultist03: Marked cancels both and takes +15% | Dispel in melee by existing Marked |
+| 4 | `fencer_needle_point` | new | C8 | Plated foes (Arcane goes around plates): soldier, ceramicknight, mechaarmor, templar, crystalbrute; ward_engine | Slot 4: Arcane owner |
+
+- New `fencer_bind_blade`: "Bind"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 6 + ApplyBuff `marked`.
+- New `fencer_needle_point`: "Needle Point"; Skill; Arcane; PickActor, SingleActor, EnemyOnly, AdjacentOnly; Hits 2, BaseDamage 8.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `duelist_guardstance`, `duelist_decisivecut`.
