@@ -131,8 +131,19 @@ namespace Convergence.App
                 yield break;
             }
             if (at.IsSupport) SupporterPop(a, a.Team);
-            yield return Lunge(av, dir, (at.IsSupport ? 18f : 34f) * Fx + 6f);
+            // GG-T3539: a Grant Extra Attack blow is a quick follow-up jab: a shorter lunge, no supporter pop.
+            yield return Lunge(av, dir, (at.IsSupport ? 18f : at.IsExtra ? ExtraLunge : 34f) * Fx + 6f);
         }
+
+        /// <summary>GG-T3539: an extra strike's lunge (px before Reduce Motion), about half its own blow's 34.</summary>
+        private const float ExtraLunge = 20f;
+
+        /// <summary>GG-T3539: an extra strike's single stroke is drawn at this share of its tier's size.</summary>
+        private const float ExtraStrokeSize = 0.85f;
+
+        /// <summary>GG-T3539: true while <paramref name="d"/> is the hit of the Grant Extra Attack blow now playing.</summary>
+        private bool IsExtraHit(DamagedEvent d) =>
+            playingStrike != null && playingStrike.IsExtra && playingStrike.AttackerId == d.SourceId && playingStrike.TargetId == d.TargetId;
 
         /// <summary>Snaps <paramref name="view"/> <paramref name="dist"/> px along <paramref name="dir"/>, then lets it drift
         /// back while the caller carries on.</summary>
@@ -222,12 +233,16 @@ namespace Convergence.App
             string note = d.NoteId != null ? UiText.Get("note/" + d.NoteId) : d.Note; // GG-T3193
             bool armored = d.NoteId == "armored";
             var hit = d.SourceId >= 0 ? ResolveHit(src, d.NoteId ?? d.Note) : default; // GG-T3330: hit-fx notes are keyed by note id
+            // GG-T3539: an extra strike draws one stroke of the attacker's profile, whatever the weapon's count. With the drawn
+            // hits off (WeaponHitFx, GG-T3492) Fx is null and it plays the one red slash every physical hit plays.
+            bool extra = IsExtraHit(d);
+            if (extra && hit.Fx != null) hit.Fx = hit.Fx.OneStroke();
             bool blow = hit.Fx != null && d.Amount > 0 && (d.Type == DamageType.Physical || hitAbility == null && hit.Fx.Motion == HitFxMotion.Burst);
             var beat = default(HitFxBeat);
             if (blow)
             {
                 bool support = playingStrike != null && playingStrike.IsSupport && playingStrike.AttackerId == d.SourceId && playingStrike.TargetId == d.TargetId;
-                beat = PlayHitFx(hit.Fx, src != null ? ViewCenter(src) : at, at, d.Type, tier.Size * (support ? 0.8f : 1f));
+                beat = PlayHitFx(hit.Fx, src != null ? ViewCenter(src) : at, at, d.Type, tier.Size * (support ? 0.8f : extra ? ExtraStrokeSize : 1f));
                 // The number, sound and shake land with the blow; the target's brace fills the last moment before it.
                 float lead = beat.Impact - (ReduceMotion ? 0f : Timing.Instant);
                 if (lead > 0f) yield return Tween.Wait(lead);

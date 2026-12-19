@@ -51,6 +51,24 @@ namespace Convergence.Core.Content
         /// <summary>The attack type this is a monster's own variant of (a wolf's snap, a rat's gnaw: GG-T3211), drawn
         /// for a class <see cref="HitFxSheet.Enemies"/> maps to it; null for any other profile.</summary>
         public string Variant;
+
+        private HitFxProfile oneStroke;
+
+        /// <summary>GG-T3539: this look drawn as a single stroke (<see cref="Count"/> 1, no <see cref="Stagger"/>), for a
+        /// Grant Extra Attack blow, which strikes once whatever the weapon's strike count. Made once and kept; this profile
+        /// itself when it already draws one stroke.</summary>
+        public HitFxProfile OneStroke()
+        {
+            if (Count <= 1 && Stagger <= 0f) return this;
+            if (oneStroke == null)
+            {
+                oneStroke = (HitFxProfile)MemberwiseClone();
+                oneStroke.Count = 1;
+                oneStroke.Stagger = 0f;
+                oneStroke.oneStroke = null;
+            }
+            return oneStroke;
+        }
     }
 
     /// <summary>

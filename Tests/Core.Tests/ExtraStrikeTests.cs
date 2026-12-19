@@ -127,6 +127,56 @@ namespace Convergence.Tests
             Assert.That(Extras(ev, Hero(s, "knight")).Count, Is.EqualTo(2));
         }
 
+        /// <summary>GG-T3539 (GG-T3268's outcome): a ninja lending Grant Extra Attack and a warchief lending Cheer! beside the
+        /// knight. Both announce in the Prep phase before any blow, and the knight strikes each trapped goblin twice (its own
+        /// blow, then the extra strike), which playback draws as two strokes per foe.</summary>
+        [Test]
+        public void A_ninja_and_a_warchief_announce_before_the_blows_and_give_two_strikes_per_foe()
+        {
+            var db = Db();
+            db.Passives.Add(new PassiveDef
+            {
+                Id = "cheer", Counters = { "evasion", "blinded" },
+                Support = new SupportDef { Effect = SupportEffect.Accuracy, Magnitude = 15, Target = SupportTarget.Attacker, Projectile = "GoldSparkle", Sfx = "battle.warcry" },
+            });
+            db.UiLines[PassiveDef.NameId("cheer")] = "Cheer!";
+            foreach (var (id, name, passive) in new[] { ("ninja", "Ninja", "grant_extra_attack"), ("warchief", "Warchief", "cheer") })
+                db.Classes[id] = new ClassDef { Id = id, Name = name, Team = Team.Hero, Tags = { "Humanoid" }, BaseStats = db.Classes["mage"].BaseStats, Passives = { passive } };
+            var (s, ev) = Pincer(db, Stage(("goblin", 2, 3), ("goblin", 2, 2)),
+                new[] { ("knight", 2, 4), ("cleric", 2, 0), ("ninja", 3, 4), ("warchief", 1, 4) }, P((2, 1)));
+            var knight = Hero(s, "knight");
+            int firstBlow = ev.FindIndex(e => e is AttackEvent);
+            foreach (var id in new[] { "grant_extra_attack", "cheer" })
+            {
+                var lent = ev.OfType<SupportActionEvent>().Single(a => a.PassiveId == id);
+                Assert.That(lent.AttackerId, Is.EqualTo(knight.Id), id);
+                Assert.That(ev.IndexOf(lent), Is.LessThan(firstBlow), id + " announces before the blows\n" + Trace(ev));
+            }
+            foreach (var gob in s.Units.Where(u => u.Def.Id == "goblin"))
+            {
+                var strikes = ev.OfType<AttackEvent>().Where(a => a.AttackerId == knight.Id && a.TargetId == gob.Id).ToList();
+                Assert.That(strikes.Count, Is.EqualTo(2), Trace(ev));
+                Assert.That(strikes.Count(a => a.IsExtra), Is.EqualTo(1), "its own blow, then one extra strike");
+                Assert.That(strikes.Last().IsExtra, Is.True);
+            }
+        }
+
+        /// <summary>GG-T3539: an extra strike draws one stroke of the attacker's look, whatever the weapon's count.</summary>
+        [Test]
+        public void An_extra_strike_draws_one_stroke_of_the_profile()
+        {
+            var dagger = new HitFxProfile { Id = "dagger", Motion = HitFxMotion.Thrust, Count = 3, Stagger = 0.06f, Radius = 0.7f, Prefab = "x" };
+            var one = dagger.OneStroke();
+            Assert.That(one, Is.Not.SameAs(dagger));
+            Assert.That(one.Count, Is.EqualTo(1));
+            Assert.That(one.Stagger, Is.EqualTo(0f));
+            Assert.That((one.Id, one.Motion, one.Radius, one.Prefab), Is.EqualTo((dagger.Id, dagger.Motion, dagger.Radius, dagger.Prefab)), "the same look");
+            Assert.That(dagger.Count, Is.EqualTo(3), "the weapon's own profile is untouched");
+            Assert.That(dagger.OneStroke(), Is.SameAs(one), "made once");
+            var sword = new HitFxProfile { Id = "sword", Count = 1 };
+            Assert.That(sword.OneStroke(), Is.SameAs(sword));
+        }
+
         [TestCase("test_dagger")]
         [TestCase("test_sword")]
         public void A_landed_extra_strike_knocks_one_pip_whatever_the_weapon(string weapon)
