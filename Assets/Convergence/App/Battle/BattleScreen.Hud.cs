@@ -39,8 +39,8 @@ namespace Convergence.App
         /// takes no input.</summary>
         private VisualElement bannerViewport;
         // Row heights (§9.0, GG-T1894): the top bar hugs the safe top and every gap between rows is tightened, so the description
-        // panel gets the height back (the board keeps its 180-px tiles). GG-T1921: the action row's three buttons are one tap
-        // target tall, so the description panel takes the rest of the five slots' row.
+        // panel gets the height back (the board keeps its 180-px tiles). GG-T1921: the action row's buttons are one tap
+        // target tall, so the description panel takes the rest.
         private const float TopBarTop = Space.S8;
         /// <summary>GG-T2158: the action row is one live tap target tall (<see cref="Kit.Row"/>, 48 dp / 44 pt on this screen); the
         /// description panel, which stretches to the bottom, gives the height. The board's tiles do not change.</summary>
@@ -314,23 +314,25 @@ namespace Convergence.App
             if (!BattleConfig.AbilitiesEnabled) strip.style.display = DisplayStyle.None;
         }
 
-        /// <summary>GG-T3552: the action row's ability cells, one per shown move.</summary>
-        private const int SlotCells = 4;
-        /// <summary>The ability slot cells (named "ability0".."ability3"; never "slotN", which automation takes as a bar index).</summary>
+        /// <summary>GG-T3607 (owner 2026-12-19, GG-T3520): the action row's loadout cells, one per bar slot.</summary>
+        private const int SlotCells = BarSlots;
+        /// <summary>The loadout cells, named "slot0".."slot3" by the bar slot they show, so the coach and automation find an
+        /// ability, a spell or an item stack under the same name.</summary>
         private readonly VisualElement[] slotCells = new VisualElement[SlotCells];
         /// <summary>Cell k's bar index for the selected hero (<see cref="SyncSlotCells"/>), or −1 when the cell is empty.</summary>
         private readonly int[] slotCellBar = { -1, -1, -1, -1 };
 
-        /// <summary>GG-T3552 (owner 2026-12-19, GG-T3501): four icon-only cells ahead of GUARD, each one of the selected hero's
-        /// moves as a <see cref="Ui.AbilitySlot"/> face (no name: the description panel has it, so no words are drawn). A tap
-        /// takes the move through <see cref="OnSlot"/>: a ready move aims, any other is read with the reason.</summary>
+        /// <summary>GG-T3552 (owner 2026-12-19, GG-T3501): four icon-only cells ahead of GUARD, cell k the selected hero's bar
+        /// slot k (GG-T3607): an ability or spell, or an item stack with its count, as a <see cref="Ui.AbilitySlot"/> face (no
+        /// name: the description panel has it, so no words are drawn). A tap takes it through <see cref="OnSlot"/>: a ready
+        /// move or item aims (or uses one at once, Auto), any other is read with the reason.</summary>
         private void BuildSlotCells(VisualElement bar)
         {
             for (int k = 0; k < SlotCells; k++)
             {
                 int cellIndex = k;
                 var cell = slotCells[k] = HudCell(bar);
-                cell.name = "ability" + k;
+                cell.name = "slot" + k;
                 cell.AddToClassList("ability-slot");
                 Ui.Pressable(cell);
                 var face = Ui.El(null, cell);
@@ -357,33 +359,41 @@ namespace Convergence.App
             return null;
         }
 
-        /// <summary>Maps cell k to the selected hero's k-th non-empty, non-item bar slot under its unlocked count and fills
-        /// its face; a cell whose move isn't Ready (<see cref="BattleEngine.GetSlotStatus"/>) is greyed.</summary>
+        /// <summary>Fills cell k with the selected hero's bar slot k (<see cref="HasSlotCell"/>): an ability, a spell or an item
+        /// stack and its count; a cell whose slot isn't Ready (<see cref="BattleEngine.GetSlotStatus"/>, an empty stack
+        /// OutOfCharges) is greyed, and an empty or locked slot is a dim empty cell.</summary>
         private void SyncSlotCells()
         {
             if (slotCells[0] == null) return;
             var hero = State.UnitById(SelectedHeroId);
-            int k = 0;
-            if (hero != null)
-                for (int i = 0; i < hero.Bar.Count && i < hero.UnlockedSlots && k < SlotCells; i++)
-                {
-                    if (hero.Bar[i].IsEmpty || hero.Bar[i].IsItem) continue;
-                    var cell = slotCells[k];
-                    slotCellBar[k++] = i;
-                    var status = BattleEngine.GetSlotStatus(State, hero.Id, i);
-                    FillMoveFace(cell.Q("ability-face"), hero, i, status, out var edge);
-                    cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = edge;
-                    cell.style.opacity = status == SlotStatus.Ready ? 1f : 0.4f;
-                }
-            for (; k < SlotCells; k++)
+            for (int k = 0; k < SlotCells; k++)
             {
                 var cell = slotCells[k];
+                bool shown = hero != null && HasSlotCell(hero, k);
+                cell.EnableInClassList("item-slot", shown && hero.Bar[k].IsItem);
+                if (shown)
+                {
+                    slotCellBar[k] = k;
+                    bool ready = SlotCellReady(hero, k, out var status);
+                    FillMoveFace(cell.Q("ability-face"), hero, k, status, out var edge);
+                    cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = edge;
+                    cell.style.opacity = ready ? 1f : 0.4f;
+                    continue;
+                }
                 slotCellBar[k] = -1;
                 Ui.SetAbilitySlot(cell.Q("ability-face"), null);
                 cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = StyleKeyword.Null;
                 cell.style.opacity = 0.4f;
             }
             if (AbilitiesOpen) RenderSheet();
+        }
+
+        /// <summary>GG-T3607: the one rule for whether a loadout cell is lit or greyed: today the engine's slot status
+        /// (<see cref="BattleEngine.GetSlotStatus"/>; an item stack at 0 reads OutOfCharges).</summary>
+        private bool SlotCellReady(Unit hero, int slot, out SlotStatus status)
+        {
+            status = BattleEngine.GetSlotStatus(State, hero.Id, slot);
+            return status == SlotStatus.Ready;
         }
 
         /// <summary>The magnifier glyph's ring and handle, tinted by <see cref="TintMagnifier"/>.</summary>

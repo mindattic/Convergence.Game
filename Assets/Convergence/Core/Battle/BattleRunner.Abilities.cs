@@ -106,7 +106,7 @@ namespace Convergence.Core.Battle
                 slot.Charges--;
                 if (slot.FromInventory) Add(S.Results.ItemsConsumed, slot.ItemId, 1);
                 Emit(new ItemUsedEvent { UserId = hero.Id, ItemId = slot.ItemId, ChargesLeft = slot.Charges });
-                ResolvePicks(hero, a, anchor, picks);
+                ResolvePicks(hero, a, anchor, picks, item: true);
             }
             else if (a.Kind == AbilityKind.Skill)
             {
@@ -149,15 +149,15 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T2141: a multi-pick resolves on each picked unit in pick order (the units named before the first
         /// resolves, so a knockback never moves a later pick onto someone else; one already down is skipped); every other
         /// mode resolves once at its anchor.</summary>
-        private void ResolvePicks(Unit hero, AbilityDef a, Coord anchor, IReadOnlyList<Coord> picks)
+        private void ResolvePicks(Unit hero, AbilityDef a, Coord anchor, IReadOnlyList<Coord> picks, bool item = false)
         {
-            if (picks == null) { ResolveAbility(hero, a, anchor, TargetUnitAt(anchor, a)); return; }
+            if (picks == null) { ResolveAbility(hero, a, anchor, TargetUnitAt(anchor, a), item); return; }
             var units = new List<Unit>();
             foreach (var c in picks) units.Add(S.UnitAt(c));
             foreach (var u in units)
             {
                 if (S.IsOver || !hero.Alive) return;
-                if (u != null && u.Alive) ResolveAbility(hero, a, u.Pos, u);
+                if (u != null && u.Alive) ResolveAbility(hero, a, u.Pos, u, item);
             }
         }
 
@@ -181,10 +181,11 @@ namespace Convergence.Core.Battle
             CheckEnd();
         }
 
-        /// <summary>The dispatcher (§6): per target, cleanse → fire×wet/frozen → steal → damage → blind roll → heal → hasten → buff.</summary>
-        private void ResolveAbility(Unit caster, AbilityDef a, Coord anchor, Unit pickedUnit)
+        /// <summary>The dispatcher (§6): per target, cleanse → fire×wet/frozen → steal → damage → blind roll → heal → hasten → buff.
+        /// GG-T3607: an <paramref name="item"/> resolves even with <see cref="BattleConfig.AbilitiesEnabled"/> off.</summary>
+        private void ResolveAbility(Unit caster, AbilityDef a, Coord anchor, Unit pickedUnit, bool item = false)
         {
-            if (!BattleConfig.AbilitiesEnabled) return;
+            if (!BattleConfig.AbilitiesEnabled && !item) return;
             a = a.ForCaster(caster?.Def); // GG-T1134: a ninja move lands in its caster's element, with that element's rider
             if (ResolveTileReactions(caster, a, anchor)) return; // GG-T371: a hero's tool or element on the traps it covers
             if (a.Vanishes) { ResolveVanish(caster, a); return; } // GG-T861: its smoke goes down first, then it vanishes

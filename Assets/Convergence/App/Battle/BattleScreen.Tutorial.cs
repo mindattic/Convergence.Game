@@ -943,16 +943,11 @@ namespace Convergence.App
             };
         }
 
-        /// <summary>Whether bar slot <paramref name="slot"/> gets a slot cell when <paramref name="hero"/> is selected: the same
-        /// mapping as <see cref="SyncSlotCells"/> (non-empty, non-item, unlocked, among the first <see cref="SlotCells"/>).</summary>
-        private static bool HasSlotCell(Unit hero, int slot)
-        {
-            if (slot < 0 || slot >= hero.Bar.Count || slot >= hero.UnlockedSlots || hero.Bar[slot].IsEmpty || hero.Bar[slot].IsItem) return false;
-            int k = 0;
-            for (int i = 0; i < slot; i++)
-                if (!hero.Bar[i].IsEmpty && !hero.Bar[i].IsItem) k++;
-            return k < SlotCells;
-        }
+        /// <summary>Whether bar slot <paramref name="slot"/> shows in its own cell (cell k is bar slot k, <see cref="SyncSlotCells"/>)
+        /// when <paramref name="hero"/> is selected: unlocked, non-empty, among the first <see cref="SlotCells"/>; an ability, a
+        /// spell or an item stack (GG-T3607).</summary>
+        private static bool HasSlotCell(Unit hero, int slot) =>
+            slot >= 0 && slot < SlotCells && slot < hero.Bar.Count && slot < hero.UnlockedSlots && !hero.Bar[slot].IsEmpty;
 
         /// <summary>A cast mark: tap the hero, the move's slot cell in the action row (GG-T3553), the target (when it has one),
         /// then Cast / Use / Go. None when the move has no slot cell.</summary>

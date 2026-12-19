@@ -1860,6 +1860,8 @@ Owner: "You could design a character that benefits from being hit, or from dodgi
 
 The bar follows the selected hero. Its slots come from the hero's saved bar, `HeroSave.Bar` (5 entries: ability id, `"item:<id>"`, or null), edited on the Abilities screen ([§25.6](#256-abilities)). A new hero's bar is its class `DefaultLoadout` (`Progression.NewHero`), whose abilities become **Known** ([§25.6](#256-abilities)). **Amended 2026-10-09:** there is no separate `HeroLoadouts` preset layer or `CombatLoadouts` cache — the saved bar is the bar.
 
+**Amended 2026-12-19 (GG-T3607, owner's 5-button row, GG-T3520):** the battle action row is the hero's 4 loadout cells then Focus/Guard; cell k shows bar slot k, an ability, a spell or an item stack (its icon and count), named `slot0`..`slot3`. A tap on a stack uses one (aiming first if the item targets); at 0 it reads OutOfCharges and greys; an empty or locked slot is a dim empty cell. Items keep the turn and cost rule they had: a use spends the hero's action for the window (`BattleConfig.HeroActionSeconds`), free under Today, its synthesized ability's price under Momentum, and an item works while `BattleConfig.AbilitiesEnabled` is off. Whether a cell is lit is one helper, `BattleScreen.SlotCellReady`.
+
 Seeded loadouts (`classes.json`):
 
 | Class | DefaultLoadout |

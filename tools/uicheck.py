@@ -241,6 +241,9 @@ def main():
         names = h.call("names", prefix="")
         for el in ["board", "abilitybar", "shield", "menu"]:
             check(f"HUD element {el}", el in names)
+        # GG-T3607: the action row's 4 loadout cells (ability, spell or item stack), named by bar slot, then GUARD.
+        for el in ["slot0", "slot1", "slot2", "slot3"]:
+            check(f"HUD loadout cell {el}", el in names)
         # GG-T1822 (BIBLE 9.0): the Party | Lore | Log tabs are gone; the description panel sits under the ability bar.
         check("HUD element description-panel", "description-panel" in names)
         check("timeline icons present", any(n.startswith("tl-") for n in names))

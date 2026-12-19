@@ -228,7 +228,7 @@ namespace Convergence.Core.Battle
             var h = s.UnitById(heroId);
             if (h == null || !h.Alive) return SlotStatus.CannotAct;
             if (slot < 0 || slot >= h.Bar.Count) return SlotStatus.Empty;
-            if (!BattleConfig.AbilitiesEnabled) return SlotStatus.Locked;
+            if (!BattleConfig.AbilitiesEnabled && !h.Bar[slot].IsItem) return SlotStatus.Locked; // GG-T3607: an item stack works with abilities off
             if (slot < BattleRunner.MaxSlots && slot >= h.UnlockedSlots) return SlotStatus.Locked;
             if (slot >= BattleRunner.MaxSlots && !h.Bar[slot].IsGranted) return SlotStatus.Empty;
             if (h.Bar[slot].IsEmpty) return SlotStatus.Empty;
