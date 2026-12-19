@@ -153,13 +153,13 @@ namespace Convergence.Tests
         public void Broken_fragments_cannot_be_equipped_and_salvaging_one_grants_materials_and_blacksmith_xp()
         {
             var c = Real; var s = Progression.NewGame(c, "SB2");
-            var weapon = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon && i.Durability > 0);
+            var weapon = c.Items.Values.First(i => i.Slot == EquipmentSlot.Gloves && i.Durability > 0);
             s.AddBroken(weapon.Id, 1);
 
             // A Broken fragment never shows up as an equip candidate — it was never added to Inventory.
             var hero = s.Hero(s.Party[0]);
             Assert.That(s.Count(weapon.Id), Is.EqualTo(0));
-            Assert.That(Equipment.Candidates(c, s, EquipmentSlot.Weapon), Does.Not.Contain(weapon));
+            Assert.That(Equipment.Candidates(c, s, EquipmentSlot.Gloves), Does.Not.Contain(weapon));
 
             var res = Crafting.SalvageBroken(c, s, weapon.Id);
             Assert.That(res.Ok, Is.True, res.Message);
@@ -426,7 +426,7 @@ namespace Convergence.Tests
             for (int rot = 0; rot < 500 && risky == null; rot++)
             {
                 var probe = new SaveData { BargainRotation = rot };
-                var offer = Bargains.Shelf(c, probe).FirstOrDefault(o => o.Durability < o.Item.Durability * CampRoutine.MinSafeBargainDurabilityFraction);
+                var offer = Bargains.Shelf(c, probe).FirstOrDefault(o => System.Array.IndexOf(GearSlots.Active, o.Item.Slot) >= 0 && o.Durability < o.Item.Durability * CampRoutine.MinSafeBargainDurabilityFraction);
                 if (offer != null) { risky = offer; riskyRotation = rot; }
             }
             Assert.That(risky != null, Is.True, "expected at least one near-shatter offer within 500 rotations");
@@ -434,7 +434,7 @@ namespace Convergence.Tests
             var s = Progression.NewGame(c, "CRBargainRisky"); CampNpcs.JoinAll(s); // every Camp service open (GG-T119)
             s.BargainRotation = riskyRotation;
             s.Gold = 100000;
-            foreach (var h in s.Roster) h.WeaponId = null;
+            foreach (var h in s.Roster) h.Armor.Clear();
             CampRoutine.Run(c, s);
             Assert.That(s.Count(risky.Item.Id), Is.EqualTo(0));
         }
@@ -474,18 +474,18 @@ namespace Convergence.Tests
             for (int rot = 0; rot < 500 && safe == null; rot++)
             {
                 var probe = new SaveData { BargainRotation = rot };
-                var offer = Bargains.Shelf(c, probe).FirstOrDefault(o => o.Item.Slot == EquipmentSlot.Weapon && o.Durability >= o.Item.Durability * CampRoutine.MinSafeBargainDurabilityFraction);
+                var offer = Bargains.Shelf(c, probe).FirstOrDefault(o => System.Array.IndexOf(GearSlots.Active, o.Item.Slot) >= 0 && Equipment.Fits(c, new HeroSave { ClassId = "knight" }, o.Item, o.Item.Slot) && o.Durability >= o.Item.Durability * CampRoutine.MinSafeBargainDurabilityFraction);
                 if (offer != null) { safe = offer; safeRotation = rot; }
             }
-            Assert.That(safe != null, Is.True, "expected at least one safe weapon offer within 500 rotations");
+            Assert.That(safe != null, Is.True, "expected at least one safe gear offer within 500 rotations");
 
             var s = Progression.NewGame(c, "CRBargainSafe"); CampNpcs.JoinAll(s); // every Camp service open (GG-T119)
             s.BargainRotation = safeRotation;
             s.Gold = 100000;
-            foreach (var h in s.Roster) h.WeaponId = null;
+            foreach (var h in s.Roster) h.Armor.Clear();
             CampRoutine.Run(c, s);
             var hero = s.Hero(s.Party[0]);
-            Assert.That(hero.WeaponId, Is.Not.Null);
+            Assert.That(Equipment.Worn(hero), Is.Not.Empty);
         }
     }
 }

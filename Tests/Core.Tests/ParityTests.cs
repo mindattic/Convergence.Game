@@ -582,15 +582,13 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "T");
             var hero = s.Hero(s.Party[0]);
-            var item = c.Item("eq_sword_rusty");
+            var item = c.Items.Values.First(i => i.Slot == EquipmentSlot.Gloves && i.Durability > 2 && Equipment.Fits(c, hero, i, EquipmentSlot.Gloves));
             s.AddItem(item.Id, 1);
-            Assert.That(Equipment.Equip(c, s, hero, EquipmentSlot.Weapon, item.Id).Ok, Is.True);
-            hero.WeaponDurability = 1;
-            var result = Crafting.SalvageEquipped(c, s, hero, EquipmentSlot.Weapon);
+            Assert.That(Equipment.Equip(c, s, hero, EquipmentSlot.Gloves, item.Id).Ok, Is.True);
+            hero.Armor[EquipmentSlot.Gloves].Durability = 1;
+            var result = Crafting.SalvageEquipped(c, s, hero, EquipmentSlot.Gloves);
             Assert.That(result.Ok, Is.True, result.Message);
-            Assert.That(hero.WeaponId, Is.Null);
-            Assert.That(hero.WeaponDurability, Is.EqualTo(0));
-            Assert.That(s.Count("mat_wood_plank"), Is.EqualTo(1));
+            Assert.That(hero.Armor.ContainsKey(EquipmentSlot.Gloves), Is.False);
             Assert.That(s.Count(item.Id), Is.EqualTo(0));
         }
 
@@ -599,23 +597,23 @@ namespace Convergence.Tests
         {
             var c = Real;
             var save = Progression.NewGame(c, "U");
-            var weapon = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon && i.Durability > 2);
-            save.AddItem(weapon.Id, 1);
             var h = save.Hero("knight");
-            Assert.That(Equipment.Equip(c, save, h, EquipmentSlot.Weapon, weapon.Id).Ok, Is.True);
-            h.WeaponDurability = 1; h.WeaponRepairs = 2;
-            Assert.That(Equipment.Unequip(c, save, h, EquipmentSlot.Weapon).Ok, Is.True);
+            var other = save.Hero("barbarian");
+            var weapon = c.Items.Values.First(i => i.Slot == EquipmentSlot.Gloves && i.Durability > 2 && Equipment.Fits(c, h, i, EquipmentSlot.Gloves) && Equipment.Fits(c, other, i, EquipmentSlot.Gloves));
+            save.AddItem(weapon.Id, 1);
+            Assert.That(Equipment.Equip(c, save, h, EquipmentSlot.Gloves, weapon.Id).Ok, Is.True);
+            h.Armor[EquipmentSlot.Gloves].Durability = 1; h.Armor[EquipmentSlot.Gloves].Repairs = 2;
+            Assert.That(Equipment.Unequip(c, save, h, EquipmentSlot.Gloves).Ok, Is.True);
             Assert.That(save.Count(weapon.Id), Is.EqualTo(1));
             Assert.That(save.Worn[weapon.Id], Has.Exactly(1).Items);
             // Buy a fresh one: equipping takes the fresh copy first...
             save.AddItem(weapon.Id, 1);
-            Assert.That(Equipment.Equip(c, save, h, EquipmentSlot.Weapon, weapon.Id).Ok, Is.True);
-            Assert.That(h.WeaponDurability, Is.EqualTo(weapon.Durability));
+            Assert.That(Equipment.Equip(c, save, h, EquipmentSlot.Gloves, weapon.Id).Ok, Is.True);
+            Assert.That(h.Armor[EquipmentSlot.Gloves].Durability, Is.EqualTo(weapon.Durability));
             // ...and the worn one comes back with its wear and repair history.
-            var other = save.Hero("barbarian");
-            Assert.That(Equipment.Equip(c, save, other, EquipmentSlot.Weapon, weapon.Id).Ok, Is.True);
-            Assert.That(other.WeaponDurability, Is.EqualTo(1));
-            Assert.That(other.WeaponRepairs, Is.EqualTo(2));
+            Assert.That(Equipment.Equip(c, save, other, EquipmentSlot.Gloves, weapon.Id).Ok, Is.True);
+            Assert.That(other.Armor[EquipmentSlot.Gloves].Durability, Is.EqualTo(1));
+            Assert.That(other.Armor[EquipmentSlot.Gloves].Repairs, Is.EqualTo(2));
             Assert.That(save.Worn.ContainsKey(weapon.Id), Is.False);
         }
 

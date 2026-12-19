@@ -278,7 +278,8 @@ namespace Convergence.Tests
             Domestication.Accept(c, save, new Domestication.Offer { ClassId = "wolf00", Level = 3 });
             var wolf = save.Hero("wolf00");
             Assert.That(Abilities.Learnable(c, wolf), Is.Empty, "no skills");
-            Assert.That(Equipment.Equip(c, save, wolf, EquipmentSlot.Weapon, "eq_sword_rusty").Ok, Is.False, "no gear");
+            save.AddItem("eq_gloves_leather", 1);
+            Assert.That(Equipment.Equip(c, save, wolf, EquipmentSlot.Gloves, "eq_gloves_leather").Ok, Is.False, "no gear");
         }
 
         [Test]

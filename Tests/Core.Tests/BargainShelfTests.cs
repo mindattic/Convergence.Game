@@ -77,24 +77,23 @@ namespace Convergence.Tests
             var s = Progression.NewGame(c, "Equip");
             s.Gold = 100000;
             var hero = s.Hero(s.Party[0]);
-            // A weapon this hero is trained for (GG-T52): rotate the shelf until one turns up.
-            var trained = Progression.EffectiveWeaponProficiencies(c, hero);
+            // A piece this hero can wear (GG-T52): rotate the shelf until one turns up.
             BargainOffer offer = null;
             for (int i = 0; i < 200; i++)
             {
-                offer = Bargains.Shelf(c, s).FirstOrDefault(o => o.Item.Slot == EquipmentSlot.Weapon && trained.Contains(o.Item.WeaponClass));
+                offer = Bargains.Shelf(c, s).FirstOrDefault(o => System.Array.IndexOf(GearSlots.Active, o.Item.Slot) >= 0 && Equipment.Fits(c, hero, o.Item, o.Item.Slot));
                 if (offer != null) break;
                 Bargains.Rotate(s);
             }
             Assert.That(offer, Is.Not.Null);
             Assert.That(Bargains.Buy(c, s, offer.Item.Id).Ok, Is.True);
 
-            var r = Equipment.Equip(c, s, hero, EquipmentSlot.Weapon, offer.Item.Id);
+            var r = Equipment.Equip(c, s, hero, offer.Item.Slot, offer.Item.Id);
 
             Assert.That(r.Ok, Is.True, r.Message);
-            Assert.That(hero.WeaponId, Is.EqualTo(offer.Item.Id));
-            Assert.That(hero.WeaponDurability, Is.EqualTo(offer.Durability));
-            Assert.That(hero.WeaponDurability < offer.Item.Durability, Is.True);
+            Assert.That(Equipment.Equipped(hero, offer.Item.Slot), Is.EqualTo(offer.Item.Id));
+            Assert.That(hero.Armor[offer.Item.Slot].Durability, Is.EqualTo(offer.Durability));
+            Assert.That(hero.Armor[offer.Item.Slot].Durability < offer.Item.Durability, Is.True);
         }
 
         [Test]

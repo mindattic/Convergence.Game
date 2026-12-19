@@ -17,7 +17,7 @@ namespace Convergence.Tests
 
         private static RecipeDef Candidate(ContentDb c) =>
             Crafting.Recipes(c, CraftStation.Forge).First(r => r.BaseItem == null && r.ResultCount == 1
-                && (c.Item(r.Result).Slot == EquipmentSlot.Weapon || Array.IndexOf(BattleEngine.ArmorSlots, c.Item(r.Result).Slot) >= 0)
+                && Array.IndexOf(GearSlots.Active, c.Item(r.Result).Slot) >= 0
                 && c.Item(r.Result).Durability > 1 && !Forging.IsSetArmor(c, r));
 
         private static SaveData Rich(ContentDb c)

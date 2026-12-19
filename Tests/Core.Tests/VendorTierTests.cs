@@ -26,7 +26,7 @@ namespace Convergence.Tests
             Assert.That(goods.Count, Is.LessThan(Shop.Stock(c).Count(i => i.Type != ItemType.CraftingMaterial) / 3));
             foreach (var id in new[] { "healing_potion_basic", ContentLoader.EmptyBottle, "cons_purifying_salts", "cons_disarm_kit" })
                 Assert.That(shelf, Does.Contain(c.Item(id)), id);
-            Assert.That(shelf.Count(i => i.Slot == EquipmentSlot.Weapon), Is.GreaterThanOrEqualTo(3), "a starter weapon per weapon class");
+            Assert.That(shelf.Any(i => i.IsRetiredGear), Is.False, "the shelf sells nothing for a retired slot (GG-T3632)");
         }
 
         [Test]

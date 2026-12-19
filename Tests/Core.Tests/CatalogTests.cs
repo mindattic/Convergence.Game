@@ -210,7 +210,7 @@ namespace Convergence.Tests
         {
             var c = Real;
             var sold = Shop.Stock(c).Where(i => i.Type == ItemType.Equipment).ToList();
-            Assert.That(sold.Any(i => i.Slot == EquipmentSlot.Weapon), Is.True, "the Merchant sells no fresh weapon");
+            Assert.That(sold.Any(i => i.Slot == EquipmentSlot.Gloves), Is.True, "the Merchant sells no fresh gloves");
             Assert.That(sold.Any(i => i.Slot == EquipmentSlot.Torso), Is.True, "the Merchant sells no fresh body armor");
             Assert.That(sold.Any(i => i.Durability <= 0), Is.True, "the Merchant sells no relic");
             var enhanced = new HashSet<string>(c.Recipes.Values.Where(r => r.BaseItem != null).Select(r => r.Result));

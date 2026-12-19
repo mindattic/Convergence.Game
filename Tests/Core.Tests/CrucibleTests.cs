@@ -370,7 +370,7 @@ namespace Convergence.Tests
             var h = s.Hero(s.Party[0]);
             var sword = c.Items.Values.First(i => i.Type == ItemType.Equipment && i.Slot == EquipmentSlot.Weapon && i.Durability > 3);
             s.AddItem(sword.Id, 1);
-            Assert.That(Equipment.Equip(c, s, h, EquipmentSlot.Weapon, sword.Id).Ok, Is.True);
+            h.WeaponId = sword.Id; h.WeaponDurability = sword.Durability; // GG-T3641: gear no longer equips a weapon; the wear mechanics still run
             int full = h.WeaponDurability;
             var b = Ended(c, s, BattlePhase.Defeat, 1, 0, 0, "healing_potion");
             b.Units.First(u => u.IsHero && u.Def.Id == h.ClassId).WeaponDurability = full - 2;

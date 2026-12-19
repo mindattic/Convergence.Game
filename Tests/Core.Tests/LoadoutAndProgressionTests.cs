@@ -17,43 +17,33 @@ namespace Convergence.Tests
         {
             var c = Real;
             var material = c.Items.Values.First(i => i.Type == ItemType.CraftingMaterial);
-            Assert.That(Equipment.Fits(material, EquipmentSlot.Weapon), Is.False);
+            Assert.That(Equipment.Fits(material, EquipmentSlot.Gloves), Is.False);
             Assert.That(Equipment.Fits(null, EquipmentSlot.Ring1), Is.False);
         }
 
         [Test]
-        public void Fits_allows_a_ring_only_into_either_ring_slot()
+        public void Fits_refuses_rings_and_earrings_in_every_slot() // GG-T3632
         {
             var c = Real;
             var ring = c.Items.Values.First(i => i.IsRing);
-            Assert.That(Equipment.Fits(ring, EquipmentSlot.Ring1), Is.True);
-            Assert.That(Equipment.Fits(ring, EquipmentSlot.Ring2), Is.True);
-            Assert.That(Equipment.Fits(ring, EquipmentSlot.Earring1), Is.False);
-            Assert.That(Equipment.Fits(ring, EquipmentSlot.Weapon), Is.False);
-            Assert.That(Equipment.Fits(ring, EquipmentSlot.Torso), Is.False);
-        }
-
-        [Test]
-        public void Fits_allows_an_earring_only_into_either_earring_slot()
-        {
-            var c = Real;
             var earring = c.Items.Values.First(i => i.IsEarring);
-            Assert.That(Equipment.Fits(earring, EquipmentSlot.Earring1), Is.True);
-            Assert.That(Equipment.Fits(earring, EquipmentSlot.Earring2), Is.True);
-            Assert.That(Equipment.Fits(earring, EquipmentSlot.Ring1), Is.False);
+            foreach (var slot in new[] { EquipmentSlot.Ring1, EquipmentSlot.Ring2, EquipmentSlot.Earring1, EquipmentSlot.Earring2, EquipmentSlot.Torso })
+            {
+                Assert.That(Equipment.Fits(ring, slot), Is.False, slot.ToString());
+                Assert.That(Equipment.Fits(earring, slot), Is.False, slot.ToString());
+            }
         }
 
         [Test]
-        public void Fits_matches_weapons_and_armor_to_their_own_slot_only()
+        public void Fits_matches_gear_to_its_own_slot_only()
         {
             var c = Real;
-            var weapon = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon);
+            var gloves = c.Items.Values.First(i => i.Slot == EquipmentSlot.Gloves);
             var armor = c.Items.Values.First(i => i.Slot == EquipmentSlot.Torso);
-            Assert.That(Equipment.Fits(weapon, EquipmentSlot.Weapon), Is.True);
-            Assert.That(Equipment.Fits(weapon, EquipmentSlot.Torso), Is.False);
-            Assert.That(Equipment.Fits(weapon, EquipmentSlot.Ring1), Is.False);
+            Assert.That(Equipment.Fits(gloves, EquipmentSlot.Gloves), Is.True);
+            Assert.That(Equipment.Fits(gloves, EquipmentSlot.Torso), Is.False);
             Assert.That(Equipment.Fits(armor, EquipmentSlot.Torso), Is.True);
-            Assert.That(Equipment.Fits(armor, EquipmentSlot.Weapon), Is.False);
+            Assert.That(Equipment.Fits(armor, EquipmentSlot.Gloves), Is.False);
         }
 
         // ── Equipment.Equip / Unequip ──
@@ -66,9 +56,9 @@ namespace Convergence.Tests
             var hero = s.Hero(s.Party[0]);
             var armor = c.Items.Values.First(i => i.Slot == EquipmentSlot.Torso);
             s.AddItem(armor.Id, 1);
-            var result = Equipment.Equip(c, s, hero, EquipmentSlot.Weapon, armor.Id);
+            var result = Equipment.Equip(c, s, hero, EquipmentSlot.Gloves, armor.Id);
             Assert.That(result.Ok, Is.False);
-            Assert.That(hero.WeaponId, Is.Null);
+            Assert.That(Equipment.Equipped(hero, EquipmentSlot.Gloves), Is.Null);
             Assert.That(s.Count(armor.Id), Is.EqualTo(1)); // nothing consumed on a rejected equip
         }
 
@@ -78,11 +68,11 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Eq2");
             var hero = s.Hero(s.Party[0]);
-            var weapon = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon);
-            Assert.That(s.Count(weapon.Id), Is.EqualTo(0));
-            var result = Equipment.Equip(c, s, hero, EquipmentSlot.Weapon, weapon.Id);
+            var gloves = c.Items.Values.First(i => i.Slot == EquipmentSlot.Gloves);
+            Assert.That(s.Count(gloves.Id), Is.EqualTo(0));
+            var result = Equipment.Equip(c, s, hero, EquipmentSlot.Gloves, gloves.Id);
             Assert.That(result.Ok, Is.False);
-            Assert.That(hero.WeaponId, Is.Null);
+            Assert.That(Equipment.Equipped(hero, EquipmentSlot.Gloves), Is.Null);
         }
 
         [Test]
@@ -101,9 +91,9 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Eq4");
             var hero = s.Hero(s.Party[0]);
-            var weapon = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon && i.Stats.Strength > 0);
-            var (now, then) = Equipment.Compare(c, hero, EquipmentSlot.Weapon, weapon.Id);
-            Assert.That(hero.WeaponId, Is.Null); // Compare previews only; it doesn't mutate the hero
+            var gloves = c.Items.Values.First(i => i.Slot == EquipmentSlot.Gloves && i.Stats.Strength > 0);
+            var (now, then) = Equipment.Compare(c, hero, EquipmentSlot.Gloves, gloves.Id);
+            Assert.That(Equipment.Equipped(hero, EquipmentSlot.Gloves), Is.Null); // Compare previews only; it doesn't mutate the hero
             Assert.That(then.Strength, Is.Not.EqualTo(now.Strength));
         }
 
@@ -116,16 +106,16 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Eq5");
             var hero = s.Hero(s.Party[0]);
-            var weapon = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon && i.Stats.Strength > 0);
-            s.AddItem(weapon.Id, 1);
-            Equipment.Equip(c, s, hero, EquipmentSlot.Weapon, weapon.Id);
-            hero.WeaponMastery = 1.2f; // simulate an equipped Masterwork weapon
+            var gloves = c.Items.Values.First(i => i.Slot == EquipmentSlot.Gloves && i.Stats.Strength > 0);
+            s.AddItem(gloves.Id, 1);
+            Equipment.Equip(c, s, hero, EquipmentSlot.Gloves, gloves.Id);
+            hero.Armor[EquipmentSlot.Gloves].Mastery = 1.2f; // simulate equipped Masterwork gloves
             var armor = c.Items.Values.First(i => i.Slot == EquipmentSlot.Torso && i.Stats.Strength == 0);
             var (now, then) = Equipment.Compare(c, hero, EquipmentSlot.Torso, armor.Id);
-            Assert.That(then.Strength, Is.EqualTo(now.Strength)); // swapping armor must not touch the weapon's own bonus
+            Assert.That(then.Strength, Is.EqualTo(now.Strength)); // swapping the torso must not touch the gloves' own bonus
         }
 
-        /// <summary>GG-T89: Head/Torso/Legs/Gloves/Boots are five independent slots — equipping one must not
+        /// <summary>GG-T89: Head/Torso/Gloves/Boots are four independent slots — equipping one must not
         /// disturb another, and each tracks its own durability.</summary>
         [Test]
         public void Equip_fills_each_armor_slot_independently()
@@ -144,24 +134,6 @@ namespace Convergence.Tests
             Assert.That(Equipment.Unequip(c, s, hero, EquipmentSlot.Head).Ok, Is.True);
             Assert.That(Equipment.Equipped(hero, EquipmentSlot.Head), Is.Null);
             Assert.That(Equipment.Equipped(hero, EquipmentSlot.Torso), Is.EqualTo(torso.Id)); // untouched
-        }
-
-        /// <summary>Ring1 and Ring2 are independent instances of the same category — two different rings can be
-        /// worn at once (GG-T89), the same way the old Relic1-3 let you mix and match.</summary>
-        [Test]
-        public void Equip_fills_both_ring_slots_with_different_rings()
-        {
-            var c = Real;
-            var s = Progression.NewGame(c, "Eq7");
-            var hero = s.Hero(s.Party[0]);
-            var rings = c.Items.Values.Where(i => i.IsRing).Take(2).ToList();
-            Assert.That(rings.Count, Is.EqualTo(2), "content needs at least 2 ring items for this test");
-            s.AddItem(rings[0].Id, 1);
-            s.AddItem(rings[1].Id, 1);
-            Assert.That(Equipment.Equip(c, s, hero, EquipmentSlot.Ring1, rings[0].Id).Ok, Is.True);
-            Assert.That(Equipment.Equip(c, s, hero, EquipmentSlot.Ring2, rings[1].Id).Ok, Is.True);
-            Assert.That(Equipment.Equipped(hero, EquipmentSlot.Ring1), Is.EqualTo(rings[0].Id));
-            Assert.That(Equipment.Equipped(hero, EquipmentSlot.Ring2), Is.EqualTo(rings[1].Id));
         }
 
         // ── Proficiency gating (GG-T52): armor weight + weapon class ──
@@ -215,7 +187,6 @@ namespace Convergence.Tests
             var sword = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon && i.WeaponClass == WeaponClass.Martial);
             var gate = Equipment.ProficiencyGate(c, cleric, sword);
             Assert.That(gate, Is.EqualTo("Martial Weapons"));
-            Assert.That(Equipment.Fits(c, cleric, sword, EquipmentSlot.Weapon), Is.False);
         }
 
         [Test]
@@ -260,13 +231,13 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Prof1");
             var cleric = s.Hero("cleric");
-            var sword = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon && i.WeaponClass == WeaponClass.Martial);
-            s.AddItem(sword.Id, 1);
-            var result = Equipment.Equip(c, s, cleric, EquipmentSlot.Weapon, sword.Id);
+            var plate = c.Items.Values.First(i => i.Slot == EquipmentSlot.Torso && i.ArmorWeight == ArmorWeight.Heavy);
+            s.AddItem(plate.Id, 1);
+            var result = Equipment.Equip(c, s, cleric, EquipmentSlot.Torso, plate.Id);
             Assert.That(result.Ok, Is.False);
-            Assert.That(result.Message, Does.Contain("Martial Weapons"));
-            Assert.That(cleric.WeaponId, Is.Null);
-            Assert.That(s.Count(sword.Id), Is.EqualTo(1)); // nothing consumed on a rejected equip
+            Assert.That(result.Message, Does.Contain("Heavy Armor Proficiency"));
+            Assert.That(Equipment.Equipped(cleric, EquipmentSlot.Torso), Is.Null);
+            Assert.That(s.Count(plate.Id), Is.EqualTo(1)); // nothing consumed on a rejected equip
         }
 
         [Test]
@@ -275,11 +246,11 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Prof2");
             var cleric = s.Hero("cleric");
-            cleric.Known.Add("martial_weapons_proficiency");
-            var sword = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon && i.WeaponClass == WeaponClass.Martial);
-            s.AddItem(sword.Id, 1);
-            Assert.That(Equipment.Equip(c, s, cleric, EquipmentSlot.Weapon, sword.Id).Ok, Is.True);
-            Assert.That(cleric.WeaponId, Is.EqualTo(sword.Id));
+            cleric.Known.Add("heavy_armor_proficiency");
+            var plate = c.Items.Values.First(i => i.Slot == EquipmentSlot.Torso && i.ArmorWeight == ArmorWeight.Heavy);
+            s.AddItem(plate.Id, 1);
+            Assert.That(Equipment.Equip(c, s, cleric, EquipmentSlot.Torso, plate.Id).Ok, Is.True);
+            Assert.That(Equipment.Equipped(cleric, EquipmentSlot.Torso), Is.EqualTo(plate.Id));
         }
 
         [Test]
@@ -288,10 +259,10 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Prof3");
             var cleric = s.Hero("cleric");
-            var sword = c.Items.Values.First(i => i.Slot == EquipmentSlot.Weapon && i.WeaponClass == WeaponClass.Martial);
-            s.AddItem(sword.Id, 1);
-            Assert.That(Equipment.Candidates(c, s, EquipmentSlot.Weapon).Select(i => i.Id), Does.Contain(sword.Id));
-            Assert.That(Equipment.Candidates(c, s, EquipmentSlot.Weapon, cleric).Select(i => i.Id), Does.Not.Contain(sword.Id));
+            var plate = c.Items.Values.First(i => i.Slot == EquipmentSlot.Torso && i.ArmorWeight == ArmorWeight.Heavy);
+            s.AddItem(plate.Id, 1);
+            Assert.That(Equipment.Candidates(c, s, EquipmentSlot.Torso).Select(i => i.Id), Does.Contain(plate.Id));
+            Assert.That(Equipment.Candidates(c, s, EquipmentSlot.Torso, cleric).Select(i => i.Id), Does.Not.Contain(plate.Id));
         }
 
         [Test]

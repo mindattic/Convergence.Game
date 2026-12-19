@@ -88,18 +88,10 @@ namespace Convergence.Tests
 
             // Equip it on whoever it fits, then wear + repair it
             var hero = s.Hero(s.Party[0]);
-            if (forged.Slot == EquipmentSlot.Weapon || System.Array.IndexOf(BattleEngine.ArmorSlots, forged.Slot) >= 0)
+            if (System.Array.IndexOf(GearSlots.Active, forged.Slot) >= 0)
             {
                 Assert.That(Equipment.Equip(c, s, hero, forged.Slot, forged.Id).Ok, Is.True);
                 Assert.That(Equipment.Equipped(hero, forged.Slot), Is.EqualTo(forged.Id));
-                if (forged.Slot == EquipmentSlot.Weapon && forged.Durability > 1)
-                {
-                    hero.WeaponDurability = 1;
-                    Assert.That(Repair.Cost(forged, hero.WeaponDurability, hero.WeaponRepairs) > 0, Is.True);
-                    Assert.That(Repair.Mend(c, s, hero, EquipmentSlot.Weapon).Ok, Is.True);
-                    // Restored to the *new* effective max (after this repair's cap drop), not the old one (GG-T196).
-                    Assert.That(hero.WeaponDurability, Is.EqualTo(Repair.EffectiveMax(forged, hero.WeaponRepairs, hero.WeaponMastery)));
-                }
             }
 
             // Inn: camp rest, free (GG-T1790)
@@ -471,7 +463,7 @@ namespace Convergence.Tests
             Assert.That(10000 - c.Caravan["mana_casks"].Levels[0].Cost == s.Gold, Is.True);
 
             // Armory: cheaper repairs.
-            var sword = c.Items.Values.First(i => i.Durability > 2 && i.Slot == EquipmentSlot.Weapon);
+            var sword = c.Items.Values.First(i => i.Durability > 2 && i.Slot == EquipmentSlot.Gloves);
             int full = Repair.Cost(c, s, sword, 0, 0);
             CaravanUpgrades.Buy(c, s, "armory");
             Assert.That(Repair.Cost(c, s, sword, 0, 0) < full, Is.True);
@@ -542,7 +534,7 @@ namespace Convergence.Tests
         {
             var c = Real; var s = Progression.NewGame(c, "Station2");
             var recipe = Crafting.Recipes(c, CraftStation.Forge).First(r => r.Tier == 1
-                && (c.Item(r.Result).Slot == EquipmentSlot.Weapon || System.Array.IndexOf(BattleEngine.ArmorSlots, c.Item(r.Result).Slot) >= 0)
+                && System.Array.IndexOf(GearSlots.Active, c.Item(r.Result).Slot) >= 0
                 && c.Item(r.Result).Durability > 1);
             s.Gold += recipe.Gold;
             foreach (var ic in recipe.Inputs) s.AddItem(ic.Item, ic.Count);
@@ -554,8 +546,8 @@ namespace Convergence.Tests
             Assert.That(Equipment.Equip(c, s, hero, item.Slot, item.Id).Ok, Is.True);
             s.Gold += 1000;
             Result repaired;
-            if (item.Slot == EquipmentSlot.Weapon) { hero.WeaponDurability = 1; repaired = Repair.Mend(c, s, hero, EquipmentSlot.Weapon); }
-            else { hero.Armor[item.Slot].Durability = 1; repaired = Repair.Mend(c, s, hero, item.Slot); }
+            hero.Armor[item.Slot].Durability = 1;
+            repaired = Repair.Mend(c, s, hero, item.Slot);
             Assert.That(repaired.Ok, Is.True, repaired.Message);
             Assert.That(StationProgress.Xp(s, StationKind.Blacksmith), Is.EqualTo(Crafting.CraftXp + Repair.RepairXp));
 
@@ -607,7 +599,7 @@ namespace Convergence.Tests
 
         private static RecipeDef FindMasterworkCandidate(ContentDb c) =>
             Crafting.Recipes(c, CraftStation.Forge).First(r => r.BaseItem == null
-                && (c.Item(r.Result).Slot == EquipmentSlot.Weapon || System.Array.IndexOf(BattleEngine.ArmorSlots, c.Item(r.Result).Slot) >= 0)
+                && System.Array.IndexOf(GearSlots.Active, c.Item(r.Result).Slot) >= 0
                 && c.Item(r.Result).Durability > 1);
 
         /// <summary>Hunts for a seed that rolls Masterwork (probabilistic by design), same pattern as
@@ -646,24 +638,22 @@ namespace Convergence.Tests
 
             var hero = s.Hero(s.Party[0]);
             Assert.That(Equipment.Equip(c, s, hero, item.Slot, item.Id).Ok, Is.True);
-            float mastery = item.Slot == EquipmentSlot.Weapon ? hero.WeaponMastery : hero.Armor[item.Slot].Mastery;
-            int dur = item.Slot == EquipmentSlot.Weapon ? hero.WeaponDurability : hero.Armor[item.Slot].Durability;
+            float mastery = hero.Armor[item.Slot].Mastery;
+            int dur = hero.Armor[item.Slot].Durability;
             Assert.That(mastery, Is.EqualTo(worn.Mastery));
             Assert.That(dur, Is.EqualTo(worn.Durability));
 
-            // The bonus reaches battle: GearStats and (for a weapon) WeaponPower scale by the rolled multiplier.
+            // The bonus reaches battle: GearStats scale by the rolled multiplier.
             var boosted = Progression.Preview(c, hero);
             Assert.That((double)StatSum(boosted.GearStats), Is.EqualTo((double)(StatSum(item.Stats) * worn.Mastery)).Within(1e-2));
-            if (item.Slot == EquipmentSlot.Weapon) Assert.That((double)boosted.WeaponPower, Is.EqualTo((double)(item.BaseDamage * worn.Mastery)).Within(1e-2));
         }
 
         [Test]
-        public void Unequipping_a_masterwork_weapon_remembers_its_roll_and_requipping_restores_it()
+        public void Unequipping_a_masterwork_piece_remembers_its_roll_and_requipping_restores_it()
         {
             var c = Real; var s = Progression.NewGame(c, "MW3");
-            var trained = Progression.EffectiveWeaponProficiencies(c, s.Hero(s.Party[0]));
             var recipe = Crafting.Recipes(c, CraftStation.Forge).First(r => r.BaseItem == null
-                && c.Item(r.Result).Slot == EquipmentSlot.Weapon && c.Item(r.Result).Durability > 1 && trained.Contains(c.Item(r.Result).WeaponClass));
+                && c.Item(r.Result).Slot == EquipmentSlot.Gloves && c.Item(r.Result).Durability > 1 && Equipment.Fits(c, s.Hero(s.Party[0]), c.Item(r.Result), EquipmentSlot.Gloves));
             var item = c.Item(recipe.Result);
             s.Gold += 10_000_000;
 
@@ -672,15 +662,15 @@ namespace Convergence.Tests
             float rolledMastery = s.Worn[item.Id].Single().Mastery;
 
             var hero = s.Hero(s.Party[0]);
-            Assert.That(Equipment.Equip(c, s, hero, EquipmentSlot.Weapon, item.Id).Ok, Is.True);
-            Assert.That(hero.WeaponMastery, Is.EqualTo(rolledMastery));
+            Assert.That(Equipment.Equip(c, s, hero, EquipmentSlot.Gloves, item.Id).Ok, Is.True);
+            Assert.That(hero.Armor[EquipmentSlot.Gloves].Mastery, Is.EqualTo(rolledMastery));
 
-            Assert.That(Equipment.Unequip(c, s, hero, EquipmentSlot.Weapon).Ok, Is.True);
-            Assert.That(hero.WeaponMastery, Is.EqualTo(1f));
+            Assert.That(Equipment.Unequip(c, s, hero, EquipmentSlot.Gloves).Ok, Is.True);
+            Assert.That(hero.Armor.ContainsKey(EquipmentSlot.Gloves), Is.False);
             Assert.That(Equipment.IsMasterwork(s, item.Id), Is.True); // the bag copy still remembers its roll
 
-            Assert.That(Equipment.Equip(c, s, hero, EquipmentSlot.Weapon, item.Id).Ok, Is.True);
-            Assert.That(hero.WeaponMastery, Is.EqualTo(rolledMastery));
+            Assert.That(Equipment.Equip(c, s, hero, EquipmentSlot.Gloves, item.Id).Ok, Is.True);
+            Assert.That(hero.Armor[EquipmentSlot.Gloves].Mastery, Is.EqualTo(rolledMastery));
         }
 
         [Test]
