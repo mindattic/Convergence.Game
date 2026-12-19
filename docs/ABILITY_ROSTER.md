@@ -1048,3 +1048,176 @@ Retired from this hero: `frost`, `bolt`, `meteor`, `shock_wave`, `cross_hit`, `p
 - New `redninja_flash_powder`: "Flash Powder"; Skill; Fire; PickTile, Square radius 1, EnemyOnly; BaseDamage 4 + CastStagger 1.0.
 
 Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `ninja_fang`, `shadowstep_fade_step`, `shadowstep_smoke_veil`, `shadowstep_vanishing_cut`.
+
+## 5.5 Batch 5
+
+GG-T3510. Same conventions as 5.1: 40 rows, 20 seed actives kept, 20 new, none re-homed. Two
+batch-local calls: `opportunist_collect_the_debt` is coded C7 (it deals Dark damage; part 1 filed it
+under C9) so the Ripper raises the thin Dark count, and Sister drops `sister_benediction` and
+`aetherist_aetherpour` (both S1) to keep rule 2; both are retired from heroes. Names in quotes are
+Prose name ideas only; GG-T3516 authors names, descriptions and card text in Prose and sets numbers
+in a test room.
+
+**What this batch adds to the thin themes.** C2 Ward and immunity gets four new owners (Sage's
+spellshield, `ronin_unbroken_stance`, `shieldmaiden_hymn`, `sister_sanctuary`); two of them grant
+`steadfast`, so sleep and fear immunity now has three heroes. C9 gets three (Ripper, Sellsword,
+Slasher) on top of Ritualist's festering mark. C7 Dark gets Ripper's collect-the-debt, Ritualist's
+curse of fate and Sage's harm-into-hope. S2 gets two (`ritualist_soul_siphon`,
+`streetfighter_shakedown`). C6 Holy gets three (Sage, Shieldmaiden, Sister): undead stages are the
+commonest Holy ask now that GG-T3522 made all 18 Undead weak.
+
+**Owner counts after batches 1-5** (hero owners, from the rule-check script): C1 10, C2 9, C3 8,
+C4 6, C5 7, C6 9, C7 8, C8 6, C9 9, C10 16, C11 14, C12 15, C13 9, C14 10, C15 15, C16 10, C17 9;
+S1 8, S2 5, S3 7. C2 (5 to 9), C7 (5 to 8), C9 (5 to 9) and S2 (3 to 5) rose most; C4 Ice and C8
+Arcane (6 each) are now the thinnest themes and batch 6 onward should lean there.
+
+**Engine checks for GG-T3516.** `skirmishmenders_coveringwithdrawal` heals 8 today and nothing else;
+part 1 owns it as C1, so the apply ticket adds `RemovesDebuffs` (an existing field) to it. `steadfast`
+from an Auto Cross ally shape (`shieldmaiden_hymn`) and on Self (`ronin_unbroken_stance`) extend the
+Spell pairing 5.4 asks to confirm. `speedster_afterimage` is coded C16 on the reading that its
+`Afterimage` decoy draws foe attacks; if a test room shows hunters ignore it, it becomes C13 and the
+Speedster still meets rule 3. `streetfighter_shakedown` is `StealsAbilityCurrency` on a damaging hit;
+it must read differently from the Thief's `steal` on the card (damage first, a smaller take).
+
+**Gaps.** None closed. Note for GG-T3511: no new counter gap found; C10 (16) and C12 (15) are now
+crowded, so later batches should prefer C4, C8 and C3 where a class fits.
+
+### ripper - brute and cultist stages: flays plate, opens a festering gut wound, hobbles a runner, and collects in Dark
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `ripper_flay` | seed | C11 | soldier, ceramicknight, templar, crystalbrute: Shredded chips a plate pip and stacks Physical damage | Everyday tool |
+| 2 | `ripper_gut` | new | C9 | Big-HP foes: cyclops, oni, mountaintroll, minotaur, werewolf00, greymane, yeti | Not on constructs, golems, cyber zombies |
+| 3 | `ripper_hobble` | new | C15 | Skirmisher, Hopper and Stalker brains adjacent (fox, rabbit, wildgoat, duskstalker) Slowed | Keeps the prey in the pincer |
+| 4 | `opportunist_collect_the_debt` | seed | C7 | cultist01-03 (Dark x1.5); heals the Ripper | Slot 4: staple owned by Ripper, coded Dark |
+
+- New `ripper_gut`: "Gut"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + ApplyBuff `poisoned`.
+- New `ripper_hobble`: "Hobble"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 6 + ApplyBuff `slowed`.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `poison`, `opportunist_exploit`, `opportunist_chain_the_opening`.
+
+### ritualist - cultist, caster and brute stages: a festering hex, a soul siphon for the bar, a binding circle, and the curse of fate
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `hexweaver_festeringmark` | seed | C9 | Big-HP foes at range: cyclops, oni, minotaur, yeti, demonlord, greatsandmaw | Everyday tool: staple owned by Ritualist |
+| 2 | `ritualist_soul_siphon` | new | S2 | none in particular (takes bar from a foe at range) | The one S-code |
+| 3 | `ritualist_binding_circle` | new | C10 | Casters and charges in a diamond at range: hag, lich, hierarch, cultists, infernalist02/03 | Area silence |
+| 4 | `hexweaver_curseoffate` | seed | C7 | cultist01-03 (Dark x1.5) in a diamond; poisons big-HP foes in it | Slot 4: staple owned by Ritualist |
+
+- New `ritualist_soul_siphon`: "Soul Siphon"; Spell; Dark; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 4 + StealsAbilityCurrency.
+- New `ritualist_binding_circle`: "Binding Circle"; Spell; Dark; PickTile, Diamond radius 1, EnemyOnly; BaseDamage 4 + ApplyBuff `silenced`.
+
+Retired from this hero: `fireball`, `frost`, `bolt`, `meteor`, `shock_wave`, `cross_hit`, `poison`, `sleep`, `slow`, `charge_fireball`, `hexweaver_bloodharvest`.
+
+### ronin - charger, hazard and sleep stages: a breath that mends, a draw that staggers, a drifting step, and a stance no sleep or fear breaks
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `focus_breath` | seed | S1 | none in particular (self Regen) | Everyday tool |
+| 2 | `ronin_iaido` | new | C10 | Held charges at two tiles: captain/moorcaptain rally, icemauler, templar smite, heavytrooper02-04 | Stagger from the draw |
+| 3 | `ronin_drifting_step` | new | C13 | Mire, quicksand, slime trail and death marks: the ronin steps two tiles to a free tile | Hazard ground |
+| 4 | `ronin_unbroken_stance` | new | C2 | capling (sleep) and Frightened; braced against shoves and anchor pulls | Slot 4: status immunity on self |
+
+- New `ronin_iaido`: "Iaido"; Skill; Physical; PickActor, SingleActor, EnemyOnly, MaxRange 2; BaseDamage 10 + CastStagger 1.0.
+- New `ronin_drifting_step`: "Drifting Step"; Skill; none; PickTile, SingleTile, EmptyOnly, MaxRange 2; IsTeleport.
+- New `ronin_unbroken_stance`: "Unbroken Stance"; Skill; none (support); Self, Auto; ApplyBuff `steadfast`.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `skirmisher_hitandrun`, `duelist_probingthrust`, `duelist_guardstance`, `duelist_decisivecut`.
+
+### sage - caster, cultist and undead stages: silences a caster, shields and cleanses an ally, harms foes while mending allies, and speaks a hallowed word
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `silence` | seed | C10 | Casters and charges at range: hag, chronomancer, lich, hierarch, cultists | Everyday tool: staple owned by Sage |
+| 2 | `warden_spellshield` | seed | C2 | Big blows on one ally Warded, and its debuffs stripped (poison, blind, silence) | Ward plus cleanse |
+| 3 | `hexmenders_harmintohope` | seed | C7 | cultist01-03 (Dark x1.5) in a cross while allies in it heal | Staple owned by Sage |
+| 4 | `sage_hallowed_word` | new | C6 | Undead (Holy x1.5): undead, ghost, wraithknight, skelepede; lich x1.75, voidsentinel, at any range | Slot 4: Holy reach |
+
+- New `sage_hallowed_word`: "Hallowed Word"; Spell; Holy; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 12 + ApplyBuff `slowed`.
+
+Retired from this hero: `heal`, `mass_heal`, `antidote`, `regen`, `rejuvenate`, `quicken`, `sleep`, `charge_fireball`, `hexmenders_thornedhex`, `hexmenders_mirrorcurse`, `meditate`, `disrupt`.
+
+### sellsword - backline-hunter, brute and charger stages: a paid rush, a bodyguard contract, a dirty blade, and a crossbow bolt that breaks a cast
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `adrenaline_rush` | seed | S3 | none in particular (self Empowered) | Everyday tool: the one brute-force slot |
+| 2 | `sellsword_bodyguard` | new | C16 | Squishy, Weakest and Caster hunters (ganger, lurker, scorpion, phantom, harpy03): the sellsword intercepts for one ally | Guarded on an ally |
+| 3 | `sellsword_dirty_blade` | new | C9 | Big-HP foes: cyclops, oni, minotaur, werewolf00, greymane, demonlord | Not on constructs, golems, cyber zombies |
+| 4 | `sellsword_crossbow_bolt` | new | C10 | Held charges at any range: hag miasma, infernalist02/03, harpy02, heavytrooper02-04, lich | Slot 4: ranged stagger |
+
+- New `sellsword_bodyguard`: "Bodyguard"; Skill; none (support); PickActor, SingleActor, AllyOnly, MaxRange 2; ApplyBuff `guarded`.
+- New `sellsword_dirty_blade`: "Dirty Blade"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + ApplyBuff `poisoned`.
+- New `sellsword_crossbow_bolt`: "Crossbow Bolt"; Skill; Physical; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 8 + CastStagger 1.0.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `duelist_probingthrust`, `duelist_guardstance`, `duelist_decisivecut`.
+
+### shieldmaiden - backline-hunter, sleep and undead stages: a row taunt, a hymn no sleep or fear breaks, the valkyrie's mending, and a spear of dawn
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `warlord_battle_cry` | seed | C16 | A row of hunters (ganger, steppinrazor, lurker, phantom) Taunted onto the shieldmaiden | Everyday tool: staple owned by Shieldmaiden |
+| 2 | `shieldmaiden_hymn` | new | C2 | capling (sleep) and Frightened on the shieldmaiden and every ally beside her line; braced against shoves | Party-side status immunity |
+| 3 | `shieldmaiden_valkyrie` | seed | S1 | none in particular (large self heal) | The one S-code |
+| 4 | `shieldmaiden_dawn_spear` | new | C6 | Undead (Holy x1.5) and lich x1.75, voidsentinel at any range; pins a flier | Slot 4: Holy throw |
+
+- New `shieldmaiden_hymn`: "Shield Hymn"; Skill; none (support); Auto, Cross radius 1 around the caster, AllyOnly; ApplyBuff `steadfast`.
+- New `shieldmaiden_dawn_spear`: "Dawn Spear"; Skill; Holy; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 12 + ApplyBuff `rooted`.
+
+Retired from this hero: `taunt`, `shield_bash`, `cleave`, `silence`, `sleep`, `antidote`, `warlord_rally_point`, `warlord_marked_for_warband`.
+
+### sister - poison, big-blow and undead stages: the party heal, a rescue that clears ailments, a sanctuary ward, and a holy light
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `mass_heal` | seed | S1 | none in particular (party heal) | Everyday tool: staple owned by Sister |
+| 2 | `skirmishmenders_coveringwithdrawal` | seed | C1 | Poison, blind, silence, slow on one ally (frog, toad00, naga00, ganger, phantom, slime) | Staple owned by Sister; engine check above |
+| 3 | `sister_sanctuary` | new | C2 | Big single blows (cyclops, oni, minotaur04) on the sister and every ally around her Warded | Area ward |
+| 4 | `sister_holy_light` | new | C6 | Undead in a 3x3 (Holy x1.5): undead, ghost, skelepede packs; lich, voidsentinel; clears poison cloud | Slot 4: Holy area |
+
+- New `sister_sanctuary`: "Sanctuary"; Spell; none (support); Auto, Square radius 1 around the caster, AllyOnly; ApplyBuff `ward`.
+- New `sister_holy_light`: "Holy Light"; Spell; Holy; PickTile, Square radius 1, EnemyOnly; BaseDamage 10.
+
+Retired from this hero: `heal`, `antidote`, `regen`, `rejuvenate`, `silence`, `quicken`, `sleep`, `sister_benediction`, `skirmishmenders_guardiansrush`, `aetherist_aetherpour`.
+
+### slasher - plated, line and brute stages: a rending slash, a row sweep, an opened vein, and a cut above the eye
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `slasher_rending_slash` | seed | C11 | soldier, ceramicknight, templar, crystalbrute: Shredded chips a plate pip | Everyday tool |
+| 2 | `brawler_wide_cleave` | seed | C12 | A row of foes shoved back into walls, hazards or the next pincer | Staple owned by Slasher |
+| 3 | `slasher_open_vein` | new | C9 | Big-HP foes: cyclops, oni, mountaintroll, minotaur, yeti, greatsandmaw | Not on constructs, golems, cyber zombies |
+| 4 | `slasher_brow_cut` | new | C17 | Berserker brains (cyclops, oni, werewolf00, minotaur04, holdram) and crit supporters adjacent | Slot 4: blood in the eyes |
+
+- New `slasher_open_vein`: "Open Vein"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + ApplyBuff `poisoned`.
+- New `slasher_brow_cut`: "Brow Cut"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + ApplyBuff `blinded`.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `poison`, `brawler_guard_break`, `brawler_second_wind`.
+
+### speedster - hazard, tempo and harpy stages: a running riot down the row, a blitz, an afterimage decoy, and a static dash
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `skirmisher_runningriot` | seed | C13 | Mire, quicksand, slime trail crossed in one dash down the row, hitting what stands in it | Everyday tool: staple owned by Speedster |
+| 2 | `speedster_blitz` | seed | C15 | Haste supporters and Skirmisher brains outpaced: the speedster jumps its own turn forward | Self tempo |
+| 3 | `speedster_afterimage` | seed | C16 | Stalker and Squishy hunters (fox, duskstalker, phantom, ganger) strike the decoy, not the backline | Engine check above |
+| 4 | `speedster_static_dash` | new | C5 | harpies, minotaurs, heavy troopers and Aquatic foes (x1.5) down a row; Wet foes too | Slot 4: Lightning by friction |
+
+- New `speedster_static_dash`: "Static Dash"; Skill; Lightning; PickDirection, Row, EnemyOnly; BaseDamage 12 (as `skirmisher_runningriot`'s shape; Lightning exploits `wet`).
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `skirmisher_blindside`, `skirmisher_hitandrun`.
+
+### streetfighter - berserker, charger and bar-hungry stages: a blind-side hit, a shakedown, a low blow, and the sucker punch
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `skirmisher_blindside` | seed | C17 | Crit supporters and Berserker brains (cyclops, oni, werewolf00, minotaur04) | Everyday tool: staple owned by Street Fighter |
+| 2 | `streetfighter_shakedown` | new | S2 | none in particular (takes bar from an adjacent foe with a hit) | The one S-code; engine check above |
+| 3 | `streetfighter_low_blow` | new | C10 | Held charges in melee: icemauler, templar smite, captain rally, heavytrooper02-04 | Stagger |
+| 4 | `streetfighter_sucker_punch` | seed | C15 | A Berserker or brute put to Sleep (not the sleep-immune constructs) | Slot 4 |
+
+- New `streetfighter_shakedown`: "Shakedown"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 6 + StealsAbilityCurrency.
+- New `streetfighter_low_blow`: "Low Blow"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + CastStagger 1.0.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `berserker_skullrattle`, `skirmisher_hitandrun`, `skirmisher_runningriot`.
