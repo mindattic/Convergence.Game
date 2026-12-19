@@ -1221,3 +1221,168 @@ Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicke
 - New `streetfighter_low_blow`: "Low Blow"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + CastStagger 1.0.
 
 Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `berserker_skullrattle`, `skirmisher_hitandrun`, `skirmisher_runningriot`.
+
+## 5.6 Batch 6
+
+GG-T3535 (part of GG-T3510). Same conventions as 5.1: 40 rows, 23 seed actives kept, 17 new, none
+re-homed. Batch-local calls: the Thief keeps `steal` (its part 1 staple) and drops `thief_snatch`
+(the second S2, a copy of `streetfighter_shakedown`) to keep rule 2; `war_cry` comes to the Warchief
+as part 1's new carrier. Names in quotes are Prose name ideas only; GG-T3517 authors names,
+descriptions and card text in Prose and sets numbers in a test room.
+
+**What this batch adds to the thin themes.** As asked after 5.5, it leans on the elements. C4 Ice
+gets five owners (Swordmaster, Technician, Tinkerer, White Ninja, White Witch): infernalist and
+hellspawn stages, mire, quicksand and fire tiles now have eleven parties. C8 Arcane gets five
+(Striker, Swordmaster, Technician, White Ninja, White Witch): plated stages get spells and blades that
+go around plates. C3 Fire gets two (Tinkerer, Warchief) for wraith knights, ice foes and plants. One
+seed is coded C12 (`tinkerer_magnetize`) and one C10 (`fieldeng_mine`); no new C10 or C12 active.
+
+**Owner counts after batches 1-6** (hero owners, from the rule-check script): C1 11, C2 11, C3 10,
+C4 11, C5 9, C6 9, C7 9, C8 11, C9 11, C10 17, C11 17, C12 17, C13 11, C14 10, C15 17, C16 13,
+C17 9; S1 10, S2 6, S3 9. Every element (C3-C8) is now at nine or more.
+
+**Engine checks for GG-T3517.** `IsTeleport` on `thief_slip_away` and `vampire_mist_form` is the
+same check as `ronin_drifting_step` (5.5). `tinkerer_flame_jet` and `technician_cryo_spray` use the
+PickDirection Row shape of `speedster_static_dash`. `war_cry` is not on the Warchief today: the apply
+ticket adds it. `marked` from a Physical-hit Arcane Skill (`striker_arc_strike`) and `frozen` from a
+ranged Spell (`tinkerer_freeze_ray`) are new pairings to confirm in a test room.
+
+**Gaps.** None closed, none found. Note for GG-T3511: C10, C11, C12 and C15 (17 each) are
+the crowded themes; batch 7 should prefer C6, C7 and C17 (9 each) where a class fits.
+
+### striker - plated, Wet and harpy stages: a quick opener, three cuts into the opening, an Arcane mark through plate, and a thunder kick
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `opportunist` | seed | S3 | none in particular (fast adjacent hit) | Everyday tool: the one S-code |
+| 2 | `striker_arc_strike` | new | C8 | soldier, ceramicknight, templar, captain, crystalbrute: goes around plates and strips Protection and Ward | Marked sets up the pincer |
+| 3 | `duelist_exploit_opening` | seed | C11 | Plated and Guardian foes (templar, ceramicknight, icemauler) worn down by three cuts | Staple owned by Striker |
+| 4 | `striker_thunder_kick` | new | C5 | harpies, minotaurs, heavy troopers and Aquatic foes (x1.5), Wet foes; kicked one tile back | Slot 4: Lightning |
+
+- New `striker_arc_strike`: "Arc Strike"; Skill; Arcane; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + ApplyBuff `marked`.
+- New `striker_thunder_kick`: "Thunder Kick"; Skill; Lightning; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + Knockback 1.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `skirmisher_blindside`, `skirmisher_hitandrun`, `skirmisher_runningriot`.
+
+### swordmaster - infernal, plated and runner stages: a pinning thrust, a guard stance, a winter cut, and a spirit blade
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `swordmaster_pinning_thrust` | seed | C15 | Skirmisher and Hopper brains (fox, rabbit, wildgoat, frog) Rooted in the pincer | Everyday tool |
+| 2 | `duelist_guardstance` | seed | C16 | Squishy and Stalker hunters strike the warded swordmaster first | Staple owned by Swordmaster |
+| 3 | `swordmaster_winter_cut` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5) adjacent, Slowed | Ice blade |
+| 4 | `swordmaster_spirit_blade` | new | C8 | Plated foes at two tiles: soldier, templar, captain, mechaarmor, anchorhulk; ward_engine | Slot 4: Arcane wave through plate |
+
+- New `swordmaster_winter_cut`: "Winter Cut"; Skill; Ice; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + ApplyBuff `slowed`.
+- New `swordmaster_spirit_blade`: "Spirit Blade"; Skill; Arcane; PickActor, SingleActor, EnemyOnly, MaxRange 2; BaseDamage 12.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `duelist_decisivecut`, `duelist_probingthrust`.
+
+### tank - backline-hunter, big-blow and plated stages: the taunt, a last stand, an overrun, and a crushing blow
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `taunt` | seed | C16 | Squishy, Weakest and Caster hunters (ganger, lurker, phantom, scorpion) forced onto the tank | Everyday tool: staple owned by Tank |
+| 2 | `last_stand` | seed | C2 | Big single blows (cyclops, oni, minotaur04) on the taunting tank: heals and Wards | Taunt's partner |
+| 3 | `juggernaut_overrun` | seed | C12 | A kiter or sentinel bulldozed three tiles into a wall, hazard or pincer | Staple owned by Tank |
+| 4 | `tank_crushing_blow` | new | C11 | soldier, ceramicknight, templar, crystalbrute, ironbarkgolem: knocks two plate pips off | Slot 4: plate-break |
+
+- New `tank_crushing_blow`: "Crushing Blow"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + SunderPips 2.
+
+Retired from this hero: `shield_bash`, `cleave`, `silence`, `sleep`, `antidote`, `juggernaut_war_stomp`, `juggernaut_unstoppable_momentum`, `shove`.
+
+### technician - Tech, harpy, infernal and plated stages: the EMP, a shock wave, a cryo spray, and a phase beam
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `technician_emp` | seed | C5 | Tech only: mechaarmor, purpleprototype, techgremlin, cyberzombie, ward_engine silenced and staggered | Everyday tool |
+| 2 | `technician_cryo_spray` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5) down a row, Slowed; clears fire tiles, mire, quicksand | Ice row |
+| 3 | `technician_phase_beam` | new | C8 | A column of plated foes: soldier, templar, mechaarmor, heavytrooper04, holdwright | Arcane through plate |
+| 4 | `shock_wave` | seed | C5 | harpies, minotaurs, heavy troopers, Aquatic and Wet foes (x1.5) in a column | Slot 4: staple owned by Technician |
+
+- New `technician_cryo_spray`: "Cryo Spray"; Spell; Ice; PickDirection, Row, EnemyOnly; BaseDamage 8 + ApplyBuff `slowed`.
+- New `technician_phase_beam`: "Phase Beam"; Spell; Arcane; PickActor, Column, EnemyOnly; BaseDamage 10 (as `shock_wave`'s shape).
+
+Retired from this hero: `quicken`, `slow`, `war_cry`, `silence`, `regen`, `rejuvenate`, `frost`, `antidote`, `fieldeng_mine`, `fieldeng_patch`, `fieldeng_overdrive`.
+
+### thief - templar, hazard and big-HP stages: steals the bar, swipes a boon, slips away, and throws a venom dart
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `steal` | seed | S2 | none in particular (takes bar from foes around the thief) | Everyday tool: the one S-code |
+| 2 | `thief_swipeboon` | seed | C11 | templar, captain, cultist03: takes Empowered, Ward, Protection, Blurred or Regen off one adjacent foe | Melee dispel |
+| 3 | `thief_slip_away` | new | C13 | Mire, quicksand, slime trail and death marks: the thief steps three tiles to a free tile | Hazard ground |
+| 4 | `thief_venom_dart` | new | C9 | Big-HP foes at range: cyclops, oni, mountaintroll, minotaur, yeti, greatsandmaw | Slot 4: not on constructs, golems, cyber zombies |
+
+- New `thief_slip_away`: "Slip Away"; Skill; none; PickTile, SingleTile, EmptyOnly, MaxRange 3; IsTeleport.
+- New `thief_venom_dart`: "Venom Dart"; Skill; Physical; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 6 + ApplyBuff `poisoned`.
+
+Retired from this hero: `prone`, `cleave`, `war_cry`, `mug`, `teleport`, `quicken`, `poison`, `thief_snatch`, `duelist_riposte_thrust`, `duelist_exploit_opening`, `duelist_cut_the_casting_hand`.
+
+### tinkerer - kiter, caster, infernal and plant stages: a magnet, the silencing mine, a freeze ray, and a flame jet
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `tinkerer_magnetize` | seed | C12 | Kiters pulled together into a pincer: hag, chronomancer, harpy02/03, infernalist02, cultist02 | Everyday tool |
+| 2 | `fieldeng_mine` | seed | C10 | Casters and charges in a 3x3: hag, lich, hierarch, cultists, infernalist02/03 | Staple owned by Tinkerer |
+| 3 | `tinkerer_freeze_ray` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5) at any range, Frozen | Ice reach |
+| 4 | `tinkerer_flame_jet` | new | C3 | wraithknight01-03, icemauler, yeti, hoarfrostpede, plants (Fire x1.5) down a row; burns slime trails and miasma | Slot 4: Fire row |
+
+- New `tinkerer_freeze_ray`: "Freeze Ray"; Spell; Ice; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 8 + ApplyBuff `frozen`.
+- New `tinkerer_flame_jet`: "Flame Jet"; Spell; Fire; PickDirection, Row, EnemyOnly; BaseDamage 10 + ApplyBuff `burning`.
+
+Retired from this hero: `quicken`, `slow`, `war_cry`, `silence`, `regen`, `rejuvenate`, `frost`, `antidote`, `fieldeng_patch`, `fieldeng_overdrive`.
+
+### vampire - brute, cultist and hazard stages: a draining bite, a dread aura, the soul feast, and a mist form
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `attrition_bloodletting` | seed | C9 | Big-HP foes: cyclops, oni, minotaur, werewolf00, greymane; heals the vampire | Everyday tool: staple owned by Vampire |
+| 2 | `attrition_dreadaura` | seed | C7 | cultist01-03 (Dark x1.5) around the vampire, Slowed | Dark area |
+| 3 | `attrition_soulfeast` | seed | S1 | none in particular (Dark hit that heals as much) | The one S-code |
+| 4 | `vampire_mist_form` | new | C13 | Mire, quicksand, cracking floor and charges aimed at the vampire: it reforms two tiles away | Slot 4: escape |
+
+- New `vampire_mist_form`: "Mist Form"; Skill; none; PickTile, SingleTile, EmptyOnly, MaxRange 2; IsTeleport.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`.
+
+### warchief - tempo, plant and ice-foe stages: bolsters a hitter, marks a foe, throws a firebrand, and the war cry
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `bolster` | seed | S3 | none in particular (one ally Empowered) | Everyday tool: the one S-code |
+| 2 | `warlord_marked_for_warband` | seed | C15 | Skirmisher and Hopper brains and Haste supporters Slowed at range | Staple owned by Warchief |
+| 3 | `warchief_firebrand` | new | C3 | wraithknight01-03, icemauler, yeti, hoarfrostpede, plants (Fire x1.5) at three tiles; burns slime and miasma | Fire throw |
+| 4 | `war_cry` | seed | C16 | Backline hunters met by an Empowered party that ends them first | Slot 4: staple owned by Warchief (new carrier) |
+
+- New `warchief_firebrand`: "Firebrand"; Skill; Fire; PickActor, SingleActor, EnemyOnly, MaxRange 3; BaseDamage 10 + ApplyBuff `burning`.
+
+Retired from this hero: `taunt`, `shield_bash`, `cleave`, `silence`, `sleep`, `antidote`, `warlord_rally_point`, `warlord_battle_cry`.
+
+### whiteninja - poison, infernal and plated-caster stages: the cleanse, moonlit mending, a snow veil, and a moon slash
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `rejuvenate` | seed | C1 | Poison, blind, silence, slow on one ally (frog, toad00, naga00, ganger, phantom, slime) | Everyday tool: staple owned by White Ninja |
+| 2 | `whiteninja_moonlit` | seed | S1 | none in particular (self heal) | The one S-code |
+| 3 | `whiteninja_snow_veil` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5) around the ninja, Slowed; puts out fire tiles | Ice ring |
+| 4 | `whiteninja_moon_slash` | new | C8 | Plated casters adjacent: templar, shardcaller, chainwarden, voidsentinel; Silenced | Slot 4: Arcane through plate |
+
+- New `whiteninja_snow_veil`: "Snow Veil"; Skill; Ice; Auto, Cross radius 1 around the caster, EnemyOnly; BaseDamage 6 + ApplyBuff `slowed`.
+- New `whiteninja_moon_slash`: "Moon Slash"; Skill; Arcane; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + ApplyBuff `silenced`.
+
+Retired from this hero: `heal`, `mass_heal`, `antidote`, `regen`, `silence`, `quicken`, `sleep`, `teleport`, `skirmishmenders_guardiansrush`, `skirmishmenders_flowingcurrent`, `skirmishmenders_coveringwithdrawal`, `meditate`.
+
+### whitewitch - big-blow, plated and infernal stages: a pre-emptive ward, pale fire, a blizzard, and the party barrier
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `aegiswardens_preemptiveward` | seed | C2 | Big single blows (cyclops, oni, minotaur04) on one ally: Warded and healed | Everyday tool: staple owned by White Witch |
+| 2 | `whitewitch_pale_fire` | new | C8 | Plated foes at any range: soldier, templar, captain, mechaarmor, crystalbrute; ward_engine | Arcane reach |
+| 3 | `whitewitch_blizzard` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5) in a wide diamond, Slowed; clears fire tiles, mire, quicksand | Ice area |
+| 4 | `warden_barrier` | seed | C2 | Charges and big blows aimed anywhere: every ally Warded | Slot 4: party ward |
+
+- New `whitewitch_pale_fire`: "Pale Fire"; Spell; Arcane; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 12.
+- New `whitewitch_blizzard`: "Blizzard"; Spell; Ice; PickTile, Diamond radius 2, EnemyOnly; BaseDamage 6 + ApplyBuff `slowed`.
+
+Retired from this hero: `heal`, `mass_heal`, `antidote`, `regen`, `rejuvenate`, `silence`, `quicken`, `sleep`, `charge_fireball`, `hexmenders_thornedhex`, `hexmenders_harmintohope`, `hexmenders_mirrorcurse`.
