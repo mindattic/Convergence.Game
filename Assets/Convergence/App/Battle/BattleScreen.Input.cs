@@ -658,7 +658,7 @@ namespace Convergence.App
                 var oppAt = p.Opponents.Select(o => new UnitFootprint { UnitId = o.Id, At = pv.Positions.TryGetValue(o.Id, out var op) ? op : o.Pos, W = o.W, H = o.H }).ToList();
                 foreach (var o in oppAt) group.Add((o.At, o.W, o.H));
                 var geometryError = PincerGeometry.Error(new UnitFootprint { UnitId = p.A.Id, At = a, W = p.A.W, H = p.A.H }, new UnitFootprint { UnitId = p.B.Id, At = b, W = p.B.W, H = p.B.H }, oppAt);
-                if (geometryError != null && Debug.isDebugBuild) Debug.LogError($"[GG-T98] malformed preview pincer outline: {geometryError}");
+                if (geometryError != null && Dev.DevOptions.DevBuild) Debug.LogError($"[GG-T98] malformed preview pincer outline: {geometryError}");
                 board.Lines.Outline(BoardView.GroupRect(group), Palette.Gold.WithA(0.9f), 8f, 1f);
                 foreach (var sup in p.SupportersA.Concat(p.SupportersB).Distinct())
                 {

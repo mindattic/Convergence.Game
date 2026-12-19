@@ -64,11 +64,11 @@ namespace Convergence.App
             var aAt = p.Attacker1At; var bAt = p.Attacker2At;
             var oppAt = p.OpponentsAt;
             var geometryError = p.GeometryError();
-            if (geometryError != null && Debug.isDebugBuild) Debug.LogError($"[GG-T98] malformed pincer outline: {geometryError} — {p}");
+            if (geometryError != null && Dev.DevOptions.DevBuild) Debug.LogError($"[GG-T98] malformed pincer outline: {geometryError} — {p}");
             foreach (var fp in new[] { aAt, bAt }.Concat(oppAt))
                 if (board.Units.TryGetValue(fp.UnitId, out var fv) && !fv.Dead && fv.Tile != fp.At)
                 {
-                    if (Debug.isDebugBuild) Debug.LogWarning($"[GG-T98] view of unit {fp.UnitId} was on {fv.Tile}, pincer formed with it on {fp.At}");
+                    if (Dev.DevOptions.DevBuild) Debug.LogWarning($"[GG-T98] view of unit {fp.UnitId} was on {fv.Tile}, pincer formed with it on {fp.At}");
                     board.Place(fv, fp.At);
                 }
             DodgeBillboard(new[] { aAt, bAt }.Concat(oppAt).SelectMany(FootprintTiles));

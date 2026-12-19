@@ -184,7 +184,7 @@ namespace Convergence.App
             {
                 // GG-T407: every window theme (presets, the player's own, and the editor for gradient, texture and frame).
                 // GG-T1968: the theme editor is a developer tool, so only dev builds and the editor list it.
-                if (Application.isEditor || Debug.isDebugBuild)
+                if (Application.isEditor || Dev.DevOptions.DevBuild)
                 {
                     var windows = Ui.MenuRow(UiText.Get("settings/windows"), Art.ThemeName, () => App.Router.Push(new WindowEditorScreen()), w);
                     windows.name = "settings-windows";

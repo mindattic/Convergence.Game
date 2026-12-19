@@ -678,6 +678,12 @@ namespace Convergence.EditorTools
         /// <see cref="DevDefine"/>, which every dev-only block (automation server, scenario lander, audits) guards on.</summary>
         public const string DevDefine = "CONVERGENCE_DEV";
 
+        /// <summary>GG-T3613: a dev player is a Unity Development build only when asked (<c>-profiler</c> or GG_PROFILER=1;
+        /// tools/build.ps1 -Profiler), because Unity draws its 'Development Build' watermark on every one. Dev features ride on
+        /// <see cref="DevDefine"/> (DevOptions.DevBuild); what only a Development build gives is the Profiler connection,
+        /// script debugging and the dev-only profiler counters (PerfStats' GC per frame, texture memory and UI markers).</summary>
+        private static bool ProfilerBuild => CommandLine("-profiler") || Environment.GetEnvironmentVariable("GG_PROFILER") == "1";
+
         private static string[] Defines(bool store, bool development)
         {
             var d = new System.Collections.Generic.List<string>();
@@ -709,10 +715,11 @@ namespace Convergence.EditorTools
                 scenes = new[] { ScenePath },
                 locationPathName = output,
                 target = target,
-                options = development ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None,
+                options = development && ProfilerBuild ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None,
                 extraScriptingDefines = Defines(store, development),
             };
             if (store) Debug.Log("[Build] store build: Developer options compiled out (GG-T2446)");
+            if (development) Debug.Log(ProfilerBuild ? "[Build] dev player as a Unity Development build (Profiler, debugger; GG-T3613)" : "[Build] dev player, not a Unity Development build: no watermark, no Profiler (-profiler for one; GG-T3613)");
             if (PrologueBuild) Debug.Log("[Build] Prologue build: " + Convergence.App.Product.Define + " (GG-T3078, docs/PRODUCTS.md)");
             // GG-T3079: the product's identity for this build only; ProjectSettings keeps the full game's afterwards.
             var product = BuildProductDef();

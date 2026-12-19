@@ -1,4 +1,4 @@
-"""Files a fix ticket for each owner walkthrough note saved by the in-game Note button (GG-T1939).
+"""Files a fix ticket for each owner walkthrough note saved by the battle pause menu's Note row (GG-T1939).
 
 The game (Developer options on) saves persistentDataPath/feedback/<timestamp>/{shot.png,note.json}. For each folder not yet
 imported this files `tickets ticket new --repo Convergence.Game --type fix`, copies the screenshot into the ticket's attachments,

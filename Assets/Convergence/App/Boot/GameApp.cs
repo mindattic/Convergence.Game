@@ -170,7 +170,6 @@ namespace Convergence.App
             TextFit.Install(Document.rootVisualElement); // GG-T305: every wrapped line and every overflowing one-liner
             ApplySettings(); // the profile's settings hold on the title screen too, before any save is loaded
             IdleFrameRate.Install(this); // GG-T1547
-            Dev.FeedbackNotes.Install(this); // GG-T1939
             Dev.PerfStats.Install(this); // GG-T2101: the perf route's window and the Developer perf HUD
 
             // GG-T775: `-turnMode <name>` plays that mode this run (TurnModeSetting.LaunchOverride; never saved to settings.json). A save's New Game lock still wins.

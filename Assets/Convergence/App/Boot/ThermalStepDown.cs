@@ -121,7 +121,7 @@ namespace Convergence.App
         {
             hot = value;
             Push();
-            if (Debug.isDebugBuild)
+            if (Dev.DevOptions.DevBuild)
                 Debug.Log(value
                     ? $"[Thermal] throttling: frame cap {Application.targetFrameRate}, effects {VfxPrefabLayer.Amount:0.##}"
                     : $"[Thermal] cool: frame cap {playerCap}, effects {playerEffects:0.##} restored");

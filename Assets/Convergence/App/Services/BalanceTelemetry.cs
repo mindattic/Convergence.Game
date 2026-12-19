@@ -89,7 +89,7 @@ namespace Convergence.App
         }
 
         /// <summary><c>editor</c>, <c>development</c> or <c>playtest</c> (a release player with MINDATTIC_TELEMETRY).</summary>
-        public static string Build => Application.isEditor ? "editor" : Debug.isDebugBuild ? "development" : "playtest";
+        public static string Build => Application.isEditor ? "editor" : Dev.DevOptions.DevBuild ? "development" : "playtest";
 
         /// <summary><c>bot</c> when the game's own bots drive the player (the self-play loop, <c>-autobattle</c>,
         /// <c>-automation</c>, <c>-testmode</c>, <c>-endless</c>), else <c>player</c>: autoplay a person switches on for

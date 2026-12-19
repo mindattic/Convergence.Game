@@ -10,7 +10,7 @@ namespace Convergence.App.Dev
     /// owner can turn cheats on in a release build on a phone. Tapping the version line seven times (Settings or About,
     /// Android-style) unlocks Settings &gt; Developer; its Cheats switch then adds the pause menu's cheat rows and a DEV
     /// badge in the corner. Both live in this device's PlayerPrefs, never in a save, and both start off. Owner-walkthrough
-    /// tools such as the feedback Note button (GG-T1939) show while <see cref="Enabled"/>.
+    /// tools such as the pause menu's feedback Note row (GG-T1939) show while <see cref="Enabled"/>.
     /// GG-T2446: the store builds (the Play bundle and the release iOS export) compile with <see cref="StoreDefine"/>, where
     /// <see cref="Available"/> is false: the taps do nothing and nothing here reads as unlocked, whatever PlayerPrefs hold.
     /// </summary>
@@ -39,6 +39,14 @@ namespace Convergence.App.Dev
         public static readonly bool Available = false;
 #else
         public static readonly bool Available = true;
+#endif
+        /// <summary>GG-T3613: a dev player (ConvergenceBuild's CONVERGENCE_DEV) or the editor. Dev players are no longer Unity
+        /// Development builds, so they don't draw its 'Development Build' watermark and <c>Debug.isDebugBuild</c> is false in
+        /// them; dev-only behaviour asks this instead.</summary>
+#if CONVERGENCE_DEV || UNITY_EDITOR
+        public static readonly bool DevBuild = true;
+#else
+        public static readonly bool DevBuild = false;
 #endif
 
         public static bool Unlocked => Available && PlayerPrefs.GetInt(UnlockedKey, 0) == 1;

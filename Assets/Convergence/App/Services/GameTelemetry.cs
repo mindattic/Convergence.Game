@@ -74,7 +74,7 @@ namespace Convergence.App
             public void Log(TelemetryLogLevel level, string message, Exception exception = null)
             {
                 if (level == TelemetryLogLevel.Debug) return;
-                if (level == TelemetryLogLevel.Info && !Debug.isDebugBuild) return;
+                if (level == TelemetryLogLevel.Info && !Dev.DevOptions.DevBuild) return;
                 Debug.Log("[Telemetry] " + message + (exception == null ? "" : " (" + exception.GetType().Name + ": " + exception.Message + ")"));
             }
         }

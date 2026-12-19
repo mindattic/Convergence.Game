@@ -8,34 +8,16 @@ using UnityEngine.UIElements;
 namespace Convergence.App.Dev
 {
     /// <summary>
-    /// GG-T1939: owner walkthrough notes. With Developer options on, a corner Note button (and the battle pause menu's Note row)
-    /// captures the screen, asks for a comment and saves persistentDataPath/feedback/&lt;timestamp&gt;/shot.png + note.json.
+    /// GG-T1939: owner walkthrough notes. With Developer options on, the battle pause menu's Note row captures the screen
+    /// (GG-T3613 took the corner Note button away), asks for a comment and saves persistentDataPath/feedback/&lt;timestamp&gt;/shot.png + note.json.
     /// tools/import_feedback.py turns each folder into a fix ticket.
     /// </summary>
     public static class FeedbackNotes
     {
         public const string FolderName = "feedback";
-        private static VisualElement button, editor;
+        private static VisualElement editor;
 
         public static string Root => Path.Combine(Application.persistentDataPath, FolderName);
-
-        /// <summary>Called once when the app's overlay exists: mounts the corner button and keeps it in step with the gate.</summary>
-        public static void Install(GameApp app)
-        {
-            button = Ui.Button("Note", () => Begin(), "btn--small", app.Overlay);
-            button.name = "feedback-note";
-            button.style.position = Position.Absolute;
-            button.style.left = Space.S8;
-            button.style.top = Space.S8;
-            button.style.opacity = 0.55f;
-            button.style.display = DisplayStyle.None;
-            app.Ticked += _ =>
-            {
-                bool want = DevOptions.Enabled && editor == null;
-                var d = want ? DisplayStyle.Flex : DisplayStyle.None;
-                if (button.style.display != d) button.style.display = d;
-            };
-        }
 
         /// <summary>Capture now, then open the comment box. <paramref name="hideWhileEditing"/> (the pause veil) is hidden while the box is up.</summary>
         public static void Begin(VisualElement hideWhileEditing = null)
@@ -46,7 +28,6 @@ namespace Convergence.App.Dev
 
         private static IEnumerator Capture(VisualElement hide)
         {
-            if (button != null) button.style.display = DisplayStyle.None;
             yield return null;
             yield return new WaitForEndOfFrame();
             byte[] png = null;

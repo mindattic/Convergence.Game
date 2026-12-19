@@ -251,7 +251,8 @@ oversized textures found. What needs a device (install the `-Dev` APK, `adb devi
    or screen recording.
 4. Battery: `adb shell dumpsys batterystats --reset`, play 30 minutes, then `dumpsys batterystats` and note the
    app's mAh and screen-on drain per hour.
-5. For hot spots, attach the Unity Profiler over USB to a development build (Autoconnect Profiler), or capture a
+5. For hot spots, attach the Unity Profiler over USB to a dev build made with `tools/build.ps1 -Profiler` (GG-T3613: only
+   that makes it a Unity Development build; Autoconnect Profiler), or capture a
    Perfetto trace. File each finding as its own fix ticket with the numbers.
 
 ### Thermal step-down (GG-T1548)
@@ -546,7 +547,7 @@ the owner's phone check (GG-T1123).
   readers are not behind that gate (GG-T1125).
 - **AutomationServer** (all three files) is inside `#if CONVERGENCE_DEV || UNITY_EDITOR`, and so is its one call in
   `GameApp.Awake`; it also needs `-automation PORT`. Not in a release binary.
-- **Diamond store**: `DiamondStores.Choose` uses the free `DevDiamondStore` only for the editor or `Debug.isDebugBuild`;
+- **Diamond store**: `DiamondStores.Choose` uses the free `DevDiamondStore` only for the editor or a dev player (`DevOptions.DevBuild`, GG-T3613);
   release is `UnityIapDiamondStore` on Android/iOS (with `GG_IAP`), else `UnconnectedDiamondStore` ("Store not
   connected yet"). No free stub in release.
 - **CrashReporter** is installed first in `GameApp.Awake` in every build; telemetry is a no-op in release

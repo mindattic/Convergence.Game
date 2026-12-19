@@ -26,7 +26,7 @@ namespace Convergence.App
         {
             var guid = Application.buildGUID;
             string build = string.IsNullOrEmpty(guid) ? "editor" : guid.Substring(0, Mathf.Min(8, guid.Length));
-            return $"{Application.version} (build {build}{(Debug.isDebugBuild ? ", development" : "")})";
+            return $"{Application.version} (build {build}{(Dev.DevOptions.DevBuild ? ", development" : "")})";
         }
 
         /// <summary>Resources path of the engine version a build stamps in (GG-T3107, ConvergenceBuild.StampEngineVersion).</summary>

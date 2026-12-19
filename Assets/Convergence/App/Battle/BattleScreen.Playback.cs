@@ -303,7 +303,7 @@ namespace Convergence.App
                     // dev build also on screen, and counted in /state so the harness fails on it.
                     Debug.LogError($"[BattleRunner] {tc} — stage {State.Stage.Id}, wave {State.Wave}, clock {State.Clock}");
                     BoardAudit.Conflict(tc.ToString());
-                    if (Debug.isDebugBuild) ShowBanner("TILE CONFLICT — see log");
+                    if (Dev.DevOptions.DevBuild) ShowBanner("TILE CONFLICT — see log");
                     return null;
             }
             return null;

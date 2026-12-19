@@ -37,7 +37,7 @@ namespace Convergence.App
             Debug.Log("[Storefront] country " + alpha2 + " (override)");
         }
 
-        private static bool Resolves => Source != "override" && !Application.isEditor && !Debug.isDebugBuild
+        private static bool Resolves => Source != "override" && !Application.isEditor && !Dev.DevOptions.DevBuild
             && (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer);
 
         /// <summary>At boot, independent of <see cref="Features.DiamondStore"/>: the country also drives the paid-random-item

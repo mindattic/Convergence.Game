@@ -1,5 +1,5 @@
 # Builds a player. Windows default: the development player (with the automation endpoint compiled in).
-#   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Product FallOfSomnolith|Prologue] [-Dev] [-Apk|-ApkOnly] [-SkipProse] [-SkipPrivateAssets]
+#   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Product FallOfSomnolith|Prologue] [-Dev] [-Apk|-ApkOnly] [-SkipProse] [-SkipPrivateAssets] [-Profiler]
 # -Product (GG-T3079, docs/PRODUCTS.md): which product to build, default FallOfSomnolith. ConvergenceBuild (GG_PRODUCT) sets
 # its application id, Android launcher label, iOS bundle id and display name, productName, the Prologue's
 # CONVERGENCE_PROLOGUE define and the output names below (<Product> = FallOfSomnolith or Prologue).
@@ -18,6 +18,8 @@
 # GG-T2906: then copies the private MindAttic.Assets repo's game-ready SFX and music into the git-ignored part of
 # Resources/Audio (tools/private-assets.ps1) and stops if that checkout is missing. -SkipPrivateAssets (or
 # GG_SKIP_PRIVATE_ASSETS=1) builds with the tracked placeholder audio only.
+# GG-T3613: a dev player is not a Unity Development build (no 'Development Build' watermark); -Profiler (GG_PROFILER=1)
+# makes it one, for the Unity Profiler, script debugging and PerfStats' GC, texture-memory and UI counters.
 param(
     [switch]$Release,
     [Alias("Platform")]
@@ -29,7 +31,8 @@ param(
     [ValidateSet("FallOfSomnolith", "Prologue")]
     [string]$Product = "FallOfSomnolith",
     [switch]$Apk,
-    [switch]$ApkOnly
+    [switch]$ApkOnly,
+    [switch]$Profiler
 )
 if ($ApkOnly) { $Apk = $true }
 if ($Apk -and ($Target -ne "Android" -or $Dev)) {
@@ -144,6 +147,8 @@ if ($Target -eq "Android" -and -not $Dev) {
 }
 
 if ($ApkOnly) { exit (Build-UniversalApk) }
+
+if ($Profiler) { $env:GG_PROFILER = "1" }
 
 # ConvergenceBuild.BuildIOS reads this (the Unity command line doesn't carry -Dev).
 if ($Target -eq "iOS") { $env:GG_IOS_DEV = if ($Dev) { "1" } else { "" } }

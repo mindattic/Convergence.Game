@@ -19,7 +19,7 @@ namespace Convergence.App
         private static IDiamondStore Choose()
         {
             IDiamondStore s;
-            if (Application.isEditor || Debug.isDebugBuild) s = new DevDiamondStore();
+            if (Application.isEditor || Dev.DevOptions.DevBuild) s = new DevDiamondStore();
 #if GG_IAP
             else if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer) s = new UnityIapDiamondStore();
 #endif
