@@ -90,7 +90,7 @@ namespace Convergence.Core.Battle
             if (list.Count >= Formulas.ClutchPlaysPerBattle) return;
             foreach (var p in list) if (p.Play == play) return;
             list.Add((hero.Def.Id, play));
-            paid.Add(new ClutchPlayEvent { UnitId = hero.Id, Play = play, SkillPoints = Formulas.ClutchPlaySkillPoints });
+            paid.Add(new ClutchPlayEvent { UnitId = hero.Id, Play = play, Xp = Formulas.ClutchPlayXp });
         }
     }
 }

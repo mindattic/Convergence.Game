@@ -36,14 +36,14 @@ namespace Convergence.Tests
             var s = Progression.NewGame(Real, "Round");
             s.ClearedStages.Add("greenvalley-01");
             s.Bestiary["slime00"] = new BestiaryEntry { Seen = true, Defeated = 2 };
-            s.Roster[0].SkillPoints = 3;
+            s.Roster[0].Echoes = 3;
             var json = JsonConvert.SerializeObject(s, Formatting.Indented, ContentLoader.Settings);
             var back = SaveSync.Sync(JsonConvert.DeserializeObject<SaveData>(json, ContentLoader.Settings));
             Assert.That(back.Gold, Is.EqualTo(s.Gold));
             Assert.That(back.ClearedStages, Does.Contain("greenvalley-01"));
             Assert.That(back.Bestiary["slime00"].Defeated, Is.EqualTo(2));
             Assert.That(back.Roster[0].Bar, Is.EqualTo(s.Roster[0].Bar));
-            Assert.That(back.Roster[0].SkillPoints, Is.EqualTo(3)); // a current-version save isn't re-backfilled
+            Assert.That(back.Roster[0].Echoes, Is.EqualTo(3)); // a current-version save isn't re-backfilled
         }
 
         [Test]
@@ -120,7 +120,6 @@ namespace Convergence.Tests
             int price = Summon.Price(c, s);
             Assert.That(Summon.Recruit(c, s, recruit.Id).Ok, Is.True);
             Assert.That(Summon.Price(c, s), Is.EqualTo(price)); // a paywall hook now (§25.18, GG-T232): flat, not rising
-            Assert.That(s.Hero(recruit.Id).SkillPoints, Is.Zero, "GG-T3635: levels pay no skill points");
 
             // Party cap
             while (s.Party.Count < Progression.MaxPartySize)
@@ -142,11 +141,11 @@ namespace Convergence.Tests
             hunt.Bounties.Single().Slain = true;
             Bounties.RecordBattle(c, s, hunt);
             int g = s.Gold;
-            var sp = s.Party.ToDictionary(id => id, id => s.Hero(id).SkillPoints);
+            var xp = s.Party.ToDictionary(id => id, id => s.Hero(id).TotalXp);
             Assert.That(Bounties.Claim(c, s, bounty.Id).Ok, Is.True);
             Assert.That(s.Gold, Is.EqualTo(g + Bounties.RewardGold(c, bounty)));
-            // GG-T134: an optional skill-point payout goes to every active-party hero.
-            foreach (var id in s.Party) Assert.That(s.Hero(id).SkillPoints, Is.EqualTo(sp[id] + Bounties.SkillPointsPaid(bounty)));
+            // GG-T134: an optional XP payout goes to every active-party hero.
+            foreach (var id in s.Party) Assert.That(s.Hero(id).TotalXp, Is.EqualTo(xp[id] + Bounties.XpPaid(bounty)));
         }
 
         [Test]
@@ -269,7 +268,6 @@ namespace Convergence.Tests
 
             Assert.That(rep.XpEach, Is.EqualTo(40));
             foreach (var id in s.Party) Assert.That(s.Hero(id).TotalXp >= 40, Is.True);
-            foreach (var id in s.Party) Assert.That(s.Hero(id).SkillPoints, Is.EqualTo(0)); // GG-T49: no level crossed, no points yet
         }
 
         [Test]

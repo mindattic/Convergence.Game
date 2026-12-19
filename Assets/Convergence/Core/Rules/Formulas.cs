@@ -405,31 +405,34 @@ namespace Convergence.Core.Rules
             return total;
         }
 
-        /// <summary>GG-T2858 (GG-T2829 b): skill points one clutch play pays its hero at battle end. A felt bonus, never income.</summary>
-        public const int ClutchPlaySkillPoints = 1;
+        /// <summary>GG-T3638: what one old skill point pays as XP now the Skill Hex and skill points are gone (BIBLE 3.0): a tenth
+        /// of a level at mid-game (XpToNext(20) is 4050), so every reward that paid points still moves the 1/3/6/11 unlocks.</summary>
+        public const int XpPerSkillPoint = 400;
+        /// <summary>GG-T2858 (GG-T2829 b): XP one clutch play pays its hero at battle end (GG-T3638: was 1 skill point). A felt
+        /// bonus, never income.</summary>
+        public const int ClutchPlayXp = XpPerSkillPoint;
         /// <summary>GG-T2858: clutch plays paid per battle, and each move at most once. Three of the four moves can land in one
-        /// heroic battle (3 SP, most of a passive node); the cap keeps a long multi-wave stage from becoming an SP farm.</summary>
+        /// heroic battle (three bonuses); the cap keeps a long multi-wave stage from becoming an XP farm.</summary>
         public const int ClutchPlaysPerBattle = 3;
-        /// <summary>GG-T2859 (GG-T2829 c): skill points one found skill point pays each hero it reaches (a chest's or a replay's
-        /// find, like a road dot's, Meta's RoadStops.SkillFindPoints). One: a pleasant surprise, never income.</summary>
-        public const int FoundSkillPoints = 1;
-        /// <summary>GG-T2859: chance an opened chest (a chest_* item from a drop table) also holds a skill find, rolled on the
+        /// <summary>GG-T2859 (GG-T2829 c): XP one find pays each hero it reaches (a chest's or a replay's find, like a road
+        /// dot's, Meta's RoadStops.SkillFindXp; GG-T3638: was 1 skill point). A pleasant surprise, never income.</summary>
+        public const int FoundXp = XpPerSkillPoint;
+        /// <summary>GG-T2859: chance an opened chest (a chest_* item from a drop table) also holds an XP find, rolled on the
         /// chest's own seeded roll (SaveData.ChestsOpened) after its haul, so the haul itself is unchanged. Why 5%: chests
-        /// drop at about 1.5% a foe, roughly one or two a 10-stage region, so this is about 0.05-0.1 SP a hero a region,
-        /// a rare "oh nice" next to the road's finds (RoadStops.SkillFindChance 0.1 on ~15-20 eligible dots, about 1.5-2 SP
-        /// a region) and against levelling's hundreds (L(L+1)/2 - 1 by level L).</summary>
+        /// drop at about 1.5% a foe, roughly one or two a 10-stage region, so this is about 0.05-0.1 finds a hero a region,
+        /// a rare "oh nice" next to the road's finds (RoadStops.SkillFindChance 0.1 on ~15-20 eligible dots, about 1.5-2 finds
+        /// a region).</summary>
         public const float ChestSkillFindChance = 0.05f;
-        /// <summary>GG-T2859: chance a replayed clear (a won stage already cleared) finds a skill point for each hero who
+        /// <summary>GG-T2859: chance a replayed clear (a won stage already cleared) finds XP for each hero who
         /// fought, seeded from the battle's own seed and stage (BattleFactory.RollReplaySkillFind) so a replay of the same
         /// battle rolls the same. Why 3%: replays are unbounded, so the rate must stay low enough that grinding a stage is
-        /// never the way to buy nodes: ten replays in a region average 0.3 SP a hero, a 4-SP passive node takes about 130
-        /// replays, while one level past 10 pays more than 10. Below the Camp Kit replay drop (12.5%), which is a resource
-        /// spent constantly; a skill point is permanent.</summary>
+        /// never the way to level: ten replays in a region average 0.3 finds a hero. Below the Camp Kit replay drop
+        /// (12.5%), which is a resource spent constantly.</summary>
         public const float ReplaySkillFindChance = 0.03f;
         /// <summary>GG-T2858: an ally below this share of max HP is "about to fall" for <see cref="ClutchPlay.Rescue"/>.</summary>
         public const float ClutchPlayRescueHpFraction = 0.10f;
 
-        /// <summary>GG-T2858: the clutch plays and why each pays a skill point (detected by ClutchPlayTracker from the battle's
+        /// <summary>GG-T2858: the clutch plays and why each pays XP (detected by ClutchPlayTracker from the battle's
         /// own events, recorded in BattleResults.ClutchPlays, paid by Meta's BattleFactory.Commit).</summary>
         public static readonly IReadOnlyList<(ClutchPlay Play, string Why)> ClutchPlays = new[]
         {

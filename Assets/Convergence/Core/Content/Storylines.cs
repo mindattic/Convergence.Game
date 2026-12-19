@@ -33,8 +33,6 @@ namespace Convergence.Core.Content
         public Dictionary<string, int> Bag = new Dictionary<string, int>();
         /// <summary>Recipes already open (e.g. the town's forge recipe).</summary>
         public List<string> Recipes = new List<string>();
-        /// <summary>Skill points each hero starts with.</summary>
-        public int SkillPoints;
         public int CampKits;
         public int Food;
         /// <summary>The party's HP as a percent of max; 100 unless the chapter starts hurt.</summary>
@@ -319,7 +317,7 @@ namespace Convergence.Core.Content
             }
             foreach (var r in p.Recipes ?? new List<string>())
                 if (db.TryRecipe(r) == null) problems.Add($"{at}: unknown recipe '{r}'");
-            if (p.Gold < 0 || p.SkillPoints < 0 || p.CampKits < 0 || p.Food < 0) problems.Add($"{at}: negative gold, skill points, camp kits or food");
+            if (p.Gold < 0 || p.CampKits < 0 || p.Food < 0) problems.Add($"{at}: negative gold, camp kits or food");
             if (p.HpPercent < 1 || p.HpPercent > 100) problems.Add($"{at}: HpPercent {p.HpPercent} outside 1-100");
         }
     }

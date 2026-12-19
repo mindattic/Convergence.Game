@@ -621,9 +621,8 @@ namespace Convergence.App
             var parts = new List<string>();
             if (p.Gold > 0) parts.Add(Ui.Gold(p.Gold));
             if (p.Items.Count > 0) parts.Add(Items(C, p.Items));
-            if (p.XpEach > 0) parts.Add(UiText.Get("travel/xp-each", ("n", p.XpEach)));
+            if (p.XpEach + p.FindXp > 0) parts.Add(UiText.Get("travel/xp-each", ("n", p.XpEach + p.FindXp)));
             foreach (var (hero, _, to) in p.LevelUps) parts.Add(UiText.Get("travel/reached-level", ("name", C.ClassName(hero)), ("level", to)));
-            if (p.SkillPoints > 0) parts.Add(UiText.Get("travel/points-each", ("points", UiText.Get(p.SkillPoints == 1 ? "hex/points-one" : "hex/points", ("n", p.SkillPoints)))));
             if (p.Request != null) parts.Add(UiText.Get("travel/asks-help"));
             return parts.Count == 0 ? null : UiText.Get("travel/found", ("list", string.Join(", ", parts)));
         }

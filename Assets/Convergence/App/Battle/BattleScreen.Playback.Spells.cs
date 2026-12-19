@@ -313,7 +313,7 @@ namespace Convergence.App
         {
             if (InCrucible || Drills.IsDrill(State.Stage)) return null; // GG-T2865: these commits pay no clutch plays
             var u = State.UnitById(e.UnitId);
-            string text = UiText.Get("cast/clutch-play", ("sp", e.SkillPoints));
+            string text = UiText.Get("cast/clutch-play", ("xp", e.Xp));
             if (u != null && !string.IsNullOrEmpty(u.Name)) text = u.Name + ": " + text;
             App.Audio.Sfx("battle.clutch", 0.8f); // GG-T3484: its own Kenney CC0 sting (battle-clutch-00/01)
             Ui.Toast(text, 3f, ClutchPlays.GlossaryId(e.Play));

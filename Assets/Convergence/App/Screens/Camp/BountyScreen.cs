@@ -55,8 +55,8 @@ namespace Convergence.App
             Ui.El("grow", acts);
             Ui.Caption(UiText.Get("bounty/variant", ("name", target?.Name ?? b.TargetClass)), col, "dim");
             Ui.Para(Bounties.Clue(C, b), col, "gold");
-            int sp = Bounties.SkillPointsPaid(b);
-            Ui.Para(UiText.Get("bounty/reward", ("gold", Ui.Gold(Bounties.RewardGold(C, b)))) + (reward != null ? " + " + reward.Name : "") + (sp > 0 ? " + " + UiText.Get("bounty/sp-each", ("n", sp)) : ""), col, "dim");
+            int xp = Bounties.XpPaid(b);
+            Ui.Para(UiText.Get("bounty/reward", ("gold", Ui.Gold(Bounties.RewardGold(C, b)))) + (reward != null ? " + " + reward.Name : "") + (xp > 0 ? " + " + UiText.Get("bounty/sp-each", ("n", xp)) : ""), col, "dim");
             TomeUi.Preview(col, reward); // GG-T301: what a Tome reward teaches
             if (slain)
             {

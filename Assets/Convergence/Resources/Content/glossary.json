@@ -1024,11 +1024,6 @@
     "Aliases": ["Glob", "Globs", "Slime Globs"]
   },
   {
-    "Id": "skill_board",
-    "Term": "Talents",
-    "Aliases": ["Skill Board", "Skill Boards"]
-  },
-  {
     "Id": "recommended-level",
     "Term": "Recommended level",
     "Aliases": ["Recommended Lv"]
@@ -1075,11 +1070,6 @@
     "Id": "xp",
     "Term": "XP",
     "Aliases": ["Experience"]
-  },
-  {
-    "Id": "skill-points",
-    "Term": "Skill points",
-    "Aliases": ["Skill point"]
   },
   {
     "Id": "masterwork",
@@ -1149,11 +1139,6 @@
   {
     "Id": "order-charges",
     "Term": "Order charges",
-    "Aliases": []
-  },
-  {
-    "Id": "new-ability",
-    "Term": "New ability ready",
     "Aliases": []
   },
   {

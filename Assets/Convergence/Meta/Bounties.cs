@@ -36,11 +36,8 @@ namespace Convergence.Meta
 
         public static int RewardGold(ContentDb c, BountyDef b) => RewardGoldBase + RewardGoldPerStage * Math.Max(0, StageIndex(c, b));
 
-        /// <summary>Skill points each active-party hero gains when this bounty is claimed (GG-T134); never negative.</summary>
-        public static int SkillPointsPaid(BountyDef b) => b == null ? 0 : Math.Max(0, b.RewardSkillPoints);
-
-        /// <summary>Skill points the claimed bounties have paid each party hero over this save (GG-T134).</summary>
-        public static int SkillPointsClaimed(ContentDb c, SaveData s) => s.Bounty.Claimed.Sum(id => SkillPointsPaid(Def(c, id)));
+        /// <summary>XP each active-party hero gains when this bounty is claimed (GG-T134; GG-T3638: was skill points); never negative.</summary>
+        public static int XpPaid(BountyDef b) => b == null ? 0 : Math.Max(0, b.RewardXp);
 
         /// <summary>The stage's display name as it reads mid-sentence ("the Tithe Moors II").</summary>
         public static string StageName(ContentDb c, BountyDef b)
@@ -133,7 +130,7 @@ namespace Convergence.Meta
             return line;
         }
 
-        /// <summary>Collects a slain target's reward: gold, its item, and any skill points for every party hero.</summary>
+        /// <summary>Collects a slain target's reward: gold, its item, and any XP for every party hero.</summary>
         public static Result Claim(ContentDb c, SaveData s, string id)
         {
             var b = Def(c, id);
@@ -142,16 +139,16 @@ namespace Convergence.Meta
             s.Gold += gold;
             BalanceLog.GoldEarned(c, s, gold, "bounty", b.Id);
             if (b.RewardItem != null) s.AddItem(b.RewardItem, 1);
-            int sp = SkillPointsPaid(b);
-            if (sp > 0)
+            int xp = XpPaid(b);
+            if (xp > 0)
                 foreach (var hid in s.Party)
                 {
                     var h = s.Hero(hid);
-                    if (h != null) h.SkillPoints += sp;
+                    if (h != null) BalanceLog.GrantXp(c, s, h, xp, xp, "bounty", b.Id);
                 }
             s.Bounty.Slain.Remove(b.Id);
             s.Bounty.Claimed.Add(b.Id);
-            return Result.Success(sp > 0 ? c.Ui("result/claimed-sp", ("gold", gold), ("sp", sp)) : c.Ui("result/claimed", ("gold", gold)));
+            return Result.Success(xp > 0 ? c.Ui("result/claimed-sp", ("gold", gold), ("xp", xp)) : c.Ui("result/claimed", ("gold", gold)));
         }
 
         private static int Seed(SaveData s) => SaveSeeds.ForKey(s, "bounty", s.Bounty.Refresh); // GG-T3329: the shared save seed

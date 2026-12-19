@@ -98,7 +98,7 @@ def conversation(d: dict, known: set):
         for i, c in enumerate(n.get("Choices") or []):
             tags = []
             effects = [e.get("Type") for e in c.get("Effects") or []]
-            if (c.get("Wit") or 0) > 0 or "GrantSkillPoint" in effects:  # GG-T387: a wits reply that wins the point
+            if (c.get("Wit") or 0) > 0 or "GrantXp" in effects:  # GG-T387: a wits reply that wins the point
                 tags.append("right-answer")
             if c.get("Conditions"):
                 tags.append("conditional")

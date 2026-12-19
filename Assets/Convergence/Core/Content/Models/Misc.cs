@@ -75,22 +75,23 @@ namespace Convergence.Core.Content
     /// RecruitHero hires exactly the named class (no-op if owned); JoinHero (GG-T118) is a story recruit that
     /// always brings someone new: the named class if it's free, else a hero of <see cref="DialogueEffect.Role"/>
     /// (or of a role the roster lacks) the player doesn't have yet.
-    /// GrantSkillPoint (GG-T133) gives a hero — <see cref="DialogueEffect.Id"/> as a class id, or "$with"/null for the
-    /// Talk partner — <see cref="DialogueEffect.Amount"/> skill points (default 1), once per dialogue per hero: the
-    /// save flag <c>sp:&lt;dialogue&gt;:&lt;hero&gt;</c> guards it, so a replayed Talk can't farm it.
+    /// GrantXp (GG-T133; GG-T3638 was GrantSkillPoint, at 400 XP a point) gives a hero — <see cref="DialogueEffect.Id"/> as a
+    /// class id, or "$with"/null for the Talk partner — <see cref="DialogueEffect.Amount"/> XP, once per dialogue per hero:
+    /// the save flag <c>sp:&lt;dialogue&gt;:&lt;hero&gt;</c> guards it (the old prefix, so a point already earned stays
+    /// earned), and a replayed Talk can't farm it.
     /// StartQuest (GG-T237) puts the quests.json quest <see cref="DialogueEffect.Id"/> into the journal (no-op if it's under way or done).
     /// OpenStation (GG-T537) marks the story beat that opens a keeperless Camp station (<see cref="DialogueDef.Stations"/>):
     /// the station itself opens on the stage clear (Meta's CampUnlocks); the effect only announces it.
     /// AddTrust / AddCohesion (GG-T1293, §25.20) move the hero <see cref="DialogueEffect.Id"/>'s Trust, or the cohesion of Id
     /// and <see cref="DialogueEffect.Other"/>, by <see cref="DialogueEffect.Amount"/>; each hero is a class id or a speaker
     /// token ("$with", "$recruit", "$hero", "$party_N", "$trusted"; not "$commander"). Each pays once per save at its node (and choice): a replayed Talk can't farm it.</summary>
-    public enum DialogueEffectType { SetFlag, ClearFlag, GrantGold, GrantItem, RecruitHero, JoinNpc, JoinHero, GrantSkillPoint, StartQuest, OpenStation, AddTrust, AddCohesion }
+    public enum DialogueEffectType { SetFlag, ClearFlag, GrantGold, GrantItem, RecruitHero, JoinNpc, JoinHero, GrantXp, StartQuest, OpenStation, AddTrust, AddCohesion }
 
     public sealed class DialogueEffect
     {
         public DialogueEffectType Type;
         public string Id;
-        /// <summary>GrantGold amount (negative = pay), GrantItem count (default 1), GrantSkillPoint count (default 1), or
+        /// <summary>GrantGold amount (negative = pay), GrantItem count (default 1), GrantXp amount, or
         /// the Trust / cohesion change (either sign).</summary>
         public int Amount;
         /// <summary>JoinHero only: the role to fall back on when <see cref="Id"/> is missing or already owned.</summary>

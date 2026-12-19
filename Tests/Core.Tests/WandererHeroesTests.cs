@@ -56,7 +56,7 @@ namespace Convergence.Tests
             var quiz = c.Dialogues["talk_quiz_" + id];
             Assert.That(quiz.Trigger.Kind, Is.EqualTo(DialogueTriggerKind.Talk));
             Assert.That(quiz.Trigger.Id, Is.EqualTo(id));
-            Assert.That(quiz.Nodes.SelectMany(n => n.Choices).Count(ch => ch.Effects.Any(e => e.Type == DialogueEffectType.GrantSkillPoint)), Is.EqualTo(1));
+            Assert.That(quiz.Nodes.SelectMany(n => n.Choices).Count(ch => ch.Effects.Any(e => e.Type == DialogueEffectType.GrantXp)), Is.EqualTo(1));
             Assert.That(ContentLoader.Validate(c).Where(p => p.Contains(quiz.Id)), Is.Empty);
         }
 

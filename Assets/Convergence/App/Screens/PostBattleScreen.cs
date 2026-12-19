@@ -15,7 +15,7 @@ namespace Convergence.App
         private readonly BattleReport report;
         private readonly string stageId;
         private readonly List<Coroutine> reveals = new List<Coroutine>();
-        private bool skillFindVoiced; // GG-T2900: the skill find chimes once, not on every rebuild
+        private bool skillFindVoiced; // GG-T2900: the XP find chimes once, not on every rebuild
         public PostBattleScreen(BattleReport report, string stageId) { this.report = report; this.stageId = stageId; }
         public override string Id => "postbattle";
         /// <summary>GG-T458: campaign.json MomentMusic.victory (a Crucible run's results too) or .defeat.</summary>
@@ -169,19 +169,19 @@ namespace Convergence.App
                 string gid = Convergence.Core.Battle.ClutchPlays.GlossaryId(play);
                 string term = c.TryTerm(gid)?.Term;
                 string move = string.IsNullOrEmpty(term) ? play.ToString() : term.StartsWith("Clutch Play: ", System.StringComparison.Ordinal) ? term.Substring(13) : term;
-                var cr = Ui.MenuRow(UiText.Get("results/clutch", ("name", c.Class(cpHero).Name)), UiText.Get("results/clutch-value", ("move", move), ("sp", Convergence.Core.Rules.Formulas.ClutchPlaySkillPoints)), null, list).WithKindIcon(RowKind.Hero, cpHero);
+                var cr = Ui.MenuRow(UiText.Get("results/clutch", ("name", c.Class(cpHero).Name)), UiText.Get("results/clutch-value", ("move", move), ("xp", Convergence.Core.Rules.Formulas.ClutchPlayXp)), null, list).WithKindIcon(RowKind.Hero, cpHero);
                 cr.name = "results-clutch-play";
                 cr.Q<Label>("label")?.AddToClassList("gold");
                 Ui.TapTip(cr, gid, acts: false);
             }
-            // GG-T2859 (GG-T2829 c): a replayed clear's rare skill find, beside the clutch plays; tap explains skill points.
+            // GG-T2859 (GG-T2829 c): a replayed clear's rare XP find, beside the clutch plays; tap explains XP.
             if (report.SkillFindEach > 0)
             {
                 var sf = Ui.MenuRow(UiText.Get("results/skill-find"), UiText.Get("results/skill-find-value", ("n", report.SkillFindEach)), null, list).WithKindIcon(RowKind.Hero);
                 sf.name = "results-skill-find";
                 if (!skillFindVoiced) { skillFindVoiced = true; App.Audio.Sfx("story.skill_find"); }
                 sf.Q<Label>("label")?.AddToClassList("gold");
-                Ui.TapTip(sf, "skill-points", acts: false);
+                Ui.TapTip(sf, "xp", acts: false);
             }
             // GG-T2748 (§34.7): each hero who took a true wound this battle, and what it cost; the row explains itself on tap.
             foreach (var w in report.TrueWounded)

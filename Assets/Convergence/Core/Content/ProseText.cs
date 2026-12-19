@@ -49,7 +49,7 @@ namespace Convergence.Core.Content
         };
 
         /// <summary>The choice tag a conversation puts on the answer the game's logic rewards: the Advice-quiz answer that
-        /// grants a skill point.</summary>
+        /// grants XP.</summary>
         public const string RightAnswerTag = "right-answer";
 
         /// <summary>What a key with no text shows: visible on screen, never a crash (the problem is reported too).</summary>
@@ -1127,10 +1127,10 @@ namespace Convergence.Core.Content
         }
 
         /// <summary>Whether the game's logic rewards this answer (what the <see cref="RightAnswerTag"/> must mark): an
-        /// answer that grants a skill point.</summary>
+        /// answer that grants XP.</summary>
         public static bool RewardsRightAnswer(DialogueChoice ch)
         {
-            foreach (var e in ch.Effects) if (e?.Type == DialogueEffectType.GrantSkillPoint) return true;
+            foreach (var e in ch.Effects) if (e?.Type == DialogueEffectType.GrantXp) return true;
             return false;
         }
     }

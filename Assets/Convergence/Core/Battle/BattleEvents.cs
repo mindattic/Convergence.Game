@@ -476,7 +476,7 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"Clutch {CasterId} ({Kind})";
     }
 
-    /// <summary>GG-T2858 (GG-T2829 b): a clutch play, the rare turn-saving move that pays its hero a skill point at battle end
+    /// <summary>GG-T2858 (GG-T2829 b): a clutch play, the rare turn-saving move that pays its hero XP at battle end
     /// (<see cref="Convergence.Core.Rules.Formulas.ClutchPlays"/> lists each with why). Distinct from the LCK
     /// <see cref="ClutchKind"/> Clutch!, which pays mana in the moment. Append only: replays store the name, saves never.</summary>
     public enum ClutchPlay
@@ -511,11 +511,11 @@ namespace Convergence.Core.Battle
     }
 
     /// <summary>GG-T2858: <see cref="UnitId"/>'s clutch play was recorded (within the per-battle cap); the meta layer pays its
-    /// <see cref="SkillPoints"/> at commit. Playback toasts "Clutch play! +1 SP" with a tap-tip naming the move.</summary>
+    /// <see cref="Xp"/> at commit. Playback toasts "Clutch play! +400 XP" with a tap-tip naming the move.</summary>
     public sealed class ClutchPlayEvent : BattleEvent
     {
-        public int UnitId; public ClutchPlay Play; public int SkillPoints;
-        public override string ToString() => $"ClutchPlay {UnitId} {Play} +{SkillPoints}SP";
+        public int UnitId; public ClutchPlay Play; public int Xp;
+        public override string ToString() => $"ClutchPlay {UnitId} {Play} +{Xp}XP";
     }
 
     public sealed class AbilityResolvedEvent : BattleEvent

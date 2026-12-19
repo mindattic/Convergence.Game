@@ -77,7 +77,7 @@ namespace Convergence.Meta
                 var paid = DiamondExchange.Pay(c, s, Price, out split);
                 if (!paid.Ok) return paid;
             }
-            Gacha.Record(s, Gacha.Standard(c), pick, ticket ? TicketText.Of(1) : DiamondExchange.Label(Price), now);
+            Gacha.Record(s, Gacha.Standard(c), pick, ticket ? TicketText.Of(1) : DiamondExchange.Label(Price), now, null, c);
             job = new PaywallJob { Kind = PaywallKind.Summon, Arg = pick, StartedUtc = now, Seconds = Paywall.Duration(PaywallKind.Summon, s), Diamonds = ticket ? 0 : Price, Tickets = ticket ? 1 : 0, Paid = split.gold };
             s.Jobs.Add(job);
             return Result.Success();

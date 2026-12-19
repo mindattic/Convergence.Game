@@ -20,11 +20,8 @@ namespace Convergence.Meta
         public List<string> Known = new List<string>();
         /// <summary>Four loadout entries (GG-T3520, <see cref="Progression.MaxBarSlots"/>): ability id, "item:id", or null.</summary>
         public List<string> Bar = new List<string> { null, null, null, null };
-        /// <summary>Skill points paid by finds, bounties, quests and echoes (GG-T49). Spent on nothing since the Skill Hex was
-        /// cut (GG-T3634); levelling no longer pays them (GG-T3635).</summary>
-        public int SkillPoints;
         /// <summary>Duplicate summons of this hero (§25.10.3, GG-T1421, <see cref="Gacha.Echo"/>), each worth
-        /// <see cref="Gacha.EchoSp"/> SP, up to <see cref="Gacha.EchoCap"/>.</summary>
+        /// <see cref="Gacha.EchoXp"/> XP, up to <see cref="Gacha.EchoCap"/>.</summary>
         public int Echoes;
         /// <summary>Learned passives the player has switched on (GG-T301, <see cref="PassiveLoadout"/>), read only once
         /// <see cref="PassivesChosen"/> is set; until then the first <see cref="PassiveLoadout.Slots"/> learned are on.</summary>

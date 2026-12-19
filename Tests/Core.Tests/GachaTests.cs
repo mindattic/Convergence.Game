@@ -136,14 +136,14 @@ namespace Convergence.Tests
             var owned = Owned(s);
             var std = Standard();
             var hero = s.Hero(owned[0]);
-            int sp = hero.SkillPoints;
+            int xp = hero.TotalXp;
             for (int i = 1; i <= Gacha.EchoCap; i++)
             {
                 var rec = Gacha.Record(s, std, owned[0], "1 Ticket", T0.AddMinutes(i));
                 Assert.That(rec.Result, Is.EqualTo(PullResult.Echo));
                 Assert.That(rec.Fragments, Is.EqualTo(0));
                 Assert.That(hero.Echoes, Is.EqualTo(i));
-                Assert.That(hero.SkillPoints, Is.EqualTo(sp + i * Gacha.EchoSp));
+                Assert.That(hero.TotalXp, Is.EqualTo(xp + i * Gacha.EchoXp));
             }
             Assert.That(s.Roster.Count(h => h.ClassId == owned[0]), Is.EqualTo(1), "a duplicate never adds a second copy");
 
@@ -155,7 +155,7 @@ namespace Convergence.Tests
                 Assert.That(rec.Fragments, Is.EqualTo(Gacha.FragmentsPerSpareEcho));
             }
             Assert.That(hero.Echoes, Is.EqualTo(Gacha.EchoCap), "Echoes stop at the cap");
-            Assert.That(hero.SkillPoints, Is.EqualTo(sp + Gacha.EchoCap * Gacha.EchoSp), "no SP past the cap");
+            Assert.That(hero.TotalXp, Is.EqualTo(xp + Gacha.EchoCap * Gacha.EchoXp), "no XP past the cap");
             Assert.That(s.Summon.Tickets, Is.EqualTo(1), "the fragments join into a Ticket");
             Assert.That(s.Summon.Fragments, Is.EqualTo(0));
 

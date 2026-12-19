@@ -109,37 +109,53 @@ namespace Convergence.Meta
             return setup;
         }
 
-        /// <summary>GG-T2858 (GG-T2829 b): pays each recorded clutch play's skill point to the hero who made it (the battle core
+        /// <summary>GG-T2858 (GG-T2829 b): pays each recorded clutch play's XP (<see cref="Formulas.ClutchPlayXp"/>) to the hero who made it (the battle core
         /// already capped them at <see cref="Formulas.ClutchPlaysPerBattle"/>) and lists them on the report. GG-T2865: Drill and
         /// Crucible commits return before this, on purpose: a Drill is practice with no rewards, and the Crucible is hidden at
         /// release (§22.10); their playback shows no clutch-play toast either.</summary>
-        public static void PayClutchPlays(SaveData s, BattleState battle, BattleReport rep)
+        public static void PayClutchPlays(ContentDb c, SaveData s, BattleState battle, BattleReport rep)
         {
             foreach (var (heroClass, play) in battle.Results.ClutchPlays)
             {
                 var h = s.Hero(heroClass);
                 if (h == null) continue;
-                h.SkillPoints += Formulas.ClutchPlaySkillPoints;
+                GrantBonusXp(c, s, rep, h, Formulas.ClutchPlayXp, "clutch", battle.Stage?.Id);
                 rep.ClutchPlays.Add((heroClass, play));
             }
         }
 
+        /// <summary>GG-T3638: a bonus XP payout beside the battle's own (a clutch play, a replay's find); a level it brings joins
+        /// the report's level-ups.</summary>
+        private static void GrantBonusXp(ContentDb c, SaveData s, BattleReport rep, HeroSave h, int xp, string source, string stageId)
+        {
+            var (before, after) = BalanceLog.GrantXp(c, s, h, xp, xp, source, stageId);
+            if (after > before) NoteLevelUp(rep, h.ClassId, before, after);
+        }
+
+        /// <summary>Adds a level-up to the report, merged with the hero's earlier one this battle so each hero shows once.</summary>
+        private static void NoteLevelUp(BattleReport rep, string classId, int before, int after)
+        {
+            int i = rep.LevelUps.FindIndex(x => x.classId == classId);
+            if (i < 0) rep.LevelUps.Add((classId, before, after));
+            else rep.LevelUps[i] = (classId, Math.Min(before, rep.LevelUps[i].fromLevel), Math.Max(after, rep.LevelUps[i].toLevel));
+        }
+
         /// <summary>GG-T2859 (GG-T2829 c): whether a replayed clear of <paramref name="stageId"/> fought on <paramref name="seed"/>
-        /// finds a skill point (<see cref="Formulas.ReplaySkillFindChance"/>). Its own Rng off the battle seed and the stage,
+        /// finds XP (<see cref="Formulas.ReplaySkillFindChance"/>). Its own Rng off the battle seed and the stage,
         /// so it never shifts the battle's stream and the same battle always rolls the same.</summary>
         public static bool RollReplaySkillFind(int seed, string stageId)
         {
             return SaveSeeds.Roll(seed, SaveSeeds.Prime1M, stageId, ignoreCase: true).Chance(Formulas.ReplaySkillFindChance);
         }
 
-        /// <summary>GG-T2859: a replay's skill find, <see cref="Formulas.FoundSkillPoints"/> to each of <paramref name="heroClasses"/>
+        /// <summary>GG-T2859: a replay's find, <see cref="Formulas.FoundXp"/> to each of <paramref name="heroClasses"/>
         /// on the save when <see cref="RollReplaySkillFind"/> hits; recorded on <see cref="BattleReport.SkillFindEach"/>.</summary>
-        public static void PayReplaySkillFind(SaveData s, int seed, string stageId, IEnumerable<string> heroClasses, BattleReport rep)
+        public static void PayReplaySkillFind(ContentDb c, SaveData s, int seed, string stageId, IEnumerable<string> heroClasses, BattleReport rep)
         {
             if (!RollReplaySkillFind(seed, stageId)) return;
-            rep.SkillFindEach = Formulas.FoundSkillPoints;
+            rep.SkillFindEach = Formulas.FoundXp;
             foreach (var id in heroClasses)
-                if (s.Hero(id) is HeroSave h) h.SkillPoints += Formulas.FoundSkillPoints;
+                if (s.Hero(id) is HeroSave h) GrantBonusXp(c, s, rep, h, Formulas.FoundXp, "find", stageId);
         }
 
         /// <summary>Commits a finished battle into the save (XP, gold, loot, wounds, durability, kills, bestiary, unlocks).
@@ -202,7 +218,7 @@ namespace Convergence.Meta
             // GG-T2685 (§34.7, §34.4.3): every hero down at the end takes a true wound, a wipe's included; before the HP lines
             // below so the retreat floor reads the lowered max. A scripted withdrawal costs nothing.
             if (!rep.Withdrawn) rep.TrueWounded = TrueWoundRules.AfterBattle(s, battle);
-            PayClutchPlays(s, battle, rep); // GG-T2858: whatever the outcome; the in-battle toast already promised it
+            PayClutchPlays(c, s, battle, rep); // GG-T2858: whatever the outcome; the in-battle toast already promised it
 
 
             if (rep.Victory)
@@ -220,7 +236,7 @@ namespace Convergence.Meta
                     var h = s.Hero(u.Def.Id);
                     if (h == null) continue;
                     var (before, after) = BalanceLog.GrantXp(c, s, h, rep.XpEach, Formulas.CatchUpXp(rep.XpEach, Progression.Level(h), foeLevel), "battle", battle.Stage.Id);
-                    if (after > before) rep.LevelUps.Add((h.ClassId, before, after));
+                    if (after > before) NoteLevelUp(rep, h.ClassId, before, after);
                     // Wounds carry; a hero who fell revives at 1 HP; a level-up refreshes to full.
                     h.Hp = after > before ? 0 : (u.Alive ? (u.Hp >= u.MaxHp ? 0 : u.Hp) : 1);
                     SyncGear(s, h, u, r);
@@ -233,7 +249,7 @@ namespace Convergence.Meta
                 var stages = c.CampaignStages();
                 int index = stages.FindIndex(x => IdMatch.Same(x.Id, battle.Stage.Id));
                 rep.FirstClear = s.ClearedStages.Add(battle.Stage.Id);
-                if (!rep.FirstClear) PayReplaySkillFind(s, battle.Seed, battle.Stage.Id, heroes.Select(u => u.Def.Id), rep); // GG-T2859
+                if (!rep.FirstClear) PayReplaySkillFind(c, s, battle.Seed, battle.Stage.Id, heroes.Select(u => u.Def.Id), rep); // GG-T2859
                 Progression.ClearStage(c, s, battle.Stage.Id); // GG-T2607: the entry below opens
                 if (rep.FirstClear && index >= 0) rep.TicketsEarned += SummonTickets.AfterFirstClear(c, s, battle.Stage.Id); // GG-T1422
                 rep.TicketsEarned += SummonTickets.AfterWin(s) + SummonTickets.DailyFirstWin(s, DateTime.UtcNow);

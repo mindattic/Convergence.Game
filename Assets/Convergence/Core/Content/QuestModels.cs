@@ -52,8 +52,8 @@ namespace Convergence.Core.Content
         public int RewardGold;
         public string RewardItem;
         public int RewardItemCount = 1;
-        /// <summary>Skill points each hero in the active party gains on turn-in.</summary>
-        public int RewardSkillPoints;
+        /// <summary>XP each hero in the active party gains on turn-in (GG-T3638: was skill points, at 400 XP a point).</summary>
+        public int RewardXp;
         /// <summary>Summon Tickets paid on turn-in (GG-T1607), into the save's earned Tickets.</summary>
         public int RewardTickets;
         /// <summary>A save flag set on turn-in — opens a follow-up Talk dialogue gated on it.</summary>
@@ -134,8 +134,8 @@ namespace Convergence.Core.Content
                 if (o.Hero != null && db.TryClass(o.Hero)?.Team != Team.Hero) p.Add($"{w}: unknown hero '{o.Hero}'");
                 if (o.Kind != QuestObjectiveKind.ClearStage && (o.MaxHeroes != 0 || o.NoneFallen)) p.Add($"{w}: MaxHeroes/NoneFallen only fit a ClearStage objective");
                 if (q.RewardItem != null && db.TryItem(q.RewardItem) == null) p.Add($"{w}: unknown reward item '{q.RewardItem}'");
-                if (q.RewardGold < 0 || q.RewardSkillPoints < 0 || q.RewardTickets < 0 || q.RewardItemCount <= 0) p.Add($"{w}: rewards can't be negative");
-                if (q.RewardGold == 0 && q.RewardItem == null && q.RewardSkillPoints == 0 && q.RewardTickets == 0 && q.RewardFlag == null && q.RewardHero == null) p.Add($"{w}: needs a reward");
+                if (q.RewardGold < 0 || q.RewardXp < 0 || q.RewardTickets < 0 || q.RewardItemCount <= 0) p.Add($"{w}: rewards can't be negative");
+                if (q.RewardGold == 0 && q.RewardItem == null && q.RewardXp == 0 && q.RewardTickets == 0 && q.RewardFlag == null && q.RewardHero == null) p.Add($"{w}: needs a reward");
                 if (q.RewardFlag != null && (q.RewardFlag.StartsWith(ContentLoader.NpcFlagPrefix) || q.RewardFlag.StartsWith("sp:"))) p.Add($"{w}: reward flag '{q.RewardFlag}' is reserved");
                 if (!given.Contains(q.Id)) p.Add($"{w}: no dialogue offers it (needs a StartQuest effect)");
             }

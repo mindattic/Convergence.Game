@@ -225,7 +225,7 @@ namespace Convergence.Meta
             return marks;
         }
 
-        /// <summary>Hands a finished quest in, only at camp (GG-T2752, not on the road): Bring items are given over, then gold, item, skill points (each active-party
+        /// <summary>Hands a finished quest in, only at camp (GG-T2752, not on the road): Bring items are given over, then gold, item, XP (each active-party
         /// hero) and the follow-up flag are paid.</summary>
         public static Result TurnIn(ContentDb c, SaveData s, string id)
         {
@@ -244,10 +244,10 @@ namespace Convergence.Meta
                 string item = c.ItemName(q.RewardItem);
                 paid.Add(n > 1 ? c.Ui("result/paid-items", ("name", item), ("n", n)) : item);
             }
-            if (q.RewardSkillPoints > 0)
+            if (q.RewardXp > 0)
             {
-                foreach (var hid in s.Party) { var h = s.Hero(hid); if (h != null) h.SkillPoints += q.RewardSkillPoints; }
-                paid.Add(c.Ui("result/paid-sp-each", ("sp", q.RewardSkillPoints)));
+                foreach (var hid in s.Party) { var h = s.Hero(hid); if (h != null) BalanceLog.GrantXp(c, s, h, q.RewardXp, q.RewardXp, "quest", q.Id); }
+                paid.Add(c.Ui("result/paid-sp-each", ("xp", q.RewardXp)));
             }
             if (q.RewardTickets > 0) { SummonTickets.Earn(s, q.RewardTickets); paid.Add(TicketText.Of(q.RewardTickets)); } // GG-T1607
             if (q.RewardFlag != null) s.Flags.Add(q.RewardFlag);
@@ -297,7 +297,7 @@ namespace Convergence.Meta
             var parts = new List<string>();
             if (q.RewardGold > 0) parts.Add(c.Ui("quest/reward/gold", ("n", q.RewardGold)));
             if (q.RewardItem != null) parts.Add(q.RewardItemCount > 1 ? c.Ui("quest/reward/items", ("item", c.ItemName(q.RewardItem)), ("n", q.RewardItemCount)) : c.ItemName(q.RewardItem));
-            if (q.RewardSkillPoints > 0) parts.Add(c.Ui("quest/reward/sp", ("n", q.RewardSkillPoints)));
+            if (q.RewardXp > 0) parts.Add(c.Ui("quest/reward/sp", ("n", q.RewardXp)));
             if (q.RewardTickets > 0) parts.Add(TicketText.Of(q.RewardTickets));
             if (q.RewardHero != null) parts.Add(c.Ui("quest/reward/hero", ("hero", c.ClassName(q.RewardHero))));
             if (q.RewardFlag != null) parts.Add(c.Ui("quest/reward/talk"));

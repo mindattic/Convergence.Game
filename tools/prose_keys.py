@@ -3097,7 +3097,7 @@ UI_LINES = (
 )
 
 # Choice tags the game's dialogue logic keys on (prose.config.json "tags"):
-#   right-answer  the answer the game rewards: the Advice-quiz answer that earns a skill point (GrantSkillPoint).
+#   right-answer  the answer the game rewards: the Advice-quiz answer that earns XP (GrantXp).
 #   conditional   a choice shown only when its gameplay Conditions hold (gold, a flag, the roster).
 TAGS = ("right-answer", "conditional")
 

@@ -20,8 +20,8 @@ namespace Convergence.Meta
 
         /// <summary>What a duplicate is called on screen (GG-T1421); the owner may rename it ("Resonance", decision D7).</summary>
         public const string EchoName = "Echo";
-        /// <summary>Skill points each Echo gives the hero it echoes.</summary>
-        public const int EchoSp = 1;
+        /// <summary>XP each Echo gives the hero it echoes (GG-T3638: was 1 skill point).</summary>
+        public const int EchoXp = Convergence.Core.Rules.Formulas.XpPerSkillPoint;
         /// <summary>Echoes a hero can hold; a duplicate past this gives Ticket fragments instead.</summary>
         public const int EchoCap = 5;
         /// <summary>Summon Ticket fragments a duplicate gives once its hero is at <see cref="EchoCap"/>.</summary>
@@ -132,7 +132,7 @@ namespace Convergence.Meta
         /// history, newest first, capped at <see cref="HistoryKeep"/>. A hero already owned lands here and now as an
         /// <see cref="Echo"/>. In a multi-pull (<see cref="Pull"/>) <paramref name="coming"/> holds the heroes rolled before
         /// this one: they count as owned, and an Echo is only foreseen here; it lands with the job (<see cref="Land"/>).</summary>
-        public static PullRecord Record(SaveData s, BannerDef banner, string classId, string paid, DateTime now, IList<string> coming = null)
+        public static PullRecord Record(SaveData s, BannerDef banner, string classId, string paid, DateTime now, IList<string> coming = null, ContentDb c = null)
         {
             s.Summon ??= new SummonState();
             var st = s.Summon;
@@ -140,7 +140,7 @@ namespace Convergence.Meta
             bool isNew = !Has(s, classId, coming);
             var result = PullResult.New;
             int fragments = 0;
-            if (!isNew) result = coming == null ? Echo(s, classId, out fragments) : Foresee(s, classId, coming, out fragments);
+            if (!isNew) result = coming == null ? Echo(c, s, classId, out fragments) : Foresee(s, classId, coming, out fragments);
             st.Pulls[kind] = (st.Pulls.TryGetValue(kind, out var p) ? p : 0) + 1;
             var rec = new PullRecord
             {
@@ -207,7 +207,7 @@ namespace Convergence.Meta
             for (int i = 0; i < count; i++)
             {
                 var id = Roll(Odds(s, banner, pool), SeedFor(s, banner));
-                Record(s, banner, id, i < ticketPulls ? TicketText.Of(banner.PullTickets) : DiamondExchange.Label(banner.PullShards), now, coming);
+                Record(s, banner, id, i < ticketPulls ? TicketText.Of(banner.PullTickets) : DiamondExchange.Label(banner.PullShards), now, coming, c);
                 coming.Add(id);
             }
             job = new PaywallJob
@@ -232,8 +232,8 @@ namespace Convergence.Meta
                 string name = c.ClassName(id);
                 if (s.Hero(id) != null)
                 {
-                    lines.Add(Echo(s, id, out var fragments) == PullResult.Echo
-                        ? c.Ui("result/pull-echo", ("name", name), ("echo", EchoName), ("sp", EchoSp))
+                    lines.Add(Echo(c, s, id, out var fragments) == PullResult.Echo
+                        ? c.Ui("result/pull-echo", ("name", name), ("echo", EchoName), ("xp", EchoXp))
                         : c.Ui("result/pull-fragments", ("name", name), ("n", fragments), ("fragments", TicketText.Fragments)));
                     continue;
                 }
@@ -255,10 +255,11 @@ namespace Convergence.Meta
             return Result.Success(string.Join("\n", lines));
         }
 
-        /// <summary>An owned hero pulled again: an Echo (+<see cref="EchoSp"/> SP to that hero) while it holds fewer than
+        /// <summary>An owned hero pulled again: an Echo (+<see cref="EchoXp"/> XP to that hero; with
+        /// <paramref name="c"/> its new level teaches the roster abilities at once) while it holds fewer than
         /// <see cref="EchoCap"/>, else <see cref="FragmentsPerSpareEcho"/> Ticket fragments, every
         /// <see cref="FragmentsPerTicket"/> of them joining into a Summon Ticket.</summary>
-        public static PullResult Echo(SaveData s, string classId, out int fragments)
+        public static PullResult Echo(ContentDb c, SaveData s, string classId, out int fragments)
         {
             fragments = 0;
             var h = s.Hero(classId);
@@ -266,7 +267,8 @@ namespace Convergence.Meta
             if (h.Echoes < EchoCap)
             {
                 h.Echoes++;
-                h.SkillPoints += EchoSp;
+                if (c != null) BalanceLog.GrantXp(c, s, h, EchoXp, EchoXp, "echo", classId);
+                else Progression.GrantXp(h, EchoXp);
                 return PullResult.Echo;
             }
             s.Summon ??= new SummonState();

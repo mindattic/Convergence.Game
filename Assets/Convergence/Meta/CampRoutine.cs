@@ -10,8 +10,7 @@ namespace Convergence.Meta
 {
     /// <summary>
     /// "What a sensible player does at camp": scrap worn-out gear, rest, repair, forge and equip better
-    /// gear (owned bag, then Forge, then the Merchant's Bargain shelf), spend skill points on the skill hexagon
-    /// (party needs, cheapest routes, GG-T1047), learn abilities into dead bar slots (GG-T100), keep potions stocked, recruit at the Summon Circle into an open
+    /// gear (owned bag, then Forge, then the Merchant's Bargain shelf), learn abilities into dead bar slots (GG-T100), keep potions stocked, recruit at the Summon Circle into an open
     /// party slot (GG-T87). Used by the balance simulation and the in-game auto-manage helper;
     /// every step goes through the same services the screens call, and only the services whose Camp NPC has
     /// joined (GG-T119): no Blacksmith means no repair/salvage/forge, no Innkeeper no rest, no Merchant no

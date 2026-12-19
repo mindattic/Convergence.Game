@@ -328,7 +328,7 @@ namespace Convergence.Meta
 
         /// <summary>Applies one effect; returns a short player-facing note, or null when there's nothing to say.
         /// Nothing here removes a hero (owner rule: nobody dies permanently). <paramref name="dialogueId"/> and
-        /// <paramref name="with"/> are the dialogue the effect belongs to and its Talk partner ("$with") — GrantSkillPoint
+        /// <paramref name="with"/> are the dialogue the effect belongs to and its Talk partner ("$with") — GrantXp
         /// needs them to know who to reward and to guard the reward once per dialogue per hero.</summary>
         public static string ApplyEffect(ContentDb c, SaveData s, DialogueEffect e, string dialogueId = null, string with = null)
         {
@@ -337,9 +337,9 @@ namespace Convergence.Meta
             {
                 case DialogueEffectType.SetFlag: s.Flags.Add(e.Id); return null;
                 case DialogueEffectType.ClearFlag:
-                    if (!e.Id.StartsWith(ContentLoader.NpcFlagPrefix) && !e.Id.StartsWith(SkillPointFlagPrefix) && !e.Id.StartsWith(ContentLoader.PairSceneFlagPrefix) && !e.Id.StartsWith(CampUnlocks.StationFlagPrefix)) s.Flags.Remove(e.Id);
+                    if (!e.Id.StartsWith(ContentLoader.NpcFlagPrefix) && !e.Id.StartsWith(XpFlagPrefix) && !e.Id.StartsWith(ContentLoader.PairSceneFlagPrefix) && !e.Id.StartsWith(CampUnlocks.StationFlagPrefix)) s.Flags.Remove(e.Id);
                     return null;
-                case DialogueEffectType.GrantSkillPoint: return GrantSkillPoint(c, s, e, dialogueId, with);
+                case DialogueEffectType.GrantXp: return GrantXp(c, s, e, dialogueId, with);
                 case DialogueEffectType.GrantGold:
                 {
                     int delta = e.Amount < 0 ? -Math.Min(s.Gold, -e.Amount) : e.Amount; // never below zero
@@ -383,25 +383,26 @@ namespace Convergence.Meta
             }
         }
 
-        /// <summary>Save-flag prefix guarding GrantSkillPoint ("sp:&lt;dialogue&gt;:&lt;hero&gt;"); ClearFlag can't touch it.</summary>
-        public const string SkillPointFlagPrefix = "sp:";
+        /// <summary>Save-flag prefix guarding GrantXp ("sp:&lt;dialogue&gt;:&lt;hero&gt;", kept from the skill-point days so a
+        /// reward already earned stays earned); ClearFlag can't touch it.</summary>
+        public const string XpFlagPrefix = "sp:";
 
-        /// <summary>The flag that records <paramref name="heroId"/> already earned <paramref name="dialogueId"/>'s skill point.</summary>
-        public static string SkillPointFlag(string dialogueId, string heroId) => $"{SkillPointFlagPrefix}{dialogueId ?? "-"}:{heroId}";
+        /// <summary>The flag that records <paramref name="heroId"/> already earned <paramref name="dialogueId"/>'s XP.</summary>
+        public static string XpFlag(string dialogueId, string heroId) => $"{XpFlagPrefix}{dialogueId ?? "-"}:{heroId}";
 
-        /// <summary>GG-T133: a dialogue's skill point, once per dialogue per hero. The recipient is the effect's class
+        /// <summary>GG-T133 (GG-T3638: was a skill point): a dialogue's XP, once per dialogue per hero. The recipient is the effect's class
         /// id, or the Talk partner for "$with"/null; it must be in the roster. A replay that picks the rewarded answer
         /// again only says so — the guard flag is set the first time and never cleared (ClearFlag can't touch "sp:").</summary>
-        private static string GrantSkillPoint(ContentDb c, SaveData s, DialogueEffect e, string dialogueId, string with)
+        private static string GrantXp(ContentDb c, SaveData s, DialogueEffect e, string dialogueId, string with)
         {
             string heroId = e.Id == null || e.Id == "$with" ? with : e.Id;
             var h = heroId == null ? null : s.Hero(heroId);
             if (h == null) return null;
             string name = c.ClassName(heroId);
-            if (!s.Flags.Add(SkillPointFlag(dialogueId, heroId))) return $"{name}'s Skill Point was already earned";
+            if (!s.Flags.Add(XpFlag(dialogueId, heroId))) return $"{name}'s XP was already earned";
             int n = Math.Max(1, e.Amount);
-            h.SkillPoints += n;
-            return n == 1 ? $"{name} gains a Skill Point!" : $"{name} gains {n} Skill Points!";
+            BalanceLog.GrantXp(c, s, h, n, n, "dialogue", dialogueId);
+            return $"{name} gains {n} XP!";
         }
 
         /// <summary>GG-T1293: an AddTrust / AddCohesion effect for the heroes <paramref name="a"/> (and <paramref name="b"/>),

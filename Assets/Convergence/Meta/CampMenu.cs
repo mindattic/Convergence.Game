@@ -26,7 +26,7 @@ namespace Convergence.Meta
         public bool WaitsForCamp;
         /// <summary>The row's value text ("3 new", "2 pts", "Stage 4"), empty when there's nothing to say.</summary>
         public string Value = "";
-        /// <summary>Something is waiting there (skill points, a bounty to collect, a quest to hand in, unread Codex pages):
+        /// <summary>Something is waiting there (a bounty to collect, a quest to hand in, unread Codex pages):
         /// the tile or group carries a badge.</summary>
         public bool Badge;
         /// <summary>The keeper whose face leads the row (a <see cref="CampNpcs"/> id), or null.</summary>

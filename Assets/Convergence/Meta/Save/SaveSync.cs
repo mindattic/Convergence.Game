@@ -135,7 +135,7 @@ namespace Convergence.Meta
 
         /// <summary>GG-T531: a hero whose class no longer exists (the Echo was cut; the Aetherist, GG-T570, became a Camp
         /// NPC) can't be built into a battle, so it leaves the roster and the party. Its gear goes back to the bag with its
-        /// wear (nobody's gear vanishes); its levels and skill points can't move to a class it
+        /// wear (nobody's gear vanishes); its levels can't move to a class it
         /// never was. Idempotent: a clean roster is untouched. Never throws: a hero it can't clear is still removed.</summary>
         public static void DropRetiredHeroes(SaveData s, ContentDb c)
         {
@@ -173,9 +173,9 @@ namespace Convergence.Meta
 
         /// <summary>GG-T1064: a hero of a class cut from the roster (<see cref="ClassDef.IsCut"/>, GG-T1037) becomes its
         /// <see cref="ClassDef.CutInto"/> hero. When the save doesn't own that hero yet, the cut hero's place in the roster
-        /// and party goes to a new one at the same experience: trained to its level, every skill point it has earned
-        /// unspent (the old class's abilities and board don't carry over), the same look. When it does, the cut hero's
-        /// experience folds into it (with the skill points those levels bring) and the cut hero leaves. Either way its gear
+        /// and party goes to a new one at the same experience: trained to its level (the old class's abilities
+        /// don't carry over), the same look. When it does, the cut hero's
+        /// experience folds into it and the cut hero leaves. Either way its gear
         /// goes back to the bag with its wear, and the party, Permadeath and Codex follow the new id (the cut class keeps
         /// its Codex entry). Idempotent: a save with no cut hero is untouched. Never throws.</summary>
         public static void ConvertCutHeroes(SaveData s, ContentDb c)

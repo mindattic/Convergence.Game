@@ -430,7 +430,7 @@ namespace Convergence.Meta
 
         // ── Build screen read models (GG-T48): every number here is derived from data the hero already has
         // (Known, its class, the tree content GG-T50 shipped) — none of it invents a spend ledger ahead of the
-        // real one (§25.6: spending skill points against a tree is still follow-up work, GG-T49/50).
+        // real one (§25.6).
 
         /// <summary>Proficiency-unlock passives staged by GG-T74 for GG-T52's gear gating. Granted by a tree
         /// node like any other, but GG-T52 hasn't landed yet, so nothing can unlock one through play today —

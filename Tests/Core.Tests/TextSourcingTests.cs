@@ -142,8 +142,8 @@ namespace Convergence.Tests
                     var rewarded = n.Choices.Select((c, i) => (c, i)).Where(x => ProseText.RewardsRightAnswer(x.c)).Select(x => x.i).ToList();
                     Assert.That(Tagged(n), Is.EqualTo(rewarded), $"{d.Id} node {n.Id}: right-answer tags");
                 }
-                if (d.AllEffects().Any(e => e.Type == DialogueEffectType.GrantSkillPoint)
-                    && d.Nodes.Any(n => n.Choices.Any(c => c.Effects.Any(e => e.Type == DialogueEffectType.GrantSkillPoint))))
+                if (d.AllEffects().Any(e => e.Type == DialogueEffectType.GrantXp)
+                    && d.Nodes.Any(n => n.Choices.Any(c => c.Effects.Any(e => e.Type == DialogueEffectType.GrantXp))))
                     quizzes++;
             }
             Assert.That(quizzes, Is.GreaterThan(0), "Advice quizzes are checked");

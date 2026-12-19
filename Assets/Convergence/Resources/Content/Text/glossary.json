@@ -738,12 +738,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b3112d2223bd467a2c97d42dabdc584b0f7493c5d3f5e9c2ce30ce76496e5ae8",
+      "hash": "sha256:8cd8e4d6bc03502905b4440cb123993fac44e76c422f01b457675106b1e33d22",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch Play: Brink",
-        "definition": "A blow that would take a hero from full HP to zero is blocked by Substitution or Resolve: survival that no healer bought. Pays that hero 1 skill point at the battle's end."
+        "definition": "A blow that would take a hero from full HP to zero is blocked by Substitution or Resolve: survival that no healer bought. Pays that hero 400 XP at the battle's end."
       }
     },
     "glossary:clutch_play_crit_finale": {
@@ -752,12 +752,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0a65fc58c2f7e0b762a81a5d13e223cf0d78b4d151abeeb33fed8aadadd0f3a9",
+      "hash": "sha256:98858b8351db8f6950edaecb836e41c97527eab9296524e9b75de54bda7ff77d",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch Play: Crit Finale",
-        "definition": "A hero's critical hit kills the last foe: the luck and the timing both landed when it mattered most. Pays that hero 1 skill point at the battle's end."
+        "definition": "A hero's critical hit kills the last foe: the luck and the timing both landed when it mattered most. Pays that hero 400 XP at the battle's end."
       }
     },
     "glossary:clutch_play_lone_victor": {
@@ -766,12 +766,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e7c4b594c2da6f607011e4498f090b5d8c37e8e9a292aa957b1883b04425d38c",
+      "hash": "sha256:990ef2ddadd9236913d1db88939f0a6c9f03e028873ad4e78da8331f8d1c02b1",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch Play: Lone Victor",
-        "definition": "The battle is won with one hero standing from a party of two or more: the battle carried on one pair of shoulders. Pays that hero 1 skill point at the battle's end."
+        "definition": "The battle is won with one hero standing from a party of two or more: the battle carried on one pair of shoulders. Pays that hero 400 XP at the battle's end."
       }
     },
     "glossary:clutch_play_rescue": {
@@ -780,12 +780,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:59568afe54f981bcc5746bfc0faa10873e93c831758314ddcbb4df5cd8e7b5b6",
+      "hash": "sha256:c0b361bc26279ea9098b1a559d051a1ce09eb802f922b29d355191e48bec0d22",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch Play: Rescue",
-        "definition": "A hero lands a finishing blow while an ally is under 10% HP: the turn that pulls a teammate back from the edge. Pays that hero 1 skill point at the battle's end."
+        "definition": "A hero lands a finishing blow while an ally is under 10% HP: the turn that pulls a teammate back from the edge. Pays that hero 400 XP at the battle's end."
       }
     },
     "glossary:clutch_resolve": {
@@ -1859,14 +1859,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:28061ea7891e255b3bb2a45c4eda15f50bc0731f0a1c3f062e84e9bb023db693",
+      "hash": "sha256:748208f59ace4142ace28cdbbb42681d469f5df932acf15e194a961e85441389",
       "about": [
         "concept-level"
       ],
       "speakers": [],
       "payload": {
         "term": "Level",
-        "definition": "How far a hero has grown. Each level raises their stats and pays a skill point and a stat point.",
+        "definition": "How far a hero has grown. Each level raises their stats, and new abilities open at levels 1, 3, 6 and 11.",
         "aliases": [
           "Lv"
         ]
@@ -2122,20 +2122,6 @@
       "payload": {
         "term": "New",
         "definition": "A stage that is open to play but not cleared yet: the next thing to fight. Its level shows in gold."
-      }
-    },
-    "glossary:new-ability": {
-      "key": "glossary:new-ability",
-      "id": "glossary-new-ability",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:0fa720ac158bbdbff61b9a7254eb927a06ff3909462840958498ae89fa894234",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "term": "New ability ready",
-        "definition": "This hero has banked enough skill points to reach the next ability on their Board. Open the hero's Board to spend them; the badge clears once you have looked."
       }
     },
     "glossary:oil": {
@@ -2857,43 +2843,6 @@
         "aliases": [
           "Silence",
           "Silences"
-        ]
-      }
-    },
-    "glossary:skill-points": {
-      "key": "glossary:skill-points",
-      "id": "glossary-skill-points",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:43e0cca7608944c2d351b20a26bcb62d38cef46c232c645115a27709e92ee2de",
-      "about": [
-        "concept-skill-points"
-      ],
-      "speakers": [],
-      "payload": {
-        "term": "Skill points",
-        "definition": "Earned with each level and from quests and bounties. Spend them on a hero's skill tree.",
-        "aliases": [
-          "Skill point"
-        ]
-      }
-    },
-    "glossary:skill_board": {
-      "key": "glossary:skill_board",
-      "id": "glossary-skill-board",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1cf016f9f297f0b28f36c5db029ca90d0c11075edb6b2a3a909e8d7da5a022ae",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "term": "Talents",
-        "definition": "Each hero's hexagon of nodes, bought with the skill point earned every level. Passive nodes add stats; ability nodes teach the ability.",
-        "aliases": [
-          "Skill Board",
-          "Skill Boards"
         ]
       }
     },

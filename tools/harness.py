@@ -1787,7 +1787,7 @@ def fullloop(run="fullloop", battles=4, speed=3):
     (real UI) -> accept a bounty -> story beats + several battles on autoplay -> back to camp -> sell a drop ->
     forge / brew / enchant whatever the drops now allow -> claim the bounty if done. Fails on a battle that
     stalls, a hand-off whose numbers don't move (fights pay no gold, a sale pays nothing, a craft makes nothing),
-    or any logged error. Skill points (GG-T53) are parked with the build epic and not exercised yet.
+    or any logged error.
     Launched with -allfeatures: the bounty board is hidden in the release scope (GG-T392) but still exercised here."""
     fails, notes = [], []
     launch(run, extra=("-allfeatures",), fresh=True)
@@ -3282,7 +3282,7 @@ def firstskill(run="firstskill"):
     """GG-T180: onboarding step 7, the end of the chain. Forge the starter lantern and the Wayfarer's Trousers and bind
     Regeneration into them (as in firstenchant); the Abilities screen then opens on the Board sub-tab with the guided
     first skill's card above the skill hexagon (GG-T1086), its tip names the node and rings Learn, and tapping Learn
-    buys that hex node free (no gold, no skill points) and slots the skill onto the hero's bar (GG-T1096)."""
+    buys that hex node free (no gold) and slots the skill onto the hero's bar (GG-T1096)."""
     fails = []
     launch(run, extra=("-campTips",), fresh=True)
     call("newgame", slot=0, gold=100, npcs="merchant,blacksmith,alchemist,enchantress", seen="blacksmith,abilities", lessons=CAMP_ROW_LESSONS); time.sleep(1)
@@ -3324,10 +3324,6 @@ def firstskill(run="firstskill"):
         fails.append(f"the skill isn't on the {fk['hero']}'s bar: {after.get('bars')}")
     if after["Gold"] != gold:
         fails.append(f"the first skill cost gold ({gold} -> {after['Gold']})")
-    if fk:  # the first skill is free: the hero's skill points are untouched
-        sp0, sp1 = camp.get("skillPoints", {}).get(fk["hero"]), after.get("skillPoints", {}).get(fk["hero"])
-        if sp0 != sp1:
-            fails.append(f"the first skill spent the {fk['hero']}'s skill points ({sp0} -> {sp1})")
     if not after.get("onboarded") or after.get("firstSkill"):
         fails.append("onboarding chain not complete after the first skill")
     errs = [l[:300] for l in call("logs") if l.startswith(("Error", "Exception")) and "first mouse" not in l]

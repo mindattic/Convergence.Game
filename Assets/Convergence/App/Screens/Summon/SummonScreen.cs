@@ -262,7 +262,7 @@ namespace Convergence.App
                 Ui.Caption(featured ? UiText.Get("summon/odds/featured", ("hero", hero)) : hero, r, featured ? "gold grow" : "grow");
                 Ui.Caption(o.Label, r, "dim");
             }
-            Ui.Caption(UiText.Get("summon/echo-note-sp", ("echo", Gacha.EchoName), ("sp", Gacha.EchoSp)), list, "dim");
+            Ui.Caption(UiText.Get("summon/echo-note-sp", ("echo", Gacha.EchoName), ("xp", Gacha.EchoXp)), list, "dim");
             Button toggle = null;
             toggle = RowIcon.IconButton(UiText.Get("summon/rates/show"), RowKind.Menu, () =>
             {

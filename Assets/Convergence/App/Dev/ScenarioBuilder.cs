@@ -71,7 +71,7 @@ namespace Convergence.App.Dev
     /// <summary>
     /// GG-T1801: turns a <see cref="ScenarioDef"/> into a coherent save at its target, filling every gap the way real
     /// play would have: the starting party plus the story recruits due by then, levels at the target's recommended level
-    /// (+1 for a boss) with the skill points and veteran moves that come with them, every stage before the target cleared
+    /// (+1 for a boss) with the abilities and veteran moves that come with them, every stage before the target cleared
     /// and its story beats played headlessly, the best shop gear per slot, and the caravan scaled with progress.
     /// </summary>
     public static class ScenarioBuilder

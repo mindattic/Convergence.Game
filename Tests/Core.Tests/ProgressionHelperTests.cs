@@ -7,19 +7,18 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>GG-T3332: the one place each of these happens: XP with its level-up skill points, raising a hero to a level,
+    /// <summary>GG-T3332: the one place each of these happens: XP, raising a hero to a level,
     /// empty hands, and the walk over a hero's worn gear.</summary>
     public class ProgressionHelperTests
     {
         [Test]
-        public void GrantXp_adds_the_xp_and_no_skill_points()
+        public void GrantXp_adds_the_xp()
         {
             var h = new HeroSave { ClassId = "knight" };
             int xp = Formulas.TotalXpForLevel(3) - h.TotalXp;
             var (before, after) = Progression.GrantXp(h, xp);
             Assert.That((before, after), Is.EqualTo((1, 3)));
             Assert.That(h.TotalXp, Is.EqualTo(Formulas.TotalXpForLevel(3)));
-            Assert.That(h.SkillPoints, Is.Zero, "GG-T3635: levels pay no skill points");
         }
 
         [Test]

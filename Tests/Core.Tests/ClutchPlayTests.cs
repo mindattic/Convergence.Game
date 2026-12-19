@@ -131,16 +131,17 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Commit_pays_a_skill_point_per_recorded_play()
+        public void Commit_pays_xp_per_recorded_play()
         {
             var (s, _, _, _, _) = Setup();
             s.Results.ClutchPlays.Add(("knight", ClutchPlay.Rescue));
             s.Results.ClutchPlays.Add(("knight", ClutchPlay.Brink));
             s.Results.ClutchPlays.Add(("ghost", ClutchPlay.LoneVictor)); // not on the roster: skipped
-            var save = new SaveData { Roster = { new HeroSave { ClassId = "knight", SkillPoints = 5 } } };
+            var save = new SaveData { Roster = { new HeroSave { ClassId = "knight", TotalXp = 5 } } };
             var rep = new BattleReport();
-            BattleFactory.PayClutchPlays(save, s, rep);
-            Assert.That(save.Hero("knight").SkillPoints, Is.EqualTo(5 + 2 * Formulas.ClutchPlaySkillPoints));
+            BattleFactory.PayClutchPlays(Real, save, s, rep);
+            Assert.That(save.Hero("knight").TotalXp, Is.EqualTo(5 + 2 * Formulas.ClutchPlayXp));
+            Assert.That(rep.LevelUps.Count(l => l.classId == "knight"), Is.EqualTo(1), "both plays' levels show as one level-up");
             Assert.That(rep.ClutchPlays, Has.Count.EqualTo(2));
         }
     }

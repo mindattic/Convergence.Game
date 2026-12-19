@@ -32615,12 +32615,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:561f61964f5e8a410973d579fa4d1ab193c16ddcc93e465b2a63df6dea094788",
+      "hash": "sha256:d0b488cc058045cb9a2f49a82c2ababcf509b40663026ace07903b1e398784ab",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Reward {gold}",
-        "context": "a bounty poster's reward line; an item and Skill points follow after ' + '"
+        "context": "a bounty poster's reward line; an item and XP follow after ' + '"
       }
     },
     "ui:bounty/reward-tome": {
@@ -32671,12 +32671,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:273ecb7a8dd0f46ae480c18a968076a3042d149f8c7ad15455dd69960706af6d",
+      "hash": "sha256:2e0f62a2eef248c3857a336d743fa75fb1b607d1d2a6b00a557147ebbb7cc4b2",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{n} SP each",
-        "context": "Skill points a bounty pays each hero, after its gold"
+        "short": "{n} XP each",
+        "context": "XP a bounty pays each hero, after its gold"
       }
     },
     "ui:bounty/stop": {
@@ -36087,11 +36087,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:66b41fe82a24718b0fd799cd424ddba8aeee8625d6ce2d1f2bcdb4bd5deb2c8d",
+      "hash": "sha256:24926180d0e0d87308f63c88b2b4edcc5ea1097540d27df7d0d6db46f318a181",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Clutch play! +{sp} SP",
+        "short": "Clutch play! +{xp} XP",
         "context": "billboard"
       }
     },
@@ -49583,11 +49583,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4322b34da4edb2422038a2cc4a0eca77f018470b1d12fda6cff8c704fab8da2a",
+      "hash": "sha256:88afd4771e888a8421790ad0d84e761167081c95e53b4803445f125b85d453e3",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{n} SP each",
+        "short": "{n} XP each",
         "context": "Quest reward line part"
       }
     },
@@ -51529,11 +51529,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:46b16d98f9503cfca67b82550aa790eadb74dd0dcac77fc84e04d286c19619e3",
+      "hash": "sha256:d08ba63bd8cc5871f962bc39e04c2799412019f66f07aab9a152788bf0be9e1f",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Claimed {gold}g + {sp} SP each",
+        "short": "Claimed {gold}g + {xp} XP each",
         "context": "Action result toast (Bounties), {tokens} filled in code"
       }
     },
@@ -52859,11 +52859,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3fb5d1b3cb1804526ff654639a745e31d42476c8b0dc830d37379c2507dd0941",
+      "hash": "sha256:d586f384a555d67fcfd65070172e962d305f5d8696308e2730c1248ecbbafb68",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{sp} SP each",
+        "short": "{xp} XP each",
         "context": "Action result toast (Quests), {tokens} filled in code"
       }
     },
@@ -52999,11 +52999,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f91f5959359118c988e6b3ae4375332abb31ca335f7193bf19f3f01d925ab83b",
+      "hash": "sha256:593f4754db0db240ed720a8f3bf80093628aba978008c0b20b3644b896d813cb",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{name}: {echo} (+{sp} SP)",
+        "short": "{name}: {echo} (+{xp} XP)",
         "context": "Action result toast (Gacha), {tokens} filled in code"
       }
     },
@@ -54133,12 +54133,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3ffc4898eab0cc11608aa66b0efd2d3ced462c6a1d13a40344b2e155349882a1",
+      "hash": "sha256:987395f8d69244f7c03927ece84d5f661d94c444260e4dc8c8a13ae2b2311924",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{move} · +{sp} SP",
-        "context": "clutch play row value; {move} is the play, {sp} the skill points"
+        "short": "{move} · +{xp} XP",
+        "context": "clutch play row value; {move} is the play, {xp} the XP it paid"
       }
     },
     "ui:results/crucible": {
@@ -55211,11 +55211,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:df1dcefef51c1fbbe437fa420305225a9ccd0056a4ba42a66492109350cb2136",
+      "hash": "sha256:764eec58bec436fcd5ef70b49da1c5df376b1372de5d822378f2145ed62e14cb",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Skill find",
+        "short": "Lucky find",
         "context": "results row"
       }
     },
@@ -55225,12 +55225,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:19fd7bd23545f062c0975325abad9602a8c958a9f9ecbb4b8fbb52e1b1e1dbc3",
+      "hash": "sha256:152b47e8cd1cb96d18ddda88e80beb6188e527ad9b70bbe2c7d6b51840c487c3",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "+{n} SP each",
-        "context": "skill points each hero found"
+        "short": "+{n} XP each",
+        "context": "XP each hero found"
       }
     },
     "ui:results/slot-unlocked": {
@@ -61931,12 +61931,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:aadaeb96b2036f5f832476a7398860214266a6bc24c51ca3bb503722f08a0bdb",
+      "hash": "sha256:fe5de305a3562e80da07ad7bca39d4e0ae9af21a901ce16a109108883cccbb52",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{echo} +{sp} SP",
-        "context": "pull badge, a hero already had: the echo name and its SP"
+        "short": "{echo} +{xp} XP",
+        "context": "pull badge, a hero already had: the echo name and its XP"
       }
     },
     "ui:summon/badge/fragments": {
@@ -62001,11 +62001,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:85470103de48ea9d8256a1a3c282b2175898043d5a9d24ff3035b17fec908490",
+      "hash": "sha256:16e827d080c8ab5c23e8e88546d223db08dbdb1d131ca2240f606ad4529d11a1",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A hero you already have comes as an {echo} (+{sp} SP).",
+        "short": "A hero you already have comes as an {echo} (+{xp} XP).",
         "context": "rates list note on repeats"
       }
     },

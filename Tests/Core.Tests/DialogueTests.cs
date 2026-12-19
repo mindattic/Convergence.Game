@@ -346,38 +346,39 @@ namespace Convergence.Tests
                 Assert.That(quiz.Trigger.Kind, Is.EqualTo(DialogueTriggerKind.Talk));
                 Assert.That(quiz.Trigger.Id, Is.EqualTo(id));
                 Assert.That(quiz.Once, Is.False, "the quiz is replayable");
-                var rewarded = quiz.Nodes.SelectMany(n => n.Choices).Where(ch => ch.Effects.Any(e => e.Type == DialogueEffectType.GrantSkillPoint)).ToList();
+                var rewarded = quiz.Nodes.SelectMany(n => n.Choices).Where(ch => ch.Effects.Any(e => e.Type == DialogueEffectType.GrantXp)).ToList();
                 Assert.That(rewarded, Has.Count.EqualTo(1), $"{id}: exactly one right answer");
                 Assert.That(quiz.Nodes.SelectMany(n => n.Choices).Count(), Is.GreaterThanOrEqualTo(3), $"{id}: needs wrong answers too");
             }
         }
 
         [Test]
-        public void Talk_quiz_right_answer_grants_a_skill_point_once_and_a_wrong_one_never()
+        public void Talk_quiz_right_answer_grants_xp_once_and_a_wrong_one_never()
         {
             var s = NewSave();
             var hero = s.Party[0];
             var quiz = Real.Dialogues["talk_quiz_" + hero];
-            int before = s.Hero(hero).SkillPoints;
+            int before = s.Hero(hero).TotalXp;
+            int xp = quiz.AllEffects().First(e => e.Type == DialogueEffectType.GrantXp).Amount;
 
             int Pick(bool right)
             {
                 var r = new DialogueRunner(Real, s, quiz, hero);
                 while (!r.AwaitingChoice && !r.Finished) r.Advance();
-                int i = r.Choices.FindIndex(ch => ch.Effects.Any(e => e.Type == DialogueEffectType.GrantSkillPoint) == right);
+                int i = r.Choices.FindIndex(ch => ch.Effects.Any(e => e.Type == DialogueEffectType.GrantXp) == right);
                 r.Choose(i);
                 while (!r.Finished) { if (!r.Advance()) r.Choose(0); }
-                return s.Hero(hero).SkillPoints;
+                return s.Hero(hero).TotalXp;
             }
 
             Assert.That(Pick(false), Is.EqualTo(before), "a wrong answer earns nothing");
-            Assert.That(Pick(true), Is.EqualTo(before + 1), "the right answer earns the point");
-            Assert.That(Pick(true), Is.EqualTo(before + 1), "replaying can't farm it");
+            Assert.That(Pick(true), Is.EqualTo(before + xp), "the right answer earns the XP");
+            Assert.That(Pick(true), Is.EqualTo(before + xp), "replaying can't farm it");
             Assert.That(DialogueRunner.TalkTopic(Real, s, hero), Is.Not.Null, "still offered after it's been played");
 
-            var clear = new DialogueEffect { Type = DialogueEffectType.ClearFlag, Id = DialogueRunner.SkillPointFlag(quiz.Id, hero) };
+            var clear = new DialogueEffect { Type = DialogueEffectType.ClearFlag, Id = DialogueRunner.XpFlag(quiz.Id, hero) };
             DialogueRunner.ApplyEffect(Real, s, clear);
-            Assert.That(s.Flags, Does.Contain(DialogueRunner.SkillPointFlag(quiz.Id, hero)), "ClearFlag can't reset the guard");
+            Assert.That(s.Flags, Does.Contain(DialogueRunner.XpFlag(quiz.Id, hero)), "ClearFlag can't reset the guard");
         }
 
         [Test]

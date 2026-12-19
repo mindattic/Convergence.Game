@@ -163,7 +163,7 @@ namespace Convergence.Core.Battle
         /// the meta layer adds them to the hero on commit, beside the knock-out wound.</summary>
         public Dictionary<string, int> TrueWounds = new Dictionary<string, int>();
         /// <summary>GG-T2858: the clutch plays earned this battle (hero class, move), already capped at
-        /// <see cref="Convergence.Core.Rules.Formulas.ClutchPlaysPerBattle"/>; the meta layer pays each one's skill point.</summary>
+        /// <see cref="Convergence.Core.Rules.Formulas.ClutchPlaysPerBattle"/>; the meta layer pays each one's XP.</summary>
         public List<(string HeroClass, ClutchPlay Play)> ClutchPlays = new List<(string, ClutchPlay)>();
         /// <summary>GG-T3537 (GG-T3270, epic GG-T3238 decision 19): hero class → supporter passive id (passives.json) → times
         /// that hero lent it and it did something (Capped announcements are not counted). Bumped by PerformSupport; a pure

@@ -20,8 +20,8 @@ namespace Convergence.Meta
         public int XpEach;
         /// <summary>(class id, level before, level after) for each hero the XP levelled up.</summary>
         public List<(string hero, int from, int to)> LevelUps = new List<(string, int, int)>();
-        /// <summary>Skill points each party hero found (a rare find, <see cref="RoadStops.SkillFindChance"/>).</summary>
-        public int SkillPoints;
+        /// <summary>XP each party hero found (a rare find, <see cref="RoadStops.SkillFindChance"/>; GG-T3638: was a skill point).</summary>
+        public int FindXp;
         /// <summary>A SideQuest dot's offer: a side-story meeting of the region (played with <see cref="SideStories.Begin"/>)...</summary>
         public DialogueDef Meeting;
         /// <summary>...or a request of the region whose hero is not met yet (met at its stage, <see cref="Requests.At"/>).</summary>
@@ -31,7 +31,7 @@ namespace Convergence.Meta
         /// <summary>A Treasure or SideQuest dot whose one payout was already taken.</summary>
         public bool Taken;
 
-        public bool IsEmpty => Gold == 0 && Items.Count == 0 && XpEach == 0 && SkillPoints == 0 && Meeting == null && Request == null;
+        public bool IsEmpty => Gold == 0 && Items.Count == 0 && XpEach == 0 && FindXp == 0 && Meeting == null && Request == null;
     }
 
     /// <summary>
@@ -50,7 +50,7 @@ namespace Convergence.Meta
     /// steps, not time: the play-anywhere pillar wants no clock to wait out, and shuttling between two neighbouring dots
     /// pays only every other step, so walking on (other dots, fresh dots) always beats camping one dot and no single dot is
     /// the farm. Skill finds (owner, GG-T2829 owns the rates): a Treasure, a SideQuest offer or a Mystery dot rolls once,
-    /// on its first payout, for a rare <see cref="SkillFindPoints"/> skill point to each party hero.
+    /// on its first payout, for a rare <see cref="SkillFindXp"/> XP to each party hero.
     /// </summary>
     public static class RoadStops
     {
@@ -63,9 +63,9 @@ namespace Convergence.Meta
         public const int GrindXp = 20;
         /// <summary>Dot arrivals on the same road before a Gather or Grind dot pays again.</summary>
         public const int RegrowSteps = 4;
-        /// <summary>Chance a Treasure, a SideQuest offer or a Mystery dot holds a skill find (rolled once per dot).</summary>
+        /// <summary>Chance a Treasure, a SideQuest offer or a Mystery dot holds a find (rolled once per dot).</summary>
         public const double SkillFindChance = 0.1;
-        public const int SkillFindPoints = 1;
+        public const int SkillFindXp = Formulas.FoundXp;
 
         /// <summary>The party arrives at dot <paramref name="dotId"/> of <paramref name="regionId"/>'s road (call it after a
         /// successful <see cref="RegionRoad.Move"/> onto a dot): pays what it holds and records it. Not a dot = an empty payout.</summary>
@@ -139,12 +139,7 @@ namespace Convergence.Meta
                 st.Paid.Add(dot.Id);
                 canFind = true;
             }
-            if (canFind && firstPayout && Roll(region.Id, dot.Id, "skill") < SkillFindChance)
-            {
-                p.SkillPoints = SkillFindPoints;
-                foreach (var hid in s.Party)
-                    if (s.Hero(hid) is HeroSave h) h.SkillPoints += SkillFindPoints;
-            }
+            if (canFind && firstPayout && Roll(region.Id, dot.Id, "skill") < SkillFindChance) Find(c, s, region.Id, p);
             return p;
         }
 
@@ -159,12 +154,12 @@ namespace Convergence.Meta
         /// <summary>GG-T2982: the key in <see cref="RoadSave.Paid"/> marking a quiet space explored.</summary>
         public static string ExploredKey(string dotId) => "explore:" + dotId;
 
-        /// <summary>GG-T2982: odds exploring a quiet space turns up a cache (coins and a region item) and a skill find; the
+        /// <summary>GG-T2982: odds exploring a quiet space turns up a cache (coins and a region item) and an XP find; the
         /// rest is the view.</summary>
         public const double ExploreFindChance = 0.55, ExploreSkillChance = 0.15;
 
         /// <summary>GG-T2982 (owner: "places you can choose to explore, set up camp or ignore and move on"): the party looks
-        /// around the quiet space it stands on, once: a small cache (<see cref="ExploreFindChance"/>), a skill find, or
+        /// around the quiet space it stands on, once: a small cache (<see cref="ExploreFindChance"/>), an XP find, or
         /// only the view. <see cref="RoadPayout.Taken"/> when it was explored already.</summary>
         public static RoadPayout Explore(ContentDb c, SaveData s, string regionId, string dotId)
         {
@@ -186,12 +181,7 @@ namespace Convergence.Meta
                 BalanceLog.GoldEarned(c, s, p.Gold, "road", dot.Id, region.Id);
                 foreach (var it in p.Items) s.AddItem(it.Item, it.Count);
             }
-            else if (roll < ExploreFindChance + ExploreSkillChance)
-            {
-                p.SkillPoints = SkillFindPoints;
-                foreach (var hid in s.Party)
-                    if (s.Hero(hid) is HeroSave h) h.SkillPoints += SkillFindPoints;
-            }
+            else if (roll < ExploreFindChance + ExploreSkillChance) Find(c, s, region.Id, p);
             return p;
         }
 
@@ -241,6 +231,22 @@ namespace Convergence.Meta
             s.AddItem(item, n);
             p.Items.Add(new ItemCount { Item = item, Count = n });
             return true;
+        }
+
+        /// <summary>GG-T3638: a find pays <see cref="SkillFindXp"/> XP to each party hero (it paid a skill point before the
+        /// Skill Hex was cut).</summary>
+        private static void Find(ContentDb c, SaveData s, string regionId, RoadPayout p)
+        {
+            p.FindXp = SkillFindXp;
+            foreach (var hid in s.Party)
+            {
+                if (!(s.Hero(hid) is HeroSave h)) continue;
+                var (before, after) = BalanceLog.GrantXp(c, s, h, SkillFindXp, SkillFindXp, "find", regionId);
+                if (after <= before) continue;
+                int i = p.LevelUps.FindIndex(x => x.hero == h.ClassId); // a Mystery Grind dot levels a hero twice: one entry
+                if (i < 0) p.LevelUps.Add((h.ClassId, before, after));
+                else p.LevelUps[i] = (h.ClassId, p.LevelUps[i].from, after);
+            }
         }
 
         private static bool Grind(ContentDb c, SaveData s, string regionId, RoadPayout p)

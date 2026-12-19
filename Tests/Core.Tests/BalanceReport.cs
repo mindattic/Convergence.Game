@@ -122,7 +122,7 @@ namespace Convergence.Tests
             var total = new Dictionary<string, Row>();
             ledger = new Dictionary<string, int>(); ledgerBank = new Dictionary<string, int>();
             mainLedger = new Dictionary<string, int>(); themeLedger = new Dictionary<string, Dictionary<string, int>>();
-            int finishedRuns = 0, recruits = 0, bountiesClaimed = 0, bountySp = 0, roster = 0, spBanked = 0;
+            int finishedRuns = 0, recruits = 0, bountiesClaimed = 0, bountyXp = 0, roster = 0;
             const int seeds = 4;
             var party = FiveStart.Take(startingHeroes).ToList();
             for (int seed = 1; seed <= seeds; seed++)
@@ -131,8 +131,7 @@ namespace Convergence.Tests
                 recruits += save.Recruits;
                 roster += save.Roster.Count;
                 bountiesClaimed += save.Bounty.Claimed.Count;
-                bountySp += Bounties.SkillPointsClaimed(Real, save); // GG-T134: skill points paid each party hero
-                spBanked += save.Roster.Sum(h => h.SkillPoints);
+                bountyXp += save.Bounty.Claimed.Sum(id => Bounties.XpPaid(Bounties.Def(Real, id))); // GG-T134: XP paid each party hero
                 if (finished) finishedRuns++;
                 foreach (var kv in rows)
                 {
@@ -141,7 +140,7 @@ namespace Convergence.Tests
                 }
             }
             var sb = new StringBuilder();
-            sb.AppendLine($"=== {label} bot (randomness {randomness}) — campaign finished {finishedRuns}/{seeds} — summon recruits {recruits}, roster at the end {roster / (float)seeds:F1}, bounties claimed {bountiesClaimed} (+{bountySp / (float)seeds:F1} SP each per run), roster SP banked {spBanked / (float)seeds:F1} per run ===");
+            sb.AppendLine($"=== {label} bot (randomness {randomness}) — campaign finished {finishedRuns}/{seeds} — summon recruits {recruits}, roster at the end {roster / (float)seeds:F1}, bounties claimed {bountiesClaimed} (+{bountyXp / (float)seeds:F1} XP each per run) ===");
             sb.AppendLine("stage                  win%   actions   hp-left%");
             foreach (var kv in total)
                 sb.AppendLine($"{kv.Key,-22} {100 * kv.Value.Wins / kv.Value.Runs,4}%   {kv.Value.Actions / (float)kv.Value.Runs,7:F1}   {kv.Value.HpPct / kv.Value.Runs,6}%");
@@ -151,7 +150,7 @@ namespace Convergence.Tests
                 sb.AppendLine("purse after stage: " + string.Join(", ", ledgerBank.Select(kv => $"{kv.Key} {kv.Value / seeds}")));
             }
             TestContext.Out.WriteLine(sb.ToString());
-            // GG-T311: at the designed difficulty a party that never spends its gear, gold or skill points no longer
+            // GG-T311: at the designed difficulty a party that never spends its gear or gold no longer
             // finishes (gaps too short to act in cost it turns); a managed camp still must.
             if (randomness == 0f && manageCamp) Assert.That(finishedRuns >= 1, Is.True, "a greedy bot that manages its camp should be able to finish the campaign");
             // GG-T87: the camp routine must actually drive the Summon Circle (given an open slot) as part of organic

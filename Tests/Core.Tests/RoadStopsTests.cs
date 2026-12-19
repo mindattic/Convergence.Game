@@ -164,7 +164,7 @@ namespace Convergence.Tests
             Assert.That(RoadStops.Pay(c, s, Theme(c), Dot("a~6", RoadDotKind.Story, true)).IsEmpty, Is.True);
             Assert.That(RoadStops.Pay(c, s, Theme(c), Dot("a~7", RoadDotKind.SetPiece, true)).IsEmpty, Is.True);
             Assert.That(s.Gold, Is.Zero);
-            Assert.That(s.Hero("knight").SkillPoints, Is.Zero);
+            Assert.That(s.Hero("knight").TotalXp, Is.Zero);
         }
 
         [Test]
@@ -177,14 +177,14 @@ namespace Convergence.Tests
 
             var s = Save();
             var p = RoadStops.Pay(c, s, Theme(c), Dot(hit, RoadDotKind.Empty, mystery: true));
-            Assert.That(p.SkillPoints, Is.EqualTo(RoadStops.SkillFindPoints));
-            Assert.That(s.Hero("knight").SkillPoints, Is.EqualTo(RoadStops.SkillFindPoints));
-            Assert.That(RoadStops.Pay(c, s, Theme(c), Dot(hit, RoadDotKind.Empty, mystery: true)).SkillPoints, Is.Zero);
-            Assert.That(s.Hero("knight").SkillPoints, Is.EqualTo(RoadStops.SkillFindPoints));
+            Assert.That(p.FindXp, Is.EqualTo(RoadStops.SkillFindXp));
+            Assert.That(s.Hero("knight").TotalXp, Is.EqualTo(RoadStops.SkillFindXp));
+            Assert.That(RoadStops.Pay(c, s, Theme(c), Dot(hit, RoadDotKind.Empty, mystery: true)).FindXp, Is.Zero);
+            Assert.That(s.Hero("knight").TotalXp, Is.EqualTo(RoadStops.SkillFindXp));
 
-            Assert.That(RoadStops.Pay(c, Save(), Theme(c), Dot(miss, RoadDotKind.Treasure)).SkillPoints, Is.Zero);
+            Assert.That(RoadStops.Pay(c, Save(), Theme(c), Dot(miss, RoadDotKind.Treasure)).FindXp, Is.Zero);
             // A plain (not Mystery) Gather dot never finds one.
-            Assert.That(RoadStops.Pay(c, Save(), Theme(c), Dot(hit, RoadDotKind.Gather)).SkillPoints, Is.Zero);
+            Assert.That(RoadStops.Pay(c, Save(), Theme(c), Dot(hit, RoadDotKind.Gather)).FindXp, Is.Zero);
             // Rare: well under a quarter of dots.
             int finds = Enumerable.Range(0, 1000).Count(i => RoadStops.Roll(Region, "r~" + i, "skill") < RoadStops.SkillFindChance);
             Assert.That(finds, Is.InRange(40, 200));
