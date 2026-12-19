@@ -39,15 +39,14 @@ namespace Convergence.Meta
         public static bool Done(SaveData s) => s == null || s.TestMode || s.NewGamePlus > 0 || s.Flags.Contains(FirstForgeFlag);
 
         /// <summary>How well a piece's stats match a hero (0..1): the cosine between the piece's stat bonuses and the hero's
-        /// own Skill Hex stats (<see cref="HeroBoard.BoardStats"/>: its class Start path, then every node it bought), so a
-        /// Wisdom lantern suits the Cleric and a Strength/Vitality club the Strength-led Barbarian over the all-Vitality Knight.
-        /// GG-T3454: class growth no longer tells heroes apart (every hero class grows the same since GG-T1059; identity
-        /// lives on the board). 0 when either side has no positive stats.</summary>
+        /// class stat recipe (<see cref="ClassDef.RecipeStats"/>, GG-T3631; was its Skill Hex stats), so a Wisdom lantern
+        /// suits the Cleric and a Strength/Vitality club the Strength-led Barbarian over the all-Vitality Knight. 0 when either
+        /// side has no positive stats.</summary>
         public static float Affinity(ContentDb c, HeroSave h, ItemDef item)
         {
             var st = item?.Stats;
             if (c == null || h == null || st == null) return 0f;
-            var b = HeroBoard.BoardStats(c, h);
+            var b = c.TryClass(h.ClassId)?.RecipeStats() ?? new Stats();
             float[] x = { st.Strength, st.Vitality, st.Agility, st.Speed, st.Intelligence, st.Wisdom, st.Luck };
             float[] y = { b.Strength, b.Vitality, b.Agility, b.Speed, b.Intelligence, b.Wisdom, b.Luck };
             double dot = 0, xx = 0, yy = 0;

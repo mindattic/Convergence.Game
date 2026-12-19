@@ -32,8 +32,6 @@ namespace Convergence.Meta
             // GG-T301: only the ones switched on, up to the hero's passive slots (PassiveLoadout); class-kit ones are innate.
             spec.Passives.AddRange(PassiveLoadout.Active(c, h));
             spec.Domesticated = h.Domesticated; // fights on its own AI (GG-T303)
-            var boardStats = HeroBoard.BoardStats(c, h); // owned skill hexagon passives (GG-T1057; was StatPoints picks, GG-T591)
-            if (!HeroBoard.IsZero(boardStats)) spec.StatBonus = boardStats;
             if (s != null) spec.TrustTier = Bonds.HasTrust(s, h.ClassId) ? Bonds.TrustTier(s, h.ClassId) : 0;
             spec.MaxHpScale = TrueWoundRules.Scale(h); // GG-T2685 (§34.7): every max-HP reader (battle, Preview) sees the lowered max
             Meals.Apply(c, s, spec); // GG-T2983: fed on the last rest's meal, or Malnourished

@@ -27,20 +27,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 14,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Agility": 11,
+      "Speed": 10,
+      "Intelligence": 24,
+      "Wisdom": 39
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 1.2,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 2.7
+    },
+    "Recipe": {
+      "WIS": 3,
+      "AGI": 1
     },
     "Milestones": [
       {
@@ -70,10 +74,10 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 12.145,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 35.895
         }
       },
       {
@@ -161,9 +165,9 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 13,
       "Vitality": 8,
-      "Agility": 8,
+      "Agility": 31,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
@@ -171,10 +175,14 @@
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
-      "Speed": 0.45,
+      "Agility": 2.7,
+      "Speed": 1.2,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "AGI": 3,
+      "SPD": 1
     },
     "Milestones": [
       {
@@ -204,8 +212,8 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
-          "Speed": 0.27,
+          "Agility": 35.895,
+          "Speed": 12.145,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -297,20 +305,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
+      "Strength": 28,
+      "Vitality": 10,
       "Agility": 8,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
-      "Vitality": 0.45,
+      "Strength": 1.95,
+      "Vitality": 1.95,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "VIT": 2,
+      "STR": 2
     },
     "Milestones": [
       {
@@ -338,8 +350,8 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
-          "Vitality": 0.27,
+          "Strength": 24.02,
+          "Vitality": 24.02,
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
@@ -913,20 +925,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 29,
+      "Speed": 19,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
-      "Agility": 0.45,
-      "Speed": 0.45,
+      "Vitality": 1.2,
+      "Agility": 1.95,
+      "Speed": 1.2,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "AGI": 2,
+      "SPD": 1,
+      "VIT": 1
     },
     "Milestones": [
       {
@@ -955,9 +972,9 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
-          "Agility": 0.27,
-          "Speed": 0.27,
+          "Vitality": 12.145,
+          "Agility": 24.02,
+          "Speed": 12.145,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -1051,20 +1068,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
-      "Agility": 8,
+      "Strength": 20,
+      "Vitality": 15,
+      "Agility": 24,
       "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Intelligence": 14,
+      "Wisdom": 23
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 1.2,
       "Speed": 0.45,
-      "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Intelligence": 1.2,
+      "Wisdom": 1.95
+    },
+    "Recipe": {
+      "WIS": 2,
+      "INT": 1,
+      "AGI": 1
     },
     "Milestones": [
       {
@@ -1094,10 +1116,10 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 12.145,
           "Speed": 0.27,
-          "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Intelligence": 12.145,
+          "Wisdom": 24.02
         }
       },
       {
@@ -1187,20 +1209,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 20,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 22,
+      "Speed": 36,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 22
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 1.2,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 2.7
+    },
+    "Recipe": {
+      "SPD": 1,
+      "WIS": 3
     },
     "Milestones": [
       {
@@ -1231,9 +1257,9 @@
           "Strength": 0.27,
           "Vitality": 0.27,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 12.145,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 35.895
         }
       },
       {
@@ -1321,20 +1347,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 11,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 31,
+      "Speed": 16,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
-      "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Agility": 1.95,
+      "Speed": 1.2,
+      "Intelligence": 1.2,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "AGI": 2,
+      "SPD": 1,
+      "INT": 1
     },
     "Milestones": [
       {
@@ -1364,9 +1395,9 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
-          "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Agility": 24.02,
+          "Speed": 12.145,
+          "Intelligence": 12.145,
           "Wisdom": 0.27
         }
       },
@@ -1458,7 +1489,7 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 34,
       "Vitality": 8,
       "Agility": 8,
       "Speed": 8,
@@ -1466,12 +1497,15 @@
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 3.45,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "STR": 4
     },
     "Milestones": [
       {
@@ -1499,7 +1533,7 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 47.77,
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
@@ -2766,10 +2800,10 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 29,
+      "Speed": 23,
       "Intelligence": 8,
       "Wisdom": 8
     },
@@ -2777,9 +2811,13 @@
       "Strength": 0.45,
       "Vitality": 0.45,
       "Agility": 0.45,
-      "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Speed": 2.7,
+      "Intelligence": 1.2,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "SPD": 3,
+      "INT": 1
     },
     "Milestones": [
       {
@@ -2810,8 +2848,8 @@
           "Strength": 0.27,
           "Vitality": 0.27,
           "Agility": 0.27,
-          "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Speed": 35.895,
+          "Intelligence": 12.145,
           "Wisdom": 0.27
         }
       },
@@ -2901,16 +2939,20 @@
       "Vitality": 8,
       "Agility": 8,
       "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Intelligence": 45,
+      "Wisdom": 25
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 1.2,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 2.7,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 3,
+      "VIT": 1
     },
     "Milestones": [
       {
@@ -2939,10 +2981,10 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 12.145,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 35.895,
           "Wisdom": 0.27
         }
       },
@@ -3031,20 +3073,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 20,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 32,
+      "Speed": 18,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 36
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.2,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Intelligence": 1.2,
+      "Wisdom": 1.95
+    },
+    "Recipe": {
+      "WIS": 2,
+      "INT": 1,
+      "STR": 1
     },
     "Milestones": [
       {
@@ -3072,12 +3119,12 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 12.145,
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Intelligence": 12.145,
+          "Wisdom": 24.02
         }
       },
       {
@@ -4495,19 +4542,24 @@
     },
     "BaseStats": {
       "Strength": 8,
-      "Vitality": 8,
+      "Vitality": 26,
       "Agility": 8,
       "Speed": 8,
-      "Intelligence": 8,
+      "Intelligence": 14,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
-      "Agility": 0.45,
+      "Vitality": 1.95,
+      "Agility": 1.2,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 1.2,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 1,
+      "VIT": 2,
+      "AGI": 1
     },
     "Milestones": [
       {
@@ -4536,10 +4588,10 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
-          "Agility": 0.27,
+          "Vitality": 24.02,
+          "Agility": 12.145,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 12.145,
           "Wisdom": 0.27
         }
       },
@@ -4633,19 +4685,24 @@
     },
     "BaseStats": {
       "Strength": 8,
-      "Vitality": 8,
+      "Vitality": 36,
       "Agility": 8,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
-      "Vitality": 0.45,
+      "Strength": 1.2,
+      "Vitality": 1.95,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "VIT": 2,
+      "STR": 1,
+      "WIS": 1
     },
     "Milestones": [
       {
@@ -4673,12 +4730,12 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
-          "Vitality": 0.27,
+          "Strength": 12.145,
+          "Vitality": 24.02,
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 12.145
         }
       },
       {
@@ -4881,20 +4938,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 20,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 22,
+      "Speed": 46,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 24
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.2,
       "Vitality": 0.45,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 1.95,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "SPD": 2,
+      "WIS": 1,
+      "STR": 1
     },
     "Milestones": [
       {
@@ -4922,12 +4984,12 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 12.145,
           "Vitality": 0.27,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 24.02,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 12.145
         }
       },
       {
@@ -5017,18 +5079,22 @@
     "BaseStats": {
       "Strength": 8,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Agility": 22,
+      "Speed": 18,
+      "Intelligence": 35,
+      "Wisdom": 33
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Intelligence": 1.2,
+      "Wisdom": 2.7
+    },
+    "Recipe": {
+      "WIS": 3,
+      "INT": 1
     },
     "Milestones": [
       {
@@ -5060,8 +5126,8 @@
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Intelligence": 12.145,
+          "Wisdom": 35.895
         }
       },
       {
@@ -5141,20 +5207,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
+      "Strength": 12,
+      "Vitality": 19,
       "Agility": 8,
       "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Intelligence": 22,
+      "Wisdom": 17
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.2,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Intelligence": 1.95,
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "WIS": 1,
+      "INT": 2,
+      "STR": 1
     },
     "Milestones": [
       {
@@ -5182,12 +5253,12 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 12.145,
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Intelligence": 24.02,
+          "Wisdom": 12.145
         }
       },
       {
@@ -5277,20 +5348,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
-      "Agility": 8,
+      "Strength": 39,
+      "Vitality": 16,
+      "Agility": 17,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.95,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 1.2,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 1.2,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "STR": 2,
+      "AGI": 1,
+      "INT": 1
     },
     "Milestones": [
       {
@@ -5318,11 +5394,11 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 24.02,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 12.145,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 12.145,
           "Wisdom": 0.27
         }
       },
@@ -5415,19 +5491,24 @@
     },
     "BaseStats": {
       "Strength": 8,
-      "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Vitality": 9,
+      "Agility": 24,
+      "Speed": 18,
+      "Intelligence": 35,
+      "Wisdom": 22
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 1.2,
       "Speed": 0.45,
-      "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Intelligence": 1.95,
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "WIS": 1,
+      "INT": 2,
+      "AGI": 1
     },
     "Milestones": [
       {
@@ -5457,10 +5538,10 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 12.145,
           "Speed": 0.27,
-          "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Intelligence": 24.02,
+          "Wisdom": 12.145
         }
       },
       {
@@ -5541,20 +5622,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
-      "Agility": 8,
+      "Strength": 29,
+      "Vitality": 30,
+      "Agility": 23,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.2,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 2.7,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "STR": 1,
+      "AGI": 3
     },
     "Milestones": [
       {
@@ -5582,9 +5667,9 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 12.145,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 35.895,
           "Speed": 0.27,
           "Intelligence": 0.27,
           "Wisdom": 0.27
@@ -5671,7 +5756,7 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 30,
       "Vitality": 8,
       "Agility": 8,
       "Speed": 8,
@@ -5679,12 +5764,17 @@
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.95,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 1.2,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "STR": 2,
+      "AGI": 1,
+      "WIS": 1
     },
     "Milestones": [
       {
@@ -5712,12 +5802,12 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 24.02,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 12.145,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 12.145
         }
       },
       {
@@ -7465,20 +7555,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 34,
+      "Speed": 34,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 1.2,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 1.95,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "SPD": 2,
+      "WIS": 1,
+      "VIT": 1
     },
     "Milestones": [
       {
@@ -7507,11 +7602,11 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 12.145,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 24.02,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 12.145
         }
       },
       {
@@ -8073,18 +8168,21 @@
     "BaseStats": {
       "Strength": 8,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Agility": 20,
+      "Speed": 22,
+      "Intelligence": 48,
+      "Wisdom": 24
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 3.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 4
     },
     "Milestones": [
       {
@@ -8116,7 +8214,7 @@
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 47.77,
           "Wisdom": 0.27
         }
       },
@@ -8331,19 +8429,24 @@
     },
     "BaseStats": {
       "Strength": 8,
-      "Vitality": 8,
+      "Vitality": 24,
       "Agility": 8,
       "Speed": 8,
-      "Intelligence": 8,
+      "Intelligence": 26,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
-      "Agility": 0.45,
+      "Vitality": 1.2,
+      "Agility": 1.2,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 1.95,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 2,
+      "VIT": 1,
+      "AGI": 1
     },
     "Milestones": [
       {
@@ -8372,10 +8475,10 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
-          "Agility": 0.27,
+          "Vitality": 12.145,
+          "Agility": 12.145,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 24.02,
           "Wisdom": 0.27
         }
       },
@@ -8470,19 +8573,23 @@
     },
     "BaseStats": {
       "Strength": 8,
-      "Vitality": 8,
+      "Vitality": 34,
       "Agility": 8,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
-      "Vitality": 0.45,
+      "Strength": 1.2,
+      "Vitality": 2.7,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "VIT": 3,
+      "STR": 1
     },
     "Milestones": [
       {
@@ -8510,8 +8617,8 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
-          "Vitality": 0.27,
+          "Strength": 12.145,
+          "Vitality": 35.895,
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
@@ -8600,20 +8707,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 56,
+      "Speed": 14,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 1.2,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 2.7,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "SPD": 3,
+      "VIT": 1
     },
     "Milestones": [
       {
@@ -8642,9 +8753,9 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 12.145,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 35.895,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -9086,19 +9197,23 @@
     },
     "BaseStats": {
       "Strength": 8,
-      "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Vitality": 14,
+      "Agility": 24,
+      "Speed": 16,
+      "Intelligence": 43,
+      "Wisdom": 11
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.2,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 2.7,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 3,
+      "STR": 1
     },
     "Milestones": [
       {
@@ -9126,11 +9241,11 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 12.145,
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 35.895,
           "Wisdom": 0.27
         }
       },
@@ -9685,7 +9800,7 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 42,
       "Vitality": 8,
       "Agility": 8,
       "Speed": 8,
@@ -9693,12 +9808,16 @@
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 2.7,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "STR": 3,
+      "WIS": 1
     },
     "Milestones": [
       {
@@ -9726,12 +9845,12 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 35.895,
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 12.145
         }
       },
       {
@@ -10262,20 +10381,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 24,
+      "Speed": 29,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 9
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
-      "Speed": 0.45,
+      "Agility": 1.95,
+      "Speed": 1.95,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "AGI": 2,
+      "SPD": 2
     },
     "Milestones": [
       {
@@ -10305,8 +10428,8 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
-          "Speed": 0.27,
+          "Agility": 24.02,
+          "Speed": 24.02,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -10513,19 +10636,23 @@
     },
     "BaseStats": {
       "Strength": 8,
-      "Vitality": 8,
+      "Vitality": 36,
       "Agility": 8,
       "Speed": 8,
-      "Intelligence": 8,
+      "Intelligence": 10,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 2.7,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 1.2,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "VIT": 3,
+      "SPD": 1
     },
     "Milestones": [
       {
@@ -10554,9 +10681,9 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 35.895,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 12.145,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -10764,10 +10891,10 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 27,
+      "Speed": 33,
       "Intelligence": 8,
       "Wisdom": 8
     },
@@ -10775,9 +10902,13 @@
       "Strength": 0.45,
       "Vitality": 0.45,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 2.7,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "SPD": 3,
+      "WIS": 1
     },
     "Milestones": [
       {
@@ -10808,9 +10939,9 @@
           "Strength": 0.27,
           "Vitality": 0.27,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 35.895,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 12.145
         }
       },
       {
@@ -10901,20 +11032,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 24,
       "Vitality": 8,
-      "Agility": 8,
+      "Agility": 14,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 2.7,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 1.2,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "STR": 3,
+      "INT": 1
     },
     "Milestones": [
       {
@@ -10942,11 +11077,11 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 35.895,
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 12.145,
           "Wisdom": 0.27
         }
       },
@@ -11524,19 +11659,23 @@
     },
     "BaseStats": {
       "Strength": 8,
-      "Vitality": 8,
+      "Vitality": 40,
       "Agility": 8,
       "Speed": 8,
-      "Intelligence": 8,
+      "Intelligence": 12,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 1.95,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 1.95,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 2,
+      "VIT": 2
     },
     "Milestones": [
       {
@@ -11565,10 +11704,10 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 24.02,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 24.02,
           "Wisdom": 0.27
         }
       },
@@ -11660,7 +11799,7 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 32,
       "Vitality": 8,
       "Agility": 8,
       "Speed": 8,
@@ -11668,12 +11807,17 @@
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
-      "Vitality": 0.45,
+      "Strength": 1.95,
+      "Vitality": 1.2,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "VIT": 1,
+      "STR": 2,
+      "WIS": 1
     },
     "Milestones": [
       {
@@ -11701,12 +11845,12 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
-          "Vitality": 0.27,
+          "Strength": 24.02,
+          "Vitality": 12.145,
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 12.145
         }
       },
       {
@@ -11913,20 +12057,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
+      "Strength": 24,
+      "Vitality": 26,
       "Agility": 8,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
-      "Vitality": 0.45,
+      "Strength": 1.2,
+      "Vitality": 1.95,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 1.2,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "VIT": 2,
+      "STR": 1,
+      "SPD": 1
     },
     "Milestones": [
       {
@@ -11954,10 +12103,10 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
-          "Vitality": 0.27,
+          "Strength": 12.145,
+          "Vitality": 24.02,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 12.145,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -12049,20 +12198,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 35,
       "Vitality": 8,
-      "Agility": 8,
+      "Agility": 9,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 2.7,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 1.2,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "STR": 3,
+      "AGI": 1
     },
     "Milestones": [
       {
@@ -12090,9 +12243,9 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 35.895,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 12.145,
           "Speed": 0.27,
           "Intelligence": 0.27,
           "Wisdom": 0.27
@@ -12757,20 +12910,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 42,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 29,
+      "Speed": 9,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 2.7,
       "Vitality": 0.45,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 1.2,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "STR": 3,
+      "SPD": 1
     },
     "Milestones": [
       {
@@ -12798,10 +12955,10 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 35.895,
           "Vitality": 0.27,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 12.145,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -13013,16 +13170,20 @@
       "Vitality": 8,
       "Agility": 8,
       "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Intelligence": 37,
+      "Wisdom": 11
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Intelligence": 1.95,
+      "Wisdom": 1.95
+    },
+    "Recipe": {
+      "WIS": 2,
+      "INT": 2
     },
     "Milestones": [
       {
@@ -13054,8 +13215,8 @@
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Intelligence": 24.02,
+          "Wisdom": 24.02
         }
       },
       {
@@ -13145,20 +13306,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 31,
+      "Speed": 35,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
-      "Agility": 0.45,
-      "Speed": 0.45,
+      "Vitality": 1.2,
+      "Agility": 1.2,
+      "Speed": 1.95,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "AGI": 1,
+      "SPD": 2,
+      "VIT": 1
     },
     "Milestones": [
       {
@@ -13187,9 +13353,9 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
-          "Agility": 0.27,
-          "Speed": 0.27,
+          "Vitality": 12.145,
+          "Agility": 12.145,
+          "Speed": 24.02,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -13284,20 +13450,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 44,
+      "Speed": 14,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
-      "Agility": 0.45,
+      "Vitality": 1.2,
+      "Agility": 2.7,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "AGI": 3,
+      "VIT": 1
     },
     "Milestones": [
       {
@@ -13326,8 +13496,8 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
-          "Agility": 0.27,
+          "Vitality": 12.145,
+          "Agility": 35.895,
           "Speed": 0.27,
           "Intelligence": 0.27,
           "Wisdom": 0.27
@@ -13414,20 +13584,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
-      "Agility": 8,
+      "Strength": 16,
+      "Vitality": 26,
+      "Agility": 40,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 1.95,
       "Agility": 0.45,
-      "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Speed": 1.2,
+      "Intelligence": 1.2,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 1,
+      "VIT": 2,
+      "SPD": 1
     },
     "Milestones": [
       {
@@ -13456,10 +13631,10 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 24.02,
           "Agility": 0.27,
-          "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Speed": 12.145,
+          "Intelligence": 12.145,
           "Wisdom": 0.27
         }
       },
@@ -13550,9 +13725,9 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 16,
       "Vitality": 8,
-      "Agility": 8,
+      "Agility": 30,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
@@ -13560,10 +13735,14 @@
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 2.7,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "AGI": 3,
+      "WIS": 1
     },
     "Milestones": [
       {
@@ -13593,10 +13772,10 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 35.895,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 12.145
         }
       },
       {
@@ -13692,9 +13871,9 @@
       "Strength": 8,
       "Vitality": 8,
       "Agility": 8,
-      "Speed": 8,
+      "Speed": 15,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 57
     },
     "Growth": {
       "Strength": 0.45,
@@ -13702,7 +13881,10 @@
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 3.45
+    },
+    "Recipe": {
+      "WIS": 4
     },
     "Milestones": [
       {
@@ -13735,7 +13917,7 @@
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 47.77
         }
       },
       {
@@ -14054,20 +14236,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 30,
       "Vitality": 8,
-      "Agility": 8,
+      "Agility": 42,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
-      "Vitality": 0.45,
+      "Strength": 1.95,
+      "Vitality": 1.2,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 1.2,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "VIT": 1,
+      "STR": 2,
+      "SPD": 1
     },
     "Milestones": [
       {
@@ -14095,10 +14282,10 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
-          "Vitality": 0.27,
+          "Strength": 24.02,
+          "Vitality": 12.145,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 12.145,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -14191,8 +14378,8 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
+      "Strength": 15,
+      "Vitality": 35,
       "Agility": 8,
       "Speed": 8,
       "Intelligence": 8,
@@ -14200,11 +14387,15 @@
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
-      "Agility": 0.45,
+      "Vitality": 2.7,
+      "Agility": 1.2,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "VIT": 3,
+      "AGI": 1
     },
     "Milestones": [
       {
@@ -14233,8 +14424,8 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
-          "Agility": 0.27,
+          "Vitality": 35.895,
+          "Agility": 12.145,
           "Speed": 0.27,
           "Intelligence": 0.27,
           "Wisdom": 0.27
@@ -14330,20 +14521,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Strength": 10,
+      "Vitality": 9,
+      "Agility": 9,
+      "Speed": 11,
+      "Intelligence": 25,
+      "Wisdom": 14
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 1.2,
       "Agility": 0.45,
-      "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Speed": 1.2,
+      "Intelligence": 1.95,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 2,
+      "VIT": 1,
+      "SPD": 1
     },
     "Milestones": [
       {
@@ -14372,10 +14568,10 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 12.145,
           "Agility": 0.27,
-          "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Speed": 12.145,
+          "Intelligence": 24.02,
           "Wisdom": 0.27
         }
       },
@@ -14819,20 +15015,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 42,
       "Vitality": 8,
-      "Agility": 8,
+      "Agility": 14,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.2,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 1.95,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "STR": 1,
+      "AGI": 2,
+      "WIS": 1
     },
     "Milestones": [
       {
@@ -14860,12 +15061,12 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 12.145,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 24.02,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 12.145
         }
       },
       {
@@ -15902,10 +16103,10 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 29,
+      "Speed": 31,
       "Intelligence": 8,
       "Wisdom": 8
     },
@@ -15913,9 +16114,12 @@
       "Strength": 0.45,
       "Vitality": 0.45,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 3.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "SPD": 4
     },
     "Milestones": [
       {
@@ -15946,7 +16150,7 @@
           "Strength": 0.27,
           "Vitality": 0.27,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 47.77,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -16617,20 +16821,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 55,
+      "Speed": 9,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.2,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 1.95,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 1.2,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "STR": 1,
+      "AGI": 2,
+      "INT": 1
     },
     "Milestones": [
       {
@@ -16658,11 +16867,11 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 12.145,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 24.02,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 12.145,
           "Wisdom": 0.27
         }
       },
@@ -16753,20 +16962,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 10,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 43,
+      "Speed": 31,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
-      "Speed": 0.45,
+      "Agility": 1.2,
+      "Speed": 2.7,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "AGI": 1,
+      "SPD": 3
     },
     "Milestones": [
       {
@@ -16796,8 +17009,8 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
-          "Speed": 0.27,
+          "Agility": 12.145,
+          "Speed": 35.895,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -17006,20 +17219,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 40,
       "Vitality": 8,
-      "Agility": 8,
+      "Agility": 36,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.95,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 1.95,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "STR": 2,
+      "AGI": 2
     },
     "Milestones": [
       {
@@ -17047,9 +17264,9 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 24.02,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 24.02,
           "Speed": 0.27,
           "Intelligence": 0.27,
           "Wisdom": 0.27
@@ -17137,7 +17354,7 @@
     },
     "BaseStats": {
       "Strength": 8,
-      "Vitality": 8,
+      "Vitality": 34,
       "Agility": 8,
       "Speed": 8,
       "Intelligence": 8,
@@ -17145,11 +17362,14 @@
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 3.45,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "VIT": 4
     },
     "Milestones": [
       {
@@ -17178,7 +17398,7 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 47.77,
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
@@ -18459,20 +18679,23 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 13,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 51,
+      "Speed": 22,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 3.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "AGI": 4
     },
     "Milestones": [
       {
@@ -18502,7 +18725,7 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 47.77,
           "Speed": 0.27,
           "Intelligence": 0.27,
           "Wisdom": 0.27
@@ -20208,20 +20431,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
-      "Agility": 8,
+      "Strength": 18,
+      "Vitality": 11,
+      "Agility": 11,
       "Speed": 8,
-      "Intelligence": 8,
+      "Intelligence": 42,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 1.2,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 2.7,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 3,
+      "AGI": 1
     },
     "Milestones": [
       {
@@ -20251,9 +20478,9 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 12.145,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 35.895,
           "Wisdom": 0.27
         }
       },
@@ -20461,20 +20688,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
-      "Agility": 8,
+      "Strength": 41,
+      "Vitality": 18,
+      "Agility": 9,
       "Speed": 8,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
-      "Strength": 0.45,
-      "Vitality": 0.45,
+      "Strength": 2.7,
+      "Vitality": 1.2,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "VIT": 1,
+      "STR": 3
     },
     "Milestones": [
       {
@@ -20502,8 +20733,8 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
-          "Vitality": 0.27,
+          "Strength": 35.895,
+          "Vitality": 12.145,
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
@@ -20721,20 +20952,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 14,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Agility": 26,
+      "Speed": 22,
+      "Intelligence": 10,
+      "Wisdom": 30
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 1.2,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 1.2,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.95
+    },
+    "Recipe": {
+      "SPD": 1,
+      "WIS": 2,
+      "VIT": 1
     },
     "Milestones": [
       {
@@ -20763,11 +20999,11 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 12.145,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 12.145,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 24.02
         }
       },
       {
@@ -20861,16 +21097,20 @@
       "Vitality": 8,
       "Agility": 8,
       "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Intelligence": 25,
+      "Wisdom": 41
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
       "Agility": 0.45,
-      "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Speed": 1.2,
+      "Intelligence": 2.7,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 3,
+      "SPD": 1
     },
     "Milestones": [
       {
@@ -20901,8 +21141,8 @@
           "Strength": 0.27,
           "Vitality": 0.27,
           "Agility": 0.27,
-          "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Speed": 12.145,
+          "Intelligence": 35.895,
           "Wisdom": 0.27
         }
       },
@@ -20984,20 +21224,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 20,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 22,
+      "Speed": 44,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 18
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.2,
       "Vitality": 0.45,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 2.7,
       "Intelligence": 0.45,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "SPD": 3,
+      "STR": 1
     },
     "Milestones": [
       {
@@ -21025,10 +21269,10 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 12.145,
           "Vitality": 0.27,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 35.895,
           "Intelligence": 0.27,
           "Wisdom": 0.27
         }
@@ -21597,20 +21841,25 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 24,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 24,
+      "Speed": 38,
       "Intelligence": 8,
       "Wisdom": 8
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
-      "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Agility": 1.2,
+      "Speed": 1.95,
+      "Intelligence": 1.2,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "AGI": 1,
+      "SPD": 2,
+      "INT": 1
     },
     "Milestones": [
       {
@@ -21640,9 +21889,9 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
-          "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Agility": 12.145,
+          "Speed": 24.02,
+          "Intelligence": 12.145,
           "Wisdom": 0.27
         }
       },
@@ -22338,18 +22587,22 @@
     "BaseStats": {
       "Strength": 8,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 12,
+      "Speed": 34,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 16
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
-      "Agility": 0.45,
+      "Agility": 2.7,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 1.2,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "AGI": 3,
+      "INT": 1
     },
     "Milestones": [
       {
@@ -22379,9 +22632,9 @@
         "Growth": {
           "Strength": 0.27,
           "Vitality": 0.27,
-          "Agility": 0.27,
+          "Agility": 35.895,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 12.145,
           "Wisdom": 0.27
         }
       },
@@ -22466,20 +22719,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
+      "Strength": 15,
+      "Vitality": 24,
       "Agility": 8,
-      "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Speed": 14,
+      "Intelligence": 11,
+      "Wisdom": 30
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 1.2,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 2.7
+    },
+    "Recipe": {
+      "WIS": 3,
+      "VIT": 1
     },
     "Milestones": [
       {
@@ -22508,11 +22765,11 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 12.145,
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 35.895
         }
       },
       {
@@ -22599,17 +22856,21 @@
       "Strength": 8,
       "Vitality": 8,
       "Agility": 8,
-      "Speed": 8,
+      "Speed": 29,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 13
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 1.95,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.95
+    },
+    "Recipe": {
+      "SPD": 2,
+      "WIS": 2
     },
     "Milestones": [
       {
@@ -22640,9 +22901,9 @@
           "Strength": 0.27,
           "Vitality": 0.27,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 24.02,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 24.02
         }
       },
       {
@@ -22898,20 +23159,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
+      "Strength": 20,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Agility": 22,
+      "Speed": 25,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 31
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.2,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 2.7
+    },
+    "Recipe": {
+      "WIS": 3,
+      "STR": 1
     },
     "Milestones": [
       {
@@ -22939,12 +23204,12 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 12.145,
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 35.895
         }
       },
       {
@@ -23028,17 +23293,22 @@
       "Strength": 8,
       "Vitality": 8,
       "Agility": 8,
-      "Speed": 8,
+      "Speed": 12,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 34
     },
     "Growth": {
-      "Strength": 0.45,
+      "Strength": 1.2,
       "Vitality": 0.45,
       "Agility": 0.45,
-      "Speed": 0.45,
+      "Speed": 1.2,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.95
+    },
+    "Recipe": {
+      "WIS": 2,
+      "STR": 1,
+      "SPD": 1
     },
     "Milestones": [
       {
@@ -23066,12 +23336,12 @@
       {
         "Level": 20,
         "Growth": {
-          "Strength": 0.27,
+          "Strength": 12.145,
           "Vitality": 0.27,
           "Agility": 0.27,
-          "Speed": 0.27,
+          "Speed": 12.145,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 24.02
         }
       },
       {
@@ -23163,20 +23433,24 @@
       "H": 1
     },
     "BaseStats": {
-      "Strength": 8,
-      "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
+      "Strength": 28,
+      "Vitality": 36,
+      "Agility": 12,
+      "Speed": 11,
       "Intelligence": 8,
-      "Wisdom": 8
+      "Wisdom": 9
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 2.7,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
+      "Intelligence": 1.2,
       "Wisdom": 0.45
+    },
+    "Recipe": {
+      "INT": 1,
+      "VIT": 3
     },
     "Milestones": [
       {
@@ -23205,10 +23479,10 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 35.895,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
+          "Intelligence": 12.145,
           "Wisdom": 0.27
         }
       },
@@ -23292,18 +23566,22 @@
     "BaseStats": {
       "Strength": 8,
       "Vitality": 8,
-      "Agility": 8,
-      "Speed": 8,
-      "Intelligence": 8,
-      "Wisdom": 8
+      "Agility": 22,
+      "Speed": 22,
+      "Intelligence": 18,
+      "Wisdom": 38
     },
     "Growth": {
       "Strength": 0.45,
       "Vitality": 0.45,
       "Agility": 0.45,
       "Speed": 0.45,
-      "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Intelligence": 2.7,
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "WIS": 1,
+      "INT": 3
     },
     "Milestones": [
       {
@@ -23335,8 +23613,8 @@
           "Vitality": 0.27,
           "Agility": 0.27,
           "Speed": 0.27,
-          "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Intelligence": 35.895,
+          "Wisdom": 12.145
         }
       },
       {
@@ -29127,7 +29405,7 @@
     },
     "BaseStats": {
       "Strength": 8,
-      "Vitality": 8,
+      "Vitality": 24,
       "Agility": 8,
       "Speed": 8,
       "Intelligence": 8,
@@ -29135,11 +29413,15 @@
     },
     "Growth": {
       "Strength": 0.45,
-      "Vitality": 0.45,
+      "Vitality": 2.7,
       "Agility": 0.45,
       "Speed": 0.45,
       "Intelligence": 0.45,
-      "Wisdom": 0.45
+      "Wisdom": 1.2
+    },
+    "Recipe": {
+      "VIT": 3,
+      "WIS": 1
     },
     "Milestones": [
       {
@@ -29168,11 +29450,11 @@
         "Level": 20,
         "Growth": {
           "Strength": 0.27,
-          "Vitality": 0.27,
+          "Vitality": 35.895,
           "Agility": 0.27,
           "Speed": 0.27,
           "Intelligence": 0.27,
-          "Wisdom": 0.27
+          "Wisdom": 12.145
         }
       },
       {

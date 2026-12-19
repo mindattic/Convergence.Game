@@ -457,9 +457,8 @@ namespace Convergence.Core.Content
 
         /// <summary>GG-T590 (§25.6.5, GG-T168): the stat-threshold vector a hero must reach before the Learn screen will sell
         /// it this ability (Fireball: INT 8; a hybrid such as Paladin Bulwark: VIT 5 and WIS 4). Each non-zero stat is a
-        /// minimum and every one must be met; a zero stat doesn't gate. It is measured against the hero's skill hexagon stat
-        /// totals (<c>HeroBoard.BoardStats</c>, GG-T1058), not its effective stats, so it reads on the same 0-up scale for
-        /// every class. Null, or all zero, = no requirement. Authored for every Learn-screen ability
+        /// minimum and every one must be met; a zero stat doesn't gate. It is measured against the hero's class stats at its
+        /// level (GG-T3631; was its Skill Hex stat totals). Null, or all zero, = no requirement. Authored for every Learn-screen ability
         /// (hero-usable Skills and Spells); passives, reactives, items and enemy charges leave it null.</summary>
         public Stats Requires;
 

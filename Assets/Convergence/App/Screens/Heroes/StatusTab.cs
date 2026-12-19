@@ -60,34 +60,28 @@ namespace Convergence.App
             Ui.Caption(UiText.Get("hero/next-xp", ("n", Convergence.Core.Rules.Formulas.XpToNext(lvl) - into)), RowIcon.Line("cur-xp", stats), "dim");
             Ui.Caption(UiText.Get("hero/skill-points", ("n", h.SkillPoints)), RowIcon.Line("cur-skill-points", stats), "dim");
 
-            // GG-T48: base (pre-gear) vs. gear-bought vs. total, instead of just the effective total.
-            // GG-T1043: the skill hexagon's owned passives get their own Board column (they were folded into Base).
-            var board = HeroBoard.BoardStats(C, h);
-            var withBoard = u.LevelStats; // the preview's level stats already carry the board bonus (BattleFactory.SpecFor)
-            var baseStats = withBoard + board * -1f;
+            // GG-T48: base (pre-gear) vs. gear-bought vs. total, instead of just the effective total. GG-T3631: the Skill Hex
+            // column is gone; its stats are in the class's level growth, so Base carries them.
+            var baseStats = u.LevelStats;
             var eff = u.Effective;
-            // GG-T1971: "Talents" is the widest heading, so its column is wider and the number columns give it the room
-            // (the row stays as wide as four ColumnL * 1.25 columns at the phone caption size, GG-T1861).
-            float statCol = Size.ColumnL * 1.15f, talentCol = Size.ColumnL * 1.5f;
+            float statCol = Size.ColumnL * 1.15f;
             var statHead = Ui.El("row", stats);
             statHead.name = "status-stat-head";
             Ui.Caption("", statHead).style.width = HeroIcons.StatColumn;
             Ui.Caption(UiText.Get("hero/base"), statHead, "dim").style.width = statCol;
-            Ui.Caption(UiText.Get("hero/talents"), statHead, "dim").style.width = talentCol;
             Ui.Caption(UiText.Get("hero/gear"), statHead, "dim").style.width = statCol;
             Ui.Caption(UiText.Get("hero/total"), statHead, "dim").style.width = statCol;
             void Delta(VisualElement r, float d, float w) =>
                 Ui.Caption(Math.Abs(d) < 0.05f ? "—" : $"{(d > 0 ? "+" : "")}{d:0}", r, d > 0.05f ? "good" : d < -0.05f ? "bad" : "dim").style.width = w;
-            void Stat(string n, float b, float bb, float t)
+            void Stat(string n, float b, float t)
             {
                 var r = Ui.El("row", stats);
                 HeroIcons.StatLabel(n, r, HeroIcons.StatColumn);
                 Ui.Caption($"{b:0}", r, "dim").style.width = statCol;
-                Delta(r, bb - b, talentCol);
-                Delta(r, t - bb, statCol);
+                Delta(r, t - b, statCol);
                 Ui.Name($"{t:0}", r).style.width = statCol;
             }
-            foreach (var (id, _) in Stats.Ids) Stat(id, baseStats.Get(id), withBoard.Get(id), eff.Get(id));
+            foreach (var (id, _) in Stats.Ids) Stat(id, baseStats.Get(id), eff.Get(id));
 
             BondsUi.TrustAndBonds(C, S, h.ClassId, sheet); // GG-T1299
 

@@ -336,7 +336,17 @@ namespace Convergence.Core.Content
         public Footprint Footprint = new Footprint();
         public Stats BaseStats = new Stats();
         public Stats Growth = new Stats();
+        /// <summary>GG-T3631: the class's 4-point stat recipe ("WIS": 3, "AGI": 1), moved from the retired Skill Hex. Its
+        /// <see cref="Growth"/> carries the hex's stat gain along it; <see cref="RecipeStats"/> reads it as a stat vector.</summary>
+        public Dictionary<string, int> Recipe = new Dictionary<string, int>();
         public List<MilestoneGrowth> Milestones = new List<MilestoneGrowth>();
+        /// <summary>The <see cref="Recipe"/> as stats (VIT, STR, AGI, SPD, WIS, INT; unknown ids ignored).</summary>
+        public Stats RecipeStats()
+        {
+            var s = new Stats();
+            foreach (var kv in Recipe) s.Add(kv.Key?.ToUpperInvariant(), kv.Value);
+            return s;
+        }
         public Dictionary<DamageType, float> Resistances = new Dictionary<DamageType, float>();
         /// <summary>GG-T2071 (BIBLE §3.3.1): a story foe whose resistances are the lesson (the prologue's Ward-Engine, "Immune
         /// to all but Lightning"): its inspect card, description panel and Bestiary page show them whatever the Bestiary tier.</summary>
