@@ -212,7 +212,7 @@ namespace Convergence.App
 
             Ui.Section("Toast", page);
             var toast = Ui.Text("Saved", "toast shadow", Frame(page, Size.PortraitH / 2f));
-            toast.style.bottom = Space.S24;
+            toast.style.top = Space.S24;
         }
 
         /// <summary>A stand-in for the stage, <paramref name="height"/> tall, that an overlay sample sits in.</summary>
