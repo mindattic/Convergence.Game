@@ -693,7 +693,7 @@
   },
   {
     "Id": "aether_siphon",
-    "Term": "{AbilityCurrency} Siphon",
+    "Term": "Aether Siphon",
     "LinkKind": "Ability",
     "LinkId": "charge_aether_siphon"
   },

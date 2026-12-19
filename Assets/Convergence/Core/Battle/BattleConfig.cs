@@ -46,6 +46,8 @@ namespace Convergence.Core.Battle
         public static float SpellRestoreShare = 1f;
         /// <summary>Decision 3: a passive's mana charge of N points heals N / this of max Life (10 -> 2.5%). Turn Lab dial <c>core.passive-life</c>.</summary>
         public static float PassiveChargeLifeDivisor = 400f;
+        /// <summary>GG-T3654: share of a hero's max Life a foe's siphon draws into itself per orb it would have taken from the bar.</summary>
+        public static float SiphonLifeShare = 0.10f;
         /// <summary>Decision 5: share of max Life Focus draws, never raising Life past <see cref="FocusLifeCeiling"/> of max.
         /// Turn Lab dials <c>core.focus-life</c>, <c>core.focus-ceiling</c>.</summary>
         public static float FocusLifeShare = 0.05f;

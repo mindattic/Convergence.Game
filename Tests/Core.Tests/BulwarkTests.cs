@@ -61,6 +61,45 @@ namespace Convergence.Tests
             Assert.That(seen.OfType<AnnounceEvent>().Any(a => a.Id == "siphoned"), Is.True);
         }
 
+        [Test, NonParallelizable] // turns the team bar off, which the rest of the suite plays with on
+        public void With_the_life_rules_on_the_siphon_draws_life_from_the_hero_into_the_foe()
+        {
+            bool bar = BattleConfig.AbilityCurrencyEnabled;
+            BattleConfig.AbilityCurrencyEnabled = false;
+            try
+            {
+                var (s, _) = Battle(Real, Stage(("heavytrooper03", 2, 0)), ("paladin", 2, 6), ("redmage", 4, 7));
+                var siphoner = s.Units.Single(u => u.Def.Id == "heavytrooper03");
+                var mage = Hero(s, "redmage");
+                mage.GearStats.Intelligence += 10;
+                var seen = new List<BattleEvent>();
+                for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_aether_siphon") && !s.IsOver; i++)
+                    seen.AddRange(Turn(s, new ForfeitTurnForAbilityCurrencyCommand()));
+                var hit = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_aether_siphon");
+                Assert.That(hit, Is.Not.Null, "the siphoner charges and lands its siphon");
+                Assert.That(seen.OfType<AbilityCurrencyGainedEvent>().Any(e => e.Kind == AbilityCurrencyGainKind.Siphon), Is.False, "no bar to drain");
+                var name = Real.TryAbility("charge_aether_siphon").Name;
+                var drawn = seen.OfType<DamagedEvent>().Where(d => d.Note == name && d.SourceId == siphoner.Id).ToList();
+                Assert.That(drawn.Count, Is.EqualTo(1), "one Life draw");
+                Assert.That(drawn[0].TargetId, Is.EqualTo(hit.Targets.Single()));
+                Assert.That(drawn[0].Amount, Is.InRange(1, LifeRules.SiphonLife(mage, 1)));
+                Assert.That(drawn[0].HpAfter, Is.GreaterThanOrEqualTo(1), "never the hero's last Life");
+                Assert.That(seen.OfType<AnnounceEvent>().Any(a => a.Id == "siphoned" || a.Id == "no-mana-to-take"), Is.False);
+            }
+            finally { BattleConfig.AbilityCurrencyEnabled = bar; }
+        }
+
+        [Test]
+        public void The_siphon_draws_a_tenth_of_max_life_per_orb_and_names_no_bar()
+        {
+            var u = Hero(Battle(Real, Stage(("heavytrooper03", 2, 0)), ("paladin", 2, 6)).state, "paladin");
+            Assert.That(LifeRules.SiphonLife(u, 1), Is.EqualTo(System.Math.Max(1, (int)System.Math.Round(u.MaxHp * (double)BattleConfig.SiphonLifeShare))));
+            Assert.That(LifeRules.SiphonLife(u, 0), Is.EqualTo(0));
+            var a = Real.TryAbility("charge_aether_siphon");
+            Assert.That(a.Name + a.Description, Does.Not.Contain("{AbilityCurrency}"));
+            Assert.That(Real.TryAbility("charge_slime_glob").Description, Does.Not.Contain("{AbilityCurrency}"));
+        }
+
         [Test]
         public void A_siphon_takes_no_more_than_the_pool_holds()
         {

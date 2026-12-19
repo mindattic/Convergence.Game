@@ -118,6 +118,11 @@ namespace Convergence.Core.Battle
         public static int PassiveLife(Unit u, float amount) =>
             u == null || !(amount > 0f) ? 0 : Math.Max(1, (int)Math.Round(u.MaxHp * (double)amount / BattleConfig.PassiveChargeLifeDivisor));
 
+        /// <summary>GG-T3654: Life a foe's siphon of <paramref name="orbs"/> draws from <paramref name="u"/>
+        /// (<see cref="BattleConfig.SiphonLifeShare"/> of max per orb, at least 1).</summary>
+        public static int SiphonLife(Unit u, int orbs) =>
+            u == null || orbs <= 0 ? 0 : Math.Max(1, (int)Math.Round(u.MaxHp * (double)BattleConfig.SiphonLifeShare * orbs));
+
         /// <summary>Decision 3, no farming: the most Life a spell that cost <paramref name="cost"/> may return to its own party.</summary>
         public static int RestoreCap(int cost) => Math.Max(0, (int)Math.Floor(cost * (double)BattleConfig.SpellRestoreShare));
     }

@@ -277,7 +277,10 @@ namespace Convergence.Core.Battle
                 case RuleEffectKind.GrantAbilityCurrency100s:
                     foreach (var u in RuleUnitsOf(e, ctx))
                         if (u.Alive && u.IsHero)
-                            GrantAbilityCurrency100s(e.Amount, u.Id, "rule:" + (ctx.Rule ?? ctx.Event ?? ctx.Ability));
+                        {
+                            if (LifeRules.On) Heal(u, LifeRules.PassiveLife(u, e.Amount * BattleConfig.AbilityCurrencyPointsPerCost), u); // GG-T3654: a bar orb is Life at the passive rate
+                            else GrantAbilityCurrency100s(e.Amount, u.Id, "rule:" + (ctx.Rule ?? ctx.Event ?? ctx.Ability));
+                        }
                     break;
                 case RuleEffectKind.MoveUnits: MoveUnits(e, ctx); break;
                 case RuleEffectKind.Schedule: ScheduleRuleEvent(e, ctx); break;
@@ -301,7 +304,9 @@ namespace Convergence.Core.Battle
                 {
                     Unit hero = null;
                     foreach (var u in RuleUnitsOf(e, ctx)) if (u.Alive && u.IsHero) { hero = u; break; }
-                    if (hero != null && e.Amount > 0) EarnAbilityCurrency(e.Amount, hero.Id, "rule:" + (ctx.State ?? ctx.Rule ?? ctx.Event ?? ctx.Ability));
+                    if (hero == null || e.Amount <= 0) break;
+                    if (LifeRules.On) Heal(hero, LifeRules.PassiveLife(hero, e.Amount), hero); // GG-T3654: the squish heals as a passive charge does
+                    else EarnAbilityCurrency(e.Amount, hero.Id, "rule:" + (ctx.State ?? ctx.Rule ?? ctx.Event ?? ctx.Ability));
                     break;
                 }
                 case RuleEffectKind.SetFlag:

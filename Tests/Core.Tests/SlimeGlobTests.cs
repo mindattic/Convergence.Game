@@ -190,6 +190,31 @@ namespace Convergence.Tests
             AssertInvariants(s);
         }
 
+        [Test, NonParallelizable] // turns the team bar off, which the rest of the suite plays with on
+        public void With_the_life_rules_on_a_squish_heals_the_hero_who_squishes_it()
+        {
+            bool bar = BattleConfig.AbilityCurrencyEnabled;
+            BattleConfig.AbilityCurrencyEnabled = false;
+            try
+            {
+                var st = SlimeStage(1, ("tank", 5, 0));
+                st.Rules.Add("painter");
+                var s = Setup(Db(GlobOn(1, 6)), st, ("knight", 1, 7, null), ("cleric", 4, 7, null));
+                var knight = Hero(s, "knight");
+                knight.Hp = knight.MaxHp / 2;
+                int before = knight.Hp;
+                var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = knight.Id, Path = P((1, 6)) });
+                Assert.That(ev.OfType<SquishedEvent>().Single().UnitId, Is.EqualTo(knight.Id));
+                Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Any(c => c.Reason == "rule:slime_glob"), Is.False, "no bar charge while the bar is off");
+                int life = LifeRules.PassiveLife(knight, Real.TryTileState("slime_glob").OnSquish.Single().Amount);
+                var healed = ev.OfType<HealedEvent>().Single(h => h.TargetId == knight.Id);
+                Assert.That(healed.Amount, Is.EqualTo(life), "the squish heals as a passive charge of the same points does");
+                Assert.That(knight.Hp, Is.GreaterThanOrEqualTo(before + life));
+                AssertInvariants(s);
+            }
+            finally { BattleConfig.AbilityCurrencyEnabled = bar; }
+        }
+
         [Test]
         public void Fire_burns_a_glob_away_before_it_hatches()
         {
