@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Convergence.Core.Battle;
+using Convergence.Core.Content;
 
 namespace Convergence.BalanceSim
 {
@@ -32,7 +33,8 @@ namespace Convergence.BalanceSim
                 if (!charge.TryGetValue(u.Id, out var was)) charge[u.Id] = was = new Dictionary<string, int>();
                 foreach (var kv in u.SkillCharge)
                 {
-                    if (was.TryGetValue(kv.Key, out var before) && kv.Value < before) Bump(skills, u.Id);
+                    if (was.TryGetValue(kv.Key, out var before) && kv.Value < before
+                        && s.Content?.TryAbility(kv.Key)?.Kind == AbilityKind.Skill) Bump(skills, u.Id); // GG-T3668: spells recharge too
                     was[kv.Key] = kv.Value;
                 }
             }

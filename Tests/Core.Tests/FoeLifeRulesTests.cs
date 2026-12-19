@@ -38,7 +38,10 @@ namespace Convergence.Tests
             db.Abilities["charge_bolt"].Kind = kind;
             db.Abilities["charge_bolt"].BaseDamage = 5;
             var (s, _) = Battle(db, Stage(("witch", 2, 0)), ("knight", 5, 7), ("cleric", 0, 7));
-            return (s, Enemy(s, "witch"), s.Content.TryAbility("charge_bolt"));
+            var witch = Enemy(s, "witch");
+            var bolt = s.Content.TryAbility("charge_bolt");
+            if (kind == AbilityKind.Spell) witch.SkillCharge[bolt.Id] = LifeRules.RechargeTicks(bolt); // GG-T3668: spells recharge too
+            return (s, witch, bolt);
         }
 
         private static Unit Enemy(BattleState s, string cls) => s.Units.First(u => u.Def.Id == cls && u.Alive);

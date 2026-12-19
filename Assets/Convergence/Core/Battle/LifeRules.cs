@@ -18,12 +18,15 @@ namespace Convergence.Core.Battle
         /// <summary>The power tier P: the ability's <see cref="AbilityDef.AbilityCurrencyCost"/>, 0 reading as 1, clamped 1-3.</summary>
         public static int Tier(AbilityDef a) => Math.Max(1, Math.Min(3, a?.AbilityCurrencyCost ?? 1));
 
-        /// <summary>Decision 1: the row's <see cref="AbilityDef.RechargeSeconds"/>, else base + per-tier x P rounded to 5 s.</summary>
+        /// <summary>Decision 1: the row's <see cref="AbilityDef.RechargeSeconds"/>, else base + per-tier x P rounded to 5 s; a
+        /// spell reads the <c>SpellRecharge*</c> dials (GG-T3668), a skill the <c>SkillRecharge*</c> ones.</summary>
         public static float RechargeSeconds(AbilityDef a)
         {
             if (a == null) return 0f;
             if (a.RechargeSeconds > 0f) return a.RechargeSeconds;
-            float s = BattleConfig.SkillRechargeBase + BattleConfig.SkillRechargePerTier * Tier(a);
+            float s = a.Kind == AbilityKind.Spell
+                ? BattleConfig.SpellRechargeBase + BattleConfig.SpellRechargePerTier * Tier(a)
+                : BattleConfig.SkillRechargeBase + BattleConfig.SkillRechargePerTier * Tier(a);
             return Math.Max(5f, (float)Math.Round(s / 5f) * 5f);
         }
 
@@ -31,8 +34,9 @@ namespace Convergence.Core.Battle
         public static int RechargeTicks(AbilityDef a) =>
             Math.Max(1, (int)Math.Round(RechargeSeconds(a) * BattleConfig.TicksPerSecond));
 
-        /// <summary>Is <paramref name="a"/> a skill that recharges (a Skill, not an item's synthesized ability)?</summary>
-        public static bool Recharges(AbilityDef a) => On && a != null && a.Kind == AbilityKind.Skill;
+        /// <summary>Does <paramref name="a"/> recharge: a Skill, or a Spell (GG-T3668: its recharge comes on top of its Life
+        /// cost), not an item's synthesized ability?</summary>
+        public static bool Recharges(AbilityDef a) => On && a != null && (a.Kind == AbilityKind.Skill || a.Kind == AbilityKind.Spell);
 
         /// <summary>The ticks of charge <paramref name="u"/> holds for <paramref name="a"/>; one it has not charged yet starts
         /// at <see cref="BattleConfig.SkillStartCharge"/> of a full recharge.</summary>

@@ -486,7 +486,7 @@ namespace Convergence.Core.Battle
             if (LifeRules.CostsLife(copy)) // GG-T3646: under the Life rules the echoer, hero or foe, pays the copied spell's Life
             {
                 if (!LifeRules.CanPayLife(copy, caster)) { Callout("not-enough-mana", caster.Id); return; }
-                PayResource(caster, copy);
+                PayLife(caster, copy); // GG-T3668: the echo's own charge was the price of the copy's recharge
             }
             Callout("echo", caster.Id, ("ability", copy.Name));
             Remember(caster, copy, plan.Value.Anchor);
@@ -514,11 +514,18 @@ namespace Convergence.Core.Battle
 
         /// <summary>GG-T3627 (RESOURCE_REWORK decisions 1, 2, 6): a use empties a skill's charge; a spell's Life cost leaves its
         /// caster as the cast starts (never its last Life: castable only when the cost is under current Life) and an interrupted
-        /// cast refunds nothing. A price, not a blow, shown as GiveEssence's is.</summary>
+        /// cast refunds nothing. A price, not a blow, shown as GiveEssence's is. GG-T3668: a spell pays both, its recharge
+        /// and its Life.</summary>
         private void PayResource(Unit caster, AbilityDef a)
         {
             if (caster == null || a == null) return;
-            if (LifeRules.Recharges(a)) { LifeRules.Spend(caster, a); return; }
+            if (LifeRules.Recharges(a)) LifeRules.Spend(caster, a);
+            PayLife(caster, a);
+        }
+
+        /// <summary>GG-T3627: a spell's Life cost leaves <paramref name="caster"/> (the life-price float); nothing for a skill.</summary>
+        private void PayLife(Unit caster, AbilityDef a)
+        {
             int cost = LifeRules.LifeCostHp(a, caster);
             if (cost <= 0) return;
             caster.Hp = Math.Max(1, caster.Hp - cost);

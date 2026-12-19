@@ -67,6 +67,7 @@ namespace Convergence.Tests
             var c = Hero(s, "cleric");
             k.Bar[0] = new AbilitySlot { AbilityId = "bash" };
             c.Bar[0] = new AbilitySlot { AbilityId = "mend" };
+            c.SkillCharge["mend"] = LifeRules.RechargeTicks(s.Content.TryAbility("mend")); // GG-T3668: spells recharge too
             return (s, k, c);
         }
 
@@ -79,6 +80,24 @@ namespace Convergence.Tests
             Assert.That(LifeRules.RechargeSeconds(new AbilityDef { Kind = AbilityKind.Skill, AbilityCurrencyCost = 2 }), Is.EqualTo(105f));
             Assert.That(LifeRules.RechargeSeconds(new AbilityDef { Kind = AbilityKind.Skill, AbilityCurrencyCost = 9 }), Is.EqualTo(135f), "P clamps at 3");
             Assert.That(LifeRules.RechargeSeconds(new AbilityDef { Kind = AbilityKind.Skill, AbilityCurrencyCost = 3, RechargeSeconds = 40f }), Is.EqualTo(40f));
+        }
+
+        [Test]
+        public void A_spell_recharges_on_its_own_dials_and_a_cast_pays_recharge_and_Life()
+        {
+            Assert.That(LifeRules.RechargeSeconds(new AbilityDef { Kind = AbilityKind.Spell, AbilityCurrencyCost = 1 }), Is.EqualTo(90f));
+            Assert.That(LifeRules.RechargeSeconds(new AbilityDef { Kind = AbilityKind.Spell, AbilityCurrencyCost = 3 }), Is.EqualTo(150f));
+            var (s, _, c) = Board();
+            var mend = s.Content.TryAbility("mend");
+            Assert.That(LifeRules.Recharges(mend), Is.True);
+            Assert.That(BattleEngine.GetSlotStatus(s, c.Id, 0), Is.EqualTo(SlotStatus.Ready));
+            int hp = c.Hp, cost = LifeRules.LifeCostHp(mend, c);
+            var ev = Turn(s, new UseSlotCommand { HeroId = c.Id, Slot = 0, Target = c.Pos });
+            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.TargetId == c.Id && d.NoteId == "life-price" && d.Amount == cost), Is.True, "the Life cost is still paid");
+            Assert.That(LifeRules.Charged(c, mend), Is.False, "the cast emptied its recharge");
+            c.Hp = c.MaxHp;
+            Assert.That(BattleEngine.GetSlotStatus(s, c.Id, 0), Is.EqualTo(SlotStatus.Recharging), "full Life does not bring it back: only battle time does");
+            Assert.That(BattleEngine.SlotResource(s, c.Id, 0).Recharge, Is.LessThan(1f));
         }
 
         [Test]

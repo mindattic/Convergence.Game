@@ -29,6 +29,12 @@ namespace Convergence.Core.Battle
         public static float SkillRechargePerTier = 30f;
         /// <summary>Decision 1: the share of its recharge a skill starts each battle with. Turn Lab dial <c>core.recharge-start</c>.</summary>
         public static float SkillStartCharge = 0.5f;
+        /// <summary>GG-T3668: a spell also recharges over battle time, <c>SpellRechargeBase + SpellRechargePerTier x P</c> seconds
+        /// (rounded to 5 s) unless its row sets <see cref="Content.AbilityDef.RechargeSeconds"/>, on top of its Life cost: Life comes
+        /// back from pincers, hits taken and heals, so Life alone never capped a caster. It starts at <see cref="SkillStartCharge"/>
+        /// as a skill does. Turn Lab dials <c>core.spell-recharge-*</c>.</summary>
+        public static float SpellRechargeBase = 60f;
+        public static float SpellRechargePerTier = 30f;
         /// <summary>Decision 2: a spell's Life cost is <c>SpellLifeBase + SpellLifePerTier x P</c> of its caster's max Life unless its
         /// row sets <see cref="Content.AbilityDef.LifeCost"/>. Turn Lab dials <c>core.spell-life-*</c>.</summary>
         public static float SpellLifeBase = 0.10f;

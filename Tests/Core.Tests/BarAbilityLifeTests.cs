@@ -51,7 +51,7 @@ namespace Convergence.Tests
         {
             k.Bar[0] = new AbilitySlot { AbilityId = id };
             var a = s.Content.TryAbility(id);
-            if (a.Kind == AbilityKind.Skill) k.SkillCharge[id] = LifeRules.RechargeTicks(a);
+            if (LifeRules.Recharges(a)) k.SkillCharge[id] = LifeRules.RechargeTicks(a);
             return BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = target });
         }
 

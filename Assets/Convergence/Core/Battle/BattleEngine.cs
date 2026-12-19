@@ -264,15 +264,14 @@ namespace Convergence.Core.Battle
             return SlotStatus.Ready;
         }
 
-        /// <summary>GG-T3627, for the HUD (<c>BattleScreen.SlotCellReady</c>): the slot's skill recharge (0..1, 1 = ready) and
+        /// <summary>GG-T3627, for the HUD (<c>BattleScreen.SlotCellReady</c>): the slot's skill or spell recharge (0..1, 1 = ready) and
         /// its spell's Life cost (0 for anything else). A slot that is neither reads (1, 0).</summary>
         public static (float Recharge, int LifeCost) SlotResource(BattleState s, int heroId, int slot)
         {
             var h = s.UnitById(heroId);
             if (h == null || slot < 0 || slot >= h.Bar.Count || h.Bar[slot].IsEmpty || h.Bar[slot].IsItem) return (1f, 0);
             var a = s.Content?.TryAbility(h.Bar[slot].AbilityId);
-            if (LifeRules.Recharges(a)) return (LifeRules.RechargeFraction(h, a), 0);
-            return (1f, LifeRules.LifeCostHp(a, h));
+            return (LifeRules.Recharges(a) ? LifeRules.RechargeFraction(h, a) : 1f, LifeRules.LifeCostHp(a, h)); // GG-T3668: a spell has both
         }
 
         private static bool NeedsSomethingOnBoard(AbilityDef a) =>

@@ -731,6 +731,11 @@ namespace Convergence.App
             {
                 border = Palette.Mana;
                 lifeCost = BattleEngine.SlotResource(State, hero.Id, i).LifeCost; // GG-T3629: the spell's price in Life
+                if (LifeRules.Recharges(a)) // GG-T3668: a spell's recharge rides the same ring
+                {
+                    sweep = 1f - LifeRules.RechargeFraction(hero, a);
+                    left = Mathf.CeilToInt(LifeRules.SecondsUntilReady(hero, a));
+                }
                 abilityCurrency = LifeRules.CostsLife(a) ? (status == SlotStatus.Ready ? 1f : -1f) : SpellFill(hero, i);
             }
             Ui.SetAbilitySlot(v, Art.AbilityIcon(a) ?? Art.Orb, sweep, left, silenced: silenced, ready: abilityCurrency >= 1f && !silenced, lifeCost: lifeCost);
