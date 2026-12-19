@@ -123,6 +123,7 @@ namespace Convergence.App
             var pitch = Ui.Para($"\"{m.Pitch}\"", sh, "dim");
             pitch.style.flexShrink = 0; pitch.style.minWidth = 0; pitch.style.whiteSpace = WhiteSpace.Normal; // GG-T1897: the full quote wraps to its height, never cut off
             GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, def.Support), "kit-text gold", sh); // GG-T298
+            PassiveChips.Row(C, def, sh, "merc-passives"); // GG-T3267: what the recruit would lend, chips with tap-tips
             int adj = Mercenaries.HaggleAdjust(S, m.Class);
             if (adj != 0) Ui.Caption(adj < 0 ? UiText.Get("merc/haggled-down", ("n", -adj)) : UiText.Get("merc/price-up", ("n", adj)), sh, adj < 0 ? "gold" : "bad");
             if (Mercenaries.Walked(S, m.Class)) { Ui.Para(UiText.Get("merc/walked"), sh, "bad"); return; }

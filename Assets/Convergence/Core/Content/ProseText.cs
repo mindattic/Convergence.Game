@@ -468,7 +468,7 @@ namespace Convergence.Core.Content
             "bonds/tier", "bonds/per-tier", "bonds/top", "bonds/resolve", "bonds/scene", "bonds/next",
             "bonds/cohesion", "bonds/pair", "equip/best-gear-on", "equip/auto", "equip/plan-line", "equip/now",
             "equip/then", "equip/grants", "equip/enchanted", "equip/bag", "equip/remove", "equip/no-fit", "party/active",
-            "party/reserve", "party/hp", "hero/change-look", "hero/hp", "hero/level", "hero/next-xp",
+            "party/reserve", "party/hp", "party/passives", "party/passive-count", "hero/change-look", "hero/hp", "hero/level", "hero/next-xp",
             "hero/skill-points", "hero/base", "hero/talents", "hero/gear", "hero/total", "hero/weapon", "hero/lore",
             "hero/armor-sets", "hero/no-sets", "hero/known", "hero/none-learned", "hero/proficiencies",
             "hero/no-profs",

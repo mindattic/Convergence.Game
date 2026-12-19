@@ -63,6 +63,27 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Party_coverage_counts_each_passive_once_per_hero_in_first_lent_order()
+        {
+            // GG-T3267 (decision 16): "Party passives: Cheer! x1, Whetstone x2".
+            var db = Real;
+            var heroes = db.Classes.Values.Where(d => d.Team == Team.Hero && !d.IsCut && PassiveText.Of(db, d).Count > 0).OrderBy(d => d.Id).ToList();
+            var a = heroes.First();
+            string aId = PassiveText.Of(db, a)[0].Id;
+            var b = heroes.First(d => PassiveText.Of(db, d).All(p => p.Id != aId));
+            var party = new[] { a, b, a, null };
+            var cov = PassiveText.Coverage(db, party);
+            Assert.That(cov[0].Passive.Id, Is.EqualTo(aId), "the order the party first lends them");
+            Assert.That(cov[0].Count, Is.EqualTo(2));
+            Assert.That(cov.Select(x => x.Passive.Id), Is.Unique);
+            Assert.That(cov.Sum(x => x.Count), Is.EqualTo(party.Sum(d => PassiveText.Of(db, d).Select(p => p.Id).Distinct().Count())));
+            Assert.That(PassiveText.Coverage(db, null), Is.Empty);
+            string chip = PassiveText.Count(db, aId, 2);
+            Assert.That(chip, Does.Contain(PassiveText.Name(db, aId)).And.Contain("2").And.Not.Contain("{"));
+            Assert.That(db.Ui("party/passives"), Is.Not.EqualTo(ProseText.Placeholder(ProseText.UiKey + "party/passives")));
+        }
+
+        [Test]
         public void SupportText_Short_floats_the_four_passive_effects()
         {
             var db = Real;

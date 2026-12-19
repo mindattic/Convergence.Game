@@ -46805,6 +46805,34 @@
         "context": "Party card"
       }
     },
+    "ui:party/passive-count": {
+      "key": "ui:party/passive-count",
+      "id": "description-ui-party-passive-count",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cfd376228457b250caea6ba6bc8d01d3a683dae7b687c4ec4ec35e9af236fec2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} x{n}",
+        "context": "Party tab's coverage line: one chip per supporter passive the active party lends, {name} the passive's name and {n} how many heroes in the party lend it (\"Whetstone x2\")"
+      }
+    },
+    "ui:party/passives": {
+      "key": "ui:party/passives",
+      "id": "description-ui-party-passives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1bec61303a15fc3338ea1e3838c575db927c34f85fcbd477e776c277e4b45b31",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Party passives:",
+        "context": "Party tab: the label before the chips summing the supporter passives the active party lends (\"Party passives: Cheer! x1, Whetstone x2\")"
+      }
+    },
     "ui:party/reserve": {
       "key": "ui:party/reserve",
       "id": "description-ui-party-reserve",

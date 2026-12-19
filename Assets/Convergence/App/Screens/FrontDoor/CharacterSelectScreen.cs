@@ -207,6 +207,7 @@ namespace Convergence.App
                 desc.style.whiteSpace = WhiteSpace.Normal;
                 var sup = GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(App.Content, def.Support), "kit-text gold", info); // GG-T298
                 sup.style.whiteSpace = WhiteSpace.Normal; sup.style.marginTop = Space.S8;
+                PassiveChips.Row(App.Content, def, info, "charselect-passives"); // GG-T3267: what this hero lends, chips with tap-tips
                 if (locked.Contains(showId)) Ui.Caption(UiText.Get("charselect/locked-in"), info, "good").style.marginTop = Space.S8;
                 App.StartCoroutine(Tween.SlamIn(row));
             }

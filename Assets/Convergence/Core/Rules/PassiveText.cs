@@ -52,6 +52,31 @@ namespace Convergence.Core.Rules
             return list;
         }
 
+        /// <summary>GG-T3267 (decision 16): the party's coverage, each catalogue passive its heroes lend with how many of
+        /// them lend it ("Cheer! x1, Whetstone x2"), in the order the party first lends them. Null classes and unknown ids
+        /// are skipped; a class naming the same passive twice counts once.</summary>
+        public static List<(PassiveDef Passive, int Count)> Coverage(ContentDb c, IEnumerable<ClassDef> party)
+        {
+            var list = new List<(PassiveDef Passive, int Count)>();
+            if (c == null || party == null) return list;
+            foreach (var d in party)
+            {
+                var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var p in Of(c, d))
+                {
+                    if (!seen.Add(p.Id)) continue;
+                    int i = list.FindIndex(x => string.Equals(x.Passive.Id, p.Id, StringComparison.OrdinalIgnoreCase));
+                    if (i < 0) list.Add((p, 1));
+                    else list[i] = (list[i].Passive, list[i].Count + 1);
+                }
+            }
+            return list;
+        }
+
+        /// <summary>A coverage chip's words ("Whetstone x2"), from <c>ui:party/passive-count</c>.</summary>
+        public static string Count(ContentDb c, string id, int n) =>
+            U(c, "party/passive-count", ("name", Name(c, id)), ("n", n.ToString(CultureInfo.InvariantCulture)));
+
         /// <summary>The first catalogue passive using <paramref name="e"/>, for a float that names only the effect.</summary>
         public static PassiveDef ByEffect(ContentDb c, SupportEffect e) =>
             c?.Passives.Find(p => p?.Support != null && p.Support.Effect == e);

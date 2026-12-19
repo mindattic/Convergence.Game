@@ -22,6 +22,9 @@ namespace Convergence.App
             var list = Ui.ListPanel(body, UiText.Get("party/active", ("n", S.Party.Count), ("max", Progression.MaxPartySize)), out var scroll, "party-list");
             Ui.TopAligned(scroll); // GG-T2417: cards from the top at their own pitch, never capped into the next card
             linked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            // GG-T3267 (epic GG-T3238 decision 16): what the active party lends, summed ("Cheer! x1, Whetstone x2"); the tab
+            // rebuilds on every swap, so the line follows the party.
+            PassiveChips.PartyRow(C, S.Party.Select(C.TryClass).Where(d => d != null), list, "party-passives");
             foreach (var h in S.Party.Select(S.Hero).Where(h => h != null)) HeroCard(list, h, true);
             var reserve = S.Roster.Where(h => !S.Party.Contains(h.ClassId)).OrderBy(h => h.ClassId).ToList();
             if (reserve.Count > 0)

@@ -1907,6 +1907,8 @@ UI_LINES = (
     "party/active",
     "party/reserve",
     "party/hp",
+    "party/passives",
+    "party/passive-count",
     "hero/change-look",
     "hero/hp",
     "hero/level",
