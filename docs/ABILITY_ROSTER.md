@@ -1560,3 +1560,119 @@ Retired from this hero: `quicken`, `war_cry`, `silence`, `regen`, `rejuvenate`, 
 | 4 | `warden_lantern` | seed | C2 | Charges and ailments on everyone near: allies in a wide diamond Warded and cleansed | Slot 4: party ward |
 
 Retired from this hero: `taunt`, `shield_bash`, `shove`, `antidote`, `aegisguard_hands_of_mercy`.
+
+## 6. Totals
+
+GG-T3550 (GG-T3511). Numbers from `python tools/ability_roster_check.py` (exits 0): 70 heroes,
+280 rows, 280 unique ids: 152 seed, 127 new, 1 re-homed (`sundering_blow`).
+
+### 6.1 New and re-homed actives per batch
+
+These are the ids the apply tickets author in `abilities.json` (Prose names and text, numbers set in
+a test room). Code in brackets.
+
+- **5.1, GG-T3512 (17 new + 1 re-homed):** `alchemist_firebomb` C3, `assassain_venom_edge` C9,
+  `barbarian_hurl_axe` C14, `basher_home_run` C12, `sundering_blow` C11 (re-homed), `basher_ground_pound`
+  C10, `blackninja_shuriken` C14, `blackninja_shadow_stitch` C10, `blackwitch_unravel` C8,
+  `bluelion_pounce` C13, `bluelion_thunder_roar` C5, `blueninja_water_shuriken` C14,
+  `blueninja_flash_freeze` C4, `blueninja_thunderclap` C5, `bruiser_haymaker` S3, `bruiser_bearhug`
+  C15, `chromaninja_crimson_flash` C3, `chromaninja_radiant_star` C6.
+- **5.2, GG-T3513 (18):** `cleric_turn_undead` C6, `courier_slingshot` C14, `courier_care_package` C1,
+  `darktemplar_umbral_blade` C7, `darktemplar_unmake` C11, `defender_aegis_flare` C6,
+  `defender_intercept` C16, `dervish_flame_dance` C3, `dervish_sandstorm` C17, `doctor_toxin` C9,
+  `doctor_resuscitate` S1, `drifter_thundersnow` C5, `duelist_open_guard` C11, `duelist_disarm` C10,
+  `engineer_shield_projector` C2, `engineer_foam_sprayer` C13, `fencer_bind_blade` C11,
+  `fencer_needle_point` C8.
+- **5.3, GG-T3514 (19):** `fighter_stagger_blow` C10, `fighter_pommel_crack` C11, `fighter_sand_toss`
+  C17, `greenninja_venom_needle` C14, `greenninja_antivenom` C1, `harbinger_eclipse` C17,
+  `jadeknight_tether` C16, `jadeknight_jade_cleaver` C11, `knight_javelin` C14, `lancer_skewer` C11,
+  `lancer_storm_lance` C5, `machinist_tesla_coil` C5, `martialartist_sweep_kick` C12,
+  `martialartist_eye_jab` C17, `martialartist_ki_strike` C8, `monk_radiant_palm` C6,
+  `monk_quieting_palm` C10, `myrmidon_phalanx_strike` C10, `myrmidon_spear_cast` C14.
+- **5.4, GG-T3515 (22):** `nighthunter_hamstring` C15, `nighthunter_shadow_shot` C7,
+  `odachi_bleeding_cut` C9, `odachi_moonless_draw` C7, `operative_cryo_mine` C4, `paladin_holy_smite`
+  C6, `paladin_steadfast_oath` C2, `pandagirl_snowball` C4, `pandagirl_tea_ceremony` C1,
+  `pandagirl_avalanche` C4, `prizefighter_call_out` C16, `prizefighter_cover_up` C2, `pugilist_hook`
+  C11, `pugilist_counter` C10, `pugilist_uppercut` C12, `raider_bola` C15, `raider_torch` C3,
+  `raider_strip` C11, `redmage_dispel` C11, `redninja_cinder_star` C14, `redninja_ember_vault` C13,
+  `redninja_flash_powder` C10.
+- **5.5, GG-T3516 (20):** `ripper_gut` C9, `ripper_hobble` C15, `ritualist_soul_siphon` S2,
+  `ritualist_binding_circle` C10, `ronin_iaido` C10, `ronin_drifting_step` C13, `ronin_unbroken_stance`
+  C2, `sage_hallowed_word` C6, `sellsword_bodyguard` C16, `sellsword_dirty_blade` C9,
+  `sellsword_crossbow_bolt` C10, `shieldmaiden_hymn` C2, `shieldmaiden_dawn_spear` C6,
+  `sister_sanctuary` C2, `sister_holy_light` C6, `slasher_open_vein` C9, `slasher_brow_cut` C17,
+  `speedster_static_dash` C5, `streetfighter_shakedown` S2, `streetfighter_low_blow` C10.
+- **5.6, GG-T3517 (17):** `striker_arc_strike` C8, `striker_thunder_kick` C5, `swordmaster_winter_cut`
+  C4, `swordmaster_spirit_blade` C8, `tank_crushing_blow` C11, `technician_cryo_spray` C4,
+  `technician_phase_beam` C8, `thief_slip_away` C13, `thief_venom_dart` C9, `tinkerer_freeze_ray` C4,
+  `tinkerer_flame_jet` C3, `vampire_mist_form` C13, `warchief_firebrand` C3, `whiteninja_snow_veil`
+  C4, `whiteninja_moon_slash` C8, `whitewitch_pale_fire` C8, `whitewitch_blizzard` C4.
+- **5.7, GG-T3518 (14):** `wildchild_pollen_cloud` C17, `wildchild_stormcall` C5,
+  `yellowninja_flash_bomb` C17, `yellowninja_thunder_fang` C5, `hexsniper_hex_round` C7,
+  `hexstalker_dawn_arrow` C6, `monstertamer_venom_fang` C9, `monstertamer_shadow_hound` C7,
+  `druidbrawler_spore_slam` C17, `druidbrawler_barkskin` C2, `druidbrawler_sun_fist` C6,
+  `herald_dazzle` C17, `herald_clarion` C6, `tactician_smoke_signal` C17.
+
+### 6.2 Actives retired from heroes
+
+31 actives that sit on a hero today and are in no hero's four. They stay in `abilities.json`;
+enemies keep any they use. Section 3's 22: `cross_hit`, `shadowstep_fade_step`,
+`shadowstep_vanishing_cut`, `charge_fireball`, `berserker_lastmanswinging`,
+`skirmishmenders_guardiansrush`, `aegisguard_sacred_challenge`, `aegiswardens_sanctuaryrite`,
+`ranged_calledshot`, `skirmishmenders_flowingcurrent`, `tempoweave_shortcut`, `brawler_second_wind`,
+`duelist_riposte_thrust`, `fieldcaster_resupplydrone`, `hexmenders_mirrorcurse`,
+`hexmenders_thornedhex`, `juggernaut_unstoppable_momentum`, `opportunist_chain_the_opening`,
+`primalpack_rally`, `spellblade_followthrough`, `spellblade_quickstrike`, `warlord_rally_point`.
+Dropped by the batches (9): `barbarian_reckless`, `guard_stance`, `engineer_overclock` (5.1-5.2,
+per-hero uniques), `combobrawler_openingjab`, `raider_plunder` (5.4), `sister_benediction`,
+`aetherist_aetherpour` (5.5), `thief_snatch` (5.6), `echo_encore` (5.7).
+
+### 6.3 Final owner counts
+
+Hero owners per code: C1 14, C2 14, C3 10, C4 11, C5 11, C6 12, C7 12, C8 11, C9 12, C10 18,
+C11 17, C12 17, C13 13, C14 14, C15 23, C16 14, C17 16; S1 11, S2 6, S3 10. Rules 1-4 hold for every
+hero; every C-code has at least ten owners and every element (C3-C8) at least ten. All 17 threat-map
+codes are owned by at least three heroes. Section 3's thin elements (C3-C6, C8: 1-3 owners) ended at
+10-12 each; the crowded end is C15 (23, six of them seeds) and C10 (18).
+
+### 6.4 Threat coverage by family
+
+The checker names 86 enemy families in section 2's Answers column; 59 are named by three or more
+heroes' Answers cells. The other 27 (0 heroes: `arkgravenaga`, `corpse`, `ashfelltyrant`,
+`holdmarksman`, `cathedralcolossus`, `spireburrower`, `pitlurker`, `reaper`, `spireshover`; 1-2:
+`sandmaw`, `marshshambler`, `gravestone`, `bonepile`, `nagaegg`, `collector`, `gloommender`,
+`mockingecho`, `mannequin`, `techgremlin`, `purpleprototype`, `chainwarden`, `hookthrower`,
+`holdwright`, `bloatdrowner`, `swampmistress`, `goblinthug`, `heartwoodcolossus`) are mostly
+answered through tag-named cells (Plated, Tech, Undead, Caster, Berserker) rather than by name. The
+per-family verdict against their Content traits is split to GG-T3560 (GG-T3550 hit its
+work-unit budget); `nagaegg` and `mockingecho` are already the known gap 8 (GG-T3533).
+
+### 6.5 Engine checks for the apply tickets
+
+No batch needs a new engine effect; every row is built from fields `abilities.json` already resolves.
+What each apply ticket confirms in a test room (if one fails, the active is reshaped from existing
+fields or filed then, part-of GG-T3499):
+
+- **GG-T3512 / GG-T3513 (5.1-5.2):** `OnlyVsTag` on an `AllEnemies` shape (`cleric_turn_undead`);
+  `SwapsPlaces` + `AllyOnly` + `MaxRange` 3 (`defender_intercept`); `Vaults` on a non-Lancer
+  (`bluelion_pounce`); `CastStagger` from an ordinary Skill; `Revives` on a Spell
+  (`doctor_resuscitate`).
+- **GG-T3514 (5.3):** none beyond existing pairings.
+- **GG-T3515 (5.4):** `SwipeBoon.Can` honours `MaxRange` for `redmage_dispel` (one condition; today it
+  allows only adjacent targets); `Vaults` on `redninja_ember_vault`; `steadfast` from an ally-pick
+  Spell; `poisoned` from a Physical Skill (`odachi_bleeding_cut`).
+- **GG-T3516 (5.5):** add `RemovesDebuffs` to `skirmishmenders_coveringwithdrawal`; `steadfast` on
+  Self (`ronin_unbroken_stance`) and on an Auto Cross of allies (`shieldmaiden_hymn`);
+  `speedster_afterimage` decoy draws attacks (else recode C13); `streetfighter_shakedown` card reads
+  apart from `steal`.
+- **GG-T3517 (5.6):** `IsTeleport` on `thief_slip_away` and `vampire_mist_form`; PickDirection Row on
+  `tinkerer_flame_jet` and `technician_cryo_spray`; add `war_cry` to the Warchief; `marked` from an
+  Arcane melee Skill (`striker_arc_strike`); `frozen` from a ranged Spell (`tinkerer_freeze_ray`).
+- **GG-T3518 (5.7):** `RemovesDebuffs` on `herald_lifegift` (heal Skill with LifeCost); `blinded`
+  from a Holy Spell (`herald_dazzle`) and a damage-free PickTile Skill (`tactician_smoke_signal`);
+  `ward` on Self from a Skill (`druidbrawler_barkskin`).
+
+**New engine tickets: none filed.** The one candidate, ranged `StealsBoon`, is a single condition in
+GG-T3515 and otherwise falls under GG-T3527 (boon strip). Grounding fliers is GG-T3526, wards vs
+true-wound charges GG-T3528, egg healers and commanders GG-T3533, burrowing GG-T3534 (its hero half is
+answered by `hexstalker_flare_shot`'s `RevealTiles`, noted on the ticket).
