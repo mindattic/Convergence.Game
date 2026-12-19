@@ -17,8 +17,7 @@ namespace Convergence.App
     /// never moves, slides or selects. The select-then-Info pick it replaces (GG-T2431) is retired. The hero-turn clock
     /// holds while Info mode is on (§2.0 "looking is free") and <see cref="CanCommand"/> stays false, the modal included.
     /// Closing the modal keeps Info mode on so the next tile can be read straight away; only the magnifier (or Abilities,
-    /// GUARD) turns it off. Until GG-T3504..3506 fill it in, the modal shows the first thing found on the tile (the actor,
-    /// else the ground thing) or, on a blank tile, its terrain.
+    /// GUARD) turns it off. The modal lists the tile's actor, then its ground things, then its terrain (GG-T3504, GG-T3505).
     /// </summary>
     public sealed partial class BattleScreen
     {
@@ -31,9 +30,6 @@ namespace Convergence.App
 
         /// <summary>Info mode is on (the magnifier is lit): a board tap reads the tile and never acts.</summary>
         public bool InfoMode => examining;
-
-        private TimelineEntry HazardAt(Coord tile) =>
-            State.Timeline.FirstOrDefault(e => e.Kind == TimelineKind.Hazard && e.HazardTiles != null && e.HazardTiles.Contains(tile));
 
         /// <summary>GG-T3503: the one entry point for an Info-mode tile tap. Reads the tile into the description panel (the
         /// coach's steps wait on that, <see cref="ExamineTile"/>) and, outside a coach's steps, opens the tile's modal.
@@ -74,16 +70,15 @@ namespace Convergence.App
             };
         }
 
-        /// <summary>GG-T3504: the tile's sections in the owner's order. 1, the actor (<see cref="ActorSection"/>); 2, the ground
-        /// things; 3, the terrain. GG-T3505 replaces <see cref="GroundSection"/> with the ordered list of traps, shards,
-        /// pickups and marks and makes the terrain section always last; until then the ground section is the first ground
-        /// thing found and the terrain shows only on a tile with nothing else.</summary>
+        /// <summary>GG-T3504/GG-T3505: the tile's sections in the owner's order. 1, the actor (<see cref="ActorSection"/>);
+        /// 2, every ground thing on it (<see cref="GroundSections"/>); 3, its terrain, always last (<see cref="TerrainCard"/>).</summary>
         private List<Func<VisualElement, bool>> TileInfoSections(Coord tile)
         {
             var list = new List<Func<VisualElement, bool>>();
             if (ActorSection(tile) is Func<VisualElement, bool> actor) list.Add(actor);
-            if (GroundSection(tile) is Func<VisualElement, bool> ground) list.Add(ground);
-            if (list.Count == 0) list.Add(b => TerrainCard(b, tile));
+            list.AddRange(GroundSections(tile));
+            bool blank = list.Count == 0;
+            list.Add(b => TerrainCard(b, tile, blank));
             return list;
         }
 
@@ -95,27 +90,31 @@ namespace Convergence.App
             return b => State.UnitById(id) is Unit x && x.Alive && InfoUnitCard(b, x);
         }
 
-        /// <summary>Sections 2 (placeholder until GG-T3505): a pickup, the Power Amplifier, a Somnolith shard, a queued hazard
-        /// aimed at the tile or a visible region mark, the first found; null when the ground is bare.</summary>
-        private Func<VisualElement, bool> GroundSection(Coord tile)
+        /// <summary>Section 2 (GG-T3505): every ground thing on the tile, each its own block, in the owner's order: queued
+        /// hazards aimed at it (each one), then a Somnolith shard, then a pickup and the Power Amplifier, then a visible region
+        /// mark. Empty when the ground is bare. Each card reuses its hold card's copy (rule, time or actions left).</summary>
+        private List<Func<VisualElement, bool>> GroundSections(Coord tile)
         {
-            if (State.PickupAt(tile) is Pickup p) return b => PickupCard(b, p);
-            if (State.Amplifier == tile) return AmpCard;
-            if (State.Shards.FirstOrDefault(x => x.At == tile) is Shard sh)
+            var list = new List<Func<VisualElement, bool>>();
+            foreach (var he in State.Timeline.Where(e => e.Kind == TimelineKind.Hazard && e.HazardTiles != null && e.HazardTiles.Contains(tile)).ToList())
+                list.Add(b => BuildHazardCard(b, he));
+            foreach (var sh in State.Shards.Where(x => x.At == tile).ToList())
             {
                 var term = App.Content.TryTerm(sh.Landed ? "somnolith_shard" : "shard_telegraph");
-                if (term != null) return b => InspectCard.Term(b, term);
+                if (term != null) list.Add(b => InspectCard.Term(b, term));
             }
-            if (HazardAt(tile) is TimelineEntry he) return b => BuildHazardCard(b, he);
+            if (State.PickupAt(tile) is Pickup p) list.Add(b => PickupCard(b, p));
+            if (State.Amplifier == tile) list.Add(AmpCard);
             var mark = State.Region?.At(tile);
-            if (RegionBoard.Sees(mark, Team.Hero)) return b => MarkCard(b, mark);
-            return null;
+            if (RegionBoard.Sees(mark, Team.Hero)) list.Add(b => MarkCard(b, mark));
+            return list;
         }
 
-        /// <summary>A blank tile: its terrain's name (ui:terrain/&lt;id&gt;) and the empty-tile line.</summary>
-        private bool TerrainCard(VisualElement body, Coord tile) =>
+        /// <summary>Section 3, always last: the tile's terrain named from Prose (ui:terrain/&lt;id&gt; through the one lookup,
+        /// <see cref="Convergence.Core.Battle.Terrain.Name"/>); a blank tile adds the empty-tile line.</summary>
+        private bool TerrainCard(VisualElement body, Coord tile, bool blank) =>
             InspectCard.Explain(body, null, Convergence.Core.Battle.Terrain.Name(App.Content, State.TerrainAt(tile)), UiText.Get("inspect/terrain"), Palette.Info,
-                UiText.Get("inspect/empty-tile"), Enumerable.Empty<string>());
+                blank ? UiText.Get("inspect/empty-tile") : null, Enumerable.Empty<string>());
 
         /// <summary>Opens the Info modal on <paramref name="tile"/>; false when it can't (one is already up, or nothing built).</summary>
         private bool OpenTileModal(Coord tile)
@@ -190,6 +189,8 @@ namespace Convergence.App
         private string LearnHint(ClassDef d, int tier)
         {
             int defeated = App.Save?.Bestiary != null && App.Save.Bestiary.TryGetValue(d.Id, out var e) ? Math.Max(0, e.Defeated) : 0;
+            // GG-T3506 follow-up: this battle's kills count too (the save takes them at the battle's end), as Knowledge does.
+            if (State?.Results?.Kills != null && State.Results.Kills.TryGetValue(d.Id, out var now)) defeated += Math.Max(0, now);
             return UiText.Get("bestiary/hint", ("n", Math.Max(1, BestiaryKnowledge.DefeatsFor(tier) - defeated)), ("what", BestiaryKnowledge.Label(App.Content, tier)));
         }
 
