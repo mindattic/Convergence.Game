@@ -1,3 +1,35 @@
+# iPhone retake (GG-T3573, 2026-12-19)
+
+Fresh captures after TapTarget.Margin and the scroll paging (GG-T2147/GG-T2155), on a Windows dev player built at 06:14
+from main at `026ce962`. Done so far: **iphone15pro** and **iphone16e** (60 screens each, pages included, 0 errors). The
+other six shapes (iphone13mini, iphone14plus, iphone15promax, iphone17pro, iphone17promax, iphoneair) are the split
+follow-up ticket. The older 41-screen tables below are kept for comparison.
+
+| device | shape | screens | errors | overflow | clipped | overlap | offStage | underCutout | topInset | homeIndicator | targetsUnder44pt | contrastFails | contrastUnderCutout | coveredText | deadSpace | misaligned | layoutOverlap | duplicates |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| iphone15pro | iphone-island-393 | 60 | 0 | 6 (3) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 118 (60) | 0 (0) | 0 (0) | 29 (15) | 0 (0) | 810 (24) | 28 (18) | 82 (18) | 67 (7) | 0 (0) |
+| iphone16e | iphone-notch-390 | 60 | 0 | 1 (1) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 118 (60) | 0 (0) | 0 (0) | 27 (16) | 0 (0) | 923 (25) | 29 (18) | 97 (20) | 65 (7) | 0 (0) |
+
+What it says:
+
+- **Fixed since the old baseline:** homeIndicator 52-53 -> 0 (paging measures each viewport on its own, so scroll rows
+  past the fold no longer count) and targetsUnder44pt 7 / 4 -> 0 (TapTarget.Margin). Still nothing under the island or
+  notch.
+- **topInset is dev-only:** every hit is the feedback `Note` button (App/Dev/FeedbackNotes.cs) and the `DEV` badge
+  (App/Dev/DevOptions.cs), drawn only in dev builds. Not a release problem; their contrast misses (`Note`, 3.0-4.4) are
+  the same.
+- **overflow:** `components` (the dev component gallery) only on the 16e. The 15 Pro's battle / battle-boss hits
+  (ability descriptions at 0 height, the hint line at 908 > 717) are on hidden, collapsed elements and did not recur
+  on the 16e; not a visible problem in the shots.
+- **Real contrast findings:** the hub's party `Lv 20` labels and gold readout sit unplated on the hub backdrop at about
+  2.5 (hub, and the toast/confirm overlays over it); the battle timeline's `BOSS` tag (#db66ff, 10 pt) at 2.6-2.7;
+  near misses at 4.1-4.4 for the dialogue speaker nameplate (white on #637aa9) and the region list's `Unexplored`.
+  Not findings: the alchemy/enchant header subtitle (sampled mid marquee blink) and the equip list's dimmed unowned rows
+  and the gallery's `Pressed` swatch.
+- **coveredText / deadSpace / misaligned / layoutOverlap** are new uilayout measures with no old numbers to compare.
+  Spot checks show scroll rows clipped by their viewport, marquee lines wider than their box and the Inspect card over its
+  host (intended); they need a per-rule review before they are treated as kit bugs.
+
 # iPhone baseline (GG-T2029)
 
 Every screen `tools/uiaudit.py` walks (41: the StartScreens ids, the two results screens and the seven scenario spots),
