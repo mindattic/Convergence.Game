@@ -288,7 +288,6 @@ namespace Convergence.BalanceSim
                 if (h == null) continue;
                 Progression.RaiseTo(c, h, level);
                 h.VariantPending = false;
-                if (hd.Weapon != null && c.TryItem(hd.Weapon) is ItemDef weapon) { h.WeaponId = weapon.Id; h.WeaponDurability = weapon.Durability; } // GG-T3641 moves the attack line onto Gloves
                 var set = hd.ArmorSet != null && c.ArmorSets.TryGetValue(hd.ArmorSet, out var a) ? a : null;
                 foreach (var piece in set?.Pieces ?? new List<string>())
                 {

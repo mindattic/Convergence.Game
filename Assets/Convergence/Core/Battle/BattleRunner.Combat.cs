@@ -719,6 +719,7 @@ namespace Convergence.Core.Battle
                 if (armor != null) Callout("item-broken", hero.Id, ("item", armor.Name)); else Callout("armor-broken", hero.Id);
                 RecordBroken(S.Results.BrokenArmors, hero.Def.Id, piece.ItemId);
                 hero.Gear.Remove(slot);
+                if (hero.WeaponId == piece.ItemId) { hero.WeaponId = null; hero.WeaponPower = 0f; hero.WeaponMastery = 1f; } // GG-T3641: broken Gloves take the attack line with them
                 // GG-T182: a broken piece no longer counts toward its set, so any tier it was holding up goes too.
                 var set = C.TryArmorSetOf(piece.ItemId);
                 if (set != null && ResolveSetBonuses(hero).Count > 0) Callout("set-bonus-lost", hero.Id, ("set", set.Name));

@@ -368,15 +368,15 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Cru");
             var h = s.Hero(s.Party[0]);
-            var sword = c.Items.Values.First(i => i.Type == ItemType.Equipment && i.Slot == EquipmentSlot.Weapon && i.Durability > 3);
-            s.AddItem(sword.Id, 1);
-            h.WeaponId = sword.Id; h.WeaponDurability = sword.Durability; // GG-T3641: gear no longer equips a weapon; the wear mechanics still run
-            int full = h.WeaponDurability;
+            var gloves = c.Items.Values.First(i => i.Type == ItemType.Equipment && i.Slot == EquipmentSlot.Gloves && i.Durability > 3 && Equipment.Fits(c, h, i, EquipmentSlot.Gloves));
+            s.AddItem(gloves.Id, 1);
+            Assert.That(Equipment.Equip(c, s, h, EquipmentSlot.Gloves, gloves.Id).Ok, Is.True);
+            int full = h.Armor[EquipmentSlot.Gloves].Durability;
             var b = Ended(c, s, BattlePhase.Defeat, 1, 0, 0, "healing_potion");
-            b.Units.First(u => u.IsHero && u.Def.Id == h.ClassId).WeaponDurability = full - 2;
+            b.Units.First(u => u.IsHero && u.Def.Id == h.ClassId).Gear[EquipmentSlot.Gloves].Durability = full - 2;
             BattleFactory.Commit(c, s, b);
-            Assert.That(h.WeaponDurability, Is.EqualTo(full - 2));
-            Assert.That(h.WeaponId, Is.EqualTo(sword.Id));
+            Assert.That(h.Armor[EquipmentSlot.Gloves].Durability, Is.EqualTo(full - 2));
+            Assert.That(h.Armor[EquipmentSlot.Gloves].ItemId, Is.EqualTo(gloves.Id));
         }
 
         /// <summary>Bot soak: the bot fights whole Crucible runs end to end through the real Meta path (prepare →

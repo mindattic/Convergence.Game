@@ -117,6 +117,23 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
      `SaveSync.ReturnRetiredGear` unequips retired-slot gear into the bag on every load (idempotent, never throws, no
      version bump). *Interim:* until Gloves carry the attack line (split task), a hero's blow is Strength plus unarmed
      power only.
+   - **Landed (GG-T3641, Gloves carry the attack line):** `BattleFactory.SpecFor` no longer passes a weapon; in
+     `SpawnHero` the worn Gloves become the hero's attack item (`Unit.WeaponId`), so their `BaseDamage` x mastery is the
+     blow's power, their `WeaponType` its strikes, and their on-hit buff, lifesteal and adjacent-ally ward ride the
+     pincer as a weapon's did. Stats, resistances and set count stay on the armor path (no double count).
+     - *Wear:* Gloves wear and break as armor only (one durability per landed enemy hit, written back to `h.Armor`);
+       per-pincer weapon wear and the shatter blow are dropped for Gloves. When Gloves break mid-battle the attack line
+       goes with them. *Why:* one wear rule per piece; a second per-pincer count would break Gloves twice as fast.
+     - *Element:* nothing to move; a weapon's `DamageType` never fed the pincer blow.
+     - *Unarmed classes* (Unarmed Mastery) keep fighting bare-handed: their Gloves stay armor only and they keep
+       `UnarmedPower`, so their blows are unchanged.
+     - *Content:* each tier's Gloves gain `BaseDamage` = the median Strength of that rarity's Strength-bearing weapons
+       (weapons have `BaseDamage` 0; their attack is Strength): Common 4 (89 weapons), Uncommon 4 (198), Rare 5 (180),
+       Epic 7 (154), Legendary 8 (129); all 24 Gloves rows. `WeaponType` stays empty (1 strike, the typical weapon) and no
+       Gloves get a passive yet (most weapons had none); both are now read from Gloves if content adds them.
+     - *No Gloves:* a hero fights at class stats plus unarmed power, as a new hero did before the first forge; starter
+       kits stay as they are (GG-T3643 owns them) since the Forge's first lesson now makes an armor piece.
+     - Engine-level `HeroSpec.WeaponId` still loads a weapon (tests and old recordings), and then Gloves stay armor only.
    - **Landed (GG-T3642, weapon-only mechanics):** each one moved to Gloves or dropped.
      - *WeaponClass proficiency:* dropped. `Equipment.ProficiencyGate` gates armor weight only; `ClassDef.WeaponProficiencies`,
        `Progression.EffectiveWeaponProficiencies` and the Martial/Arcane unlock passives stay as data, unread by the game.

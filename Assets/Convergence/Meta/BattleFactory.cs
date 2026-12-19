@@ -16,9 +16,7 @@ namespace Convergence.Meta
             var spec = new HeroSpec
             {
                 ClassId = h.ClassId, Level = Progression.Level(h), Hp = h.Hp,
-                WeaponId = h.WeaponId, WeaponDurability = h.WeaponDurability, WeaponMastery = h.WeaponMastery,
             };
-            if (h.WeaponId != null) spec.EquippedItemIds.Add(h.WeaponId);
             foreach (var kv in h.Armor)
             {
                 if (kv.Value?.ItemId == null) continue;

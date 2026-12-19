@@ -7128,7 +7128,7 @@
     "MaxStack": 1,
     "Durability": 85,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 1,
       "Vitality": 0,
@@ -7158,7 +7158,7 @@
     "MaxStack": 1,
     "Durability": 150,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 2,
       "Vitality": 1,
@@ -7187,7 +7187,7 @@
     "MaxStack": 1,
     "Durability": 230,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 5,
     "Stats": {
       "Strength": 3,
       "Vitality": 2,
@@ -7216,7 +7216,7 @@
     "MaxStack": 1,
     "Durability": 280,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 7,
     "Stats": {
       "Strength": 0,
       "Vitality": 0,
@@ -33853,7 +33853,7 @@
     "MaxStack": 1,
     "Durability": 65,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 0,
       "Vitality": 0,
@@ -34002,7 +34002,7 @@
     "MaxStack": 1,
     "Durability": 105,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 1,
       "Vitality": 1,
@@ -34148,7 +34148,7 @@
     "MaxStack": 1,
     "Durability": 70,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 0,
       "Vitality": 0,
@@ -34294,7 +34294,7 @@
     "MaxStack": 1,
     "Durability": 115,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 2,
       "Vitality": 1,
@@ -34440,7 +34440,7 @@
     "MaxStack": 1,
     "Durability": 75,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 0,
       "Vitality": 0,
@@ -34585,7 +34585,7 @@
     "MaxStack": 1,
     "Durability": 195,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 0,
       "Vitality": 5,
@@ -34730,7 +34730,7 @@
     "MaxStack": 1,
     "Durability": 130,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 0,
       "Vitality": 0,
@@ -34875,7 +34875,7 @@
     "MaxStack": 1,
     "Durability": 85,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 0,
       "Vitality": 2,
@@ -35020,7 +35020,7 @@
     "MaxStack": 1,
     "Durability": 85,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 4,
     "Stats": {
       "Strength": 0,
       "Vitality": 0,
@@ -35165,7 +35165,7 @@
     "MaxStack": 1,
     "Durability": 140,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 5,
     "Stats": {
       "Strength": 0,
       "Vitality": 4,
@@ -35310,7 +35310,7 @@
     "MaxStack": 1,
     "Durability": 230,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 5,
     "Stats": {
       "Strength": 2,
       "Vitality": 5,
@@ -35455,7 +35455,7 @@
     "MaxStack": 1,
     "Durability": 240,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 5,
     "Stats": {
       "Strength": 0,
       "Vitality": 8,
@@ -35600,7 +35600,7 @@
     "MaxStack": 1,
     "Durability": 250,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 5,
     "Stats": {
       "Strength": 5,
       "Vitality": 3,
@@ -35745,7 +35745,7 @@
     "MaxStack": 1,
     "Durability": 160,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 5,
     "Stats": {
       "Strength": 5,
       "Vitality": 0,
@@ -35890,7 +35890,7 @@
     "MaxStack": 1,
     "Durability": 260,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 5,
     "Stats": {
       "Strength": 0,
       "Vitality": 9,
@@ -36035,7 +36035,7 @@
     "MaxStack": 1,
     "Durability": 110,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 7,
     "Stats": {
       "Strength": 0,
       "Vitality": 0,
@@ -36180,7 +36180,7 @@
     "MaxStack": 1,
     "Durability": 285,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 7,
     "Stats": {
       "Strength": 0,
       "Vitality": 7,
@@ -36325,7 +36325,7 @@
     "MaxStack": 1,
     "Durability": 120,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 7,
     "Stats": {
       "Strength": 0,
       "Vitality": 0,
@@ -36470,7 +36470,7 @@
     "MaxStack": 1,
     "Durability": 195,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 8,
     "Stats": {
       "Strength": 7,
       "Vitality": 4,
@@ -36615,7 +36615,7 @@
     "MaxStack": 1,
     "Durability": 340,
     "BaseHealing": 0,
-    "BaseDamage": 0,
+    "BaseDamage": 8,
     "Stats": {
       "Strength": 10,
       "Vitality": 5,

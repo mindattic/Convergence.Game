@@ -156,6 +156,15 @@ namespace Convergence.Core.Battle
                     Enchant = piece.Enchant,
                 };
             }
+            if (weapon == null && !Formulas.HasUnarmedMastery(def) && u.Gear.TryGetValue(EquipmentSlot.Gloves, out var gloves))
+            {
+                // GG-T3641 (RESOURCE_REWORK 9): no weapon slot, so the worn Gloves carry the attack line (power, strikes,
+                // on-hit buff, lifesteal, ward). They wear and break as armor only, never per pincer, and the bonuses are already in.
+                u.WeaponId = gloves.ItemId;
+                u.WeaponMastery = gloves.Mastery;
+                u.WeaponPower = C.TryItem(gloves.ItemId).BaseDamage * gloves.Mastery;
+                u.WeaponDurability = 0;
+            }
             ResolveSetBonuses(u);
             foreach (var b in u.SetBonuses)
             {
