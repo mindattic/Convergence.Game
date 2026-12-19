@@ -37,7 +37,7 @@ namespace Convergence.App
             if (topic != null)
             {
                 bool fresh = !S.SeenDialogues.Contains(topic.Id);
-                var row = Ui.MenuRow(topic.Title ?? "Talk", fresh ? "New!" : "", () => App.Router.Push(new DialogueScreen(topic, hero, null)), list);
+                var row = Ui.MenuRow(topic.Title ?? "Talk", fresh ? UiText.Get("talk/new") : "", () => App.Router.Push(new DialogueScreen(topic, hero, null)), list);
                 row.name = "talk-topic";
                 var icon = row.KindIcon(RowKind.Talk);
                 if (fresh)
@@ -61,7 +61,7 @@ namespace Convergence.App
             bool trust = t.Kind == DialogueTriggerKind.Trust;
             string pair = $"{c.ClassName(b.With)} and {c.ClassName(b.Other)}";
             string title = generic ? (b.Def.Title != null ? $"{pair}: {b.Def.Title}" : pair) : b.Def.Title ?? (trust ? "A word alone" : pair);
-            string value = b.Unlocked ? "New!" : $"{(trust ? "Trust" : "Cohesion")} {t.Level} needed";
+            string value = b.Unlocked ? UiText.Get("talk/new") : $"{(trust ? "Trust" : "Cohesion")} {t.Level} needed";
             var row = Ui.MenuRow(title, value, () => App.Router.Push(DialogueScreen.ForRunner(b.Begin(c, App.Save), null)), list, null, b.Unlocked);
             row.name = "talk-scene-" + b.Def.Id + (generic ? "-" + Bonds.PairKey(b.With, b.Other) : "");
             RowIcon.Badge(trust && hero != null ? row.KindIcon(RowKind.Hero, DialogueScreen.HasPortrait(hero) ? hero : null) : row.KindIcon(RowKind.Talk),
