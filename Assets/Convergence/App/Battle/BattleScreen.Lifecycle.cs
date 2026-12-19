@@ -116,13 +116,13 @@ namespace Convergence.App
                 // Every battle is tagged with the dial and the multipliers it applied (§22.9, GG-T309).
                 var diff = DifficultyTable.At(setup.Difficulty);
                 GameTelemetry.Begin(setup.Seed, Application.version, // GG-T548: a writable folder on every platform, never throws
-                    new TelemetryData
+                    BalanceTelemetry.AddTags(new TelemetryData // GG-T3088: plus the balance tags (product, build, source, run...)
                     {
-                        ["stage"] = State.Stage.Id, ["source"] = "player",
+                        ["stage"] = State.Stage.Id,
                         ["difficulty"] = setup.Difficulty,
                         ["diffEnemyHp"] = diff.EnemyHp, ["diffEnemyDamage"] = diff.EnemyDamage, ["diffEnemyLevel"] = diff.EnemyLevelOffset,
                         ["diffRewardGold"] = diff.RewardGold, ["diffRewardXp"] = diff.RewardXp, ["diffItemDropRate"] = diff.DropChance,
-                    });
+                    }, "battle"));
                 BeginEncounterTelemetry(setup, initial, diff); // GG-T59
             }
 
