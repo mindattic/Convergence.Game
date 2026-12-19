@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- GG-T3089: the headless balance simulator (docs/BALANCE_DATA.md). Compiles the engine-free Core and Meta sources the
+       same way Tests/Convergence.Core does, and writes one MindAttic.Telemetry session per run through Meta's BalanceLog sink. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>BalanceSim</AssemblyName>
+    <RootNamespace>Convergence.BalanceSim</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0618;CS0162;CS0414;CS0649;CS0169</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="../../Assets/Convergence/Core/**/*.cs" LinkBase="Core" />
+    <Compile Include="../../Assets/Convergence/Meta/**/*.cs" LinkBase="Meta" />
+    <Compile Include="../../../Unity.Shared/unity/com.mindattic.unity.shared/Runtime/Core/**/*.cs" LinkBase="Unity.Shared.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../MindAttic.Telemetry/src/MindAttic.Telemetry/MindAttic.Telemetry.csproj" SetTargetFramework="TargetFramework=net10.0" />
+  </ItemGroup>
+</Project>
