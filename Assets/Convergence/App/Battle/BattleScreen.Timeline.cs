@@ -609,15 +609,13 @@ namespace Convergence.App
         private static void BossTag(VisualElement icon)
         {
             var tag = new Label(UiText.Get("timeline/boss")) { name = "tl-boss", pickingMode = PickingMode.Ignore };
-            tag.AddToClassList("shadow");
-            tag.style.position = Position.Absolute;
-            // GG-T2096: never under the TypeFloor (the tile label size, 25.5 px, read 26 px against a 30 px floor); the
-            // tag may overhang the diamond's sides so the bigger word is never cut.
-            tag.style.left = tag.style.right = -Space.S16; tag.style.bottom = Space.S0;
-            tag.style.unityTextAlign = TextAnchor.MiddleCenter;
-            tag.style.whiteSpace = WhiteSpace.NoWrap;
+            // GG-T3588: on the badge plate (.tl-boss-tag in Theme.uss), centred under the diamond and free to overhang its
+            // sides so the word is never cut; bare on the bar it read 2.6:1. The colourblind burnt orange is lifted until it
+            // reads on that plate too.
+            tag.AddToClassList("tl-boss-tag");
+            // GG-T2096: never under the TypeFloor (the tile label size, 25.5 px, read 26 px against a 30 px floor).
             tag.style.fontSize = Mathf.Max(BoardView.TileLabelFont, TypeFloor.ShrinkFloor); Fonts.UseHeavy(tag);
-            tag.style.color = Palette.TeamBoss;
+            tag.style.color = Palette.Colorblind ? Palette.OnWindow(Palette.TeamBoss) : Palette.TeamBoss;
             icon.Add(tag);
         }
 

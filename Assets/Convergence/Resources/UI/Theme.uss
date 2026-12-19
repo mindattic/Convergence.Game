@@ -338,6 +338,20 @@
 .btn--danger { background-color: var(--color-btn-danger); border-bottom-color: var(--color-btn-danger-lip); }
 .btn--danger:hover { background-color: var(--color-btn-danger-hover); }
 
+/* GG-T3588: the battle timeline's BOSS tag (BattleScreen.BossTag) sits on the role-badge plate, centred under the boss's
+   diamond: bare, its 10 pt boss purple read 2.6-2.7:1 on the bar (iPhone uiaudit); on the plate it is 6.8 (6.1 over white). */
+.tl-boss-tag {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -50% 0;
+    padding: 0 var(--space-8);
+    border-radius: var(--radius-6);
+    background-color: var(--color-badge);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
 .role-badge {
     border-width: 3px;
     border-radius: var(--radius-10);
@@ -1082,7 +1096,9 @@
 .travel-bar { background-color: rgba(30, 24, 16, 0.94); border-color: rgba(235, 225, 200, 0.45); margin-top: 8px; margin-bottom: 8px; }
 .travel-bar--town { border-color: var(--color-gold); background-color: rgba(52, 36, 16, 0.94); }
 .travel-bar--boss { border-color: rgb(200, 60, 60); background-color: rgba(48, 12, 14, 0.94); }
-.travel-bar--hidden, .travel-space--hidden { opacity: 0.6; }
+/* GG-T3588: 0.75, was 0.6. The fade thins the row's own dark plate too, so at 0.6 "Unexplored" read 4.1-4.35:1 over the
+   road art (iPhone uiaudit); 0.75 gives 6.7-7.0 there and still 4.9 over a near-white backdrop, and stays visibly dimmer. */
+.travel-bar--hidden, .travel-space--hidden { opacity: 0.75; }
 .travel-bar--hidden .travel-bar__title { color: var(--color-gold); }
 .travel-space--current, .travel-bar--current { border-width: 3px; border-color: rgb(255, 140, 26); }
 .travel-space--visited .travel-space__title { color: var(--color-gold); }

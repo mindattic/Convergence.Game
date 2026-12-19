@@ -241,8 +241,8 @@ namespace Convergence.App
             Ui.Round(plate, Radius.R22);
             SetBorder(plate, 4);
             plate.style.opacity = 0f;
-            s.GlowFar = Glow(plate, 22, 0.18f);
-            s.GlowNear = Glow(plate, 10, 0.4f);
+            s.GlowFar = Glow(plate, 22, GlowFarAlpha);
+            s.GlowNear = Glow(plate, 10, GlowNearAlpha);
             s.NameLabel = Ui.Text("", null, plate);
             s.NameLabel.name = "dlg-name-" + tag;
             s.NameLabel.style.fontSize = TypeScale.Base;
@@ -250,6 +250,9 @@ namespace Convergence.App
             s.NameLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
             s.Plate = plate;
         }
+
+        /// <summary>The nameplate glows' accent alpha (far drawn first, near over it).</summary>
+        private const float GlowFarAlpha = 0.18f, GlowNearAlpha = 0.4f;
 
         private static VisualElement Glow(VisualElement plate, float spread, float alpha)
         {
@@ -319,8 +322,17 @@ namespace Convergence.App
             var dimBg = Palette.Ink.WithA(0.92f);
             // GG-T2579: the lit plate is the speaker's colour taken darker until the white name on it reads at 4.5:1
             // (with a little margin for the plate's 2% see-through); a light accent like the Knight's went only to 4.3:1.
+            // GG-T3588: the two glows are the plate's children, so their accent wash lies over the plate's inside too (far
+            // 18%, then near 40%): the Knight's plate measured #637AA9 (4.3:1) though the bare plate cleared 4.7. The check
+            // now reads the plate as seen behind the name; a near-white custom accent that black alone can't carry also
+            // thins the glow.
             var litBg = Color.Lerp(accent, Palette.Black, 0.3f); litBg.a = 1f;
-            for (int i = 0; i < 20 && Palette.Contrast(litBg, Palette.White) < 4.7f; i++) litBg = Color.Lerp(litBg, Palette.Black, 0.08f);
+            float glowK = 1f;
+            Color Seen() => Color.Lerp(Color.Lerp(litBg, accent, GlowFarAlpha * glowK), accent, GlowNearAlpha * glowK);
+            for (int i = 0; i < 48 && Palette.Contrast(Seen(), Palette.White) < 4.7f; i++)
+            {
+                if (i < 32) litBg = Color.Lerp(litBg, Palette.Black, 0.08f); else glowK *= 0.85f;
+            }
             litBg.a = 0.98f;
             s.Plate.style.backgroundColor = Color.Lerp(dimBg, litBg, lit);
             var border = Color.Lerp(Palette.PlateRim, Color.Lerp(accent, Palette.White, 0.55f), lit);
@@ -328,7 +340,7 @@ namespace Convergence.App
             s.NameLabel.style.color = Color.Lerp(Palette.TextDim, Palette.White, lit);
             foreach (var g in new[] { s.GlowNear, s.GlowFar })
             {
-                var c = accent; c.a = (float)g.userData;
+                var c = accent; c.a = (float)g.userData * glowK;
                 g.style.backgroundColor = c;
                 g.style.opacity = lit;
             }
