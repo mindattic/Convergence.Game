@@ -1708,3 +1708,56 @@ fields or filed then, part-of GG-T3499):
 GG-T3515 and otherwise falls under GG-T3527 (boon strip). Grounding fliers is GG-T3526, wards vs
 true-wound charges GG-T3528, egg healers and commanders GG-T3533, burrowing GG-T3534 (its hero half is
 answered by `hexstalker_flare_shot`'s `RevealTiles`, noted on the ticket).
+
+### 6.6 Skill board capacity (GG-T3580)
+
+Every roster active needs an Ability node on the skill board that its hero's Start path reaches.
+After batches 1-2 the board (radius 16: 546 Passive, 256 Ability, 15 Open) has no free slot left:
+all 15 Open nodes lie on Placed heroes' Start paths. Abilities sit only on `(Q-R) mod 3 == 0`
+points, so a Passive node can never be turned into a slot.
+
+**Rule (decided under the owner's delegation; why: freeing what the roster retires costs nothing,
+and a slot must never hand an ability to a hero that did not choose it).**
+
+1. A slot is usable when it is **Open**, or an **Ability node whose ability no class lists after the
+   roster** (every hero's final four plus its kept Passive/Reactive, enemy classes as they are
+   today), and it lies on **no Placed hero's Start path** (a Start node is owned on joining, so
+   repointing it would give that hero the new ability; Cut heroes' paths do not count).
+2. A hero's own **retired Signature node** may be repointed to that hero's own new active, which
+   becomes its Signature (the GG-T3579 precedent for `defender` and `engineer`).
+3. An Ability node is **freed by the batch that retires its last current hero holder**; batches
+   before that leave it alone. Open slots are free now.
+4. Each batch takes the nearest usable slot first (route length through Passive nodes from the
+   hero's Start path, appended to the path as GG-T3575/GG-T3579 did).
+5. When a batch is short, the board grows: an outer ring of Open slots at `(Q-R) mod 3 == 0`, the
+   other ring points Passive (stats copied from the inward neighbour), `Radius` raised by one,
+   `validate.py` 0 errors and `sync.py` run. Each ring adds 36 slots.
+
+`python tools/skillhex/capacity.py` applies this rule to the files as they are and prints the
+per-batch table; `--batch N` lists the slot each of batch N's new actives would take, `--list`
+lists every freeable node and the batch that frees it, `--strict` also keeps nodes another content
+file names (tomes, items, quests). Re-run it before each apply ticket.
+
+**Numbers (2026-12-19, after batch 2).** 28 Ability nodes hold an ability no hero lists after the
+roster; 1 is kept for an enemy class and 17 sit on Placed Start paths, so 13 are usable.
+
+| Batch | New actives to place | Usable slots by then | Short |
+|---|---|---|---|
+| 5.3 | 19 | 0 | 19 |
+| 5.4 | 22 | 1 (raider's own Signature [2, 11]) | 21 |
+| 5.5 | 20 | 5 | 15 |
+| 5.6 | 17 | 3 | 14 |
+| 5.7 | 14 | 4 | 10 |
+| **Total** | **92** | **13** | **79** |
+
+Freeable nodes: [2, 11] at batch 4 (raider only, `raider_plunder`); [-12, 3]
+`opportunist_chain_the_opening`, [-6, 12] `brawler_second_wind`, [6, -3] `cross_hit`, [10, -5]
+`aetherist_aetherpour` and [9, -6] (sister only, `sister_benediction`) at batch 5; [5, 11]
+`warlord_rally_point`, [14, 2] `juggernaut_unstoppable_momentum` and [-15, 15] (thief only,
+`thief_snatch`) at batch 6; [-9, -6] `primalpack_rally`, [-5, -2] `ranged_calledshot`, [-2, 4]
+`skirmishmenders_flowingcurrent` and [11, -16] `echo_encore` at batch 7.
+
+**Growth needed: 79 slots, so three rings (radius 19, 108 Open slots)**, or two rings (radius 18,
+72) if the 17 retired nodes on Placed Start paths are freed by trimming those paths, which the
+four-unique validator (GG-T3519) wants anyway since a hero owns every ability on its Start path.
+The ring itself is a follow-up to GG-T3580; batch 3 (GG-T3514) waits for it.
