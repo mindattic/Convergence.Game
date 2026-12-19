@@ -20,24 +20,26 @@ namespace Convergence.App
     {
         private readonly struct Tab
         {
-            public readonly string Kind, Label;
+            public readonly string Kind;
             public readonly RowKind Icon;
+            /// <summary>GG-T3468: the tab's plural label, from Prose (ui:codex/tab/&lt;kind&gt;).</summary>
+            public string Label => UiText.Get("codex/tab/" + KindKey(Kind));
             /// <summary>Open-ended kinds (items, abilities, keywords) list only what has been found: codex.json doesn't
             /// name every one, so they have no total and no silhouettes.</summary>
             public readonly bool OpenEnded;
-            public Tab(string kind, string label, RowKind icon, bool openEnded = false) { Kind = kind; Label = label; Icon = icon; OpenEnded = openEnded; }
+            public Tab(string kind, RowKind icon, bool openEnded = false) { Kind = kind; Icon = icon; OpenEnded = openEnded; }
         }
 
         private static readonly Tab[] Tabs =
         {
-            new Tab(CodexKinds.Place, "Places", RowKind.Place),
-            new Tab(CodexKinds.Faction, "Factions", RowKind.Faction),
-            new Tab(CodexKinds.Character, "Characters", RowKind.Hero),
-            new Tab(CodexKinds.Foe, "Foes", RowKind.Bestiary),
-            new Tab(CodexKinds.Item, "Items", RowKind.Item, true),
-            new Tab(CodexKinds.Ability, "Abilities", RowKind.Ability, true),
-            new Tab(CodexKinds.Keyword, "Keywords", RowKind.Codex, true),
-            new Tab(CodexKinds.Story, "Story", RowKind.Lore),
+            new Tab(CodexKinds.Place, RowKind.Place),
+            new Tab(CodexKinds.Faction, RowKind.Faction),
+            new Tab(CodexKinds.Character, RowKind.Hero),
+            new Tab(CodexKinds.Foe, RowKind.Bestiary),
+            new Tab(CodexKinds.Item, RowKind.Item, true),
+            new Tab(CodexKinds.Ability, RowKind.Ability, true),
+            new Tab(CodexKinds.Keyword, RowKind.Codex, true),
+            new Tab(CodexKinds.Story, RowKind.Lore),
         };
 
         /// <summary>The silhouette tint on a locked entry's art (the Bestiary's unseen tint).</summary>
@@ -160,7 +162,8 @@ namespace Convergence.App
         }
 
         private static string CountLabel(Tab t, int open, int total) =>
-            t.OpenEnded ? $"{t.Label}: {Ui.Count(open)} found" : $"{t.Label}: {open}/{total}";
+            t.OpenEnded ? UiText.Get("codex/count-found", ("tab", t.Label), ("n", Ui.Count(open)))
+                : UiText.Get("codex/count", ("tab", t.Label), ("open", open), ("total", total));
 
         // ── Entries ─────────────────────────────────────────────────────────────────
 
@@ -275,18 +278,22 @@ namespace Convergence.App
             Refresh();
         }
 
-        private static string KindName(string kind)
+        /// <summary>GG-T3468: a kind's singular caption word, from Prose (ui:codex/kind/&lt;kind&gt;).</summary>
+        private static string KindName(string kind) => UiText.Get("codex/kind/" + KindKey(kind));
+
+        /// <summary>GG-T3468: the Prose key segment for a Codex kind (an unknown kind reads as Story, as before).</summary>
+        private static string KindKey(string kind)
         {
             switch (kind)
             {
-                case CodexKinds.Place: return "Place";
-                case CodexKinds.Faction: return "Faction";
-                case CodexKinds.Character: return "Character";
-                case CodexKinds.Foe: return "Foe";
-                case CodexKinds.Item: return "Item";
-                case CodexKinds.Ability: return "Ability";
-                case CodexKinds.Keyword: return "Keyword";
-                default: return "Story";
+                case CodexKinds.Place: return "place";
+                case CodexKinds.Faction: return "faction";
+                case CodexKinds.Character: return "character";
+                case CodexKinds.Foe: return "foe";
+                case CodexKinds.Item: return "item";
+                case CodexKinds.Ability: return "ability";
+                case CodexKinds.Keyword: return "keyword";
+                default: return "story";
             }
         }
     }
