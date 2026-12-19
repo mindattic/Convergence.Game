@@ -308,7 +308,7 @@ namespace Convergence.App
         private string EntryName(string entry)
         {
             if (entry == null) return null;
-            if (entry.StartsWith("item:")) { var it = C.TryItem(entry.Substring(5)); return it == null ? null : $"{it.Name} ×{S.Count(it.Id)}"; }  // GG-T711: one line, shrunk to fit the bar cell by TextFit; it wraps (GG-T701) only below the type floor
+            if (entry.StartsWith("item:")) { var it = C.TryItem(entry.Substring(5)); return it == null ? null : $"{it.Name} {ItemUi.Slotted(it, S)}"; }  // GG-T711: one line, shrunk to fit the bar cell by TextFit; it wraps (GG-T701) only below the type floor
             return C.TryAbility(entry)?.Name;
         }
 

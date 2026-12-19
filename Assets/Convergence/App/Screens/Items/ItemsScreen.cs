@@ -80,7 +80,22 @@ namespace Convergence.App
         {
             if (i == null || s == null) return "";
             if (!i.IsStack) return $"×{s.Count(i.Id)}";
-            return string.Join("  ·  ", ItemStacks.Of(i, s).Select(u => UiText.Get("inspect/charges-left", ("n", u), ("max", i.StackSize))));
+            var stacks = ItemStacks.Of(i, s);
+            if (stacks.Count > MaxStacksListed) return UiText.Get("inspect/stacks-summary", ("stacks", stacks.Count), ("uses", stacks.Sum()));
+            return string.Join("  ·  ", stacks.Select(u => UiText.Get("inspect/charges-left", ("n", u), ("max", i.StackSize))));
+        }
+
+        /// <summary>GG-T3665: past this many stacks the value column shows a "stacks · uses" total instead of one entry each, so it never overflows.</summary>
+        private const int MaxStacksListed = 2;
+
+        /// <summary>GG-T3665: the stack a bar slot carries into battle (the most-spent, as <see cref="ItemStacks.ForBattle"/> takes it) as "n / max left";
+        /// a non-stack item, or none owned, as its count.</summary>
+        public static string Slotted(ItemDef i, SaveData s)
+        {
+            if (i == null || s == null) return "";
+            var stacks = i.IsStack ? ItemStacks.Of(i, s) : null;
+            if (stacks == null || stacks.Count == 0) return $"×{s.Count(i.Id)}";
+            return UiText.Get("inspect/charges-left", ("n", stacks[0]), ("max", i.StackSize));
         }
 
         public static void Detail(VisualElement w, ItemDef i, ContentDb c = null)

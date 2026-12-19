@@ -42814,6 +42814,20 @@
         "context": "battle inspect: a spell row's cost against the party bar"
       }
     },
+    "ui:inspect/stacks-summary": {
+      "key": "ui:inspect/stacks-summary",
+      "id": "description-ui-inspect-stacks-summary",
+      "guid": null,
+      "version": 1,
+      "source": "prose",
+      "hash": "",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{stacks} stacks · {uses} uses",
+        "context": "value column of an item with many stacks"
+      }
+    },
     "ui:inspect/status/buff": {
       "key": "ui:inspect/status/buff",
       "id": "description-ui-inspect-status-buff",

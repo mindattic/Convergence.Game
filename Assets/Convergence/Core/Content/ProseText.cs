@@ -338,7 +338,7 @@ namespace Convergence.Core.Content
             "input/can-act-secs", "input/can-act", "input/move-any-secs", "input/move-any", "input/rally",
             "input/for-any-hero", "input/too-little", "input/times-up", "input/hold-secs", "input/shoving",
             "input/shoving-one", "pincer/callout-n", "pincer/callout", "input/shove", "input/shove-n", "input/shatter",
-            "input/weapon", "input/shard-combo", "input/shard-combo-n", "input/shard-falls", "inspect/charges-left",
+            "input/weapon", "input/shard-combo", "input/shard-combo-n", "input/shard-falls", "inspect/charges-left", "inspect/stacks-summary",
             "inspect/recharging-one", "inspect/recharging", "inspect/tap-to-aim", "inspect/spell-lands",
             "inspect/foe-spell-lands", "inspect/prone", "inspect/row-item", "inspect/row-skill-cd",
             "inspect/row-skill", "inspect/row-spell", "inspect/row", "inspect/empty-tile", "inspect/terrain", "inspect/rule",

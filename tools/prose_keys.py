@@ -809,6 +809,7 @@ UI_LINES = (
     "input/shard-combo-n",
     "input/shard-falls",
     "inspect/charges-left",
+    "inspect/stacks-summary",
     "inspect/recharging-one",
     "inspect/recharging",
     "inspect/tap-to-aim",
