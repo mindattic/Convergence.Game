@@ -103,6 +103,20 @@ python tools/turn_modes.py --table artifacts/turn-modes/<date>-ab       # re-pri
 
 A band that fails because HeroBot plays Momentum badly is the bot's weakness, not a verdict (decision 5).
 
+**Before the owner runs it: abilities are switched off.** Since GG-T3490 (2026-12-18) `BattleConfig.AbilitiesEnabled`
+is `false`, and the soaks read the same flag: no hero, item, foe or trigger ability is used. Momentum changes only when
+abilities can be used, so with the flag off both arms play the same pincer-only battles. Band (a) would fail at 0 uses
+in both arms, and (b), (c) and (d) would compare two identical arms. Run the baseline and the A/B only with
+`AbilitiesEnabled = true` (on a local build or a soak override), and note the flag's value in the run notes.
+
+### Verdict (GG-T3345)
+
+⬜ **No verdict yet.** As of 2026-12-19 neither the Mode A re-baseline (`--label baseline`) nor the A/B (`--label ab`)
+has been run: `artifacts/turn-modes/` holds only the 2026-11-26 four-mode run. GG-T3345 writes the verdict here once
+both runs exist: which bands pass and why, what is the bot's weakness rather than the arm's, the effect on session length
+(play-anywhere), the dial changes it recommends (segments, fill, costs), and one call (adopt Momentum, tune and re-run,
+or drop). The owner gate GG-T3346 waits on it.
+
 ## Reading the numbers ("fun" is a judgement, not a metric)
 
 No single number is "fun". The report reads the metrics together and says, for each mode:
