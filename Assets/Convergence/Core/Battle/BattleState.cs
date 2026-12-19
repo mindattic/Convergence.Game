@@ -165,11 +165,22 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T2858: the clutch plays earned this battle (hero class, move), already capped at
         /// <see cref="Convergence.Core.Rules.Formulas.ClutchPlaysPerBattle"/>; the meta layer pays each one's skill point.</summary>
         public List<(string HeroClass, ClutchPlay Play)> ClutchPlays = new List<(string, ClutchPlay)>();
+        /// <summary>GG-T3537 (GG-T3270, epic GG-T3238 decision 19): hero class → supporter passive id (passives.json) → times
+        /// that hero lent it and it did something (Capped announcements are not counted). Bumped by PerformSupport; a pure
+        /// counter for Telemetry and the meta layer, no rule reads it.</summary>
+        public Dictionary<string, Dictionary<string, int>> PassiveGrants = new Dictionary<string, Dictionary<string, int>>();
 
         private static Dictionary<string, List<string>> CloneListMap(Dictionary<string, List<string>> map)
         {
             var copy = new Dictionary<string, List<string>>();
             foreach (var kv in map) copy[kv.Key] = new List<string>(kv.Value);
+            return copy;
+        }
+
+        private static Dictionary<string, Dictionary<string, int>> CloneCountMap(Dictionary<string, Dictionary<string, int>> map)
+        {
+            var copy = new Dictionary<string, Dictionary<string, int>>();
+            foreach (var kv in map) copy[kv.Key] = new Dictionary<string, int>(kv.Value);
             return copy;
         }
 
@@ -200,6 +211,7 @@ namespace Convergence.Core.Battle
                 ArmorDurability = CloneArmorMap(ArmorDurability),
                 BrokenWeapons = CloneListMap(BrokenWeapons),
                 BrokenArmors = CloneListMap(BrokenArmors),
+                PassiveGrants = CloneCountMap(PassiveGrants),
             };
         }
     }

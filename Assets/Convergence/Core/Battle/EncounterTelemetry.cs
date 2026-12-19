@@ -53,6 +53,23 @@ namespace Convergence.Core.Battle
     /// read against: classes.json <c>Plates</c> (pips per wall), weapons' <c>Strikes</c> and <c>Grants</c> (items.json),
     /// sundering_blow's <c>SunderPips</c>, <c>BaseDamage</c> and <c>CooldownTurns</c> (abilities.json), and the shredded
     /// buff's <c>PlateChip</c> (buffs.json).
+    ///
+    /// GG-T3270 / GG-T3537: supporter passives. When any supporter lends a passive, the record gains <c>passives</c>, one
+    /// object per passives.json id (a battle with none writes nothing):
+    /// <code>
+    /// "passives": { "grant_extra_attack": { "grants": 3, "capped": 1, "extraStrikes": 2, "extraStrikeDamage": 41, "extraStrikePips": 1 },
+    ///               "crack_armor": { "grants": 2, "crackPips": 2, "clangs": 1 },
+    ///               "purify": { "grants": 1, "cleansed": 2 }, "mark_weakness": { "grants": 1, "bonusDamage": 12.5 },
+    ///               "shield_ally": { "grants": 1, "damagePrevented": 9 }, "steady_nerves": { "grants": 1, "wards": 1 } }
+    /// </code>
+    /// The knobs these read against: each passive's <c>Support.Magnitude</c> (passives.json: Grant Extra Attack's blow
+    /// fraction, Cheer!'s accuracy points, Crack Armor's pips, Aura Well's mana) and its lent buff (buffs.json: marked's
+    /// <c>IncomingDamageMultiplier</c>, honed's <c>PhysicalDamageDealtBonus</c>, ward's multiplier, steadfast's
+    /// <c>Wards</c>); the per-pincer caps <see cref="BattleConfig.PassiveMaxExtraStrikes"/>,
+    /// <see cref="BattleConfig.PassiveMaxAccuracy"/> and <see cref="BattleConfig.PassiveMaxSunderPips"/> (a high
+    /// <c>capped</c> share means the cap, or a crowd of the same passive, is what binds); and which classes carry it
+    /// (classes.json <c>Passives</c>). Per hero class the same lends that did something are in
+    /// <see cref="BattleResults.PassiveGrants"/>. <c>tools/telemetry_report.py</c> prints the totals beside those knobs.
     /// </summary>
     public sealed class EncounterTelemetry
     {
@@ -78,6 +95,8 @@ namespace Convergence.Core.Battle
         // the Grant Extra Attack lent to each attacker; lentBuffs the buffs a passive put on a unit, still worn.
         private readonly Dictionary<string, PassiveTally> passives = new Dictionary<string, PassiveTally>();
         private readonly Dictionary<int, string> extraFrom = new Dictionary<int, string>();
+        // GG-T3536: the Accuracy passive (Cheer!) last lent to each attacker, credited with its saved blows.
+        private readonly Dictionary<int, string> accuracyFrom = new Dictionary<int, string>();
         private readonly Dictionary<(int unit, string buff), string> lentBuffs = new Dictionary<(int, string), string>();
         private string passiveCtx;
         private (int attacker, string passive)? extraBlow;
@@ -283,6 +302,7 @@ namespace Convergence.Core.Battle
                             extraBlow = (at.AttackerId, lent);
                             context = "passive:" + lent;
                         }
+                        if (at.SavedByAccuracy && accuracyFrom.TryGetValue(at.AttackerId, out var cheer)) Passive(cheer).SavedBlows++;
                         break;
                     case TrapTriggeredEvent tt: context = "trap:" + tt.TrapId; break;
                     case BuffTickedEvent bt: context = "buff:" + bt.BuffId; break;
@@ -464,6 +484,11 @@ namespace Convergence.Core.Battle
             t.Grants++;
             if (sa.Capped) t.Capped++;
             else if (sa.Effect == SupportEffect.ExtraStrike) extraFrom[sa.AttackerId] = sa.PassiveId;
+            // GG-T3536: an Accuracy loan, remembered per lent attacker; one already at the cap lent nothing, so it only
+            // takes over an attacker no other Cheer! has been lent to.
+            if (sa.Effect == SupportEffect.Accuracy)
+                foreach (int id in sa.Targets.Count > 0 ? sa.Targets : new List<int> { sa.AttackerId })
+                    if (!sa.Capped || !accuracyFrom.ContainsKey(id)) accuracyFrom[id] = sa.PassiveId;
         }
 
         /// <summary>A plate pip a passive knocked off (<see cref="PlateHitEvent.AbilityId"/> "passive:&lt;id&gt;"): Crack
@@ -635,6 +660,9 @@ namespace Convergence.Core.Battle
         public float DamagePrevented;
         /// <summary>Steady Nerves: statuses its steadfast refused or lifted.</summary>
         public int Wards;
+        /// <summary>GG-T3536: Cheer!: blows that hit only because of its accuracy loan (the same roll without it missed or
+        /// was dodged; <see cref="AttackEvent.SavedByAccuracy"/>).</summary>
+        public int SavedBlows;
     }
 
     /// <summary>GG-T3233: one plated foe's armor over the battle (see <see cref="EncounterTelemetry"/>'s summary).</summary>

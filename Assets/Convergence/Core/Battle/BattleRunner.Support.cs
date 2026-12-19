@@ -97,6 +97,16 @@ namespace Convergence.Core.Battle
             }
         }
 
+        /// <summary>GG-T3537 (GG-T3270): one passive a hero lent that did something, into
+        /// <see cref="BattleResults.PassiveGrants"/> (hero class → passive id → count).</summary>
+        private void CountPassiveGrant(string heroClass, string passiveId)
+        {
+            var byPassive = S.Results.PassiveGrants;
+            if (!byPassive.TryGetValue(heroClass, out var counts)) byPassive[heroClass] = counts = new Dictionary<string, int>();
+            counts.TryGetValue(passiveId, out var n);
+            counts[passiveId] = n + 1;
+        }
+
         /// <summary>
         /// A supporter's class support action (§1.2.3): the classic strike on every trapped opponent, a heal / buff / haste /
         /// mana / cleanse on the attacker it's chained to, the chain itself, the party or itself, or (GG-T298) a spell from
@@ -138,6 +148,7 @@ namespace Convergence.Core.Battle
             };
             foreach (var t in targets) ev.Targets.Add(t.Id);
             Emit(ev);
+            if (passive != null && !ev.Capped && sup.IsHero && sup.Def != null) CountPassiveGrant(sup.Def.Id, passive.Id); // GG-T3537
             // §25.20: helping an ally counts once per support; a heal is credited by Heal itself.
             if (!HitsTrapped(def.Effect) && def.Effect != SupportEffect.Heal)
                 foreach (var t in targets) CreditPair(sup, t);

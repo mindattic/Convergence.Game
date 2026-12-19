@@ -175,6 +175,43 @@ def load_content():
         return {}, {}
 
 
+# GG-T3537: the BattleConfig cap that binds each passive effect (passives.json Support.Effect).
+PASSIVE_CAPS = {"ExtraStrike": "PassiveMaxExtraStrikes", "Accuracy": "PassiveMaxAccuracy", "Sunder": "PassiveMaxSunderPips"}
+# The record.Passives tally fields (EncounterTelemetry PassiveTally), in report column order.
+PASSIVE_FIELDS = ["grants", "capped", "extraStrikes", "extraStrikeDamage", "extraStrikePips", "crackPips", "clangs",
+                  "cleansed", "bonusDamage", "damagePrevented", "wards", "savedBlows"]
+
+
+def load_passive_knobs():
+    """GG-T3537: the tuning knobs record.Passives reads against: {passive id: {effect, magnitude, buff, cap, classes}}
+    from passives.json Support, BattleConfig.cs PassiveMax* constants and classes.json Passives. Empty when unreadable."""
+    import re
+    caps = {}
+    try:
+        with open(os.path.join(ROOT, "Assets", "Convergence", "Core", "Battle", "BattleConfig.cs"), encoding="utf-8") as f:
+            for m in re.finditer(r"const\s+\w+\s+(PassiveMax\w+)\s*=\s*([0-9.]+)f?\s*;", f.read()):
+                caps[m.group(1)] = m.group(2)
+    except OSError:
+        pass
+    knobs = {}
+    try:
+        with open(os.path.join(CONTENT, "passives.json"), encoding="utf-8") as f:
+            for p in json.load(f).get("Passives") or []:
+                sup = p.get("Support") or {}
+                cap = PASSIVE_CAPS.get(sup.get("Effect"))
+                knobs[p["Id"]] = {"effect": sup.get("Effect") or "?", "magnitude": sup.get("Magnitude", 0),
+                                  "buff": sup.get("Buff"), "cap": f"{cap} = {caps[cap]}" if cap in caps else cap,
+                                  "classes": []}
+        with open(os.path.join(CONTENT, "classes.json"), encoding="utf-8") as f:
+            for c in json.load(f):
+                for pid in c.get("Passives") or []:
+                    knobs.setdefault(pid, {"effect": "?", "magnitude": None, "buff": None, "cap": None, "classes": []})
+                    knobs[pid]["classes"].append(c["Id"])
+    except (OSError, ValueError, KeyError, AttributeError):
+        pass
+    return knobs
+
+
 # ---------------------------------------------------------------- rows
 
 def band_of(level, size):
@@ -222,7 +259,7 @@ def build_rows(sessions, lost, endless_only, band_size):
 def stub_row(seed, stage, outcome, s, band_size, note=""):
     return {"seed": seed, "stage": stage, "location": stage or "?", "outcome": outcome, "win": False, "recorded": False,
             "turns": None, "seconds": None, "band": None, "families": [], "waves": [], "party": [], "party_hp": 0,
-            "damage_taken": 0, "hero_deaths": 0, "threat": None, "by_ability": {}, "waves_cleared": 0, "total_waves": 0,
+            "damage_taken": 0, "hero_deaths": 0, "threat": None, "by_ability": {}, "passives": {}, "waves_cleared": 0, "total_waves": 0,
             "session": s["id"] if s else None, "file": s["file"] if s else None, "note": note}
 
 
@@ -252,7 +289,7 @@ def make_row(e, s, band_size):
         "families": families, "waves": waves, "party": party, "party_hp": party_hp,
         "damage_taken": e.get("damageTaken") or 0, "hero_deaths": e.get("heroDeaths") or 0,
         "threat": (e.get("damageTaken") or 0) / party_hp if party_hp else None,
-        "by_ability": e.get("byAbility") or {}, "waves_cleared": e.get("wavesCleared") or 0,
+        "by_ability": e.get("byAbility") or {}, "passives": e.get("passives") or {}, "waves_cleared": e.get("wavesCleared") or 0,
         "total_waves": e.get("totalWaves") or 0, "wave_reached": e.get("waveReached") or 0,
         "session": s["id"], "file": s["file"], "note": "",
     }
@@ -374,6 +411,16 @@ def analyze(rows, args, content):
         for k, t in r["by_ability"].items():
             taken[k] = taken.get(k, 0) + (t.get("taken") or 0)
     a["taken"] = taken
+
+    # GG-T3537: supporter passives summed over every recorded encounter (record.Passives).
+    passives = {}
+    for r in rec:
+        for pid, t in (r.get("passives") or {}).items():
+            p = passives.setdefault(pid, {k: 0 for k in PASSIVE_FIELDS})
+            p["encounters"] = p.get("encounters", 0) + 1
+            for k in PASSIVE_FIELDS:
+                p[k] += t.get(k) or 0
+    a["passives"] = passives
 
     a["flags"] = flags(a, args, content)
     return a
@@ -725,6 +772,30 @@ def render(name, a, args, source, out_dir):
         d.table(["source", "share", "damage"],
                 [[k, pct(v / tot), f"{v:,}"] for k, v in sorted(a["taken"].items(), key=lambda kv: -kv[1]) if v > 0])
 
+    d.h(2, "Supporter passives", "passives")
+    d.p("What each supporter passive did over every recorded encounter (the record's `passives`, by passives.json id), "
+        "beside the knobs that tune it: its `Support.Magnitude` and lent buff (passives.json, the buff in buffs.json), "
+        "the BattleConfig `PassiveMax*` cap that binds it, and the classes that carry it (classes.json `Passives`). "
+        "**capped** = lends that did nothing (a cap reached, nothing to cleanse, no yielding wall); a high capped share "
+        "means the cap or a crowd of the same passive binds, not its magnitude. Bonus / prevented damage come from its "
+        "lent buffs (marked, honed / ward); per hero class the lends that did something are BattleResults.PassiveGrants.")
+    knobs = a.get("passive_knobs") or {}
+    prows = []
+    for pid in sorted(set(a["passives"]) | set(knobs)):
+        t, k = a["passives"].get(pid) or {}, knobs.get(pid) or {}
+        grants = t.get("grants", 0)
+        prows.append([pid, k.get("effect", "?"), "–" if k.get("magnitude") is None else f"{k['magnitude']:g}",
+                      k.get("buff") or "–", f"`{k['cap']}`" if k.get("cap") else "–",
+                      ", ".join(k.get("classes") or []) or "–", t.get("encounters", 0), grants,
+                      pct(t.get("capped", 0) / grants) if grants else "–",
+                      f"{t.get('extraStrikes', 0)} / {t.get('extraStrikeDamage', 0):,} / {t.get('extraStrikePips', 0)}",
+                      f"{t.get('crackPips', 0)} / {t.get('clangs', 0)}", t.get("cleansed", 0),
+                      num(t.get("bonusDamage", 0), 0), num(t.get("damagePrevented", 0), 0), t.get("wards", 0),
+                      t.get("savedBlows", 0)])
+    d.table(["passive", "effect", "magnitude", "buff", "cap", "classes", "encounters", "grants", "capped",
+             "extra blows / dmg / pips", "crack pips / clangs", "cleansed", "bonus dmg", "prevented", "wards",
+             "saved blows"], prows)
+
     d.h(2, "Encounters", "encounters")
     d.table(["seed", "location", "levels", "outcome", "waves", "turns", "secs", "deaths", "threat", "families", "session"],
             [[r["seed"], r["location"], r["band"] or "–", r["outcome"],
@@ -762,7 +833,8 @@ def write(d, out_dir):
         f.write("\n".join(d.md).lstrip() + "\n")
     nav = "".join(f"<a href='#{a}'>{t}</a>" for a, t in [
         ("overview", "Overview"), ("flags", "Flags"), ("family", "Family"), ("class", "Class"), ("location", "Location"),
-        ("band", "Level band"), ("heatmaps", "Heatmaps"), ("outliers", "Outliers"), ("encounters", "Encounters")])
+        ("band", "Level band"), ("heatmaps", "Heatmaps"), ("outliers", "Outliers"), ("passives", "Passives"),
+        ("encounters", "Encounters")])
     body = "\n".join(d.html)
     body = body.replace("</h1>", f"</h1><nav>{nav}</nav>", 1)
     with open(html_path, "w", encoding="utf-8") as f:
@@ -795,6 +867,7 @@ def main(argv=None):
     name, sessions, lost, endless_only, source = resolve(args.session, args.telemetry_root, args.all_stages)
     rows = build_rows(sessions, lost, endless_only, args.band_size)
     a = analyze(rows, args, load_content())
+    a["passive_knobs"] = load_passive_knobs()
     safe = "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in name) or "session"
     out_dir = args.out or os.path.join(ROOT, "artifacts", "endless", safe)
     d = render(name, a, args, source, out_dir)
