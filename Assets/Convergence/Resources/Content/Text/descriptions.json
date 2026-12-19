@@ -41192,6 +41192,34 @@
         "context": "Info modal trap or marked tile bullet; {item} the cheapest Merchant consumable that clears the tile"
       }
     },
+    "ui:info/life-cost": {
+      "key": "ui:info/life-cost",
+      "id": "description-ui-info-life-cost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6883b3651a95271af16bc82f66d8ba5304c7e1d302cfcea584e2689053445a03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} {Life}",
+        "context": "Battle Info modal, after a foe ability's name: the spell costs its caster {n} Life to cast"
+      }
+    },
+    "ui:info/recharge-secs": {
+      "key": "ui:info/recharge-secs",
+      "id": "description-ui-info-recharge-secs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c63df02c236156b010cc01a98bd28599ea5cc9d6427b0454fe881125de2682f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n}s recharge",
+        "context": "Battle Info modal, after a foe ability's name: a skill refills over {n} seconds of battle time"
+      }
+    },
     "ui:info/trap-applies": {
       "key": "ui:info/trap-applies",
       "id": "description-ui-info-trap-applies",
@@ -43864,6 +43892,20 @@
       "payload": {
         "short": "Focuses",
         "context": "LORE NAME, he/she/it form of {ForfeitTurnForAbilityCurrency} (texts write {ForfeitTurnForAbilityCurrencyThird})"
+      }
+    },
+    "ui:lore/life": {
+      "key": "ui:lore/life",
+      "id": "description-ui-lore-life",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7086f2bc4192325adac4425cae2a5fd7d2b44a5daabfb70b347353c8fcab57d7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Life",
+        "context": "LORE NAME of a unit's one resource under the resource rework (technical name Hp; texts write {Life}): its health bar, and what a spell costs to cast, since the Somnolith is infused with everything, Life is the mana. A mass noun: \"costs 12 Life\""
       }
     },
     "ui:lucky/button": {
@@ -49136,12 +49178,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3386a51d691135d52cfef916a0f416ffd5e09cfe8f6f4d9b28da3408a05688c6",
+      "hash": "sha256:d0a4f105ef24a2a2fdd074bd6c99ce49f894cbd7a4f6b611d7c23c13c32d7000",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Not enough {AbilityCurrency}",
-        "context": "Battle refusal, banner and panel line: Echo can't pay for the copy"
+        "short": "Not enough {Life}",
+        "context": "Battle refusal, banner and panel line: the spell's Life cost is not under the caster's current Life (a spell never takes its caster to 0), or Echo can't pay for the copy"
       }
     },
     "ui:refuse/not-seated": {
@@ -49220,12 +49262,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b25707a1fadb568fcae4db8d73e3f62fd20da4db625eea7273d932ba95f2f15d",
+      "hash": "sha256:bd6d76475070578691ee84011a0b9924f39d64f802d1d271127d79c49fb58244",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Recharging",
-        "context": "Battle refusal, banner and panel line: the skill is on cooldown"
+        "short": "Still recharging",
+        "context": "Battle refusal, banner and panel line: the skill's charge is still refilling over battle time"
       }
     },
     "ui:refuse/silenced": {

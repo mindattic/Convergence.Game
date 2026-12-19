@@ -285,6 +285,7 @@ namespace Convergence.App
                 // WEAK / RESIST / IMMUNE by the target's elemental multiplier, with OVERKILL over a kill that overshot.
                 else Text.Damage(at, kind, text, d.Amount, t.MaxHp, d.Effectiveness, d.Overkill, kind == CombatTextKind.Damage ? color : (Color?)null);
             }
+            if (d.NoteId == "life-price") App.StartCoroutine(v.LifePriceDrain(d.HpAfter, d.Amount, t.MaxHp)); // GG-T3629
             v.SetHp(d.HpAfter, t.MaxHp);
             HurtFlash(v, blow ? beat.Accent : Palette.Vfx.HurtTint);
             App.StartCoroutine(Tween.Shake(v.Root, (crit ? Impact.CritTileShake : Impact.HitTileShake) * Fx, crit ? Timing.Standard : Timing.Quick));

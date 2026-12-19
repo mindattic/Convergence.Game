@@ -250,6 +250,17 @@ namespace Convergence.App
                 var t = Ui.Text(a.Name, "t-caption", row);
                 t.style.flexShrink = 1;
                 t.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
+                // GG-T3629: what it runs on under the Life rules: a skill's recharge, a spell's Life cost.
+                string price = LifeRules.Recharges(a) ? UiText.Get("info/recharge-secs", ("n", LifeRules.RechargeSeconds(a).ToString("0")))
+                    : LifeRules.CostsLife(a) ? UiText.Get("info/life-cost", ("n", LifeRules.LifeCostHp(a, u))) : null;
+                if (price != null)
+                {
+                    var p = Ui.Text(price, "t-caption dim", row);
+                    p.name = "info-ability-price";
+                    p.style.marginLeft = Space.S8;
+                    p.style.flexShrink = 0;
+                    p.style.whiteSpace = WhiteSpace.NoWrap;
+                }
                 Ui.TapTip(row, b => InspectCard.Ability(b, a, battle: State));
             }
         }

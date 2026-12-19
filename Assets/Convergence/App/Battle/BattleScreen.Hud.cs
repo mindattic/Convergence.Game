@@ -150,6 +150,8 @@ namespace Convergence.App
             var gauge = Ui.El("gauge", bossBox);
             gauge.style.height = Size.Bar + Space.S4; gauge.style.marginTop = Space.S4; gauge.style.flexShrink = 0;
             bossHpFill = Ui.El("gauge-fill", gauge);
+            bossHpFill.style.overflow = Overflow.Hidden;
+            bossHpFill.Add(new LifeSheen()); // GG-T3629
             bossBarId = -1;
             // GG-T2402 (R1): gold top-right in the header's own currency style (Ui.Currencies): the coin icon, then the count with
             // thousands separators. It counts the purse plus this battle's drops, so it is built here, not from the save. Its box
@@ -311,7 +313,10 @@ namespace Convergence.App
             BuildMagnifier(mag);
             // GG-T3490: no mana strip while abilities are off. GG-T3552 decision: the slot cells stay, greyed (their slots
             // read Locked), so the owner's row layout holds whether abilities are on or off.
-            if (!BattleConfig.AbilitiesEnabled) strip.style.display = DisplayStyle.None;
+            // GG-T3629: nor while the team bar is off (the resource rework); switched off, not deleted.
+            if (!BattleConfig.AbilitiesEnabled || !BattleConfig.AbilityCurrencyEnabled) strip.style.display = DisplayStyle.None;
+            // GG-T3629: skills recharge on the battle clock, so their rings move between events.
+            bar.schedule.Execute(TickSlotRecharge).Every(100);
         }
 
         /// <summary>GG-T3607 (owner 2026-12-19, GG-T3520): the action row's loadout cells, one per bar slot.</summary>
@@ -321,6 +326,9 @@ namespace Convergence.App
         private readonly VisualElement[] slotCells = new VisualElement[SlotCells];
         /// <summary>Cell k's bar index for the selected hero (<see cref="SyncSlotCells"/>), or −1 when the cell is empty.</summary>
         private readonly int[] slotCellBar = { -1, -1, -1, -1 };
+        /// <summary>GG-T3629: each cell's last recharge (1 = ready) and whose it was, so a ring that fills pops once.</summary>
+        private readonly float[] slotCellRecharge = { 1f, 1f, 1f, 1f };
+        private readonly int[] slotCellHero = { -1, -1, -1, -1 };
 
         /// <summary>GG-T3552 (owner 2026-12-19, GG-T3501): four icon-only cells ahead of GUARD, cell k the selected hero's bar
         /// slot k (GG-T3607): an ability or spell, or an item stack with its count, as a <see cref="Ui.AbilitySlot"/> face (no
@@ -366,30 +374,63 @@ namespace Convergence.App
         {
             if (slotCells[0] == null) return;
             var hero = State.UnitById(SelectedHeroId);
-            for (int k = 0; k < SlotCells; k++)
-            {
-                var cell = slotCells[k];
-                bool shown = hero != null && HasSlotCell(hero, k);
-                cell.EnableInClassList("item-slot", shown && hero.Bar[k].IsItem);
-                if (shown)
-                {
-                    slotCellBar[k] = k;
-                    bool ready = SlotCellReady(hero, k, out var status);
-                    FillMoveFace(cell.Q("ability-face"), hero, k, status, out var edge);
-                    cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = edge;
-                    cell.style.opacity = ready ? 1f : 0.4f;
-                    continue;
-                }
-                slotCellBar[k] = -1;
-                Ui.SetAbilitySlot(cell.Q("ability-face"), null);
-                cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = StyleKeyword.Null;
-                cell.style.opacity = 0.4f;
-            }
+            for (int k = 0; k < SlotCells; k++) SyncSlotCell(hero, k);
             if (AbilitiesOpen) RenderSheet();
         }
 
-        /// <summary>GG-T3607: the one rule for whether a loadout cell is lit or greyed: today the engine's slot status
-        /// (<see cref="BattleEngine.GetSlotStatus"/>; an item stack at 0 reads OutOfCharges).</summary>
+        private void SyncSlotCell(Unit hero, int k)
+        {
+            var cell = slotCells[k];
+            bool shown = hero != null && HasSlotCell(hero, k);
+            cell.EnableInClassList("item-slot", shown && hero.Bar[k].IsItem);
+            if (shown)
+            {
+                slotCellBar[k] = k;
+                bool ready = SlotCellReady(hero, k, out var status);
+                FillMoveFace(cell.Q("ability-face"), hero, k, status, out var edge);
+                cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = edge;
+                cell.style.opacity = ready ? 1f : 0.4f;
+                PopWhenRecharged(cell, hero, k);
+                return;
+            }
+            slotCellBar[k] = -1;
+            slotCellRecharge[k] = 1f;
+            Ui.SetAbilitySlot(cell.Q("ability-face"), null);
+            cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = StyleKeyword.Null;
+            cell.style.opacity = 0.4f;
+        }
+
+        /// <summary>GG-T3629: refreshes the cells on a short timer while skills recharge (the battle clock moves without an
+        /// event), so a ring fills smoothly and greys or lights as it crosses ready. Off with the team bar on.</summary>
+        private void TickSlotRecharge()
+        {
+            if (!LifeRules.On || State == null || slotCells[0] == null) return;
+            var hero = State.UnitById(SelectedHeroId);
+            if (hero == null) return;
+            for (int k = 0; k < SlotCells; k++) SyncSlotCell(hero, k);
+        }
+
+        /// <summary>GG-T3629: a skill ring that just filled pops its cell once, subtly (Tween.Pop holds still under Reduce
+        /// Motion). A hero change resets the memory, so switching heroes never pops.</summary>
+        private void PopWhenRecharged(VisualElement cell, Unit hero, int k)
+        {
+            float now = BattleEngine.SlotResource(State, hero.Id, k).Recharge;
+            bool pop = slotCellHero[k] == hero.Id && slotCellRecharge[k] < 1f && now >= 1f;
+            slotCellRecharge[k] = now;
+            slotCellHero[k] = hero.Id;
+            if (pop) App.StartCoroutine(RechargePop(cell));
+        }
+
+        private IEnumerator RechargePop(VisualElement cell)
+        {
+            App.Audio.Sfx("battle.pickup", 0.35f, 1.6f);
+            yield return Tween.Pop(cell, 1.06f, Timing.Quick);
+            cell.style.scale = StyleKeyword.Null; // scale belongs to the stylesheet (press / targeting states)
+        }
+
+        /// <summary>GG-T3607: the one rule for whether a loadout cell is lit or greyed: the engine's slot status
+        /// (<see cref="BattleEngine.GetSlotStatus"/>; an item stack at 0 reads OutOfCharges, a skill still recharging
+        /// Recharging and a spell whose Life cost is not under current Life NotEnoughLife, GG-T3629).</summary>
         private bool SlotCellReady(Unit hero, int slot, out SlotStatus status)
         {
             status = BattleEngine.GetSlotStatus(State, hero.Id, slot);
@@ -675,19 +716,26 @@ namespace Convergence.App
                 return false;
             }
             if (a == null) { Ui.SetAbilitySlot(v, null, silenced: silenced); return false; }
-            float sweep = 0f, abilityCurrency = -1f; int left = 0;
+            float sweep = 0f, abilityCurrency = -1f; int left = 0, lifeCost = 0;
             if (a.Kind == AbilityKind.Skill)
             {
                 border = Palette.Vfx.Helpful;
                 if (status == SlotStatus.Cooldown && hero.Cooldowns.TryGetValue(a.Id, out left) && left > 0)
                     sweep = (float)left / Mathf.Max(left, a.CooldownTurns);
+                else if (LifeRules.Recharges(a))
+                {
+                    // GG-T3629: the ring fills over the battle-time recharge, the seconds left in its centre.
+                    sweep = 1f - LifeRules.RechargeFraction(hero, a);
+                    left = Mathf.CeilToInt(LifeRules.SecondsUntilReady(hero, a));
+                }
             }
             else
             {
                 border = Palette.Mana;
-                abilityCurrency = SpellFill(hero, i);
+                lifeCost = BattleEngine.SlotResource(State, hero.Id, i).LifeCost; // GG-T3629: the spell's price in Life
+                abilityCurrency = LifeRules.CostsLife(a) ? (status == SlotStatus.Ready ? 1f : -1f) : SpellFill(hero, i);
             }
-            Ui.SetAbilitySlot(v, Art.AbilityIcon(a) ?? Art.Orb, sweep, left, silenced: silenced, ready: abilityCurrency >= 1f && !silenced);
+            Ui.SetAbilitySlot(v, Art.AbilityIcon(a) ?? Art.Orb, sweep, left, silenced: silenced, ready: abilityCurrency >= 1f && !silenced, lifeCost: lifeCost);
             return abilityCurrency >= 0f && abilityCurrency < 1f;
         }
 
@@ -760,7 +808,7 @@ namespace Convergence.App
             var hpRow = Ui.El("row", col);
             Ui.Text(UiText.Get("hud/health"), "tiny dim", hpRow).style.marginRight = Space.S8;
             Ui.Text(know >= BestiaryKnowledge.Stats ? $"{u.Hp}/{u.MaxHp}" : UiText.Get("hud/unknown-hp"), "small", hpRow);
-            if (u.IsHero)
+            if (u.IsHero && BattleConfig.AbilityCurrencyEnabled) // GG-T3629: no team bar to picture while it is off
             {
                 var aetherRow = Ui.El("row", col);
                 aetherRow.style.alignItems = Align.Center;

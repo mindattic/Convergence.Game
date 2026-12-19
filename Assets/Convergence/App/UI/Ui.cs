@@ -1142,6 +1142,20 @@ namespace Convergence.App
             silenced.name = "silenced";
             silenced.style.position = Position.Absolute;
             silenced.style.left = silenced.style.top = Space.S8;
+            // GG-T3629: a spell's Life cost, a rose drop-shaped chip (one sharp corner) with the number, top right.
+            var life = Text("", "tiny", slot); life.name = "life-cost";
+            life.pickingMode = PickingMode.Ignore;
+            life.style.position = Position.Absolute;
+            life.style.right = life.style.top = Space.S8;
+            life.style.minWidth = Size.Chip;
+            life.style.paddingLeft = life.style.paddingRight = Space.S8;
+            life.style.unityTextAlign = TextAnchor.MiddleCenter;
+            life.style.backgroundColor = Palette.Life;
+            Round(life, Size.Chip / 2f);
+            life.style.borderTopRightRadius = 0;
+            life.style.color = Palette.Ink;
+            Fonts.UseHeavy(life);
+            life.style.display = DisplayStyle.None;
         }
 
         /// <summary>A centred label over the whole slot, outlined so it reads over any icon.</summary>
@@ -1160,10 +1174,17 @@ namespace Convergence.App
         /// <summary>Fill an <see cref="AbilitySlot"/> face. <paramref name="cooldown"/>: the share of the recharge still to
         /// go (0 = ready, no sweep) with <paramref name="turnsLeft"/> in its centre; <paramref name="count"/>: an item's
         /// stack (−1 = not an item, no badge); <paramref name="state"/>: a short state word ("Locked", "—") or empty;
-        /// <paramref name="ready"/>: a spell the party pool can pay, glowing.</summary>
+        /// <paramref name="ready"/>: a spell the party pool can pay, glowing; <paramref name="lifeCost"/>: a spell's Life
+        /// price (0 = none, no chip; GG-T3629).</summary>
         public static void SetAbilitySlot(VisualElement slot, Texture2D icon, float cooldown = 0f, int turnsLeft = 0, int count = -1,
-            string state = "", bool silenced = false, bool ready = false)
+            string state = "", bool silenced = false, bool ready = false, int lifeCost = 0)
         {
+            var life = slot.Q<Label>("life-cost");
+            if (life != null)
+            {
+                life.text = lifeCost > 0 ? lifeCost.ToString() : "";
+                life.style.display = lifeCost > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            }
             slot.Q("ready").style.display = ready ? DisplayStyle.Flex : DisplayStyle.None;
             slot.Q("icon").style.backgroundImage = icon != null ? new StyleBackground(icon) : new StyleBackground(StyleKeyword.None);
             slot.Q<CooldownSweep>("sweep").Fraction = cooldown;

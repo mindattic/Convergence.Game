@@ -300,6 +300,8 @@ namespace Convergence.App
             {
                 case SlotStatus.Unaffordable: return UiText.Get(State != null && TurnRules.UsesAbilityCurrency(State) ? "refuse/no-momentum" : "refuse/still-charging");
                 case SlotStatus.Cooldown: return UiText.Get("refuse/recharging");
+                case SlotStatus.Recharging: return UiText.Get("refuse/recharging"); // GG-T3629
+                case SlotStatus.NotEnoughLife: return UiText.Get("refuse/not-enough-mana"); // GG-T3629: worded in {Life}
                 case SlotStatus.OutOfCharges: return UiText.Get("refuse/none-left");
                 case SlotStatus.Silenced: return UiText.Get("refuse/silenced");
                 case SlotStatus.CastCapReached: return UiText.Get("refuse/too-many-spells");

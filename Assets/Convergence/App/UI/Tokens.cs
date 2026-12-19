@@ -45,6 +45,8 @@ namespace Convergence.App
         /// <summary>A tappable glossary [term] (GG-T300): the same light blue class cards always marked keywords with.</summary>
         public static readonly Color Term = new Color(0.61f, 0.78f, 1f);
         public static readonly Color Mana = new Color(0.42f, 0.78f, 1f);
+        /// <summary>GG-T3629: Life as a price (a spell cell's cost badge, the bar's drain segment): a light rose.</summary>
+        public static readonly Color Life = new Color(1f, 0.52f, 0.62f);
         // GG-T673: sampled from the blue Somnolith art (GG-T674, owner: "it's blue like mana is expected to be"): the
         // story crawl's indigo backdrop tint, and a flying mana mote's lighter violet bloom and the art's red-pink glint
         // in its trail sparks.

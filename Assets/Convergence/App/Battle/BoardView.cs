@@ -125,6 +125,8 @@ namespace Convergence.App
             Hp.style.left = Space.S16; Hp.style.right = Space.S16; Hp.style.bottom = Space.S8; Hp.style.height = Size.HpBar;
             HpFill = new VisualElement { name = "fill" };
             HpFill.AddToClassList("gauge-fill");
+            HpFill.style.overflow = Overflow.Hidden;
+            HpFill.Add(new LifeSheen()); // GG-T3629: the shards' thin film over the fill
             Hp.Add(HpFill);
             Root.Add(Hp);
 
@@ -297,6 +299,23 @@ namespace Convergence.App
             float f = max <= 0 ? 0 : Mathf.Clamp01(hp / (float)max);
             HpFraction = f;
             Ui.SetGaugeFill(HpFill, f);
+        }
+
+        /// <summary>GG-T3629: a spell's Life price leaving the bar: the share it cost, from the new fill's end, lit in
+        /// <see cref="Palette.Life"/> and fading out (opacity only, so it reads under Reduce Motion too).</summary>
+        public IEnumerator LifePriceDrain(int hpAfter, int cost, int max)
+        {
+            if (max <= 0 || cost <= 0) yield break;
+            var seg = new VisualElement { name = "life-price", pickingMode = PickingMode.Ignore };
+            seg.style.position = Position.Absolute;
+            seg.style.top = seg.style.bottom = 0;
+            seg.style.left = Length.Percent(100f * Mathf.Clamp01(hpAfter / (float)max));
+            seg.style.width = Length.Percent(100f * Mathf.Clamp01(Mathf.Min(cost, max - hpAfter) / (float)max));
+            seg.style.backgroundColor = Palette.Life;
+            Hp.Add(seg);
+            yield return Tween.Wait(Timing.Quick);
+            yield return Tween.Run(Timing.Standard, k => seg.style.opacity = 1f - k);
+            seg.RemoveFromHierarchy();
         }
 
         private readonly List<(string icon, string letter, Color color, float frac)> statuses = new List<(string, string, Color, float)>();

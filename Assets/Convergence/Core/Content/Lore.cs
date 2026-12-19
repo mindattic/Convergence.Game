@@ -25,6 +25,7 @@ namespace Convergence.Core.Content
             ("ForfeitTurnForAbilityCurrencyPast", "lore/forfeit-turn-for-ability-currency-past"),  // "Focused"
             ("ForfeitTurnForAbilityCurrencyThird", "lore/forfeit-turn-for-ability-currency-third"),  // "Focuses"
             ("ForfeitTurnForAbilityCurrencyCaps", "lore/forfeit-turn-for-ability-currency-caps"),  // "FOCUS", the battle button and hints naming it
+            ("Life", "lore/life"),  // GG-T3626/GG-T3629: a unit's one resource, its health and its spells' price ("Life")
         };
 
         /// <summary>The text file holding the friendly names (Content/Text/descriptions.json).</summary>
