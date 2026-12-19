@@ -3335,6 +3335,7 @@
       }
     ],
     "Resistances": {
+      "Holy": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -3460,6 +3461,7 @@
       }
     ],
     "Resistances": {
+      "Holy": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -3585,6 +3587,7 @@
       }
     ],
     "Resistances": {
+      "Holy": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -3710,6 +3713,7 @@
       }
     ],
     "Resistances": {
+      "Holy": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -3835,6 +3839,7 @@
       }
     ],
     "Resistances": {
+      "Holy": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -6166,7 +6171,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Lightning": 1.5
+    },
     "Abilities": [
       "toxic_skin"
     ],
@@ -6283,7 +6290,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Lightning": 1.5
+    },
     "Abilities": [
       "toxic_skin"
     ],
@@ -6401,7 +6410,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Lightning": 1.5
+    },
     "Abilities": [
       "toxic_skin"
     ],
@@ -6518,7 +6529,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Lightning": 1.5
+    },
     "Abilities": [
       "toxic_skin"
     ],
@@ -7463,7 +7476,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Holy": 1.5
+    },
     "Abilities": [
       "ethereal",
       "poison_ward"
@@ -8459,7 +8474,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Fire": 1.5
+    },
     "Abilities": [
       "charge_ice",
       "frostborn",
@@ -10957,7 +10974,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Lightning": 1.5
+    },
     "Abilities": [
       "serpents_retort",
       "poison_ward"
@@ -14916,7 +14935,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Holy": 1.5
+    },
     "Abilities": [
       "poison_ward"
     ],
@@ -15035,7 +15056,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Holy": 1.5
+    },
     "Abilities": [
       "poison_ward"
     ],
@@ -15154,7 +15177,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Holy": 1.5
+    },
     "Abilities": [
       "poison_ward"
     ],
@@ -19242,7 +19267,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Lightning": 1.5
+    },
     "Abilities": [
       "toxic_skin"
     ],
@@ -19361,6 +19388,7 @@
       }
     ],
     "Resistances": {
+      "Fire": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -19486,6 +19514,7 @@
       }
     ],
     "Resistances": {
+      "Fire": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -19611,6 +19640,7 @@
       }
     ],
     "Resistances": {
+      "Fire": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -19736,6 +19766,7 @@
       }
     ],
     "Resistances": {
+      "Fire": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -19861,6 +19892,7 @@
       }
     ],
     "Resistances": {
+      "Fire": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -19987,6 +20019,7 @@
       }
     ],
     "Resistances": {
+      "Fire": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -20113,6 +20146,7 @@
       }
     ],
     "Resistances": {
+      "Fire": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -20233,7 +20267,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Holy": 1.5
+    },
     "Abilities": [
       "lifesteal",
       "poison_ward"
@@ -20350,7 +20386,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Holy": 1.5
+    },
     "Abilities": [
       "lifesteal",
       "poison_ward"
@@ -20467,7 +20505,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Holy": 1.5
+    },
     "Abilities": [
       "lifesteal",
       "poison_ward"
@@ -20584,7 +20624,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Holy": 1.5
+    },
     "Abilities": [
       "lifesteal",
       "poison_ward"
@@ -22203,7 +22245,8 @@
     "Team": "Enemy",
     "Tags": [
       "Beast",
-      "Humanoid"
+      "Humanoid",
+      "IceAffinity"
     ],
     "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
     "Portrait": "yeti",
@@ -22295,7 +22338,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Fire": 1.5
+    },
     "Abilities": [
       "frostborn",
       "shock_plating"
@@ -22748,7 +22793,9 @@
       "Wisdom": 0
     },
     "Milestones": [],
-    "Resistances": {},
+    "Resistances": {
+      "Lightning": 1.5
+    },
     "Abilities": [],
     "DefaultLoadout": [],
     "DropTable": null,
@@ -25581,6 +25628,7 @@
       }
     ],
     "Resistances": {
+      "Holy": 1.5,
       "Ice": 0.5,
       "Fire": 1.5
     },
@@ -25704,6 +25752,7 @@
       }
     ],
     "Resistances": {
+      "Holy": 1.5,
       "Ice": 0.5,
       "Fire": 1.5
     },
@@ -25824,6 +25873,7 @@
       }
     ],
     "Resistances": {
+      "Holy": 1.5,
       "Ice": 0.5,
       "Fire": 1.5
     },
@@ -28354,7 +28404,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Lightning": 1.5
+    },
     "Abilities": [
       "counter_attack"
     ],
@@ -28474,7 +28526,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Lightning": 1.5
+    },
     "Abilities": [
       "counter_attack"
     ],
@@ -28591,7 +28645,10 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Holy": 1.5,
+      "Lightning": 1.5
+    },
     "Abilities": [
       "counter_attack"
     ],
@@ -29974,6 +30031,7 @@
       }
     ],
     "Resistances": {
+      "Fire": 1.5,
       "Poison": 0.0
     },
     "Abilities": [
@@ -30109,7 +30167,9 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Lightning": 1.5
+    },
     "Abilities": [
       "serpents_retort",
       "poison_ward"
@@ -30401,7 +30461,8 @@
     "Tags": [
       "Insect",
       "Undead",
-      "Boss"
+      "Boss",
+      "IceAffinity"
     ],
     "Card": "Segmented [coiler]: 6 armored body segments trail it and block the way; only its tail can be hurt, so cut it down from the end.",
     "Portrait": "skelepede",
@@ -30494,7 +30555,10 @@
         }
       }
     ],
-    "Resistances": {},
+    "Resistances": {
+      "Fire": 1.5,
+      "Holy": 1.5
+    },
     "Abilities": [
       "poison_ward"
     ],

@@ -107,24 +107,24 @@ stem (`frog` = `frog00`..`frog03`). Stage themes are `stages.json` `Theme` value
 
 Gaps for GG-T3522 (enemy counter tags), GG-T3523 (counter stages) and the batch authors.
 
-1. **Amphibians are not weak to Lightning.** The owner's own example. `frog`, `toad00`, `naga00`,
+1. **Amphibians are not weak to Lightning.** Fixed (GG-T3522): all 11 Aquatic foes author Lightning 1.5. The owner's own example. `frog`, `toad00`, `naga00`,
    `arkgravenaga`, `tidestrider`, `stormcaller`, `bloatdrowner` (Aquatic tag) author no Lightning
    weakness; only a Wet target takes ×1.5. Recommendation: Aquatic foes start Wet or author
    Lightning 1.5 (GG-T3522).
-2. **Undead are not weak to Holy.** Only the `lich` (and the Construct `voidsentinel`) fear Holy; the other 18
+2. **Undead are not weak to Holy.** Fixed (GG-T3522): all 18 other Undead author Holy 1.5 (lich keeps 1.75). Only the `lich` (and the Construct `voidsentinel`) fear Holy; the other 18
    Undead (`undead`, `ghost`, `wraithknight`, `skelepede`, `cyberzombie`, `bloatdrowner`,
    `hoarfrostpede`) do not. And C6 has one staple owner (Knight). Batches must add Holy actives.
-3. **Ice foes are not weak to Fire.** `icemauler` (IceAffinity), `yeti`, `hoarfrostpede` author no
+3. **Ice foes are not weak to Fire.** Fixed (GG-T3522): `yeti`, `hoarfrostpede` now tagged IceAffinity; all 3 author Fire 1.5. `icemauler` (IceAffinity), `yeti`, `hoarfrostpede` author no
    Fire weakness; only wraith knights do.
-4. **Plants are not weak to Fire.** `treegolem`, `ironbarkgolem`, `heartwoodcolossus` (PlantBased)
+4. **Plants are not weak to Fire.** Fixed (GG-T3522): all 8 PlantBased foes author Fire 1.5. `treegolem`, `ironbarkgolem`, `heartwoodcolossus` (PlantBased)
    resist poison but fear nothing; bloom has no elemental lever.
-5. **Flying means nothing in rules.** The Flying tag only goes with Erratic/Skirmisher brains and
+5. **Flying means nothing in rules.** Needs an engine rule: proposed GG-T3526. The Flying tag only goes with Erratic/Skirmisher brains and
    move 2. C14 answers them by reach, but no rule makes a flier fear a shot or a hook. Recommendation
    (GG-T3522): a flier hit by a C14 active or pulled by `grappling_hook` is grounded for its next turn.
-6. **No dispel staple.** 29 foes lend Protection, 6 Ward, 6 Regen, 6 Empowered, 8 heal and 4
+6. **No dispel staple.** Shared boon-strip active proposed: GG-T3527. 29 foes lend Protection, 6 Ward, 6 Regen, 6 Empowered, 8 heal and 4
    cleanse (templars, `cultist03`). Only `thief_swipeboon` takes a boon off a foe. Batches should
    add 2-3 dispel actives (a C11 or C8 owner is the natural home).
-7. **True-wound charges ignore wards.** `charge_soulfire` (lich), `charge_hellfire` (infernalist02)
+7. **True-wound charges ignore wards.** Proposed: GG-T3528. `charge_soulfire` (lich), `charge_hellfire` (infernalist02)
    and `charge_hook_line` skip C2 entirely; only C10 interrupt answers them. Fine by design, but each
    stage with one must field an interrupt-friendly layout.
 8. **Commanders and egg healers.** `nagaegg` heals its boss and is immune to every status; it is
