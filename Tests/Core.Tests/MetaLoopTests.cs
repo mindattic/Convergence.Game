@@ -120,9 +120,7 @@ namespace Convergence.Tests
             int price = Summon.Price(c, s);
             Assert.That(Summon.Recruit(c, s, recruit.Id).Ok, Is.True);
             Assert.That(Summon.Price(c, s), Is.EqualTo(price)); // a paywall hook now (§25.18, GG-T232): flat, not rising
-            // GG-T49: a recruit arrives with the skill points its arrival level would already have earned.
-            var recruited = s.Hero(recruit.Id);
-            Assert.That(recruited.SkillPoints, Is.EqualTo(Formulas.SkillPointsForLevelUp(1, Progression.Level(recruited))));
+            Assert.That(s.Hero(recruit.Id).SkillPoints, Is.Zero, "GG-T3635: levels pay no skill points");
 
             // Party cap
             while (s.Party.Count < Progression.MaxPartySize)
@@ -312,7 +310,7 @@ namespace Convergence.Tests
         }
 
         [Test] // GG-T49
-        public void Hard_won_xp_on_defeat_still_grants_skill_points_when_it_crosses_a_level()
+        public void Hard_won_xp_on_defeat_still_crosses_a_level()
         {
             var c = Real; var s = Progression.NewGame(c, "Defeat2");
             var hero = s.Hero(s.Party[0]);
@@ -323,7 +321,6 @@ namespace Convergence.Tests
             BattleFactory.Commit(c, s, st);
 
             Assert.That(Progression.Level(hero), Is.EqualTo(2));
-            Assert.That(hero.SkillPoints, Is.EqualTo(Formulas.SkillPointsForLevelUp(1, 2)));
         }
 
         // ── Guest allies (§25.11) ──
@@ -346,8 +343,6 @@ namespace Convergence.Tests
             Assert.That(rep.GuestsJoined, Does.Contain("dervish"));
             Assert.That(s.Hero("dervish"), Is.Not.Null);
             Assert.That(s.Party.Count, Is.EqualTo(Progression.MaxPartySize)); // a full party: the rescued guest waits in reserve
-            // GG-T49: a rescued guest arrives with the skill points its battle level would already have earned.
-            Assert.That(s.Hero("dervish").SkillPoints, Is.EqualTo(Formulas.SkillPointsForLevelUp(1, guest.Level)));
         }
 
         [Test] // GG-T114: a fallen guest is down, not lost — revive them and they still join

@@ -12,7 +12,7 @@ namespace Convergence.App.Automation
     {
         public static readonly string[] All =
         {
-            "title", "hub", "stages", "items", "status", "equip", "abilities", "talents", "respec", "party", "shop", "merchant", "smith", "blacksmith",
+            "title", "hub", "stages", "items", "status", "equip", "abilities", "party", "shop", "merchant", "smith", "blacksmith",
             "alchemy", "alchemist", "manasmith", "aetherist", "enchant", "enchantress", "talk", "summon", "caravan", "bounties", "crucible", "bestiary", "settings", "windows", "credits", "newgame", "load",
             "profiles", "newprofile", "createprofile", "splash", "diamonds", "mercenaries", "summon-history", "quests", "about", "components", "drill-picker",
             "codex",

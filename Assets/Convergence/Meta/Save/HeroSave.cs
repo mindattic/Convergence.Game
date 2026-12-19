@@ -20,18 +20,12 @@ namespace Convergence.Meta
         public List<string> Known = new List<string>();
         /// <summary>Four loadout entries (GG-T3520, <see cref="Progression.MaxBarSlots"/>): ability id, "item:id", or null.</summary>
         public List<string> Bar = new List<string> { null, null, null, null };
-        /// <summary>Unspent skill points (§15.1, GG-T49), earned per level plus milestone bonuses
-        /// (<see cref="Formulas.SkillPointsForLevelUp"/>). Spent on skill-tree nodes (GG-T50).</summary>
+        /// <summary>Skill points paid by finds, bounties, quests and echoes (GG-T49). Spent on nothing since the Skill Hex was
+        /// cut (GG-T3634); levelling no longer pays them (GG-T3635).</summary>
         public int SkillPoints;
-        /// <summary>The ability id whose "New ability ready" badge the player had seen on the cut Skill Hex board (GG-T1407).
-        /// Read by nothing since GG-T3634; kept so old saves load until GG-T3635 clears the hex save fields.</summary>
-        public string AbilityReadySeen;
         /// <summary>Duplicate summons of this hero (§25.10.3, GG-T1421, <see cref="Gacha.Echo"/>), each worth
         /// <see cref="Gacha.EchoSp"/> SP, up to <see cref="Gacha.EchoCap"/>.</summary>
         public int Echoes;
-        /// <summary>Skill hexagon nodes this hero owned, as "q,r" (GG-T1031). The board is cut (GG-T3634) and nothing reads
-        /// them; kept so old saves load until GG-T3635 removes them. Null-safe: may be missing.</summary>
-        public List<string> HexNodes = new List<string>();
         /// <summary>Learned passives the player has switched on (GG-T301, <see cref="PassiveLoadout"/>), read only once
         /// <see cref="PassivesChosen"/> is set; until then the first <see cref="PassiveLoadout.Slots"/> learned are on.</summary>
         public List<string> ActivePassives = new List<string>();
@@ -69,14 +63,13 @@ namespace Convergence.Meta
 
         /// <summary>GG-T3334: a copy that can be changed without touching this hero: every list and dictionary is new and every
         /// worn armor piece is copied, so a preview (<see cref="Equipment.Compare"/>, the respec check) reads exactly the stats
-        /// the real hero has: board nodes, true wounds, passives, enchants and wear included. <see cref="Actions"/> is shared,
+        /// the real hero has: true wounds, passives, enchants and wear included. <see cref="Actions"/> is shared,
         /// since no preview edits it.</summary>
         public HeroSave Clone()
         {
             var c = (HeroSave)MemberwiseClone();
             c.Known = Known == null ? null : new List<string>(Known);
             c.Bar = Bar == null ? null : new List<string>(Bar);
-            c.HexNodes = HexNodes == null ? null : new List<string>(HexNodes);
             c.ActivePassives = ActivePassives == null ? null : new List<string>(ActivePassives);
             c.Jewelry = Jewelry == null ? null : new Dictionary<EquipmentSlot, string>(Jewelry);
             if (Armor != null)

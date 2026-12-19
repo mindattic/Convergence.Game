@@ -33,7 +33,6 @@ namespace Convergence.Tests
         {
             var h = new HeroSave { ClassId = "knight", TotalXp = 500, TrueWounds = 2, WeaponId = "w", WeaponMastery = 1.2f, PassivesChosen = true };
             h.Known.Add("a");
-            h.HexNodes.Add("0,0");
             h.ActivePassives.Add("p");
             h.Jewelry[EquipmentSlot.Ring1] = "ring";
             h.Armor[EquipmentSlot.Torso] = new EquippedArmor { ItemId = "plate", Durability = 7, Repairs = 1, Mastery = 1.1f, Enchant = "e" };
@@ -44,10 +43,9 @@ namespace Convergence.Tests
             var a = c.Armor[EquipmentSlot.Torso];
             Assert.That((a.ItemId, a.Durability, a.Repairs, a.Mastery, a.Enchant), Is.EqualTo(("plate", 7, 1, 1.1f, "e")));
 
-            c.Known.Add("b"); c.HexNodes.Clear(); c.ActivePassives.Clear(); c.Jewelry.Clear();
+            c.Known.Add("b"); c.ActivePassives.Clear(); c.Jewelry.Clear();
             c.Armor[EquipmentSlot.Torso].Durability = 0;
             Assert.That(h.Known, Is.EqualTo(new[] { "a" }));
-            Assert.That(h.HexNodes, Is.EqualTo(new[] { "0,0" }));
             Assert.That(h.ActivePassives, Is.EqualTo(new[] { "p" }));
             Assert.That(h.Jewelry[EquipmentSlot.Ring1], Is.EqualTo("ring"));
             Assert.That(h.Armor[EquipmentSlot.Torso].Durability, Is.EqualTo(7), "the original's piece is untouched");

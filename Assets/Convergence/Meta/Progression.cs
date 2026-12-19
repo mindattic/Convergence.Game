@@ -158,25 +158,22 @@ namespace Convergence.Meta
         public static int Level(HeroSave h) => Formulas.LevelFromTotalXp(h.TotalXp).level;
 
         /// <summary>GG-T3332: earns <paramref name="xp"/> the way every reward does: a tamed monster's share
-        /// (<see cref="Domestication.XpFor"/>) is added, and a skill point comes with each level gained. Returns the levels
+        /// (<see cref="Domestication.XpFor"/>) is added. Returns the levels
         /// before and after, for the caller's level-up list.</summary>
         public static (int before, int after) GrantXp(HeroSave h, int xp)
         {
             int before = Level(h);
             h.TotalXp += Domestication.XpFor(h, xp);
             int after = Level(h);
-            h.SkillPoints += Formulas.SkillPointsForLevelUp(before, after);
             return (before, after);
         }
 
-        /// <summary>GG-T3332: raises a hero to <paramref name="level"/> the way leveling would: its XP, the skill points for each
-        /// level gained, and the roster actives of that level (<see cref="TrainTo"/>). Never lowers a hero.</summary>
+        /// <summary>GG-T3332: raises a hero to <paramref name="level"/> the way leveling would: its XP and the roster actives of that level (<see cref="TrainTo"/>). Never lowers a hero.</summary>
         public static void RaiseTo(ContentDb c, HeroSave h, int level)
         {
             int from = Level(h);
             if (from >= level) return;
             h.TotalXp = Formulas.TotalXpForLevel(level);
-            h.SkillPoints += Formulas.SkillPointsForLevelUp(from, level);
             TrainTo(c, h);
         }
 

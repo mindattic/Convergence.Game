@@ -58,13 +58,11 @@ namespace Convergence.Meta
         public const string NewGear = "New";
 
         /// <summary>"!" while onboarding's train-a-skill step is ahead, <see cref="NewGear"/> while the bag holds an upgrade the
-        /// player hasn't seen on Equip (<see cref="AutoEquip.FirstNew"/>, GG-T2061), else the party's unspent skill points.</summary>
+        /// player hasn't seen on Equip (<see cref="AutoEquip.FirstNew"/>, GG-T2061), else nothing.</summary>
         private static string HeroesBadge(ContentDb c, SaveData s)
         {
             if (Training.Step(s)) return "!";
-            if (AutoEquip.FirstNew(c, s) != null) return NewGear;
-            int points = s.Party.Select(s.Hero).Where(h => h != null).Sum(h => h.SkillPoints);
-            return points > 0 ? points.ToString() : "";
+            return AutoEquip.FirstNew(c, s) != null ? NewGear : "";
         }
 
         // Hooks for later features (a free daily summon, a new stage); nothing to say yet.

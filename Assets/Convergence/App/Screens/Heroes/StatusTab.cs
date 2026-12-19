@@ -58,7 +58,6 @@ namespace Convergence.App
             var (lvl, into) = Convergence.Core.Rules.Formulas.LevelFromTotalXp(h.TotalXp);
             Ui.Heading(UiText.Get("hero/level", ("n", lvl)), RowIcon.Line("stat-level", stats), "gold");
             Ui.Caption(UiText.Get("hero/next-xp", ("n", Convergence.Core.Rules.Formulas.XpToNext(lvl) - into)), RowIcon.Line("cur-xp", stats), "dim");
-            Ui.Caption(UiText.Get("hero/skill-points", ("n", h.SkillPoints)), RowIcon.Line("cur-skill-points", stats), "dim");
 
             // GG-T48: base (pre-gear) vs. gear-bought vs. total, instead of just the effective total. GG-T3631: the Skill Hex
             // column is gone; its stats are in the class's level growth, so Base carries them.

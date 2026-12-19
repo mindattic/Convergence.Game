@@ -33,7 +33,7 @@ namespace Convergence.Meta
             switch (id)
             {
                 case CampMenu.Campaign: case CampMenu.Crucible: case CampMenu.Caravan: case CampMenu.Bounties:
-                case CampMenu.NewGamePlus: case CampMenu.Respec:
+                case CampMenu.NewGamePlus:
                     return false;
                 case CampMenu.Inn: return Open(StorySystem.Inn) || Open(StorySystem.Camp); // the Rest row: inn bed or camp rest
                 case CampMenu.Summon: case CampMenu.Mercenaries: return Open(StorySystem.Summon);

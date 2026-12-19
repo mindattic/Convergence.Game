@@ -376,7 +376,6 @@ namespace Convergence.App
                 case "stat-hp": return "hp";
                 case "stat-level": return "level";
                 case "cur-xp": return "xp";
-                case "cur-skill-points": return "skill-points";
                 case "cur-masterwork": return "masterwork";
                 case "cur-gold": return "gold";
                 case "cur-shards": return "aetherite_shard";

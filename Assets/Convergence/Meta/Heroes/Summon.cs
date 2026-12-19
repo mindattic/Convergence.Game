@@ -71,7 +71,6 @@ namespace Convergence.Meta
             var h = Progression.NewHero(c, classId);
             int avg = s.Roster.Count == 0 ? 0 : (int)s.Roster.Average(x => x.TotalXp);
             h.TotalXp = avg; // recruits arrive at the roster's average experience
-            h.SkillPoints += Formulas.SkillPointsForLevelUp(1, Progression.Level(h));
             Progression.TrainTo(c, h); // trained to the level they arrive at (GG-T388)
             Progression.Admit(s, h, route);
             return h;

@@ -12,7 +12,9 @@ namespace Convergence.Meta
     /// <see cref="SaveData.CurrentVersion"/>: no build upgrades an older one (the game is unreleased; owner 2026-12-10), so a
     /// save of any other version is refused (<see cref="SaveVersionException"/>). What runs is null-fill of every collection
     /// and content sync: retired and cut heroes (converted, never refused: owner 2026-12-16, fix what's broken), the party
-    /// tidied, Camp vendors past their beats, the Codex.</summary>
+    /// tidied, Camp vendors past their beats, the Codex. A field taken out of the shape needs no step here: SaveFiles.Settings
+    /// ignores unknown members, so the Skill Hex's HeroSave.HexNodes and AbilityReadySeen (GG-T3635) fall away on load and
+    /// every hero stays.</summary>
     public static class SaveSync
     {
         /// <summary>GG-T2942: a save of a version other than <see cref="SaveData.CurrentVersion"/>, older or newer. Not
@@ -197,9 +199,7 @@ namespace Convergence.Meta
                     var owned = s.Hero(to);
                     if (owned != null)
                     {
-                        int before = Progression.Level(owned);
                         owned.TotalXp += Math.Max(0, h.TotalXp);
-                        owned.SkillPoints += Formulas.SkillPointsForLevelUp(before, Progression.Level(owned));
                         s.Roster.RemoveAt(i);
                         Notes.Add($"cut hero '{from}' folded into {into.Name} (experience kept, gear returned to the bag, GG-T1064)");
                     }
@@ -207,7 +207,6 @@ namespace Convergence.Meta
                     {
                         var nh = Progression.NewHero(c, to);
                         nh.TotalXp = Math.Max(0, h.TotalXp);
-                        nh.SkillPoints += Formulas.SkillPointsForLevelUp(1, Progression.Level(nh));
                         nh.Variant = h.Variant;
                         nh.VariantPending = h.VariantPending;
                         Progression.TrainTo(c, nh);

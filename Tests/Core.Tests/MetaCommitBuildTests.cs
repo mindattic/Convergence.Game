@@ -192,21 +192,20 @@ namespace Convergence.Tests
             Assert.That(fallen.Hp, Is.EqualTo(1));
         }
 
-        [Test] // GG-T49
-        public void Leveling_up_in_battle_grants_skill_points_including_the_milestone_bonus()
+        [Test] // GG-T3635
+        public void Leveling_up_in_battle_grants_no_skill_points()
         {
             var c = Real; var s = Progression.NewGame(c, "SP");
             var leveler = s.Hero(s.Party[0]);
-            leveler.TotalXp = Formulas.TotalXpForLevel(5) - 5; // level 4, 5 XP short of hitting level 5 (a milestone)
+            leveler.TotalXp = Formulas.TotalXpForLevel(5) - 5; // level 4, 5 XP short of level 5
             leveler.SkillPoints = 0;
 
             var st = DirectWin(c, s, c.CampaignStages()[0].Id);
-            st.Results.Xp = 10; // pushes the leveler across the level-5 milestone
+            st.Results.Xp = 10; // pushes the leveler to level 5
             BattleFactory.Commit(c, s, st);
 
             Assert.That(Progression.Level(leveler), Is.EqualTo(5));
-            Assert.That(leveler.SkillPoints, Is.EqualTo(Formulas.SkillPointsForLevelUp(4, 5)));
-            Assert.That(leveler.SkillPoints, Is.EqualTo(5)); // GG-T2857: reaching level 5 pays 5
+            Assert.That(leveler.SkillPoints, Is.Zero);
         }
 
         [Test]

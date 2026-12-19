@@ -42,7 +42,7 @@ namespace Convergence.Meta
     public static class CampMenu
     {
         public const string Campaign = "campaign", Crucible = "crucible", Heroes = "heroes", Items = "items", Inn = "inn",
-            Respec = "respec", Summon = "summon", Mercenaries = "mercenaries", Shop = "shop", Diamonds = "diamonds",
+            Summon = "summon", Mercenaries = "mercenaries", Shop = "shop", Diamonds = "diamonds",
             Blacksmith = "blacksmith", Alchemist = "alchemist", Enchantress = "enchantress", Aetherist = "aetherist",
             Caravan = "caravan", Talk = "talk", Quests = "quests", Bounties = "bounties", Bestiary = "bestiary",
             Codex = "codex", Settings = "settings", NewGamePlus = "newgameplus", Quit = "quit";
@@ -87,10 +87,8 @@ namespace Convergence.Meta
                 else Add(Crucible, c.Ui("camp/tile/crucible"), CampGroup.Crucible, false, CampUnlocks.StationHint(c, CampUnlocks.Crucible));
             }
 
-            int partyPoints = s.Party.Select(s.Hero).Where(h => h != null).Sum(h => h.SkillPoints);
             bool training = Training.Step(s);
-            string heroesValue = training ? c.Ui("camp/value/train") : partyPoints > 0 ? c.Ui("camp/value/points", ("n", partyPoints)) : "";
-            Add(Heroes, c.Ui("camp/tile/heroes"), CampGroup.Heroes, value: heroesValue, badge: training || partyPoints > 0);
+            Add(Heroes, c.Ui("camp/tile/heroes"), CampGroup.Heroes, value: training ? c.Ui("camp/value/train") : "", badge: training);
             if (CampUnlocks.NpcOpen(s, CampNpcs.Innkeeper))
             {
                 // GG-T1786: the Inn row is camp rest (CampRestService), free: the party eats a meal from Food if it can and

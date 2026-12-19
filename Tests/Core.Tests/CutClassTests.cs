@@ -101,7 +101,6 @@ namespace Convergence.Tests
             h.WeaponDurability = 1;
             s.Roster.Add(h);
             s.Party.Add(cut.Id);
-            int level = Progression.Level(h);
 
             SaveSync.ConvertCutHeroes(s, c);
 
@@ -109,7 +108,6 @@ namespace Convergence.Tests
             var nh = s.Hero(cut.CutInto);
             Assert.That(nh, Is.Not.Null);
             Assert.That(nh.TotalXp, Is.EqualTo(5000));
-            Assert.That(nh.SkillPoints, Is.EqualTo(Formulas.SkillPointsForLevelUp(1, level)), "every point it earned, unspent");
             Assert.That(nh.WeaponId, Is.Null);
             Assert.That(s.Count(weapon), Is.EqualTo(1), "its gear went to the bag");
             Assert.That(s.Party, Is.EqualTo(new[] { cut.CutInto }));
@@ -129,14 +127,12 @@ namespace Convergence.Tests
             s.Roster.Add(into);
             s.Roster.Add(Hero(c, cut.Id, 4000));
             s.Party.AddRange(new[] { cut.CutInto, cut.Id });
-            int before = Progression.Level(into), sp = into.SkillPoints;
 
             SaveSync.ConvertCutHeroes(s, c);
 
             Assert.That(s.Roster, Has.Count.EqualTo(1));
             Assert.That(s.Roster[0], Is.SameAs(into));
             Assert.That(into.TotalXp, Is.EqualTo(5000));
-            Assert.That(into.SkillPoints, Is.EqualTo(sp + Formulas.SkillPointsForLevelUp(before, Progression.Level(into))));
             Assert.That(s.Party, Is.EqualTo(new[] { cut.CutInto }), "no duplicate party slot");
         }
 

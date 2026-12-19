@@ -12,14 +12,14 @@ namespace Convergence.Tests
     public class ProgressionHelperTests
     {
         [Test]
-        public void GrantXp_adds_the_xp_and_a_skill_point_for_each_level_gained()
+        public void GrantXp_adds_the_xp_and_no_skill_points()
         {
             var h = new HeroSave { ClassId = "knight" };
             int xp = Formulas.TotalXpForLevel(3) - h.TotalXp;
             var (before, after) = Progression.GrantXp(h, xp);
             Assert.That((before, after), Is.EqualTo((1, 3)));
             Assert.That(h.TotalXp, Is.EqualTo(Formulas.TotalXpForLevel(3)));
-            Assert.That(h.SkillPoints, Is.EqualTo(Formulas.SkillPointsForLevelUp(1, 3)));
+            Assert.That(h.SkillPoints, Is.Zero, "GG-T3635: levels pay no skill points");
         }
 
         [Test]
@@ -38,10 +38,9 @@ namespace Convergence.Tests
             var h = Progression.NewHero(c, "barbarian");
             Progression.RaiseTo(c, h, 6);
             Assert.That(Progression.Level(h), Is.EqualTo(6));
-            Assert.That(h.SkillPoints, Is.GreaterThanOrEqualTo(Formulas.SkillPointsForLevelUp(1, 6)));
-            int xp = h.TotalXp, sp = h.SkillPoints;
+            int xp = h.TotalXp;
             Progression.RaiseTo(c, h, 4);
-            Assert.That((h.TotalXp, h.SkillPoints), Is.EqualTo((xp, sp)), "a lower level changes nothing");
+            Assert.That(h.TotalXp, Is.EqualTo(xp), "a lower level changes nothing");
         }
 
         [Test]

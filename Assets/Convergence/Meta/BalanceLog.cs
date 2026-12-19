@@ -93,7 +93,6 @@ namespace Convergence.Meta
                 Write("level.up", c, s, stageId, new Dictionary<string, object>
                 {
                     ["hero"] = h.ClassId, ["from"] = before, ["to"] = after,
-                    ["skillPoints"] = Formulas.SkillPointsForLevelUp(before, after),
                     ["source"] = source, ["ref"] = stageId, ["partyLevel"] = PartyLevel(s),
                 });
             return (before, after);

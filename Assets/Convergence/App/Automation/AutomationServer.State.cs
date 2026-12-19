@@ -185,9 +185,6 @@ namespace Convergence.App.Automation
                         firstSkill = Training.First(c, s) is var fk && fk != null ? new { skill = fk.Skill.Id, hero = fk.Hero.ClassId, slot = fk.Slot } : null,
                         onboarded = s.Flags.Contains(Training.FirstSkillFlag),
                         bars = s.Party.Select(s.Hero).Where(h => h != null).ToDictionary(h => h.ClassId, h => h.Bar.ToList()),
-                        // GG-T1096: each roster hero's unspent skill points and owned hex nodes ("q,r"; the board is cut, GG-T3635 drops both).
-                        skillPoints = s.Roster.Where(h => h != null).ToDictionary(h => h.ClassId, h => h.SkillPoints),
-                        hexNodes = s.Roster.Where(h => h != null).ToDictionary(h => h.ClassId, h => (h.HexNodes ?? new List<string>()).ToList()),
                         bounty = new { hunting = s.Bounty.Taken.ToList(), slain = s.Bounty.Slain.ToList(), claimed = s.Bounty.Claimed.Count, offers = Bounties.Offers(c, s).Select(b => b.Id).ToList() }, // GG-T431
                     };
                 }

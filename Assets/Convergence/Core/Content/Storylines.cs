@@ -6,7 +6,7 @@ namespace Convergence.Core.Content
     /// <summary>GG-T2918/GG-T2929: a screen or system a storyline chapter may open. A chapter whose
     /// <see cref="ChapterDef.Opens"/> is empty opens everything; otherwise what it does not list stays shut for that
     /// chapter (Camp, the world list, other regions).</summary>
-    public enum StorySystem { Road, Battle, Settlement, Inn, Shop, Forge, SkillHex, Summon, Camp }
+    public enum StorySystem { Road, Battle, Settlement, Inn, Shop, Forge, Summon, Camp }
 
     /// <summary>What happens after a storyline's last chapter: the demo's buy page, the credits, or the next storyline.</summary>
     public enum StoryEndAction { BuyPage, Credits, Next }
