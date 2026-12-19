@@ -220,7 +220,9 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
 |---|---|
 | GG-T3493 full-bar rule (`TurnRules`), the party pool (GG-T1915), `ActionEconomy.SharedBar`, `Ui.PartyManaBar` | off behind `AbilityCurrencyEnabled`, kept |
 | `AbilityCurrencyCost` | kept: it is the power tier P |
-| Bar sources and content (`GrantsMana100s`, `BattleStartAbilityCurrency100s`, `StealsAbilityCurrency`, casks, `CarriedMana`, Well Rested mana, Dust from mana left) | unread, kept |
+| Bar sources and content (`GrantsMana100s`, `BattleStartAbilityCurrency100s`, casks, `CarriedMana`, Well Rested mana, Dust from mana left) | unread, kept |
+| `StealsAbilityCurrency` (Steal, Mug, Snatch, Plunder Strike, Shakedown) | GG-T3652: with the bar off a won Luck+Agility roll makes the robbed foe drop a battle pickup on a free tile beside it (`BattleRunner.DropPickup`, shared with kill drops); recharge and `MaxPickups` keep it from farming Life; the bar grant stays for the bar on; HeroBot scores it by the roll's odds |
+| `pk_mana` (bar-only pickup) | kept; never drawn while the bar is off (`DropPickup`'s `Drawable`, GG-T3652), so kills and steals drop only Life, haste and buff pickups |
 | `CooldownTurns` (heroes and foes), `ItemDef.MaxStack`, `WeaponClass` proficiencies | unread, kept |
 | GG-T3354 (delete ActionEconomy, spell Cost, hero cooldowns) | superseded: switch off, don't delete |
 | Skill Hex code, content, tools, Studio pages, skill points | deleted (owner: "remove the code"); idea saved in SEQUEL_FEATURES |
