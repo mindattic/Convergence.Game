@@ -66929,11 +66929,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2de09e4f323f39e0bcf5f42b4b52ab69cc2ff133f3cb10756fe4abb8a2b66aff",
+      "hash": "sha256:eae58f63c0daf88fcc444a9e4c74e7e4d40dc840568413f0f4dae245fa467439",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Buy Dust with gold",
+        "short": "Buy Dust With Gold",
         "context": "panel heading on the Aurasmith's Buy page"
       }
     },
@@ -67629,11 +67629,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:575fd77e52c09f6c0ed17ef85afd17b596f819e3f1f3f6db962eb832217d3a4c",
+      "hash": "sha256:6baba25048d6508494423614a3557278696eab7c1b7db31d32fd70046b932280",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Coming later",
+        "short": "Coming Later",
         "context": "section of locked, previewed recipes"
       }
     },
@@ -67909,11 +67909,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c8f5061ec5164b008fd0ef030262b4b2748410b3012bee4e9cc947ce022f7620",
+      "hash": "sha256:25a458cda5743b22cd31478932c00e3a127250b3060517e91a25d8373b9411d9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Worn armor",
+        "short": "Worn Armor",
         "context": "Enchantress list section"
       }
     },
@@ -68049,11 +68049,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f38692e8a441d43d5f00d6ae5add53a1bf1143f02d3149720183ca9356ae6073",
+      "hash": "sha256:bcb958a98e79fc8c36b56e809d9b6372f17de3ae207e67b6d98a1040205add20",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Need ingredients",
+        "short": "Need Ingredients",
         "context": "Alchemist recipe section: recipes still short of ingredients"
       }
     },
@@ -68063,11 +68063,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:07fa50ec94d96a43ec878d0ad828d90637f76cdb62c6b5564a8c832a0dd4806d",
+      "hash": "sha256:8db8cfcb1b2f22056f9962d52c31b46d106b15d186eb2e25898f5f1ffff0ad45",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Need materials",
+        "short": "Need Materials",
         "context": "Blacksmith and Enchantress section: recipes or enchants still short of materials"
       }
     },

@@ -140,7 +140,28 @@ def words(text):
     return [w for w in re.findall(r"[A-Za-z][A-Za-z'’]*", text)]
 
 
+_PROPER = None
+
+
+def proper_names():
+    """Item names from Content/items.json, longest first: a material in a button (Buy 10 Aura Dust) is a proper name,
+    kept "as named" (COPY_STYLE 3), so its capitals are not the button's casing (GG-T3556)."""
+    global _PROPER
+    if _PROPER is None:
+        path = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "items.json")
+        try:
+            names = {i.get("Name") for i in json.load(open(path, encoding="utf-8")) if i.get("Name")}
+        except (OSError, ValueError):
+            names = set()
+        names.add("Mana Dust")  # the dust's name before GG-T3241, still in older captures
+        _PROPER = [re.compile(r"\b" + re.escape(n) + r"\b") for n in sorted(names, key=len, reverse=True)]
+    return _PROPER
+
+
 def casing(text, role):
+    if role == "button":
+        for name in proper_names():
+            text = name.sub("", text)
     ws = words(text)
     if not ws:
         return None
