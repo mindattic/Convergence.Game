@@ -19,12 +19,14 @@ namespace Convergence.App
     public sealed class GameApp : MonoBehaviour
     {
         /// <summary>GG-T2195: the shipping title is the series name plus this entry's subtitle. The title screen,
-        /// credits and About read these; the Android launcher label and iOS home-screen name use <see cref="Series"/>
-        /// (set at build time, docs/RELEASE_BUILD.md "Product name"). ProjectSettings' productName is also "Convergence"
-        /// (no subtitle: on Windows it names the save folder and PlayerPrefs key, GG-T2249).</summary>
-        public const string Series = "Convergence";
-        public const string Subtitle = "Fall of Somnolith";
-        public const string Title = Series + ": " + Subtitle;
+        /// credits and About read these. GG-T3106: they are the running product's row in products.json
+        /// (<see cref="Product.Current"/>), never literals here; before content loads (or in the editor) they fall back to
+        /// Unity's productName, which has no subtitle (on Windows it names the save folder and PlayerPrefs key, GG-T2249).</summary>
+        public static string Series => Product.Current?.Series ?? Application.productName;
+        public static string Subtitle => Product.Current?.Subtitle ?? "";
+        public static string Title => Product.Current?.Title ?? Application.productName;
+        /// <summary>GG-T3106: the credits roll's title (products.json CreditsTitle, else the product's name).</summary>
+        public static string CreditsTitle => Product.Current?.Credits ?? Title;
 
         /// <summary>The minimum stage: every screen is laid out to fit at least this (19.5:9 portrait).</summary>
         public const int DesignWidth = 1170;

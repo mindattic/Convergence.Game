@@ -50,9 +50,10 @@ namespace Convergence.App
         /// sells (products.json, $4.99). Empty while content is not loaded.</summary>
         public static string Price => Product.Sold?.PriceText ?? "";
 
-        /// <summary>GG-T2929: the demo's storyline id (Resources/Content/storylines/cdos-demo.json). "cdos" is kept from the
-        /// old title's initials; the game is Fall of Somnolith since GG-T3083, but ids and Prose keys stay.</summary>
-        public const string StorylineId = "cdos-demo";
+        /// <summary>GG-T2929: the demo's storyline id. GG-T3106: the running product's Storyline in products.json
+        /// (<see cref="Product.Current"/>; the Prologue plays storylines/cdos-demo.json), never a literal here. Null while
+        /// content is not loaded.</summary>
+        public static string StorylineId => Product.Current?.Storyline;
 
         /// <summary>The demo's storyline: its chapters (DEMO.md §3, in play order, each with its stage, region, card key and
         /// preset), its cold open (<see cref="StorylineDef.Open"/>) and its last card (<see cref="StoryEndDef.Card"/>).</summary>

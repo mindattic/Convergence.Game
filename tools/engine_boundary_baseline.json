@@ -142,7 +142,6 @@
   "region|Assets/Convergence/Meta/RegionRoad.cs|swamp": 1,
   "somnolith|Assets/Convergence/App/Battle/BattleScreen.Inspect.cs|somnolith_shard": 1,
   "somnolith|Assets/Convergence/App/Battle/ShardLayer.cs|somnolith_shard": 1,
-  "somnolith|Assets/Convergence/App/Boot/GameApp.cs|Fall of Somnolith": 1,
   "somnolith|Assets/Convergence/App/UI/MoonRig.cs|Shaders/SomnolithSatellite": 1,
   "somnolith|Assets/Convergence/App/UI/MoonRig.cs|Shaders/SomnolithShard": 1,
   "somnolith|Assets/Convergence/App/UI/SomnolithCrust.cs|Somnolith crust": 1,
@@ -159,7 +158,6 @@
   "somnolith|Assets/Convergence/App/UI/SomnolithRig.cs|[Somnolith] crust: {anchors.Length} anchors, {clusters} clusters, {mesh.vertexCount} verts, ": 1,
   "somnolith|Assets/Convergence/Core/Content/Sky.cs|Somnolith": 1,
   "somnolith|Assets/Convergence/Core/Content/Sky.cs|sky: Somnolith needs an Image": 1,
-  "storyline|Assets/Convergence/App/Boot/Demo.cs|cdos-demo": 1,
   "storyline|Assets/Convergence/Core/Content/ContentDb.cs|cdos": 1
  }
 }

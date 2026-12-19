@@ -9,7 +9,9 @@ namespace Convergence.Core.Content
     /// <summary>
     /// GG-T3078: one product built from this codebase (products.json; docs/PRODUCTS.md section 1 decides every value). The
     /// App picks the running one (<c>Product.Current</c>) by the compiled CONVERGENCE_PROLOGUE define. The names here are
-    /// store and build identity, not story text: nothing in the game reads them as words to show yet.
+    /// store and build identity, not story text. GG-T3106: the title screen, credits, About, buy page and Windows title bar
+    /// read <see cref="Series"/>, <see cref="Subtitle"/>, <see cref="Title"/> and <see cref="Credits"/> from here
+    /// (through <c>GameApp.Series</c>/<c>Subtitle</c>/<c>Title</c>), so a sequel ships its names as data, not engine code.
     /// </summary>
     public sealed class ProductDef
     {
@@ -17,6 +19,14 @@ namespace Convergence.Core.Content
         public string Id;
         /// <summary>Store, title, credits and About name ("Convergence: Prologue"); at most 30 characters (Play and App Store).</summary>
         public string Name;
+        /// <summary>GG-T3106: the series name, the title screen's wordmark and the new-game prompt's ("Convergence").</summary>
+        public string Series;
+        /// <summary>GG-T3106: this entry's name under the series, the title screen's second line ("Fall of Somnolith").
+        /// <see cref="Name"/> is always "Series: Subtitle".</summary>
+        public string Subtitle;
+        /// <summary>GG-T3106: the credits roll's display title, and the first line Credits.txt may open with; null =
+        /// <see cref="Name"/>.</summary>
+        public string CreditsTitle;
         /// <summary>Up-front price in US dollars; 0 = free.</summary>
         public decimal PriceUsd;
         /// <summary>Android package id; permanent once uploaded.</summary>
@@ -43,6 +53,12 @@ namespace Convergence.Core.Content
         private void IgnoreKeyCase(System.Runtime.Serialization.StreamingContext _) => StoreLinks = AttackTypeSheet.IgnoreCase(StoreLinks);
 
         public bool Free => PriceUsd <= 0m;
+
+        /// <summary>GG-T3106: the shipping title (title screen, About, buy page, window title): <see cref="Name"/>.</summary>
+        public string Title => Name;
+
+        /// <summary>GG-T3106: the credits' title: <see cref="CreditsTitle"/>, else <see cref="Name"/>.</summary>
+        public string Credits => string.IsNullOrWhiteSpace(CreditsTitle) ? Name : CreditsTitle;
 
         /// <summary>"$4.99"; null for a free product (the App words "free" through Prose, not here).</summary>
         public string PriceText => Free ? null : "$" + PriceUsd.ToString("0.00", CultureInfo.InvariantCulture);
@@ -101,6 +117,11 @@ namespace Convergence.Core.Content
                     if (x.Name.Length > MaxNameLength) p.Add($"{at}: Name '{x.Name}' is over the store's {MaxNameLength} characters");
                     if (TrialWords.IsMatch(x.Name)) p.Add($"{at}: Name '{x.Name}' must not say demo, trial or lite (Apple 2.2)");
                 }
+                // GG-T3106: the title screen shows Series over Subtitle, everything else shows Name; they must agree.
+                if (string.IsNullOrWhiteSpace(x.Series)) p.Add($"{at}: no Series");
+                if (string.IsNullOrWhiteSpace(x.Subtitle)) p.Add($"{at}: no Subtitle");
+                else if (!string.IsNullOrWhiteSpace(x.Series) && x.Name != null && x.Name != x.Series + ": " + x.Subtitle)
+                    p.Add($"{at}: Name '{x.Name}' is not Series: Subtitle ('{x.Series}: {x.Subtitle}')");
 
                 if (x.PriceUsd < 0m) p.Add($"{at}: PriceUsd below 0");
                 if (decimal.Round(x.PriceUsd, 2) != x.PriceUsd) p.Add($"{at}: PriceUsd must be whole cents");

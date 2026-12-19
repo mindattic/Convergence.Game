@@ -36,7 +36,7 @@ namespace Convergence.App
         }
 
         /// <summary>Resources/Credits.txt, or a one-line credit when it is missing.</summary>
-        private static string CreditsText() => Resources.Load<TextAsset>("Credits")?.text ?? $"{GameApp.Title} by MindAttic";
+        private static string CreditsText() => Resources.Load<TextAsset>("Credits")?.text ?? $"{GameApp.CreditsTitle} by MindAttic";
 
         private void BuildRoll(VisualElement root)
         {
@@ -51,14 +51,14 @@ namespace Convergence.App
             roll.name = "credits-roll";
             roll.style.position = Position.Absolute;
             roll.style.left = roll.style.right = Fit.Inset + Space.S96;
-            var title = Ui.Display(GameApp.Title, roll, "shadow gold", false);
+            var title = Ui.Display(GameApp.CreditsTitle, roll, "shadow gold", false);
             title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             title.style.unityTextAlign = TextAnchor.MiddleCenter;
             title.style.marginBottom = Space.S96;
             var text = CreditsText();
             // Credits.txt opens with the game's name; the display title above already says it.
             var lines = text.Replace("\r", "").Split('\n');
-            if (lines.Length > 1 && lines[0].Trim().Equals(GameApp.Title, StringComparison.OrdinalIgnoreCase))
+            if (lines.Length > 1 && lines[0].Trim().Equals(GameApp.CreditsTitle, StringComparison.OrdinalIgnoreCase))
                 text = string.Join("\n", lines.Skip(1)).TrimStart('\n');
             var body = Ui.Para(text, roll, "shadow");
             body.style.unityTextAlign = TextAnchor.UpperCenter;

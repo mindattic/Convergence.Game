@@ -3,6 +3,8 @@
     {
       "Id": "prologue",
       "Name": "Convergence: Prologue",
+      "Series": "Convergence",
+      "Subtitle": "Prologue",
       "PriceUsd": 0,
       "AndroidPackage": "com.mindattic.convergence.prologue",
       "IosBundleId": "com.mindattic.convergence.prologue",
@@ -20,6 +22,9 @@
     {
       "Id": "fall-of-somnolith",
       "Name": "Convergence: Fall of Somnolith",
+      "Series": "Convergence",
+      "Subtitle": "Fall of Somnolith",
+      "CreditsTitle": "Convergence: Fall of Somnolith",
       "PriceUsd": 4.99,
       "AndroidPackage": "com.mindattic.convergence",
       "IosBundleId": "com.mindattic.convergence",

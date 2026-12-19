@@ -11,22 +11,22 @@ into the title's data, then run `--update-baseline` so it cannot come back.
 
 | Category | Literals | Files | Not in baseline |
 |---|---:|---:|---:|
-| somnolith | 20 | 7 | 0 |
+| somnolith | 20 | 7 | 1 |
 | product | 0 | 0 | 0 |
-| storyline | 2 | 2 | 0 |
+| storyline | 1 | 1 | 0 |
 | region | 49 | 25 | 0 |
-| content | 120 | 35 | 0 |
-| **total** | **191** | **67** | **0** |
+| content | 125 | 36 | 5 |
+| **total** | **195** | **67** | **6** |
 
 ## somnolith (20)
 
 | Where | Literal |
 |---|---|
+| `Assets/Convergence/Core/Content/Products.cs:76` **(new)** | `fall-of-somnolith` |
 | `Assets/Convergence/Core/Content/Sky.cs:117` | `sky: Somnolith needs an Image` |
 | `Assets/Convergence/Core/Content/Sky.cs:136` | `Somnolith` |
 | `Assets/Convergence/App/Battle/BattleScreen.Inspect.cs:277` | `somnolith_shard` |
 | `Assets/Convergence/App/Battle/ShardLayer.cs:188` | `somnolith_shard` |
-| `Assets/Convergence/App/Boot/GameApp.cs:26` | `Fall of Somnolith` |
 | `Assets/Convergence/App/UI/MoonRig.cs:51` | `Shaders/SomnolithSatellite` |
 | `Assets/Convergence/App/UI/MoonRig.cs:65` | `Shaders/SomnolithShard` |
 | `Assets/Convergence/App/UI/SomnolithCrust.cs:215` | `Somnolith crust` |
@@ -43,12 +43,11 @@ into the title's data, then run `--update-baseline` so it cannot come back.
 | `Assets/Convergence/App/UI/SomnolithRig.cs:384` | `[Build] Somnolith t={rig.t:0.00}s: {rig.debris.particleCount} shards, {rig.du...` |
 | `Assets/Convergence/App/UI/SomnolithRig.cs:437` | `Shaders/SomnolithBloom` |
 
-## storyline (2)
+## storyline (1)
 
 | Where | Literal |
 |---|---|
-| `Assets/Convergence/Core/Content/ContentDb.cs:95` | `cdos` |
-| `Assets/Convergence/App/Boot/Demo.cs:62` | `cdos-demo` |
+| `Assets/Convergence/Core/Content/ContentDb.cs:98` | `cdos` |
 
 ## region (49)
 
@@ -104,7 +103,7 @@ into the title's data, then run `--update-baseline` so it cannot come back.
 | `Assets/Convergence/App/Screens/Summon/SummonScreen.cs:17` | `cityruins` |
 | `Assets/Convergence/App/UI/LivingBackdrop.cs:44` | `cityruins` |
 
-## content (120)
+## content (125)
 
 | Where | Literal |
 |---|---|
@@ -117,7 +116,7 @@ into the title's data, then run `--update-baseline` so it cannot come back.
 | `Assets/Convergence/Core/Content/ContentLoader.cs:28` | `engineer` |
 | `Assets/Convergence/Core/Content/ContentLoader.cs:28` | `tinkerer` |
 | `Assets/Convergence/Core/Content/ContentLoader.cs:28` | `engineer` |
-| `Assets/Convergence/Core/Content/ContentLoader.cs:314` | `empty_bottle` |
+| `Assets/Convergence/Core/Content/ContentLoader.cs:316` | `empty_bottle` |
 | `Assets/Convergence/Core/Content/VfxStyle.cs:62` | `ember` |
 | `Assets/Convergence/Core/Content/Models/Misc.cs:146` | `alchemist` |
 | `Assets/Convergence/Core/Rules/AbilitySources.cs:33` | `chrono_rewind` |
@@ -137,10 +136,10 @@ into the title's data, then run `--update-baseline` so it cannot come back.
 | `Assets/Convergence/Meta/CampRoutine.cs:364` | `healing_potion_basic` |
 | `Assets/Convergence/Meta/CampTips.cs:35` | `alchemist` |
 | `Assets/Convergence/Meta/CampTips.cs:66` | `alchemist` |
-| `Assets/Convergence/Meta/Caravan.cs:48` | `medic_wagon` |
-| `Assets/Convergence/Meta/Caravan.cs:51` | `enchanter_wagon` |
-| `Assets/Convergence/Meta/Caravan.cs:53` | `quartermaster_ledger` |
-| `Assets/Convergence/Meta/DialogueRunner.cs:751` | `alchemist` |
+| `Assets/Convergence/Meta/Caravan.cs:49` | `medic_wagon` |
+| `Assets/Convergence/Meta/Caravan.cs:52` | `enchanter_wagon` |
+| `Assets/Convergence/Meta/Caravan.cs:54` | `quartermaster_ledger` |
+| `Assets/Convergence/Meta/DialogueRunner.cs:755` | `alchemist` |
 | `Assets/Convergence/Meta/DustEconomy.cs:17` | `mat_aetherite_dust` |
 | `Assets/Convergence/Meta/Features.cs:46` | `monstertamer` |
 | `Assets/Convergence/Meta/Features.cs:46` | `dog_whistle` |
@@ -172,36 +171,36 @@ into the title's data, then run `--update-baseline` so it cannot come back.
 | `Assets/Convergence/Meta/VendorTiers.cs:37` | `morrowsshadow-04` |
 | `Assets/Convergence/Meta/VendorTiers.cs:37` | `cave-03` |
 | `Assets/Convergence/Meta/Economy/Crafting.cs:33` | `mat_diamond` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:174` | `mat_tattered_cloth` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:175` | `mat_leather` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:175` | `mat_cloth` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:176` | `mat_leather` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:176` | `mat_arcane_dust` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:177` | `mat_troll_hide` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:177` | `mat_leather` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:178` | `mat_demon_shard` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:178` | `mat_troll_hide` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:179` | `mat_dragon_scale` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:179` | `mat_demon_shard` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:185` | `mat_cracked_fang` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:186` | `mat_iron_ore` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:186` | `mat_undead_bone` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:187` | `mat_arcane_dust` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:188` | `mat_naga_scale` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:188` | `mat_arcane_dust` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:189` | `mat_ghost_ectoplasm` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:190` | `mat_dragon_scale` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:201` | `mat_broken_blade` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:202` | `mat_iron_ore` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:202` | `mat_wood_plank` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:203` | `mat_iron_ore` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:203` | `mat_arcane_dust` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:204` | `mat_iron_ore` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:204` | `mat_arcane_dust` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:205` | `mat_demon_shard` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:205` | `mat_arcane_dust` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:206` | `mat_dragon_scale` |
-| `Assets/Convergence/Meta/Economy/Crafting.cs:206` | `mat_demon_shard` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:187` | `mat_tattered_cloth` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:188` | `mat_leather` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:188` | `mat_cloth` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:189` | `mat_leather` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:189` | `mat_arcane_dust` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:190` | `mat_troll_hide` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:190` | `mat_leather` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:191` | `mat_demon_shard` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:191` | `mat_troll_hide` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:192` | `mat_dragon_scale` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:192` | `mat_demon_shard` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:198` | `mat_cracked_fang` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:199` | `mat_iron_ore` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:199` | `mat_undead_bone` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:200` | `mat_arcane_dust` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:201` | `mat_naga_scale` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:201` | `mat_arcane_dust` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:202` | `mat_ghost_ectoplasm` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:203` | `mat_dragon_scale` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:214` | `mat_broken_blade` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:215` | `mat_iron_ore` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:215` | `mat_wood_plank` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:216` | `mat_iron_ore` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:216` | `mat_arcane_dust` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:217` | `mat_iron_ore` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:217` | `mat_arcane_dust` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:218` | `mat_demon_shard` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:218` | `mat_arcane_dust` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:219` | `mat_dragon_scale` |
+| `Assets/Convergence/Meta/Economy/Crafting.cs:219` | `mat_demon_shard` |
 | `Assets/Convergence/Meta/Economy/StationProgress.cs:26` | `alchemist` |
 | `Assets/Convergence/Meta/Heroes/Equipment.cs:97` | `arcane_focus_proficiency` |
 | `Assets/Convergence/Meta/Heroes/Equipment.cs:97` | `martial_weapons_proficiency` |
@@ -215,14 +214,19 @@ into the title's data, then run `--update-baseline` so it cannot come back.
 | `Assets/Convergence/App/Automation/StartScreens.cs:54` | `alchemist` |
 | `Assets/Convergence/App/Battle/BattleScreen.Tutorial.cs:552` | `barbarian` |
 | `Assets/Convergence/App/Battle/BattleScreen.Tutorial.cs:552` | `collector` |
-| `Assets/Convergence/App/Screens/PostBattleScreen.cs:756` | `mat_summon_ticket` |
+| `Assets/Convergence/App/Dev/Lab/HitLabRoom.cs:130` **(new)** | `fighter` |
+| `Assets/Convergence/App/Dev/Lab/HitLabRoom.cs:131` **(new)** | `frog00` |
+| `Assets/Convergence/App/Dev/Lab/HitLabRoom.cs:132` **(new)** | `bat00` |
+| `Assets/Convergence/App/Dev/Lab/HitLabRoom.cs:133` **(new)** | `fencer` |
+| `Assets/Convergence/App/Dev/Lab/HitLabRoom.cs:134` **(new)** | `cyclops00` |
+| `Assets/Convergence/App/Screens/PostBattleScreen.cs:758` | `mat_summon_ticket` |
 | `Assets/Convergence/App/Screens/Camp/AlchemistScreen.cs:19` | `alchemist` |
 | `Assets/Convergence/App/Screens/Hub/RegionTravelScreen.cs:474` | `wild` |
 | `Assets/Convergence/App/Screens/Story/StoryBeats.cs:286` | `chest_tithe` |
 | `Assets/Convergence/App/Screens/Story/StoryBeats.cs:286` | `tome_bolt` |
 | `Assets/Convergence/App/Screens/Story/StoryBeats.cs:286` | `redmage` |
 | `Assets/Convergence/App/Services/Art.cs:478` | `mannequin` |
-| `Assets/Convergence/App/Services/Audio.cs:458` | `alchemist` |
+| `Assets/Convergence/App/Services/Audio.cs:459` | `alchemist` |
 | `Assets/Convergence/App/UI/CampCoach.cs:30` | `alchemist` |
 | `Assets/Convergence/App/UI/CampCoach.cs:329` | `prologue-bridge-a` |
 | `Assets/Convergence/App/UI/CampCoach.cs:329` | `prologue-bridge-b` |

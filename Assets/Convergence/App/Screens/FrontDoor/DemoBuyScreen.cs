@@ -44,7 +44,7 @@ namespace Convergence.App
             body.style.justifyContent = Justify.Center;
             var panel = Ui.Panel(body, null, false, "demo-buy");
 
-            var title = Ui.Display(GameApp.Title, panel, "shadow gold", false);
+            var title = Ui.Display(Product.Sold?.Title ?? GameApp.Title, panel, "shadow gold", false);
             title.name = "demo-buy-title";
             OneLine(title);
             Tip(title, "title", UiText.Get("demo/title-term"), UiText.Get("demo/title-tip"));
