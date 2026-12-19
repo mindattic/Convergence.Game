@@ -218,9 +218,10 @@ namespace Convergence.Core.Content
         /// <summary>An optional extra trait: a rule-breaking boss's rule (§14.9). None = only the stat buff.</summary>
         public RuleBreak RuleBreak;
         public string RewardItem;
-        /// <summary>Optional XP payout (GG-T134; GG-T3638 was skill points, at 400 XP a point): on Claim every hero in the
-        /// active party gains this much XP. 0 (the default) pays none.</summary>
-        public int RewardXp;
+        /// <summary>Optional XP payout in XP points (GG-T134; GG-T3638 was skill points; GG-T3640: a point is a tenth of each
+        /// hero's level, Formulas.XpForPoints at payout): on Claim every hero in the active party gains it. 0 (the default)
+        /// pays none.</summary>
+        public int RewardXpPoints;
     }
 
     /// <summary>An offer in the Shop's Offers tab (offers.json, GG-T1450): sold either for real money as a store product

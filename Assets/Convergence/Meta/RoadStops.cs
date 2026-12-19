@@ -20,8 +20,9 @@ namespace Convergence.Meta
         public int XpEach;
         /// <summary>(class id, level before, level after) for each hero the XP levelled up.</summary>
         public List<(string hero, int from, int to)> LevelUps = new List<(string, int, int)>();
-        /// <summary>XP each party hero found (a rare find, <see cref="RoadStops.SkillFindChance"/>; GG-T3638: was a skill point).</summary>
-        public int FindXp;
+        /// <summary>XP points each party hero found (a rare find, <see cref="RoadStops.SkillFindChance"/>; GG-T3638: was a skill
+        /// point; GG-T3640: each hero's XP from its own level, <see cref="Formulas.XpForPoints"/>).</summary>
+        public int FindPoints;
         /// <summary>A SideQuest dot's offer: a side-story meeting of the region (played with <see cref="SideStories.Begin"/>)...</summary>
         public DialogueDef Meeting;
         /// <summary>...or a request of the region whose hero is not met yet (met at its stage, <see cref="Requests.At"/>).</summary>
@@ -31,7 +32,7 @@ namespace Convergence.Meta
         /// <summary>A Treasure or SideQuest dot whose one payout was already taken.</summary>
         public bool Taken;
 
-        public bool IsEmpty => Gold == 0 && Items.Count == 0 && XpEach == 0 && FindXp == 0 && Meeting == null && Request == null;
+        public bool IsEmpty => Gold == 0 && Items.Count == 0 && XpEach == 0 && FindPoints == 0 && Meeting == null && Request == null;
     }
 
     /// <summary>
@@ -50,7 +51,7 @@ namespace Convergence.Meta
     /// steps, not time: the play-anywhere pillar wants no clock to wait out, and shuttling between two neighbouring dots
     /// pays only every other step, so walking on (other dots, fresh dots) always beats camping one dot and no single dot is
     /// the farm. Skill finds (owner, GG-T2829 owns the rates): a Treasure, a SideQuest offer or a Mystery dot rolls once,
-    /// on its first payout, for a rare <see cref="SkillFindXp"/> XP to each party hero.
+    /// on its first payout, for a rare <see cref="SkillFindPoints"/> XP points to each party hero.
     /// </summary>
     public static class RoadStops
     {
@@ -65,7 +66,7 @@ namespace Convergence.Meta
         public const int RegrowSteps = 4;
         /// <summary>Chance a Treasure, a SideQuest offer or a Mystery dot holds a find (rolled once per dot).</summary>
         public const double SkillFindChance = 0.1;
-        public const int SkillFindXp = Formulas.FoundXp;
+        public const int SkillFindPoints = Formulas.FoundPoints;
 
         /// <summary>The party arrives at dot <paramref name="dotId"/> of <paramref name="regionId"/>'s road (call it after a
         /// successful <see cref="RegionRoad.Move"/> onto a dot): pays what it holds and records it. Not a dot = an empty payout.</summary>
@@ -233,15 +234,16 @@ namespace Convergence.Meta
             return true;
         }
 
-        /// <summary>GG-T3638: a find pays <see cref="SkillFindXp"/> XP to each party hero (it paid a skill point before the
-        /// Skill Hex was cut).</summary>
+        /// <summary>GG-T3638: a find pays <see cref="SkillFindPoints"/> XP points to each party hero (it paid a skill point before
+        /// the Skill Hex was cut), GG-T3640: each at its own level.</summary>
         private static void Find(ContentDb c, SaveData s, string regionId, RoadPayout p)
         {
-            p.FindXp = SkillFindXp;
+            p.FindPoints = SkillFindPoints;
             foreach (var hid in s.Party)
             {
                 if (!(s.Hero(hid) is HeroSave h)) continue;
-                var (before, after) = BalanceLog.GrantXp(c, s, h, SkillFindXp, SkillFindXp, "find", regionId);
+                int xp = Formulas.XpForPoints(Progression.Level(h), SkillFindPoints);
+                var (before, after) = BalanceLog.GrantXp(c, s, h, xp, xp, "find", regionId);
                 if (after <= before) continue;
                 int i = p.LevelUps.FindIndex(x => x.hero == h.ClassId); // a Mystery Grind dot levels a hero twice: one entry
                 if (i < 0) p.LevelUps.Add((h.ClassId, before, after));

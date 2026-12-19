@@ -7,7 +7,7 @@ node ask hero
   Guard protects the ally I back. What's my real job?
   * Winning duels on my own. -> wrong
   * Making sure the others can keep fighting. -> right
-    do: GrantXp $with 400
+    do: GrantXp $with 1
     do: AddTrust $with 5
   * Standing at the back. -> wrong
 

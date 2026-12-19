@@ -144,9 +144,9 @@ namespace Convergence.Tests
             Assert.That(Quests.IsReady(Real, s, ward), Is.False, "someone fell");
             BattleFactory.Commit(Real, s, Won(s, ward.Objective.Id, 10));
             Assert.That(Quests.IsReady(Real, s, ward), Is.True);
-            var xp = s.Party.ToDictionary(id => id, id => s.Hero(id).TotalXp);
+            var xp = s.Party.ToDictionary(id => id, id => s.Hero(id).TotalXp + Convergence.Core.Rules.Formulas.XpForPoints(Progression.Level(s.Hero(id)), ward.RewardXpPoints));
             Assert.That(Quests.TurnIn(Real, s, ward.Id).Ok, Is.True);
-            foreach (var id in s.Party) Assert.That(s.Hero(id).TotalXp, Is.EqualTo(xp[id] + ward.RewardXp));
+            foreach (var id in s.Party) Assert.That(s.Hero(id).TotalXp, Is.EqualTo(xp[id]), "each hero's XP points paid at its own level");
         }
 
         [Test]

@@ -31,7 +31,7 @@ The format (indentation is two spaces; '#' starts a comment line):
       -> next                             auto-advance (no choices); none ends the dialogue
       * A reply -> right                  a choice: label, then where it goes (no arrow ends the dialogue)
         if: TrustAtLeast $with 20         a condition for offering it
-        do: GrantXp $with 400            an effect of taking it
+        do: GrantXp $with 1              an effect of taking it
 
 A condition or effect is `Type [Id] [Other] [Amount] [role=Role]`: the first word is Id, a second Other (the pair's
 second hero for AddCohesion / CohesionAtLeast), an integer Amount. Words are the game's (DialogueRunner, ContentModels);

@@ -390,7 +390,8 @@ namespace Convergence.Meta
         /// <summary>The flag that records <paramref name="heroId"/> already earned <paramref name="dialogueId"/>'s XP.</summary>
         public static string XpFlag(string dialogueId, string heroId) => $"{XpFlagPrefix}{dialogueId ?? "-"}:{heroId}";
 
-        /// <summary>GG-T133 (GG-T3638: was a skill point): a dialogue's XP, once per dialogue per hero. The recipient is the effect's class
+        /// <summary>GG-T133 (GG-T3638: was a skill point): a dialogue's XP, once per dialogue per hero; the effect's Amount is XP
+        /// points, paid at the hero's level (GG-T3640, <see cref="Convergence.Core.Rules.Formulas.XpForPoints"/>). The recipient is the effect's class
         /// id, or the Talk partner for "$with"/null; it must be in the roster. A replay that picks the rewarded answer
         /// again only says so — the guard flag is set the first time and never cleared (ClearFlag can't touch "sp:").</summary>
         private static string GrantXp(ContentDb c, SaveData s, DialogueEffect e, string dialogueId, string with)
@@ -400,7 +401,7 @@ namespace Convergence.Meta
             if (h == null) return null;
             string name = c.ClassName(heroId);
             if (!s.Flags.Add(XpFlag(dialogueId, heroId))) return $"{name}'s XP was already earned";
-            int n = Math.Max(1, e.Amount);
+            int n = Convergence.Core.Rules.Formulas.XpForPoints(Progression.Level(h), Math.Max(1, e.Amount));
             BalanceLog.GrantXp(c, s, h, n, n, "dialogue", dialogueId);
             return $"{name} gains {n} XP!";
         }

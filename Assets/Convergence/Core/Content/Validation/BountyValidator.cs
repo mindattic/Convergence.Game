@@ -22,7 +22,7 @@ namespace Convergence.Core.Content
                 }
                 if (b.Stage == null || !db.Stages.TryGetValue(b.Stage, out var bs) || bs.IsTest || db.ThemeOf(b.Stage) == null) p.Add($"bounty {b.Id}: unknown campaign stage '{b.Stage}' (must be a real stage in a theme)");
                 else if (b.Wave < 0 || b.Wave >= bs.Waves.Count) p.Add($"bounty {b.Id}: wave {b.Wave} is not a wave of {b.Stage}");
-                if (b.RewardXp < 0) p.Add($"bounty {b.Id}: XP can't be negative");
+                if (b.RewardXpPoints < 0) p.Add($"bounty {b.Id}: XP can't be negative");
             }
         }
     }

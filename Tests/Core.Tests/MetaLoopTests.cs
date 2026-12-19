@@ -141,11 +141,11 @@ namespace Convergence.Tests
             hunt.Bounties.Single().Slain = true;
             Bounties.RecordBattle(c, s, hunt);
             int g = s.Gold;
-            var xp = s.Party.ToDictionary(id => id, id => s.Hero(id).TotalXp);
+            var xp = s.Party.ToDictionary(id => id, id => s.Hero(id).TotalXp + Formulas.XpForPoints(Progression.Level(s.Hero(id)), Bounties.XpPointsPaid(bounty)));
             Assert.That(Bounties.Claim(c, s, bounty.Id).Ok, Is.True);
             Assert.That(s.Gold, Is.EqualTo(g + Bounties.RewardGold(c, bounty)));
-            // GG-T134: an optional XP payout goes to every active-party hero.
-            foreach (var id in s.Party) Assert.That(s.Hero(id).TotalXp, Is.EqualTo(xp[id] + Bounties.XpPaid(bounty)));
+            // GG-T134: an optional XP payout goes to every active-party hero (GG-T3640: XP points at each hero's own level).
+            foreach (var id in s.Party) Assert.That(s.Hero(id).TotalXp, Is.EqualTo(xp[id]));
         }
 
         [Test]

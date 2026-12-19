@@ -177,14 +177,15 @@ namespace Convergence.Tests
 
             var s = Save();
             var p = RoadStops.Pay(c, s, Theme(c), Dot(hit, RoadDotKind.Empty, mystery: true));
-            Assert.That(p.FindXp, Is.EqualTo(RoadStops.SkillFindXp));
-            Assert.That(s.Hero("knight").TotalXp, Is.EqualTo(RoadStops.SkillFindXp));
-            Assert.That(RoadStops.Pay(c, s, Theme(c), Dot(hit, RoadDotKind.Empty, mystery: true)).FindXp, Is.Zero);
-            Assert.That(s.Hero("knight").TotalXp, Is.EqualTo(RoadStops.SkillFindXp));
+            int found = Convergence.Core.Rules.Formulas.XpForPoints(1, RoadStops.SkillFindPoints); // GG-T3640: a Lv 1 knight's share
+            Assert.That(p.FindPoints, Is.EqualTo(RoadStops.SkillFindPoints));
+            Assert.That(s.Hero("knight").TotalXp, Is.EqualTo(found));
+            Assert.That(RoadStops.Pay(c, s, Theme(c), Dot(hit, RoadDotKind.Empty, mystery: true)).FindPoints, Is.Zero);
+            Assert.That(s.Hero("knight").TotalXp, Is.EqualTo(found));
 
-            Assert.That(RoadStops.Pay(c, Save(), Theme(c), Dot(miss, RoadDotKind.Treasure)).FindXp, Is.Zero);
+            Assert.That(RoadStops.Pay(c, Save(), Theme(c), Dot(miss, RoadDotKind.Treasure)).FindPoints, Is.Zero);
             // A plain (not Mystery) Gather dot never finds one.
-            Assert.That(RoadStops.Pay(c, Save(), Theme(c), Dot(hit, RoadDotKind.Gather)).FindXp, Is.Zero);
+            Assert.That(RoadStops.Pay(c, Save(), Theme(c), Dot(hit, RoadDotKind.Gather)).FindPoints, Is.Zero);
             // Rare: well under a quarter of dots.
             int finds = Enumerable.Range(0, 1000).Count(i => RoadStops.Roll(Region, "r~" + i, "skill") < RoadStops.SkillFindChance);
             Assert.That(finds, Is.InRange(40, 200));

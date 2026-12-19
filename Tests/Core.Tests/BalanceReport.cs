@@ -122,7 +122,7 @@ namespace Convergence.Tests
             var total = new Dictionary<string, Row>();
             ledger = new Dictionary<string, int>(); ledgerBank = new Dictionary<string, int>();
             mainLedger = new Dictionary<string, int>(); themeLedger = new Dictionary<string, Dictionary<string, int>>();
-            int finishedRuns = 0, recruits = 0, bountiesClaimed = 0, bountyXp = 0, roster = 0;
+            int finishedRuns = 0, recruits = 0, bountiesClaimed = 0, bountyPoints = 0, roster = 0;
             const int seeds = 4;
             var party = FiveStart.Take(startingHeroes).ToList();
             for (int seed = 1; seed <= seeds; seed++)
@@ -131,7 +131,7 @@ namespace Convergence.Tests
                 recruits += save.Recruits;
                 roster += save.Roster.Count;
                 bountiesClaimed += save.Bounty.Claimed.Count;
-                bountyXp += save.Bounty.Claimed.Sum(id => Bounties.XpPaid(Bounties.Def(Real, id))); // GG-T134: XP paid each party hero
+                bountyPoints += save.Bounty.Claimed.Sum(id => Bounties.XpPointsPaid(Bounties.Def(Real, id))); // GG-T134: XP points paid each party hero
                 if (finished) finishedRuns++;
                 foreach (var kv in rows)
                 {
@@ -140,7 +140,7 @@ namespace Convergence.Tests
                 }
             }
             var sb = new StringBuilder();
-            sb.AppendLine($"=== {label} bot (randomness {randomness}) — campaign finished {finishedRuns}/{seeds} — summon recruits {recruits}, roster at the end {roster / (float)seeds:F1}, bounties claimed {bountiesClaimed} (+{bountyXp / (float)seeds:F1} XP each per run) ===");
+            sb.AppendLine($"=== {label} bot (randomness {randomness}) — campaign finished {finishedRuns}/{seeds} — summon recruits {recruits}, roster at the end {roster / (float)seeds:F1}, bounties claimed {bountiesClaimed} (+{bountyPoints / (float)seeds:F1} XP points each per run) ===");
             sb.AppendLine("stage                  win%   actions   hp-left%");
             foreach (var kv in total)
                 sb.AppendLine($"{kv.Key,-22} {100 * kv.Value.Wins / kv.Value.Runs,4}%   {kv.Value.Actions / (float)kv.Value.Runs,7:F1}   {kv.Value.HpPct / kv.Value.Runs,6}%");

@@ -32630,12 +32630,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2e0f62a2eef248c3857a336d743fa75fb1b607d1d2a6b00a557147ebbb7cc4b2",
+      "hash": "sha256:f3e7ce995534f17dab9c895f8b1a03c08e2cd8670761b0c025fc5f380813b311",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{n} XP each",
-        "context": "XP a bounty pays each hero, after its gold"
+        "short": "+{n}/10 level each",
+        "context": "XP points a bounty pays each hero, after its gold; a point is a tenth of that hero's level"
       }
     },
     "ui:bounty/stop": {
@@ -48394,12 +48394,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:88afd4771e888a8421790ad0d84e761167081c95e53b4803445f125b85d453e3",
+      "hash": "sha256:9489bd26a735da4af0508c31132f673b631be62e62e835f5a4d8c2fb1235d8cc",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{n} XP each",
-        "context": "Quest reward line part"
+        "short": "+{n}/10 level each",
+        "context": "Quest reward line part: XP points each party hero gains, a point a tenth of that hero's level"
       }
     },
     "ui:quest/reward/talk": {
@@ -49906,12 +49906,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d08ba63bd8cc5871f962bc39e04c2799412019f66f07aab9a152788bf0be9e1f",
+      "hash": "sha256:70c925f3e0b50eecedbf249ea54b6ee6e293283f3a7d4047febe98a6554f8338",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Claimed {gold}g + {xp} XP each",
-        "context": "Action result toast (Bounties), {tokens} filled in code"
+        "short": "Claimed {gold}g + {n}/10 level each",
+        "context": "Bounty claimed toast; {n} XP points each party hero gained, a point a tenth of that hero's level"
       }
     },
     "ui:result/clear-the-whole-campaign-first": {
@@ -51124,12 +51124,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d586f384a555d67fcfd65070172e962d305f5d8696308e2730c1248ecbbafb68",
+      "hash": "sha256:9a4f8f0053377f4f02c59279c981008fc87c299ef0972be8e3287a24153092aa",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{xp} XP each",
-        "context": "Action result toast (Quests), {tokens} filled in code"
+        "short": "+{n}/10 level each",
+        "context": "Action result toast (Quests): XP points each party hero gained, a point a tenth of that hero's level"
       }
     },
     "ui:result/parts-ways": {
@@ -53336,12 +53336,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:152b47e8cd1cb96d18ddda88e80beb6188e527ad9b70bbe2c7d6b51840c487c3",
+      "hash": "sha256:4a2f393c8a60045634a9d0d65647ad67a41499bc29d8279759d71e1c5e60a4cd",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "+{n} XP each",
-        "context": "XP each hero found"
+        "short": "+{n}/10 level each",
+        "context": "XP points each hero found, a point a tenth of that hero's level"
       }
     },
     "ui:results/slot-unlocked": {
@@ -60000,12 +60000,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fe5de305a3562e80da07ad7bca39d4e0ae9af21a901ce16a109108883cccbb52",
+      "hash": "sha256:2df77184a8531eff539b66f71de88f46d66d9c6d1af29d9e84c3294ade38ec26",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{echo} +{xp} XP",
-        "context": "pull badge, a hero already had: the echo name and its XP"
+        "short": "{echo} +{n}/10 level",
+        "context": "a pull's badge: an Echo pays XP points, a point a tenth of the hero's level"
       }
     },
     "ui:summon/badge/fragments": {
@@ -60070,11 +60070,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:16e827d080c8ab5c23e8e88546d223db08dbdb1d131ca2240f606ad4529d11a1",
+      "hash": "sha256:9bedaa615d0bae3bd238183c5b748437e38eef1a5f62679911ac67eb843784c1",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A hero you already have comes as an {echo} (+{xp} XP).",
+        "short": "A hero you already have comes as an {echo} (+{n}/10 of a level).",
         "context": "rates list note on repeats"
       }
     },

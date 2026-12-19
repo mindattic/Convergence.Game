@@ -21,7 +21,7 @@ namespace Convergence.Meta
         /// <summary>Four loadout entries (GG-T3520, <see cref="Progression.MaxBarSlots"/>): ability id, "item:id", or null.</summary>
         public List<string> Bar = new List<string> { null, null, null, null };
         /// <summary>Duplicate summons of this hero (§25.10.3, GG-T1421, <see cref="Gacha.Echo"/>), each worth
-        /// <see cref="Gacha.EchoXp"/> XP, up to <see cref="Gacha.EchoCap"/>.</summary>
+        /// <see cref="Gacha.EchoPoints"/> XP points, up to <see cref="Gacha.EchoCap"/>.</summary>
         public int Echoes;
         /// <summary>Learned passives the player has switched on (GG-T301, <see cref="PassiveLoadout"/>), read only once
         /// <see cref="PassivesChosen"/> is set; until then the first <see cref="PassiveLoadout.Slots"/> learned are on.</summary>

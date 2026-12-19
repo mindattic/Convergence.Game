@@ -137,10 +137,13 @@ namespace Convergence.Tests
             s.Results.ClutchPlays.Add(("knight", ClutchPlay.Rescue));
             s.Results.ClutchPlays.Add(("knight", ClutchPlay.Brink));
             s.Results.ClutchPlays.Add(("ghost", ClutchPlay.LoneVictor)); // not on the roster: skipped
-            var save = new SaveData { Roster = { new HeroSave { ClassId = "knight", TotalXp = 5 } } };
+            int start = Formulas.TotalXpForLevel(2) - 1; // the first play levels the knight, the second pays at Lv 2 (GG-T3640)
+            var save = new SaveData { Roster = { new HeroSave { ClassId = "knight", TotalXp = start } } };
             var rep = new BattleReport();
             BattleFactory.PayClutchPlays(Real, save, s, rep);
-            Assert.That(save.Hero("knight").TotalXp, Is.EqualTo(5 + 2 * Formulas.ClutchPlayXp));
+            int paid = Formulas.XpForPoints(1, Formulas.ClutchPlayPoints) + Formulas.XpForPoints(2, Formulas.ClutchPlayPoints);
+            Assert.That(save.Hero("knight").TotalXp, Is.EqualTo(start + paid));
+            Assert.That(rep.ClutchPlays.Sum(p => p.xp), Is.EqualTo(paid), "the report shows what each play paid");
             Assert.That(rep.LevelUps.Count(l => l.classId == "knight"), Is.EqualTo(1), "both plays' levels show as one level-up");
             Assert.That(rep.ClutchPlays, Has.Count.EqualTo(2));
         }

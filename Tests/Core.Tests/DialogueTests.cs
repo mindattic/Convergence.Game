@@ -359,7 +359,8 @@ namespace Convergence.Tests
             var hero = s.Party[0];
             var quiz = Real.Dialogues["talk_quiz_" + hero];
             int before = s.Hero(hero).TotalXp;
-            int xp = quiz.AllEffects().First(e => e.Type == DialogueEffectType.GrantXp).Amount;
+            int points = quiz.AllEffects().First(e => e.Type == DialogueEffectType.GrantXp).Amount;
+            int xp = Convergence.Core.Rules.Formulas.XpForPoints(Progression.Level(s.Hero(hero)), points); // GG-T3640
 
             int Pick(bool right)
             {

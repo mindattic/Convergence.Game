@@ -20,8 +20,10 @@ namespace Convergence.Meta
 
         /// <summary>What a duplicate is called on screen (GG-T1421); the owner may rename it ("Resonance", decision D7).</summary>
         public const string EchoName = "Echo";
-        /// <summary>XP each Echo gives the hero it echoes (GG-T3638: was 1 skill point).</summary>
-        public const int EchoXp = Convergence.Core.Rules.Formulas.XpPerSkillPoint;
+        /// <summary>XP points each Echo gives the hero it echoes (GG-T3638: was 1 skill point; GG-T3640: <see cref="EchoXp"/>).</summary>
+        public const int EchoPoints = 1;
+        /// <summary>GG-T3640: the XP an Echo pays <paramref name="h"/> at its current level.</summary>
+        public static int EchoXp(HeroSave h) => Convergence.Core.Rules.Formulas.XpForPoints(h == null ? 1 : Progression.Level(h), EchoPoints);
         /// <summary>Echoes a hero can hold; a duplicate past this gives Ticket fragments instead.</summary>
         public const int EchoCap = 5;
         /// <summary>Summon Ticket fragments a duplicate gives once its hero is at <see cref="EchoCap"/>.</summary>
@@ -232,8 +234,9 @@ namespace Convergence.Meta
                 string name = c.ClassName(id);
                 if (s.Hero(id) != null)
                 {
+                    int xp = EchoXp(s.Hero(id));
                     lines.Add(Echo(c, s, id, out var fragments) == PullResult.Echo
-                        ? c.Ui("result/pull-echo", ("name", name), ("echo", EchoName), ("xp", EchoXp))
+                        ? c.Ui("result/pull-echo", ("name", name), ("echo", EchoName), ("xp", xp))
                         : c.Ui("result/pull-fragments", ("name", name), ("n", fragments), ("fragments", TicketText.Fragments)));
                     continue;
                 }
@@ -255,7 +258,7 @@ namespace Convergence.Meta
             return Result.Success(string.Join("\n", lines));
         }
 
-        /// <summary>An owned hero pulled again: an Echo (+<see cref="EchoXp"/> XP to that hero; with
+        /// <summary>An owned hero pulled again: an Echo (+<see cref="EchoPoints"/> XP points to that hero, <see cref="EchoXp"/>; with
         /// <paramref name="c"/> its new level teaches the roster abilities at once) while it holds fewer than
         /// <see cref="EchoCap"/>, else <see cref="FragmentsPerSpareEcho"/> Ticket fragments, every
         /// <see cref="FragmentsPerTicket"/> of them joining into a Summon Ticket.</summary>
@@ -267,8 +270,9 @@ namespace Convergence.Meta
             if (h.Echoes < EchoCap)
             {
                 h.Echoes++;
-                if (c != null) BalanceLog.GrantXp(c, s, h, EchoXp, EchoXp, "echo", classId);
-                else Progression.GrantXp(h, EchoXp);
+                int xp = EchoXp(h);
+                if (c != null) BalanceLog.GrantXp(c, s, h, xp, xp, "echo", classId);
+                else Progression.GrantXp(h, xp);
                 return PullResult.Echo;
             }
             s.Summon ??= new SummonState();

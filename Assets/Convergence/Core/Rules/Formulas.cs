@@ -405,18 +405,30 @@ namespace Convergence.Core.Rules
             return total;
         }
 
-        /// <summary>GG-T3638: what one old skill point pays as XP now the Skill Hex and skill points are gone (BIBLE 3.0): a tenth
-        /// of a level at mid-game (XpToNext(20) is 4050), so every reward that paid points still moves the 1/3/6/11 unlocks.</summary>
-        public const int XpPerSkillPoint = 400;
-        /// <summary>GG-T2858 (GG-T2829 b): XP one clutch play pays its hero at battle end (GG-T3638: was 1 skill point). A felt
-        /// bonus, never income.</summary>
-        public const int ClutchPlayXp = XpPerSkillPoint;
+        /// <summary>GG-T3640: the share of a hero's own <see cref="XpToNext"/> one XP point pays (BIBLE 3.0). An old skill point
+        /// became a point here: a tenth of a level at every level, so a quest or a find moves a Lv 1 hero as much as a Lv 20
+        /// one (GG-T3638's flat 400 jumped a Lv 1-5 hero several levels, since those levels cost 60-300).</summary>
+        public const float XpPointShare = 0.1f;
+        /// <summary>GG-T3640: the least one XP point pays, a guard for a scaled XP curve (XpToNext(1) is 60, so it never binds
+        /// on the shipped curve).</summary>
+        public const int XpPointFloor = 5;
+
+        /// <summary>GG-T3640: the XP <paramref name="points"/> XP points pay a hero at <paramref name="level"/>, worked out at
+        /// payout for each receiving hero: <see cref="XpPointShare"/> of its XpToNext a point, rounded, at least
+        /// <see cref="XpPointFloor"/>.</summary>
+        public static int XpForPoints(int level, int points) => points <= 0 ? 0
+            : points * Math.Max(XpPointFloor, (int)Math.Round(XpToNext(Math.Max(1, level)) * XpPointShare, MidpointRounding.AwayFromZero));
+
+        /// <summary>GG-T2858 (GG-T2829 b): XP points one clutch play pays its hero at battle end (GG-T3638: was 1 skill point;
+        /// GG-T3640: <see cref="XpForPoints"/>). A felt bonus, never income.</summary>
+        public const int ClutchPlayPoints = 1;
         /// <summary>GG-T2858: clutch plays paid per battle, and each move at most once. Three of the four moves can land in one
         /// heroic battle (three bonuses); the cap keeps a long multi-wave stage from becoming an XP farm.</summary>
         public const int ClutchPlaysPerBattle = 3;
-        /// <summary>GG-T2859 (GG-T2829 c): XP one find pays each hero it reaches (a chest's or a replay's find, like a road
-        /// dot's, Meta's RoadStops.SkillFindXp; GG-T3638: was 1 skill point). A pleasant surprise, never income.</summary>
-        public const int FoundXp = XpPerSkillPoint;
+        /// <summary>GG-T2859 (GG-T2829 c): XP points one find pays each hero it reaches (a chest's or a replay's find, like a
+        /// road dot's, Meta's RoadStops.SkillFindPoints; GG-T3638: was 1 skill point; GG-T3640: <see cref="XpForPoints"/>).
+        /// A pleasant surprise, never income.</summary>
+        public const int FoundPoints = 1;
         /// <summary>GG-T2859: chance an opened chest (a chest_* item from a drop table) also holds an XP find, rolled on the
         /// chest's own seeded roll (SaveData.ChestsOpened) after its haul, so the haul itself is unchanged. Why 5%: chests
         /// drop at about 1.5% a foe, roughly one or two a 10-stage region, so this is about 0.05-0.1 finds a hero a region,

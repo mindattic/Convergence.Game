@@ -109,7 +109,7 @@ namespace Convergence.Meta
             return setup;
         }
 
-        /// <summary>GG-T2858 (GG-T2829 b): pays each recorded clutch play's XP (<see cref="Formulas.ClutchPlayXp"/>) to the hero who made it (the battle core
+        /// <summary>GG-T2858 (GG-T2829 b): pays each recorded clutch play's XP (<see cref="Formulas.ClutchPlayPoints"/> XP points at that hero's level) to the hero who made it (the battle core
         /// already capped them at <see cref="Formulas.ClutchPlaysPerBattle"/>) and lists them on the report. GG-T2865: Drill and
         /// Crucible commits return before this, on purpose: a Drill is practice with no rewards, and the Crucible is hidden at
         /// release (§22.10); their playback shows no clutch-play toast either.</summary>
@@ -119,8 +119,9 @@ namespace Convergence.Meta
             {
                 var h = s.Hero(heroClass);
                 if (h == null) continue;
-                GrantBonusXp(c, s, rep, h, Formulas.ClutchPlayXp, "clutch", battle.Stage?.Id);
-                rep.ClutchPlays.Add((heroClass, play));
+                int xp = Formulas.XpForPoints(Progression.Level(h), Formulas.ClutchPlayPoints);
+                GrantBonusXp(c, s, rep, h, xp, "clutch", battle.Stage?.Id);
+                rep.ClutchPlays.Add((heroClass, play, xp));
             }
         }
 
@@ -148,14 +149,15 @@ namespace Convergence.Meta
             return SaveSeeds.Roll(seed, SaveSeeds.Prime1M, stageId, ignoreCase: true).Chance(Formulas.ReplaySkillFindChance);
         }
 
-        /// <summary>GG-T2859: a replay's find, <see cref="Formulas.FoundXp"/> to each of <paramref name="heroClasses"/>
-        /// on the save when <see cref="RollReplaySkillFind"/> hits; recorded on <see cref="BattleReport.SkillFindEach"/>.</summary>
+        /// <summary>GG-T2859: a replay's find, <see cref="Formulas.FoundPoints"/> XP points to each of <paramref name="heroClasses"/>
+        /// on the save (each at its own level, GG-T3640) when <see cref="RollReplaySkillFind"/> hits; recorded on
+        /// <see cref="BattleReport.SkillFindEach"/>.</summary>
         public static void PayReplaySkillFind(ContentDb c, SaveData s, int seed, string stageId, IEnumerable<string> heroClasses, BattleReport rep)
         {
             if (!RollReplaySkillFind(seed, stageId)) return;
-            rep.SkillFindEach = Formulas.FoundXp;
+            rep.SkillFindEach = Formulas.FoundPoints;
             foreach (var id in heroClasses)
-                if (s.Hero(id) is HeroSave h) GrantBonusXp(c, s, rep, h, Formulas.FoundXp, "find", stageId);
+                if (s.Hero(id) is HeroSave h) GrantBonusXp(c, s, rep, h, Formulas.XpForPoints(Progression.Level(h), Formulas.FoundPoints), "find", stageId);
         }
 
         /// <summary>Commits a finished battle into the save (XP, gold, loot, wounds, durability, kills, bestiary, unlocks).

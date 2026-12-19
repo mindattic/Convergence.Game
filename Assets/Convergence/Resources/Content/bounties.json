@@ -51,7 +51,7 @@
     "Stage": "cave-01",
     "Wave": 1,
     "RewardItem": "tome_tough_hide",
-    "RewardXp": 400
+    "RewardXpPoints": 1
   },
   {
     "Id": "bounty_saint_shroud",
@@ -77,7 +77,7 @@
     "Wave": 3,
     "RuleBreak": "AxisWard",
     "RewardItem": "revival_charm",
-    "RewardXp": 800
+    "RewardXpPoints": 2
   },
   {
     "Id": "bounty_iron_tithe",

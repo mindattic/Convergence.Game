@@ -163,13 +163,13 @@ namespace Convergence.App
             }
 
             // GG-T2865 (GG-T2858): each clutch play paid this battle, one row each, whatever the outcome; tap names the move.
-            foreach (var (cpHero, play) in report.ClutchPlays)
+            foreach (var (cpHero, play, cpXp) in report.ClutchPlays)
             {
                 if (c.TryClass(cpHero) == null) continue;
                 string gid = Convergence.Core.Battle.ClutchPlays.GlossaryId(play);
                 string term = c.TryTerm(gid)?.Term;
                 string move = string.IsNullOrEmpty(term) ? play.ToString() : term.StartsWith("Clutch Play: ", System.StringComparison.Ordinal) ? term.Substring(13) : term;
-                var cr = Ui.MenuRow(UiText.Get("results/clutch", ("name", c.Class(cpHero).Name)), UiText.Get("results/clutch-value", ("move", move), ("xp", Convergence.Core.Rules.Formulas.ClutchPlayXp)), null, list).WithKindIcon(RowKind.Hero, cpHero);
+                var cr = Ui.MenuRow(UiText.Get("results/clutch", ("name", c.Class(cpHero).Name)), UiText.Get("results/clutch-value", ("move", move), ("xp", cpXp)), null, list).WithKindIcon(RowKind.Hero, cpHero);
                 cr.name = "results-clutch-play";
                 cr.Q<Label>("label")?.AddToClassList("gold");
                 Ui.TapTip(cr, gid, acts: false);

@@ -168,11 +168,11 @@ namespace Convergence.App
         internal static bool IsFeatured(BannerDef banner, PullRecord p) =>
             banner?.Kind == BannerKind.Featured && banner.Featured.Contains(p.ClassId, StringComparer.OrdinalIgnoreCase);
 
-        /// <summary>"New", "New · Featured", "Echo +400 XP", "+5 Ticket fragments".</summary>
+        /// <summary>"New", "New · Featured", "Echo +1/10 level", "+5 Ticket fragments".</summary>
         internal static string Badge(PullRecord p, bool featured) => p.Result switch
         {
             PullResult.New => UiText.Get(featured ? "summon/badge/new-featured" : "summon/badge/new"),
-            PullResult.Echo => UiText.Get("summon/badge/echo", ("echo", Gacha.EchoName), ("xp", Gacha.EchoXp)),
+            PullResult.Echo => UiText.Get("summon/badge/echo", ("echo", Gacha.EchoName), ("n", Gacha.EchoPoints)),
             _ => UiText.Get("summon/badge/fragments", ("n", p.Fragments), ("fragments", TicketText.Fragments)),
         };
 

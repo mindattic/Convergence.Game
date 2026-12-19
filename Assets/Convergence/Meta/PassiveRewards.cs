@@ -156,9 +156,9 @@ namespace Convergence.Meta
         {
             public int Gold;
             public readonly Dictionary<string, int> Items = new Dictionary<string, int>();
-            /// <summary>GG-T2859: XP the chest held for each party hero (<see cref="Convergence.Core.Rules.Formulas.ChestSkillFindChance"/>;
-            /// GG-T3638: was a skill point); 0 for none.</summary>
-            public int FindXp;
+            /// <summary>GG-T2859: XP points the chest held for each party hero (<see cref="Convergence.Core.Rules.Formulas.ChestSkillFindChance"/>;
+            /// GG-T3638: was a skill point; GG-T3640: each hero's XP from its own level); 0 for none.</summary>
+            public int FindPoints;
         }
 
         public static Haul Roll(ContentDb c, DropTableDef t, Rng rng)
@@ -191,9 +191,13 @@ namespace Convergence.Meta
             // GG-T2859 (GG-T2829 c): a rare XP find, rolled after the haul on the same seeded stream so the haul is unchanged.
             if (rng.Chance(Convergence.Core.Rules.Formulas.ChestSkillFindChance))
             {
-                haul.FindXp = Convergence.Core.Rules.Formulas.FoundXp;
+                haul.FindPoints = Convergence.Core.Rules.Formulas.FoundPoints;
                 foreach (var hid in s.Party)
-                    if (s.Hero(hid) is HeroSave h) BalanceLog.GrantXp(c, s, h, haul.FindXp, haul.FindXp, "find", itemId);
+                    if (s.Hero(hid) is HeroSave h)
+                    {
+                        int xp = Convergence.Core.Rules.Formulas.XpForPoints(Progression.Level(h), haul.FindPoints);
+                        BalanceLog.GrantXp(c, s, h, xp, xp, "find", itemId);
+                    }
             }
             s.Gold += haul.Gold;
             BalanceLog.GoldEarned(c, s, haul.Gold, "passive", itemId);
@@ -201,7 +205,7 @@ namespace Convergence.Meta
             BattleFactory.GrantItems(c, s, rep, haul.Items);
             var names = haul.Items.Select(kv => (c.ItemName(kv.Key)) + (kv.Value > 1 ? $" ×{kv.Value}" : "")).ToList();
             if (haul.Gold > 0) names.Insert(0, $"{haul.Gold} G");
-            if (haul.FindXp > 0) names.Add($"a find: +{haul.FindXp} XP each");
+            if (haul.FindPoints > 0) names.Add("a find: " + c.Ui("results/skill-find-value", ("n", haul.FindPoints)));
             return Result.Success(c.Ui("result/opened", ("name", item.Name), ("list", string.Join(", ", names))));
         }
 

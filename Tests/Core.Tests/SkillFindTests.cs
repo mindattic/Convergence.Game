@@ -12,7 +12,7 @@ namespace Convergence.Tests
         [Test]
         public void Rates_stay_a_rare_surprise_below_the_road_find()
         {
-            Assert.That(Formulas.FoundXp, Is.EqualTo(Formulas.XpPerSkillPoint));
+            Assert.That(Formulas.FoundPoints, Is.EqualTo(1));
             Assert.That(Formulas.ChestSkillFindChance, Is.GreaterThan(0f).And.LessThan((float)RoadStops.SkillFindChance));
             Assert.That(Formulas.ReplaySkillFindChance, Is.GreaterThan(0f).And.LessThan(Formulas.ChestSkillFindChance));
         }
@@ -39,36 +39,38 @@ namespace Convergence.Tests
 
             var rep = new BattleReport();
             BattleFactory.PayReplaySkillFind(Real, save, seed, "stage_1", new[] { "knight", "ghost" }, rep);
-            Assert.That(rep.SkillFindEach, Is.EqualTo(Formulas.FoundXp));
-            Assert.That(save.Hero("knight").TotalXp, Is.EqualTo(2 + Formulas.FoundXp));
+            int found = Formulas.XpForPoints(1, Formulas.FoundPoints); // GG-T3640: a Lv 1 knight's share
+            Assert.That(rep.SkillFindEach, Is.EqualTo(Formulas.FoundPoints));
+            Assert.That(save.Hero("knight").TotalXp, Is.EqualTo(2 + found));
             Assert.That(save.Hero("mage").TotalXp, Is.EqualTo(0), "didn't fight");
 
             var none = new BattleReport();
             BattleFactory.PayReplaySkillFind(Real, save, miss, "stage_1", new[] { "knight" }, none);
             Assert.That(none.SkillFindEach, Is.EqualTo(0));
-            Assert.That(save.Hero("knight").TotalXp, Is.EqualTo(2 + Formulas.FoundXp));
+            Assert.That(save.Hero("knight").TotalXp, Is.EqualTo(2 + found));
         }
 
         [Test]
         public void Chest_skill_find_is_seeded_by_the_save_and_pays_each_party_hero()
         {
             var s = Progression.NewGame(Real, "Finds");
-            int before = s.Party.Sum(id => s.Hero(id).TotalXp);
+            int expected = s.Party.Sum(id => s.Hero(id).TotalXp);
             var twin = SaveFiles.Deserialize(SaveFiles.Serialize(s));
             int finds = 0;
             for (int i = 0; i < 400; i++)
             {
                 s.AddItem("chest_wooden", 1);
                 twin.AddItem("chest_wooden", 1);
+                var levels = s.Party.Select(id => Progression.Level(s.Hero(id))).ToList();
                 var r = Chests.Open(Real, s, "chest_wooden", out var haul);
                 var r2 = Chests.Open(Real, twin, "chest_wooden", out var haul2);
                 Assert.That(r.Ok, Is.True, r.Message);
-                Assert.That(haul2.FindXp, Is.EqualTo(haul.FindXp), "same save, same find");
+                Assert.That(haul2.FindPoints, Is.EqualTo(haul.FindPoints), "same save, same find");
                 Assert.That(r2.Message, Is.EqualTo(r.Message));
-                if (haul.FindXp > 0) finds++;
+                if (haul.FindPoints > 0) { finds++; expected += levels.Sum(l => Formulas.XpForPoints(l, haul.FindPoints)); }
             }
             Assert.That(finds, Is.InRange(1, 60), "rare, but it happens");
-            Assert.That(s.Party.Sum(id => s.Hero(id).TotalXp), Is.EqualTo(before + finds * Formulas.FoundXp * s.Party.Count));
+            Assert.That(s.Party.Sum(id => s.Hero(id).TotalXp), Is.EqualTo(expected), "each hero's find paid at its own level");
         }
     }
 }
