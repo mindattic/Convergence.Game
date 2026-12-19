@@ -573,7 +573,7 @@ def main():
         scenario.ensure_build(False)
         items = uiaudit.plan(sorted(screens_filter) if screens_filter else None)
         for device, _ in picked:
-            uiaudit.audit_device(device, items, 1.5, 8)
+            uiaudit.audit_device(device, items, 1.5, 8, full=not screens_filter)
 
     data = build(picked, screens_filter)
     os.makedirs(OUT, exist_ok=True)
