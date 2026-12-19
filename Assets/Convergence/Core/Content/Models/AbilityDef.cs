@@ -296,7 +296,8 @@ namespace Convergence.Core.Content
         public bool SwapsPlaces;
         /// <summary>GG-T865: a PickActor ability may only pick a unit within this many tiles (Manhattan, nearest footprint
         /// tile) of the caster; 0 = anywhere. The Assassin's Shadow Swap trades places with a foe within 3; a ranged swap
-        /// is a blink, so like a Teleport it scans the party's pincers once it lands.</summary>
+        /// is a blink, so like a Teleport it scans the party's pincers once it lands. GG-T3591: on a PickTile ability it
+        /// limits the picked tile the same way (the Ronin's Drifting Step lands within 2).</summary>
         public int MaxRange;
         /// <summary>GG-T2141: a <see cref="TargetMode.PickMulti"/> ability picks up to this many distinct units (2 or more).</summary>
         public int MaxPicks;

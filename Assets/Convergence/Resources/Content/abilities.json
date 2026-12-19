@@ -13298,7 +13298,8 @@
   "ProjectileVfx": null,
   "ImpactVfx": "WindStep",
   "LingerVfx": null,
-  "Sfx": null
+  "Sfx": null,
+  "MaxRange": 2
  },
  {
   "Id": "ronin_unbroken_stance",

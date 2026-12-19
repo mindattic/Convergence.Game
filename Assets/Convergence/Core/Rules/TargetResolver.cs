@@ -141,6 +141,9 @@ namespace Convergence.Core.Rules
             var occ = s.UnitAt(target);
             if (a.Mode == TargetMode.Auto) return true;
             if (a.Mode == TargetMode.PickDirection && !IsDirectionTile(caster, target)) return false; // GG-T2141: then as a PickTile
+            // GG-T3591: a tile pick (a teleport, a vault, a dash, an area) lands no further than MaxRange from the caster,
+            // footprint Manhattan to the picked tile, the same measure a unit pick uses (below) to the picked unit.
+            if (a.MaxRange > 0 && !PicksUnit(a) && (caster == null || caster.DistanceTo(target) > a.MaxRange)) return false;
             if (a.Afterimage > 0) return Afterimage.CanDash(s, caster, target, a.Afterimage); // GG-T867: a straight dash to an empty tile
             if (a.Filter == TargetFilter.EmptyOnly)
             {

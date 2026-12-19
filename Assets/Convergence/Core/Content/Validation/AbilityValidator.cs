@@ -95,9 +95,9 @@ namespace Convergence.Core.Content
                 if (a.StealsBoon && (a.Shape != TargetShape.SingleActor || a.Mode != TargetMode.PickActor || a.Filter != TargetFilter.EnemyOnly
                                      || (a.Kind != AbilityKind.Skill && a.Kind != AbilityKind.Spell)))
                     p.Add($"ability {a.Id}: a Swipe Boon (StealsBoon) is a Skill or Spell that picks one foe (SingleActor, PickActor, EnemyOnly)");
-                // GG-T865: a range limit only means something on a pick of one unit.
-                if (a.MaxRange < 0 || (a.MaxRange > 0 && !Rules.TargetResolver.PicksUnit(a)))
-                    p.Add($"ability {a.Id}: MaxRange is 0 (anywhere) or a positive reach on a PickActor or PickMulti ability");
+                // GG-T865, GG-T3591: a range limit only means something on a pick of a unit or a tile (a teleport's landing).
+                if (a.MaxRange < 0 || (a.MaxRange > 0 && !Rules.TargetResolver.PicksUnit(a) && a.Mode != TargetMode.PickTile))
+                    p.Add($"ability {a.Id}: MaxRange is 0 (anywhere) or a positive reach on a PickActor, PickMulti or PickTile ability");
                 // GG-T2141: a multi-pick taps 2 or more units, one at a time, and resolves at once (a timed cast carries one target).
                 if (a.Mode == TargetMode.PickMulti && (a.MaxPicks < 2 || a.Shape != TargetShape.SingleActor || a.Filter == TargetFilter.EmptyOnly || a.CastTime > 0f))
                     p.Add($"ability {a.Id}: a PickMulti picks 2 or more units (MaxPicks >= 2, SingleActor, not EmptyOnly) with no CastTime");
