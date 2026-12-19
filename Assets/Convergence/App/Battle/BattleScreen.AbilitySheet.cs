@@ -10,98 +10,24 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     /// <summary>
-    /// GG-T1914 (§9.0, owner 2026-11-28): the Abilities button and the sheet it opens. The sheet slides up over the dimmed,
+    /// GG-T1914 (§9.0, owner 2026-11-28): the Abilities sheet. GG-T3553: the action row's slot cells replaced its button, so
+    /// only the scenario lander opens it now (<see cref="OpenAbilitiesAt"/>). The sheet slides up over the dimmed,
     /// still-visible board (the hero's tile glows through), with the hero's header, a breadcrumb, the Abilities / Spells /
     /// Consumables tabs and the moves of <see cref="ActionTree.For"/>; a move opens its detail page, whose Perform / Cast /
     /// Use slides the sheet away and starts that move's own aiming on the board (<see cref="OnSlot"/>).
     /// </summary>
     public sealed partial class BattleScreen
     {
-        private VisualElement abilitiesButton, sheetVeil, sheetGlow, sheetPreview;
+        private VisualElement sheetVeil, sheetGlow, sheetPreview;
         /// <summary>The sheet's place in the tree: a tab, then folders, then (on the detail page) the move.</summary>
         private readonly List<ActionNode> sheetPath = new List<ActionNode>();
         private int sheetHeroId = -1;
-        /// <summary>The last move each hero committed from the sheet (hero id → bar slot): the sheet reopens at it and a
-        /// long-press of the Abilities button re-aims it.</summary>
+        /// <summary>The last move each hero committed from the sheet (hero id → bar slot): the sheet reopens at it.</summary>
         private readonly Dictionary<int, int> lastMove = new Dictionary<int, int>();
-        /// <summary>The slots each hero had ready when its sheet last opened; one ready since then lights the button's dot.</summary>
-        private readonly Dictionary<int, HashSet<int>> seenReady = new Dictionary<int, HashSet<int>>();
         /// <summary>The move row last highlighted in the sheet, or −1.</summary>
         private int highlightedMove = -1;
-        private bool abilitiesHeld;
 
         public bool AbilitiesOpen => sheetVeil != null && sheetVeil.parent != null;
-
-        /// <summary>The Abilities cell of the bottom row: the selected hero's thumbnail (the battle-abilities set icon without
-        /// one) over the word, and a dot when a move became ready since the sheet last opened. A tap opens the sheet; a hold
-        /// re-aims the hero's last move.</summary>
-        private void BuildAbilitiesCell(VisualElement bar)
-        {
-            var cell = abilitiesButton = HudCell(bar);
-            cell.name = "abilities";
-            Ui.Pressable(cell);
-            var thumb = new VisualElement { name = "abilities-thumb" };
-            Ui.Marquee(CellFace(cell, thumb, UiText.Get("battle/abilities")), grow: false); // GG-T2403: a growing clip would split the cell with the icon and lift the label off the shared baseline
-            var dot = Ui.El(null, cell);
-            dot.name = "abilities-dot";
-            dot.pickingMode = PickingMode.Ignore;
-            dot.style.position = Position.Absolute;
-            dot.style.top = dot.style.right = Space.S8;
-            dot.style.width = dot.style.height = Size.Pip;
-            Ui.Round(dot, Size.Pip / 2f);
-            dot.style.backgroundColor = Palette.Gold;
-            dot.style.display = DisplayStyle.None;
-            IVisualElementScheduledItem hold = null;
-            cell.RegisterCallback<PointerDownEvent>(_ =>
-            {
-                abilitiesHeld = false;
-                hold?.Pause();
-                hold = cell.schedule.Execute(() => abilitiesHeld = ReaimLastMove()).StartingIn((long)(InspectCard.HoldSeconds * 1000f));
-            });
-            cell.RegisterCallback<PointerUpEvent>(_ => hold?.Pause());
-            cell.RegisterCallback<PointerLeaveEvent>(_ => hold?.Pause());
-            cell.RegisterCallback<PointerCancelEvent>(_ => hold?.Pause());
-            cell.RegisterCallback<ClickEvent>(_ =>
-            {
-                ExitExamine();
-                if (abilitiesHeld) { abilitiesHeld = false; return; }
-                OpenAbilities(TargetingSlot);
-            });
-        }
-
-        private void SyncAbilitiesButton()
-        {
-            if (abilitiesButton == null) return;
-            var hero = State.UnitById(SelectedHeroId);
-            var thumb = abilitiesButton.Q("abilities-thumb");
-            var tex = (hero?.Def != null ? Art.Thumb(hero.Def.Id) : null) ?? Art.UiIcon("battle-abilities");
-            thumb.style.backgroundImage = tex != null ? new StyleBackground(tex) : new StyleBackground(StyleKeyword.None);
-            thumb.style.display = tex != null ? DisplayStyle.Flex : DisplayStyle.None;
-            bool fresh = false;
-            if (hero != null)
-            {
-                seenReady.TryGetValue(hero.Id, out var seen);
-                fresh = ReadySlots(hero).Any(i => seen == null || !seen.Contains(i));
-            }
-            abilitiesButton.Q("abilities-dot").style.display = fresh ? DisplayStyle.Flex : DisplayStyle.None;
-            abilitiesButton.style.opacity = hero == null ? 0.45f : 1f;
-            if (AbilitiesOpen) RenderSheet();
-        }
-
-        private IEnumerable<int> ReadySlots(Unit hero)
-        {
-            for (int i = 0; i < hero.Bar.Count && i < hero.UnlockedSlots; i++)
-                if (!hero.Bar[i].IsEmpty && BattleEngine.GetSlotStatus(State, hero.Id, i) == SlotStatus.Ready) yield return i;
-        }
-
-        /// <summary>Re-aims the selected hero's last committed move (a long-press of the Abilities button).</summary>
-        private bool ReaimLastMove()
-        {
-            var hero = State.UnitById(SelectedHeroId);
-            if (hero == null || !lastMove.TryGetValue(hero.Id, out int slot)) return false;
-            OnSlot(slot);
-            return true;
-        }
 
         /// <summary>Opens the sheet for the selected hero: at <paramref name="detail"/>'s detail page when given (Cancel while
         /// aiming, GG-T1921), else at the list holding its last move when it has one.</summary>
@@ -112,7 +38,6 @@ namespace Convergence.App
             DropRefusal();
             if (TargetingSlot >= 0) CancelTargeting();
             CloseAbilities(false);
-            seenReady[hero.Id] = new HashSet<int>(ReadySlots(hero));
             sheetHeroId = hero.Id;
             sheetPath.Clear();
             highlightedMove = -1;
@@ -162,7 +87,6 @@ namespace Convergence.App
                 sheet.style.translate = new Translate(0, h);
                 App.StartCoroutine(Tween.Run(Timing.Standard, k => sheet.style.translate = new Translate(0, h * (1f - k)), Ease.Out));
             }
-            SyncAbilitiesButton();
         }
 
         /// <summary>

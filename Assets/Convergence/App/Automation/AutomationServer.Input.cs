@@ -37,7 +37,7 @@ namespace Convergence.App.Automation
                 case "click":
                 {
                     var e = app.Stage.Q(q["name"]);
-                    // GG-T1922: the five slot cells are gone; "slotN" takes bar slot N through the Abilities sheet (BattleScreen.TapSlot).
+                    // GG-T3552: the slot cells (ability0..3) are named by cell, not bar slot; "slotN" takes bar slot N as its cell would (BattleScreen.TapSlot).
                     if (e == null && app.Router.Current is BattleScreen sb && q["name"] is string sn && sn.Length == 5 && sn.StartsWith("slot") && char.IsDigit(sn[4]))
                     {
                         StepMarker(q, "click " + sn);

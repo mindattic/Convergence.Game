@@ -943,13 +943,25 @@ namespace Convergence.App
             };
         }
 
-        /// <summary>A cast mark: tap the hero, Abilities, the move's tab and row, Perform / Cast / Use, the target (when it has
-        /// one), then Cast / Use / Go.</summary>
+        /// <summary>Whether bar slot <paramref name="slot"/> gets a slot cell when <paramref name="hero"/> is selected: the same
+        /// mapping as <see cref="SyncSlotCells"/> (non-empty, non-item, unlocked, among the first <see cref="SlotCells"/>).</summary>
+        private static bool HasSlotCell(Unit hero, int slot)
+        {
+            if (slot < 0 || slot >= hero.Bar.Count || slot >= hero.UnlockedSlots || hero.Bar[slot].IsEmpty || hero.Bar[slot].IsItem) return false;
+            int k = 0;
+            for (int i = 0; i < slot; i++)
+                if (!hero.Bar[i].IsEmpty && !hero.Bar[i].IsItem) k++;
+            return k < SlotCells;
+        }
+
+        /// <summary>A cast mark: tap the hero, the move's slot cell in the action row (GG-T3553), the target (when it has one),
+        /// then Cast / Use / Go. None when the move has no slot cell.</summary>
         private List<CoachStep> CastMarks(Unit hero, int slot, Unit aimAt = null)
         {
             if (hero == null || slot < 0 || slot >= BarSlots) return null;
             var a = BattleEngine.SlotAbility(State, hero, slot);
             if (a == null || BattleEngine.GetSlotStatus(State, hero.Id, slot) != SlotStatus.Ready) return null;
+            if (!HasSlotCell(hero, slot)) return null;
             int id = hero.Id;
             Coord? target = null;
             if (a.Mode != TargetMode.Auto)
@@ -970,31 +982,16 @@ namespace Convergence.App
                 target = valid.Contains(pick) ? pick : valid[0];
             }
             string verb = CommitVerb(a);
-            var path = ActionTree.PathTo(ActionTree.For(State, hero), slot);
-            if (path == null) return null;
             bool Aiming() => coachCommitted || (SelectedHeroId == id && TargetingSlot == slot);
             bool Ready() => coachCommitted || (SelectedHeroId == id && BattleEngine.GetSlotStatus(State, id, slot) == SlotStatus.Ready);
-            bool SheetOpen() => AbilitiesOpen && sheetHeroId == id;
-            bool SheetAt(int depth) => SheetOpen() && sheetPath.Count > depth
-                && Enumerable.Range(0, depth + 1).All(i => sheetPath[i].Name == path[i].Name && sheetPath[i].Slot == path[i].Slot);
             var marks = new List<CoachStep>
             {
                 new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero.Name)), Area = () => UnitRect(id),
                     Done = () => coachCommitted || (SelectedHeroId == id && !pressing), Valid = () => State.UnitById(id) is Unit u && u.Alive },
-                new CoachStep { Caption = UiText.Get("coach/find-ability", ("ability", a.Name)), Element = () => abilitiesButton,
-                    Done = () => Aiming() || SheetOpen(), Valid = Ready },
+                // The slot cell maps to the selected hero's bar, so it is only looked up once that hero is selected.
+                new CoachStep { Caption = UiText.Get("coach/tap", ("name", a.Name)), Element = () => SelectedHeroId == id ? SlotCell(slot) : null,
+                    Done = Aiming, Valid = Ready },
             };
-            // The sheet (GG-T1922): the move's tab, any folder holding it, its row, then the commit button. A step the sheet
-            // already stands past (it opened on that tab) is done at once.
-            for (int d = 0; d < path.Count; d++)
-            {
-                var node = path[d];
-                int depth = d;
-                string el = node.IsMove ? "move" + node.Slot : d == 0 ? "tab-" + node.Name.ToLowerInvariant().Replace(' ', '-') : "folder-" + node.Name.ToLowerInvariant();
-                marks.Add(new CoachStep { Caption = node.IsMove ? UiText.Get("coach/tap", ("name", a.Name)) : d == 0 ? UiText.Get("coach/tap-tab", ("name", node.Name)) : UiText.Get("coach/open", ("name", node.Name)),
-                    Element = () => sheetVeil?.Q(el), Done = () => Aiming() || SheetAt(depth), Valid = Ready });
-            }
-            marks.Add(new CoachStep { Caption = UiText.Get("coach/tap", ("name", CommitVerb(a))), Element = () => sheetVeil?.Q("abilities-commit"), Done = Aiming, Valid = Ready });
             if (target is Coord t)
             {
                 var who = State.UnitAt(t);

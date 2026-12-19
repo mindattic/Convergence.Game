@@ -111,38 +111,26 @@ def battle_state():
 
 
 def open_move(slot=0):
-    """Abilities, then the move's tab, any folder holding it and its row (GG-T1922: the action row replaced the five
-    slot cells). Leaves the sheet on the move's detail page; True when its row was found."""
-    if "abilities-sheet" not in h.call("names", prefix="abilities-"):
-        h.call("click", name="abilities"); time.sleep(0.5)
-    row = f"move{slot}"
-    for tab in ("", "tab-abilities", "tab-spells", "tab-consumables"):
-        if tab:
-            h.call("click", name=tab); time.sleep(0.3)
-        if row in h.call("names", prefix="move"):
-            break
-        for folder in h.call("names", prefix="folder-"):
-            h.call("click", name=folder); time.sleep(0.3)
-            if row in h.call("names", prefix="move"):
-                break
-            h.call("click", name="crumb0"); time.sleep(0.3)
-        if row in h.call("names", prefix="move"):
-            break
-    if row not in h.call("names", prefix="move"):
-        return False
-    h.call("click", name=row); time.sleep(0.4)
-    return True
+    """Taps bar slot `slot`'s cell (GG-T3553: the action row's four slot cells replaced the Abilities sheet;
+    `click name=slotN` takes bar slot N, BattleScreen.TapSlot). A ready move aims, any other is read in the text box.
+    True when the move is now being aimed (or waits on its confirm card)."""
+    h.call("click", name=f"slot{slot}"); time.sleep(0.5)
+    st = battle_state() or {}
+    return st.get("targeting") == slot or bool(st.get("confirming"))
 
 
 def aim_move(slot=0):
-    """Abilities → the move's row → Perform / Cast / Use."""
-    if open_move(slot):
-        h.call("click", name="abilities-commit"); time.sleep(0.5)
+    """Tap the move's slot cell: a ready move starts its aiming on the board."""
+    return open_move(slot)
 
 
 def close_sheet():
-    if "abilities-close" in h.call("names", prefix="abilities-"):
-        h.call("click", name="abilities-close"); time.sleep(0.4)
+    """Cancels an aim left open (the confirm card's Cancel, else the aim card's)."""
+    st = battle_state() or {}
+    if st.get("confirming") and "confirm-cancel" in h.call("names", prefix="confirm-"):
+        h.call("click", name="confirm-cancel"); time.sleep(0.4)
+    elif st.get("targeting", -1) >= 0 and "aim-cancel" in h.call("names", prefix="aim-"):
+        h.call("click", name="aim-cancel"); time.sleep(0.4)
 
 
 def main():
@@ -343,15 +331,13 @@ def main():
         aim_move(0)
         st = battle_state()
         if st["targeting"] == 0:
-            check("Abilities → move → Perform enters targeting", True)
+            check("tapping the slot cell enters targeting", True)
             check("the aim card shows while targeting (or the confirm card for a self skill)", has_text("tap a highlighted") or st.get("confirming"))
             h.shot("targeting")
             h.call("click", name="confirm-cancel" if st.get("confirming") else "aim-cancel"); time.sleep(0.5)
             check("Cancel stops aiming", battle_state()["targeting"] == -1)
-            check("Cancel goes back to the move's page in the sheet", "abilities-commit" in h.call("names", prefix="abilities-"))
-            close_sheet()
         else:
-            check("Abilities → move → Perform enters targeting (or auto-casts)", st["results"]["ActionsTaken"] >= 2, str(st["targeting"]))
+            check("tapping the slot cell enters targeting (or auto-casts)", st["results"]["ActionsTaken"] >= 2, str(st["targeting"]))
 
     with section('Select → confirm → act (owner direction 2026-10-11)'):
         b = battle_state()
@@ -432,11 +418,11 @@ def main():
         check("a pending spell rides the timeline as a cast diamond", len(new_icons) >= 1, f"{sorted(icons_before)} -> new {sorted(new_icons)}")
         h.shot("pendingcast")
 
-    with section("A move's page reads its card"):
+    with section("An aimed move reads its card"):
         wait_idle(200)
         open_move(0)
         card_words = texts()
-        check("the move's page shows the ability card", any(("Instant" in x) or ("Charges" in x) or ("Skill" in x) or ("Item" in x) for x in card_words), str(card_words[-12:]))
+        check("the aimed move shows the ability card", any(("Instant" in x) or ("Charges" in x) or ("Skill" in x) or ("Item" in x) for x in card_words), str(card_words[-12:]))
         close_sheet()
 
     with section('Pause menu'):
