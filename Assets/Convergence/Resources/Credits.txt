@@ -25,6 +25,8 @@ Per-file list: tools/sfx_src/hits_cc0_sources.md.
 Status sounds (a buff taking hold, a status running out) from Freesound sounds released under CC0 1.0 by
 Josethehedgehog, LilMati, Qvantor, SwitchDs, Sadiquecat and elfstonepress (freesound.org); trimmed and normalized.
 Per-file list: tools/sfx_src/SOURCES.md.
+Interface and road sounds from Kenney (kenney.nl) Interface Sounds, UI Audio, RPG Audio, Impact Sounds and Digital
+Audio packs - CC0 1.0; per-file list: tools/sfx_src/SOURCES.md.
 
 FONTS
 M PLUS Rounded 1c — SIL Open Font License 1.1

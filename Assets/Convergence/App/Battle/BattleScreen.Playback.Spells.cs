@@ -315,7 +315,7 @@ namespace Convergence.App
             var u = State.UnitById(e.UnitId);
             string text = UiText.Get("cast/clutch-play", ("sp", e.SkillPoints));
             if (u != null && !string.IsNullOrEmpty(u.Name)) text = u.Name + ": " + text;
-            App.Audio.Sfx("battle.powerup", 0.6f, 1.2f);
+            App.Audio.Sfx("battle.clutch", 0.8f); // GG-T3484: its own Kenney CC0 sting (battle-clutch-00/01)
             Ui.Toast(text, 3f, ClutchPlays.GlossaryId(e.Play));
             if (!ReduceMotion && board != null && board.Units.TryGetValue(e.UnitId, out var v)) App.StartCoroutine(Tween.Pop(v.Root, 1.15f, Timing.Emphasis));
             return null;
