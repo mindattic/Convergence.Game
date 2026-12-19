@@ -77,6 +77,20 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Cheer_is_worth_more_against_an_evasive_Agile_foe_GG_T3274()
+        {
+            var (s, p, m) = Board("cheer", Cheer, West, plated: false);
+            var tank = s.Units.First(u => u.Def.Id == "tank");
+            tank.Buffs.Add(new BuffInstance { Def = new BuffDef { Id = "evasive", Name = "Evasive", Kind = BuffKind.Buff, Duration = 99, EvasionBonus = 30 }, Remaining = 99 });
+            float plain = PincerPlanner.PassiveWorth(s, m, p);
+            tank.Def.Tags.Add(ClassDef.AgileTag);
+            Assume.That(Formulas.Evasion(tank), Is.GreaterThan(0f));
+            float agile = PincerPlanner.PassiveWorth(s, m, p);
+            Assert.That(agile, Is.GreaterThan(plain), "HeroBot (via SupportWorth) weighs Cheer! by the Agile foe's Evasion");
+            Assert.That(PincerPlanner.SupportWorth(s, m, p), Is.EqualTo(PincerPlanner.SupportWorth(m) + agile).Within(0.001f));
+        }
+
+        [Test]
         public void An_attacker_lends_nothing_and_PassiveWorth_draws_no_Rng()
         {
             var (s, p, m) = Board("cheer", Cheer, West, plated: false);

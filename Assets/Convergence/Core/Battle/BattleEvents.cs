@@ -255,6 +255,10 @@ namespace Convergence.Core.Battle
         public bool IsThrown;
         /// <summary>GG-T3262: an extra strike Grant Extra Attack lent the attacker (a second, lighter blow on the same foe).</summary>
         public bool IsExtra;
+        /// <summary>GG-T3274: a pincer blow (the attacker's own, a Double Attack follow-up riding it, or an extra strike),
+        /// as opposed to a supporter's, a melee swing, a shot or a counter. Pincer and supporter blows are dodged only by an
+        /// Agile foe (GG-T3272), so telemetry reads this to tell an Agile dodge from an ordinary one.</summary>
+        public bool IsPincer;
         /// <summary>GG-T3536: Cheer! saved this blow: it hit and was not dodged, but the same roll without the attacker's
         /// <see cref="Unit.SupportAccuracy"/> loan would have missed or been dodged. Set at roll time, after the event is
         /// emitted (the roll follows it).</summary>

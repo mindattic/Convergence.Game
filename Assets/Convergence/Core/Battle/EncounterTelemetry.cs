@@ -70,6 +70,20 @@ namespace Convergence.Core.Battle
     /// <c>capped</c> share means the cap, or a crowd of the same passive, is what binds); and which classes carry it
     /// (classes.json <c>Passives</c>). Per hero class the same lends that did something are in
     /// <see cref="BattleResults.PassiveGrants"/>. <c>tools/telemetry_report.py</c> prints the totals beside those knobs.
+    ///
+    /// GG-T3274 (epic GG-T3238 decisions 10 and 19): Agile foes. When a pincer, supporter or extra blow is struck at a foe
+    /// whose class carries <see cref="ClassDef.AgileTag"/>, the record gains <c>agile</c>, one <see cref="AgileTally"/> per
+    /// foe class id (a battle with none writes nothing):
+    /// <code>
+    /// "agile": { "shade_stalker": { "blows": 9, "pincerDodged": 2, "supportDodged": 1, "extraDodged": 0, "cheerSaved": 1 } }
+    /// </code>
+    /// <c>blows</c> counts those normally undodgeable blows (<see cref="AttackEvent.IsPincer"/> or
+    /// <see cref="AttackEvent.IsSupport"/>), the three <c>*Dodged</c> the ones its Evasion slipped (a
+    /// <see cref="DodgedEvent"/> right after the blow; an extra strike counts as extra, not pincer), and <c>cheerSaved</c>
+    /// those Cheer! turned into hits (<see cref="AttackEvent.SavedByAccuracy"/>); the same saves also land on the lending
+    /// passive's <see cref="PassiveTally.SavedVsAgile"/>. The knobs these read against:
+    /// <see cref="BattleConfig.AgilePincerEvasionFactor"/>, the class's AGI/Luck (<see cref="Rules.Formulas.Evasion(Unit)"/>),
+    /// Cheer!'s Magnitude and <see cref="BattleConfig.PassiveMaxAccuracy"/>.
     /// </summary>
     public sealed class EncounterTelemetry
     {
@@ -100,6 +114,11 @@ namespace Convergence.Core.Battle
         private readonly Dictionary<(int unit, string buff), string> lentBuffs = new Dictionary<(int, string), string>();
         private string passiveCtx;
         private (int attacker, string passive)? extraBlow;
+        // GG-T3274: per Agile foe class; agileBlow is the undodgeable blow just struck at one, awaiting its DodgedEvent.
+        private readonly Dictionary<string, AgileTally> agile = new Dictionary<string, AgileTally>();
+        private (int attacker, int target, AgileBlow kind)? agileBlow;
+
+        private enum AgileBlow { Pincer, Support, Extra }
 
         private sealed class UnitInfo { public string ClassId; public Team Team; public bool IsHero; }
 
@@ -206,6 +225,7 @@ namespace Convergence.Core.Battle
                 foreach (var p in passives.Values) { p.BonusDamage = Round(p.BonusDamage); p.DamagePrevented = Round(p.DamagePrevented); }
                 record.Passives = passives;
             }
+            if (agile.Count > 0) record.Agile = agile;
             if (plates.Count > 0)
             {
                 record.Plates = plates.Values.OrderBy(p => p.UnitId).ToList();
@@ -259,6 +279,7 @@ namespace Convergence.Core.Battle
                         spillFrom = null;
                         passiveCtx = null;
                         extraBlow = null;
+                        agileBlow = null;
                         break;
                     case SupportActionEvent sa: SupportAction(sa); break;
                     case PincerPhaseEvent _: passiveCtx = null; break;
@@ -303,6 +324,10 @@ namespace Convergence.Core.Battle
                             context = "passive:" + lent;
                         }
                         if (at.SavedByAccuracy && accuracyFrom.TryGetValue(at.AttackerId, out var cheer)) Passive(cheer).SavedBlows++;
+                        AgileAttack(at, state);
+                        break;
+                    case DodgedEvent dg:
+                        AgileDodge(dg);
                         break;
                     case TrapTriggeredEvent tt: context = "trap:" + tt.TrapId; break;
                     case BuffTickedEvent bt: context = "buff:" + bt.BuffId; break;
@@ -467,6 +492,49 @@ namespace Convergence.Core.Battle
         }
 
         // ── GG-T3270: supporter passives (epic GG-T3238 decision 19) ──
+
+        /// <summary>GG-T3274: a pincer, supporter or extra blow struck at an Agile foe: counted on its class, a Cheer! save
+        /// credited there and to the lending passive, and remembered for the <see cref="DodgedEvent"/> that may follow.</summary>
+        private void AgileAttack(AttackEvent at, BattleState state)
+        {
+            agileBlow = null;
+            if (!at.IsPincer && !at.IsSupport) return;
+            var cls = AgileClassOf(at.TargetId, state);
+            if (cls == null) return;
+            var t = Agile(cls);
+            t.Blows++;
+            if (at.SavedByAccuracy)
+            {
+                t.CheerSaved++;
+                if (accuracyFrom.TryGetValue(at.AttackerId, out var cheer)) Passive(cheer).SavedVsAgile++;
+            }
+            agileBlow = (at.AttackerId, at.TargetId, at.IsSupport ? AgileBlow.Support : at.IsExtra ? AgileBlow.Extra : AgileBlow.Pincer);
+        }
+
+        private void AgileDodge(DodgedEvent dg)
+        {
+            if (!(agileBlow is (int attacker, int target, AgileBlow kind)) || attacker != dg.AttackerId || target != dg.UnitId) return;
+            agileBlow = null;
+            var cls = ClassOf(target);
+            if (cls == null || !agile.TryGetValue(cls, out var t)) return;
+            if (kind == AgileBlow.Pincer) t.PincerDodged++;
+            else if (kind == AgileBlow.Support) t.SupportDodged++;
+            else t.ExtraDodged++;
+        }
+
+        /// <summary>The class id of <paramref name="unitId"/> when it carries <see cref="ClassDef.AgileTag"/> (the live
+        /// unit's class, else the content's), else null.</summary>
+        private string AgileClassOf(int unitId, BattleState state)
+        {
+            var def = state?.UnitById(unitId)?.Def ?? db?.TryClass(ClassOf(unitId));
+            return def != null && def.HasTag(ClassDef.AgileTag) ? def.Id : null;
+        }
+
+        private AgileTally Agile(string classId)
+        {
+            if (!agile.TryGetValue(classId, out var t)) agile[classId] = t = new AgileTally();
+            return t;
+        }
 
         private PassiveTally Passive(string id)
         {
@@ -635,6 +703,24 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T3270: what each supporter passive did, by passives.json id; null (not written) when none announced.
         /// The knobs these read against: passives.json Magnitude, BattleConfig PassiveMax* caps, classes.json Passives.</summary>
         public Dictionary<string, PassiveTally> Passives;
+        /// <summary>GG-T3274: pincer, supporter and extra blows struck at Agile foes, by foe class id; null (not written)
+        /// when none was. The knobs these read against: BattleConfig.AgilePincerEvasionFactor, the class's AGI/Luck.</summary>
+        public Dictionary<string, AgileTally> Agile;
+    }
+
+    /// <summary>GG-T3274 (epic GG-T3238 decisions 10 and 19): one Agile foe class over the battle.</summary>
+    public sealed class AgileTally
+    {
+        /// <summary>Pincer, supporter and extra blows struck at it (the ones only an Agile foe can dodge).</summary>
+        public int Blows;
+        /// <summary>Of those, the pincer blows (the attacker's own and its follow-ups) its Evasion slipped.</summary>
+        public int PincerDodged;
+        /// <summary>Supporter blows it dodged.</summary>
+        public int SupportDodged;
+        /// <summary>Extra strikes (Grant Extra Attack) it dodged.</summary>
+        public int ExtraDodged;
+        /// <summary>Blows that hit it only because of a Cheer! loan (<see cref="AttackEvent.SavedByAccuracy"/>).</summary>
+        public int CheerSaved;
     }
 
     /// <summary>GG-T3270 (epic GG-T3238 decision 19): one supporter passive over the battle.</summary>
@@ -663,6 +749,9 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T3536: Cheer!: blows that hit only because of its accuracy loan (the same roll without it missed or
         /// was dodged; <see cref="AttackEvent.SavedByAccuracy"/>).</summary>
         public int SavedBlows;
+        /// <summary>GG-T3274: of <see cref="SavedBlows"/>, those struck at an Agile foe (its Evasion band is what the loan
+        /// narrowed; see <see cref="EncounterRecord.Agile"/>).</summary>
+        public int SavedVsAgile;
     }
 
     /// <summary>GG-T3233: one plated foe's armor over the battle (see <see cref="EncounterTelemetry"/>'s summary).</summary>

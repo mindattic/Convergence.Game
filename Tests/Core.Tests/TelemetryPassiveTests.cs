@@ -348,5 +348,41 @@ namespace Convergence.Tests
             }
             Assert.Fail("no seed had a blow Cheer! saved");
         }
+
+        // ── GG-T3274: Agile foes ──
+
+        [Test]
+        public void Agile_foes_tally_pincer_dodges_and_Cheer_saves_by_class()
+        {
+            var evasive = new BuffDef { Id = "evasive", Name = "Evasive", Kind = BuffKind.Buff, Unit = DurationUnit.Turns, Duration = 99, EvasionBonus = 40 };
+            bool dodged = false, saved = false;
+            for (int seed = 1; seed <= 600 && !(dodged && saved); seed++)
+            {
+                var r = TankPincer(db => { db.Classes["tank"].Tags.Add(ClassDef.AgileTag); db.Classes["mage"].Passives.Add("cheer"); },
+                    s => Tank(s).Buffs.Add(new BuffInstance { Def = evasive, Remaining = 99 }), seed);
+                int tankId = Tank(r.S).Id;
+                var blows = r.Ev.OfType<AttackEvent>().Where(a => a.TargetId == tankId && (a.IsPincer || a.IsSupport)).ToList();
+                if (blows.Count == 0) continue;
+                Assert.That(r.Record.Agile, Is.Not.Null, Trace(r.Ev));
+                var t = r.Record.Agile["tank"];
+                Assert.That(t.Blows, Is.EqualTo(blows.Count), Trace(r.Ev));
+                int dodges = r.Ev.OfType<DodgedEvent>().Count(d => d.UnitId == tankId);
+                Assert.That(t.PincerDodged + t.SupportDodged + t.ExtraDodged, Is.EqualTo(dodges), Trace(r.Ev));
+                int cheered = blows.Count(a => a.SavedByAccuracy);
+                Assert.That(t.CheerSaved, Is.EqualTo(cheered));
+                if (cheered > 0) Assert.That(r.Tally("cheer").SavedVsAgile, Is.EqualTo(cheered));
+                dodged |= dodges > 0;
+                saved |= cheered > 0;
+            }
+            Assert.That(dodged, Is.True, "some seed: the Agile tank dodged a pincer blow");
+            Assert.That(saved, Is.True, "some seed: Cheer! turned an Agile dodge into a hit");
+        }
+
+        [Test]
+        public void A_plain_foe_writes_no_Agile_tally()
+        {
+            var r = TankPincer(db => db.Classes["mage"].Passives.Add("cheer"));
+            Assert.That(r.Record.Agile, Is.Null);
+        }
     }
 }

@@ -462,7 +462,7 @@ namespace Convergence.Core.Battle
         private bool Strike(Unit attacker, Unit target, float mult, BlowKind kind, bool followUp = false, bool thrown = false, bool extra = false)
         {
             bool landed = false;
-            var attack = new AttackEvent { AttackerId = attacker.Id, TargetId = target.Id, IsSupport = kind == BlowKind.Support, IsMelee = kind == BlowKind.Melee, IsRanged = kind == BlowKind.Ranged, IsThrown = thrown, IsExtra = extra };
+            var attack = new AttackEvent { AttackerId = attacker.Id, TargetId = target.Id, IsSupport = kind == BlowKind.Support, IsMelee = kind == BlowKind.Melee, IsRanged = kind == BlowKind.Ranged, IsThrown = thrown, IsExtra = extra, IsPincer = kind == BlowKind.Pincer };
             Emit(attack);
             // GG-T888 (§14.23): a foe standing in the party's flare light is easier to crit; the edge rides the roll's
             // support crit for this one blow (same draw count), then the lent value comes back exactly.

@@ -179,7 +179,7 @@ def load_content():
 PASSIVE_CAPS = {"ExtraStrike": "PassiveMaxExtraStrikes", "Accuracy": "PassiveMaxAccuracy", "Sunder": "PassiveMaxSunderPips"}
 # The record.Passives tally fields (EncounterTelemetry PassiveTally), in report column order.
 PASSIVE_FIELDS = ["grants", "capped", "extraStrikes", "extraStrikeDamage", "extraStrikePips", "crackPips", "clangs",
-                  "cleansed", "bonusDamage", "damagePrevented", "wards", "savedBlows"]
+                  "cleansed", "bonusDamage", "damagePrevented", "wards", "savedBlows", "savedVsAgile"]
 
 
 def load_passive_knobs():
