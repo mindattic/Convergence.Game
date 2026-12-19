@@ -81,6 +81,10 @@ ROMAN = re.compile(r"^[IVXLC]+$")
 CALLOUT_SCREENS = ("battle", "results", "levelup")
 # Pictures that are a control's frame or a wash behind it, not an icon.
 CHROME = re.compile(r"(?i)frame|panel|window|plate|gradient|backdrop|shadow|glow")
+# GG-T3545: icons that mark a state or an affordance, not what the row is (ICONS.md: badges Locked, New, Cleared; the
+# Confirm check is "confirm / accept / buy", one concept whatever verb its button names; cursor-00 is the selection
+# pointer). They sit beside a thing's own icon, so they never count toward one-icon-two-meanings or one-label-two-icons.
+STATE_ICONS = re.compile(r"(?i)^(?:chrome-(?:locked|new|cleared|confirm)|cursor)-\d+$")
 TAG = re.compile(r"<[^>]+>")
 
 
@@ -112,7 +116,7 @@ def clean(text):
 
 
 def role_of(item):
-    """nav, tab, heading, button or body from the classes in the dump; None when the capture has none."""
+    """nav, tab, heading, row, button or body from the classes in the dump; None when the capture has none."""
     cls, host = item.get("cls"), item.get("host")
     if cls is None and host is None:
         return None
@@ -123,6 +127,10 @@ def role_of(item):
         return "tab"
     if re.search(r"heading|kit-section|title", cls):
         return "heading"
+    # GG-T3545: a menu row's label names a thing (an item, a recipe, a station: COPY_STYLE 3 "as named") and its value
+    # is a row caption (sentence case); neither is an action button's verb.
+    if re.search(r"\bmenu-row\b", host):
+        return "row" if re.search(r"\bmenu-label\b", cls) else "body"
     if host:
         return "button"
     return "body"
@@ -169,7 +177,9 @@ def type_floor(screen):
 
 
 def norm_label(s):
-    return re.sub(r"[\d,.+×%/:\-−]+", "", clean(s)).strip().lower()
+    # GG-T3545: a recipe row reads "<result> — <ingredients>"; the icon is the result's, so two recipes for one result
+    # are one meaning.
+    return re.sub(r"[\d,.+×%/:\-−]+", "", clean(s).split(" — ")[0]).strip().lower()
 
 
 def audit_screen(name, s, device_icons):
@@ -236,7 +246,7 @@ def audit_screen(name, s, device_icons):
                 continue
             label = clean(ic.get("label"))
             hits = []
-            if ic.get("host") and norm_label(label):
+            if ic.get("host") and norm_label(label) and not STATE_ICONS.match(ic["src"]):
                 device_icons["by_src"][ic["src"]][norm_label(label)].add(base)
                 device_icons["by_label"][norm_label(label)][ic["src"]].add(base)
             icons.append({"src": ic["src"], "label": label, "size": [ic.get("w"), ic.get("h")], "rules": hits})
