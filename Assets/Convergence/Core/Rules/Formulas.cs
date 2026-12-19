@@ -356,8 +356,14 @@ namespace Convergence.Core.Rules
             return Math.Max(1, (int)Math.Round(xp * mult));
         }
 
+        /// <summary>GG-T3090: a multiplier on <see cref="XpToNext"/> for the balance simulator's <c>--overrides</c> (in memory
+        /// only); always 1 in the game.</summary>
+        public static float XpToNextScale = 1f;
+
         /// <summary>Total XP needed to go from <paramref name="level"/> to level+1.</summary>
-        public static int XpToNext(int level) => 50 + level * level * 10;
+        public static int XpToNext(int level) => XpToNextScale == 1f
+            ? 50 + level * level * 10
+            : Math.Max(1, (int)Math.Round((50 + level * level * 10) * XpToNextScale, MidpointRounding.AwayFromZero));
 
         public static (int level, int intoLevel) LevelFromTotalXp(int totalXp)
         {
