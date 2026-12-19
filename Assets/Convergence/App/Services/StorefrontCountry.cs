@@ -40,7 +40,9 @@ namespace Convergence.App
         private static bool Resolves => Source != "override" && !Application.isEditor && !Debug.isDebugBuild
             && (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer);
 
-        /// <summary>At boot, independent of <see cref="Features.DiamondStore"/>.</summary>
+        /// <summary>At boot, independent of <see cref="Features.DiamondStore"/>: the country also drives the paid-random-item
+        /// policy for Shards earned in play. Only the iOS wait for the App Store storefront depends on
+        /// <see cref="Features.RealMoney"/> (GG-T3543), since nothing is sold for money while it is off.</summary>
         public static void Resolve()
         {
             if (!Resolves) return;

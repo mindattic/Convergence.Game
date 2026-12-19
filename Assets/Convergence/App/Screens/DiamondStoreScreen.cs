@@ -60,9 +60,11 @@ namespace Convergence.App
 
         public static void Open() => GameApp.I.Router.PushOrReturn(new DiamondStoreScreen());
 
-        /// <summary>A Diamond price couldn't be paid: say why, and offer the store.</summary>
+        /// <summary>A Diamond price couldn't be paid: say why, and offer the store. GG-T3543: while no real money can be spent
+        /// (<see cref="Features.RealMoney"/> off) the store sells nothing new, so it only says why, with the error sound.</summary>
         public static void OfferStore(string why)
         {
+            if (!Features.RealMoney) { Ui.Voice(false, why, "ui.error", 3f, persist: false); return; }
             GameApp.I.Audio.Sfx("ui.error");
             Confirm.Show(UiText.Get("store/offer-open", ("why", why), ("store", ShardText.Store)), ShardText.Store, Open);
         }

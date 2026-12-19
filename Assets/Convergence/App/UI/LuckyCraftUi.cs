@@ -23,9 +23,12 @@ namespace Convergence.App
             Ui.TapTip(Ui.Chip(UiText.Get("lucky/shards", ("shards", ShardText.Plural), ("n", Ui.Count(DiamondExchange.Have(s)))), box, RowKind.Diamond, tone: "gold", name: "lucky-shards"), "aetherite_shard", acts: false); // GG-T2769
 
             // GG-T455: the old 600 g one-Diamond job is retired; Diamonds come from the store's gold exchange.
-            var buy = RowIcon.IconButton(ShardText.Store, RowKind.Diamond, DiamondStores.Open, "btn--small", box); // GG-T745
-            buy.name = "buy-diamond";
-            buy.style.marginTop = Space.S8;
+            if (Features.RealMoney) // GG-T3543: no Shard Store button while no real money can be spent
+            {
+                var buy = RowIcon.IconButton(ShardText.Store, RowKind.Diamond, DiamondStores.Open, "btn--small", box); // GG-T745
+                buy.name = "buy-diamond";
+                buy.style.marginTop = Space.S8;
+            }
 
             // The odds, disclosed before purchase (GG-T503): the Masterwork chance without and with the Diamond, from the
             // same Crafting.MasterworkChance the craft rolls against.

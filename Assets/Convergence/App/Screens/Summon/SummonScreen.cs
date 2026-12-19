@@ -90,7 +90,8 @@ namespace Convergence.App
             else if (Gacha.Price(S, b, 1).shards > 0 && diamonds < b.PullShards)
             {
                 Ui.Para(UiText.Get("summon/short-gold", ("shards", ShardText.Plural)), w, "dim");
-                RowIcon.IconButton(ShardText.Store, RowKind.Diamond, DiamondStores.Open, "btn--small", Ui.Actions(w)).name = "summon-diamond-store"; // GG-T750
+                if (Features.RealMoney) // GG-T3543: no Shard Store button while no real money can be spent
+                    RowIcon.IconButton(ShardText.Store, RowKind.Diamond, DiamondStores.Open, "btn--small", Ui.Actions(w)).name = "summon-diamond-store"; // GG-T750
             }
 
             // The standard bottom action row (Ui.Footer): x1 the one primary, the multi-pull beside it, sharing the width

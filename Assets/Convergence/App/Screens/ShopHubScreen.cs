@@ -8,14 +8,22 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     /// <summary>
-    /// The Shop (GG-T1637): the Shard Store, the Offers, the Season Pass (GG-T1463) and the Cosmetics (the Wardrobe, GG-T1458) as tabs. The Shard Store is hosted, not copied: one instance
+    /// The Shop (GG-T1637): the Shard Store, the Offers, the Season Pass (GG-T1463) and the Cosmetics (the Wardrobe, GG-T1458) as tabs
+    /// (the Offers and the Pass only while the product is monetized, GG-T3543). The Shard Store is hosted, not copied: one instance
     /// lives as long as the hub, so the exchange amount and the purchase status survive a tab switch. The Merchant left
     /// for his own vendor screen (<see cref="MerchantPage"/>, GG-T2223); this page is where the Shop goes until he joins.
     /// </summary>
     public sealed class ShopHubScreen : HubPage
     {
         private const int ShardsTab = 0, OffersTab = 1, PassTab = 2, CosmeticsTab = 3;
-        private static string[] TabNames => new[] { ShardText.Plural, UiText.Get("shop/offers"), UiText.Get("shop/tab/pass"), UiText.Get("shop/tab/cosmetics") };
+
+        /// <summary>GG-T3543: the tabs on show, in order. With the product's monetization switch off (Features.Monetized,
+        /// GG-T3055) the Offers and the Season Pass have nothing to show, so only the Shard Store (the gold exchange) and the
+        /// Cosmetics stay; the code behind the hidden tabs is kept, never deleted.</summary>
+        private static int[] Visible => Features.Monetized ? new[] { ShardsTab, OffersTab, PassTab, CosmeticsTab } : new[] { ShardsTab, CosmeticsTab };
+
+        private static string TabName(int t) => t == ShardsTab ? ShardText.Plural : t == OffersTab ? UiText.Get("shop/offers")
+            : t == PassTab ? UiText.Get("shop/tab/pass") : UiText.Get("shop/tab/cosmetics");
 
         internal readonly DiamondStoreScreen Shards = new DiamondStoreScreen();
         private readonly SeasonPassScreen pass = new SeasonPassScreen();
@@ -33,7 +41,9 @@ namespace Convergence.App
 
         protected override void BuildBody(VisualElement body)
         {
-            Ui.Tabs(TabNames, tab, Pick, body);
+            var visible = Visible;
+            if (Array.IndexOf(visible, tab) < 0) tab = ShardsTab; // a hidden tab is never the open one
+            Ui.Tabs(visible.Select(TabName).ToArray(), Array.IndexOf(visible, tab), i => Pick(visible[i]), body);
             if (tab == ShardsTab) Shards.BuildAsTab(this, body);
             else if (tab == PassTab) pass.BuildAsTab(this, body);
             else if (tab == CosmeticsTab) wardrobe.BuildAsTab(this, body);
