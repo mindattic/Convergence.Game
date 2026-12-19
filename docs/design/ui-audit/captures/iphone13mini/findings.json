@@ -1,0 +1,7037 @@
+{
+ "ticket": "GG-T2029",
+ "device": "iphone13mini",
+ "name": "iPhone 13 mini",
+ "shape": "iphone-mini",
+ "captured": "2026-12-19T06:59:40",
+ "frame": {
+  "type": "none",
+  "corner": 127,
+  "refw": 1080,
+  "refh": 2340
+ },
+ "screens": 60,
+ "errors": {},
+ "totals": {
+  "overflow": 6,
+  "clipped": 0,
+  "overlap": 0,
+  "offStage": 0,
+  "underCutout": 0,
+  "topInset": 118,
+  "homeIndicator": 0,
+  "targetsUnder44pt": 0,
+  "contrastFails": 26,
+  "contrastUnderCutout": 0,
+  "coveredText": 820,
+  "deadSpace": 26,
+  "misaligned": 54,
+  "layoutOverlap": 66,
+  "duplicates": 0,
+  "screensWith": {
+   "overflow": [
+    "battle",
+    "battle-boss",
+    "components"
+   ],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "abilities",
+    "about",
+    "aetherist",
+    "alchemist",
+    "alchemy",
+    "battle",
+    "battle-boss",
+    "bestiary",
+    "blacksmith",
+    "bounties",
+    "camp",
+    "caravan",
+    "codex",
+    "components",
+    "createprofile",
+    "credits",
+    "crucible",
+    "diamonds",
+    "drill-picker",
+    "enchant",
+    "enchantress",
+    "equip",
+    "hub",
+    "items",
+    "levelup",
+    "load",
+    "manasmith",
+    "mercenaries",
+    "merchant",
+    "newgame",
+    "newprofile",
+    "overlay-coach",
+    "overlay-confirm",
+    "overlay-dialogue",
+    "overlay-dialogue-beat",
+    "overlay-dialogue-vendor",
+    "overlay-inspect",
+    "overlay-toast",
+    "party",
+    "profiles",
+    "quests",
+    "region-list",
+    "respec",
+    "results",
+    "results-defeat",
+    "results-drill",
+    "results-mid",
+    "settings",
+    "shop",
+    "skill-hex",
+    "smith",
+    "splash",
+    "stages",
+    "status",
+    "summon",
+    "summon-history",
+    "talents",
+    "talk",
+    "title",
+    "windows"
+   ],
+   "homeIndicator": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    "battle",
+    "battle-boss",
+    "camp",
+    "components",
+    "hub",
+    "overlay-dialogue",
+    "overlay-dialogue-beat",
+    "overlay-toast",
+    "region-list",
+    "results",
+    "results-defeat",
+    "results-drill",
+    "results-mid",
+    "title"
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    "abilities",
+    "alchemist",
+    "battle",
+    "battle-boss",
+    "bestiary",
+    "camp",
+    "caravan",
+    "codex",
+    "components",
+    "credits",
+    "enchantress",
+    "hub",
+    "overlay-coach",
+    "overlay-confirm",
+    "overlay-inspect",
+    "overlay-toast",
+    "party",
+    "quests",
+    "region-list",
+    "results-mid",
+    "settings",
+    "shop",
+    "status",
+    "windows"
+   ],
+   "deadSpace": [
+    "abilities",
+    "bestiary",
+    "blacksmith",
+    "components",
+    "credits",
+    "diamonds",
+    "drill-picker",
+    "equip",
+    "items",
+    "overlay-coach",
+    "overlay-confirm",
+    "overlay-dialogue",
+    "overlay-dialogue-beat",
+    "overlay-dialogue-vendor",
+    "overlay-inspect",
+    "status"
+   ],
+   "misaligned": [
+    "abilities",
+    "alchemist",
+    "battle-boss",
+    "blacksmith",
+    "camp",
+    "createprofile",
+    "crucible",
+    "diamonds",
+    "equip",
+    "hub",
+    "levelup",
+    "mercenaries",
+    "newprofile",
+    "overlay-inspect",
+    "overlay-toast",
+    "party",
+    "region-list",
+    "splash",
+    "status",
+    "summon",
+    "windows"
+   ],
+   "layoutOverlap": [
+    "enchant",
+    "enchantress",
+    "hub",
+    "overlay-coach",
+    "overlay-confirm",
+    "overlay-inspect",
+    "overlay-toast",
+    "results-mid"
+   ],
+   "duplicates": []
+  }
+ },
+ "findings": {
+  "title": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "title",
+   "png": "docs/design/ui-audit/captures/iphone13mini/title.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Note",
+     "ratio": 4.05,
+     "need": 4.5,
+     "fg": "#9597a6",
+     "bg": "#33374e"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 13,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "hub": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "On the road \u00b7 wounds carry",
+     "b": "No Camp Kit, so you can't set up camp ou\u2026",
+     "delta": 6,
+     "detail": "left edges of 'On the road \u00b7 wounds carry' and 'No Camp Kit, so you can't set up camp ou\u2026' differ by 6px"
+    },
+    {
+     "edge": "left",
+     "a": "No Camp Kit, so you can't set up camp ou\u2026",
+     "b": "Next meal: Camp Stew",
+     "delta": 4,
+     "detail": "left edges of 'No Camp Kit, so you can't set up camp ou\u2026' and 'Next meal: Camp Stew' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "pane",
+     "a": "On the road \u00b7 wounds carry",
+     "b": "Next",
+     "by": [
+      1100,
+      345
+     ],
+     "detail": "pane 'On the road \u00b7 wounds carry' overlaps pane 'Next' by 1100x345px"
+    }
+   ],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "hub",
+   "png": "docs/design/ui-audit/captures/iphone13mini/hub.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "5,000 G",
+     "ratio": 2.56,
+     "need": 4.5,
+     "fg": "#ffd959",
+     "bg": "#8c8a6e"
+    },
+    {
+     "text": "Lv 20",
+     "ratio": 2.47,
+     "need": 4.5,
+     "fg": "#ffd959",
+     "bg": "#8e8d70"
+    },
+    {
+     "text": "Lv 20",
+     "ratio": 2.47,
+     "need": 4.5,
+     "fg": "#ffd959",
+     "bg": "#8e8d70"
+    },
+    {
+     "text": "Lv 20",
+     "ratio": 2.5,
+     "need": 4.5,
+     "fg": "#ffd959",
+     "bg": "#8e8c70"
+    },
+    {
+     "text": "Lv 20",
+     "ratio": 2.47,
+     "need": 4.5,
+     "fg": "#ffd959",
+     "bg": "#8e8d70"
+    },
+    {
+     "text": "Note",
+     "ratio": 3.05,
+     "need": 4.5,
+     "fg": "#a5a4a9",
+     "bg": "#565454"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Journey",
+     "by": "clipped"
+    },
+    {
+     "text": "Craft",
+     "by": "clipped"
+    },
+    {
+     "text": "Journal",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 28,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "stages": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "stages",
+   "png": "docs/design/ui-audit/captures/iphone13mini/stages.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 22,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "items": {
+   "deadSpace": [
+    {
+     "pane": "X-Potion",
+     "kind": "window",
+     "rect": [
+      23.0,
+      484.0,
+      1124.0,
+      1191.0
+     ],
+     "fill": 0.29,
+     "detail": "window 'X-Potion' is 29% filled (< 60%)"
+    },
+    {
+     "pane": "X-Potion",
+     "kind": "scroll",
+     "rect": [
+      48.0,
+      509.0,
+      1073.0,
+      1149.0
+     ],
+     "fill": 0.31,
+     "detail": "scroll 'X-Potion' is 31% filled (< 60%)"
+    }
+   ],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "items",
+   "png": "docs/design/ui-audit/captures/iphone13mini/items.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 28,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "status": {
+   "deadSpace": [
+    {
+     "pane": "20",
+     "kind": "window",
+     "rect": [
+      23.0,
+      484.0,
+      1124.0,
+      263.0
+     ],
+     "fill": 0.59,
+     "detail": "window '20' is 59% filled (< 60%)"
+    }
+   ],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "20",
+     "b": "20",
+     "delta": 8,
+     "detail": "baselines of '20' and '20' differ by 8px"
+    },
+    {
+     "edge": "left",
+     "a": "Tank",
+     "b": "Taunts enemies onto itself and takes the\u2026",
+     "delta": 5,
+     "detail": "left edges of 'Tank' and 'Taunts enemies onto itself and takes the\u2026' differ by 5px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "status",
+   "png": "docs/design/ui-audit/captures/iphone13mini/status.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Tier 0  \u00b7  0 / 100",
+     "by": "clipped"
+    },
+    {
+     "text": "Next: tier 1 at 10 Trust: +2% crit and +\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Bonds",
+     "by": "clipped"
+    },
+    {
+     "text": "No bonds yet. Heroes grow closer pinceri\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Gear",
+     "by": "clipped"
+    },
+    {
+     "text": "Weapon",
+     "by": "clipped"
+    },
+    {
+     "text": "Hunter's Bow  (100/100)",
+     "by": "clipped"
+    },
+    {
+     "text": "Head",
+     "by": "clipped"
+    },
+    {
+     "text": "Iron Helm  (100/100)",
+     "by": "clipped"
+    },
+    {
+     "text": "Torso",
+     "by": "clipped"
+    },
+    {
+     "text": "Chain Mail  (180/180)",
+     "by": "clipped"
+    },
+    {
+     "text": "Legs",
+     "by": "clipped"
+    },
+    {
+     "text": "Leather Leggings  (90/90)",
+     "by": "clipped"
+    },
+    {
+     "text": "Gloves",
+     "by": "clipped"
+    },
+    {
+     "text": "Leather Gloves  (85/85)",
+     "by": "clipped"
+    },
+    {
+     "text": "Boots",
+     "by": "clipped"
+    },
+    {
+     "text": "Gutterscrap Stompers  (115/115)",
+     "by": "clipped"
+    },
+    {
+     "text": "Necklace",
+     "by": "clipped"
+    },
+    {
+     "text": "Bone Amulet",
+     "by": "clipped"
+    },
+    {
+     "text": "Earring I",
+     "by": "clipped"
+    },
+    {
+     "text": "Feather Earring",
+     "by": "clipped"
+    },
+    {
+     "text": "Earring II",
+     "by": "clipped"
+    },
+    {
+     "text": "Feather Earring",
+     "by": "clipped"
+    },
+    {
+     "text": "Ring I",
+     "by": "clipped"
+    },
+    {
+     "text": "Iron Band",
+     "by": "clipped"
+    },
+    {
+     "text": "Ring II",
+     "by": "clipped"
+    },
+    {
+     "text": "Iron Band",
+     "by": "clipped"
+    },
+    {
+     "text": "Lore",
+     "by": "clipped"
+    },
+    {
+     "text": "Black plate armour with a long red tabar\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "The Knight swore to protect a Free Hold,\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Armor sets",
+     "by": "clipped"
+    },
+    {
+     "text": "Gutterscrap set  1/5",
+     "by": "clipped"
+    },
+    {
+     "text": "2 pieces: STR +1",
+     "by": "clipped"
+    },
+    {
+     "text": "5 pieces: STR +3, VIT +1, Regen 3/turn",
+     "by": "clipped"
+    },
+    {
+     "text": "Known abilities (4)",
+     "by": "clipped"
+    },
+    {
+     "text": "Taunt",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill",
+     "by": "clipped"
+    },
+    {
+     "text": "Judgment of Warding",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill",
+     "by": "clipped"
+    },
+    {
+     "text": "Knight's Oath",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill",
+     "by": "clipped"
+    },
+    {
+     "text": "Sacred Challenge",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill",
+     "by": "clipped"
+    },
+    {
+     "text": "Proficiencies",
+     "by": "clipped"
+    },
+    {
+     "text": "None yet \u2014 unlocked through Talents pass\u2026",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 82,
+   "minTextPt": 10.3,
+   "layoutProblems": []
+  },
+  "equip": {
+   "deadSpace": [
+    {
+     "pane": "20",
+     "kind": "window",
+     "rect": [
+      23.0,
+      484.0,
+      1124.0,
+      263.0
+     ],
+     "fill": 0.59,
+     "detail": "window '20' is 59% filled (< 60%)"
+    }
+   ],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "20",
+     "b": "20",
+     "delta": 8,
+     "detail": "baselines of '20' and '20' differ by 8px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Head",
+     "b": "Weapon",
+     "delta": 2,
+     "detail": "baselines of 'Head' and 'Weapon' differ by 2px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Torso",
+     "b": "Weapon",
+     "delta": 2,
+     "detail": "baselines of 'Torso' and 'Weapon' differ by 2px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Legs",
+     "b": "Weapon",
+     "delta": 2,
+     "detail": "baselines of 'Legs' and 'Weapon' differ by 2px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Iron Helm",
+     "b": "Hunter's Bow",
+     "delta": 2,
+     "detail": "baselines of 'Iron Helm' and 'Hunter's Bow' differ by 2px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Chain Mail",
+     "b": "Hunter's Bow",
+     "delta": 2,
+     "detail": "baselines of 'Chain Mail' and 'Hunter's Bow' differ by 2px"
+    },
+    {
+     "edge": "left",
+     "a": "Gloves",
+     "b": "Gutterscrap Stompers",
+     "delta": 6,
+     "detail": "left edges of 'Gloves' and 'Gutterscrap Stompers' differ by 6px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "equip",
+   "png": "docs/design/ui-audit/captures/iphone13mini/equip.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 69,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "abilities": {
+   "deadSpace": [
+    {
+     "pane": "20",
+     "kind": "window",
+     "rect": [
+      23.0,
+      484.0,
+      1124.0,
+      263.0
+     ],
+     "fill": 0.59,
+     "detail": "window '20' is 59% filled (< 60%)"
+    },
+    {
+     "pane": "Clear slot",
+     "kind": "window",
+     "rect": [
+      23.0,
+      1974.0,
+      1124.0,
+      300.0
+     ],
+     "fill": 0.17,
+     "detail": "window 'Clear slot' is 17% filled (< 60%)"
+    }
+   ],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "20",
+     "b": "20",
+     "delta": 8,
+     "detail": "baselines of '20' and '20' differ by 8px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "abilities",
+   "png": "docs/design/ui-audit/captures/iphone13mini/abilities.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Roar",
+     "by": "clipped"
+    },
+    {
+     "text": "a",
+     "by": "clipped"
+    },
+    {
+     "text": "challenge:",
+     "by": "clipped"
+    },
+    {
+     "text": "for",
+     "by": "clipped"
+    },
+    {
+     "text": "two",
+     "by": "clipped"
+    },
+    {
+     "text": "turns",
+     "by": "clipped"
+    },
+    {
+     "text": "every",
+     "by": "clipped"
+    },
+    {
+     "text": "enemy",
+     "by": "clipped"
+    },
+    {
+     "text": "that",
+     "by": "clipped"
+    },
+    {
+     "text": "can",
+     "by": "clipped"
+    },
+    {
+     "text": "reach",
+     "by": "clipped"
+    },
+    {
+     "text": "you",
+     "by": "clipped"
+    },
+    {
+     "text": "must",
+     "by": "clipped"
+    },
+    {
+     "text": "come",
+     "by": "clipped"
+    },
+    {
+     "text": "for",
+     "by": "clipped"
+    },
+    {
+     "text": "you",
+     "by": "clipped"
+    },
+    {
+     "text": "(",
+     "by": "clipped"
+    },
+    {
+     "text": "Taunting",
+     "by": "clipped"
+    },
+    {
+     "text": "),",
+     "by": "clipped"
+    },
+    {
+     "text": "and",
+     "by": "clipped"
+    },
+    {
+     "text": "you",
+     "by": "clipped"
+    },
+    {
+     "text": "take",
+     "by": "clipped"
+    },
+    {
+     "text": "25%",
+     "by": "clipped"
+    },
+    {
+     "text": "less",
+     "by": "clipped"
+    },
+    {
+     "text": "damage.",
+     "by": "clipped"
+    },
+    {
+     "text": "Keeps",
+     "by": "clipped"
+    },
+    {
+     "text": "your",
+     "by": "clipped"
+    },
+    {
+     "text": "casters",
+     "by": "clipped"
+    },
+    {
+     "text": "safe",
+     "by": "clipped"
+    },
+    {
+     "text": "from",
+     "by": "clipped"
+    },
+    {
+     "text": "staggering",
+     "by": "clipped"
+    },
+    {
+     "text": "blows.",
+     "by": "clipped"
+    },
+    {
+     "text": "Judgment of Warding",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 CD 2",
+     "by": "clipped"
+    },
+    {
+     "text": "Smite a foe with a judging blow that wei\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Knight's Oath",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 CD 3",
+     "by": "clipped"
+    },
+    {
+     "text": "Keeps",
+     "by": "clipped"
+    },
+    {
+     "text": "the",
+     "by": "clipped"
+    },
+    {
+     "text": "oath:",
+     "by": "clipped"
+    },
+    {
+     "text": "the",
+     "by": "clipped"
+    },
+    {
+     "text": "Knight",
+     "by": "clipped"
+    },
+    {
+     "text": "trades",
+     "by": "clipped"
+    },
+    {
+     "text": "places",
+     "by": "clipped"
+    },
+    {
+     "text": "with",
+     "by": "clipped"
+    },
+    {
+     "text": "a",
+     "by": "clipped"
+    },
+    {
+     "text": "comrade,",
+     "by": "clipped"
+    },
+    {
+     "text": "stepping",
+     "by": "clipped"
+    },
+    {
+     "text": "into",
+     "by": "clipped"
+    },
+    {
+     "text": "the",
+     "by": "clipped"
+    },
+    {
+     "text": "danger",
+     "by": "clipped"
+    },
+    {
+     "text": "they",
+     "by": "clipped"
+    },
+    {
+     "text": "stood",
+     "by": "clipped"
+    },
+    {
+     "text": "in,",
+     "by": "clipped"
+    },
+    {
+     "text": "and",
+     "by": "clipped"
+    },
+    {
+     "text": "shields",
+     "by": "clipped"
+    },
+    {
+     "text": "them",
+     "by": "clipped"
+    },
+    {
+     "text": "(",
+     "by": "clipped"
+    },
+    {
+     "text": "Ward",
+     "by": "clipped"
+    },
+    {
+     "text": ").",
+     "by": "clipped"
+    },
+    {
+     "text": "Sacred Challenge",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 CD 3",
+     "by": "clipped"
+    },
+    {
+     "text": "Cry a holy challenge: for two turns ever\u2026",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 48,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "talents": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "talents",
+   "png": "docs/design/ui-audit/captures/iphone13mini/talents.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 22,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "respec": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "respec",
+   "png": "docs/design/ui-audit/captures/iphone13mini/respec.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 60,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "party": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Status",
+     "b": "Active party 4/6",
+     "delta": 4,
+     "detail": "left edges of 'Status' and 'Active party 4/6' differ by 4px"
+    },
+    {
+     "edge": "left",
+     "a": "Striker",
+     "b": "HP 197",
+     "delta": 4,
+     "detail": "left edges of 'Striker' and 'HP 197' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "party",
+   "png": "docs/design/ui-audit/captures/iphone13mini/party.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Red Mage",
+     "by": "clipped"
+    },
+    {
+     "text": "Mage",
+     "by": "clipped"
+    },
+    {
+     "text": "Lv 20",
+     "by": "clipped"
+    },
+    {
+     "text": "HP 187",
+     "by": "clipped"
+    },
+    {
+     "text": "Arcane",
+     "by": "clipped"
+    },
+    {
+     "text": "controller",
+     "by": "clipped"
+    },
+    {
+     "text": "debuffer.",
+     "by": "clipped"
+    },
+    {
+     "text": "Shapes",
+     "by": "clipped"
+    },
+    {
+     "text": "fights",
+     "by": "clipped"
+    },
+    {
+     "text": "with",
+     "by": "clipped"
+    },
+    {
+     "text": "aoe",
+     "by": "clipped"
+    },
+    {
+     "text": "curse.",
+     "by": "clipped"
+    },
+    {
+     "text": "Talents",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 59,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "shop": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "shop",
+   "png": "docs/design/ui-audit/captures/iphone13mini/shop.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Tallow Lantern",
+     "by": "clipped"
+    },
+    {
+     "text": "75 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits everyone, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Copper Knuckles",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits everyone, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Farmer's Sickle",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits everyone, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Glass Orb",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits Red Mage, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Hand Axe",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits Knight, Barbarian, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Hunting Javelin",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits everyone, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Iron Sword",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits Knight, Barbarian, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Leather Sling",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits everyone, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Light Crossbow",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits Knight, Barbarian, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Militia Spear",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits Knight, Barbarian, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Primer Tome",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits Red Mage, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Quarterstaff",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits everyone, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Rustic Pitchfork",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits everyone, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Training Rapier",
+     "by": "clipped"
+    },
+    {
+     "text": "80 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits Knight, Barbarian, not an upgrade",
+     "by": "clipped"
+    },
+    {
+     "text": "Hunter's Bow",
+     "by": "clipped"
+    },
+    {
+     "text": "90 G",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "0",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Fits Knight, Barbarian, not an upgrade",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 46,
+   "minTextPt": 10.3,
+   "layoutProblems": []
+  },
+  "merchant": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "merchant",
+   "png": "docs/design/ui-audit/captures/iphone13mini/merchant.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 10,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "smith": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "smith",
+   "png": "docs/design/ui-audit/captures/iphone13mini/smith.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 11,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "blacksmith": {
+   "deadSpace": [
+    {
+     "pane": "All gear sound (24 pieces at full durabi\u2026",
+     "kind": "window",
+     "rect": [
+      23.0,
+      556.0,
+      1124.0,
+      300.0
+     ],
+     "fill": 0.53,
+     "detail": "window 'All gear sound (24 pieces at full durabi\u2026' is 53% filled (< 60%)"
+    }
+   ],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Each repair lowers the piece's max durab\u2026",
+     "b": "Repair only while camped or at a settlem\u2026",
+     "delta": 6,
+     "detail": "left edges of 'Each repair lowers the piece's max durab\u2026' and 'Repair only while camped or at a settlem\u2026' differ by 6px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "blacksmith",
+   "png": "docs/design/ui-audit/captures/iphone13mini/blacksmith.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 19,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "alchemy": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "alchemy",
+   "png": "docs/design/ui-audit/captures/iphone13mini/alchemy.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 11,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "alchemist": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Journeyman at 150 XP: 0/150, about 10 mo\u2026",
+     "b": "Need Ingredients",
+     "delta": 8,
+     "detail": "left edges of 'Journeyman at 150 XP: 0/150, about 10 mo\u2026' and 'Need Ingredients' differ by 8px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "alchemist",
+   "png": "docs/design/ui-audit/captures/iphone13mini/alchemist.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Bone Dust \u2014 Sharp Claw",
+     "by": "clipped"
+    },
+    {
+     "text": "4 G",
+     "by": "clipped"
+    },
+    {
+     "text": "Bone Dust \u2014 Small Skull",
+     "by": "clipped"
+    },
+    {
+     "text": "4 G",
+     "by": "clipped"
+    },
+    {
+     "text": "Greater Antidote",
+     "by": "clipped"
+    },
+    {
+     "text": "10 G",
+     "by": "clipped"
+    },
+    {
+     "text": "Healing Potion \u2014 Slime Gel",
+     "by": "clipped"
+    },
+    {
+     "text": "10 G",
+     "by": "clipped"
+    },
+    {
+     "text": "Antidote \u2014 Slime Gel + Arcane Dust",
+     "by": "clipped"
+    },
+    {
+     "text": "15 G",
+     "by": "clipped"
+    },
+    {
+     "text": "Eye Drops \u2014 Enchanted Feather + Cloth",
+     "by": "clipped"
+    },
+    {
+     "text": "15 G",
+     "by": "clipped"
+    },
+    {
+     "text": "Second Wind \u2014 Arcane Dust + Slime Gel",
+     "by": "clipped"
+    },
+    {
+     "text": "15 G",
+     "by": "clipped"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "Missing Oni Horn",
+     "by": "clipped"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "Missing Arcane Dust",
+     "by": "clipped"
+    },
+    {
+     "text": "Coming Later",
+     "by": "clipped"
+    },
+    {
+     "text": "Rally Draught",
+     "by": "clipped"
+    },
+    {
+     "text": "Journeyman",
+     "by": "clipped"
+    },
+    {
+     "text": "Hi-Potion",
+     "by": "clipped"
+    },
+    {
+     "text": "Journeyman",
+     "by": "clipped"
+    },
+    {
+     "text": "Holy Aura",
+     "by": "clipped"
+    },
+    {
+     "text": "Journeyman",
+     "by": "clipped"
+    },
+    {
+     "text": "+9 more at Journeyman",
+     "by": "clipped"
+    },
+    {
+     "text": "Spark Aura",
+     "by": "clipped"
+    },
+    {
+     "text": "The Arkgrave III",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 33,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "manasmith": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "manasmith",
+   "png": "docs/design/ui-audit/captures/iphone13mini/manasmith.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 11,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "aetherist": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "aetherist",
+   "png": "docs/design/ui-audit/captures/iphone13mini/aetherist.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 22,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "enchant": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Unlocks with the Alchemist: Apprentice \u2014\u2026",
+     "b": "5,000 G",
+     "by": [
+      117,
+      11
+     ],
+     "detail": "'Unlocks with the Alchemist: Apprentice \u2014\u2026' overlaps '5,000 G' by 117x11px"
+    }
+   ],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "enchant",
+   "png": "docs/design/ui-audit/captures/iphone13mini/enchant.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 11,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "enchantress": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "pane",
+     "a": "Worn Armor",
+     "b": "Knight's Gutterscrap Stompers",
+     "by": [
+      1108,
+      1610
+     ],
+     "detail": "pane 'Worn Armor' overlaps pane 'Knight's Gutterscrap Stompers' by 1108x1610px"
+    },
+    {
+     "kind": "pane",
+     "a": "Worn Armor",
+     "b": "Knight's Gutterscrap Stompers",
+     "by": [
+      1073,
+      1593
+     ],
+     "detail": "pane 'Worn Armor' overlaps pane 'Knight's Gutterscrap Stompers' by 1073x1593px"
+    }
+   ],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "enchantress",
+   "png": "docs/design/ui-audit/captures/iphone13mini/enchantress.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Enchant",
+     "by": "covered"
+    },
+    {
+     "text": "5,000 G",
+     "by": "covered"
+    },
+    {
+     "text": "Unlocks with the Alchemist: Apprentice \u2014\u2026",
+     "by": "covered"
+    },
+    {
+     "text": "Armor",
+     "by": "covered"
+    },
+    {
+     "text": "Weapons",
+     "by": "covered"
+    },
+    {
+     "text": "Worn Armor",
+     "by": "covered"
+    },
+    {
+     "text": "Iron Helm",
+     "by": "covered"
+    },
+    {
+     "text": "Knight",
+     "by": "covered"
+    },
+    {
+     "text": "Chain Mail",
+     "by": "covered"
+    },
+    {
+     "text": "Knight",
+     "by": "covered"
+    },
+    {
+     "text": "Leather Leggings",
+     "by": "covered"
+    },
+    {
+     "text": "Knight",
+     "by": "covered"
+    },
+    {
+     "text": "Leather Gloves",
+     "by": "covered"
+    },
+    {
+     "text": "Knight",
+     "by": "covered"
+    },
+    {
+     "text": "Gutterscrap Stompers",
+     "by": "covered"
+    },
+    {
+     "text": "Knight",
+     "by": "covered"
+    },
+    {
+     "text": "Iron Helm",
+     "by": "covered"
+    },
+    {
+     "text": "Barbarian",
+     "by": "covered"
+    },
+    {
+     "text": "Chain Mail",
+     "by": "covered"
+    },
+    {
+     "text": "Barbarian",
+     "by": "covered"
+    },
+    {
+     "text": "Leather Leggings",
+     "by": "covered"
+    },
+    {
+     "text": "Barbarian",
+     "by": "covered"
+    },
+    {
+     "text": "Leather Gloves",
+     "by": "covered"
+    },
+    {
+     "text": "Barbarian",
+     "by": "covered"
+    },
+    {
+     "text": "Gutterscrap Stompers",
+     "by": "clipped"
+    },
+    {
+     "text": "Barbarian",
+     "by": "clipped"
+    },
+    {
+     "text": "Iron Helm",
+     "by": "clipped"
+    },
+    {
+     "text": "Cleric",
+     "by": "clipped"
+    },
+    {
+     "text": "Chain Mail",
+     "by": "clipped"
+    },
+    {
+     "text": "Cleric",
+     "by": "clipped"
+    },
+    {
+     "text": "Leather Leggings",
+     "by": "clipped"
+    },
+    {
+     "text": "Cleric",
+     "by": "clipped"
+    },
+    {
+     "text": "Leather Gloves",
+     "by": "clipped"
+    },
+    {
+     "text": "Cleric",
+     "by": "clipped"
+    },
+    {
+     "text": "Gutterscrap Stompers",
+     "by": "clipped"
+    },
+    {
+     "text": "Cleric",
+     "by": "clipped"
+    },
+    {
+     "text": "Iron Helm",
+     "by": "clipped"
+    },
+    {
+     "text": "Red Mage",
+     "by": "clipped"
+    },
+    {
+     "text": "Chain Mail",
+     "by": "clipped"
+    },
+    {
+     "text": "Red Mage",
+     "by": "clipped"
+    },
+    {
+     "text": "Leather Leggings",
+     "by": "clipped"
+    },
+    {
+     "text": "Red Mage",
+     "by": "clipped"
+    },
+    {
+     "text": "Leather Gloves",
+     "by": "clipped"
+    },
+    {
+     "text": "Red Mage",
+     "by": "clipped"
+    },
+    {
+     "text": "Gutterscrap Stompers",
+     "by": "clipped"
+    },
+    {
+     "text": "Red Mage",
+     "by": "clipped"
+    },
+    {
+     "text": "Home",
+     "by": "covered"
+    },
+    {
+     "text": "Journey",
+     "by": "covered"
+    },
+    {
+     "text": "Heroes",
+     "by": "covered"
+    },
+    {
+     "text": "!",
+     "by": "covered"
+    },
+    {
+     "text": "Recruit",
+     "by": "covered"
+    },
+    {
+     "text": "Shop",
+     "by": "covered"
+    },
+    {
+     "text": "Essence Siphon",
+     "by": "clipped"
+    },
+    {
+     "text": "Master",
+     "by": "clipped"
+    },
+    {
+     "text": "0 G  (first rune free)",
+     "by": "clipped"
+    },
+    {
+     "text": "Into the Knight's Gutterscrap Stompers",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 22,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "talk": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "talk",
+   "png": "docs/design/ui-audit/captures/iphone13mini/talk.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 30,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "bounties": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "bounties",
+   "png": "docs/design/ui-audit/captures/iphone13mini/bounties.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 43,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "crucible": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Foes",
+     "b": "Show names",
+     "delta": 10,
+     "detail": "left edges of 'Foes' and 'Show names' differ by 10px"
+    },
+    {
+     "edge": "left",
+     "a": "Show names",
+     "b": "Record",
+     "delta": 12,
+     "detail": "left edges of 'Show names' and 'Record' differ by 12px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "crucible",
+   "png": "docs/design/ui-audit/captures/iphone13mini/crucible.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 36,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "bestiary": {
+   "deadSpace": [
+    {
+     "pane": "69/224 met",
+     "kind": "window",
+     "rect": [
+      23.0,
+      341.0,
+      1124.0,
+      1774.0
+     ],
+     "fill": 0.07,
+     "detail": "window '69/224 met' is 7% filled (< 60%)"
+    }
+   ],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "bestiary",
+   "png": "docs/design/ui-audit/captures/iphone13mini/bestiary.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "?",
+     "by": "clipped"
+    },
+    {
+     "text": "31 to meet",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood \u00b7 15/20 met",
+     "by": "clipped"
+    },
+    {
+     "text": "?",
+     "by": "clipped"
+    },
+    {
+     "text": "5 to meet",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road \u00b7 12/23 met",
+     "by": "clipped"
+    },
+    {
+     "text": "?",
+     "by": "clipped"
+    },
+    {
+     "text": "11 to meet",
+     "by": "clipped"
+    },
+    {
+     "text": "The Arkgrave \u00b7 2/18 met",
+     "by": "clipped"
+    },
+    {
+     "text": "?",
+     "by": "clipped"
+    },
+    {
+     "text": "16 to meet",
+     "by": "clipped"
+    },
+    {
+     "text": "The Ember Reach \u00b7 0/23 met",
+     "by": "clipped"
+    },
+    {
+     "text": "?",
+     "by": "clipped"
+    },
+    {
+     "text": "23 to meet",
+     "by": "clipped"
+    },
+    {
+     "text": "The Ashfells \u00b7 0/16 met",
+     "by": "clipped"
+    },
+    {
+     "text": "?",
+     "by": "clipped"
+    },
+    {
+     "text": "16 to meet",
+     "by": "clipped"
+    },
+    {
+     "text": "The Hoarfrost \u00b7 0/22 met",
+     "by": "clipped"
+    },
+    {
+     "text": "?",
+     "by": "clipped"
+    },
+    {
+     "text": "22 to meet",
+     "by": "clipped"
+    },
+    {
+     "text": "Halcyon \u00b7 0/11 met",
+     "by": "clipped"
+    },
+    {
+     "text": "?",
+     "by": "clipped"
+    },
+    {
+     "text": "11 to meet",
+     "by": "clipped"
+    },
+    {
+     "text": "Elsewhere \u00b7 0/20 met",
+     "by": "clipped"
+    },
+    {
+     "text": "?",
+     "by": "clipped"
+    },
+    {
+     "text": "20 to meet",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 13,
+   "minTextPt": 9.9,
+   "layoutProblems": []
+  },
+  "settings": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "settings",
+   "png": "docs/design/ui-audit/captures/iphone13mini/settings.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Drag timer (4 s)",
+     "by": "clipped"
+    },
+    {
+     "text": "OFF",
+     "by": "clipped"
+    },
+    {
+     "text": "Confirm before acting",
+     "by": "clipped"
+    },
+    {
+     "text": "ON",
+     "by": "clipped"
+    },
+    {
+     "text": "Pincer close-ups",
+     "by": "clipped"
+    },
+    {
+     "text": "ON",
+     "by": "clipped"
+    },
+    {
+     "text": "Board grid",
+     "by": "clipped"
+    },
+    {
+     "text": "ON",
+     "by": "clipped"
+    },
+    {
+     "text": "Sound",
+     "by": "clipped"
+    },
+    {
+     "text": "Master volume",
+     "by": "clipped"
+    },
+    {
+     "text": "100%",
+     "by": "clipped"
+    },
+    {
+     "text": "Music volume",
+     "by": "clipped"
+    },
+    {
+     "text": "60%",
+     "by": "clipped"
+    },
+    {
+     "text": "Sound volume",
+     "by": "clipped"
+    },
+    {
+     "text": "85%",
+     "by": "clipped"
+    },
+    {
+     "text": "Mute music",
+     "by": "clipped"
+    },
+    {
+     "text": "OFF",
+     "by": "clipped"
+    },
+    {
+     "text": "Mute sound",
+     "by": "clipped"
+    },
+    {
+     "text": "OFF",
+     "by": "clipped"
+    },
+    {
+     "text": "Mute when unfocused",
+     "by": "clipped"
+    },
+    {
+     "text": "OFF",
+     "by": "clipped"
+    },
+    {
+     "text": "Graphics",
+     "by": "clipped"
+    },
+    {
+     "text": "Quality",
+     "by": "clipped"
+    },
+    {
+     "text": "Default",
+     "by": "clipped"
+    },
+    {
+     "text": "VSync",
+     "by": "clipped"
+    },
+    {
+     "text": "OFF",
+     "by": "clipped"
+    },
+    {
+     "text": "Screen shake",
+     "by": "clipped"
+    },
+    {
+     "text": "100%",
+     "by": "clipped"
+    },
+    {
+     "text": "Effects",
+     "by": "clipped"
+    },
+    {
+     "text": "100%",
+     "by": "clipped"
+    },
+    {
+     "text": "Display",
+     "by": "clipped"
+    },
+    {
+     "text": "Frame rate",
+     "by": "clipped"
+    },
+    {
+     "text": "60 Hz",
+     "by": "clipped"
+    },
+    {
+     "text": "Window mode",
+     "by": "clipped"
+    },
+    {
+     "text": "As launched",
+     "by": "clipped"
+    },
+    {
+     "text": "Resolution",
+     "by": "clipped"
+    },
+    {
+     "text": "As launched",
+     "by": "clipped"
+    },
+    {
+     "text": "UI scale",
+     "by": "clipped"
+    },
+    {
+     "text": "100%",
+     "by": "clipped"
+    },
+    {
+     "text": "Data",
+     "by": "clipped"
+    },
+    {
+     "text": "Transfer save",
+     "by": "clipped"
+    },
+    {
+     "text": "Copy code",
+     "by": "clipped"
+    },
+    {
+     "text": "Import save",
+     "by": "clipped"
+    },
+    {
+     "text": "Paste code",
+     "by": "clipped"
+    },
+    {
+     "text": "Delete all game data",
+     "by": "clipped"
+    },
+    {
+     "text": "Erase",
+     "by": "clipped"
+    },
+    {
+     "text": "About",
+     "by": "clipped"
+    },
+    {
+     "text": "Privacy policy",
+     "by": "clipped"
+    },
+    {
+     "text": "Open",
+     "by": "clipped"
+    },
+    {
+     "text": "Terms of service",
+     "by": "clipped"
+    },
+    {
+     "text": "Open",
+     "by": "clipped"
+    },
+    {
+     "text": "Support",
+     "by": "clipped"
+    },
+    {
+     "text": "Open",
+     "by": "clipped"
+    },
+    {
+     "text": "Share crash reports",
+     "by": "clipped"
+    },
+    {
+     "text": "OFF",
+     "by": "clipped"
+    },
+    {
+     "text": "Credits and notices",
+     "by": "clipped"
+    },
+    {
+     "text": "Version 1.0.0 (build f037e251, developme\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Developer",
+     "by": "clipped"
+    },
+    {
+     "text": "Cheats",
+     "by": "clipped"
+    },
+    {
+     "text": "ON",
+     "by": "clipped"
+    },
+    {
+     "text": "Performance overlay",
+     "by": "clipped"
+    },
+    {
+     "text": "OFF",
+     "by": "clipped"
+    },
+    {
+     "text": "Component gallery",
+     "by": "clipped"
+    },
+    {
+     "text": "Open",
+     "by": "clipped"
+    },
+    {
+     "text": "Give gold",
+     "by": "clipped"
+    },
+    {
+     "text": "+10,000",
+     "by": "clipped"
+    },
+    {
+     "text": "Give items",
+     "by": "clipped"
+    },
+    {
+     "text": "10 of each consumable",
+     "by": "clipped"
+    },
+    {
+     "text": "Unlock all stages",
+     "by": "clipped"
+    },
+    {
+     "text": "32/80 cleared",
+     "by": "clipped"
+    },
+    {
+     "text": "Unlock all stations",
+     "by": "clipped"
+    },
+    {
+     "text": "Party level",
+     "by": "clipped"
+    },
+    {
+     "text": "20 \u2192 30",
+     "by": "clipped"
+    },
+    {
+     "text": "Give shards",
+     "by": "clipped"
+    },
+    {
+     "text": "+1,000",
+     "by": "clipped"
+    },
+    {
+     "text": "Skip story beats",
+     "by": "clipped"
+    },
+    {
+     "text": "How to play",
+     "by": "clipped"
+    },
+    {
+     "text": "Your turn lasts until the next enemy rea\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2022 Drag a hero tile by tile. Anyone in th\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Replay tutorials",
+     "by": "clipped"
+    },
+    {
+     "text": "Play a drill",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 36,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "windows": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Items",
+     "b": "Manapunk",
+     "delta": 4,
+     "detail": "left edges of 'Items' and 'Manapunk' differ by 4px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Save",
+     "b": "Delete",
+     "delta": 4,
+     "detail": "baselines of 'Save' and 'Delete' differ by 4px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Save",
+     "b": "Reset",
+     "delta": 4,
+     "detail": "baselines of 'Save' and 'Reset' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "windows",
+   "png": "docs/design/ui-audit/captures/iphone13mini/windows.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Jewel",
+     "by": "clipped"
+    },
+    {
+     "text": "Parchment",
+     "by": "clipped"
+    },
+    {
+     "text": "Marble",
+     "by": "clipped"
+    },
+    {
+     "text": "Starfield",
+     "by": "clipped"
+    },
+    {
+     "text": "Ink Wash",
+     "by": "clipped"
+    },
+    {
+     "text": "Steel",
+     "by": "clipped"
+    },
+    {
+     "text": "Lacquer",
+     "by": "clipped"
+    },
+    {
+     "text": "Moss",
+     "by": "clipped"
+    },
+    {
+     "text": "Dusk",
+     "by": "clipped"
+    },
+    {
+     "text": "Mono",
+     "by": "clipped"
+    },
+    {
+     "text": "Sunset",
+     "by": "clipped"
+    },
+    {
+     "text": "Terminal",
+     "by": "clipped"
+    },
+    {
+     "text": "Carbon",
+     "by": "clipped"
+    },
+    {
+     "text": "Linen",
+     "by": "clipped"
+    },
+    {
+     "text": "Aurora",
+     "by": "clipped"
+    },
+    {
+     "text": "Arcade",
+     "by": "clipped"
+    },
+    {
+     "text": "Premium",
+     "by": "clipped"
+    },
+    {
+     "text": "Northern Lights",
+     "by": "clipped"
+    },
+    {
+     "text": "Locked",
+     "by": "clipped"
+    },
+    {
+     "text": "Ironwood",
+     "by": "clipped"
+    },
+    {
+     "text": "Locked",
+     "by": "clipped"
+    },
+    {
+     "text": "Sunforge",
+     "by": "clipped"
+    },
+    {
+     "text": "Locked",
+     "by": "clipped"
+    },
+    {
+     "text": "Yours: edit any theme, then Save",
+     "by": "clipped"
+    },
+    {
+     "text": "Custom 1",
+     "by": "clipped"
+    },
+    {
+     "text": "Save as new",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 41,
+   "minTextPt": 10.9,
+   "layoutProblems": []
+  },
+  "credits": {
+   "deadSpace": [
+    {
+     "pane": "CONVERGENCE: FALL OF SOMNOLITH A MindAtt\u2026",
+     "kind": "window",
+     "rect": [
+      23.0,
+      341.0,
+      1124.0,
+      2078.0
+     ],
+     "fill": 0.0,
+     "detail": "window 'CONVERGENCE: FALL OF SOMNOLITH A MindAtt\u2026' is 0% filled (< 60%)"
+    }
+   ],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "credits",
+   "png": "docs/design/ui-audit/captures/iphone13mini/credits.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "CONVERGENCE: FALL OF SOMNOLITH A MindAtt\u2026",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 3,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "newgame": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "newgame",
+   "png": "docs/design/ui-audit/captures/iphone13mini/newgame.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 7,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "load": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "load",
+   "png": "docs/design/ui-audit/captures/iphone13mini/load.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 7,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "profiles": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "profiles",
+   "png": "docs/design/ui-audit/captures/iphone13mini/profiles.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 10,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "newprofile": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Cancel",
+     "b": "Create",
+     "delta": 4,
+     "detail": "baselines of 'Cancel' and 'Create' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "profile-name",
+   "png": "docs/design/ui-audit/captures/iphone13mini/newprofile.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 6,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "createprofile": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Who leads the crew?",
+     "b": "This is the name the story calls you. It\u2026",
+     "delta": 6,
+     "detail": "left edges of 'Who leads the crew?' and 'This is the name the story calls you. It\u2026' differ by 6px"
+    },
+    {
+     "edge": "left",
+     "a": "This is the name the story calls you. It\u2026",
+     "b": "Commander",
+     "delta": 12,
+     "detail": "left edges of 'This is the name the story calls you. It\u2026' and 'Commander' differ by 12px"
+    },
+    {
+     "edge": "left",
+     "a": "Commander",
+     "b": "Music, sound, difficulty and the rest ar\u2026",
+     "delta": 12,
+     "detail": "left edges of 'Commander' and 'Music, sound, difficulty and the rest ar\u2026' differ by 12px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "create-profile",
+   "png": "docs/design/ui-audit/captures/iphone13mini/createprofile.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 8,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "splash": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Who leads the crew?",
+     "b": "This is the name the story calls you. It\u2026",
+     "delta": 6,
+     "detail": "left edges of 'Who leads the crew?' and 'This is the name the story calls you. It\u2026' differ by 6px"
+    },
+    {
+     "edge": "left",
+     "a": "This is the name the story calls you. It\u2026",
+     "b": "Commander",
+     "delta": 12,
+     "detail": "left edges of 'This is the name the story calls you. It\u2026' and 'Commander' differ by 12px"
+    },
+    {
+     "edge": "left",
+     "a": "Commander",
+     "b": "Music, sound, difficulty and the rest ar\u2026",
+     "delta": 12,
+     "detail": "left edges of 'Commander' and 'Music, sound, difficulty and the rest ar\u2026' differ by 12px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "create-profile",
+   "png": "docs/design/ui-audit/captures/iphone13mini/splash.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 8,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "diamonds": {
+   "deadSpace": [
+    {
+     "pane": "0 Aura Shards",
+     "kind": "scroll",
+     "rect": [
+      15.0,
+      333.0,
+      1139.0,
+      1753.0
+     ],
+     "fill": 0.5,
+     "detail": "scroll '0 Aura Shards' is 50% filled (< 60%)"
+    }
+   ],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Exchange",
+     "b": "100 Aura Shards for 600 G",
+     "delta": 4,
+     "detail": "baselines of 'Exchange' and '100 Aura Shards for 600 G' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "diamonds",
+   "png": "docs/design/ui-audit/captures/iphone13mini/diamonds.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 27,
+   "minTextPt": 12.2,
+   "layoutProblems": []
+  },
+  "mercenaries": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Summon",
+     "b": "Swords for hire, paid upfront for a set \u2026",
+     "delta": 4,
+     "detail": "left edges of 'Summon' and 'Swords for hire, paid upfront for a set \u2026' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "mercenaries",
+   "png": "docs/design/ui-audit/captures/iphone13mini/mercenaries.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 23,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "summon-history": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "summon-history",
+   "png": "docs/design/ui-audit/captures/iphone13mini/summon-history.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 13,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "quests": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "quests",
+   "png": "docs/design/ui-audit/captures/iphone13mini/quests.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Go to",
+     "by": "clipped"
+    },
+    {
+     "text": "Talk",
+     "by": "clipped"
+    },
+    {
+     "text": "Every Voice",
+     "by": "clipped"
+    },
+    {
+     "text": "Enchantress \u00b7 The Arkgrave",
+     "by": "clipped"
+    },
+    {
+     "text": "The Enchantress has something on their m\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Talk",
+     "by": "clipped"
+    },
+    {
+     "text": "Slime in the Cellar",
+     "by": "clipped"
+    },
+    {
+     "text": "Innkeeper \u00b7 The Tithe Moors",
+     "by": "clipped"
+    },
+    {
+     "text": "Part 1 of 3: Slime in the Cellar \u203a ? \u203a ?",
+     "by": "clipped"
+    },
+    {
+     "text": "The Innkeeper has something on their min\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Go to",
+     "by": "clipped"
+    },
+    {
+     "text": "Talk",
+     "by": "clipped"
+    },
+    {
+     "text": "A Blade Without a Lord",
+     "by": "clipped"
+    },
+    {
+     "text": "Party \u00b7 The Tithe Moors",
+     "by": "clipped"
+    },
+    {
+     "text": "Part 1 of 3: A Blade Without a Lord \u203a ? \u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "One of your companions has something on \u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Talk",
+     "by": "clipped"
+    },
+    {
+     "text": "Seasoned",
+     "by": "clipped"
+    },
+    {
+     "text": "Party \u00b7 The Lantern Road",
+     "by": "clipped"
+    },
+    {
+     "text": "One of your companions has something on \u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Talk",
+     "by": "clipped"
+    },
+    {
+     "text": "Heartwood of the Bloom",
+     "by": "clipped"
+    },
+    {
+     "text": "Innkeeper \u00b7 The Reddenwood",
+     "by": "clipped"
+    },
+    {
+     "text": "The Innkeeper has something on their min\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Go to",
+     "by": "clipped"
+    },
+    {
+     "text": "Talk",
+     "by": "clipped"
+    },
+    {
+     "text": "Holds Without Masters",
+     "by": "clipped"
+    },
+    {
+     "text": "Tallow Sergeant \u00b7 The Tithe Moors",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tallow Sergeant has something on the\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Go to",
+     "by": "clipped"
+    },
+    {
+     "text": "Talk",
+     "by": "clipped"
+    },
+    {
+     "text": "Cold Kilns",
+     "by": "clipped"
+    },
+    {
+     "text": "Collier \u00b7 The Reddenwood",
+     "by": "clipped"
+    },
+    {
+     "text": "The Collier has something on their mind.\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Go to",
+     "by": "clipped"
+    },
+    {
+     "text": "Talk",
+     "by": "clipped"
+    },
+    {
+     "text": "The Upper Lanterns",
+     "by": "clipped"
+    },
+    {
+     "text": "Shrine Keeper \u00b7 The Lantern Road",
+     "by": "clipped"
+    },
+    {
+     "text": "The Shrine Keeper has something on their\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Go to",
+     "by": "clipped"
+    },
+    {
+     "text": "Talk",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 27,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "about": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "about",
+   "png": "docs/design/ui-audit/captures/iphone13mini/about.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 14,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "components": {
+   "deadSpace": [
+    {
+     "pane": "Nothing here yet.",
+     "kind": "window",
+     "rect": [
+      56.0,
+      8289.0,
+      1040.0,
+      293.0
+     ],
+     "fill": 0.0,
+     "detail": "window 'Nothing here yet.' is 0% filled (< 60%)"
+    },
+    {
+     "pane": "Leave camp and march on?",
+     "kind": "window",
+     "rect": [
+      174.0,
+      8734.0,
+      802.0,
+      275.0
+     ],
+     "fill": 0.0,
+     "detail": "window 'Leave camp and march on?' is 0% filled (< 60%)"
+    },
+    {
+     "pane": "Sheet",
+     "kind": "window",
+     "rect": [
+      72.0,
+      9389.0,
+      1007.0,
+      385.0
+     ],
+     "fill": 0.0,
+     "detail": "window 'Sheet' is 0% filled (< 60%)"
+    }
+   ],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "components",
+   "png": "docs/design/ui-audit/captures/iphone13mini/components.png",
+   "overflow": [
+    {
+     "subject": "Saved",
+     "detail": "wrapped text cut off (56>0)"
+    }
+   ],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Pressed",
+     "ratio": 3.47,
+     "need": 4.5,
+     "fg": "#0c0c16",
+     "bg": "#5463aa"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "btn--small",
+     "by": "clipped"
+    },
+    {
+     "text": "Default",
+     "by": "clipped"
+    },
+    {
+     "text": "Pressed",
+     "by": "clipped"
+    },
+    {
+     "text": "Selected",
+     "by": "clipped"
+    },
+    {
+     "text": "Disabled",
+     "by": "clipped"
+    },
+    {
+     "text": "Icon buttons",
+     "by": "clipped"
+    },
+    {
+     "text": "Icon sizes in a button: inline, button, \u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Icons",
+     "by": "clipped"
+    },
+    {
+     "text": "Inline 32",
+     "by": "clipped"
+    },
+    {
+     "text": "Button 48",
+     "by": "clipped"
+    },
+    {
+     "text": "Row 64",
+     "by": "clipped"
+    },
+    {
+     "text": "Nav 72",
+     "by": "clipped"
+    },
+    {
+     "text": "Set icons (Art.UiIcon), one per row kind",
+     "by": "clipped"
+    },
+    {
+     "text": "RowIcon.Line: an inline icon before wrap\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Have: 3 / 3",
+     "by": "clipped"
+    },
+    {
+     "text": "Need: 1 / 4",
+     "by": "clipped"
+    },
+    {
+     "text": "Menu rows",
+     "by": "clipped"
+    },
+    {
+     "text": "Default",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Pressed",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Selected",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Disabled",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Compact",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Prefixed label",
+     "by": "clipped"
+    },
+    {
+     "text": "Tabs",
+     "by": "clipped"
+    },
+    {
+     "text": "Active",
+     "by": "clipped"
+    },
+    {
+     "text": "Tab",
+     "by": "clipped"
+    },
+    {
+     "text": "Locked",
+     "by": "clipped"
+    },
+    {
+     "text": "Segmented",
+     "by": "clipped"
+    },
+    {
+     "text": "One",
+     "by": "clipped"
+    },
+    {
+     "text": "Two",
+     "by": "clipped"
+    },
+    {
+     "text": "Three",
+     "by": "clipped"
+    },
+    {
+     "text": "Chips",
+     "by": "clipped"
+    },
+    {
+     "text": "Plain",
+     "by": "clipped"
+    },
+    {
+     "text": "Icon",
+     "by": "clipped"
+    },
+    {
+     "text": "Tap",
+     "by": "clipped"
+    },
+    {
+     "text": "Selected",
+     "by": "clipped"
+    },
+    {
+     "text": "Gold",
+     "by": "clipped"
+    },
+    {
+     "text": "Stepper",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "5",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "1",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Badges",
+     "by": "clipped"
+    },
+    {
+     "text": "3",
+     "by": "clipped"
+    },
+    {
+     "text": "New",
+     "by": "clipped"
+    },
+    {
+     "text": "99+",
+     "by": "clipped"
+    },
+    {
+     "text": "Progress bars",
+     "by": "clipped"
+    },
+    {
+     "text": "7 / 20",
+     "by": "clipped"
+    },
+    {
+     "text": "20 / 20",
+     "by": "clipped"
+    },
+    {
+     "text": "Gauges",
+     "by": "clipped"
+    },
+    {
+     "text": "Momentum bar: empty, part, priced, short",
+     "by": "clipped"
+    },
+    {
+     "text": "<alpha=#01>Segmented bar (GG-T3433): par\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Cards",
+     "by": "clipped"
+    },
+    {
+     "text": "Default",
+     "by": "clipped"
+    },
+    {
+     "text": "Healer",
+     "by": "clipped"
+    },
+    {
+     "text": "Alchemist",
+     "by": "clipped"
+    },
+    {
+     "text": "Pressed",
+     "by": "clipped"
+    },
+    {
+     "text": "Healer",
+     "by": "clipped"
+    },
+    {
+     "text": "Alchemist",
+     "by": "clipped"
+    },
+    {
+     "text": "Selected",
+     "by": "clipped"
+    },
+    {
+     "text": "Healer",
+     "by": "clipped"
+    },
+    {
+     "text": "Alchemist",
+     "by": "clipped"
+    },
+    {
+     "text": "Empty state",
+     "by": "clipped"
+    },
+    {
+     "text": "Nothing here yet.",
+     "by": "clipped"
+    },
+    {
+     "text": "Next step",
+     "by": "clipped"
+    },
+    {
+     "text": "Modal",
+     "by": "clipped"
+    },
+    {
+     "text": "Leave camp and march on?",
+     "by": "clipped"
+    },
+    {
+     "text": "Cancel",
+     "by": "clipped"
+    },
+    {
+     "text": "March on",
+     "by": "clipped"
+    },
+    {
+     "text": "Sheet",
+     "by": "clipped"
+    },
+    {
+     "text": "Sheet",
+     "by": "clipped"
+    },
+    {
+     "text": "Row",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Toast",
+     "by": "clipped"
+    },
+    {
+     "text": "Saved",
+     "by": "clipped"
+    },
+    {
+     "text": "Shapes",
+     "by": "clipped"
+    },
+    {
+     "text": "Arrow",
+     "by": "clipped"
+    },
+    {
+     "text": "BezierArrow",
+     "by": "clipped"
+    },
+    {
+     "text": "OrthoArrow",
+     "by": "clipped"
+    },
+    {
+     "text": "OrthoPathArrow",
+     "by": "clipped"
+    },
+    {
+     "text": "DashedArrow",
+     "by": "clipped"
+    },
+    {
+     "text": "Chevron",
+     "by": "clipped"
+    },
+    {
+     "text": "Bar",
+     "by": "clipped"
+    },
+    {
+     "text": "Dot",
+     "by": "clipped"
+    },
+    {
+     "text": "Ring",
+     "by": "clipped"
+    },
+    {
+     "text": "Pie",
+     "by": "clipped"
+    },
+    {
+     "text": "RoundedRect",
+     "by": "clipped"
+    },
+    {
+     "text": "Filled rect",
+     "by": "clipped"
+    },
+    {
+     "text": "Dashed rect",
+     "by": "clipped"
+    },
+    {
+     "text": "Progress frame",
+     "by": "clipped"
+    },
+    {
+     "text": "Segmented bar (GG-T3433): part, priced w\u2026",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 34,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "drill-picker": {
+   "deadSpace": [
+    {
+     "pane": "Drill 1 of 3",
+     "kind": "window",
+     "rect": [
+      23.0,
+      341.0,
+      1124.0,
+      2078.0
+     ],
+     "fill": 0.5,
+     "detail": "window 'Drill 1 of 3' is 50% filled (< 60%)"
+    },
+    {
+     "pane": "Drill 1 of 3",
+     "kind": "scroll",
+     "rect": [
+      48.0,
+      358.0,
+      1073.0,
+      2044.0
+     ],
+     "fill": 0.54,
+     "detail": "scroll 'Drill 1 of 3' is 54% filled (< 60%)"
+    }
+   ],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "drill-picker",
+   "png": "docs/design/ui-audit/captures/iphone13mini/drill-picker.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 9,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "codex": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "codex",
+   "png": "docs/design/ui-audit/captures/iphone13mini/codex.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "The Arkgrave I",
+     "by": "clipped"
+    },
+    {
+     "text": "The Arkgrave II",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road I",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road II",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road III",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road IV",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road IX",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road V",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road VI",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road VII",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road VIII",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road X",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood I",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood II",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood III",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood IV",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood IX",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood V",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood VI",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood VII",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood VIII",
+     "by": "clipped"
+    },
+    {
+     "text": "The Reddenwood X",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors I",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors II",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors III",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors IV",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors IX",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors V",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors VI",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors VII",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors VIII",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors X",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 27,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "results": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "postbattle",
+   "png": "docs/design/ui-audit/captures/iphone13mini/results.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Note",
+     "ratio": 4.39,
+     "need": 4.5,
+     "fg": "#9293a1",
+     "bg": "#2c2e43"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 43,
+   "minTextPt": 10.3,
+   "layoutProblems": []
+  },
+  "results-mid": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "pane",
+     "a": "Loot",
+     "b": "Teach Counter Attack to (2 tomes)",
+     "by": [
+      1005,
+      244
+     ],
+     "detail": "pane 'Loot' overlaps pane 'Teach Counter Attack to (2 tomes)' by 1005x244px"
+    },
+    {
+     "kind": "pane",
+     "a": "Loot",
+     "b": "Teach Counter Attack to (2 tomes)",
+     "by": [
+      1005,
+      226
+     ],
+     "detail": "pane 'Loot' overlaps pane 'Teach Counter Attack to (2 tomes)' by 1005x226px"
+    }
+   ],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "postbattle",
+   "png": "docs/design/ui-audit/captures/iphone13mini/results-mid.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Note",
+     "ratio": 4.39,
+     "need": 4.5,
+     "fg": "#9293a1",
+     "bg": "#2c2e43"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Knight",
+     "by": "clipped"
+    },
+    {
+     "text": "Barbarian",
+     "by": "clipped"
+    },
+    {
+     "text": "Cleric",
+     "by": "clipped"
+    },
+    {
+     "text": "Red Mage",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 45,
+   "minTextPt": 11.5,
+   "layoutProblems": []
+  },
+  "results-defeat": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "postbattle",
+   "png": "docs/design/ui-audit/captures/iphone13mini/results-defeat.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Note",
+     "ratio": 4.39,
+     "need": 4.5,
+     "fg": "#9293a1",
+     "bg": "#2c2e43"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 16,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "results-drill": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "postbattle",
+   "png": "docs/design/ui-audit/captures/iphone13mini/results-drill.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Note",
+     "ratio": 4.39,
+     "need": 4.5,
+     "fg": "#9293a1",
+     "bg": "#2c2e43"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 14,
+   "minTextPt": 12.2,
+   "layoutProblems": []
+  },
+  "levelup": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Barbarian",
+     "b": "Striker",
+     "delta": 6,
+     "detail": "left edges of 'Barbarian' and 'Striker' differ by 6px"
+    },
+    {
+     "edge": "left",
+     "a": "Striker",
+     "b": "Lv 22",
+     "delta": 6,
+     "detail": "left edges of 'Striker' and 'Lv 22' differ by 6px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "levelup",
+   "png": "docs/design/ui-audit/captures/iphone13mini/levelup.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 23,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "overlay-dialogue": {
+   "deadSpace": [
+    {
+     "pane": "The road bends west past the mill. If th\u2026",
+     "kind": "window",
+     "rect": [
+      31.0,
+      1929.0,
+      1108.0,
+      449.0
+     ],
+     "fill": 0.52,
+     "detail": "window 'The road bends west past the mill. If th\u2026' is 52% filled (< 60%)"
+    }
+   ],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "dialogue",
+   "png": "docs/design/ui-audit/captures/iphone13mini/overlay-dialogue.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Knight",
+     "ratio": 4.3,
+     "need": 4.5,
+     "fg": "#ffffff",
+     "bg": "#637aa9"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 7,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "overlay-dialogue-vendor": {
+   "deadSpace": [
+    {
+     "pane": "What'll it be? Gossip's free, the rest i\u2026",
+     "kind": "window",
+     "rect": [
+      31.0,
+      1769.0,
+      1108.0,
+      610.0
+     ],
+     "fill": 0.58,
+     "detail": "window 'What'll it be? Gossip's free, the rest i\u2026' is 58% filled (< 60%)"
+    }
+   ],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "dialogue",
+   "png": "docs/design/ui-audit/captures/iphone13mini/overlay-dialogue-vendor.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 8,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "overlay-dialogue-beat": {
+   "deadSpace": [
+    {
+     "pane": "Nine. And this one grew things. Does a w\u2026",
+     "kind": "window",
+     "rect": [
+      31.0,
+      1929.0,
+      1108.0,
+      449.0
+     ],
+     "fill": 0.52,
+     "detail": "window 'Nine. And this one grew things. Does a w\u2026' is 52% filled (< 60%)"
+    }
+   ],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "dialogue",
+   "png": "docs/design/ui-audit/captures/iphone13mini/overlay-dialogue-beat.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Alchemist",
+     "ratio": 4.3,
+     "need": 4.5,
+     "fg": "#ffffff",
+     "bg": "#637aa9"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 7,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "overlay-coach": {
+   "deadSpace": [
+    {
+     "pane": "All gear sound (24 pieces at full durabi\u2026",
+     "kind": "window",
+     "rect": [
+      23.0,
+      556.0,
+      1124.0,
+      300.0
+     ],
+     "fill": 0.0,
+     "detail": "window 'All gear sound (24 pieces at full durabi\u2026' is 0% filled (< 60%)"
+    },
+    {
+     "pane": "All gear sound (24 pieces at full durabi\u2026",
+     "kind": "scroll",
+     "rect": [
+      48.0,
+      581.0,
+      1073.0,
+      258.0
+     ],
+     "fill": 0.0,
+     "detail": "scroll 'All gear sound (24 pieces at full durabi\u2026' is 0% filled (< 60%)"
+    },
+    {
+     "pane": "Each repair lowers the piece's max durab\u2026",
+     "kind": "window",
+     "rect": [
+      23.0,
+      872.0,
+      1124.0,
+      525.0
+     ],
+     "fill": 0.12,
+     "detail": "window 'Each repair lowers the piece's max durab\u2026' is 12% filled (< 60%)"
+    },
+    {
+     "pane": "Each repair lowers the piece's max durab\u2026",
+     "kind": "scroll",
+     "rect": [
+      48.0,
+      889.0,
+      1073.0,
+      490.0
+     ],
+     "fill": 0.13,
+     "detail": "scroll 'Each repair lowers the piece's max durab\u2026' is 13% filled (< 60%)"
+    }
+   ],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "pane",
+     "a": "All gear sound (24 pieces at full durabi\u2026",
+     "b": "Camp",
+     "by": [
+      1124,
+      29
+     ],
+     "detail": "pane 'All gear sound (24 pieces at full durabi\u2026' overlaps pane 'Camp' by 1124x29px"
+    },
+    {
+     "kind": "pane",
+     "a": "All gear sound (24 pieces at full durabi\u2026",
+     "b": "Camp",
+     "by": [
+      1073,
+      12
+     ],
+     "detail": "pane 'All gear sound (24 pieces at full durabi\u2026' overlaps pane 'Camp' by 1073x12px"
+    }
+   ],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "blacksmith",
+   "png": "docs/design/ui-audit/captures/iphone13mini/overlay-coach.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Repair",
+     "by": "covered"
+    },
+    {
+     "text": "5,000 G",
+     "by": "covered"
+    },
+    {
+     "text": "Iron Forge \u00b7 Apprentice 0/150 XP",
+     "by": "covered"
+    },
+    {
+     "text": "Repair",
+     "by": "covered"
+    },
+    {
+     "text": "Salvage",
+     "by": "covered"
+    },
+    {
+     "text": "All gear sound (24 pieces at full durabi\u2026",
+     "by": "covered"
+    },
+    {
+     "text": "Upgrade",
+     "by": "covered"
+    },
+    {
+     "text": "Salvage",
+     "by": "covered"
+    },
+    {
+     "text": "Each repair lowers the piece's max durab\u2026",
+     "by": "covered"
+    },
+    {
+     "text": "Repair only while camped or at a settlem\u2026",
+     "by": "covered"
+    },
+    {
+     "text": "Nothing needs repair yet",
+     "by": "covered"
+    },
+    {
+     "text": "Home",
+     "by": "covered"
+    },
+    {
+     "text": "Journey",
+     "by": "covered"
+    },
+    {
+     "text": "Heroes",
+     "by": "covered"
+    },
+    {
+     "text": "!",
+     "by": "covered"
+    },
+    {
+     "text": "Recruit",
+     "by": "covered"
+    },
+    {
+     "text": "Shop",
+     "by": "covered"
+    },
+    {
+     "text": "Note",
+     "by": "covered"
+    }
+   ],
+   "contrastSamples": 6,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "overlay-inspect": {
+   "deadSpace": [
+    {
+     "pane": "20",
+     "kind": "window",
+     "rect": [
+      23.0,
+      484.0,
+      1124.0,
+      263.0
+     ],
+     "fill": 0.59,
+     "detail": "window '20' is 59% filled (< 60%)"
+    }
+   ],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "20",
+     "b": "20",
+     "delta": 8,
+     "detail": "baselines of '20' and '20' differ by 8px"
+    },
+    {
+     "edge": "left",
+     "a": "Tank",
+     "b": "Taunts enemies onto itself and takes the\u2026",
+     "delta": 5,
+     "detail": "left edges of 'Tank' and 'Taunts enemies onto itself and takes the\u2026' differ by 5px"
+    },
+    {
+     "edge": "baseline",
+     "a": "damage.",
+     "b": "WIS",
+     "delta": 12,
+     "detail": "baselines of 'damage.' and 'WIS' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "damage.",
+     "b": "17",
+     "delta": 12,
+     "detail": "baselines of 'damage.' and '17' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "damage.",
+     "b": "18",
+     "delta": 12,
+     "detail": "baselines of 'damage.' and '18' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Keeps",
+     "b": "17",
+     "delta": 12,
+     "detail": "baselines of 'Keeps' and '17' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Keeps",
+     "b": "18",
+     "delta": 12,
+     "detail": "baselines of 'Keeps' and '18' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "your",
+     "b": "18",
+     "delta": 12,
+     "detail": "baselines of 'your' and '18' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "casters",
+     "b": "WIS",
+     "delta": 12,
+     "detail": "baselines of 'casters' and 'WIS' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "casters",
+     "b": "18",
+     "delta": 12,
+     "detail": "baselines of 'casters' and '18' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "safe",
+     "b": "WIS",
+     "delta": 12,
+     "detail": "baselines of 'safe' and 'WIS' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "safe",
+     "b": "17",
+     "delta": 12,
+     "detail": "baselines of 'safe' and '17' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "safe",
+     "b": "18",
+     "delta": 12,
+     "detail": "baselines of 'safe' and '18' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "from",
+     "b": "WIS",
+     "delta": 12,
+     "detail": "baselines of 'from' and 'WIS' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "from",
+     "b": "17",
+     "delta": 12,
+     "detail": "baselines of 'from' and '17' differ by 12px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Next: 4050 XP",
+     "b": "Taunt",
+     "by": [
+      584,
+      17
+     ],
+     "detail": "'Next: 4050 XP' overlaps 'Taunt' by 584x17px"
+    },
+    {
+     "kind": "text",
+     "a": "Skill points: 209",
+     "b": "Taunt",
+     "by": [
+      584,
+      41
+     ],
+     "detail": "'Skill points: 209' overlaps 'Taunt' by 584x41px"
+    },
+    {
+     "kind": "text",
+     "a": "Skill points: 209",
+     "b": "Skill \u00b7 recharges in 3 turns",
+     "by": [
+      584,
+      18
+     ],
+     "detail": "'Skill points: 209' overlaps 'Skill \u00b7 recharges in 3 turns' by 584x18px"
+    },
+    {
+     "kind": "text",
+     "a": "Base",
+     "b": "Skill \u00b7 recharges in 3 turns",
+     "by": [
+      116,
+      40
+     ],
+     "detail": "'Base' overlaps 'Skill \u00b7 recharges in 3 turns' by 116x40px"
+    },
+    {
+     "kind": "text",
+     "a": "Talents",
+     "b": "Skill \u00b7 recharges in 3 turns",
+     "by": [
+      149,
+      40
+     ],
+     "detail": "'Talents' overlaps 'Skill \u00b7 recharges in 3 turns' by 149x40px"
+    },
+    {
+     "kind": "text",
+     "a": "Gear",
+     "b": "Skill \u00b7 recharges in 3 turns",
+     "by": [
+      116,
+      40
+     ],
+     "detail": "'Gear' overlaps 'Skill \u00b7 recharges in 3 turns' by 116x40px"
+    },
+    {
+     "kind": "text",
+     "a": "Total",
+     "b": "Skill \u00b7 recharges in 3 turns",
+     "by": [
+      90,
+      40
+     ],
+     "detail": "'Total' overlaps 'Skill \u00b7 recharges in 3 turns' by 90x40px"
+    },
+    {
+     "kind": "text",
+     "a": "STR",
+     "b": "Taunting",
+     "by": [
+      83,
+      45
+     ],
+     "detail": "'STR' overlaps 'Taunting' by 83x45px"
+    },
+    {
+     "kind": "text",
+     "a": "STR",
+     "b": "taunting",
+     "by": [
+      83,
+      19
+     ],
+     "detail": "'STR' overlaps 'taunting' by 83x19px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "Taunting",
+     "by": [
+      52,
+      45
+     ],
+     "detail": "'17' overlaps 'Taunting' by 52x45px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "foes",
+     "by": [
+      34,
+      45
+     ],
+     "detail": "'17' overlaps 'foes' by 34x45px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "heroes,",
+     "by": [
+      102,
+      19
+     ],
+     "detail": "'17' overlaps 'heroes,' by 102x19px"
+    },
+    {
+     "kind": "text",
+     "a": "23",
+     "b": "less",
+     "by": [
+      64,
+      19
+     ],
+     "detail": "'23' overlaps 'less' by 64x19px"
+    },
+    {
+     "kind": "text",
+     "a": "VIT",
+     "b": "taunting",
+     "by": [
+      83,
+      31
+     ],
+     "detail": "'VIT' overlaps 'taunting' by 83x31px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "heroes,",
+     "by": [
+      102,
+      31
+     ],
+     "detail": "'17' overlaps 'heroes,' by 102x31px"
+    },
+    {
+     "kind": "text",
+     "a": "+24",
+     "b": "heroes,",
+     "by": [
+      35,
+      31
+     ],
+     "detail": "'+24' overlaps 'heroes,' by 35x31px"
+    },
+    {
+     "kind": "text",
+     "a": "+24",
+     "b": "takes",
+     "by": [
+      102,
+      31
+     ],
+     "detail": "'+24' overlaps 'takes' by 102x31px"
+    },
+    {
+     "kind": "text",
+     "a": "+14",
+     "b": "25%",
+     "by": [
+      87,
+      31
+     ],
+     "detail": "'+14' overlaps '25%' by 87x31px"
+    },
+    {
+     "kind": "text",
+     "a": "55",
+     "b": "less",
+     "by": [
+      64,
+      31
+     ],
+     "detail": "'55' overlaps 'less' by 64x31px"
+    },
+    {
+     "kind": "text",
+     "a": "AGI",
+     "b": "challenge:",
+     "by": [
+      83,
+      31
+     ],
+     "detail": "'AGI' overlaps 'challenge:' by 83x31px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "challenge:",
+     "by": [
+      29,
+      31
+     ],
+     "detail": "'17' overlaps 'challenge:' by 29x31px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "for",
+     "by": [
+      62,
+      31
+     ],
+     "detail": "'17' overlaps 'for' by 62x31px"
+    },
+    {
+     "kind": "text",
+     "a": "+10",
+     "b": "turns",
+     "by": [
+      35,
+      31
+     ],
+     "detail": "'+10' overlaps 'turns' by 35x31px"
+    },
+    {
+     "kind": "text",
+     "a": "+10",
+     "b": "every",
+     "by": [
+      69,
+      31
+     ],
+     "detail": "'+10' overlaps 'every' by 69x31px"
+    },
+    {
+     "kind": "text",
+     "a": "27",
+     "b": "every",
+     "by": [
+      32,
+      31
+     ],
+     "detail": "'27' overlaps 'every' by 32x31px"
+    },
+    {
+     "kind": "text",
+     "a": "SPD",
+     "b": "challenge:",
+     "by": [
+      83,
+      19
+     ],
+     "detail": "'SPD' overlaps 'challenge:' by 83x19px"
+    },
+    {
+     "kind": "text",
+     "a": "SPD",
+     "b": "can",
+     "by": [
+      68,
+      45
+     ],
+     "detail": "'SPD' overlaps 'can' by 68x45px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "challenge:",
+     "by": [
+      29,
+      19
+     ],
+     "detail": "'17' overlaps 'challenge:' by 29x19px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "for",
+     "by": [
+      62,
+      19
+     ],
+     "detail": "'17' overlaps 'for' by 62x19px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "reach",
+     "by": [
+      108,
+      45
+     ],
+     "detail": "'17' overlaps 'reach' by 108x45px"
+    },
+    {
+     "kind": "text",
+     "a": "+10",
+     "b": "turns",
+     "by": [
+      35,
+      19
+     ],
+     "detail": "'+10' overlaps 'turns' by 35x19px"
+    },
+    {
+     "kind": "text",
+     "a": "+10",
+     "b": "every",
+     "by": [
+      69,
+      19
+     ],
+     "detail": "'+10' overlaps 'every' by 69x19px"
+    },
+    {
+     "kind": "text",
+     "a": "+10",
+     "b": "must",
+     "by": [
+      24,
+      45
+     ],
+     "detail": "'+10' overlaps 'must' by 24x45px"
+    },
+    {
+     "kind": "text",
+     "a": "+10",
+     "b": "come",
+     "by": [
+      81,
+      45
+     ],
+     "detail": "'+10' overlaps 'come' by 81x45px"
+    },
+    {
+     "kind": "text",
+     "a": "27",
+     "b": "every",
+     "by": [
+      32,
+      19
+     ],
+     "detail": "'27' overlaps 'every' by 32x19px"
+    },
+    {
+     "kind": "text",
+     "a": "27",
+     "b": "come",
+     "by": [
+      12,
+      45
+     ],
+     "detail": "'27' overlaps 'come' by 12x45px"
+    },
+    {
+     "kind": "text",
+     "a": "27",
+     "b": "for",
+     "by": [
+      62,
+      45
+     ],
+     "detail": "'27' overlaps 'for' by 62x45px"
+    },
+    {
+     "kind": "text",
+     "a": "INT",
+     "b": "Taunting",
+     "by": [
+      50,
+      56
+     ],
+     "detail": "'INT' overlaps 'Taunting' by 50x56px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "you",
+     "by": [
+      30,
+      56
+     ],
+     "detail": "'17' overlaps 'you' by 30x56px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "less",
+     "by": [
+      41,
+      56
+     ],
+     "detail": "'17' overlaps 'less' by 41x56px"
+    },
+    {
+     "kind": "text",
+     "a": "WIS",
+     "b": "Keeps",
+     "by": [
+      64,
+      48
+     ],
+     "detail": "'WIS' overlaps 'Keeps' by 64x48px"
+    },
+    {
+     "kind": "text",
+     "a": "WIS",
+     "b": "blows.",
+     "by": [
+      79,
+      16
+     ],
+     "detail": "'WIS' overlaps 'blows.' by 79x16px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "your",
+     "by": [
+      74,
+      48
+     ],
+     "detail": "'17' overlaps 'your' by 74x48px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "casters",
+     "by": [
+      30,
+      48
+     ],
+     "detail": "'17' overlaps 'casters' by 30x48px"
+    },
+    {
+     "kind": "text",
+     "a": "17",
+     "b": "blows.",
+     "by": [
+      41,
+      16
+     ],
+     "detail": "'17' overlaps 'blows.' by 41x16px"
+    },
+    {
+     "kind": "text",
+     "a": "18",
+     "b": "from",
+     "by": [
+      35,
+      48
+     ],
+     "detail": "'18' overlaps 'from' by 35x48px"
+    },
+    {
+     "kind": "text",
+     "a": "LCK",
+     "b": "blows.",
+     "by": [
+      79,
+      34
+     ],
+     "detail": "'LCK' overlaps 'blows.' by 79x34px"
+    },
+    {
+     "kind": "text",
+     "a": "LCK",
+     "b": "\u2022 How it targets: No aim: it works on yo\u2026",
+     "by": [
+      83,
+      10
+     ],
+     "detail": "'LCK' overlaps '\u2022 How it targets: No aim: it works on yo\u2026' by 83x10px"
+    },
+    {
+     "kind": "text",
+     "a": "23",
+     "b": "blows.",
+     "by": [
+      41,
+      34
+     ],
+     "detail": "'23' overlaps 'blows.' by 41x34px"
+    },
+    {
+     "kind": "text",
+     "a": "23",
+     "b": "\u2022 How it targets: No aim: it works on yo\u2026",
+     "by": [
+      116,
+      10
+     ],
+     "detail": "'23' overlaps '\u2022 How it targets: No aim: it works on yo\u2026' by 116x10px"
+    },
+    {
+     "kind": "text",
+     "a": "24",
+     "b": "\u2022 How it targets: No aim: it works on yo\u2026",
+     "by": [
+      95,
+      10
+     ],
+     "detail": "'24' overlaps '\u2022 How it targets: No aim: it works on yo\u2026' by 95x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Trust",
+     "b": "\u2022 How it targets: No aim: it works on yo\u2026",
+     "by": [
+      802,
+      64
+     ],
+     "detail": "'Trust' overlaps '\u2022 How it targets: No aim: it works on yo\u2026' by 802x64px"
+    },
+    {
+     "kind": "pane",
+     "a": "Knight \u2014 a tank",
+     "b": "Taunt",
+     "by": [
+      858,
+      775
+     ],
+     "detail": "pane 'Knight \u2014 a tank' overlaps pane 'Taunt' by 858x775px"
+    },
+    {
+     "kind": "pane",
+     "a": "Knight \u2014 a tank",
+     "b": "Taunt",
+     "by": [
+      858,
+      758
+     ],
+     "detail": "pane 'Knight \u2014 a tank' overlaps pane 'Taunt' by 858x758px"
+    }
+   ],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "status",
+   "png": "docs/design/ui-audit/captures/iphone13mini/overlay-inspect.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Tier 0  \u00b7  0 / 100",
+     "by": "clipped"
+    },
+    {
+     "text": "Next: tier 1 at 10 Trust: +2% crit and +\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Bonds",
+     "by": "clipped"
+    },
+    {
+     "text": "No bonds yet. Heroes grow closer pinceri\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Gear",
+     "by": "clipped"
+    },
+    {
+     "text": "Weapon",
+     "by": "clipped"
+    },
+    {
+     "text": "Hunter's Bow  (100/100)",
+     "by": "clipped"
+    },
+    {
+     "text": "Head",
+     "by": "clipped"
+    },
+    {
+     "text": "Iron Helm  (100/100)",
+     "by": "clipped"
+    },
+    {
+     "text": "Torso",
+     "by": "clipped"
+    },
+    {
+     "text": "Chain Mail  (180/180)",
+     "by": "clipped"
+    },
+    {
+     "text": "Legs",
+     "by": "clipped"
+    },
+    {
+     "text": "Leather Leggings  (90/90)",
+     "by": "clipped"
+    },
+    {
+     "text": "Gloves",
+     "by": "clipped"
+    },
+    {
+     "text": "Leather Gloves  (85/85)",
+     "by": "clipped"
+    },
+    {
+     "text": "Boots",
+     "by": "clipped"
+    },
+    {
+     "text": "Gutterscrap Stompers  (115/115)",
+     "by": "clipped"
+    },
+    {
+     "text": "Necklace",
+     "by": "clipped"
+    },
+    {
+     "text": "Bone Amulet",
+     "by": "clipped"
+    },
+    {
+     "text": "Earring I",
+     "by": "clipped"
+    },
+    {
+     "text": "Feather Earring",
+     "by": "clipped"
+    },
+    {
+     "text": "Earring II",
+     "by": "clipped"
+    },
+    {
+     "text": "Feather Earring",
+     "by": "clipped"
+    },
+    {
+     "text": "Ring I",
+     "by": "clipped"
+    },
+    {
+     "text": "Iron Band",
+     "by": "clipped"
+    },
+    {
+     "text": "Ring II",
+     "by": "clipped"
+    },
+    {
+     "text": "Iron Band",
+     "by": "clipped"
+    },
+    {
+     "text": "Lore",
+     "by": "clipped"
+    },
+    {
+     "text": "Black plate armour with a long red tabar\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "The Knight swore to protect a Free Hold,\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Armor sets",
+     "by": "clipped"
+    },
+    {
+     "text": "Gutterscrap set  1/5",
+     "by": "clipped"
+    },
+    {
+     "text": "2 pieces: STR +1",
+     "by": "clipped"
+    },
+    {
+     "text": "5 pieces: STR +3, VIT +1, Regen 3/turn",
+     "by": "clipped"
+    },
+    {
+     "text": "Known abilities (4)",
+     "by": "clipped"
+    },
+    {
+     "text": "Taunt",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill",
+     "by": "clipped"
+    },
+    {
+     "text": "Judgment of Warding",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill",
+     "by": "clipped"
+    },
+    {
+     "text": "Knight's Oath",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill",
+     "by": "clipped"
+    },
+    {
+     "text": "Sacred Challenge",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill",
+     "by": "clipped"
+    },
+    {
+     "text": "Proficiencies",
+     "by": "clipped"
+    },
+    {
+     "text": "None yet \u2014 unlocked through Talents pass\u2026",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 132,
+   "minTextPt": 10.3,
+   "layoutProblems": []
+  },
+  "overlay-confirm": {
+   "deadSpace": [
+    {
+     "pane": "On the road \u00b7 400 Essence carried \u00b7 woun\u2026",
+     "kind": "window",
+     "rect": [
+      23.0,
+      575.0,
+      1100.0,
+      620.0
+     ],
+     "fill": 0.0,
+     "detail": "window 'On the road \u00b7 400 Essence carried \u00b7 woun\u2026' is 0% filled (< 60%)"
+    },
+    {
+     "pane": "Around the wagons",
+     "kind": "window",
+     "rect": [
+      23.0,
+      1401.0,
+      1100.0,
+      304.0
+     ],
+     "fill": 0.0,
+     "detail": "window 'Around the wagons' is 0% filled (< 60%)"
+    },
+    {
+     "pane": "Next",
+     "kind": "window",
+     "rect": [
+      23.0,
+      1937.0,
+      1100.0,
+      500.0
+     ],
+     "fill": 0.0,
+     "detail": "window 'Next' is 0% filled (< 60%)"
+    }
+   ],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "pane",
+     "a": "On the road \u00b7 400 Essence carried \u00b7 woun\u2026",
+     "b": "Next",
+     "by": [
+      1100,
+      345
+     ],
+     "detail": "pane 'On the road \u00b7 400 Essence carried \u00b7 woun\u2026' overlaps pane 'Next' by 1100x345px"
+    },
+    {
+     "kind": "pane",
+     "a": "On the road \u00b7 400 Essence carried \u00b7 woun\u2026",
+     "b": "Return to the title? Your progress is sa\u2026",
+     "by": [
+      891,
+      35
+     ],
+     "detail": "pane 'On the road \u00b7 400 Essence carried \u00b7 woun\u2026' overlaps pane 'Return to the title? Your progress is sa\u2026' by 891x35px"
+    },
+    {
+     "kind": "pane",
+     "a": "Around the wagons",
+     "b": "Return to the title? Your progress is sa\u2026",
+     "by": [
+      891,
+      30
+     ],
+     "detail": "pane 'Around the wagons' overlaps pane 'Return to the title? Your progress is sa\u2026' by 891x30px"
+    }
+   ],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "hub",
+   "png": "docs/design/ui-audit/captures/iphone13mini/overlay-confirm.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "5,000 G",
+     "by": "covered"
+    },
+    {
+     "text": "Lv 20",
+     "by": "covered"
+    },
+    {
+     "text": "Lv 20",
+     "by": "covered"
+    },
+    {
+     "text": "Lv 20",
+     "by": "covered"
+    },
+    {
+     "text": "Lv 20",
+     "by": "covered"
+    },
+    {
+     "text": "On the road \u00b7 400 Essence carried \u00b7 woun\u2026",
+     "by": "covered"
+    },
+    {
+     "text": "Set up camp",
+     "by": "covered"
+    },
+    {
+     "text": "No Camp Kit, so you can't set up camp ou\u2026",
+     "by": "covered"
+    },
+    {
+     "text": "Next meal: Camp Stew",
+     "by": "covered"
+    },
+    {
+     "text": "Objective",
+     "by": "covered"
+    },
+    {
+     "text": "The Arkgrave III",
+     "by": "covered"
+    },
+    {
+     "text": "Around the wagons",
+     "by": "covered"
+    },
+    {
+     "text": "\"I took vows at a Still once. Turns out \u2026",
+     "by": "covered"
+    },
+    {
+     "text": "\u2014 Sister Ilsabet, wagon medic",
+     "by": "covered"
+    },
+    {
+     "text": "Crucible",
+     "by": "covered"
+    },
+    {
+     "text": "Closed on the road",
+     "by": "covered"
+    },
+    {
+     "text": "Next",
+     "by": "covered"
+    },
+    {
+     "text": "The Arkgrave III",
+     "by": "covered"
+    },
+    {
+     "text": "Recommended Lv 17",
+     "by": "covered"
+    },
+    {
+     "text": "0:09:50 \u00b7 Cleared 32/80",
+     "by": "covered"
+    },
+    {
+     "text": "Journey",
+     "by": "clipped"
+    },
+    {
+     "text": "Craft",
+     "by": "clipped"
+    },
+    {
+     "text": "Journal",
+     "by": "clipped"
+    },
+    {
+     "text": "Home",
+     "by": "covered"
+    },
+    {
+     "text": "Journey",
+     "by": "covered"
+    },
+    {
+     "text": "Heroes",
+     "by": "covered"
+    },
+    {
+     "text": "!",
+     "by": "covered"
+    },
+    {
+     "text": "Recruit",
+     "by": "covered"
+    },
+    {
+     "text": "Shop",
+     "by": "covered"
+    },
+    {
+     "text": "Note",
+     "by": "covered"
+    }
+   ],
+   "contrastSamples": 4,
+   "minTextPt": 12.2,
+   "layoutProblems": []
+  },
+  "overlay-toast": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "On the road \u00b7 400 Essence carried \u00b7 woun\u2026",
+     "b": "No Camp Kit, so you can't set up camp ou\u2026",
+     "delta": 6,
+     "detail": "left edges of 'On the road \u00b7 400 Essence carried \u00b7 woun\u2026' and 'No Camp Kit, so you can't set up camp ou\u2026' differ by 6px"
+    },
+    {
+     "edge": "left",
+     "a": "No Camp Kit, so you can't set up camp ou\u2026",
+     "b": "Next meal: Camp Stew",
+     "delta": 4,
+     "detail": "left edges of 'No Camp Kit, so you can't set up camp ou\u2026' and 'Next meal: Camp Stew' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "pane",
+     "a": "On the road \u00b7 400 Essence carried \u00b7 woun\u2026",
+     "b": "Next",
+     "by": [
+      1100,
+      345
+     ],
+     "detail": "pane 'On the road \u00b7 400 Essence carried \u00b7 woun\u2026' overlaps pane 'Next' by 1100x345px"
+    }
+   ],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "hub",
+   "png": "docs/design/ui-audit/captures/iphone13mini/overlay-toast.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "5,000 G",
+     "ratio": 2.56,
+     "need": 4.5,
+     "fg": "#ffd959",
+     "bg": "#8c8a6e"
+    },
+    {
+     "text": "Lv 20",
+     "ratio": 2.47,
+     "need": 4.5,
+     "fg": "#ffd959",
+     "bg": "#8e8d70"
+    },
+    {
+     "text": "Lv 20",
+     "ratio": 2.47,
+     "need": 4.5,
+     "fg": "#ffd959",
+     "bg": "#8e8d70"
+    },
+    {
+     "text": "Lv 20",
+     "ratio": 2.5,
+     "need": 4.5,
+     "fg": "#ffd959",
+     "bg": "#8e8c70"
+    },
+    {
+     "text": "Lv 20",
+     "ratio": 2.5,
+     "need": 4.5,
+     "fg": "#ffd959",
+     "bg": "#8e8c70"
+    },
+    {
+     "text": "Note",
+     "ratio": 3.05,
+     "need": 4.5,
+     "fg": "#a5a4a9",
+     "bg": "#565454"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Next",
+     "by": "covered"
+    },
+    {
+     "text": "Journey",
+     "by": "clipped"
+    },
+    {
+     "text": "Craft",
+     "by": "clipped"
+    },
+    {
+     "text": "Journal",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 28,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "battle": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "battle",
+   "png": "docs/design/ui-audit/captures/iphone13mini/battle.png",
+   "overflow": [
+    {
+     "subject": "Cry a holy challenge: for two turns ever\u2026",
+     "detail": "wrapped text cut off (176>0)"
+    },
+    {
+     "subject": "Smite a foe with a judging blow that wei\u2026",
+     "detail": "wrapped text cut off (176>0)"
+    }
+   ],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Note",
+     "ratio": 4.42,
+     "need": 4.5,
+     "fg": "#94939e",
+     "bg": "#2f2d3d"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Scenario",
+     "by": "clipped"
+    },
+    {
+     "text": "Ask",
+     "by": "clipped"
+    },
+    {
+     "text": "Tap Info, then tap anything to read it",
+     "by": "clipped"
+    },
+    {
+     "text": "Move Knight to set up a trap, or open Ab\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Skills",
+     "by": "clipped"
+    },
+    {
+     "text": "Taunt",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 recharge 3 turns",
+     "by": "clipped"
+    },
+    {
+     "text": "Sacred Challenge",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 recharge 3 turns",
+     "by": "clipped"
+    },
+    {
+     "text": "Cry a holy challenge: for two turns ever\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "X-Potion",
+     "by": "clipped"
+    },
+    {
+     "text": "Item \u00b7 5/5 left",
+     "by": "clipped"
+    },
+    {
+     "text": "Knight's Oath",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 recharge 3 turns",
+     "by": "clipped"
+    },
+    {
+     "text": "Judgment of Warding",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 recharge 2 turns",
+     "by": "clipped"
+    },
+    {
+     "text": "Smite a foe with a judging blow that wei\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Knight",
+     "by": "clipped"
+    },
+    {
+     "text": "Tank",
+     "by": "clipped"
+    },
+    {
+     "text": "Lv 16",
+     "by": "clipped"
+    },
+    {
+     "text": "HEALTH",
+     "by": "clipped"
+    },
+    {
+     "text": "293/293",
+     "by": "clipped"
+    },
+    {
+     "text": "ESSENCE",
+     "by": "clipped"
+    },
+    {
+     "text": "STR 21  VIT 53  AGI 25  SPD 25 INT 15  W\u2026",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 9,
+   "minTextPt": 9.9,
+   "layoutProblems": [
+    "zero-size label 'Roar'",
+    "zero-size label 'a'",
+    "zero-size label 'challenge:'",
+    "zero-size label 'for'",
+    "zero-size label 'two'",
+    "zero-size label 'turns'",
+    "zero-size label 'every'",
+    "zero-size label 'enemy'",
+    "zero-size label 'that'",
+    "zero-size label 'can'",
+    "zero-size label 'reach'",
+    "zero-size label 'you'",
+    "zero-size label 'must'",
+    "zero-size label 'come'",
+    "zero-size label 'for'",
+    "zero-size label 'you'",
+    "zero-size label '('",
+    "zero-size label 'Taunting'",
+    "zero-size label '),'",
+    "zero-size label 'and'",
+    "zero-size label 'you'",
+    "zero-size label 'take'",
+    "zero-size label '25%'",
+    "zero-size label 'less'",
+    "zero-size label 'damage.'",
+    "zero-size label 'Keeps'",
+    "zero-size label 'your'",
+    "zero-size label 'casters'",
+    "zero-size label 'safe'",
+    "zero-size label 'from'",
+    "zero-size label 'staggering'",
+    "zero-size label 'blows.'",
+    "zero-size label 'Keeps'",
+    "zero-size label 'the'",
+    "zero-size label 'oath:'",
+    "zero-size label 'the'",
+    "zero-size label 'Knight'",
+    "zero-size label 'trades'",
+    "zero-size label 'places'",
+    "zero-size label 'with'",
+    "zero-size label 'a'",
+    "zero-size label 'comrade,'",
+    "zero-size label 'stepping'",
+    "zero-size label 'into'",
+    "zero-size label 'the'",
+    "zero-size label 'danger'",
+    "zero-size label 'they'",
+    "zero-size label 'stood'",
+    "zero-size label 'in,'",
+    "zero-size label 'and'",
+    "zero-size label 'shields'",
+    "zero-size label 'them'",
+    "zero-size label '('",
+    "zero-size label 'Ward'",
+    "zero-size label ').'"
+   ]
+  },
+  "battle-boss": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "The Captain",
+     "b": "Wave 1/1",
+     "delta": 7,
+     "detail": "baselines of 'The Captain' and 'Wave 1/1' differ by 7px"
+    },
+    {
+     "edge": "baseline",
+     "a": "The Captain",
+     "b": "500 G",
+     "delta": 7,
+     "detail": "baselines of 'The Captain' and '500 G' differ by 7px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "battle",
+   "png": "docs/design/ui-audit/captures/iphone13mini/battle-boss.png",
+   "overflow": [
+    {
+     "subject": "Move Knight to set up a trap, or open Ab\u2026",
+     "detail": "text overflows (908>717)"
+    },
+    {
+     "subject": "Cry a holy challenge: for two turns ever\u2026",
+     "detail": "wrapped text cut off (176>0)"
+    },
+    {
+     "subject": "Smite a foe with a judging blow that wei\u2026",
+     "detail": "wrapped text cut off (116>0)"
+    }
+   ],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "BOSS",
+     "ratio": 3.35,
+     "need": 4.5,
+     "fg": "#db66ff",
+     "bg": "#4d4154"
+    },
+    {
+     "text": "Note",
+     "ratio": 3.45,
+     "need": 4.5,
+     "fg": "#9b9fae",
+     "bg": "#40485f"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Scenario",
+     "by": "clipped"
+    },
+    {
+     "text": "Ask",
+     "by": "clipped"
+    },
+    {
+     "text": "Line up a hero on each side of a foe.",
+     "by": "clipped"
+    },
+    {
+     "text": "Move Knight to set up a trap, or open Ab\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Skills",
+     "by": "clipped"
+    },
+    {
+     "text": "Taunt",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 recharge 3 turns",
+     "by": "clipped"
+    },
+    {
+     "text": "Sacred Challenge",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 recharge 3 turns",
+     "by": "clipped"
+    },
+    {
+     "text": "Cry a holy challenge: for two turns ever\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "X-Potion",
+     "by": "clipped"
+    },
+    {
+     "text": "Item \u00b7 5/5 left",
+     "by": "clipped"
+    },
+    {
+     "text": "Knight's Oath",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 recharge 3 turns",
+     "by": "clipped"
+    },
+    {
+     "text": "Judgment of Warding",
+     "by": "clipped"
+    },
+    {
+     "text": "Skill \u00b7 recharge 2 turns",
+     "by": "clipped"
+    },
+    {
+     "text": "Smite a foe with a judging blow that wei\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Knight",
+     "by": "clipped"
+    },
+    {
+     "text": "Tank",
+     "by": "clipped"
+    },
+    {
+     "text": "Lv 3",
+     "by": "clipped"
+    },
+    {
+     "text": "HEALTH",
+     "by": "clipped"
+    },
+    {
+     "text": "185/185",
+     "by": "clipped"
+    },
+    {
+     "text": "ESSENCE",
+     "by": "clipped"
+    },
+    {
+     "text": "STR 11  VIT 34  AGI 16  SPD 13 INT 8  WI\u2026",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 10,
+   "minTextPt": 9.6,
+   "layoutProblems": [
+    "text overflows (908>717) 'Move Knight to set up a trap, or open Ab\u2026'",
+    "zero-size label 'Roar'",
+    "zero-size label 'a'",
+    "zero-size label 'challenge:'",
+    "zero-size label 'for'",
+    "zero-size label 'two'",
+    "zero-size label 'turns'",
+    "zero-size label 'every'",
+    "zero-size label 'enemy'",
+    "zero-size label 'that'",
+    "zero-size label 'can'",
+    "zero-size label 'reach'",
+    "zero-size label 'you'",
+    "zero-size label 'must'",
+    "zero-size label 'come'",
+    "zero-size label 'for'",
+    "zero-size label 'you'",
+    "zero-size label '('",
+    "zero-size label 'Taunting'",
+    "zero-size label '),'",
+    "zero-size label 'and'",
+    "zero-size label 'you'",
+    "zero-size label 'take'",
+    "zero-size label '25%'",
+    "zero-size label 'less'",
+    "zero-size label 'damage.'",
+    "zero-size label 'Keeps'",
+    "zero-size label 'your'",
+    "zero-size label 'casters'",
+    "zero-size label 'safe'",
+    "zero-size label 'from'",
+    "zero-size label 'staggering'",
+    "zero-size label 'blows.'",
+    "zero-size label 'Keeps'",
+    "zero-size label 'the'",
+    "zero-size label 'oath:'",
+    "zero-size label 'the'",
+    "zero-size label 'Knight'",
+    "zero-size label 'trades'",
+    "zero-size label 'places'",
+    "zero-size label 'with'",
+    "zero-size label 'a'",
+    "zero-size label 'comrade,'",
+    "zero-size label 'stepping'",
+    "zero-size label 'into'",
+    "zero-size label 'the'",
+    "zero-size label 'danger'",
+    "zero-size label 'they'",
+    "zero-size label 'stood'",
+    "zero-size label 'in,'",
+    "zero-size label 'and'",
+    "zero-size label 'shields'",
+    "zero-size label 'them'",
+    "zero-size label '('",
+    "zero-size label 'Ward'",
+    "zero-size label ').'"
+   ]
+  },
+  "region-list": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Walk on",
+     "b": "Back a space",
+     "delta": 4,
+     "detail": "baselines of 'Walk on' and 'Back a space' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "region",
+   "png": "docs/design/ui-audit/captures/iphone13mini/region-list.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Unexplored",
+     "ratio": 4.21,
+     "need": 4.5,
+     "fg": "#adafb6",
+     "bg": "#434756"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "The Sleeper's Vault",
+     "by": "clipped"
+    },
+    {
+     "text": "The Road to Tithe",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors I",
+     "by": "clipped"
+    },
+    {
+     "text": "Cleared",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "tithe",
+     "by": "clipped"
+    },
+    {
+     "text": "Town",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors II",
+     "by": "clipped"
+    },
+    {
+     "text": "Cleared",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "Beyond: The Reddenwood",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 24,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "camp": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Walk on",
+     "b": "Back a space",
+     "delta": 4,
+     "detail": "baselines of 'Walk on' and 'Back a space' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "region",
+   "png": "docs/design/ui-audit/captures/iphone13mini/camp.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Unexplored",
+     "ratio": 4.49,
+     "need": 4.5,
+     "fg": "#abacb4",
+     "bg": "#3e4150"
+    },
+    {
+     "text": "Unexplored",
+     "ratio": 4.08,
+     "need": 4.5,
+     "fg": "#aeb0b7",
+     "bg": "#454a59"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "The Sleeper's Vault",
+     "by": "clipped"
+    },
+    {
+     "text": "The Road to Tithe",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "Unexplored",
+     "by": "clipped"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "Beyond: The Reddenwood",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 23,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "skill-hex": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "talents",
+   "png": "docs/design/ui-audit/captures/iphone13mini/skill-hex.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 22,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "summon": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Vampire",
+     "b": "Featured: Vampire",
+     "delta": 4,
+     "detail": "left edges of 'Vampire' and 'Featured: Vampire' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "summon",
+   "png": "docs/design/ui-audit/captures/iphone13mini/summon.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 26,
+   "minTextPt": 10.3,
+   "layoutProblems": []
+  },
+  "caravan": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "layoutExact": true,
+   "landedOn": "caravan",
+   "png": "docs/design/ui-audit/captures/iphone13mini/caravan.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [
+    "Note",
+    "DEV"
+   ],
+   "homeIndicator": [],
+   "engineUnsafeArea": [
+    "Note",
+    "DEV"
+   ],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Scouts",
+     "by": "clipped"
+    },
+    {
+     "text": "Lv 0/1",
+     "by": "clipped"
+    },
+    {
+     "text": "Next: Journey shows each battle's foes",
+     "by": "clipped"
+    },
+    {
+     "text": "300 G",
+     "by": "clipped"
+    },
+    {
+     "text": "Enchanter's Wagon",
+     "by": "clipped"
+    },
+    {
+     "text": "Lv 1/2",
+     "by": "clipped"
+    },
+    {
+     "text": "Now: Armor enchants \u221220% gold",
+     "by": "clipped"
+    },
+    {
+     "text": "Next: Armor enchants \u221240% gold",
+     "by": "clipped"
+    },
+    {
+     "text": "350 G",
+     "by": "clipped"
+    },
+    {
+     "text": "Quartermaster's Ledger",
+     "by": "clipped"
+    },
+    {
+     "text": "Lv 1/2",
+     "by": "clipped"
+    },
+    {
+     "text": "Now: Salvage yields +25% materials",
+     "by": "clipped"
+    },
+    {
+     "text": "Next: Salvage yields +50% materials",
+     "by": "clipped"
+    },
+    {
+     "text": "1,100 G",
+     "by": "clipped"
+    },
+    {
+     "text": "Blacksmith's Forge",
+     "by": "clipped"
+    },
+    {
+     "text": "Lv 1/3",
+     "by": "clipped"
+    },
+    {
+     "text": "Now: Iron Forge: forge Rare gear",
+     "by": "clipped"
+    },
+    {
+     "text": "Next: Steel Forge: forge Epic gear",
+     "by": "clipped"
+    },
+    {
+     "text": "2,500 G",
+     "by": "clipped"
+    },
+    {
+     "text": "Alchemist's Still",
+     "by": "clipped"
+    },
+    {
+     "text": "Lv 1/2",
+     "by": "clipped"
+    },
+    {
+     "text": "Now: Glass Alembic: brew Uncommon remedi\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Next: Silver Alembic: brew Rare and fine\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "3,000 G",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 28,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  }
+ }
+}

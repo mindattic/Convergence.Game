@@ -1,14 +1,20 @@
 # iPhone retake (GG-T3573, 2026-12-19)
 
 Fresh captures after TapTarget.Margin and the scroll paging (GG-T2147/GG-T2155), on a Windows dev player built at 06:14
-from main at `026ce962`. Done so far: **iphone15pro** and **iphone16e** (60 screens each, pages included, 0 errors). The
-other six shapes (iphone13mini, iphone14plus, iphone15promax, iphone17pro, iphone17promax, iphoneair) are the split
-follow-up ticket. The older 41-screen tables below are kept for comparison.
+from main at `026ce962`. All eight in-target iPhone shapes, all on the same build: 60 screens each, pages included,
+0 errors (iphone15pro and iphone16e in GG-T3590; the other six in GG-T3589, including the first iphone13mini and
+iphone14plus captures). The older 41-screen tables below are kept for comparison.
 
 | device | shape | screens | errors | overflow | clipped | overlap | offStage | underCutout | topInset | homeIndicator | targetsUnder44pt | contrastFails | contrastUnderCutout | coveredText | deadSpace | misaligned | layoutOverlap | duplicates |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | iphone15pro | iphone-island-393 | 60 | 0 | 6 (3) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 118 (60) | 0 (0) | 0 (0) | 29 (15) | 0 (0) | 810 (24) | 28 (18) | 82 (18) | 67 (7) | 0 (0) |
 | iphone16e | iphone-notch-390 | 60 | 0 | 1 (1) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 118 (60) | 0 (0) | 0 (0) | 27 (16) | 0 (0) | 923 (25) | 29 (18) | 97 (20) | 65 (7) | 0 (0) |
+| iphone13mini | iphone-mini | 60 | 0 | 6 (3) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 118 (60) | 0 (0) | 0 (0) | 26 (14) | 0 (0) | 820 (24) | 26 (16) | 54 (21) | 66 (8) | 0 (0) |
+| iphone14plus | iphone-notch-428 | 60 | 0 | 1 (1) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 118 (60) | 0 (0) | 0 (0) | 30 (16) | 0 (0) | 890 (24) | 25 (16) | 34 (18) | 57 (8) | 0 (0) |
+| iphone15promax | iphone-island-430 | 60 | 0 | 1 (1) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 118 (60) | 0 (0) | 0 (0) | 29 (15) | 0 (0) | 899 (24) | 28 (18) | 50 (17) | 59 (7) | 0 (0) |
+| iphone17pro | iphone-402 | 60 | 0 | 1 (1) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 118 (60) | 0 (0) | 0 (0) | 31 (16) | 0 (0) | 903 (24) | 28 (18) | 110 (17) | 70 (7) | 0 (0) |
+| iphone17promax | iphone-440 | 60 | 0 | 1 (1) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 118 (60) | 0 (0) | 0 (0) | 28 (15) | 0 (0) | 889 (24) | 28 (18) | 32 (17) | 83 (8) | 0 (0) |
+| iphoneair | iphone-air | 60 | 0 | 5 (3) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 118 (60) | 0 (0) | 0 (0) | 27 (14) | 0 (0) | 796 (24) | 30 (20) | 60 (21) | 59 (7) | 0 (0) |
 
 What it says:
 
@@ -29,6 +35,19 @@ What it says:
 - **coveredText / deadSpace / misaligned / layoutOverlap** are new uilayout measures with no old numbers to compare.
   Spot checks show scroll rows clipped by their viewport, marquee lines wider than their box and the Inspect card over its
   host (intended); they need a per-rule review before they are treated as kit bugs.
+
+The other six shapes (GG-T3589) add no new kit finding:
+
+- **Same picture on every shape:** homeIndicator, targetsUnder44pt, underCutout, clipped, overlap and offStage are 0
+  everywhere; topInset is the same 118 dev-only `Note`/`DEV` hits on each. Overflow is the gallery's `Saved` everywhere,
+  plus the same hidden battle / battle-boss ability descriptions on the mini and the Air (no hint-line hit on the Air).
+- **Contrast:** the same set on all eight: hub `Lv 20` / `5,000 G` at 2.5-2.6 (fixed after this build by GG-T3587,
+  `b318d8a2`, which plates them), `BOSS` at 2.6-3.4, nameplate 4.3 and `Unexplored` 4.1-4.5 (fixed after this build
+  by GG-T3588, `ec5b3794`). Neither fix is in the 06:14 player, so these captures still show the old values.
+- **Not findings:** the equip list's dimmed `Gutterscrap Stompers` row (14 Plus, 15 Pro Max, 17 Pro) and the alchemy
+  header subtitle mid marquee blink, as above. The 17 Pro's hub `Journey` at 2.0 (#0c0c16 on #3f4353) is the primary
+  button half cut by the scroll viewport (clip 0.485, just under the 0.5 cutoff): the visible half is dark on light blue,
+  and the sampler reads the whole rect. That is a uiaudit bug, filed as GG-T3599.
 
 # iPhone baseline (GG-T2029)
 
