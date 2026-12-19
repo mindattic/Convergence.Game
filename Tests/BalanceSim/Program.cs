@@ -22,7 +22,7 @@ namespace Convergence.BalanceSim
     /// its own preset save as the demo starts them, and <c>--overrides</c> applies balance multipliers in memory
     /// (<see cref="SimOverrides"/>; the content files are never written).
     /// Usage: BalanceSim [--seed N] [--runs N] [--max-cycles N] [--content DIR] [--out DIR] [--profile casual|steady|greedy]
-    /// [--difficulty 0..10] [--storyline cdos|cdos-demo] [--overrides file.json]</summary>
+    /// [--difficulty 0..10] [--storyline cdos|cdos-demo] [--overrides file.json] [--casts file.tsv]</summary>
     public static class Program
     {
         /// <summary>Modelled play time (BALANCE_DATA.md 2, build <c>sim</c>: sim seconds are modelled), so <c>playSeconds</c>
@@ -45,6 +45,8 @@ namespace Convergence.BalanceSim
                 if (!IdMatch.Same(opts.StorylineId, ContentDb.FullGameId) && !IdMatch.Same(opts.StorylineId, PrologueStorylineId))
                     throw new ArgumentException($"--storyline must be {ContentDb.FullGameId} or {PrologueStorylineId}, not '{opts.StorylineId}'");
                 opts.Overrides = SimOverrides.Load(Arg(args, "--overrides"));
+                opts.Casts = Arg(args, "--casts");
+                if (opts.Casts != null) File.WriteAllText(opts.Casts, CastTally.Header + "\n");
             }
             catch (Exception e) when (e is ArgumentException || e is IOException || e is Newtonsoft.Json.JsonException)
             {
@@ -84,6 +86,8 @@ namespace Convergence.BalanceSim
             public int Difficulty = DifficultyTable.Default;
             public string StorylineId = ContentDb.FullGameId;
             public SimOverrides Overrides = new SimOverrides();
+            /// <summary>GG-T3622: <c>--casts file.tsv</c>, one line per battle of the skill and spell casts it saw (<see cref="CastTally"/>).</summary>
+            public string Casts;
             public bool Prologue => IdMatch.Same(StorylineId, PrologueStorylineId);
         }
 
@@ -238,7 +242,10 @@ namespace Convergence.BalanceSim
         {
             var c = run.C;
             var s = run.Save;
-            var st = BotRunner.Play(c, BattleFactory.Build(c, s, stageId, seed, run.Opts.Difficulty), new HeroBot(seed), maxActions);
+            var casts = run.Opts.Casts == null ? null : new CastTally();
+            var st = BotRunner.Play(c, BattleFactory.Build(c, s, stageId, seed, run.Opts.Difficulty), new HeroBot(seed), maxActions,
+                casts == null ? null : casts.Observe);
+            casts?.Write(run.Opts.Casts, stageId, maxActions < 3000, st);
             s.PlaySeconds += st.Results.PartyTurns * SecondsPerPartyTurn;
             return BattleFactory.Commit(c, s, st);
         }

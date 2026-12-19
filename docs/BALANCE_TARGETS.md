@@ -87,6 +87,35 @@ settlements, camp and story between them; menus left idle for more than 2 minute
 
 A lost Prologue battle retries at full HP (DEMO.md 4), so a chapter's minutes include its retries.
 
+## 4a. Ability casts per battle
+
+Abilities are used only a few times in a tough battle and are never spammable; 95% of play is sliding (RESOURCE_REWORK.md,
+GG-T3622). Counted **per hero**: a skill cast (its recharge emptied) plus a spell cast (its Life price paid). Per hero, not
+per party, because every limiter is per hero (a skill's own recharge, the caster's own Life), so a party of five would
+otherwise get five times the budget and the target would move with party size.
+
+| Battle | Casts per hero (median) | Worst hero | Why |
+|---|---|---|---|
+| Tough (boss, Guardian, a 3-5 min stage) | **2 to 4** | at most **6** | A few deliberate uses: decision 1's recharge gives P1 skills 2-3 uses in 180-240 s. |
+| Easy (a road ambush, under a minute) | **0 to 1** | at most **2** | A short fight is won by sliding; the opening half charge and one spell are the ceiling. |
+
+Measured with `BalanceSim --casts file.tsv` (one line per battle: battle seconds, hero and foe skill and spell casts, the
+busiest hero, the most-cast hero spell). HeroBot casts whenever a slot is ready and scores well, so it is the ceiling a
+player could reach, not the typical player.
+
+**Before tuning** (GG-T3622, seed 1, full game, steady, difficulty 10, abilities on, dials at RESOURCE_REWORK's plan):
+
+| Battle | Battles | Seconds | Party skills | Party spells | Per hero | Busiest hero (median / max) |
+|---|---|---|---|---|---|---|
+| Boss stage | 30 | 202 | 12.5 | 15.5 | 4.9 | 12 / 40 |
+| Other campaign stage | 54 | 213 | 11.5 | 13.5 | 4.5 | 11 / 23 |
+| Road battle (easy) | 67 | 31 | 0 | 3 | 0.8 | 3 / 11 |
+
+Skills sit near decision 1's arithmetic; spells are the overshoot: the busiest hero is a caster spending Life again and again
+(one Green Valley Guardian hero cast 18 times). Spells have no recharge, and Life comes back from pincers, hits taken and
+heals, so Life alone does not cap them. Tuning (the `core.recharge-*` and `core.spell-life-*` Feel Lab dials, LifeRules) and
+the spell spam fix follow in GG-T3622's split tasks.
+
 ## 5. Replays to keep level
 
 | Metric | Target | Why |
