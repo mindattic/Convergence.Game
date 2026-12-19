@@ -10633,7 +10633,7 @@
   "Description": "A poisoned blade at an [adjacent] foe: 8 poison damage and [Poison] that keeps eating at it. Made for big brutes; constructs shrug it off.",
   "Kind": "Skill",
   "Requires": {
-   "Strength": 3
+   "Agility": 3
   },
   "Cost": 0,
   "AbilityCurrencyCost": 1,
