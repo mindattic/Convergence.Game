@@ -54,6 +54,7 @@
     --space-8: 8px;
     --space-12: 12px; /* half of the 24-px target gap: two neighbours' margins add up to POL-C3 */
     --size-target: 132px; /* POL-C2 minimum tap target (44 pt) */
+    --size-button: 66px; /* GG-T3614: a button's drawn plate, half a target; Ui.KitButton's hit area bleeds back out to --size-target */
     --size-icon-inline: 32px; /* docs/ICONS.md roles: Size.IconInline, IconButton, Icon, IconNav */
     --size-icon-button: 48px;
     --size-icon: 64px;
@@ -162,25 +163,26 @@
 
 /* GG-T2144: the tap target is at least 48 dp on Android and 44 pt on iOS. A 132-px row is only 40 dp on a 360-dp Galaxy
    (the stage scales down on narrow logical widths), so Tokens.cs TapTarget puts one tap-target-N class on the UI root and
-   every --size-target row, button, tab and nav tab grows with it. The battle HUD rows keep 132 px (BIBLE 9.0). */
-.tap-target-132 { --size-target: 132px; }
-.tap-target-136 { --size-target: 136px; }
-.tap-target-140 { --size-target: 140px; }
-.tap-target-144 { --size-target: 144px; }
-.tap-target-148 { --size-target: 148px; }
-.tap-target-152 { --size-target: 152px; }
-.tap-target-156 { --size-target: 156px; }
-.tap-target-160 { --size-target: 160px; }
-.tap-target-164 { --size-target: 164px; }
-.tap-target-168 { --size-target: 168px; }
-.tap-target-172 { --size-target: 172px; }
-.tap-target-176 { --size-target: 176px; }
-.tap-target-180 { --size-target: 180px; }
-.tap-target-184 { --size-target: 184px; }
-.tap-target-188 { --size-target: 188px; }
-.tap-target-192 { --size-target: 192px; }
-.tap-target-196 { --size-target: 196px; }
-.tap-target-200 { --size-target: 200px; }
+   every --size-target row, button, tab and nav tab grows with it. The battle HUD rows keep 132 px (BIBLE 9.0).
+   GG-T3614: a .btn draws at --size-button (half), its hit area stays --size-target (Ui.KitButton). */
+.tap-target-132 { --size-target: 132px; --size-button: 66px; }
+.tap-target-136 { --size-target: 136px; --size-button: 68px; }
+.tap-target-140 { --size-target: 140px; --size-button: 70px; }
+.tap-target-144 { --size-target: 144px; --size-button: 72px; }
+.tap-target-148 { --size-target: 148px; --size-button: 74px; }
+.tap-target-152 { --size-target: 152px; --size-button: 76px; }
+.tap-target-156 { --size-target: 156px; --size-button: 78px; }
+.tap-target-160 { --size-target: 160px; --size-button: 80px; }
+.tap-target-164 { --size-target: 164px; --size-button: 82px; }
+.tap-target-168 { --size-target: 168px; --size-button: 84px; }
+.tap-target-172 { --size-target: 172px; --size-button: 86px; }
+.tap-target-176 { --size-target: 176px; --size-button: 88px; }
+.tap-target-180 { --size-target: 180px; --size-button: 90px; }
+.tap-target-184 { --size-target: 184px; --size-button: 92px; }
+.tap-target-188 { --size-target: 188px; --size-button: 94px; }
+.tap-target-192 { --size-target: 192px; --size-button: 96px; }
+.tap-target-196 { --size-target: 196px; --size-button: 98px; }
+.tap-target-200 { --size-target: 200px; --size-button: 100px; }
 
 /* Semantic type classes (POL-A1): all one size (GG-T770); a heading stands out by weight (the Heavy font role, applied in
    Ui.AddClasses) and colour, not size. */
@@ -316,13 +318,13 @@
 /* ── Buttons ─────────────────────────────────────────────────────────────── */
 /* Every button stands on a darker lip (the thick bottom border). Pressing sinks it onto the lip. */
 .btn {
-    min-height: var(--size-target);
-    min-width: var(--size-target);
-    padding: 0 var(--space-48);
+    min-height: var(--size-button);
+    min-width: var(--size-button);
+    padding: 0 var(--space-24);
     margin: var(--space-12);
     border-width: 4px;
-    border-bottom-width: 12px;
-    border-radius: var(--radius-16);
+    border-bottom-width: 6px;
+    border-radius: var(--radius-12);
     border-color: var(--color-frame);
     border-bottom-color: var(--color-btn-lip);
     background-color: var(--color-btn);
@@ -370,7 +372,7 @@
 }
 .pressable.is-pressed { scale: 0.95 0.95; translate: 0 6px; }
 .pressable.is-released { transition-duration: 0.14s; transition-timing-function: ease-out-back; }
-.btn.is-pressed { border-bottom-width: 4px; translate: 0 8px; background-color: var(--color-btn-pressed); }
+.btn.is-pressed { border-bottom-width: 2px; translate: 0 4px; background-color: var(--color-btn-pressed); }
 .btn--primary.is-pressed { background-color: var(--color-btn-primary-pressed); }
 .btn--danger.is-pressed { background-color: var(--color-btn-danger-pressed); }
 .menu-row.is-pressed { background-color: var(--color-press); translate: 4px 2px; scale: 0.985 0.985; }
@@ -380,8 +382,8 @@
    a second tap runs it. A card gains the inset well and 3-px frame (padding gives the border back); a button stays sunk
    onto its lip with a dark top edge. */
 .card.tap--selected { background-color: var(--color-well); border-width: 3px; border-color: var(--color-frame); border-top-color: var(--color-well-edge); padding: var(--space-16-framed); translate: 0 3px; scale: 0.985 0.985; }
-.btn.tap--selected { border-bottom-width: 4px; border-top-color: var(--color-well-edge); translate: 0 8px; }
-.btn--small.tap--selected { border-bottom-width: 3px; translate: 0 6px; }
+.btn.tap--selected { border-bottom-width: 2px; border-top-color: var(--color-well-edge); translate: 0 4px; }
+.btn--small.tap--selected { border-bottom-width: 2px; translate: 0 3px; }
 /* GG-T2084: a tappable thumbnail tile (Character select) selected by a first tap; three classes so it outranks a theme's .thumb frame. */
 .card-tap.thumb.tap--selected { border-width: 3px; border-color: var(--color-frame); border-top-color: var(--color-well-edge); translate: 0 3px; scale: 0.985 0.985; }
 /* The Main Menu's mana conduit under the wordmark (GG-T1350): a lit line with a pale core. */
@@ -396,12 +398,12 @@
 .title-continue { align-items: flex-start; background-color: var(--color-continue); border-width: 3px; border-color: var(--color-mana); }
 .slot { transition-property: scale, translate, opacity; transition-duration: 0.07s, 0.07s, 0.15s; }
 .slot.is-pressed { scale: 0.92 0.92; translate: 0 10px; }
-.btn--small { min-height: var(--size-target); font-size: var(--type-base); padding: 0 var(--space-24); border-bottom-width: 9px; }
+.btn--small { min-height: var(--size-button); font-size: var(--type-base); padding: 0 var(--space-16); border-bottom-width: 5px; }
 /* GG-T2162: disabled is a muted face that lost its lip (no elevation, the non-colour cue) with legible text at full opacity,
    4.5:1 or better in every theme; it outranks the variant, hover and small rules, so primary, danger, small and icon match. */
 .btn.btn--disabled { opacity: 1; border-color: var(--color-btn-disabled-rim); border-bottom-width: 4px; background-color: var(--color-btn-disabled); color: var(--color-btn-disabled-text); }
-.btn--small.is-pressed { border-bottom-width: 3px; translate: 0 6px; }
-.btn--icon { width: var(--size-target); padding: 0; }
+.btn--small.is-pressed { border-bottom-width: 2px; translate: 0 3px; }
+.btn--icon { width: var(--size-button); padding: 0; }
 
 /* ── Header bar ──────────────────────────────────────────────────────────── */
 .header {
@@ -421,7 +423,7 @@
 .header-gold { font-size: var(--type-base); color: var(--color-gold); -unity-text-align: middle-right; margin-right: var(--space-16); }
 /* GG-T1361: the header's currency strip: Gold, the Shards button (opens the Shard Store), Summon Tickets. */
 .header-currencies { flex-direction: row; align-items: center; flex-shrink: 0; }
-.header-currencies > Button { margin-right: var(--space-24); }
+.header-currencies > .btn { margin-right: var(--space-24); }
 .header-currencies > #header-gold { margin-right: 0; margin-left: var(--space-8); }
 /* GG-T3587: text laid straight on a screen's backdrop art (the hub's currency strip and party Lv captions) rides the same
    shade plate as the battle top bar's gold box (GG-T2402), so gold keeps 4.5:1 (8.6 on the audited road, 6.0 on white art under the Road tint). */
@@ -541,7 +543,7 @@
 /* Shared count stepper (GG-T1880): the value plain body text at least two digits wide, growing with Text size (GG-T495), between
    two equal square buttons (GG-T2419). On a menu row the buttons drop their vertical margin, so the row keeps the row height. */
 .stepper-value { min-width: 96px; flex-shrink: 0; -unity-text-align: middle-center; margin: 0 var(--space-8); }
-.stepper-btn { padding: 0; width: var(--size-target); }
+.stepper-btn { padding: 0; width: var(--size-button); }
 .menu-row > .stepper-btn { margin-top: 0; margin-bottom: 0; }
 .diamond-steps { flex-wrap: nowrap; padding: 0; }
 .diamond-step { flex-grow: 1; flex-shrink: 1; min-width: 0; padding: 0 var(--space-4); }
@@ -911,7 +913,7 @@
 /* Buttons keep a thin dark lip so the shared press feel still has something to sink onto. */
 .theme-dark .btn {
     border-width: 2px;
-    border-bottom-width: 7px;
+    border-bottom-width: 4px;
     border-radius: var(--radius-8);
     border-color: rgb(44, 44, 52);
     border-bottom-color: rgb(10, 10, 13);
@@ -923,11 +925,11 @@
 .theme-dark .btn--primary:hover { background-color: rgb(124, 166, 227); border-color: rgb(124, 166, 227); border-bottom-color: rgb(58, 94, 150); }
 .theme-dark .btn--danger { background-color: rgb(58, 24, 30); border-color: rgb(110, 42, 52); border-bottom-color: rgb(30, 10, 14); color: rgb(255, 160, 160); }
 .theme-dark .btn--danger:hover { background-color: rgb(78, 30, 38); border-color: rgb(140, 52, 64); border-bottom-color: rgb(30, 10, 14); }
-.theme-dark .btn.is-pressed { border-bottom-width: 2px; translate: 0 5px; background-color: rgb(28, 28, 34); }
+.theme-dark .btn.is-pressed { border-bottom-width: 2px; translate: 0 3px; background-color: rgb(28, 28, 34); }
 .theme-dark .btn--primary.is-pressed { background-color: rgb(70, 115, 180); }
 .theme-dark .btn--danger.is-pressed { background-color: rgb(44, 18, 22); }
-.theme-dark .btn--small { border-bottom-width: 5px; }
-.theme-dark .btn--small.is-pressed { border-bottom-width: 2px; translate: 0 3px; }
+.theme-dark .btn--small { border-bottom-width: 3px; }
+.theme-dark .btn--small.is-pressed { border-bottom-width: 2px; translate: 0 2px; }
 .theme-dark .btn.btn--disabled { border-color: rgb(60, 60, 70); border-bottom-width: 2px; background-color: rgb(30, 30, 36); color: rgb(160, 160, 166); }
 
 .theme-dark .role-badge { background-color: rgb(21, 21, 26); border-width: 2px; border-radius: var(--radius-6); }
@@ -987,7 +989,7 @@
 /* Buttons: a capsule with a fine pewter rim on a dark lip; the primary holds contained mana. */
 .theme-manapunk .btn {
     border-width: 2px;
-    border-bottom-width: 7px;
+    border-bottom-width: 4px;
     border-radius: var(--radius-8);
     border-color: rgb(96, 100, 111);
     border-bottom-color: rgb(14, 14, 24);
@@ -1000,11 +1002,11 @@
 .theme-manapunk .btn--primary:hover { background-color: rgb(140, 164, 214); border-color: rgb(200, 196, 230); border-bottom-color: rgb(65, 56, 111); }
 .theme-manapunk .btn--danger { background-color: rgb(60, 26, 38); border-color: rgb(150, 54, 89); border-bottom-color: rgb(30, 12, 18); color: rgb(255, 176, 184); }
 .theme-manapunk .btn--danger:hover { background-color: rgb(80, 32, 48); border-color: rgb(193, 112, 140); border-bottom-color: rgb(30, 12, 18); }
-.theme-manapunk .btn.is-pressed { border-bottom-width: 2px; translate: 0 5px; background-color: rgb(30, 29, 48); }
+.theme-manapunk .btn.is-pressed { border-bottom-width: 2px; translate: 0 3px; background-color: rgb(30, 29, 48); }
 .theme-manapunk .btn--primary.is-pressed { background-color: rgb(84, 99, 170); }
 .theme-manapunk .btn--danger.is-pressed { background-color: rgb(44, 18, 28); }
-.theme-manapunk .btn--small { border-bottom-width: 5px; }
-.theme-manapunk .btn--small.is-pressed { border-bottom-width: 2px; translate: 0 3px; }
+.theme-manapunk .btn--small { border-bottom-width: 3px; }
+.theme-manapunk .btn--small.is-pressed { border-bottom-width: 2px; translate: 0 2px; }
 .theme-manapunk .btn.btn--disabled { border-color: rgb(52, 54, 63); border-bottom-width: 2px; background-color: rgb(30, 29, 46); color: rgb(164, 163, 188); }
 
 .theme-manapunk .role-badge { background-color: rgb(12, 12, 22); border-width: 2px; border-radius: var(--radius-6); }
@@ -1086,7 +1088,7 @@
 /* GG-T1466 (§9.2.2): the Commander's orders in the card head beside Ask; the head wraps them under the name on a narrow phone. */
 .commander-card__head { flex-wrap: wrap; }
 .orders-row { flex-direction: row; align-items: center; margin-left: var(--space-8); }
-.order-btn { width: var(--size-target); padding: 0; margin-right: var(--space-4); }
+.order-btn { width: var(--size-target); min-height: var(--size-target); padding: 0; margin-right: var(--space-4); }
 .order-btn--aiming { border-color: var(--color-gold); background-color: var(--color-card-selected); }
 .order-pips { flex-direction: row; align-items: center; margin-left: var(--space-4); }
 .order-pip { width: 16px; height: 16px; margin-right: var(--space-4); border-radius: 8px; border-width: 2px; border-color: var(--color-pip-rim); background-color: var(--color-well); }

@@ -144,6 +144,8 @@ namespace Convergence.App.Automation
                 var rFull = full;
                 // GG-T2161: a pressed or selected control scales itself down (.is-pressed 0.95); that is a look, not a smaller target.
                 if (e.layout.width >= 1 && e.layout.height >= 1) { float sl = LayoutScale(e) * k; rFull = new Rect(full.x, full.y, e.layout.width * sl, e.layout.height * sl); }
+                // GG-T3614: a kit button draws at half a target; its tap area is the full target around it (KitButton).
+                if (e is KitButton) rFull = KitButton.HitArea(rFull, LayoutScale(e) * k);
                 string subj = TargetName(e);
                 // GG-T655: the same pixel-snap tolerance as the gaps (GG-T284): a Size.Target (132) control drawn at a
                 // non-integer scale reads 130-131 design px, which isn't a smaller target. Every listed failure was that.

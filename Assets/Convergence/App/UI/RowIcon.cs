@@ -220,10 +220,10 @@ namespace Convergence.App
         public const float HamburgerFrac = 0.6f;
 
         /// <summary>The icon-only hamburger menu button (GG-T1910): the <see cref="RowKind.Hamburger"/> glyph at
-        /// <see cref="HamburgerFrac"/> of the target, named <c>menu</c>.</summary>
+        /// <see cref="HamburgerFrac"/> of the button, named <c>menu</c>.</summary>
         public static Button HamburgerButton(Action onClick, VisualElement parent)
         {
-            var b = Ui.IconButton(RowKind.Hamburger, onClick, parent, Size.Target * HamburgerFrac, "btn--small");
+            var b = Ui.IconButton(RowKind.Hamburger, onClick, parent, Size.Button * HamburgerFrac, "btn--small");
             b.name = "menu";
             return b;
         }

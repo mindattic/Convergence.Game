@@ -714,8 +714,9 @@ namespace Convergence.App
         // GG-T673: the mana trails a mote leaves on its way to the spell bars. TrailSwing/TrailLift bound the bezier control
         // point's random sideways and upward offset.
         public const float TrailSpark = 22, TrailSwing = 120, TrailLift = 160;
-        // Controls and table columns (POL-C2: a tap target is at least 132×132)
-        public const float Plate = 92, Target = 132, Cell = 170, Slot = 196, Card = 300,
+        // Controls and table columns (POL-C2: a tap target is at least 132×132). GG-T3614: a button draws at Button, half
+        // a target; its hit area bleeds back out to the target (Ui.KitButton).
+        public const float Plate = 92, Target = 132, Button = 66, Cell = 170, Slot = 196, Card = 300,
             ColumnS = 70, Column = 90, ColumnL = 100, Label = 180;
         /// <summary>A multi-line paste box (a save transfer code).</summary>
         public const float CodeBox = 360;
@@ -750,6 +751,9 @@ namespace Convergence.App
         public const float PadY = Space.S16, PadX = Space.S24;
         /// <summary>A menu row's height: one tap target (POL-C2), at least 48 dp / 44 pt on this screen (GG-T2144).</summary>
         public static float Row => TapTarget.Current;
+        /// <summary>GG-T3614 (owner 2026-12-19: "all buttons should be smaller buttons"): a button's drawn height, half a
+        /// <see cref="Row"/> (USS <c>--size-button</c>); its tap area stays one <see cref="Row"/> (<see cref="KitButton"/>).</summary>
+        public static float Button => TapTarget.Current / 2f;
         /// <summary>Where a row's label starts inside it (the row's 8-px padding): a row's note and a section header line
         /// up with it. No cursor gutter on any platform (GG-T1923, GG-T2763).</summary>
         public static float Indent => Space.S8;

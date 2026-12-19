@@ -135,7 +135,7 @@ namespace Convergence.App
         /// <see cref="ConfirmTap"/>): for a button that runs an action with no confirm step of its own.</summary>
         public static Button Button(string text, Action onClick, string classes = null, VisualElement parent = null, bool confirmTap = false)
         {
-            var b = new Button { text = text };
+            var b = new KitButton { text = text };
             void Run() { GameApp.I?.Audio?.Sfx(confirmTap ? "ui.confirm" : "ui.click"); onClick?.Invoke(); }
             b.clickable.clickedWithEventInfo += evt =>
             {
@@ -1436,6 +1436,27 @@ namespace Convergence.App
             float radius = r.size.magnitude * 0.5f + 2f;
             float sweep = 360f * shown;
             Shapes.Pie(ctx.painter2D, r.center, radius, Shade, -90f + (360f - sweep), sweep);
+        }
+    }
+
+    /// <summary>GG-T3614 (owner 2026-12-19: "all these big square buttons need to be half the height ... all buttons should
+    /// be smaller buttons"): a kit button draws at <see cref="Kit.Button"/>, half a tap target, but takes taps over a full
+    /// <see cref="Kit.Row"/> centred on it (44 pt / 48 dp, POL-C2), the way GlossaryText bleeds a term's hit area. Picking
+    /// and the click both ask <see cref="ContainsPoint"/>; a clipping parent (a scroll viewport) still cuts the bleed.</summary>
+    public sealed class KitButton : Button
+    {
+        public override bool ContainsPoint(Vector2 localPoint)
+        {
+            var r = new Rect(Vector2.zero, layout.size);
+            float t = TapTarget.Current, dx = Mathf.Max(0f, (t - r.width) / 2f), dy = Mathf.Max(0f, (t - r.height) / 2f);
+            return localPoint.x >= r.xMin - dx && localPoint.x <= r.xMax + dx && localPoint.y >= r.yMin - dy && localPoint.y <= r.yMax + dy;
+        }
+
+        /// <summary>The hit area in the same space as <paramref name="drawn"/>, the button's own drawn rect (POL-C2 measures this).</summary>
+        public static Rect HitArea(Rect drawn, float scale)
+        {
+            float t = TapTarget.Current * scale, w = Mathf.Max(drawn.width, t), h = Mathf.Max(drawn.height, t);
+            return new Rect(drawn.center.x - w / 2f, drawn.center.y - h / 2f, w, h);
         }
     }
 }
