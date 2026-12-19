@@ -33,7 +33,7 @@ sys.path.insert(0, TOOLS)
 BASELINE = os.path.join(ROOT, "docs", "polish", "baseline.json")
 DIMENSIONS = {"A": "Type", "B": "Color", "C": "Layout and touch", "D": "Information and feedback",
               "E": "Motion and VFX", "F": "Audio", "G": "Balance and pacing", "H": "Art cohesion"}
-SCREENS = ["hub", "stages", "items", "status", "equip", "abilities", "talents", "respec", "party", "shop", "blacksmith",
+SCREENS = ["hub", "stages", "items", "status", "equip", "abilities", "party", "shop", "blacksmith",
            "alchemist", "enchantress", "talk", "summon", "mercenaries", "bounties", "quests", "crucible", "bestiary",
            "settings", "credits"]
 

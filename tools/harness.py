@@ -729,7 +729,7 @@ def sweep(run="sweep", theme=None):
         print(call("setting", key="menutheme", value=theme))
     time.sleep(1)
     report = {}
-    for screen in ["hub", "stages", "items", "status", "equip", "abilities", "talents", "respec", "party", "shop", "blacksmith",
+    for screen in ["hub", "stages", "items", "status", "equip", "abilities", "party", "shop", "blacksmith",
                    "alchemist", "enchantress", "talk", "summon", "bounties", "crucible", "bestiary", "settings", "credits",
                    "caravan", "mercenaries", "quests", "windows", "newgame", "profiles", "diamonds"]:  # GG-T454: every menu; GG-T455 the Diamond Store
         _step(f"sweep-{screen}")
@@ -3309,7 +3309,7 @@ def firstskill(run="firstskill"):
     elif not call("names", prefix="camp-tip-ring"):
         fails.append("training tip has no ring: guided Learn button not found")
     if not call("names", prefix="guided-lesson"):
-        fails.append("Abilities didn't open on Board with the guided lesson")
+        fails.append("Abilities didn't open with the guided lesson")
     texts = " ".join(str(t) for t in call("texts"))
     if "Tap Learn" not in texts:
         fails.append("tip doesn't ring Learn")
@@ -3324,10 +3324,7 @@ def firstskill(run="firstskill"):
         fails.append(f"the skill isn't on the {fk['hero']}'s bar: {after.get('bars')}")
     if after["Gold"] != gold:
         fails.append(f"the first skill cost gold ({gold} -> {after['Gold']})")
-    if fk:  # GG-T1096: Learn buys the planned hex node free: the hero owns it and its skill points are untouched
-        node = f"{fk['q']},{fk['r']}"
-        if node not in after.get("hexNodes", {}).get(fk["hero"], []):
-            fails.append(f"the {fk['hero']} doesn't own the board node {node}: {after.get('hexNodes', {}).get(fk['hero'])}")
+    if fk:  # the first skill is free: the hero's skill points are untouched
         sp0, sp1 = camp.get("skillPoints", {}).get(fk["hero"]), after.get("skillPoints", {}).get(fk["hero"])
         if sp0 != sp1:
             fails.append(f"the first skill spent the {fk['hero']}'s skill points ({sp0} -> {sp1})")

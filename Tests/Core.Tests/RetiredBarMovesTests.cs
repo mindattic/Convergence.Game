@@ -17,9 +17,8 @@ namespace Convergence.Tests
             var h = s.Hero(classId) ?? Progression.NewHero(c, classId);
             if (!s.Roster.Contains(h)) s.Roster.Add(h);
             var def = c.Class(classId);
-            var board = HeroBoard.BoardAbilities(c, h);
             var retired = c.Abilities.Values.First(a => (a.Kind == AbilityKind.Skill || a.Kind == AbilityKind.Spell)
-                                                        && !def.Abilities.Contains(a.Id) && !board.Contains(a.Id)).Id;
+                                                        && !def.Abilities.Contains(a.Id)).Id;
             return (s, h, retired);
         }
 

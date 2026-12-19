@@ -39,7 +39,7 @@ namespace Convergence.App
     /// <summary>
     /// The Hero screen (GG-T435, §25.0): Camp's single <b>Heroes</b> row in place of Status, Equip, Abilities, Talents and
     /// Party. Tabs <b>Status | Equip | Abilities | Party</b> over a roster strip (the party first and marked), then the tab's
-    /// own body. Abilities keeps its sub-tabs and gains <b>Talents</b> (the skill trees with the per-hero Respec). The old
+    /// own body. Abilities keeps its sub-tabs. The old
     /// screen classes are thin wrappers that open this screen on their tab, so every place that pushed one still works.
     /// </summary>
     public class HeroScreen : HubPage
@@ -58,9 +58,6 @@ namespace Convergence.App
             tabs = new HeroTab[] { new StatusTab(), new EquipTab(), new AbilitiesTab(abilitiesSubTab), new PartyTab() };
             foreach (var t in tabs) t.Host = this;
         }
-
-        /// <summary>This hero's skill hexagon page with the route to <paramref name="next"/> preselected (GG-T1404, GG-T2851).</summary>
-        public static GameScreen Learn(string heroId, NextAbility.Pick next) => new SkillHexScreen(heroId, next?.Node);
 
         private HeroTab Active => tabs[tab];
         internal HeroSave Hero => S.HeroOrFirst(HeroId);
@@ -141,7 +138,6 @@ namespace Convergence.App
                 lv.style.backgroundColor = Palette.Ink;
                 Ui.Margin(lv, left: Space.S8);
                 Ui.TapTip(lv, "level", acts: true); // GG-T2788: the card's tap picks the hero, so the badge tips on a long-press
-                if (NextAbility.Ready(C, S, id)) Ui.TapTip(RowIcon.Badge(thumb, RowKind.New), "new-ability", acts: true);
                 var name = Ui.Caption(C.ClassName(id), card, inParty ? "t-heavy" : "t-heavy dim");
                 Ui.Margin(name, top: Space.S8);
                 name.style.alignSelf = Align.Stretch;

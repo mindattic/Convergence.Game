@@ -182,11 +182,10 @@ namespace Convergence.App.Automation
                         firstEnchant = ArmorEnchanting.First(c, s) is var fe && fe != null ? new { enchant = fe.Enchant.Id, row = fe.Target.RowName, piece = fe.Target.Item.Id, hero = fe.Target.Hero.ClassId, ready = fe.Ready } : null,
                         enchants = ArmorEnchanting.Pieces(c, s).Where(t => t.Piece.Enchant != null).ToDictionary(t => t.RowName, t => t.Piece.Enchant),
                         // GG-T180: onboarding step 7, the guided first skill, and each party hero's battle bar.
-                        // GG-T1096: the guided first skill is an ability node on the skill hexagon (q/r = Training.Plan.Node).
-                        firstSkill = Training.First(c, s) is var fk && fk != null ? new { skill = fk.Skill.Id, hero = fk.Hero.ClassId, slot = fk.Slot, q = fk.Node.Q, r = fk.Node.R, join = fk.Join } : null,
+                        firstSkill = Training.First(c, s) is var fk && fk != null ? new { skill = fk.Skill.Id, hero = fk.Hero.ClassId, slot = fk.Slot } : null,
                         onboarded = s.Flags.Contains(Training.FirstSkillFlag),
                         bars = s.Party.Select(s.Hero).Where(h => h != null).ToDictionary(h => h.ClassId, h => h.Bar.ToList()),
-                        // GG-T1096: each roster hero's unspent skill points and owned hex nodes ("q,r", SkillHexProgress.Key).
+                        // GG-T1096: each roster hero's unspent skill points and owned hex nodes ("q,r"; the board is cut, GG-T3635 drops both).
                         skillPoints = s.Roster.Where(h => h != null).ToDictionary(h => h.ClassId, h => h.SkillPoints),
                         hexNodes = s.Roster.Where(h => h != null).ToDictionary(h => h.ClassId, h => (h.HexNodes ?? new List<string>()).ToList()),
                         bounty = new { hunting = s.Bounty.Taken.ToList(), slain = s.Bounty.Slain.ToList(), claimed = s.Bounty.Claimed.Count, offers = Bounties.Offers(c, s).Select(b => b.Id).ToList() }, // GG-T431

@@ -43,8 +43,6 @@ namespace Convergence.App.Automation
                 case "status": screen = new StatusScreen(hero); break;
                 case "equip": screen = new EquipScreen(hero); break;
                 case "abilities": screen = new AbilitiesScreen(hero); break;
-                case "talents": screen = new SkillHexScreen(hero); break; // GG-T2851: the skill hexagon page
-                case "respec": screen = new RespecScreen(); break;
                 case "party": screen = new PartyScreen(); break;
                 case "shop": screen = new ShopScreen(); break;
                 case "merchant": screen = new MerchantPage(); break; // GG-T2223
@@ -177,7 +175,7 @@ namespace Convergence.App.Automation
         private static void PreviewInspect(GameApp app, GameScreen host, string hero)
         {
             var h = app.Save.Hero(hero);
-            var ability = h == null ? null : Convergence.Meta.HeroBoard.OwnedAbilities(app.Content, h).Select(app.Content.TryAbility).FirstOrDefault(x => x != null)
+            var ability = h == null ? null : h.Known.Select(app.Content.TryAbility).FirstOrDefault(x => x != null)
                 ?? app.Content.Abilities.Values.FirstOrDefault();
             if (ability == null) return;
             var block = host.Root.Q("status-known-abilities");

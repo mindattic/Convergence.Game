@@ -161,22 +161,6 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void The_board_frees_the_merged_nodes_and_resigns_the_black_ninja()
-        {
-            var hex = Real.SkillHex;
-            Assert.That(hex, Is.Not.Null);
-            Assert.That(hex.Nodes.Where(n => n.Ability != null && Merged.ContainsKey(n.Ability)), Is.Empty);
-            foreach (var id in new[] { "ninja_fang", "ninja_edge" })
-                Assert.That(hex.Nodes.Count(n => n.Kind == SkillHexNodeKind.Ability && n.Ability == id), Is.EqualTo(1), id);
-            var h = hex.Heroes.Single(x => x.Class == "blackninja");
-            Assert.That(h.Signature, Is.EqualTo("blackninja_smoke_vanish"));
-            var node = hex.Nodes.Single(n => n.Kind == SkillHexNodeKind.Ability && n.Ability == h.Signature);
-            Assert.That(h.Start.Any(c => c[0] == node.Q && c[1] == node.R), Is.True, "Start holds the signature");
-            Assert.That(Real.Classes.Values.Where(c => c.Id != "blackninja" && c.Abilities.Contains(h.Signature)), Is.Empty);
-            Assert.That(ContentLoader.Validate(Real).Where(p => p.StartsWith("skillhex")), Is.Empty);
-        }
-
-        [Test]
         public void Variant_rows_are_validated()
         {
             var db = Mini();

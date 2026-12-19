@@ -29,7 +29,6 @@ namespace Convergence.App
                 case BlacksmithScreen _: case BlacksmithPage _: case AlchemistScreen _: case AlchemistPage _:
                 case AetheristScreen _: case AetheristPage _: case EnchantressScreen _: case EnchantressPage _:
                     return StorySystem.Forge;
-                case SkillHexScreen _: return StorySystem.SkillHex;
                 case SummonScreen _: case SummonHistoryScreen _: case MercenaryScreen _: return StorySystem.Summon;
                 case CampGroupScreen _: return StorySystem.Camp;
                 case StageSelectScreen _: case CrucibleScreen _: case CaravanScreen _: case BountyScreen _:

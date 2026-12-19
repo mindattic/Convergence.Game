@@ -1,7 +1,7 @@
 """Fails if any sound cue or music track the code references has no bundled file (no silent events),
 an ability, item or status has no pixel icon, or an art asset breaks the art standard outright
 (docs/POLISH.md section H). Softer art-standard misses are printed as warnings and scored by tools/polish.py.
-Ability icons must also be unique: no shared SVG, no byte-identical PNG, none missing for a skill-hex ability (GG-T2870).
+Ability icons must also be unique: no shared SVG, no byte-identical PNG (GG-T2870).
 Needs Pillow: run it as `py -3.12 tools/check_assets.py` (the python -I 3.13 has no Pillow)."""
 import glob, hashlib, json, os, re, sys
 
@@ -117,14 +117,10 @@ def art_findings():
 
 
 def ability_icon_uniqueness():
-    """GG-T2870: every ability reads as its own silhouette. Fails when a skillhex.json ability (a node's Ability or a
-    hero's Signature) has no AbilityIcons PNG, when two tools/icons.json "ability" entries share an SVG ref, or when
-    two AbilityIcons PNGs are byte-identical. No allowlist: give the newcomer its own game-icons.net SVG."""
+    """GG-T2870: every ability reads as its own silhouette. Fails when two tools/icons.json "ability" entries share an
+    SVG ref, or when two AbilityIcons PNGs are byte-identical (a missing PNG is main's abilities.json check). No
+    allowlist: give the newcomer its own game-icons.net SVG."""
     out = []
-    hexd = json.load(open(os.path.join(RESD, "Content", "skillhex.json"), encoding="utf-8-sig"))
-    hex_ids = {n["Ability"] for n in hexd["Nodes"] if n.get("Ability")} | {h["Signature"] for h in hexd["Heroes"] if h.get("Signature")}
-    out += [f"icon:AbilityIcons/{asset_names.of(i)} for skillhex ability {i} (run Convergence.Studio/tools/make_icons.py)"
-            for i in sorted(hex_ids) if not os.path.exists(os.path.join(RESD, "AbilityIcons", asset_names.of(i) + ".png"))]
     by_svg = {}
     for aid, spec in json.load(open(os.path.join(ROOT, "tools", "icons.json"), encoding="utf-8"))["ability"].items():
         by_svg.setdefault(spec[0], []).append(aid)

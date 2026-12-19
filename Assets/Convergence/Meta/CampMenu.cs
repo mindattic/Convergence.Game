@@ -89,16 +89,14 @@ namespace Convergence.Meta
 
             int partyPoints = s.Party.Select(s.Hero).Where(h => h != null).Sum(h => h.SkillPoints);
             bool training = Training.Step(s);
-            string heroesValue = training ? c.Ui("camp/value/train") : NextAbility.ReadyInParty(c, s) ? c.Ui("camp/value/ability-ready") : partyPoints > 0 ? c.Ui("camp/value/points", ("n", partyPoints)) : "";
+            string heroesValue = training ? c.Ui("camp/value/train") : partyPoints > 0 ? c.Ui("camp/value/points", ("n", partyPoints)) : "";
             Add(Heroes, c.Ui("camp/tile/heroes"), CampGroup.Heroes, value: heroesValue, badge: training || partyPoints > 0);
             if (CampUnlocks.NpcOpen(s, CampNpcs.Innkeeper))
             {
                 // GG-T1786: the Inn row is camp rest (CampRestService), free: the party eats a meal from Food if it can and
-                // sleeps to morning. On the road it reads "Set up camp" (resting makes camp first); the respec waits for camp.
-                bool camped = !TravelRules.OnTheRoad(s);
+                // sleeps to morning. On the road it reads "Set up camp" (resting makes camp first).
                 bool hurt = s.Roster.Any(h => Convergence.Meta.Inn.MissingHp(c, s, h) > 0);
                 Add(Inn, c.Ui("camp/tile/rest"), CampGroup.Heroes, value: RestValue(c, s), badge: hurt, npc: CampNpcs.Innkeeper);
-                if (Features.InnRespecRow && camped) Add(Respec, c.Ui("camp/tile/respec"), CampGroup.Heroes, npc: CampNpcs.Innkeeper);
             }
             else Keeper(Inn, c.Ui("camp/tile/inn"), CampGroup.Heroes, CampNpcs.Innkeeper);
 

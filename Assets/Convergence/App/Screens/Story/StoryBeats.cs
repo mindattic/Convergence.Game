@@ -500,7 +500,7 @@ namespace Convergence.App
             return beat == null ? then() : Play(beat, () => Scenes(trigger, then, backdrop, drill), backdrop);
         }
 
-        /// <summary>GG-T2373: the Learn step opens Heroes > Abilities > Board on the Barbarian, whose guided lesson offers
+        /// <summary>GG-T2373: the Learn step opens Heroes > Abilities on the Barbarian, whose guided lesson offers
         /// Sunder free (<see cref="Training.First"/>), and a lesson boxes its Learn button (<see cref="Training.Teach"/>);
         /// then <paramref name="next"/>. With lessons off (or nothing to teach) Sunder is simply granted.</summary>
         private static GameScreen LearnSunder(Func<GameScreen> next)
@@ -515,7 +515,7 @@ namespace Convergence.App
                 return next();
             }
             CampTips.MarkSeen(s, Training.TipStation); // this lesson is the training tip
-            var screen = new SkillHexScreen(plan.Hero.ClassId); // GG-T2851: the guided lesson heads the skill hexagon page
+            var screen = new AbilitiesScreen(plan.Hero.ClassId); // GG-T3634: the guided lesson heads the Abilities tab
             string hero = app.Content.ClassName(plan.Hero.ClassId);
             bool Learned() => app.Save != s || s.Hero(Training.LearnHero)?.Known.Contains(Training.LearnSkill) == true;
             CoachWhenShown(screen, s, () => new CoachLesson

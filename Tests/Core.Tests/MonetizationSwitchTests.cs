@@ -40,7 +40,7 @@ namespace Convergence.Tests
         public void EnableAll_never_turns_monetization_on()
         {
             bool enchanter = Features.Enchanter, taming = Features.Taming, crucible = Features.Crucible, bounties = Features.Bounties,
-                caravan = Features.Caravan, looks = Features.LookPresets, inn = Features.InnRespecRow;
+                caravan = Features.Caravan, looks = Features.LookPresets;
             try
             {
                 Features.Monetized = false;
@@ -50,7 +50,7 @@ namespace Convergence.Tests
             finally
             {
                 Features.Enchanter = enchanter; Features.Taming = taming; Features.Crucible = crucible; Features.Bounties = bounties;
-                Features.Caravan = caravan; Features.LookPresets = looks; Features.InnRespecRow = inn;
+                Features.Caravan = caravan; Features.LookPresets = looks;
             }
         }
 

@@ -238,8 +238,7 @@ namespace Convergence.Meta
         /// <summary>GG-T3569: the ability roster (docs/ABILITY_ROSTER.md, applied by GG-T3512..GG-T3518) cuts each class's
         /// Skill/Spell actives in classes.json down to its four, so a saved hero's bar can still hold a move its class no
         /// longer has. Data-driven, no retired list: a bar ability (never an item) stays when content still has it and it is
-        /// not a Skill or Spell, one of the class's <see cref="ClassDef.Abilities"/>, or taught by a skill board node the
-        /// hero owns (<see cref="HeroBoard.BoardAbilities"/>: a bought node, or the Start path). Anything else leaves the bar,
+        /// not a Skill or Spell, or one of the class's <see cref="ClassDef.Abilities"/>. Anything else leaves the bar,
         /// and each slot it emptied takes the next class <see cref="ClassDef.DefaultLoadout"/> ability that is not on the bar
         /// yet (learned if it wasn't), so a hero never loses a slot to a move it can't have. Known is left as it is and so are
         /// empty slots, item slots and the slot count: <see cref="FitLoadouts"/> (GG-T3520) runs next. Tamed
@@ -254,7 +253,6 @@ namespace Convergence.Meta
                 if (def == null || def.Team != Team.Hero) continue;
                 try
                 {
-                    List<string> board = null;
                     var emptied = new List<int>();
                     for (int i = 0; i < h.Bar.Count; i++)
                     {
@@ -262,7 +260,6 @@ namespace Convergence.Meta
                         if (string.IsNullOrEmpty(id) || id.StartsWith("item:", StringComparison.Ordinal)) continue;
                         var a = c.TryAbility(id);
                         if (a != null && ((a.Kind != AbilityKind.Skill && a.Kind != AbilityKind.Spell) || def.Abilities.Contains(id))) continue;
-                        if (a != null && (board ??= HeroBoard.BoardAbilities(c, h)).Contains(id)) continue;
                         h.Bar[i] = null;
                         emptied.Add(i);
                     }

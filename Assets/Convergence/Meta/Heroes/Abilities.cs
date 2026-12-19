@@ -130,8 +130,7 @@ namespace Convergence.Meta
         /// <summary>GG-T592 (§25.6.5): is <paramref name="a"/> waived from its <see cref="AbilityDef.Requires"/> for this hero?
         /// A hero's own kit moves are (what its class was built to do: a fresh Red Mage is never locked out of its own
         /// Fireball), and so is the guided first skill
-        /// (GG-T180) — GG-T1086: no longer, it is taught on the skill board by <see cref="Training.Teach"/>, and dropping it
-        /// spares the Learn tab a Training.First route search per row.</summary>
+        /// (GG-T180) — GG-T1086: no longer, it is taught by <see cref="Training.Teach"/>.</summary>
         public static bool RequiresWaived(ContentDb c, SaveData s, HeroSave h, AbilityDef a) => IsKitMove(c, h, a);
 
         /// <summary>GG-T592: the stats this hero falls short on for <paramref name="a"/> (a display hint only, GG-T1031), measured against
@@ -155,7 +154,7 @@ namespace Convergence.Meta
                 return c.TryItem(entry.Substring(5)) is ItemDef used && used.Type == ItemType.Consumable
                     ? new AbilityGrant { AbilityId = used.OnUseAbility, ItemId = used.Id, Source = AbilitySource.Consumable } : null;
             var def = c.TryClass(h.ClassId);
-            if (HeroBoard.BoardAbilities(c, h).Contains(entry) || Progression.KitAbilities(c, def).Contains(entry))
+            if (Progression.KitAbilities(c, def).Contains(entry))
                 return new AbilityGrant { AbilityId = entry, Source = AbilitySource.SkillBoard };
             if (h.Known.Contains(entry))
             {
@@ -206,7 +205,7 @@ namespace Convergence.Meta
                     var item = c.TryItem(entry.Substring(5));
                     if (item == null || item.Type != ItemType.Consumable) return Result.Fail(c.Ui("result/not-usable-in-battle"));
                 }
-                else if (!HeroBoard.OwnsAbility(c, h, entry)) return Result.Fail(c.Ui("result/not-learned")); // known, or on an owned board node (GG-T1043)
+                else if (!h.Known.Contains(entry)) return Result.Fail(c.Ui("result/not-learned"));
                 int dup = h.Bar.IndexOf(entry);
                 if (dup >= 0 && dup != slot) h.Bar[dup] = null;
             }

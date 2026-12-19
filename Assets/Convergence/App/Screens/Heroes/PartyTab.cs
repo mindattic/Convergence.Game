@@ -57,7 +57,7 @@ namespace Convergence.App
             Ui.Caption(UiText.Get("party/hp", ("n", u.MaxHp)), hpLine);
             TrueWoundUi.Pip(hpLine, C, h, u.MaxHp); // GG-T2748 (§34.7): the wound pip, its own tap (not the card's)
             GlossaryText.Create(Glossary.LimitTerms(C.Class(h.ClassId).Card, linked), "kit-text dim", col);
-            if (active) PartyBoards.Row(C, S, h, col); // GG-T1891: the bar and a tap-through to the board, in place of the mini boards
+            if (active) PartyBoards.Row(C, S, h, col); // GG-T1891: the bar, in place of the mini boards
             card.AddToClassList("card-tap");
             Ui.Tappable(card, () => Done(Party.Toggle(C, S, h.ClassId)), "ui.confirm", confirmTap: true);
         }

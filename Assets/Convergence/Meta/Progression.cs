@@ -87,10 +87,8 @@ namespace Convergence.Meta
             // GG-T532: every hero who joins (new game, story, summon, Diamond draw, wanderer, freed guest, mercenary, quest)
             // waits for the player's female/male pick; the app asks at its next quiet moment (VariantPicker).
             var h = new HeroSave { ClassId = def.Id, VariantPending = true };
-            // GG-T1032: a class on the skill hexagon joins on its Start path (its stat and passive nodes; GG-T3520: the board
-            // teaches no actives). GG-T3520: a new hero knows the roster actives of its level, the first at join, and its bar
-            // follows the class default loadout, an active only once known.
-            SkillHexProgress.Join(c, h);
+            // GG-T3520: a new hero knows the roster actives of its level, the first at join, and its bar follows the class
+            // default loadout, an active only once known.
             Abilities.PadBar(h);
             for (int i = 0; i < def.DefaultLoadout.Count && i < MaxBarSlots; i++)
                 if (def.DefaultLoadout[i] is string entry && entry.StartsWith("item:")) h.Bar[i] = entry;

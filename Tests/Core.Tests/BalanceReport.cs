@@ -122,7 +122,7 @@ namespace Convergence.Tests
             var total = new Dictionary<string, Row>();
             ledger = new Dictionary<string, int>(); ledgerBank = new Dictionary<string, int>();
             mainLedger = new Dictionary<string, int>(); themeLedger = new Dictionary<string, Dictionary<string, int>>();
-            int finishedRuns = 0, recruits = 0, bountiesClaimed = 0, bountySp = 0, roster = 0, spSpent = 0, spBanked = 0;
+            int finishedRuns = 0, recruits = 0, bountiesClaimed = 0, bountySp = 0, roster = 0, spBanked = 0;
             const int seeds = 4;
             var party = FiveStart.Take(startingHeroes).ToList();
             for (int seed = 1; seed <= seeds; seed++)
@@ -132,12 +132,6 @@ namespace Convergence.Tests
                 roster += save.Roster.Count;
                 bountiesClaimed += save.Bounty.Claimed.Count;
                 bountySp += Bounties.SkillPointsClaimed(Real, save); // GG-T134: skill points paid each party hero
-                // GG-T54: the skill-point sink — what the camp routine put into trees vs. what's still banked at the end.
-                {
-                    var hexBoard = SkillHexProgress.Board(Real); // SP actually paid: owned nodes outside the free class Start path
-                    spSpent += save.Roster.Sum(h => hexBoard == null ? 0
-                        : SkillHexProgress.Owned(h).Nodes.Where(pt => !hexBoard.StartOf(h.ClassId).Contains(pt)).Sum(hexBoard.Price));
-                }
                 spBanked += save.Roster.Sum(h => h.SkillPoints);
                 if (finished) finishedRuns++;
                 foreach (var kv in rows)
@@ -147,7 +141,7 @@ namespace Convergence.Tests
                 }
             }
             var sb = new StringBuilder();
-            sb.AppendLine($"=== {label} bot (randomness {randomness}) — campaign finished {finishedRuns}/{seeds} — summon recruits {recruits}, roster at the end {roster / (float)seeds:F1}, bounties claimed {bountiesClaimed} (+{bountySp / (float)seeds:F1} SP each per run), roster SP spent {spSpent / (float)seeds:F1} / banked {spBanked / (float)seeds:F1} per run ===");
+            sb.AppendLine($"=== {label} bot (randomness {randomness}) — campaign finished {finishedRuns}/{seeds} — summon recruits {recruits}, roster at the end {roster / (float)seeds:F1}, bounties claimed {bountiesClaimed} (+{bountySp / (float)seeds:F1} SP each per run), roster SP banked {spBanked / (float)seeds:F1} per run ===");
             sb.AppendLine("stage                  win%   actions   hp-left%");
             foreach (var kv in total)
                 sb.AppendLine($"{kv.Key,-22} {100 * kv.Value.Wins / kv.Value.Runs,4}%   {kv.Value.Actions / (float)kv.Value.Runs,7:F1}   {kv.Value.HpPct / kv.Value.Runs,6}%");
@@ -164,8 +158,6 @@ namespace Convergence.Tests
             // progression. GG-T431: bots skip the Bounty Board (hunts are the player's own), so no bounty is claimed.
             Assert.That(bountiesClaimed, Is.Zero, "the camp routine never works the bounty board");
             if (manageCamp && !story && startingHeroes < Progression.MaxPartySize) Assert.That(recruits > 0, Is.True, "the camp routine never recruited into an open party slot");
-            // GG-T54: a managed campaign actually spends the skill points it earns.
-            if (manageCamp && finishedRuns > 0) Assert.That(spSpent > 0, Is.True, "the camp routine never spent a skill point over a played-out campaign");
         }
 
         /// <summary>GG-T540: the economy instrument behind <c>tools/polish.py --balance</c>. Plays the managed-camp rows

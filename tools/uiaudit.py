@@ -45,13 +45,12 @@ SCENARIO_SCREENS = [
     ("battle-boss", "first-boss"),
     ("region-list", "region-list"),
     ("camp", "greenvalley-start"),
-    ("skill-hex", "skill-hex"),
     ("summon", "summon"),
     ("caravan", "caravan"),
 ]
 # The state "screen" each scenario capture must land on: Camp is the Hub screen; GG-T2952: the region-list preset lands
 # on the region's list (RegionTravelScreen, id "region") in place of the retired overworld capture.
-LANDS_ON = {"battle": "battle", "battle-boss": "battle", "region-list": "region", "camp": "hub", "skill-hex": "talents",
+LANDS_ON = {"battle": "battle", "battle-boss": "battle", "region-list": "region", "camp": "hub",
             "overlay-dialogue": "dialogue", "overlay-dialogue-vendor": "dialogue", "overlay-dialogue-beat": "dialogue",
             "overlay-coach": "blacksmith", "overlay-inspect": "status", "overlay-confirm": "hub", "overlay-toast": "hub"}
 # GG-T2150: the overlay goto targets and the element each must show in the shot (GG-T2231: a hero's, a vendor's and a

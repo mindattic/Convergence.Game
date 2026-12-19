@@ -130,11 +130,7 @@ namespace Convergence.Meta
             foreach (var r in Tomes.AutoTeach(c, s)) Note(r);
             Phase("loot");
 
-            // Spend banked skill points on the skill hexagon (GG-T1047, replacing the GG-T54 talent-tree spend): each hero
-            // heads for the ability the party most lacks by its cheapest route, before filling the bar, so a freshly
-            // owned ability can take a dead slot on this same visit. Seeded off the rng without drawing from it.
-            log.AddRange(BoardBot.Spend(c, s, BoardBot.SeedFor(s, rng)));
-            // GG-T1058: per-level stat points retired (stats come from the skill hexagon), so there is no stat spend here any more.
+            // GG-T3634: the skill hexagon is cut, so there are no skill points to spend and no stat spend here.
 
             // Fill the ability bar (GG-T100) before the discretionary gear pass, so a full gear shopping list
             // can't starve it every visit.
@@ -355,9 +351,7 @@ namespace Convergence.Meta
             }
         }
 
-        /// <summary>Text in a camp log line that records learning an ability (GG-T1077: a skill hexagon ability node
-        /// <see cref="BoardBot.Spend"/> bought, "Cleric learned Rejuvenate for 2 SP on the skill hexagon");
-        /// the Test Mode check looks for it.</summary>
+        /// <summary>Text in a camp log line that records learning an ability; the Test Mode check looks for it.</summary>
         public const string LearnedMarker = " learned ";
 
         /// <summary>The cheap shop potion the routine stocks and parks in a bar slot when it has nothing better.</summary>
@@ -372,13 +366,9 @@ namespace Convergence.Meta
             return false;
         }
 
-        /// <summary>Text in a camp log line that records a skill purchase ("Paladin spent 1 SP on Smite (skill hexagon)").</summary>
-        public const string TalentMarker = BoardBot.Marker;
-
         /// <summary>For every party hero, put something useful in each dead bar slot — and upgrade a slot
-        /// holding only the stopgap potion: an owned but unslotted ability first (<see cref="HeroBoard.OwnedAbilities"/>:
-        /// known, or on an owned skill hexagon node), else (dead slots only) the stopgap potion if any is stocked.
-        /// GG-T1077: the routine no longer buys abilities with gold; <see cref="BoardBot.Spend"/> buys ability nodes.</summary>
+        /// holding only the stopgap potion: a known but unslotted ability first (<see cref="HeroSave.Known"/>), else (dead slots
+        /// only) the stopgap potion if any is stocked.</summary>
         private static void FillBars(ContentDb c, SaveData s, List<string> log)
         {
             int unlocked = System.Math.Min(Progression.UnlockedSlots(s), Progression.MaxBarSlots);
@@ -394,7 +384,7 @@ namespace Convergence.Meta
                     bool dead = IsDeadSlot(s, h.Bar[i]);
                     if (!dead && h.Bar[i] != stopgap) continue;
                     // Only an ability usable from the bar: a tree-granted passive (GG-T54) works from Known and would waste a slot.
-                    string entry = HeroBoard.OwnedAbilities(c, h).FirstOrDefault(k => !h.Bar.Contains(k) && c.TryAbility(k) is AbilityDef ka && AbilitySources.IsHeroUsable(ka));
+                    string entry = h.Known.FirstOrDefault(k => !h.Bar.Contains(k) && c.TryAbility(k) is AbilityDef ka && AbilitySources.IsHeroUsable(ka));
                     if (entry == null && dead && s.Count(StopgapPotion) > 0 && !h.Bar.Contains(stopgap)) entry = stopgap;
                     if (entry == null) continue;
                     var assigned = Abilities.Assign(c, s, h, i, entry);

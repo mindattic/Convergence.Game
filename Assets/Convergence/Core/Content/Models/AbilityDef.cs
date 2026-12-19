@@ -212,10 +212,10 @@ namespace Convergence.Core.Content
     public sealed class AbilityDef
     {
         public string Id;
-        /// <summary>GG-T2968: the stat this ability's power scales with (VIT/STR/AGI/SPD/WIS/INT): its Skill Hex home corner,
-        /// set at load by <see cref="SkillHexContent.AssignPowerStats"/>, never read from abilities.json. Null for an ability
-        /// off the board or at its centre; <see cref="Rules.Formulas.CasterPower"/> then falls back to STR for Physical, INT else.</summary>
-        [Newtonsoft.Json.JsonIgnore] public string PowerStat;
+        /// <summary>GG-T2968: the stat this ability's power scales with (VIT/STR/AGI/SPD/WIS/INT), set in abilities.json
+        /// (GG-T3634: written from the cut Skill Hex's home corners). Null: <see cref="Rules.Formulas.CasterPower"/> falls
+        /// back to STR for Physical, INT else.</summary>
+        public string PowerStat;
         public string Name;
         public string Description;
         public AbilityKind Kind;

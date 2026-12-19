@@ -152,13 +152,6 @@ namespace Convergence.App
                 Coach.Run(EquipLesson(GameApp.I.Content, s, h, slot, item));
                 return;
             }
-            // GG-T1045: the first time a party hero holds a skill point, walk Heroes > Abilities > the hero > Board.
-            if (Coach.Pending(s, BoardLesson) && BoardPlan(s) is HeroSave earner && CampTipOverlay.Find("camp-heroes") != null)
-            {
-                Codex.Unlock(s, CodexKinds.Keyword, BoardKeyword);
-                Coach.Run(BoardLessonFor(GameApp.I.Content, earner));
-                return;
-            }
             // GG-T926: once a stage is cleared and the Codex holds an unread entry, one lesson points at its row.
             if (Coach.Pending(s, CodexLesson) && s.ClearedStages != null && s.ClearedStages.Count > 0
                 && Codex.UnreadCount(GameApp.I.Content, s) > 0 && CampTipOverlay.Find("camp-codex") != null)
@@ -289,38 +282,6 @@ namespace Convergence.App
             {
                 new CoachStep { Caption = UiText.Get("coach/tap", ("name", name)), Element = () => CampTipOverlay.Find("camp-" + id), Done = OnGroup },
                 new CoachStep { Caption = UiText.Get("coach/tap", ("name", Label(row))), Element = () => OnGroup() ? CampTipOverlay.Find(row) : null },
-            };
-        }
-
-        /// <summary>GG-T1045: the Skill Board lesson's id (its save flag is "lesson:hub-board") and its Codex keyword entry.</summary>
-        public const string BoardLesson = "hub-board", BoardKeyword = "skill_board";
-
-        /// <summary>GG-T1045: the first party hero with a skill point to spend, or null.</summary>
-        public static HeroSave BoardPlan(SaveData s) =>
-            s?.Party?.Select(s.Hero).FirstOrDefault(h => h != null && h.SkillPoints > 0);
-
-        private static CoachLesson BoardLessonFor(ContentDb c, HeroSave h)
-        {
-            string hero = c.ClassName(h.ClassId);
-            string id = h.ClassId;
-            bool OnAbilities() => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "abilities" || GameApp.I.Router.Current is SkillHexScreen;
-            return new CoachLesson
-            {
-                Id = BoardLesson, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/board/title"),
-                Text = UiText.Get("camp-coach/board/text", ("hero", hero)),
-                Image = "Tutorial/" + BoardLesson,
-                Steps = new List<CoachStep>
-                {
-                    new CoachStep { Caption = UiText.Get("camp-coach/tap-heroes"), Element = () => CampTipOverlay.Find("camp-heroes"),
-                        Done = () => GameApp.I.Router.Current is HeroScreen },
-                    new CoachStep { Caption = UiText.Get("camp-coach/tap-abilities"), Element = () => CampTipOverlay.Find("tab-abilities"), Done = OnAbilities },
-                    new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero)), Element = () => CampTipOverlay.Find("hero-pick-" + id),
-                        Done = () => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "abilities" && hs.HeroId == id || GameApp.I.Router.Current is SkillHexScreen sx && sx.HeroId == id },
-                    new CoachStep { Caption = UiText.Get("camp-coach/tap-skill-hex"), Element = () => CampTipOverlay.Find("abilities-skillhex"),
-                        Done = () => GameApp.I.Router.Current is SkillHexScreen },
-                    new CoachStep { Caption = UiText.Get("camp-coach/board/node"),
-                        Element = () => CampTipOverlay.Find("hex-board"), Info = true },
-                },
             };
         }
 

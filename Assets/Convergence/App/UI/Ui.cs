@@ -362,7 +362,7 @@ namespace Convergence.App
             switch (above)
             {
                 case StageSelectScreen _: case StageConfirmScreen _: case RegionTravelScreen _: return CampMenu.Campaign;
-                case HeroScreen _: case SkillHexScreen _: case ItemsScreen _: case RespecScreen _: return CampMenu.Heroes; // Status, Abilities, Party; the bag and the respec are the hero's own gear and talents
+                case HeroScreen _: case ItemsScreen _: return CampMenu.Heroes; // Status, Abilities, Party; the bag is the hero's own gear
                 case SummonScreen _: case SummonHistoryScreen _: case MercenaryScreen _: return CampMenu.Summon;
                 case ShopHubScreen _: case MerchantPage _: case ShopScreen _: case DiamondStoreScreen _: case SeasonPassScreen _: return CampMenu.Shop;
                 default: return NavBadges.Home;
@@ -402,7 +402,6 @@ namespace Convergence.App
                 case CampMenu.Shop: // GG-T2746: the Merchant trades at camp; on the road the Shop tab opens the Shop hub
                     return CampUnlocks.NpcOpen(s, CampNpcs.Merchant) && !TravelRules.OnTheRoad(s) ? new MerchantPage() : (GameScreen)new ShopHubScreen();
                 case CampMenu.Diamonds: return new DiamondStoreScreen();
-                case CampMenu.Respec: return new RespecScreen();
                 case CampMenu.Mercenaries: return new MercenaryScreen();
                 case CampMenu.Items: return new ItemsScreen();
                 case CampMenu.Blacksmith: return new BlacksmithPage(); // GG-T2224

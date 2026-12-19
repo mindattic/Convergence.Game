@@ -19,7 +19,6 @@ namespace Convergence.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Cmp1");
             var hero = s.Hero(s.Party[0]);
-            SkillHexProgress.Join(c, hero); // board nodes the old copy dropped
             hero.TrueWounds = 1;
             var armor = c.Items.Values.First(i => i.Slot == EquipmentSlot.Torso && Equipment.ProficiencyGate(c, hero, i) == null);
             s.AddItem(armor.Id, 1);

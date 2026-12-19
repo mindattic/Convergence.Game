@@ -12,7 +12,7 @@ namespace Convergence.App
 {
     /// <summary>The Hero screen's Abilities tab (§25.6, GG-T435): the four-slot battle bar (GG-T3520: any mix of abilities
     /// and items) over the Known / Items / Passives /
-    /// Locked sub-tabs, plus a Skill Hex button that opens the hero's skill hexagon page (GG-T2851, <see cref="SkillHexScreen"/>).</summary>
+    /// Locked sub-tabs; during onboarding step 7 the guided first skill heads the tab (GG-T3634).</summary>
     internal sealed partial class AbilitiesTab : HeroTab
     {
         private int slot;
@@ -21,10 +21,10 @@ namespace Convergence.App
 
         public AbilitiesTab(int subTab = -1) { tab = subTab; }
         public override string Id => "abilities";
-        public override string TipStation => "abilities";
+        public override string TipStation => Training.Step(S) ? Training.TipStation : "abilities";
 
         /// <summary>GG-T180/GG-T1086: during onboarding step 7 the tab opens on the hero the guided first skill is for, so
-        /// the Skill Hex button opens that hero's board (where the guided lesson sits, GG-T2851).</summary>
+        /// its guided lesson shows.</summary>
         public override void Prepare()
         {
             if (tab >= 0) return;
@@ -33,14 +33,29 @@ namespace Convergence.App
             if (plan != null) HeroId = plan.Hero.ClassId;
         }
 
-        /// <summary>GG-T2851: the skill hexagon is its own full-screen page; Back returns here.</summary>
-        private void OpenSkillHex() => App.Router.Push(new SkillHexScreen(Hero?.ClassId));
+        /// <summary>The guided first skill (GG-T180, §25.0.9, GG-T3634): free, and it goes onto the bar, with a Learn button
+        /// (the camp tip's target) that teaches and slots it in one tap.</summary>
+        private void GuidedLesson(Training.Plan plan, VisualElement body)
+        {
+            var card = Ui.Panel(body, null, false, "guided-lesson");
+            var head = Ui.El("row", card);
+            head.style.alignItems = Align.Center;
+            head.KindIcon(RowKind.Ability, Art.AbilityIcon(plan.Skill));
+            Ui.Heading(plan.Skill.Name, head, "grow");
+            GlossaryText.Create(plan.Skill.Description ?? "", "kit-text dim", card);
+            string hero = C.ClassName(plan.Hero.ClassId);
+            Ui.Para(plan.Slot >= 0 ? UiText.Get("hex/lesson-slot", ("hero", hero), ("slot", plan.Slot + 1)) : UiText.Get("hex/lesson", ("hero", hero)), card, "gold");
+            var btn = RowIcon.IconButton(UiText.Get("hex/learn"), RowKind.Confirm, () => Done(Training.Teach(C, S)), "btn--primary", Ui.Actions(card));
+            btn.name = CampTips.CraftButton;
+        }
 
         public override void BuildBody(VisualElement body)
         {
             Prepare();
             var h = Hero;
             Abilities.PadBar(h); // GG-T2576: a short bar reads as empty slots, never past its end
+            var plan = Training.First(C, S);
+            if (plan != null && plan.Hero == h) GuidedLesson(plan, body);
             int unlocked = Progression.UnlockedSlots(S);
             var barW = Ui.Panel(body, UiText.Get("abilities/bar"), false, "abilities-bar");
             var bar = Ui.El("row", barW);
@@ -87,9 +102,6 @@ namespace Convergence.App
             right.name = "bar-move-right";
             Ui.SetEnabled(right, slot + 1 < unlocked);
             RowIcon.IconButton(UiText.Get("abilities/arrange"), RowKind.Menu, OpenTree, "btn--small", tools).name = "abtree-open"; // GG-T2159: the battle Abilities sheet's folders, order and pins
-            var hex = RowIcon.IconButton(UiText.Get("abilities/skill-hex"), RowKind.Ability, OpenSkillHex, "btn--small", tools, false);
-            hex.name = "abilities-skillhex"; // GG-T2851: in place of the Talents sub-tab
-            Ui.TapTip(hex, "skill_board", acts: true);
 
             Ui.Tabs(SubTabs, tab, i => { tab = i; Refresh(); }, body).name = "abilities-tabs";
             var list = Ui.List(Ui.Panel(body, fill: true)).contentContainer;
@@ -111,7 +123,7 @@ namespace Convergence.App
                     if (!h.Known.Contains(a.Id)) { LockedActive(a, Progression.UnlockLevel(C, def, a.Id), list); continue; }
                     KnownRow(h, a, unlocked, list);
                 }
-                var others = HeroBoard.OwnedAbilities(C, h).Where(id => !roster.Contains(id)).Select(C.TryAbility).Where(a => a != null && AbilitySources.IsHeroUsable(a)).ToList();
+                var others = h.Known.Where(id => !roster.Contains(id)).Select(C.TryAbility).Where(a => a != null && AbilitySources.IsHeroUsable(a)).ToList();
                 if (others.Count > 0 && roster.Count > 0) Ui.Section(UiText.Get("abilities/other-head"), list);
                 foreach (var a in others) KnownRow(h, a, unlocked, list);
             }
@@ -174,8 +186,6 @@ namespace Convergence.App
                     sources.Add(UiText.Get("abilities/tome-source", ("name", tome.Name), ("where", string.Join(", ", TomeFoundAt(tome.Id).DefaultIfEmpty(UiText.Get("abilities/not-found"))))));
                 int at = Progression.UnlockLevel(C, def, a.Id);
                 if (at > 0) sources.Add(UiText.Get("abilities/unlocks-at", ("n", at))); // GG-T3521: an own ability comes by level
-                var boardPt = Progression.IsActive(a) ? null : SkillHexProgress.Board(C)?.FindAbility(a.Id);
-                if (boardPt != null) sources.Add(UiText.Get("abilities/talents-source", ("n", SkillHexProgress.Board(C).Price(boardPt.Value))));
                 if (sources.Count == 0) sources.Add(UiText.Get("abilities/not-taught"));
                 result.Add(new LockedSkill { Ability = a, Kit = kit, Sources = sources });
             }

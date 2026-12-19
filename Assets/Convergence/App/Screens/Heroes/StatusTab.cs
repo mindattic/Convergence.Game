@@ -132,7 +132,7 @@ namespace Convergence.App
 
             var abilitiesBlock = Ui.El("col", sheet);
             abilitiesBlock.name = "status-known-abilities";
-            var ownedAbilities = HeroBoard.OwnedAbilities(C, h); // GG-T1043: known, or on an owned skill hexagon node
+            var ownedAbilities = h.Known;
             Ui.Section(UiText.Get("hero/known", ("n", ownedAbilities.Count)), abilitiesBlock);
             if (ownedAbilities.Count == 0) Ui.Para(UiText.Get("hero/none-learned"), abilitiesBlock, "dim");
             foreach (var id in ownedAbilities)

@@ -378,7 +378,7 @@ namespace Convergence.Tests
             Assert.That(hero.Bar.Count(e => e == "taunt"), Is.EqualTo(1));
         }
 
-        // GG-T1079: gold Abilities.Learn is gone (abilities come from the skill board, SkillHexProgress).
+        // GG-T1079: gold Abilities.Learn is gone (abilities come from the roster by level).
 
         // ── Price formula ──
         [TestCase("shield_bash", 300)]   // Skill (GG-T3341): SkillTrainBasePrice 200 + 100 x Momentum 1

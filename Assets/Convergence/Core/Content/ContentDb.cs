@@ -78,10 +78,6 @@ namespace Convergence.Core.Content
         /// <summary>True when <see cref="ContentLoader.Load"/> found no families.json; a hand-built ContentDb has none and
         /// simply skips the family checks.</summary>
         public bool FamiliesFileMissing;
-        /// <summary>skillhex.json (GG-T1022, docs/design/skill-hexagon/PLAN.md): the skill hexagon board. Optional: null
-        /// when the file is absent (test fixtures, tools), and then its checks are skipped. Nothing in the game reads it
-        /// yet (GG-T1023).</summary>
-        public SkillHexDef SkillHex;
         /// <summary>GG-T2983: the meals a rest can serve (meals.json), by id and in file order.</summary>
         public Dictionary<string, MealDef> Meals = new Dictionary<string, MealDef>(StringComparer.OrdinalIgnoreCase);
         public List<MealDef> MealOrder = new List<MealDef>();

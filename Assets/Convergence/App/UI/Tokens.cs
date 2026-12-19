@@ -414,18 +414,6 @@ namespace Convergence.App
             public static readonly Color FogGlint = new Color(0.66f, 0.77f, 0.94f, 0.16f);
             public static readonly Color ShapeInk = new Color(0f, 0f, 0.05f, 0.9f);
         }
-
-        /// <summary>The skill hexagon's own palette (docs/design/skill-hexagon/style.css).</summary>
-        public static class SkillHex
-        {
-            public static readonly Color Bg = Hex("#0d0f14", Missing);
-            public static readonly Color Panel = Hex("#151821", Missing);
-            public static readonly Color Line = Hex("#2a2f3d", Missing);
-            public static readonly Color Fg = Hex("#e6e8ee", Missing);
-            public static readonly Color Muted = Hex("#9097a8", Missing);
-            public static readonly Color Accent = Hex("#7fd1ff", Missing);
-            public static readonly Color Hot = Hex("#ffcf6b", Missing);
-        }
     }
 
     /// <summary>

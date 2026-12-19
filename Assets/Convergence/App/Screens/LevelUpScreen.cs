@@ -14,7 +14,7 @@ namespace Convergence.App
     /// circumstance... the same tempo and pause that makes video games enjoyable"). Reuses
     /// Tween.SlamIn's reveal and CutIns.ChargeAnim's tween-driven bar-fill idiom.
     /// Only ever reached via <see cref="PostBattleScreen.RouteFrom"/>, which skips it entirely when
-    /// nobody leveled up. Each hero's <see cref="NextAbility"/> shows beneath the stat deltas with a Learn button, and a
+    /// nobody leveled up. A
     /// roster ability the new level unlocked is named after the stats (GG-T3521).
     /// </summary>
     public sealed class LevelUpScreen : GameScreen, ICodexNoticeHost
@@ -100,18 +100,6 @@ namespace Convergence.App
 
             statColumn = Ui.El("col", pane);
 
-            // GG-T1556 (§22.8): the hero's next ability on the skill hexagon, with Learn to its Board route. Learn leaves the
-            // fanfare for the results and opens the Board on top of them, so Back from the Board lands on the results.
-            // The line runs the pane's full width; Learn is the footer's primary.
-            var heroSave = App.Save.Hero(classId);
-            var next = NextAbility.For(c, heroSave);
-            if (next != null)
-            {
-                var line = Ui.Para(NextAbility.Line(c, heroSave), pane, "gold");
-                line.name = "levelup-next-ability";
-                Ui.Margin(line, top: Space.S16);
-            }
-
             if (codexNote != null)
             {
                 var note = Ui.Para(codexNote, pane);
@@ -127,10 +115,9 @@ namespace Convergence.App
             // A tap on the Skip button's own ClickEvent also bubbles up to root — without the Button filter one
             // tap on "Skip ›" ran Skip() twice and jumped past the next hero's fanfare too (GG-T70).
             if (!skipHandlerBound) { root.RegisterCallback<ClickEvent>(e => { if (!(e.target is Button)) Skip(); }); skipHandlerBound = true; }
-            // The standard footer (as PostBattleScreen's): Skip, then Learn as the primary; Skip is the primary alone.
+            // The standard footer (as PostBattleScreen's): Skip, the primary.
             var footer = Ui.Footer(col, "levelup-footer");
-            FooterButton(UiText.Get("common/skip"), RowKind.Enter, Skip, next == null, footer).name = "levelup-skip";
-            if (next != null) FooterButton(UiText.Get("levelup/learn"), RowKind.Ability, () => Learn(classId, next), true, footer).name = "levelup-learn";
+            FooterButton(UiText.Get("common/skip"), RowKind.Enter, Skip, true, footer).name = "levelup-skip";
             Ui.El("", col).style.height = Kit.Gap;
 
             // A rebuild mid-fanfare (a resize) restarts this hero's fanfare: stop the one already playing, or two ran at
@@ -174,16 +161,6 @@ namespace Convergence.App
             var b = RowIcon.IconButton(text, kind, onClick, primary ? "btn--primary" : null, footer);
             b.style.flexGrow = 1; b.style.flexShrink = 1; b.style.flexBasis = 0;
             return b;
-        }
-
-        private void Learn(string heroId, NextAbility.Pick next)
-        {
-            if (hidden || leaving) return;
-            leaving = true;
-            if (running != null) App.StopCoroutine(running);
-            running = null;
-            App.Router.Replace(new PostBattleScreen(report, stageId));
-            App.Router.Push(HeroScreen.Learn(heroId, next));
         }
 
         private void Skip()

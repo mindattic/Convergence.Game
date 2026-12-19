@@ -105,8 +105,8 @@ namespace Convergence.Meta
         /// <summary>Fills every bar slot (all five are unlocked from the start, §4.7 — <see cref="Progression.UnlockedSlots"/>
         /// never gates them) with the hero's own class abilities, a contiguous slice of the class list ranked by
         /// <see cref="Abilities.Price"/> that slides from the cheapest/earliest abilities at band 0 to the priciest
-        /// at band 1, resolved for the whole bar at once since a synthetic party has no Known list or skill hexagon
-        /// that grows battle by battle (a real hero's camp routine slots what <see cref="BoardBot.Spend"/> bought). A class with fewer than <see cref="Progression.MaxBarSlots"/> usable abilities
+        /// at band 1, resolved for the whole bar at once since a synthetic party has no Known list
+        /// that grows battle by battle (a real hero's camp routine slots what it learned). A class with fewer than <see cref="Progression.MaxBarSlots"/> usable abilities
         /// (rare) parks the camp's stopgap potion in whatever slots are left, exactly like a real hero's unused slots.</summary>
         private static List<string> BuildBar(ContentDb db, ClassDef def, float band)
         {

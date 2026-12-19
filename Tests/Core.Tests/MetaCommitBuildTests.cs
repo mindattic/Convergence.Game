@@ -480,56 +480,6 @@ namespace Convergence.Tests
 
         // GG-T431: the camp routine no longer works the Bounty Board (BountyHuntTests.The_camp_routine_never_works_the_board).
 
-        /// <summary>GG-T1047: banked skill points go onto the skill hexagon: the hero joins on its Start path, then walks
-        /// toward a target ability node by node, and every purchase is logged.</summary>
-        [Test]
-        public void CampRoutine_spends_skill_points_on_the_skill_hexagon()
-        {
-            var c = Real; var s = Progression.NewGame(c, "CRBoard"); CampNpcs.JoinAll(s); // every Camp service open (GG-T119)
-            var h = s.Hero(s.Party[0]);
-            Assume.That(HeroBoard.Board(c), Is.Not.Null, "precondition: the content has a skill hexagon");
-            int start = HeroBoard.Owned(c, h).Count;
-            var board = HeroBoard.Board(c);
-            h.SkillPoints = 3 * board.Costs.Passive; // GG-T2857: nodes cost more than 1 SP now
-            var log = CampRoutine.Run(c, s);
-            int bought = h.HexNodes.Count - start;
-            Assert.That(bought, Is.GreaterThanOrEqualTo(1), "Start path plus what the points bought");
-            Assert.That(h.SkillPoints, Is.LessThan(3 * board.Costs.Passive), "banked points should be spent");
-            Assert.That(log.Count(m => m.Contains(CampRoutine.TalentMarker)), Is.GreaterThanOrEqualTo(bought));
-        }
-
-        /// <summary>GG-T1047: the board spend is deterministic per seed: the same save and seed buy the same nodes.</summary>
-        [Test]
-        public void Board_spend_is_deterministic_per_seed()
-        {
-            var c = Real;
-            List<string> Run(int seed)
-            {
-                var s = Progression.NewGame(c, "CRBoardSeed");
-                foreach (var h in s.Roster) h.SkillPoints = 12;
-                BoardBot.Spend(c, s, seed);
-                return s.Roster.SelectMany(h => h.HexNodes.Select(k => h.ClassId + ":" + k)).ToList();
-            }
-            Assert.That(Run(7), Is.EqualTo(Run(7)));
-        }
-
-        /// <summary>GG-T1047: the bot heads for an ability the hero does not own yet, and a party with no healing weighs Heal
-        /// at its full importance.</summary>
-        [Test]
-        public void Board_bot_targets_an_unowned_ability_by_party_needs()
-        {
-            var c = Real; var s = Progression.NewGame(c, "CRBoardNeeds");
-            var h = s.Hero(s.Party[0]);
-            var board = HeroBoard.Board(c);
-            Assume.That(board, Is.Not.Null);
-            var target = BoardBot.PickTarget(c, s, h, 1);
-            Assert.That(target, Is.Not.Null);
-            Assert.That(board.Node(target.Value).Kind, Is.EqualTo(Convergence.Core.Content.SkillHexNodeKind.Ability));
-            Assert.That(HeroBoard.Owned(c, h).Owns(target.Value), Is.False);
-            var bare = new SaveData();
-            Assert.That(BoardBot.Needs(c, bare)[PartyNeed.Heal], Is.EqualTo(BoardBot.Importance[PartyNeed.Heal]));
-        }
-
         /// <summary>GG-T54: a Bargain offer at or above the safety threshold is still a legitimate cheap
         /// upgrade the camp routine should take for an empty slot.</summary>
         [Test]

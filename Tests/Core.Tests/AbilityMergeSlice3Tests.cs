@@ -94,20 +94,5 @@ namespace Convergence.Tests
             Assert.That(calm.Trigger.Condition.SelfHpBelow, Is.EqualTo(0.6f).Within(1e-4f));
             Assert.That(calm.Trigger.Effects.Single().Amount, Is.EqualTo(0.05f).Within(1e-4f));
         }
-
-        [Test]
-        public void The_board_frees_merged_nodes_and_keeps_every_signature_on_its_start()
-        {
-            var hex = Real.SkillHex;
-            Assert.That(hex, Is.Not.Null);
-            Assert.That(hex.Nodes.Where(n => n.Ability != null && Merged.ContainsKey(n.Ability)), Is.Empty);
-            foreach (var h in hex.Heroes.Where(h => h.Class != null && Signatures.ContainsKey(h.Class)))
-            {
-                Assert.That(h.Signature, Is.EqualTo(Signatures[h.Class]), h.Class);
-                var node = hex.Nodes.Single(n => n.Kind == SkillHexNodeKind.Ability && n.Ability == h.Signature);
-                Assert.That(h.Start.Any(c => c[0] == node.Q && c[1] == node.R), Is.True, $"{h.Class} Start holds {h.Signature}");
-            }
-            Assert.That(ContentLoader.Validate(Real).Where(p => p.StartsWith("skillhex")), Is.Empty);
-        }
     }
 }

@@ -6,14 +6,14 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     // ─────────────────────────────────────────────────────────────────────────────
-    // Party builds: each hero's battle bar and a tap-through to its board (GG-T1044, GG-T1891)
+    // Party builds: each hero's battle bar (GG-T1044, GG-T1891)
     // ─────────────────────────────────────────────────────────────────────────────
 
     /// <summary>
     /// A Party tab card's build row: the hero's battle loadout (<see cref="HeroSave.Bar"/>, <see cref="Progression.MaxBarSlots"/> abilities, spells or item stacks) as icons at a legible size,
-    /// then a <b>Board</b> button that opens that hero's skill hexagon (Heroes › Abilities › Board), where every skill is
-    /// explained in full. GG-T1891: this replaced a strip of miniature boards whose labels and icons were far under the
-    /// type and icon floors. The bar cells are read-only; the card around the row stays tap-to-swap.
+    /// GG-T1891: this replaced a strip of miniature boards whose labels and icons were far under the type and icon floors;
+    /// GG-T3634 dropped its Board button with the skill hexagon. The bar cells are read-only; the card around the row stays
+    /// tap-to-swap.
     /// </summary>
     internal static class PartyBoards
     {
@@ -37,12 +37,6 @@ namespace Convergence.App
                 Ui.Margin(icon, right: Space.S8, bottom: Space.S8);
                 if (entry == null) icon.style.opacity = Dim.Row;
             }
-            string id = h.ClassId;
-            var board = RowIcon.IconButton(UiText.Get("hero/talents"), RowKind.Ability,
-                () => GameApp.I.Router.Push(new SkillHexScreen(id)), "btn--small", row);
-            board.name = "party-board-" + id;
-            Ui.Margin(board, bottom: Space.S8);
-            board.RegisterCallback<ClickEvent>(e => e.StopPropagation()); // the card's own tap swaps the hero
         }
 
         private static Texture2D EntryIcon(ContentDb c, string entry)

@@ -119,17 +119,16 @@ namespace Convergence.App
             });
 
             // Mode banner (GG-T1962): names the road-or-camp mode (TravelRules) in one line and carries its one action, the
-            // Inn's rest: "Set up camp" on the road, "Rest" once camped (GG-T1612, GG-T1786). Respec lives on Talents (GG-T2085).
+            // Inn's rest: "Set up camp" on the road, "Rest" once camped (GG-T1612, GG-T1786).
             bool road = TravelRules.OnTheRoad(s);
             int wounded = s.Party.Select(s.Hero).Count(h => h != null && Convergence.Meta.Inn.MissingHp(c, s, h) > 0);
             var inn = Dest(CampMenu.Inn);
-            var respec = Dest(CampMenu.Respec);
             var banner = Ui.Window(null, page);
             banner.name = "camp-mode";
             banner.style.flexShrink = 0;
             var modeRow = Ui.El("row", banner);
             modeRow.style.alignItems = Align.Center;
-            var mode = Ui.Para(ModeLine(s, wounded, inn != null && inn.Open, respec != null), modeRow);
+            var mode = Ui.Para(ModeLine(s, wounded, inn != null && inn.Open), modeRow);
             mode.name = "camp-travel";
             Ui.Shrink(mode, grow: true);
             if (inn != null && inn.Open)
@@ -330,12 +329,11 @@ namespace Convergence.App
             return n == 0 ? UiText.Get("hub/road-no-mana") : UiText.Get("hub/road-mana", ("mana", AbilityCurrencyText.Points(n)));
         }
 
-        /// <summary>GG-T1962: the mode banner's line. On the road, wounds carry; once camped, the Inn is open and Respec waits
-        /// on Talents (GG-T2085).</summary>
-        internal static string ModeLine(SaveData s, int wounded, bool innOpen, bool respecOpen)
+        /// <summary>GG-T1962: the mode banner's line. On the road, wounds carry; once camped, the Inn is open.</summary>
+        internal static string ModeLine(SaveData s, int wounded, bool innOpen)
         {
             // GG-T2618: camped names the visit's way out; existing callers read the "Camped" lead.
-            if (!TravelRules.OnTheRoad(s)) return UiText.Get(respecOpen ? "hub/camped-respec" : "hub/camped");
+            if (!TravelRules.OnTheRoad(s)) return UiText.Get("hub/camped");
             if (wounded > 0) return UiText.Get("hub/road-wounded" + (wounded == 1 ? "-one" : "") + (innOpen ? "-heal" : ""), ("n", wounded));
             int n = TravelRules.StartAbilityCurrency(s);
             return n == 0 ? UiText.Get("hub/road-wounds") : UiText.Get("hub/road-mana-wounds", ("mana", AbilityCurrencyText.Points(n)));

@@ -251,8 +251,8 @@ namespace Convergence.Tests
         }
 
         /// <summary>GG-T180 (§25.0.9): after the first armor enchant, the guided first skill is free, lands in the first empty
-        /// bar slot and completes the onboarding chain. GG-T1085: it is an ability node on the skill hexagon, bought for the
-        /// hero (route and all) without spending its skill points.</summary>
+        /// bar slot and completes the onboarding chain. GG-T3634: it is the hero's next roster active, taught without spending
+        /// its skill points.</summary>
         [Test]
         public void The_first_skill_after_the_first_enchant_is_free_and_goes_on_the_bar()
         {
@@ -275,7 +275,6 @@ namespace Convergence.Tests
                 Assert.That(r.Ok, Is.True, r.Message);
                 Assert.That(plan.Hero.Known, Does.Contain(plan.Skill.Id));
                 Assert.That(plan.Hero.SkillPoints, Is.EqualTo(sp), "free: no skill points spent");
-                Assert.That(SkillHexProgress.Owned(plan.Hero).Owns(plan.Node), Is.True, "the ability node is owned");
                 Assert.That(s.Gold, Is.EqualTo(0), "no gold either");
                 Assert.That(slot, Is.GreaterThanOrEqualTo(0));
                 Assert.That(plan.Hero.Bar[slot], Is.EqualTo(plan.Skill.Id), "slotted on the battle bar");

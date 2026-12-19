@@ -59,14 +59,6 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_hex_node_teaches_no_active()
-        {
-            var h = Progression.NewHero(Real, "barbarian");
-            foreach (var id in HeroBoard.BoardAbilities(Real, h))
-                Assert.That(Progression.IsActive(Real.TryAbility(id)), Is.False, id);
-        }
-
-        [Test]
         public void An_old_five_slot_save_loads_as_four_slots_keeping_the_potion()
         {
             var s = Progression.NewGame(Real, "Old-bar");

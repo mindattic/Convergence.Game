@@ -1,6 +1,7 @@
 [
  {
   "Id": "fireball",
+  "PowerStat": "INT",
   "Name": "Fireball",
   "Description": "18 Fire dmg + burning",
   "Kind": "Spell",
@@ -32,6 +33,7 @@
  },
  {
   "Id": "frost",
+  "PowerStat": "VIT",
   "Name": "Frost",
   "Description": "15 Ice dmg in two shards + frozen",
   "Kind": "Spell",
@@ -64,6 +66,7 @@
  },
  {
   "Id": "bolt",
+  "PowerStat": "WIS",
   "Name": "Bolt",
   "Description": "14 Lightning dmg (x1.5 if target [Wet]) + 30% chance [blinded]",
   "Kind": "Spell",
@@ -95,6 +98,7 @@
  },
  {
   "Id": "poison",
+  "PowerStat": "AGI",
   "Name": "Poison",
   "Description": "6 Poison dmg + poisoned",
   "Kind": "Spell",
@@ -126,6 +130,7 @@
  },
  {
   "Id": "sleep",
+  "PowerStat": "AGI",
   "Name": "Sleep",
   "Description": "[Asleep] (breaks on damage / move)",
   "Kind": "Spell",
@@ -157,6 +162,7 @@
  },
  {
   "Id": "slow",
+  "PowerStat": "WIS",
   "Name": "Slow",
   "Description": "[Slowed] - icon speed x0.5",
   "Kind": "Spell",
@@ -188,6 +194,7 @@
  },
  {
   "Id": "quicken",
+  "PowerStat": "AGI",
   "Name": "Quicken",
   "Description": "slides the target's timeline icon forward 0.30u - no damage; the target is also empowered (+30% damage, 3 turns).",
   "Kind": "Spell",
@@ -219,6 +226,7 @@
  },
  {
   "Id": "silence",
+  "PowerStat": "SPD",
   "Name": "Silence",
   "Description": "[Silenced] - Spell slots blocked; casts refused with \"Silenced!\" popup",
   "Kind": "Spell",
@@ -312,6 +320,7 @@
  },
  {
   "Id": "antidote",
+  "PowerStat": "STR",
   "Name": "Antidote",
   "Description": "strips ALL debuffs",
   "Kind": "Spell",
@@ -343,6 +352,7 @@
  },
  {
   "Id": "meteor",
+  "PowerStat": "INT",
   "Name": "Meteor",
   "Description": "22 Fire dmg + burning",
   "Kind": "Spell",
@@ -374,6 +384,7 @@
  },
  {
   "Id": "shock_wave",
+  "PowerStat": "INT",
   "Name": "ShockWave",
   "Description": "10 Lightning dmg",
   "Kind": "Spell",
@@ -436,6 +447,7 @@
  },
  {
   "Id": "steal",
+  "PowerStat": "SPD",
   "Name": "Steal",
   "Description": "LCK+AGI roll per adjacent enemy -> fills the party's {AbilityCurrency} by 100",
   "Kind": "Skill",
@@ -467,6 +479,7 @@
  },
  {
   "Id": "mug",
+  "PowerStat": "STR",
   "Name": "Mug",
   "Description": "Same roll PLUS 10 Physical dmg each",
   "Kind": "Skill",
@@ -498,6 +511,7 @@
  },
  {
   "Id": "teleport",
+  "PowerStat": "STR",
   "Name": "Teleport",
   "Description": "Relocate caster; auto-resolves any new [pincer]",
   "Kind": "Skill",
@@ -529,6 +543,7 @@
  },
  {
   "Id": "charge_fireball",
+  "PowerStat": "WIS",
   "RecoverSeconds": 1.5,
   "Name": "Fireball",
   "Description": "A telegraphed Fireball charge.",
@@ -726,6 +741,7 @@
  },
  {
   "Id": "evasive_riposte",
+  "PowerStat": "STR",
   "Name": "Evasive Riposte",
   "Description": "When it [dodges] a blow, it answers with a [Counterstrike].",
   "Kind": "Reactive",
@@ -765,6 +781,7 @@
  },
  {
   "Id": "catch_breath",
+  "PowerStat": "AGI",
   "Name": "Catch Breath",
   "Description": "When it [dodges] a blow, it catches its breath and recovers 6% of its HP.",
   "Kind": "Reactive",
@@ -805,6 +822,7 @@
  },
  {
   "Id": "blur",
+  "PowerStat": "STR",
   "Name": "Blur",
   "Description": "When it [dodges] a blow, it turns [Blurred]: +15 [Evasion] for 2 turns.",
   "Kind": "Reactive",
@@ -845,6 +863,7 @@
  },
  {
   "Id": "vampires_kiss",
+  "PowerStat": "INT",
   "Name": "Vampire's Kiss",
   "Description": "Every blow that lands drinks deep: [Lifesteal] 15% of the damage.",
   "Kind": "Passive",
@@ -883,6 +902,7 @@
  },
  {
   "Id": "blood_feast",
+  "PowerStat": "VIT",
   "Name": "Blood Feast",
   "Description": "Felling a foe restores 10% of its HP.",
   "Kind": "Passive",
@@ -922,6 +942,7 @@
  },
  {
   "Id": "guard_counter",
+  "PowerStat": "STR",
   "Name": "Guard Counter",
   "Description": "While [Warded] (Guard Stance), it answers every blow struck at it [directly] with a [Counterstrike].",
   "Kind": "Reactive",
@@ -964,6 +985,7 @@
  },
  {
   "Id": "shield_wall",
+  "PowerStat": "INT",
   "Name": "Shield Wall",
   "Description": "When [surrounded] by 2 or more foes at the start of its turn, it braces behind its shield and gains [Ward].",
   "Kind": "Passive",
@@ -1004,6 +1026,7 @@
  },
  {
   "Id": "unbowed",
+  "PowerStat": "VIT",
   "Name": "Unbowed",
   "Description": "When [surrounded] by 2 or more foes at the start of its turn, it only fights harder: [Empowered].",
   "Kind": "Passive",
@@ -1044,6 +1067,7 @@
  },
  {
   "Id": "grudge",
+  "PowerStat": "VIT",
   "Name": "Grudge",
   "Description": "When it takes damage, a [small] chance it holds a grudge and turns [Empowered], then rests 2 turns.",
   "Kind": "Reactive",
@@ -1085,6 +1109,7 @@
  },
  {
   "Id": "battle_hardened",
+  "PowerStat": "STR",
   "Name": "Battle Hardened",
   "Description": "When [attacked directly], a [small] chance it settles into its guard and gains [Protection].",
   "Kind": "Reactive",
@@ -1125,6 +1150,7 @@
  },
  {
   "Id": "dark_retribution",
+  "PowerStat": "VIT",
   "Name": "Dark Retribution",
   "Description": "When [attacked directly], a [fair] chance to [Reflect] 30% of the damage back at the attacker.",
   "Kind": "Reactive",
@@ -1165,6 +1191,7 @@
  },
  {
   "Id": "grim_resolve",
+  "PowerStat": "STR",
   "Name": "Grim Resolve",
   "Description": "When a hit drops it below 35% HP, it grits its teeth and recovers 15% of its HP.",
   "Kind": "Reactive",
@@ -1205,6 +1232,7 @@
  },
  {
   "Id": "blood_rage",
+  "PowerStat": "STR",
   "Name": "Blood Rage",
   "Description": "When a hit drops it below half HP, it flies into a rage and turns [Empowered].",
   "Kind": "Reactive",
@@ -1286,6 +1314,7 @@
  },
  {
   "Id": "ninja_edge",
+  "PowerStat": "AGI",
   "Name": "Ninja Edge",
   "Description": "Its landed blows have a [slight] chance to strike with its element: [Blind] for Dark, [Freeze] for Ice, [Burn] for Fire, [Slow] for Lightning, [Poison] for Poison.",
   "Kind": "Passive",
@@ -1331,6 +1360,7 @@
  },
  {
   "Id": "dirty_fighting",
+  "PowerStat": "AGI",
   "Name": "Dirty Fighting",
   "Description": "Its landed blows have a [small] chance to throw grit and [Blind] the target.",
   "Kind": "Passive",
@@ -1372,6 +1402,7 @@
  },
  {
   "Id": "vanish",
+  "PowerStat": "SPD",
   "Name": "Vanish",
   "Description": "Felling a foe lets it melt into the confusion: it turns [Blurred].",
   "Kind": "Passive",
@@ -1450,6 +1481,7 @@
  },
  {
   "Id": "counterpunch",
+  "PowerStat": "STR",
   "Name": "Counterpunch",
   "Description": "When [attacked directly], a [small] chance to slip the punch and answer with a [Counterstrike].",
   "Kind": "Reactive",
@@ -1490,6 +1522,7 @@
  },
  {
   "Id": "set_spear",
+  "PowerStat": "SPD",
   "Name": "Set Spear",
   "Description": "When [attacked directly], a [small] chance its braced spear meets the attacker with a [Counterstrike].",
   "Kind": "Reactive",
@@ -1611,6 +1644,7 @@
  },
  {
   "Id": "inner_calm",
+  "PowerStat": "AGI",
   "Name": "Inner Calm",
   "Description": "At the start of its turn, below 60% HP, its calm returns: it mends 5% of its HP.",
   "Kind": "Passive",
@@ -1653,6 +1687,7 @@
  },
  {
   "Id": "vigil",
+  "PowerStat": "WIS",
   "Name": "Vigil",
   "Description": "When an ally falls, it keeps vigil and gains [Regen].",
   "Kind": "Reactive",
@@ -1692,6 +1727,7 @@
  },
  {
   "Id": "arcane_harvest",
+  "PowerStat": "WIS",
   "Name": "Arcane Harvest",
   "Description": "Felling a foe adds 10 [{AbilityCurrency} charge] to the party's {AbilityCurrency} bar.",
   "Kind": "Passive",
@@ -1731,6 +1767,7 @@
  },
  {
   "Id": "blood_price",
+  "PowerStat": "VIT",
   "Name": "Blood Price",
   "Description": "When it takes damage, its pain feeds the rite: 4 [{AbilityCurrency} charge], once per action.",
   "Kind": "Reactive",
@@ -1771,6 +1808,7 @@
  },
  {
   "Id": "arcane_insight",
+  "PowerStat": "WIS",
   "Name": "Arcane Insight",
   "Description": "After it backs a [pincer] as a [Supporter], it adds 5 [{AbilityCurrency} charge].",
   "Kind": "Passive",
@@ -1810,6 +1848,7 @@
  },
  {
   "Id": "pure_spirit",
+  "PowerStat": "INT",
   "Name": "Pure Spirit",
   "Description": "Its voice can't be stilled: it can't be [Silenced].",
   "Kind": "Passive",
@@ -1850,6 +1889,7 @@
  },
  {
   "Id": "shock_plating",
+  "PowerStat": "INT",
   "Name": "Shock Plating",
   "Description": "When [attacked directly], a [small] chance a jolt gives the attacker [Pushback].",
   "Kind": "Reactive",
@@ -1891,6 +1931,7 @@
  },
  {
   "Id": "keep_away",
+  "PowerStat": "WIS",
   "Name": "Keep Away",
   "Description": "When [attacked directly], a [fair] chance to shove the attacker off balance: [Pushback].",
   "Kind": "Reactive",
@@ -1974,6 +2015,7 @@
  },
  {
   "Id": "vengeance",
+  "PowerStat": "WIS",
   "Name": "Vengeance",
   "Description": "When an ally falls, it swears vengeance and turns [Empowered].",
   "Kind": "Reactive",
@@ -2647,6 +2689,7 @@
  },
  {
   "Id": "regen",
+  "PowerStat": "STR",
   "Name": "Regen",
   "Description": "Grants [Regen]: heals 4 HP every second for 6 seconds.",
   "Kind": "Spell",
@@ -2678,6 +2721,7 @@
  },
  {
   "Id": "rejuvenate",
+  "PowerStat": "AGI",
   "Name": "Rejuvenate",
   "Description": "Heals 30 HP and cleanses every debuff.",
   "Kind": "Spell",
@@ -2982,6 +3026,7 @@
  },
  {
   "Id": "poison_ward",
+  "PowerStat": "WIS",
   "Name": "Poison Ward",
   "Description": "Can't be poisoned.",
   "Kind": "Passive",
@@ -3022,6 +3067,7 @@
  },
  {
   "Id": "steadfast",
+  "PowerStat": "INT",
   "Name": "Steadfast",
   "Description": "Can't be frozen or put to sleep, so it's always free to move.",
   "Kind": "Passive",
@@ -3139,6 +3185,7 @@
  },
  {
   "Id": "shield_bash",
+  "PowerStat": "VIT",
   "Name": "Shield Bash",
   "Description": "Slam an [adjacent] foe 2 tiles away. Crashing into another unit hurts both; hitting stone or the edge hurts a lot.",
   "Kind": "Skill",
@@ -3203,6 +3250,7 @@
  },
  {
   "Id": "taunt",
+  "PowerStat": "VIT",
   "Name": "Taunt",
   "Description": "Roar a challenge: for two turns every enemy that can reach you must come for you ([Taunting]), and you take 25% less damage. Keeps your casters safe from [staggering] blows.",
   "Kind": "Skill",
@@ -3234,6 +3282,7 @@
  },
  {
   "Id": "war_cry",
+  "PowerStat": "STR",
   "Name": "War Cry",
   "Description": "A rallying shout: every ally strikes 30% harder for two turns. [Pincers], skills and spells alike.",
   "Kind": "Skill",
@@ -3265,6 +3314,7 @@
  },
  {
   "Id": "cleave",
+  "PowerStat": "STR",
   "Name": "Cleave",
   "Description": "A heavy swing at an [adjacent] foe. Scales with [STR]; recharges in 2 turns.",
   "Kind": "Skill",
@@ -3297,6 +3347,7 @@
  },
  {
   "Id": "knight_oath",
+  "PowerStat": "VIT",
   "Name": "Knight's Oath",
   "Description": "Keeps the oath: the Knight trades places with a comrade, stepping into the danger they stood in, and shields them ([Ward]).",
   "Kind": "Skill",
@@ -3329,6 +3380,7 @@
  },
  {
   "Id": "vanguard_bulwark",
+  "PowerStat": "VIT",
   "Name": "Bulwark",
   "Description": "Plants a wall of shields, warding every ally standing beside the caster.",
   "Kind": "Skill",
@@ -3360,6 +3412,7 @@
  },
  {
   "Id": "shieldmaiden_valkyrie",
+  "PowerStat": "VIT",
   "Name": "Valkyrie's Call",
   "Description": "Calls a fallen ally back from the edge: they rise on a free tile beside the Shieldguard with 30 HP.",
   "Kind": "Skill",
@@ -3392,6 +3445,7 @@
  },
  {
   "Id": "darktemplar_gravitywell",
+  "PowerStat": "INT",
   "Name": "Gravity Well",
   "Description": "Opens a well of dark gravity on a tile: every foe within 2 tiles is pulled one tile toward it, nearest first. [Heavy] foes resist unless [floating], [Rooted] ones hold. Clump a scattered wave into a line for your next pincer.",
   "Kind": "Spell",
@@ -3424,6 +3478,7 @@
  },
  {
   "Id": "drifter_float",
+  "PowerStat": "INT",
   "Name": "Float",
   "Description": "Lifts one unit, ally or foe, off the ground for 2 turns ([Floating]). A floating [Heavy] foe can be slid, shoved, pulled and swapped into a pincer; a floating hero passes over [mines], slime and holes. Tall flames still burn it.",
   "Kind": "Spell",
@@ -3455,6 +3510,7 @@
  },
  {
   "Id": "doctor_triage",
+  "PowerStat": "WIS",
   "Name": "Field Triage",
   "Description": "Treats the wound and the ailment in the same breath.",
   "Kind": "Skill",
@@ -3486,6 +3542,7 @@
  },
  {
   "Id": "thief_swipeboon",
+  "PowerStat": "AGI",
   "Name": "Swipe Boon",
   "Description": "Lifts one boon off an [adjacent] foe ([Empowered], [Ward], [Protection], [Blurred] or [Regen]) and wears it, with the time it has left. Only works on a foe that has one.",
   "Kind": "Skill",
@@ -3519,6 +3576,7 @@
  },
  {
   "Id": "monk_redirectflow",
+  "PowerStat": "AGI",
   "Name": "Redirect Flow",
   "Description": "Draws every debuff off an [adjacent] ally and pours it, with the time it has left, into a foe beside the monk: a [Cleanse] that also hurts. Needs a foe within reach.",
   "Kind": "Skill",
@@ -3583,6 +3641,7 @@
  },
  {
   "Id": "whiteninja_moonlit",
+  "PowerStat": "WIS",
   "Name": "Moonlit Recovery",
   "Category": "Ninjutsu",
   "Description": "A ninja's trick: mend your own wounds between heartbeats, unseen.",
@@ -3615,6 +3674,7 @@
  },
  {
   "Id": "whiteninja_substitution",
+  "PowerStat": "SPD",
   "Name": "Substitution",
   "Description": "A ninja's trick: the blow that would have felled you strikes a log instead, and you reappear beside an ally in a puff of smoke. Once per battle.",
   "Kind": "Reactive",
@@ -3655,6 +3715,7 @@
  },
  {
   "Id": "blackwitch_shadowbolt",
+  "PowerStat": "WIS",
   "Name": "Shadow Bolt",
   "Description": "A bolt of living darkness that blinds its mark.",
   "Kind": "Spell",
@@ -3686,6 +3747,7 @@
  },
  {
   "Id": "drifter_frostnova",
+  "PowerStat": "WIS",
   "Name": "Frost Nova",
   "Description": "A burst of killing cold around the chosen point.",
   "Kind": "Spell",
@@ -3717,6 +3779,7 @@
  },
  {
   "Id": "harbinger_omen",
+  "PowerStat": "INT",
   "Name": "Omen of Doom",
   "Description": "An omen that saps the foe's speed and resolve.",
   "Kind": "Spell",
@@ -3748,6 +3811,7 @@
  },
  {
   "Id": "bluelion_intimidate",
+  "PowerStat": "WIS",
   "Name": "Intimidate",
   "Description": "A roar that leaves every [adjacent] foe [Frightened]: on its next turn it backs straight away from the Lion and makes no attack. Drive foes into a [firewall] or onto a [mine], out of a pincer round an ally, or into the party's pincer line. Bosses and [Heavy] foes don't scare.",
   "Kind": "Skill",
@@ -3779,6 +3843,7 @@
  },
  {
   "Id": "dervish_whirl",
+  "PowerStat": "SPD",
   "Name": "Whirling Ward",
   "Description": "A spinning dance that shields everyone nearby.",
   "Kind": "Skill",
@@ -3841,6 +3906,7 @@
  },
  {
   "Id": "machinist_turret",
+  "PowerStat": "INT",
   "Name": "Turret Barrage",
   "Description": "A portable turret unloads on up to three foes, a three-round burst each.",
   "Kind": "Skill",
@@ -3874,6 +3940,7 @@
  },
  {
   "Id": "machinist_barricade",
+  "PowerStat": "INT",
   "Name": "Barricade",
   "Description": "Raises a barricade on an empty tile for 20s. Nothing walks through it and a charge stops at it; foes ending their turn beside it, or charging into it, knock it down after 3 hits.",
   "Kind": "Skill",
@@ -3940,6 +4007,7 @@
  },
  {
   "Id": "tinkerer_magnetize",
+  "PowerStat": "INT",
   "Name": "Magnetize",
   "Description": "Instant: a magnetic field drags every plated or Tech foe within 3 of the picked tile up to 2 tiles toward it and swings their plates to face it. [Heavy] foes resist unless [floating]. Line armored foes up for one pincer.",
   "Kind": "Spell",
@@ -3972,6 +4040,7 @@
  },
  {
   "Id": "wildchild_howl",
+  "PowerStat": "SPD",
   "Name": "Feral Howl",
   "Description": "A primal howl that rattles every foe nearby (6 damage).",
   "Kind": "Skill",
@@ -4003,6 +4072,7 @@
  },
  {
   "Id": "wildchild_bramblesnare",
+  "PowerStat": "SPD",
   "Name": "Bramble Snare",
   "Description": "Brambles burst up round one foe and hold it [Rooted] for 2 turns: a fleeing caster stays in reach, a Line charge is snapped off, a hooker can't step away from the pincer closing on it.",
   "Kind": "Spell",
@@ -4034,6 +4104,7 @@
  },
  {
   "Id": "ninja_fang",
+  "PowerStat": "AGI",
   "Name": "Ninja Fang",
   "Category": "Ninjutsu",
   "Description": "Three quick strikes in the wielder's own element, each leaving that element's sting. With no element of its own, it is pure force.",
@@ -4076,6 +4147,7 @@
  },
  {
   "Id": "blackninja_smoke_vanish",
+  "PowerStat": "AGI",
   "Name": "Smokebomb",
   "Category": "Ninjutsu",
   "Description": "You throw a smoke bomb at your feet and vanish in the burst: off the board and out of reach. On your next turn you reappear on a random free tile. Blows aimed into the smoke fly half-blind, and foes charging at you lose you and turn on someone else.",
@@ -4110,6 +4182,7 @@
  },
  {
   "Id": "assassain_shadow_swap",
+  "PowerStat": "AGI",
   "Name": "Shadow Swap",
   "Description": "Trade places with a foe within 3 tiles in a flash of shadow: it lands where you stood - in your [firewall], on your [mine], at a pit's edge or in a [Pincer] line - and both of you run whatever that tile does. [Heavy] foes won't budge unless [floating]; [Rooted] ones hold.",
   "Kind": "Skill",
@@ -4143,6 +4216,7 @@
  },
  {
   "Id": "lancer_polevault",
+  "PowerStat": "SPD",
   "Name": "Pole Vault",
   "Description": "Plant the spear and leap over a unit beside you, friend or foe, [Heavy] or not, onto the free tile beyond. You never touch the tile you clear, so the fire, [mines] or slime under it stay behind; a landing that closes a [pincer] springs it.",
   "Kind": "Skill",
@@ -4175,6 +4249,7 @@
  },
  {
   "Id": "ripper_flay",
+  "PowerStat": "AGI",
   "Name": "Flay",
   "Description": "Peels an [adjacent] foe's armor in strips: 8 Physical and [Shredded], which chips the plate on the side it strikes and stacks so every later blow lands harder. The answer to plated and [Heavy] foes.",
   "Kind": "Skill",
@@ -4271,6 +4346,7 @@
  },
  {
   "Id": "barbarian_earthsplitter",
+  "PowerStat": "VIT",
   "Name": "Earthsplitter",
   "Description": "Slams the ground: the empty tile picked beside the Barbarian and the two beyond it crack. A [Heavy] foe on a crack breaks through and falls at once; anyone else crossing one cracks it further until it caves in.",
   "Kind": "Skill",
@@ -4304,6 +4380,7 @@
  },
  {
   "Id": "sunder",
+  "PowerStat": "STR",
   "Name": "Sunder",
   "Description": "A splitting axe blow on an adjacent foe that shatters its armor plate, unyielding or not, when it strikes the plated side, and lands on the body.",
   "Kind": "Skill",
@@ -4337,6 +4414,7 @@
  },
  {
   "Id": "sundering_blow",
+  "PowerStat": "STR",
   "Name": "Sundering Blow",
   "Description": "A heavy blow aimed at the armor: struck into a foe's plated side it knocks 3 pips off the plate, then lands for light damage. From an open side it is just a light hit.",
   "Kind": "Skill",
@@ -4369,6 +4447,7 @@
  },
  {
   "Id": "duelist_riposte",
+  "PowerStat": "STR",
   "Name": "Riposte",
   "Description": "A practiced parry-and-counter that punishes a careless foe and knocks its next turn back ([Pushback]).",
   "Kind": "Skill",
@@ -4402,6 +4481,7 @@
  },
  {
   "Id": "fencer_fleche",
+  "PowerStat": "AGI",
   "Name": "Fleche",
   "Description": "A lightning lunge, blade first, straight through the foe: you land on its tile and it stumbles into yours.",
   "Kind": "Skill",
@@ -4435,6 +4515,7 @@
  },
  {
   "Id": "martialartist_palm",
+  "PowerStat": "STR",
   "Name": "Flowing Palm",
   "Description": "A redirecting palm strike that unbalances the foe.",
   "Kind": "Skill",
@@ -4467,6 +4548,7 @@
  },
  {
   "Id": "pandagirl_slam",
+  "PowerStat": "STR",
   "Name": "Bamboo Slam",
   "Description": "A loud, showy slam (12 damage) that makes every foe want a piece of them: they are [Taunting], and a crowd around them only makes them [Empowered] (Unbowed).",
   "Kind": "Skill",
@@ -4532,6 +4614,7 @@
  },
  {
   "Id": "speedster_afterimage",
+  "PowerStat": "SPD",
   "Name": "Afterimage",
   "Description": "Dash up to 3 tiles in a straight line, straight past anyone in the way, leaving an afterimage behind: for the rest of the move it closes a [Pincer] like a second Speedster, so a dash past a foe pincers it alone. Until the Speedster's next turn the afterimage is [Taunting]; the first foe to strike it shatters it.",
   "Kind": "Skill",
@@ -4564,6 +4647,7 @@
  },
  {
   "Id": "speedster_blitz",
+  "PowerStat": "SPD",
   "Name": "Blitz Rush",
   "Description": "A burst of speed that rushes the Speedster back to the front of the line; the target is also empowered (+30% damage, 3 turns).",
   "Kind": "Skill",
@@ -4626,6 +4710,7 @@
  },
  {
   "Id": "aegisguard_judgment_of_warding",
+  "PowerStat": "VIT",
   "Name": "Judgment of Warding",
   "Description": "Smite a foe with a judging blow that weighs down their every strike.",
   "Kind": "Skill",
@@ -4659,6 +4744,7 @@
  },
  {
   "Id": "aegisguard_hands_of_mercy",
+  "PowerStat": "VIT",
   "Name": "Hands of Mercy",
   "Description": "Lay hands on an ally, mending their wounds and warding off their next blow.",
   "Kind": "Spell",
@@ -4690,6 +4776,7 @@
  },
  {
   "Id": "juggernaut_war_stomp",
+  "PowerStat": "VIT",
   "Name": "War Stomp",
   "Description": "Slam the ground: every adjacent foe is struck, shoved back a step, and forced to reckon with you.",
   "Kind": "Skill",
@@ -4755,6 +4842,7 @@
  },
  {
   "Id": "juggernaut_overrun",
+  "PowerStat": "VIT",
   "Name": "Overrun",
   "Description": "Barrel through the battlefield and bulldoze one foe clear across it.",
   "Kind": "Skill",
@@ -4788,6 +4876,7 @@
  },
  {
   "Id": "warlord_battle_cry",
+  "PowerStat": "VIT",
   "Name": "Battle Cry of the Warlord",
   "Description": "Bellow down the battle line, rattling every foe in it and dragging their eyes to you.",
   "Kind": "Skill",
@@ -4850,6 +4939,7 @@
  },
  {
   "Id": "warlord_marked_for_warband",
+  "PowerStat": "VIT",
   "Name": "Marked for the Warband",
   "Description": "Call out a foe's weakness to the whole warband, leaving them half as quick to react.",
   "Kind": "Spell",
@@ -4881,6 +4971,7 @@
  },
  {
   "Id": "deathguard_mana_siphon",
+  "PowerStat": "VIT",
   "Name": "{AbilityCurrency} Siphon",
   "Description": "Drain the arcane strength from a foe, stealing their focus and choking off their next spell.",
   "Kind": "Skill",
@@ -4912,6 +5003,7 @@
  },
  {
   "Id": "deathguard_dark_communion",
+  "PowerStat": "INT",
   "Name": "Dark Communion",
   "Description": "Commune with the hunger inside you, feeding on the battle's violence to mend your wounds.",
   "Kind": "Spell",
@@ -4943,6 +5035,7 @@
  },
  {
   "Id": "aegiswardens_preemptiveward",
+  "PowerStat": "WIS",
   "Name": "Preemptive Ward",
   "Description": "Casts a ward before the blow lands: an ally shrugs off the next hit and mends a little besides.",
   "Kind": "Spell",
@@ -4974,6 +5067,7 @@
  },
  {
   "Id": "aegiswardens_cleansingvigil",
+  "PowerStat": "WIS",
   "Name": "Cleansing Vigil",
   "Description": "Holds vigil over the whole party: mends every ally and burns away what ails them.",
   "Kind": "Spell",
@@ -5036,6 +5130,7 @@
  },
  {
   "Id": "warden_runeward",
+  "PowerStat": "INT",
   "Name": "Rune Ward",
   "Description": "Etches a protective rune onto one ally: the next blow against them glances off the glyph.",
   "Kind": "Spell",
@@ -5067,6 +5162,7 @@
  },
  {
   "Id": "warden_spellshield",
+  "PowerStat": "WIS",
   "Name": "Spellshield",
   "Description": "Folds a mirrored shell of Aura around one ally: it unpicks every hex and toxin on them and wards them against the next hit.",
   "Kind": "Spell",
@@ -5098,6 +5194,7 @@
  },
  {
   "Id": "warden_barrier",
+  "PowerStat": "INT",
   "Name": "Barrier",
   "Description": "Raises a dome of solid Aura over the whole party: every ally is warded against the next blow. No mending, just a wall - the mage's answer to a cleric's Sanctuary Rite.",
   "Kind": "Spell",
@@ -5160,6 +5257,7 @@
  },
  {
   "Id": "hexmenders_harmintohope",
+  "PowerStat": "WIS",
   "Name": "Harm Into Hope",
   "Description": "Twists a burst of dark magic so it scorches every enemy caught in it and knits every ally beside them.",
   "Kind": "Spell",
@@ -5319,6 +5417,7 @@
  },
  {
   "Id": "primalpack_challenge",
+  "PowerStat": "WIS",
   "Name": "Alpha's Challenge",
   "Description": "Snarls and plants its paws, forcing every foe within reach to fix its glare on them alone.",
   "Kind": "Skill",
@@ -5381,6 +5480,7 @@
  },
  {
   "Id": "primalpack_denmother",
+  "PowerStat": "SPD",
   "Name": "Den Mother's Guard",
   "Description": "Hauls a bleeding packmate back from the brink and shoves them clear, standing between them and harm.",
   "Kind": "Spell",
@@ -5443,6 +5543,7 @@
  },
  {
   "Id": "tempoweave_stumble",
+  "PowerStat": "WIS",
   "Name": "Stumbling Ground",
   "Description": "Marks a stretch of earth that fouls the footing of any foe who treads across it.",
   "Kind": "Spell",
@@ -5474,6 +5575,7 @@
  },
  {
   "Id": "tempoweave_swap",
+  "PowerStat": "WIS",
   "Name": "Swift Swap",
   "Description": "Trades places with an ally in a blink, pulling them from danger, stepping into it instead, and shaking off whatever ailed them in the swap.",
   "Kind": "Spell",
@@ -5506,6 +5608,7 @@
  },
  {
   "Id": "fieldeng_mine",
+  "PowerStat": "INT",
   "Name": "Suppression Mine",
   "Description": "Lobs a sensor-mine that sparks on landing, jamming the arcane relays of anyone caught in the blast.",
   "Kind": "Spell",
@@ -5537,6 +5640,7 @@
  },
  {
   "Id": "fieldeng_patch",
+  "PowerStat": "INT",
   "Name": "Field Patch",
   "Description": "Slaps a jury-rigged patch kit onto an ally's wounds and clears whatever ails them — crude, but it holds.",
   "Kind": "Skill",
@@ -5568,6 +5672,7 @@
  },
  {
   "Id": "engineer_buried_charge",
+  "PowerStat": "INT",
   "Name": "Buried Charge",
   "Description": "Buries a charge ([mine]) in an empty tile. It shows for 2s, then it is [hidden]: only the party sees it; whoever steps on it pops it out, and it blows 1.5s later on its tile and neighbours.",
   "Kind": "Skill",
@@ -5600,6 +5705,7 @@
  },
  {
   "Id": "firewall",
+  "PowerStat": "WIS",
   "Name": "Firewall",
   "Description": "Raises a [firewall] three tiles wide across the line from the caster, on an empty tile. Whoever steps in takes 6 Fire and [burns]; ending a turn in it, 4 Fire and burns again. It burns friend and foe alike for 12s; Ice douses it.",
   "Kind": "Spell",
@@ -5632,6 +5738,7 @@
  },
  {
   "Id": "alchemist_oilflask",
+  "PowerStat": "WIS",
   "Name": "Oil Flask",
   "Description": "Hurls a flask of lamp oil onto an empty tile: it splashes over that tile and its four neighbours for 15s. A foe that steps in is [Slowed]. Any Fire that touches the [oil] sets it ablaze as a [firewall] that burns friend and foe alike, so a Red Mage's spark turns it into a trap.",
   "Kind": "Skill",
@@ -5664,6 +5771,7 @@
  },
  {
   "Id": "operative_timebomb",
+  "PowerStat": "INT",
   "Name": "Time Bomb",
   "Description": "Plants a bomb on a foe. It rides its carrier and blows 4s later for 16 Fire on the carrier and every unit beside it, heroes too: shove the carrier into a crowd first.",
   "Kind": "Spell",
@@ -5696,6 +5804,7 @@
  },
  {
   "Id": "fieldeng_overdrive",
+  "PowerStat": "INT",
   "Name": "Overdrive Tap",
   "Description": "Taps into a foe's arcane reserves, short-circuiting their spellwork and feeding the stolen charge back to the party's coffers.",
   "Kind": "Spell",
@@ -5727,6 +5836,7 @@
  },
  {
   "Id": "hexweaver_festeringmark",
+  "PowerStat": "VIT",
   "Name": "Festering Mark",
   "Description": "Brands the target with a hex sigil that festers into a spreading poison.",
   "Kind": "Spell",
@@ -5789,6 +5899,7 @@
  },
  {
   "Id": "blackwitch_curselink",
+  "PowerStat": "WIS",
   "Name": "Curse Link",
   "Description": "Binds a foe to its farthest ally with a [Linked] hex for 2 turns: half of any harm dealt to one echoes to the other. Link the foe you are about to pincer to one out of reach.",
   "Kind": "Spell",
@@ -5820,6 +5931,7 @@
  },
  {
   "Id": "hexweaver_bloodharvest",
+  "PowerStat": "VIT",
   "Name": "Blood Harvest",
   "Description": "Detonates every curse down the row at once, draining the dying embers of each mark back into your own blood to mend you for a share of the harm done.",
   "Kind": "Spell",
@@ -5883,6 +5995,7 @@
  },
  {
   "Id": "spellblade_overchannel",
+  "PowerStat": "INT",
   "Name": "Overchannel",
   "Description": "A dual-woven blade-and-spell blow for 18 Arcane dmg, rising to 27 if the target was already struck in melee this round.",
   "Kind": "Spell",
@@ -6008,6 +6121,7 @@
  },
  {
   "Id": "berserker_wildswing",
+  "PowerStat": "STR",
   "Name": "Wild Swing",
   "Description": "An all-out swing thrown with zero guard: it hits every foe on the eight tiles around you, heedless of the opening it leaves behind.",
   "Kind": "Skill",
@@ -6040,6 +6154,7 @@
  },
  {
   "Id": "berserker_skullrattle",
+  "PowerStat": "STR",
   "Name": "Skull Rattle",
   "Description": "A rattling blow to the skull that leaves the foe seeing stars for two turns.",
   "Kind": "Skill",
@@ -6105,6 +6220,7 @@
  },
  {
   "Id": "duelist_probingthrust",
+  "PowerStat": "AGI",
   "Name": "Probing Thrust",
   "Description": "Two light, testing thrusts meant to read the foe's guard: modest damage, but they throw its footing off for a turn.",
   "Kind": "Skill",
@@ -6138,6 +6254,7 @@
  },
  {
   "Id": "duelist_guardstance",
+  "PowerStat": "AGI",
   "Name": "Guard Stance",
   "Description": "Settle into a textbook guard: [Ward] softens the blows against you, and while it holds you answer each one struck [directly] with a [Counterstrike] (Guard Counter).",
   "Kind": "Skill",
@@ -6169,6 +6286,7 @@
  },
  {
   "Id": "duelist_decisivecut",
+  "PowerStat": "AGI",
   "Name": "Decisive Cut",
   "Description": "One unhurried, absolutely placed cut. Cheap to throw, but it only goes in clean once the foe's guard is already broken.",
   "Kind": "Skill",
@@ -6201,6 +6319,7 @@
  },
  {
   "Id": "skirmisher_blindside",
+  "PowerStat": "AGI",
   "Name": "Blindside",
   "Description": "Dart around to the foe's blind side before they can turn. Deals bonus damage and leaves them grasping at empty air.",
   "Kind": "Skill",
@@ -6232,6 +6351,7 @@
  },
  {
   "Id": "skirmisher_hitandrun",
+  "PowerStat": "AGI",
   "Name": "Hit and Run",
   "Description": "Land a quick one-two and peel back out of reach before the foe can answer, trading follow-up damage for safety.",
   "Kind": "Skill",
@@ -6266,6 +6386,7 @@
  },
  {
   "Id": "skirmisher_runningriot",
+  "PowerStat": "AGI",
   "Name": "Running Riot",
   "Description": "Pick a way and sprint the length of the row that way in one breath: your own row to either side, or the row just above or below. It clips every foe along the way and ends the dash beside whoever is left standing.",
   "Kind": "Skill",
@@ -6331,6 +6452,7 @@
  },
  {
   "Id": "combobrawler_onetwoflurry",
+  "PowerStat": "STR",
   "Name": "One-Two Flurry",
   "Description": "A disciplined one-two that finds the opening. Light on its own, but every consecutive turn you land it, the combo hits harder.",
   "Kind": "Skill",
@@ -6364,6 +6486,7 @@
  },
  {
   "Id": "combobrawler_knockoutcombo",
+  "PowerStat": "STR",
   "Name": "Knockout Combo",
   "Description": "Spend the whole momentum meter on one finishing punch. Weak thrown cold, but it multiplies with every combo hit stacked before it, with a [good] chance the foe stays down ([asleep]) until something hits it.",
   "Kind": "Skill",
@@ -6398,6 +6521,7 @@
  },
  {
   "Id": "attrition_bloodletting",
+  "PowerStat": "INT",
   "Name": "Bloodletting Bite",
   "Description": "Sink fangs into an adjacent foe, mending your own wounds with the blood and leaving a rot that festers for two turns.",
   "Kind": "Skill",
@@ -6430,6 +6554,7 @@
  },
  {
   "Id": "attrition_dreadaura",
+  "PowerStat": "INT",
   "Name": "Dread Aura",
   "Description": "A creeping dread radiates outward, chipping at every nearby foe's resolve and slowing their steps.",
   "Kind": "Skill",
@@ -6461,6 +6586,7 @@
  },
  {
   "Id": "attrition_soulfeast",
+  "PowerStat": "INT",
   "Name": "Soul Feast",
   "Description": "Rip the vitality from a distant foe and claim it as your own. No cost to cast, and every point drained heals you in equal measure.",
   "Kind": "Skill",
@@ -6524,6 +6650,7 @@
  },
  {
   "Id": "duelist_exploit_opening",
+  "PowerStat": "AGI",
   "Name": "Exploit the Opening",
   "Description": "A blurring combination of three cuts, aimed squarely at whatever opening the first one leaves behind.",
   "Kind": "Skill",
@@ -6557,6 +6684,7 @@
  },
  {
   "Id": "duelist_cut_the_casting_hand",
+  "PowerStat": "AGI",
   "Name": "Cut the Casting Hand",
   "Description": "A precise cut to the casting hand - the foe's next spell dies in their throat.",
   "Kind": "Skill",
@@ -6620,6 +6748,7 @@
  },
  {
   "Id": "shadowstep_smoke_veil",
+  "PowerStat": "SPD",
   "Name": "Smoke Veil",
   "Description": "A thrown smoke bomb blossoms into choking dark, fouling the aim of everyone caught inside.",
   "Kind": "Skill",
@@ -6683,6 +6812,7 @@
  },
  {
   "Id": "opportunist_exploit",
+  "PowerStat": "SPD",
   "Name": "Exploit",
   "Description": "A quick, shallow cut that leaves the wound to fester - the first link in a longer chain.",
   "Kind": "Skill",
@@ -6747,6 +6877,7 @@
  },
  {
   "Id": "opportunist_collect_the_debt",
+  "PowerStat": "SPD",
   "Name": "Collect the Debt",
   "Description": "A gruesome payoff: the more a foe already suffers, the more of that stolen vitality flows back into you.",
   "Kind": "Skill",
@@ -6779,6 +6910,7 @@
  },
  {
   "Id": "brawler_guard_break",
+  "PowerStat": "STR",
   "Name": "Guard Break",
   "Description": "A shoulder-driven blow that staggers the foe back a full stride, opening room to keep swinging.",
   "Kind": "Skill",
@@ -6813,6 +6945,7 @@
  },
  {
   "Id": "brawler_wide_cleave",
+  "PowerStat": "AGI",
   "Name": "Wide Cleave",
   "Description": "A sweeping horizontal cut that catches everyone in its arc and shoves the whole line back a step.",
   "Kind": "Skill",
@@ -6878,6 +7011,7 @@
  },
  {
   "Id": "second_wind",
+  "PowerStat": "VIT",
   "Name": "Second Wind",
   "Description": "Catch your breath and push through the pain, mending a modest portion of your own wounds.",
   "Kind": "Skill",
@@ -6910,6 +7044,7 @@
  },
  {
   "Id": "sprint",
+  "PowerStat": "SPD",
   "Name": "Sprint",
   "Description": "Dig in and push off the ground, surging ahead in the turn order for a burst of speed.",
   "Kind": "Skill",
@@ -6942,6 +7077,7 @@
  },
  {
   "Id": "opportunist",
+  "PowerStat": "SPD",
   "Name": "Opportunist",
   "Description": "Spot the opening and take it: a quick strike against any foe already within arm's reach.",
   "Kind": "Skill",
@@ -7007,6 +7143,7 @@
  },
  {
   "Id": "adrenaline_rush",
+  "PowerStat": "STR",
   "Name": "Adrenaline Rush",
   "Description": "Flood your veins with adrenaline, acting sooner and hitting harder for one reckless burst.",
   "Kind": "Skill",
@@ -7039,6 +7176,7 @@
  },
  {
   "Id": "focus_breath",
+  "PowerStat": "AGI",
   "Name": "Focus Breath",
   "Description": "Settle your breathing into a steady rhythm, knitting your wounds closed turn after turn.",
   "Kind": "Skill",
@@ -7071,6 +7209,7 @@
  },
  {
   "Id": "disengage",
+  "PowerStat": "SPD",
   "Name": "Disengage",
   "Description": "Pivot and step back fast, putting clean distance between you and the nearest threat.",
   "Kind": "Skill",
@@ -7104,6 +7243,7 @@
  },
  {
   "Id": "feint",
+  "PowerStat": "SPD",
   "Name": "Feint",
   "Description": "Feint low, then jab high: a light hit that leaves the foe grasping at afterimages.",
   "Kind": "Skill",
@@ -7137,6 +7277,7 @@
  },
  {
   "Id": "bolster",
+  "PowerStat": "STR",
   "Name": "Bolster",
   "Description": "Shout encouragement across the line, steeling one ally's resolve and sharpening their next strikes.",
   "Kind": "Skill",
@@ -7169,6 +7310,7 @@
  },
  {
   "Id": "shake_it_off",
+  "PowerStat": "STR",
   "Name": "Shake It Off",
   "Description": "Grit your teeth and shrug off the pain, clearing your head of every lingering affliction.",
   "Kind": "Skill",
@@ -7201,6 +7343,7 @@
  },
  {
   "Id": "last_stand",
+  "PowerStat": "VIT",
   "Name": "Last Stand",
   "Description": "Refuse to fall: steady yourself, shake off the hurt, and brace hard for what comes next.",
   "Kind": "Skill",
@@ -7233,6 +7376,7 @@
  },
  {
   "Id": "pressure_point",
+  "PowerStat": "SPD",
   "Name": "Pressure Point",
   "Description": "Jab a nerve cluster with precise aim, sapping a foe's footwork for a few steps.",
   "Kind": "Skill",
@@ -7266,6 +7410,7 @@
  },
  {
   "Id": "ranged_quickshot",
+  "PowerStat": "SPD",
   "Name": "Quickshot",
   "Description": "Two fast, precise shots at any foe in sight — never needs to close the distance.",
   "Kind": "Skill",
@@ -7329,6 +7474,7 @@
  },
  {
   "Id": "ranged_suppressingfire",
+  "PowerStat": "SPD",
   "Name": "Suppressing Fire",
   "Description": "Rakes a column with covering fire, grit kicked up blinding anyone caught in it.",
   "Kind": "Skill",
@@ -7360,6 +7506,7 @@
  },
  {
   "Id": "hex_shot",
+  "PowerStat": "WIS",
   "Name": "Hex Shot",
   "Description": "A hexed shot that digs in and slows the leg it strikes.",
   "Kind": "Skill",
@@ -7391,6 +7538,7 @@
  },
  {
   "Id": "hexstalker_flare_shot",
+  "PowerStat": "SPD",
   "Name": "Flare Shot",
   "Description": "Lobs a flare onto an empty tile. For about 2 turns it lights every tile within 2: [hidden] marks there show for good (a buried [mine]), foes there can't hide in the dark, and heroes crit foes standing in its light 15% more often.",
   "Kind": "Skill",
@@ -7426,6 +7574,7 @@
  },
  {
   "Id": "marksman_execution_shot",
+  "PowerStat": "AGI",
   "Name": "Execution Shot",
   "Description": "A called shot held one beat too long for anything but the kill.",
   "Kind": "Skill",
@@ -7457,6 +7606,7 @@
  },
  {
   "Id": "trapper_pitfall_volley",
+  "PowerStat": "WIS",
   "Name": "Pitfall Volley",
   "Description": "A spread of snares dropped across a square of ground.",
   "Kind": "Skill",
@@ -7488,6 +7638,7 @@
  },
  {
   "Id": "trapper_snare_net",
+  "PowerStat": "WIS",
   "Name": "Snare Net",
   "Description": "A weighted net that fouls a foe's footing and stops its voice along with its feet.",
   "Kind": "Skill",
@@ -7519,6 +7670,7 @@
  },
  {
   "Id": "druidbrawler_rootbreaker",
+  "PowerStat": "WIS",
   "Name": "Rootbreaker",
   "Description": "A bramble-wrapped slam into an [adjacent] foe that pins it where it stands: [Rooted] for a turn. A foe already [Slowed] or [Rooted] takes half again the damage and [Pushback].",
   "Kind": "Skill",
@@ -7554,6 +7706,7 @@
  },
  {
   "Id": "skirmisher_retreat_shot",
+  "PowerStat": "SPD",
   "Name": "Retreat Shot",
   "Description": "A shot loosed while falling back, never losing the range advantage.",
   "Kind": "Skill",
@@ -7673,6 +7826,7 @@
  },
  {
   "Id": "stasis",
+  "PowerStat": "INT",
   "Name": "Stasis",
   "Description": "Freezes the whole enemy line in the same heartbeat: every foe slides back on the timeline. No damage.",
   "Kind": "Spell",
@@ -7705,6 +7859,7 @@
  },
  {
   "Id": "haste_field",
+  "PowerStat": "WIS",
   "Name": "Haste Field",
   "Description": "A humming field that hurries the whole party: every ally slides forward on the timeline.",
   "Kind": "Spell",
@@ -7736,6 +7891,7 @@
  },
  {
   "Id": "drain_life",
+  "PowerStat": "INT",
   "Name": "Drain Life",
   "Description": "12 Dark dmg to a foe, and the stolen vitality mends the caster.",
   "Kind": "Spell",
@@ -7767,6 +7923,7 @@
  },
  {
   "Id": "undertow",
+  "PowerStat": "AGI",
   "Name": "Undertow",
   "Description": "6 Ice dmg down a column; every foe in it is soaked (Wet) and dragged two tiles toward the caster.",
   "Kind": "Spell",
@@ -7799,6 +7956,7 @@
  },
  {
   "Id": "drench",
+  "PowerStat": "WIS",
   "Name": "Drench",
   "Description": "Instant: soaks every foe in a 3x3 (Wet) - Lightning then shocks them for x1.5, Fire steams it off. No damage.",
   "Kind": "Spell",
@@ -7830,6 +7988,7 @@
  },
  {
   "Id": "flame_lance",
+  "PowerStat": "SPD",
   "Name": "Flame Lance",
   "Description": "12 Fire dmg along the whole row + burning; thaws the frozen and steams off the wet.",
   "Kind": "Spell",
@@ -7861,6 +8020,7 @@
  },
  {
   "Id": "grappling_hook",
+  "PowerStat": "VIT",
   "Name": "Grappling Hook",
   "Description": "Hurl a hook at a foe in sight: 6 dmg and it is reeled up to three tiles in, toward you.",
   "Kind": "Skill",
@@ -7893,6 +8053,7 @@
  },
  {
   "Id": "meditate",
+  "PowerStat": "AGI",
   "Name": "Meditate",
   "Description": "Still the breath and gather the field's scattered Aura: +100 {AbilityCurrency} to the party bar.",
   "Kind": "Skill",
@@ -7926,6 +8087,7 @@
  },
  {
   "Id": "shove",
+  "PowerStat": "VIT",
   "Name": "Shove",
   "Description": "Plant a shoulder in an [adjacent] foe and drive it two tiles back - no blade, but walls and bodies still hurt.",
   "Kind": "Skill",
@@ -7960,6 +8122,7 @@
  },
  {
   "Id": "disrupt",
+  "PowerStat": "WIS",
   "Name": "Disrupt",
   "Description": "A sharp word of unmaking at a foe in sight: it is silenced and its turn (or its spell) slips back.",
   "Kind": "Skill",
@@ -7992,6 +8155,7 @@
  },
  {
   "Id": "pinning_shot",
+  "PowerStat": "SPD",
   "Name": "Pinning Shot",
   "Description": "8 dmg to a foe in sight, and the arrow pins it: its next turn slides back.",
   "Kind": "Skill",
@@ -8147,6 +8311,7 @@
  },
  {
   "Id": "tame",
+  "PowerStat": "WIS",
   "Name": "Tame",
   "Description": "Calms a wild monster and turns it [Tamed] for 4 of its turns: likelier the more it is hurt. Never a [Sentient] foe or a boss.",
   "Kind": "Skill",
@@ -8214,6 +8379,7 @@
  },
  {
   "Id": "pack_leader",
+  "PowerStat": "WIS",
   "Name": "Pack Leader",
   "Description": "After it backs a [pincer] as a [Supporter], it has a [fair] chance to turn the attacker it backed [Empowered].",
   "Kind": "Passive",
@@ -8232,6 +8398,7 @@
  },
  {
   "Id": "beast_sense",
+  "PowerStat": "WIS",
   "Name": "Beast Sense",
   "Description": "When a beast attacks it [directly], it stares the beast down: [Pushback] 1 s.",
   "Kind": "Reactive",
@@ -9380,6 +9547,7 @@
   "LingerVfx": "PinkDust",
   "Sfx": null,
   "Id": "herald_lifegift",
+  "PowerStat": "VIT",
   "Name": "Lifegift",
   "Description": "Gives their own Aura: an ally mends 30 HP and is cleansed of its ailments, and the Herald pays 12% of their max HP for it ([Life Price]).",
   "LifeCost": 0.12
@@ -9444,6 +9612,7 @@
   "LingerVfx": null,
   "Sfx": null,
   "Id": "tactician_countermarch",
+  "PowerStat": "INT",
   "Name": "Countermarch",
   "Description": "Rewrites the order of battle: a foe's turn trades places on the timeline with the foe whose turn is furthest off ([Countermarch]).",
   "SwapsTurns": true
@@ -10077,6 +10246,7 @@
  },
  {
   "Id": "echo_mirrorskin",
+  "PowerStat": "WIS",
   "Name": "Mirror Skin",
   "Description": "When [attacked directly], a [fair] chance to [Reflect] 25% of the damage back at the attacker.",
   "Kind": "Reactive",
@@ -10148,6 +10318,7 @@
  },
  {
   "Id": "warden_stand_guard",
+  "PowerStat": "VIT",
   "Name": "Stand Guard",
   "Description": "Stand watch over a comrade ([Guarded], 2 turns): the next blow a foe lands on them falls on the Warden instead, while the Warden stands within 2 tiles.",
   "Kind": "Skill",
@@ -10179,6 +10350,7 @@
  },
  {
   "Id": "warden_reveille",
+  "PowerStat": "VIT",
   "Name": "Reveille",
   "Description": "Sound the watch-call over a comrade: they shake off every debuff, [Asleep] and [Silenced] included, and their next turn comes sooner.",
   "Kind": "Skill",
@@ -10210,6 +10382,7 @@
  },
  {
   "Id": "warden_lantern",
+  "PowerStat": "VIT",
   "Name": "Lantern of the Still",
   "Description": "Raise the Still's lantern: every ally within 2 tiles of the Warden shakes off every debuff and is shielded ([Ward]).",
   "Kind": "Skill",
@@ -10241,6 +10414,7 @@
  },
  {
   "Id": "warden_full_light",
+  "PowerStat": "VIT",
   "Name": "Full Light",
   "Description": "Its light is wholly its own: it can't be put [Asleep] or [Silenced].",
   "Kind": "Passive",
@@ -10282,6 +10456,7 @@
  },
  {
   "Id": "prone",
+  "PowerStat": "AGI",
   "Name": "Prone",
   "Description": "Drop flat and lie still: your tile turns face down until your next action. No foe can target you, pincer you or catch you in an area while you lie there, but you can still be shoved or swapped, and you join no pincer of your own.",
   "Kind": "Skill",
@@ -10313,6 +10488,7 @@
  },
  {
   "Id": "warden_anchorstance",
+  "PowerStat": "VIT",
   "Name": "Anchor Stance",
   "Description": "Plant the shield and set your feet: until your next action you are [Rooted] and [Heavy], and no foe's shove, pull, hook or swap (nor the anchor's heave) moves an ally beside you.",
   "Kind": "Skill",
@@ -10344,6 +10520,7 @@
  },
  {
   "Id": "warden_last_watch",
+  "PowerStat": "VIT",
   "Name": "Last Watch",
   "Description": "When an ally falls, it stands over them and draws every foe to itself ([Taunting]).",
   "Kind": "Reactive",
@@ -10383,6 +10560,7 @@
  },
  {
   "Id": "fighter_bell_ringer",
+  "PowerStat": "STR",
   "Name": "Bell Ringer",
   "Description": "A pommel to the helm of an [adjacent] foe: 10 Physical, and the ringing leaves it [Frightened], so on its next turn it reels straight back and makes no attack.",
   "Kind": "Skill",
@@ -10418,6 +10596,7 @@
  },
  {
   "Id": "myrmidon_shield_rush",
+  "PowerStat": "VIT",
   "Name": "Shield Rush",
   "Description": "Shoulder in behind the shield and drive into a foe up to two tiles off: 8 Physical and it is knocked back a tile.",
   "Kind": "Skill",
@@ -10454,6 +10633,7 @@
  },
  {
   "Id": "odachi_long_draw",
+  "PowerStat": "STR",
   "Name": "Long Draw",
   "Description": "The great blade clears its scabbard in one long arc that reaches a foe up to two tiles away: 16 Physical.",
   "Kind": "Skill",
@@ -10489,6 +10669,7 @@
  },
  {
   "Id": "slasher_rending_slash",
+  "PowerStat": "AGI",
   "Name": "Rending Slash",
   "Description": "A long whipping cut that reaches a foe up to two tiles away: 9 Physical and [Shredded], so its plate peels and every later blow lands harder.",
   "Kind": "Skill",
@@ -10525,6 +10706,7 @@
  },
  {
   "Id": "streetfighter_sucker_punch",
+  "PowerStat": "AGI",
   "Name": "Sucker Punch",
   "Description": "A cheap shot to an [adjacent] foe that never saw it coming: 8 Physical, and it drops [Asleep] until the next blow lands on it or it comes round.",
   "Kind": "Skill",
@@ -10561,6 +10743,7 @@
  },
  {
   "Id": "swordmaster_pinning_thrust",
+  "PowerStat": "STR",
   "Name": "Pinning Thrust",
   "Description": "A textbook lunge through the foot of an [adjacent] foe: 12 Physical, and it is [Rooted] where it stands.",
   "Kind": "Skill",
@@ -10596,6 +10779,7 @@
  },
  {
   "Id": "alchemist_firebomb",
+  "PowerStat": "INT",
   "Name": "Firebomb",
   "Description": "Lob a firebomb at a tile: 10 fire damage to every foe in a plus and [Burning]. The blaze clears slime, ice and miasma, and turns spilled oil into a [firewall]. Recharges in 3 turns.",
   "Kind": "Skill",
@@ -10629,6 +10813,7 @@
  },
  {
   "Id": "assassain_venom_edge",
+  "PowerStat": "AGI",
   "Name": "Venom Edge",
   "Description": "A poisoned blade at an [adjacent] foe: 8 poison damage and [Poison] that keeps eating at it. Made for big brutes; constructs shrug it off.",
   "Kind": "Skill",
@@ -10663,6 +10848,7 @@
  },
  {
   "Id": "barbarian_hurl_axe",
+  "PowerStat": "VIT",
   "Name": "Hurl Axe",
   "Description": "Hurl an axe at any foe in sight: 14 damage. Reach for fliers and kiters that stay out of the swing.",
   "Kind": "Skill",
@@ -10697,6 +10883,7 @@
  },
  {
   "Id": "basher_home_run",
+  "PowerStat": "STR",
   "Name": "Home Run",
   "Description": "A full swing at an [adjacent] foe that sends it 3 tiles away. Crashing into another unit hurts both; hitting stone or the edge hurts a lot. Knocks Sentinels off their post.",
   "Kind": "Skill",
@@ -10734,6 +10921,7 @@
  },
  {
   "Id": "basher_ground_pound",
+  "PowerStat": "STR",
   "Name": "Ground Pound",
   "Description": "Pound the ground: 8 damage to every foe in the 3x3 around you, and each one charging a cast slips 1.5 s (a [Stagger]; it still goes off).",
   "Kind": "Skill",
@@ -10771,6 +10959,7 @@
  },
  {
   "Id": "blackninja_shuriken",
+  "PowerStat": "AGI",
   "Name": "Shadow Shuriken",
   "Category": "Ninjutsu",
   "Description": "Three dark stars at any foe in sight, 4 Dark damage each.",
@@ -10807,6 +10996,7 @@
  },
  {
   "Id": "blackninja_shadow_stitch",
+  "PowerStat": "AGI",
   "Name": "Shadow Stitch",
   "Category": "Ninjutsu",
   "Description": "Pin a foe in sight by its shadow: 4 Dark damage and [Rooted], and a cast it is charging slips 1.0 s (a [Stagger]; it still goes off).",
@@ -10844,6 +11034,7 @@
  },
  {
   "Id": "blackwitch_unravel",
+  "PowerStat": "SPD",
   "Name": "Unravel",
   "Description": "Unpick the wards on any foe in sight: 8 Arcane damage and [Marked], which strips its [Protection] and [Ward] and has it take 15% more damage for 2 turns. Goes around plates.",
   "Kind": "Spell",
@@ -10877,6 +11068,7 @@
  },
  {
   "Id": "bluelion_pounce",
+  "PowerStat": "SPD",
   "Name": "Pounce",
   "Description": "Crouch and spring over a unit beside you, friend or foe, [Heavy] or not, onto the free tile beyond. You never touch the tile you clear, so the mire, [mines] or slime under it stay behind; a landing that closes a [pincer] springs it.",
   "Kind": "Skill",
@@ -10912,6 +11104,7 @@
  },
  {
   "Id": "bluelion_thunder_roar",
+  "PowerStat": "SPD",
   "Name": "Thunder Roar",
   "Description": "Roar with the storm in your chest: 9 Lightning damage to every foe in the 3x3 around you. [Wet] foes take half again.",
   "Kind": "Skill",
@@ -10947,6 +11140,7 @@
  },
  {
   "Id": "blueninja_water_shuriken",
+  "PowerStat": "AGI",
   "Name": "Water Shuriken",
   "Category": "Ninjutsu",
   "Description": "Two water stars at any foe in sight, 4 Ice damage each, and [Wet]: Lightning then shocks it for half again.",
@@ -10983,6 +11177,7 @@
  },
  {
   "Id": "blueninja_flash_freeze",
+  "PowerStat": "AGI",
   "Name": "Flash Freeze",
   "Description": "Freeze a tile and the 3x3 around it: 8 Ice damage to every foe there and [Frozen]. The cold clears mire, quicksand and fire, and turns floodwater to ice. Recharges in 3 turns.",
   "Kind": "Spell",
@@ -11016,6 +11211,7 @@
  },
  {
   "Id": "blueninja_thunderclap",
+  "PowerStat": "STR",
   "Name": "Thunderclap",
   "Description": "A thunderclap down a foe's column: 10 Lightning damage to every foe in it, half again to the [Wet]. Recharges in 3 turns.",
   "Kind": "Spell",
@@ -11049,6 +11245,7 @@
  },
  {
   "Id": "bruiser_haymaker",
+  "PowerStat": "STR",
   "Name": "Haymaker",
   "Description": "A wild swing at an [adjacent] foe: 18 damage, half again if it is [Blinded].",
   "Kind": "Skill",
@@ -11084,6 +11281,7 @@
  },
  {
   "Id": "bruiser_bearhug",
+  "PowerStat": "STR",
   "Name": "Bear Hug",
   "Description": "Wrap up an [adjacent] foe and squeeze: 6 damage and [Rooted] for 2 turns, so a hopper stays put and a stalker never reaches your back line.",
   "Kind": "Skill",
@@ -11119,6 +11317,7 @@
  },
  {
   "Id": "chromaninja_crimson_flash",
+  "PowerStat": "SPD",
   "Name": "Crimson Flash",
   "Description": "A flash of red fire on a tile: 8 Fire damage to every foe in a plus and [Burning]. The blaze clears slime, ice and miasma, and lights spilled oil. Recharges in 3 turns.",
   "Kind": "Skill",
@@ -11151,6 +11350,7 @@
  },
  {
   "Id": "chromaninja_radiant_star",
+  "PowerStat": "SPD",
   "Name": "Radiant Star",
   "Category": "Ninjutsu",
   "Description": "Two shining stars at any foe in sight, 7 Holy damage each.",
@@ -11187,6 +11387,7 @@
  },
  {
   "Id": "cleric_turn_undead",
+  "PowerStat": "INT",
   "Name": "Turn Undead",
   "Description": "Raise the holy sign: 12 Holy damage to every Undead foe on the board, wherever it stands. The living are untouched. Recharges in 3 turns.",
   "Kind": "Spell",
@@ -11219,6 +11420,7 @@
  },
  {
   "Id": "courier_slingshot",
+  "PowerStat": "SPD",
   "Name": "Slingshot",
   "Description": "A pebble at any foe in sight: 6 damage, and its turn slips back on the timeline. Fliers and kiters never stay out of reach.",
   "Kind": "Skill",
@@ -11253,6 +11455,7 @@
  },
  {
   "Id": "courier_care_package",
+  "PowerStat": "WIS",
   "Name": "Care Package",
   "Description": "Drop a parcel to one ally anywhere on the board: it [cleanses] every ailment and heals 6.",
   "Kind": "Spell",
@@ -11286,6 +11489,7 @@
  },
  {
   "Id": "darktemplar_umbral_blade",
+  "PowerStat": "VIT",
   "Name": "Umbral Blade",
   "Description": "A sweep of shadow down a foe's row: 10 Dark damage to every foe in it. Cultists take half again.",
   "Kind": "Skill",
@@ -11316,6 +11520,7 @@
  },
  {
   "Id": "darktemplar_unmake",
+  "PowerStat": "VIT",
   "Name": "Unmake",
   "Description": "Tear one boon off an [adjacent] foe ([Empowered], [Ward], [Protection], [Blurred] or [Regen]) and wear it yourself, with the time it has left. Only works on a foe that has one.",
   "Kind": "Skill",
@@ -11351,6 +11556,7 @@
  },
  {
   "Id": "defender_aegis_flare",
+  "PowerStat": "VIT",
   "Name": "Aegis Flare",
   "Description": "Your shield flares with holy light: 8 Holy damage to every foe in the 3x3 around you.",
   "Kind": "Skill",
@@ -11385,6 +11591,7 @@
  },
  {
   "Id": "defender_intercept",
+  "PowerStat": "VIT",
   "Name": "Intercept",
   "Description": "Rush to an ally within 3 tiles and trade places: the hunted ally is out of reach and you stand where the blow lands.",
   "Kind": "Skill",
@@ -11420,6 +11627,7 @@
  },
  {
   "Id": "dervish_flame_dance",
+  "PowerStat": "SPD",
   "Name": "Flame Dance",
   "Description": "Dance a ring of fire: 8 Fire damage to every foe in a plus around you and [Burning]. The flames clear slime, ice and miasma at your feet.",
   "Kind": "Skill",
@@ -11454,6 +11662,7 @@
  },
  {
   "Id": "dervish_sandstorm",
+  "PowerStat": "SPD",
   "Name": "Sandstorm",
   "Description": "Whirl up a wall of sand: 3 damage to every foe in the 3x3 around you and [Blinded].",
   "Kind": "Skill",
@@ -11488,6 +11697,7 @@
  },
  {
   "Id": "doctor_toxin",
+  "PowerStat": "WIS",
   "Name": "Toxin Dart",
   "Description": "A dart at any foe in sight: 4 Poison damage and [Poisoned], so a big foe wears down turn by turn. Constructs and golems shrug it off.",
   "Kind": "Skill",
@@ -11521,6 +11731,7 @@
  },
  {
   "Id": "doctor_resuscitate",
+  "PowerStat": "INT",
   "Name": "Resuscitate",
   "Description": "Bring a fallen ally back: they rise on a free tile beside you with 15 HP.",
   "Kind": "Spell",
@@ -11555,6 +11766,7 @@
  },
  {
   "Id": "drifter_thundersnow",
+  "PowerStat": "INT",
   "Name": "Thundersnow",
   "Description": "Snow and thunder on a tile: 8 Lightning damage to every foe in the 3x3 around it. [Wet] foes take half again. Recharges in 3 turns.",
   "Kind": "Spell",
@@ -11584,6 +11796,7 @@
  },
  {
   "Id": "duelist_open_guard",
+  "PowerStat": "STR",
   "Name": "Open Guard",
   "Description": "Beat aside an [adjacent] foe's guard: 10 damage and [Shredded], which chips a plate off it every turn.",
   "Kind": "Skill",
@@ -11615,6 +11828,7 @@
  },
  {
   "Id": "duelist_disarm",
+  "PowerStat": "VIT",
   "Name": "Disarm",
   "Description": "Strike the weapon from an [adjacent] foe's hand: 8 damage, and a cast it is charging slips 2 s (a [Stagger]; it still goes off).",
   "Kind": "Skill",
@@ -11647,6 +11861,7 @@
  },
  {
   "Id": "engineer_shield_projector",
+  "PowerStat": "INT",
   "Name": "Shield Projector",
   "Description": "Project a shield over every ally beside you: [Protection].",
   "Kind": "Skill",
@@ -11680,6 +11895,7 @@
  },
  {
   "Id": "engineer_foam_sprayer",
+  "PowerStat": "INT",
   "Name": "Foam Sprayer",
   "Description": "Spray foam over a 3x3 area: clears slime trails, mire, quicksand, poison clouds, fire and oil. Recharges in 3 turns.",
   "Kind": "Skill",
@@ -11714,6 +11930,7 @@
  },
  {
   "Id": "fencer_bind_blade",
+  "PowerStat": "AGI",
   "Name": "Bind",
   "Description": "Bind an [adjacent] foe's blade: 6 damage and [Marked], which strips its [Protection] and [Ward] and has it take 15% more damage.",
   "Kind": "Skill",
@@ -11745,6 +11962,7 @@
  },
  {
   "Id": "fencer_needle_point",
+  "PowerStat": "VIT",
   "Name": "Needle Point",
   "Description": "Two needle thrusts at an [adjacent] foe, 8 Arcane damage each. Goes around plates.",
   "Kind": "Skill",
@@ -11778,6 +11996,7 @@
  },
  {
   "Id": "fighter_stagger_blow",
+  "PowerStat": "STR",
   "Name": "Stagger Blow",
   "Description": "A heavy blow at an [adjacent] foe: 10 damage, and a cast it is charging slips 1.5 s (a [Stagger]; it still goes off).",
   "Kind": "Skill",
@@ -11810,6 +12029,7 @@
  },
  {
   "Id": "fighter_pommel_crack",
+  "PowerStat": "STR",
   "Name": "Pommel Crack",
   "Description": "Crack the pommel into an [adjacent] foe's armor: 8 damage, and one pip comes off its plate.",
   "Kind": "Skill",
@@ -11845,6 +12065,7 @@
  },
  {
   "Id": "fighter_sand_toss",
+  "PowerStat": "STR",
   "Name": "Sand Toss",
   "Description": "A fistful of sand in an [adjacent] foe's eyes: 3 damage and [Blinded], and its turn slips back on the timeline.",
   "Kind": "Skill",
@@ -11877,6 +12098,7 @@
  },
  {
   "Id": "greenninja_venom_needle",
+  "PowerStat": "SPD",
   "Name": "Venom Needle",
   "Description": "Two needles at any foe in sight, 4 Poison damage each, and [Poisoned]. Constructs and golems shrug it off.",
   "Kind": "Skill",
@@ -11911,6 +12133,7 @@
  },
  {
   "Id": "greenninja_antivenom",
+  "PowerStat": "AGI",
   "Name": "Antivenom",
   "Description": "Pass the antidote round: you and every ally in a plus around you shake off every ailment.",
   "Kind": "Skill",
@@ -11941,6 +12164,7 @@
  },
  {
   "Id": "harbinger_eclipse",
+  "PowerStat": "INT",
   "Name": "Eclipse",
   "Description": "Darken the sky over a tile: 5 Dark damage to every foe in the 3x3 around it and [Blinded]. Recharges in 3 turns.",
   "Kind": "Spell",
@@ -11970,6 +12194,7 @@
  },
  {
   "Id": "jadeknight_tether",
+  "PowerStat": "VIT",
   "Name": "Jade Tether",
   "Description": "Cast a jade chain at any foe in sight: 4 Dark damage, it is dragged up to two tiles toward you, and it turns on you ([Taunting]).",
   "Kind": "Skill",
@@ -12004,6 +12229,7 @@
  },
  {
   "Id": "jadeknight_jade_cleaver",
+  "PowerStat": "INT",
   "Name": "Jade Cleaver",
   "Description": "A jade cleaver into an [adjacent] foe's armor: 10 damage, and two pips come off its plate.",
   "Kind": "Skill",
@@ -12039,6 +12265,7 @@
  },
  {
   "Id": "knight_javelin",
+  "PowerStat": "VIT",
   "Name": "Javelin",
   "Description": "A javelin at any foe in sight: 8 damage and [Rooted], so a flier or a runner is pinned where it stands.",
   "Kind": "Skill",
@@ -12072,6 +12299,7 @@
  },
  {
   "Id": "lancer_skewer",
+  "PowerStat": "AGI",
   "Name": "Skewer",
   "Description": "Run a foe up to two tiles away through: 10 damage, and two pips come off its plate.",
   "Kind": "Skill",
@@ -12107,6 +12335,7 @@
  },
  {
   "Id": "lancer_storm_lance",
+  "PowerStat": "AGI",
   "Name": "Storm Lance",
   "Description": "Hurl a lance of lightning at any foe in sight: 12 Lightning damage. [Wet] foes take half again. Recharges in 3 turns.",
   "Kind": "Skill",
@@ -12140,6 +12369,7 @@
  },
  {
   "Id": "machinist_tesla_coil",
+  "PowerStat": "INT",
   "Name": "Tesla Coil",
   "Description": "Drop a tesla coil on a tile: 8 Lightning damage to every foe in the 3x3 around it, and each one charging a cast slips 1 s (a [Stagger]; it still goes off).",
   "Kind": "Skill",
@@ -12170,6 +12400,7 @@
  },
  {
   "Id": "martialartist_sweep_kick",
+  "PowerStat": "STR",
   "Name": "Sweep Kick",
   "Description": "A low spinning kick: 6 damage to every foe in the 3x3 around you, and each is knocked a tile back.",
   "Kind": "Skill",
@@ -12205,6 +12436,7 @@
  },
  {
   "Id": "martialartist_eye_jab",
+  "PowerStat": "STR",
   "Name": "Eye Jab",
   "Description": "Two fingers at an [adjacent] foe's eyes: 5 damage and [Blinded], and its turn slips back on the timeline.",
   "Kind": "Skill",
@@ -12237,6 +12469,7 @@
  },
  {
   "Id": "martialartist_ki_strike",
+  "PowerStat": "STR",
   "Name": "Ki Strike",
   "Description": "A palm full of ki into an [adjacent] foe: 14 Arcane damage. Goes around plates.",
   "Kind": "Skill",
@@ -12269,6 +12502,7 @@
  },
  {
   "Id": "monk_radiant_palm",
+  "PowerStat": "SPD",
   "Name": "Radiant Palm",
   "Description": "A palm of holy light into an [adjacent] foe: 12 Holy damage, and its turn slips back on the timeline.",
   "Kind": "Skill",
@@ -12302,6 +12536,7 @@
  },
  {
   "Id": "monk_quieting_palm",
+  "PowerStat": "AGI",
   "Name": "Quieting Palm",
   "Description": "A palm to an [adjacent] foe's throat: 6 damage and [Silenced], and a cast it is charging slips 1 s (a [Stagger]; it still goes off).",
   "Kind": "Skill",
@@ -12334,6 +12569,7 @@
  },
  {
   "Id": "myrmidon_phalanx_strike",
+  "PowerStat": "VIT",
   "Name": "Phalanx Strike",
   "Description": "Drive the spear wall along an [adjacent] foe's row: 8 damage to every foe in it, and each one charging a cast slips 1 s (a [Stagger]; it still goes off).",
   "Kind": "Skill",
@@ -12369,6 +12605,7 @@
  },
  {
   "Id": "myrmidon_spear_cast",
+  "PowerStat": "INT",
   "Name": "Spear Cast",
   "Description": "Hurl a spear at any foe in sight: 10 damage, and it is dragged a tile toward you. Fliers come down within reach.",
   "Kind": "Skill",
@@ -12403,6 +12640,7 @@
  },
  {
   "Id": "nighthunter_hamstring",
+  "PowerStat": "SPD",
   "Name": "Hamstring",
   "Description": "Cut an [adjacent] foe's hamstring: 6 damage and [Rooted], so a runner stays put for the pincer.",
   "Kind": "Skill",
@@ -12434,6 +12672,7 @@
  },
  {
   "Id": "nighthunter_shadow_shot",
+  "PowerStat": "SPD",
   "Name": "Shadow Shot",
   "Description": "A black arrow out of the dark at any foe in sight: 10 Dark damage and [Blinded].",
   "Kind": "Skill",
@@ -12467,6 +12706,7 @@
  },
  {
   "Id": "odachi_bleeding_cut",
+  "PowerStat": "AGI",
   "Name": "Bleeding Cut",
   "Description": "A long, deep cut into an [adjacent] foe: 10 damage, and the wound festers ([Poisoned]). Constructs and golems shrug the poison off.",
   "Kind": "Skill",
@@ -12498,6 +12738,7 @@
  },
  {
   "Id": "odachi_moonless_draw",
+  "PowerStat": "AGI",
   "Name": "Moonless Draw",
   "Description": "Draw the long blade in the dark at a foe up to two tiles away: 14 Dark damage and [Blinded]. Recharges in 3 turns.",
   "Kind": "Skill",
@@ -12562,6 +12803,7 @@
  },
  {
   "Id": "paladin_holy_smite",
+  "PowerStat": "VIT",
   "Name": "Holy Smite",
   "Description": "Smite an [adjacent] foe with holy light: 14 Holy damage. The undead take half again.",
   "Kind": "Skill",
@@ -12594,6 +12836,7 @@
  },
  {
   "Id": "paladin_steadfast_oath",
+  "PowerStat": "INT",
   "Name": "Steadfast Oath",
   "Description": "Swear an oath over one ally: [Steadfast], so no sleep or fear takes hold of them and no shove moves them.",
   "Kind": "Spell",
@@ -12626,6 +12869,7 @@
  },
  {
   "Id": "pandagirl_snowball",
+  "PowerStat": "STR",
   "Name": "Snowball",
   "Description": "A packed snowball at any foe in sight: 8 Ice damage and [Slowed].",
   "Kind": "Skill",
@@ -12659,6 +12903,7 @@
  },
  {
   "Id": "pandagirl_tea_ceremony",
+  "PowerStat": "STR",
   "Name": "Tea Ceremony",
   "Description": "Pour the tea round: you and every ally in the 3x3 around you heal 6 and shake off every ailment.",
   "Kind": "Skill",
@@ -12689,6 +12934,7 @@
  },
  {
   "Id": "pandagirl_avalanche",
+  "PowerStat": "STR",
   "Name": "Avalanche",
   "Description": "Bring the snow down on a tile: 10 Ice damage to every foe in the 3x3 around it and [Frozen]. The cold clears fire and turns floodwater to ice. Recharges in 3 turns.",
   "Kind": "Skill",
@@ -12722,6 +12968,7 @@
  },
  {
   "Id": "prizefighter_call_out",
+  "PowerStat": "VIT",
   "Name": "Call Out",
   "Description": "Call out any foe in sight: it turns on the fighter ([Taunting]).",
   "Kind": "Skill",
@@ -12754,6 +13001,7 @@
  },
  {
   "Id": "prizefighter_cover_up",
+  "PowerStat": "VIT",
   "Name": "Cover Up",
   "Description": "Tuck the chin and cover up: the fighter is shielded ([Ward]).",
   "Kind": "Skill",
@@ -12784,6 +13032,7 @@
  },
  {
   "Id": "pugilist_hook",
+  "PowerStat": "STR",
   "Name": "Hook",
   "Description": "A hook into an [adjacent] foe's guard: 8 damage, and one pip comes off its plate.",
   "Kind": "Skill",
@@ -12819,6 +13068,7 @@
  },
  {
   "Id": "pugilist_counter",
+  "PowerStat": "STR",
   "Name": "Counter",
   "Description": "A counter into an [adjacent] foe as it winds up: 8 damage, and a cast it is charging slips 1 s (a [Stagger]; it still goes off).",
   "Kind": "Skill",
@@ -12850,6 +13100,7 @@
  },
  {
   "Id": "pugilist_uppercut",
+  "PowerStat": "STR",
   "Name": "Uppercut",
   "Description": "An uppercut to an [adjacent] foe: 12 damage, and it is knocked two tiles back, into a wall, a hazard or the next pincer.",
   "Kind": "Skill",
@@ -12882,6 +13133,7 @@
  },
  {
   "Id": "raider_bola",
+  "PowerStat": "STR",
   "Name": "Bola",
   "Description": "A bola at any foe in sight: 4 damage and [Rooted], so a runner or a flier is held for the pincer.",
   "Kind": "Skill",
@@ -12915,6 +13167,7 @@
  },
  {
   "Id": "raider_torch",
+  "PowerStat": "STR",
   "Name": "Torch",
   "Description": "Put a torch to a tile: 8 Fire damage to every foe in a plus around it and [Burning]. The fire clears slime, miasma and ice. Recharges in 3 turns.",
   "Kind": "Skill",
@@ -12946,6 +13199,7 @@
  },
  {
   "Id": "raider_strip",
+  "PowerStat": "STR",
   "Name": "Strip",
   "Description": "Strip one boon off an [adjacent] foe ([Empowered], [Ward], [Protection], [Blurred] or [Regen]) and wear it, with the time it has left. Only works on a foe that has one.",
   "Kind": "Skill",
@@ -12981,6 +13235,7 @@
  },
  {
   "Id": "redmage_dispel",
+  "PowerStat": "WIS",
   "Name": "Dispel",
   "Description": "Unravel one boon on a foe up to three tiles away ([Empowered], [Ward], [Protection], [Blurred] or [Regen]) and wear it, with the time it has left. Only works on a foe that has one.",
   "Kind": "Spell",
@@ -13016,6 +13271,7 @@
  },
  {
   "Id": "redninja_cinder_star",
+  "PowerStat": "SPD",
   "Name": "Cinder Star",
   "Description": "A burning star at any foe in sight: 8 Fire damage and [Burning]. Fliers and kiters never stay out of reach.",
   "Kind": "Skill",
@@ -13049,6 +13305,7 @@
  },
  {
   "Id": "redninja_ember_vault",
+  "PowerStat": "SPD",
   "Name": "Ember Vault",
   "Description": "Leap in a burst of embers over a unit beside you, friend or foe, [Heavy] or not, onto the free tile beyond. You never touch the tile you clear, so the fire, [mines] or slime under it stay behind; a landing that closes a [pincer] springs it.",
   "Kind": "Skill",
@@ -13083,6 +13340,7 @@
  },
  {
   "Id": "redninja_flash_powder",
+  "PowerStat": "AGI",
   "Name": "Flash Powder",
   "Description": "Throw flash powder on a tile: 4 Fire damage to every foe in the 3x3 around it, and each one charging a cast slips 1 s (a [Stagger]; it still goes off). Recharges in 3 turns.",
   "Kind": "Skill",
@@ -13113,6 +13371,7 @@
  },
  {
   "Id": "ripper_gut",
+  "PowerStat": "SPD",
   "Name": "Gut",
   "Description": "Rip into an [adjacent] foe's gut: 10 damage, and the wound festers ([Poisoned]). Constructs and golems shrug the poison off.",
   "Kind": "Skill",
@@ -13144,6 +13403,7 @@
  },
  {
   "Id": "ripper_hobble",
+  "PowerStat": "AGI",
   "Name": "Hobble",
   "Description": "Slash an [adjacent] foe's legs: 6 damage and [Slowed], so a runner stays in the pincer.",
   "Kind": "Skill",
@@ -13175,6 +13435,7 @@
  },
  {
   "Id": "ritualist_soul_siphon",
+  "PowerStat": "AGI",
   "Name": "Soul Siphon",
   "Description": "Draw the soul out of any foe in sight: 4 Dark damage, and some of its bar flows into the party's.",
   "Kind": "Spell",
@@ -13208,6 +13469,7 @@
  },
  {
   "Id": "ritualist_binding_circle",
+  "PowerStat": "INT",
   "Name": "Binding Circle",
   "Description": "Draw a binding circle round a tile: 4 Dark damage to every foe in the diamond around it and [Silenced]. Recharges in 3 turns.",
   "Kind": "Spell",
@@ -13238,6 +13500,7 @@
  },
  {
   "Id": "ronin_iaido",
+  "PowerStat": "AGI",
   "Name": "Iaido",
   "Description": "Draw and cut in one motion at a foe up to two tiles away: 10 damage, and a cast it is charging slips 1 s (a [Stagger]; it still goes off). Recharges in 2 turns.",
   "Kind": "Skill",
@@ -13270,6 +13533,7 @@
  },
  {
   "Id": "ronin_drifting_step",
+  "PowerStat": "STR",
   "Name": "Drifting Step",
   "Description": "Drift like a leaf onto a free tile, clear of mire, quicksand, slime or a death mark; a landing that closes a [pincer] springs it.",
   "Kind": "Skill",
@@ -13303,6 +13567,7 @@
  },
  {
   "Id": "ronin_unbroken_stance",
+  "PowerStat": "AGI",
   "Name": "Unbroken Stance",
   "Description": "Settle into an unbroken stance: [Steadfast], so no sleep or fear takes hold and no shove moves the ronin.",
   "Kind": "Skill",
@@ -13333,6 +13598,7 @@
  },
  {
   "Id": "sage_hallowed_word",
+  "PowerStat": "WIS",
   "Name": "Hallowed Word",
   "Description": "Speak a hallowed word at any foe in sight: 12 Holy damage and [Slowed]. The undead take half again.",
   "Kind": "Spell",
@@ -13366,6 +13632,7 @@
  },
  {
   "Id": "sellsword_bodyguard",
+  "PowerStat": "AGI",
   "Name": "Bodyguard",
   "Description": "Take the contract on an ally up to two tiles away: [Guarded], so the sellsword steps in front of the blows meant for them.",
   "Kind": "Skill",
@@ -13398,6 +13665,7 @@
  },
  {
   "Id": "sellsword_dirty_blade",
+  "PowerStat": "AGI",
   "Name": "Dirty Blade",
   "Description": "A dirty blade into an [adjacent] foe: 8 damage, and the filth festers ([Poisoned]). Constructs and golems shrug the poison off.",
   "Kind": "Skill",
@@ -13429,6 +13697,7 @@
  },
  {
   "Id": "sellsword_crossbow_bolt",
+  "PowerStat": "AGI",
   "Name": "Crossbow Bolt",
   "Description": "A crossbow bolt at any foe in sight: 8 damage, and a cast it is charging slips 1 s (a [Stagger]; it still goes off).",
   "Kind": "Skill",
@@ -13463,6 +13732,7 @@
  },
  {
   "Id": "shieldmaiden_hymn",
+  "PowerStat": "VIT",
   "Name": "Shield Hymn",
   "Description": "Sing the shield hymn: you and every ally in a plus around you are [Steadfast], so no sleep or fear takes hold and no shove moves them.",
   "Kind": "Skill",
@@ -13494,6 +13764,7 @@
  },
  {
   "Id": "shieldmaiden_dawn_spear",
+  "PowerStat": "VIT",
   "Name": "Dawn Spear",
   "Description": "Hurl a spear of dawn light at any foe in sight: 12 Holy damage and [Rooted], so even a flier is pinned. The undead take half again.",
   "Kind": "Skill",
@@ -13527,6 +13798,7 @@
  },
  {
   "Id": "sister_sanctuary",
+  "PowerStat": "INT",
   "Name": "Sanctuary",
   "Description": "Raise a sanctuary: you and every ally in the 3x3 around you are shielded ([Ward]). Recharges in 4 turns.",
   "Kind": "Spell",
@@ -13559,6 +13831,7 @@
  },
  {
   "Id": "sister_holy_light",
+  "PowerStat": "INT",
   "Name": "Holy Light",
   "Description": "Call holy light down on a tile: 10 Holy damage to every foe in the 3x3 around it. The undead take half again. Recharges in 3 turns.",
   "Kind": "Spell",
@@ -13588,6 +13861,7 @@
  },
  {
   "Id": "slasher_open_vein",
+  "PowerStat": "STR",
   "Name": "Open Vein",
   "Description": "Open a vein on an [adjacent] foe: 10 damage, and the wound festers ([Poisoned]). Constructs and golems shrug the poison off.",
   "Kind": "Skill",
@@ -13619,6 +13893,7 @@
  },
  {
   "Id": "slasher_brow_cut",
+  "PowerStat": "STR",
   "Name": "Brow Cut",
   "Description": "Cut an [adjacent] foe above the eye: 8 damage, and blood runs into its eyes ([Blinded]).",
   "Kind": "Skill",
@@ -13650,6 +13925,7 @@
  },
  {
   "Id": "speedster_static_dash",
+  "PowerStat": "SPD",
   "Name": "Static Dash",
   "Description": "Pick a way and dash the length of the row so fast the air crackles: 12 Lightning damage to every foe along the way. [Wet] foes take more.",
   "Kind": "Skill",
@@ -13683,6 +13959,7 @@
  },
  {
   "Id": "streetfighter_shakedown",
+  "PowerStat": "AGI",
   "Name": "Shakedown",
   "Description": "Shake down an [adjacent] foe: 6 damage first, and the party pockets a little of its bar.",
   "Kind": "Skill",
@@ -13713,6 +13990,7 @@
  },
  {
   "Id": "streetfighter_low_blow",
+  "PowerStat": "AGI",
   "Name": "Low Blow",
   "Description": "A low blow to an [adjacent] foe: 8 damage, and a cast it is charging slips 1 s (a [Stagger]; it still goes off).",
   "Kind": "Skill",
@@ -13744,6 +14022,7 @@
  },
  {
   "Id": "striker_arc_strike",
+  "PowerStat": "SPD",
   "Name": "Arc Strike",
   "Description": "An Arcane strike that goes around the plates of an [adjacent] foe: 10 damage and [Marked], which strips its [Protection] and [Ward] and has it take 15% more damage.",
   "Kind": "Skill",
@@ -13775,6 +14054,7 @@
  },
  {
   "Id": "striker_thunder_kick",
+  "PowerStat": "SPD",
   "Name": "Thunder Kick",
   "Description": "A thunder kick to an [adjacent] foe: 10 Lightning damage, and it is kicked one tile back. [Wet] foes take more.",
   "Kind": "Skill",
@@ -13808,6 +14088,7 @@
  },
  {
   "Id": "swordmaster_winter_cut",
+  "PowerStat": "STR",
   "Name": "Winter Cut",
   "Description": "A cut as cold as winter into an [adjacent] foe: 10 Ice damage and [Slowed]. Infernal foes take half again.",
   "Kind": "Skill",
@@ -13839,6 +14120,7 @@
  },
  {
   "Id": "swordmaster_spirit_blade",
+  "PowerStat": "AGI",
   "Name": "Spirit Blade",
   "Description": "Send the blade's spirit at a foe up to two tiles away: 12 Arcane damage that passes around its plates.",
   "Kind": "Skill",
@@ -13869,6 +14151,7 @@
  },
  {
   "Id": "tank_crushing_blow",
+  "PowerStat": "VIT",
   "Name": "Crushing Blow",
   "Description": "A crushing blow on an [adjacent] foe: 10 damage, and two pips are knocked off its plate.",
   "Kind": "Skill",
@@ -13968,6 +14251,7 @@
  },
  {
   "Id": "thief_slip_away",
+  "PowerStat": "AGI",
   "Name": "Slip Away",
   "Description": "Slip away onto a free tile, clear of mire, quicksand, slime or a death mark; a landing that closes a [pincer] springs it.",
   "Kind": "Skill",
@@ -14001,6 +14285,7 @@
  },
  {
   "Id": "thief_venom_dart",
+  "PowerStat": "AGI",
   "Name": "Venom Dart",
   "Description": "A venom dart at any foe in sight: 6 damage, and the venom festers ([Poisoned]). Constructs and golems shrug the poison off.",
   "Kind": "Skill",
@@ -14099,6 +14384,7 @@
  },
  {
   "Id": "vampire_mist_form",
+  "PowerStat": "INT",
   "Name": "Mist Form",
   "Description": "Melt into mist and reform on a free tile, clear of mire, quicksand or a charge; a landing that closes a [pincer] springs it.",
   "Kind": "Skill",
@@ -14132,6 +14418,7 @@
  },
  {
   "Id": "warchief_firebrand",
+  "PowerStat": "STR",
   "Name": "Firebrand",
   "Description": "Hurl a firebrand at a foe up to three tiles away: 10 Fire damage, and it burns. Ice foes and plants take half again.",
   "Kind": "Skill",
@@ -14164,6 +14451,7 @@
  },
  {
   "Id": "whiteninja_snow_veil",
+  "PowerStat": "WIS",
   "Name": "Snow Veil",
   "Description": "Draw a veil of snow around you: 6 Ice damage and [Slowed] to every foe in a plus around the ninja. Infernal foes take half again; the cold puts out fire.",
   "Kind": "Skill",
@@ -14196,6 +14484,7 @@
  },
  {
   "Id": "whiteninja_moon_slash",
+  "PowerStat": "SPD",
   "Name": "Moon Slash",
   "Description": "A moonlit slash at an [adjacent] foe: 10 Arcane damage around its plates, and [Silenced].",
   "Kind": "Skill",
@@ -14227,6 +14516,7 @@
  },
  {
   "Id": "whitewitch_pale_fire",
+  "PowerStat": "WIS",
   "Name": "Pale Fire",
   "Description": "Cast pale fire at any foe in sight: 12 Arcane damage that passes around its plates.",
   "Kind": "Spell",
@@ -14260,6 +14550,7 @@
  },
  {
   "Id": "whitewitch_blizzard",
+  "PowerStat": "WIS",
   "Name": "Blizzard",
   "Description": "Call a blizzard down on a tile: 6 Ice damage and [Slowed] to every foe in the wide diamond around it. Infernal foes take half again; the cold clears fire, mire and quicksand. Recharges in 3 turns.",
   "Kind": "Spell",
@@ -14292,6 +14583,7 @@
  },
  {
   "Id": "wildchild_pollen_cloud",
+  "PowerStat": "SPD",
   "Name": "Pollen Cloud",
   "Description": "Burst a cloud of pollen over a tile up to three tiles away: 4 damage and [Blinded] to every foe in the 3x3 around it.",
   "Kind": "Skill",
@@ -14326,6 +14618,7 @@
  },
  {
   "Id": "wildchild_stormcall",
+  "PowerStat": "SPD",
   "Name": "Storm Call",
   "Description": "Call lightning down on any foe in sight: 12 Lightning damage. [Wet] foes take more.",
   "Kind": "Spell",
@@ -14359,6 +14652,7 @@
  },
  {
   "Id": "yellowninja_flash_bomb",
+  "PowerStat": "SPD",
   "Name": "Flash Bomb",
   "Description": "Throw a flash bomb at a tile up to three tiles away: 4 damage and [Blinded] to every foe in a plus around it.",
   "Kind": "Skill",
@@ -14393,6 +14687,7 @@
  },
  {
   "Id": "yellowninja_thunder_fang",
+  "PowerStat": "SPD",
   "Name": "Thunder Fang",
   "Description": "Two lightning-quick strikes into an [adjacent] foe: 6 Lightning damage each. [Wet] foes take more.",
   "Kind": "Skill",
@@ -14424,6 +14719,7 @@
  },
  {
   "Id": "hexsniper_hex_round",
+  "PowerStat": "SPD",
   "Name": "Hex Round",
   "Description": "A hexed round at any foe in sight: 12 Dark damage. Cultists take half again.",
   "Kind": "Skill",
@@ -14457,6 +14753,7 @@
  },
  {
   "Id": "hexstalker_dawn_arrow",
+  "PowerStat": "SPD",
   "Name": "Dawn Arrow",
   "Description": "An arrow of dawn light at any foe in sight: 12 Holy damage. Undead take half again.",
   "Kind": "Skill",
@@ -14490,6 +14787,7 @@
  },
  {
   "Id": "monstertamer_venom_fang",
+  "PowerStat": "WIS",
   "Name": "Venom Fang",
   "Description": "A beast's venomous bite into an [adjacent] foe: 8 damage, and the venom festers ([Poisoned]). Constructs and golems shrug the poison off.",
   "Kind": "Skill",
@@ -14521,6 +14819,7 @@
  },
  {
   "Id": "monstertamer_shadow_hound",
+  "PowerStat": "SPD",
   "Name": "Shadow Hound",
   "Description": "Loose a hound of shadow at a foe up to three tiles away: 12 Dark damage. Cultists take half again.",
   "Kind": "Skill",
@@ -14551,6 +14850,7 @@
  },
  {
   "Id": "druidbrawler_spore_slam",
+  "PowerStat": "WIS",
   "Name": "Spore Slam",
   "Description": "A spore-laden slam into an [adjacent] foe: 10 damage and [Blinded].",
   "Kind": "Skill",
@@ -14582,6 +14882,7 @@
  },
  {
   "Id": "druidbrawler_barkskin",
+  "PowerStat": "SPD",
   "Name": "Barkskin",
   "Description": "Bark grows over the brawler's skin: [Warded] against the next big blow or charge.",
   "Kind": "Skill",
@@ -14615,6 +14916,7 @@
  },
  {
   "Id": "druidbrawler_sun_fist",
+  "PowerStat": "WIS",
   "Name": "Sun Fist",
   "Description": "A fist full of sunlight into an [adjacent] foe: 14 Holy damage. Undead take half again.",
   "Kind": "Skill",
@@ -14645,6 +14947,7 @@
  },
  {
   "Id": "herald_dazzle",
+  "PowerStat": "VIT",
   "Name": "Dazzle",
   "Description": "Proclaim a dazzling light on a tile up to three tiles away: 4 Holy damage and [Blinded] to every foe in a plus around it.",
   "Kind": "Spell",
@@ -14679,6 +14982,7 @@
  },
  {
   "Id": "herald_clarion",
+  "PowerStat": "STR",
   "Name": "Clarion",
   "Description": "Sound the clarion: 8 Holy damage to every foe in the wide diamond around the Herald. Undead take half again.",
   "Kind": "Spell",
@@ -14710,6 +15014,7 @@
  },
  {
   "Id": "tactician_smoke_signal",
+  "PowerStat": "INT",
   "Name": "Smoke Signal",
   "Description": "Send up a smoke signal on a tile up to three tiles away: every foe in the 3x3 around it is [Blinded]. No damage; it covers an advance.",
   "Kind": "Skill",

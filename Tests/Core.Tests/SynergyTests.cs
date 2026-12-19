@@ -60,9 +60,8 @@ namespace Convergence.Tests
         {
             var c = Real;
             var fire = c.Abilities["fireball"];
-            // Every hero class starts with the same stats (GG-T1059); what sets them apart is the Skill Hex Start path, which
-            // BattleFactory adds as the hero's StatBonus (GG-T3454).
-            Unit Fresh(string id) => new Unit { Def = c.Classes[id], Team = Team.Hero, LevelStats = c.Classes[id].BaseStats.Clone() + HeroBoard.BoardStats(c, Progression.NewHero(c, id)) };
+            // GG-T3631: each class's old Skill Hex Start path stats live in its BaseStats.
+            Unit Fresh(string id) => new Unit { Def = c.Classes[id], Team = Team.Hero, LevelStats = c.Classes[id].BaseStats.Clone() };
             var mage = Fresh("redmage");
             var fighter = Fresh("fighter");
             Assert.That(Formulas.CasterPower(fire, mage) > 1.2f, Is.True);

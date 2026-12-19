@@ -24,7 +24,6 @@ namespace Convergence.Tests
             var db = Real;
             Assert.That(db.FamiliesFileMissing, Is.False);
             Assert.That(db.Families.Count, Is.EqualTo(6));
-            Assert.That(db.Families.OrderBy(f => f.Ring).Select(f => f.Id), Is.EqualTo(db.SkillHex.Families.Select(f => f.Id)), "GG-T1060: the hex families in ring order");
             Assert.That(FamilyProblems(db), Is.Empty);
             var heroes = db.Classes.Values.Where(c => c.Team == Team.Hero).ToList();
             Assert.That(heroes.Sum(c => 1), Is.EqualTo(db.Families.Sum(f => db.FamilyMembers(f.Id).Count)));

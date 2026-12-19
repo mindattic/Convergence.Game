@@ -23,14 +23,14 @@ namespace Convergence.Meta
         /// <summary>Unspent skill points (§15.1, GG-T49), earned per level plus milestone bonuses
         /// (<see cref="Formulas.SkillPointsForLevelUp"/>). Spent on skill-tree nodes (GG-T50).</summary>
         public int SkillPoints;
-        /// <summary>The ability id whose "New ability ready" badge the player has seen by opening this hero's Board
-        /// (GG-T1407, <see cref="NextAbility.MarkSeen"/>).</summary>
+        /// <summary>The ability id whose "New ability ready" badge the player had seen on the cut Skill Hex board (GG-T1407).
+        /// Read by nothing since GG-T3634; kept so old saves load until GG-T3635 clears the hex save fields.</summary>
         public string AbilityReadySeen;
         /// <summary>Duplicate summons of this hero (§25.10.3, GG-T1421, <see cref="Gacha.Echo"/>), each worth
         /// <see cref="Gacha.EchoSp"/> SP, up to <see cref="Gacha.EchoCap"/>.</summary>
         public int Echoes;
-        /// <summary>Skill hexagon nodes this hero owns, as "q,r" (GG-T1031, <see cref="SkillHexProgress"/>), bought with
-        /// <see cref="SkillPoints"/>. Null-safe: may be missing.</summary>
+        /// <summary>Skill hexagon nodes this hero owned, as "q,r" (GG-T1031). The board is cut (GG-T3634) and nothing reads
+        /// them; kept so old saves load until GG-T3635 removes them. Null-safe: may be missing.</summary>
         public List<string> HexNodes = new List<string>();
         /// <summary>Learned passives the player has switched on (GG-T301, <see cref="PassiveLoadout"/>), read only once
         /// <see cref="PassivesChosen"/> is set; until then the first <see cref="PassiveLoadout.Slots"/> learned are on.</summary>

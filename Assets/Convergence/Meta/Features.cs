@@ -28,10 +28,6 @@ namespace Convergence.Meta
         // is the best it can be, so Settings offers them again.
         public static bool LookPresets = true;
 
-        /// <summary>Camp's separate "Inn: Respec" row (§25.6.3). Off: the Talents screen's per-hero Respec button is
-        /// the one way to respec, so Camp loses a duplicate row.</summary>
-        public static bool InnRespecRow = false;
-
         /// <summary>Taming and domestication (GG-T303). Off for release (owner 2026-11-19, GG-T433): the Summon Circle
         /// doesn't list the Monster Tamer and the Merchant doesn't stock the Dog Whistle, the only two ways in, so no tame
         /// offer can come up. A save that already tamed something keeps it.</summary>
@@ -73,7 +69,7 @@ namespace Convergence.Meta
         /// <summary>Turns every switch on (the `-allfeatures` launch flag, for sweeps and the owner's review).</summary>
         public static void EnableAll()
         {
-            Crucible = Bounties = Caravan = LookPresets = InnRespecRow = Taming = Enchanter = DiamondStore = true;
+            Crucible = Bounties = Caravan = LookPresets = Taming = Enchanter = DiamondStore = true;
         }
     }
 }

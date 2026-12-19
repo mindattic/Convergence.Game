@@ -406,8 +406,7 @@ namespace Convergence.Core.Rules
         }
 
         /// <summary>Skill points for reaching <paramref name="level"/> (GG-T2857, from GG-T2829): reaching level L pays L, so a
-        /// hero has earned L(L+1)/2 - 1 by level L (54 at 10, 209 at 20, 464 at 30, 819 at 40), sized against the skill
-        /// hexagon's node prices (skillhex.json Costs; reach table on <see cref="SkillHexBoard.Price"/>). The old flat 1 a level
+        /// hero has earned L(L+1)/2 - 1 by level L (54 at 10, 209 at 20, 464 at 30, 819 at 40). The old flat 1 a level
         /// plus 1 every 5th level (GG-T49) is gone, milestone bonus included: with the payout already growing every level a
         /// +1 every fifth level is noise (about 1% of the total by 40), and a level-up worth a little more than the last one
         /// is the steady reward the milestone was standing in for. Level 1 and below pay nothing.</summary>

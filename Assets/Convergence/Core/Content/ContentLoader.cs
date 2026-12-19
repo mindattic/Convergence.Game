@@ -74,8 +74,6 @@ namespace Convergence.Core.Content
             var families = readText("families"); // GG-T971: only a missing file is reported, not a hand-built ContentDb
             db.FamiliesFileMissing = string.IsNullOrWhiteSpace(families);
             db.Families.AddRange(ReadList<FamilyDef>(readText, "families"));
-            db.SkillHex = ReadOne<SkillHexDef>(readText, "skillhex"); // GG-T1022: optional; null skips its checks
-            SkillHexContent.AssignPowerStats(db); // GG-T2968: each hex ability scales with its wedge's corner stat
             if (ReadOne<Dictionary<string, List<string>>>(readText, "roadspots") is Dictionary<string, List<string>> spots) // GG-T2982
                 foreach (var kv in spots) if (kv.Value != null && kv.Value.Count > 0) db.RoadSpots[kv.Key] = kv.Value;
             foreach (var meal in ReadList<MealDef>(readText, "meals")) // GG-T2983
@@ -110,14 +108,6 @@ namespace Convergence.Core.Content
                     if (piece != null && !db.SetByItem.ContainsKey(piece)) db.SetByItem[piece] = set;
             return db;
         }
-
-        /// <summary>GG-T1022: reads skillhex.json text the way <see cref="Load"/> does (null for empty text); a file that
-        /// doesn't parse throws <see cref="FormatException"/>.</summary>
-        public static SkillHexDef ParseSkillHex(string text) => ReadOne<SkillHexDef>(_ => text, "skillhex");
-
-        /// <summary>GG-T1022: <see cref="ContentDb.SkillHex"/> against tools/skillhex/validate.py's rules
-        /// (<see cref="SkillHexContent.Validate"/>); skipped when the board is absent.</summary>
-        public static void ValidateSkillHex(ContentDb db, List<string> p) => SkillHexContent.Validate(db, db.SkillHex, p);
 
         /// <summary>GG-T2606: the region stage-list entries (<see cref="ThemeDef.Entries"/>), part of <see cref="Validate"/>.</summary>
         public static void ValidateEntries(ContentDb db, List<string> p) => CampaignValidator.ValidateEntries(db, p);
@@ -221,7 +211,6 @@ namespace Convergence.Core.Content
             WandererContent.ValidateFactions(db, p);
             BattleLibrary.Validate(db, p); // GG-T1709
             FamilyContent.Validate(db, p); // GG-T971
-            ValidateSkillHex(db, p); // GG-T1022
             RoadPlaces.Validate(db, p); // GG-T2973
             QuestCatalog.Validate(db, p);
             RequestCatalog.Validate(db, p); // GG-T2621

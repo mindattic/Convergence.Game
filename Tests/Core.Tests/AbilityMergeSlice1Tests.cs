@@ -87,28 +87,8 @@ namespace Convergence.Tests
             Assert.That(a.BaseDamage, Is.EqualTo(16));
         }
 
-        [Test]
-        public void The_board_frees_merged_nodes_and_keeps_every_signature_on_its_start()
-        {
-            var hex = Real.SkillHex;
-            Assert.That(hex, Is.Not.Null);
-            Assert.That(hex.Nodes.Where(n => n.Ability != null && Merged.ContainsKey(n.Ability)), Is.Empty);
-            // Each merge freed one slot; later content reuses them, so at most one open slot per merge is still noted.
-            Assert.That(hex.Nodes.Count(n => n.Kind == SkillHexNodeKind.Open && (n.Note ?? "").Contains("GG-T974")), Is.LessThanOrEqualTo(Merged.Count));
-            foreach (var h in hex.Heroes.Where(h => h.Class != null && Signatures.ContainsKey(h.Class)))
-            {
-                // The slice's re-signing was later redone (GG-T1131 a8e7d702, GG-T1137 own moves, GG-T1200), so the board's
-                // signature is not pinned to this list: it is never a merged id and it sits on the hero's Start.
-                Assert.That(Merged.ContainsKey(h.Signature), Is.False, h.Class);
-                var node = hex.Nodes.Single(n => n.Kind == SkillHexNodeKind.Ability && n.Ability == h.Signature);
-                Assert.That(h.Start.Any(c => c[0] == node.Q && c[1] == node.R), Is.True, $"{h.Class} Start holds {h.Signature}");
-            }
-            Assert.That(ContentLoader.Validate(Real).Where(p => p.StartsWith("skillhex")), Is.Empty);
-        }
-
         /// <summary>GG-T1126: berserk folds into Blood Rage for heroes only. Monsters keep berserk (+35% below half HP), so
-        /// no monster plays differently; the Barbarian holds Blood Rage, the Tome teaches it, and berserk's board node is
-        /// an Open slot. berserk stays a live ability for the monsters and for saves that learned it.</summary>
+        /// no monster plays differently; the Barbarian holds Blood Rage, and the Tome teaches it. berserk stays a live ability for the monsters and for saves that learned it.</summary>
         [Test]
         public void Berserk_folds_into_blood_rage_for_heroes_only()
         {
@@ -118,9 +98,6 @@ namespace Convergence.Tests
             foreach (var id in new[] { "oni00", "purpleprototype00", "werewolf00", "sandmaw", "minotaur04", "mountaintroll" })
                 Assert.That(Real.Classes[id].Abilities, Does.Contain("berserk"), id);
             Assert.That(Real.Item("tome_berserk").TeachesAbility, Is.EqualTo("blood_rage"));
-            Assert.That(Real.SkillHex.Nodes.Where(n => n.Ability == "berserk"), Is.Empty);
-            // The slot berserk freed is noted, open or reused since (Sunder took it, GG-T2072).
-            Assert.That(Real.SkillHex.Nodes.Count(n => (n.Note ?? "").Contains("GG-T1126")), Is.EqualTo(1));
         }
     }
 }

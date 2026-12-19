@@ -139,7 +139,6 @@ namespace Convergence.App
                     bonusRow.KindIcon(RowKind.Item);
                     bonusRow.Q<Label>("label")?.AddToClassList("gold");
                 }
-                NextAbilityRows(c, list);
                 // Higher difficulty, greater rewards (GG-T309): name the dial the gold, XP and drops above were scaled by.
                 if (report.Difficulty > Convergence.Core.Battle.DifficultyTable.Neutral)
                     Ui.MenuRow(UiText.Get("results/difficulty", ("n", report.Difficulty)), UiText.Get("results/difficulty-rewards", ("rewards", Convergence.Core.Battle.DifficultyTable.RewardLabel(report.Difficulty))), null, list).WithKindIcon(RowKind.Settings).name = "results-difficulty";
@@ -158,7 +157,6 @@ namespace Convergence.App
                 if (report.Retreated) RevealItems(report.Items, c, list, false);
                 if (!report.Retreated && !report.Escaped && report.XpEach > 0)
                     Ui.MenuRow(UiText.Get("results/defeat-xp"), UiText.Get("results/xp-each-value", ("n", report.XpEach)), null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("cur-xp")).name = "defeat-xp";
-                NextAbilityRows(c, list);
                 if (report.Retreated && comboTile) TurnsRow(list);
                 if (!report.Retreated) TurnsRow(list);
                 ComboRows(c, list, !(report.Retreated && comboTile));
@@ -433,7 +431,6 @@ namespace Convergence.App
             TicketsRow(list);
             Ui.MenuRow(UiText.Get("results/experience"), UiText.Get("results/xp-each-value", ("n", report.XpEach)), null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("cur-xp")).name = "crucible-xp";
             if (report.PassXp > 0) Ui.MenuRow(UiText.Get("hub/season-pass"), UiText.Get("results/pass-xp-value", ("n", report.PassXp)), null, list).WithKindIcon(RowKind.Quest).name = "crucible-pass-xp";
-            NextAbilityRows(c, list);
             TurnsRow(list);
             RevealItems(report.Items, c, list);
             if (Features.Bounties && report.BountyProgress != null) Ui.MenuRow(UiText.Get("results/bounty"), report.BountyProgress, null, list).KindIcon(RowKind.Bounty);
@@ -659,26 +656,6 @@ namespace Convergence.App
             best.name = "results-best-combo";
             best.KindIcon(RowKind.Hero, Art.UiIcon("battle-perform"));
             best.Q<Label>("value")?.AddToClassList(report.BestComboRank >= Convergence.Core.Battle.ComboRank.S ? "gold" : "good");
-        }
-
-        /// <summary>GG-T1556 (§22.8): each hero who leveled up this battle, with <see cref="NextAbility.Line"/> and a Learn button
-        /// that opens their Board with the route preselected on top of the results, so Back comes back here.</summary>
-        private void NextAbilityRows(ContentDb c, VisualElement list)
-        {
-            var seen = new HashSet<string>();
-            foreach (var (classId, _, _) in report.LevelUps)
-            {
-                if (!seen.Add(classId)) continue;
-                var h = App.Save.Hero(classId);
-                var next = NextAbility.For(c, h);
-                if (next == null) continue;
-                var row = Ui.El("row", list);
-                row.name = "results-next-ability-" + classId;
-                row.style.alignItems = Align.Center;
-                var info = Ui.MenuRow(c.ClassName(classId), NextAbility.Line(c, h), null, row).WithKindIcon(RowKind.Hero, classId);
-                info.style.flexGrow = 1; info.style.flexShrink = 1;
-                RowIcon.IconButton(UiText.Get("results/learn"), RowKind.Ability, () => App.Router.Push(HeroScreen.Learn(classId, next)), "btn--small", row).name = "results-learn-" + classId;
-            }
         }
 
         /// <summary>At most this many bond rows; the rest fold into one "and N more" line.</summary>
