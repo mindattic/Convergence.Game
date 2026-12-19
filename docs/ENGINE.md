@@ -56,6 +56,14 @@ content through the same validators.
   data or save, Y adds a mechanic, Z fixes). A release build records the engine tag it was built from.
 - Title releases keep their own tags (`v<version>+<build>-<product>`, GG-T3081); the engine tag says which engine is
   inside.
+- GG-T3107: the version lives in `Assets/Convergence/engine-version.txt` (one line, `X.Y.Z`). Bump it in the commit that
+  changes the engine. `ConvergenceBuild` stamps it into every player build (a git-ignored copy in
+  `Resources/Generated/`, read at run time by `Legal.EngineVersion`) and logs `[Build] Engine: version X.Y.Z`;
+  `tools/release.ps1` puts that into `<Product>.release.json` as `engineVersion`, and tags `engine-vX.Y.Z` the first
+  time a release ships on it (a tag that already exists is left alone). The About screen shows it under the game's
+  version (`ui:about/engine`).
+- The starting version is **1.0.0**: the engine both first titles (the Prologue and Fall of Somnolith) ship on, matching
+  their `version.txt` 1.0.0. Nothing older was ever released, so there is no history for a 0.x line to describe.
 
 *Why:* tagging before there is a second game costs nothing and gives the eventual extraction a clean history: the
 sequel can pin the exact engine Fall of Somnolith shipped on instead of "whatever main was that week".

@@ -17,7 +17,7 @@ namespace Convergence.App
             var col = Ui.El("fill col", root);
             Ui.Header(UiText.Get("title/about"), () => App.Router.Back(), col, out _);
             var body = Ui.PageBody(col);
-            // GG-T1884: a plain window, not a filling list, so the six lines stack at their own height instead of spreading;
+            // GG-T1884: a plain window, not a filling list, so the lines stack at their own height instead of spreading;
             // GG-T2367: docked low over the front door's sky (GG-T1853 idiom) instead of leaving a dead band beneath it.
             body.style.justifyContent = Justify.FlexEnd;
             var list = Ui.Panel(body, null, false, "about-list");
@@ -26,6 +26,7 @@ namespace Convergence.App
             var version = Ui.Para(UiText.Get("about/version", ("version", Legal.VersionLine())), list);
             version.name = "about-version";
             Dev.DevOptions.CountTaps(version); // GG-T1938: seven taps unlock Settings > Developer
+            Ui.Para(UiText.Get("about/engine", ("version", Legal.EngineVersion())), list).name = "about-engine"; // GG-T3107
             Ui.Note(SplashScreen.Copyright, list).name = "about-copyright";
             Ui.Section(UiText.Get("about/legal"), list);
             var privacy = Ui.MenuRow(UiText.Get("about/privacy"), UiText.Get("common/open"), () => Legal.Open(Legal.PrivacyPolicyUrl), list);

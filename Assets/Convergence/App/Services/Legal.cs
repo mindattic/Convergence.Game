@@ -29,6 +29,29 @@ namespace Convergence.App
             return $"{Application.version} (build {build}{(Debug.isDebugBuild ? ", development" : "")})";
         }
 
+        /// <summary>Resources path of the engine version a build stamps in (GG-T3107, ConvergenceBuild.StampEngineVersion).</summary>
+        public const string EngineVersionResource = "Generated/engine-version";
+
+        private static string engineVersion;
+
+        /// <summary>
+        /// GG-T3107: the engine version this build runs on (docs/ENGINE.md section 3). The editor reads
+        /// Assets/Convergence/engine-version.txt itself, so it is never stale; a player reads the copy its build stamped
+        /// into Resources. "?" when neither is there (a build made before the stamp existed).
+        /// </summary>
+        public static string EngineVersion()
+        {
+            if (engineVersion != null) return engineVersion;
+#if UNITY_EDITOR
+            try { engineVersion = System.IO.File.ReadAllText("Assets/Convergence/engine-version.txt").Trim(); }
+            catch (System.Exception) { engineVersion = ""; }
+#else
+            engineVersion = Resources.Load<TextAsset>(EngineVersionResource)?.text.Trim() ?? "";
+#endif
+            if (engineVersion.Length == 0) engineVersion = "?";
+            return engineVersion;
+        }
+
         /// <summary>Opens <paramref name="url"/> in the browser; a test or demo run toasts it instead of leaving the game.</summary>
         public static void Open(string url)
         {

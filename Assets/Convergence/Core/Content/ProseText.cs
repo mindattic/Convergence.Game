@@ -399,7 +399,7 @@ namespace Convergence.Core.Content
             "newgame/play-prologue", "newgame/drills-veteran", "newgame/drills", "newgame/play-drills",
             "newgame/skip-to-camp", "title/tagline", "title/start", "title/load", "title/profile", "title/settings",
             "title/about", "title/version", "title/continue-line", "title/demo-play", "title/demo-begin",
-            "title/demo-play-tip", "title/demo-buy-tip", "about/version", "about/legal", "about/privacy",
+            "title/demo-play-tip", "title/demo-buy-tip", "about/version", "about/engine", "about/legal", "about/privacy",
             "about/terms", "about/notices", "profile/create-title", "profile/create-ask", "profile/create-name-note",
             "profile/create-settings-note", "profile/create",
             "common/back", "common/buy", "common/delete", "common/ok", "profile/list-title", "profile/choose",

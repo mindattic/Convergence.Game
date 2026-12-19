@@ -55,3 +55,8 @@ play-service-account*.json
 # Unity 7 (CoreCLR) writes these beside the generated .csproj files on every project sync (GG-T3022)
 /NuGet.config
 /global.json
+
+# GG-T3107: ConvergenceBuild stamps engine-version.txt into Resources at build time; the source of truth is
+# Assets/Convergence/engine-version.txt
+/Assets/Convergence/Resources/Generated/
+/Assets/Convergence/Resources/Generated.meta

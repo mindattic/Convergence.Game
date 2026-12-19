@@ -150,6 +150,38 @@ namespace Convergence.EditorTools
             try { return File.ReadAllText("version.txt").Trim(); } catch { return "1.0.0"; }
         }
 
+        /// <summary>GG-T3107: the engine's version file (docs/ENGINE.md section 3), one X.Y.Z line.</summary>
+        public const string EngineVersionFile = "Assets/Convergence/engine-version.txt";
+
+        /// <summary>GG-T3107: the git-ignored copy a player build loads (<see cref="Convergence.App.Legal.EngineVersion"/>).</summary>
+        public const string EngineVersionStamp = "Assets/Convergence/Resources/Generated/engine-version.txt";
+
+        /// <summary>The engine version in <see cref="EngineVersionFile"/>; fails the build when it is missing or not X.Y.Z.</summary>
+        public static string EngineVersion()
+        {
+            string v = File.Exists(EngineVersionFile) ? File.ReadAllText(EngineVersionFile).Trim() : "";
+            if (!System.Text.RegularExpressions.Regex.IsMatch(v, @"^\d+\.\d+\.\d+$"))
+                throw new UnityEditor.Build.BuildFailedException($"[Build] {EngineVersionFile} must hold one X.Y.Z line, found '{v}'");
+            return v;
+        }
+
+        /// <summary>
+        /// GG-T3107: copies the engine version into Resources (<see cref="EngineVersionStamp"/>) so the player can show it,
+        /// and logs <c>[Build] Engine: version X.Y.Z</c>, the line tools/release.ps1 reads into release.json.
+        /// </summary>
+        public static void StampEngineVersion()
+        {
+            string v = EngineVersion();
+            string old = File.Exists(EngineVersionStamp) ? File.ReadAllText(EngineVersionStamp).Trim() : null;
+            if (old != v)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(EngineVersionStamp));
+                File.WriteAllText(EngineVersionStamp, v + "\n");
+                AssetDatabase.ImportAsset(EngineVersionStamp, ImportAssetOptions.ForceSynchronousImport);
+            }
+            Debug.Log($"[Build] Engine: version {v}");
+        }
+
         [MenuItem("Convergence/Build Windows (Development)")]
         public static void BuildWindowsDev() => Build(BuildTarget.StandaloneWindows64, ArgValue("-buildOutput") ?? "Build/Windows/Convergence.exe", true);
 
@@ -661,6 +693,7 @@ namespace Convergence.EditorTools
         {
             SyncProse();
             SyncPrivateAssets();
+            StampEngineVersion(); // GG-T3107
             EnsureScene();
             var outDir = Path.GetDirectoryName(Path.GetFullPath(output)) ?? ".";
             // Unity 7 (CoreCLR) refuses to build over a Mono player; a folder holding one (its MonoBleedingEdge runtime)
@@ -807,6 +840,7 @@ namespace Convergence.EditorTools
         {
             ConvergenceBuild.SyncProse();
             ConvergenceBuild.SyncPrivateAssets(); // GG-T2906
+            ConvergenceBuild.StampEngineVersion(); // GG-T3107
         }
     }
 

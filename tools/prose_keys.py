@@ -1106,6 +1106,7 @@ UI_LINES = (
     "title/demo-play-tip",
     "title/demo-buy-tip",
     "about/version",
+    "about/engine",
     "about/legal",
     "about/privacy",
     "about/terms",

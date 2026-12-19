@@ -9,6 +9,9 @@
 # -DryRun skips the build and the tag; the lint, release notes (printed, not written) and, when the product's bundle is
 # already in Build/AndroidRelease, the size gate and check_aab run against it, and release.json is not written. It never
 # uploads or pushes anything (neither does a real run: upload with tools/play_upload.py --product <Product>).
+# GG-T3107: the engine version (Assets/Convergence/engine-version.txt, docs/ENGINE.md section 3) is printed first; a
+# real run takes the one the build stamped ('[Build] Engine: version X.Y.Z' in the build log) into release.json as
+# engineVersion and tags engine-v<X.Y.Z> (local) the first time a release ships on it; -DryRun only says whether it would.
 # Windows PowerShell 5.1 compatible (pwsh is not required).
 param(
     [ValidateSet("FallOfSomnolith", "Prologue")]
@@ -60,6 +63,12 @@ if (-not $productRow -or -not $productRow.AndroidPackage) { throw "no $Product r
 $package = $productRow.AndroidPackage
 Write-Host ("== product {0}: {1} ({2}), bundle {3}" -f $Product, $productRow.Name, $package, (Split-Path -Leaf $aab))
 
+# GG-T3107: the engine version this release ships on.
+$engineFile = Join-Path $root "Assets/Convergence/engine-version.txt"
+$engineVersion = if (Test-Path $engineFile) { (Get-Content $engineFile -Raw).Trim() } else { "" }
+if ($engineVersion -notmatch '^\d+\.\d+\.\d+$') { throw "Assets/Convergence/engine-version.txt must hold one X.Y.Z line, found '$engineVersion'" }
+Write-Host "== engine version $engineVersion (Assets/Convergence/engine-version.txt)"
+
 Write-Host "== release_lint"
 Invoke-Native python @("tools/release_lint.py") | Write-Host
 
@@ -84,6 +93,12 @@ else {
     if (-not $ver) { throw "no '[Build] Android: version ... (code)' line in $log" }
     $version = $ver.Matches[0].Groups[1].Value
     $build = [int]$ver.Matches[0].Groups[2].Value
+
+    $eng = Select-String -Path $log -Pattern "\[Build\] Engine: version (\S+)" | Select-Object -Last 1
+    if (-not $eng) { throw "no '[Build] Engine: version ...' line in $log (GG-T3107)" }
+    $stamped = $eng.Matches[0].Groups[1].Value
+    if ($stamped -ne $engineVersion) { throw "the build stamped engine $stamped but engine-version.txt says $engineVersion" }
+    Write-Host "engine $stamped stamped into the build"
 
     Write-Host "== release notes"
     Invoke-Native python @("tools/release_notes.py", "--product", $Product) | Write-Host
@@ -123,7 +138,12 @@ else { throw "build finished but $aab is missing" }
 
 $tag = "v$version+$build-$Product"
 $releaseJson = Join-Path $out "$Product.release.json"
+# GG-T3107: the engine tag is made once, by the first release that ships on that engine version.
+$engineTag = "engine-v$engineVersion"
+$engineTagExists = [bool](git tag --list $engineTag)
 if ($DryRun) {
+    $engineNote = if ($engineTagExists) { "$engineTag already exists, left alone" } else { "would tag $engineTag" }
+    Write-Host "dry run: engine $engineVersion, $engineNote"
     Write-Host "dry run: would write $(Split-Path -Leaf $releaseJson) and tag $tag (nothing uploaded or pushed)"
     exit 0
 }
@@ -135,6 +155,7 @@ $release = [ordered]@{
     package     = $package
     version     = $version
     buildNumber = $build
+    engineVersion = $engineVersion
     commit      = (git rev-parse HEAD).Trim()
     builtAt     = (Get-Date).ToUniversalTime().ToString("o")
     sizes       = $sizes
@@ -144,4 +165,11 @@ $release = [ordered]@{
 $release | ConvertTo-Json -Depth 4 | Set-Content $releaseJson -Encoding utf8
 git tag $tag
 if ($LASTEXITCODE -ne 0) { throw "git tag $tag failed" }
-Write-Host "$(Split-Path -Leaf $releaseJson) written, tagged $tag (push it with: git push origin $tag; upload with: python tools/play_upload.py --product $Product --validate)"
+$pushTags = $tag
+if (-not $engineTagExists) {
+    git tag $engineTag
+    if ($LASTEXITCODE -ne 0) { throw "git tag $engineTag failed" }
+    $pushTags = "$tag $engineTag"
+    Write-Host "engine $engineVersion first shipped here: tagged $engineTag"
+}
+Write-Host "$(Split-Path -Leaf $releaseJson) written, tagged $tag (push with: git push origin $pushTags; upload with: python tools/play_upload.py --product $Product --validate)"

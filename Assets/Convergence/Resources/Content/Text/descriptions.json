@@ -28465,6 +28465,20 @@
         "context": "Abilities tab section"
       }
     },
+    "ui:about/engine": {
+      "key": "ui:about/engine",
+      "id": "description-ui-about-engine",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fa3aad74d525d025299aa1e45f66396f077765dd1ccb51b80211f5dd2fa01e26",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Engine {version}",
+        "context": "About line under the game version: the engine version this build runs on (GG-T3107)"
+      }
+    },
     "ui:about/legal": {
       "key": "ui:about/legal",
       "id": "description-ui-about-legal",
