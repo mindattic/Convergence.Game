@@ -28,6 +28,14 @@ namespace Convergence.App
         private int Knowledge(Unit u) =>
             u.IsHero ? BestiaryKnowledge.Abilities : BestiaryKnowledge.Tier(App.Save, u.Def.Id);
 
+        /// <summary>GG-T3504: the one gate every enemy weakness/resistance line in the battle reads (the hold and tap cards,
+        /// the timeline card, the Info modal's Elements section). Backed by the Bestiary for now (GG-T3497: one defeat of the
+        /// kind, or a class that always shows them); GG-T3506 wires Info mode's knowledge gating through here.</summary>
+        private bool KnowsWeaknesses(ClassDef d) => BestiaryKnowledge.KnowsWeaknesses(App.Save, d);
+
+        /// <summary>Whether a foe's element chips show on its card: never a hero's (its sheet is its own), else <see cref="KnowsWeaknesses"/>.</summary>
+        private bool ShowsElements(Unit u) => u != null && !u.IsHero && KnowsWeaknesses(u.Def);
+
         /// <summary>GG-T1895: a tapped slot that can't be aimed (recharging, no mana, no target ...) still reads, in the
         /// description panel (GG-T1823); no card pops over the board (§9.0).</summary>
         private void TapSlotCard(int idx)
@@ -86,7 +94,7 @@ namespace Convergence.App
             if (e.Kind == TimelineKind.Cast)
                 return InspectCard.Ability(body, App.Content.TryAbility(e.AbilityId)?.ForCaster(owner?.Def), // GG-T1134
                     owner == null ? UiText.Get("inspect/spell-lands") : UiText.Get("inspect/foe-spell-lands", ("name", owner.Name)), battle: State);
-            return owner != null && InspectCard.Unit(body, State, owner, Knowledge(owner));
+            return owner != null && InspectCard.Unit(body, State, owner, Knowledge(owner), ShowsElements(owner));
         }
 
         /// <summary>GG-T2768: a status pip in the panel tap-tips its effect (<see cref="Ui.TapTip{T}(T, Func{VisualElement, bool}, bool?)"/>)
@@ -120,7 +128,7 @@ namespace Convergence.App
 
         /// <summary>A unit's sheet (GG-T1825, the old Party page's readout): its stats and statuses with the turns they have
         /// left (<see cref="InspectCard.Unit"/>), and for a hero its skills, each with its kind and when it is ready.</summary>
-        private bool UnitSheet(VisualElement body, Unit u)
+        private bool UnitSheet(VisualElement body, Unit u, bool? elements = null)
         {
             if (FaceDownFoe(u))
             {
@@ -128,7 +136,7 @@ namespace Convergence.App
                 Ui.Para(UiText.Get("inspect/prone"), body, "dim");
                 return true;
             }
-            if (!InspectCard.Unit(body, State, u, Knowledge(u))) return false;
+            if (!InspectCard.Unit(body, State, u, Knowledge(u), elements ?? ShowsElements(u))) return false;
             if (!u.IsHero) return true;
             IntentSheetLine(body, u);
             var head = Ui.Text(UiText.Get("inspect/skills"), "t-caption gold", body);
