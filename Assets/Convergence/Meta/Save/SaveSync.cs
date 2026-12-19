@@ -49,6 +49,7 @@ namespace Convergence.Meta
             s.Crucible ??= new CrucibleSave();
             s.Mercenaries ??= new MercenarySave();
             s.Worn ??= new Dictionary<string, List<WornGear>>();
+            s.ItemUses ??= new Dictionary<string, List<int>>();
             s.Broken ??= new Dictionary<string, int>();
             s.StationXp ??= new Dictionary<string, int>();
             s.DiscoveredRecipes ??= new HashSet<string>();

@@ -164,6 +164,17 @@ namespace Convergence.Meta
         public Dictionary<string, RequestSave> Requests = new Dictionary<string, RequestSave>(StringComparer.OrdinalIgnoreCase);
         /// <summary>Spare equipment that has been used: item id → its worn copies (per-instance durability, US-246).</summary>
         public Dictionary<string, List<WornGear>> Worn = new Dictionary<string, List<WornGear>>();
+        /// <summary>GG-T3630 (RESOURCE_REWORK decision 8): for a stack item (<see cref="ItemDef.IsStack"/>) <see cref="Inventory"/>
+        /// counts stacks, and this lists the uses left of each part-used one; a stack not listed is full. Stacks never merge
+        /// or refill. See <see cref="ItemStacks"/>.</summary>
+        public Dictionary<string, List<int>> ItemUses = new Dictionary<string, List<int>>();
+        /// <summary>GG-T3630: <see cref="ItemStacks.Format"/> once the bag counts stacks; a save written before has none and
+        /// reads 0 (<see cref="BeforeLoad"/>), so <see cref="ItemStacks.Migrate"/> turns its counts into stacks once. New saves
+        /// start at 0 too until battle, shop and camp spend stacks (the GG-T3630 split), so no save holds counts marked as stacks.</summary>
+        public int ItemFormat;
+
+        [System.Runtime.Serialization.OnDeserializing]
+        private void BeforeLoad(System.Runtime.Serialization.StreamingContext _) => ItemFormat = 0;
         /// <summary>Shattered/broken gear kept as salvage fodder instead of lost outright: item id → count of
         /// Broken copies. Broken pieces can't be equipped or repaired — only scrapped at the Blacksmith (GG-T41).</summary>
         public Dictionary<string, int> Broken = new Dictionary<string, int>();
@@ -308,6 +319,13 @@ namespace Convergence.Meta
                 worn.Sort((a, b) => { int e = (b.Enchant != null).CompareTo(a.Enchant != null); return e != 0 ? e : b.Durability.CompareTo(a.Durability); });
                 while (worn.Count > Count(itemId)) worn.RemoveAt(worn.Count - 1);
                 if (worn.Count == 0) Worn.Remove(itemId);
+            }
+            // GG-T3630: part-used stacks can't outnumber owned stacks; the most-spent go first.
+            if (ItemUses != null && ItemUses.TryGetValue(itemId, out var part) && part.Count > Count(itemId))
+            {
+                part.Sort();
+                while (part.Count > Count(itemId)) part.RemoveAt(0);
+                if (part.Count == 0) ItemUses.Remove(itemId);
             }
         }
 

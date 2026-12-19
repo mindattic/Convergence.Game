@@ -263,6 +263,7 @@
   },
   {
     "Id": "revival_charm",
+    "Uses": 1,
     "Name": "Revival Charm",
     "Type": "Consumable",
     "Rarity": "Rare",
@@ -412,6 +413,7 @@
   },
   {
     "Id": "smoke_bomb",
+    "Uses": 1,
     "Name": "Smoke Bomb",
     "Type": "Consumable",
     "Rarity": "Common",

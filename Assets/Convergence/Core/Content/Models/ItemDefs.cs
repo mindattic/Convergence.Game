@@ -60,6 +60,9 @@ namespace Convergence.Core.Content
         /// <summary>-1 = BaseCost/2.</summary>
         public int SellValue = -1;
         public int MaxStack = 99;
+        /// <summary>GG-T3630 (RESOURCE_REWORK decision 8): a full stack's uses, read only on a <see cref="IsStack"/> item. Most
+        /// consumables 3; Revival Charm and Smoke Bomb 1.</summary>
+        public int Uses = 3;
         public int Durability;
         public int BaseHealing;
         public int BaseDamage;
@@ -120,6 +123,10 @@ namespace Convergence.Core.Content
         public float AdjacentAllyDamageReduction;
 
         /// <summary>GG-T3632: equipment for a slot heroes no longer have; it can't be worn and sells for its full <see cref="BaseCost"/>.</summary>
+        /// <summary>GG-T3630: a consumable is owned as stacks of <see cref="Uses"/> that are spent until gone, never merged or refilled.</summary>
+        public bool IsStack => Type == ItemType.Consumable;
+        /// <summary>A full stack's uses, at least 1.</summary>
+        public int StackSize => System.Math.Max(1, Uses);
         public bool IsRetiredGear => Type == ItemType.Equipment && GearSlots.IsRetired(Slot);
         public int EffectiveSellValue => IsRetiredGear ? BaseCost : SellValue >= 0 ? SellValue : System.Math.Max(1, BaseCost / 2);
         /// <summary>Content authors always set <c>Slot: "Earring1"</c> for an earring item; this flag (not an
