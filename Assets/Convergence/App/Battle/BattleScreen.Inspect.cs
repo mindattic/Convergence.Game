@@ -24,14 +24,17 @@ namespace Convergence.App
         private readonly List<VisualElement> outcomeTags = new List<VisualElement>();
 
         /// <summary>How much the party knows about <paramref name="u"/> (§25.11, GG-T290): a hero is fully known; any other
-        /// unit shows what the save's Bestiary has learned from defeating its class (<see cref="BestiaryKnowledge"/>).</summary>
+        /// unit shows what the save's Bestiary has learned from defeating its class (<see cref="BestiaryKnowledge"/>), this
+        /// battle's kills included (GG-T3506).</summary>
         private int Knowledge(Unit u) =>
-            u.IsHero ? BestiaryKnowledge.Abilities : BestiaryKnowledge.Tier(App.Save, u.Def.Id);
+            u.IsHero ? BestiaryKnowledge.Abilities : BestiaryKnowledge.Tier(App.Save, u.Def.Id, State?.Results?.Kills);
 
         /// <summary>GG-T3504: the one gate every enemy weakness/resistance line in the battle reads (the hold and tap cards,
-        /// the timeline card, the Info modal's Elements section). Backed by the Bestiary for now (GG-T3497: one defeat of the
-        /// kind, or a class that always shows them); GG-T3506 wires Info mode's knowledge gating through here.</summary>
-        private bool KnowsWeaknesses(ClassDef d) => BestiaryKnowledge.KnowsWeaknesses(App.Save, d);
+        /// the timeline card, the Info modal's Elements section). GG-T3506: the Bestiary's first-kill rule (GG-T3497: one
+        /// defeat of the kind, or a class that always shows them), counting this battle's kills too, so a first kill made
+        /// mid-battle reveals the kind's weaknesses the next time a card or the Info modal opens; the save itself is only
+        /// credited when the battle commits, so no kill counts twice. Heroes are always known (callers check IsHero).</summary>
+        private bool KnowsWeaknesses(ClassDef d) => BestiaryKnowledge.KnowsWeaknesses(App.Save, d, State?.Results?.Kills);
 
         /// <summary>Whether a foe's element chips show on its card: never a hero's (its sheet is its own), else <see cref="KnowsWeaknesses"/>.</summary>
         private bool ShowsElements(Unit u) => u != null && !u.IsHero && KnowsWeaknesses(u.Def);

@@ -99,6 +99,33 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void A_first_kill_mid_battle_reveals_weaknesses_at_once_without_touching_the_save()
+        {
+            // GG-T3506: the save is credited only when the battle commits; the battle's own kill tally counts until then.
+            var s = new SaveData();
+            var slime = new ClassDef { Id = "slime00" };
+            var kills = new Dictionary<string, int>();
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, slime, kills), Is.False, "an unknown kind hides its weaknesses");
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, slime, null), Is.False);
+            kills["slime00"] = 1;
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, slime, kills), Is.True, "the first kill this battle reveals them");
+            Assert.That(BestiaryKnowledge.Tier(s, "slime00", kills), Is.EqualTo(BestiaryKnowledge.Elements));
+            Assert.That(s.Bestiary.ContainsKey("slime00"), Is.False, "the save is not written mid-battle, so the commit counts it once");
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, new ClassDef { Id = "wolf00" }, kills), Is.False, "another kind stays unknown");
+
+            // Pending kills stack on the saved count: 2 saved + 1 this battle reaches the stats tier.
+            s.Bestiary["wolf00"] = E(2);
+            kills["wolf00"] = 1;
+            Assert.That(BestiaryKnowledge.Tier(s, "wolf00", kills), Is.EqualTo(BestiaryKnowledge.Stats));
+            Assert.That(s.Bestiary["wolf00"].Defeated, Is.EqualTo(2));
+            Assert.That(BestiaryKnowledge.Tier(s, "wolf00", null), Is.EqualTo(BestiaryKnowledge.Speed));
+
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, new ClassDef { Id = "imp00", RevealResistances = true }, null), Is.True);
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, (ClassDef)null, kills), Is.False);
+            Assert.That(BestiaryKnowledge.Tier(s, null, kills), Is.EqualTo(BestiaryKnowledge.None));
+        }
+
+        [Test]
         public void An_older_save_that_already_felled_a_kind_knows_its_weaknesses_after_sync()
         {
             // Before GG-T3497 elements took 6 defeats; the tier is computed from Defeated, so the old save just reads higher.

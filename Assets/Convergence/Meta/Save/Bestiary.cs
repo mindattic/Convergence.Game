@@ -42,6 +42,25 @@ namespace Convergence.Meta
         public static int Tier(SaveData s, string classId) =>
             s?.Bestiary != null && classId != null && s.Bestiary.TryGetValue(classId, out var e) ? Tier(e) : None;
 
+        /// <summary>GG-T3506: the tier counting this battle's kills as well. The save's Bestiary is credited only when the
+        /// battle commits (<c>BattleFactory</c> adds <c>BattleResults.Kills</c> to <see cref="BestiaryEntry.Defeated"/>), so a
+        /// first kill made mid-battle reads through <paramref name="pendingKills"/> until then; the save is never written
+        /// here, so nothing is counted twice.</summary>
+        public static int Tier(SaveData s, string classId, IReadOnlyDictionary<string, int> pendingKills)
+        {
+            if (classId == null) return None;
+            BestiaryEntry saved = null;
+            if (s?.Bestiary != null) s.Bestiary.TryGetValue(classId, out saved);
+            int pending = pendingKills != null && pendingKills.TryGetValue(classId, out var n) ? Math.Max(0, n) : 0;
+            if (pending == 0) return Tier(saved);
+            return Tier(new BestiaryEntry
+            {
+                Seen = true,
+                Scanned = saved?.Scanned ?? false,
+                Defeated = Math.Max(0, saved?.Defeated ?? 0) + pending,
+            });
+        }
+
         public static bool Knows(BestiaryEntry e, int tier) => Tier(e) >= tier;
         public static bool Knows(SaveData s, string classId, int tier) => Tier(s, classId) >= tier;
 
@@ -54,6 +73,11 @@ namespace Convergence.Meta
         /// (<see cref="ClassDef.RevealResistances"/>) counts as known before any defeat.</summary>
         public static bool KnowsWeaknesses(SaveData s, ClassDef d) =>
             d != null && (d.RevealResistances || KnowsWeaknesses(s, d.Id));
+
+        /// <summary>GG-T3506: as <see cref="KnowsWeaknesses(SaveData, ClassDef)"/>, also counting the running battle's kills
+        /// (<c>BattleResults.Kills</c>), so the first kill of a kind reveals its weaknesses at once, not at the battle's end.</summary>
+        public static bool KnowsWeaknesses(SaveData s, ClassDef d, IReadOnlyDictionary<string, int> pendingKills) =>
+            d != null && (d.RevealResistances || Tier(s, d.Id, pendingKills) >= Elements);
 
         /// <summary>The defeat count that unlocks <paramref name="tier"/> (0 for Description and below).</summary>
         public static int DefeatsFor(int tier) =>
