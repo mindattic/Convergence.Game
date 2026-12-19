@@ -148,29 +148,36 @@ the threat, or its boss does. Every region already has one, so no stage, encount
 changed and no intro text was added (decided under the owner's delegation; why: hand-crafted stages
 that already fit are kept, and changing a fight's make-up needs a test-room feel pass, GOLDEN RULE).
 
-| Region (chapter) | Stage | Foes that set the test | Share | Counter demanded | Brought by (how the hero is got) |
-|---|---|---|---|---|---|
-| greenvalley (1) | `greenvalley-04`, `greenvalley-05` (holds) | `soldier`, `holdwright`, `holdmarksman`, `holdram` behind barricades, all plated | 71%, 76% plated | C11 Guard-break / C8 Arcane | `sunder` (barbarian, Starter); any pincer on an open side |
-| greenvalley (1) | `greenvalley-01` wave 3 | `frog00-02` (Toxic Skin poisons the attacker; Aquatic, Lightning 1.5) | one wave | C1 Cleanse (taster) | `antidote` (alchemist, Camp NPC); cleric party cleanse (Starter) |
-| bloom (2) | `bloom-06`, `bloom-10` (boss `heartwoodcolossus`) | `treegolem` roots on hit, PlantBased Fire 1.5, poison-immune | 68%, 53% root | C1 Cleanse (root), C3 Fire | cleric cleanse (Starter); `raider_torch` (raider, Mercenary); Fire Flask |
-| lanternroad (3) | `lanternroad-01`, `lanternroad-02` | `oni`, `cyclops`, `werewolf00`, `steppinrazor` berserkers and crit supporters, `bat`/`flyingmonkey` fliers | 73%, 78% | C17 Blind, C14 Reach | `shadowstep_smoke_veil` (blackninja, Wanderer); Shadow Flask |
-| lanternroad (3) | `lanternroad-04`, `lanternroad-08` | `harpy01-03`, `minotaur01-04` (Lightning 1.5) | 70%, 66% | C5 Lightning | `bolt` (operative, Wanderer), `shock_wave` (technician, Wanderer); Storm Flask |
-| swamp (4) | `swamp-01`, `swamp-02` (**the poison-casting frog stages**) | `frog00/01`, `toad00`, `lurker00/01` poison every attacker | 55%, 57% poison | C1 Cleanse / C2 poison immunity | `antidote` (alchemist), `greenninja_antivenom` (greenninja, Summon), `poison_ward` passive |
-| swamp (4) | `swamp-05` (boss `arkgravenaga`), `swamp-02` (**the amphibian stages**) | `frog`, `toad00`, `naga00`, `tidestrider`, `stormcaller`, `bloatdrowner`, the naga boss: Aquatic, Lightning 1.5 since GG-T3522 | 63%, 71% | C5 Lightning | `bolt`, `shock_wave`; Storm Flask; the Info view shows the weakness once one is killed |
-| desert (5) | `desert-02` | `scorpion`, `skelepede`, `lurker01`, `frog02` poison | 52% | C1 Cleanse | `antidote`, `greenninja_antivenom` |
-| desert (5) | `desert-10` | `infernalist01-04`, `hellspawn01-04` (Ice 1.5, burning) | 63% | C4 Ice | `frost`, `drifter_frostnova` (drifter, Guest); Frost Flask |
-| morrowsshadow (6) | `morrowsshadow-06`, `morrowsshadow-07` | infernalists and hellspawn (Ice 1.5); `cultist01-03` (Dark 1.5) | 52%, 50% | C4 Ice (C7 Dark second) | `frost`, `drifter_frostnova`; `blackwitch_shadowbolt` (blackwitch, Wanderer) |
-| cave (7) | `cave-02`, `cave-03` | `cyclops`, `mountaintroll`, `werewolf00`, `yeti` berserkers; ice trail / cracking floor | 68%, 63% | C17 Blind (C13 Mobility for the floor) | `shadowstep_smoke_veil`; Shadow Flask |
-| cave (7) | `still-02` | `cyberzombie00-04` silence, poison-immune, burst on death; `heavytrooper` | 57% silence | C1 Cleanse, C15 Tempo | cleric cleanse, `rejuvenate` (whiteninja, Wanderer) |
-| cityruins (8) | `cityruins-02` | `ghost`, `undead`, `phantom`, `cyberzombie`, `icemauler`: silence and slow; Undead Holy 1.5 | 73% status, 34% Undead | C1 Cleanse, C6 Holy | cleric (`cleric_turn_undead`, Starter); `herald_clarion` (herald, Wanderer) |
-| cityruins (8) | `cathedral-01`, `cathedral-03` (boss `cathedralcolossus`) | `templar`, `ceramicknight`, the colossus: plates, Guardian | 40%, 43% plated + the boss | C11 Guard-break / C8 Arcane | `sunder` (barbarian, Starter), `ninja_fang` (chromaninja, Wanderer) |
+| Region (chapter) | Stage | Foes that set the test | Share | Counter demanded | Brought by (how the hero is got) | Available by then? (GG-T3598) |
+|---|---|---|---|---|---|---|
+| greenvalley (1) | `greenvalley-04`, `greenvalley-05` (holds) | `soldier`, `holdwright`, `holdmarksman`, `holdram` behind barricades, all plated | 71%, 76% plated | C11 Guard-break / C8 Arcane | `sunder` (barbarian, Starter); any pincer on an open side | Yes: barbarian Starter (default party); Merchant flasks (tier 2 after `greenvalley-03`, earlier as the stage's NeededCounter) |
+| greenvalley (1) | `greenvalley-01` wave 3 | `frog00-02` (Toxic Skin poisons the attacker; Aquatic, Lightning 1.5) | one wave | C1 Cleanse (taster) | `antidote` (alchemist, Camp NPC); cleric party cleanse (Starter) | Yes: Antidote item, Merchant tier 1 from the start; cleric Starter. (The alchemist is a Camp keeper only, never a party hero: `antidote` the ability is not the answer, the item is) |
+| bloom (2) | `bloom-06`, `bloom-10` (boss `heartwoodcolossus`) | `treegolem` roots on hit, PlantBased Fire 1.5, poison-immune | 68%, 53% root | C1 Cleanse (root), C3 Fire | cleric cleanse (Starter); `raider_torch` (raider, Mercenary); Fire Flask | Yes: cleric Starter; Fire Flask (Merchant tier 2). Raider only after the Mercenary board (`lanternroad-03`, chapter 3), so later |
+| lanternroad (3) | `lanternroad-01`, `lanternroad-02` | `oni`, `cyclops`, `werewolf00`, `steppinrazor` berserkers and crit supporters, `bat`/`flyingmonkey` fliers | 73%, 78% | C17 Blind, C14 Reach | `shadowstep_smoke_veil` (blackninja, Wanderer); Shadow Flask | Yes: Shadow Flask (Merchant tier 2). blackninja is a lanternroad/desert local Wanderer (25% a stage, 1 of 8 locals) - chance, not promised |
+| lanternroad (3) | `lanternroad-04`, `lanternroad-08` | `harpy01-03`, `minotaur01-04` (Lightning 1.5) | 70%, 66% | C5 Lightning | `bolt` (operative, Wanderer), `shock_wave` (technician, Wanderer); Storm Flask | Yes: Storm Flask (Merchant tier 2). blueninja (`blueninja_thunderclap`) local Wanderer here; bluelion/wildchild met in bloom (ch 2). operative/technician are street locals: cityruins (ch 8), or the gold-payable Standard draw after `lanternroad-02` |
+| swamp (4) | `swamp-01`, `swamp-02` (**the poison-casting frog stages**) | `frog00/01`, `toad00`, `lurker00/01` poison every attacker | 55%, 57% poison | C1 Cleanse / C2 poison immunity | `antidote` (alchemist), `greenninja_antivenom` (greenninja, Summon), `poison_ward` passive | Yes: Antidote item (Merchant tier 1); greenninja by gold Summon Circle (opens after `lanternroad-02`, ch 3); cleric Starter |
+| swamp (4) | `swamp-05` (boss `arkgravenaga`), `swamp-02` (**the amphibian stages**) | `frog`, `toad00`, `naga00`, `tidestrider`, `stormcaller`, `bloatdrowner`, the naga boss: Aquatic, Lightning 1.5 since GG-T3522 | 63%, 71% | C5 Lightning | `bolt`, `shock_wave`; Storm Flask; the Info view shows the weakness once one is killed | Yes, guaranteed: `drifter` is the authored Guest of `swamp-02` itself and fights there with `drifter_thundersnow` (Lightning), joining at a victory they survive, so they are owned for `swamp-05`; plus Storm Flask (Merchant tier 2 since chapter 1) |
+| desert (5) | `desert-02` | `scorpion`, `skelepede`, `lurker01`, `frog02` poison | 52% | C1 Cleanse | `antidote`, `greenninja_antivenom` | Yes: Antidote item; greenninja (Summon, since ch 3) |
+| desert (5) | `desert-10` | `infernalist01-04`, `hellspawn01-04` (Ice 1.5, burning) | 63% | C4 Ice | `frost`, `drifter_frostnova` (drifter, Guest); Frost Flask | Yes: drifter (Guest since `swamp-02`, ch 4) has `frost`/`drifter_frostnova`; Frost Flask |
+| morrowsshadow (6) | `morrowsshadow-06`, `morrowsshadow-07` | infernalists and hellspawn (Ice 1.5); `cultist01-03` (Dark 1.5) | 52%, 50% | C4 Ice (C7 Dark second) | `frost`, `drifter_frostnova`; `blackwitch_shadowbolt` (blackwitch, Wanderer) | Yes: drifter (ch 4); Frost Flask. blackwitch is a swamp local Wanderer (ch 4), chance |
+| cave (7) | `cave-02`, `cave-03` | `cyclops`, `mountaintroll`, `werewolf00`, `yeti` berserkers; ice trail / cracking floor | 68%, 63% | C17 Blind (C13 Mobility for the floor) | `shadowstep_smoke_veil`; Shadow Flask | Yes: Shadow Flask; blackninja chance as above (cave locals are the holds, so not met here) |
+| cave (7) | `still-02` | `cyberzombie00-04` silence, poison-immune, burst on death; `heavytrooper` | 57% silence | C1 Cleanse, C15 Tempo | cleric cleanse, `rejuvenate` (whiteninja, Wanderer) | Yes: cleric Starter. whiteninja is a lanternroad/desert local Wanderer, chance |
+| cityruins (8) | `cityruins-02` | `ghost`, `undead`, `phantom`, `cyberzombie`, `icemauler`: silence and slow; Undead Holy 1.5 | 73% status, 34% Undead | C1 Cleanse, C6 Holy | cleric (`cleric_turn_undead`, Starter); `herald_clarion` (herald, Wanderer) | Yes: cleric Starter. herald a bloom local Wanderer, chance |
+| cityruins (8) | `cathedral-01`, `cathedral-03` (boss `cathedralcolossus`) | `templar`, `ceramicknight`, the colossus: plates, Guardian | 40%, 43% plated + the boss | C11 Guard-break / C8 Arcane | `sunder` (barbarian, Starter), `ninja_fang` (chromaninja, Wanderer) | Yes: barbarian Starter. chromaninja a cityruins local Wanderer (met here, ch 8), chance |
 
-**Availability.** Every row has at least one answer from a Starter or Camp NPC hero (barbarian,
-cleric, alchemist) or a flask, so the counter is never locked behind a later
-recruit; the Wanderer, Summon, Guest, Story and Mercenary heroes named add choice. Lightning (C5) is
-the one theme whose heroes are all Wanderers or later recruits (`operative`, `technician`,
-`blueninja`, `striker`, `wildchild`); the Storm Flask is the fallback until one joins. Not re-checked
-here: the exact region each Wanderer first appears in.
+**Availability (checked GG-T3598).** How heroes arrive: Starter = the default party (knight, barbarian,
+cleric). Wanderer = a 25% roll per campaign stage from unowned Wanderers whose faction (`factions.json`) roams the
+region (holds: greenvalley, cave; wild: bloom; lantern: lanternroad, desert; fendark: swamp; ember: morrowsshadow;
+street: cityruins), the whole pool only once the locals are all owned; requests (`requests.json`) are fixed meetings.
+Guest = authored in a stage wave (`stages.json`), joins at a victory standing. Summon Circle (gold, chosen Summon hero,
+and the Standard banner that draws the Wanderer pool, payable in gold through the exchange) opens after
+`lanternroad-02`; the Mercenary board opens with Bounties after `lanternroad-03`. The Merchant is there from the
+prologue: Antidote is tier 1, every flask tier 2 (after `greenvalley-03`), and any counter consumable a reachable stage
+needs is stocked early (`VendorTiers.NeededCounter`). Every row is answerable when reached, so **no content was
+changed**. Lightning (C5) by `swamp-05`: the `swamp-02` Guest drifter carries `drifter_thundersnow` and joins there, and the
+Storm Flask has been on sale since chapter 1; Wanderer Lightning heroes (blueninja ch 3, bluelion/wildchild ch 2) add a
+chance, operative/technician (street) are local only in cityruins. Note: the alchemist is a Camp keeper (Acquire
+CampNpc), never a party hero, so its rows rely on the Antidote item, not the ability.
 
 **For tuning (test rooms, not math):** none of these stages changed. If a playtest finds the swamp
 frog stages beatable without a cleanser, the small lever is one more `toad00` or `frog01` in
