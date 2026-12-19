@@ -130,13 +130,14 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>GG-T3627: one tick of skill recharge. A hero's slotted skills are tracked from the first tick at their start
-        /// charge; a foe's from its first use or plan (<see cref="LifeRules.Track"/>). A downed unit's charge holds.</summary>
+        /// charge; a foe's kit from its first tick on the board (GG-T3645). A downed unit's charge holds.</summary>
         private void TickRecharge()
         {
             foreach (var u in S.Units)
             {
                 if (!u.Alive) continue;
-                if (u.IsHero)
+                if (!u.IsHero) TrackFoeKit(u); // GG-T3645
+                else
                     for (int i = 0; i < u.Bar.Count; i++)
                         if (!u.Bar[i].IsEmpty && !u.Bar[i].IsItem) LifeRules.Track(u, C.TryAbility(u.Bar[i].AbilityId));
                 LifeRules.TickRecharge(S, u);

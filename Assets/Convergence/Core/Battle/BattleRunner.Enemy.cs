@@ -339,6 +339,25 @@ namespace Convergence.Core.Battle
             return enemy.BossPhase >= 0 ? phases[enemy.BossPhase] : null;
         }
 
+        /// <summary>GG-T3645 (RESOURCE_REWORK decision 6): a foe pays for an ability as it starts, as a hero does: under the Life
+        /// rules a skill's charge empties and a spell's Life cost leaves it (<see cref="PayResource"/>, the life-price float), so a
+        /// boss that casts visibly weakens itself; with the team bar on, its CooldownTurns countdown starts as before.</summary>
+        private void FoePays(Unit enemy, AbilityDef a)
+        {
+            if (LifeRules.On) PayResource(enemy, a);
+            else if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
+        }
+
+        /// <summary>GG-T3645: a foe's kit (its charge and class abilities) recharges from its first tick on the board, from
+        /// <see cref="BattleConfig.SkillStartCharge"/> as a hero's slotted skills do.</summary>
+        private void TrackFoeKit(Unit foe)
+        {
+            if (foe?.Def == null) return;
+            if (!string.IsNullOrEmpty(foe.Def.ChargeAbility)) LifeRules.Track(foe, C.TryAbility(foe.Def.ChargeAbility));
+            if (foe.Def.Abilities != null)
+                foreach (var id in foe.Def.Abilities) LifeRules.Track(foe, C.TryAbility(id));
+        }
+
         private void QueueCharge(Unit enemy, ChargePlan plan)
         {
             int ticks = Formulas.SecondsToTicks(plan.Ability.CastTime > 0f ? plan.Ability.CastTime : BattleConfig.DefaultChargeCastSeconds);
@@ -359,7 +378,7 @@ namespace Convergence.Core.Battle
             };
             S.Timeline.Add(entry);
             NoteRecover(enemy, plan.Ability); // GG-T318: winding up a heavy charge costs its recovery now
-            if (plan.Ability.CooldownTurns > 0) enemy.Cooldowns[plan.Ability.Id] = plan.Ability.CooldownTurns;
+            FoePays(enemy, plan.Ability);
             Emit(new CastQueuedEvent { EntryId = entry.Id, CasterId = enemy.Id, AbilityId = plan.Ability.Id, Ticks = ticks, IsCharge = true, LineTiles = entry.LineTiles, TargetUnitId = plan.Target.Id, TargetTile = plan.Target.Pos });
             Callout("charging", enemy.Id, ("name", Ref(enemy)), ("ability", plan.Ability.Name));
         }
@@ -371,7 +390,7 @@ namespace Convergence.Core.Battle
             var plan = EnemyPlanner.PlanLob(S, enemy);
             if (plan == null) return false;
             var (a, at) = plan.Value;
-            if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
+            FoePays(enemy, a);
             Callout("ability-called", enemy.Id, ("ability", a.Name));
             ResolveAbility(enemy, a, at, null);
             return true;
@@ -385,7 +404,7 @@ namespace Convergence.Core.Battle
             var plan = EnemyPlanner.PlanBury(S, enemy);
             if (plan == null) return false;
             var (a, at) = plan.Value;
-            if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
+            FoePays(enemy, a);
             Callout("ability-called", enemy.Id, ("ability", a.Name));
             ResolveAbility(enemy, a, at, null);
             return true;
@@ -409,7 +428,7 @@ namespace Convergence.Core.Battle
             if (plan != null && plan.Kind == SabotagePlanKind.Sabotage)
             {
                 var a = plan.Ability;
-                if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
+                FoePays(enemy, a);
                 Callout("foe-ability", enemy.Id, ("name", Ref(enemy)), ("ability", a.Name));
                 ResolveAbility(enemy, a, plan.At, null);
             }

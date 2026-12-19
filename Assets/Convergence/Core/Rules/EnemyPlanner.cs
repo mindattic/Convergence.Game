@@ -337,13 +337,24 @@ namespace Convergence.Core.Rules
             }
         }
 
+        /// <summary>GG-T3645 (RESOURCE_REWORK decision 6): can <paramref name="enemy"/> use <paramref name="a"/> now? Under the
+        /// Life rules (<see cref="LifeRules.On"/>) a skill must be charged and a spell's Life cost under the foe's current Life,
+        /// as a hero's; with the team bar on, its <see cref="AbilityDef.CooldownTurns"/> countdown is read as before.</summary>
+        public static bool Ready(Unit enemy, AbilityDef a)
+        {
+            if (enemy == null || a == null) return false;
+            if (!LifeRules.On) return !(enemy.Cooldowns.TryGetValue(a.Id, out var cd) && cd > 0);
+            if (LifeRules.Recharges(a) && !LifeRules.Charged(enemy, a)) return false;
+            return !LifeRules.CostsLife(a) || LifeRules.CanPayLife(a, enemy);
+        }
+
         /// <summary>Caster archetype: telegraph a charge when no hero is adjacent (or a boss phase prefers charging).</summary>
         public static ChargePlan PlanCast(BattleState s, Unit enemy, bool ignoreMeleeRange)
         {
             if (enemy.IsImmobile || enemy.IsSilenced) return null;
             var ability = s.Content.TryAbility(enemy.Def.ChargeAbility);
             if (ability == null) return null;
-            if (enemy.Cooldowns.TryGetValue(ability.Id, out var cd) && cd > 0) return null; // recharging: act normally (GG-T283)
+            if (!Ready(enemy, ability)) return null; // recharging or too dear: act normally (GG-T283, GG-T3645)
             var heroes = s.LivingList(Team.Hero);
             if (heroes.Count == 0) return null;
             if (!ignoreMeleeRange && HeroAdjacent(s, enemy)) return null;
@@ -435,7 +446,7 @@ namespace Convergence.Core.Rules
                 if (lob != null) break;
             }
             if (lob == null) return null;
-            if (enemy.Cooldowns.TryGetValue(lob.Id, out var cd) && cd > 0) return null;
+            if (!Ready(enemy, lob)) return null;
             var heroes = s.LivingList(Team.Hero);
             if (heroes.Count == 0) return null;
             if (HeroAdjacent(s, enemy)) return null;
@@ -564,7 +575,7 @@ namespace Convergence.Core.Rules
             }
 
             if (runes >= state.Circle.Size || enemy.IsSilenced) return null;
-            if (enemy.Cooldowns.TryGetValue(rune.Id, out var cd) && cd > 0) return null;
+            if (!Ready(enemy, rune)) return null;
             if (HeroAdjacent(s, enemy)) return null;
             Coord? best = null;
             int bestSelf = int.MaxValue, bestHero = -1;
@@ -618,7 +629,7 @@ namespace Convergence.Core.Rules
                 if (bury != null) break;
             }
             if (bury == null) return null;
-            if (enemy.Cooldowns.TryGetValue(bury.Id, out var cd) && cd > 0) return null;
+            if (!Ready(enemy, bury)) return null;
             var heroes = s.LivingList(Team.Hero);
             if (heroes.Count == 0) return null;
             if (HeroAdjacent(s, enemy)) return null;
@@ -682,7 +693,7 @@ namespace Convergence.Core.Rules
                 if (a != null && a.RuleEffects.Exists(e => e.Kind == RuleEffectKind.Burrow)) { burrow = a; break; }
             }
             if (burrow == null) return null;
-            if (enemy.Cooldowns.TryGetValue(burrow.Id, out var cd) && cd > 0) return null;
+            if (!Ready(enemy, burrow)) return null;
             if (s.CastEntryOf(enemy.Id) != null || s.Region.At(enemy.Pos) != null) return null;
             bool anyHero = false;
             foreach (var h in s.Living(Team.Hero))
@@ -744,7 +755,7 @@ namespace Convergence.Core.Rules
             if (enemy.IsImmobile || enemy.IsSilenced || enemy.IsMarker || enemy.IsMultiTile || enemy.Burrowed) return null;
             var a = SabotageAbility(s.Content, enemy.Def);
             if (a == null) return null;
-            if (enemy.Cooldowns.TryGetValue(a.Id, out var cd) && cd > 0) return null;
+            if (!Ready(enemy, a)) return null;
             foreach (var h in s.Living(Team.Hero)) if (!h.IsCorpse && enemy.IsAdjacentTo(h)) return null;
 
             Coord? beside = null; float besideV = 0f;

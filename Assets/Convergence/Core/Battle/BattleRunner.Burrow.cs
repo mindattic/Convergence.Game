@@ -20,7 +20,7 @@ namespace Convergence.Core.Battle
         {
             var a = EnemyPlanner.PlanBurrow(S, enemy);
             if (a == null) return false;
-            if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
+            FoePays(enemy, a);
             Callout("ability-called", enemy.Id, ("ability", a.Name));
             RegionAbility(enemy, a, enemy.Pos);
             return true;

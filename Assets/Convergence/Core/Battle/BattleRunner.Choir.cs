@@ -24,7 +24,7 @@ namespace Convergence.Core.Battle
             if (plan.Kind == RunePlanKind.Paint)
             {
                 var a = plan.Ability;
-                if (a.CooldownTurns > 0) enemy.Cooldowns[a.Id] = a.CooldownTurns;
+                FoePays(enemy, a);
                 Callout("paints-rune", enemy.Id, ("name", Ref(enemy)));
                 ResolveAbility(enemy, a, plan.At, null);
                 if (CheckEnd()) return true;
