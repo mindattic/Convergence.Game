@@ -40,6 +40,13 @@ namespace Convergence.Core.Battle
         /// <summary>The terrain's name from Prose (ui:terrain/&lt;id&gt;); the placeholder when the text is missing.</summary>
         public static string Name(ContentDb c, TerrainType t) => c.Ui(NameId(t));
 
+        /// <summary>GG-T3538: the ui id of the terrain's one-line rule, "terrain/&lt;id&gt;-about" (<see cref="ProseText.UiIds"/>).</summary>
+        public static string AboutId(TerrainType t) => NameId(t) + "-about";
+
+        /// <summary>GG-T3538: the terrain's one-line rule from Prose (ui:terrain/&lt;id&gt;-about), shown on Info mode's terrain
+        /// card; the placeholder when the text is missing.</summary>
+        public static string About(ContentDb c, TerrainType t) => c.Ui(AboutId(t));
+
         /// <summary>The terrain of <paramref name="at"/> on <paramref name="stage"/>: its <see cref="StageDef.Terrain"/> entry,
         /// else Normal (also off the board or with no stage).</summary>
         public static TerrainType At(StageDef stage, Coord at)

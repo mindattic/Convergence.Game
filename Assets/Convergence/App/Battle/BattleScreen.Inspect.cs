@@ -372,6 +372,7 @@ namespace Convergence.App
             if (m.Blocks) bullets.Add(UiText.Get("inspect/mark-blocks"));
             if (m.Hazard) bullets.Add(UiText.Get("inspect/mark-harmful"));
             if (m.Counter > 0 && def != null && def.Threshold > 0) bullets.Add(UiText.Get("inspect/mark-counter", ("n", m.Counter), ("max", def.Threshold)));
+            ClearBullets(m.State, bullets); // GG-T3538: how to clear it, as a trap card says
             return InspectCard.Explain(body, null, rule?.Name ?? m.State, m.Hazard ? UiText.Get("region/hazard") : UiText.Get("inspect/marked-tile"), Palette.Hex(def?.Color, Palette.Info), rule?.Description, bullets);
         }
 

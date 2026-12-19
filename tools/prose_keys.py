@@ -3072,6 +3072,16 @@ UI_LINES = (
     "terrain/normal",
     "terrain/slow",
     "terrain/lava",
+    "info/trap-kind",
+    "info/trap-damage",
+    "info/trap-applies",
+    "info/trap-springs",
+    "info/trap-laid-by",
+    "info/clear-elements",
+    "info/clear-item",
+    "terrain/normal-about",
+    "terrain/slow-about",
+    "terrain/lava-about",
 )
 
 # Choice tags the game's dialogue logic keys on (prose.config.json "tags"):

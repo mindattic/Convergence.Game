@@ -42353,6 +42353,104 @@
         "context": "In-app purchase message (microtransactions are off at launch)"
       }
     },
+    "ui:info/clear-elements": {
+      "key": "ui:info/clear-elements",
+      "id": "description-ui-info-clear-elements",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:519e8620e6993798c1a0d27b8cad4795f3f063e281830df2cf377dba7a577c8a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A hit of {elements} clears it.",
+        "context": "Info modal trap or marked tile bullet; {elements} the elements whose hits clear the tile, comma separated"
+      }
+    },
+    "ui:info/clear-item": {
+      "key": "ui:info/clear-item",
+      "id": "description-ui-info-clear-item",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:28d7c5d10fbeeccce439adaf4580c3a8b2cd900d2945010b9a55ca7f160fe893",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Or use {item} from the Merchant.",
+        "context": "Info modal trap or marked tile bullet; {item} the cheapest Merchant consumable that clears the tile"
+      }
+    },
+    "ui:info/trap-applies": {
+      "key": "ui:info/trap-applies",
+      "id": "description-ui-info-trap-applies",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:115f45a0086fcca7bc4414bd5aaa95612e8a27b6739a44653bfcdd5bdb879aaa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Applies {status}.",
+        "context": "Info modal trap card bullet; {status} the status the trap puts on its victim"
+      }
+    },
+    "ui:info/trap-damage": {
+      "key": "ui:info/trap-damage",
+      "id": "description-ui-info-trap-damage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:daf729d62b127906ad741ebe7bbc19ac8a932d5bad0fc949dc1bb1e1ae032ef5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Deals {n} {element} damage.",
+        "context": "Info modal trap card bullet; {n} damage, {element} its element"
+      }
+    },
+    "ui:info/trap-kind": {
+      "key": "ui:info/trap-kind",
+      "id": "description-ui-info-trap-kind",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:88721e4e283f1b9321e80ad58068dede4b229f3adc58343f44d9dfd2728a007f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Trap",
+        "context": "Info modal: the kind line on a trap's card"
+      }
+    },
+    "ui:info/trap-laid-by": {
+      "key": "ui:info/trap-laid-by",
+      "id": "description-ui-info-trap-laid-by",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:68efd5f650b69085e3a5985eef4a04631ffcc6ffc519491663a171d4ada6b714",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Laid by {name}.",
+        "context": "Info modal trap card bullet; {name} the foe that laid it"
+      }
+    },
+    "ui:info/trap-springs": {
+      "key": "ui:info/trap-springs",
+      "id": "description-ui-info-trap-springs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a8e0b6299929046309b509a6e1759002e9f85c46b4b5c31f292528e33180cf1b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Springs once when a hero steps on it. A floating hero passes over it; foes never set it off.",
+        "context": "Info modal trap card bullet: the engine rule for when a trap springs"
+      }
+    },
     "ui:input/can-act": {
       "key": "ui:input/can-act",
       "id": "description-ui-input-can-act",
@@ -62989,6 +63087,20 @@
         "context": "Info mode's name for a board tile's terrain (the ground itself, after the tile's unit and ground things): molten ground that burns a unit on it; reserved, no stage uses it yet"
       }
     },
+    "ui:terrain/lava-about": {
+      "key": "ui:terrain/lava-about",
+      "id": "description-ui-terrain-lava-about",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c253119616214d85ea7c8f3955ee7ea5ef7f3b8b3c6d7fe5b6b00a1edbbfbfbe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lava: burns whoever stands on it.",
+        "context": "Info modal terrain card: the one-line rule of lava (reserved terrain)"
+      }
+    },
     "ui:terrain/normal": {
       "key": "ui:terrain/normal",
       "id": "description-ui-terrain-normal",
@@ -63003,6 +63115,20 @@
         "context": "Info mode's name for a board tile's terrain (the ground itself, after the tile's unit and ground things): plain ground, the terrain of every tile today"
       }
     },
+    "ui:terrain/normal-about": {
+      "key": "ui:terrain/normal-about",
+      "id": "description-ui-terrain-normal-about",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fcc2f7d216d4e52049f128078f346d37dd2bfc2e78402735f581baaf8bf5870a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Plain ground: no effect on who stands here.",
+        "context": "Info modal terrain card: the one-line rule of normal ground"
+      }
+    },
     "ui:terrain/slow": {
       "key": "ui:terrain/slow",
       "id": "description-ui-terrain-slow",
@@ -63015,6 +63141,20 @@
       "payload": {
         "short": "Slow ground",
         "context": "Info mode's name for a board tile's terrain (the ground itself, after the tile's unit and ground things): ground that slows a unit crossing it (mud, snow, shallows); reserved, no stage uses it yet"
+      }
+    },
+    "ui:terrain/slow-about": {
+      "key": "ui:terrain/slow-about",
+      "id": "description-ui-terrain-slow-about",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5ce31461bebc40e6ce815a34452685f8358cc256aff4059a6b0efa0812f6a849",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slow ground: crossing it costs extra movement.",
+        "context": "Info modal terrain card: the one-line rule of slow ground (reserved terrain)"
       }
     },
     "ui:timeline/boss": {

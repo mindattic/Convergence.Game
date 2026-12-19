@@ -90,12 +90,15 @@ namespace Convergence.App
             return b => State.UnitById(id) is Unit x && x.Alive && InfoUnitCard(b, x);
         }
 
-        /// <summary>Section 2 (GG-T3505): every ground thing on the tile, each its own block, in the owner's order: queued
-        /// hazards aimed at it (each one), then a Somnolith shard, then a pickup and the Power Amplifier, then a visible region
-        /// mark. Empty when the ground is bare. Each card reuses its hold card's copy (rule, time or actions left).</summary>
+        /// <summary>Section 2 (GG-T3505): every ground thing on the tile, each its own block, in the owner's order: traps first
+        /// (<see cref="TrapCard"/>, GG-T3538), then queued hazards aimed at it (each one), then a Somnolith shard, then a pickup
+        /// and the Power Amplifier, then a visible region mark. Empty when the ground is bare. Each card reuses its hold card's
+        /// copy (rule, time or actions left).</summary>
         private List<Func<VisualElement, bool>> GroundSections(Coord tile)
         {
             var list = new List<Func<VisualElement, bool>>();
+            foreach (var trap in State.Traps.Where(t => t != null && t.At == tile).ToList())
+                list.Add(b => TrapCard(b, trap));
             foreach (var he in State.Timeline.Where(e => e.Kind == TimelineKind.Hazard && e.HazardTiles != null && e.HazardTiles.Contains(tile)).ToList())
                 list.Add(b => BuildHazardCard(b, he));
             foreach (var sh in State.Shards.Where(x => x.At == tile).ToList())
@@ -111,10 +114,43 @@ namespace Convergence.App
         }
 
         /// <summary>Section 3, always last: the tile's terrain named from Prose (ui:terrain/&lt;id&gt; through the one lookup,
-        /// <see cref="Convergence.Core.Battle.Terrain.Name"/>); a blank tile adds the empty-tile line.</summary>
-        private bool TerrainCard(VisualElement body, Coord tile, bool blank) =>
-            InspectCard.Explain(body, null, Convergence.Core.Battle.Terrain.Name(App.Content, State.TerrainAt(tile)), UiText.Get("inspect/terrain"), Palette.Info,
-                blank ? UiText.Get("inspect/empty-tile") : null, Enumerable.Empty<string>());
+        /// <see cref="Convergence.Core.Battle.Terrain.Name"/>) with its one-line rule (ui:terrain/&lt;id&gt;-about,
+        /// <see cref="Convergence.Core.Battle.Terrain.About"/>, GG-T3538); a blank tile leads with the empty-tile line and
+        /// keeps the rule as a bullet.</summary>
+        private bool TerrainCard(VisualElement body, Coord tile, bool blank)
+        {
+            var terrain = State.TerrainAt(tile);
+            string about = Convergence.Core.Battle.Terrain.About(App.Content, terrain);
+            return InspectCard.Explain(body, null, Convergence.Core.Battle.Terrain.Name(App.Content, terrain), UiText.Get("inspect/terrain"), Palette.Info,
+                blank ? UiText.Get("inspect/empty-tile") : about, blank ? new[] { about } : Enumerable.Empty<string>());
+        }
+
+        /// <summary>GG-T3538: a trap on the tile: its name (traps.json), the Trap kind, then its damage and element, the status
+        /// it applies, the engine's rule (BattleRunner.SpringTrap: a hero entering the tile springs it once; a Floating hero
+        /// passes over; foes never do), who laid it, and how to clear it (<see cref="ClearBullets"/>).</summary>
+        private bool TrapCard(VisualElement body, Trap trap)
+        {
+            if (trap?.TrapId == null) return false;
+            var def = App.Content.Traps.TryGetValue(trap.TrapId, out var d) ? d : null;
+            var bullets = new List<string>();
+            if (def != null && def.Damage > 0) bullets.Add(UiText.Get("info/trap-damage", ("n", def.Damage), ("element", def.DamageType)));
+            if (def != null && App.Content.TryBuff(def.ApplyBuff) is BuffDef buff) bullets.Add(UiText.Get("info/trap-applies", ("status", buff.Name)));
+            bullets.Add(UiText.Get("info/trap-springs"));
+            if (State.UnitById(trap.OwnerId) is Unit owner && !string.IsNullOrEmpty(owner.Name)) bullets.Add(UiText.Get("info/trap-laid-by", ("name", owner.Name)));
+            ClearBullets(trap.TrapId, bullets);
+            return InspectCard.Explain(body, null, def?.Name ?? trap.TrapId, UiText.Get("info/trap-kind"),
+                def != null ? Palette.Element(def.DamageType) : Palette.Bad, null, bullets);
+        }
+
+        /// <summary>GG-T3538: how a tile holding <paramref name="id"/> (a trap or a region tile state) is cleared: the elements
+        /// whose hits clear it (<see cref="ElementCounters.ElementsClearing"/>), then the cheapest Merchant consumable that does
+        /// (<see cref="ElementCounters.ClearerOf"/>). Adds nothing when neither does.</summary>
+        private void ClearBullets(string id, List<string> bullets)
+        {
+            var elements = ElementCounters.ElementsClearing(App.Content, id);
+            if (elements.Count > 0) bullets.Add(UiText.Get("info/clear-elements", ("elements", string.Join(", ", elements))));
+            if (ElementCounters.ClearerOf(App.Content, id) is ItemDef item) bullets.Add(UiText.Get("info/clear-item", ("item", item.Name)));
+        }
 
         /// <summary>Opens the Info modal on <paramref name="tile"/>; false when it can't (one is already up, or nothing built).</summary>
         private bool OpenTileModal(Coord tile)

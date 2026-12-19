@@ -738,7 +738,8 @@ namespace Convergence.Core.Content
             "codex/tab/foe", "codex/tab/item", "codex/tab/ability", "codex/tab/keyword", "codex/tab/story",
             "codex/kind/place", "codex/kind/faction", "codex/kind/character", "codex/kind/foe", "codex/kind/item",
             "codex/kind/ability", "codex/kind/keyword", "codex/kind/story", "codex/count-found", "codex/count",
-            "terrain/normal", "terrain/slow", "terrain/lava"
+            "terrain/normal", "terrain/slow", "terrain/lava",
+            "info/trap-kind", "info/trap-damage", "info/trap-applies", "info/trap-springs", "info/trap-laid-by", "info/clear-elements", "info/clear-item", "terrain/normal-about", "terrain/slow-about", "terrain/lava-about"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

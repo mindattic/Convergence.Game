@@ -207,6 +207,22 @@ namespace Convergence.Core.Content
             return list;
         }
 
+        /// <summary>GG-T3538: the cheapest Merchant consumable that clears (or transforms) a tile holding <paramref name="id"/>
+        /// (a trap id or a region tile state), for Info mode's "how to clear it" line; null when none does.</summary>
+        public static ItemDef ClearerOf(ContentDb db, string id) =>
+            db == null || id == null ? null : Clearer(db, id, Purchasable(db));
+
+        /// <summary>GG-T3538: the elements whose hits clear (or transform) a tile holding <paramref name="id"/>
+        /// (<see cref="ElementDef.Tiles"/>), in table order, each once. Empty when none do or there is no table.</summary>
+        public static List<DamageType> ElementsClearing(ContentDb db, string id)
+        {
+            var list = new List<DamageType>();
+            if (db?.Elements == null || id == null) return list;
+            foreach (var e in db.Elements.Elements)
+                if (e != null && Match(e.Tiles, id) != null && !list.Contains(e.Type)) list.Add(e.Type);
+            return list;
+        }
+
         /// <summary>The cheapest Merchant consumable whose tile reactions clear (or transform) a tile holding <paramref name="id"/>.</summary>
         private static ItemDef Clearer(ContentDb db, string id, List<(ItemDef Item, AbilityDef Ability)> shelf)
         {
