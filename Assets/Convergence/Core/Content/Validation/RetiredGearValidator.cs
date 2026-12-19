@@ -4,7 +4,8 @@ namespace Convergence.Core.Content
 {
     /// <summary>GG-T3643: gear for a retired slot (<see cref="GearSlots.IsRetired"/>) keeps its item row so saves load, but no
     /// content source may hand it out again: drop tables (chests open these too), settlement stock, quest, bounty and
-    /// milestone rewards. The Merchant's stock, the Bargain shelf and the forge leave it out in code. Part of
+    /// milestone rewards, nor a recipe scroll teaching a recipe that makes it (GG-T3648). The Merchant's stock, the Bargain
+    /// shelf and the Forge/Enchant lists (<c>Crafting.Recipes</c>) leave it out in code. Part of
     /// <see cref="ContentLoader.Validate"/>.</summary>
     internal static class RetiredGearValidator
     {
@@ -12,7 +13,10 @@ namespace Convergence.Core.Content
         {
             void Check(string id, string where)
             {
-                if (id != null && db.TryItem(id) is ItemDef i && i.IsRetiredGear) p.Add($"{where}: hands out '{id}', {i.Slot} gear (a retired slot)");
+                if (id == null || !(db.TryItem(id) is ItemDef i)) return;
+                if (i.IsRetiredGear) p.Add($"{where}: hands out '{id}', {i.Slot} gear (a retired slot)");
+                else if (i.Type == ItemType.RecipeScroll && db.TryRecipe(i.TeachesRecipe) is RecipeDef r && db.TryItem(r.Result) is ItemDef made && made.IsRetiredGear)
+                    p.Add($"{where}: hands out '{id}', which teaches '{r.Id}' for {made.Slot} gear (a retired slot)");
             }
             foreach (var d in db.DropTables.Values)
                 foreach (var e in d.Entries) Check(e?.Item, $"droptable {d.Id}");

@@ -1768,20 +1768,6 @@ def _enchantress_via_page():
     return call("state")["screen"] == "enchantress"
 
 
-def _weapons_tip_once(fails):
-    """GG-T2458: after the first armor enchant the Weapons tab shows its one-time tip; opening it again doesn't."""
-    call("click", name="tab-weapons"); time.sleep(0.6)
-    if not _await_lesson("camp-enchantress-weapons", timeout=6):
-        fails.append("no Weapons tab tip after the first enchant")
-        return
-    shot("weapons-tip")
-    _follow_one("camp-enchantress-weapons", "weapons")
-    call("click", name="tab-armor"); time.sleep(0.5)
-    call("click", name="tab-weapons"); time.sleep(0.6)
-    if _await_lesson("camp-enchantress-weapons", timeout=2.5):
-        fails.append("the Weapons tab tip came back a second time")
-
-
 def fullloop(run="fullloop", battles=4, speed=3):
     """GG-T136: one fresh save through every system in order, asserting each hands off to the next: New Game
     (real UI) -> accept a bounty -> story beats + several battles on autoplay -> back to camp -> sell a drop ->
@@ -2236,7 +2222,7 @@ def coach(run="coach", camp=False, capture=True):
 
 def coachcamp(run="coachcamp", capture=True):
     """GG-T542: the Camp lessons after the Merchant's, followed mark by mark on one save: the Blacksmith's repair
-    (a worn weapon), the Forge (the Tallow Lantern), armor (Wayfarer's Trousers), the Enchantress (Regeneration) and
+    (a worn weapon), armor (Wayfarer's Jerkin; the starter weapon forge went with GG-T3642), the Enchantress (Regeneration) and
     Training (the guided first skill), plus any Camp-menu and Equip lessons met on the way."""
     fails = []
     del _COACH_SEEN[:]
@@ -2246,12 +2232,11 @@ def coachcamp(run="coachcamp", capture=True):
         _wait_screen("title"); time.sleep(0.8)
         call("newgame", slot=0, gold=400, npcs="merchant,blacksmith,alchemist,enchantress", seen="shop,alchemist"); time.sleep(1.2)
         call("devequipall", item="eq_gloves_leather", wear=0.5); time.sleep(0.3)
-        for item, n in (("mat_slime_gel", 2), ("mat_tattered_cloth", 1), ("mat_leather", 2), ("mat_wolf_pelt", 1),
-                        ("mat_arcane_dust", 1), ("mat_frog_gland", 2)):
+        for item, n in (("mat_leather", 4), ("mat_wolf_pelt", 2), ("mat_arcane_dust", 1), ("mat_frog_gland", 2)):
             for _ in range(n):
                 call("devgive", item=item)
         met = coach_follow("hub", settle=1.5)
-        for station, want in (("blacksmith", "camp-blacksmith"), ("blacksmith", "camp-blacksmith-forge"),
+        for station, want in (("blacksmith", "camp-blacksmith"), ("blacksmith", "camp-blacksmith-armor"),
                               ("enchantress", "camp-enchantress"), ("abilities", "camp-abilities-learn")):
             if want in met:
                 continue
@@ -2271,16 +2256,14 @@ def coachcamp(run="coachcamp", capture=True):
         for hub in ("hub-blacksmith", "hub-alchemist", "hub-enchantress"):
             if hub in met and f"{hub}-1" not in _COACH_SEEN:
                 fails.append(f"{hub}: no second mark inside the Craft group")
-        for want in ("camp-blacksmith", "camp-blacksmith-forge", "camp-blacksmith-armor", "camp-enchantress", "camp-abilities-learn"):
+        for want in ("camp-blacksmith", "camp-blacksmith-armor", "camp-enchantress", "camp-abilities-learn"):
             if want not in met:
                 fails.append(f"{want} never ran")
             elif not any(k.startswith(want + "-") and not k.endswith("-popup") for k in _COACH_SEEN):
                 fails.append(f"{want}: popup only, no marks")
         camp = call("camp")
-        if camp.get("weapons", {}).get("cleric") != "eq_lantern_tallow":
-            fails.append(f"the lantern wasn't forged for the Cleric: {camp.get('weapons')}")
-        if "eq_wayfarer_legs" not in camp.get("armor", {}).get("barbarian", []):
-            fails.append(f"the trousers weren't forged: {camp.get('armor')}")
+        if not any("eq_wayfarer_torso" in worn for worn in camp.get("armor", {}).values()):
+            fails.append(f"the jerkin wasn't forged: {camp.get('armor')}")
         if not camp.get("onboarded"):
             fails.append("the onboarding chain didn't finish (first skill)")
         errs = [l[:300] for l in call("logs") if l.startswith(("Error", "Exception")) and "first mouse" not in l]
@@ -2980,46 +2963,41 @@ def firstbrew(run="firstbrew"):
     return not fails
 
 
+def _class_name(class_id):
+    """The display name a tip uses for a class id ("barbarian" -> "Barbarian")."""
+    return class_id.replace("_", " ").title()
+
+
 def firstforge(run="firstforge"):
-    """GG-T177: onboarding step 4. With the Blacksmith's repair tip behind him and the Alchemist met (the workshop is
-    open), and 2 Slime Gel + a Tattered Cloth in the bag, the Blacksmith opens on Forge with the Tallow Lantern starter
-    recipe selected; the Forge tip names it and the Cleric and rings Craft; dismissing it and tapping Craft forges the
-    lantern for no gold and the Cleric equips it."""
+    """GG-T177, GG-T3648: onboarding step 4. The starter weapon forge went with the weapon slot (GG-T3642): with the
+    workshop open and the old Tallow Lantern's inputs in the bag, no first forge is pending, no starter recipe or
+    Enchant recipe can be crafted (they made retired gear, which sells at full price), and the armor-set recipes are
+    open at once with the Wayfarer's Jerkin as the guided first armor (forged in firstarmor)."""
     fails = []
     launch(run, extra=("-campTips",), fresh=True)
-    call("newgame", slot=0, gold=100, npcs="merchant,blacksmith,alchemist", seen="blacksmith", lessons=CAMP_ROW_LESSONS); time.sleep(1)
-    for item, n in (("mat_slime_gel", 2), ("mat_tattered_cloth", 1)):
+    call("newgame", slot=0, gold=100, npcs="merchant,blacksmith,alchemist,enchantress", seen="blacksmith", lessons=CAMP_ROW_LESSONS); time.sleep(1)
+    for item, n in (("mat_slime_gel", 2), ("mat_tattered_cloth", 1), ("mat_leather", 4), ("mat_wolf_pelt", 2)):
         for _ in range(n):
             call("devgive", item=item)
     camp = call("camp")
-    ff = camp.get("firstForge")
     if not camp.get("workshop"):
         fails.append("workshop should be open once the Alchemist has joined")
-    if not ff or ff["recipe"] != "recipe_starter_lantern" or ff["hero"] != "cleric" or not ff["ready"]:
-        fails.append(f"first forge should be the ready Tallow Lantern for the Cleric: {ff}")
+    if camp.get("firstForge"):
+        fails.append(f"a starter weapon forge is still pending: {camp.get('firstForge')}")
+    starters = [r["Id"] for r in camp.get("forge", []) if r["Id"].startswith("recipe_starter_")]
+    if starters:
+        fails.append(f"starter weapon recipes still craftable: {starters}")
+    if camp.get("enchant"):
+        fails.append(f"Enchant recipes for retired gear still craftable: {camp.get('enchant')}")
+    if not camp.get("setRecipes"):
+        fails.append("armor-set recipes shut with no first weapon")
+    fa = camp.get("firstArmor")
+    if not fa or fa["recipe"] != "recipe_wayfarer_torso" or not fa["ready"]:
+        fails.append(f"first armor should be the ready Wayfarer's Jerkin: {fa}")
     _goto("blacksmith")
-    _await_lesson("camp-blacksmith-forge", timeout=8)
-    shot("01-forge-tip")
-    if not call("names", prefix="camp-tip-card"):
-        fails.append("no Forge tip on opening the workshop")
-    elif not call("names", prefix="camp-tip-ring"):
-        fails.append("Forge tip has no ring: Craft button not found (starter recipe not preselected?)")
-    texts = " ".join(str(t) for t in call("texts"))
-    if "Tallow Lantern" not in texts or "Cleric" not in texts or "Tap Craft" not in texts:
-        fails.append("tip doesn't name the Tallow Lantern for the Cleric")
-    probs = call("layout").get("problems")
-    if probs:
-        fails.append(f"layout {probs}")
-    gold = call("camp")["Gold"]
-    _follow_one("camp-blacksmith-forge", "forge", timeout=2)  # GG-T542: Next, then the boxed Craft
-    shot("02-forged-and-equipped")
-    after = call("camp")
-    if after["weapons"].get("cleric") != "eq_lantern_tallow":
-        fails.append(f"the Cleric didn't equip the lantern: {after['weapons']}")
-    if after["Gold"] != gold:
-        fails.append(f"the first forge cost gold ({gold} -> {after['Gold']})")
-    if after.get("firstForge"):
-        fails.append("first forge still pending after forging")
+    if _await_lesson("camp-blacksmith-forge", timeout=3):
+        fails.append("the starter weapon Forge tip still runs")
+    shot("01-forge-opens-on-armor")
     errs = [l[:300] for l in call("logs") if l.startswith(("Error", "Exception")) and "first mouse" not in l]
     if errs:
         fails.append(f"log errors {errs[:3]}")
@@ -3162,37 +3140,32 @@ def variants(run="t532-variants", capture=True):
 
 
 def firstarmor(run="firstarmor"):
-    """GG-T178: onboarding step 5. Before the first forge no armor-set recipe is open; forging the starter lantern
-    (as in firstforge) opens them and the Forge's armor tip appears at once, naming Wayfarer's Trousers for the
-    Barbarian and ringing Craft; dismissing it and tapping Craft forges them (15 G) and the Barbarian wears them."""
+    """GG-T178, GG-T3648: onboarding step 5. With no first weapon forge (GG-T3642) the armor-set recipes are open at
+    once and the Forge's armor tip appears on opening it, naming the Wayfarer's Jerkin (4 Leather, 2 Wolf Pelt) for the
+    hero it suits and ringing Craft; dismissing it and tapping Craft forges it (20 G) and that hero wears it in Torso."""
     fails = []
     launch(run, extra=("-campTips",), fresh=True)
     call("newgame", slot=0, gold=100, npcs="merchant,blacksmith,alchemist", seen="blacksmith", lessons=CAMP_ROW_LESSONS); time.sleep(1)
-    for item, n in (("mat_slime_gel", 2), ("mat_tattered_cloth", 1), ("mat_leather", 2), ("mat_wolf_pelt", 1)):
+    for item, n in (("mat_leather", 4), ("mat_wolf_pelt", 2)):
         for _ in range(n):
             call("devgive", item=item)
     camp = call("camp")
-    if camp.get("setRecipes") or camp.get("firstArmor"):
-        fails.append(f"armor-set recipes open before the first forge: {camp.get('setRecipes')} {camp.get('firstArmor')}")
+    fa = camp.get("firstArmor")
+    if not camp.get("setRecipes"):
+        fails.append("armor-set recipes shut with no first weapon")
+    if not fa or fa["recipe"] != "recipe_wayfarer_torso" or not fa["ready"]:
+        fails.append(f"first armor should be the ready Wayfarer's Jerkin: {fa}")
+    hero = fa["hero"] if fa else "?"
     _goto("blacksmith")
-    _follow_one("camp-blacksmith-forge", "forge")
     _await_lesson("camp-blacksmith-armor", timeout=8)
     shot("01-armor-tip")
-    camp = call("camp")
-    fa = camp.get("firstArmor")
-    if camp.get("weapons", {}).get("cleric") != "eq_lantern_tallow":
-        fails.append(f"first forge didn't go through: {camp.get('weapons')}")
-    if not camp.get("setRecipes"):
-        fails.append("armor-set recipes still shut after the first forge")
-    if not fa or fa["recipe"] != "recipe_wayfarer_legs" or fa["hero"] != "barbarian" or not fa["ready"]:
-        fails.append(f"first armor should be the ready Wayfarer's Trousers for the Barbarian: {fa}")
     if not call("names", prefix="camp-tip-card"):
-        fails.append("no armor tip after the first forge")
+        fails.append("no armor tip on opening the Forge")
     elif not call("names", prefix="camp-tip-ring"):
         fails.append("armor tip has no ring: Craft button not found (piece not preselected?)")
     texts = " ".join(str(t) for t in call("texts"))
-    if "Wayfarer's Trousers" not in texts or "Barbarian" not in texts or "Tap Craft" not in texts:
-        fails.append("armor tip doesn't name Wayfarer's Trousers for the Barbarian")
+    if "Wayfarer's Jerkin" not in texts or _class_name(hero) not in texts or "Tap Craft" not in texts:
+        fails.append(f"armor tip doesn't name the Wayfarer's Jerkin for the {_class_name(hero)}")
     probs = call("layout").get("problems")
     if probs:
         fails.append(f"layout {probs}")
@@ -3200,10 +3173,10 @@ def firstarmor(run="firstarmor"):
     _follow_one("camp-blacksmith-armor", "armor")
     shot("02-armor-forged-and-worn")
     after = call("camp")
-    if "eq_wayfarer_legs" not in after.get("armor", {}).get("barbarian", []):
-        fails.append(f"the Barbarian isn't wearing the trousers: {after.get('armor')}")
-    if after["Gold"] != gold - 15:
-        fails.append(f"the first armor should cost its 15 G ({gold} -> {after['Gold']})")
+    if "eq_wayfarer_torso" not in after.get("armor", {}).get(hero, []):
+        fails.append(f"the {_class_name(hero)} isn't wearing the jerkin: {after.get('armor')}")
+    if after["Gold"] != gold - 20:
+        fails.append(f"the first armor should cost its 20 G ({gold} -> {after['Gold']})")
     if after.get("firstArmor"):
         fails.append("first armor still pending after forging")
     errs = [l[:300] for l in call("logs") if l.startswith(("Error", "Exception")) and "first mouse" not in l]
@@ -3218,29 +3191,29 @@ def firstarmor(run="firstarmor"):
 
 
 def firstenchant(run="firstenchant"):
-    """GG-T179: onboarding step 6. Forge the starter lantern and the Wayfarer's Trousers (as in firstarmor), then with
-    an Arcane Dust and 2 Frog Glands in the bag the Enchantress opens on her Armor tab with the trousers and
-    Regeneration preselected; her tip names both and the Barbarian and rings Enchant; dismissing it and tapping Enchant
-    binds Regeneration into the trousers for no gold."""
+    """GG-T179: onboarding step 6. Forge the Wayfarer's Jerkin (as in firstarmor), then with an Arcane Dust and 2 Frog
+    Glands in the bag the Enchantress opens on her Armor tab with the jerkin and Regeneration preselected; her tip names
+    both and its wearer and rings Enchant; dismissing it and tapping Enchant binds Regeneration into the jerkin for no
+    gold."""
     fails = []
     launch(run, extra=("-campTips",), fresh=True)
     call("newgame", slot=0, gold=100, npcs="merchant,blacksmith,alchemist,enchantress", seen="blacksmith", lessons=CAMP_ROW_LESSONS); time.sleep(1)
-    for item, n in (("mat_slime_gel", 2), ("mat_tattered_cloth", 1), ("mat_leather", 2), ("mat_wolf_pelt", 1)):
+    for item, n in (("mat_leather", 4), ("mat_wolf_pelt", 2)):
         for _ in range(n):
             call("devgive", item=item)
     _goto("blacksmith")
-    _follow_one("camp-blacksmith-forge", "forge")
     _follow_one("camp-blacksmith-armor", "armor")
     camp = call("camp")
-    if "eq_wayfarer_legs" not in camp.get("armor", {}).get("barbarian", []):
+    wearer = next((h for h, worn in camp.get("armor", {}).items() if "eq_wayfarer_torso" in worn), None)
+    if not wearer:
         fails.append(f"first armor didn't go through: {camp.get('armor')}")
     for item, n in (("mat_arcane_dust", 1), ("mat_frog_gland", 2)):
         for _ in range(n):
             call("devgive", item=item)
     camp = call("camp")
     fe = camp.get("firstEnchant")
-    if not fe or fe["enchant"] != "ae_regeneration" or fe["hero"] != "barbarian" or fe["piece"] != "eq_wayfarer_legs" or not fe["ready"]:
-        fails.append(f"first enchant should be ready Regeneration on the Barbarian's trousers: {fe}")
+    if not fe or fe["enchant"] != "ae_regeneration" or fe["hero"] != wearer or fe["piece"] != "eq_wayfarer_torso" or not fe["ready"]:
+        fails.append(f"first enchant should be ready Regeneration on the {wearer}'s jerkin: {fe}")
     call("back"); time.sleep(0.6)
     if not _enchantress_via_page():
         fails.append("the Enchantress's vendor page didn't open the Enchant screen")
@@ -3251,8 +3224,8 @@ def firstenchant(run="firstenchant"):
     elif not call("names", prefix="camp-tip-ring"):
         fails.append("Enchantress tip has no ring: Enchant button not found (piece/enchant not preselected?)")
     texts = " ".join(str(t) for t in call("texts"))
-    if "Regeneration" not in texts or "Barbarian" not in texts or "Tap Enchant" not in texts:
-        fails.append("tip doesn't name Regeneration for the Barbarian")
+    if "Regeneration" not in texts or _class_name(wearer or "?") not in texts or "Tap Enchant" not in texts:
+        fails.append(f"tip doesn't name Regeneration for the {wearer}")
     probs = call("layout").get("problems")
     if probs:
         fails.append(f"layout {probs}")
@@ -3261,12 +3234,11 @@ def firstenchant(run="firstenchant"):
     shot("02-armor-enchanted")
     after = call("camp")
     if fe and after.get("enchants", {}).get(fe["row"]) != "ae_regeneration":
-        fails.append(f"the trousers weren't enchanted: {after.get('enchants')}")
+        fails.append(f"the jerkin wasn't enchanted: {after.get('enchants')}")
     if after["Gold"] != gold:
         fails.append(f"the first enchant cost gold ({gold} -> {after['Gold']})")
     if after.get("firstEnchant"):
         fails.append("first enchant still pending after enchanting")
-    _weapons_tip_once(fails)
     errs = [l[:300] for l in call("logs") if l.startswith(("Error", "Exception")) and "first mouse" not in l]
     if errs:
         fails.append(f"log errors {errs[:3]}")
@@ -3279,19 +3251,17 @@ def firstenchant(run="firstenchant"):
 
 
 def firstskill(run="firstskill"):
-    """GG-T180: onboarding step 7, the end of the chain. Forge the starter lantern and the Wayfarer's Trousers and bind
+    """GG-T180: onboarding step 7, the end of the chain. Forge the Wayfarer's Jerkin and bind
     Regeneration into them (as in firstenchant); the Abilities tab then opens with the guided first skill's card at its
     head (GG-T3634), its tip names the skill and rings Learn, and tapping Learn teaches the hero's next roster ability
     early and free and slots it onto the hero's bar (GG-T1096)."""
     fails = []
     launch(run, extra=("-campTips",), fresh=True)
     call("newgame", slot=0, gold=100, npcs="merchant,blacksmith,alchemist,enchantress", seen="blacksmith,abilities", lessons=CAMP_ROW_LESSONS); time.sleep(1)
-    for item, n in (("mat_slime_gel", 2), ("mat_tattered_cloth", 1), ("mat_leather", 2), ("mat_wolf_pelt", 1),
-                    ("mat_arcane_dust", 1), ("mat_frog_gland", 2)):
+    for item, n in (("mat_leather", 4), ("mat_wolf_pelt", 2), ("mat_arcane_dust", 1), ("mat_frog_gland", 2)):
         for _ in range(n):
             call("devgive", item=item)
     _goto("blacksmith")
-    _follow_one("camp-blacksmith-forge", "forge")
     _follow_one("camp-blacksmith-armor", "armor")
     call("back"); time.sleep(0.6)
     _enchantress_via_page()
@@ -3614,11 +3584,11 @@ def storyarc(run="storyarc", capture=True):
     time.sleep(3.0)
     call("devwin"); time.sleep(1.5); _skip_levelups(st())
 
-    # Part 2: a stocked save with the Blacksmith's workshop open (as tools firstforge sets it up).
+    # Part 2: a stocked save with the Blacksmith's workshop open (as tools firstarmor sets it up).
     _step("storyarc-part2-camp-systems")
     call("newgame", slot=1, gold=5000, npcs="merchant,blacksmith,alchemist,innkeeper,enchantress", seen="blacksmith"); time.sleep(1)
     call("devrested", limit=1, points=10)
-    for item, n in (("mat_slime_gel", 2), ("mat_tattered_cloth", 1)):
+    for item, n in (("mat_leather", 4), ("mat_wolf_pelt", 2)):
         call("devgive", item=item, count=n)
     _goto("mercenaries"); time.sleep(0.8); shot("12-mercenaries")
     # GG-T2020: a row opens the hire sheet; GG-T2090: a length segment there picks the term, then Hire hires (a mouse tap runs it at once).

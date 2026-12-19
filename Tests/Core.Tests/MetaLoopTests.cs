@@ -679,7 +679,7 @@ namespace Convergence.Tests
             var c = Real; var s = Progression.NewGame(c, "MW4");
             s.Gold += 1_000_000;
             s.StationXp["alchemist"] = 9999; // every Enchant recipe is Master tier (§24.6.1)
-            var recipe = Crafting.Recipes(c, CraftStation.Enchant).First();
+            var recipe = c.Recipes.Values.First(r => r.Station == CraftStation.Enchant); // GG-T3648: every Enchant row makes retired gear, off the list
             foreach (var ic in recipe.Inputs) s.AddItem(ic.Item, ic.Count);
             if (recipe.BaseItem != null) s.AddItem(recipe.BaseItem, 1);
             var craft = Crafting.Craft(c, s, recipe);

@@ -76,25 +76,17 @@ namespace Convergence.Tests
             Assert.That(ready.Text, Does.Contain("Healing Potion").And.Contain("Wolf Pelt").And.Contain("Tap Brew"));
         }
 
+        /// <summary>GG-T3648: the first weapon forge went with the weapon slot (GG-T3642), so the Forge tip has no starter
+        /// recipe to walk and reads as written.</summary>
         [Test]
-        public void The_forge_tip_walks_the_first_forge()
+        public void The_forge_tip_reads_as_written_with_no_first_forge()
         {
             var c = TestKit.Real;
             var s = Progression.NewGame(c, "T");
             CampNpcs.JoinAll(s);
             var tip = CampTips.For(Forging.TipStation);
-            Assert.That(CampTips.Pending(s, Forging.TipStation), Is.Not.Null, "the Forge tab has its own tip");
-            s.AddItem("mat_broken_blade", 1);
-            var short1 = CampTips.Resolve(c, s, tip);
-            Assert.That(short1.Target, Does.StartWith(CampTips.RecipeRowPrefix + "recipe_starter_"));
-            Assert.That(short1.Text, Does.Contain("Bring back"));
-            s.AddItem("mat_broken_blade", 1); s.AddItem("mat_iron_ore", 1);
-            var ready = CampTips.Resolve(c, s, tip);
-            Assert.That(ready.Target, Is.EqualTo(CampTips.CraftButton));
-            Assert.That(ready.Text, Does.Contain("Training Rapier").And.Contain("2 Broken Blade").And.Contain("Tap Craft"));
-            Assert.That(ready.Text, Does.Contain(c.Class(Forging.First(c, s).Hero.ClassId).Name));
-            s.Flags.Add(Forging.FirstForgeFlag);
-            Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "after the first forge the tip reads as written");
+            s.AddItem("mat_broken_blade", 2); s.AddItem("mat_iron_ore", 1);
+            Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text));
         }
 
         [Test]
@@ -106,8 +98,6 @@ namespace Convergence.Tests
             s.Gold = 200;
             var tip = CampTips.For(Forging.ArmorTipStation);
             Assert.That(tip, Is.Not.Null, "the Forge has an armor tip");
-            Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "before the first weapon there's no armor step");
-            s.Flags.Add(Forging.FirstForgeFlag);
             s.AddItem("mat_leather", 3);
             var short1 = CampTips.Resolve(c, s, tip);
             Assert.That(short1.Target, Does.StartWith(CampTips.RecipeRowPrefix + "recipe_"));

@@ -100,7 +100,7 @@ namespace Convergence.Tests
             foreach (var r in Forging.StarterRecipes(c)) Assert.That(VendorTiers.RecipeOpen(c, s, r), Is.True, r.Id);
             Assert.That(Forging.SetArmorRecipes(c).Any(r => r.Tier <= 1 && VendorTiers.RecipeOpen(c, s, r)), Is.True, "a first armor piece");
             Assert.That(VendorTiers.RecipeOpen(c, s, c.Recipes["recipe_bottle_healing"]), Is.True, "the first brew");
-            int fresh = c.Recipes.Values.Count(r => r.Station == CraftStation.Forge && r.BaseItem == null && VendorTiers.RecipeOpen(c, s, r) && Crafting.IsUnlocked(s, r));
+            int fresh = Crafting.Recipes(c, CraftStation.Forge).Count(r => r.BaseItem == null && VendorTiers.RecipeOpen(c, s, r) && Crafting.IsUnlocked(s, r));
             Assert.That(fresh, Is.LessThan(Crafting.Recipes(c, CraftStation.Forge).Count(r => r.BaseItem == null) / 3), "a fresh Forge lists a short list");
         }
 

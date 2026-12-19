@@ -114,7 +114,7 @@ namespace Convergence.Tests
         {
             var c = Real;
             var s = Progression.NewGame(c, "Disco7");
-            var upgrade = Crafting.Recipes(c, CraftStation.Forge).First(r => r.BaseItem != null); // upgrade: base item + inputs
+            var upgrade = c.Recipes.Values.First(r => r.Station == CraftStation.Forge && r.BaseItem != null); // upgrade: base item + inputs (a retired row, GG-T3648)
             Assert.That(RecipeDiscovery.OneAwayMissing(s, upgrade), Is.Null); // missing the base item AND every input: more than one short
 
             foreach (var ic in upgrade.Inputs) s.AddItem(ic.Item, ic.Count); // inputs stocked, base item still missing

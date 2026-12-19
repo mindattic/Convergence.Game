@@ -65,59 +65,26 @@ namespace Convergence.Tests
             Assert.That(s.Count(CampRoutine.StopgapPotion), Is.GreaterThanOrEqualTo(1));
         }
 
-        /// <summary>GG-T177 (§25.0.6): the Forge's starter weapon recipes are always affordable (no gold) and take only
-        /// materials the first theme's enemies drop, and between them they suit every starting hero.</summary>
+        /// <summary>GG-T3648: the starter weapons went with the weapon slot (GG-T3642). The Forge, Enchant and Brew lists leave
+        /// out every recipe that makes retired-slot gear (it sells at full price), so there's no starter recipe and no first
+        /// forge to walk.</summary>
         [Test]
-        public void Starter_weapon_recipes_cost_no_gold_and_take_only_first_theme_drops()
+        public void The_crafting_lists_hold_no_retired_gear_and_no_starter_weapon()
         {
-            var starters = Forging.StarterRecipes(C);
-            Assert.That(starters.Count, Is.GreaterThanOrEqualTo(3));
-            var first = C.Campaign.Themes[0];
-            var early = new HashSet<string>(first.Stages.Select(id => C.Stages[id]).SelectMany(st => st.Waves).SelectMany(w => w.Enemies)
-                .Select(e => C.TryClass(e.Class)?.DropTable).Where(t => t != null && C.DropTables.ContainsKey(t))
-                .SelectMany(t => C.DropTables[t].Entries.Select(e => e.Item)));
-            foreach (var r in starters)
-            {
-                Assert.That(r.Gold, Is.EqualTo(0), r.Id);
-                Assert.That(r.Tier, Is.EqualTo(1), r.Id);
-                Assert.That(C.Item(r.Result).Slot, Is.EqualTo(EquipmentSlot.Weapon), r.Id);
-                foreach (var i in r.Inputs) Assert.That(early, Does.Contain(i.Item), $"{r.Id}: {i.Item} drops in {first.Name}");
-            }
-            var s = Progression.NewGame(C, "T");
-            foreach (var r in starters) foreach (var i in r.Inputs) s.AddItem(i.Item, i.Count);
-            foreach (var id in Progression.StartingRoster)
-                Assert.That(starters.Any(r => Forging.SuitedHero(C, s, C.Item(r.Result))?.ClassId == id), Is.True, $"a starter weapon suits the {id}");
-        }
-
-        /// <summary>GG-T177: the guided first forge makes the starter weapon the Forge walks and equips it on the hero it suits;
-        /// the next forge is an ordinary one.</summary>
-        [Test]
-        public void The_first_forge_equips_the_starter_weapon_on_the_hero_it_suits()
-        {
+            foreach (var st in new[] { CraftStation.Forge, CraftStation.Enchant, CraftStation.Alchemy })
+                foreach (var r in Crafting.Recipes(C, st)) Assert.That(C.Item(r.Result).IsRetiredGear, Is.False, r.Id);
+            Assert.That(Forging.StarterRecipes(C), Is.Empty);
             var s = Progression.NewGame(C, "T");
             CampNpcs.JoinAll(s);
-            Assert.That(Forging.First(C, s).Ready, Is.False, "nothing looted yet");
-            s.AddItem("mat_slime_gel", 2); s.AddItem("mat_tattered_cloth", 1);
-            var plan = Forging.First(C, s);
-            Assert.That(plan.Recipe.Id, Is.EqualTo("recipe_starter_lantern"));
-            Assert.That(plan.Ready, Is.True);
-            Assert.That(plan.Hero.ClassId, Is.EqualTo("cleric"), "a Wisdom lantern suits the Cleric");
-            int gold = s.Gold;
-            var r = Forging.Forge(C, s, plan.Recipe);
-            Assert.That(r.Ok, Is.True, r.Message);
-            Assert.That(r.Message, Does.Contain("Cleric equips it"));
-            Assert.That(s.Hero("cleric").WeaponId, Is.EqualTo("eq_lantern_tallow"));
-            Assert.That(s.Gold, Is.EqualTo(gold), "free");
-            Assert.That(Forging.First(C, s), Is.Null, "the first forge is done");
-            s.AddItem("mat_wolf_pelt", 1); s.AddItem("mat_cracked_fang", 2);
-            Forging.Forge(C, s, C.Recipes["recipe_starter_club"]);
-            Assert.That(s.Count("eq_club_oak"), Is.EqualTo(1), "later forges go to the bag");
+            Assert.That(Forging.Done(s), Is.True);
+            Assert.That(Forging.First(C, s), Is.Null);
         }
 
-        /// <summary>GG-T178 (§25.0.7): the armor-set recipes stay shut at the Forge until the first weapon is made; then the
-        /// guided first armor forges one set piece and puts it on the hero it suits, and the next forge is an ordinary one.</summary>
+        /// <summary>GG-T178 (§25.0.7): the armor-set recipes are open at the Forge from the start (the first weapon forge went
+        /// with GG-T3642); the guided first armor forges one set piece and puts it on the hero it suits, and the next forge is
+        /// an ordinary one.</summary>
         [Test]
-        public void Armor_recipes_open_after_the_first_weapon_and_the_first_piece_is_worn()
+        public void Armor_recipes_are_open_from_the_start_and_the_first_piece_is_worn()
         {
             var s = Progression.NewGame(C, "T");
             CampNpcs.JoinAll(s);
@@ -125,13 +92,8 @@ namespace Convergence.Tests
             s.AddItem("mat_leather", 4); s.AddItem("mat_wolf_pelt", 2);
             var piece = C.Recipes["recipe_wayfarer_torso"];
             Assert.That(Forging.IsSetArmor(C, piece), Is.True);
-            Assert.That(Forging.ArmorOpen(C, s, piece), Is.False, "shut before the first forge");
-            Assert.That(Forging.FirstArmor(C, s), Is.Null);
-            Assert.That(Crafting.Craft(C, s, piece).Ok, Is.False, "can't be forged yet");
+            Assert.That(Forging.SetArmorRecipes(C).All(r => Forging.ArmorOpen(C, s, r)), Is.True, "open with no first weapon");
             Assert.That(Forging.ArmorOpen(C, s, C.Recipes["recipe_boots_leather"]), Is.True, "non-set armor isn't gated");
-
-            s.Flags.Add(Forging.FirstForgeFlag);
-            Assert.That(Forging.SetArmorRecipes(C).All(r => Forging.ArmorOpen(C, s, r)), Is.True, "open after the first weapon");
             var plan = Forging.FirstArmor(C, s);
             Assert.That(plan, Is.Not.Null);
             Assert.That(plan.Recipe.Id, Is.EqualTo("recipe_wayfarer_torso"), "the ready set piece");

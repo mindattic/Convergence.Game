@@ -45,8 +45,10 @@ namespace Convergence.Meta
 
         public static StationKind StationFor(CraftStation station) => station == CraftStation.Forge ? StationKind.Blacksmith : StationKind.Alchemist;
 
+        /// <summary>The station's recipes, leaving out those that make retired-slot gear (GG-T3648): their rows stay so
+        /// saves load, but retired gear sells at full price, so forging or enchanting it would print gold.</summary>
         public static List<RecipeDef> Recipes(ContentDb c, CraftStation station) =>
-            c.Recipes.Values.Where(r => r.Station == station && c.TryItem(r.Result) != null)
+            c.Recipes.Values.Where(r => r.Station == station && c.TryItem(r.Result) is ItemDef i && !i.IsRetiredGear)
                 .OrderBy(r => r.BaseItem != null).ThenBy(r => r.Gold).ThenBy(r => c.Item(r.Result).Name).ToList();
 
         public static bool HasInputs(SaveData s, RecipeDef r) => HasInputs(s, r, r.Inputs);

@@ -147,7 +147,7 @@ namespace Convergence.Meta
         /// <summary>The party hero an armor piece suits: one who is proficient in its weight and better off with it than
         /// with what they wear in that slot, the best stat match first (then the bigger gain, then party order).</summary>
         public static HeroSave SuitedWearer(ContentDb c, SaveData s, ItemDef item) =>
-            c == null || s == null || item == null || Array.IndexOf(BattleEngine.ArmorSlots, item.Slot) < 0 ? null : Suited(c, s, item);
+            c == null || s == null || item == null || Array.IndexOf(GearSlots.Active, item.Slot) < 0 ? null : Suited(c, s, item);
 
         /// <summary>The set piece the Forge's armor tip walks and the Forge preselects, or null outside the armor step:
         /// an open Apprentice set recipe that suits a party hero and can be carried, ready-to-forge ones first, then the
