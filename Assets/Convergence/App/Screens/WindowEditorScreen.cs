@@ -143,7 +143,7 @@ namespace Convergence.App
             var row = Ui.El("row window-sample-footer", w);
             row.style.justifyContent = Justify.FlexEnd;
             RowIcon.IconButton(UiText.Get("common/cancel"), RowKind.Close, null, null, row); // the sample dialog wears the real one's icons (GG-T751)
-            RowIcon.IconButton(UiText.Get("commit/confirm"), RowKind.Confirm, null, "btn--primary", row);
+            RowIcon.IconButton(UiText.Get("windows/preview/buy"), RowKind.Confirm, null, "btn--primary", row);
         }
 
         // ── Presets ─────────────────────────────────────────────────────────────────

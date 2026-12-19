@@ -37,7 +37,7 @@ namespace Convergence.App
             if (topic != null)
             {
                 bool fresh = !S.SeenDialogues.Contains(topic.Id);
-                var row = Ui.MenuRow(topic.Title ?? "Talk", fresh ? UiText.Get("talk/new") : "", () => App.Router.Push(new DialogueScreen(topic, hero, null)), list);
+                var row = Ui.MenuRow(topic.Title ?? UiText.Get("talk/topic"), fresh ? UiText.Get("talk/new") : "", () => App.Router.Push(new DialogueScreen(topic, hero, null)), list);
                 row.name = "talk-topic";
                 var icon = row.KindIcon(RowKind.Talk);
                 if (fresh)
@@ -47,7 +47,7 @@ namespace Convergence.App
                 }
             }
             foreach (var b in ScenesOf(DialogueRunner.BondScenes(C, S), hero)) SceneRow(list, b, hero);
-            if (list.childCount == 0) Ui.EmptyState(list, RowKind.Talk, "Nothing to talk about right now.", "talk-empty");
+            if (list.childCount == 0) Ui.EmptyState(list, RowKind.Talk, UiText.Get("talk/nothing-now"), "talk-empty");
             Ui.SelectFirst(list);
         }
 
@@ -59,9 +59,9 @@ namespace Convergence.App
             var t = b.Def.Trigger;
             bool generic = ContentLoader.IsGenericCohesion(b.Def);
             bool trust = t.Kind == DialogueTriggerKind.Trust;
-            string pair = $"{c.ClassName(b.With)} and {c.ClassName(b.Other)}";
-            string title = generic ? (b.Def.Title != null ? $"{pair}: {b.Def.Title}" : pair) : b.Def.Title ?? (trust ? "A word alone" : pair);
-            string value = b.Unlocked ? UiText.Get("talk/new") : $"{(trust ? "Trust" : "Cohesion")} {t.Level} needed";
+            string pair = UiText.Get("talk/pair", ("a", c.ClassName(b.With)), ("b", c.ClassName(b.Other)));
+            string title = generic ? (b.Def.Title != null ? UiText.Get("talk/pair-titled", ("pair", pair), ("title", b.Def.Title)) : pair) : b.Def.Title ?? (trust ? UiText.Get("talk/alone") : pair);
+            string value = b.Unlocked ? UiText.Get("talk/new") : UiText.Get(trust ? "talk/needs-trust" : "talk/needs-cohesion", ("n", t.Level));
             var row = Ui.MenuRow(title, value, () => App.Router.Push(DialogueScreen.ForRunner(b.Begin(c, App.Save), null)), list, null, b.Unlocked);
             row.name = "talk-scene-" + b.Def.Id + (generic ? "-" + Bonds.PairKey(b.With, b.Other) : "");
             RowIcon.Badge(trust && hero != null ? row.KindIcon(RowKind.Hero, DialogueScreen.HasPortrait(hero) ? hero : null) : row.KindIcon(RowKind.Talk),

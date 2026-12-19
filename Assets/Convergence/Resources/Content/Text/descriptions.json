@@ -31321,20 +31321,6 @@
         "context": "Confirm on Back at the title / quit"
       }
     },
-    "ui:battle/abilities": {
-      "key": "ui:battle/abilities",
-      "id": "description-ui-battle-abilities",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1b38cbc64e4b233e62a0ed362e8b03a5f07bb54fccdfc4adf0aab452acdd8fe0",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Abilities",
-        "context": "battle ability bar button"
-      }
-    },
     "ui:battle/actor-action": {
       "key": "ui:battle/actor-action",
       "id": "description-ui-battle-actor-action",
@@ -36459,20 +36445,6 @@
         "context": "battle coach caption on the combo rank"
       }
     },
-    "ui:coach/find-ability": {
-      "key": "ui:coach/find-ability",
-      "id": "description-ui-coach-find-ability",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:15107e3915b5aff2a960b66028fd2affabedc55f04a175a2702f37106c93c60a",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Tap Abilities to find {ability}.",
-        "context": "battle coach caption on the Abilities button"
-      }
-    },
     "ui:coach/guard-mana": {
       "key": "ui:coach/guard-mana",
       "id": "description-ui-coach-guard-mana",
@@ -36669,20 +36641,6 @@
         "context": "a tile mark as a word inside a coach caption"
       }
     },
-    "ui:coach/open": {
-      "key": "ui:coach/open",
-      "id": "description-ui-coach-open",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:e25ccf62b7f3143bb1fc94d453836a3c0f5641ac9cadd7623989b5f63ef423f2",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Open {name}.",
-        "context": "battle coach caption on an ability sheet folder"
-      }
-    },
     "ui:coach/pickup": {
       "key": "ui:coach/pickup",
       "id": "description-ui-coach-pickup",
@@ -36835,20 +36793,6 @@
       "payload": {
         "short": "Tap the magnifier: taps read what they land on, and the clock stops.",
         "context": "battle coach caption on the magnifier (Info mode) button"
-      }
-    },
-    "ui:coach/tap-tab": {
-      "key": "ui:coach/tap-tab",
-      "id": "description-ui-coach-tap-tab",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:7797126aef1396c861e0397d973be43e958648f387aa1fac17fc4cc4bc80a2ef",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Tap the {name} tab.",
-        "context": "battle coach caption on an ability sheet tab"
       }
     },
     "ui:coach/tap-the": {
@@ -37529,11 +37473,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9451aabba67cbbf9b69ff979eaa03c87c7d1e19570e472c8250ede6fcc462801",
+      "hash": "sha256:02acea89728184e22e1edb35b9eb1265f7eeccb4afb17392916802f5bb3acbc1",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Confirm",
+        "short": "Lock it in",
         "context": "OK tip subtitle"
       }
     },
@@ -62709,6 +62653,20 @@
         "context": "float over a supporter whose passive was already capped; {name} is the passive's name"
       }
     },
+    "ui:talk/alone": {
+      "key": "ui:talk/alone",
+      "id": "description-ui-talk-alone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a126c14e6b3b702e399d8169eb292fe52f8694bf92151ade570f56198e4319c1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A word alone",
+        "context": "Talk list row: an untitled Trust scene between the player and one hero"
+      }
+    },
     "ui:talk/empty": {
       "key": "ui:talk/empty",
       "id": "description-ui-talk-empty",
@@ -62735,6 +62693,34 @@
       "payload": {
         "short": "{n} new",
         "context": "Talk list row, several new scenes"
+      }
+    },
+    "ui:talk/needs-cohesion": {
+      "key": "ui:talk/needs-cohesion",
+      "id": "description-ui-talk-needs-cohesion",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3af51c14ee5dd37c82a50c545a469e712468ecca68fad7758781d2ab5472cca1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cohesion {n} needed",
+        "context": "Talk list row value: a locked Cohesion scene; {n} is the Cohesion tier it needs"
+      }
+    },
+    "ui:talk/needs-trust": {
+      "key": "ui:talk/needs-trust",
+      "id": "description-ui-talk-needs-trust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21809ed7d1fddef863e7b7353bd536c62005b03227208e804078b098d5af6d4a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Trust {n} needed",
+        "context": "Talk list row value: a locked Trust scene; {n} is the Trust tier it needs"
       }
     },
     "ui:talk/new": {
@@ -62777,6 +62763,62 @@
       "payload": {
         "short": "Nothing new",
         "context": "Talk list row, scenes all seen"
+      }
+    },
+    "ui:talk/nothing-now": {
+      "key": "ui:talk/nothing-now",
+      "id": "description-ui-talk-nothing-now",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a5aac79586fdc48f5053b323b673c87ba2811aaf8794fc9d99fc965b26c56f0c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to talk about right now.",
+        "context": "Talk partner list empty state"
+      }
+    },
+    "ui:talk/pair": {
+      "key": "ui:talk/pair",
+      "id": "description-ui-talk-pair",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d8898f11f75b7bb244214d5d9184a2e4ebe844726805f7fb3830fe26a09db349",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{a} and {b}",
+        "context": "Talk list bond scene row: the two heroes of a pair; {a} and {b} are hero names"
+      }
+    },
+    "ui:talk/pair-titled": {
+      "key": "ui:talk/pair-titled",
+      "id": "description-ui-talk-pair-titled",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f0ceed5e1eb631584d83facd0e127cb8c37c279ffaca061872793877f7a01580",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{pair}: {title}",
+        "context": "Talk list bond scene row: a pair's scene with a title; {pair} is the pair, {title} the scene title"
+      }
+    },
+    "ui:talk/topic": {
+      "key": "ui:talk/topic",
+      "id": "description-ui-talk-topic",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:660d55578e7d967a4cd9c4337c29427dfd7613b3bdee7581da86d0bc32f41195",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Talk",
+        "context": "Talk list row, a talk topic with no title of its own"
       }
     },
     "ui:tame/bond": {
@@ -69469,6 +69511,20 @@
       "payload": {
         "short": "{name} is a preset; pick another name",
         "context": "toast: saving a theme under a preset's name"
+      }
+    },
+    "ui:windows/preview/buy": {
+      "key": "ui:windows/preview/buy",
+      "id": "description-ui-windows-preview-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4514c47da9ed15a916191b944270d86b5265800170dbbe8cb05a82959befab04",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy",
+        "context": "window preview sample dialog's primary button"
       }
     },
     "ui:windows/preview/caption": {

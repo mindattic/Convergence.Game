@@ -196,10 +196,10 @@ namespace Convergence.App
             Ui.Section("Modal", page);
             var modal = Ui.Panel(Ui.El("fill veil col center", Frame(page, Size.PortraitH)));
             modal.style.width = Length.Percent(Ui.ModalWidthPct);
-            Ui.Heading("A question for the player?", modal).style.whiteSpace = WhiteSpace.Normal;
+            Ui.Heading("Leave camp and march on?", modal).style.whiteSpace = WhiteSpace.Normal;
             var answers = Ui.ModalActions(modal);
             Ui.Button("Cancel", null, null, answers);
-            Ui.Button("Yes", null, "btn--primary", answers);
+            Ui.Button("March on", null, "btn--primary", answers);
 
             Ui.Section("Sheet", page);
             var veil = Ui.El("fill veil", Frame(page, Size.ArtH));

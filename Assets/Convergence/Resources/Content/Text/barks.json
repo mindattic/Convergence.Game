@@ -970,7 +970,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:56cf4376853c9d692fe2d59e4763e067b991b0b4496520375e9cabef388f2bbb",
+      "hash": "sha256:9c33f134738b04e916383e6aa3c7b5225856ef2b7fedc08b83f8178f7ba1af22",
       "about": [
         "class-raider"
       ],
@@ -981,7 +981,7 @@
         "speaker": "class-raider",
         "context": "mercenary pitch",
         "lines": [
-          "Coin up front and I'll ride wherever the wagons roll. I've dodged worse than tithe-wardens."
+          "Gold up front and I'll ride wherever the wagons roll. I've dodged worse than tithe-wardens."
         ]
       }
     },
