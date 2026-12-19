@@ -139,6 +139,43 @@ Gaps for GG-T3522 (enemy counter tags), GG-T3523 (counter stages) and the batch 
    dispelled in melee. Answered in 5.4 by `redmage_dispel` (`StealsBoon` at range 3) if GG-T3515
    lets `SwipeBoon.Can` honour `MaxRange`.
 
+### 2.3 Counter stages in the shipping storyline (GG-T3523)
+
+Owner: stages are built around counters so the player swaps heroes per stage. Survey of every stage
+in `cdos` (eight regions, in chapter order), scored by the share of fielded foes (all waves) that
+carry each threat from section 2. A stage **demands** a counter when half or more of its foes carry
+the threat, or its boss does. Every region already has one, so no stage, encounter or battle file was
+changed and no intro text was added (decided under the owner's delegation; why: hand-crafted stages
+that already fit are kept, and changing a fight's make-up needs a test-room feel pass, GOLDEN RULE).
+
+| Region (chapter) | Stage | Foes that set the test | Share | Counter demanded | Brought by (how the hero is got) |
+|---|---|---|---|---|---|
+| greenvalley (1) | `greenvalley-04`, `greenvalley-05` (holds) | `soldier`, `holdwright`, `holdmarksman`, `holdram` behind barricades, all plated | 71%, 76% plated | C11 Guard-break / C8 Arcane | `sunder` (barbarian, Starter); any pincer on an open side |
+| greenvalley (1) | `greenvalley-01` wave 3 | `frog00-02` (Toxic Skin poisons the attacker; Aquatic, Lightning 1.5) | one wave | C1 Cleanse (taster) | `antidote` (alchemist, Camp NPC); cleric party cleanse (Starter) |
+| bloom (2) | `bloom-06`, `bloom-10` (boss `heartwoodcolossus`) | `treegolem` roots on hit, PlantBased Fire 1.5, poison-immune | 68%, 53% root | C1 Cleanse (root), C3 Fire | cleric cleanse (Starter); `raider_torch` (raider, Mercenary); Fire Flask |
+| lanternroad (3) | `lanternroad-01`, `lanternroad-02` | `oni`, `cyclops`, `werewolf00`, `steppinrazor` berserkers and crit supporters, `bat`/`flyingmonkey` fliers | 73%, 78% | C17 Blind, C14 Reach | `shadowstep_smoke_veil` (blackninja, Wanderer); Shadow Flask |
+| lanternroad (3) | `lanternroad-04`, `lanternroad-08` | `harpy01-03`, `minotaur01-04` (Lightning 1.5) | 70%, 66% | C5 Lightning | `bolt` (operative, Wanderer), `shock_wave` (technician, Wanderer); Storm Flask |
+| swamp (4) | `swamp-01`, `swamp-02` (**the poison-casting frog stages**) | `frog00/01`, `toad00`, `lurker00/01` poison every attacker | 55%, 57% poison | C1 Cleanse / C2 poison immunity | `antidote` (alchemist), `greenninja_antivenom` (greenninja, Summon), `poison_ward` passive |
+| swamp (4) | `swamp-05` (boss `arkgravenaga`), `swamp-02` (**the amphibian stages**) | `frog`, `toad00`, `naga00`, `tidestrider`, `stormcaller`, `bloatdrowner`, the naga boss: Aquatic, Lightning 1.5 since GG-T3522 | 63%, 71% | C5 Lightning | `bolt`, `shock_wave`; Storm Flask; the Info view shows the weakness once one is killed |
+| desert (5) | `desert-02` | `scorpion`, `skelepede`, `lurker01`, `frog02` poison | 52% | C1 Cleanse | `antidote`, `greenninja_antivenom` |
+| desert (5) | `desert-10` | `infernalist01-04`, `hellspawn01-04` (Ice 1.5, burning) | 63% | C4 Ice | `frost`, `drifter_frostnova` (drifter, Guest); Frost Flask |
+| morrowsshadow (6) | `morrowsshadow-06`, `morrowsshadow-07` | infernalists and hellspawn (Ice 1.5); `cultist01-03` (Dark 1.5) | 52%, 50% | C4 Ice (C7 Dark second) | `frost`, `drifter_frostnova`; `blackwitch_shadowbolt` (blackwitch, Wanderer) |
+| cave (7) | `cave-02`, `cave-03` | `cyclops`, `mountaintroll`, `werewolf00`, `yeti` berserkers; ice trail / cracking floor | 68%, 63% | C17 Blind (C13 Mobility for the floor) | `shadowstep_smoke_veil`; Shadow Flask |
+| cave (7) | `still-02` | `cyberzombie00-04` silence, poison-immune, burst on death; `heavytrooper` | 57% silence | C1 Cleanse, C15 Tempo | cleric cleanse, `rejuvenate` (whiteninja, Wanderer) |
+| cityruins (8) | `cityruins-02` | `ghost`, `undead`, `phantom`, `cyberzombie`, `icemauler`: silence and slow; Undead Holy 1.5 | 73% status, 34% Undead | C1 Cleanse, C6 Holy | cleric (`cleric_turn_undead`, Starter); `herald_clarion` (herald, Wanderer) |
+| cityruins (8) | `cathedral-01`, `cathedral-03` (boss `cathedralcolossus`) | `templar`, `ceramicknight`, the colossus: plates, Guardian | 40%, 43% plated + the boss | C11 Guard-break / C8 Arcane | `sunder` (barbarian, Starter), `ninja_fang` (chromaninja, Wanderer) |
+
+**Availability.** Every row has at least one answer from a Starter or Camp NPC hero (barbarian,
+cleric, alchemist) or a flask, so the counter is never locked behind a later
+recruit; the Wanderer, Summon, Guest, Story and Mercenary heroes named add choice. Lightning (C5) is
+the one theme whose heroes are all Wanderers or later recruits (`operative`, `technician`,
+`blueninja`, `striker`, `wildchild`); the Storm Flask is the fallback until one joins. Not re-checked
+here: the exact region each Wanderer first appears in.
+
+**For tuning (test rooms, not math):** none of these stages changed. If a playtest finds the swamp
+frog stages beatable without a cleanser, the small lever is one more `toad00` or `frog01` in
+`swamp-01` wave 1, not higher stats.
+
 ## 3. Shared actives: one owner each
 
 Each of the 102 shared actives gets one hero owner, or is **retired** from heroes (enemies may keep
