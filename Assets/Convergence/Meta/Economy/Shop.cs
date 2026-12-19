@@ -57,10 +57,12 @@ namespace Convergence.Meta
         }
 
         /// <summary>GG-T2570: the gold <paramref name="n"/> bag copies of <paramref name="i"/> fetch. The bag keeps its least-worn
-        /// copies (<see cref="SaveData.AddItem"/>), so fresh copies leave first, then the most-worn, each at <see cref="WornSellPrice"/>.</summary>
+        /// copies (<see cref="SaveData.AddItem"/>), so fresh copies leave first, then the most-worn, each at <see cref="WornSellPrice"/>.
+        /// A stack item sells its most-spent stacks first, each at <see cref="ItemStacks.SellPrice"/>.</summary>
         public static int SellValue(SaveData s, ItemDef i, int n)
         {
             if (i == null || n <= 0) return 0;
+            if (s != null && i.IsStack) return ItemStacks.SellValue(s, i, n); // GG-T3656: each stack at its uses-left share
             int unit = SellPrice(i);
             if (s == null || i.Durability <= 0 || i.IsRetiredGear || !s.Worn.TryGetValue(i.Id, out var worn) || worn.Count == 0) return n * unit;
             int wornLeaving = Math.Min(n, Math.Max(0, worn.Count - (s.Count(i.Id) - n)));

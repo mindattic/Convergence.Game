@@ -55,6 +55,26 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Selling_takes_the_most_spent_stack_first_at_its_own_price()
+        {
+            var (s, _) = TwoPotionSlots();
+            var item = TestKit.Real.TryItem(Potion);
+            Assert.That(Shop.SellValue(s, item, 1), Is.EqualTo(ItemStacks.SellPrice(item, 1)));
+            Assert.That(Shop.Sell(TestKit.Real, s, new Dictionary<string, int> { [Potion] = 1 }).Ok, Is.True);
+            Assert.That(ItemStacks.Of(TestKit.Real, s, Potion), Is.EqualTo(new[] { 3 }));
+        }
+
+        [Test]
+        public void Camp_use_spends_one_use_of_the_most_spent_stack()
+        {
+            var (s, _) = TwoPotionSlots();
+            Assert.That(ItemStacks.UseOne(TestKit.Real, s, Potion), Is.True);
+            Assert.That(ItemStacks.Of(TestKit.Real, s, Potion), Is.EqualTo(new[] { 3 }));
+            Assert.That(ItemStacks.UseOne(TestKit.Real, s, Potion), Is.True);
+            Assert.That(ItemStacks.Of(TestKit.Real, s, Potion), Is.EqualTo(new[] { 2 }));
+        }
+
+        [Test]
         public void A_slot_with_no_stack_left_fights_empty_handed()
         {
             var (s, h) = TwoPotionSlots();

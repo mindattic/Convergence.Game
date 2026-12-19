@@ -27,7 +27,7 @@ namespace Convergence.Meta
             {
                 if (s.Roster.All(h => Inn.MissingHp(c, s, h) == 0)) return Result.Fail(c.Ui("result/everyone-is-healthy"));
                 s.HealRoster();
-                s.AddItem(itemId, -1);
+                ItemStacks.UseOne(c, s, itemId); // GG-T3656: one use of a stack
                 return Result.Success(c.Ui("result/the-party-is-fully-rested"));
             }
             var hero = s.Hero(heroId);
@@ -38,7 +38,7 @@ namespace Convergence.Meta
             int healed = Math.Min(max - hero.Hp, item.BaseHealing);
             hero.Hp += healed;
             if (hero.Hp >= max) hero.Hp = 0;
-            s.AddItem(itemId, -1);
+            ItemStacks.UseOne(c, s, itemId);
             return Result.Success(c.Ui("result/recovers-hp", ("name", heroName), ("n", healed)));
         }
     }

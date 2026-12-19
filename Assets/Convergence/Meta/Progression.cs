@@ -61,10 +61,11 @@ namespace Convergence.Meta
                 s.Party.Add(id);
                 Bonds.Joined(s, h.ClassId, JoinRoute.Starting);
             }
-            // Every item slot on a starting bar is a full stack (GG-T3520: one X-Potion stack per hero).
+            // Every item slot on a starting bar is a full stack (GG-T3520: one X-Potion stack per hero; GG-T3656: one owned stack).
             foreach (var h in s.Roster)
                 foreach (var e in h.Bar)
-                    if (e != null && e.StartsWith("item:")) s.AddItem(e.Substring(5), Math.Max(1, c.TryItem(e.Substring(5))?.MaxStack ?? 3));
+                    if (e != null && e.StartsWith("item:") && c.TryItem(e.Substring(5)) is var item)
+                        s.AddItem(e.Substring(5), item == null || item.IsStack ? 1 : Math.Max(1, item.MaxStack));
             foreach (var h in s.Roster) Codex.UnlockHero(s, h); // GG-T929: the starting party and its starter kits
             return s;
         }

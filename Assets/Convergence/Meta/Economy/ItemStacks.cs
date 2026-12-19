@@ -16,10 +16,12 @@ namespace Convergence.Meta
         public const int Format = 1;
 
         /// <summary>Uses left of every stack of <paramref name="itemId"/>, most-spent first; empty when none is owned.</summary>
-        public static List<int> Of(ContentDb c, SaveData s, string itemId)
+        public static List<int> Of(ContentDb c, SaveData s, string itemId) => Of(c?.TryItem(itemId), s);
+
+        /// <summary>Uses left of every stack of <paramref name="item"/>, most-spent first.</summary>
+        public static List<int> Of(ItemDef item, SaveData s)
         {
-            var item = c?.TryItem(itemId);
-            int n = s?.Count(itemId) ?? 0;
+            int n = item == null ? 0 : s?.Count(item.Id) ?? 0;
             var list = new List<int>();
             if (item == null || n <= 0) return list;
             if (s.ItemUses != null && s.ItemUses.TryGetValue(item.Id, out var part))
@@ -46,6 +48,21 @@ namespace Convergence.Meta
             if (part.Count == 0) s.ItemUses.Remove(item.Id);
             return true;
         }
+
+        /// <summary>GG-T3656: one use out of the bag, from the most-spent stack (a stack item) or one copy (any other); false when
+        /// none is owned.</summary>
+        public static bool UseOne(ContentDb c, SaveData s, string itemId)
+        {
+            var item = c?.TryItem(itemId);
+            if (item == null || s.Count(item.Id) < 1) return false;
+            if (!item.IsStack) { s.AddItem(item.Id, -1); return true; }
+            int from = Of(item, s)[0];
+            return Spend(c, s, item.Id, from, from - 1);
+        }
+
+        /// <summary>GG-T3656: what selling <paramref name="n"/> stacks of <paramref name="i"/> fetches. The bag gives up its most-spent
+        /// stacks first (<see cref="SaveData.AddItem"/>), each at its own <see cref="SellPrice(ItemDef, int)"/>.</summary>
+        public static int SellValue(SaveData s, ItemDef i, int n) => Of(i, s).Take(Math.Max(0, n)).Sum(u => SellPrice(i, u));
 
         /// <summary>Takes one stack with <paramref name="usesLeft"/> out of the bag (sold, given); false when none is owned.</summary>
         public static bool Remove(ContentDb c, SaveData s, string itemId, int usesLeft)

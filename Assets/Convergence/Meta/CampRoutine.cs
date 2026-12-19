@@ -173,9 +173,10 @@ namespace Convergence.Meta
             // recipe short only of its bottle buys one from the Merchant first, as a player would.
             var brews = c.Recipes.Values.Where(r => r.Station == CraftStation.Alchemy && r.Result == StopgapPotion).ToList();
             var bottle = c.TryItem(ContentLoader.EmptyBottle);
-            while (potion != null && s.Count(potion.Id) < System.Math.Min(6, potion.MaxStack))
+            // GG-T3656: stock counts uses, and a buy is one full stack.
+            while (potion != null && ItemStacks.UsesLeft(c, s, potion.Id) < System.Math.Min(6, potion.MaxStack * potion.StackSize))
             {
-                int before = s.Count(potion.Id);
+                int before = ItemStacks.UsesLeft(c, s, potion.Id);
                 bool ok = false;
                 // GG-T54: a recipe whose inputs are all in the bag beats one still short its bottle — use up the
                 // reagents already held before spending gold on a bottle.
@@ -187,11 +188,11 @@ namespace Convergence.Meta
                 {
                     var r = Crafting.Craft(c, s, brew, rng: rng); Note(r); ok = r.Ok;
                 }
-                if (!ok && merchant && s.Gold >= potion.BaseCost * 3 && VendorTiers.OnShelf(c, s, potion))
+                if (!ok && merchant && s.Gold >= potion.BaseCost && VendorTiers.OnShelf(c, s, potion))
                 {
-                    var r = Shop.Buy(c, s, new Dictionary<string, int> { [potion.Id] = System.Math.Min(3, Shop.MaxBuy(s, potion)) }); Note(r); ok = r.Ok;
+                    var r = Shop.Buy(c, s, new Dictionary<string, int> { [potion.Id] = System.Math.Min(1, Shop.MaxBuy(s, potion)) }); Note(r); ok = r.Ok;
                 }
-                if (!ok || s.Count(potion.Id) <= before) break;
+                if (!ok || ItemStacks.UsesLeft(c, s, potion.Id) <= before) break;
             }
 
             // GG-T371 (§3.3.1): there is always a way. Carry the Merchant's counter for the next stage: a flask of an
