@@ -3280,9 +3280,9 @@ def firstenchant(run="firstenchant"):
 
 def firstskill(run="firstskill"):
     """GG-T180: onboarding step 7, the end of the chain. Forge the starter lantern and the Wayfarer's Trousers and bind
-    Regeneration into them (as in firstenchant); the Abilities screen then opens on the Board sub-tab with the guided
-    first skill's card above the skill hexagon (GG-T1086), its tip names the node and rings Learn, and tapping Learn
-    buys that hex node free (no gold) and slots the skill onto the hero's bar (GG-T1096)."""
+    Regeneration into them (as in firstenchant); the Abilities tab then opens with the guided first skill's card at its
+    head (GG-T3634), its tip names the skill and rings Learn, and tapping Learn teaches the hero's next roster ability
+    early and free and slots it onto the hero's bar (GG-T1096)."""
     fails = []
     launch(run, extra=("-campTips",), fresh=True)
     call("newgame", slot=0, gold=100, npcs="merchant,blacksmith,alchemist,enchantress", seen="blacksmith,abilities", lessons=CAMP_ROW_LESSONS); time.sleep(1)
@@ -4128,7 +4128,7 @@ def testmode(run="testmode", cycles=4, timeout_per_cycle=600):
         "party_level_never_falls": all(b >= a for a, b in levels) and all(levels[i + 1][0] >= levels[i][1] for i in range(len(levels) - 1)),
         "camp_did_something": any(": nothing to do" not in l for l in cycle_lines),
         # GG-T100: "learn abilities" is part of what Test Mode must prove — a run of 6+ cycles that never
-        # learned one fails (BoardBot logs "<Hero> learned <Ability> for <n> SP on the skill hexagon"; TestLoop.CyclesThatMustLearnAnAbility).
+        # learned one fails (a camp log line holding CampRoutine.LearnedMarker, " learned "; TestLoop.CyclesThatMustLearnAnAbility).
         "learned_an_ability": len(cycle_lines) < 6 or any(" learned " in l for l in cycle_lines),
         "no_errors": not errors,
     }

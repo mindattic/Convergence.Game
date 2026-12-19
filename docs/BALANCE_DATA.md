@@ -135,7 +135,6 @@ Gold going out.
 | `mercenary` | `Mercenaries` hire and renewal. |
 | `caravan` | `Caravan` upgrade. |
 | `dust` | `DustEconomy` gold-for-dust purchase. |
-| `skillhex` | `SkillHexProgress` node cost. |
 | `paywall` | `Paywall` and `RestedPool` time and Rested refills paid in gold. |
 | `quest` | A `PayGold` quest objective. |
 | `inbattle` | `BattleFactory.Commit`: gold paid to a recruitable mid-battle (`BattleResults.CoinsSpent`, GG-T132). |

@@ -136,8 +136,8 @@ at runtime, synthesized by `tools/sfx_src/combo_rank_synth.py`, see the battle t
 | `ui.diamond` | `ui-diamond-00` | AetheristScreen, BattleScreen.Combo, DiamondStoreScreen, SeasonPassScreen ... |
 | `ui.equip` | `ui-equip-00`..`-02` (3) | EquipTab, PioneerCardScreen, WardrobeScreen |
 | `ui.error` | `ui-error-00` | AetheristScreen, Audio, BattleScreen, BattleScreen.AbilitySheet ... |
-| `ui.hex.add` | `ui-hex-add-00`..`-02` (3) | SkillHexScreen |
-| `ui.hex.buy` | `ui-hex-buy-00`..`-01` (2) | SkillHexScreen |
+| `ui.hex.add` | `ui-hex-add-00`..`-02` (3) | none (SkillHexScreen removed, GG-T3634) |
+| `ui.hex.buy` | `ui-hex-buy-00`..`-01` (2) | none (SkillHexScreen removed, GG-T3634) |
 | `ui.menu.close` | `ui-menu-close-00`..`-02` (3) | Ui.Overlays, BattleScreen (pause menu) |
 | `ui.menu.open` | `ui-menu-open-00`..`-02` (3) | Ui.Overlays, BattleScreen (pause menu) |
 | `ui.press` | `ui-press-00` | MercenaryScreens, Ui |

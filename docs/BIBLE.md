@@ -5690,7 +5690,9 @@ Nothing in battle, progression or the skill trees reads `Family` yet: `HomeTree`
 
 ### 25.6.7 The skill board (GG-T1023 family)
 
-**Added 2026-11-25 (GG-T1050).** Design and prototype: `docs/design/skill-hexagon/PLAN.md`. **This section is the live progression model; it supersedes the talent trees and the family tree (§25.6.1 to §25.6.3, §25.6.6).**
+**Retired 2026-12-19 (GG-T3631).** The skill board is out: heroes learn their roster abilities by level (§3.0, "After the Skill Hex"). Its code, `skillhex.json`, the design pages (`docs/design/skill-hexagon`, `docs/design/ability-cadence`) and `tools/skillhex` are removed (GG-T3634 to GG-T3636); the idea is saved in `docs/SEQUEL_FEATURES.md`. What follows is the record of the board as it was; the files and tools it names no longer exist.
+
+**Added 2026-11-25 (GG-T1050).** Design and prototype: `docs/design/skill-hexagon/PLAN.md` (removed). This section was the progression model; it superseded the talent trees and the family tree (§25.6.1 to §25.6.3, §25.6.6).
 
 **Model.** `Assets/Convergence/Resources/Content/skillhex.json` (`SkillHexDef`) holds one shared axial hex lattice (`Radius` 19; 16 until GG-T3581 grew it by three outer rings for the roster) that every hero walks. Each point is a node of `Kind` **Passive** (adds `Stats`, e.g. SPD +2), **Ability** (grants one ability id) or **Open** (a slot with nothing on it yet: never takeable, and no route passes through it). `Core/Rules/SkillHex.cs`: `SkillHexBoard` (lattice, `Neighbors`, `Distance`, `StartOf(classId)`, `CanTake`, `Frontier`, `Price`, `SpCost`, `CheapestRoute`, `StatTotals`) and `SkillHexOwned` (the connected set a hero owns). All pure functions; nothing changes a save.
 - **Families.** Six stat edges of the hexagon, from the file's `Families`: Martial (VIT to STR), Brawn (STR to AGI), Shadow (AGI to SPD), Wild (SPD to WIS), Brains (WIS to INT), Grace (INT to VIT). Not the nine families of §25.6.6.

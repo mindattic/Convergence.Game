@@ -116,6 +116,5 @@
   {"Key": "story:dialogue/boss_intro_cave", "Related": ["place:cave", "foe:cyclops02"]},
   {"Key": "story:dialogue/boss_intro_still", "Related": ["place:cave", "foe:chronomancer"]},
   {"Key": "story:dialogue/boss_intro_cityruins", "Related": ["place:cityruins", "foe:ceramicknight06"]},
-  {"Key": "story:dialogue/boss_intro_cathedral", "Related": ["place:cityruins", "foe:hierarch"]},
-  {"Key": "keyword:skill_board", "Title": "Talents", "Related": []}
+  {"Key": "story:dialogue/boss_intro_cathedral", "Related": ["place:cityruins", "foe:hierarch"]}
 ]

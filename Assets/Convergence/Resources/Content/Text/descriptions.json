@@ -5332,19 +5332,6 @@
         "long": "Wild children, beast tamers and things the Reddenwood has touched, living out where the Somnolith's fallen substance takes root."
       }
     },
-    "codex:keyword/skill_board": {
-      "key": "codex:keyword/skill_board",
-      "id": "description-codex-keyword-skill-board",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:c4634988e7c9fe203be95327abcff0a0ad13fe6ee68017f830d9087de6a510c4",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "long": "Every hero earns 1 skill point (SP) a level, and every node in Talents costs 1 SP. Open it from Heroes, Abilities, Talents.\n\nTalents is a hexagon with the six identity stats at its corners: VIT, STR, AGI, SPD, WIS and INT. Each edge between two of them is a family: Martial (VIT and STR), Brawn (STR and AGI), Shadow (AGI and SPD), Wild (SPD and WIS), Brains (WIS and INT) and Grace (INT and VIT).\n\nA hero starts on its class's Start path and buys nodes next to the ones it already owns, so it grows outward from home. Tap any node to see the cheapest route to it and what it costs. Passive nodes add stats; ability nodes teach their ability. Luck is not in Talents: it grows a little every level and comes from gear."
-      }
-    },
     "codex:place/bloom": {
       "key": "codex:place/bloom",
       "id": "description-codex-place-bloom",
@@ -27953,11 +27940,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:29a7c60ee3dce0ecfc3eb1d8ab8f04c03df6efb5a77535c20bae7a349cabb01b",
+      "hash": "sha256:4450b902522e961ea6d1a999b16ef3df756fec7051e891d4840ca3e39b719d09",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A hero learns its own four abilities as it levels: at Lv 1, 3, 6 and 11. Passives and reactions are bought in Talents or read from Tomes.",
+        "short": "A hero learns its own four abilities as it levels: at Lv 1, 3, 6 and 11. Passives and reactions are read from Tomes.",
         "context": "Abilities tab Locked hint"
       }
     },
@@ -28353,20 +28340,6 @@
         "context": "ability kind row value"
       }
     },
-    "ui:abilities/skill-hex": {
-      "key": "ui:abilities/skill-hex",
-      "id": "description-ui-abilities-skill-hex",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:ef95cc36601729252030cbcaeba904d13f0040e0c9d38c9a05ba435fc1d69c80",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Talents",
-        "context": "Abilities tab button"
-      }
-    },
     "ui:abilities/slot": {
       "key": "ui:abilities/slot",
       "id": "description-ui-abilities-slot",
@@ -28449,20 +28422,6 @@
       "payload": {
         "short": "Passives",
         "context": "Abilities tab sub-tab"
-      }
-    },
-    "ui:abilities/talents-source": {
-      "key": "ui:abilities/talents-source",
-      "id": "description-ui-abilities-talents-source",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:309b7c8f37464d3f8ab6badbca6de26da4a321f2be038e7a215198259f2f98e5",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Talents - {n} SP",
-        "context": "skill source"
       }
     },
     "ui:abilities/tome-source": {
@@ -33813,48 +33772,6 @@
         "context": "camp lesson title: the Journey row"
       }
     },
-    "ui:camp-coach/board/node": {
-      "key": "ui:camp-coach/board/node",
-      "id": "description-ui-camp-coach-board-node",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2e4b950f9822f56f2860bb4db935736adc757522ef92939345c0a6b1f11e5086",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Tap a node next to your trail to see its route and cost, then Buy route.",
-        "context": "camp coach caption on the skill hexagon board"
-      }
-    },
-    "ui:camp-coach/board/text": {
-      "key": "ui:camp-coach/board/text",
-      "id": "description-ui-camp-coach-board-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:ff74a8be24c6bf5211ea27a823dba62423292584148cb3f046db04f5b02a5133",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "The {hero} earned a skill point. Every level gives 1 SP, and every node in Talents costs 1. Buy nodes next to the ones the hero owns: passives add stats, ability nodes teach a passive or a reaction. Abilities come with levels. The Codex explains Talents and its six families.",
-        "context": "camp lesson: a hero has a skill point"
-      }
-    },
-    "ui:camp-coach/board/title": {
-      "key": "ui:camp-coach/board/title",
-      "id": "description-ui-camp-coach-board-title",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:8fa0c5a32ffba8f79284894bfadb09c4d96ae12b2e93b94444a0c1654ac36256",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Skill points",
-        "context": "camp lesson title: a hero has a skill point"
-      }
-    },
     "ui:camp-coach/bolt/kicker": {
       "key": "ui:camp-coach/bolt/kicker",
       "id": "description-ui-camp-coach-bolt-kicker",
@@ -34435,11 +34352,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a5441fcc71b1ecd510ca50e65c1797c0a5749970e3fde5394dbf0a7069d8ac14",
+      "hash": "sha256:b19cf691eb7da1a5eb9b0699320df9a133c190d43d2a056f5f93543c06b2b775",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "The {hero} can learn {skill} free: its node sits next to the start of the {hero}'s trail on the Talents board, and the skill goes straight onto the battle bar.",
+        "short": "Training can teach the {hero} {skill} early and free, and the skill goes straight onto the battle bar.",
         "context": "camp lesson: learn the first skill free"
       }
     },
@@ -34553,20 +34470,6 @@
       "payload": {
         "short": "Tap Repair.",
         "context": "camp coach caption on the Blacksmith's Repair row"
-      }
-    },
-    "ui:camp-coach/tap-skill-hex": {
-      "key": "ui:camp-coach/tap-skill-hex",
-      "id": "description-ui-camp-coach-tap-skill-hex",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:dff1700472e4ea4e1ca48f7ddaba9e2bc21ea8038864fd78c5d87b7b435d69ec",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Tap Talents.",
-        "context": "camp coach caption on the Skill Hex button"
       }
     },
     "ui:camp-coach/tap-slot": {
@@ -35045,20 +34948,6 @@
         "context": "the Save & Quit camp row"
       }
     },
-    "ui:camp/tile/respec": {
-      "key": "ui:camp/tile/respec",
-      "id": "description-ui-camp-tile-respec",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:e049c1b98644d3d451414223b546fad1df1ee689e681790ad582e4fc69515831",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Inn: Respec",
-        "context": "the Inn respec row"
-      }
-    },
     "ui:camp/tile/rest": {
       "key": "ui:camp/tile/rest",
       "id": "description-ui-camp-tile-rest",
@@ -35113,20 +35002,6 @@
       "payload": {
         "short": "Talk",
         "context": "the Talk camp tile"
-      }
-    },
-    "ui:camp/value/ability-ready": {
-      "key": "ui:camp/value/ability-ready",
-      "id": "description-ui-camp-value-ability-ready",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b9e61f9fde66104db34e2d1e8c0c3c200635f11e41605d0415a14452f0343e55",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "New ability ready",
-        "context": "Heroes tile value: a hero's banked SP covers its next ability"
       }
     },
     "ui:camp/value/best": {
@@ -35239,20 +35114,6 @@
       "payload": {
         "short": "no meal",
         "context": "after camp/value/food when the party can't eat tonight"
-      }
-    },
-    "ui:camp/value/points": {
-      "key": "ui:camp/value/points",
-      "id": "description-ui-camp-value-points",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:c679cdf75263bf7045a6983cfe41c2cda070637a9089b08d3d59649e64110953",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{n} pts",
-        "context": "the Heroes tile's value: unspent Skill points"
       }
     },
     "ui:camp/value/set-up-camp": {
@@ -35415,11 +35276,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:472b22b9bac9899c2e512f9f4b77a2c7bb4bfee3c752f838a6723acec39909f2",
+      "hash": "sha256:dda232181ad9e745b54a55816ad7cfb993fa136450821c81377c27c345b162a2",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Heroes grow new skills in Talents. The {hero} can take the {skill} node: the first lesson is free, no skill points. Tap Learn.",
+        "short": "Training teaches a hero its next ability early. The {hero} can learn {skill} now, free. Tap Learn.",
         "context": "Training camp tip naming the first free skill"
       }
     },
@@ -35429,11 +35290,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ffc84cfda65e123e97fff21868b0dc7b52aca4e7d1e074cbffc506b525b54f7e",
+      "hash": "sha256:aa2ce5990fd545ddd4ed3649656bee616850726c30cd25c18593108b7972ec76",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Heroes grow new skills in Talents. The {hero} can take the {skill} node: the first lesson is free, no skill points and it goes straight onto the battle bar (slot {slot}). Tap Learn.",
+        "short": "Training teaches a hero its next ability early. The {hero} can learn {skill} now, free, and it goes straight onto the battle bar (slot {slot}). Tap Learn.",
         "context": "Training camp tip naming the first free skill and its battle bar slot"
       }
     },
@@ -35443,11 +35304,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4d37231df95fcc0ec5fb91304dad27029594d5719f99d2448a46687e702a015f",
+      "hash": "sha256:9f7ac472b7c666228521b6910b7e63f3c58ba16dbc06ea73dd7ed2025c76e82d",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Training is open: take a new skill in a hero's Talents, then set it on the battle bar. Tap Learn.",
+        "short": "Training is open: teach a hero its next ability early, then set it on the battle bar. Tap Learn.",
         "context": "Camp tip sentence: the station's one most important action"
       }
     },
@@ -39371,20 +39232,6 @@
         "context": "Status sheet section"
       }
     },
-    "ui:hero/next-ability": {
-      "key": "ui:hero/next-ability",
-      "id": "description-ui-hero-next-ability",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:9b3518c918e35ab6cc38fbe0e9867f4729243ed3e03f0d35c8e346c216fd7a28",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Next ability: {ability}, {sp} SP",
-        "context": "Hero card: the next ability to learn and its cost"
-      }
-    },
     "ui:hero/next-xp": {
       "key": "ui:hero/next-xp",
       "id": "description-ui-hero-next-xp",
@@ -39405,11 +39252,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a6606ad6010d0ce16d6168fd91bf5b26d852a44a9da4709d37e5feccbaa25732",
+      "hash": "sha256:e647c186671fcdf71518cae2d1a32dd2b21f56af7eb5237459508c5955cc49b5",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "None yet — unlocked through Talents passives (Heavy Armor Proficiency, Martial Weapons, Arcane Focus).",
+        "short": "None yet — unlocked through passives (Heavy Armor Proficiency, Martial Weapons, Arcane Focus).",
         "context": "Status sheet note"
       }
     },
@@ -39455,34 +39302,6 @@
         "context": "Status sheet section"
       }
     },
-    "ui:hero/skill-points": {
-      "key": "ui:hero/skill-points",
-      "id": "description-ui-hero-skill-points",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:7779b3001f3e937c88d52fd8b424e96cf811b13e8209d717f361c00657fa036f",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Skill points: {n}",
-        "context": "Status sheet caption"
-      }
-    },
-    "ui:hero/talents": {
-      "key": "ui:hero/talents",
-      "id": "description-ui-hero-talents",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:61f901daf7867b9f59e26bf9386e2aedff8458034348af6ec01341fabf6b9e7a",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Talents",
-        "context": "Status sheet stat column"
-      }
-    },
     "ui:hero/total": {
       "key": "ui:hero/total",
       "id": "description-ui-hero-total",
@@ -39509,1028 +39328,6 @@
       "payload": {
         "short": "Weapon",
         "context": "Status sheet gear field"
-      }
-    },
-    "ui:hex/active-at": {
-      "key": "ui:hex/active-at",
-      "id": "description-ui-hex-active-at",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:0f1668e59a1b51d5504a4878b7011bdf185c7a8bb345f9a57ececff2719cdea8",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "The {hero} learns this at Lv {n}. Abilities come with levels, not skill points.",
-        "context": "Talents board node detail and long-press card: an active on a node, the hero's own"
-      }
-    },
-    "ui:hex/active-other": {
-      "key": "ui:hex/active-other",
-      "id": "description-ui-hex-active-other",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:c673c211f8cfd98575ff1f7ab6a875690890aa57eac5571e1522ce44f07aefbd",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Abilities come with levels, not skill points. This node only opens the way.",
-        "context": "Talents board node detail and long-press card: another class's active on a node"
-      }
-    },
-    "ui:hex/add": {
-      "key": "ui:hex/add",
-      "id": "description-ui-hex-add",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a353edab335709ce0e186517516d84c4694c1216dbd09e70748437a2445d32ea",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Add to list",
-        "context": "Add to list tap tip title"
-      }
-    },
-    "ui:hex/add-cost": {
-      "key": "ui:hex/add-cost",
-      "id": "description-ui-hex-add-cost",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2d1d8d2b541eaf093aa41051af576dfeafea69412d67bdaf94a49cd3187f567a",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Add to list · {cost} SP",
-        "context": "Talents board (Skills screen) detail button"
-      }
-    },
-    "ui:hex/add-text": {
-      "key": "ui:hex/add-text",
-      "id": "description-ui-hex-add-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b214befc316e02286198b46ae48973188607c17ac126ccafdb8767e580720fd5",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Plans {name} with the cheapest route to it. Nothing is spent until Buy all.",
-        "context": "Add to list tap tip"
-      }
-    },
-    "ui:hex/added": {
-      "key": "ui:hex/added",
-      "id": "description-ui-hex-added",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:00a732052238b56e0ce563e35a4c73f09b208b330fbc3839316541960f82637b",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{name} added to the list",
-        "context": "Talents shopping list toast"
-      }
-    },
-    "ui:hex/added-with": {
-      "key": "ui:hex/added-with",
-      "id": "description-ui-hex-added-with",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:9c9630c9cdeb7e8b3aa0bc19cf83542104bd62b5992335e2bfedb94c1f49f128",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{name} added, with {list} on the way",
-        "context": "Talents shopping list toast"
-      }
-    },
-    "ui:hex/buy-all": {
-      "key": "ui:hex/buy-all",
-      "id": "description-ui-hex-buy-all",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:53f42c0e2521576c158f47654bc30029c133a29b18efe8b1dcfff825a96ac7dd",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Buy all",
-        "context": "Buy all tap tip title"
-      }
-    },
-    "ui:hex/buy-all-cost": {
-      "key": "ui:hex/buy-all-cost",
-      "id": "description-ui-hex-buy-all-cost",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:faa723221293b724caea37ff05d4adbbff28c20b1d91457654a6323e946757db",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Buy all · {total} SP",
-        "context": "Talents shopping list button"
-      }
-    },
-    "ui:hex/buy-all-sub": {
-      "key": "ui:hex/buy-all-sub",
-      "id": "description-ui-hex-buy-all-sub",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:98e0d225eb3b66136ff4f75b6b2a644317b66ee12b1c99280d88292aeba7b98a",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{total} SP · you have {have}",
-        "context": "Buy all tap tip subtitle"
-      }
-    },
-    "ui:hex/buy-all-text": {
-      "key": "ui:hex/buy-all-text",
-      "id": "description-ui-hex-buy-all-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4a3a1ede22302cdd4bffabd8653aa0007aaaa177985c4f0972ce38e533a2b1de",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Buys every node on the list in order, all or nothing.",
-        "context": "Buy all tap tip"
-      }
-    },
-    "ui:hex/cant-reach": {
-      "key": "ui:hex/cant-reach",
-      "id": "description-ui-hex-cant-reach",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:5f505591d0e0a1ca96337e0716f41aa384eadb70e84110376b265d4e6b6ad6e4",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Can't reach that.",
-        "context": "Talents board (Skills screen) detail"
-      }
-    },
-    "ui:hex/cart-empty": {
-      "key": "ui:hex/cart-empty",
-      "id": "description-ui-hex-cart-empty",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:131a62059a1d576a15957fa93718763146d60b7a6266d40aa79070db80f52c9b",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "List empty: tap a node, then Add to list",
-        "context": "Talents shopping list summary, empty"
-      }
-    },
-    "ui:hex/cart-row": {
-      "key": "ui:hex/cart-row",
-      "id": "description-ui-hex-cart-row",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:04d4c2a325426d6c52b8187402aed0424a7dcba34b76ea51d456cae502e7cf68",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{name} · {n} nodes · {cost} SP",
-        "context": "Talents shopping list row"
-      }
-    },
-    "ui:hex/cart-row-one": {
-      "key": "ui:hex/cart-row-one",
-      "id": "description-ui-hex-cart-row-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:03a73e97626288c96643d94c79121327c891d312559f3b473612ce00c6eac8db",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{name} · {n} node · {cost} SP",
-        "context": "Talents shopping list row, one node"
-      }
-    },
-    "ui:hex/cart-row-text": {
-      "key": "ui:hex/cart-row-text",
-      "id": "description-ui-hex-cart-row-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:0f70eb143487d5bd3044d82d49945c8fd46773ef371c3d69329fb27c4c19a78a",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "On the list with the route to it. Tap to read it again on the board.",
-        "context": "Talents shopping list row tap tip"
-      }
-    },
-    "ui:hex/cart-sum": {
-      "key": "ui:hex/cart-sum",
-      "id": "description-ui-hex-cart-sum",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:0393deac833f248c5a7fc49382af44b2785c46192ccd55f751ae96baf34f5005",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{wanted} on the list · {n} nodes · {total} SP",
-        "context": "Talents shopping list summary"
-      }
-    },
-    "ui:hex/cart-sum-one": {
-      "key": "ui:hex/cart-sum-one",
-      "id": "description-ui-hex-cart-sum-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:975c8921760f129ff4685377ce9efef29adfae7ee9822bb61163b068ae4679cd",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{wanted} on the list · {n} node · {total} SP",
-        "context": "Talents shopping list summary, one node"
-      }
-    },
-    "ui:hex/cart-text": {
-      "key": "ui:hex/cart-text",
-      "id": "description-ui-hex-cart-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:3edfd0363b742dfcb7246f34aa375459fabd29a221b4fba2fb73f17e0bbf6b54",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Plan several nodes, then buy them in one go. Each wanted node brings the cheapest route to it from what you own and what is already on the list.",
-        "context": "Talents shopping list tap tip"
-      }
-    },
-    "ui:hex/cart-tip-1": {
-      "key": "ui:hex/cart-tip-1",
-      "id": "description-ui-hex-cart-tip-1",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:61a4e55b282ab74d162a0fa9c58437ae7c9e040e79b11100777046604760448c",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Tap a node on the board, then Add to list.",
-        "context": "Talents shopping list tap tip bullet"
-      }
-    },
-    "ui:hex/cart-tip-2": {
-      "key": "ui:hex/cart-tip-2",
-      "id": "description-ui-hex-cart-tip-2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:fa18afc0c80593ffbc28cc762681fdb0729ee9a0a3757138ec5a8e8aea3db1d7",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Tap a row to read that node again; x takes it (and nothing else you still need) off.",
-        "context": "Talents shopping list tap tip bullet"
-      }
-    },
-    "ui:hex/cart-tip-3": {
-      "key": "ui:hex/cart-tip-3",
-      "id": "description-ui-hex-cart-tip-3",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b05ac094e91a30779512d6fd7cd9bb64b90c926a54e78e3d61fff83daf326a99",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Buy all spends the whole list in order. The list lasts this session and is not saved.",
-        "context": "Talents shopping list tap tip bullet"
-      }
-    },
-    "ui:hex/cart-title": {
-      "key": "ui:hex/cart-title",
-      "id": "description-ui-hex-cart-title",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:32fc8534172fea7f99cf00ebf491e28ee6dd5c1e4f498fe1d40e7bbdd4c08ba9",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Shopping list",
-        "context": "Talents shopping list tap tip title"
-      }
-    },
-    "ui:hex/clear": {
-      "key": "ui:hex/clear",
-      "id": "description-ui-hex-clear",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a7ba38e6972d5995d4f4415928a08665ff8b39b3fca1df0cbe6cce5131d7ef5b",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Clear",
-        "context": "Talents shopping list button"
-      }
-    },
-    "ui:hex/clear-text": {
-      "key": "ui:hex/clear-text",
-      "id": "description-ui-hex-clear-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:bbed7c401b105b838585c68d8f897fe1add75125a6eba51f57d45616e608af07",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Empties the shopping list. Nothing is spent and nothing you own changes.",
-        "context": "Clear tap tip"
-      }
-    },
-    "ui:hex/clear-title": {
-      "key": "ui:hex/clear-title",
-      "id": "description-ui-hex-clear-title",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6d2b7898e5973a5aa2b97ee90866065a702dfec566da58f104255584978e58ae",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Clear the list",
-        "context": "Clear tap tip title"
-      }
-    },
-    "ui:hex/cleared": {
-      "key": "ui:hex/cleared",
-      "id": "description-ui-hex-cleared",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:fa30eecdfc14cafee047ee963b5225f4384fd7d17718e1ddfca6d3bd5bfc6656",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "List cleared",
-        "context": "Talents shopping list toast"
-      }
-    },
-    "ui:hex/hero-card": {
-      "key": "ui:hex/hero-card",
-      "id": "description-ui-hex-hero-card",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:453297b3cb5abd0fb2a2f38b2104741f1875c3cffa018fab5241561c4f680054",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Lv {level} · {sp} SP",
-        "context": "Talents board (Skills screen) hero switch tap tip subtitle"
-      }
-    },
-    "ui:hex/hero-name": {
-      "key": "ui:hex/hero-name",
-      "id": "description-ui-hex-hero-name",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:463c1b96a4b4e964677078ad07eac41351c66b4fabf053f75411632e02f1cea6",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{name} · Lv {level}",
-        "context": "Talents board (Skills screen) hero heading"
-      }
-    },
-    "ui:hex/learn": {
-      "key": "ui:hex/learn",
-      "id": "description-ui-hex-learn",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4c14335bb516b1b1b3747e11321147106e3deb1082f7a860d759b60ab8dbf9df",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Learn",
-        "context": "guided first lesson button"
-      }
-    },
-    "ui:hex/learns": {
-      "key": "ui:hex/learns",
-      "id": "description-ui-hex-learns",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:95bc5fbf523874f53d4331f615e80d4f29d3f28ba79e1978ed5071c467a13f8b",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Learns: {list}",
-        "context": "Talents board (Skills screen) detail, the route's abilities"
-      }
-    },
-    "ui:hex/lesson": {
-      "key": "ui:hex/lesson",
-      "id": "description-ui-hex-lesson",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:92496c55d777b96a8b7af6ac8150915fae8deb9f98154f4a5711776bd8f567ec",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "First lesson free — the {hero} takes this Talents node at no skill point cost, and it goes onto the battle bar.",
-        "context": "guided first lesson card"
-      }
-    },
-    "ui:hex/lesson-slot": {
-      "key": "ui:hex/lesson-slot",
-      "id": "description-ui-hex-lesson-slot",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:51392a85dd22e6dda45591666f10555194157feeb589292dbe84344bba7a506e",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "First lesson free — the {hero} takes this Talents node at no skill point cost, and it goes onto the battle bar, slot {slot}.",
-        "context": "guided first lesson card"
-      }
-    },
-    "ui:hex/node-passive": {
-      "key": "ui:hex/node-passive",
-      "id": "description-ui-hex-node-passive",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:364dc6d9ea0a21afe213310f1ddf9f0077e9552b2378cfbd17118432abf6a226",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Passive · {stats}",
-        "context": "Talents node name, a passive"
-      }
-    },
-    "ui:hex/nodes-cost": {
-      "key": "ui:hex/nodes-cost",
-      "id": "description-ui-hex-nodes-cost",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:95cf9695cd00dd2631c6c0f6e884737dc527fee74e465f7becceae2afd0a82a8",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{n} nodes · {cost} SP",
-        "context": "list row and Add to list tap tip subtitle"
-      }
-    },
-    "ui:hex/nodes-cost-one": {
-      "key": "ui:hex/nodes-cost-one",
-      "id": "description-ui-hex-nodes-cost-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:428eee3c0462f83d45ea01d622ec729a7f4b6ffb536f380a04980ec926609aac",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{n} node · {cost} SP",
-        "context": "list row and Add to list tap tip subtitle, one node"
-      }
-    },
-    "ui:hex/none": {
-      "key": "ui:hex/none",
-      "id": "description-ui-hex-none",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2b36aa5dcfa9a73b30349e6ba16b6f114036eff25df19b89d8f8b1fcc039ab68",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "There are no Talents.",
-        "context": "Talents board (Skills screen), no board"
-      }
-    },
-    "ui:hex/on-list-way": {
-      "key": "ui:hex/on-list-way",
-      "id": "description-ui-hex-on-list-way",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2065ec893ad65f32020bd0483ab3b0f57b6a221e5946332e8f175e42160335f8",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "On the list, on the way to {name}.",
-        "context": "Talents board (Skills screen) detail"
-      }
-    },
-    "ui:hex/on-way": {
-      "key": "ui:hex/on-way",
-      "id": "description-ui-hex-on-way",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:c8abffba5d709d8d6055a8d75258ab00b3b9a5b75d257ed4004557c95ef897fc",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "On the way: {name}",
-        "context": "tap tip bullet, a node on the route"
-      }
-    },
-    "ui:hex/open-slot": {
-      "key": "ui:hex/open-slot",
-      "id": "description-ui-hex-open-slot",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:942794249e263975189d2a35abd921a248d4a708df51714007bc8cccba44814f",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Open slot",
-        "context": "Talents node name, an open slot"
-      }
-    },
-    "ui:hex/open-text": {
-      "key": "ui:hex/open-text",
-      "id": "description-ui-hex-open-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a3f89fe4687ad02d24c94c3153d413fc9f0be3a1b6109cbb23708a744a4a00cc",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "An open slot: it adds nothing, but the trail runs through it to the nodes beyond.",
-        "context": "Talents board (Skills screen) detail, open slot"
-      }
-    },
-    "ui:hex/owned": {
-      "key": "ui:hex/owned",
-      "id": "description-ui-hex-owned",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1cb91a430aead01a6bf31f9f3f3d1498748f6bf02874e7e66bfcc64b683f1568",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Owned",
-        "context": "Talents board (Skills screen) detail"
-      }
-    },
-    "ui:hex/owns": {
-      "key": "ui:hex/owns",
-      "id": "description-ui-hex-owns",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:dca81eabd514f5f4465a6c828a87d1ec6ce3c3691a0b0be8886915ad31d8dd74",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Owns {n} nodes ({bought} bought){stats} · earn 1 a level",
-        "context": "Talents board (Skills screen) header; {stats} is empty or \" · \" and the owned stat totals"
-      }
-    },
-    "ui:hex/owns-one": {
-      "key": "ui:hex/owns-one",
-      "id": "description-ui-hex-owns-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:34309be3fe62947dbb99cd4600cc67441ec4515f013019b9d7f910e00d7c6424",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Owns {n} node ({bought} bought){stats} · earn 1 a level",
-        "context": "Talents board (Skills screen) header, one node; {stats} is empty or \" · \" and the owned stat totals"
-      }
-    },
-    "ui:hex/passive-text": {
-      "key": "ui:hex/passive-text",
-      "id": "description-ui-hex-passive-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:01d4123bc561d716cc06e6d766f37bfdc0da4a32d65d848df0c5b011191fba98",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "A passive: it permanently raises these stats while owned.",
-        "context": "Talents board (Skills screen) detail, passive node"
-      }
-    },
-    "ui:hex/points": {
-      "key": "ui:hex/points",
-      "id": "description-ui-hex-points",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:8124ac7d7e63593f350b91a4105bcfc89e3d3edc86d9eb7eec136b1bd0281396",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{n} skill points",
-        "context": "Talents board (Skills screen) header"
-      }
-    },
-    "ui:hex/points-one": {
-      "key": "ui:hex/points-one",
-      "id": "description-ui-hex-points-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:fbf88ea266ccfe10422069cc5e70206e1905046025a0ee6eff815ebb7f411311",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{n} skill point",
-        "context": "Talents board (Skills screen) header, one point"
-      }
-    },
-    "ui:hex/remove": {
-      "key": "ui:hex/remove",
-      "id": "description-ui-hex-remove",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:34585595e3fb7ef2a2f931cce3b62fd41e6f294cfcc9385fc733dece6e9bba18",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Remove",
-        "context": "Talents board (Skills screen) detail button and tap tip title"
-      }
-    },
-    "ui:hex/remove-text": {
-      "key": "ui:hex/remove-text",
-      "id": "description-ui-hex-remove-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:ad28a156404a86bd76748d600c64183c8f4913b4e81b82ce999209aac9ac1b49",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Takes {name} and its route ({n} nodes) off the list; later picks re-route so the list still connects.",
-        "context": "Remove tap tip"
-      }
-    },
-    "ui:hex/remove-text-one": {
-      "key": "ui:hex/remove-text-one",
-      "id": "description-ui-hex-remove-text-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:f5b23fd9eb2dc81199f134497768032e8d0958dd138be81bdf82b1f8fa7d21cf",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Takes {name} and its route ({n} node) off the list; later picks re-route so the list still connects.",
-        "context": "Remove tap tip, one node"
-      }
-    },
-    "ui:hex/respec": {
-      "key": "ui:hex/respec",
-      "id": "description-ui-hex-respec",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2ff33b026fde0b8e046114a2afaf231d9a94043ab97acec9754ef89892f38cce",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Respec",
-        "context": "Talents board (Skills screen) button"
-      }
-    },
-    "ui:hex/route": {
-      "key": "ui:hex/route",
-      "id": "description-ui-hex-route",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:0afbe86983a39b8c53027b50bf574c069a494d74e2bacdffb25234d1ee765bb1",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Route: {n} nodes · {cost} SP (you have {have})",
-        "context": "Talents board (Skills screen) detail"
-      }
-    },
-    "ui:hex/route-one": {
-      "key": "ui:hex/route-one",
-      "id": "description-ui-hex-route-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:316e8a47e7c721ef8b49dde1950e4a31d9f4a06e4f2c421874ff47e44f22bfda",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Route: {n} node · {cost} SP (you have {have})",
-        "context": "Talents board (Skills screen) detail, one node"
-      }
-    },
-    "ui:hex/short": {
-      "key": "ui:hex/short",
-      "id": "description-ui-hex-short",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:5b9b16e1989f5ddb36b432e0ea8edda5e990d780baa26b7a01b6fd0104c5d7d3",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "short {n} SP",
-        "context": "Talents shopping list summary tail after \" · \""
-      }
-    },
-    "ui:hex/short-tip": {
-      "key": "ui:hex/short-tip",
-      "id": "description-ui-hex-short-tip",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6e1ddfeb7523f45ab076eebc538b370c28c24482118aa90e78baf288f4a493d4",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Short {n} SP: take something off the list or earn more (1 SP a level, clutch plays, finds).",
-        "context": "Buy all tap tip bullet"
-      }
-    },
-    "ui:hex/spend": {
-      "key": "ui:hex/spend",
-      "id": "description-ui-hex-spend",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:53de4ec744f2fcada04bd05986c0b6126634284f68a22e63243319bc6af245ea",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Spend {total} SP for {n} nodes on the list",
-        "context": "Buy all commit line"
-      }
-    },
-    "ui:hex/spend-one": {
-      "key": "ui:hex/spend-one",
-      "id": "description-ui-hex-spend-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:bcca0e43cb63da17663ff337ffa92e0857fc682511675e031bd0964bbc0b2d8f",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Spend {total} SP for {n} node on the list",
-        "context": "Buy all commit line, one node"
-      }
-    },
-    "ui:hex/stats": {
-      "key": "ui:hex/stats",
-      "id": "description-ui-hex-stats",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:bceaa385151acd5f06f71b8aa17b262168082b2b6bca542fb2abd5c6da7d54d6",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Stats: {stats}",
-        "context": "Talents board (Skills screen) detail, the route's stat gains"
-      }
-    },
-    "ui:hex/suggest": {
-      "key": "ui:hex/suggest",
-      "id": "description-ui-hex-suggest",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:484bcefe4632a9dd48c40169b597cccb124cdefc4a632d1d24810e3470f706b7",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Suggest",
-        "context": "Talents board (Skills screen) button and tap tip title"
-      }
-    },
-    "ui:hex/suggest-none": {
-      "key": "ui:hex/suggest-none",
-      "id": "description-ui-hex-suggest-none",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:933f43cfe504c216b8b9075025a6424318a734b3c9a3b7349ba1d4d69d3a4654",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Nothing more to suggest from here",
-        "context": "Talents board (Skills screen) toast"
-      }
-    },
-    "ui:hex/suggest-sub": {
-      "key": "ui:hex/suggest-sub",
-      "id": "description-ui-hex-suggest-sub",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d5c4f796fe1358929599962be7c8d05313bdca150184df16f4af2ac0bf2949ce",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Plans, never spends",
-        "context": "Suggest tap tip subtitle"
-      }
-    },
-    "ui:hex/suggest-text": {
-      "key": "ui:hex/suggest-text",
-      "id": "description-ui-hex-suggest-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:9599addc6379a150dbc445a50dd74d369805050e55e582512bdc407986395278",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Adds the ability that best fills what your party lacks (healing, control, area damage and more) for the skill points it takes to reach, with the cheapest route to it.",
-        "context": "Suggest tap tip"
-      }
-    },
-    "ui:hex/suggest-tip-1": {
-      "key": "ui:hex/suggest-tip-1",
-      "id": "description-ui-hex-suggest-tip-1",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:f114f37bba06f317f82a9d284f9f4d586e59e2e597641940270aca8b2ce28bc2",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Tap again for the next pick.",
-        "context": "Suggest tap tip bullet"
-      }
-    },
-    "ui:hex/suggest-tip-2": {
-      "key": "ui:hex/suggest-tip-2",
-      "id": "description-ui-hex-suggest-tip-2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2a9359e77e03a435b81eda78795507a53afdb1914a149f84c5cd7471def6e033",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Buy all spends the list; Clear empties it.",
-        "context": "Suggest tap tip bullet"
-      }
-    },
-    "ui:hex/suggested": {
-      "key": "ui:hex/suggested",
-      "id": "description-ui-hex-suggested",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:90f59803e3aea9490baba7579fce73662d4f1ec91c8a656b75ef479b24cf7709",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Suggested {name}: {text}",
-        "context": "Talents board (Skills screen) toast; {text} is the list's own message"
-      }
-    },
-    "ui:hex/take-off": {
-      "key": "ui:hex/take-off",
-      "id": "description-ui-hex-take-off",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:cf51050ef9d67498db5b6d1bb2de6ab67306344588f1537f6e84990cbc41c1fd",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Take off the list",
-        "context": "Talents shopping list row x tap tip title"
-      }
-    },
-    "ui:hex/take-off-text": {
-      "key": "ui:hex/take-off-text",
-      "id": "description-ui-hex-take-off-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b3659cfaeeff4fcfd4b37a35b6a880f49efbf6b4c4a5f05d04347be973aedcf2",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Removes this node and its route; later picks re-route so the list still connects.",
-        "context": "Talents shopping list row x tap tip"
-      }
-    },
-    "ui:hex/taken-off": {
-      "key": "ui:hex/taken-off",
-      "id": "description-ui-hex-taken-off",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:38e2bf20b21e5f1a8a23d9acc940431c78376c8f8c1da52a659ad370891c9dc6",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{name} taken off the list",
-        "context": "Talents shopping list toast"
-      }
-    },
-    "ui:hex/tap-node": {
-      "key": "ui:hex/tap-node",
-      "id": "description-ui-hex-tap-node",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:5e31316c00d2f4439f467408ceeaf654eefa1bd50b2ddd3637286bf2970eda8c",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Tap a node to see the cheapest route to it, then Add to list and Buy all.",
-        "context": "Talents board (Skills screen) detail, nothing picked"
-      }
-    },
-    "ui:hex/title": {
-      "key": "ui:hex/title",
-      "id": "description-ui-hex-title",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:710e0acae963749f13d792a61ff84666adbd98ebdbcffaaef9678dd0699af030",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Skills",
-        "context": "Talents board screen title"
-      }
-    },
-    "ui:hex/wanted": {
-      "key": "ui:hex/wanted",
-      "id": "description-ui-hex-wanted",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:ab0bc775ea1f2e2b5054a449438c2b6118b109f2a6d690ffec56dde43d1ef83d",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{wanted} wanted · {n} nodes · {total} SP",
-        "context": "Talents shopping list tap tip subtitle"
-      }
-    },
-    "ui:hex/wanted-one": {
-      "key": "ui:hex/wanted-one",
-      "id": "description-ui-hex-wanted-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:86f1f356a33358d56745b823617e6e5c369c4fefaedd57b759707617372dde97",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{wanted} wanted · {n} node · {total} SP",
-        "context": "Talents shopping list tap tip subtitle, one node"
-      }
-    },
-    "ui:hex/wanted-total": {
-      "key": "ui:hex/wanted-total",
-      "id": "description-ui-hex-wanted-total",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6fc0d61560809dee5eb75701fbda5c0e88eb08411c8561c99889e647b5a904ff",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{wanted} wanted · {total} SP",
-        "context": "Clear tap tip subtitle"
       }
     },
     "ui:hub/break-camp": {
@@ -40586,20 +39383,6 @@
       "speakers": [],
       "payload": {
         "short": "Camped · Break camp to take the road",
-        "context": "Camp mode banner"
-      }
-    },
-    "ui:hub/camped-respec": {
-      "key": "ui:hub/camped-respec",
-      "id": "description-ui-hub-camped-respec",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b50c3a1b99abe35d4fc709b6976770d1399b03a63f0566a23de4ce7b808be5e6",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Camped · Respec heroes on Talents",
         "context": "Camp mode banner"
       }
     },
@@ -44887,18 +43670,46 @@
         "context": "Foe kit trait: the trail it leaves behind"
       }
     },
-    "ui:levelup/learn": {
-      "key": "ui:levelup/learn",
-      "id": "description-ui-levelup-learn",
+    "ui:lesson/first": {
+      "key": "ui:lesson/first",
+      "id": "description-ui-lesson-first",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e272f8050953c792f22d333c4cae284817b0456bed7edc0b3cb26e3b0971f786",
+      "hash": "sha256:f79b8bd12515887429a6c41973f5362eb3da1da06f791f0281644f8c87875d74",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Training teaches the {hero} its next ability early and free, straight onto the battle bar.",
+        "context": "guided first lesson card: Training teaches a hero its next roster ability ahead of its level"
+      }
+    },
+    "ui:lesson/first-slot": {
+      "key": "ui:lesson/first-slot",
+      "id": "description-ui-lesson-first-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:61dc10a6a8c897038ae46b238730855fcb3e9cb01a23600b13e6d7ffb99e9e88",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Training teaches the {hero} its next ability early and free, straight onto the battle bar, slot {slot}.",
+        "context": "guided first lesson card: Training teaches a hero its next roster ability ahead of its level, and the bar slot it lands in"
+      }
+    },
+    "ui:lesson/learn": {
+      "key": "ui:lesson/learn",
+      "id": "description-ui-lesson-learn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4c14335bb516b1b1b3747e11321147106e3deb1082f7a860d759b60ab8dbf9df",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Learn",
-        "context": "Level up button, to the next ability"
+        "context": "guided first lesson button"
       }
     },
     "ui:levelup/stat": {
@@ -50613,244 +49424,6 @@
         "context": "Why gear cannot be repaired right now"
       }
     },
-    "ui:respec/ask": {
-      "key": "ui:respec/ask",
-      "id": "description-ui-respec-ask",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a9de6a2a68d6dc324aca04de7a3fea5f4cbc9e21143bd227e00eb2b5e23b88ec",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Pay {gold} to give back {name}'s {nodes} and refund {points}?",
-        "context": "Respec confirm; {nodes} is respec/nodes, {points} is respec/points"
-      }
-    },
-    "ui:respec/closed-no-innkeeper": {
-      "key": "ui:respec/closed-no-innkeeper",
-      "id": "description-ui-respec-closed-no-innkeeper",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:8c7ee92f804b6484cc673c9dce6b47550c56248712f81e1cea38d919caf7a3bb",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "The Innkeeper hasn't joined yet",
-        "context": "Why the respec is closed"
-      }
-    },
-    "ui:respec/closed-on-road": {
-      "key": "ui:respec/closed-on-road",
-      "id": "description-ui-respec-closed-on-road",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:799ff93e458d10d99413c150d336b554bc94d27ddbb3af4ad705457fb4bd205f",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "On the road — set up camp to respec",
-        "context": "Why the respec is closed while travelling"
-      }
-    },
-    "ui:respec/gear-lost": {
-      "key": "ui:respec/gear-lost",
-      "id": "description-ui-respec-gear-lost",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:048dbb2f55f4838544d097f1a248e832740c8655c1ac2a14bcc5d54dc655006a",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{question}\n\nAfter the respec this hero can't use: {items}. They'll be unequipped and go to the bag.",
-        "context": "Respec confirm when equipped gear would become unusable; {items} lists them"
-      }
-    },
-    "ui:respec/hero": {
-      "key": "ui:respec/hero",
-      "id": "description-ui-respec-hero",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:8d4fa89e358be7efd84d7e4e04b83dcf63f930b0d5cbf9364dbd06774ad3e7b1",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{name}  Lv {level}",
-        "context": "Respec card title: hero name and level"
-      }
-    },
-    "ui:respec/heroes": {
-      "key": "ui:respec/heroes",
-      "id": "description-ui-respec-heroes",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:7152b9e3e6cfdd2d32fa556000d35e5cda3d04ffd24680e1ff9381783877d474",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Heroes",
-        "context": "Respec screen list heading"
-      }
-    },
-    "ui:respec/intro": {
-      "key": "ui:respec/intro",
-      "id": "description-ui-respec-intro",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:397963a8395dceba25e2bbcbcbeee0aecf1094e1488e04c8679c5b72ccbf9d02",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Rest a night and forget your training: every skill point a hero spent on Talents comes back. Costs {base} + {per} per level. The Start path, the starting kit and abilities bought at Learn are kept.",
-        "context": "Respec screen intro; {base} and {per} are gold amounts"
-      }
-    },
-    "ui:respec/nodes": {
-      "key": "ui:respec/nodes",
-      "id": "description-ui-respec-nodes",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d3596d18af61f0e77ec03cb618e44bcedc37f6a3407de97620b34793f8d64ca3",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{n} Talents nodes",
-        "context": "Count inside the respec confirm"
-      }
-    },
-    "ui:respec/nodes-one": {
-      "key": "ui:respec/nodes-one",
-      "id": "description-ui-respec-nodes-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:77ab7237f7dbb1268f81199b85cfd5adb262dd9ab4f6499411a8e822d98e579e",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "1 Talents node",
-        "context": "Count inside the respec confirm, one"
-      }
-    },
-    "ui:respec/owns-none": {
-      "key": "ui:respec/owns-none",
-      "id": "description-ui-respec-owns-none",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a4633018601d549cfb7645395020eb3cfcb4bdb429ce1fb8d66949ce99122154",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Owns {n} nodes, none bought",
-        "context": "Respec card status: the hero owns starting nodes but bought none"
-      }
-    },
-    "ui:respec/owns-none-one": {
-      "key": "ui:respec/owns-none-one",
-      "id": "description-ui-respec-owns-none-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:577ac8309916904f11af3a5e6b88ac041ca373fbc0a2d3255e943200870ffa32",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Owns 1 node, none bought",
-        "context": "Respec card status, one node"
-      }
-    },
-    "ui:respec/pay": {
-      "key": "ui:respec/pay",
-      "id": "description-ui-respec-pay",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2ddc2a89742b28d69a13be5e0f73317f6b6c1b2e757622343f8b0c2fdf5e8f74",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Pay",
-        "context": "Respec confirm button"
-      }
-    },
-    "ui:respec/points": {
-      "key": "ui:respec/points",
-      "id": "description-ui-respec-points",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4291fa84b71751aedcae3466573af719dc1148503ee8bb5a640fe0940f6ecd88",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{n} skill points",
-        "context": "Count inside the respec confirm"
-      }
-    },
-    "ui:respec/points-one": {
-      "key": "ui:respec/points-one",
-      "id": "description-ui-respec-points-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:bb675cfd9ec4ce3eae86f96c33acd24869fbc1cd8f4dd74fd89c4fb58f790c04",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "1 skill point",
-        "context": "Count inside the respec confirm, one"
-      }
-    },
-    "ui:respec/title": {
-      "key": "ui:respec/title",
-      "id": "description-ui-respec-title",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4669f9d5c2e0e3d93ff54735810dc19de02115d082b408421f5766fe8a7648e7",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Inn — Respec",
-        "context": "Respec screen title (the Inn)"
-      }
-    },
-    "ui:respec/unequip-and-respec": {
-      "key": "ui:respec/unequip-and-respec",
-      "id": "description-ui-respec-unequip-and-respec",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:5c5aa771863d09cae245d82faa3903b958bc4a565ab8b9021e0f636fa61bdc23",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Unequip and respec",
-        "context": "Respec confirm button when gear must come off"
-      }
-    },
-    "ui:respec/value": {
-      "key": "ui:respec/value",
-      "id": "description-ui-respec-value",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:af836f10593fbfd9e3839199a0a2e2e97f319000f9f27ed38ee31b8809f513bb",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{sp} SP · {gold}",
-        "context": "Respec card status: skill points refunded, then the gold cost"
-      }
-    },
     "ui:restock/arrived": {
       "key": "ui:restock/arrived",
       "id": "description-ui-restock-arrived",
@@ -50991,48 +49564,6 @@
         "context": "Action result toast (Equipment)"
       }
     },
-    "ui:result/added-to-the-list": {
-      "key": "ui:result/added-to-the-list",
-      "id": "description-ui-result-added-to-the-list",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:989a9c8677bf22debd1eb6ec3c5affd3907a8292744494b890389b37856da284",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Added to the list",
-        "context": "Action result toast (SkillHexCart), {tokens} filled in code"
-      }
-    },
-    "ui:result/added-with-nodes": {
-      "key": "ui:result/added-with-nodes",
-      "id": "description-ui-result-added-with-nodes",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a07a259d4575357589ab0d19328cb3cd5e85d05e413735d360d56dc017e7ed47",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Added with {n} nodes on the way",
-        "context": "Action result toast (SkillHexCart), {tokens} filled in code"
-      }
-    },
-    "ui:result/added-with-nodes-one": {
-      "key": "ui:result/added-with-nodes-one",
-      "id": "description-ui-result-added-with-nodes-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:27fb4f3d5cb600b24c64f35ab085bd1b6b2d2c4e243afe50de1687392d5284fe",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Added with 1 node on the way",
-        "context": "Action result toast (SkillHexCart), {tokens} filled in code"
-      }
-    },
     "ui:result/already-bound": {
       "key": "ui:result/already-bound",
       "id": "description-ui-result-already-bound",
@@ -51117,48 +49648,6 @@
         "context": "Action result toast (RecipeDiscovery), {tokens} filled in code"
       }
     },
-    "ui:result/already-on-the-board": {
-      "key": "ui:result/already-on-the-board",
-      "id": "description-ui-result-already-on-the-board",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1e2e5bc585798d536d0452aea3daeca50aa50a0639d21da52d483c5d8db695b7",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Already on the board",
-        "context": "Action result toast (SkillHexProgress)"
-      }
-    },
-    "ui:result/already-on-the-list": {
-      "key": "ui:result/already-on-the-list",
-      "id": "description-ui-result-already-on-the-list",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:cda75cdeba3bb9fbdb4c4491d27090b7bb52b5df84c1be2df2d637a7cf552301",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Already on the list",
-        "context": "Action result toast (SkillHexCart)"
-      }
-    },
-    "ui:result/already-owned": {
-      "key": "ui:result/already-owned",
-      "id": "description-ui-result-already-owned",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2e8366ac7922bb5555b76fec912222356ae74398d0a7385d8288903806117ecc",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Already owned",
-        "context": "Action result toast (SkillHexCart, SkillHexProgress)"
-      }
-    },
     "ui:result/already-sold": {
       "key": "ui:result/already-sold",
       "id": "description-ui-result-already-sold",
@@ -51201,20 +49690,6 @@
         "context": "Action result toast (AutoEquip)"
       }
     },
-    "ui:result/bought": {
-      "key": "ui:result/bought",
-      "id": "description-ui-result-bought",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:bd7ca607e2cb355aac96e537f6e3dfcde8a8e10131c8b64559c7f5f0c2fe338f",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Bought",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
     "ui:result/bought-for": {
       "key": "ui:result/bought-for",
       "id": "description-ui-result-bought-for",
@@ -51227,90 +49702,6 @@
       "payload": {
         "short": "Bought for {gold}g",
         "context": "Action result toast (Shop), {tokens} filled in code"
-      }
-    },
-    "ui:result/bought-nodes": {
-      "key": "ui:result/bought-nodes",
-      "id": "description-ui-result-bought-nodes",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:e7a7e229d9d024b73ab9f4dd15795460d3ca98c09bc889976d9168ac4fb72a71",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Bought {n} nodes",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/bought-nodes-for": {
-      "key": "ui:result/bought-nodes-for",
-      "id": "description-ui-result-bought-nodes-for",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:54a59bacc774a2c623f5310f563dbecad49aaa273eabfdd1c3902cb3b84a50d1",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Bought {n} nodes for {cost} SP",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/bought-nodes-for-one": {
-      "key": "ui:result/bought-nodes-for-one",
-      "id": "description-ui-result-bought-nodes-for-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:21e781162f5bd931c954ef6c75331d0fa283ff43f7ec141b36d7cea35a6d8c73",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Bought 1 node for {cost} SP",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/bought-nodes-learned": {
-      "key": "ui:result/bought-nodes-learned",
-      "id": "description-ui-result-bought-nodes-learned",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:988a90e49df8c6ce0075ace7eae04439049a8740560b3855a539d54c79c86418",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Bought {n} nodes for {cost} SP · learned {list}",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/bought-nodes-learned-one": {
-      "key": "ui:result/bought-nodes-learned-one",
-      "id": "description-ui-result-bought-nodes-learned-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a7e01098336d7a015767e8005279ab4e6dd05535bd2735f129785196b3061407",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Bought 1 node for {cost} SP · learned {list}",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/bought-nodes-one": {
-      "key": "ui:result/bought-nodes-one",
-      "id": "description-ui-result-bought-nodes-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2e7809fa67ecad9ae0b2247d42509dc6960a40cd3e7eab6267f15f6de98055a6",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Bought 1 node",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
       }
     },
     "ui:result/bought-worn": {
@@ -51465,20 +49856,6 @@
       "payload": {
         "short": "Can't hold that many {shards}",
         "context": "Action result toast (DiamondExchange, DustEconomy), {tokens} filled in code"
-      }
-    },
-    "ui:result/cant-reach-that": {
-      "key": "ui:result/cant-reach-that",
-      "id": "description-ui-result-cant-reach-that",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b59c342b9e839b294745acc3e7b50b2d7fd24e5a8f41da9b1f3db87e482812e2",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Can't reach that",
-        "context": "Action result toast (SkillHexCart, SkillHexProgress, Training)"
       }
     },
     "ui:result/cant-use-that-here": {
@@ -51803,20 +50180,6 @@
         "context": "Action result toast (Bounties), {tokens} filled in code"
       }
     },
-    "ui:result/joined-the-board": {
-      "key": "ui:result/joined-the-board",
-      "id": "description-ui-result-joined-the-board",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b5c5687389bde44a66ebeaf3e717bf4460504247039026395196a9ac923c9367",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Joined the board",
-        "context": "Action result toast (SkillHexProgress)"
-      }
-    },
     "ui:result/joined-the-party": {
       "key": "ui:result/joined-the-party",
       "id": "description-ui-result-joined-the-party",
@@ -51857,20 +50220,6 @@
       "payload": {
         "short": "{name} joins the party",
         "context": "Action result toast (Domestication), {tokens} filled in code"
-      }
-    },
-    "ui:result/learned": {
-      "key": "ui:result/learned",
-      "id": "description-ui-result-learned",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:f56b5e5795560bb9c35dde195e2c5cabe6572d2581d561187ede250f529adc2e",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Learned {name}",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
       }
     },
     "ui:result/learned-recipe": {
@@ -52027,20 +50376,6 @@
         "context": "Action result toast (Crafting), {tokens} filled in code"
       }
     },
-    "ui:result/needs-skill-points": {
-      "key": "ui:result/needs-skill-points",
-      "id": "description-ui-result-needs-skill-points",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:598288634680174c2b7223e68660511743e86b7328fabc1d01b6f5ef2175df75",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Needs {n} skill points ({have} now)",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
     "ui:result/new-game-plus": {
       "key": "ui:result/new-game-plus",
       "id": "description-ui-result-new-game-plus",
@@ -52067,20 +50402,6 @@
       "payload": {
         "short": "No armor worn there",
         "context": "Action result toast (ArmorEnchanting)"
-      }
-    },
-    "ui:result/no-board-nodes-bought-yet": {
-      "key": "ui:result/no-board-nodes-bought-yet",
-      "id": "description-ui-result-no-board-nodes-bought-yet",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:51c0692685e0a76df737a2f9feed494e712ccb0725c65988ddd0d03c21c29fed",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "No board nodes bought yet",
-        "context": "Action result toast (SkillHexProgress)"
       }
     },
     "ui:result/no-camp-here": {
@@ -52279,20 +50600,6 @@
         "context": "Action result toast (Checkpoints)"
       }
     },
-    "ui:result/no-skill-hexagon": {
-      "key": "ui:result/no-skill-hexagon",
-      "id": "description-ui-result-no-skill-hexagon",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4d876c0b065d05979659a267a77d4c182f54bf48a282cd39c9f010a9504fa206",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "No skill hexagon",
-        "context": "Action result toast (SkillHexCart, SkillHexProgress)"
-      }
-    },
     "ui:result/no-such-banner": {
       "key": "ui:result/no-such-banner",
       "id": "description-ui-result-no-such-banner",
@@ -52433,20 +50740,6 @@
         "context": "Action result toast (ArmorEnchanting, Bargains, Caravan, Crafting, Mercenaries, Paywall, Repair, Shop, SkillHexProgress, Summon)"
       }
     },
-    "ui:result/not-enough-skill-points": {
-      "key": "ui:result/not-enough-skill-points",
-      "id": "description-ui-result-not-enough-skill-points",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:057515b750ee2aa4f78619c00368affb04c73c01595c00c7079a1fc995976866",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Not enough skill points",
-        "context": "Action result toast (SkillHexProgress)"
-      }
-    },
     "ui:result/not-finished-yet": {
       "key": "ui:result/not-finished-yet",
       "id": "description-ui-result-not-finished-yet",
@@ -52517,20 +50810,6 @@
         "context": "Action result toast (Abilities)"
       }
     },
-    "ui:result/not-next-to-a-node-you-own": {
-      "key": "ui:result/not-next-to-a-node-you-own",
-      "id": "description-ui-result-not-next-to-a-node-you-own",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1252c9bfeee723d26a3fff27fb92f46b0e5c83973723e54c31c410ee37cbe7c6",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Not next to a node you own",
-        "context": "Action result toast (SkillHexProgress)"
-      }
-    },
     "ui:result/not-on-the-board": {
       "key": "ui:result/not-on-the-board",
       "id": "description-ui-result-not-on-the-board",
@@ -52543,20 +50822,6 @@
       "payload": {
         "short": "Not on the board",
         "context": "Action result toast (Bounties, Mercenaries)"
-      }
-    },
-    "ui:result/not-on-the-board-yet": {
-      "key": "ui:result/not-on-the-board-yet",
-      "id": "description-ui-result-not-on-the-board-yet",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:e52a9796ffabab53e01c1fcfb52d300a16cee872bad57909f3c4f7560a365ed0",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Not on the board yet",
-        "context": "Action result toast (SkillHexProgress)"
       }
     },
     "ui:result/not-on-the-shelf": {
@@ -53189,104 +51454,6 @@
         "context": "Action result toast (ArmorEnchanting, Crafting), {tokens} filled in code"
       }
     },
-    "ui:result/respec-gear-lost": {
-      "key": "ui:result/respec-gear-lost",
-      "id": "description-ui-result-respec-gear-lost",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:8081602e183e785cd6c88841578a5fe56e3f2ea69df3b94624dec033fe1388cc",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Respec would leave gear this hero can't use: {list}",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/respec-refunded": {
-      "key": "ui:result/respec-refunded",
-      "id": "description-ui-result-respec-refunded",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6baf56ae78befffa2d9dbb6c8405c84804e16a6c365cbfd2edaac6adb0d94728",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{hero}: {n} skill points refunded",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/respec-refunded-one": {
-      "key": "ui:result/respec-refunded-one",
-      "id": "description-ui-result-respec-refunded-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d2a6d6a4e7094e03474c6c08d29d4f826780a4a80fdb17dad65dc24edc47267b",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{hero}: 1 skill point refunded",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/respec-refunded-one-stowed": {
-      "key": "ui:result/respec-refunded-one-stowed",
-      "id": "description-ui-result-respec-refunded-one-stowed",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:cdebd5e25dac5f6d49b9281158f2812785dc63ef6050f6d8227d7a716b779e03",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{hero}: 1 skill point refunded · {stowed} pieces of gear moved to the bag",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/respec-refunded-one-stowed-one": {
-      "key": "ui:result/respec-refunded-one-stowed-one",
-      "id": "description-ui-result-respec-refunded-one-stowed-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:e48a99fd014b4d8409a657f07c90acf66efe1aff26faf4c1ffe2dd9d5bfd8225",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{hero}: 1 skill point refunded · 1 piece of gear moved to the bag",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/respec-refunded-stowed": {
-      "key": "ui:result/respec-refunded-stowed",
-      "id": "description-ui-result-respec-refunded-stowed",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:47b0324e338fdda9f52dd823eb3f97b0537b58628920602fe1c64501f4b4f1c6",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{hero}: {n} skill points refunded · {stowed} pieces of gear moved to the bag",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
-    "ui:result/respec-refunded-stowed-one": {
-      "key": "ui:result/respec-refunded-stowed-one",
-      "id": "description-ui-result-respec-refunded-stowed-one",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:9cc8a7191f29c4a3b52f9d0ec87f9971f91b85dc6579edd0c789468b8edbf474",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{hero}: {n} skill points refunded · 1 piece of gear moved to the bag",
-        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
-      }
-    },
     "ui:result/rest-on-road": {
       "key": "ui:result/rest-on-road",
       "id": "description-ui-result-rest-on-road",
@@ -53553,34 +51720,6 @@
         "context": "Action result toast (Equipment)"
       }
     },
-    "ui:result/the-list-is-empty": {
-      "key": "ui:result/the-list-is-empty",
-      "id": "description-ui-result-the-list-is-empty",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:c8ac6ebf2a557424a7d11227e4764dd0195c6d6f7bd11c6276291b4cb4beeb6c",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "The list is empty",
-        "context": "Action result toast (SkillHexProgress)"
-      }
-    },
-    "ui:result/the-list-no-longer-connects": {
-      "key": "ui:result/the-list-no-longer-connects",
-      "id": "description-ui-result-the-list-no-longer-connects",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:60d304c531fb0b24f59abb5aacdbffb9d21c30a643ab0d5bccfe8c574f8977d8",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "The list no longer connects",
-        "context": "Action result toast (SkillHexProgress)"
-      }
-    },
     "ui:result/the-party-fights-on": {
       "key": "ui:result/the-party-fights-on",
       "id": "description-ui-result-the-party-fights-on",
@@ -53691,20 +51830,6 @@
       "payload": {
         "short": "They've walked off for now",
         "context": "Action result toast (Mercenaries)"
-      }
-    },
-    "ui:result/this-hero-has-no-start-path": {
-      "key": "ui:result/this-hero-has-no-start-path",
-      "id": "description-ui-result-this-hero-has-no-start-path",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4c7bd77e216f78e7c0dd63ec1217250fc23333a88d63cb9d5d914a6e39917a07",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "This hero has no start path",
-        "context": "Action result toast (SkillHexProgress)"
       }
     },
     "ui:result/this-page-leads-nowhere": {
@@ -54713,20 +52838,6 @@
       "payload": {
         "short": "What ended the battle",
         "context": "section over the last hits after a loss"
-      }
-    },
-    "ui:results/learn": {
-      "key": "ui:results/learn",
-      "id": "description-ui-results-learn",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:bdbdc721a49a43b59d8d07d884ff2232a6513ef77c2d4d8f8d18d3dbb0c6615c",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Learn",
-        "context": "next ability button"
       }
     },
     "ui:results/left": {
@@ -60469,48 +58580,6 @@
         "context": "Bargain detail warning"
       }
     },
-    "ui:skillhex/open-slot": {
-      "key": "ui:skillhex/open-slot",
-      "id": "description-ui-skillhex-open-slot",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:03253525f00451a4e25938244fc5cfb843773bec8d4427a8fd57904cf3c14aca",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Open slot",
-        "context": "Skill hex node card title: an empty node"
-      }
-    },
-    "ui:skillhex/open-slot-text": {
-      "key": "ui:skillhex/open-slot-text",
-      "id": "description-ui-skillhex-open-slot-text",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:467965a0c918514d6041b577fcb51f608e83b9b7d343855b39dd01f423ab3b9d",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "It adds nothing, but the trail runs through it to the nodes beyond.",
-        "context": "Skill hex node card: what an empty node is for"
-      }
-    },
-    "ui:skillhex/stat-node": {
-      "key": "ui:skillhex/stat-node",
-      "id": "description-ui-skillhex-stat-node",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:ab675a9626a55ff99aff006ca3fb7ddfae8e05608c5ad87a48deb6affc86d966",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "It permanently raises these stats while owned.",
-        "context": "Skill hex node card: a stat node"
-      }
-    },
     "ui:slot/empty": {
       "key": "ui:slot/empty",
       "id": "description-ui-slot-empty",
@@ -64163,20 +62232,6 @@
       "payload": {
         "short": "Your party stands here.",
         "context": "Region travel stop sheet"
-      }
-    },
-    "ui:travel/points-each": {
-      "key": "ui:travel/points-each",
-      "id": "description-ui-travel-points-each",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2ad2f94cd8a2a12dbfdb2391e49796733a07b6a938d68e85750f39d131daf656",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{points} each",
-        "context": "Road payout part; {points} is hex/points"
       }
     },
     "ui:travel/reached-level": {

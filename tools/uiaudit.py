@@ -5,7 +5,7 @@ GG-T1837: capture every screen for the screen-by-screen UI audit (docs/research/
 
 Walks the StartScreens ids (Assets/Convergence/App/Automation/StartScreens.cs, plus the results screens and the kit's
 overlays: dialogue box, coach card, Inspect card, confirm and toast, each opened over its host, GG-T2150) with `goto`, then
-the scenario-only spots (battle, boss, region list, camp on the road, skill hex, summon, caravan) with the in-session
+the scenario-only spots (battle, boss, region list, camp on the road, summon, caravan) with the in-session
 `scenario` endpoint, one player at a time at the device's size and safe area, with its camera cutout and screen corners
 drawn over the UI (tools/scenario.py, GG-T2119), so the captures show what the hardware hides. Per screen it writes
 docs/design/ui-audit/captures/<device>/<screen>.png and an entry in that folder's facts.json: tap targets and text sizes

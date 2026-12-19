@@ -59,7 +59,7 @@ One chapter is one run through one region, from its `Start` stage to the win at 
 | `Preset` | StoryPresetDef, optional | A fresh save to start the chapter from. Null = carry the running save on. |
 | `Opens` | list of StorySystem | The systems the chapter opens. Empty = everything. Non-empty must include `Battle`. |
 
-`StorySystem` values: `Road`, `Battle`, `Settlement`, `Inn`, `Shop`, `Forge`, `SkillHex`, `Summon`, `Camp`. Anything a
+`StorySystem` values: `Road`, `Battle`, `Settlement`, `Inn`, `Shop`, `Forge`, `Summon`, `Camp`. Anything a
 chapter does not list stays shut for it (Camp, the world list, other regions). Today the demo enforces it:
 `Demo.Allows` (App/Boot/Demo.cs) feeds `ScreenRouter` (refuses the screen) and `Meta/DemoGate` (shuts the Camp rows);
 GG-T2926 moves that onto the running chapter of any storyline.
