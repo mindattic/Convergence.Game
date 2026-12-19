@@ -141,11 +141,11 @@ namespace Convergence.App
             && e != SupportEffect.Cast && e != SupportEffect.Status && e != SupportEffect.Pushback;
 
         /// <summary>The Prep beat for one helping supporter (called from <see cref="SupportAnim"/>).</summary>
-        private IEnumerator PrepBeat(Unit sup, SupportActionEvent sa, string label, string what, Color c)
+        private IEnumerator PrepBeat(Unit sup, SupportActionEvent sa, string label, string what, Color c, string float_ = null)
         {
             var targets = sa.Targets.Select(State.UnitById).Where(u => u != null && board.Units.ContainsKey(u.Id)).Take(4).ToList();
             if (targets.Count == 0 && State.UnitById(sa.AttackerId) is Unit atk && board.Units.ContainsKey(atk.Id)) targets.Add(atk);
-            string text = what == null ? UiText.Get("support/float", ("label", label)) : UiText.Get("support/float-what", ("label", label), ("what", what));
+            string text = float_ ?? (what == null ? UiText.Get("support/float", ("label", label)) : UiText.Get("support/float-what", ("label", label), ("what", what))); // GG-T3268: a passive passes its own float
             var kind = sa.Effect == SupportEffect.Heal ? CombatTextKind.Heal : CombatTextKind.Buff;
             if (targets.Count == 0 || beatSkip)
             {

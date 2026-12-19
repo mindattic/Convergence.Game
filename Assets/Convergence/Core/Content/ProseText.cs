@@ -372,7 +372,7 @@ namespace Convergence.Core.Content
             "camp/value/best", "vendor/nothing-to-say", "vendor/talk-to", "vendor/exit-camp", "vendor/exit-settlement",
             "bounty/banner", "bounty/float", "bounty/slain", "bounty/slain-float", "callout/clang", "callout/clang-n",
             "callout/shattered", "callout/armor-broken", "support/bond-tag", "support/feed", "support/feed-what",
-            "support/float", "support/float-what", "combat/miss", "combat/feed-hit", "combat/feed-hit-from",
+            "support/float", "support/float-what", "support/passive-max", "support/passive-max-float", "combat/miss", "combat/feed-hit", "combat/feed-hit-from",
             "combat/crit", "combat/note", "combat/feed-heal", "combat/feed-defeated", "combat/tally-amp",
             "callout/too-heavy", "orders/callout-foe", "orders/callout", "orders/focus", "callout/rage",
             "callout/rule-breaker", "shard/falls", "shard/falls-magic", "shard/combo", "tap-move/cant-reach",

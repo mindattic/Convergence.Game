@@ -975,6 +975,8 @@ UI_LINES = (
     "support/feed-what",
     "support/float",
     "support/float-what",
+    "support/passive-max",
+    "support/passive-max-float",
     "combat/miss",
     "combat/feed-hit",
     "combat/feed-hit-from",

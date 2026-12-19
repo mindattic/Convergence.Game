@@ -43,6 +43,8 @@ namespace Convergence.App
             SupporterPop(sup, sup.Team, sa.BondTier > 0 ? UiText.Get("support/bond-tag", ("label", label.ToUpperInvariant()), ("n", sa.BondTier)) : label.ToUpperInvariant());
             // The support strikes, and Volley's thrown hits (GG-T915), animate themselves.
             if (sa.Effect == SupportEffect.Strike || sa.Effect == SupportEffect.Volley) yield break;
+            // GG-T3268: a supporter passive announces with its own float, feed line and sound (Capped reads Max).
+            if (sa.PassiveId != null) { yield return PassiveAnim(sup, sv, sa, label); yield break; }
             var color = SupportColor(sa.Effect);
             if (sa.Effect == SupportEffect.Cast && !sup.IsHero) color = Palette.CastEnemy; // GG-T839: a foe supporter's spell echo reads as theirs
             // GG-T298: the float names the edge it brings ("+20% Crit", "Fireball", "Poisoned", "Pushback +0.5 s").

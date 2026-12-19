@@ -62569,6 +62569,34 @@
         "context": "float: a support action and what it brings"
       }
     },
+    "ui:support/passive-max": {
+      "key": "ui:support/passive-max",
+      "id": "description-ui-support-passive-max",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ba2378d5bebc195077b65572a7733c2a0641aebc6525d7676abfd70fbfe011a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Max",
+        "context": "battle feed: a supporter passive that announced but was already at its cap (or had nothing to do)"
+      }
+    },
+    "ui:support/passive-max-float": {
+      "key": "ui:support/passive-max-float",
+      "id": "description-ui-support-passive-max-float",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ea4361fe60c8f23ca58d73ff772b8b3ef58200f449f11bbec4828fe679ba4db2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} Max",
+        "context": "float over a supporter whose passive was already capped; {name} is the passive's name"
+      }
+    },
     "ui:talk/empty": {
       "key": "ui:talk/empty",
       "id": "description-ui-talk-empty",
