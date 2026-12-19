@@ -1638,14 +1638,46 @@ codes are owned by at least three heroes. Section 3's thin elements (C3-C6, C8: 
 ### 6.4 Threat coverage by family
 
 The checker names 86 enemy families in section 2's Answers column; 59 are named by three or more
-heroes' Answers cells. The other 27 (0 heroes: `arkgravenaga`, `corpse`, `ashfelltyrant`,
-`holdmarksman`, `cathedralcolossus`, `spireburrower`, `pitlurker`, `reaper`, `spireshover`; 1-2:
-`sandmaw`, `marshshambler`, `gravestone`, `bonepile`, `nagaegg`, `collector`, `gloommender`,
-`mockingecho`, `mannequin`, `techgremlin`, `purpleprototype`, `chainwarden`, `hookthrower`,
-`holdwright`, `bloatdrowner`, `swampmistress`, `goblinthug`, `heartwoodcolossus`) are mostly
-answered through tag-named cells (Plated, Tech, Undead, Caster, Berserker) rather than by name. The
-per-family verdict against their Content traits is split to GG-T3560 (GG-T3550 hit its
-work-unit budget); `nagaegg` and `mockingecho` are already the known gap 8 (GG-T3533).
+heroes' Answers cells. The other 27 are judged below (GG-T3560) against their `classes.json` traits
+(tags, `Resistances`, `Plates`, `Brain`, `Targeting`, `Support`, charge and death rules) and the
+tag-level cells (Plated, Tech, Aquatic, Undead, Caster, Berserker, crit supporters, Haste supporters,
+held charges, mire/quicksand/cracking floor, Sentinels, kiters, backline hunters) that answer them
+without naming them. Verdict: every family but `nagaegg` and `mockingecho` is answered by three or
+more heroes; those two stay the known gap 8 (GG-T3533) and no new ticket is filed. Burrowing is
+GG-T3534.
+
+| Family (named by) | Traits that matter | Verdict: who answers it |
+|---|---|---|
+| `arkgravenaga` (0) | Aquatic boss, Lightning 1.5, poison on hit and Coil Venom, 5 segments (swamp-05) | Answered: Aquatic C5 rows (`bolt`, `speedster_static_dash`, `striker_thunder_kick`, `shock_wave`, `wildchild_stormcall`, `yellowninja_thunder_fang`); poison C1 (`antidote`, `greenninja_antivenom`, `pandagirl_tea_ceremony`, `aegiswardens_cleansingvigil`) |
+| `corpse` (0) | Remains obstacle, immune to every status, weak Rot Miasma poison (range 1) | Answered: an obstacle, not a threat; any pincer clears it, C1 poison cleansers above take the miasma off |
+| `ashfelltyrant` (0) | Huge Commander boss, Hellbrand burning, `charge_fireball`, `infernal_hide` (morrowsshadow-03) | Answered: held-charge C10 at range (`disrupt`, `sellsword_crossbow_bolt`, `ritualist_binding_circle`, `fieldeng_mine`); C1 party cleanse (`aegiswardens_cleansingvigil`); C9 big-HP bosses (`assassain_venom_edge`, `attrition_bloodletting`); C2 wards for the blow |
+| `holdmarksman` (0) | Front plate 3, Kiter range 3, Squishy hunter, barricade death mark (greenvalley-04/05/10) | Answered: Plated C8 at range (`harbinger_omen`, `whitewitch_pale_fire`); range-3 kiters C14/C12 (`ranged_quickshot`, `grappling_hook`, `undertow`); Squishy hunters C16 (`taunt`, `knight_oath`, `prizefighter_call_out`); death marks C13 (`teleport`, `thief_slip_away`, `ronin_drifting_step`) |
+| `cathedralcolossus` (0) | Huge Guardian construct boss, plates front 5 and sides 3 (back open), poison-immune, Kiln Ward supporter (cathedral-03) | Answered: Plated C8 (Arcane goes around plates: `ninja_fang`, `fencer_needle_point`, `spellblade_overchannel`, `martialartist_ki_strike`); Guardian guard-break C11 (`brawler_guard_break`, `duelist_exploit_opening`); Ward dispel (`blackwitch_unravel`, `fencer_bind_blade`, `striker_arc_strike`, `darktemplar_unmake`); the open back is a pincer lesson |
+| `spireburrower` (0) | Burrower brain, cracked-floor trail, `sapper_buried_charge`, front plate (cityruins-04/05) | Answered: cracking floor C13 (`lancer_polevault`, `redninja_ember_vault`, `vampire_mist_form`, `teleport`); Plated C8/C11 rows; burrowing itself is GG-T3534 |
+| `pitlurker` (0) | Ambusher, Squishy hunter, crumbling death mark, front plate (cityruins-04/05) | Answered: Ambusher and death marks shown by `hexstalker_flare_shot`, crossed by C13 (`teleport`, `thief_slip_away`, `ronin_drifting_step`); Squishy hunters C16 (`taunt`, `pandagirl_slam`, `sellsword_bodyguard`); Plated rows |
+| `reaper` (0) | Weakest hunter, Death Mark crit supporter, lifesteal (cityruins-01..03, morrowsshadow-03..07) | Answered: crit supporters C17 (20 heroes: `shadowstep_smoke_veil`, `fighter_sand_toss`, `herald_dazzle`, `tactician_smoke_signal`, ...); Weakest hunters C16 (`taunt`, `primalpack_challenge`, `jadeknight_tether`) |
+| `spireshover` (0) | Berserker brain, `charge_floor_shove`, front plate (cityruins-04/05) | Answered: Berserker brains C17 and Sleep C15 (`berserker_skullrattle`, `slasher_brow_cut`, `sleep`, `combobrawler_knockoutcombo`); held charges C10 (`fighter_stagger_blow`, `pugilist_counter`, `ronin_iaido`); shoves resisted by `warden_anchorstance`, `ronin_unbroken_stance` |
+| `sandmaw` (1) | Sandblast blind, quicksand trail, Burrower, berserk (desert, morrowsshadow, swamp-10) | Answered: blind C1 (`antidote`, `doctor_triage`, `rejuvenate`, `herald_lifegift`); quicksand C13/C4 (`engineer_foam_sprayer`, `lancer_polevault`, `teleport`, `frost`, `technician_cryo_spray`); burrowing GG-T3534 |
+| `marshshambler` (1) | Bog Grip slow, mire trail, Sluggish (swamp, desert, lanternroad-09) | Answered: slow C1 (`rejuvenate`, `monk_redirectflow`, `warden_reveille`, `tempoweave_swap`); mire C13/C4 (`engineer_foam_sprayer`, `bluelion_pounce`, `skirmisher_runningriot`, `whitewitch_blizzard`) |
+| `gravestone` (1) | Remains Sentinel, Grave Chill slow, status-immune | Answered: Sentinels C12 (`basher_home_run`, `shield_bash`, `juggernaut_overrun`); slow C1 rows above |
+| `bonepile` (1) | Remains Sentinel, Rattle pushback, status-immune | Answered: Sentinels C12 (`basher_home_run`, `shield_bash`, `juggernaut_overrun`); `warden_anchorstance` holds against the push |
+| `nagaegg` (1) | Egg Sentinel healing its boss, immune to every status; placed in no stage today | Gap 8, GG-T3533: pushed off by the Sentinel C12 rows and Lightning 1.5 via Aquatic C5, but nothing stops the heal itself |
+| `collector` (1) | Prologue boss, front plate 4 Unyielding, `charge_rally`, Empowered Battle Cry (prologue-bridge-a/b) | Answered: only `sunder` takes the plate, by design; its side is open to any pincer and Arcane C8 goes around the plate; `charge_rally` is a named held charge (`basher_ground_pound`, `fighter_stagger_blow`, `ronin_iaido`, `myrmidon_phalanx_strike`); Empowered dispel (`raider_strip`, `thief_swipeboon`, `darktemplar_unmake`) |
+| `gloommender` (1) | Caster, Medic brain, front plate (morrowsshadow-01..07) | Answered: Caster C10 (`deathguard_mana_siphon`, `silence`, `disrupt`, `ritualist_binding_circle`, `fieldeng_mine`, `trapper_snare_net`); Plated rows |
+| `mockingecho` (1) | Kiter, Mimicry Haste, `charge_mockingecho_mock` turns a hero's last move back (cityruins-01/02) | Gap 8, GG-T3533: `quicken` and the Haste-supporter C15 rows race it and the C10 held-charge rows stop the mock, but nothing answers the copy itself |
+| `mannequin` (1) | Puppet Strings Haste supporter, Sentinel (cityruins-01/02) | Answered: Haste supporters C15 (`stasis`, `slow`, `warlord_marked_for_warband`, `speedster_blitz`); Sentinels C12 |
+| `techgremlin` (2) | Tech, Agile, Short Circuit silence or Tinker Boost haste, shock mines, Weakest (desert, cityruins, cave-05) | Answered: silence C1 (`fieldeng_patch`, `doctor_triage`, `courier_care_package`, `rejuvenate`); Haste C15 rows; Weakest C16 rows; mines crossed by `lancer_polevault`. Tech EMP is one hero (`technician_emp`) but the family does not hang on it |
+| `purpleprototype` (1) | Tech, Hunter brain, Overclock crit supporter, berserk, Weakest (desert-03..08, cityruins-06/07) | Answered: crit supporters and Hunter brains C17 (20 heroes); Weakest hunters C16 (`taunt`, `primalpack_challenge`, `sellsword_bodyguard`); `technician_emp` |
+| `chainwarden` (1) | Guardian, Squishy hunter, `charge_drag_anchor`, front plate (cave-04..07) | Answered: Plated C8/C11 rows and Guardian guard-break (`brawler_guard_break`); held charges C10 (`fighter_stagger_blow`, `pugilist_counter`, `sellsword_crossbow_bolt`); anchor pulls braced by `warden_anchorstance`, `ronin_unbroken_stance` |
+| `hookthrower` (2) | Kiter range 3, `charge_hook_line` (true wound), front plate (cave-04..07) | Answered: range-3 kiters C14/C12 (`undertow`, `myrmidon_spear_cast`, `grappling_hook`, `ranged_quickshot`); true-wound charge C13/C10 (`prone`, `disrupt`, `sellsword_crossbow_bolt`); Plated rows |
+| `holdwright` (1) | Guardian, `charge_raise_barricade`, front plate (greenvalley-04/05/10) | Answered: Plated C8/C11 rows (`technician_phase_beam` names it) and Guardian guard-break; held charges C10 (`fighter_stagger_blow`, `duelist_disarm`, `ronin_iaido`) |
+| `bloatdrowner` (1) | Aquatic and Undead (Holy 1.5, Lightning 1.5), floodwater death mark that hurries the tide, front plate (swamp-05) | Answered: Undead C6 (`cleric_turn_undead`, `paladin_holy_smite`, `sage_hallowed_word`, `herald_clarion`, ...); Aquatic C5 rows; floodwater frozen by `blueninja_flash_freeze`, `pandagirl_avalanche` |
+| `swampmistress` (1) | Medic, range 3, Weakest hunter, `charge_mend`, Fen Mending heals (swamp-03, swamp-10) | Answered: range-3 kiters C14/C12 (`undertow`, `grappling_hook`, `ranged_quickshot`); held charges at range C10 (`disrupt`, `sellsword_crossbow_bolt`); Weakest hunters C16 (`taunt`, `primalpack_challenge`) |
+| `goblinthug` (2) | Squishy hunter, Cheap Shot crit supporter, caltrops (greenvalley, bloom) | Answered: Squishy hunters C16 (`taunt`, `knight_oath`, `pandagirl_slam`, `sellsword_bodyguard`); crit supporters C17 (20 heroes) |
+| `heartwoodcolossus` (1) | PlantBased Heavy boss, Fire 1.5, roots on every hit, Verdant Sap Regen, poison-immune (bloom-10) | Answered: plants C3 (`raider_torch`, `tinkerer_flame_jet`, `warchief_firebrand`, `redninja_cinder_star`); root C1 (`shake_it_off`, `tempoweave_swap`); Regen dispel (`redmage_dispel`, `raider_strip`, `darktemplar_unmake`); Heavy made movable by `drifter_float` |
+
+Only one shared thinness shows up: Tech EMP (`technician_emp`) is a single owner, but no Tech family
+depends on it, so no ticket.
 
 ### 6.5 Engine checks for the apply tickets
 
