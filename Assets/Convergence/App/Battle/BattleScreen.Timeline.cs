@@ -21,11 +21,12 @@ namespace Convergence.App
     public sealed partial class BattleScreen
     {
         // ── Geometry (design px). The frame spans the stage; the slot sits on the left gutter, the tray at the right end. ──
-        /// <summary>GG-T2118 (owner 2026-11-28, §9.0): the timeline sits a gutter under the board, in the thumb zone, above the
-        /// party mana strip and the action row.</summary>
-        private static float TimelineY => BoardBottom + Space.S8 + TimelineFrameHeight / 2f;
+        /// <summary>GG-T3500 (owner 2026-12-19, §9.0): the timeline is row 6, under the action row and above the description
+        /// panel, still in the thumb zone. The frame's top 16 px under the action row puts the prominence slot's tip about 24 px
+        /// from the cells, both being targets (POL-C3).</summary>
+        private static float TimelineY => BarBottom + Space.S16 + TimelineFrameHeight / 2f;
         /// <summary>GG-T2142: the frame reserves its own row under the diamonds for the gap hint (the seconds and what fits), so the
-        /// mana strip and the action row under the frame never cover it, whatever size the text draws at. GG-T2403: the row is one
+        /// description panel under the frame never covers it, whatever size the text draws at. GG-T2403: the row is one
         /// text line as it lays out (<see cref="TitleLineHeight"/>, which follows the type size) plus the scrim's padding.</summary>
         private static float GapLabelHeight => TitleLineHeight + 2 * Space.S4;
         private static float TimelineFrameHeight => TrackY + IconSpan / 2f + Space.S4 + GapLabelHeight;

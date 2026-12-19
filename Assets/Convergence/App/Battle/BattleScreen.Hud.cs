@@ -23,17 +23,20 @@ namespace Convergence.App
 
         // Layout (design pixels). Vertical positions are fixed from the top; horizontal ones follow the live stage
         // width (bible §26.3) so a wider phone centres the board and stretches the timeline instead of leaving a gap.
-        // §9.0 (GG-T1822, GG-T2118): fixed rows, nothing stacked between them: the top bar, the board a gutter under it, the
-        // timeline under the board (the thumb zone, GG-T2118), the party mana strip, the action row, the description panel.
-        private static float BoardTop => TopBarTop + TopBarHeight + Space.S8;
+        // §9.0 (GG-T1822; GG-T3500, owner 2026-12-19): fixed rows, top to bottom, a gutter apart and nothing stacked between them:
+        // 1 the top bar (pause left, gold right), 2 the announcement row, 3 the board, 4 the magnifier row (right-aligned),
+        // 5 the party mana strip over the action row, 6 the timeline, 7 the description panel, which stretches to the safe
+        // bottom and so alone absorbs a taller stage (§26.3). The board's 180-px tiles never shrink: sliding is the game.
+        private static float BoardTop => BannerTop + BannerViewportHeight + Space.S8;
         private static float BoardLeft => (GameApp.StageWidth - BoardView.Tile * BattleConfig.Cols) / 2f;
         // The timeline's geometry lives with it in BattleScreen.Timeline.cs (GG-T287).
 
         /// <summary>The description panel's page (§9.0): the selected unit, its skills and the ability/confirm card draw here
         /// (a ScrollView, so Add/Clear reach its content).</summary>
         private VisualElement panel;
-        /// <summary>Where the announcement overlay sits (§9.0, GG-T1824): no row of its own, an empty anchor on the board's
-        /// top edge that the billboard reads its place from; it takes no input.</summary>
+        /// <summary>Where the announcement overlay sits (§9.0, GG-T1824): GG-T3500 gives it its own row between the top bar and
+        /// the board, an empty anchor the billboard reads its place from, so a line no longer covers the board's top row; it
+        /// takes no input.</summary>
         private VisualElement bannerViewport;
         // Row heights (§9.0, GG-T1894): the top bar hugs the safe top and every gap between rows is tightened, so the description
         // panel gets the height back (the board keeps its 180-px tiles). GG-T1921: the action row's three buttons are one tap
@@ -51,21 +54,27 @@ namespace Convergence.App
         /// <summary>GG-T2166: one title line as the text actually lays out (the type size plus its glyph padding, not 1.25x), so the
         /// boss name and its HP bar each own a band and the board's top edge never lands on the title.</summary>
         private static float TitleLineHeight => TypeScale.Base * 1.6f;
-        private static float BannerTop => BoardTop + Space.S8;
+        /// <summary>Row 2 (GG-T3500): the announcement row, a gutter under the top bar.</summary>
+        private static float BannerTop => TopBarTop + TopBarHeight + Space.S8;
         /// <summary>One announcement line's height; the billboard stacks up to <see cref="BillboardMaxLines"/> of them.</summary>
         private const float BannerViewportHeight = Size.Target - Space.S24;
-        // The HUD rows under the timeline, top to bottom, a gutter apart (§9.0): the party mana strip and the action row, then
-        // the description panel, which stretches to the safe bottom and so alone absorbs a taller stage (§26.3).
         private static float BoardBottom => BoardTop + BoardView.Tile * BattleConfig.Rows;
-        private static float BarTop => TimelineBottom + Space.S24; // 24 px from the timeline's diamonds, also targets (GG-T656, POL-C3)
-        /// <summary>The thin party mana strip (GG-T1921) sits in the gap between the timeline and the action row, full width.</summary>
-        private static float AbilityCurrencyStripTop => TimelineBottom + Space.S8;
+        /// <summary>Row 4 (GG-T3500): the magnifier row, a gutter under the board, one tap target tall; its host is right-aligned
+        /// and empty until GG-T3503 puts the magnifier in it.</summary>
+        private static float MagnifierRowTop => BoardBottom + Space.S8;
+        private static float MagnifierRowHeight => Kit.Row;
+        /// <summary>Row 5 (GG-T1921, GG-T3500): the thin party mana strip, a gutter under the magnifier row, then the action row a
+        /// gutter under it, both across the HUD column.</summary>
+        private static float AbilityCurrencyStripTop => MagnifierRowTop + MagnifierRowHeight + Space.S8;
         private const float AbilityCurrencyStripHeight = Size.Bar;
-        // GG-T706 (owner 2026-11-23): the ability bar is always the row under the board. GG-T523's side columns beside the
+        private static float BarTop => AbilityCurrencyStripTop + AbilityCurrencyStripHeight + Space.S8;
+        private static float BarBottom => BarTop + BarHeight;
+        // GG-T706 (owner 2026-11-23): the ability bar is always a row under the board. GG-T523's side columns beside the
         // board on a 2:3 / 3:4 stage are gone: those shapes are now letterboxed at 9:16 (bible §26.3), so no stage is wide
-        // enough for them.
-        /// <summary>The description panel starts 16 px under the action row (GG-T1894).</summary>
-        private static float DescriptionTop => BarTop + BarHeight + Space.S16;
+        // enough for them. Row 6, the timeline, sits a gutter under the action row (BattleScreen.Timeline.cs).
+        /// <summary>Row 7: the description panel starts 16 px under the timeline frame (GG-T1894, GG-T3500); the frame keeps its
+        /// own gap-hint line, so the panel never covers it.</summary>
+        private static float DescriptionTop => TimelineBottom + Space.S16;
         private Label waveLabel, coinLabel, timerLabel;
         private VisualElement bossBox, bossHpFill;
         private Label stageName, bossName;
@@ -200,7 +209,7 @@ namespace Convergence.App
             if (boardHost == null) return;
             boardHost.style.left = BoardLeft;
             cutInLayer.style.left = -BoardLeft;
-            // The rows under the board (mana strip, action row, description panel) keep to the centred content column, so on a
+            // The rows under the board (magnifier row, mana strip, action row, description panel) keep to the centred content column, so on a
             // tablet they don't stretch past usefulness; the board centres and the timeline spans the stage (GG-T398).
             float inset = Fit.Inset;
             LayoutAbilityBar(inset);
@@ -226,14 +235,22 @@ namespace Convergence.App
         private VisualElement partyAbilityCurrencyHost;
         /// <summary>The party's one mana bar (§3.1.0), filled by <see cref="SyncPartyAbilityCurrency"/>.</summary>
         private PartyAbilityCurrencyBar partyAbilityCurrencyBar;
+        /// <summary>Row 4's host (GG-T3500), named "magnifier-row": right-aligned (its children sit at the right end) and empty
+        /// for now; GG-T3503 adds the magnifier. It takes no input itself, so its empty width never swallows a tap.</summary>
+        private VisualElement magnifierRow;
         /// <summary>A hero's bar slots, which the tutorial and automation still address by index (<see cref="TapSlot"/>).</summary>
         private const int BarSlots = Progression.MaxBarSlots;
 
-        /// <summary>Lays the action row's cells out as one row under the board, inside the HUD column, and the mana strip
-        /// above it across the same width.</summary>
+        /// <summary>Lays the magnifier row under the board, the mana strip under it and the action row's cells as one row under
+        /// that, all inside the HUD column (GG-T3500).</summary>
         private void LayoutAbilityBar(float inset)
         {
             if (abilityBar == null) return;
+            if (magnifierRow != null)
+            {
+                magnifierRow.style.top = MagnifierRowTop; magnifierRow.style.height = MagnifierRowHeight;
+                magnifierRow.style.left = magnifierRow.style.right = inset + Fit.Edge;
+            }
             if (partyAbilityCurrencyHost != null)
             {
                 partyAbilityCurrencyHost.style.top = AbilityCurrencyStripTop; partyAbilityCurrencyHost.style.height = AbilityCurrencyStripHeight;
@@ -260,6 +277,12 @@ namespace Convergence.App
 
         private void BuildAbilityBar(VisualElement root)
         {
+            var mag = magnifierRow = Ui.El("row", root);
+            mag.name = "magnifier-row";
+            mag.pickingMode = PickingMode.Ignore;
+            mag.style.position = Position.Absolute;
+            mag.style.top = MagnifierRowTop; mag.style.height = MagnifierRowHeight; // left/right: ApplyStageLayout (the HUD column)
+            mag.style.justifyContent = Justify.FlexEnd; mag.style.alignItems = Align.Center;
             var strip = partyAbilityCurrencyHost = Ui.El(null, root);
             strip.name = "party-mana";
             strip.pickingMode = PickingMode.Ignore;
