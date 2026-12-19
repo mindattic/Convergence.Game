@@ -4,41 +4,91 @@ How to produce the store builds. Everything runs from the command line through `
 in batchmode through `Assets/Convergence/Editor/ConvergenceBuild.cs`. The Unity Editor must be closed while it runs.
 What still stands between these builds and the stores: [release/StoreReadiness.md](release/StoreReadiness.md).
 
+There are two products from one codebase ([PRODUCTS.md](PRODUCTS.md), GG-T3077): the free **Convergence: Prologue**
+and the paid **Convergence: Fall of Somnolith** ($4.99 up front). Every build and release tool takes the product as
+`-Product FallOfSomnolith` (the default) or `-Product Prologue`; the values that differ (package id, names, launcher
+label, price, `Monetized`) come from `Assets/Convergence/Resources/Content/products.json`, never from the scripts.
+
+**Running the scripts.** The commands below are written `pwsh ...`. Where PowerShell 7 (`pwsh`) is not installed, as on
+the build machine today, run the same script with Windows PowerShell 5.1, which every script supports:
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 <the same arguments>`.
+
 | Command | Output | What it is |
 |---|---|---|
 | `pwsh tools/build.ps1` | `Build/Windows/Convergence.exe` | Windows development player (automation endpoint on) |
 | `pwsh tools/build.ps1 -Release` | `Build/WindowsRelease/Convergence.exe` | Windows release player |
-| `pwsh tools/build.ps1 -Platform Android [-Product Prologue]` | `Build/AndroidRelease/FallOfSomnolith.aab` (`Prologue.aab`; GG-T3079) | **Google Play bundle**: IL2CPP, ARM64 only, release, signed with the upload key |
-| `pwsh tools/build.ps1 -Platform Android -Apk [-Product Prologue]` | the `.aab` above, then `Build/AndroidRelease/FallOfSomnolith.apk` (`Prologue.apk`; GG-T3080) | **Production APK**: `bundletool build-apks --mode=universal` on the release bundle (install-time asset pack included), signed with the same upload key; with no key, only under `GG_ANDROID_ALLOW_DEBUG_SIGNING=1`, with the Android debug keystore (the output says so). Uses Unity's bundled bundletool and JDK (`GG_BUNDLETOOL` overrides the jar). `-ApkOnly` makes the APK from the existing `.aab` without a Unity build |
-| `pwsh tools/build.ps1 -Platform Android -Dev [-Product Prologue]` | `Build/Android/FallOfSomnolith.apk` (`Prologue.apk`) | Emulator/test APK: ARM64 (Unity 7 dropped x86_64), development, debug-signed (`tools/androidcheck.py`) |
-| `pwsh tools/build.ps1 -Platform iOS` | `Build/iOS` | **Xcode project** for the App Store: IL2CPP, iPhone only, iOS 17+, release (`-Dev`: development); signed and archived in Xcode on a Mac |
+| `pwsh tools/build.ps1 -Platform iOS [-Product Prologue]` | `Build/iOS` | **Xcode project** for the App Store: IL2CPP, iPhone only, iOS 17+, release (`-Dev`: development); signed and archived in Xcode on a Mac |
 | `pwsh tools/build.ps1 -Platform WebGL` | `Build/WebGL` | WebGL |
 
 `-Platform` and `-Target` are the same switch. Add `-SkipProse` to build with the committed story text instead of
-pulling the latest from Prose first.
+pulling the latest from Prose first. `-Product` works on every platform (it sets the build's `productName`, ids, label
+and the `CONVERGENCE_PROLOGUE` define for that build only, GG-T3079); only the Android outputs carry the product in
+their file name, so a Windows build of the Prologue still writes `Convergence.exe` (its window title and data folder
+are `Convergence Prologue`).
 
-## Product name (GG-T2195)
+### Android commands per product (GG-T3079, GG-T3080, GG-T3081)
 
-The shipping title is **Convergence: Descent of Somnolith** ("Convergence" is the series name). Unity's `productName` is
-"Convergence" too (GG-T2249; "GridGame" was the internal codename, now retired). Where each name shows:
+| Product | Play bundle (`.aab`) | Production APK | Dev APK (emulator/test) |
+|---|---|---|---|
+| **Fall of Somnolith** (paid, `com.mindattic.convergence`) | `pwsh tools/build.ps1 -Platform Android -Product FallOfSomnolith` → `Build/AndroidRelease/FallOfSomnolith.aab` | `pwsh tools/build.ps1 -Platform Android -Product FallOfSomnolith -Apk` → the `.aab`, then `Build/AndroidRelease/FallOfSomnolith.apk` (`-ApkOnly`: from the existing `.aab`, no Unity) | `pwsh tools/build.ps1 -Platform Android -Product FallOfSomnolith -Dev` → `Build/Android/FallOfSomnolith.apk` |
+| **Prologue** (free, `com.mindattic.convergence.prologue`) | `pwsh tools/build.ps1 -Platform Android -Product Prologue` → `Build/AndroidRelease/Prologue.aab` | `pwsh tools/build.ps1 -Platform Android -Product Prologue -Apk` → the `.aab`, then `Build/AndroidRelease/Prologue.apk` (`-ApkOnly` as above) | `pwsh tools/build.ps1 -Platform Android -Product Prologue -Dev` → `Build/Android/Prologue.apk` |
 
-| Where | Shows | Set by |
-|---|---|---|
-| Store name field (Play, App Store) | Convergence: Descent of Somnolith (30, the limit) | entered by hand from [STORE_LISTING.md](STORE_LISTING.md) |
-| Title screen, credits, About | CONVERGENCE wordmark over "Descent of Somnolith"; the full title in credits and About | `GameApp.Series` / `Subtitle` / `Title` |
-| Android launcher label | Convergence | `ConvergenceBuild.ApplyAndroidLabel` rewrites `app_name` in the generated Gradle project |
-| iOS home-screen name | Convergence | `ICloudEntitlements.SetDisplayName` writes `CFBundleDisplayName` into the exported Info.plist |
-| Windows window title, iOS `CFBundleName` | Convergence | `productName` |
-| Windows exe, `.aab`/`.apk` file names, the `<Release folder>\Convergence.Game` deploy and `Convergence.lnk` | Convergence | the build paths above and `tools/run.ps1`, not `productName` (GG-T2269) |
+- **Play bundle**: IL2CPP, ARM64 only, release, signed with the upload key. This is what Play takes.
+- **Production APK** (GG-T3080): `bundletool build-apks --mode=universal` on the release bundle (install-time asset pack
+  included), extracted from the `.apks` to `<Product>.apk`, signed with the same upload key. For sideloading the release
+  build on a phone; Play never sees it. Uses Unity's bundled bundletool and JDK (`GG_BUNDLETOOL` overrides the jar).
+  `-Apk`/`-ApkOnly` refuse `-Dev` and any platform but Android.
+- **Dev APK**: ARM64 (Unity 7 dropped x86_64), development, debug-signed, automation endpoint on
+  (`tools/androidcheck.py`). `tools/deploy-apk.ps1` publishes the full game's one (below).
+- **The release pipeline** for each product is `tools/release.ps1 -Product <Product>` and the upload is
+  `python tools/play_upload.py --product <Product>` ("One-command release, per product" below).
 
-`productName` has no subtitle because on Windows it is half of the data folder and the PlayerPrefs key, and Windows
-forbids a colon in folder names: `%USERPROFILE%\AppData\LocalLow\MindAttic\Convergence` holds `Profiles/`, `Telemetry/`,
-`Diagnostics/`, `feedback/`, and `HKCU\Software\MindAttic\Convergence` holds the dev-options prefs. On Android
-(`/Android/data/com.mindattic.convergence/files`, prefs keyed by package) and iOS (the app sandbox, keyed by bundle id) the
-data location does not depend on `productName`. The Android package id and iOS bundle id must stay as they are once a
-build is uploaded, or the stores treat it as a different app and phone saves are lost. They changed once, before any
-upload: `com.mindattic.gridgame` became `com.mindattic.convergence` (GG-T2250); on a test phone that still has the old
-build, `adb uninstall com.mindattic.gridgame` first (its saves under the old package are not carried over).
+**Signing today: debug only.** There is no upload keystore yet (GG-T1525, owner). Until there is, the release `.aab`
+and production `.apk` build only with `GG_ANDROID_ALLOW_DEBUG_SIGNING=1` (in the environment or in
+`android-signing.env`), are signed with the Android debug key, and say so in the output (`[Apk] DEBUG-SIGNED ...`).
+They install on a test phone but Play refuses them; without the opt-in and without a keystore the build stops
+("Signing" below). One upload key signs both products' uploads; Play App Signing gives each app its own signing key.
+
+```powershell
+# Today, without pwsh and without the upload key (local test builds only):
+$env:GG_ANDROID_ALLOW_DEBUG_SIGNING = "1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Platform Android -Product Prologue -Apk
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Platform Android -Product FallOfSomnolith -Apk
+```
+
+## Product name (GG-T2195, two products since GG-T3077)
+
+"Convergence" is the series name. It ships as two products, each its own store app with its own id ([PRODUCTS.md](PRODUCTS.md)
+section 1 decides every value; `products.json` carries them; `ConvergenceBuild.BuildProductDef` reads the row for the
+build's `-Product` and sets them for that build only, putting `ProjectSettings.asset` back afterwards, GG-T3079).
+"GridGame" was the internal codename, now retired (GG-T2249); "Descent of Somnolith" was the full game's old subtitle
+(the player-facing rename is GG-T3065).
+
+| Where | Prologue | Fall of Somnolith | Set by |
+|---|---|---|---|
+| Store name field (Play, App Store) | Convergence: Prologue (21) | Convergence: Fall of Somnolith (30, the limit) | entered by hand from [STORE_LISTING.md](STORE_LISTING.md); `Name` in products.json |
+| Price | Free | $4.99 up front | Play Console / App Store Connect pricing; `PriceUsd` |
+| Title screen, credits, About | CONVERGENCE wordmark over "Prologue" | CONVERGENCE wordmark over "Fall of Somnolith"; the full title in credits and About | `GameApp.Series` / `Subtitle` / `Title` from `Product.Current` |
+| Android package / iOS bundle id | `com.mindattic.convergence.prologue` | `com.mindattic.convergence` | `AndroidPackage` / `IosBundleId` |
+| Android launcher label | Prologue | Convergence | `LauncherLabel`; `ConvergenceBuild.ApplyAndroidLabel` rewrites `app_name` in the generated Gradle project |
+| iOS home-screen name | Prologue | Convergence | `LauncherLabel`; `ICloudEntitlements.SetDisplayName` writes `CFBundleDisplayName` into the exported Info.plist |
+| Unity `productName` (Windows window title, iOS `CFBundleName`) | Convergence Prologue | Convergence | `ProductName` |
+| Windows data folder | `LocalLow\MindAttic\Convergence Prologue` | `LocalLow\MindAttic\Convergence` | `productName` (below) |
+| `.aab` / `.apk` file names | `Prologue.aab`, `Prologue.apk` | `FallOfSomnolith.aab`, `FallOfSomnolith.apk` | `tools/build.ps1 -Product` (GG-T3079) |
+| Release notes, `release.json`, git tag | `docs/release/Prologue/`, `Prologue.release.json`, `v<version>+<build>-Prologue` | `docs/release/FallOfSomnolith/`, `FallOfSomnolith.release.json`, `v<version>+<build>-FallOfSomnolith` | `tools/release_products.py` (GG-T3081) |
+| In-app purchases | none (`Monetized: false`) | none (`Monetized: false`) | `Monetized`; the code stays, switched off (GG-T3055) |
+| Windows exe, the `<Release folder>\Convergence.Game` deploy and `Convergence.lnk` | Convergence | Convergence | the build paths above and `tools/run.ps1`, not `productName` (GG-T2269) |
+
+`productName` has no colon because on Windows it is half of the data folder and the PlayerPrefs key, and Windows
+forbids a colon in folder names: `%USERPROFILE%\AppData\LocalLow\MindAttic\Convergence` holds the full game's `Profiles/`,
+`Telemetry/`, `Diagnostics/`, `feedback/`, and `HKCU\Software\MindAttic\Convergence` holds the dev-options prefs; the
+Prologue's go under `Convergence Prologue`, so the two never share saves and both can be installed at once. On Android
+(`/Android/data/<package>/files`, prefs keyed by package) and iOS (the app sandbox, keyed by bundle id) the data location
+follows the package and does not depend on `productName`. **Both package ids are permanent once uploaded**: a changed
+id is a different app to the store, and phone saves are lost. The full game's changed once, before any upload:
+`com.mindattic.gridgame` became `com.mindattic.convergence` (GG-T2250); on a test phone that still has the old build,
+`adb uninstall com.mindattic.gridgame` first (its saves under the old package are not carried over). The two products
+install side by side on one phone.
 
 Until GG-T2249 the Windows folder and key were `LocalLow\MindAttic\GridGame` and `HKCU\Software\MindAttic\GridGame`. On the
 first Windows launch as Convergence, `ProductRenameMigration` (Meta, called from `GameApp.OpenProfiles`, GG-T2248) copies
@@ -50,7 +100,7 @@ Unity's own crash reports likewise move from `%TEMP%\MindAttic\GridGame\Crashes`
 
 ## Android (Google Play)
 
-**What the bundle is.** Package `com.mindattic.convergence`, min SDK 31 (Android 12; the dev APK stays at 26), target SDK = the highest
+**What the bundle is.** Package `com.mindattic.convergence` (Fall of Somnolith) or `com.mindattic.convergence.prologue` (Prologue), min SDK 31 (Android 12; the dev APK stays at 26), target SDK = the highest
 platform installed with Unity (36 with Unity 6000.4.3f1; Play's minimum target rises every August), IL2CPP with
 "optimize speed" code generation, ARM64 only (every Play device since 2019; x86_64 is only for the emulator APK),
 Unity's default graphics APIs (Vulkan with a GLES3 fallback), portrait.
@@ -80,7 +130,7 @@ with bundletool (ships with Unity) rather than the .aab file size, which also ca
 
 ```powershell
 $t = "C:\Program Files\Unity\Hub\Editor\7000.0.0b1\Editor\Data\PlaybackEngines\AndroidPlayer"
-& "$t\OpenJDK\bin\java.exe" -jar "$t\Tools\bundletool-all-1.17.2.jar" build-apks --bundle=Build\AndroidRelease\Convergence.aab --output=gg.apks --overwrite
+& "$t\OpenJDK\bin\java.exe" -jar "$t\Tools\bundletool-all-1.17.2.jar" build-apks --bundle=Build\AndroidRelease\FallOfSomnolith.aab --output=gg.apks --overwrite
 & "$t\OpenJDK\bin\java.exe" -jar "$t\Tools\bundletool-all-1.17.2.jar" get-size total --apks=gg.apks
 ```
 
@@ -176,12 +226,14 @@ An `.aab` doesn't install directly. Either upload it to an **internal testing** 
 test, installs from the Play Store on your devices), or use `bundletool`:
 
 ```powershell
-java -jar bundletool.jar build-apks --bundle=Build\AndroidRelease\Convergence.aab --output=gg.apks --connected-device `
+java -jar bundletool.jar build-apks --bundle=Build\AndroidRelease\Prologue.aab --output=gg.apks --connected-device `
   --ks=D:\Secrets\gridgame-upload.jks --ks-key-alias=upload
 java -jar bundletool.jar install-apks --apks=gg.apks
 ```
 
-For day-to-day testing the `-Dev` APK is simpler: `adb install -r Build\Android\Convergence.apk`.
+(`FallOfSomnolith.aab` the same way.) The production APK skips bundletool: `adb install -r Build\AndroidRelease\Prologue.apk`
+(or `FallOfSomnolith.apk`; `-Apk` above). For day-to-day testing the `-Dev` APK is simpler:
+`adb install -r Build\Android\FallOfSomnolith.apk` (or `Prologue.apk`).
 
 ### Profiling on a real phone (GG-T481, the owner)
 
@@ -239,46 +291,90 @@ at 480 x 800). LDPlayer 4 is Android 7.1 and can't install
 Convergence (min SDK 26); BlueStacks 5 (Android 9) can. Run one emulator at a time. The development APK shows Unity's
 "Development Build" mark and has the automation endpoint (`tools/androidcheck.py` drives it over `adb forward`).
 
-### Google Play Console (the owner)
+### Google Play Console: two apps (the owner)
+
+Two products are **two Play apps** under one developer account: **Convergence: Prologue**
+(`com.mindattic.convergence.prologue`, free) and **Convergence: Fall of Somnolith** (`com.mindattic.convergence`,
+US$4.99). Each has its own store listing, content rating, data-safety form, testers, tracks, release notes and Play
+App Signing key; they share the developer account, the upload key (once it exists, GG-T1525), the API-access service
+account and one Play Games Services project. Every value below comes from [PRODUCTS.md](PRODUCTS.md).
+
+Once, for the account:
 
 1. A Google Play developer account (one-time US$25), identity verification.
-2. Create the app: name, default language, "Game", free (with in-app purchases).
-3. App signing: accept Play App Signing on the first upload; the first bundle's signature registers your upload key.
-4. Before production: store listing (icon 512x512, feature graphic 1024x500, phone screenshots), content rating
-   questionnaire, data-safety form, privacy policy URL (GG-T472 drafts these), target audience, ads declaration (none).
-5. New personal developer accounts must run a **closed test with at least 12 testers for 14 days** before they can
-   publish to production.
-6. In-app products (`diamonds_100/500/1000/2500`, GG-T471) can only be created after a bundle with the billing
-   permission has been uploaded to some track. **Display titles (GG-T568):** the currency is **Mana Shards**, so
-   create the products with these titles (the product ids keep the old word and must not change): `diamonds_100`
-   "100 Aetherite Shards", `diamonds_500` "500 Aetherite Shards", `diamonds_1000` "1,000 Aetherite Shards",
-   `diamonds_2500` "2,500 Aetherite Shards"; description "Mana Shards for Convergence: a random summon, an
-   instant Rested refill or a lucky craft." Use the same titles on App Store Connect.
+2. A **payments profile** (Setup > Payments profile): a paid app can't be priced without one. Only Fall of Somnolith
+   needs it, but it belongs to the account.
+3. API access for the scripted upload ("Scripted upload" below): one Google Cloud project and one service account, given
+   release permission on **both** apps (Users and permissions > the service account > App permissions).
 
-**Play Billing Library (GG-T1517).** Play requires Billing Library 8 or newer for new apps and updates (version 7 ran out its extension on 1 Nov 2026; check the Play Console deprecation page for the current date). `com.unity.purchasing` 5.4.4 bundles **9.0.0** (`Plugins/UnityPurchasing/Android/IAPResolver/IAPAndroidDependencies.cs`, `com.android.billingclient:billing:9.0.0`), so no package upgrade is needed; re-check the bundled version on every Unity IAP bump. `GG_IAP` is defined by `Convergence.App.asmdef`'s `versionDefines` whenever `com.unity.purchasing` >= 5.0.0 is installed, in every build including the Android release, not by Player Settings.
+For each app (do Fall of Somnolith first: the Play Games project and the Prologue's store link point at it):
 
-**One-command release (GG-T1513).** `pwsh tools/release.ps1` runs `release_lint`, the release AAB build, a bundletool `get-size total` gate (fails over 190 MB of Play's 200 MB), `tools/check_aab.py`, the target-SDK log check and `tools/release_notes.py`, then writes `Build/AndroidRelease/release.json` (version, buildNumber, sizes, sha256, notes) and tags `v<version>+<build>` locally. `-DryRun` skips the build and the tag.
+| Step | Fall of Somnolith | Prologue |
+|---|---|---|
+| Create the app (All apps > Create app) | Name "Convergence: Fall of Somnolith", default language, **Game**, **Paid** | Name "Convergence: Prologue", default language, **Game**, **Free** |
+| Price (Monetize > App pricing) | **US$4.99**, Play converts the other countries (adjust by hand if wanted) | none |
+| First upload, any track | `tools/release.ps1 -Product FallOfSomnolith`, then `python tools/play_upload.py --product FallOfSomnolith --validate` and again without `--validate` (or drag `FallOfSomnolith.aab` into the internal track) | the same with `Prologue` |
+| App signing | accept **Play App Signing** on the first upload; the bundle's signature registers the upload key | the same; the same upload key, its own app signing key |
+| Store listing | icon 512x512, feature graphic 1024x500, phone screenshots, text from [STORE_LISTING.md](STORE_LISTING.md) | the same, its own text and art; the Prologue band on the icon |
+| Policy forms | content rating questionnaire, data-safety form, privacy policy URL (GG-T472 drafts these), target audience, ads declaration (none) | the same answers (same game code and data handling) |
+| In-app products | none | none |
+| Closed test | new personal developer accounts must run a **closed test with at least 12 testers for 14 days** before production | the same, per app |
+| Play Games Services | create the project ("Cloud save" below) | link this app to the **same** project ("Cloud save" below) |
 
-**Per product (GG-T3081).** Every release tool takes the product as `tools/build.ps1 -Product` names it
-(`FallOfSomnolith`, the default, or `Prologue`); `tools/release_products.py` derives all the names from
-`products.json`: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/release.ps1 -Product Prologue [-DryRun]`
-(Windows PowerShell 5.1 is enough) builds `Build/AndroidRelease/<Product>.aab`, gates its base module against the
-product's limit (`$maxMbByProduct` in release.ps1, 190 MB each; `-MaxMB` overrides), runs `check_aab.py --product`
-(which also fails when the manifest package is not the product's `AndroidPackage`), writes the release notes under
-`docs/release/<Product>/` from the commits since that product's last `v*-<Product>` tag, then writes
-`Build/AndroidRelease/<Product>.release.json` (adds `product` and `package`) and tags `v<version>+<build>-<Product>`
-locally. `python tools/play_upload.py --product Prologue` uploads to that product's Play app
-(`com.mindattic.convergence.prologue`) and refuses a release.json for another product or package. `-DryRun` never
-writes release.json, tags, pushes or uploads.
+**Free and paid are permanent.** Play doesn't let a free app become paid. Create the Prologue as Free and Fall of
+Somnolith as Paid from the start: Fall of Somnolith can still drop its price to free later, but the reverse needs a new
+app and a new package id.
 
-**Scripted upload (GG-T1514).** `python tools/play_upload.py --product <Product>` sends `Build/AndroidRelease/<Product>.aab` to Play through
-the Developer API (edit, bundle, track with the release notes, commit). Setup, once: `pip install
-google-api-python-client google-auth`; in Play Console > Setup > API access link a Google Cloud project, create a
-service account and give it release permission on the app; download its JSON key and keep it outside git
-(`play-service-account*.json` is ignored); point `GG_PLAY_SERVICE_ACCOUNT` at it or put
+**No in-app purchases (owner 2026-12-15).** `Monetized` is `false` for both products in `products.json`, so Diamonds,
+offers, the season pass and paywalls stay in the code but are hidden and never granted, and no in-app products are
+created in either app. Kept for a later product, not deleted: the products would be `diamonds_100/500/1000/2500`
+(GG-T471), creatable only after a bundle with the billing permission is on some track, titled `diamonds_100` "100
+Aetherite Shards", `diamonds_500` "500 Aetherite Shards", `diamonds_1000` "1,000 Aetherite Shards", `diamonds_2500`
+"2,500 Aetherite Shards" (the ids keep the old word and must not change; GG-T568), description "Mana Shards for
+Convergence: a random summon, an instant Rested refill or a lucky craft.", the same on App Store Connect.
+
+**Play Billing Library (GG-T1517; matters only when a product turns `Monetized` on).** Play requires Billing Library 8 or newer for new apps and updates (version 7 ran out its extension on 1 Nov 2026; check the Play Console deprecation page for the current date). `com.unity.purchasing` 5.4.4 bundles **9.0.0** (`Plugins/UnityPurchasing/Android/IAPResolver/IAPAndroidDependencies.cs`, `com.android.billingclient:billing:9.0.0`), so no package upgrade is needed; re-check the bundled version on every Unity IAP bump. `GG_IAP` is defined by `Convergence.App.asmdef`'s `versionDefines` whenever `com.unity.purchasing` >= 5.0.0 is installed, in every build including the Android release, not by Player Settings.
+
+**One-command release, per product (GG-T1513, GG-T3081).** One run releases one product:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/release.ps1 -Product FallOfSomnolith [-DryRun] [-SkipProse] [-MaxMB 190]
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/release.ps1 -Product Prologue [-DryRun] [-SkipProse] [-MaxMB 190]
+```
+
+(`pwsh -File tools/release.ps1 ...` where PowerShell 7 is installed; Windows PowerShell 5.1 is enough.) `-Product` is
+named as `tools/build.ps1 -Product` names it (`FallOfSomnolith`, the default, or `Prologue`), and
+`tools/release_products.py` derives every per-product name from `products.json`, so release.ps1, check_aab.py,
+play_upload.py and release_notes.py agree (`python tools/release_products.py Prologue --field package` prints one). In
+order, it:
+
+1. reads the product's row (`AndroidPackage`, `Name`) from `products.json`;
+2. runs `tools/release_lint.py`;
+3. builds `Build/AndroidRelease/<Product>.aab` (`tools/build.ps1 -Target Android -Product <Product>`) and checks the
+   target SDK in `Logs/build-Android.log` (36 or more);
+4. gates the base module with bundletool `get-size total --modules=base` against the product's limit
+   (`$maxMbByProduct` in release.ps1: 190 MB of Play's 200 MB for each today; `-MaxMB` overrides) and reports the total;
+5. runs `python tools/check_aab.py --product <Product>` (64-bit, 16 KB pages, permissions, aspect, and the manifest
+   package must be the product's `AndroidPackage`);
+6. writes the release notes with `python tools/release_notes.py --product <Product>` into `docs/release/<Product>/`,
+   from the commits since that product's last `v*-<Product>` tag;
+7. writes `Build/AndroidRelease/<Product>.release.json` (product, package, version, buildNumber, sizes, sha256, notes)
+   and tags `v<version>+<build>-<Product>` locally. Pushing the tag is the owner's step.
+
+`-DryRun` skips the build and the tag, prints the release notes instead of writing them, runs the size gate and
+check_aab only when the product's bundle is already built, and never writes release.json. Neither mode uploads or
+pushes anything. Each product's tags, notes and release.json are independent, so the two release on their own
+schedules. A failing tool's output (check_aab's `FAIL` lines) is printed before the script stops.
+
+**Scripted upload (GG-T1514).** `python tools/play_upload.py --product <Product>` sends `Build/AndroidRelease/<Product>.aab`
+to that product's Play app (the package from `products.json`) through the Developer API (edit, bundle, track with the
+release notes, commit). Setup, once: `pip install google-api-python-client google-auth`; in Play Console > Setup > API
+access link a Google Cloud project, create a service account and give it release permission on both apps; download its
+JSON key and keep it outside git (`play-service-account*.json` is ignored); point `GG_PLAY_SERVICE_ACCOUNT` at it or put
 `GG_PLAY_SERVICE_ACCOUNT=<path>` in the git-ignored `play-publisher.env`. `--validate` does everything but commit (run
-it first); `--track closed|production` and `--rollout 0.1` pick another track and a staged rollout. It refuses when
-`<Product>.release.json`'s sha256 does not match the .aab, and names the release `v<version>+<code>-<Product>`.
+it first); `--track closed|production` and `--rollout 0.1` pick another track and a staged rollout. It refuses a
+release.json written for another product or package, refuses when `<Product>.release.json`'s sha256 does not match the
+.aab, and names the release `v<version>+<code>-<Product>`. Debug-signed bundles (no upload key yet) are refused by Play.
 
 ### Cloud save: Play Games Saved Games (GG-T608)
 
@@ -288,11 +384,16 @@ Load Game's **Restore from cloud**) and `App/Services/PlayGamesCloudBackend` (co
 define in an Android player). Turning it on needs, in order:
 
 1. **The owner, Play Console:** the app exists (above) → *Grow > Play Games Services > Setup and management >
-   Configuration*: create the Play Games Services project for the app, add an **Android OAuth credential** for
+   Configuration*: in Fall of Somnolith's app, create the Play Games Services project, add an **Android OAuth credential** for
    package `com.mindattic.convergence` with the SHA-1 of the **app signing key** (Play App Signing page) and a second one
    with the **upload key**'s SHA-1 (for sideloaded test builds), turn on **Saved Games** (*Configuration > Properties*),
-   add the testers under *Testers*, and publish the Play Games configuration. Send the agent the **application id**
-   (the 12-digit number shown at the top of that page) — nothing else is secret or needed.
+   add the testers under *Testers*, and publish the Play Games configuration. Then, in the **Prologue**'s app, open the
+   same page and choose to use the **existing** project (Fall of Somnolith's), adding an Android OAuth credential for
+   `com.mindattic.convergence.prologue` with its own app signing key SHA-1 (and the upload key SHA-1). **One Play
+   Games Services project links both apps**: saved games belong to the project, not the package, which is how the
+   Prologue's completion flag reaches the full game ([PRODUCTS.md](PRODUCTS.md) section 4); two projects would give
+   two unreadable save spaces. Send the agent the **application id** (the 12-digit number shown at the top of that
+   page, the same for both apps) — nothing else is secret or needed.
 2. **An agent, with that id:** add the Google Play Games plugin for Unity (v11 or newer, the
    `com.google.play.games` package from github.com/playgameservices/play-games-plugin-for-unity) to
    `Packages/manifest.json`; write the id into the plugin's Android setup (`GooglePlayGames/.../GameInfo.cs` and
