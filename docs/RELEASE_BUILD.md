@@ -8,8 +8,8 @@ What still stands between these builds and the stores: [release/StoreReadiness.m
 |---|---|---|
 | `pwsh tools/build.ps1` | `Build/Windows/Convergence.exe` | Windows development player (automation endpoint on) |
 | `pwsh tools/build.ps1 -Release` | `Build/WindowsRelease/Convergence.exe` | Windows release player |
-| `pwsh tools/build.ps1 -Platform Android` | `Build/AndroidRelease/Convergence.aab` | **Google Play bundle**: IL2CPP, ARM64 only, release, signed with the upload key |
-| `pwsh tools/build.ps1 -Platform Android -Dev` | `Build/Android/Convergence.apk` | Emulator/test APK: ARM64 (Unity 7 dropped x86_64), development, debug-signed (`tools/androidcheck.py`) |
+| `pwsh tools/build.ps1 -Platform Android [-Product Prologue]` | `Build/AndroidRelease/FallOfSomnolith.aab` (`Prologue.aab`; GG-T3079) | **Google Play bundle**: IL2CPP, ARM64 only, release, signed with the upload key |
+| `pwsh tools/build.ps1 -Platform Android -Dev [-Product Prologue]` | `Build/Android/FallOfSomnolith.apk` (`Prologue.apk`) | Emulator/test APK: ARM64 (Unity 7 dropped x86_64), development, debug-signed (`tools/androidcheck.py`) |
 | `pwsh tools/build.ps1 -Platform iOS` | `Build/iOS` | **Xcode project** for the App Store: IL2CPP, iPhone only, iOS 17+, release (`-Dev`: development); signed and archived in Xcode on a Mac |
 | `pwsh tools/build.ps1 -Platform WebGL` | `Build/WebGL` | WebGL |
 

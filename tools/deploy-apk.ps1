@@ -9,7 +9,7 @@
 .DESCRIPTION
     -Build first runs tools\build.ps1 -Platform Android -Dev (IL2CPP, ARM64, development, debug-signed:
     docs/RELEASE_BUILD.md), which needs the Unity Editor closed and no other Unity batchmode on this project.
-    Then copies Build\Android\Convergence.apk to the Release folder's Convergence.Game\ as Convergence.apk and, until
+    Then copies Build\Android\FallOfSomnolith.apk (GG-T3079's name for the full game's) to the Release folder's Convergence.Game\ as Convergence.apk and, until
     the suite moves to it (GG-T2261), GridGame.apk, each with a .txt beside it (version, version code, commit, build time)
     that the suite shows.
 
@@ -35,8 +35,8 @@ if ($Build) {
     & (Join-Path $PSScriptRoot 'build.ps1') -Platform Android -Dev -SkipProse:$SkipProse
     if ($LASTEXITCODE -ne 0) { Write-Host "Android build failed (exit $LASTEXITCODE): see Logs\build-Android.log" -ForegroundColor Red; exit $LASTEXITCODE }
 }
-# GG-T2269: Convergence.apk; an APK built before the rename is still GridGame.apk.
-$apk = @('Convergence.apk', 'GridGame.apk') | ForEach-Object { Join-Path $repo "Build\Android\$_" } | Where-Object { Test-Path $_ } | Select-Object -First 1
+# GG-T3079: FallOfSomnolith.apk; one built before that is Convergence.apk, and before GG-T2269 GridGame.apk.
+$apk = @('FallOfSomnolith.apk', 'Convergence.apk', 'GridGame.apk') | ForEach-Object { Join-Path $repo "Build\Android\$_" } | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $apk) { Write-Host "No APK in $repo\Build\Android. Run with -Build." -ForegroundColor Red; exit 1 }
 
 New-Item -ItemType Directory -Force $Out | Out-Null

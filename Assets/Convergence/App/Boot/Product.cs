@@ -4,8 +4,8 @@ using UnityEngine;
 namespace Convergence.App
 {
     /// <summary>
-    /// GG-T3078 (docs/PRODUCTS.md): which product this player is. <c>pwsh tools/build.ps1 -Demo</c> (GG_DEMO=1, or
-    /// GG_PROLOGUE=1) compiles the free Convergence: Prologue with <see cref="Define"/>; any other build is the paid
+    /// GG-T3078 (docs/PRODUCTS.md): which product this player is. <c>pwsh tools/build.ps1 -Product Prologue</c> (GG-T3079,
+    /// GG_PRODUCT=prologue) compiles the free Convergence: Prologue with <see cref="Define"/>; any other build is the paid
     /// Convergence: Fall of Somnolith. A development player can also try the Prologue with the <c>-demo</c> command-line
     /// flag (CommandLine ignores it in a release build). The per-product values live in products.json
     /// (<see cref="ProductSheet"/>), never here.

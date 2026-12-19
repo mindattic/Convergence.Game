@@ -1,9 +1,12 @@
 # Builds a player. Windows default: the development player (with the automation endpoint compiled in).
-#   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Dev] [-SkipProse] [-SkipPrivateAssets] [-Demo]
-# Android (GG-T478, docs/RELEASE_BUILD.md): the Google Play bundle Build/AndroidRelease/Convergence.aab (IL2CPP, ARM64,
+#   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Product FallOfSomnolith|Prologue] [-Dev] [-SkipProse] [-SkipPrivateAssets]
+# -Product (GG-T3079, docs/PRODUCTS.md): which product to build, default FallOfSomnolith. ConvergenceBuild (GG_PRODUCT) sets
+# its application id, Android launcher label, iOS bundle id and display name, productName, the Prologue's
+# CONVERGENCE_PROLOGUE define and the output names below (<Product> = FallOfSomnolith or Prologue).
+# Android (GG-T478, docs/RELEASE_BUILD.md): the Google Play bundle Build/AndroidRelease/<Product>.aab (IL2CPP, ARM64,
 # version code = commit count), signed with the upload key named in the git-ignored android-signing.env (or GG_ANDROID_*
 # environment variables), debug-signed when there is none. -Dev instead builds the emulator APK
-# Build/Android/Convergence.apk (ARM64, development, debug-signed; tools/androidcheck.py).
+# Build/Android/<Product>.apk (ARM64, development, debug-signed; tools/androidcheck.py).
 # iOS (GG-T479): exports the Xcode project Build/iOS (IL2CPP, iPhone only, iOS 17+); a Mac with Xcode signs, archives and
 # uploads it. GG_IOS_TEAM_ID in the environment turns on automatic signing for that team. -Dev: a development export.
 # GG-T355: first pulls the latest published story text from Prose into Content/Text (tools/prose-sync.ps1); with the
@@ -19,11 +22,10 @@ param(
     [switch]$Dev,
     [switch]$SkipProse,
     [switch]$SkipPrivateAssets,
-    # GG-T2913: the free demo build (docs/DEMO.md), Convergence: Prologue (GG-T3078, docs/PRODUCTS.md): ConvergenceBuild
-    # adds the CONVERGENCE_PROLOGUE define.
-    [switch]$Demo
+    [ValidateSet("FallOfSomnolith", "Prologue")]
+    [string]$Product = "FallOfSomnolith"
 )
-$env:GG_DEMO = if ($Demo) { "1" } else { "" }
+$env:GG_PRODUCT = $Product.ToLowerInvariant()
 & "$PSScriptRoot/prose-sync.ps1" -Skip:$SkipProse
 # The Unity-side pre-build hook (ConvergenceBuild.SyncProse) sees this and does not pull a second time.
 $env:GG_PROSE_SYNCED = "1"

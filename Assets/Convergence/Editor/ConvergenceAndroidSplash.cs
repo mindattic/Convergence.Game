@@ -61,20 +61,20 @@ namespace Convergence.EditorTools
         }
 
         /// <summary>
-        /// GG-T2195: the launcher label is the series name (<see cref="Convergence.App.GameApp.Series"/>), set explicitly
-        /// rather than left to productName. Rewrites app_name in the launcher and
-        /// unityLibrary modules' res/values/strings.xml, whichever exist.
+        /// GG-T2195, GG-T3079: the launcher label is the product's own (products.json LauncherLabel: "Convergence" for
+        /// Fall of Somnolith, "Prologue" for the Prologue; docs/PRODUCTS.md), set explicitly rather than left to
+        /// productName. Rewrites app_name in the launcher and unityLibrary modules' res/values/strings.xml, whichever exist.
         /// </summary>
         public static void ApplyAndroidLabel(string libraryPath)
         {
-            string label = SecurityElement.Escape(Convergence.App.GameApp.Series);
+            string label = SecurityElement.Escape(BuildProductDef().LauncherLabel);
             int written = 0;
             foreach (var module in new[] { libraryPath, Path.Combine(libraryPath, "..", "launcher") })
                 if (RewriteXml(Path.Combine(module, "src", "main", "res", "values", "strings.xml"),
                         "(<string name=\"app_name\">)[^<]*(</string>)", "${1}" + label + "${2}"))
                     written++;
             if (written == 0) Debug.LogWarning("[Build] android label: no app_name in strings.xml");
-            else Debug.Log("[Build] android label: " + label + " (GG-T2195)");
+            else Debug.Log("[Build] android label: " + label + " (GG-T2195, GG-T3079)");
         }
 
         /// <summary>Permissions the Play Asset Delivery library declares for its pack download service, used only by

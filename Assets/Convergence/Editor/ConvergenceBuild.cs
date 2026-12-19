@@ -164,6 +164,8 @@ namespace Convergence.EditorTools
 
         public static void BuildWindowsRelease() => Build(BuildTarget.StandaloneWindows64, "Build/WindowsRelease/Convergence.exe", false);
 
+        /// <summary>Fall of Somnolith's Play package. A build takes its product's own from products.json (GG-T3079,
+        /// <see cref="BuildProductDef"/>); this constant only names the full game's.</summary>
         public const string AndroidPackage = "com.mindattic.convergence";
 
         /// <summary>The tallest screen Android may open the game on without letterboxing it (height / width). The device
@@ -195,11 +197,10 @@ namespace Convergence.EditorTools
             Debug.Log($"[Build] Android: max aspect {AndroidMaxAspectRatio}, cutout shortEdges, resizeable activity");
         }
 
-        /// <summary>The development APK (ARM64 only: Unity 7 dropped x86_64, so the emulator runs an ARM64 system image; tools/androidcheck.py). Debug-signed.
+        /// <summary>The development APK, Build/Android/&lt;Product&gt;.apk (GG-T3079; ARM64 only: Unity 7 dropped x86_64, so the emulator runs an ARM64 system image; tools/androidcheck.py). Debug-signed.
         /// <c>tools/build.ps1 -Platform Android -Dev</c>.</summary>
         public static void BuildAndroid()
         {
-            PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, AndroidPackage);
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
@@ -214,11 +215,11 @@ namespace Convergence.EditorTools
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, CommandLine("-vulkan")
                 ? new[] { UnityEngine.Rendering.GraphicsDeviceType.Vulkan }
                 : new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3, UnityEngine.Rendering.GraphicsDeviceType.Vulkan });
-            Build(BuildTarget.Android, CommandLine("-vulkan") ? "Build/Android/Convergence-vulkan.apk" : "Build/Android/Convergence.apk", true);
+            Build(BuildTarget.Android, $"Build/Android/{ProductFileName}{(CommandLine("-vulkan") ? "-vulkan" : "")}.apk", true);
         }
 
         /// <summary>
-        /// GG-T478: the Google Play build — an Android App Bundle (.aab), IL2CPP, ARM64 only, no development flags,
+        /// GG-T478: the Google Play build — an Android App Bundle, Build/AndroidRelease/&lt;Product&gt;.aab (GG-T3079), IL2CPP, ARM64 only, no development flags,
         /// target SDK = the highest installed (Play's floor rises every year), version code bumped (see
         /// <see cref="AndroidVersionCode"/>). Signed with the upload keystore named by the environment
         /// (GG_ANDROID_KEYSTORE, GG_ANDROID_KEYSTORE_PASS, GG_ANDROID_KEY_ALIAS, GG_ANDROID_KEY_PASS — tools/build.ps1
@@ -239,7 +240,6 @@ namespace Convergence.EditorTools
                     ? "[Build] Android release: GG_ANDROID_KEYSTORE isn't set, so the bundle would be DEBUG-signed and Google Play refuses it (docs/RELEASE_BUILD.md). Pass -allowDebugSigning (or GG_ANDROID_ALLOW_DEBUG_SIGNING=1) for a local test bundle."
                     : $"[Build] Android release: GG_ANDROID_KEYSTORE '{keystore}' doesn't exist (docs/RELEASE_BUILD.md). Pass -allowDebugSigning (or GG_ANDROID_ALLOW_DEBUG_SIGNING=1) for a local test bundle.");
             var nt = UnityEditor.Build.NamedBuildTarget.Android;
-            PlayerSettings.SetApplicationIdentifier(nt, AndroidPackage);
             PlayerSettings.SetScriptingBackend(nt, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetIl2CppCodeGeneration(nt, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSpeed);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
@@ -284,7 +284,7 @@ namespace Convergence.EditorTools
                         : $"[Build] Android: GG_ANDROID_KEYSTORE '{store}' doesn't exist — the bundle is DEBUG-signed (docs/RELEASE_BUILD.md)");
                 }
                 Debug.Log($"[Build] Android: version {PlayerSettings.bundleVersion} ({PlayerSettings.Android.bundleVersionCode})");
-                Build(BuildTarget.Android, "Build/AndroidRelease/Convergence.aab", false, exitWhenDone: false, store: true);
+                Build(BuildTarget.Android, $"Build/AndroidRelease/{ProductFileName}.aab", false, exitWhenDone: false, store: true);
             }
             finally
             {
@@ -402,7 +402,8 @@ namespace Convergence.EditorTools
             catch (Exception e) { Debug.LogWarning($"[Build] git {args} failed ({e.Message})"); return ""; }
         }
 
-        /// <summary>The App Store bundle id; the same id as the Play package.</summary>
+        /// <summary>Fall of Somnolith's App Store bundle id, the same id as its Play package; a build takes its product's
+        /// own from products.json (GG-T3079).</summary>
         public const string IosBundleId = AndroidPackage;
 
         /// <summary>Minimum iOS (GG-T724, BIBLE 26.3: iPhone 13 / A15 and newer flagships).</summary>
@@ -435,7 +436,7 @@ namespace Convergence.EditorTools
         /// <summary>
         /// GG-T479: exports the iOS player as an Xcode project folder (Build/iOS, Unity-iPhone.xcodeproj). Windows can
         /// export it; only Xcode on a Mac compiles, signs, archives and uploads it (docs/RELEASE_BUILD.md, "iOS").
-        /// Bundle id <see cref="IosBundleId"/>, IL2CPP (iOS's only backend; ARM64 is the only iOS architecture),
+        /// Bundle id and display name from the product (GG-T3079, <see cref="BuildProductDef"/>), IL2CPP (iOS's only backend; ARM64 is the only iOS architecture),
         /// iPhone only, minimum iOS <see cref="IosMinimumVersion"/>, portrait, release unless -dev or GG_IOS_DEV=1.
         /// CFBundleVersion (the build number App Store Connect requires to rise) is the commit count, like the Play
         /// version code (<see cref="AndroidVersionCode"/>; GG_IOS_BUILD_NUMBER overrides). GG_IOS_TEAM_ID (the
@@ -447,7 +448,6 @@ namespace Convergence.EditorTools
         public static void BuildIOS()
         {
             var nt = UnityEditor.Build.NamedBuildTarget.iOS;
-            PlayerSettings.SetApplicationIdentifier(nt, IosBundleId);
             PlayerSettings.SetScriptingBackend(nt, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetIl2CppCodeGeneration(nt, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSpeed);
             PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
@@ -478,7 +478,7 @@ namespace Convergence.EditorTools
                     Debug.Log($"[Build] iOS: automatic signing for team {team.Trim()}");
                 }
                 else Debug.Log("[Build] iOS: no GG_IOS_TEAM_ID; pick the team in Xcode (Signing & Capabilities)");
-                Debug.Log($"[Build] iOS: {IosBundleId} version {PlayerSettings.bundleVersion} ({PlayerSettings.iOS.buildNumber}), iOS {IosMinimumVersion}+, iPhone only");
+                Debug.Log($"[Build] iOS: {BuildProductDef().IosBundleId} version {PlayerSettings.bundleVersion} ({PlayerSettings.iOS.buildNumber}), iOS {IosMinimumVersion}+, iPhone only");
                 Build(BuildTarget.iOS, "Build/iOS", dev, exitWhenDone: false, store: !dev);
             }
             finally
@@ -593,10 +593,54 @@ namespace Convergence.EditorTools
 
         private static BuildResult lastResult = BuildResult.Unknown;
 
-        /// <summary>GG-T2913: the free demo, shipped as Convergence: Prologue (GG-T3078, docs/PRODUCTS.md), from <c>-demo</c> or
-        /// <c>-prologue</c> on the Unity command line, or GG_DEMO=1 / GG_PROLOGUE=1 (tools/build.ps1 -Demo).</summary>
-        private static bool DemoBuild => CommandLine("-demo") || CommandLine("-prologue")
-            || Environment.GetEnvironmentVariable("GG_DEMO") == "1" || Environment.GetEnvironmentVariable("GG_PROLOGUE") == "1";
+        /// <summary>GG-T3079: the products this codebase builds (docs/PRODUCTS.md).</summary>
+        public enum BuildProduct { FallOfSomnolith, Prologue }
+
+        /// <summary>products.json, read straight from the project (no content load in the editor).</summary>
+        public const string ProductsFile = "Assets/Convergence/Resources/Content/products.json";
+
+        /// <summary>
+        /// GG-T3079: the product being built, from <c>-product prologue|fallofsomnolith</c> on the Unity command line or
+        /// GG_PRODUCT (tools/build.ps1 -Product), case-insensitive; "fall-of-somnolith" (the data id) also names the full
+        /// game. Neither given: Fall of Somnolith. Anything else fails the build rather than ship the wrong product.
+        /// </summary>
+        public static BuildProduct CurrentBuildProduct
+        {
+            get
+            {
+                var raw = ArgValue("-product");
+                if (string.IsNullOrWhiteSpace(raw)) raw = Environment.GetEnvironmentVariable("GG_PRODUCT");
+                if (string.IsNullOrWhiteSpace(raw)) return BuildProduct.FallOfSomnolith;
+                switch (raw.Trim().Replace("-", "").ToLowerInvariant())
+                {
+                    case "prologue": return BuildProduct.Prologue;
+                    case "fallofsomnolith": return BuildProduct.FallOfSomnolith;
+                    default:
+                        throw new UnityEditor.Build.BuildFailedException(
+                            $"[Build] unknown product '{raw}': -product (or GG_PRODUCT) is prologue or fallofsomnolith (GG-T3079, docs/PRODUCTS.md)");
+                }
+            }
+        }
+
+        private static bool PrologueBuild => CurrentBuildProduct == BuildProduct.Prologue;
+
+        /// <summary>The build output's file name, without extension: Prologue or FallOfSomnolith (GG-T3079).</summary>
+        public static string ProductFileName => CurrentBuildProduct.ToString();
+
+        /// <summary>GG-T3079: the product's row in products.json (ids, launcher label, productName). A missing file or row
+        /// fails the build: a store build must never fall back to the other product's identity.</summary>
+        public static Convergence.Core.Content.ProductDef BuildProductDef()
+        {
+            string id = PrologueBuild ? Convergence.Core.Content.ProductSheet.PrologueId : Convergence.Core.Content.ProductSheet.FullGameId;
+            Convergence.Core.Content.ProductSheet sheet = null;
+            try { sheet = Newtonsoft.Json.JsonConvert.DeserializeObject<Convergence.Core.Content.ProductSheet>(File.ReadAllText(ProductsFile)); }
+            catch (Exception e) { throw new UnityEditor.Build.BuildFailedException($"[Build] can't read {ProductsFile}: {e.Message} (GG-T3079)"); }
+            var def = sheet?.Find(id);
+            if (def == null || string.IsNullOrEmpty(def.AndroidPackage) || string.IsNullOrEmpty(def.IosBundleId)
+                || string.IsNullOrEmpty(def.ProductName) || string.IsNullOrEmpty(def.LauncherLabel))
+                throw new UnityEditor.Build.BuildFailedException($"[Build] {ProductsFile} has no complete '{id}' product (GG-T3079, docs/PRODUCTS.md)");
+            return def;
+        }
 
         /// <summary>Unity 7 dropped DEVELOPMENT_BUILD (UAC0009), so a development player gets the game's own
         /// <see cref="DevDefine"/>, which every dev-only block (automation server, scenario lander, audits) guards on.</summary>
@@ -607,7 +651,7 @@ namespace Convergence.EditorTools
             var d = new System.Collections.Generic.List<string>();
             if (development) d.Add(DevDefine);
             if (store) d.Add(Convergence.App.Dev.DevOptions.StoreDefine);
-            if (DemoBuild) d.Add(Convergence.App.Product.Define);
+            if (PrologueBuild) d.Add(Convergence.App.Product.Define);
             return d.Count > 0 ? d.ToArray() : null;
         }
 
@@ -636,9 +680,30 @@ namespace Convergence.EditorTools
                 extraScriptingDefines = Defines(store, development),
             };
             if (store) Debug.Log("[Build] store build: Developer options compiled out (GG-T2446)");
-            if (DemoBuild) Debug.Log("[Build] Prologue build: " + Convergence.App.Product.Define + " (GG-T3078, docs/PRODUCTS.md)");
-            var report = BuildPipeline.BuildPlayer(options);
-            var s = report.summary;
+            if (PrologueBuild) Debug.Log("[Build] Prologue build: " + Convergence.App.Product.Define + " (GG-T3078, docs/PRODUCTS.md)");
+            // GG-T3079: the product's identity for this build only; ProjectSettings keeps the full game's afterwards.
+            var product = BuildProductDef();
+            var android = UnityEditor.Build.NamedBuildTarget.Android;
+            var ios = UnityEditor.Build.NamedBuildTarget.iOS;
+            string oldName = PlayerSettings.productName;
+            string oldAndroid = PlayerSettings.GetApplicationIdentifier(android);
+            string oldIos = PlayerSettings.GetApplicationIdentifier(ios);
+            BuildSummary s;
+            try
+            {
+                PlayerSettings.productName = product.ProductName;
+                PlayerSettings.SetApplicationIdentifier(android, product.AndroidPackage);
+                PlayerSettings.SetApplicationIdentifier(ios, product.IosBundleId);
+                Debug.Log($"[Build] product {product.Id}: '{product.ProductName}', {product.AndroidPackage} / {product.IosBundleId}, label '{product.LauncherLabel}' (GG-T3079)");
+                s = BuildPipeline.BuildPlayer(options).summary;
+            }
+            finally
+            {
+                PlayerSettings.productName = oldName;
+                PlayerSettings.SetApplicationIdentifier(android, oldAndroid);
+                PlayerSettings.SetApplicationIdentifier(ios, oldIos);
+                AssetDatabase.SaveAssets();
+            }
             Debug.Log($"[Build] {s.result} {target} → {output} size={s.totalSize} errors={s.totalErrors} warnings={s.totalWarnings} time={s.totalTime}");
             lastResult = s.result;
             if (exitWhenDone && Application.isBatchMode) EditorApplication.Exit(s.result == BuildResult.Succeeded ? 0 : 1);
@@ -893,4 +958,24 @@ namespace Convergence.EditorTools
             }
         }
     }
+
+#if UNITY_IOS
+    /// <summary>GG-T3079: the exported Xcode project's home-screen name (CFBundleDisplayName) is the product's launcher
+    /// label ("Prologue", "Convergence"; docs/PRODUCTS.md), not Unity's productName, which stays CFBundleName.</summary>
+    public static class IosDisplayName
+    {
+        [UnityEditor.Callbacks.PostProcessBuild(101)]
+        public static void OnPostprocessBuild(BuildTarget target, string pathToBuiltProject)
+        {
+            if (target != BuildTarget.iOS) return;
+            var plistPath = Path.Combine(pathToBuiltProject, "Info.plist");
+            var plist = new UnityEditor.iOS.Xcode.PlistDocument();
+            plist.ReadFromFile(plistPath);
+            var label = ConvergenceBuild.BuildProductDef().LauncherLabel;
+            plist.root.SetString("CFBundleDisplayName", label);
+            plist.WriteToFile(plistPath);
+            Debug.Log($"[Build] iOS display name: {label} (GG-T3079)");
+        }
+    }
+#endif
 }
