@@ -103,5 +103,38 @@ namespace Convergence.Tests
             Assert.That(ItemStacks.Remove(TestKit.Real, s, Potion, 1), Is.True);
             Assert.That(ItemStacks.Of(TestKit.Real, s, Potion), Is.EqualTo(new[] { 2 }));
         }
+
+        [Test]
+        public void A_hand_in_takes_whole_stacks_most_spent_first()
+        {
+            var s = new SaveData { ItemFormat = ItemStacks.Format };
+            s.AddItem(Potion, 3);
+            ItemStacks.Spend(TestKit.Real, s, Potion, 3, 1);
+            s.AddItem(Potion, -2);
+            Assert.That(ItemStacks.Of(TestKit.Real, s, Potion), Is.EqualTo(new[] { 3 }), "the part-used stack and one full one went");
+            Assert.That(ItemStacks.UsesLeft(TestKit.Real, s, Potion), Is.EqualTo(3));
+        }
+
+        [Test]
+        public void Granted_and_crafted_items_arrive_as_full_stacks()
+        {
+            var s = new SaveData { ItemFormat = ItemStacks.Format };
+            s.AddItem(Potion, 1);
+            ItemStacks.Spend(TestKit.Real, s, Potion, 3, 1);
+            s.AddItem(Potion, 2);
+            Assert.That(ItemStacks.Of(TestKit.Real, s, Potion), Is.EqualTo(new[] { 1, 3, 3 }));
+        }
+
+        [Test]
+        public void MaxStack_caps_stacks_not_uses()
+        {
+            var potion = TestKit.Real.TryItem(Potion);
+            var s = new SaveData { ItemFormat = ItemStacks.Format };
+            Assert.That(Shop.MaxBuy(s, potion), Is.EqualTo(potion.MaxStack));
+            s.AddItem(Potion, 2);
+            Assert.That(Shop.MaxBuy(s, potion), Is.EqualTo(potion.MaxStack - 2));
+            ItemStacks.Spend(TestKit.Real, s, Potion, 3, 1);
+            Assert.That(Shop.MaxBuy(s, potion), Is.EqualTo(potion.MaxStack - 2), "a part-used stack still takes its place");
+        }
     }
 }

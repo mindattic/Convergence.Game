@@ -91,8 +91,17 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
    hold two stacks of one item). Uses spent stay spent on every outcome (BIBLE §4.3 stands); an empty stack is gone.
    Selling pays `floor(0.5 x BaseCost x usesLeft / Uses)`, at least 1 (`ItemSellShare` 0.5), as Fire Emblem prices a
    part-used item; inventory overflow auto-sells the same way. Save migration: N owned -> floor(N / Uses) full stacks
-   plus one stack of N mod Uses. `MaxStack` is unread. *Why:* the owner's Fire Emblem rule; a pro-rata price stops
+   plus one stack of N mod Uses. *Why:* the owner's Fire Emblem rule; a pro-rata price stops
    buy-and-resell arbitrage and makes a 1/3 worth a third.
+   *Hand-ins and grants (GG-T3662, owner delegated):* a Bring quest or Request counts and takes whole stacks, most-spent
+   first ("3 potions" = 3 stacks, not 3 uses): one meaning of "an item" everywhere (bag count, shop, rewards), the
+   part-used stack is the one the player is glad to be rid of, and no quest needs uses arithmetic. No shipped quest
+   brings a consumable today, so it costs nothing now; a designer who wants less asks for fewer. Every reward, drop,
+   bought item and Alchemy result arrives as full stacks (`AddItem` adds full stacks; a recipe's `ResultCount` is its
+   stack count, so one brew is one full stack). `MaxStack` caps stacks in the bag, not uses (`Shop.MaxBuy`,
+   `Crafting` room check, overflow auto-sell and Bargains all already count stacks; 99 stacks is far past play). The
+   Sell screen keeps selling most-spent first with no stack picker: the order is stated, a picker is a list UI that
+   belongs with GG-T3663's stack UI, and the owner's sell-back-for-loss rule is already served.
 9. **After the Skill Hex:**
    - **Stats** come only from the class's `BaseStats` + `Growth` + `Milestones` (`Formulas.StatsAtLevel`, already
      live) plus gear. Each class keeps its **Recipe** (moved from `skillhex.json` into `classes.json`), and GG-T3631
