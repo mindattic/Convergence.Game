@@ -248,9 +248,9 @@ namespace Convergence.App
             var hero = State.Units.FirstOrDefault(u => u.IsHero && u.Alive && u.Def.Role == l.FocusRole);
             if (hero == null) return;
             SelectHero(hero.Id);
-            if (l.FocusSlot >= 0 && l.FocusSlot < BarSlots && abilitiesButton != null)
+            if (l.FocusSlot >= 0 && l.FocusSlot < BarSlots && SlotCell(l.FocusSlot) is VisualElement cell)
             {
-                App.StartCoroutine(Tween.Pop(abilitiesButton, 1.15f, 0.4f));
+                App.StartCoroutine(Tween.Pop(cell, 1.15f, 0.4f));
                 App.StartCoroutine(Tween.Pop(board.Units[hero.Id].Root, 1.12f, 0.4f));
             }
         }

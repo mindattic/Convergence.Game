@@ -667,11 +667,12 @@ namespace Convergence.App
             SyncBar();
         }
 
-        /// <summary>A spell became affordable: the Abilities button pops with a bright tick (its dot shows from here on).</summary>
+        /// <summary>A spell became affordable: its slot cell pops with a bright tick (GG-T3552).</summary>
         private IEnumerator SpellReadyAnim(SpellReadyEvent sr)
         {
-            if (sr.UnitId != SelectedHeroId || sr.Slot < 0 || sr.Slot >= BarSlots || abilitiesButton == null) yield break;
-            var v = abilitiesButton;
+            if (sr.UnitId != SelectedHeroId || sr.Slot < 0 || sr.Slot >= BarSlots) yield break;
+            var v = SlotCell(sr.Slot);
+            if (v == null) yield break;
             App.Audio.Sfx("battle.pickup", 0.45f, 1.5f);
             yield return Tween.Pop(v, 1.12f, Timing.Quick);
             v.style.scale = StyleKeyword.Null; // scale belongs to the stylesheet (press / targeting states)

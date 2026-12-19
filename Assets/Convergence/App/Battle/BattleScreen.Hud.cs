@@ -229,8 +229,8 @@ namespace Convergence.App
             SyncAll();
         }
 
-        /// <summary>The action row (named "abilitybar") under the board: Abilities, GUARD (§9.0, GG-T1921; GG-T3503 moved Info
-        /// to the magnifier).</summary>
+        /// <summary>The action row (named "abilitybar") under the board: four ability slot cells, then GUARD (§9.0, GG-T1921;
+        /// GG-T3503 moved Info to the magnifier; GG-T3552 swapped the Abilities cell for the slot cells).</summary>
         private VisualElement abilityBar;
         /// <summary>The host of the party mana bar (GG-T1928): a thin full-width strip above the action row.</summary>
         private VisualElement partyAbilityCurrencyHost;
@@ -300,16 +300,90 @@ namespace Convergence.App
             var bar = abilityBar = Ui.El("row", root);
             bar.name = "abilitybar";
             bar.style.position = Position.Absolute;
-            // GG-T1921 (owner 2026-11-28, §9.0): big thumb buttons share the row evenly, Abilities and GUARD (GG-T3503: Info is
-            // the magnifier now); even
+            // GG-T1921 (owner 2026-11-28, §9.0): big thumb buttons share the row evenly, four ability slots then GUARD
+            // (GG-T3552; GG-T3503: Info is the magnifier now); even
             // gutters on the space scale, and the cells, not the gaps, take a wider stage (POL-C1/C8). Laid out by
             // LayoutAbilityBar.
             bar.style.top = BarTop; bar.style.height = BarHeight; // left/right: ApplyStageLayout (the HUD column)
             bar.style.justifyContent = Justify.FlexStart;
-            BuildAbilitiesCell(bar);
+            BuildSlotCells(bar);
             BuildForfeitTurnForAbilityCurrencyCell(bar);
             BuildMagnifier(mag);
-            if (!BattleConfig.AbilitiesEnabled) abilitiesButton.style.display = strip.style.display = DisplayStyle.None; // GG-T3490
+            // GG-T3490: no mana strip while abilities are off. GG-T3552 decision: the slot cells stay, greyed (their slots
+            // read Locked), so the owner's row layout holds whether abilities are on or off.
+            if (!BattleConfig.AbilitiesEnabled) strip.style.display = DisplayStyle.None;
+        }
+
+        /// <summary>GG-T3552: the action row's ability cells, one per shown move.</summary>
+        private const int SlotCells = 4;
+        /// <summary>The ability slot cells (named "ability0".."ability3"; never "slotN", which automation takes as a bar index).</summary>
+        private readonly VisualElement[] slotCells = new VisualElement[SlotCells];
+        /// <summary>Cell k's bar index for the selected hero (<see cref="SyncSlotCells"/>), or −1 when the cell is empty.</summary>
+        private readonly int[] slotCellBar = { -1, -1, -1, -1 };
+
+        /// <summary>GG-T3552 (owner 2026-12-19, GG-T3501): four icon-only cells ahead of GUARD, each one of the selected hero's
+        /// moves as a <see cref="Ui.AbilitySlot"/> face (no name: the description panel has it, so no words are drawn). A tap
+        /// takes the move through <see cref="OnSlot"/>: a ready move aims, any other is read with the reason.</summary>
+        private void BuildSlotCells(VisualElement bar)
+        {
+            for (int k = 0; k < SlotCells; k++)
+            {
+                int cellIndex = k;
+                var cell = slotCells[k] = HudCell(bar);
+                cell.name = "ability" + k;
+                cell.AddToClassList("ability-slot");
+                Ui.Pressable(cell);
+                var face = Ui.El(null, cell);
+                face.name = "ability-face";
+                face.pickingMode = PickingMode.Ignore;
+                face.style.position = Position.Absolute;
+                face.style.left = face.style.top = face.style.right = face.style.bottom = Space.S0;
+                Ui.AbilitySlot(face);
+                cell.RegisterCallback<ClickEvent>(_ =>
+                {
+                    ExitExamine();
+                    int slot = slotCellBar[cellIndex];
+                    if (slot >= 0) OnSlot(slot);
+                });
+            }
+        }
+
+        /// <summary>The slot cell showing bar slot <paramref name="barIndex"/> of the selected hero, or null.</summary>
+        private VisualElement SlotCell(int barIndex)
+        {
+            if (barIndex < 0) return null;
+            for (int k = 0; k < SlotCells; k++)
+                if (slotCellBar[k] == barIndex) return slotCells[k];
+            return null;
+        }
+
+        /// <summary>Maps cell k to the selected hero's k-th non-empty, non-item bar slot under its unlocked count and fills
+        /// its face; a cell whose move isn't Ready (<see cref="BattleEngine.GetSlotStatus"/>) is greyed.</summary>
+        private void SyncSlotCells()
+        {
+            if (slotCells[0] == null) return;
+            var hero = State.UnitById(SelectedHeroId);
+            int k = 0;
+            if (hero != null)
+                for (int i = 0; i < hero.Bar.Count && i < hero.UnlockedSlots && k < SlotCells; i++)
+                {
+                    if (hero.Bar[i].IsEmpty || hero.Bar[i].IsItem) continue;
+                    var cell = slotCells[k];
+                    slotCellBar[k++] = i;
+                    var status = BattleEngine.GetSlotStatus(State, hero.Id, i);
+                    FillMoveFace(cell.Q("ability-face"), hero, i, status, out var edge);
+                    cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = edge;
+                    cell.style.opacity = status == SlotStatus.Ready ? 1f : 0.4f;
+                }
+            for (; k < SlotCells; k++)
+            {
+                var cell = slotCells[k];
+                slotCellBar[k] = -1;
+                Ui.SetAbilitySlot(cell.Q("ability-face"), null);
+                cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = StyleKeyword.Null;
+                cell.style.opacity = 0.4f;
+            }
+            if (AbilitiesOpen) RenderSheet();
         }
 
         /// <summary>The magnifier glyph's ring and handle, tinted by <see cref="TintMagnifier"/>.</summary>
@@ -386,7 +460,7 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T2403: the one layout of an action-row cell: <paramref name="icon"/> centred in the room above one
-        /// label line, the label centred on the cell's bottom padding, so Abilities, Info and GUARD share a baseline at any
+        /// label line, the label centred on the cell's bottom padding, so every captioned cell shares a baseline at any
         /// type size and no label sits on the rim.</summary>
         private static Label CellFace(VisualElement cell, VisualElement icon, string word)
         {
@@ -573,7 +647,7 @@ namespace Convergence.App
             e.style.borderTopColor = e.style.borderBottomColor = e.style.borderLeftColor = e.style.borderRightColor = c;
         }
 
-        private void SyncBar() { SyncAbilitiesButton(); SyncPartyAbilityCurrency(); }
+        private void SyncBar() { SyncSlotCells(); SyncPartyAbilityCurrency(); }
 
         /// <summary>Fills one move's <see cref="Ui.AbilitySlot"/> face (an Abilities sheet row's or detail page's icon): the
         /// recharge sweep for a skill, the spell's readiness fill (<see cref="SpellFill"/>), an item's stack. Returns whether
@@ -769,7 +843,7 @@ namespace Convergence.App
                 var ask = Ui.Text(AimPrompt(a), "small gold", col);
                 ask.name = "aim-prompt";
                 ask.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
-                // GG-T1921: Cancel goes back to the move's page in the Abilities sheet.
+                // GG-T3552: Cancel drops the aim; the move stays on its slot cell.
                 var back = RowIcon.IconButton(UiText.Get("battle/cancel"), RowKind.Close, CancelByPlayer, "btn--small", col);
                 back.name = "aim-cancel";
                 back.style.alignSelf = Align.FlexStart;

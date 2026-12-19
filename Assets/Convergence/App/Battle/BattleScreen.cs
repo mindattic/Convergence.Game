@@ -325,32 +325,20 @@ namespace Convergence.App
             ShowBanner("");
         }
 
-        /// <summary>Player-facing cancel (the aim or confirm card's Cancel, Back): a soft "never mind" tone, then the Abilities
-        /// sheet reopens at the move's detail page (GG-T1921). Not while the lessons run: their coach marks own the screen.</summary>
+        /// <summary>Player-facing cancel (the aim or confirm card's Cancel, Back): a soft "never mind" tone and the aim drops;
+        /// the move stays on its slot cell in the action row (GG-T3552: no sheet reopens).</summary>
         public void CancelByPlayer()
         {
             if (TargetingSlot < 0) return;
-            int slot = TargetingSlot;
             App.Audio.Sfx("ui.cancel", 0.8f);
             CancelTargeting();
             SyncBar();
             SyncPanel();
-            if (!TutorialActive) OpenAbilities(slot);
         }
 
-        /// <summary>Automation's <c>click name=slotN</c> (GG-T1922): the move on bar slot <paramref name="slot"/> through the
-        /// Abilities sheet, opened at its detail page, then Perform / Cast / Use. A move that can't be committed now is read
-        /// instead, and the move being aimed is cancelled, as a tap of its slot cell always did.</summary>
-        public void TapSlot(int slot)
-        {
-            var hero = State.UnitById(SelectedHeroId);
-            if (hero == null || TargetingSlot == slot || !CanCommand()) { OnSlot(slot); return; }
-            OpenAbilities(slot);
-            var go = sheetVeil?.Q("abilities-commit");
-            if (go != null && go.enabledSelf) { CommitMove(hero, slot); return; }
-            CloseAbilities(false);
-            OnSlot(slot);
-        }
+        /// <summary>Automation's <c>click name=slotN</c> (GG-T1922): a tap of bar slot <paramref name="slot"/>, as its slot cell
+        /// takes it (GG-T3552): a ready move aims, any other is read, and the move being aimed is cancelled.</summary>
+        public void TapSlot(int slot) => OnSlot(slot);
 
         /// <summary>
         /// Lock a pick and ask for confirmation: the area and every unit it would touch light up and the description panel
@@ -663,7 +651,7 @@ namespace Convergence.App
                 if (caster != null && ab != null)
                 {
                     SelectHero(caster.Id);
-                    if (abilitiesButton != null) App.StartCoroutine(Tween.Pop(abilitiesButton, 1.12f, 0.35f));
+                    if (SlotCell(use.Slot) is VisualElement cell) App.StartCoroutine(Tween.Pop(cell, 1.12f, 0.35f));
                     Advise(CommanderLine("skill", PanelCopy(PanelState.HintUse, caster.Name, ab), caster.Name, ab));
                 }
                 return;
