@@ -1,6 +1,24 @@
 {
  "Effects": [
   {
+   "Id": "RedSlash2X.Physical.Major",
+   "Mode": "Once",
+   "Tiles": 1.4,
+   "Extent": 4.36,
+   "Source": "GridGame2026 (owned)",
+   "Path": "Vfx/RedSlash2X",
+   "Duration": 0.9
+  },
+  {
+   "Id": "RedSlash2X.Physical.Ultimate",
+   "Mode": "Once",
+   "Tiles": 2.0,
+   "Extent": 4.36,
+   "Source": "GridGame2026 (owned)",
+   "Path": "Vfx/RedSlash2X",
+   "Duration": 1.4
+  },
+  {
    "Id": "PuffyExplosion.Fire.Minor",
    "Mode": "Once",
    "Tiles": 1.6,
@@ -493,6 +511,14 @@
    "Mode": "Once",
    "Tiles": 1.5,
    "Extent": 8.509,
+   "Source": "GridGame2026 (owned)",
+   "Duration": 1.2
+  },
+  {
+   "Id": "RedSlash2X",
+   "Mode": "Once",
+   "Tiles": 1.5,
+   "Extent": 4.36,
    "Source": "GridGame2026 (owned)",
    "Duration": 1.2
   },

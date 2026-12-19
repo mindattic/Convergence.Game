@@ -31,8 +31,13 @@ namespace Convergence.App
             string classId = src?.Def?.Id;
             string weaponType = src?.WeaponId != null ? App.Content.TryItem(src.WeaponId)?.WeaponType : null;
             string cue = types == null || types.Types.Count == 0 ? "battle.hit" : Audio.HitPrefix + types.ForHit(classId, weaponType, ability, note);
-            return (cue, App.Content.HitFx?.ForHit(types, classId, weaponType, ability, note));
+            return (cue, WeaponHitFx ? App.Content.HitFx?.ForHit(types, classId, weaponType, ability, note) : null);
         }
+
+        /// <summary>GG-T3492: the drawn per-weapon hits (hitfx.json) are switched off for now (owner: they look terrible);
+        /// a physical hit plays the red slash (vfxstyle.json Physical's prefab) again and supporters fly their Projectile.
+        /// The typed hit sounds stay. Flip back to true to bring the drawn hits back; dev devhitfx still plays them.</summary>
+        public static bool WeaponHitFx = false;
 
         /// <summary>Plays <paramref name="p"/> from <paramref name="from"/> onto <paramref name="to"/>. A profile naming a vfx.json
         /// Prefab plays it through the prefab layer at the blow's impact, standing in for the drawn burst; under Reduce

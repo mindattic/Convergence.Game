@@ -409,6 +409,7 @@
       "Target": "Attacker",
       "Range": 1,
       "Label": "Rampage",
+      "Projectile": "RedSlash2X",
       "Motion": "Arc",
       "Sfx": "battle.warcry"
     },
@@ -12190,6 +12191,7 @@
       "Target": "Attacker",
       "Range": 1,
       "Label": "Uppercut",
+      "Projectile": "RedSlash2X",
       "Motion": "Straight",
       "Sfx": "battle.crit"
     },
@@ -15910,6 +15912,7 @@
       "Range": 1,
       "Buff": "empowered",
       "Label": "Press the Attack",
+      "Projectile": "RedSlash2X",
       "Motion": "Straight",
       "Sfx": "battle.warcry"
     },
@@ -16026,6 +16029,7 @@
       "Range": 1,
       "Buff": "empowered",
       "Label": "Press the Attack",
+      "Projectile": "RedSlash2X",
       "Motion": "Straight",
       "Sfx": "battle.warcry"
     },
@@ -26389,6 +26393,7 @@
       "Target": "Attacker",
       "Range": 1,
       "Label": "Gore",
+      "Projectile": "RedSlash2X",
       "Motion": "Arc",
       "Sfx": "battle.crit"
     },
