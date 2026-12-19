@@ -234,12 +234,19 @@ namespace Convergence.Core.Battle
             if (string.IsNullOrEmpty(entry)) return slot;
             if (entry.StartsWith("item:", StringComparison.Ordinal))
             {
-                // "item:<id>" draws charges from the owned count; "item:<id>:<n>" is a preset stack.
+                // "item:<id>" draws charges from the owned count; "item:<id>:<n>" is a preset stack; "item:<id>:<n>:<max>" is
+                // one owned stack with n of max uses left (GG-T3656), spent back to the bag after battle.
                 var parts = entry.Split(':');
                 var item = C.TryItem(parts[1]);
                 if (item == null) return slot;
                 slot.ItemId = item.Id;
-                if (parts.Length >= 3 && int.TryParse(parts[2], out var preset))
+                if (parts.Length >= 4 && int.TryParse(parts[2], out var left) && int.TryParse(parts[3], out var max))
+                {
+                    slot.MaxCharges = Math.Max(1, max);
+                    slot.Charges = slot.StackUses = Math.Max(0, Math.Min(left, slot.MaxCharges));
+                    slot.FromInventory = true;
+                }
+                else if (parts.Length >= 3 && int.TryParse(parts[2], out var preset))
                 {
                     slot.MaxCharges = slot.Charges = preset;
                 }

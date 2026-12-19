@@ -95,6 +95,7 @@ namespace Convergence.Meta
                 spec.ItemCounts = owned;
                 setup.Party.Add(spec);
             }
+            ItemStacks.ForBattle(c, s, setup.Party); // GG-T3656: each item slot fights with one owned stack
             // §25.20 (GG-T1308): each bonded pair of the party's tier, for the pincer damage bonus.
             for (int i = 0; i < s.Party.Count; i++)
                 for (int j = i + 1; j < s.Party.Count; j++)
@@ -213,7 +214,11 @@ namespace Convergence.Meta
             int slotsBefore = Progression.UnlockedSlots(s);
             Bargains.Rotate(s);
 
-            if (!rep.Withdrawn) foreach (var kv in r.ItemsConsumed) s.AddItem(kv.Key, -kv.Value); // GG-T2070: a scripted withdrawal costs nothing
+            if (!rep.Withdrawn) // GG-T2070: a scripted withdrawal costs nothing
+            {
+                ItemStacks.AfterBattle(c, s, battle); // GG-T3656
+                ItemStacks.SpendLoose(c, s, r.ItemsConsumed);
+            }
             foreach (var id in r.Seen) Entry(s, id).Seen = true;
             // GG-T2685 (§34.7, §34.4.3): every hero down at the end takes a true wound, a wipe's included; before the HP lines
             // below so the retreat floor reads the lowered max. A scripted withdrawal costs nothing.

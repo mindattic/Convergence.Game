@@ -42,6 +42,9 @@ namespace Convergence.Core.Battle
         public int MaxCharges;
         /// <summary>True when the stack came from the player's inventory (use also consumes the item).</summary>
         public bool FromInventory;
+        /// <summary>GG-T3656: the uses this owned stack had at battle start ("item:&lt;id&gt;:&lt;n&gt;:&lt;max&gt;"), so the result
+        /// spends it from this to <see cref="Charges"/>; 0 for any other slot.</summary>
+        public int StackUses;
         /// <summary>GG-T3229: a gear move, not a bar slot: the worn pieces that grant <see cref="AbilityId"/> (fixed at setup,
         /// after the bar's <see cref="BattleRunner.MaxSlots"/>); null for a bar slot.</summary>
         public List<string> GrantedBy;

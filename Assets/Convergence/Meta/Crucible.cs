@@ -183,7 +183,8 @@ namespace Convergence.Meta
             int slotsBefore = Progression.UnlockedSlots(s);
             Bargains.Rotate(s);
 
-            foreach (var kv in r.ItemsConsumed) s.AddItem(kv.Key, -kv.Value);
+            ItemStacks.AfterBattle(c, s, battle); // GG-T3656
+            ItemStacks.SpendLoose(c, s, r.ItemsConsumed);
             foreach (var id in r.Seen) BattleFactory.Entry(s, id).Seen = true;
 
             BattleFactory.PayCoins(c, s, rep, r.Coins, "battle", battle.Stage.Id);

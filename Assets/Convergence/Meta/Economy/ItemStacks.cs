@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -68,6 +69,54 @@ namespace Convergence.Meta
             int unit = Shop.SellPrice(i);
             if (unit <= 0 || !i.IsStack || usesLeft >= i.StackSize) return unit;
             return Math.Max(1, (int)((long)unit * Math.Max(0, usesLeft) / i.StackSize));
+        }
+
+        /// <summary>GG-T3656: gives each "item:&lt;id&gt;" slot on the party's bars one owned stack of its own, most-spent first in
+        /// party order ("item:&lt;id&gt;:&lt;uses&gt;:&lt;size&gt;", 0 uses when none is left), so a slot's charges are that stack's uses.</summary>
+        public static void ForBattle(ContentDb c, SaveData s, IEnumerable<HeroSpec> party)
+        {
+            var pools = new Dictionary<string, Queue<int>>(StringComparer.OrdinalIgnoreCase);
+            foreach (var spec in party)
+                for (int i = 0; i < spec.Bar.Count; i++)
+                {
+                    var item = BarItem(c, spec.Bar[i]);
+                    if (item == null) continue;
+                    if (!pools.TryGetValue(item.Id, out var pool)) pools[item.Id] = pool = new Queue<int>(Of(c, s, item.Id));
+                    spec.Bar[i] = $"item:{item.Id}:{(pool.Count > 0 ? pool.Dequeue() : 0)}:{item.StackSize}";
+                }
+        }
+
+        /// <summary>GG-T3656: after a battle, each party hero's owned stack is spent from its start uses to what is left; a
+        /// stack used up leaves the bag and empties that hero's bar slot.</summary>
+        public static void AfterBattle(ContentDb c, SaveData s, BattleState battle)
+        {
+            foreach (var u in battle.Units)
+            {
+                if (!u.IsHero || u.IsGuest || u.IsVisitor || !(s.Hero(u.Def.Id) is HeroSave h)) continue;
+                for (int i = 0; i < u.Bar.Count; i++)
+                {
+                    var slot = u.Bar[i];
+                    if (!slot.IsItem || slot.IsGranted || !slot.FromInventory || slot.StackUses <= 0 || slot.Charges >= slot.StackUses) continue;
+                    if (!Spend(c, s, slot.ItemId, slot.StackUses, Math.Max(0, slot.Charges)) || slot.Charges > 0) continue;
+                    if (i < h.Bar.Count && BarItem(c, h.Bar[i])?.Id == slot.ItemId) h.Bar[i] = null;
+                }
+            }
+        }
+
+        /// <summary>Uses of a non-stack item spent in battle, taken from the bag one by one as before.</summary>
+        public static void SpendLoose(ContentDb c, SaveData s, Dictionary<string, int> consumed)
+        {
+            foreach (var kv in consumed)
+                if (c.TryItem(kv.Key)?.IsStack != true) s.AddItem(kv.Key, -kv.Value);
+        }
+
+        private static ItemDef BarItem(ContentDb c, string entry)
+        {
+            if (entry == null || !entry.StartsWith("item:", StringComparison.Ordinal)) return null;
+            var parts = entry.Split(':');
+            if (parts.Length != 2) return null;
+            var item = c.TryItem(parts[1]);
+            return item != null && item.IsStack ? item : null;
         }
 
         /// <summary>The save migration (fix what is broken): a bag written before stacks held N uses of a consumable, which
