@@ -21107,27 +21107,18 @@
     ],
     "Resistances": {},
     "Abilities": [
-      "quicken",
-      "slow",
-      "war_cry",
-      "silence",
-      "regen",
-      "rejuvenate",
-      "frost",
-      "antidote",
-      "wildchild_howl",
       "wildchild_bramblesnare",
-      "primalpack_challenge",
-      "primalpack_rally",
       "primalpack_denmother",
+      "wildchild_pollen_cloud",
+      "wildchild_stormcall",
       "blood_rage"
     ],
     "DefaultLoadout": [
-      "regen",
-      "primalpack_challenge",
+      "wildchild_bramblesnare",
+      "primalpack_denmother",
       "item:x_potion",
-      "wildchild_howl",
-      "primalpack_denmother"
+      "wildchild_pollen_cloud",
+      "wildchild_stormcall"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -21731,25 +21722,18 @@
     "Resistances": {},
     "Element": "Lightning",
     "Abilities": [
-      "cleave",
-      "war_cry",
-      "mug",
-      "steal",
-      "teleport",
-      "quicken",
-      "ninja_fang",
       "sprint",
-      "shadowstep_fade_step",
-      "shadowstep_smoke_veil",
-      "shadowstep_vanishing_cut",
+      "teleport",
+      "yellowninja_flash_bomb",
+      "yellowninja_thunder_fang",
       "ninja_edge"
     ],
     "DefaultLoadout": [
-      "cleave",
-      "shadowstep_fade_step",
+      "sprint",
+      "teleport",
       "item:x_potion",
-      "ninja_fang",
-      "shadowstep_vanishing_cut"
+      "yellowninja_flash_bomb",
+      "yellowninja_thunder_fang"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -22478,20 +22462,17 @@
     "Resistances": {},
     "Abilities": [
       "ranged_quickshot",
-      "ranged_calledshot",
-      "ranged_suppressingfire",
-      "hex_shot",
-      "marksman_execution_shot",
-      "skirmisher_retreat_shot",
       "pinning_shot",
+      "hexsniper_hex_round",
+      "marksman_execution_shot",
       "bloodlust"
     ],
     "DefaultLoadout": [
       "ranged_quickshot",
-      "hex_shot",
+      "pinning_shot",
       "item:x_potion",
-      "marksman_execution_shot",
-      "ranged_suppressingfire"
+      "hexsniper_hex_round",
+      "marksman_execution_shot"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -22611,22 +22592,18 @@
     ],
     "Resistances": {},
     "Abilities": [
-      "ranged_quickshot",
-      "ranged_calledshot",
-      "ranged_suppressingfire",
+      "grappling_hook",
       "hex_shot",
       "trapper_pitfall_volley",
       "trapper_snare_net",
-      "grappling_hook",
-      "pinning_shot",
       "keep_away"
     ],
     "DefaultLoadout": [
-      "ranged_quickshot",
+      "grappling_hook",
       "hex_shot",
       "item:x_potion",
-      "trapper_snare_net",
-      "trapper_pitfall_volley"
+      "trapper_pitfall_volley",
+      "trapper_snare_net"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -22746,21 +22723,18 @@
     ],
     "Resistances": {},
     "Abilities": [
-      "ranged_quickshot",
-      "ranged_calledshot",
-      "ranged_suppressingfire",
-      "hex_shot",
-      "hexstalker_flare_shot",
       "skirmisher_retreat_shot",
-      "pinning_shot",
+      "ranged_suppressingfire",
+      "hexstalker_flare_shot",
+      "hexstalker_dawn_arrow",
       "blur"
     ],
     "DefaultLoadout": [
-      "ranged_quickshot",
+      "skirmisher_retreat_shot",
       "ranged_suppressingfire",
       "item:x_potion",
       "hexstalker_flare_shot",
-      "ranged_calledshot"
+      "hexstalker_dawn_arrow"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -23052,21 +23026,19 @@
     ],
     "Resistances": {},
     "Abilities": [
-      "tame",
       "wildchild_howl",
-      "primalpack_challenge",
-      "regen",
-      "quicken",
-      "antidote",
+      "monstertamer_venom_fang",
+      "monstertamer_shadow_hound",
+      "tame",
       "pack_leader",
       "beast_sense"
     ],
     "DefaultLoadout": [
-      "tame",
       "wildchild_howl",
+      "monstertamer_venom_fang",
       "item:x_potion",
-      "regen",
-      "primalpack_challenge"
+      "monstertamer_shadow_hound",
+      "tame"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -23182,19 +23154,18 @@
     ],
     "Resistances": {},
     "Abilities": [
-      "cleave",
       "druidbrawler_rootbreaker",
-      "primalpack_challenge",
-      "tempoweave_stumble",
-      "wildchild_howl",
+      "druidbrawler_spore_slam",
+      "druidbrawler_barkskin",
+      "druidbrawler_sun_fist",
       "blood_rage"
     ],
     "DefaultLoadout": [
-      "cleave",
       "druidbrawler_rootbreaker",
+      "druidbrawler_spore_slam",
       "item:x_potion",
-      "primalpack_challenge",
-      "tempoweave_stumble"
+      "druidbrawler_barkskin",
+      "druidbrawler_sun_fist"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -23322,27 +23293,19 @@
     ],
     "Resistances": {},
     "Abilities": [
-      "heal",
-      "mass_heal",
-      "antidote",
       "regen",
-      "rejuvenate",
-      "silence",
-      "quicken",
-      "sleep",
       "herald_lifegift",
-      "skirmishmenders_guardiansrush",
-      "skirmishmenders_flowingcurrent",
-      "skirmishmenders_coveringwithdrawal",
+      "herald_dazzle",
+      "herald_clarion",
       "inner_calm",
       "mending_touch"
     ],
     "DefaultLoadout": [
-      "heal",
-      "skirmishmenders_guardiansrush",
-      "item:x_potion",
+      "regen",
       "herald_lifegift",
-      "skirmishmenders_coveringwithdrawal"
+      "item:x_potion",
+      "herald_dazzle",
+      "herald_clarion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -23458,27 +23421,18 @@
     ],
     "Resistances": {},
     "Abilities": [
-      "quicken",
-      "slow",
-      "war_cry",
-      "silence",
-      "regen",
-      "rejuvenate",
-      "antidote",
-      "disrupt",
-      "tactician_countermarch",
-      "echo_encore",
-      "tempoweave_shortcut",
-      "tempoweave_stumble",
       "tempoweave_swap",
+      "slow",
+      "tactician_smoke_signal",
+      "tactician_countermarch",
       "keep_away"
     ],
     "DefaultLoadout": [
-      "quicken",
-      "tempoweave_stumble",
+      "tempoweave_swap",
+      "slow",
       "item:x_potion",
-      "tactician_countermarch",
-      "tempoweave_swap"
+      "tactician_smoke_signal",
+      "tactician_countermarch"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -29304,23 +29258,18 @@
     ],
     "Resistances": {},
     "Abilities": [
-      "taunt",
-      "shield_bash",
-      "shove",
-      "antidote",
       "warden_stand_guard",
       "warden_reveille",
-      "warden_lantern",
       "warden_anchorstance",
-      "aegisguard_hands_of_mercy",
+      "warden_lantern",
       "warden_full_light",
       "warden_last_watch"
     ],
     "DefaultLoadout": [
-      "taunt",
+      "warden_stand_guard",
       "warden_reveille",
       "item:x_potion",
-      "warden_stand_guard",
+      "warden_anchorstance",
       "warden_lantern"
     ],
     "DropTable": null,
