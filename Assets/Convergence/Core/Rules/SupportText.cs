@@ -56,11 +56,20 @@ namespace Convergence.Core.Rules
             }
         }
 
-        /// <summary>The few words a cut-in float carries after the label ("+20% Crit", "Fireball", "Poisoned 50%").</summary>
-        public static string Short(ContentDb c, SupportEffect e, float amount, string abilityId = null, string buffId = null)
+        /// <summary>The few words a cut-in float carries after the label ("+20% Crit", "Fireball", "Poisoned 50%").
+        /// GG-T3266: a lent passive (<paramref name="passiveId"/>, <see cref="SupportActionEvent.PassiveId"/>) floats its own
+        /// Prose line (<see cref="PassiveText.Short"/>, "Cheer! +15 Hit"); the four passive-only effects (ExtraStrike,
+        /// Accuracy, Hone, Sunder) read the catalogue passive that uses them when no id is given.</summary>
+        public static string Short(ContentDb c, SupportEffect e, float amount, string abilityId = null, string buffId = null, string passiveId = null)
         {
+            if (!string.IsNullOrEmpty(passiveId)) return PassiveText.Short(c, passiveId, amount);
             switch (e)
             {
+                case SupportEffect.ExtraStrike:
+                case SupportEffect.Accuracy:
+                case SupportEffect.Hone:
+                case SupportEffect.Sunder:
+                    return PassiveText.ByEffect(c, e) is PassiveDef p ? PassiveText.Short(c, p.Id, amount) : null;
                 case SupportEffect.Crit: return $"+{RulesText.Pct(amount)} Crit";
                 case SupportEffect.Cast: return c?.TryAbility(abilityId)?.Name ?? "Spell";
                 case SupportEffect.Status: return BuffName(c, buffId);

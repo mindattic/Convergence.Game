@@ -76,6 +76,7 @@ namespace Convergence.App
             // GG-T298: what this hero does when it joins a pincer as a supporter.
             var support = GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, C.Class(h.ClassId).Support), "kit-text gold", barW);
             support.name = "abilities-support";
+            PassiveChips.Row(C, C.Class(h.ClassId), barW, "abilities-passives"); // GG-T3266: the passives it lends, chips with tap-tips
             Ui.Para(UiText.Get("abilities/bar-hint"), barW, "dim");
             var tools = Ui.Actions(barW);
             var left = RowIcon.IconButton(UiText.Get("abilities/move-left"), RowKind.Back, () => { var r = Abilities.Swap(C, S, h, slot, slot - 1); if (r.Ok) slot--; Done(r); }, "btn--small", tools);

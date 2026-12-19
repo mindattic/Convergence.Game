@@ -49,6 +49,7 @@ namespace Convergence.App
             Ui.RoleBadge(Ui.RoleOf(h, def), stats).style.alignSelf = Align.FlexStart;
             Ui.Para(Ui.RoleBlurb(Ui.RoleOf(h, def)), stats, "dim");
             GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, def.Support), "kit-text gold", stats).name = "hero-support"; // GG-T298
+            PassiveChips.Row(C, def, stats, "hero-passives"); // GG-T3266: what it lends a pincer attacker, chips with tap-tips
             var hpLine = RowIcon.Line("stat-hp", stats);
             Ui.Heading(UiText.Get("hero/hp", ("n", hp), ("max", u.MaxHp)), hpLine);
             // GG-T2748 (§34.7): a wounded hero's HP carries a "−20%" pip and the bar a dark end segment; either explains on tap.

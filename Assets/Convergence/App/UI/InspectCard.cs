@@ -476,6 +476,8 @@ namespace Convergence.App
                 var sup = GlossaryText.Create(SupportText.Describe(GameApp.I?.Content, PincerDetector.SupportOf(u), named: !u.IsHero), "t-caption", body, false);
                 sup.name = "inspect-support";
                 sup.style.marginTop = Space.S8;
+                // GG-T3266: what the hero lends as a supporter, one chip per passive, each with its tap-tip.
+                if (u.IsHero) PassiveChips.Row(GameApp.I?.Content, u.Def, body, "inspect-passives");
             }
             if (u.Wanderer && u.IsHero) TrustSection(body, u); // GG-T342: its trust gauge
             else if (u.IsIndependent) TameSection(body, u); // GG-T303: who it is now, and its bond
@@ -578,6 +580,22 @@ namespace Convergence.App
         {
             if (e == null) return;
             Tap(anchor, b => Term(b, e));
+        }
+
+        /// <summary>GG-T3266 (epic GG-T3238 decision 16): a supporter passive's card, opened by its chip's tap-tip: the name,
+        /// the glossary's [Passive] headword as its kind, the rule sentence (<see cref="PassiveText.Describe"/>) and what it
+        /// counters (<c>ui:passive/&lt;id&gt;/tip</c>). All words from Prose.</summary>
+        public static bool Passive(VisualElement body, PassiveDef p)
+        {
+            if (p == null) return false;
+            var db = GameApp.I?.Content;
+            var head = Header(body, null, PassiveText.Name(db, p.Id), db?.TryTerm("passive")?.Term, Palette.Term);
+            head.parent.style.marginBottom = Space.S8;
+            GlossaryText.Create(PassiveText.Describe(db, p), "t-body", body, false).name = "passive-rule";
+            var tip = Line(body, PassiveText.Tip(db, p.Id), "t-caption", Palette.TextDim);
+            tip.name = "passive-tip";
+            tip.style.marginTop = Space.S8;
+            return true;
         }
 
         /// <summary>The term card: headword, what kind of word it is, its definition and, for a link, the live numbers.</summary>
