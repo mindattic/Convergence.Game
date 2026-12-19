@@ -24,6 +24,7 @@ launch flag), so `tools/scenario.py` opens rooms without touching the device's D
 | `lab:empty` | GG-T3348 | The bare frame: a seeded board whose tiles flash on a tap, the dial panel, the readouts. Each new room starts as a copy. |
 | `lab:turn` | GG-T3351 | 3 heroes vs 3 foes under either arm (Today / Momentum): taps and seconds per party turn, latency, the Momentum dials. See [Turn Lab](#turn-lab). |
 | `lab:hit` | GG-T3349 | Hit feel: a hero pair, a fire-weak, an Agile and a plated dummy; buttons fire a pincer, a multi-hit, a weak hit, a resisted hit, a pip strip, a wall break and a kill. See [Hit Lab](#hit-lab). |
+| `lab:cast` | GG-T3633 | The cast cinematic prototype: the board tips back in 3D and the caster and its targets rise as holograms. See [Cast Lab](#cast-lab). |
 
 Planned: Grid Lab (GG-T3381) and Reveal Lab
 (GG-T3405). To add a room, subclass `LabRoom` and add one line to `LabRooms.Rooms`.
@@ -183,6 +184,53 @@ side wall (`UnitView.SetWalls`) stands under the Fighter.
 | `hit.gain.<kind>` | Presentation | 0 to 2 (0.05) | `HitFeel.<Kind>Gain` 1 | Gain on each kind's sound (the kill gain also drives the death cry). |
 
 App EditMode `HitFeelTests` cover the dials' shipped values, their reach and the kind order.
+
+## Cast Lab
+
+    python tools/scenario.py lab:cast
+
+A prototype (owner 2026-12-19: "casting tips the board flat, and the affected characters spawn as holographs out of
+their actor tiles"). It is off in battles unless the `cast.cinematic` dial is 1, and every part of it can come out.
+
+- **What plays.** When a skill, spell or item resolves, the whole board tips back in real 3D and rolls a little. The
+  caster and every unit it touched rise out of their tiles as standing holograms. Each hologram is the unit's own
+  portrait, tinted toward the ability's colour, with scanlines, a thin-film band like ShardCrystal's and a bright seam
+  at the rise line. The effect plays on them: a flash, sparkles drifting up each target, motes swirling round the
+  caster and, in the lab, the number. Then the holograms sink and the board tips back. It runs about 1.8 s at the
+  shipped dials, and a tap anywhere skips it.
+- **How (`App/Battle/CastCinematic.cs`, `Resources/Shaders/CastHologram.shader`).** The board is UI Toolkit, so at the
+  end of a frame the screen is captured into a texture (`ScreenCapture.CaptureScreenshotIntoRenderTexture`). The
+  board's rectangle of that capture goes on a quad in a small 3D rig far off on layer 27. A perspective camera
+  (30 degree FOV) frames the quad exactly where the board sits on screen, so the first frame matches the live board.
+  The quad then rotates about its horizontal axis. Each hologram is a camera-facing billboard whose feet stay on its
+  tile's 3D point on the tipped plane. The camera renders into a screen-sized texture, which one overlay element shows
+  over the whole panel while the real board is hidden. The overlay also holds the numbers and sparkles, placed at the
+  figures' projected points. This tips the whole board, tiles and tokens together, without rebuilding the board in 3D.
+  The cost is that the tipped board is a still picture of the frame before the cast, which is right for a beat that
+  pauses play.
+- **Pillars.** It plays inside the battle's playback coroutine, like the caster cut-in, so the battle waits on it like
+  any other beat. A tap skips it, and automation (`Tween.Instant`) never sees it. Under Reduce Motion there is no tip
+  and no rise: the holograms fade in flat over their tiles for the beat, then fade out.
+- **The room.** A Cleric, a Red Mage, a Fighter and a wolf face two frogs. The buttons play Heal (the Cleric heals the
+  wolf, +20, the owner's sketch), Fire (the Mage hits both frogs), Rally (a Fighter skill on itself and the wolf) and
+  Potion (an item on the Fighter). A board tap replays the selected cast. The room always plays the cinematic. Its
+  readout says whether battles play it too.
+- **In a battle.** Turn `cast.cinematic` to 1 in any room's dial panel, then play a battle (for example
+  `python tools/scenario.py lab:turn` and Play). Every skill, spell and item then plays it before its usual effect.
+  In battle there is no number on the holograms yet, because the heal and damage numbers come later in the event
+  stream and still play after the board tips back.
+- **Words.** The cinematic shows no words. The room's buttons and readout are dev text, English only, and never ship.
+
+| Dial | Kind | Range (step) | Shipped | Drives |
+| --- | --- | --- | --- | --- |
+| `cast.cinematic` | Presentation | 0 to 1 (1) | `CastCinematic.Enabled` 0 | 1 plays the cinematic on every skill, spell and item in battle. |
+| `cast.tip` | Presentation | 0 to 80 (1) | `CastCinematic.TipDegrees` 58 | Degrees the board tips back from facing the player. |
+| `cast.hold` | Presentation | 0.2 to 2 (0.05) | `CastCinematic.HoldSeconds` 0.7 | Seconds the effect holds on the holograms before the board tips back. |
+
+**Taking it out.** Delete `App/Battle/CastCinematic.cs`, `App/Dev/Lab/CastLabRoom.cs`,
+`Resources/Shaders/CastHologram.shader` and their `.meta` files. Then remove the one `CastCinematic.On` line in
+`BattleScreen.AbilityAnim` (`App/Battle/BattleScreen.Playback.Spells.cs`), the `["cast"]` line in `LabRooms.Rooms`,
+the three `cast.*` dials in `FeelDials.All`, and this section.
 
 ## Ticking "tuned in lab, owner signed off"
 

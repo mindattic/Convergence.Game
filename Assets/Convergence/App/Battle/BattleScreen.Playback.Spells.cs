@@ -336,6 +336,7 @@ namespace Convergence.App
             if (a != null && caster != null && a.Kind == AbilityKind.Spell && CutInsEnabled && !ReduceMotion) yield return CasterSlide(caster, a.Name);
             board.ClearMarks();
             Color c = a == null ? Palette.White : a.BaseHeal > 0 ? Palette.Good : Palette.Element(a.DamageType);
+            if (CastCinematic.On && caster != null && a != null && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive) yield return CastCinematic.Play(board, CastCinematic.Figures(board, caster, ar.Targets.Select(State.UnitById), c), ReduceMotion); // GG-T3633 prototype
             foreach (var t in ar.Tiles) board.Mark(t, c, 0.22f);
             var targets = ar.Targets.Select(State.UnitById).Where(u => u != null).ToList();
             EndGhost(ar.CasterId, ar.AbilityId);

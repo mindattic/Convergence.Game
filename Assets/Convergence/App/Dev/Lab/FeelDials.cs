@@ -158,6 +158,13 @@ namespace Convergence.App.Dev
             HitGain(HitFeelKind.PipStrip, "Gain: pip strip", "HitFeel.PipStripGain", "each stud's clink as a plate wall is stripped"),
             HitGain(HitFeelKind.WallBreak, "Gain: wall break", "HitFeel.WallBreakGain", "the crash of a plate wall breaking"),
             HitGain(HitFeelKind.Kill, "Gain: kill", "HitFeel.KillGain", "the killing blow's sound and the death cry"),
+            // GG-T3633: the cast cinematic prototype (lab:cast), off in battle unless cast.cinematic is 1.
+            Presentation(CastCinematic.OnDial, "Cast cinematic", "CastCinematic.Enabled", CastCinematic.Enabled, 0f, 1f, 1f,
+                "1 = every skill, spell and item in battle tips the board back in 3D and stands the caster and its targets up as holograms (prototype). 0 = off, as shipped."),
+            Presentation(CastCinematic.TipDial, "Cast tip", "CastCinematic.TipDegrees", CastCinematic.TipDegrees, 0f, 80f, 1f,
+                "Degrees the board tips back from facing the player during the cast cinematic."),
+            Presentation(CastCinematic.HoldDial, "Cast hold", "CastCinematic.HoldSeconds", CastCinematic.HoldSeconds, 0.2f, 2f, 0.05f,
+                "Seconds the cast cinematic's effect holds on the standing holograms before the board tips back."),
         };
 
         private static FeelDial HitStop(HitFeelKind k, string label, string constant, string what) =>
