@@ -311,10 +311,8 @@ namespace Convergence.App
             BuildSlotCells(bar);
             BuildForfeitTurnForAbilityCurrencyCell(bar);
             BuildMagnifier(mag);
-            // GG-T3490: no mana strip while abilities are off. GG-T3552 decision: the slot cells stay, greyed (their slots
-            // read Locked), so the owner's row layout holds whether abilities are on or off.
-            // GG-T3629: nor while the team bar is off (the resource rework); switched off, not deleted.
-            if (!BattleConfig.AbilitiesEnabled || !BattleConfig.AbilityCurrencyEnabled) strip.style.display = DisplayStyle.None;
+            // GG-T3629: no mana strip while the team bar is off (the resource rework); switched off, not deleted.
+            if (!BattleConfig.AbilityCurrencyEnabled) strip.style.display = DisplayStyle.None;
             // GG-T3629: skills recharge on the battle clock, so their rings move between events.
             bar.schedule.Execute(TickSlotRecharge).Every(100);
         }

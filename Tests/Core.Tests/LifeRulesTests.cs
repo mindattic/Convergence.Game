@@ -14,28 +14,24 @@ namespace Convergence.Tests
     /// <summary>
     /// GG-T3627 (BIBLE §3.0, docs/design/RESOURCE_REWORK.md): with the team bar off (shipped) skills recharge over battle time
     /// from half, spells cost their caster's Life and need a cost under current Life, Life comes back from pincers, hits taken,
-    /// passives and Focus, and a spell never returns more Life to its party than it cost. Abilities are forced on here
-    /// (GG-T3490 ships them off) so the rules are checked as GG-T3524 will play them.
+    /// passives and Focus, and a spell never returns more Life to its party than it cost.
     /// The suite plays with the bar on (TestAssemblySetup), so this fixture turns it off and runs alone.
     /// </summary>
     [NonParallelizable]
     public class LifeRulesTests
     {
-        private bool abilities, bar;
+        private bool bar;
 
         [SetUp]
         public void RulesOn()
         {
-            abilities = BattleConfig.AbilitiesEnabled;
             bar = BattleConfig.AbilityCurrencyEnabled;
-            BattleConfig.AbilitiesEnabled = true;
             BattleConfig.AbilityCurrencyEnabled = false;
         }
 
         [TearDown]
         public void Restore()
         {
-            BattleConfig.AbilitiesEnabled = abilities;
             BattleConfig.AbilityCurrencyEnabled = bar;
         }
 

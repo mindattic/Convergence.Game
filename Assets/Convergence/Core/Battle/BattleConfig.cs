@@ -18,11 +18,6 @@ namespace Convergence.Core.Battle
         /// </summary>
         public static bool DiagonalSlipEnabled = true;
 
-        /// <summary>GG-T3490 (owner 2026-12-18, "concentrate on just using pincer attacks"): while false no ability is used or
-        /// triggered by anyone (hero slots, items, foe casts and charges, trigger casts, boss-phase casts) and the battle HUD
-        /// hides the Abilities cell and the party mana strip; pincers are the way to fight. Set true to bring abilities back.</summary>
-        public static bool AbilitiesEnabled = false;
-
         // ── The resource rework (GG-T3627, BIBLE §3.0, docs/design/RESOURCE_REWORK.md) ─────────────────
         /// <summary>RESOURCE_REWORK decision 4: false (shipped) switches the team bar off: the party pool neither fills nor
         /// spends, ActionEconomy.SharedBar and the GG-T3493 whole-bar check are not read, and the Life rules (<see cref="LifeRules"/>)

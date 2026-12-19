@@ -7,23 +7,10 @@ namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T3607 (owner 2026-12-19, GG-T3520): any of the 4 loadout cells can hold an item stack. A tap uses one from the stack,
-    /// the cell greys at 0 (OutOfCharges), and an item works while <see cref="BattleConfig.AbilitiesEnabled"/> is off
-    /// (GG-T3490), so a potion works before GG-T3524 turns abilities on.
+    /// the cell greys at 0 (OutOfCharges).
     /// </summary>
     public class BarItemSlotTests
     {
-        private bool abilities;
-
-        [SetUp]
-        public void AbilitiesOff()
-        {
-            abilities = BattleConfig.AbilitiesEnabled;
-            BattleConfig.AbilitiesEnabled = false;
-        }
-
-        [TearDown]
-        public void Restore() => BattleConfig.AbilitiesEnabled = abilities;
-
         private static (BattleState s, Unit c) Board(int charges)
         {
             var (s, _) = Battle(Mini(), Stage(("wolf", 0, 0)), ("knight", 5, 7), ("cleric", 4, 7));
@@ -33,7 +20,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void An_item_stack_in_a_loadout_slot_is_ready_with_abilities_off()
+        public void An_item_stack_in_a_loadout_slot_is_ready()
         {
             var (s, c) = Board(2);
             Assert.That(BattleEngine.GetSlotStatus(s, c.Id, 3), Is.EqualTo(SlotStatus.Ready));
@@ -55,7 +42,7 @@ namespace Convergence.Tests
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = c.Id, Slot = 3, Target = c.Pos });
             Assert.That(ev.OfType<ItemUsedEvent>().Single().ChargesLeft, Is.EqualTo(1));
             Assert.That(c.Bar[3].Charges, Is.EqualTo(1));
-            Assert.That(c.Hp, Is.GreaterThan(1), "the potion heals with abilities off");
+            Assert.That(c.Hp, Is.GreaterThan(1), "the potion heals");
         }
 
         [Test]

@@ -184,11 +184,9 @@ namespace Convergence.Core.Battle
             CheckEnd();
         }
 
-        /// <summary>The dispatcher (§6): per target, cleanse → fire×wet/frozen → steal → damage → blind roll → heal → hasten → buff.
-        /// GG-T3607: an <paramref name="item"/> resolves even with <see cref="BattleConfig.AbilitiesEnabled"/> off.</summary>
+        /// <summary>The dispatcher (§6): per target, cleanse → fire×wet/frozen → steal → damage → blind roll → heal → hasten → buff.</summary>
         private void ResolveAbility(Unit caster, AbilityDef a, Coord anchor, Unit pickedUnit, bool item = false)
         {
-            if (!BattleConfig.AbilitiesEnabled && !item) return;
             a = a.ForCaster(caster?.Def); // GG-T1134: a ninja move lands in its caster's element, with that element's rider
             // GG-T3627: a spell moves Life, it doesn't make it: what it returns to its own party is capped at what it cost.
             int outerLeft = spellRestoreLeft; Team outerTeam = spellRestoreTeam;

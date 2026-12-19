@@ -16,22 +16,19 @@ namespace Convergence.Tests
     /// </summary>
     public class WholeBarCastTests
     {
-        private bool wholeBar, abilities;
+        private bool wholeBar;
 
         [SetUp]
         public void WholeBarOn()
         {
             wholeBar = BattleConfig.AbilityCostsWholeBar;
-            abilities = BattleConfig.AbilitiesEnabled;
             BattleConfig.AbilityCostsWholeBar = true;
-            BattleConfig.AbilitiesEnabled = true;
         }
 
         [TearDown]
         public void Restore()
         {
             BattleConfig.AbilityCostsWholeBar = wholeBar;
-            BattleConfig.AbilitiesEnabled = abilities;
         }
 
         /// <summary>Mini content plus Weaken Armor, content-priced at 1 segment.</summary>

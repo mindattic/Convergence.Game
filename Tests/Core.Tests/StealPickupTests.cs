@@ -15,21 +15,18 @@ namespace Convergence.Tests
     [NonParallelizable]
     public class StealPickupTests
     {
-        private bool abilities, bar;
+        private bool bar;
 
         [SetUp]
         public void RulesOn()
         {
-            abilities = BattleConfig.AbilitiesEnabled;
             bar = BattleConfig.AbilityCurrencyEnabled;
-            BattleConfig.AbilitiesEnabled = true;
             BattleConfig.AbilityCurrencyEnabled = false;
         }
 
         [TearDown]
         public void Restore()
         {
-            BattleConfig.AbilitiesEnabled = abilities;
             BattleConfig.AbilityCurrencyEnabled = bar;
         }
 

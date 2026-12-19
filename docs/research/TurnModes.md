@@ -203,9 +203,9 @@ It plays the fixed stages with seeds 1-30, both bots, difficulty 5 and 10, in bo
 `table.md` and `ab-<date>.md` into `artifacts/turn-modes/<date>-ab/`. `--table artifacts/turn-modes/<date>-ab`
 re-prints it. The run is the owner's, one soak at a time; the A/B report task (GG-T3345) fills this table in.
 
-**Awaiting the owner's run** (not run as of 2026-12-19). Abilities are off since GG-T3490 (`BattleConfig.AbilitiesEnabled
-= false`), so both arms would play the same pincer-only battles: run the baseline and the A/B with abilities on, and
-record the flag in the run notes ([TURN_MODES.md](../TURN_MODES.md#the-ab-today-vs-momentum-gg-t3344)).
+**Awaiting the owner's run** (not run as of 2026-12-19). Abilities are on again since GG-T3524 (`AbilitiesEnabled` removed), but the
+shipped team bar is off and Momentum prices only the bar: run the baseline and the A/B with `AbilityCurrencyEnabled = true`
+and record it in the run notes ([TURN_MODES.md](../TURN_MODES.md#the-ab-today-vs-momentum-gg-t3344)).
 
 | band | smart 5 | casual 5 | smart 10 | casual 10 | verdict |
 |---|---|---|---|---|---|

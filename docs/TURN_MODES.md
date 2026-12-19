@@ -103,11 +103,10 @@ python tools/turn_modes.py --table artifacts/turn-modes/<date>-ab       # re-pri
 
 A band that fails because HeroBot plays Momentum badly is the bot's weakness, not a verdict (decision 5).
 
-**Before the owner runs it: abilities are switched off.** Since GG-T3490 (2026-12-18) `BattleConfig.AbilitiesEnabled`
-is `false`, and the soaks read the same flag: no hero, item, foe or trigger ability is used. Momentum changes only when
-abilities can be used, so with the flag off both arms play the same pincer-only battles. Band (a) would fail at 0 uses
-in both arms, and (b), (c) and (d) would compare two identical arms. Run the baseline and the A/B only with
-`AbilitiesEnabled = true` (on a local build or a soak override), and note the flag's value in the run notes.
+**Abilities are on again (GG-T3524, 2026-12-19).** GG-T3490 had switched them off with `BattleConfig.AbilitiesEnabled`
+(2026-12-18), which made both arms play the same pincer-only battles; that flag is removed. Note that the shipped game
+now plays with the team bar off (`AbilityCurrencyEnabled = false`, BIBLE §3.0), and Momentum prices only the team bar,
+so the A/B needs `AbilityCurrencyEnabled = true` (the test suite's setting) to compare anything; note its value in the run notes.
 
 ### Verdict (GG-T3345)
 

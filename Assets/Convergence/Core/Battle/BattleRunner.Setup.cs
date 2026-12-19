@@ -253,8 +253,8 @@ namespace Convergence.Core.Battle
                 else
                 {
                     counts.TryGetValue(item.Id, out var owned);
-                    slot.MaxCharges = item.MaxStack;
-                    slot.Charges = Math.Min(owned, item.MaxStack);
+                    slot.MaxCharges = item.StackSize;
+                    slot.Charges = Math.Min(owned, item.StackSize);
                     slot.FromInventory = true;
                     // Two slots of the same item split the owned stack rather than duplicating it.
                     counts[item.Id] = Math.Max(0, owned - slot.Charges);

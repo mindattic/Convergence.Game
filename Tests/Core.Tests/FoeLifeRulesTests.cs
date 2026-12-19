@@ -17,21 +17,18 @@ namespace Convergence.Tests
     [NonParallelizable] // turns the team bar off, which the rest of the suite plays with on (TestAssemblySetup)
     public class FoeLifeRulesTests
     {
-        private bool abilities, bar;
+        private bool bar;
 
         [SetUp]
         public void RulesOn()
         {
-            abilities = BattleConfig.AbilitiesEnabled;
             bar = BattleConfig.AbilityCurrencyEnabled;
-            BattleConfig.AbilitiesEnabled = true;
             BattleConfig.AbilityCurrencyEnabled = false;
         }
 
         [TearDown]
         public void Restore()
         {
-            BattleConfig.AbilitiesEnabled = abilities;
             BattleConfig.AbilityCurrencyEnabled = bar;
         }
 
