@@ -141,6 +141,22 @@ def words(text):
 
 
 _PROPER = None
+_ITEM_ICONS = None
+
+
+def is_chrome(src):
+    """A frame or wash picture (CHROME), never an item's own icon: mat-essence-shadow-00 names a Shadow Aura, not a drop
+    shadow (GG-T3556, the Alchemist row's ICO-M1 false positive)."""
+    global _ITEM_ICONS
+    if not src or not CHROME.search(src):
+        return False
+    if _ITEM_ICONS is None:
+        path = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "items.json")
+        try:
+            _ITEM_ICONS = {i["Id"].replace("_", "-").lower() + "-00" for i in json.load(open(path, encoding="utf-8")) if i.get("Id")}
+        except (OSError, ValueError):
+            _ITEM_ICONS = set()
+    return src.lower() not in _ITEM_ICONS
 
 
 def proper_names():
@@ -263,7 +279,7 @@ def audit_screen(name, s, device_icons):
     icons = []
     if s.get("icons") is not None:
         for ic in s["icons"]:
-            if CHROME.search(ic.get("src") or ""):
+            if is_chrome(ic.get("src")):
                 continue
             label = clean(ic.get("label"))
             hits = []
@@ -273,8 +289,8 @@ def audit_screen(name, s, device_icons):
             icons.append({"src": ic["src"], "label": label, "size": [ic.get("w"), ic.get("h")], "rules": hits})
         groups = collections.defaultdict(list)
         for c in s.get("controls") or []:
-            has = c.get("icon") or (c.get("own") and not c.get("label") and not CHROME.search(c["own"]))
-            if has and c.get("icon") and CHROME.search(c["icon"]):
+            has = c.get("icon") or (c.get("own") and not c.get("label") and not is_chrome(c["own"]))
+            if has and c.get("icon") and is_chrome(c["icon"]):
                 has = False
             groups[c.get("cls") or ""].append((c, bool(has)))
         for cls, members in groups.items():
