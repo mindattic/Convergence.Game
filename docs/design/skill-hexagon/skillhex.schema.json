@@ -9,7 +9,7 @@
   "properties": {
     "$schema": { "type": "string" },
     "Version": { "type": "integer", "minimum": 1, "description": "Bumped whenever a change needs a save migration (moved or removed nodes)." },
-    "Radius": { "type": "integer", "minimum": 2, "description": "Lattice radius N in axial coordinates: every point with |Q|, |R| and |Q+R| at most N exists. N=16 gives 817 points." },
+    "Radius": { "type": "integer", "minimum": 2, "description": "Lattice radius N in axial coordinates: every point with |Q|, |R| and |Q+R| at most N exists. N=19 gives 1141 points." },
     "Stats": {
       "type": "array", "minItems": 6, "maxItems": 6,
       "description": "The six identity stats, clockwise from the top corner.",

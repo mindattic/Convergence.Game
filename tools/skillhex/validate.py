@@ -21,7 +21,8 @@ Checks (see docs/design/skill-hexagon/PLAN.md):
     - each Start path is on the lattice, connected through lattice adjacency, and holds its Signature's node
     - warnings: a Signature that another class also has in its Abilities or DefaultLoadout, and a Signature
       node more than --max-sig-distance lattice steps (default 1) from its hero's spot (the stat-hexagon
-      spot of its Recipe, placed the way app.js does it, snapped to the nearest lattice point)
+      spot of its Recipe, placed the way app.js does it on the radius-HERO_RADIUS core, snapped to the nearest
+      lattice point)
 
 Prints a summary and the Open slot gap list grouped by wedge. Exits 1 when any error is found.
 Standard library only, plus jsonschema when available.
@@ -42,6 +43,9 @@ DIRS = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]
 RECIPE_POINTS = 4
 MAX_SIG_DISTANCE = 1
 BOARD_R = 520  # app.js: hexagon radius in pixels; only ratios matter here
+# Hero Recipe spots are laid out on the radius-16 core the heroes were placed on. The board grew outward by
+# rings of Open slots for roster capacity (GG-T3581), which moves no hero, so spots do not follow Radius.
+HERO_RADIUS = 16
 
 
 def load_json(path, what):
@@ -244,6 +248,8 @@ def check_signatures(doc, heroes, classes, points, placed, stats, max_dist, rep)
     n = doc.get('Radius')
     spots = hero_spots(heroes, stats) if isinstance(n, int) and n >= 2 else {}
     pix = {p: pixel(*p, n) for p in points} if spots else {}
+    core = min(1.0, HERO_RADIUS / n) if spots else 1.0
+    spots = {k: (x * core, y * core) for k, (x, y) in spots.items()}
     for h in heroes:
         sig, cls = h.get('Signature'), h.get('Class')
         if not sig:

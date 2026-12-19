@@ -17,7 +17,7 @@ namespace Convergence.Core.Content
         [JsonProperty("$schema")] public string Schema;
         /// <summary>Bumped whenever a change needs a save migration (moved or removed nodes).</summary>
         public int Version;
-        /// <summary>Lattice radius N: every point with |Q|, |R| and |Q+R| at most N exists (N=16 gives 817 points).</summary>
+        /// <summary>Lattice radius N: every point with |Q|, |R| and |Q+R| at most N exists (N=19 gives 1141 points).</summary>
         public int Radius;
         /// <summary>The six identity stats, clockwise from the top corner.</summary>
         public List<SkillHexStatDef> Stats = new List<SkillHexStatDef>();

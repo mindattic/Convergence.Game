@@ -1761,3 +1761,15 @@ Freeable nodes: [2, 11] at batch 4 (raider only, `raider_plunder`); [-12, 3]
 72) if the 17 retired nodes on Placed Start paths are freed by trimming those paths, which the
 four-unique validator (GG-T3519) wants anyway since a hero owns every ability on its Start path.
 The ring itself is a follow-up to GG-T3580; batch 3 (GG-T3514) waits for it.
+
+**Grown (GG-T3581, 2026-12-19): three rings, radius 19 (1141 points: 762 Passive, 256 Ability, 123 Open).** Decided under the owner's delegation: two rings plus trimming was the first choice, but two rings alone leave batch 5.7 7 short, and of the 17 retired nodes on Placed Start paths most also sit on paths of heroes whose batch is not applied yet, so trimming frees too few now and needs path reroutes; it is split into its own task. `capacity.py` after the growth:
+
+| Batch | New actives | Usable slots | Far routes (> 6 Passive steps) | Short |
+|---|---|---|---|---|
+| 5.3 | 19 | 108 | 8 | 0 |
+| 5.4 | 22 | 90 | 5 | 0 |
+| 5.5 | 20 | 73 | 7 | 0 |
+| 5.6 | 17 | 56 | 5 | 0 |
+| 5.7 | 14 | 43 | 4 | 0 |
+
+Ring passives copy their inward neighbour's Stats (a corner whose inward neighbour is a slot copies the next Passive point inward). Hero Recipe spots stay on the radius-16 core (`validate.py` `HERO_RADIUS`), so no Signature distance warning moved; no placed ability changes `HomeStat` at the new radius.
