@@ -2419,7 +2419,7 @@
  {
   "Id": "charge_slime_glob",
   "Name": "Vomit Glob",
-  "Description": "Lobs a [glob] of itself onto a free tile near the party. Left alone for 8 seconds it hatches into a slime a level below; a hero who steps on it squishes it for a little {AbilityCurrency} charge, and fire burns it away.",
+  "Description": "Lobs a [glob] of itself onto a free tile near the party. Left alone for 8 seconds it hatches into a slime a level below; a hero who steps on it squishes it and gets a little Life back, and fire burns it away.",
   "Kind": "Skill",
   "Cost": 0,
   "CastTime": 0.0,
@@ -9022,8 +9022,8 @@
  },
  {
   "Id": "charge_aether_siphon",
-  "Name": "{AbilityCurrency} Siphon",
-  "Description": "Charges, then draws the Aura out of one hero: 4 Arcane, and the party bar loses 100 {AbilityCurrency}. Spend it before it lands, or [Stagger] it.",
+  "Name": "Aether Siphon",
+  "Description": "Charges, then draws the life out of one hero: 4 Arcane, and it takes a tenth of that hero's max Life into itself (never their last). Spend that Life on spells before it lands, or [Stagger] it.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,

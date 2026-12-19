@@ -443,7 +443,7 @@ namespace Convergence.Core.Battle
                 if (a.Tame > 0f && t.Alive && !friend) TryTame(caster, t, a); // the Tame effect (GG-T303), last: it changes sides
             }
 
-            if (a.DrainsAbilityCurrency100s > 0 && targets.Exists(t => t.IsHero && t.Team != caster.Team)) DrainAbilityCurrency(caster, a);
+            if (a.DrainsAbilityCurrency100s > 0 && targets.Find(t => t.IsHero && t.Team != caster.Team) is Unit drained) DrainAbilityCurrency(caster, a, drained);
             if (a.LifeCost > 0f && !LifeRules.CostsLife(a) && caster.Alive && !S.IsOver) GiveEssence(caster, a); // GG-T3627: a spell paid at cast start
             // GG-T337: Aether Pour (the Sister's since the Aetherist hero was retired, GG-T570) pours aether in — a mana grant riding a heal lands once it has reached someone.
             if (a.PoursAbilityCurrency && !S.IsOver) GrantAbilityCurrency100s(a.GrantsAbilityCurrency100s, caster.Id, "aether");
@@ -543,13 +543,27 @@ namespace Convergence.Core.Battle
 
         /// <summary>GG-T332 (§14.15): a foe's siphon that touched a hero draws up to <see cref="AbilityDef.DrainsAbilityCurrency100s"/>
         /// hundreds of points out of the party's mana — the Bulwark's aether pack is a portable Still. Under the party pool (§3.1.0) it takes
-        /// N x <see cref="BattleConfig.AbilityCurrencyPointsPerCost"/> points from the pool, floored at 0. Spend them first, or interrupt it.</summary>
-        private void DrainAbilityCurrency(Unit caster, AbilityDef a)
+        /// N x <see cref="BattleConfig.AbilityCurrencyPointsPerCost"/> points from the pool, floored at 0. Spend them first, or interrupt it.
+        /// GG-T3654: with the Life rules on it draws <see cref="LifeRules.SiphonLife"/> out of <paramref name="hero"/> into the caster.</summary>
+        private void DrainAbilityCurrency(Unit caster, AbilityDef a, Unit hero)
         {
             if (S.IsOver || caster.Team != Team.Enemy) return;
             int n = a.DrainsAbilityCurrency100s;
+            if (LifeRules.On) { DrainLife(caster, a, hero, n); return; }
             if (n <= 0 || !GainAbilityCurrency(-n * BattleConfig.AbilityCurrencyPointsPerCost, caster.Id, "siphon", e => e.AbilityCurrency100s = n)) { Callout("no-mana-to-take", caster.Id); return; }
             Callout("siphoned", caster.Id, ("mana", n * BattleConfig.AbilityCurrencyPointsPerCost));
+        }
+
+        /// <summary>GG-T3654: the siphon's Life draw. A price, not a blow (no attacker triggers, no Life back for a hit taken), and
+        /// never the hero's last Life, so a hero who spent Life on spells first loses less; the foe heals by what it took.</summary>
+        private void DrainLife(Unit caster, AbilityDef a, Unit hero, int n)
+        {
+            if (hero == null || !hero.Alive || !hero.IsHero || !caster.Alive) return;
+            int take = Math.Min(LifeRules.SiphonLife(hero, n), hero.Hp - 1);
+            if (take <= 0) return;
+            hero.Hp -= take;
+            Emit(new DamagedEvent { TargetId = hero.Id, SourceId = caster.Id, Amount = take, Hit = HitKind.Normal, Type = a.DamageType, HpAfter = hero.Hp, Note = a.Name });
+            Heal(caster, take, caster);
         }
 
         /// <summary>Movers an ability may shove about: one-tile, living, not a snake segment or remains.</summary>
@@ -736,7 +750,7 @@ namespace Convergence.Core.Battle
         /// it, OnDodge answers), the spell's damage, its buff, and the Bulwark's mana siphon when any blow landed.</summary>
         private void TrampleVictims(Unit caster, AbilityDef a, List<Unit> victims)
         {
-            bool landed = false;
+            Unit landed = null;
             foreach (var v in victims)
             {
                 if (!v.Alive) continue;
@@ -753,7 +767,7 @@ namespace Convergence.Core.Battle
                 int dmg = roll.Damage + (roll.Hit == HitKind.Miss ? 0 : Formulas.SpellDamage(a, v, false));
                 int hpBefore = v.Hp;
                 Damage(v, dmg, caster, roll.Hit, a.DamageType);
-                if (roll.Hit != HitKind.Miss) { landed = true; SkillWound(caster, a, v, hpBefore); } // GG-T2686 (§34.7.1)
+                if (roll.Hit != HitKind.Miss) { if (landed == null || (v.IsHero && !landed.IsHero)) landed = v; SkillWound(caster, a, v, hpBefore); } // GG-T2686 (§34.7.1)
                 if (roll.Hit == HitKind.Miss && v.Alive && Triggers.Foes(v, caster))
                     Fire(TriggerOn.OnDodge, v, new TriggerContext { Attacker = caster, Type = a.DamageType });
                 var buff = C.TryBuff(a.ApplyBuff);
@@ -762,7 +776,7 @@ namespace Convergence.Core.Battle
                 // Heavy ("Too heavy!") and Floating (crosses a hole), so a direct charge no longer just damages.
                 if (a.Pull > 0 && v.Alive && v != caster && roll.Hit != HitKind.Miss) Pull(caster, v, a.Pull);
             }
-            if (landed && a.DrainsAbilityCurrency100s > 0) DrainAbilityCurrency(caster, a); // GG-T332: the Bulwark's siphon
+            if (landed != null && a.DrainsAbilityCurrency100s > 0) DrainAbilityCurrency(caster, a, landed); // GG-T332: the Bulwark's siphon
         }
 
         /// <summary>GG-T934 (§14.23): a line charge runs into the wall at <paramref name="at"/>: "Blocked!", and the wall
