@@ -104,6 +104,43 @@ namespace Convergence.Core.Content
                 }
         }
 
+        /// <summary>The Skill/Spell actives every hero class in play owns (GG-T3496, docs/ABILITY_ROSTER.md rule 1).</summary>
+        internal const int HeroActives = 4;
+
+        /// <summary>
+        /// GG-T3519 (epic GG-T3496): every hero class in play has exactly <see cref="HeroActives"/> Skill/Spell actives in
+        /// <see cref="ClassDef.Abilities"/> (its Passive/Reactive entries are not counted), no active is on two hero classes,
+        /// and its <see cref="ClassDef.DefaultLoadout"/> is those actives plus exactly one <c>item:</c> slot. Enemy classes
+        /// (and the monsters tamed from them) are exempt, as are cut classes (<see cref="ClassDef.IsCut"/>): a cut class is
+        /// out of play and its saves become its CutInto hero, the same scope as the GG-T3260 passive rule. An id that is not
+        /// in abilities.json or items.json is reported by <see cref="Validate"/>, so a kit or loadout holding one is not
+        /// counted here again (one root cause, one problem).
+        /// </summary>
+        internal static void ValidateActives(ContentDb db, List<string> p)
+        {
+            var owner = new Dictionary<string, string>();
+            foreach (var c in db.Classes.Values)
+            {
+                if (c.Team != Team.Hero || c.IsCut) continue;
+                if (c.Abilities.Any(id => id == null || !db.Abilities.ContainsKey(id))) continue;
+                var actives = c.Abilities.Where(id => db.Abilities[id].Kind == AbilityKind.Skill || db.Abilities[id].Kind == AbilityKind.Spell).ToList();
+                if (actives.Count != HeroActives)
+                    p.Add($"class {c.Id}: a hero class has exactly {HeroActives} Skill/Spell actives, has {actives.Count} ({string.Join(", ", actives)}) (GG-T3519)");
+                foreach (var id in actives.Distinct())
+                {
+                    if (owner.TryGetValue(id, out var first)) p.Add($"class {c.Id}: active {id} is also on hero class {first}; an active belongs to one hero (GG-T3519)");
+                    else owner[id] = c.Id;
+                }
+                var slots = c.DefaultLoadout;
+                if (slots.Any(s => s == null || (s.StartsWith("item:") ? !db.Items.ContainsKey(s.Substring(5)) : !db.Abilities.ContainsKey(s)))) continue;
+                var loadoutActives = slots.Where(s => !s.StartsWith("item:")).ToList();
+                int items = slots.Count - loadoutActives.Count;
+                bool same = loadoutActives.Count == actives.Count && new HashSet<string>(loadoutActives).SetEquals(actives);
+                if (!same || items != 1)
+                    p.Add($"class {c.Id}: DefaultLoadout is its {HeroActives} actives and exactly one item: slot, has [{string.Join(", ", slots)}] (GG-T3519)");
+            }
+        }
+
         /// <summary>
         /// The checks every <see cref="SupportDef"/> gets (§1.2.3), a class's own or a Duo's (GG-T1310): it must be playable
         /// (GG-T187), the widened effects stay in their sane ranges (GG-T298), and the generated "As a Supporter" sentence

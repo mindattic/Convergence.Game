@@ -210,6 +210,7 @@ namespace Convergence.Core.Content
             ClassValidator.ValidateSupports(db, p);
             BountyValidator.Validate(db, p);
             ClassValidator.ValidateRoster(db, p);
+            ClassValidator.ValidateActives(db, p); // GG-T3519: 4 unique actives per hero
             EnchantValidator.Validate(db, p);
             DialogueValidator.Validate(db, portraitExists, p);
             ArmorSetValidator.Validate(db, p);

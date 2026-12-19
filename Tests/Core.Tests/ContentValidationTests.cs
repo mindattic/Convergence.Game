@@ -20,6 +20,9 @@ namespace Convergence.Tests
 
             db.Abilities["slash"] = new AbilityDef { Id = "slash", Name = "Slash", Kind = AbilityKind.Skill };
             db.Abilities["bolt"] = new AbilityDef { Id = "bolt", Name = "Bolt", Kind = AbilityKind.Spell, ApplyBuff = "burning" };
+            // GG-T3519: a hero class has exactly four Skill/Spell actives of its own, so the knight gets two more.
+            db.Abilities["parry"] = new AbilityDef { Id = "parry", Name = "Parry", Kind = AbilityKind.Skill };
+            db.Abilities["rally"] = new AbilityDef { Id = "rally", Name = "Rally", Kind = AbilityKind.Skill };
 
             db.Items["potion"] = new ItemDef { Id = "potion", Name = "Potion", Type = ItemType.Consumable };
             db.Items["ore"] = new ItemDef { Id = "ore", Name = "Ore", Type = ItemType.CraftingMaterial };
@@ -69,8 +72,8 @@ namespace Convergence.Tests
                 Role = "Tank",
                 Thumbnail = new Thumbnail(), Figure = new Figure(),
                 DropTable = "knightdrop",
-                Abilities = { "slash" },
-                DefaultLoadout = { "slash", "item:potion" },
+                Abilities = { "slash", "bolt", "parry", "rally" },
+                DefaultLoadout = { "slash", "bolt", "item:potion", "parry", "rally" },
             };
 
             db.Stages["s1"] = new StageDef
@@ -319,6 +322,50 @@ namespace Convergence.Tests
             Assert.That(ContentLoader.Validate(db), Has.None.Contains("class goblin: a hero class lends"));
             db.Classes["knight"].Passives.Add("purify");
             Assert.That(ContentLoader.Validate(db), Has.None.Contains("a hero class lends"));
+        }
+
+        /// <summary>GG-T3519 (epic GG-T3496): every hero class in play has exactly four Skill/Spell actives, no active is on
+        /// two hero classes, and its DefaultLoadout is those four plus one item slot; the shipped roster passes, and the
+        /// validator reports a fifth active, a shared active and a bad loadout, but not an enemy's kit.</summary>
+        [Test]
+        public void Every_hero_class_has_four_unique_actives()
+        {
+            var heroes = TestKit.Real.Classes.Values.Where(c => c.Team == Team.Hero && !c.IsCut).ToList();
+            Assert.That(heroes, Has.Count.EqualTo(70));
+            var mine = ContentLoader.Validate(TestKit.Real).Where(x => x.Contains("GG-T3519")).ToList();
+            Assert.That(mine, Is.Empty, string.Join("\n", mine));
+
+            var five = ValidDb();
+            five.Abilities["lunge"] = new AbilityDef { Id = "lunge", Name = "Lunge", Kind = AbilityKind.Skill };
+            five.Classes["knight"].Abilities.Add("lunge");
+            five.Classes["knight"].DefaultLoadout.Add("lunge");
+            Assert.That(OneProblem(five), Does.Contain("class knight: a hero class has exactly 4 Skill/Spell actives, has 5"));
+
+            var passive = ValidDb();
+            passive.Abilities["guard_up"] = new AbilityDef { Id = "guard_up", Name = "Guard Up", Kind = AbilityKind.Passive };
+            passive.Classes["knight"].Abilities.Add("guard_up");
+            Assert.That(ContentLoader.Validate(passive), Has.None.Contains("GG-T3519"), "a Passive after the four actives is not counted");
+
+            var shared = ValidDb();
+            shared.Classes["squire"] = new ClassDef
+            {
+                Id = "squire", Name = "Squire", Team = Team.Hero, Acquire = Acquire.Starter, Role = "Striker",
+                Thumbnail = new Thumbnail(), Figure = new Figure(),
+                Abilities = { "slash", "bolt", "parry", "rally" },
+                DefaultLoadout = { "slash", "bolt", "item:potion", "parry", "rally" },
+            };
+            var sp = ContentLoader.Validate(shared);
+            Assert.That(sp, Has.Some.Contains("active slash is also on hero class"));
+            Assert.That(sp.Where(x => x.Contains("is also on hero class")), Has.Exactly(4).Items);
+            Assert.That(sp.Where(x => x.Contains("is also on hero class")), Has.All.Contains("knight").And.All.Contains("squire"));
+
+            var loadout = ValidDb();
+            loadout.Classes["knight"].DefaultLoadout.Remove("item:potion");
+            Assert.That(OneProblem(loadout), Does.Contain("class knight: DefaultLoadout is its 4 actives and exactly one item: slot"));
+
+            var enemy = ValidDb();
+            enemy.Classes["goblin"].Abilities.Add("slash");
+            Assert.That(ContentLoader.Validate(enemy), Has.None.Contains("GG-T3519"), "enemy kits are exempt and may share a hero's active");
         }
 
         [TestCase("blackninja", "grant_extra_attack")]
