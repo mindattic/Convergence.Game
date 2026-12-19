@@ -18,20 +18,23 @@ namespace Convergence.Meta
     }
 
     /// <summary>The Bestiary's knowledge tiers (§25.11, GG-T290): the more of an enemy the party defeats, the more it
-    /// learns. Seen gives its name and description; then Speed, then HP and every base stat, then its elemental
-    /// weaknesses and resistances, and last its abilities and how it picks targets.</summary>
+    /// learns. Seen gives its name and description; the first defeat of its kind reveals its elemental weaknesses and
+    /// resistances (GG-T3497: the lesson a player needs first, e.g. amphibians are weak to Lightning); then Speed, then
+    /// HP and every base stat, and last its abilities and how it picks targets. Tiers are computed from
+    /// <see cref="BestiaryEntry.Defeated"/>, never stored, so an older save that already felled a kind knows its
+    /// weaknesses on load (it learned them at 6 defeats before GG-T3497).</summary>
     public static class BestiaryKnowledge
     {
-        public const int None = 0, Description = 1, Speed = 2, Stats = 3, Elements = 4, Abilities = 5;
-        public const int DefeatsForSpeed = 1, DefeatsForStats = 3, DefeatsForElements = 6, DefeatsForAbilities = 10;
+        public const int None = 0, Description = 1, Elements = 2, Speed = 3, Stats = 4, Abilities = 5;
+        public const int DefeatsForElements = 1, DefeatsForSpeed = 2, DefeatsForStats = 3, DefeatsForAbilities = 10;
 
         /// <summary>The highest tier <paramref name="e"/> has reached. A pre-GG-T290 Scanned entry counts as at least Stats.</summary>
         public static int Tier(BestiaryEntry e)
         {
             if (e == null) return None;
             int d = Math.Max(0, e.Defeated);
-            int t = d >= DefeatsForAbilities ? Abilities : d >= DefeatsForElements ? Elements : d >= DefeatsForStats ? Stats
-                : d >= DefeatsForSpeed ? Speed : e.Seen ? Description : None;
+            int t = d >= DefeatsForAbilities ? Abilities : d >= DefeatsForStats ? Stats : d >= DefeatsForSpeed ? Speed
+                : d >= DefeatsForElements ? Elements : e.Seen ? Description : None;
             if (e.Scanned && t < Stats) t = Stats;
             return t;
         }
@@ -42,15 +45,25 @@ namespace Convergence.Meta
         public static bool Knows(BestiaryEntry e, int tier) => Tier(e) >= tier;
         public static bool Knows(SaveData s, string classId, int tier) => Tier(s, classId) >= tier;
 
+        /// <summary>GG-T3497: whether the party has learned this kind's elemental weaknesses and resistances (one defeat of
+        /// it). Info mode (GG-T3506) and the inspect cards gate the element chips on this.</summary>
+        public static bool KnowsWeaknesses(BestiaryEntry e) => Knows(e, Elements);
+        public static bool KnowsWeaknesses(SaveData s, string classId) => Knows(s, classId, Elements);
+
+        /// <summary>As <see cref="KnowsWeaknesses(SaveData, string)"/>, but a class that always shows its resistances
+        /// (<see cref="ClassDef.RevealResistances"/>) counts as known before any defeat.</summary>
+        public static bool KnowsWeaknesses(SaveData s, ClassDef d) =>
+            d != null && (d.RevealResistances || KnowsWeaknesses(s, d.Id));
+
         /// <summary>The defeat count that unlocks <paramref name="tier"/> (0 for Description and below).</summary>
         public static int DefeatsFor(int tier) =>
-            tier >= Abilities ? DefeatsForAbilities : tier == Elements ? DefeatsForElements : tier == Stats ? DefeatsForStats : tier == Speed ? DefeatsForSpeed : 0;
+            tier >= Abilities ? DefeatsForAbilities : tier == Stats ? DefeatsForStats : tier == Speed ? DefeatsForSpeed : tier == Elements ? DefeatsForElements : 0;
 
         /// <summary>The next tier still to learn, or -1 when everything is known.</summary>
         public static int NextTier(BestiaryEntry e)
         {
             int t = Tier(e);
-            return t >= Abilities ? -1 : Math.Max(Speed, t + 1);
+            return t >= Abilities ? -1 : Math.Max(Elements, t + 1);
         }
 
         /// <summary>Defeats still needed for the next tier (0 when everything is known).</summary>

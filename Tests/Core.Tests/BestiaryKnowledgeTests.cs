@@ -20,12 +20,10 @@ namespace Convergence.Tests
             Assert.That(BestiaryKnowledge.Tier(null), Is.EqualTo(BestiaryKnowledge.None));
             Assert.That(BestiaryKnowledge.Tier(E(0, seen: false)), Is.EqualTo(BestiaryKnowledge.None));
             Assert.That(BestiaryKnowledge.Tier(E(0)), Is.EqualTo(BestiaryKnowledge.Description));
-            Assert.That(BestiaryKnowledge.Tier(E(1)), Is.EqualTo(BestiaryKnowledge.Speed));
+            Assert.That(BestiaryKnowledge.Tier(E(1)), Is.EqualTo(BestiaryKnowledge.Elements));
             Assert.That(BestiaryKnowledge.Tier(E(2)), Is.EqualTo(BestiaryKnowledge.Speed));
             Assert.That(BestiaryKnowledge.Tier(E(3)), Is.EqualTo(BestiaryKnowledge.Stats));
-            Assert.That(BestiaryKnowledge.Tier(E(5)), Is.EqualTo(BestiaryKnowledge.Stats));
-            Assert.That(BestiaryKnowledge.Tier(E(6)), Is.EqualTo(BestiaryKnowledge.Elements));
-            Assert.That(BestiaryKnowledge.Tier(E(9)), Is.EqualTo(BestiaryKnowledge.Elements));
+            Assert.That(BestiaryKnowledge.Tier(E(9)), Is.EqualTo(BestiaryKnowledge.Stats));
             Assert.That(BestiaryKnowledge.Tier(E(10)), Is.EqualTo(BestiaryKnowledge.Abilities));
             Assert.That(BestiaryKnowledge.Tier(E(250)), Is.EqualTo(BestiaryKnowledge.Abilities));
         }
@@ -33,21 +31,29 @@ namespace Convergence.Tests
         [Test]
         public void Thresholds_are_the_named_constants()
         {
-            Assert.That(BestiaryKnowledge.DefeatsForSpeed, Is.EqualTo(1));
+            Assert.That(BestiaryKnowledge.DefeatsForElements, Is.EqualTo(1));
+            Assert.That(BestiaryKnowledge.DefeatsForSpeed, Is.EqualTo(2));
             Assert.That(BestiaryKnowledge.DefeatsForStats, Is.EqualTo(3));
-            Assert.That(BestiaryKnowledge.DefeatsForElements, Is.EqualTo(6));
             Assert.That(BestiaryKnowledge.DefeatsForAbilities, Is.EqualTo(10));
+            // The ladder order the screens compare against: each later tier implies the earlier ones.
+            Assert.That(BestiaryKnowledge.Description, Is.LessThan(BestiaryKnowledge.Elements));
+            Assert.That(BestiaryKnowledge.Elements, Is.LessThan(BestiaryKnowledge.Speed));
+            Assert.That(BestiaryKnowledge.Speed, Is.LessThan(BestiaryKnowledge.Stats));
+            Assert.That(BestiaryKnowledge.Stats, Is.LessThan(BestiaryKnowledge.Abilities));
         }
 
         [Test]
         public void DefeatsToNext_counts_down_to_each_tier_and_stops_at_the_last()
         {
             Assert.That(BestiaryKnowledge.DefeatsToNext(E(0)), Is.EqualTo(1));
-            Assert.That(BestiaryKnowledge.DefeatsToNext(E(1)), Is.EqualTo(2));
-            Assert.That(BestiaryKnowledge.DefeatsToNext(E(4)), Is.EqualTo(2));
+            Assert.That(BestiaryKnowledge.DefeatsToNext(E(1)), Is.EqualTo(1));
+            Assert.That(BestiaryKnowledge.DefeatsToNext(E(2)), Is.EqualTo(1));
+            Assert.That(BestiaryKnowledge.DefeatsToNext(E(4)), Is.EqualTo(6));
             Assert.That(BestiaryKnowledge.DefeatsToNext(E(7)), Is.EqualTo(3));
             Assert.That(BestiaryKnowledge.DefeatsToNext(E(10)), Is.EqualTo(0));
-            Assert.That(BestiaryKnowledge.Hint(TestKit.Real, E(1)), Is.EqualTo("Defeat 2 more to learn its HP and stats."));
+            Assert.That(BestiaryKnowledge.Hint(TestKit.Real, E(0)), Is.EqualTo("Defeat 1 more to learn its weaknesses."));
+            Assert.That(BestiaryKnowledge.Hint(TestKit.Real, E(1)), Is.EqualTo("Defeat 1 more to learn its speed."));
+            Assert.That(BestiaryKnowledge.Hint(TestKit.Real, E(2)), Is.EqualTo("Defeat 1 more to learn its HP and stats."));
             Assert.That(BestiaryKnowledge.Hint(TestKit.Real, E(10)), Is.Null);
         }
 
@@ -56,9 +62,53 @@ namespace Convergence.Tests
         {
             Assert.That(BestiaryKnowledge.Tier(E(0, scanned: true)), Is.EqualTo(BestiaryKnowledge.Stats));
             Assert.That(BestiaryKnowledge.Tier(E(1, scanned: true)), Is.EqualTo(BestiaryKnowledge.Stats));
-            Assert.That(BestiaryKnowledge.Tier(E(7, scanned: true)), Is.EqualTo(BestiaryKnowledge.Elements));
-            // Next to learn after a scanned Stats tier is Elements, at 6 defeats.
-            Assert.That(BestiaryKnowledge.DefeatsToNext(E(0, scanned: true)), Is.EqualTo(6));
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(E(0, scanned: true)), Is.True, "the stats tier sits above elements");
+            // Next to learn after a scanned Stats tier is Abilities, at 10 defeats.
+            Assert.That(BestiaryKnowledge.DefeatsToNext(E(0, scanned: true)), Is.EqualTo(10));
+        }
+
+        [Test]
+        public void The_first_defeat_reveals_weaknesses()
+        {
+            // GG-T3497: one kill of a kind teaches its elements, e.g. that amphibians are weak to Lightning.
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses((BestiaryEntry)null), Is.False);
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(E(0)), Is.False, "seen is not enough");
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(E(1)), Is.True);
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(E(1, seen: false)), Is.True, "a kill counts even without a Seen flag");
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(E(250)), Is.True);
+
+            var s = new SaveData();
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, "slime00"), Is.False);
+            s.Bestiary["slime00"] = E(0);
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, "slime00"), Is.False);
+            s.Bestiary["slime00"].Defeated += 1;
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, "slime00"), Is.True);
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, (string)null), Is.False);
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses((SaveData)null, "slime00"), Is.False);
+        }
+
+        [Test]
+        public void KnowsWeaknesses_by_class_honours_RevealResistances()
+        {
+            var s = new SaveData();
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, new ClassDef { Id = "slime00" }), Is.False);
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, new ClassDef { Id = "slime00", RevealResistances = true }), Is.True);
+            s.Bestiary["slime00"] = E(1);
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, new ClassDef { Id = "slime00" }), Is.True);
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(s, (ClassDef)null), Is.False);
+        }
+
+        [Test]
+        public void An_older_save_that_already_felled_a_kind_knows_its_weaknesses_after_sync()
+        {
+            // Before GG-T3497 elements took 6 defeats; the tier is computed from Defeated, so the old save just reads higher.
+            var s = new SaveData();
+            s.Bestiary["slime00"] = E(2);
+            s.Bestiary["wolf00"] = E(0);
+            var back = SaveSync.Sync(s);
+            Assert.That(back.Bestiary["slime00"].Defeated, Is.EqualTo(2));
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(back, "slime00"), Is.True);
+            Assert.That(BestiaryKnowledge.KnowsWeaknesses(back, "wolf00"), Is.False);
         }
 
         [Test]
@@ -69,7 +119,8 @@ namespace Convergence.Tests
             Assert.That(BestiaryKnowledge.Tier(s, "slime00"), Is.EqualTo(BestiaryKnowledge.Stats));
             Assert.That(BestiaryKnowledge.Tier(s, "nobody"), Is.EqualTo(BestiaryKnowledge.None));
             Assert.That(BestiaryKnowledge.Knows(s, "slime00", BestiaryKnowledge.Speed), Is.True);
-            Assert.That(BestiaryKnowledge.Knows(s, "slime00", BestiaryKnowledge.Elements), Is.False);
+            Assert.That(BestiaryKnowledge.Knows(s, "slime00", BestiaryKnowledge.Elements), Is.True);
+            Assert.That(BestiaryKnowledge.Knows(s, "slime00", BestiaryKnowledge.Abilities), Is.False);
         }
 
         [Test]

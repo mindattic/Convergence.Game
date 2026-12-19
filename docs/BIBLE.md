@@ -5825,12 +5825,13 @@ Some countries treat a paid loot box as gambling, so a paid random item is not s
 | Tier | Needs | Reveals |
 |---|---|---|
 | Seen | spawned once | name, description, lore, drops |
-| Speed | **1** defeat | SPD |
+| Elements | **1** defeat | elemental weaknesses and resistances ("Immune to Poison · weak to Fire (×1.5)", `ElementLine`) |
+| Speed | **2** defeats | SPD |
 | Stats | **3** defeats | HP at Lv 1 and every base stat |
-| Elements | **6** defeats | elemental weaknesses and resistances ("Immune to Poison · weak to Fire (×1.5)", `ElementLine`) |
 | Abilities | **10** defeats | its abilities (as chips — hold one to read it), kit traits, brain and targeting personality |
 
-- A locked row reads **"???"**, and a hint under the detail names the next one: **"Defeat N more to learn …"** (its speed / its HP and stats / its weaknesses / its abilities; `BestiaryKnowledge.Hint`).
+- **Amended 2026-12-19 (owner, GG-T3497, epic GG-T3499):** the **first defeat** of a kind reveals its weaknesses and resistances (was 6 defeats, after Speed and Stats), so the party learns e.g. that amphibians are weak to Lightning from one kill; Speed moved from 1 to 2 defeats so each early kill still teaches something. Tier constants are reordered (`Elements` now sits under `Speed`); tiers are computed from `Defeated`, never stored, so an older save that already felled a kind knows its weaknesses on load, no migration needed. `BestiaryKnowledge.KnowsWeaknesses(entry | save, classId | save, ClassDef)` is the one query for "are its element chips shown" (the `ClassDef` overload also honours `RevealResistances`); Info mode (GG-T3506) gates on it. The Bestiary page lists the elements row first.
+- A locked row reads **"???"**, and a hint under the detail names the next one: **"Defeat N more to learn …"** (its weaknesses / its speed / its HP and stats / its abilities; `BestiaryKnowledge.Hint`).
 - **One rule everywhere:** the battle actor panel ([§9](#9-the-hud)) and the hold-to-inspect card read the same tier, so a foe shows in battle exactly what the Bestiary knows.
 - **Scan is gone:** the ability, `IsScan`, `ScannedEvent`, the battle report's scanned list, the bot's scan score and its VFX. Save migration drops Scan from every hero's Known list and bar; class kits swapped it out (healers → Quicken, supports → Silence, tanks → Cleave). The `Scanned` flag itself was deleted 2026-12-15 (GG-T3036).
 - *(Tests: `BestiaryKnowledgeTests` — `Tier_follows_the_defeat_thresholds`, `Thresholds_are_the_named_constants`, `DefeatsToNext_counts_down_to_each_tier_and_stops_at_the_last`, `Element_line_reads_the_class_multipliers`, `Migration_drops_the_retired_scan_from_known_and_the_bar`, `No_content_references_scan`.)*

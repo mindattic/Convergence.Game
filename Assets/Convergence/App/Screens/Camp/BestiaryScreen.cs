@@ -138,7 +138,7 @@ namespace Convergence.App
         }
 
         /// <summary>The detail panel (§25.11, GG-T290): name and description once Seen, then each knowledge row in the order
-        /// defeats unlock it — Speed, HP and stats, elements, abilities — with a locked row reading "???" and a hint
+        /// defeats unlock it — elements (first defeat, GG-T3497), Speed, HP and stats, abilities — with a locked row reading "???" and a hint
         /// naming how many more defeats the next one takes.</summary>
         private void Show(VisualElement w, ClassDef d, BestiaryEntry e)
         {
@@ -158,10 +158,10 @@ namespace Convergence.App
                     .Select(it => Palette.Tag(it.Name, Palette.Rarity(it.Rarity)));
                 Ui.Field(UiText.Get("bestiary/drops"), string.Join(",  ", names), w, null, "beast-drops").Q<Label>("value").enableRichText = true;
             }
+            Fact(w, "beast-elements", UiText.Get("bestiary/elements"), BestiaryKnowledge.KnowsWeaknesses(e) || d.RevealResistances ? BestiaryKnowledge.ElementLine(C, d) : null);
             Fact(w, "beast-speed", UiText.Get("bestiary/speed"), tier >= BestiaryKnowledge.Speed ? UiText.Get("bestiary/spd", ("n", d.BaseStats.Speed.ToString("0"))) : null);
             Fact(w, "beast-stats", UiText.Get("bestiary/stats"), tier >= BestiaryKnowledge.Stats
                 ? UiText.Get("bestiary/hp-at-1", ("hp", Formulas.MaxHp(d.BaseStats, 1))) + "  ·  " + Ui.StatLine(Formulas.StatsAtLevel(d, 1)).Replace("\n", "  ") + "  ·  " + UiText.Get("bestiary/eva", ("n", Formulas.Evasion(Formulas.StatsAtLevel(d, 1)).ToString("0"))) : null);
-            Fact(w, "beast-elements", UiText.Get("bestiary/elements"), tier >= BestiaryKnowledge.Elements || d.RevealResistances ? BestiaryKnowledge.ElementLine(C, d) : null);
             Fact(w, "beast-abilities", UiText.Get("bestiary/abilities"), tier >= BestiaryKnowledge.Abilities ? "" : null);
             if (tier >= BestiaryKnowledge.Abilities)
             {
@@ -195,8 +195,8 @@ namespace Convergence.App
 
         /// <summary>How much of it the Bestiary knows, by the highest tier reached.</summary>
         private static string Known(int tier) =>
-            tier >= BestiaryKnowledge.Abilities ? UiText.Get("bestiary/known-all") : tier >= BestiaryKnowledge.Elements ? UiText.Get("bestiary/known-elements")
-            : tier >= BestiaryKnowledge.Stats ? UiText.Get("bestiary/known-stats") : tier >= BestiaryKnowledge.Speed ? UiText.Get("bestiary/known-speed") : UiText.Get("bestiary/known-name");
+            tier >= BestiaryKnowledge.Abilities ? UiText.Get("bestiary/known-all") : tier >= BestiaryKnowledge.Stats ? UiText.Get("bestiary/known-stats")
+            : tier >= BestiaryKnowledge.Speed ? UiText.Get("bestiary/known-speed") : tier >= BestiaryKnowledge.Elements ? UiText.Get("bestiary/known-elements") : UiText.Get("bestiary/known-name");
 
         /// <summary>One knowledge row: its label, then the value, or "???" while <paramref name="value"/> is still locked (null).</summary>
         private static void Fact(VisualElement w, string name, string label, string value)
