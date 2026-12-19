@@ -16,6 +16,11 @@ namespace Convergence.Tests
     /// </summary>
     public class HeroBotSharedBarTests
     {
+        // GG-T3493: these boards price abilities per segment, which only applies with the whole-bar rule off.
+        private bool wholeBar;
+        [SetUp] public void PerAbilityPrices() { wholeBar = BattleConfig.AbilityCostsWholeBar; BattleConfig.AbilityCostsWholeBar = false; }
+        [TearDown] public void RestoreWholeBar() => BattleConfig.AbilityCostsWholeBar = wholeBar;
+
         private static BattleState Create(ContentDb db, StageDef stage, params (string cls, int x, int y)[] heroes)
         {
             var setup = new BattleSetup { Stage = stage, Seed = 7, UnlockedSlots = 5, ActionEconomy = ActionEconomy.SharedBar };

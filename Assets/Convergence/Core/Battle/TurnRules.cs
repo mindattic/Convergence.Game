@@ -182,8 +182,16 @@ namespace Convergence.Core.Battle
 
         /// <summary>GG-T3340: what a menu action (gear move, innate, skill, spell or item) costs in Momentum segments: its
         /// <see cref="AbilityDef.AbilityCurrencyCost"/>, 0 reading as 1 until content seeds it, so an item's synthesized ability prices 1;
-        /// an <see cref="AbilityDef.SpendsTurn"/> action (Meditate) is free, paid for with the hero's action (GG-T3419).</summary>
-        public static int AbilityCurrencyPrice(BattleState s, AbilityDef a) => a == null || a.SpendsTurn ? 0 : Math.Max(1, KindCost(a) > 0 ? KindCost(a) : a.AbilityCurrencyCost);
+        /// an <see cref="AbilityDef.SpendsTurn"/> action (Meditate) is free, paid for with the hero's action (GG-T3419).
+        /// GG-T3493: under <see cref="CostsWholeBar"/> it is the whole bar instead.</summary>
+        public static int AbilityCurrencyPrice(BattleState s, AbilityDef a) =>
+            a == null || a.SpendsTurn ? 0
+            : CostsWholeBar(a) ? BattleConfig.AbilityCurrencySegments
+            : Math.Max(1, KindCost(a) > 0 ? KindCost(a) : a.AbilityCurrencyCost);
+
+        /// <summary>GG-T3493: does <paramref name="a"/> cost the whole bar (<see cref="BattleConfig.AbilityCostsWholeBar"/>)? Every
+        /// skill or spell does while the dial is on; an item keeps its own price.</summary>
+        public static bool CostsWholeBar(AbilityDef a) => BattleConfig.AbilityCostsWholeBar && a != null && a.Kind != AbilityKind.Item;
 
         /// <summary>GG-T3351: the Turn Lab's flat price for <paramref name="a"/>'s kind (<see cref="BattleConfig.AbilityCurrencyCostSkill"/>,
         /// Spell, Item); 0, as shipped, leaves the content's own price.</summary>

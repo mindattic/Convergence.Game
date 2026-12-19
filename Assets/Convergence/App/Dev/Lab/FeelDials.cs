@@ -129,6 +129,8 @@ namespace Convergence.App.Dev
                 "Segments every spell costs under Momentum; 0 = each spell's own content price."),
             Core("core.momentum-cost-item", "Cost: item", nameof(BattleConfig.AbilityCurrencyCostItem), 0f, 12f, 1f,
                 "Segments every item costs under Momentum; 0 = each item's own price (1)."),
+            Core("core.momentum-whole-bar", "Whole-bar casts", nameof(BattleConfig.AbilityCostsWholeBar), 0f, 1f, 1f,
+                "1 = every skill or spell costs the whole Momentum bar: one cast per full bar, which empties it (GG-T3493). 0 = the cost dials and content prices above."),
             Presentation("momentum.turn-continues", "Turn continues cue", "MomentumTiming.TurnContinuesCueSeconds", MomentumTiming.TurnContinuesCueSeconds, 0.1f, 2f, 0.05f,
                 "Seconds the 'turn continues' cue holds after a Momentum spend keeps the party's turn open."),
             Presentation("momentum.segment-fill", "Segment fill", "MomentumTiming.SegmentFillSeconds", MomentumTiming.SegmentFillSeconds, 0.05f, 1.5f, 0.05f,

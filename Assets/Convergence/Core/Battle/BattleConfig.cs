@@ -403,6 +403,13 @@ namespace Convergence.Core.Battle
         public static int AbilityCurrencyCostSkill;
         public static int AbilityCurrencyCostSpell;
         public static int AbilityCurrencyCostItem;
+        /// <summary>GG-T3493 (owner 2026-12-19, "too many ability casts"): one ability for the whole team per bar. While true every
+        /// skill or spell (gear moves and innates included) costs the whole bar (<see cref="AbilityCurrencySegments"/>), so it is
+        /// usable only on a full bar and a cast empties it; the kind dials and each ability's own price are not read. Items keep
+        /// their own price (a consumable is already limited by its stacks, and an Ether that cost the bar it fills would net
+        /// nothing), and a <see cref="Content.AbilityDef.SpendsTurn"/> action stays free. False restores per-ability segment
+        /// prices. A static field so the Turn Lab can flip it; ActionEconomy.SharedBar only, like every Momentum dial.</summary>
+        public static bool AbilityCostsWholeBar = true;
         /// <summary>GG-T3341: the most segments one ability may cost (<see cref="Content.AbilityDef.AbilityCurrencyCost"/>). The pricing
         /// rule: 1 for a skill, item, innate or gear move; 2 for a heavy move (Hits 3+, a Square, Diamond or whole-party area,
         /// base damage 21+, a revive, or CooldownTurns 5+); 2 for a spell of Cost 1-2 and 3 for Cost 3-4. GG-T3434: the cap is the

@@ -14,6 +14,11 @@ namespace Convergence.Tests
     /// </summary>
     public class MomentumDialTests
     {
+        // GG-T3493: these pin the per-ability segment prices, which only apply with the whole-bar rule off.
+        private bool wholeBar;
+        [SetUp] public void PerAbilityPrices() { wholeBar = BattleConfig.AbilityCostsWholeBar; BattleConfig.AbilityCostsWholeBar = false; }
+        [TearDown] public void RestoreWholeBar() => BattleConfig.AbilityCostsWholeBar = wholeBar;
+
         private static BattleState Create(ActionEconomy economy) =>
             BattleEngine.Create(Mini(), new BattleSetup
             {

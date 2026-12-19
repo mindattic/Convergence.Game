@@ -17,6 +17,12 @@ namespace Convergence.Tests
     /// </summary>
     public class SharedBarArmTests
     {
+        // GG-T3493: these pin the per-ability segment prices, which only apply with the whole-bar rule off
+        // (WholeBarCastTests covers the rule itself).
+        private bool wholeBar;
+        [SetUp] public void PerAbilityPrices() { wholeBar = BattleConfig.AbilityCostsWholeBar; BattleConfig.AbilityCostsWholeBar = false; }
+        [TearDown] public void RestoreWholeBar() => BattleConfig.AbilityCostsWholeBar = wholeBar;
+
         /// <summary>Mini content plus Weaken Armor (a 1-segment skill with a cooldown Today) and Scorch (a fire skill).</summary>
         private static ContentDb Db()
         {
