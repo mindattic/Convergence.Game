@@ -448,7 +448,8 @@ namespace Convergence.Meta
         /// can always use <see cref="WeaponClass.Simple"/>; Martial/Arcane come from the class's own home-tree
         /// training (<see cref="ClassDef.WeaponProficiencies"/>) or from having learned that class's unlock
         /// passive (<c>martial_weapons_proficiency</c> / <c>arcane_focus_proficiency</c> — <see cref="ProficiencyPassiveIds"/>),
-        /// e.g. a cleric earning Martial Weapons or a warrior earning Arcane Focus.</summary>
+        /// e.g. a cleric earning Martial Weapons or a warrior earning Arcane Focus. GG-T3642: unread by the game since the
+        /// weapon slot went (RESOURCE_REWORK decision 9); kept for the data and its tests.</summary>
         public static HashSet<WeaponClass> EffectiveWeaponProficiencies(ContentDb c, HeroSave h)
         {
             var cls = c.TryClass(h.ClassId);

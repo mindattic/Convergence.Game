@@ -35,8 +35,9 @@ namespace Convergence.Meta
 
         public static List<RecipeDef> StarterRecipes(ContentDb c) => Crafting.Recipes(c, CraftStation.Forge).Where(IsStarter).ToList();
 
-        /// <summary>The first forge is behind this save: it has been made, or the save is a bot's or a New Game+.</summary>
-        public static bool Done(SaveData s) => s == null || s.TestMode || s.NewGamePlus > 0 || s.Flags.Contains(FirstForgeFlag);
+        /// <summary>The first forge is behind every save: the starter weapon went with the weapon slot (GG-T3642), so the
+        /// Forge's guided lesson is the first armor (<see cref="FirstArmor"/>), Gloves included.</summary>
+        public static bool Done(SaveData s) => true;
 
         /// <summary>How well a piece's stats match a hero (0..1): the cosine between the piece's stat bonuses and the hero's
         /// class stat recipe (<see cref="ClassDef.RecipeStats"/>, GG-T3631; was its Skill Hex stats), so a Wisdom lantern
@@ -58,10 +59,10 @@ namespace Convergence.Meta
             return xx <= 0 || yy <= 0 ? 0f : (float)(dot / Math.Sqrt(xx * yy));
         }
 
-        /// <summary>The party hero a weapon suits: one who can wield it and would be better off with it than with what
+        /// <summary>The party hero a pair of Gloves suits (they carry the attack, GG-T3642): one who can wear them and would be better off with it than with what
         /// they hold now, the best stat match first (then the bigger gain, then party order); null when nobody gains.</summary>
         public static HeroSave SuitedHero(ContentDb c, SaveData s, ItemDef item) =>
-            c == null || s == null || item == null || item.Slot != EquipmentSlot.Weapon ? null : Suited(c, s, item);
+            c == null || s == null || item == null || item.Slot != EquipmentSlot.Gloves ? null : Suited(c, s, item);
 
         /// <summary>The party hero who gains most from <paramref name="item"/> in its own slot (<see cref="Equipment.UpgradeFor"/>):
         /// the best stat match first, then the bigger gain, then party order; null when nobody gains.</summary>

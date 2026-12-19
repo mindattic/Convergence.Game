@@ -2049,6 +2049,7 @@ UI_LINES = (
     "items/evasion",
     "items/regen",
     "items/protected",
+    "items/retired-gear",
     "items/revives",
     "items/escape",
     "items/cures-all",

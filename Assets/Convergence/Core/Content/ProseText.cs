@@ -505,7 +505,7 @@ namespace Convergence.Core.Content
             "items/type/armor", "items/type/jewelry", "items/type/item", "items/type/material", "items/type/recipe",
             "items/type/tome", "items/type/chest", "items/type/key", "items/slot/earring-1", "items/slot/earring-2",
             "items/slot/ring-1", "items/slot/ring-2", "items/atk", "items/heals", "items/durability", "items/pincer",
-            "items/evasion", "items/regen", "items/protected", "items/revives", "items/escape", "items/cures-all",
+            "items/evasion", "items/regen", "items/protected", "items/retired-gear", "items/revives", "items/escape", "items/cures-all",
             "items/cures", "items/passive", "items/select", "items/set-head", "items/set-tier", "items/set-worn",
             "items/farm", "items/farm-none", "items/title", "items/tab/all", "items/tab/consumables",
             "items/tab/materials", "items/none", "items/broken-name", "items/broken", "items/learn-recipe",

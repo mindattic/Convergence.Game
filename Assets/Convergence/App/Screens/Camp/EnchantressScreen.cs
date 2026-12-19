@@ -16,9 +16,6 @@ namespace Convergence.App
     /// from her vendor menu (<see cref="EnchantressPage"/>, GG-T2226).</summary>
     public sealed class EnchantressScreen : HubPage
     {
-        private RecipeDef selected;
-        /// <summary>0 = Armor (GG-T179: bind a passive into a worn piece), 1 = Weapons (the elemental weapon enchants).</summary>
-        private int tab;
         private ArmorEnchanting.Target piece;
         private ArmorEnchantDef enchant;
         /// <summary>GG-T2022: the enchant sheet is open over the worn armor, for <see cref="piece"/>.</summary>
@@ -37,16 +34,9 @@ namespace Convergence.App
         protected override string Backdrop => "swamp";
         protected override string Subtitle => UiText.Get("vendor/enchantress/locked", ("progress", StationProgress.HeaderText(S, StationKind.Alchemist)));
         protected override bool SubtitleInBody => true;
-        /// <summary>GG-T2458: the Armor tab keeps her first-enchant lesson; the Weapons tab has its own one-time tip, which
-        /// only resolves once the first armor enchant is done (<see cref="CampTips.Resolve"/>).</summary>
-        protected override string TipStation => tab == 1 ? CampTips.EnchantWeaponsTipStation : Id;
-
-        protected override void BuildBody(VisualElement body)
-        {
-            Ui.Tabs(new[] { UiText.Get("vendor/enchantress/armor"), UiText.Get("vendor/enchantress/weapons") }, tab, i => { tab = i; sheetOpen = false; Refresh(); }, body);
-            if (tab == 1) { AlchemistScreen.StationBody(body, CraftStation.Enchant, true, selected, r => selected = r, this); return; }
-            ArmorBody(body);
-        }
+        /// <summary>GG-T3642: armor enchants only. The elemental weapon enchants (her old Weapons tab) went with the weapon
+        /// slot; a hero's damage type comes from their Gloves.</summary>
+        protected override void BuildBody(VisualElement body) => ArmorBody(body);
 
         public override bool OnBack()
         {

@@ -87,17 +87,10 @@ namespace Convergence.Meta
 
         /// <summary>Null if <paramref name="h"/> can equip <paramref name="item"/> today; otherwise the name
         /// of the proficiency-unlock passive that would let them (GG-T52) — e.g. "Heavy Armor Proficiency".
-        /// Only the Weapon and armor slots are ever gated; jewelry and consumables never are.</summary>
+        /// Only armor weight is ever gated: <c>WeaponClass</c> went with the weapon slot (GG-T3642).</summary>
         public static string ProficiencyGate(ContentDb c, HeroSave h, ItemDef item)
         {
             if (item == null || item.Type != ItemType.Equipment) return null;
-            if (item.Slot == EquipmentSlot.Weapon)
-            {
-                if (item.WeaponClass == WeaponClass.Simple) return null;
-                if (Progression.EffectiveWeaponProficiencies(c, h).Contains(item.WeaponClass)) return null;
-                var passiveId = item.WeaponClass == WeaponClass.Arcane ? "arcane_focus_proficiency" : "martial_weapons_proficiency";
-                return c.TryAbility(passiveId)?.Name ?? passiveId;
-            }
             if (IsArmorSlot(item.Slot))
             {
                 if (item.ArmorWeight <= Progression.EffectiveArmorProficiency(c, h)) return null;

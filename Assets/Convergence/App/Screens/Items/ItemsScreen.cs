@@ -82,6 +82,7 @@ namespace Convergence.App
             var top = Ui.El("row", w);
             Ui.Heading(i.Name, top, "grow " + Ui.RarityClass(i.Rarity));
             Ui.TapTip(Ui.Caption($"{i.Rarity} {TypeLabel(i)}", top, "dim"), "rarity"); // GG-T2786
+            if (i.IsRetiredGear) Ui.Para(UiText.Get("items/retired-gear"), w, "gold"); // GG-T3642
             GlossaryText.Create(string.IsNullOrEmpty(i.Description) ? "—" : i.Description, "kit-text", w);
             var st = StatsText(i);
             if (st.Length > 0) GlossaryText.Create(st, "kit-text gold", w);

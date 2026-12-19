@@ -6,7 +6,7 @@ namespace Convergence.App
 {
     /// <summary>
     /// The Enchantress on the shared vendor screen (GG-T2226, docs/DESIGN_SYSTEM.md §3.1): Enchant, Talk, Exit over her
-    /// portrait. Enchant opens <see cref="EnchantressScreen"/> with its Armor and Weapons tabs; Back returns here. GG-T2965:
+    /// portrait. Enchant opens <see cref="EnchantressScreen"/> (armor enchants, GG-T3642); Back returns here. GG-T2965:
     /// once a settlement has restocked her materials (<see cref="Restock.Stock"/>) a Buy row leads, opening <see cref="ShopScreen"/>.
     /// </summary>
     public sealed class EnchantressPage : VendorPage

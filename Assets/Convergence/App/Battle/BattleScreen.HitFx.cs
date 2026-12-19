@@ -29,14 +29,14 @@ namespace Convergence.App
             string ability = ownBlow ? null : hitAbility;
             var types = App.Content.AttackTypes;
             string classId = src?.Def?.Id;
-            string weaponType = src?.WeaponId != null ? App.Content.TryItem(src.WeaponId)?.WeaponType : null;
+            string weaponType = src != null && src.Gear.TryGetValue(EquipmentSlot.Gloves, out var gloves) ? App.Content.TryItem(gloves.ItemId)?.WeaponType : null; // GG-T3642
             string cue = types == null || types.Types.Count == 0 ? "battle.hit" : Audio.HitPrefix + types.ForHit(classId, weaponType, ability, note);
             return (cue, WeaponHitFx ? App.Content.HitFx?.ForHit(types, classId, weaponType, ability, note) : null);
         }
 
         /// <summary>GG-T3492: the drawn per-weapon hits (hitfx.json) are switched off for now (owner: they look terrible);
         /// a physical hit plays the red slash (vfxstyle.json Physical's prefab) again and supporters fly their Projectile.
-        /// The typed hit sounds stay. Flip back to true to bring the drawn hits back; dev devhitfx still plays them.</summary>
+        /// The typed hit sounds stay, typed by the attacker's Gloves since there is no weapon slot (GG-T3642). Flip back to true to bring the drawn hits back; dev devhitfx still plays them.</summary>
         public static bool WeaponHitFx = false;
 
         /// <summary>Plays <paramref name="p"/> from <paramref name="from"/> onto <paramref name="to"/>. A profile naming a vfx.json

@@ -43180,6 +43180,20 @@
         "context": "item stat line"
       }
     },
+    "ui:items/retired-gear": {
+      "key": "ui:items/retired-gear",
+      "id": "description-ui-items-retired-gear",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d2248bd0ea4211b79d9e4fec3b2053dd15240c798f0f0bd64512cd3640d778fd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Retired: sells for full price",
+        "context": "Items screen note on gear from a slot that is gone (weapon, legs, jewelry): it can't be worn and sells back at its full price"
+      }
+    },
     "ui:items/revives": {
       "key": "ui:items/revives",
       "id": "description-ui-items-revives",

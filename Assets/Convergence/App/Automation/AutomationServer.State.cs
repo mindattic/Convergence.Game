@@ -172,7 +172,6 @@ namespace Convergence.App.Automation
                         repairDue = Repair.DuePieces(c, s).Select(p => p.RowName).ToList(),
                         repairAllCost = Repair.DuePieces(c, s).Sum(p => Repair.Cost(c, s, p)),
                         smith = CampUnlocks.NpcOpen(s, CampNpcs.Blacksmith), workshop = CampUnlocks.SmithWorkshopOpen(s),
-                        weapons = s.Party.Select(s.Hero).Where(h => h != null).ToDictionary(h => h.ClassId, h => h.WeaponId),
                         firstForge = Forging.First(c, s) is var ff && ff != null ? new { recipe = ff.Recipe.Id, weapon = ff.Weapon.Id, hero = ff.Hero.ClassId, ready = ff.Ready } : null,
                         firstArmor = Forging.FirstArmor(c, s) is var fa && fa != null ? new { recipe = fa.Recipe.Id, piece = fa.Weapon.Id, hero = fa.Hero.ClassId, ready = fa.Ready } : null,
                         armor = s.Party.Select(s.Hero).Where(h => h != null).ToDictionary(h => h.ClassId, h => h.Armor.Values.Select(ea => ea.ItemId).ToList()),
@@ -204,7 +203,7 @@ namespace Convergence.App.Automation
                         diamondGold = DiamondExchange.GoldFor(1), goldPerDiamond = DiamondExchange.GoldPerDiamond,
                         diamondsPerDollar = DiamondExchange.DiamondsPerDollar, summonDiamonds = DiamondSummon.Price,
                         luckyDiamonds = Crafting.LuckyDiamondCost,
-                        heroes = s.Roster.Select(h => new { h.ClassId, level = Progression.Level(h), hp = h.Hp, max = Progression.Preview(c, h).MaxHp, inParty = s.Party.Contains(h.ClassId), h.WeaponId }).ToList(),
+                        heroes = s.Roster.Select(h => new { h.ClassId, level = Progression.Level(h), hp = h.Hp, max = Progression.Preview(c, h).MaxHp, inParty = s.Party.Contains(h.ClassId) }).ToList(),
                         wear = Repair.Pieces(c, s).Select(p => new { hero = p.Hero.ClassId, slot = p.Slot.ToString(), item = p.Item.Id, p.Durability, p.Max,
                             cost = Repair.Cost(c, s, p), due = Repair.Due(p.Item, p.Durability, p.Repairs, p.Mastery) }).ToList(),
                         // GG-T538: the save's own shelf (its open stock tiers plus anything bought before), and its progress tier.
@@ -217,9 +216,7 @@ namespace Convergence.App.Automation
                         // empty slot from a worn one without guessing from the (durability-only) "wear" list above.
                         equipped = s.Party.Select(s.Hero).Where(h => h != null).ToDictionary(h => h.ClassId, h =>
                             Equipment.AllSlots
-                                .ToDictionary(sl => sl.ToString(), sl => sl == EquipmentSlot.Weapon ? h.WeaponId
-                                    : Equipment.JewelrySlots.Contains(sl) ? h.Jewelry.TryGetValue(sl, out var j) ? j : null
-                                    : h.Armor.TryGetValue(sl, out var a) ? a.ItemId : null)),
+                                .ToDictionary(sl => sl.ToString(), sl => h.Armor.TryGetValue(sl, out var a) ? a.ItemId : null)),
                     };
                 }
                 case "stagebounds":
@@ -335,7 +332,6 @@ namespace Convergence.App.Automation
                     units = s.Units.Where(u => u.Alive).Select(u => new
                     {
                         u.Id, cls = u.Def.Id, team = u.Team.ToString(), x = u.Pos.X, y = u.Pos.Y, u.W, u.H, u.Hp, u.MaxHp, u.Level,
-                        weapon = u.WeaponId, weaponDurability = u.WeaponDurability,
                         armor = u.Gear.ToDictionary(kv => kv.Key.ToString(), kv => new { item = kv.Value.ItemId, durability = kv.Value.Durability }),
                         buffs = u.Buffs.Select(x => x.Def.Id + ":" + x.Remaining).ToList(),
                         acts_in = u.IsHero ? -1 : BattleEngine.ActionsUntilTurn(s, u.Id),

@@ -44,14 +44,14 @@ namespace Convergence.App.Tests
         }
 
         [Test]
-        public void First_boss_heroes_wield_a_weapon_of_their_own_family()
+        public void First_boss_heroes_wear_only_the_four_gear_slots()
         {
             var r = ScenarioBuilder.Build(C, ScenarioDef.ForTarget("first-boss"));
-            var heroes = r.Save.Party.Select(r.Save.Hero).ToList();
-            Assert.That(heroes.All(h => h.WeaponId != null), Is.True);
-            Assert.That(heroes.Select(h => h.WeaponId).Distinct().Count(), Is.GreaterThan(1));
-            foreach (var h in heroes)
-                Assert.That(C.TryItem(h.WeaponId).WeaponClass, Is.EqualTo(ScenarioBuilder.WeaponFamily(C, h)), h.ClassId);
+            foreach (var h in r.Save.Party.Select(r.Save.Hero))
+            {
+                Assert.That(h.WeaponId, Is.Null, h.ClassId);
+                Assert.That(h.Armor.Keys.All(sl => !GearSlots.IsRetired(sl)), Is.True, h.ClassId);
+            }
         }
 
         [Test]

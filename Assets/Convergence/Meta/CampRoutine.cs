@@ -100,12 +100,6 @@ namespace Convergence.Meta
             // losing trade — scrap it for materials instead of pouring gold into a piece about to shatter anyway.
             foreach (var h in smith ? s.Roster : new List<HeroSave>())
             {
-                if (h.WeaponId != null)
-                {
-                    var w = c.TryItem(h.WeaponId);
-                    if (workshop && w != null && Repair.IsUneconomical(w, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery)) Note(Crafting.SalvageEquipped(c, s, h, EquipmentSlot.Weapon));
-                    else if (NeedsRepair(w, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery)) Note(Repair.Mend(c, s, h, EquipmentSlot.Weapon));
-                }
                 foreach (var slot in BattleEngine.ArmorSlots)
                 {
                     if (!h.Armor.TryGetValue(slot, out var piece)) continue;

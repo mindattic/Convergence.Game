@@ -48,20 +48,20 @@ namespace Convergence.App.Automation
                     if (app.Save == null) return new { error = "no save" };
                     // Equips into the item's own slot, so armor set pieces (GG-T182) work too; wear=0.5: battle-worn to that
                     // fraction of max (GG-T175's Blacksmith onboarding check).
-                    int equipped = Dev.DevCheats.EquipAll(app.Content, app.Save, q["item"] ?? "eq_sword_iron", q["wear"] != null ? F(q["wear"]) : (float?)null);
+                    int equipped = Dev.DevCheats.EquipAll(app.Content, app.Save, q["item"] ?? "eq_gloves_leather", q["wear"] != null ? F(q["wear"]) : (float?)null);
                     return new { ok = equipped > 0, equipped };
                 }
                 case "devwear":
                 {
-                    // Test-only (GG-T544): wears one hero's equipped piece to a fraction of its ceiling (slot=Weapon by
-                    // default, or an armor slot), so the Repair tab can show pieces above and below the repair threshold.
+                    // Test-only (GG-T544): wears one hero's equipped piece to a fraction of its ceiling (slot=Gloves by
+                    // default, or another gear slot), so the Repair tab can show pieces above and below the repair threshold.
                     if (app.Save == null) return new { error = "no save" };
                     var h = app.Save.Hero(q["hero"]);
                     if (h == null) return new { error = $"no hero '{q["hero"]}'" };
-                    var p = Repair.Pieces(app.Content, app.Save).FirstOrDefault(x => x.Hero == h && x.Slot.ToString() == (q["slot"] ?? "Weapon"));
+                    var p = Repair.Pieces(app.Content, app.Save).FirstOrDefault(x => x.Hero == h && x.Slot.ToString() == (q["slot"] ?? "Gloves"));
                     if (p == null) return new { error = "nothing that wears in that slot" };
                     int d = Math.Max(1, (int)(p.Max * F(q["wear"], 0.5f)));
-                    if (p.Slot == EquipmentSlot.Weapon) h.WeaponDurability = d; else h.Armor[p.Slot].Durability = d;
+                    h.Armor[p.Slot].Durability = d;
                     return new { ok = true, durability = d, p.Max };
                 }
                 case "devgive":

@@ -117,6 +117,29 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
      `SaveSync.ReturnRetiredGear` unequips retired-slot gear into the bag on every load (idempotent, never throws, no
      version bump). *Interim:* until Gloves carry the attack line (split task), a hero's blow is Strength plus unarmed
      power only.
+   - **Landed (GG-T3642, weapon-only mechanics):** each one moved to Gloves or dropped.
+     - *WeaponClass proficiency:* dropped. `Equipment.ProficiencyGate` gates armor weight only; `ClassDef.WeaponProficiencies`,
+       `Progression.EffectiveWeaponProficiencies` and the Martial/Arcane unlock passives stay as data, unread by the game.
+       *Why:* Gloves are armor and already have the weight gate; a second gate on the one attack slot would block choice.
+     - *Repair, mastery (Masterwork) and salvage:* moved to the four slots. Repair and the camp routine mend and scrap only
+       Head/Torso/Gloves/Boots; Masterwork forging and the fallback salvage table cover the four slots; the weapon and
+       jewelry salvage rows are gone and retired gear can't be salvaged. *Why:* retired gear sells for its full price,
+       which is always the better deal, so salvage would only be a trap.
+     - *Forging affinity:* moved to Gloves. The starter-weapon first forge is dropped (`Forging.Done` is always true), so the
+       Forge's guided lesson is the first armor piece; `Forging.SuitedHero` now suits a pair of Gloves. `Affinity` itself
+       was never weapon-only and is unchanged. *Why:* the old step waited on a weapon nobody can wear, which locked the
+       armor-set recipes behind it.
+     - *Elemental weapon enchants:* dropped. The Enchantress has armor enchants only (her Weapons tab is gone). *Why:*
+       a hero's damage type comes from their Gloves' attack line (GG-T3641), so no separate enchant is needed.
+     - *GG-T3492 red slash:* kept for every physical hit, as before; the typed hit sound and the off-by-default drawn
+       hits read the attacker's Gloves' `WeaponType` instead of a weapon.
+     - *Dev and automation seeding:* `DevCheats.EquipAll` wears any gear slot (default Gloves), `StorylineRunner` no
+       longer equips `hd.Weapon`, `ScenarioBuilder` drops its weapon-family pick, and the automation `camp`/battle state
+       and `devwear` stop reading or writing `WeaponId` (the harness seeds `eq_gloves_leather`).
+     - *Items screen:* retired gear shows the Prose line `ui:items/retired-gear` ("Retired: sells for full price").
+     - *Left for others:* the starter weapon recipes, weapon enchant recipes and other weapon Forge rows (GG-T3643); the
+       battle-side `WeaponId`/`DevWeaponDurability` and the Gloves attack line (GG-T3641); the harness first-forge
+       checks, which still expect a forged lantern (GG-T3644).
 10. **Order of work** (each lands before the next starts where it is listed as "after"):
     1. GG-T3626 this record.
     2. GG-T3627 engine (recharge, Life cost, Life gains, spell restore cap, Focus, bar switch, foes): first, all

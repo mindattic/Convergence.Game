@@ -52,18 +52,18 @@ namespace Convergence.App.Dev
         }
 
         /// <summary>devequipall (GG-T39): one <paramref name="itemId"/> granted and equipped in its own slot for every roster
-        /// hero; <paramref name="wear"/> wears a weapon to that fraction of its ceiling (GG-T175). The number equipped.</summary>
+        /// hero; <paramref name="wear"/> wears the piece to that fraction of its ceiling (GG-T175). The number equipped.</summary>
         public static int EquipAll(ContentDb c, SaveData s, string itemId, float? wear = null)
         {
-            var equipSlot = c.TryItem(itemId)?.Slot ?? EquipmentSlot.Weapon;
+            var equipSlot = c.TryItem(itemId)?.Slot ?? EquipmentSlot.Gloves;
             int equipped = 0;
             foreach (var h in s.Roster)
             {
                 s.AddItem(itemId, 1);
                 if (!Equipment.Equip(c, s, h, equipSlot, itemId).Ok) continue;
                 equipped++;
-                if (wear != null && equipSlot == EquipmentSlot.Weapon)
-                    h.WeaponDurability = Math.Max(1, (int)(Repair.EffectiveMax(c.Item(itemId), h.WeaponRepairs, h.WeaponMastery) * wear.Value));
+                if (wear != null && h.Armor.TryGetValue(equipSlot, out var piece))
+                    piece.Durability = Math.Max(1, (int)(Repair.EffectiveMax(c.Item(itemId), piece.Repairs, piece.Mastery) * wear.Value));
             }
             return equipped;
         }

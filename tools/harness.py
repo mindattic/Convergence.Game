@@ -2245,7 +2245,7 @@ def coachcamp(run="coachcamp", capture=True):
     try:
         _wait_screen("title"); time.sleep(0.8)
         call("newgame", slot=0, gold=400, npcs="merchant,blacksmith,alchemist,enchantress", seen="shop,alchemist"); time.sleep(1.2)
-        call("devequipall", item="eq_sword_iron", wear=0.5); time.sleep(0.3)
+        call("devequipall", item="eq_gloves_leather", wear=0.5); time.sleep(0.3)
         for item, n in (("mat_slime_gel", 2), ("mat_tattered_cloth", 1), ("mat_leather", 2), ("mat_wolf_pelt", 1),
                         ("mat_arcane_dust", 1), ("mat_frog_gland", 2)):
             for _ in range(n):
@@ -2807,13 +2807,13 @@ def _seen_stations():
 
 
 def smithrepair(run="smithrepair"):
-    """GG-T175: onboarding step 2. With only the Merchant and Blacksmith met and a hero's weapon worn to 50%, the
+    """GG-T175: onboarding step 2. With only the Merchant and Blacksmith met and a hero's Gloves worn to 50%, the
     Blacksmith opens on Repair (Forge/Upgrade/Salvage dimmed and refusing taps), his camp tip names the worn piece
     and rings its repair row; dismissing it and tapping that row repairs it to full."""
     fails = []
     launch(run, extra=("-campTips",), fresh=True)
     call("newgame", slot=0, gold=500, npcs="merchant,blacksmith", lessons=CAMP_ROW_LESSONS); time.sleep(1)
-    call("devequipall", item="eq_sword_iron", wear=0.5); time.sleep(0.3)
+    call("devequipall", item="eq_gloves_leather", wear=0.5); time.sleep(0.3)
     worn = call("camp").get("worn")
     if not worn or worn["Durability"] >= worn["Max"]:
         fails.append(f"devequipall wear=0.5 left nothing worn: {worn}")
@@ -2870,9 +2870,9 @@ def repairall(run="t544-repair", capture=True):
             _wait_screen("title"); time.sleep(0.8)
             call("newgame", slot=0, gold=3000, npcs="merchant,blacksmith,alchemist", seen="blacksmith,shop,alchemist",
                  lessons=CAMP_ROW_LESSONS); time.sleep(1.0)
-            call("devequipall", item="eq_sword_iron", wear=0.8)
+            call("devequipall", item="eq_gloves_leather", wear=0.8)
             call("devequipall", item="eq_armor_padded")
-            heroes = list(call("camp")["weapons"].keys())
+            heroes = list(call("camp")["armor"].keys())
             _goto("blacksmith")
             call("click", name="tab-repair"); time.sleep(0.8)
             camp = call("camp")
@@ -2889,9 +2889,9 @@ def repairall(run="t544-repair", capture=True):
             if probs:
                 fails.append(f"{tag}: layout {probs}")
             shot(f"{tag}-01-nothing-due")
-            # The first hero's sword and vest drop below 60%; the second hero's sword stays at 80% and must be left alone.
+            # The first hero's gloves and vest drop below 60%; the second hero's gloves stay at 80% and must be left alone.
             keep = heroes[1]
-            for slot, wear in (("Weapon", 0.4), ("Torso", 0.3)):
+            for slot, wear in (("Gloves", 0.4), ("Torso", 0.3)):
                 r = call("devwear", hero=heroes[0], slot=slot, wear=wear)
                 if not r.get("ok"):
                     fails.append(f"{tag}: devwear {heroes[0]} {slot}: {r}")

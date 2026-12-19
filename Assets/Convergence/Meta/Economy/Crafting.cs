@@ -118,7 +118,7 @@ namespace Convergence.Meta
             LuckyEligible(c, r) && LootBoxPolicy.AllowsLuckyCraft(c).Ok && DiamondExchange.CanPay(c, s, LuckyDiamondCost, r.Gold).Ok;
 
         private static bool MasterworkEligible(ItemDef item) =>
-            item.Type == ItemType.Equipment && item.Durability > 0 && (item.Slot == EquipmentSlot.Weapon || Array.IndexOf(BattleEngine.ArmorSlots, item.Slot) >= 0);
+            item.Type == ItemType.Equipment && item.Durability > 0 && Array.IndexOf(GearSlots.Active, item.Slot) >= 0;
 
         /// <summary>Whether this recipe has a reagent-quality variant (GG-T45) and the player holds its
         /// higher-rarity inputs — e.g. a Pure Slime Gel in place of a plain one brews a Greater Healing Potion.</summary>
@@ -180,8 +180,8 @@ namespace Convergence.Meta
             return Result.Success(c.Ui(masterwork ? "result/made-masterwork" : "result/made", ("name", result.Name)));
         }
 
-        /// <summary>Junk..Legendary materials for any armor piece (Head/Torso/Legs/Gloves/Boots) without its own
-        /// Forge recipe (GG-T89, extends GG-T42's fallback table to five slots instead of one).</summary>
+        /// <summary>Junk..Legendary materials for any gear piece (Head/Torso/Gloves/Boots) without its own
+        /// Forge recipe (GG-T89, GG-T3642).</summary>
         private static readonly (string Item, int Count)[][] ArmorFallbackTiers =
         {
             new[] { ("mat_tattered_cloth", 1) },
@@ -192,51 +192,30 @@ namespace Convergence.Meta
             new[] { ("mat_dragon_scale", 1), ("mat_demon_shard", 1) },
         };
 
-        /// <summary>Junk..Legendary materials for any jewelry piece (Necklace/Earring/Ring) without its own recipe.</summary>
-        private static readonly (string Item, int Count)[][] JewelryFallbackTiers =
-        {
-            new[] { ("mat_cracked_fang", 1) },
-            new[] { ("mat_iron_ore", 1), ("mat_undead_bone", 1) },
-            new[] { ("mat_arcane_dust", 2) },
-            new[] { ("mat_naga_scale", 1), ("mat_arcane_dust", 1) },
-            new[] { ("mat_ghost_ectoplasm", 2) },
-            new[] { ("mat_dragon_scale", 1) },
-        };
-
-        /// <summary>Pieces without a base Forge recipe (upgrades, enchants, jewelry) fall back to a flat
-        /// materials-by-type-and-rarity table, so every equipment piece is salvageable (GG-T42).</summary>
+        /// <summary>Pieces without a base Forge recipe (upgrades, enchants) fall back to a flat materials-by-slot-and-rarity
+        /// table, so every piece of the four gear slots is salvageable (GG-T42). Retired-slot gear has no entry: it sells for
+        /// its full price instead (GG-T3642).</summary>
         private static readonly Dictionary<(EquipmentSlot Slot, ItemRarity Rarity), (string Item, int Count)[]> FallbackSalvage = BuildFallbackSalvage();
 
         private static Dictionary<(EquipmentSlot, ItemRarity), (string, int)[]> BuildFallbackSalvage()
         {
-            var map = new Dictionary<(EquipmentSlot, ItemRarity), (string, int)[]>
-            {
-                [(EquipmentSlot.Weapon, ItemRarity.Junk)] = new[] { ("mat_broken_blade", 1) },
-                [(EquipmentSlot.Weapon, ItemRarity.Common)] = new[] { ("mat_iron_ore", 2), ("mat_wood_plank", 1) },
-                [(EquipmentSlot.Weapon, ItemRarity.Uncommon)] = new[] { ("mat_iron_ore", 3), ("mat_arcane_dust", 1) },
-                [(EquipmentSlot.Weapon, ItemRarity.Rare)] = new[] { ("mat_iron_ore", 4), ("mat_arcane_dust", 2) },
-                [(EquipmentSlot.Weapon, ItemRarity.Epic)] = new[] { ("mat_demon_shard", 2), ("mat_arcane_dust", 2) },
-                [(EquipmentSlot.Weapon, ItemRarity.Legendary)] = new[] { ("mat_dragon_scale", 1), ("mat_demon_shard", 2) },
-            };
+            var map = new Dictionary<(EquipmentSlot, ItemRarity), (string, int)[]>();
             var rarities = (ItemRarity[])Enum.GetValues(typeof(ItemRarity)); // declared order: Junk..Legendary
             void Fill(EquipmentSlot slot, (string, int)[][] tiers)
             {
                 for (int i = 0; i < rarities.Length && i < tiers.Length; i++) map[(slot, rarities[i])] = tiers[i];
             }
-            foreach (var slot in BattleEngine.ArmorSlots) Fill(slot, ArmorFallbackTiers);
-            // Only the canonical instance of each multi-slot jewelry category needs an entry (see the
-            // bucket redirect in FullSalvageYield below) — Necklace has just the one slot either way.
-            foreach (var slot in new[] { EquipmentSlot.Necklace, EquipmentSlot.Earring1, EquipmentSlot.Ring1 }) Fill(slot, JewelryFallbackTiers);
+            foreach (var slot in GearSlots.Active) Fill(slot, ArmorFallbackTiers);
             return map;
         }
 
         private static List<ItemCount> FullSalvageYield(ContentDb c, ItemDef item)
         {
+            if (item.IsRetiredGear) return new List<ItemCount>();
             var recipe = c.Recipes.Values.FirstOrDefault(r => r.Result == item.Id && r.Station == CraftStation.Forge && r.BaseItem == null);
             if (recipe != null)
                 return recipe.Inputs.Select(ic => new ItemCount { Item = ic.Item, Count = Math.Max(1, ic.Count / 2) }).ToList();
-            var bucket = item.Slot == EquipmentSlot.Earring2 ? EquipmentSlot.Earring1 : item.Slot == EquipmentSlot.Ring2 ? EquipmentSlot.Ring1 : item.Slot;
-            if (!FallbackSalvage.TryGetValue((bucket, item.Rarity), out var fallback)) return new List<ItemCount>();
+            if (!FallbackSalvage.TryGetValue((item.Slot, item.Rarity), out var fallback)) return new List<ItemCount>();
             return fallback.Select(f => new ItemCount { Item = f.Item, Count = f.Count }).ToList();
         }
 
@@ -348,20 +327,19 @@ namespace Convergence.Meta
             return Result.Success(c.Ui("result/salvaged", ("name", item.Name)));
         }
 
-        /// <summary>Salvages a hero's currently equipped weapon/armor directly (the "Salvage instead" offer on
+        /// <summary>Salvages a hero's currently equipped armor directly (the "Salvage instead" offer on
         /// an uneconomical repair, §25.2) — the piece is destroyed, not returned to the bag (GG-T42).</summary>
         public static Result SalvageEquipped(ContentDb c, SaveData s, HeroSave h, EquipmentSlot slot)
         {
             var itemId = Equipment.Equipped(h, slot);
             var item = itemId != null ? c.TryItem(itemId) : null;
             if (item == null) return Result.Fail(c.Ui("result/nothing-equipped"));
-            int durability = slot == EquipmentSlot.Weapon ? h.WeaponDurability : h.Armor.TryGetValue(slot, out var ap) ? ap.Durability : 0;
+            int durability = h.Armor.TryGetValue(slot, out var ap) ? ap.Durability : 0;
             var yield = CaravanUpgrades.LedgerYield(c, s, SalvageYield(c, item, durability));
             if (yield.Count == 0) return Result.Fail(c.Ui("result/cant-be-salvaged"));
             if (!RoomFor(c, s, yield)) return Result.Fail(c.Ui("result/cant-carry-more")); // GG-T2585
             switch (slot)
             {
-                case EquipmentSlot.Weapon: h.ClearWeapon(); break;
                 case var armorSlot when Array.IndexOf(BattleEngine.ArmorSlots, armorSlot) >= 0: h.Armor.Remove(armorSlot); break;
                 default: return Result.Fail(c.Ui("result/cant-be-salvaged"));
             }
