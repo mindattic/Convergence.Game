@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Convergence.Core.Content;
 using UnityEngine;
@@ -35,6 +36,9 @@ namespace Convergence.App
         /// safe-area insets although it holds layer children (GG-T663).</summary>
         public const string RootClass = "living-backdrop";
 
+        /// <summary>GG-T3525: the backdrop image a screen just painted (the tour's pillarbox sides show it).</summary>
+        public static event Action<Texture2D> Painted;
+
         /// <summary>The front door's backdrop (title, save slots, profiles, character select, about, the demo pages): the city
         /// ruins on a new full-screen layer of <paramref name="root"/>, dimmed unless the screen lays its own shade
         /// (<paramref name="dim"/> false).</summary>
@@ -56,6 +60,7 @@ namespace Convergence.App
             var app = GameApp.I;
             var key = Art.BackgroundKey(theme, index, stageSet);
             var tex = Art.Background(theme, index, stageSet);
+            if (tex != null) Painted?.Invoke(tex);
             var content = app != null ? app.Content : null;
             var stem = key.Substring(key.LastIndexOf('/') + 1);
             Texture2D skyTex = null;

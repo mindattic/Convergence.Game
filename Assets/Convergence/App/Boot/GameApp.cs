@@ -92,6 +92,8 @@ namespace Convergence.App
         private VisualElement letterbox;
         private VisualElement stageFrame;
         private MysticFog fog;
+        /// <summary>GG-T3525: in the tour, the pillarbox sides show the current screen's backdrop art over the fog.</summary>
+        private VisualElement tourSides;
         private Vector2 lastScreen;
         private Rect lastSafe;
         private float lastDpi; // GG-T551: a density change alone (Android display size) moves the type floor
@@ -141,6 +143,7 @@ namespace Convergence.App
                 SessionAudio.Discard();
                 Application.runInBackground = false;
             }
+            if (DemoMode.Tour) Application.runInBackground = true; // GG-T3525: the recorder takes focus mid-tour; the game plays on
             QualitySettings.vSyncCount = 0;
             projectQualityLevel = QualitySettings.GetQualityLevel();
 
@@ -259,6 +262,16 @@ namespace Convergence.App
             fog = new MysticFog(); // GG-T706: fills the out-of-bounds area while the stage is letterboxed
             letterbox.Add(fog);
 
+            if (DemoMode.Tour)
+            {
+                tourSides = new VisualElement { name = "tour-sides", pickingMode = PickingMode.Ignore };
+                tourSides.AddToClassList("fill");
+                tourSides.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
+                tourSides.style.unityBackgroundImageTintColor = Palette.BackdropDim;
+                letterbox.Add(tourSides);
+                LivingBackdrop.Painted += tex => tourSides.style.backgroundImage = new StyleBackground(tex);
+            }
+
             stageFrame = new VisualElement { name = "stage-frame", pickingMode = PickingMode.Ignore };
             stageFrame.AddToClassList("stage-frame");
             letterbox.Add(stageFrame);
@@ -333,7 +346,9 @@ namespace Convergence.App
             float exactW = DesignHeight * screenAspect, exactH = DesignWidth / screenAspect;
             // GG-T1222: a UI scale under 100% draws the stage smaller than the screen, framed in the fog like an off shape.
             bool framed = exactW > MaxStageWidth + 2f || exactH > MaxStageHeight + 2f || uiScale < 100;
-            float pad = framed ? FramePad : 0f;
+            // GG-T3525: the filming tour fills the window's short axis with no frame margin; the sides show backdrop art.
+            bool tourFill = framed && DemoMode.Tour;
+            float pad = framed && !tourFill ? FramePad : 0f;
             var fit = new Vector2(size.x + pad * 2f, size.y + pad * 2f) * (100f / uiScale);
 
             // Scale by the limiting axis so the whole stage (and frame) is visible.
@@ -351,8 +366,9 @@ namespace Convergence.App
             Stage.style.left = (logicalW - size.x) / 2f;
             Stage.style.top = (logicalH - size.y) / 2f;
 
-            stageFrame.EnableInClassList("hidden", !framed);
+            stageFrame.EnableInClassList("hidden", !framed || tourFill);
             fog.SetActive(framed);
+            if (tourSides != null) tourSides.style.display = tourFill ? DisplayStyle.Flex : DisplayStyle.None;
             const float gap = 10f;
             stageFrame.style.left = (logicalW - size.x) / 2f - gap;
             stageFrame.style.top = (logicalH - size.y) / 2f - gap;
@@ -855,7 +871,7 @@ namespace Convergence.App
 
         public static bool Has(string flag) => DebugOptionsAllowed && RawHas(flag);
 
-        private static string RawValue(string flag)
+        internal static string RawValue(string flag)
         {
             var args = Environment.GetCommandLineArgs();
             for (int i = 0; i < args.Length - 1; i++)
