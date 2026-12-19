@@ -423,6 +423,10 @@
 .header-currencies { flex-direction: row; align-items: center; flex-shrink: 0; }
 .header-currencies > Button { margin-right: var(--space-24); }
 .header-currencies > #header-gold { margin-right: 0; margin-left: var(--space-8); }
+/* GG-T3587: text laid straight on a screen's backdrop art (the hub's currency strip and party Lv captions) rides the same
+   shade plate as the battle top bar's gold box (GG-T2402), so gold keeps 4.5:1 (8.6 on the audited road, 6.0 on white art under the Road tint). */
+.art-plate { background-color: var(--color-shade); border-radius: var(--radius-8); padding: 0 var(--space-12); flex-shrink: 0; }
+.header-currencies.art-plate { padding: var(--space-4) var(--space-16); }
 
 /* ── Bottom nav (GG-T1590, Ui.NavBar): five tabs under a hub page's body; the lit one holds the mana accent ── */
 .kit-navbar {

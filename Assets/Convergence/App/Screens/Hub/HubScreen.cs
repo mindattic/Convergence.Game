@@ -68,7 +68,8 @@ namespace Convergence.App
             corners.style.flexShrink = 0;
             corners.style.justifyContent = Justify.SpaceBetween;
             RowIcon.HamburgerButton(() => OpenMenu(), corners);
-            var currencies = Ui.El("header-currencies", corners);
+            // GG-T3587: the strip sits on the backdrop, not in a header, so it rides the kit's shade plate (as the party Lv do).
+            var currencies = Ui.El("header-currencies art-plate", corners);
             currencies.name = "header-currencies";
             Ui.Currencies(currencies, s, () => App.Router.PushOrReturn(ShopHubScreen.OnShards()));
 
@@ -94,7 +95,7 @@ namespace Convergence.App
                 thumb.style.position = Position.Absolute;
                 thumb.style.left = thumb.style.top = Space.S16;
                 ring.Add(new HpRing(hp / (float)u.MaxHp, thumb, Space.S16));
-                Ui.Caption(UiText.Get("common/level", ("n", u.Level)), slot, "gold");
+                Ui.Caption(UiText.Get("common/level", ("n", u.Level)), slot, "gold art-plate");
                 MercenaryCamp.Tag(s, id, slot);
                 Ui.Tappable(slot, () => App.Router.Push(new StatusScreen(id)), "ui.select");
             }
