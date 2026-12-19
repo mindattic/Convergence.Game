@@ -741,13 +741,14 @@ namespace Convergence.App
         }
 
         /// <summary>Combat log (bible §9, GG-T391): every event line this battle goes to the info panel's Log page,
-        /// newest at the bottom, the last <see cref="LogCap"/> kept. Nothing draws over the board any more.</summary>
-        public void Feed(string text, Color color)
+        /// newest at the bottom, the last <see cref="LogCap"/> kept. Nothing draws over the board any more.
+        /// GG-T3564: <paramref name="icon"/>, when given, leads the line (a set icon, never a font glyph).</summary>
+        public void Feed(string text, Color color, Texture2D icon = null)
         {
             if (string.IsNullOrEmpty(text)) return;
-            logLines.Add((text, color));
+            logLines.Add((text, color, icon));
             if (logLines.Count > LogCap) logLines.RemoveAt(0);
-            AddLogLine(text, color);
+            AddLogLine(text, color, icon);
             if (logPage != null && logPage.resolvedStyle.display != DisplayStyle.None) ScrollLogToEnd();
         }
 
@@ -756,11 +757,11 @@ namespace Convergence.App
         /// of its fading lines on the board's top edge, never a row; repeating the newest line keeps it up instead of
         /// stacking a copy, and an empty text takes the banner lines down (the billboard's own lines run their course).
         /// </summary>
-        private void ShowBanner(string text)
+        private void ShowBanner(string text, Texture2D icon = null)
         {
             bannerText = text ?? "";
             if (bannerText.Length == 0) { ClearBannerLines(); return; }
-            Billboard(bannerText, null, Palette.Text, banner: true);
+            Billboard(bannerText, icon, Palette.Text, banner: true); // GG-T3564: a set icon may lead it (the bounty skull)
         }
     }
 }

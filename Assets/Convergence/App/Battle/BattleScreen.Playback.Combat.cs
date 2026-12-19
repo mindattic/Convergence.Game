@@ -254,7 +254,7 @@ namespace Convergence.App
             var feel = HitFeel.KindOf(d.HpAfter <= 0 && d.Amount > 0, d.Effectiveness, strokes);
             var burn = d.Amount > 0 ? FireTileBurn(d, v.Tile) : null; // GG-T933: scorched by a firewall
             if (burn != null) FireCrackle(0.9f); else App.Audio.Sfx(cue, d.SourceId < 0 ? 1f : HitFeel.Gain(feel));
-            Feed(UiText.Get(src != null ? "combat/feed-hit-from" : "combat/feed-hit", ("mark", d.SourceId < 0 ? "☠" : "†"), ("source", src?.Name), ("target", t.Name), ("amount", d.Amount), ("crit", crit ? " " + UiText.Get("combat/crit") : ""), ("note", note != null ? " " + UiText.Get("combat/note", ("note", note)) : "")), t.IsHero ? Palette.Vfx.HeroHurtFeed : Palette.White.WithA(0.9f));
+            Feed(UiText.Get(src != null ? "combat/feed-hit-from" : "combat/feed-hit", ("source", src?.Name), ("target", t.Name), ("amount", d.Amount), ("crit", crit ? " " + UiText.Get("combat/crit") : ""), ("note", note != null ? " " + UiText.Get("combat/note", ("note", note)) : "")), t.IsHero ? Palette.Vfx.HeroHurtFeed : Palette.White.WithA(0.9f), d.SourceId < 0 ? BountySkull.Icon : null); // GG-T3564: a tick leads with the set's skull, not a ☠/† glyph
             // Anticipation (POL-E6): the target braces for a beat before the hit lands.
             if (!ReduceMotion) yield return Tween.Run(Timing.Instant, k => v.Root.style.scale = new Scale(Vector2.one * (1f - 0.06f * Ease.Out(k))));
             if (d.Amount > 0 && !ReduceMotion && !blow)

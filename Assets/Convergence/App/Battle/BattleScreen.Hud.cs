@@ -918,7 +918,7 @@ namespace Convergence.App
         private ScrollView logPage;
         /// <summary>Every combat line this battle (newest last, capped), so the Log survives a rebuild.</summary>
         private const int LogCap = 200;
-        private readonly List<(string text, Color color)> logLines = new List<(string, Color)>();
+        private readonly List<(string text, Color color, Texture2D icon)> logLines = new List<(string, Color, Texture2D)>();
 
         /// <summary>The panel holds one page: the aimed or read ability, a running lesson, or the unit. The Party · Lore · Log tab strip
         /// and window are gone (owner 2026-11-27): the Log page is built and filled off the layout and shown by the pause
@@ -934,7 +934,7 @@ namespace Convergence.App
             panel = InfoPage(win, "description");
             // The combat log keeps the old feed's name, so automation that looks for "feed" finds it on the pause menu's Battle log.
             logPage = InfoPage(null, "feed");
-            foreach (var (text, color) in logLines) AddLogLine(text, color);
+            foreach (var (text, color, icon) in logLines) AddLogLine(text, color, icon);
         }
 
         private static ScrollView InfoPage(VisualElement win, string name)
@@ -1001,10 +1001,25 @@ namespace Convergence.App
             }
         }
 
-        private void AddLogLine(string text, Color color)
+        private void AddLogLine(string text, Color color, Texture2D icon = null)
         {
             if (logPage == null) return;
-            var l = Ui.Text(text, "small", logPage);
+            VisualElement host = logPage;
+            if (icon != null)
+            {
+                // GG-T3564: a line with a lead icon (a DoT tick's skull) is a row: the icon, then the wrapping text.
+                host = Ui.El("row", logPage);
+                host.style.alignItems = Align.FlexStart;
+                var ic = Ui.El("", host);
+                ic.pickingMode = PickingMode.Ignore;
+                ic.style.width = ic.style.height = Size.IconS;
+                ic.style.flexShrink = 0;
+                ic.style.marginRight = Space.S8;
+                ic.style.backgroundImage = new StyleBackground(icon);
+                ic.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+            }
+            var l = Ui.Text(text, "small", host);
+            if (icon != null) { l.style.flexShrink = 1; l.style.flexGrow = 1; }
             // GG-T525: a line's colour (a team's, an element's, mana blue) is lifted until it reads at 4.5:1 on the window.
             l.style.color = Palette.OnWindow(color);
             l.style.whiteSpace = WhiteSpace.Normal;

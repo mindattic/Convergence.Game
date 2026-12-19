@@ -32475,11 +32475,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:01728a3c82011d512b249b6fcafcd04c58f2f8d949137e6a3a38bcef52c04a02",
+      "hash": "sha256:6e87ee01adc86ea8e55a85830cba9ca09d8a2a689447274e8831186de06019f3",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "☠ Bounty: {title}",
+        "short": "Bounty: {title}",
         "context": "banner when a bounty target appears"
       }
     },
@@ -32601,11 +32601,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7e3909abf758e8c218e3b870122efc9197e69a5a1fb9f9102ef92b74687e0047",
+      "hash": "sha256:1577591ac1eb6ec291dbcea9b454830ad0119b7e2b2a74ddc89dc1df14c7bb17",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "☠ {title} slain! Collect at the bounty board",
+        "short": "{title} slain! Collect at the bounty board",
         "context": "banner when a bounty target falls"
       }
     },
@@ -35247,11 +35247,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5e9c14570001fdad024da2662bd33479b9ab559a76366e01422b8f13bef5cae5",
+      "hash": "sha256:c72dbdaf2e737db68e277c5444c2b2a370ad35f412987f8f473588c61b045f3c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "☠ {n} to collect",
+        "short": "{n} to collect",
         "context": "the Bounties tile's value: slain bounties"
       }
     },
@@ -37403,12 +37403,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cc17add452ed0d3a762a8c85ff398a66c59340ae071ed76c03ce501d53271841",
+      "hash": "sha256:353904678603156396759bbc2b8778ced0a368efcf6debe20481555999c91a07",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{mark} {target}: {amount}{crit}{note}",
-        "context": "battle feed line: damage; {mark} is ☠ for a tick or † for a hit, {crit} ' ' then combat/crit or empty, {note} ' ' then combat/note or empty"
+        "short": "{target}: {amount}{crit}{note}",
+        "context": "battle feed line: damage (a damage-over-time tick leads with the skull icon); {crit} ' ' then combat/crit or empty, {note} ' ' then combat/note or empty"
       }
     },
     "ui:combat/feed-hit-from": {
@@ -37417,11 +37417,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d2d92694851ec1844eb96264ffe760187e6e659e57dee41cbd556233c8da57cf",
+      "hash": "sha256:86299cf9f8b001e86ab2fe1029034b58eed7a48dd3879483ab878beee1342b89",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{mark} {source} → {target}: {amount}{crit}{note}",
+        "short": "{source} → {target}: {amount}{crit}{note}",
         "context": "battle feed line: damage from a unit; as combat/feed-hit"
       }
     },

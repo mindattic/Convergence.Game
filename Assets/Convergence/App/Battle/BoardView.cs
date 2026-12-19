@@ -1113,14 +1113,23 @@ namespace Convergence.App
             if (shown == null) { var own = new List<Coord>(); foreach (var trap in s.Traps) own.Add(trap.At); shown = own; }
             foreach (var at in shown)
             {
-                var e = new Label("☠") { pickingMode = PickingMode.Ignore };
+                // GG-T3564 (ICO-G1): the set's skull (BountySkull.Icon), not a font ☠, on the curse wash.
+                var e = new VisualElement { name = "trap-mark", pickingMode = PickingMode.Ignore };
                 e.style.position = Position.Absolute;
                 e.style.left = at.X * Tile; e.style.top = at.Y * Tile;
                 e.style.width = Tile; e.style.height = Tile;
-                e.style.unityTextAlign = TextAnchor.MiddleCenter;
-                e.style.fontSize = TileGlyphFont;
-                e.style.color = Palette.Vfx.CurseText;
+                e.style.alignItems = Align.Center;
+                e.style.justifyContent = Justify.Center;
                 e.style.backgroundColor = Palette.Vfx.CurseBack;
+                var skull = new VisualElement { pickingMode = PickingMode.Ignore };
+                skull.style.width = skull.style.height = TileGlyphFont;
+                var tex = BountySkull.Icon;
+                if (tex != null)
+                {
+                    skull.style.backgroundImage = new StyleBackground(tex);
+                    skull.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+                }
+                e.Add(skull);
                 MarkLayer.Add(e);
                 trapMarks.Add(e);
             }

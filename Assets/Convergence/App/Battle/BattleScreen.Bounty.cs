@@ -12,14 +12,14 @@ namespace Convergence.App
         {
             if (!e.Slain)
             {
-                ShowBanner(UiText.Get("bounty/banner", ("title", e.Title)));
+                ShowBanner(UiText.Get("bounty/banner", ("title", e.Title)), BountySkull.Icon); // GG-T3564: the set's skull, not a ☠ in the text
                 App.Audio.Sfx("battle.warcry");
                 if (board.Units.TryGetValue(e.UnitId, out var v)) App.StartCoroutine(Tween.Pop(v.Root, 1.15f, Timing.Emphasis));
                 yield return FloatText(e.UnitId, CombatTextKind.Callout, UiText.Get("bounty/float"), 0.9f, 0.8f, Palette.Bad);
                 yield break;
             }
             App.Audio.Sfx("battle.pickup");
-            ShowBanner(UiText.Get("bounty/slain", ("title", e.Title)));
+            ShowBanner(UiText.Get("bounty/slain", ("title", e.Title)), BountySkull.Icon);
             yield return FloatText(e.UnitId, CombatTextKind.Callout, UiText.Get("bounty/slain-float"), 0.9f, 0.8f, Palette.Gold);
         }
     }
