@@ -364,8 +364,9 @@ namespace Convergence.Core.Battle
                 {
                     var cs = caster.Effective;
                     float chance = MathUtil.Clamp01((cs.Luck + 0.5f * cs.Agility) / BattleConfig.StealDivisor);
-                    if (S.Rng.Chance(chance)) { GrantAbilityCurrency100s(1, t.Id, "steal"); Callout("steal", t.Id); }
-                    else Callout("missed", t.Id);
+                    if (!S.Rng.Chance(chance)) Callout("missed", t.Id);
+                    else if (!LifeRules.On) { GrantAbilityCurrency100s(1, t.Id, "steal"); Callout("steal", t.Id); }
+                    else Callout(DropPickup(t, t.Pos) ? "steal" : "missed", t.Id); // GG-T3652: the foe drops a pickup beside it
                     // Mug = Steal + its BaseDamage physical hit, handled by the damage step below.
                 }
 

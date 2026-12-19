@@ -462,7 +462,7 @@
   "Id": "steal",
   "PowerStat": "SPD",
   "Name": "Steal",
-  "Description": "LCK+AGI roll per adjacent enemy -> fills the party's {AbilityCurrency} by 100",
+  "Description": "Try to rob each [adjacent] foe with a Luck and Agility roll: a robbed foe drops a pickup on a free tile beside it.",
   "Kind": "Skill",
   "Requires": { "Agility": 2 },
   "Cost": 0,
@@ -495,7 +495,7 @@
   "Id": "mug",
   "PowerStat": "STR",
   "Name": "Mug",
-  "Description": "Same roll PLUS 10 Physical dmg each",
+  "Description": "Like Steal, and each [adjacent] foe also takes 10 Physical damage.",
   "Kind": "Skill",
   "Requires": { "Strength": 1, "Agility": 3 },
   "Cost": 0,
@@ -4330,7 +4330,7 @@
  {
   "Id": "thief_snatch",
   "Name": "Snatch",
-  "Description": "Steals more than valuables — a sliver of the foe's power.",
+  "Description": "Strike an [adjacent] foe for 12 damage; win a Luck and Agility roll and it drops a pickup beside it.",
   "Kind": "Skill",
   "Requires": { "Agility": 3 },
   "Cost": 0,
@@ -4637,7 +4637,7 @@
  {
   "Id": "raider_plunder",
   "Name": "Plunder Strike",
-  "Description": "A strike that loots a sliver of {AbilityCurrency} along with the blow.",
+  "Description": "Strike an [adjacent] foe for 14 damage; win a Luck and Agility roll and it drops a pickup beside it.",
   "Kind": "Skill",
   "Requires": { "Strength": 3 },
   "Cost": 0,
@@ -14207,7 +14207,7 @@
   "Id": "streetfighter_shakedown",
   "PowerStat": "AGI",
   "Name": "Shakedown",
-  "Description": "Shake down an [adjacent] foe: 6 damage first, and the party pockets a little of its bar.",
+  "Description": "Shake down an [adjacent] foe for 6 damage; win a Luck and Agility roll and it drops a pickup beside it.",
   "Kind": "Skill",
   "Requires": {
    "Agility": 2

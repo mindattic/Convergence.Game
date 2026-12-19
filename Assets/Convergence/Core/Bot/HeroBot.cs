@@ -809,7 +809,7 @@ namespace Convergence.Core.Bot
                     else if (curse != null && curse.Roots) score += BrambleSnare.Value(s, t) * Math.Max(0.25f, a.ApplyBuffChance); // GG-T881: root a Kiter, a fleeing foe, a Line charger or a hooker
                     else if (curse != null && !t.HasBuff(curse.Id)) score += DebuffValue(curse) * Math.Max(0.25f, a.ApplyBuffChance);
                     if (curse != null) score += PlateValue.Shred(t, curse, side) * Math.Max(0.25f, a.ApplyBuffChance); // GG-T864: Flay a plated or tough foe
-                    if (a.StealsAbilityCurrency) score += 3f * PoolHeadroom(s);
+                    if (a.StealsAbilityCurrency) score += LifeRules.On ? StealPickupValue(s, caster, t) : 3f * PoolHeadroom(s);
                     if (a.HastenU > 0) score -= 5f;
                     if (!ReadsBar) { if (a.Pushback > 0f) score += 3f; } // GG-T183: shoving a foe back on the timeline buys the party a turn
                     else if (!kills)
@@ -1560,6 +1560,18 @@ namespace Convergence.Core.Bot
         /// capacity; 0 when the pool is full.</summary>
         internal static int PoolFill(BattleState s, int points) =>
             points <= 0 ? 0 : Math.Min(points, Math.Max(0, s.PartyAbilityCurrencyCapacity - s.PartyAbilityCurrency));
+
+        /// <summary>GG-T3652: with the Life rules on, a won steal drops a pickup beside the foe: worth the roll's odds while the
+        /// board has room for one and a free tile beside <paramref name="t"/>.</summary>
+        private static float StealPickupValue(BattleState s, Unit caster, Unit t)
+        {
+            if (s.Content.Pickups.Count == 0 || s.Pickups.Count >= BattleConfig.MaxPickups) return 0f;
+            bool room = false;
+            foreach (var d in Coord.Cardinals) if (s.FreeForItem(t.Pos + d)) room = true;
+            if (!room) return 0f;
+            var cs = caster.Effective;
+            return 3f * MathUtil.Clamp01((cs.Luck + 0.5f * cs.Agility) / BattleConfig.StealDivisor);
+        }
 
         /// <summary>§3.1.0: the pool's free share, 0 (full) .. 1 (empty).</summary>
         private static float PoolHeadroom(BattleState s) =>

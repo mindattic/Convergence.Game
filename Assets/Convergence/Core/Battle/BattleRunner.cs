@@ -913,20 +913,34 @@ namespace Convergence.Core.Battle
             float luck = killer != null && killer.IsHero ? killer.Effective.Luck : 0f;
             float chance = Math.Min(BattleConfig.PickupMaxChance, BattleConfig.PickupDropChance + luck * BattleConfig.PickupDropChancePerLuck);
             if (!S.Rng.Chance(chance)) return;
+            DropPickup(fallen, at);
+        }
+
+        /// <summary>Drops a weighted-random pickup from <paramref name="from"/> on <paramref name="at"/>, or the first free tile
+        /// beside it; none past <see cref="BattleConfig.MaxPickups"/> or with no free tile. While the Life rules are on a pickup
+        /// that only fills the team bar is never drawn (GG-T3652). True when one dropped.</summary>
+        private bool DropPickup(Unit from, Coord at)
+        {
+            if (S.Pickups.Count >= BattleConfig.MaxPickups || S.IsOver) return false;
             Coord? spot = null;
             if (S.FreeForItem(at)) spot = at;
             else foreach (var d in Coord.Cardinals) if (spot == null && S.FreeForItem(at + d)) spot = at + d;
-            if (spot == null) return;
+            if (spot == null) return false;
             int total = 0;
-            foreach (var pk in C.Pickups.Values) total += pk.Weight;
+            foreach (var pk in C.Pickups.Values) if (Drawable(pk)) total += pk.Weight;
+            if (total <= 0) return false;
             int roll = S.Rng.Range(0, total);
             PickupDef def = null;
-            foreach (var pk in C.Pickups.Values) { if (roll < pk.Weight) { def = pk; break; } roll -= pk.Weight; }
-            if (def == null) return;
+            foreach (var pk in C.Pickups.Values) { if (!Drawable(pk)) continue; if (roll < pk.Weight) { def = pk; break; } roll -= pk.Weight; }
+            if (def == null) return false;
             var p = new Pickup { Id = S.NextPickupId++, PickupId = def.Id, At = spot.Value, ActionsLeft = BattleConfig.PickupLifetimeActions };
             S.Pickups.Add(p);
-            Emit(new PickupDroppedEvent { PickupEntryId = p.Id, PickupId = def.Id, At = p.At, FromUnitId = fallen.Id });
+            Emit(new PickupDroppedEvent { PickupEntryId = p.Id, PickupId = def.Id, At = p.At, FromUnitId = from.Id });
+            return true;
         }
+
+        private static bool Drawable(PickupDef pk) =>
+            !LifeRules.On || pk.HealFraction > 0f || pk.HastenU > 0f || !string.IsNullOrEmpty(pk.ApplyBuff) || pk.AbilityCurrency100s <= 0;
 
         /// <summary>A hero entered a tile: collect what lies there.</summary>
         private void CollectPickup(Unit hero)
