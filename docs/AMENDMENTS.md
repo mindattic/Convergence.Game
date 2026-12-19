@@ -2457,3 +2457,9 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 
 - **Was:** `ShardChanceBase` 0.08, `ShardChancePerRegion` 0.04: a party turn telegraphed a shard 8% of the time in region 1, rising to 36% in region 8.
 - **Now:** 0.008 and 0.004: 0.8% in region 1, 3.6% in region 8 (owner: "reduce shard spawn by 90%"). Magic-shard odds, the board cap and everything else are unchanged. See [BIBLE §14.26](BIBLE.md).
+
+## 2026-12-19 — Agile foes dodge pincer blows (epic GG-T3238 decision 10, GG-T3272)
+
+- **Was:** pincer, supporter and extra blows were never dodged (§13.1.0), so Evasion only mattered against swings, shots and counters.
+- **Now:** an enemy class tagged `Agile` dodges them with `BattleConfig.AgilePincerEvasionFactor` (1.0) of its Evasion; a plain foe still never does, and Cheer!'s lent accuracy still narrows the band (the preparable counter). Hero classes may not carry the tag (`ClassValidator`).
+- **Tagged (why):** bats (erratic fliers), flying monkey (already a Blur carrier), lurkers (Evasive Riposte duelists), steppin razors (footwork fighters), tech gremlins (small and twitchy), harpies (strike-and-dart Flankers). Six families, inside the 5-8 band; bulky, armored and slow foes stay plain. See [BIBLE §13.1.0](BIBLE.md).

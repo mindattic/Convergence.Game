@@ -168,6 +168,9 @@ namespace Convergence.Core.Battle
         public const float PassiveMaxAccuracy = 40f;
         /// <summary>GG-T3259: the most pips one Sunder passive (Crack Armor) may knock off.</summary>
         public const int PassiveMaxSunderPips = 3;
+        /// <summary>GG-T3272 (decision 10): the share of an Agile defender's Evasion that applies to pincer, supporter and
+        /// extra blows (plain foes never dodge those, §13.1.0). The Telemetry knob: 1.0 = its full Evasion.</summary>
+        public const float AgilePincerEvasionFactor = 1.0f;
 
         // ── Shield (§2.5) ───────────────────────────────────────────────────────────
         public const string ShieldBuffId = "protection";

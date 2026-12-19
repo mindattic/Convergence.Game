@@ -446,6 +446,12 @@ namespace Convergence.Core.Battle
         /// follow-ups riding them can't be dodged; melee swings, shots and counterstrikes can.</summary>
         private static bool Dodgeable(BlowKind kind) => kind != BlowKind.Pincer && kind != BlowKind.Support;
 
+        /// <summary>GG-T3272 (epic GG-T3238 decision 10, §13.1.0 amendment): the share of <paramref name="target"/>'s Evasion
+        /// that applies to a blow of <paramref name="kind"/>. Dodgeable blows use all of it; pincer, supporter and extra blows
+        /// none, unless the defender's class carries the <see cref="ClassDef.AgileTag"/>, which dodges them with
+        /// <see cref="BattleConfig.AgilePincerEvasionFactor"/> of it (Cheer!'s accuracy still comes off that band).</summary>
+        private static float EvasionShare(BlowKind kind, Unit target) => Dodgeable(kind) ? 1f : Formulas.AgileEvasionShare(target);
+
         /// <summary>
         /// One weapon blow (a pincer strike, a supporter's, a counter, an enemy's melee swing or shot). The trigger engine
         /// rides it (GG-T296): OnDodge on a miss or an Evasion dodge (a DodgedEvent stands in for the 0-damage miss); on a landing blow OnLandedHit for the striker (Lifesteal, Mana Siphon,
@@ -462,7 +468,8 @@ namespace Convergence.Core.Battle
             float lent = attacker.SupportCritBonus, lit = RegionBoard.CritTakenBonus(S, attacker, target);
             if (lit > 0f) attacker.SupportCritBonus = lent + lit;
             attacker.AimMultiplier = RegionBoard.ObscuredAim(S, attacker, target); // GG-T861: a blow aimed into smoke is Blind
-            var roll = Formulas.Physical(attacker, target, S.Rng, mult * KitDamageMultiplier(attacker, target) * attacker.OutgoingDamageMultiplier, Dodgeable(kind));
+            float share = EvasionShare(kind, target); // GG-T3272: an Agile defender dodges pincer blows too
+            var roll = Formulas.Physical(attacker, target, S.Rng, mult * KitDamageMultiplier(attacker, target) * attacker.OutgoingDamageMultiplier, share > 0f, share);
             attacker.AimMultiplier = 1f;
             attacker.SupportCritBonus = lent;
             // GG-T3225: each of the weapon's strikes knocks a pip off a plate it meets; a miss or a dodge knocks none.

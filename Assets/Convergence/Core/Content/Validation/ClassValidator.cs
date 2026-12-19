@@ -57,6 +57,8 @@ namespace Convergence.Core.Content
                 need.Class(c.Remains, $"class {c.Id} remains");
                 need.Class(c.LaysEgg, $"class {c.Id} egg");
                 if (c.TameBond < 0) p.Add($"class {c.Id}: TameBond can't be negative (GG-T303)");
+                // GG-T3272: Agile is a foe's trait (its Evasion slips pincer blows); a hero never carries it.
+                if (c.HasTag(ClassDef.AgileTag) && c.Team != Team.Enemy) p.Add($"class {c.Id}: tag {ClassDef.AgileTag} is for enemy classes only (GG-T3272)");
                 if (c.Plates.Count > 4) p.Add($"class {c.Id}: {c.Plates.Count} plate walls, at most 4 (GG-T3286)");
                 foreach (var w in c.Plates)
                     if (w.Pips < 1 || w.Pips > 6) p.Add($"class {c.Id}: {w.Side} plate Pips {w.Pips} out of range [1, 6] (GG-T3286)");

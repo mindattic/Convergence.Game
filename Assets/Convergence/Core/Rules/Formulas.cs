@@ -146,6 +146,18 @@ namespace Convergence.Core.Rules
         /// false (pincer and supporter blows, §13.1.0) skips Evasion entirely.
         /// </summary>
         public static HitKind RollHit(Unit attacker, Unit defender, Rng rng, bool dodgeable, out bool dodged)
+            => RollHit(attacker, defender, rng, dodgeable, 1f, out dodged);
+
+        /// <summary>GG-T3272 (decision 10): the share of <paramref name="defender"/>'s Evasion that slips a pincer, supporter
+        /// or extra blow: <see cref="BattleConfig.AgilePincerEvasionFactor"/> for a class tagged
+        /// <see cref="ClassDef.AgileTag"/>, else 0 (§13.1.0: those blows are never dodged).</summary>
+        public static float AgileEvasionShare(Unit defender) =>
+            defender?.Def != null && defender.Def.HasTag(ClassDef.AgileTag) ? BattleConfig.AgilePincerEvasionFactor : 0f;
+
+        /// <summary>As above, with the defender's Evasion scaled by <paramref name="evasionScale"/> before Cheer!'s loan
+        /// comes off it (GG-T3272: an Agile foe dodges pincer, supporter and extra blows with
+        /// <see cref="BattleConfig.AgilePincerEvasionFactor"/> of its Evasion). Still one Rng draw.</summary>
+        public static HitKind RollHit(Unit attacker, Unit defender, Rng rng, bool dodgeable, float evasionScale, out bool dodged)
         {
             dodged = false;
             var a = attacker.Effective;
@@ -168,7 +180,7 @@ namespace Convergence.Core.Rules
             // crit chance above the hit chance; a crit only happens on a roll that already hit (crit is effectively min(crit, hit)).
             HitKind kind = roll > hit ? HitKind.Miss : roll <= crit ? HitKind.Critical : HitKind.Normal;
             // GG-T2587: the dodge band never takes the final hit chance below the 5% floor.
-            if (kind != HitKind.Miss && dodgeable && roll > Math.Max(5f, hit - Math.Max(0f, Evasion(defender) - lent)))
+            if (kind != HitKind.Miss && dodgeable && roll > Math.Max(5f, hit - Math.Max(0f, Evasion(defender) * Math.Max(0f, evasionScale) - lent)))
             {
                 dodged = true;
                 return HitKind.Miss;
@@ -215,7 +227,8 @@ namespace Convergence.Core.Rules
         }
 
         /// <summary>Physical pincer / melee attack (§13.1.1).</summary>
-        public static AttackRoll Physical(Unit attacker, Unit defender, Rng rng, float multiplier = 1f, bool dodgeable = true)
+        /// <remarks><paramref name="evasionScale"/> (GG-T3272) scales the defender's Evasion for this blow.</remarks>
+        public static AttackRoll Physical(Unit attacker, Unit defender, Rng rng, float multiplier = 1f, bool dodgeable = true, float evasionScale = 1f)
         {
             var a = attacker.Effective;
             var d = defender.Effective;
@@ -224,7 +237,7 @@ namespace Convergence.Core.Rules
             float raw = Mitigate(off, def);
             raw *= defender.ResistanceMultiplier(DamageType.Physical);
             float varied = raw * Variance(a, rng, 0.10f);
-            var hit = RollHit(attacker, defender, rng, dodgeable, out bool dodged);
+            var hit = RollHit(attacker, defender, rng, dodgeable, evasionScale, out bool dodged);
             if (hit == HitKind.Miss) return new AttackRoll { Damage = 0, Hit = HitKind.Miss, Dodged = dodged };
             float typeMult = hit == HitKind.Critical ? CritMultiplier : 1f;
             float levelMult = LevelFactor(attacker, defender);

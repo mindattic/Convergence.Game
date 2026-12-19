@@ -436,6 +436,10 @@ namespace Convergence.Core.Content
 
         public bool HasTag(string tag) => Tags != null && Tags.Contains(tag);
 
+        /// <summary>GG-T3272 (decision 10): enemy class tag whose Evasion also slips pincer, supporter and extra blows
+        /// (<see cref="Convergence.Core.Battle.BattleConfig.AgilePincerEvasionFactor"/>); enemy classes only (ClassValidator).</summary>
+        public const string AgileTag = "Agile";
+
         /// <summary>True when the class has male art (<see cref="MalePortrait"/>).</summary>
         public bool HasMalePortrait => !string.IsNullOrEmpty(MalePortrait);
 

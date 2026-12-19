@@ -575,7 +575,8 @@
     "Team": "Enemy",
     "Tags": [
       "Beast",
-      "Flying"
+      "Flying",
+      "Agile"
     ],
     "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
     "Portrait": "bat",
@@ -690,7 +691,8 @@
     "Team": "Enemy",
     "Tags": [
       "Beast",
-      "Flying"
+      "Flying",
+      "Agile"
     ],
     "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
     "Portrait": "bat",
@@ -806,7 +808,8 @@
     "Team": "Enemy",
     "Tags": [
       "Beast",
-      "Flying"
+      "Flying",
+      "Agile"
     ],
     "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
     "Portrait": "bat",
@@ -5961,7 +5964,8 @@
     "Team": "Enemy",
     "Tags": [
       "Beast",
-      "Flying"
+      "Flying",
+      "Agile"
     ],
     "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
     "Portrait": "flying-monkey",
@@ -8931,7 +8935,8 @@
     "Team": "Enemy",
     "Tags": [
       "Humanoid",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
     "Portrait": "lurker",
@@ -9048,7 +9053,8 @@
     "Team": "Enemy",
     "Tags": [
       "Humanoid",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
     "Portrait": "lurker",
@@ -9166,7 +9172,8 @@
     "Team": "Enemy",
     "Tags": [
       "Humanoid",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
     "Portrait": "lurker",
@@ -16432,7 +16439,8 @@
     "Team": "Enemy",
     "Tags": [
       "Humanoid",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
     "Portrait": "steppin-razor",
@@ -16546,7 +16554,8 @@
     "Team": "Enemy",
     "Tags": [
       "Humanoid",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
     "Portrait": "steppin-razor",
@@ -16661,7 +16670,8 @@
     "Team": "Enemy",
     "Tags": [
       "Humanoid",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
     "Portrait": "steppin-razor",
@@ -16776,7 +16786,8 @@
     "Team": "Enemy",
     "Tags": [
       "Humanoid",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
     "Portrait": "steppin-razor",
@@ -16891,7 +16902,8 @@
     "Team": "Enemy",
     "Tags": [
       "Humanoid",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
     "Portrait": "steppin-razor",
@@ -17695,7 +17707,8 @@
     "Tags": [
       "Humanoid",
       "Sentient",
-      "Tech"
+      "Tech",
+      "Agile"
     ],
     "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
     "Portrait": "tech-gremlin",
@@ -17812,7 +17825,8 @@
     "Tags": [
       "Humanoid",
       "Sentient",
-      "Tech"
+      "Tech",
+      "Agile"
     ],
     "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
     "Portrait": "tech-gremlin",
@@ -17929,7 +17943,8 @@
     "Tags": [
       "Humanoid",
       "Sentient",
-      "Tech"
+      "Tech",
+      "Agile"
     ],
     "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
     "Portrait": "tech-gremlin",
@@ -23958,7 +23973,8 @@
     "Team": "Enemy",
     "Tags": [
       "Flying",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Swift [Flanker]: strikes, then darts a tile away. Its talons can [Slow] a hero, costing the party [tempo]. [Pincer] it before it lifts off, or [cleanse] the Slow.",
     "Portrait": "harpy-raider",
@@ -24075,7 +24091,8 @@
     "Team": "Enemy",
     "Tags": [
       "Flying",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Charges a [Gale Shriek] that blows heroes apart and breaks your [pincer] lines. [Stagger] the charge or keep the party spread out. Hastens the harpy it backs as a [Supporter].",
     "Portrait": "harpy-shrieker",
@@ -24193,7 +24210,8 @@
     "Team": "Enemy",
     "Tags": [
       "Flying",
-      "Sentient"
+      "Sentient",
+      "Agile"
     ],
     "Card": "Hangs back and fires [shots] at your casters; its darts can [Silence]. It is frail up close: close in and [pincer] it.",
     "Portrait": "harpy-spotter",
