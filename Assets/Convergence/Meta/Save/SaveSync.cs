@@ -118,6 +118,7 @@ namespace Convergence.Meta
             Notes.Clear();
             if (c != null)
             {
+                ItemStacks.Migrate(c, s); // GG-T3663: a bag written before stacks turns its counts into stacks, once
                 DropRetiredHeroes(s, c);
                 ConvertCutHeroes(s, c);
                 ReturnRetiredGear(s, c);

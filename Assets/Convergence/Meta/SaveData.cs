@@ -169,9 +169,9 @@ namespace Convergence.Meta
         /// or refill. See <see cref="ItemStacks"/>.</summary>
         public Dictionary<string, List<int>> ItemUses = new Dictionary<string, List<int>>();
         /// <summary>GG-T3630: <see cref="ItemStacks.Format"/> once the bag counts stacks; a save written before has none and
-        /// reads 0 (<see cref="BeforeLoad"/>), so <see cref="ItemStacks.Migrate"/> turns its counts into stacks once. New saves
-        /// start at 0 too until battle, shop and camp spend stacks (the GG-T3630 split), so no save holds counts marked as stacks.</summary>
-        public int ItemFormat;
+        /// reads 0 (<see cref="BeforeLoad"/>), so <see cref="SaveSync.Sync"/> turns its counts into stacks once (<see cref="ItemStacks.Migrate"/>).
+        /// A new save starts at the current format (GG-T3663): <see cref="Progression.NewGame"/> already grants stacks.</summary>
+        public int ItemFormat = ItemStacks.Format;
 
         [System.Runtime.Serialization.OnDeserializing]
         private void BeforeLoad(System.Runtime.Serialization.StreamingContext _) => ItemFormat = 0;

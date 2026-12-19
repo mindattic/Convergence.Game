@@ -165,7 +165,7 @@ namespace Convergence.App.Automation
                     return new
                     {
                         s.Gold,
-                        sellable = Shop.Sellable(c, s).Select(i => new { i.Id, type = i.Type.ToString(), price = Shop.SellPrice(i), count = s.Count(i.Id) }).ToList(),
+                        sellable = Shop.Sellable(c, s).Select(i => new { i.Id, type = i.Type.ToString(), price = Shop.SellValue(s, i, 1), count = s.Count(i.Id), stacks = ItemStacks.Of(i, s) }).ToList(),
                         forge = Craftable(CraftStation.Forge), alchemy = Craftable(CraftStation.Alchemy), enchant = Craftable(CraftStation.Enchant),
                         worn = Repair.MostWorn(c, s) is var mw && mw != null ? new { row = mw.RowName, mw.Durability, mw.Max } : null,
                         // GG-T544: the rows Repair all would mend (below CampRoutine.RepairBelowFraction) and what it costs.

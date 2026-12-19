@@ -134,7 +134,7 @@ namespace Convergence.App
                 foreach (var it in items)
                 {
                     var item = it;
-                    ItemUi.Row(item, $"×{S.Count(item.Id)}", () => Done(Abilities.Assign(C, S, h, slot, "item:" + item.Id)), list, slot < unlocked, rowName: "item-" + item.Id);
+                    ItemUi.Row(item, ItemUi.Owned(item, S), () => Done(Abilities.Assign(C, S, h, slot, "item:" + item.Id)), list, slot < unlocked, rowName: "item-" + item.Id);
                 }
             }
         }

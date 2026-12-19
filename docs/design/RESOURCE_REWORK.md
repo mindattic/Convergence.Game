@@ -102,6 +102,10 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
    `Crafting` room check, overflow auto-sell and Bargains all already count stacks; 99 stacks is far past play). The
    Sell screen keeps selling most-spent first with no stack picker: the order is stated, a picker is a list UI that
    belongs with GG-T3663's stack UI, and the owner's sell-back-for-loss rule is already served.
+   - **Landed (GG-T3630 model, GG-T3656 battle/shop/camp, GG-T3663 UI and the switch):** `ItemStacks` holds the rule;
+     the bag, the shop rows and the loadout item picker show each stack as "n / max left" (`ui:inspect/charges-left`).
+     `SaveSync.Sync` runs `ItemStacks.Migrate` on every load, once per save (`SaveData.ItemFormat`); a new save starts
+     at `ItemStacks.Format` because `Progression.NewGame` already grants stacks, so it is never migrated.
 9. **After the Skill Hex:**
    - **Stats** come only from the class's `BaseStats` + `Growth` + `Milestones` (`Formulas.StatsAtLevel`, already
      live) plus gear. Each class keeps its **Recipe** (moved from `skillhex.json` into `classes.json`), and GG-T3631

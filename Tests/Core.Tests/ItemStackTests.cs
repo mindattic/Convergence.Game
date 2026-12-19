@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Convergence.Meta;
 using Newtonsoft.Json;
 using NUnit.Framework;
@@ -21,7 +22,7 @@ namespace Convergence.Tests
         [Test]
         public void Old_counts_migrate_into_stacks_once()
         {
-            var s = new SaveData();
+            var s = new SaveData { ItemFormat = 0 };
             s.Inventory[Potion] = 7;
             s.Inventory[Charm] = 2;
             ItemStacks.Migrate(TestKit.Real, s);
@@ -135,6 +136,39 @@ namespace Convergence.Tests
             Assert.That(Shop.MaxBuy(s, potion), Is.EqualTo(potion.MaxStack - 2));
             ItemStacks.Spend(TestKit.Real, s, Potion, 3, 1);
             Assert.That(Shop.MaxBuy(s, potion), Is.EqualTo(potion.MaxStack - 2), "a part-used stack still takes its place");
+        }
+
+        /// <summary>GG-T3663: a new game's bag already holds stacks (one per starting item slot), so it starts at the current
+        /// format and a load never migrates it again.</summary>
+        [Test]
+        public void A_new_game_starts_at_the_stack_format_and_is_not_migrated()
+        {
+            var s = Progression.NewGame(TestKit.Real, "Stacks");
+            Assert.That(s.ItemFormat, Is.EqualTo(ItemStacks.Format));
+            var before = new Dictionary<string, int>(s.Inventory);
+            Assert.That(before.Keys.Any(id => TestKit.Real.TryItem(id)?.IsStack == true), Is.True, "a starting bar holds a stack item");
+            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(s)), TestKit.Real);
+            Assert.That(back.ItemFormat, Is.EqualTo(ItemStacks.Format));
+            Assert.That(back.Inventory, Is.EquivalentTo(before));
+            foreach (var id in before.Keys.Where(id => TestKit.Real.TryItem(id)?.IsStack == true))
+                Assert.That(ItemStacks.Of(TestKit.Real, back, id), Has.All.EqualTo(TestKit.Real.TryItem(id).StackSize), id);
+        }
+
+        /// <summary>GG-T3663: a save written before stacks (format 0) turns its counts into stacks on its first Sync, and only then.</summary>
+        [Test]
+        public void An_old_save_migrates_once_on_sync()
+        {
+            var s = Progression.NewGame(TestKit.Real, "Old");
+            s.ItemFormat = 0;
+            s.Inventory[Potion] = 7;
+            s.Inventory[Charm] = 2;
+            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(s)), TestKit.Real);
+            Assert.That(back.ItemFormat, Is.EqualTo(ItemStacks.Format));
+            Assert.That(ItemStacks.Of(TestKit.Real, back, Potion), Is.EqualTo(new[] { 1, 3, 3 }));
+            Assert.That(ItemStacks.Of(TestKit.Real, back, Charm), Is.EqualTo(new[] { 1, 1 }));
+            back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(back)), TestKit.Real);
+            Assert.That(ItemStacks.Of(TestKit.Real, back, Potion), Is.EqualTo(new[] { 1, 3, 3 }), "a second load changes nothing");
+            Assert.That(back.Count(Potion), Is.EqualTo(3));
         }
     }
 }

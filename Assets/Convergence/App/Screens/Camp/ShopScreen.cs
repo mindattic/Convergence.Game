@@ -107,7 +107,7 @@ namespace Convergence.App
                     stack.style.justifyContent = Justify.Center;
                     row.Insert(row.IndexOf(v), stack);
                     stack.Add(v);
-                    var ownLabel = Ui.Caption(UiText.Get("shop/own", ("n", own)), stack, "dim");
+                    var ownLabel = Ui.Caption(item.IsStack ? ItemUi.Owned(item, S) : UiText.Get("shop/own", ("n", own)), stack, "dim");
                     ownLabel.name = "shop-own";
                     ownLabel.style.whiteSpace = WhiteSpace.NoWrap;
                 }

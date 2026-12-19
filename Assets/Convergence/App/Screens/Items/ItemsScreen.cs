@@ -74,6 +74,15 @@ namespace Convergence.App
             return row;
         }
 
+        /// <summary>GG-T3663: what the bag holds of <paramref name="i"/>: each stack as "n / max left" (ui:inspect/charges-left),
+        /// most-spent first; any other item as its count.</summary>
+        public static string Owned(ItemDef i, SaveData s)
+        {
+            if (i == null || s == null) return "";
+            if (!i.IsStack) return $"×{s.Count(i.Id)}";
+            return string.Join("  ·  ", ItemStacks.Of(i, s).Select(u => UiText.Get("inspect/charges-left", ("n", u), ("max", i.StackSize))));
+        }
+
         public static void Detail(VisualElement w, ItemDef i, ContentDb c = null)
         {
             w.Clear();
@@ -213,7 +222,7 @@ namespace Convergence.App
             foreach (var (item, n) in items)
             {
                 var it = item;
-                var row = ItemUi.Row(it, $"×{n}", () => { }, list, true, Equipment.IsMasterwork(S, it.Id));
+                var row = ItemUi.Row(it, ItemUi.Owned(it, S), () => { }, list, true, Equipment.IsMasterwork(S, it.Id));
                 Pick(row, detail, it, false);
             }
             foreach (var (item, n) in broken)
