@@ -134,7 +134,7 @@ namespace Convergence.Core.Rules
                 float v = PincerValue(s, p);
                 if (v <= 0f) continue;
                 if (mine || boardWide) complete += v;
-                else if (p.SupportersA.Contains(mover) || p.SupportersB.Contains(mover)) support += SupportJoinFactor * SupportWorth(mover);
+                else if (p.SupportersA.Contains(mover) || p.SupportersB.Contains(mover)) support += SupportJoinFactor * SupportWorth(s, mover, p); // GG-T3269: with its passives
             }
             int trapped = TrappedAllies(s, team, out bool selfTrapped, mover);
             float danger = TrappedAllyPenalty * Math.Max(0, trapped - trappedBefore);
@@ -158,9 +158,176 @@ namespace Convergence.Core.Rules
                 v += OpponentValue + (o.HpFraction < 0.4f ? WeakOpponentBonus : 0f);
             }
             if (v <= 0f) return 0f;
-            foreach (var su in p.SupportersA) v += SupportWorth(su);
-            foreach (var su in p.SupportersB) if (!p.SupportersA.Contains(su)) v += SupportWorth(su);
+            foreach (var su in p.SupportersA) v += SupportWorth(s, su, p);
+            foreach (var su in p.SupportersB) if (!p.SupportersA.Contains(su)) v += SupportWorth(s, su, p);
             return v;
+        }
+
+        /// <summary>GG-T3269 (epic GG-T3238 decision 18): a supporter's class support effect (<see cref="SupportWorth(Unit)"/>)
+        /// plus every passive it lends this pincer (<see cref="PassiveWorth"/>), priced by the board.</summary>
+        public static float SupportWorth(BattleState s, Unit sup, Pincer p) => SupportWorth(sup) + PassiveWorth(s, sup, p);
+
+        // GG-T3269 passive weights: hand-tuned feel on SupportWorth's scale (a class support is worth 2..5), not damage math.
+        public const float PassivePip = 1.5f, PassiveBreak = 1f, PassiveExtraStrikePerFoe = 4f, PassiveAccuracyPoint = 0.1f,
+            PassiveDebuff = 1.5f, PassiveCancel = 2f, PassiveThreat = 1.5f, PassiveFlat = 1f, PassiveWard = 2.5f;
+
+        /// <summary>
+        /// GG-T3269 (decision 18): what the passives <paramref name="sup"/> lends (its class's <see cref="ClassDef.Passives"/>)
+        /// are worth to this pincer, read off the board. ExtraStrike: a share of a blow per trapped foe plus a pip on each
+        /// yielding wall facing the attacker (0 past <see cref="BattleConfig.PassiveMaxExtraStrikes"/> earlier stacks).
+        /// Accuracy: the hit points it wins back from the attacker's Blind and from each Agile trapped foe's Evasion (0 past
+        /// <see cref="BattleConfig.PassiveMaxAccuracy"/>). Hone: each weapon debuff on the attacker, plus the honed buff. Status
+        /// (Mark): each trapped foe's protection or ward it cancels, plus the extra damage taken. Sunder: each pip it knocks off
+        /// a yielding wall facing the attacker, 0 on an unyielding one or an open side. Cleanse: each debuff on the attacker.
+        /// Buff: a ward flat; a buff that wards statuses (Steady) flat plus each living foe able to inflict one. Aura: like a
+        /// Mana support, 0 when the meter is full or the team is not the party's. An attacker or a dead supporter lends nothing.
+        /// Pure: no Rng, no state change.
+        /// </summary>
+        public static float PassiveWorth(BattleState s, Unit sup, Pincer p)
+        {
+            var c = s?.Content;
+            if (c == null || p == null || sup == null || !sup.Alive || sup == p.A || sup == p.B) return 0f;
+            var ids = sup.Def?.Passives;
+            if (ids == null || ids.Count == 0) return 0f;
+            var attacker = p.AttackerOf(sup);
+            if (attacker == null || !attacker.Alive) return 0f;
+            float v = 0f;
+            foreach (var id in ids)
+            {
+                var sd = c.TryPassive(id)?.Support;
+                if (sd != null) v += PassiveEffectWorth(s, sd, sup, attacker, p);
+            }
+            return v;
+        }
+
+        private static float PassiveEffectWorth(BattleState s, SupportDef sd, Unit sup, Unit attacker, Pincer p)
+        {
+            var c = s.Content;
+            float m = sd.Magnitude, v = 0f;
+            switch (sd.Effect)
+            {
+                case SupportEffect.ExtraStrike:
+                    if (m <= 0f || PriorLent(s, p, sup, attacker, SupportEffect.ExtraStrike, true) >= BattleConfig.PassiveMaxExtraStrikes) return 0f;
+                    foreach (var o in LiveTrapped(p, attacker))
+                    {
+                        v += PassiveExtraStrikePerFoe * Math.Min(1f, m);
+                        v += WallWorth(o, attacker, 1);
+                    }
+                    return v;
+                case SupportEffect.Accuracy:
+                {
+                    float room = Math.Max(0f, BattleConfig.PassiveMaxAccuracy - PriorLent(s, p, sup, attacker, SupportEffect.Accuracy, false));
+                    float lend = Math.Min(Math.Max(0f, m), room);
+                    if (lend <= 0f) return 0f;
+                    float acc = attacker.AccuracyMultiplier, blindGain = 0f;
+                    if (acc < 1f)
+                    {
+                        float hit = MathUtil.Clamp(Formulas.HitPercent(attacker.Effective) * acc, 5f, 95f);
+                        blindGain = MathUtil.Clamp(hit + lend, 5f, 95f) - hit;
+                    }
+                    foreach (var o in LiveTrapped(p, attacker))
+                    {
+                        float evade = o.Def != null && o.Def.HasTag(ClassDef.AgileTag) ? Formulas.Evasion(o) * BattleConfig.AgilePincerEvasionFactor : 0f;
+                        v += PassiveAccuracyPoint * (blindGain + Math.Min(lend, Math.Max(0f, evade)));
+                    }
+                    return v;
+                }
+                case SupportEffect.Hone:
+                    foreach (var b in attacker.Buffs) if (b.Def != null && b.Def.WeaponDebuff) v += PassiveDebuff;
+                    return v + (c.TryBuff(sd.Buff) != null ? PassiveFlat : 0f);
+                case SupportEffect.Status:
+                {
+                    var buff = c.TryBuff(sd.Buff);
+                    if (buff == null) return 0f;
+                    float chance = MathUtil.Clamp01(m);
+                    foreach (var o in LiveTrapped(p, attacker))
+                    {
+                        float w = Math.Max(0f, buff.IncomingDamageMultiplier - 1f) * OpponentValue;
+                        foreach (var b in o.Buffs) if (b.Def != null && buff.Cancels.Contains(b.Def.Id)) w += PassiveCancel;
+                        v += chance * w;
+                    }
+                    return v;
+                }
+                case SupportEffect.Sunder:
+                {
+                    int pips = Math.Max(0, Math.Min(BattleConfig.PassiveMaxSunderPips, (int)Math.Round(m)));
+                    foreach (var o in LiveTrapped(p, attacker)) v += WallWorth(o, attacker, pips);
+                    return v;
+                }
+                case SupportEffect.Cleanse:
+                    foreach (var b in attacker.Buffs) if (b.Def != null && b.Def.Kind == BuffKind.Debuff) v += PassiveDebuff;
+                    return v;
+                case SupportEffect.Buff:
+                {
+                    var buff = c.TryBuff(sd.Buff);
+                    if (buff == null) return 0f;
+                    if (buff.Wards.Count > 0 || buff.Braces)
+                    {
+                        v = PassiveFlat;
+                        foreach (var foe in s.Living(sup.Team.Opposite()))
+                            if (Inflicts(c, foe, buff.Wards)) v += PassiveThreat;
+                        return v;
+                    }
+                    return buff.IncomingDamageMultiplier < 1f ? PassiveWard : PassiveFlat;
+                }
+                case SupportEffect.AbilityCurrency:
+                    return sup.Team != Team.Hero || s.PartyAbilityCurrencyFull ? 0f : 2f + m / 25f;
+                default:
+                    return 0f;
+            }
+        }
+
+        /// <summary>The live, non-corpse trapped foes of <paramref name="attacker"/>'s pincer.</summary>
+        private static IEnumerable<Unit> LiveTrapped(Pincer p, Unit attacker)
+        {
+            foreach (var o in p.Opponents)
+                if (o.Alive && !o.IsCorpse && o.Team != attacker.Team) yield return o;
+        }
+
+        /// <summary>What knocking <paramref name="pips"/> off <paramref name="o"/>'s wall facing <paramref name="attacker"/> is
+        /// worth: <see cref="PassivePip"/> each (more when it breaks the wall); 0 on an open side or an unyielding wall.</summary>
+        private static float WallWorth(Unit o, Unit attacker, int pips)
+        {
+            if (pips <= 0 || !o.HasPlate) return 0f;
+            var w = o.WallOn(BattleRunner.SideOf(o, attacker));
+            if (w == null || w.Unyielding) return 0f;
+            return Math.Min(pips, w.Pips) * PassivePip + (pips >= w.Pips ? PassiveBreak : 0f);
+        }
+
+        /// <summary>What the supporters lending before <paramref name="sup"/> (the Prep order, A's then B's) already lend
+        /// <paramref name="attacker"/> through <paramref name="effect"/>: stacks when <paramref name="count"/>, else magnitude.</summary>
+        private static float PriorLent(BattleState s, Pincer p, Unit sup, Unit attacker, SupportEffect effect, bool count)
+        {
+            float lent = 0f;
+            var order = new List<Unit>(p.SupportersA);
+            foreach (var u in p.SupportersB) if (!order.Contains(u)) order.Add(u);
+            foreach (var u in order)
+            {
+                if (u == sup) break;
+                if (!u.Alive || u == p.A || u == p.B || p.AttackerOf(u) != attacker || u.Def?.Passives == null) continue;
+                foreach (var id in u.Def.Passives)
+                {
+                    var sd = s.Content.TryPassive(id)?.Support;
+                    if (sd != null && sd.Effect == effect) lent += count ? 1f : sd.Magnitude;
+                }
+            }
+            return lent;
+        }
+
+        /// <summary>Can <paramref name="foe"/> put any of <paramref name="statuses"/> on a hero: its class's abilities'
+        /// ApplyBuff, or its on-hit buff.</summary>
+        private static bool Inflicts(ContentDb c, Unit foe, List<string> statuses)
+        {
+            if (statuses == null || statuses.Count == 0 || foe.Def == null) return false;
+            if (foe.Def.OnHitBuff != null && statuses.Contains(foe.Def.OnHitBuff)) return true;
+            if (foe.Def.Abilities != null)
+                foreach (var id in foe.Def.Abilities)
+                {
+                    var a = c.TryAbility(id);
+                    if (a == null) continue;
+                    if (a.ApplyBuff != null && statuses.Contains(a.ApplyBuff)) return true;
+                }
+            return false;
         }
 
         /// <summary>What one supporter brings to a pincer, by its class's support effect (§1.2.3) — the planner's reason to

@@ -498,8 +498,9 @@ namespace Convergence.Core.Bot
                     if (o.HpFraction < 0.4f) score += 3f;
                     if (ChargesTempoDrain(s, o)) score += 3f; // GG-T275: staggering a Temporal Drag pushes it back (GG-T3435: it never cancels)
                 }
-                // GG-T306: the smart bot weighs each supporter by what its support effect brings (PincerPlanner.SupportWorth).
-                if (TimelineAware) { foreach (var su in p.SupportersA) score += 0.6f * PincerPlanner.SupportWorth(su); foreach (var su in p.SupportersB) score += 0.6f * PincerPlanner.SupportWorth(su); }
+                // GG-T306: the smart bot weighs each supporter by what its support effect brings (PincerPlanner.SupportWorth);
+                // GG-T3269: and by what its passives are worth on this board (PincerPlanner.PassiveWorth).
+                if (TimelineAware) { foreach (var su in p.SupportersA) score += 0.6f * PincerPlanner.SupportWorth(s, su, p); foreach (var su in p.SupportersB) score += 0.6f * PincerPlanner.SupportWorth(s, su, p); }
                 else score += 2f * (p.SupportersA.Count + p.SupportersB.Count);
             }
             score += AmplifierValue(s, pv);
