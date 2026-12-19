@@ -253,7 +253,9 @@ namespace Convergence.Core.Battle
         public int AttackerId; public int TargetId; public bool IsSupport; public bool IsMelee; public bool IsRanged;
         /// <summary>GG-T834: a Volley supporter's thrown hit (playback flies its SupportDef projectile, not a lunge).</summary>
         public bool IsThrown;
-        public override string ToString() => $"Attack {AttackerId}->{TargetId}{(IsSupport ? " (support)" : "")}{(IsMelee ? " (melee)" : "")}";
+        /// <summary>GG-T3262: an extra strike Grant Extra Attack lent the attacker (a second, lighter blow on the same foe).</summary>
+        public bool IsExtra;
+        public override string ToString() => $"Attack {AttackerId}->{TargetId}{(IsSupport ? " (support)" : "")}{(IsMelee ? " (melee)" : "")}{(IsExtra ? " (extra)" : "")}";
     }
 
     /// <summary>A supporter performs its class's support action (§1.2.3, GG-T187). The effect's own events (attacks,

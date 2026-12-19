@@ -153,6 +153,10 @@ namespace Convergence.Core.Rules
             float hit = MathUtil.Clamp(HitPercent(a) + adv * HitShiftPerLevel, 5f, 95f);
             float acc = attacker.AccuracyMultiplier;
             if (acc < 1f) hit = MathUtil.Clamp(hit * acc, 5f, 95f);
+            // GG-T3264 (decision 9): a Cheer! loan adds its points after Blind's cut (so it offsets Blind), still capped at
+            // 95, and below narrows the defender's Evasion band by the same points. No extra draw, so seeds replay.
+            float lent = MathUtil.Clamp(attacker.SupportAccuracy, 0f, BattleConfig.PassiveMaxAccuracy);
+            if (lent > 0f) hit = MathUtil.Clamp(hit + lent, 5f, 95f);
             float crit = CritPercent(a) + attacker.TrustTier * BattleConfig.CritPerTrustTier * 100f; // GG-T1581
             if (attacker.SupportCritBonus > 0f) crit = MathUtil.Clamp(crit + attacker.SupportCritBonus * 100f, 0f, SupportDef.MaxSupportedCritPercent); // GG-T298
             // Blind cuts the crit chance by the same factor as the hit chance (GG-T566, owner: "if a character is blind their
@@ -164,7 +168,7 @@ namespace Convergence.Core.Rules
             // crit chance above the hit chance; a crit only happens on a roll that already hit (crit is effectively min(crit, hit)).
             HitKind kind = roll > hit ? HitKind.Miss : roll <= crit ? HitKind.Critical : HitKind.Normal;
             // GG-T2587: the dodge band never takes the final hit chance below the 5% floor.
-            if (kind != HitKind.Miss && dodgeable && roll > Math.Max(5f, hit - Evasion(defender)))
+            if (kind != HitKind.Miss && dodgeable && roll > Math.Max(5f, hit - Math.Max(0f, Evasion(defender) - lent)))
             {
                 dodged = true;
                 return HitKind.Miss;
@@ -201,6 +205,15 @@ namespace Convergence.Core.Rules
             return bonus == 0f ? m : m * Math.Max(0f, 1f + bonus);
         }
 
+        /// <summary>GG-T3265 (honed): the scale on the physical damage <paramref name="u"/> deals, 1 + the sum of its buffs'
+        /// <see cref="BuffDef.PhysicalDamageDealtBonus"/>. Spells and other damage types never read it.</summary>
+        public static float PhysicalDealtMultiplier(Unit u)
+        {
+            float bonus = 0f;
+            foreach (var b in u.Buffs) bonus += b.Def.PhysicalDamageDealtBonus;
+            return 1f + bonus;
+        }
+
         /// <summary>Physical pincer / melee attack (§13.1.1).</summary>
         public static AttackRoll Physical(Unit attacker, Unit defender, Rng rng, float multiplier = 1f, bool dodgeable = true)
         {
@@ -215,7 +228,7 @@ namespace Convergence.Core.Rules
             if (hit == HitKind.Miss) return new AttackRoll { Damage = 0, Hit = HitKind.Miss, Dodged = dodged };
             float typeMult = hit == HitKind.Critical ? CritMultiplier : 1f;
             float levelMult = LevelFactor(attacker, defender);
-            int dmg = Math.Max(1, (int)Math.Floor(varied * typeMult * levelMult * multiplier));
+            int dmg = Math.Max(1, (int)Math.Floor(varied * typeMult * levelMult * multiplier * PhysicalDealtMultiplier(attacker)));
             float inc = TakenMultiplier(defender, DamageType.Physical);
             if (inc != 1f) dmg = Math.Max(1, (int)Math.Floor(dmg * inc));
             if (defender.ResistanceMultiplier(DamageType.Physical) <= 0f) dmg = 0;
@@ -241,7 +254,7 @@ namespace Convergence.Core.Rules
             float res = defender.ResistanceMultiplier(DamageType.Physical);
             if (res <= 0f) return 0f;
             float levelMult = LevelFactor(attacker, defender);
-            return Math.Max(1f, raw * res * levelMult * multiplier * TakenMultiplier(defender, DamageType.Physical));
+            return Math.Max(1f, raw * res * levelMult * multiplier * PhysicalDealtMultiplier(attacker) * TakenMultiplier(defender, DamageType.Physical));
         }
 
         /// <summary>GG-T356: the same for an enemy charge landing on <paramref name="target"/>: the <see cref="Magic"/>

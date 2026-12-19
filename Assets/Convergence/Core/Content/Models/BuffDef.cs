@@ -84,7 +84,7 @@ namespace Convergence.Core.Content
         /// strips every such status from the attacker it supports. Debuffs only.</summary>
         public bool WeaponDebuff;
         /// <summary>GG-T3259 (honed): physical damage the bearer deals is raised by this fraction (0.15 = +15%), 0..1.
-        /// Validated now; the battle reads it from the Whetstone task.</summary>
+        /// Read by Formulas.PhysicalDealtMultiplier on every physical blow (GG-T3265).</summary>
         public float PhysicalDamageDealtBonus;
         /// <summary>GG-T3259 (steadfast): buff ids this one shields the bearer from while it lasts (a warded status is not
         /// applied). Buffs only; validated now, read by the battle from the Steady Nerves task.</summary>

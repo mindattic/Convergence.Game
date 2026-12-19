@@ -356,6 +356,7 @@ namespace Convergence.Core.Battle
                         if (!target.Alive || !attacker.Alive || wardedThisPincer.Contains(target)) continue;
                         Strike(attacker, target, mult * FocusMultiplier(target), BlowKind.Pincer); // its OnAttack (Double Attack) is queued in followUps
                         if (target.Alive) TryWeaponPincerBuff(attacker, target);
+                        ExtraStrikes(attacker, target, mult * FocusMultiplier(target)); // GG-T3262: Grant Extra Attack, right after
                     }
                     if (end == 1 && p.A == p.B) continue;
                     if (attacker.IsHero && attacker.WeaponId != null && attacker.WeaponDurability > 0) WearWeapon(attacker);
@@ -363,6 +364,8 @@ namespace Convergence.Core.Battle
             }
             finally { pincerFollowUps = null; strikeFromAfterimage = null; }
             p.A.SupportCritBonus = p.B.SupportCritBonus = 0f;
+            ClearExtraStrikes(p.A); ClearExtraStrikes(p.B); // GG-T3262: the Grant Extra Attack loan ends with the Blows
+            p.A.SupportAccuracy = p.B.SupportAccuracy = 0f; // GG-T3264: the Cheer! loan ends with the Blows
             PincerPhaseEnd(PincerPhase.Blows, chainIndex);
 
             // Follow-up — Double Attack, the attackers' OnPincerAsAttacker triggers, then the supporters that hit the
@@ -450,10 +453,10 @@ namespace Convergence.Core.Battle
         /// a primary blow then fires OnAttack (Double Attack's follow-up).
         /// </summary>
         /// <returns>GG-T834: true when the blow landed on the body (not a miss, a dodge or a plate).</returns>
-        private bool Strike(Unit attacker, Unit target, float mult, BlowKind kind, bool followUp = false, bool thrown = false)
+        private bool Strike(Unit attacker, Unit target, float mult, BlowKind kind, bool followUp = false, bool thrown = false, bool extra = false)
         {
             bool landed = false;
-            Emit(new AttackEvent { AttackerId = attacker.Id, TargetId = target.Id, IsSupport = kind == BlowKind.Support, IsMelee = kind == BlowKind.Melee, IsRanged = kind == BlowKind.Ranged, IsThrown = thrown });
+            Emit(new AttackEvent { AttackerId = attacker.Id, TargetId = target.Id, IsSupport = kind == BlowKind.Support, IsMelee = kind == BlowKind.Melee, IsRanged = kind == BlowKind.Ranged, IsThrown = thrown, IsExtra = extra });
             // GG-T888 (§14.23): a foe standing in the party's flare light is easier to crit; the edge rides the roll's
             // support crit for this one blow (same draw count), then the lent value comes back exactly.
             float lent = attacker.SupportCritBonus, lit = RegionBoard.CritTakenBonus(S, attacker, target);
@@ -463,7 +466,8 @@ namespace Convergence.Core.Battle
             attacker.AimMultiplier = 1f;
             attacker.SupportCritBonus = lent;
             // GG-T3225: each of the weapon's strikes knocks a pip off a plate it meets; a miss or a dodge knocks none.
-            if (!(roll.Hit != HitKind.Miss && !roll.Dodged && PlateAbsorbs(target, attacker, ref roll.Damage, Formulas.StrikesOf(C, attacker), null)))
+            if (!(roll.Hit != HitKind.Miss && !roll.Dodged && PlateAbsorbs(target, attacker, ref roll.Damage,
+                extra ? 1 : Formulas.StrikesOf(C, attacker), extra ? extraStrikeSource : null))) // GG-T3262: an extra strike knocks one pip
             {
                 int before = target.Hp;
                 guardTook = null;

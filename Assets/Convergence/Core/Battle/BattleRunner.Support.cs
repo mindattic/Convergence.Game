@@ -67,10 +67,14 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T3261 (§1.2.4): the next Prep Step (1..n across the pincer), or 0 outside the Prep phase.</summary>
         private int NextPrepStep() => prepStep >= 0 ? ++prepStep : 0;
 
-        /// <summary>GG-T3261: passive effects whose runtime has landed. ExtraStrike, Accuracy, Hone and Sunder join with
-        /// their own tasks (GG-T3262..GG-T3265); until then such a passive is skipped, never announced as doing nothing.</summary>
+        /// <summary>GG-T3261: passive effects whose runtime has landed (a passive whose effect is not here is skipped,
+        /// never announced as doing nothing). ExtraStrike landed with GG-T3262, Sunder with GG-T3263, Accuracy with
+        /// GG-T3264, Hone with GG-T3265.</summary>
         private static bool PassiveEffectLive(SupportEffect e) =>
-            e == SupportEffect.Cleanse || e == SupportEffect.Buff || e == SupportEffect.Status || e == SupportEffect.AbilityCurrency;
+            e == SupportEffect.ExtraStrike || // GG-T3262: Grant Extra Attack (BattleRunner.ExtraStrike.cs)
+            e == SupportEffect.Cleanse || e == SupportEffect.Buff || e == SupportEffect.Status || e == SupportEffect.AbilityCurrency
+            || e == SupportEffect.Accuracy || e == SupportEffect.Hone
+            || e == SupportEffect.Sunder; // GG-T3263: Crack Armor (BattleRunner.CrackArmor.cs)
 
         /// <summary>
         /// GG-T3261 (§1.2.3 "Supporter passives", §1.2.4): the Prep phase's first beats. Every living supporter (as
@@ -127,9 +131,10 @@ namespace Convergence.Core.Battle
             {
                 SupporterId = sup.Id, AttackerId = attacker.Id, Effect = def.Effect,
                 Label = passive != null ? C.Ui(PassiveDef.NameId(passive.Id)) : SupportLabel(sup, def),
-                AbilityId = spell?.Id, BuffId = def.Effect == SupportEffect.Status || def.Effect == SupportEffect.Volley || (passive != null && def.Effect == SupportEffect.Buff) ? def.Buff : null, Amount = mag,
+                AbilityId = spell?.Id, BuffId = def.Effect == SupportEffect.Status || def.Effect == SupportEffect.Volley || (passive != null && (def.Effect == SupportEffect.Buff || def.Effect == SupportEffect.Hone)) ? def.Buff : null, Amount = mag,
                 BondTier = bondTier, PassiveId = passive?.Id, Step = NextPrepStep(),
-                Capped = passive != null && PassiveIdle(def, targets, team),
+                Capped = passive != null && (PassiveIdle(def, targets, team, mag)
+                    || (def.Effect == SupportEffect.Sunder && !CracksAny(attacker, targets, mag))), // GG-T3263: no yielding wall faces the attacker
             };
             foreach (var t in targets) ev.Targets.Add(t.Id);
             Emit(ev);
@@ -161,11 +166,34 @@ namespace Convergence.Core.Battle
                 case SupportEffect.Haste:
                     foreach (var t in targets) if (t.Alive) HastenSeconds(t, mag, "support:" + sup.Id);
                     break;
+                case SupportEffect.ExtraStrike:
+                    foreach (var t in targets) LendExtraStrike(t, mag, passive); // GG-T3262: one stack each, capped
+                    break;
+                case SupportEffect.Sunder:
+                    CrackArmor(sup, attacker, targets, mag, passive); // GG-T3263: the wall on the attacker's side only
+                    break;
+                case SupportEffect.Accuracy:
+                    // GG-T3264 (decision 9): Cheer! lends accuracy points for this pincer's blows; several add, the total
+                    // capped at PassiveMaxAccuracy (PassiveIdle marks a loan that ran into the cap Capped).
+                    foreach (var t in targets)
+                        if (t.Alive) t.SupportAccuracy = Math.Min(BattleConfig.PassiveMaxAccuracy, t.SupportAccuracy + Math.Max(0f, mag));
+                    break;
                 case SupportEffect.AbilityCurrency:
                     if (team == Team.Hero) EarnAbilityCurrency(Math.Max(1, (int)Math.Round(mag * BattleConfig.SupportAbilityCurrencyFactor)), sup.Id, "support");
                     break;
                 case SupportEffect.Cleanse:
                     foreach (var t in targets) RemoveBuffsWhere(t, b => b.Def.Kind == BuffKind.Debuff, "cleansed");
+                    break;
+                case SupportEffect.Hone:
+                    // GG-T3265 (Whetstone): strip every weapon-fouling status (acid Corroded), then give the honed buff;
+                    // a second Whetstone refreshes it (its own Stacking says how).
+                    var honed = C.TryBuff(def.Buff);
+                    foreach (var t in targets)
+                    {
+                        if (!t.Alive) continue;
+                        RemoveBuffsWhere(t, b => b.Def.WeaponDebuff, "honed");
+                        if (honed != null) ApplyBuff(t, honed, honed.Duration);
+                    }
                     break;
                 case SupportEffect.Cast:
                     foreach (var t in targets)
@@ -200,15 +228,19 @@ namespace Convergence.Core.Battle
 
         /// <summary>GG-T3261 (decision 7): a passive with nothing to do here — no target, nothing to cleanse, Aura full or
         /// an enemy's (the meter is the party's), its buff unknown. It still announces, Capped.</summary>
-        private bool PassiveIdle(SupportDef def, List<Unit> targets, Team team)
+        private bool PassiveIdle(SupportDef def, List<Unit> targets, Team team, float mag)
         {
             if (targets.Count == 0) return true;
             switch (def.Effect)
             {
                 case SupportEffect.Cleanse: return !targets.Exists(t => t.Buffs.Exists(b => b.Def.Kind == BuffKind.Debuff));
+                case SupportEffect.ExtraStrike: return targets.TrueForAll(ExtraStrikesCapped); // GG-T3262: already at the cap
                 case SupportEffect.AbilityCurrency: return team != Team.Hero || S.PartyAbilityCurrencyFull;
+                // GG-T3264: an Accuracy loan that would take its attacker beyond PassiveMaxAccuracy is cut there, Capped.
+                case SupportEffect.Accuracy: return targets.Exists(t => t.SupportAccuracy + mag > BattleConfig.PassiveMaxAccuracy);
                 case SupportEffect.Buff:
-                case SupportEffect.Status: return C.TryBuff(def.Buff) == null;
+                case SupportEffect.Status:
+                case SupportEffect.Hone: return C.TryBuff(def.Buff) == null;
                 default: return false;
             }
         }
@@ -229,7 +261,7 @@ namespace Convergence.Core.Battle
         /// <summary>Effects aimed at the trapped opponents rather than at allies.</summary>
         public static bool HitsTrapped(SupportEffect e) =>
             e == SupportEffect.Strike || e == SupportEffect.Cast || e == SupportEffect.Status || e == SupportEffect.Pushback
-            || e == SupportEffect.Volley;
+            || e == SupportEffect.Volley || e == SupportEffect.Sunder;
 
         /// <summary>
         /// The supporter's damaging spells — its class kit, then (heroes) its battle bar, in that order, each once: Spell

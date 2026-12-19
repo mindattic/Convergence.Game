@@ -119,6 +119,19 @@ namespace Convergence.Core.Battle
         /// <summary>Crit chance (0.2 = +20 points) a Crit supporter lent this unit for the pincer resolving now (GG-T298);
         /// set as the pincer forms, cleared once its attackers have struck.</summary>
         public float SupportCritBonus;
+        /// <summary>GG-T3262 (epic GG-T3238 decision 8): extra strikes Grant Extra Attack lent this unit for the pincer
+        /// resolving now, one per stack up to <see cref="BattleConfig.PassiveMaxExtraStrikes"/>; lent in Prep, cleared with
+        /// <see cref="SupportCritBonus"/> once its attackers have struck.</summary>
+        public int SupportExtraStrikes;
+        /// <summary>GG-T3262: the damage fraction each lent extra strike lands at (the passive's Magnitude, 0..1).</summary>
+        public float SupportExtraStrikeDamage;
+        /// <summary>GG-T3262: the PlateHitEvent.AbilityId an extra strike's pip carries ("passive:grant_extra_attack").</summary>
+        public string SupportExtraStrikeSource;
+        /// <summary>GG-T3264 (epic GG-T3238 decision 9): accuracy points an Accuracy passive (Cheer!) lent this unit for the
+        /// pincer resolving now, summed and capped at <see cref="BattleConfig.PassiveMaxAccuracy"/>. Each point adds to its
+        /// hit% (still capped at 95) and comes off the defender's Evasion band (Formulas.RollHit);
+        /// lent in Prep, cleared with <see cref="SupportCritBonus"/> once its attackers have struck.</summary>
+        public float SupportAccuracy;
         public int RegenPerTurn;
         /// <summary>GG-T2983: the meal the hero fights fed on (null = none); its strike buff rides each landed blow.</summary>
         public Convergence.Core.Content.MealDef Meal;
