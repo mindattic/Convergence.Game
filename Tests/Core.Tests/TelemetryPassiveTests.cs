@@ -14,9 +14,8 @@ namespace Convergence.Tests
     /// pincer fed through Observe and Build: Grants and Capped (a lend past <see cref="BattleConfig.PassiveMaxExtraStrikes"/>
     /// is Capped), Grant Extra Attack's strikes, damage and pips, Crack Armor's pips and unyielding clangs, Purify's and
     /// Whetstone's cleanses, marked's and honed's bonus damage, ward's prevented damage and steadfast's wards; and
-    /// <c>BattleResults.PassiveGrants</c> (hero class -> passive id -> non-capped lends), which survives Clone(). The
-    /// PassiveGrants and SavedBlows members are read by reflection so this file builds before GG-T3541 / GG-T3536 land.
-    /// Written, not run.
+    /// <see cref="BattleResults.PassiveGrants"/> (hero class -> passive id -> non-capped lends, GG-T3541), which survives
+    /// Clone(); and Cheer!'s <see cref="PassiveTally.SavedBlows"/> (GG-T3536). Written, not run.
     /// </summary>
     public class TelemetryPassiveTests
     {
@@ -124,13 +123,7 @@ namespace Convergence.Tests
             return System.Math.Round(ev.Skip(from).OfType<DamagedEvent>().Where(d => Landed(d) && match(d)).Sum(d => (double)d.Amount - d.Amount / m), 2);
         }
 
-        /// <summary>GG-T3541's BattleResults.PassiveGrants, read by reflection (ignored until it lands).</summary>
-        private static Dictionary<string, Dictionary<string, int>> PassiveGrants(BattleResults r)
-        {
-            var f = typeof(BattleResults).GetField("PassiveGrants");
-            if (f == null) Assert.Ignore("needs GG-T3541 (BattleResults.PassiveGrants)");
-            return (Dictionary<string, Dictionary<string, int>>)f.GetValue(r);
-        }
+        private static Dictionary<string, Dictionary<string, int>> PassiveGrants(BattleResults r) => r.PassiveGrants;
 
         // ── Grants / Capped, Grant Extra Attack ──
 
@@ -341,21 +334,16 @@ namespace Convergence.Tests
         // ── Cheer! saved blows ──
 
         [Test]
-        [Ignore("needs GG-T3536")]
         public void Cheer_counts_the_blows_its_accuracy_saved()
         {
-            var saved = typeof(AttackEvent).GetField("SavedByAccuracy");
-            var tallied = typeof(PassiveTally).GetField("SavedBlows");
-            Assert.That(saved, Is.Not.Null);
-            Assert.That(tallied, Is.Not.Null);
             var blinded = new BuffDef { Id = "blinded", Name = "Blinded", Kind = BuffKind.Debuff, Unit = DurationUnit.Turns, Duration = 99, AccuracyMultiplier = 0.5f };
             for (int seed = 1; seed <= 400; seed++)
             {
                 var r = TankPincer(db => db.Classes["mage"].Passives.Add("cheer"),
                     s => Hero(s, "knight").Buffs.Add(new BuffInstance { Def = blinded, Remaining = 99 }), seed);
-                int n = r.Ev.OfType<AttackEvent>().Count(a => (bool)saved.GetValue(a));
+                int n = r.Ev.OfType<AttackEvent>().Count(a => a.SavedByAccuracy);
                 if (n == 0) continue;
-                Assert.That((int)tallied.GetValue(r.Tally("cheer")), Is.EqualTo(n), Trace(r.Ev));
+                Assert.That(r.Tally("cheer").SavedBlows, Is.EqualTo(n), Trace(r.Ev));
                 return;
             }
             Assert.Fail("no seed had a blow Cheer! saved");
