@@ -208,7 +208,7 @@ namespace Convergence.App
             }
             if (!UnitSheet(body, u, elements: false)) return false;
             if (FaceDownFoe(u) || u.Def == null) return true;
-            if (!u.IsHero) FoeAbilities(body, u);
+            if (!u.IsHero) FoeAbilities(body, u); else HeroSlots(body, u);
             ElementsSection(body, u);
             return true;
         }
@@ -239,30 +239,57 @@ namespace Convergence.App
             {
                 var a = App.Content.TryAbility(id)?.ForCaster(u.Def);
                 if (a == null) continue;
-                var row = Ui.El("row", body);
-                row.name = "info-ability";
-                row.style.alignItems = Align.Center;
-                row.style.marginTop = Space.S8;
-                var icon = Ui.El("menu-icon", row);
-                icon.style.width = icon.style.height = Size.Pip;
-                icon.style.marginRight = Space.S8;
-                icon.style.backgroundImage = new StyleBackground(Art.AbilityIcon(a) ?? Art.Orb);
-                var t = Ui.Text(a.Name, "t-caption", row);
-                t.style.flexShrink = 1;
-                t.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
-                // GG-T3629: what it runs on under the Life rules: a skill's recharge, a spell's Life cost.
-                string price = LifeRules.Recharges(a) ? UiText.Get("info/recharge-secs", ("n", LifeRules.RechargeSeconds(a).ToString("0")))
-                    : LifeRules.CostsLife(a) ? UiText.Get("info/life-cost", ("n", LifeRules.LifeCostHp(a, u))) : null;
-                if (price != null)
-                {
-                    var p = Ui.Text(price, "t-caption dim", row);
-                    p.name = "info-ability-price";
-                    p.style.marginLeft = Space.S8;
-                    p.style.flexShrink = 0;
-                    p.style.whiteSpace = WhiteSpace.NoWrap;
-                }
-                Ui.TapTip(row, b => InspectCard.Ability(b, a, battle: State));
+                AbilityRow(body, u, a, Art.AbilityIcon(a), a.Name, null);
             }
+        }
+
+        /// <summary>A hero's bar (GG-T3651): each unlocked slot a row like a foe's, an item with its stack left.</summary>
+        private void HeroSlots(VisualElement body, Unit u)
+        {
+            InfoHead(body, UiText.Get("bestiary/abilities"), "info-abilities");
+            for (int i = 0; i < u.Bar.Count && i < u.UnlockedSlots; i++)
+            {
+                var sl = u.Bar[i];
+                if (sl.IsEmpty) continue;
+                if (sl.IsItem)
+                {
+                    string name = App.Content.ItemName(sl.ItemId);
+                    AbilityRow(body, u, null, Art.ItemIcon(sl.ItemId) ?? Art.Orb, name, UiText.Get("inspect/charges-left", ("n", sl.Charges), ("max", sl.MaxCharges)));
+                    continue;
+                }
+                var a = BattleEngine.SlotAbility(State, u, i);
+                if (a == null) continue;
+                AbilityRow(body, u, a, Art.AbilityIcon(a), a.Name, null);
+            }
+        }
+
+        /// <summary>One tappable ability row of the actor section: icon, name, then what it runs on under the Life rules
+        /// (GG-T3629): a skill's recharge, a spell's Life cost, or <paramref name="price"/> (an item's stack).</summary>
+        private void AbilityRow(VisualElement body, Unit u, AbilityDef a, Texture2D icon, string name, string price)
+        {
+            var row = Ui.El("row", body);
+            row.name = "info-ability";
+            row.style.alignItems = Align.Center;
+            row.style.marginTop = Space.S8;
+            var ic = Ui.El("menu-icon", row);
+            ic.style.width = ic.style.height = Size.Pip;
+            ic.style.marginRight = Space.S8;
+            ic.style.backgroundImage = new StyleBackground(icon ?? Art.Orb);
+            var t = Ui.Text(name, "t-caption", row);
+            t.style.flexShrink = 1;
+            t.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
+            if (a != null)
+                price = LifeRules.Recharges(a) ? UiText.Get("info/recharge-secs", ("n", LifeRules.RechargeSeconds(a).ToString("0")))
+                    : LifeRules.CostsLife(a) ? UiText.Get("info/life-cost", ("n", LifeRules.LifeCostHp(a, u))) : null;
+            if (price != null)
+            {
+                var p = Ui.Text(price, "t-caption dim", row);
+                p.name = "info-ability-price";
+                p.style.marginLeft = Space.S8;
+                p.style.flexShrink = 0;
+                p.style.whiteSpace = WhiteSpace.NoWrap;
+            }
+            if (a != null) Ui.TapTip(row, b => InspectCard.Ability(b, a, battle: State));
         }
 
         /// <summary>The actor's elemental weaknesses and resistances: a hero's always, a foe's through the one

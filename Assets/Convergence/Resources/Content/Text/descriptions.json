@@ -30908,11 +30908,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ce22f3f69396354278c41707afbe9d7c2c1ef83ccad6f0138a665232243c25d6",
+      "hash": "sha256:6e2a1278df9719553db2beb186214da3d8e37e5b217e0e7b61a5e7a2fee34c7f",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Not enough {AbilityCurrency}",
+        "short": "Not enough {Life}",
         "context": "Battle callout over a unit (Abilities)"
       }
     },
