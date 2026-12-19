@@ -31,8 +31,9 @@ namespace Convergence.Meta
     /// </summary>
     public static class SeasonPass
     {
-        /// <summary>The season open at <paramref name="utc"/> (the first in file order), or null between seasons.</summary>
-        public static SeasonDef Current(ContentDb c, DateTime utc) =>
+        /// <summary>The season open at <paramref name="utc"/> (the first in file order), or null between seasons. GG-T3055:
+        /// always null while the product is not <see cref="Features.Monetized"/>, so no XP is earned and nothing shows.</summary>
+        public static SeasonDef Current(ContentDb c, DateTime utc) => !Features.Monetized ? null :
             c?.SeasonOrder.FirstOrDefault(x => x != null && (x.StartUtc == null || utc >= x.StartUtc.Value) && (x.EndUtc == null || utc < x.EndUtc.Value));
 
         /// <summary>Puts the save's pass on the current season, starting it over when the season changed. Returns the

@@ -49,7 +49,7 @@ namespace Convergence.App
             if (Application.platform == RuntimePlatform.Android) { QueryPlay(); return; }
             // GG-T2450: on iOS the device region stands in only until the App Store storefront lands, and paid random
             // items wait for that answer (a blocked storefront must never sell one on the device region's word).
-            if (Application.platform == RuntimePlatform.IPhonePlayer && Features.DiamondStore) LootBoxPolicy.AwaitingStore = true;
+            if (Application.platform == RuntimePlatform.IPhonePlayer && Features.RealMoney) LootBoxPolicy.AwaitingStore = true;
 #endif
             Set(DeviceRegion(), "device");
         }

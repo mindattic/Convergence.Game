@@ -265,7 +265,7 @@ namespace Convergence.App
             var importRow = Ui.MenuRow(UiText.Get("settings/import-save"), UiText.Get("settings/paste-code"), () => App.Router.Push(new SaveImportScreen()), w);
             importRow.name = "settings-import-save";
             importRow.KindIcon(RowKind.Save);
-            if (Features.DiamondStore && DiamondExchange.Wallet != null) SpendingLimitRow(DiamondExchange.Wallet, w);
+            if (Features.RealMoney && DiamondExchange.Wallet != null) SpendingLimitRow(DiamondExchange.Wallet, w);
             DeleteAllDataRow(w);
 
             // GG-T1543: the public pages (StoreLinks, GG-T1542), crash-report consent (inert until GG-T1546), then the

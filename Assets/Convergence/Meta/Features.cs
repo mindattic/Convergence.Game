@@ -50,6 +50,18 @@ namespace Convergence.Meta
         /// stays payable in gold. Release builds sell nothing until a billing integration replaces the placeholder store.</summary>
         public static bool DiamondStore = true;
 
+        /// <summary>GG-T3055: the running product's monetization switch (products.json <c>Monetized</c>, docs/PRODUCTS.md),
+        /// set at boot by the App (<c>DiamondStores.Warm</c>) and false in both Convergence: Prologue and Convergence: Fall
+        /// of Somnolith (owner 2026-12-15: kept in the code, never deleted, but off). Off: no real-money pack, purchase,
+        /// restore or spending limit, no offers and no season pass (it earns no XP and shows no row), so the game plays and
+        /// balances on gold and the Shards earned in play alone. <see cref="EnableAll"/> leaves it alone: products.json
+        /// decides, never a sweep flag.</summary>
+        public static bool Monetized = false;
+
+        /// <summary>Whether real money can be spent at all: the product is <see cref="Monetized"/> and the Diamond Store is
+        /// on (<see cref="DiamondStore"/>).</summary>
+        public static bool RealMoney => Monetized && DiamondStore;
+
         /// <summary>Whether the player may be offered this summon or shop entry: everything, unless it is a hidden
         /// system's way in.</summary>
         public static bool Offers(string id) => Taming || (id != TamerClass && id != TamingItem);

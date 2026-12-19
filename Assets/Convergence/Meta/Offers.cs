@@ -27,9 +27,10 @@ namespace Convergence.Meta
             return ForMoney(o) ? Math.Min(left, StoreCatalog.Remaining(w, StoreCatalog.Of(o.ProductId))) : left;
         }
 
-        /// <summary>Whether <paramref name="o"/> shows in the Shop for this save and wallet at <paramref name="utc"/>.</summary>
+        /// <summary>Whether <paramref name="o"/> shows in the Shop for this save and wallet at <paramref name="utc"/>. GG-T3055:
+        /// never while the product is not <see cref="Features.Monetized"/>.</summary>
         public static bool Available(OfferDef o, AccountWallet w, SaveData s, DateTime utc) =>
-            o != null && s != null && (o.EndUtc == null || utc < o.EndUtc.Value)
+            Features.Monetized && o != null && s != null && (o.EndUtc == null || utc < o.EndUtc.Value)
             && (s.TestMode || s.HighestClearedStage + 1 >= o.ShowsAfter) && Remaining(w, o) > 0;
 
         /// <summary>Every offer in file order that <see cref="Available"/> shows.</summary>

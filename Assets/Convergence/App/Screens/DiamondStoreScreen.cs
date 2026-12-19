@@ -33,7 +33,8 @@ namespace Convergence.App
         /// moved into the account wallet, never before.</summary>
         public static void Warm()
         {
-            if (Features.DiamondStore) _ = Current;
+            Features.Monetized = Product.Current?.Monetized ?? false; // GG-T3055: the product's switch, read once content loads
+            if (Features.RealMoney) _ = Current;
         }
 
         /// <summary>A purchase finished outside the store screen's own call (approved later, or left unfinished by a
@@ -215,7 +216,7 @@ namespace Convergence.App
             Ui.Field(UiText.Get("store/costs"), Ui.Gold(DiamondExchange.GoldFor(amount)), ex, S.Gold >= DiamondExchange.GoldFor(amount) ? null : "bad", "diamond-quote");
             Ui.Field(UiText.Get("store/can-buy"), ShardText.Of(max), ex, "dim");
 
-            if (Features.DiamondStore)
+            if (Features.RealMoney) // GG-T3055: no packs while the product is not monetized; the gold exchange stays
             {
                 var store = DiamondStores.Current;
                 storeSig = Signature(store);
@@ -296,7 +297,7 @@ namespace Convergence.App
         public override void Tick(float dt)
         {
             base.Tick(dt);
-            if (!Features.DiamondStore || (sigClock += dt) < 0.5f) return;
+            if (!Features.RealMoney || (sigClock += dt) < 0.5f) return;
             sigClock = 0f;
             // A store that never answers mustn't lock the packs for the whole session: after two minutes, unlock and say
             // the purchase is still pending (if it went through, the Diamonds arrive on their own).

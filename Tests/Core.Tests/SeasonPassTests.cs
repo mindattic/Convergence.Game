@@ -17,6 +17,11 @@ namespace Convergence.Tests
 
         private static SeasonDef Season => SeasonPass.Current(Real, When);
 
+        // GG-T3055: the pass exists only in a monetized product; these tests exercise it with the switch on.
+        private bool wasMonetized;
+        [SetUp] public void MonetizedOn() { wasMonetized = Features.Monetized; Features.Monetized = true; }
+        [TearDown] public void MonetizedBack() => Features.Monetized = wasMonetized;
+
         private static SaveData Fresh() => new SaveData { Version = SaveData.CurrentVersion };
 
         private static List<CosmeticDef> RealCosmetics() =>

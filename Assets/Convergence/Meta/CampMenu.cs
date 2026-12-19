@@ -105,7 +105,7 @@ namespace Convergence.Meta
             Add(Summon, c.Ui("camp/tile/summon-circle"), CampGroup.Summon, CampUnlocks.SummonOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon));
 
             Keeper(Shop, c.Ui("vendor/merchant/name"), CampGroup.Shop, CampNpcs.Merchant, true);
-            if (Features.DiamondStore)
+            if (Features.RealMoney) // GG-T3055: off with the product's monetization switch
                 Add(Diamonds, ShardText.Store, CampGroup.Shop, CampUnlocks.DiamondStoreOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon),
                     $"{PlayerFormat.Count(DiamondExchange.Have(s))} {ShardText.Plural}");
 
