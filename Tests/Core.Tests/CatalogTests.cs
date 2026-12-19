@@ -258,7 +258,8 @@ namespace Convergence.Tests
         {
             var c = Real;
             var baseItems = c.Recipes.Values.Where(r => r.Station == CraftStation.Forge && r.BaseItem != null).Select(r => r.BaseItem).ToHashSet();
-            var tops = c.Recipes.Values.Where(r => r.Station == CraftStation.Forge && r.BaseItem != null && !baseItems.Contains(r.Result))
+            var tops = c.Recipes.Values.Where(r => r.Station == CraftStation.Forge && r.BaseItem != null && !baseItems.Contains(r.Result)
+                    && c.Items[r.Result].Slot == EquipmentSlot.Weapon)
                 .Select(r => r.Result).Distinct().ToList();
             Assert.That(tops.Count, Is.EqualTo(100)); // one upgrade line per base weapon (GG-T181)
             foreach (var id in tops)
@@ -267,6 +268,23 @@ namespace Convergence.Tests
                 Assert.That(string.IsNullOrEmpty(item.PassiveName), Is.False, $"{id} has no named passive");
                 Assert.That(string.IsNullOrEmpty(item.PassiveDescription), Is.False, $"{id} has no passive description");
                 Assert.That(item.PincerApplyBuff != null || item.LifestealFraction > 0f || item.AdjacentAllyDamageReduction > 0f, Is.True, $"{id}'s passive ({item.PassiveName}) has no mechanic wired");
+            }
+        }
+
+        [Test] // GG-T3661
+        public void Every_master_tier_four_slot_upgrade_has_a_named_passive()
+        {
+            var c = Real;
+            var tops = c.Recipes.Values.Where(r => r.Station == CraftStation.Forge && r.BaseItem != null && r.Tier == 3 && !c.Items[r.Result].IsRetiredGear)
+                .Select(r => c.Items[r.Result]).ToList();
+            Assert.That(tops.Count, Is.EqualTo(4)); // one Master-tier upgrade per slot
+            foreach (var item in tops)
+            {
+                Assert.That(string.IsNullOrEmpty(item.PassiveName), Is.False, $"{item.Id} has no named passive");
+                Assert.That(string.IsNullOrEmpty(item.PassiveDescription), Is.False, $"{item.Id} has no passive description");
+                bool wired = item.StartsProtected || item.RegenPerTurn > 0 || item.EvasionBonus > 0f || item.PincerDamageBonus > 0f
+                    || (item.Slot == EquipmentSlot.Gloves && (item.PincerApplyBuff != null || item.LifestealFraction > 0f || item.AdjacentAllyDamageReduction > 0f));
+                Assert.That(wired, Is.True, $"{item.Id}'s passive ({item.PassiveName}) has no mechanic wired");
             }
         }
 

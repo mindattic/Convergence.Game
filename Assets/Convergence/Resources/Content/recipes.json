@@ -21787,5 +21787,265 @@
     "BaseItem": null,
     "Result": "antidote",
     "ResultCount": 1
+  },
+  {
+    "Id": "upgrade_eq_helm_iron",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 2
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 1
+      }
+    ],
+    "Gold": 30,
+    "BaseItem": "eq_helm_iron",
+    "Result": "eq_helm_iron_plus1",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "upgrade_eq_helm_steel",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 4
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 2
+      },
+      {
+        "Item": "mat_arcane_dust",
+        "Count": 1
+      }
+    ],
+    "Gold": 80,
+    "BaseItem": "eq_helm_steel",
+    "Result": "eq_helm_steel_plus1",
+    "ResultCount": 1,
+    "Tier": 2
+  },
+  {
+    "Id": "upgrade_eq_helm_horned",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 6
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 3
+      },
+      {
+        "Item": "mat_arcane_dust",
+        "Count": 2
+      }
+    ],
+    "Gold": 180,
+    "BaseItem": "eq_helm_horned",
+    "Result": "eq_helm_horned_plus1",
+    "ResultCount": 1,
+    "Tier": 3
+  },
+  {
+    "Id": "upgrade_eq_armor_padded",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 2
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 1
+      }
+    ],
+    "Gold": 30,
+    "BaseItem": "eq_armor_padded",
+    "Result": "eq_armor_padded_plus1",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "upgrade_eq_armor_mage",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 4
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 2
+      },
+      {
+        "Item": "mat_arcane_dust",
+        "Count": 1
+      }
+    ],
+    "Gold": 80,
+    "BaseItem": "eq_armor_mage",
+    "Result": "eq_armor_mage_plus1",
+    "ResultCount": 1,
+    "Tier": 2
+  },
+  {
+    "Id": "upgrade_eq_armor_plate",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 6
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 3
+      },
+      {
+        "Item": "mat_arcane_dust",
+        "Count": 2
+      }
+    ],
+    "Gold": 180,
+    "BaseItem": "eq_armor_plate",
+    "Result": "eq_armor_plate_plus1",
+    "ResultCount": 1,
+    "Tier": 3
+  },
+  {
+    "Id": "upgrade_eq_gloves_leather",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 2
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 1
+      }
+    ],
+    "Gold": 30,
+    "BaseItem": "eq_gloves_leather",
+    "Result": "eq_gloves_leather_plus1",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "upgrade_eq_gloves_studded",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 4
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 2
+      },
+      {
+        "Item": "mat_arcane_dust",
+        "Count": 1
+      }
+    ],
+    "Gold": 80,
+    "BaseItem": "eq_gloves_studded",
+    "Result": "eq_gloves_studded_plus1",
+    "ResultCount": 1,
+    "Tier": 2
+  },
+  {
+    "Id": "upgrade_eq_gloves_mail",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 6
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 3
+      },
+      {
+        "Item": "mat_arcane_dust",
+        "Count": 2
+      }
+    ],
+    "Gold": 180,
+    "BaseItem": "eq_gloves_mail",
+    "Result": "eq_gloves_mail_plus1",
+    "ResultCount": 1,
+    "Tier": 3
+  },
+  {
+    "Id": "upgrade_eq_boots_leather",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 2
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 1
+      }
+    ],
+    "Gold": 30,
+    "BaseItem": "eq_boots_leather",
+    "Result": "eq_boots_leather_plus1",
+    "ResultCount": 1,
+    "Tier": 1
+  },
+  {
+    "Id": "upgrade_eq_boots_steel",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 4
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 2
+      },
+      {
+        "Item": "mat_arcane_dust",
+        "Count": 1
+      }
+    ],
+    "Gold": 80,
+    "BaseItem": "eq_boots_steel",
+    "Result": "eq_boots_steel_plus1",
+    "ResultCount": 1,
+    "Tier": 2
+  },
+  {
+    "Id": "upgrade_eq_boots_wind",
+    "Station": "Forge",
+    "Inputs": [
+      {
+        "Item": "mat_iron_ore",
+        "Count": 6
+      },
+      {
+        "Item": "mat_leather",
+        "Count": 3
+      },
+      {
+        "Item": "mat_arcane_dust",
+        "Count": 2
+      }
+    ],
+    "Gold": 180,
+    "BaseItem": "eq_boots_wind",
+    "Result": "eq_boots_wind_plus1",
+    "ResultCount": 1,
+    "Tier": 3
   }
 ]

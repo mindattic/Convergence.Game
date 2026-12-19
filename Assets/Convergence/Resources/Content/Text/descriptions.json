@@ -6461,6 +6461,21 @@
         "short": "Enchanted robes that channel magical energy."
       }
     },
+    "item:eq_armor_mage_plus1": {
+      "key": "item:eq_armor_mage_plus1",
+      "id": "description-item-eq-armor-mage-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8be5cd6bcb72bcf7944eb5ba250505198d480296b209db2cf75633261dc86884",
+      "about": [
+        "item-eq-armor-mage-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Enchanted robes that channel magical energy. (upgraded +1)"
+      }
+    },
     "item:eq_armor_padded": {
       "key": "item:eq_armor_padded",
       "id": "description-item-eq-armor-padded",
@@ -6476,6 +6491,21 @@
         "short": "Thick quilted cloth offering light protection."
       }
     },
+    "item:eq_armor_padded_plus1": {
+      "key": "item:eq_armor_padded_plus1",
+      "id": "description-item-eq-armor-padded-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:09e7fc551ca99071ab8ed96849b087418c9166f0c63c3f23fef75c41c66a242f",
+      "about": [
+        "item-eq-armor-padded-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Thick quilted cloth offering light protection. (upgraded +1)"
+      }
+    },
     "item:eq_armor_plate": {
       "key": "item:eq_armor_plate",
       "id": "description-item-eq-armor-plate",
@@ -6489,6 +6519,21 @@
       "speakers": [],
       "payload": {
         "short": "Heavy plate armor forged for frontline warriors."
+      }
+    },
+    "item:eq_armor_plate_plus1": {
+      "key": "item:eq_armor_plate_plus1",
+      "id": "description-item-eq-armor-plate-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e13cb3b6a707f7c2f04f2bcf56e499d0c4eb33bfe7b16153db7b6b45f20b2c97",
+      "about": [
+        "item-eq-armor-plate-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Heavy plate armor forged for frontline warriors. (upgraded +1)"
       }
     },
     "item:eq_armor_wizard": {
@@ -7061,6 +7106,21 @@
         "short": "Light boots that improve footwork."
       }
     },
+    "item:eq_boots_leather_plus1": {
+      "key": "item:eq_boots_leather_plus1",
+      "id": "description-item-eq-boots-leather-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0e3477732f51b6e457b04b55855dcb16fc850d89577dd40a7f882b9e27bff314",
+      "about": [
+        "item-eq-boots-leather-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Light boots that improve footwork. (upgraded +1)"
+      }
+    },
     "item:eq_boots_steel": {
       "key": "item:eq_boots_steel",
       "id": "description-item-eq-boots-steel",
@@ -7076,6 +7136,21 @@
         "short": "Heavy greaves that trade agility for durability."
       }
     },
+    "item:eq_boots_steel_plus1": {
+      "key": "item:eq_boots_steel_plus1",
+      "id": "description-item-eq-boots-steel-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:36e68df581fe24a59f03385dd0cd80518a2ed474eaae12f62352fdaa613800b9",
+      "about": [
+        "item-eq-boots-steel-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Heavy greaves that trade agility for durability. (upgraded +1)"
+      }
+    },
     "item:eq_boots_wind": {
       "key": "item:eq_boots_wind",
       "id": "description-item-eq-boots-wind",
@@ -7089,6 +7164,21 @@
       "speakers": [],
       "payload": {
         "short": "Feather-light boots enchanted for speed."
+      }
+    },
+    "item:eq_boots_wind_plus1": {
+      "key": "item:eq_boots_wind_plus1",
+      "id": "description-item-eq-boots-wind-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:84b9c87d157cbc449920eb27d7506e23924ac07e15ca340f192810b9fe6f721f",
+      "about": [
+        "item-eq-boots-wind-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Feather-light boots enchanted for speed. (upgraded +1)"
       }
     },
     "item:eq_bow_hunter": {
@@ -10481,6 +10571,21 @@
         "short": "Simple gloves that keep a grip steady."
       }
     },
+    "item:eq_gloves_leather_plus1": {
+      "key": "item:eq_gloves_leather_plus1",
+      "id": "description-item-eq-gloves-leather-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:143bf640d7239ed8b06b2b3bb61293303cdb09b40705e6483b5e23956e722274",
+      "about": [
+        "item-eq-gloves-leather-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Simple gloves that keep a grip steady. (upgraded +1)"
+      }
+    },
     "item:eq_gloves_mail": {
       "key": "item:eq_gloves_mail",
       "id": "description-item-eq-gloves-mail",
@@ -10494,6 +10599,21 @@
       "speakers": [],
       "payload": {
         "short": "Chainmail backing over the knuckles and wrist."
+      }
+    },
+    "item:eq_gloves_mail_plus1": {
+      "key": "item:eq_gloves_mail_plus1",
+      "id": "description-item-eq-gloves-mail-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:701162018655654b47b5ff103fbe682f3c125a4a516757a7db999ee7654c0e8e",
+      "about": [
+        "item-eq-gloves-mail-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Chainmail backing over the knuckles and wrist. (upgraded +1)"
       }
     },
     "item:eq_gloves_spellweave": {
@@ -10524,6 +10644,21 @@
       "speakers": [],
       "payload": {
         "short": "Reinforced knuckles for a harder blow."
+      }
+    },
+    "item:eq_gloves_studded_plus1": {
+      "key": "item:eq_gloves_studded_plus1",
+      "id": "description-item-eq-gloves-studded-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc2d8cba5147d3551cc0b9842773c395135c3deca7d37d59eae597fe53662790",
+      "about": [
+        "item-eq-gloves-studded-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Reinforced knuckles for a harder blow. (upgraded +1)"
       }
     },
     "item:eq_gutterscrap_boots": {
@@ -11816,6 +11951,21 @@
         "short": "A fearsome helm adorned with polished horns."
       }
     },
+    "item:eq_helm_horned_plus1": {
+      "key": "item:eq_helm_horned_plus1",
+      "id": "description-item-eq-helm-horned-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:80788ab356887beab2611d339ffe0269167cef7ad335046c485b8cb918311470",
+      "about": [
+        "item-eq-helm-horned-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A fearsome helm adorned with polished horns. (upgraded +1)"
+      }
+    },
     "item:eq_helm_iron": {
       "key": "item:eq_helm_iron",
       "id": "description-item-eq-helm-iron",
@@ -11831,6 +11981,21 @@
         "short": "A basic iron helmet."
       }
     },
+    "item:eq_helm_iron_plus1": {
+      "key": "item:eq_helm_iron_plus1",
+      "id": "description-item-eq-helm-iron-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:744c9308184047b0b34dc9d549f7f1ed70fa91f428900d8431a44e663f59abe4",
+      "about": [
+        "item-eq-helm-iron-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A basic iron helmet. (upgraded +1)"
+      }
+    },
     "item:eq_helm_steel": {
       "key": "item:eq_helm_steel",
       "id": "description-item-eq-helm-steel",
@@ -11844,6 +12009,21 @@
       "speakers": [],
       "payload": {
         "short": "A reinforced steel helmet."
+      }
+    },
+    "item:eq_helm_steel_plus1": {
+      "key": "item:eq_helm_steel_plus1",
+      "id": "description-item-eq-helm-steel-plus1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ee5eb3091fbdcff7509911249a3ddab782d978c864097229c4471573a527cb5c",
+      "about": [
+        "item-eq-helm-steel-plus1"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A reinforced steel helmet. (upgraded +1)"
       }
     },
     "item:eq_helm_wizard": {
@@ -25308,13 +25488,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:62b1f1dd1c2de227e7934c1f9449365f1e6070810c8dd805bfd24cc6577ad9d4",
+      "hash": "sha256:7974fe160f64f43f9e968bd611dd23d6bc19770d6cbab2c5584bc9ca5151f0fa",
       "about": [
         "item-scroll-recipe-sword-tempering"
       ],
       "speakers": [],
       "payload": {
-        "short": "A soot-stained page of forge notes. Read it to learn the Iron Sword's tempering upgrade."
+        "short": "A soot-stained page of forge notes. Read it to learn the Studded Gauntlets' tempering upgrade."
       }
     },
     "item:smoke_bomb": {

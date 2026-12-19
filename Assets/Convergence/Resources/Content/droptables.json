@@ -211,6 +211,12 @@
         "Max": 2
       },
       {
+        "Item": "scroll_recipe_sword_tempering",
+        "Chance": 0.06,
+        "Min": 1,
+        "Max": 1
+      },
+      {
         "Item": "eq_gutterscrap_head",
         "Chance": 0.05,
         "Min": 1,

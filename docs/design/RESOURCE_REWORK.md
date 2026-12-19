@@ -181,6 +181,22 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
      - *Harness:* `firstforge` now checks that no starter or Enchant recipe can be crafted and the Forge opens on the
        armor step; `firstarmor`, `firstenchant`, `firstskill` and `coachcamp` forge the Wayfarer's Jerkin (Torso) for
        whoever it suits; the Enchantress Weapons-tab check is gone.
+   - **Landed (GG-T3661, four-slot Forge upgrades):**
+     - *Upgrades:* 12 Forge rows (`upgrade_<base>`), one +1 upgrade per slot per station tier, on generic pieces outside
+       every armor set (a +1 set piece would fall out of `armorsets.json`): Head `eq_helm_iron`/`steel`/`horned`, Torso
+       `eq_armor_padded`/`mage`/`plate`, Gloves `eq_gloves_leather`/`studded`/`mail`, Boots `eq_boots_leather`/`steel`/
+       `wind` (T1/T2/T3). The old weapon ladder sets the cost: T1 2 iron ore + 1 leather, 30g; T2 4/2 + 1 arcane dust,
+       80g; T3 6/3/2, 180g. Each `<base>_plus1` copies its base (not vendor-sold), main stat +2, `BaseCost` +15; Gloves
+       also +1 `BaseDamage` (they carry the attack, GG-T3641). T3 results carry a named passive using a mechanic the
+       slot really reads: Horned Helm +1 *Unbowed* (starts protected), Plate Armor +1 *Mending Plate* (Regen 2), Mail
+       Gauntlets +1 *Shieldhand* (adjacent allies take 8% less; Gloves are the hero's weapon line), Wind Runners +1
+       *Windstep* (+5 Evasion). Bases all drop or sell, so every upgrade is obtainable.
+     - *No new enchant rows:* the Enchantress is not empty; since GG-T3642 she shows the armor enchants
+       (`armorenchants.json`), which already cover Head/Torso/Gloves/Boots. No Gloves element enchants either: an
+       enchant's element never reached a blow (enchant results carry only a stat bonus; every pincer blow is Physical).
+     - *Scrolls:* `scroll_recipe_sword_tempering` is retargeted to the T2 Studded Gauntlets upgrade, renamed "Smith's
+       Note: Gauntlet Tempering", and back in `goblinthug00` at its old 6%. `scroll_recipe_holy_enchant` stays retired
+       (no item enchant recipe remains to teach).
 10. **Order of work** (each lands before the next starts where it is listed as "after"):
     1. GG-T3626 this record.
     2. GG-T3627 engine (recharge, Life cost, Life gains, spell restore cap, Focus, bar switch, foes): first, all
