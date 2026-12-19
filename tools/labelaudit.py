@@ -424,8 +424,11 @@ def audit_device(device, screens_filter):
     dev_icons = {"by_src": collections.defaultdict(lambda: collections.defaultdict(set)),
                  "by_label": collections.defaultdict(lambda: collections.defaultdict(set))}
     has_roles = has_icons = False
-    own = largest_icons(data.get("screens", {}))
-    for name, s in data.get("screens", {}).items():
+    # GG-T3624: a screen whose png is gone is one the latest capture no longer takes.
+    screens = {n: s for n, s in data.get("screens", {}).items()
+               if not s.get("png") or os.path.exists(os.path.join(ROOT, s["png"]))}
+    own = largest_icons(screens)
+    for name, s in screens.items():
         if s.get("error") or "text" not in s:
             continue
         base = s.get("of") or re.sub(r"-p\d+$", "", name)

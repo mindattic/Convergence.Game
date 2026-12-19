@@ -310,6 +310,22 @@ def drop_stale_pages(device, name, pages, facts):
             os.remove(os.path.join(folder, f))
 
 
+def base_of(name, fact):
+    return fact.get("of") or re.sub(r"-p\d+$", "", name)
+
+
+def drop_stale_screens(facts, taken=None):
+    """GG-T3624: a capture replaces the device's screen set. A screen whose png is gone, or (on a full run, taken = the
+    run's screen names) one this run did not take, would read as current; drop its facts and png."""
+    for key in list(facts):
+        f = facts[key]
+        png = f.get("png")
+        if (png and not os.path.exists(os.path.join(ROOT, png))) or (taken is not None and base_of(key, f) not in taken):
+            del facts[key]
+            if png and os.path.exists(os.path.join(ROOT, png)):
+                os.remove(os.path.join(ROOT, png))
+
+
 def stop(proc):
     try:
         harness.call("quit", timeout=3)
@@ -322,7 +338,7 @@ def stop(proc):
     time.sleep(1)
 
 
-def audit_device(device, items, settle, max_pages):
+def audit_device(device, items, settle, max_pages, full):
     facts_path = os.path.join(OUT, device, "facts.json")
     facts = {}
     if os.path.exists(facts_path):
@@ -375,6 +391,7 @@ def audit_device(device, items, settle, max_pages):
                     proc, _, _ = scenario.start(spec, device, run)
     finally:
         stop(proc)
+        drop_stale_screens(facts, {name for name, _, _ in items} if full else None)
         os.makedirs(os.path.dirname(facts_path), exist_ok=True)
         with open(facts_path, "w", encoding="utf-8", newline="\n") as f:
             json.dump({"device": device, "captured": time.strftime("%Y-%m-%dT%H:%M:%S"), "screens": facts}, f, indent=1)
@@ -416,7 +433,7 @@ def main():
                  + "); one game instance at a time, and this tool never closes someone else's. Try again once it is closed.")
     scenario.ensure_build(a.build)
     for d in targets:
-        audit_device(d, items, a.settle, a.max_pages)
+        audit_device(d, items, a.settle, a.max_pages, full=not a.screens)
 
 
 if __name__ == "__main__":
