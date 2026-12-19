@@ -74,6 +74,13 @@ namespace Convergence.Core.Battle
         private int currentWave;
         private string context;
         private bool built;
+        // GG-T3270: supporter passives. passiveCtx is the passive whose announcement's effects are landing now; extraFrom
+        // the Grant Extra Attack lent to each attacker; lentBuffs the buffs a passive put on a unit, still worn.
+        private readonly Dictionary<string, PassiveTally> passives = new Dictionary<string, PassiveTally>();
+        private readonly Dictionary<int, string> extraFrom = new Dictionary<int, string>();
+        private readonly Dictionary<(int unit, string buff), string> lentBuffs = new Dictionary<(int, string), string>();
+        private string passiveCtx;
+        private (int attacker, string passive)? extraBlow;
 
         private sealed class UnitInfo { public string ClassId; public Team Team; public bool IsHero; }
 
@@ -175,6 +182,11 @@ namespace Convergence.Core.Battle
                 h.Alive = u != null && u.Alive;
             }
             record.Party = heroes.Values.OrderBy(h => h.UnitId).ToList();
+            if (passives.Count > 0)
+            {
+                foreach (var p in passives.Values) { p.BonusDamage = Round(p.BonusDamage); p.DamagePrevented = Round(p.DamagePrevented); }
+                record.Passives = passives;
+            }
             if (plates.Count > 0)
             {
                 record.Plates = plates.Values.OrderBy(p => p.UnitId).ToList();
@@ -226,8 +238,19 @@ namespace Convergence.Core.Battle
                     case PlayerControlEvent _:
                         context = null;
                         spillFrom = null;
+                        passiveCtx = null;
+                        extraBlow = null;
                         break;
-                    case PlateHitEvent ph: PlateHit(ph, state); break;
+                    case SupportActionEvent sa: SupportAction(sa); break;
+                    case PincerPhaseEvent _: passiveCtx = null; break;
+                    case BuffAppliedEvent ba:
+                        if (passiveCtx != null) lentBuffs[(ba.UnitId, ba.BuffId)] = passiveCtx;
+                        break;
+                    case BuffRemovedEvent br: BuffRemoved(br); break;
+                    case AnnounceEvent im when im.Id == "immune":
+                        if (WardingPassive(im.UnitId) is string warder) Passive(warder).Wards++;
+                        break;
+                    case PlateHitEvent ph: PassivePips(ph); PlateHit(ph, state); break;
                     case PlateBrokenEvent pb:
                         if (plates.TryGetValue(pb.UnitId, out var broke))
                         {
@@ -251,7 +274,16 @@ namespace Convergence.Core.Battle
                         refusal = null;
                         break;
                     case AbilityResolvedEvent ar: context = ar.AbilityId; break;
-                    case AttackEvent at: context = at.IsSupport ? "support-attack" : "attack"; break;
+                    case AttackEvent at:
+                        context = at.IsSupport ? "support-attack" : "attack";
+                        extraBlow = null;
+                        if (at.IsExtra && extraFrom.TryGetValue(at.AttackerId, out var lent))
+                        {
+                            Passive(lent).ExtraStrikes++;
+                            extraBlow = (at.AttackerId, lent);
+                            context = "passive:" + lent;
+                        }
+                        break;
                     case TrapTriggeredEvent tt: context = "trap:" + tt.TrapId; break;
                     case BuffTickedEvent bt: context = "buff:" + bt.BuffId; break;
                     case PincerFormedEvent p:
@@ -259,7 +291,7 @@ namespace Convergence.Core.Battle
                         else if (p.Team == Team.Enemy) { record.Pincers.Enemy++; enemyChain = Math.Max(enemyChain, p.ChainIndex + 1); }
                         Wave(currentWave).Pincers++;
                         break;
-                    case DamagedEvent d: Damage(d); break;
+                    case DamagedEvent d: PassiveDamage(d); Damage(d); break;
                     case HealedEvent h:
                         if (heroes.TryGetValue(h.TargetId, out var healed)) healed.HealingReceived += h.Amount;
                         if (heroes.TryGetValue(h.SourceId, out var healer)) healer.HealingDone += h.Amount;
@@ -414,6 +446,84 @@ namespace Convergence.Core.Battle
                 if (ArmorWalls.Edge(facing, side) == edge) { Add(t.BodyHits, side.ToString(), 1); return; }
         }
 
+        // ── GG-T3270: supporter passives (epic GG-T3238 decision 19) ──
+
+        private PassiveTally Passive(string id)
+        {
+            if (!passives.TryGetValue(id, out var t)) passives[id] = t = new PassiveTally();
+            return t;
+        }
+
+        /// <summary>A passive's announcement: one grant (Capped ones also count as capped); its effects follow until the
+        /// next announcement, phase or turn. An ExtraStrike grant is remembered per attacker for its extra blows.</summary>
+        private void SupportAction(SupportActionEvent sa)
+        {
+            passiveCtx = sa.PassiveId;
+            if (sa.PassiveId == null) return;
+            var t = Passive(sa.PassiveId);
+            t.Grants++;
+            if (sa.Capped) t.Capped++;
+            else if (sa.Effect == SupportEffect.ExtraStrike) extraFrom[sa.AttackerId] = sa.PassiveId;
+        }
+
+        /// <summary>A plate pip a passive knocked off (<see cref="PlateHitEvent.AbilityId"/> "passive:&lt;id&gt;"): Crack
+        /// Armor's Sunder, or an extra strike's one pip; a 0 is an unyielding clang.</summary>
+        private void PassivePips(PlateHitEvent ph)
+        {
+            const string prefix = "passive:";
+            if (ph.AbilityId == null || !ph.AbilityId.StartsWith(prefix, StringComparison.Ordinal)) return;
+            var t = Passive(ph.AbilityId.Substring(prefix.Length));
+            if (ph.Amount == 0) t.Clangs++;
+            else if (ph.Source == PlateSource.Sunder) t.CrackPips += ph.Amount;
+            else t.ExtraStrikePips += ph.Amount;
+        }
+
+        /// <summary>Purify's and Whetstone's cleanses (removed inside their announcement), steadfast lifting a status it wards
+        /// ("warded by steadfast"), and a passive-lent buff wearing off.</summary>
+        private void BuffRemoved(BuffRemovedEvent br)
+        {
+            if (passiveCtx != null && (br.Reason == "cleansed" || br.Reason == "honed")) Passive(passiveCtx).Cleansed++;
+            const string warded = "warded by ";
+            if (br.Reason != null && br.Reason.StartsWith(warded, StringComparison.Ordinal)
+                && lentBuffs.TryGetValue((br.UnitId, br.Reason.Substring(warded.Length)), out var by))
+                Passive(by).Wards++;
+            lentBuffs.Remove((br.UnitId, br.BuffId));
+        }
+
+        /// <summary>The passive whose lent buff on <paramref name="unitId"/> wards statuses (steadfast), or null.</summary>
+        private string WardingPassive(int unitId)
+        {
+            foreach (var kv in lentBuffs)
+                if (kv.Key.unit == unitId && db?.TryBuff(kv.Key.buff)?.Wards is List<string> w && w.Count > 0) return kv.Value;
+            return null;
+        }
+
+        /// <summary>An extra strike's damage, and the share of a landed blow a passive-lent buff added (marked's
+        /// IncomingDamageMultiplier above 1, honed's PhysicalDamageDealtBonus) or took off (ward's below 1).</summary>
+        private void PassiveDamage(DamagedEvent d)
+        {
+            if (d.Hit == HitKind.Miss || d.Amount <= 0) return;
+            if (extraBlow is (int ea, string ep) && d.SourceId == ea)
+            {
+                Passive(ep).ExtraStrikeDamage += d.Amount;
+                extraBlow = null;
+            }
+            if (lentBuffs.Count == 0 || db == null) return;
+            foreach (var kv in lentBuffs)
+            {
+                var def = db.TryBuff(kv.Key.buff);
+                if (def == null) continue;
+                if (kv.Key.unit == d.TargetId && def.IncomingDamageMultiplier > 0f && def.IncomingDamageMultiplier != 1f)
+                {
+                    float m = def.IncomingDamageMultiplier;
+                    if (m > 1f) Passive(kv.Value).BonusDamage += d.Amount - d.Amount / m;
+                    else Passive(kv.Value).DamagePrevented += d.Amount / m - d.Amount;
+                }
+                if (kv.Key.unit == d.SourceId && d.Type == DamageType.Physical && def.PhysicalDamageDealtBonus > 0f)
+                    Passive(kv.Value).BonusDamage += d.Amount - d.Amount / (1f + def.PhysicalDamageDealtBonus);
+            }
+        }
+
         private AbilityTally Ability(string key)
         {
             if (!record.ByAbility.TryGetValue(key, out var t)) record.ByAbility[key] = t = new AbilityTally();
@@ -497,6 +607,34 @@ namespace Convergence.Core.Battle
         public Dictionary<string, int> ItemsUsed = new Dictionary<string, int>();
         /// <summary>GG-T3233: one tally per plated foe; null (not written) when no plated foe took the board.</summary>
         public List<PlateTally> Plates;
+        /// <summary>GG-T3270: what each supporter passive did, by passives.json id; null (not written) when none announced.
+        /// The knobs these read against: passives.json Magnitude, BattleConfig PassiveMax* caps, classes.json Passives.</summary>
+        public Dictionary<string, PassiveTally> Passives;
+    }
+
+    /// <summary>GG-T3270 (epic GG-T3238 decision 19): one supporter passive over the battle.</summary>
+    public sealed class PassiveTally
+    {
+        /// <summary>Announcements (every lend, capped ones included).</summary>
+        public int Grants;
+        /// <summary>Announcements that had nothing to do (at a PassiveMax* cap, nothing to cleanse, no wall...).</summary>
+        public int Capped;
+        /// <summary>Grant Extra Attack: extra blows struck, their landed damage, and plate pips they knocked off.</summary>
+        public int ExtraStrikes;
+        public int ExtraStrikeDamage;
+        public int ExtraStrikePips;
+        /// <summary>Crack Armor: plate pips stripped.</summary>
+        public int CrackPips;
+        /// <summary>Strips or strikes an unyielding wall turned for 0.</summary>
+        public int Clangs;
+        /// <summary>Purify / Whetstone: statuses removed.</summary>
+        public int Cleansed;
+        /// <summary>Damage its lent buffs added (marked on the foe, honed on the attacker).</summary>
+        public float BonusDamage;
+        /// <summary>Damage its lent buffs took off (ward).</summary>
+        public float DamagePrevented;
+        /// <summary>Steady Nerves: statuses its steadfast refused or lifted.</summary>
+        public int Wards;
     }
 
     /// <summary>GG-T3233: one plated foe's armor over the battle (see <see cref="EncounterTelemetry"/>'s summary).</summary>
