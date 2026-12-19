@@ -18,8 +18,8 @@ namespace Convergence.Meta
         /// by <see cref="TrueWoundRules.Share"/>, down to <see cref="TrueWoundRules.Floor"/>; only a settlement clears them.</summary>
         public int TrueWounds;
         public List<string> Known = new List<string>();
-        /// <summary>Five ability-bar entries: ability id, "item:id", or null.</summary>
-        public List<string> Bar = new List<string> { null, null, null, null, null };
+        /// <summary>Four loadout entries (GG-T3520, <see cref="Progression.MaxBarSlots"/>): ability id, "item:id", or null.</summary>
+        public List<string> Bar = new List<string> { null, null, null, null };
         /// <summary>Unspent skill points (§15.1, GG-T49), earned per level plus milestone bonuses
         /// (<see cref="Formulas.SkillPointsForLevelUp"/>). Spent on skill-tree nodes (GG-T50).</summary>
         public int SkillPoints;

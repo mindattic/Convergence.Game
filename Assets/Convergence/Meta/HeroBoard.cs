@@ -41,7 +41,7 @@ namespace Convergence.Meta
 
         /// <summary>The abilities this hero owns, in order: its <see cref="HeroSave.Known"/> list, then any ability on a board
         /// node it owns that isn't known yet (its class Start path before it has joined; buying a node already teaches it,
-        /// <see cref="SkillHexProgress"/>). These are what the Hero screen's 5-slot bar picks from (GG-T1043).</summary>
+        /// <see cref="SkillHexProgress"/>). These are what the Hero screen's 4-slot bar picks from (GG-T1043, GG-T3520).</summary>
         public static List<string> OwnedAbilities(ContentDb c, HeroSave h)
         {
             var ids = new List<string>();
@@ -51,7 +51,8 @@ namespace Convergence.Meta
             return ids;
         }
 
-        /// <summary>The abilities on the board nodes this hero owns, in node order (GG-T3228: the skill board source).</summary>
+        /// <summary>The abilities on the board nodes this hero owns, in node order (GG-T3228: the skill board source). GG-T3520:
+        /// passives and reactives only; a hero learns its actives from its roster by level (<see cref="Progression.LearnRoster"/>).</summary>
         public static List<string> BoardAbilities(ContentDb c, HeroSave h)
         {
             var ids = new List<string>();
@@ -60,7 +61,8 @@ namespace Convergence.Meta
             foreach (var pt in Owned(c, h).Nodes)
             {
                 var n = board.Node(pt);
-                if (n != null && n.Kind == SkillHexNodeKind.Ability && !string.IsNullOrEmpty(n.Ability) && !ids.Contains(n.Ability))
+                if (n != null && n.Kind == SkillHexNodeKind.Ability && !string.IsNullOrEmpty(n.Ability) && !ids.Contains(n.Ability)
+                    && !Progression.IsActive(c.TryAbility(n.Ability)))
                     ids.Add(n.Ability);
             }
             return ids;

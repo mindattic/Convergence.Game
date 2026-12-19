@@ -30,7 +30,13 @@ namespace Convergence.Meta
         /// start of the Ember Reach, the 6th at the start of the Hoarfrost; later recruits, guests and summons wait in reserve when it's full.
         /// </summary>
         public const int MaxPartySize = 6;
-        public const int MaxBarSlots = 5;
+        /// <summary>The loadout slots a hero brings to battle (GG-T3520, owner 2026-12-19): the battle row is five buttons,
+        /// these four and Focus/Guard. Each slot holds an ability, a spell or an item stack, so an item costs an ability slot.</summary>
+        public const int MaxBarSlots = 4;
+        /// <summary>GG-T3520 (BIBLE 25.6.6): the hero level at which a hero learns each of its four roster actives
+        /// (<see cref="RosterActives"/>), in roster order: the first at join, then the middle of region 1, the start of region 2
+        /// and the start of region 3 (band starts 1, 6, 11, BALANCE_TARGETS section 2).</summary>
+        public static readonly int[] ActiveUnlockLevels = { 1, 3, 6, 11 };
         /// <summary>
         /// Slot unlocks (§4.7). Amended 2026-10-11 (owner: "give each character 2 stacks of full life potions and unlock
         /// the slots to put them in"): every slot is open from the start, so the thresholds no longer gate anything.
@@ -55,7 +61,7 @@ namespace Convergence.Meta
                 s.Party.Add(id);
                 Bonds.Joined(s, h.ClassId, JoinRoute.Starting);
             }
-            // Every item slot on a starting bar is a full stack (two X-Potion stacks of 5 per hero).
+            // Every item slot on a starting bar is a full stack (GG-T3520: one X-Potion stack per hero).
             foreach (var h in s.Roster)
                 foreach (var e in h.Bar)
                     if (e != null && e.StartsWith("item:")) s.AddItem(e.Substring(5), Math.Max(1, c.TryItem(e.Substring(5))?.MaxStack ?? 3));
@@ -63,14 +69,6 @@ namespace Convergence.Meta
             return s;
         }
 
-        /// <summary>
-        /// A new hero (GG-T388, owner 2026-11-16: "start with basic characters … skills start as few but they are purchased
-        /// or discovered over time"): it knows only its <see cref="StarterKit"/> — the role's baseline move and the class's
-        /// own signature — and its bar is those two, then the default loadout's items, then empty slots. The rest of the
-        /// default loadout (the archetype's two moves) comes from the skill board with skill points (GG-T1079: the gold
-        /// trainer is gone).
-        /// GG-T1032: a class with a skill-hexagon Start path joins on it instead and knows the abilities on that path.
-        /// </summary>
         /// <summary>A new hero joins: onto the roster, into the Codex (GG-T929), into the party when there's room, and, given a
         /// <paramref name="route"/>, with its Trust (a domesticated monster has none). Returns whether it took a party slot.</summary>
         public static bool Admit(SaveData s, HeroSave h, JoinRoute? route)
@@ -89,76 +87,75 @@ namespace Convergence.Meta
             // GG-T532: every hero who joins (new game, story, summon, Diamond draw, wanderer, freed guest, mercenary, quest)
             // waits for the player's female/male pick; the app asks at its next quiet moment (VariantPicker).
             var h = new HeroSave { ClassId = def.Id, VariantPending = true };
-            int i = 0;
-            // GG-T1032: a class on the skill hexagon joins on its skillhex.json Start path (SkillHexProgress.Join owns the
-            // path and learns every ability node on it). Its bar is its default loadout in authored order (items may
-            // repeat; a move only when the path taught it, once), then any further path ability while a slot is free.
-            if (SkillHexProgress.Join(c, h).Ok)
-            {
-                foreach (var entry in def.DefaultLoadout)
-                {
-                    if (string.IsNullOrEmpty(entry) || i >= MaxBarSlots) continue;
-                    if (!entry.StartsWith("item:") && (!h.Known.Contains(entry) || h.Bar.Take(i).Contains(entry))) continue;
-                    h.Bar[i++] = entry;
-                }
-                foreach (var id in h.Known)
-                    if (i < MaxBarSlots && !h.Bar.Take(i).Contains(id)) h.Bar[i++] = id;
-                return h;
-            }
-            foreach (var id in StarterKit(def))
-            {
-                h.Known.Add(id);
-                if (i < MaxBarSlots) h.Bar[i++] = id;
-            }
-            foreach (var entry in def.DefaultLoadout)
-                if (entry.StartsWith("item:") && i < MaxBarSlots) h.Bar[i++] = entry; // items may repeat (two stacks)
+            // GG-T1032: a class on the skill hexagon joins on its Start path (its stat and passive nodes; GG-T3520: the board
+            // teaches no actives). GG-T3520: a new hero knows the roster actives of its level, the first at join, and its bar
+            // follows the class default loadout, an active only once known.
+            SkillHexProgress.Join(c, h);
+            Abilities.PadBar(h);
+            for (int i = 0; i < def.DefaultLoadout.Count && i < MaxBarSlots; i++)
+                if (def.DefaultLoadout[i] is string entry && entry.StartsWith("item:")) h.Bar[i] = entry;
+            LearnRoster(c, h);
             return h;
+        }
+
+        /// <summary>GG-T3520: is <paramref name="a"/> an active (a Skill or a Spell), the kind a hero learns from its roster?</summary>
+        public static bool IsActive(AbilityDef a) => a != null && (a.Kind == AbilityKind.Skill || a.Kind == AbilityKind.Spell);
+
+        /// <summary>GG-T3520: a class's roster actives, its <see cref="ClassDef.Abilities"/> Skill/Spell entries in order (four
+        /// for a hero, GG-T3519).</summary>
+        public static List<string> RosterActives(ContentDb c, ClassDef def) =>
+            def == null || c == null ? new List<string>() : def.Abilities.Where(id => IsActive(c.TryAbility(id))).Distinct().ToList();
+
+        /// <summary>GG-T3520: the hero level at which this class learns <paramref name="abilityId"/>, or 0 when it is not one of
+        /// its roster actives. A roster past <see cref="ActiveUnlockLevels"/> learns the rest at the last threshold.</summary>
+        public static int UnlockLevel(ContentDb c, ClassDef def, string abilityId)
+        {
+            int k = RosterActives(c, def).IndexOf(abilityId);
+            return k < 0 ? 0 : ActiveUnlockLevels[Math.Min(k, ActiveUnlockLevels.Length - 1)];
+        }
+
+        /// <summary>GG-T3520: the hero learns every roster active its level has reached (<see cref="ActiveUnlockLevels"/>) and
+        /// slots each new one into its default loadout slot when that slot is empty, else the first empty slot. Returns the
+        /// ids it learned. A tamed monster has no roster (GG-T303).</summary>
+        public static List<string> LearnRoster(ContentDb c, HeroSave h)
+        {
+            var learned = new List<string>();
+            var def = c?.TryClass(h?.ClassId);
+            if (def == null || h.Domesticated) return learned;
+            h.Known ??= new List<string>();
+            int level = Level(h);
+            foreach (var id in RosterActives(c, def))
+            {
+                if (h.Known.Contains(id) || level < UnlockLevel(c, def, id)) continue;
+                h.Known.Add(id);
+                learned.Add(id);
+                if (h.Bar.Contains(id)) continue;
+                Abilities.PadBar(h);
+                int at = def.DefaultLoadout.IndexOf(id);
+                int slot = at >= 0 && at < MaxBarSlots && h.Bar[at] == null ? at : h.Bar.IndexOf(null);
+                if (slot >= 0 && slot < MaxBarSlots) h.Bar[slot] = id;
+            }
+            return learned;
         }
 
         /// <summary>The abilities of a class's default loadout, in bar order (items left out).</summary>
         public static List<string> KitAbilities(ClassDef def) =>
             def == null ? new List<string>() : def.DefaultLoadout.Where(e => e != null && !e.StartsWith("item:")).Distinct().ToList();
 
-        /// <summary>The class's kit with content in hand: <see cref="KitAbilities(ClassDef)"/> (GG-T1098: the family-tree
-        /// start grants are retired).</summary>
-        public static List<string> KitAbilities(ContentDb c, ClassDef def) => KitAbilities(def);
+        /// <summary>The class's kit with content in hand: its <see cref="RosterActives"/> (GG-T3520: all four, the loadout
+        /// holds only three of them), then any other default loadout ability.</summary>
+        public static List<string> KitAbilities(ContentDb c, ClassDef def) =>
+            RosterActives(c, def).Concat(KitAbilities(def)).Distinct().ToList();
 
-        /// <summary>What a new hero knows with content in hand: <see cref="StarterKit(ClassDef)"/>.</summary>
-        public static List<string> StarterKit(ContentDb c, ClassDef def) => StarterKit(def);
+        /// <summary>What a new hero knows with content in hand (GG-T3520): its first roster active.</summary>
+        public static List<string> StarterKit(ContentDb c, ClassDef def) => RosterActives(c, def).Take(1).ToList();
 
-        /// <summary>What a new hero knows (GG-T388): the kit's first ability (the role's baseline: Cleave, Taunt, Heal …) and
-        /// its third, the class's own signature (§23.2.2's slot 3: Reckless Swing, Bulwark, Lifegift …). A kit of two or
-        /// fewer is all starter.</summary>
-        public static List<string> StarterKit(ClassDef def)
-        {
-            var kit = KitAbilities(def);
-            if (kit.Count <= 2) return kit;
-            return new List<string> { kit[0], kit[2] };
-        }
+        /// <summary>What a new hero knows without content to tell actives apart: the default loadout's first ability.</summary>
+        public static List<string> StarterKit(ClassDef def) => KitAbilities(def).Take(1).ToList();
 
-        /// <summary>Hero level at which a hero who joins already trained (a story recruit, a wanderer, a summon) knows each
-        /// further kit move past its <see cref="StarterKit"/>, in kit order: the archetype opener at 3, its capstone at 6.</summary>
-        public static readonly int[] VeteranKitLevels = { 3, 6 };
-
-        /// <summary>A hero who joins mid-campaign arrives trained to its level (GG-T388): every kit move a hero of that level
-        /// would have had time to learn (<see cref="VeteranKitLevels"/>) is known and slotted into an empty bar slot. The
-        /// starting party learns these itself, from the trainer or the tree.</summary>
-        public static void TrainTo(ContentDb c, HeroSave h)
-        {
-            var def = c.TryClass(h?.ClassId);
-            if (def == null || h.Domesticated) return;
-            var starter = StarterKit(c, def);
-            var rest = KitAbilities(c, def).Where(id => !starter.Contains(id)).ToList(); // GG-T978: none on a family tree
-            int level = Level(h);
-            while (h.Bar.Count < MaxBarSlots) h.Bar.Add(null);
-            for (int k = 0; k < rest.Count && k < VeteranKitLevels.Length; k++)
-            {
-                if (level < VeteranKitLevels[k] || h.Known.Contains(rest[k])) continue;
-                h.Known.Add(rest[k]);
-                int free = h.Bar.IndexOf(null);
-                if (free >= 0 && free < MaxBarSlots) h.Bar[free] = rest[k];
-            }
-        }
+        /// <summary>A hero who joins mid-campaign arrives trained to its level (GG-T388): GG-T3520, every roster active its
+        /// level has reached (<see cref="LearnRoster"/>).</summary>
+        public static void TrainTo(ContentDb c, HeroSave h) => LearnRoster(c, h);
 
         public static int Level(HeroSave h) => Formulas.LevelFromTotalXp(h.TotalXp).level;
 
@@ -175,7 +172,7 @@ namespace Convergence.Meta
         }
 
         /// <summary>GG-T3332: raises a hero to <paramref name="level"/> the way leveling would: its XP, the skill points for each
-        /// level gained, and the veteran kit moves of that level (<see cref="TrainTo"/>). Never lowers a hero.</summary>
+        /// level gained, and the roster actives of that level (<see cref="TrainTo"/>). Never lowers a hero.</summary>
         public static void RaiseTo(ContentDb c, HeroSave h, int level)
         {
             int from = Level(h);

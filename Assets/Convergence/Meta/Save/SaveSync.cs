@@ -59,7 +59,7 @@ namespace Convergence.Meta
             foreach (var h in s.Roster)
             {
                 h.Bar ??= new List<string>();
-                while (h.Bar.Count < 5) h.Bar.Add(null);
+                while (h.Bar.Count < Progression.MaxBarSlots) h.Bar.Add(null);
                 // A retired ability leaves the known list and the bar (idempotent; restored after 1ca80b25 dropped it).
                 h.Known?.RemoveAll(id => RetiredAbilities.Contains(id));
                 for (int i = 0; i < h.Bar.Count; i++)
@@ -118,6 +118,7 @@ namespace Convergence.Meta
                 DropRetiredHeroes(s, c);
                 ConvertCutHeroes(s, c);
                 DropRetiredBarMoves(s, c);
+                FitLoadouts(s, c);
             }
             ReleaseLead(s);
             if (c != null) EnsureVendors(s, c);
@@ -241,7 +242,7 @@ namespace Convergence.Meta
         /// hero owns (<see cref="HeroBoard.BoardAbilities"/>: a bought node, or the Start path). Anything else leaves the bar,
         /// and each slot it emptied takes the next class <see cref="ClassDef.DefaultLoadout"/> ability that is not on the bar
         /// yet (learned if it wasn't), so a hero never loses a slot to a move it can't have. Known is left as it is and so are
-        /// empty slots, item slots and the slot count: the full unlock migration and the 4-slot bar are GG-T3520. Tamed
+        /// empty slots, item slots and the slot count: <see cref="FitLoadouts"/> (GG-T3520) runs next. Tamed
         /// heroes keep their bars (an enemy class). Idempotent; never throws.</summary>
         public static void DropRetiredBarMoves(SaveData s, ContentDb c)
         {
@@ -283,6 +284,52 @@ namespace Convergence.Meta
                 catch (Exception e)
                 {
                     Notes.Add($"couldn't tidy hero '{h.ClassId}' bar: {e.Message}");
+                }
+            }
+        }
+
+        /// <summary>GG-T3520: the loadout is <see cref="Progression.MaxBarSlots"/> (4) slots shared by actives and item stacks,
+        /// and a hero learns only its roster actives, by level. Per hero class hero (a tamed one keeps its bar): Known drops
+        /// every Skill/Spell that is not one of its <see cref="Progression.RosterActives"/> (a roster active it already knew, or
+        /// had on its bar, stays known whatever its level), then learns the ones its level has reached
+        /// (<see cref="Progression.LearnRoster"/>). A bar longer than four (the old 5-slot bar) is rebuilt: its actives first,
+        /// in roster order, then its items; one slot is kept for an item when it had any, so over four the 4th active goes
+        /// before the potion. Idempotent; never throws, never drops a hero.</summary>
+        public static void FitLoadouts(SaveData s, ContentDb c)
+        {
+            if (s?.Roster == null || c == null) return;
+            foreach (var h in s.Roster)
+            {
+                if (h == null || h.Domesticated) continue;
+                var def = h.ClassId == null ? null : c.TryClass(h.ClassId);
+                if (def == null || def.Team != Team.Hero) continue;
+                try
+                {
+                    var roster = Progression.RosterActives(c, def);
+                    h.Known ??= new List<string>();
+                    h.Bar ??= new List<string>();
+                    foreach (var id in h.Bar)
+                        if (id != null && roster.Contains(id) && !h.Known.Contains(id)) h.Known.Add(id);
+                    int forgot = h.Known.RemoveAll(id => Progression.IsActive(c.TryAbility(id)) && !roster.Contains(id));
+                    if (h.Bar.Count > Progression.MaxBarSlots)
+                    {
+                        var moves = h.Bar.Where(e => !string.IsNullOrEmpty(e) && !e.StartsWith("item:", StringComparison.Ordinal)).Distinct()
+                            .OrderBy(e => roster.IndexOf(e) is int k && k >= 0 ? k : roster.Count).ToList();
+                        var items = h.Bar.Where(e => e != null && e.StartsWith("item:", StringComparison.Ordinal)).ToList();
+                        int keepMoves = Math.Min(moves.Count, Progression.MaxBarSlots - (items.Count > 0 ? 1 : 0));
+                        int keepItems = Math.Min(items.Count, Progression.MaxBarSlots - keepMoves);
+                        int was = h.Bar.Count(e => !string.IsNullOrEmpty(e));
+                        h.Bar = moves.Take(keepMoves).Concat(items.Take(keepItems)).ToList();
+                        Abilities.PadBar(h);
+                        Notes.Add($"hero '{h.ClassId}': bar fitted to {Progression.MaxBarSlots} slots, {was - keepMoves - keepItems} entr(ies) left it (GG-T3520)");
+                    }
+                    var learned = Progression.LearnRoster(c, h);
+                    if (forgot > 0 || learned.Count > 0)
+                        Notes.Add($"hero '{h.ClassId}': forgot {forgot} off-roster active(s), learned {learned.Count} roster active(s) of its level (GG-T3520)");
+                }
+                catch (Exception e)
+                {
+                    Notes.Add($"couldn't fit hero '{h.ClassId}' loadout: {e.Message}");
                 }
             }
         }

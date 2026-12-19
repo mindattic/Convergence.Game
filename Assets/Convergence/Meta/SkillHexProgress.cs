@@ -70,7 +70,7 @@ namespace Convergence.Meta
             if (h.SkillPoints < price) return Result.Fail(c.Ui("result/not-enough-skill-points"));
             h.SkillPoints -= price;
             var n = Own(c, board, h, pt);
-            return Result.Success(n?.Kind == SkillHexNodeKind.Ability ? c.Ui("result/learned", ("name", c.TryAbility(n.Ability)?.Name ?? n.Ability)) : c.Ui("result/bought"));
+            return Result.Success(Teaches(c, n) ? c.Ui("result/learned", ("name", c.TryAbility(n.Ability)?.Name ?? n.Ability)) : c.Ui("result/bought"));
         }
 
         /// <summary>Buys the cheapest route to <paramref name="target"/> when the hero can pay for all of it; nothing changes
@@ -113,7 +113,7 @@ namespace Convergence.Meta
                 var r = Buy(c, h, pt);
                 if (!r.Ok) return r;
                 var n = board.Node(pt);
-                if (n != null && n.Kind == SkillHexNodeKind.Ability) learned.Add(c.TryAbility(n.Ability)?.Name ?? n.Ability);
+                if (Teaches(c, n)) learned.Add(c.TryAbility(n.Ability)?.Name ?? n.Ability);
             }
             string id = learned.Count > 0 ? (todo.Count == 1 ? "result/bought-nodes-learned-one" : "result/bought-nodes-learned") : todo.Count == 1 ? "result/bought-nodes-for-one" : "result/bought-nodes-for";
             return Result.Success(c.Ui(id, ("n", todo.Count), ("cost", cost), ("list", string.Join(", ", learned))));
@@ -160,7 +160,7 @@ namespace Convergence.Meta
             foreach (var pt in Refundable(c, h))
             {
                 var n = board.Node(pt);
-                if (n != null && n.Kind == SkillHexNodeKind.Ability && !string.IsNullOrEmpty(n.Ability)) forget.Add(n.Ability);
+                if (Teaches(c, n)) forget.Add(n.Ability);
             }
             if (forget.Count == 0) return forget;
             foreach (var pt in board.StartOf(h.ClassId))
@@ -238,9 +238,13 @@ namespace Convergence.Meta
             var key = Key(pt);
             if (!h.HexNodes.Contains(key)) h.HexNodes.Add(key);
             var n = board.Node(pt);
-            if (n != null && n.Kind == SkillHexNodeKind.Ability && !string.IsNullOrEmpty(n.Ability) && !h.Known.Contains(n.Ability))
-                h.Known.Add(n.Ability);
+            if (Teaches(c, n) && !h.Known.Contains(n.Ability)) h.Known.Add(n.Ability);
             return n;
         }
+
+        /// <summary>GG-T3520: an ability node teaches its passive or reactive; an active (Skill/Spell) is learned from the hero's
+        /// roster by level (<see cref="Progression.LearnRoster"/>), so a node holding one teaches nothing.</summary>
+        private static bool Teaches(ContentDb c, SkillHexNodeDef n) =>
+            n != null && n.Kind == SkillHexNodeKind.Ability && !string.IsNullOrEmpty(n.Ability) && !Progression.IsActive(c.TryAbility(n.Ability));
     }
 }

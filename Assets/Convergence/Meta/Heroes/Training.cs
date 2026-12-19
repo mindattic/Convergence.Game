@@ -12,6 +12,8 @@ namespace Convergence.Meta
     // Training (GG-T180, §25.0.9): onboarding step 7, the last of the chain. Once the first armor enchant is bound, the
     // Abilities screen opens on its Board sub-tab: a guided prompt trains one new skill (free) and slots it on the bar.
     // GG-T1085: the lesson is an ability node on the skill hexagon, bought (route and all) without spending skill points.
+    // GG-T3520: the board teaches no actives any more, so the lesson is one of the hero's own roster actives learned ahead
+    // of its level (Progression.ActiveUnlockLevels), its board node's route bought free on the way.
     // ─────────────────────────────────────────────────────────────────────────────
 
     public static class Training
@@ -75,7 +77,7 @@ namespace Convergence.Meta
                 bool join = (h.HexNodes?.Count ?? 0) == 0;
                 IReadOnlyCollection<(int Q, int R)> owned = join ? board.StartOf(h.ClassId) : SkillHexProgress.Owned(h).Nodes;
                 if (owned.Count == 0) continue;
-                var pick = NodeFor(c, board, h, owned);
+                var pick = NodeFor(c, board, h, owned, Progression.RosterActives(c, c.TryClass(h.ClassId)));
                 if (pick == null) continue;
                 return new Plan { Hero = h, Skill = c.TryAbility(board.Node(pick.Value).Ability), Node = pick.Value, Join = join, Slot = SlotFor(s, h) };
             }
@@ -97,12 +99,12 @@ namespace Convergence.Meta
             return new Plan { Hero = h, Skill = skill, Node = (node.Q, node.R), Join = join, Slot = SlotFor(s, h) };
         }
 
-        private static (int Q, int R)? NodeFor(ContentDb c, SkillHexBoard board, HeroSave h, IReadOnlyCollection<(int Q, int R)> owned)
+        private static (int Q, int R)? NodeFor(ContentDb c, SkillHexBoard board, HeroSave h, IReadOnlyCollection<(int Q, int R)> owned, List<string> roster)
         {
             bool Wanted((int Q, int R) pt)
             {
                 var n = board.Node(pt);
-                if (n == null || n.Kind != SkillHexNodeKind.Ability || string.IsNullOrEmpty(n.Ability) || owned.Contains(pt)) return false;
+                if (n == null || n.Kind != SkillHexNodeKind.Ability || string.IsNullOrEmpty(n.Ability) || owned.Contains(pt) || !roster.Contains(n.Ability)) return false;
                 var a = c.TryAbility(n.Ability);
                 return a != null && !h.Known.Contains(a.Id) && !owned.Any(o => board.Node(o)?.Ability == a.Id);
             }
@@ -133,6 +135,7 @@ namespace Convergence.Meta
                 var r = SkillHexProgress.Buy(c, h, pt);
                 if (!r.Ok) { h.SkillPoints -= price; return r; }
             }
+            if (!h.Known.Contains(plan.Skill.Id)) h.Known.Add(plan.Skill.Id); // GG-T3520: the node itself teaches no active
             Codex.Unlock(s, CodexKinds.Ability, plan.Skill.Id);
             int slot = SlotFor(s, h);
             if (slot >= 0) Abilities.Assign(c, s, h, slot, plan.Skill.Id);

@@ -107,10 +107,15 @@ namespace Convergence.Core.Content
         /// <summary>The Skill/Spell actives every hero class in play owns (GG-T3496, docs/ABILITY_ROSTER.md rule 1).</summary>
         internal const int HeroActives = 4;
 
+        /// <summary>The loadout slots a hero brings to battle (GG-T3520, owner 2026-12-19): actives and item stacks share them,
+        /// so carrying an item costs an ability slot. Meta's Progression.MaxBarSlots is the same number.</summary>
+        internal const int LoadoutSlots = 4;
+
         /// <summary>
         /// GG-T3519 (epic GG-T3496): every hero class in play has exactly <see cref="HeroActives"/> Skill/Spell actives in
         /// <see cref="ClassDef.Abilities"/> (its Passive/Reactive entries are not counted), no active is on two hero classes,
-        /// and its <see cref="ClassDef.DefaultLoadout"/> is those actives plus exactly one <c>item:</c> slot. Enemy classes
+        /// and its <see cref="ClassDef.DefaultLoadout"/> holds at most <see cref="LoadoutSlots"/> entries, each one of its own
+        /// actives or an <c>item:</c> slot (GG-T3520). Enemy classes
         /// (and the monsters tamed from them) are exempt, as are cut classes (<see cref="ClassDef.IsCut"/>): a cut class is
         /// out of play and its saves become its CutInto hero, the same scope as the GG-T3260 passive rule. An id that is not
         /// in abilities.json or items.json is reported by <see cref="Validate"/>, so a kit or loadout holding one is not
@@ -133,11 +138,8 @@ namespace Convergence.Core.Content
                 }
                 var slots = c.DefaultLoadout;
                 if (slots.Any(s => s == null || (s.StartsWith("item:") ? !db.Items.ContainsKey(s.Substring(5)) : !db.Abilities.ContainsKey(s)))) continue;
-                var loadoutActives = slots.Where(s => !s.StartsWith("item:")).ToList();
-                int items = slots.Count - loadoutActives.Count;
-                bool same = loadoutActives.Count == actives.Count && new HashSet<string>(loadoutActives).SetEquals(actives);
-                if (!same || items != 1)
-                    p.Add($"class {c.Id}: DefaultLoadout is its {HeroActives} actives and exactly one item: slot, has [{string.Join(", ", slots)}] (GG-T3519)");
+                if (slots.Count > LoadoutSlots || slots.Any(s => !s.StartsWith("item:") && !actives.Contains(s)))
+                    p.Add($"class {c.Id}: DefaultLoadout holds at most {LoadoutSlots} entries, each one of its own actives or an item: slot, has [{string.Join(", ", slots)}] (GG-T3519)");
             }
         }
 

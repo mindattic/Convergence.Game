@@ -82,6 +82,7 @@ namespace Convergence.Meta
         {
             int totalBefore = h.TotalXp;
             var (before, after) = Progression.GrantXp(h, xp);
+            if (after > before) Progression.LearnRoster(c, h); // GG-T3520: roster actives unlock by level
             if (!Enabled || s == null) return (before, after);
             Write("xp.earned", c, s, stageId, new Dictionary<string, object>
             {

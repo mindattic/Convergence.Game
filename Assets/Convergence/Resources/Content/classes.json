@@ -100,9 +100,8 @@
     "DefaultLoadout": [
       "antidote",
       "drench",
-      "item:x_potion",
       "alchemist_oilflask",
-      "alchemist_firebomb"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -234,9 +233,8 @@
     "DefaultLoadout": [
       "assassain_shadow_swap",
       "assassain_venom_edge",
-      "item:x_potion",
       "duelist_cut_the_casting_hand",
-      "prone"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -371,9 +369,8 @@
     "DefaultLoadout": [
       "berserker_wildswing",
       "barbarian_hurl_axe",
-      "item:x_potion",
       "barbarian_earthsplitter",
-      "sunder"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -508,9 +505,8 @@
     "DefaultLoadout": [
       "cleave",
       "basher_home_run",
-      "item:x_potion",
       "sundering_blow",
-      "basher_ground_pound"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -990,9 +986,8 @@
     "DefaultLoadout": [
       "blackninja_shuriken",
       "shadowstep_smoke_veil",
-      "item:x_potion",
       "blackninja_shadow_stitch",
-      "blackninja_smoke_vanish"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -1128,9 +1123,8 @@
     "DefaultLoadout": [
       "blackwitch_shadowbolt",
       "blackwitch_curselink",
-      "item:x_potion",
       "hexweaver_bloodharvest",
-      "blackwitch_unravel"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -1265,9 +1259,8 @@
     "DefaultLoadout": [
       "primalpack_challenge",
       "bluelion_intimidate",
-      "item:x_potion",
       "bluelion_pounce",
-      "bluelion_thunder_roar"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -1401,9 +1394,8 @@
     "DefaultLoadout": [
       "blueninja_water_shuriken",
       "undertow",
-      "item:x_potion",
       "blueninja_flash_freeze",
-      "blueninja_thunderclap"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -1538,9 +1530,8 @@
     "DefaultLoadout": [
       "bruiser_haymaker",
       "berserker_skullrattle",
-      "item:x_potion",
       "shake_it_off",
-      "bruiser_bearhug"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -2848,9 +2839,8 @@
     "DefaultLoadout": [
       "feint",
       "ninja_fang",
-      "item:x_potion",
       "chromaninja_crimson_flash",
-      "chromaninja_radiant_star"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -2980,9 +2970,8 @@
     "DefaultLoadout": [
       "heal",
       "aegiswardens_cleansingvigil",
-      "item:x_potion",
       "cleric_turn_undead",
-      "stasis"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -3115,9 +3104,8 @@
     "DefaultLoadout": [
       "quicken",
       "courier_slingshot",
-      "item:x_potion",
       "courier_care_package",
-      "haste_field"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -4578,9 +4566,8 @@
     "DefaultLoadout": [
       "darktemplar_umbral_blade",
       "darktemplar_gravitywell",
-      "item:x_potion",
       "deathguard_mana_siphon",
-      "darktemplar_unmake"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -4718,9 +4705,8 @@
     "DefaultLoadout": [
       "shield_bash",
       "vanguard_bulwark",
-      "item:x_potion",
       "defender_aegis_flare",
-      "defender_intercept"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -4967,9 +4953,8 @@
     "DefaultLoadout": [
       "dervish_whirl",
       "dervish_flame_dance",
-      "item:x_potion",
       "tempoweave_stumble",
-      "dervish_sandstorm"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -5102,9 +5087,8 @@
     "DefaultLoadout": [
       "doctor_triage",
       "sleep",
-      "item:x_potion",
       "doctor_toxin",
-      "doctor_resuscitate"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -5229,9 +5213,8 @@
     "DefaultLoadout": [
       "frost",
       "drifter_float",
-      "item:x_potion",
       "drifter_thundersnow",
-      "drifter_frostnova"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -5367,9 +5350,8 @@
     "DefaultLoadout": [
       "duelist_open_guard",
       "duelist_riposte",
-      "item:x_potion",
       "duelist_disarm",
-      "duelist_decisivecut"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -5504,9 +5486,8 @@
     "DefaultLoadout": [
       "fieldeng_patch",
       "engineer_buried_charge",
-      "item:x_potion",
       "engineer_shield_projector",
-      "engineer_foam_sprayer"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -5633,9 +5614,8 @@
     "DefaultLoadout": [
       "duelist_probingthrust",
       "fencer_fleche",
-      "item:x_potion",
       "fencer_bind_blade",
-      "fencer_needle_point"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -5763,9 +5743,8 @@
     "DefaultLoadout": [
       "fighter_bell_ringer",
       "fighter_stagger_blow",
-      "item:x_potion",
       "fighter_pommel_crack",
-      "fighter_sand_toss"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -7559,9 +7538,8 @@
     "DefaultLoadout": [
       "pressure_point",
       "greenninja_venom_needle",
-      "item:x_potion",
       "greenninja_antivenom",
-      "poison"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -8165,9 +8143,8 @@
     "DefaultLoadout": [
       "harbinger_omen",
       "harbinger_eclipse",
-      "item:x_potion",
       "disrupt",
-      "meteor"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -8426,9 +8403,8 @@
     "DefaultLoadout": [
       "drain_life",
       "deathguard_dark_communion",
-      "item:x_potion",
       "jadeknight_tether",
-      "jadeknight_jade_cleaver"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -8565,9 +8541,8 @@
     "DefaultLoadout": [
       "shove",
       "knight_oath",
-      "item:x_potion",
       "knight_javelin",
-      "aegisguard_judgment_of_warding"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -8697,9 +8672,8 @@
     "DefaultLoadout": [
       "skirmisher_hitandrun",
       "lancer_polevault",
-      "item:x_potion",
       "lancer_skewer",
-      "lancer_storm_lance"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -9183,9 +9157,8 @@
     "DefaultLoadout": [
       "machinist_turret",
       "fieldeng_overdrive",
-      "item:x_potion",
       "machinist_barricade",
-      "machinist_tesla_coil"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -9784,9 +9757,8 @@
     "DefaultLoadout": [
       "martialartist_palm",
       "martialartist_sweep_kick",
-      "item:x_potion",
       "martialartist_eye_jab",
-      "martialartist_ki_strike"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -10362,9 +10334,8 @@
     "DefaultLoadout": [
       "meditate",
       "monk_radiant_palm",
-      "item:x_potion",
       "monk_quieting_palm",
-      "monk_redirectflow"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -10613,9 +10584,8 @@
     "DefaultLoadout": [
       "myrmidon_shield_rush",
       "juggernaut_war_stomp",
-      "item:x_potion",
       "myrmidon_phalanx_strike",
-      "myrmidon_spear_cast"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -10867,9 +10837,8 @@
     "DefaultLoadout": [
       "opportunist_exploit",
       "nighthunter_hamstring",
-      "item:x_potion",
       "nighthunter_shadow_shot",
-      "disengage"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -11004,9 +10973,8 @@
     "DefaultLoadout": [
       "odachi_long_draw",
       "brawler_guard_break",
-      "item:x_potion",
       "odachi_bleeding_cut",
-      "odachi_moonless_draw"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -11491,9 +11459,8 @@
     "DefaultLoadout": [
       "bolt",
       "fieldcaster_trapline",
-      "item:x_potion",
       "operative_cryo_mine",
-      "operative_timebomb"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -11628,9 +11595,8 @@
     "DefaultLoadout": [
       "aegisguard_hands_of_mercy",
       "warden_runeward",
-      "item:x_potion",
       "paladin_holy_smite",
-      "paladin_steadfast_oath"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -11766,9 +11732,8 @@
     "DefaultLoadout": [
       "pandagirl_slam",
       "pandagirl_snowball",
-      "item:x_potion",
       "pandagirl_tea_ceremony",
-      "pandagirl_avalanche"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -12020,9 +11985,8 @@
     "DefaultLoadout": [
       "second_wind",
       "prizefighter_call_out",
-      "item:x_potion",
       "prizefighter_cover_up",
-      "combobrawler_knockoutcombo"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -12157,9 +12121,8 @@
     "DefaultLoadout": [
       "combobrawler_onetwoflurry",
       "pugilist_hook",
-      "item:x_potion",
       "pugilist_counter",
-      "pugilist_uppercut"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -12866,9 +12829,8 @@
     "DefaultLoadout": [
       "mug",
       "raider_bola",
-      "item:x_potion",
       "raider_torch",
-      "raider_strip"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -13119,9 +13081,8 @@
     "DefaultLoadout": [
       "fireball",
       "firewall",
-      "item:x_potion",
       "spellblade_overchannel",
-      "redmage_dispel"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -13257,9 +13218,8 @@
     "DefaultLoadout": [
       "redninja_cinder_star",
       "redninja_ember_vault",
-      "item:x_potion",
       "redninja_flash_powder",
-      "flame_lance"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -13396,9 +13356,8 @@
     "DefaultLoadout": [
       "ripper_flay",
       "ripper_gut",
-      "item:x_potion",
       "ripper_hobble",
-      "opportunist_collect_the_debt"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -13527,9 +13486,8 @@
     "DefaultLoadout": [
       "hexweaver_festeringmark",
       "ritualist_soul_siphon",
-      "item:x_potion",
       "ritualist_binding_circle",
-      "hexweaver_curseoffate"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -13665,9 +13623,8 @@
     "DefaultLoadout": [
       "focus_breath",
       "ronin_iaido",
-      "item:x_potion",
       "ronin_drifting_step",
-      "ronin_unbroken_stance"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -13805,9 +13762,8 @@
     "DefaultLoadout": [
       "silence",
       "warden_spellshield",
-      "item:x_potion",
       "hexmenders_harmintohope",
-      "sage_hallowed_word"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -14171,9 +14127,8 @@
     "DefaultLoadout": [
       "adrenaline_rush",
       "sellsword_bodyguard",
-      "item:x_potion",
       "sellsword_dirty_blade",
-      "sellsword_crossbow_bolt"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -14308,9 +14263,8 @@
     "DefaultLoadout": [
       "warlord_battle_cry",
       "shieldmaiden_hymn",
-      "item:x_potion",
       "shieldmaiden_valkyrie",
-      "shieldmaiden_dawn_spear"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -14449,9 +14403,8 @@
     "DefaultLoadout": [
       "mass_heal",
       "skirmishmenders_coveringwithdrawal",
-      "item:x_potion",
       "sister_sanctuary",
-      "sister_holy_light"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -14938,9 +14891,8 @@
     "DefaultLoadout": [
       "slasher_rending_slash",
       "brawler_wide_cleave",
-      "item:x_potion",
       "slasher_open_vein",
-      "slasher_brow_cut"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -16022,9 +15974,8 @@
     "DefaultLoadout": [
       "skirmisher_runningriot",
       "speedster_blitz",
-      "item:x_potion",
       "speedster_afterimage",
-      "speedster_static_dash"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -16738,9 +16689,8 @@
     "DefaultLoadout": [
       "skirmisher_blindside",
       "streetfighter_shakedown",
-      "item:x_potion",
       "streetfighter_low_blow",
-      "streetfighter_sucker_punch"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -16875,9 +16825,8 @@
     "DefaultLoadout": [
       "opportunist",
       "striker_arc_strike",
-      "item:x_potion",
       "duelist_exploit_opening",
-      "striker_thunder_kick"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -17130,9 +17079,8 @@
     "DefaultLoadout": [
       "swordmaster_pinning_thrust",
       "duelist_guardstance",
-      "item:x_potion",
       "swordmaster_winter_cut",
-      "swordmaster_spirit_blade"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -17260,9 +17208,8 @@
     "DefaultLoadout": [
       "taunt",
       "last_stand",
-      "item:x_potion",
       "juggernaut_overrun",
-      "tank_crushing_blow"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -17754,9 +17701,8 @@
     "DefaultLoadout": [
       "technician_emp",
       "technician_cryo_spray",
-      "item:x_potion",
       "technician_phase_beam",
-      "shock_wave"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -18585,9 +18531,8 @@
     "DefaultLoadout": [
       "steal",
       "thief_swipeboon",
-      "item:x_potion",
       "thief_slip_away",
-      "thief_venom_dart"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -18723,9 +18668,8 @@
     "DefaultLoadout": [
       "tinkerer_magnetize",
       "fieldeng_mine",
-      "item:x_potion",
       "tinkerer_freeze_ray",
-      "tinkerer_flame_jet"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -20337,9 +20281,8 @@
     "DefaultLoadout": [
       "attrition_bloodletting",
       "attrition_dreadaura",
-      "item:x_potion",
       "attrition_soulfeast",
-      "vampire_mist_form"
+      "item:x_potion"
     ],
     "DropTable": "vampire",
     "MoveRange": 1,
@@ -20590,9 +20533,8 @@
     "DefaultLoadout": [
       "bolster",
       "warlord_marked_for_warband",
-      "item:x_potion",
       "warchief_firebrand",
-      "war_cry"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -20852,9 +20794,8 @@
     "DefaultLoadout": [
       "rejuvenate",
       "whiteninja_moonlit",
-      "item:x_potion",
       "whiteninja_snow_veil",
-      "whiteninja_moon_slash"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -20989,9 +20930,8 @@
     "DefaultLoadout": [
       "aegiswardens_preemptiveward",
       "whitewitch_pale_fire",
-      "item:x_potion",
       "whitewitch_blizzard",
-      "warden_barrier"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -21116,9 +21056,8 @@
     "DefaultLoadout": [
       "wildchild_bramblesnare",
       "primalpack_denmother",
-      "item:x_potion",
       "wildchild_pollen_cloud",
-      "wildchild_stormcall"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -21731,9 +21670,8 @@
     "DefaultLoadout": [
       "sprint",
       "teleport",
-      "item:x_potion",
       "yellowninja_flash_bomb",
-      "yellowninja_thunder_fang"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -22470,9 +22408,8 @@
     "DefaultLoadout": [
       "ranged_quickshot",
       "pinning_shot",
-      "item:x_potion",
       "hexsniper_hex_round",
-      "marksman_execution_shot"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -22601,9 +22538,8 @@
     "DefaultLoadout": [
       "grappling_hook",
       "hex_shot",
-      "item:x_potion",
       "trapper_pitfall_volley",
-      "trapper_snare_net"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -22732,9 +22668,8 @@
     "DefaultLoadout": [
       "skirmisher_retreat_shot",
       "ranged_suppressingfire",
-      "item:x_potion",
       "hexstalker_flare_shot",
-      "hexstalker_dawn_arrow"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -23036,9 +22971,8 @@
     "DefaultLoadout": [
       "wildchild_howl",
       "monstertamer_venom_fang",
-      "item:x_potion",
       "monstertamer_shadow_hound",
-      "tame"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -23163,9 +23097,8 @@
     "DefaultLoadout": [
       "druidbrawler_rootbreaker",
       "druidbrawler_spore_slam",
-      "item:x_potion",
       "druidbrawler_barkskin",
-      "druidbrawler_sun_fist"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -23303,9 +23236,8 @@
     "DefaultLoadout": [
       "regen",
       "herald_lifegift",
-      "item:x_potion",
       "herald_dazzle",
-      "herald_clarion"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -23430,9 +23362,8 @@
     "DefaultLoadout": [
       "tempoweave_swap",
       "slow",
-      "item:x_potion",
       "tactician_smoke_signal",
-      "tactician_countermarch"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,
@@ -29268,9 +29199,8 @@
     "DefaultLoadout": [
       "warden_stand_guard",
       "warden_reveille",
-      "item:x_potion",
       "warden_anchorstance",
-      "warden_lantern"
+      "item:x_potion"
     ],
     "DropTable": null,
     "MoveRange": 1,

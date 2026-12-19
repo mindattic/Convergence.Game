@@ -73,7 +73,7 @@ namespace Convergence.Tests
                 Thumbnail = new Thumbnail(), Figure = new Figure(),
                 DropTable = "knightdrop",
                 Abilities = { "slash", "bolt", "parry", "rally" },
-                DefaultLoadout = { "slash", "bolt", "item:potion", "parry", "rally" },
+                DefaultLoadout = { "slash", "bolt", "parry", "item:potion" },
             };
 
             db.Stages["s1"] = new StageDef
@@ -325,8 +325,8 @@ namespace Convergence.Tests
         }
 
         /// <summary>GG-T3519 (epic GG-T3496): every hero class in play has exactly four Skill/Spell actives, no active is on
-        /// two hero classes, and its DefaultLoadout is those four plus one item slot; the shipped roster passes, and the
-        /// validator reports a fifth active, a shared active and a bad loadout, but not an enemy's kit.</summary>
+        /// two hero classes, and its DefaultLoadout holds at most four of its own actives or item slots (GG-T3520); the shipped
+        /// roster passes, and the validator reports a fifth active, a shared active and a bad loadout, but not an enemy's kit.</summary>
         [Test]
         public void Every_hero_class_has_four_unique_actives()
         {
@@ -338,7 +338,6 @@ namespace Convergence.Tests
             var five = ValidDb();
             five.Abilities["lunge"] = new AbilityDef { Id = "lunge", Name = "Lunge", Kind = AbilityKind.Skill };
             five.Classes["knight"].Abilities.Add("lunge");
-            five.Classes["knight"].DefaultLoadout.Add("lunge");
             Assert.That(OneProblem(five), Does.Contain("class knight: a hero class has exactly 4 Skill/Spell actives, has 5"));
 
             var passive = ValidDb();
@@ -352,16 +351,30 @@ namespace Convergence.Tests
                 Id = "squire", Name = "Squire", Team = Team.Hero, Acquire = Acquire.Starter, Role = "Striker",
                 Thumbnail = new Thumbnail(), Figure = new Figure(),
                 Abilities = { "slash", "bolt", "parry", "rally" },
-                DefaultLoadout = { "slash", "bolt", "item:potion", "parry", "rally" },
+                DefaultLoadout = { "slash", "bolt", "parry", "item:potion" },
             };
             var sp = ContentLoader.Validate(shared);
             Assert.That(sp, Has.Some.Contains("active slash is also on hero class"));
             Assert.That(sp.Where(x => x.Contains("is also on hero class")), Has.Exactly(4).Items);
             Assert.That(sp.Where(x => x.Contains("is also on hero class")), Has.All.Contains("knight").And.All.Contains("squire"));
 
+            // GG-T3520 (owner 2026-12-19): the loadout is at most four slots shared by the hero's own actives and item stacks.
             var loadout = ValidDb();
-            loadout.Classes["knight"].DefaultLoadout.Remove("item:potion");
-            Assert.That(OneProblem(loadout), Does.Contain("class knight: DefaultLoadout is its 4 actives and exactly one item: slot"));
+            loadout.Classes["knight"].DefaultLoadout.Add("rally");
+            Assert.That(OneProblem(loadout), Does.Contain("class knight: DefaultLoadout holds at most 4 entries"), "five entries");
+
+            var foreign = ValidDb();
+            foreign.Abilities["lunge"] = new AbilityDef { Id = "lunge", Name = "Lunge", Kind = AbilityKind.Skill };
+            foreign.Classes["knight"].DefaultLoadout[2] = "lunge";
+            Assert.That(OneProblem(foreign), Does.Contain("class knight: DefaultLoadout holds at most 4 entries"), "an active that is not the hero's own");
+
+            var allActives = ValidDb();
+            allActives.Classes["knight"].DefaultLoadout[3] = "rally";
+            Assert.That(ContentLoader.Validate(allActives), Is.Empty, "four actives and no item is fine");
+
+            var threeAndItem = ValidDb();
+            Assert.That(threeAndItem.Classes["knight"].DefaultLoadout, Is.EqualTo(new[] { "slash", "bolt", "parry", "item:potion" }));
+            Assert.That(ContentLoader.Validate(threeAndItem), Is.Empty, "three actives and one item is fine");
 
             var enemy = ValidDb();
             enemy.Classes["goblin"].Abilities.Add("slash");

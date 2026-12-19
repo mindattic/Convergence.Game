@@ -33,7 +33,7 @@ namespace Convergence.Meta
                     (a.Kind == AbilityKind.Spell || a.Universal))
                     set.Add(a);
             // GG-T388: the hero's own kit moves first (the cheapest, and what it was built to do), then by price.
-            var kit = Progression.KitAbilities(def);
+            var kit = Progression.KitAbilities(c, def);
             return set.OrderBy(a => kit.Contains(a.Id) ? 0 : 1).ThenBy(a => Price(a)).ThenBy(a => a.Name).ToList();
         }
 
@@ -50,7 +50,7 @@ namespace Convergence.Meta
         {
             if (a == null || h == null) return false;
             var def = c.TryClass(h.ClassId);
-            return Progression.KitAbilities(def).Contains(a.Id);
+            return Progression.KitAbilities(c, def).Contains(a.Id);
         }
 
         /// <summary>Every hero-usable ability some hero could learn (GG-T1079: the gold Learn screen is gone): any spell, any universal skill, and
@@ -154,7 +154,7 @@ namespace Convergence.Meta
                 return c.TryItem(entry.Substring(5)) is ItemDef used && used.Type == ItemType.Consumable
                     ? new AbilityGrant { AbilityId = used.OnUseAbility, ItemId = used.Id, Source = AbilitySource.Consumable } : null;
             var def = c.TryClass(h.ClassId);
-            if (HeroBoard.BoardAbilities(c, h).Contains(entry) || Progression.KitAbilities(def).Contains(entry))
+            if (HeroBoard.BoardAbilities(c, h).Contains(entry) || Progression.KitAbilities(c, def).Contains(entry))
                 return new AbilityGrant { AbilityId = entry, Source = AbilitySource.SkillBoard };
             if (h.Known.Contains(entry))
             {
