@@ -132,6 +132,9 @@
       "Motion": "Arc",
       "Sfx": "battle.glug"
     },
+    "Passives": [
+      "purify"
+    ],
     "Family": "brains"
   },
   {
@@ -271,6 +274,9 @@
       "Motion": "Straight",
       "Sfx": "battle.crit"
     },
+    "Passives": [
+      "mark_weakness"
+    ],
     "Family": "shadow",
     "WeaponProficiencies": [
       "Martial"
@@ -413,6 +419,9 @@
       "Motion": "Arc",
       "Sfx": "battle.warcry"
     },
+    "Passives": [
+      "crack_armor"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"
@@ -552,6 +561,9 @@
       "Motion": "Straight",
       "Sfx": "battle.clang"
     },
+    "Passives": [
+      "crack_armor"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -1036,6 +1048,9 @@
       "Motion": "Spin",
       "Sfx": "battle.dash"
     },
+    "Passives": [
+      "grant_extra_attack"
+    ],
     "Family": "shadow",
     "WeaponProficiencies": [
       "Martial"
@@ -1182,6 +1197,9 @@
       "Motion": "Arc",
       "Sfx": "element.arcane"
     },
+    "Passives": [
+      "aura_well"
+    ],
     "Family": "brains",
     "WeaponProficiencies": [
       "Arcane"
@@ -1325,6 +1343,9 @@
       "Motion": "Straight",
       "Sfx": "battle.warcry"
     },
+    "Passives": [
+      "cheer"
+    ],
     "Family": "wild"
   },
   {
@@ -1464,6 +1485,9 @@
       "Motion": "Spin",
       "Sfx": "element.water"
     },
+    "Passives": [
+      "grant_extra_attack"
+    ],
     "Family": "shadow",
     "WeaponProficiencies": [
       "Martial"
@@ -1605,6 +1629,9 @@
       "Motion": "Straight",
       "Sfx": "battle.slide"
     },
+    "Passives": [
+      "crack_armor"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -2919,6 +2946,9 @@
       "Motion": "Spin",
       "Sfx": "battle.glass"
     },
+    "Passives": [
+      "grant_extra_attack"
+    ],
     "Family": "shadow",
     "WeaponProficiencies": [
       "Martial"
@@ -3056,6 +3086,9 @@
       "Motion": "Straight",
       "Sfx": "battle.heal"
     },
+    "Passives": [
+      "purify"
+    ],
     "Family": "grace"
   },
   {
@@ -3196,6 +3229,9 @@
       "Motion": "Straight",
       "Sfx": "battle.dash"
     },
+    "Passives": [
+      "aura_well"
+    ],
     "Family": "brains"
   },
   {
@@ -4660,6 +4696,9 @@
       "Motion": "Straight",
       "Sfx": "battle.taunt"
     },
+    "Passives": [
+      "steady_nerves"
+    ],
     "Family": "grace",
     "WeaponProficiencies": [
       "Martial"
@@ -4805,6 +4844,9 @@
       "Motion": "Straight",
       "Sfx": "battle.taunt"
     },
+    "Passives": [
+      "steady_nerves"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"
@@ -5058,6 +5100,9 @@
       "Motion": "Spin",
       "Sfx": "battle.whoosh"
     },
+    "Passives": [
+      "cheer"
+    ],
     "Family": "wild"
   },
   {
@@ -5198,6 +5243,9 @@
       "Motion": "Straight",
       "Sfx": "battle.heal"
     },
+    "Passives": [
+      "purify"
+    ],
     "Family": "brains"
   },
   {
@@ -5333,6 +5381,9 @@
       "Motion": "Arc",
       "Sfx": "battle.whoosh"
     },
+    "Passives": [
+      "aura_well"
+    ],
     "Family": "brains",
     "WeaponProficiencies": [
       "Arcane"
@@ -5474,6 +5525,9 @@
       "Motion": "Straight",
       "Sfx": "battle.crit"
     },
+    "Passives": [
+      "mark_weakness"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -5618,6 +5672,9 @@
       "Motion": "Straight",
       "Sfx": "battle.powerup"
     },
+    "Passives": [
+      "shield_ally"
+    ],
     "Family": "brains"
   },
   {
@@ -5749,6 +5806,9 @@
       "Motion": "Straight",
       "Sfx": "battle.clang"
     },
+    "Passives": [
+      "whetstone"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -5882,6 +5942,9 @@
       "Motion": "Arc",
       "Sfx": "battle.hit"
     },
+    "Passives": [
+      "whetstone"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -7673,6 +7736,9 @@
       "Motion": "Straight",
       "Sfx": "battle.whoosh"
     },
+    "Passives": [
+      "grant_extra_attack"
+    ],
     "Family": "wild",
     "WeaponProficiencies": [
       "Martial"
@@ -8284,6 +8350,9 @@
       "Motion": "Arc",
       "Sfx": "element.arcane"
     },
+    "Passives": [
+      "aura_well"
+    ],
     "Family": "grace",
     "WeaponProficiencies": [
       "Arcane"
@@ -8547,6 +8616,9 @@
       "Motion": "Straight",
       "Sfx": "battle.clang"
     },
+    "Passives": [
+      "steady_nerves"
+    ],
     "Family": "grace",
     "WeaponProficiencies": [
       "Martial"
@@ -8690,6 +8762,9 @@
       "Motion": "Arc",
       "Sfx": "battle.clang"
     },
+    "Passives": [
+      "whetstone"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"
@@ -8825,6 +8900,9 @@
       "Motion": "Straight",
       "Sfx": "battle.dash"
     },
+    "Passives": [
+      "crack_armor"
+    ],
     "Family": "wild",
     "WeaponProficiencies": [
       "Martial"
@@ -9314,6 +9392,9 @@
       "Motion": "Straight",
       "Sfx": "element.lightning"
     },
+    "Passives": [
+      "crack_armor"
+    ],
     "Family": "brains"
   },
   {
@@ -9919,6 +10000,9 @@
       "Motion": "Arc",
       "Sfx": "battle.hit"
     },
+    "Passives": [
+      "steady_nerves"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -10504,6 +10588,9 @@
       "Motion": "Arc",
       "Sfx": "battle.channel"
     },
+    "Passives": [
+      "steady_nerves"
+    ],
     "Family": "shadow"
   },
   {
@@ -10761,6 +10848,9 @@
       "Motion": "Arc",
       "Sfx": "battle.clang"
     },
+    "Passives": [
+      "whetstone"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"
@@ -11017,6 +11107,9 @@
       "Motion": "Arc",
       "Sfx": "battle.crit"
     },
+    "Passives": [
+      "mark_weakness"
+    ],
     "Family": "wild",
     "WeaponProficiencies": [
       "Martial"
@@ -11159,6 +11252,9 @@
       "Motion": "Arc",
       "Sfx": "battle.whoosh"
     },
+    "Passives": [
+      "whetstone"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -11654,6 +11750,9 @@
       "Motion": "Straight",
       "Sfx": "element.lightning"
     },
+    "Passives": [
+      "aura_well"
+    ],
     "Family": "brains",
     "WeaponProficiencies": [
       "Arcane"
@@ -11796,6 +11895,9 @@
       "Motion": "Arc",
       "Sfx": "battle.powerup"
     },
+    "Passives": [
+      "steady_nerves"
+    ],
     "Family": "grace",
     "WeaponProficiencies": [
       "Martial"
@@ -11938,6 +12040,9 @@
       "Motion": "Arc",
       "Sfx": "battle.slide"
     },
+    "Passives": [
+      "cheer"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"
@@ -12195,6 +12300,9 @@
       "Motion": "Straight",
       "Sfx": "battle.crit"
     },
+    "Passives": [
+      "cheer"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"
@@ -12334,6 +12442,9 @@
       "Motion": "Straight",
       "Sfx": "battle.hit"
     },
+    "Passives": [
+      "crack_armor"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -13047,6 +13158,9 @@
       "Motion": "Arc",
       "Sfx": "battle.pickup"
     },
+    "Passives": [
+      "crack_armor"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"
@@ -13307,6 +13421,9 @@
       "Motion": "Arc",
       "Sfx": "battle.orb"
     },
+    "Passives": [
+      "shield_ally"
+    ],
     "Family": "brains",
     "WeaponProficiencies": [
       "Arcane"
@@ -13451,6 +13568,9 @@
       "Motion": "Spin",
       "Sfx": "battle.whoosh"
     },
+    "Passives": [
+      "grant_extra_attack"
+    ],
     "Family": "shadow",
     "WeaponProficiencies": [
       "Martial"
@@ -13592,6 +13712,9 @@
       "Motion": "Spin",
       "Sfx": "battle.crit"
     },
+    "Passives": [
+      "mark_weakness"
+    ],
     "Family": "shadow",
     "WeaponProficiencies": [
       "Martial"
@@ -13729,6 +13852,9 @@
       "Motion": "Arc",
       "Sfx": "battle.channel"
     },
+    "Passives": [
+      "purify"
+    ],
     "Family": "grace",
     "WeaponProficiencies": [
       "Arcane"
@@ -13871,6 +13997,9 @@
       "Motion": "Straight",
       "Sfx": "battle.whoosh"
     },
+    "Passives": [
+      "whetstone"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -14019,6 +14148,9 @@
       "Motion": "Arc",
       "Sfx": "battle.heal"
     },
+    "Passives": [
+      "purify"
+    ],
     "Family": "brains"
   },
   {
@@ -14388,6 +14520,9 @@
       "Motion": "Arc",
       "Sfx": "battle.clang"
     },
+    "Passives": [
+      "whetstone"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"
@@ -14529,6 +14664,9 @@
       "Motion": "Straight",
       "Sfx": "battle.powerup"
     },
+    "Passives": [
+      "shield_ally"
+    ],
     "Family": "grace",
     "WeaponProficiencies": [
       "Martial"
@@ -14674,6 +14812,9 @@
       "Motion": "Arc",
       "Sfx": "battle.heal"
     },
+    "Passives": [
+      "purify"
+    ],
     "Family": "grace"
   },
   {
@@ -15162,6 +15303,9 @@
       "Motion": "Straight",
       "Sfx": "element.poison"
     },
+    "Passives": [
+      "mark_weakness"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -16249,6 +16393,9 @@
       "Motion": "Arc",
       "Sfx": "battle.dash"
     },
+    "Passives": [
+      "grant_extra_attack"
+    ],
     "Family": "wild",
     "WeaponProficiencies": [
       "Martial"
@@ -16964,6 +17111,9 @@
       "Motion": "Arc",
       "Sfx": "battle.slide"
     },
+    "Passives": [
+      "mark_weakness"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -17105,6 +17255,9 @@
       "Motion": "Straight",
       "Sfx": "battle.hit"
     },
+    "Passives": [
+      "grant_extra_attack"
+    ],
     "Family": "shadow",
     "WeaponProficiencies": [
       "Martial"
@@ -17363,6 +17516,9 @@
       "Motion": "Straight",
       "Sfx": "battle.crit"
     },
+    "Passives": [
+      "whetstone"
+    ],
     "Family": "brawn",
     "WeaponProficiencies": [
       "Martial"
@@ -17498,6 +17654,9 @@
       "Motion": "Straight",
       "Sfx": "battle.taunt"
     },
+    "Passives": [
+      "steady_nerves"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"
@@ -17993,6 +18152,9 @@
       "Motion": "Arc",
       "Sfx": "battle.pickup"
     },
+    "Passives": [
+      "shield_ally"
+    ],
     "Family": "brains"
   },
   {
@@ -18831,6 +18993,9 @@
       "Motion": "Arc",
       "Sfx": "status.debuff"
     },
+    "Passives": [
+      "mark_weakness"
+    ],
     "Family": "shadow",
     "WeaponProficiencies": [
       "Martial"
@@ -18973,6 +19138,9 @@
       "Motion": "Spin",
       "Sfx": "battle.orb"
     },
+    "Passives": [
+      "whetstone"
+    ],
     "Family": "brains"
   },
   {
@@ -20573,6 +20741,9 @@
       "Motion": "Straight",
       "Sfx": "status.sleep"
     },
+    "Passives": [
+      "aura_well"
+    ],
     "Family": "grace",
     "WeaponProficiencies": [
       "Martial"
@@ -20829,6 +21000,9 @@
       "Motion": "Straight",
       "Sfx": "battle.warcry"
     },
+    "Passives": [
+      "cheer"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"
@@ -21097,6 +21271,9 @@
       "Motion": "Spin",
       "Sfx": "battle.heal"
     },
+    "Passives": [
+      "grant_extra_attack"
+    ],
     "Family": "wild"
   },
   {
@@ -21241,6 +21418,9 @@
       "Motion": "Arc",
       "Sfx": "battle.heal"
     },
+    "Passives": [
+      "purify"
+    ],
     "Family": "grace"
   },
   {
@@ -21375,6 +21555,9 @@
       "Motion": "Arc",
       "Sfx": "status.bubble"
     },
+    "Passives": [
+      "purify"
+    ],
     "Family": "wild"
   },
   {
@@ -21994,6 +22177,9 @@
       "Motion": "Spin",
       "Sfx": "battle.explosion"
     },
+    "Passives": [
+      "grant_extra_attack"
+    ],
     "Family": "shadow",
     "WeaponProficiencies": [
       "Martial"
@@ -22728,6 +22914,9 @@
       "Motion": "Straight",
       "Sfx": "element.arcane"
     },
+    "Passives": [
+      "mark_weakness"
+    ],
     "Family": "shadow",
     "WeaponProficiencies": [
       "Martial"
@@ -22860,6 +23049,9 @@
       "Motion": "Arc",
       "Sfx": "battle.trap"
     },
+    "Passives": [
+      "shield_ally"
+    ],
     "Family": "wild",
     "WeaponProficiencies": [
       "Martial"
@@ -22991,6 +23183,9 @@
       "Motion": "Arc",
       "Sfx": "element.poison"
     },
+    "Passives": [
+      "mark_weakness"
+    ],
     "Family": "wild",
     "WeaponProficiencies": [
       "Martial"
@@ -23293,6 +23488,9 @@
       "Motion": "Arc",
       "Sfx": "battle.crit"
     },
+    "Passives": [
+      "cheer"
+    ],
     "Family": "brains"
   },
   {
@@ -23419,6 +23617,9 @@
       "Motion": "Straight",
       "Sfx": "battle.trap"
     },
+    "Passives": [
+      "purify"
+    ],
     "Family": "wild",
     "WeaponProficiencies": [
       "Martial"
@@ -23563,6 +23764,9 @@
       "Motion": "Straight",
       "Sfx": "battle.channel"
     },
+    "Passives": [
+      "cheer"
+    ],
     "Family": "grace"
   },
   {
@@ -23696,6 +23900,9 @@
       "Motion": "Arc",
       "Sfx": "battle.pincer"
     },
+    "Passives": [
+      "cheer"
+    ],
     "Family": "brains"
   },
   {
@@ -29523,6 +29730,9 @@
       "Motion": "Arc",
       "Sfx": "battle.warcry"
     },
+    "Passives": [
+      "steady_nerves"
+    ],
     "Family": "martial",
     "WeaponProficiencies": [
       "Martial"

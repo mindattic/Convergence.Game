@@ -299,5 +299,41 @@ namespace Convergence.Tests
             var bare = enemies.Where(c => c.Support == null || string.IsNullOrEmpty(c.Support.Sfx)).Select(c => c.Id);
             Assert.That(bare, Is.Empty);
         }
+
+        /// <summary>GG-T3260 (epic GG-T3238 decision 15): every hero class in play lends 1..2 supporter passives, and the
+        /// validator reports one that names none; an enemy class may name none.</summary>
+        [Test]
+        public void Every_hero_class_lends_a_passive()
+        {
+            var heroes = TestKit.Real.Classes.Values.Where(c => c.Team == Team.Hero && !c.IsCut).ToList();
+            Assert.That(heroes, Has.Count.EqualTo(70));
+            var off = heroes.Where(c => c.Passives == null || c.Passives.Count < 1 || c.Passives.Count > PassiveDef.MaxPerClass).Select(c => c.Id);
+            Assert.That(off, Is.Empty);
+            foreach (var c in heroes)
+                foreach (var id in c.Passives) Assert.That(TestKit.Real.TryPassive(id), Is.Not.Null, $"{c.Id}: {id}");
+            Assert.That(ContentLoader.Validate(TestKit.Real).Where(x => x.Contains("a hero class lends")), Is.Empty);
+
+            var db = ValidDb();
+            db.Passives.Add(new PassiveDef { Id = "purify", Counters = { "poisoned" }, Support = new SupportDef { Effect = SupportEffect.Cleanse, Magnitude = 0f } });
+            Assert.That(ContentLoader.Validate(db), Has.Some.Contains("class knight: a hero class lends 1..2 passives"));
+            Assert.That(ContentLoader.Validate(db), Has.None.Contains("class goblin: a hero class lends"));
+            db.Classes["knight"].Passives.Add("purify");
+            Assert.That(ContentLoader.Validate(db), Has.None.Contains("a hero class lends"));
+        }
+
+        [TestCase("blackninja", "grant_extra_attack")]
+        [TestCase("speedster", "grant_extra_attack")]
+        [TestCase("warchief", "cheer")]
+        [TestCase("swordmaster", "whetstone")]
+        [TestCase("assassain", "mark_weakness")]
+        [TestCase("barbarian", "crack_armor")]
+        [TestCase("cleric", "purify")]
+        [TestCase("monk", "steady_nerves")]
+        [TestCase("shieldmaiden", "shield_ally")]
+        [TestCase("blackwitch", "aura_well")]
+        public void A_hero_class_lends_its_assigned_passive(string cls, string passive)
+        {
+            Assert.That(TestKit.Real.Classes[cls].Passives, Does.Contain(passive));
+        }
     }
 }

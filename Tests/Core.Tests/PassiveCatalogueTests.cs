@@ -107,6 +107,10 @@ namespace Convergence.Tests
             db.VfxPrefabs.Effects.Add(new VfxPrefabDef { Id = "Shuriken" });
             db.Buffs["ward"] = new BuffDef { Id = "ward", Name = "Ward", Kind = BuffKind.Buff, Duration = 2 };
             db.Passives.AddRange(passives);
+            // GG-T3260: with a catalogue, every hero class lends a passive; each Mini hero lends the first one.
+            if (passives.Length > 0)
+                foreach (var c in db.Classes.Values)
+                    if (c.Team == Team.Hero && c.Passives.Count == 0) c.Passives.Add(passives[0].Id);
             return db;
         }
 
@@ -212,13 +216,14 @@ namespace Convergence.Tests
         public void Class_passives_must_be_known_unique_and_at_most_two()
         {
             var db = Db(Passive("a"), Passive("b"), Passive("c"));
+            db.Classes["knight"].Passives.Clear();
             db.Classes["knight"].Passives.AddRange(new[] { "a", "b" });
             Assert.That(Problems(db), Is.Empty);
             db.Classes["knight"].Passives.Add("c");
             Assert.That(Problems(db), Has.Some.Contains("class knight: 3 passives, at most 2"));
             db.Classes["cleric"].Passives.Add("nope");
             Assert.That(Problems(db), Has.Some.Contains("class cleric: unknown passive 'nope'"));
-            db.Classes["mage"].Passives.AddRange(new[] { "a", "A" });
+            db.Classes["mage"].Passives.Add("A"); // the fixture gave it "a"
             Assert.That(Problems(db), Has.Some.Contains("class mage: passive 'A' listed twice"));
         }
 
@@ -226,7 +231,7 @@ namespace Convergence.Tests
         public void A_Mana_passive_is_hero_only()
         {
             var db = Db(Passive("well", Fx(SupportEffect.AbilityCurrency, 20f)));
-            db.Classes["knight"].Passives.Add("well");
+            Assert.That(db.Classes["knight"].Passives, Is.EqualTo(new[] { "well" }), "the fixture lends every hero the first passive");
             Assert.That(Problems(db), Is.Empty);
             db.Classes["goblin"].Passives.Add("well");
             Assert.That(Problems(db), Has.Some.Contains("class goblin: passive 'well' is a Mana passive, hero classes only"));

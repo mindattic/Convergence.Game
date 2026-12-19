@@ -12,7 +12,8 @@ namespace Convergence.Core.Content
     /// Accuracy 1..<see cref="BattleConfig.PassiveMaxAccuracy"/> points, Sunder 1..<see cref="BattleConfig.PassiveMaxSunderPips"/>
     /// pips), aimed at the Attacker or its Chain, with a projectile in vfx.json and a support sound cue, and every Prose line
     /// present. Every class's <see cref="ClassDef.Passives"/> names known passives, at most <see cref="PassiveDef.MaxPerClass"/>,
-    /// and a Mana (AbilityCurrency) passive only on a hero class.
+    /// and a Mana (AbilityCurrency) passive only on a hero class; every hero class in play names at least one once the
+    /// catalogue has any (GG-T3260), enemy classes may name none.
     /// </summary>
     internal static class PassiveValidator
     {
@@ -47,6 +48,11 @@ namespace Convergence.Core.Content
 
             foreach (var c in db.Classes.Values)
             {
+                // GG-T3260 (decision 15): every hero in play lends 1..2 passives, so a party is built from what each hero
+                // lends as much as from its own kit; enemy classes may name none. A content set with no catalogue (an old
+                // fixture) has nothing to name, so the rule waits for one.
+                if ((c.Passives == null || c.Passives.Count == 0) && c.Team == Team.Hero && !c.IsCut && db.Passives.Count > 0)
+                    p.Add($"class {c.Id}: a hero class lends 1..{PassiveDef.MaxPerClass} passives (passives.json ids), names none");
                 if (c.Passives == null || c.Passives.Count == 0) continue;
                 string w = $"class {c.Id}";
                 if (c.Passives.Count > PassiveDef.MaxPerClass) p.Add($"{w}: {c.Passives.Count} passives, at most {PassiveDef.MaxPerClass}");
