@@ -27,9 +27,17 @@ $logFile = "$root/Logs/$Log.log"
 $uargs = @("-batchmode", "-quit", "-projectPath", $root, "-executeMethod", $Method, "-logFile", $logFile)
 if ($NoGraphics) { $uargs = @("-nographics") + $uargs }
 $uargs += $Extra
-$p = Start-Process -FilePath $unity -ArgumentList $uargs -Wait -PassThru -NoNewWindow
+# GG-T3574: wait on Unity itself, not Start-Process -Wait. In Windows PowerShell 5.1 -Wait waits for the whole process
+# tree, and Unity leaves helpers running (shader compiler, bee_backend, licensing client) after it quits, so the script
+# never returned after a successful build. Touching Handle before the wait keeps ExitCode readable (5.1 reports it
+# empty for a process started without one), and a missing code counts as a failure, never a silent 0.
+$p = Start-Process -FilePath $unity -ArgumentList $uargs -PassThru -NoNewWindow
+$null = $p.Handle
+$p.WaitForExit()
+$code = $p.ExitCode
+if ($null -eq $code) { $code = 1 }
 $errors = Select-String -Path $logFile -Pattern "error CS\d+" | Select-Object -First 40
 if ($errors) { $errors | ForEach-Object { Write-Host $_.Line -ForegroundColor Red } }
 Select-String -Path $logFile -Pattern "\[Build\]" | ForEach-Object { Write-Host $_.Line }
-Write-Host "Unity exit code: $($p.ExitCode)  (log: $logFile)"
-exit $p.ExitCode
+Write-Host "Unity exit code: $code  (log: $logFile)"
+exit $code

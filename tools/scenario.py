@@ -64,8 +64,19 @@ def newest_asset():
     return newest
 
 
+def built_at():
+    """When the Windows dev player was last built: the newest file under the exe and its _Data folder. GG-T3574: Unity's
+    incremental player build rewrites only what changed, so Convergence.exe (the launcher stub) and UnityPlayer.dll keep
+    their first-build time forever; the exe's own mtime made every check read stale and --build rebuilt every run."""
+    newest = os.path.getmtime(harness.EXE)
+    for base, _, files in os.walk(harness._data_dir(harness.EXE)):
+        for f in files:
+            newest = max(newest, os.path.getmtime(os.path.join(base, f)))
+    return newest
+
+
 def ensure_build(build):
-    stale = not os.path.exists(harness.EXE) or os.path.getmtime(harness.EXE) < newest_asset()
+    stale = not os.path.exists(harness.EXE) or built_at() < newest_asset()
     if not stale:
         print("build is up to date")
         return
