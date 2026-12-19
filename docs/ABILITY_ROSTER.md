@@ -714,3 +714,166 @@ Retired from this hero besides the shared ones: `engineer_overclock` (Empowered 
 - New `fencer_needle_point`: "Needle Point"; Skill; Arcane; PickActor, SingleActor, EnemyOnly, AdjacentOnly; Hits 2, BaseDamage 8.
 
 Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `duelist_guardstance`, `duelist_decisivecut`.
+
+## 5.3 Batch 3
+
+GG-T3509. Same conventions as 5.1: 40 rows, 21 seed actives kept, 19 new, none re-homed. **No new
+engine effect:** every new active is built from fields `abilities.json` already resolves
+(`ApplyBuff`, `CastStagger`, `SunderPips`, `Pull`, `Knockback`, `Pushback`, `RemovesDebuffs`,
+`MaxRange`, `Hits`). Names in quotes are Prose name ideas only; GG-T3514 authors names,
+descriptions and card text in Prose and sets numbers in a test room.
+
+**Starting roster (Progression.StartingRoster: knight, barbarian, cleric).** The Knight's first
+three unlocks are the greenvalley answers: shove slimes and soldiers into a pincer (C12), keep a
+ganger off the backline (C16), and pin a bat or harpy from range (C14). Barbarian (5.1) and Cleric
+(5.2) cover swarms, fliers, plates, poison clouds and undead, so the opening party has a counter
+for every greenvalley threat in 2.1 except Lightning (first owners: lancer and machinist here,
+operative in batch 4).
+
+**Owner counts after batches 1-3** (hero owners, from the rule-check script): C1 8, C2 3, C3 4,
+C4 4, C5 5, C6 5, C7 3, C8 5, C9 3, C10 9, C11 8, C12 13, C13 5, C14 9, C15 9, C16 5, C17 7; S1 3,
+S2 2, S3 4. Every theme now has at least three owners; C4 Ice (4) and C7 Dark (3) are the thinnest
+elements and batch 4 onward should add Ice and Dark (rule 4 asks C7 for four).
+
+**Gaps.** Gap 5 (fliers): `knight_javelin` roots a flier from range, the hero half of "grounded"
+until GG-T3522 writes the rule. Gap 10 (ranged dispel of Regen/Empowered) is left for batch 4: no
+class here fits it.
+
+### fighter - charging and berserker stages: frightens a foe off, staggers a held cast, cracks a plate, throws sand
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `fighter_bell_ringer` | seed | C12 | A foe beside an ally reels back out of the pincer and does not attack (not Heavy, not bosses) | Everyday tool: Frightened |
+| 2 | `fighter_stagger_blow` | new | C10 | Telegraphed charges in melee: icemauler, templar smite, captain/moorcaptain rally, heavytrooper02-04 | "Wins trades with stagger" made literal |
+| 3 | `fighter_pommel_crack` | new | C11 | soldier, ceramicknight, templar, captain, crystalbrute: one plate pip a blow | Cheap guard-break for a party without Barbarian |
+| 4 | `fighter_sand_toss` | new | C17 | Berserker brains (cyclops, oni, werewolf00, minotaur04, holdram) and crit supporters | Slot 4: Blind plus a step back |
+
+- New `fighter_stagger_blow`: "Stagger Blow"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + CastStagger 1.5.
+- New `fighter_pommel_crack`: "Pommel Crack"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + SunderPips 1.
+- New `fighter_sand_toss`: "Sand Toss"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 3 + ApplyBuff `blinded` + Pushback 0.5.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `combobrawler_onetwoflurry`, `combobrawler_openingjab`, `combobrawler_knockoutcombo`.
+
+### greenninja - poison-on-brutes and hopper stages: slows a hopper, needles a flier, clears its own poison, and clouds big-HP foes
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `pressure_point` | seed | C15 | Hopper and Skirmisher brains (frog, rabbit, wildgoat, harpy) Slowed | Everyday tool |
+| 2 | `greenninja_venom_needle` | new | C14 | Fliers and kiters: bat, flyingmonkey, vulture, harpy01-03, hag; poisons big-HP ones | Not on constructs, golems, cyber zombies |
+| 3 | `greenninja_antivenom` | new | C1 | Poison and blind on the ninja and every ally beside it (frog, toad00, lurker, naga00, scorpion, ganger) | The poison expert knows the cure: a fourth poison-stage cleanser |
+| 4 | `poison` | seed | C9 | Big-HP foes in a cross: cyclops, oni, mountaintroll, minotaur, yeti, demonlord, greatsandmaw | Slot 4: staple owned by Green Ninja |
+
+- New `greenninja_venom_needle`: "Venom Needle"; Skill; Poison; PickActor, SingleActor, EnemyOnly, any foe in sight; Hits 2, BaseDamage 4 + ApplyBuff `poisoned`.
+- New `greenninja_antivenom`: "Antivenom"; Skill; none (support); Auto, Cross radius 1 around the caster, AllyOnly; RemovesDebuffs.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `ninja_fang`, `shadowstep_fade_step`, `shadowstep_smoke_veil`, `shadowstep_vanishing_cut`.
+
+### harbinger - plated, caster and ice stages: an Arcane omen through plate, an eclipse that blinds, a word that unmakes a cast, and the meteor
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `harbinger_omen` | seed | C8 | Plated foes at any range (Arcane goes around plates); ward_engine (Physical x0); Slowed | Everyday tool |
+| 2 | `harbinger_eclipse` | new | C17 | Crit supporters and Berserker brains in a 3x3 at range | Dark area Blind away from the caster |
+| 3 | `disrupt` | seed | C10 | Casters and charges at any range: hag, lich, hierarch, chronomancer, infernalist02/03, demonlord | Staple owned by Harbinger |
+| 4 | `meteor` | seed | C3 | wraithknight01-03 (Fire x1.5); icemauler, yeti, hoarfrostpede; ice, slime, miasma tiles | Slot 4: staple owned by Harbinger |
+
+- New `harbinger_eclipse`: "Eclipse"; Spell; Dark; PickTile, Square radius 1, EnemyOnly; BaseDamage 5 + ApplyBuff `blinded`.
+
+Retired from this hero: `fireball`, `frost`, `bolt`, `shock_wave`, `cross_hit`, `poison`, `sleep`, `slow`, `spellblade_quickstrike`, `spellblade_overchannel`, `spellblade_followthrough`.
+
+### jadeknight - cultist and backline-hunter stages: Dark that heals the knight, a tether that drags the hunter in, and a cleaver for plate
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `drain_life` | seed | C7 | cultist01-03 (Dark x1.5) at range; sustains the tank | Everyday tool |
+| 2 | `deathguard_dark_communion` | seed | S1 | none in particular (self heal and Regen) | Staple owned by Jade Knight |
+| 3 | `jadeknight_tether` | new | C16 | Squishy, Weakest and Caster hunters (ganger, lurker, scorpion, phantom, harpy03) pulled off the backline onto the knight, Taunting it | Protect by pulling, where Defender swaps |
+| 4 | `jadeknight_jade_cleaver` | new | C11 | soldier, ceramicknight, templar, mechaarmor, anchorhulk: two plate pips | Slot 4 |
+
+- New `jadeknight_tether`: "Jade Tether"; Skill; Dark; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 4 + Pull 2 + ApplyBuff `taunting`.
+- New `jadeknight_jade_cleaver`: "Jade Cleaver"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + SunderPips 2.
+
+Retired from this hero: `taunt`, `shield_bash`, `cleave`, `silence`, `sleep`, `antidote`, `deathguard_mana_siphon`, `attrition_bloodletting`.
+
+### knight - the opening stages: shoves into the pincer, takes the blow for a hunted ally, pins a flier, and judges the undead
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `shove` | seed | C12 | slime, soldiers, kiters pushed two tiles into the pincer line or a wall | Everyday tool: first unlock of a starting hero, feeds sliding |
+| 2 | `knight_oath` | seed | C16 | ganger, goblinthug00, scorpion, steppinrazor (Squishy hunters): the Knight swaps in and wards the ally | Greenvalley's ganger answer |
+| 3 | `knight_javelin` | new | C14 | bat, flyingmonkey, vulture, harpy01-03 rooted where they hang; hag, lampsnuffer | Part of gap 5: the flier is held for the pincer |
+| 4 | `aegisguard_judgment_of_warding` | seed | C6 | lich (Holy x1.75), voidsentinel; Undead once GG-T3522 lands; marks holy light | Slot 4: staple owned by Knight |
+
+- New `knight_javelin`: "Javelin"; Skill; Physical; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 8 + ApplyBuff `rooted`.
+
+Retired from this hero: `taunt`, `shield_bash`, `cleave`, `silence`, `sleep`, `antidote`, `aegisguard_sacred_challenge`, `aegisguard_hands_of_mercy`.
+
+### lancer - hazard-ground and harpy stages: hits and peels back, vaults over the hazard, skewers plate at two tiles, and throws a storm lance
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `skirmisher_hitandrun` | seed | C13 | Ambusher and Stalker brains: strike and step out of reach | Everyday tool: staple owned by Lancer |
+| 2 | `lancer_polevault` | seed | C13 | Mire, quicksand, slime trail, mines and cracking floor between it and the pincer tile; Heavy foes vaulted | Lancer is the mobility specialist |
+| 3 | `lancer_skewer` | new | C11 | soldier, ceramicknight, templar, crystalbrute, holdram at two tiles: two plate pips | Reach plus guard-break |
+| 4 | `lancer_storm_lance` | new | C5 | harpy01-03, minotaur01-04, heavytrooper01-04, ward_engine (x1.5); any Wet frog or naga | Slot 4: Lightning at any range |
+
+- New `lancer_skewer`: "Skewer"; Skill; Physical; PickActor, SingleActor, EnemyOnly, MaxRange 2; BaseDamage 10 + SunderPips 2.
+- New `lancer_storm_lance`: "Storm Lance"; Skill; Lightning; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 12 (Lightning exploits `wet`).
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `skirmisher_runningriot`, `skirmisher_blindside`, `grappling_hook`.
+
+### machinist - flier, charger and Tech stages: a turret for three targets, the bar reactor, a barricade, and a tesla coil
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `machinist_turret` | seed | C14 | Fliers and kiters: up to three of bat, flyingmonkey, vulture, harpy01-03, hag | Everyday tool |
+| 2 | `fieldeng_overdrive` | seed | S2 | none in particular (fills the party bar) | Staple owned by Machinist |
+| 3 | `machinist_barricade` | seed | C16 | Stalker and Squishy hunters walled off the backline; charge_bull_rush and charge_ram_smash stop at it | Protect by terrain |
+| 4 | `machinist_tesla_coil` | new | C5 | harpies, minotaurs, heavy troopers, Wet foes in a 3x3; staggers a held thunder or smite | Slot 4 |
+
+- New `machinist_tesla_coil`: "Tesla Coil"; Skill; Lightning; PickTile, Square radius 1, EnemyOnly; BaseDamage 8 + CastStagger 1.0.
+
+Retired from this hero: `quicken`, `slow`, `war_cry`, `silence`, `regen`, `rejuvenate`, `frost`, `antidote`, `fieldeng_mine`, `fieldeng_patch`.
+
+### martialartist - hopper, crowd and plated stages: an unbalancing palm, a sweep that clears a ring, an eye jab, and a ki strike through plate
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `martialartist_palm` | seed | C15 | Hopper and Skirmisher brains Slowed | Everyday tool |
+| 2 | `martialartist_sweep_kick` | new | C12 | Every foe around the hero knocked one tile out, into walls, hazards or the next pincer | A surrounded hero's way out |
+| 3 | `martialartist_eye_jab` | new | C17 | Crit supporters and Berserker brains adjacent | Blind that also slides the foe's turn back |
+| 4 | `martialartist_ki_strike` | new | C8 | Plated foes and ward_engine (Arcane goes around plates, beats Physical x0) | Slot 4: Arcane in a fist |
+
+- New `martialartist_sweep_kick`: "Sweep Kick"; Skill; Physical; Auto, Square radius 1 around the caster, EnemyOnly; BaseDamage 6 + Knockback 1.
+- New `martialartist_eye_jab`: "Eye Jab"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 5 + ApplyBuff `blinded` + Pushback 0.5.
+- New `martialartist_ki_strike`: "Ki Strike"; Skill; Arcane; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 14.
+
+Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `combobrawler_openingjab`, `combobrawler_onetwoflurry`, `combobrawler_knockoutcombo`, `meditate`.
+
+### monk - undead, caster and ailment stages: breath for the bar, a Holy palm, a quieting palm, and the flow that pours an ally's ailments into a foe
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `meditate` | seed | S2 | none in particular (party bar) | Everyday tool: staple owned by Monk |
+| 2 | `monk_radiant_palm` | new | C6 | lich, voidsentinel (Holy weak); Undead once GG-T3522 lands | Holy in melee |
+| 3 | `monk_quieting_palm` | new | C10 | Casters and charges adjacent: hag, lich, templar smite, cultists | Silence plus stagger |
+| 4 | `monk_redirectflow` | seed | C1 | Poison, blind, silence, slow on an adjacent ally moved onto a foe (frog, ganger, phantom, slime) | Slot 4: cleanse that also hurts |
+
+- New `monk_radiant_palm`: "Radiant Palm"; Skill; Holy; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 12 + Pushback 0.5.
+- New `monk_quieting_palm`: "Quieting Palm"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 6 + ApplyBuff `silenced` + CastStagger 1.0.
+
+Retired from this hero: `heal`, `mass_heal`, `antidote`, `regen`, `rejuvenate`, `silence`, `quicken`, `sleep`, `whiteninja_moonlit`, `skirmishmenders_guardiansrush`, `skirmishmenders_flowingcurrent`, `skirmishmenders_coveringwithdrawal`.
+
+### myrmidon - line and charger stages: rushes a foe back, stomps a ring out, staggers a row of charges, and spears a flier down
+
+| Slot | Active | New? | Code | Answers | Note |
+|---|---|---|---|---|---|
+| 1 | `myrmidon_shield_rush` | seed | C12 | A foe two tiles off knocked a tile back into a wall or pincer | Everyday tool |
+| 2 | `juggernaut_war_stomp` | seed | C12 | Every adjacent foe shoved a step and Taunting the Myrmidon | Staple owned by Myrmidon |
+| 3 | `myrmidon_phalanx_strike` | new | C10 | A row of held charges: captain/moorcaptain rally, heavytrooper02-04, holdram, templar smite | Row stagger |
+| 4 | `myrmidon_spear_cast` | new | C14 | Fliers and kiters dragged one tile toward the line: bat, harpy01-03, hag, hookthrower | Slot 4: reach for a juggernaut |
+
+- New `myrmidon_phalanx_strike`: "Phalanx Strike"; Skill; Physical; PickActor, Row, EnemyOnly, AdjacentOnly; BaseDamage 8 + CastStagger 1.0.
+- New `myrmidon_spear_cast`: "Spear Cast"; Skill; Physical; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 10 + Pull 1.
+
+Retired from this hero: `taunt`, `shield_bash`, `cleave`, `silence`, `sleep`, `antidote`, `grappling_hook`, `juggernaut_unstoppable_momentum`, `juggernaut_overrun`, `shove`.
