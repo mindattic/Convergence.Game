@@ -76,7 +76,14 @@ NAMES = [
 BAD_VERBS = {"ok", "okay", "yes", "no", "go", "confirm"}
 SMALL = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"}
 CAPS_OK = {"HP", "ATK", "DEF", "EVA", "STR", "VIT", "AGI", "SPD", "INT", "WIS", "LCK", "CD", "XP", "GUARD", "CONVERGENCE",
-           "LLC", "OK", "MP", "ON", "OFF"}  # ON/OFF: a toggle's value (COPY_STYLE 3)
+           "LLC", "OK", "MP", "ON", "OFF", "DEV"}  # ON/OFF: a toggle's value (COPY_STYLE 3); DEV: the dev build's badge
+# GG-T3603: the dev build's own controls and screens (FeedbackNotes' corner Note button, the component gallery), never in a
+# player's build; a hidden codex or recipe row reads "???" and has no icon until it is found.
+DEV_CONTROLS = {"Note"}
+DEV_SCREENS = {"components"}
+HIDDEN = re.compile(r"^\?+$")
+# GG-T3603: names kept "as named" besides items and classes (COPY_STYLE 3, 5).
+EXTRA_NAMES = ["Crucible", "Summon Tickets", "Aura Shards"]
 ROMAN = re.compile(r"^[IVXLC]+$")
 CALLOUT_SCREENS = ("battle", "results", "levelup")
 # Pictures that are a control's frame or a wash behind it, not an icon.
@@ -131,6 +138,10 @@ def role_of(item):
     # is a row caption (sentence case); neither is an action button's verb.
     if re.search(r"\bmenu-row\b", host):
         return "row" if re.search(r"\bmenu-label\b", cls) else "body"
+    # GG-T3603: a card or tile (a hero card, a merc row, a theme tile) is pressable but not a button: its labels are a
+    # thing's name ("as named") or the card's body (role tags, "11 to meet"), not an action verb.
+    if host and not re.search(r"\bbtn\b|unity-button", host):
+        return "row"
     if host:
         return "button"
     return "body"
@@ -170,11 +181,23 @@ def proper_names():
         except (OSError, ValueError):
             names = set()
         names.add("Mana Dust")  # the dust's name before GG-T3241, still in older captures
+        path = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "classes.json")
+        try:
+            names |= {c.get("Name") for c in json.load(open(path, encoding="utf-8")) if c.get("Name")}
+        except (OSError, ValueError):
+            pass
+        names.update(EXTRA_NAMES)
         _PROPER = [re.compile(r"\b" + re.escape(n) + r"\b") for n in sorted(names, key=len, reverse=True)]
     return _PROPER
 
 
 def casing(text, role):
+    if role == "heading":
+        # GG-T3603: a heading that asks or says a whole sentence is a confirm or a prompt (sentence case); what follows
+        # " · " and a closing tally ("40/71 met") are the header's caption, not its title.
+        if "?" in text or text.rstrip().endswith("."):
+            return None
+        text = re.sub(r"\s*\d[\d,]*\s*/\s*\d[\d,]*(?:\s+[a-z]+)*\s*$", "", text.split(" · ")[0])
     if role == "button":
         for name in proper_names():
             text = name.sub("", text)
@@ -216,7 +239,10 @@ def type_floor(screen):
 def norm_label(s):
     # GG-T3545: a recipe row reads "<result> — <ingredients>"; the icon is the result's, so two recipes for one result
     # are one meaning.
-    return re.sub(r"[\d,.+×%/:\-−]+", "", clean(s).split(" — ")[0]).strip().lower()
+    # GG-T3603: a hero card's "Lv 20" and a stage or slot ordinal (The Tithe Moors II, Ring I) do not change what it is.
+    s = re.sub(r"[\d,.+×%/:\-−]+", "", clean(s).split(" — ")[0])
+    s = re.sub(r"\bLv\b|\s+[IVX]+$", "", s)
+    return " ".join(s.split()).lower()
 
 
 def audit_screen(name, s, device_icons):
@@ -262,7 +288,7 @@ def audit_screen(name, s, device_icons):
                 add("LBL-N1", f"\"{m.group(0)}\": {concept} is \"{use}\"")
         if text.lower() in BAD_VERBS and role in (None, "button"):
             add("LBL-V1", "name the action (Perform, Cast, Use, Buy ...) or use Cancel, Back, Close")
-        c = casing(text, role) if role else None
+        c = casing(text, role) if role and base not in DEV_SCREENS else None
         if c:
             add("LBL-C1", c)
         # Battle, results and level-up speak in the display face: HUD markers (YOUR TURN, YOU, NOW, BOSS), the unit
@@ -278,12 +304,21 @@ def audit_screen(name, s, device_icons):
 
     icons = []
     if s.get("icons") is not None:
+        # GG-T3603: a card's label covers every icon in it (portrait, stat markers, its abilities); only the largest is
+        # what the label names, so the rest never count toward one-icon-two-meanings or one-label-two-icons.
+        own = {}
+        for ic in s["icons"]:
+            if ic.get("host") and not is_chrome(ic.get("src")) and not STATE_ICONS.match(ic["src"]):
+                k, area = (ic["host"], clean(ic.get("label"))), (ic.get("w") or 0) * (ic.get("h") or 0)
+                if k not in own or area > own[k][0]:
+                    own[k] = (area, ic["src"])
         for ic in s["icons"]:
             if is_chrome(ic.get("src")):
                 continue
             label = clean(ic.get("label"))
             hits = []
-            if ic.get("host") and norm_label(label) and not STATE_ICONS.match(ic["src"]):
+            if ic.get("host") and norm_label(label) and not STATE_ICONS.match(ic["src"]) and base not in DEV_SCREENS \
+                    and own.get((ic["host"], label), (0, None))[1] == ic["src"]:
                 device_icons["by_src"][ic["src"]][norm_label(label)].add(base)
                 device_icons["by_label"][norm_label(label)][ic["src"]].add(base)
             icons.append({"src": ic["src"], "label": label, "size": [ic.get("w"), ic.get("h")], "rules": hits})
@@ -299,7 +334,7 @@ def audit_screen(name, s, device_icons):
             if not (nav or (len(members) >= 3 and n * 2 >= len(members))):
                 continue
             for c, h in members:
-                if not h:
+                if not h and c.get("label") not in DEV_CONTROLS and not HIDDEN.match(clean(c.get("label"))):
                     findings.append(("ICO-M1", clean(c.get("label")) or "(no label)",
                                      f"no icon; {n} of {len(members)} controls like it have one ({cls or 'no class'})"))
     return base, labels, icons, findings
