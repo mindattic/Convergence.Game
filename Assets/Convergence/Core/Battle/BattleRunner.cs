@@ -1040,6 +1040,8 @@ namespace Convergence.Core.Battle
             if (u.Id == recoverActorId && def.Unit == DurationUnit.Turns && !def.HaltsTimeline) duration++;
             if (u.Def.ImmuneBuffs != null && u.Def.ImmuneBuffs.Contains(def.Id)) { Callout("immune", u.Id); return; }
             if (WardedAgainst(u, def.Id)) { Callout("warded", u.Id); return; } // Always Immunity passives (GG-T179, GG-T296)
+            // GG-T3261: a worn buff's Wards (steadfast) refuse the statuses it shields from
+            if (u.Buffs.Exists(b => b.Def.Wards != null && b.Def.Wards.Exists(w => string.Equals(w, def.Id, StringComparison.OrdinalIgnoreCase)))) { Callout("immune", u.Id); return; }
             if (def.Roots && u.IsFloating) { Callout("floating", u.Id); return; } // GG-T859: roots find no ground to grip
             if (def.Frightens) // GG-T916: bosses and Heavy units don't scare; the rest remember what they fear
             {
@@ -1051,6 +1053,8 @@ namespace Convergence.Core.Battle
             if (def.Rages && u.IsFrightened) RemoveBuffsWhere(u, b => b.Def.Frightens, "raging"); // GG-T897: rage drowns the fear
             if (def.Cancels != null && def.Cancels.Count > 0) // GG-T667: the newest of a mutually exclusive pair wins
                 RemoveBuffsWhere(u, b => def.Cancels.Exists(c => string.Equals(c, b.Def.Id, StringComparison.OrdinalIgnoreCase)), "cancelled by " + def.Id);
+            if (def.Wards != null && def.Wards.Count > 0) // GG-T3261: steadfast lifts the statuses it wards
+                RemoveBuffsWhere(u, b => def.Wards.Exists(w => string.Equals(w, b.Def.Id, StringComparison.OrdinalIgnoreCase)), "warded by " + def.Id);
             var existing = u.Buffs.Find(b => b.Def.Id == def.Id);
             bool replaced = existing != null && def.Stacking != BuffStacking.Stack;
             if (existing != null)

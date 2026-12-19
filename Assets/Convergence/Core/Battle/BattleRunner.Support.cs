@@ -37,7 +37,7 @@ namespace Convergence.Core.Battle
             int bondTier = CohesionTier(sup, attacker);
             float bonus = Math.Min(SupportDef.MaxCritBonus, Math.Max(0f, def.Magnitude * SupportScale(attacker, bondTier)));
             attacker.SupportCritBonus += bonus;
-            var ev = new SupportActionEvent { SupporterId = sup.Id, AttackerId = attacker.Id, Effect = def.Effect, Label = SupportLabel(sup, def), Amount = bonus, BondTier = bondTier };
+            var ev = new SupportActionEvent { SupporterId = sup.Id, AttackerId = attacker.Id, Effect = def.Effect, Label = SupportLabel(sup, def), Amount = bonus, BondTier = bondTier, Step = NextPrepStep() };
             ev.Targets.Add(attacker.Id);
             Emit(ev);
             CreditPair(sup, attacker);
@@ -61,17 +61,52 @@ namespace Convergence.Core.Battle
             }
         }
 
+        /// <summary>GG-T3261: the running count of this pincer's Prep announcements (-1 outside a Prep phase).</summary>
+        private int prepStep = -1;
+
+        /// <summary>GG-T3261 (§1.2.4): the next Prep Step (1..n across the pincer), or 0 outside the Prep phase.</summary>
+        private int NextPrepStep() => prepStep >= 0 ? ++prepStep : 0;
+
+        /// <summary>GG-T3261: passive effects whose runtime has landed. ExtraStrike, Accuracy, Hone and Sunder join with
+        /// their own tasks (GG-T3262..GG-T3265); until then such a passive is skipped, never announced as doing nothing.</summary>
+        private static bool PassiveEffectLive(SupportEffect e) =>
+            e == SupportEffect.Cleanse || e == SupportEffect.Buff || e == SupportEffect.Status || e == SupportEffect.AbilityCurrency;
+
+        /// <summary>
+        /// GG-T3261 (§1.2.3 "Supporter passives", §1.2.4): the Prep phase's first beats. Every living supporter (as
+        /// <see cref="PincerDetector"/> lists them, A's then B's), never an attacker, lends each passive its class names
+        /// (<see cref="ClassDef.Passives"/>, in list order) to the attacker it is chained to, through
+        /// <see cref="PerformSupport"/>. A Duo replaces only the Support action, never these. No Rng is drawn here.
+        /// </summary>
+        private void PerformPassives(Pincer p, List<Unit> supporters, Team team, Dictionary<Unit, float> push)
+        {
+            foreach (var sup in supporters)
+            {
+                if (sup == p.A || sup == p.B || sup.Def?.Passives == null || sup.Def.Passives.Count == 0) continue;
+                foreach (var id in sup.Def.Passives)
+                {
+                    if (!sup.Alive || S.IsOver || !p.AttackerOf(sup).Alive) break;
+                    var passive = C.TryPassive(id);
+                    if (passive?.Support == null || !PassiveEffectLive(passive.Support.Effect)) continue;
+                    PerformSupport(p, sup, passive.Support, team, push, passive);
+                }
+            }
+        }
+
         /// <summary>
         /// A supporter's class support action (§1.2.3): the classic strike on every trapped opponent, a heal / buff / haste /
         /// mana / cleanse on the attacker it's chained to, the chain itself, the party or itself, or (GG-T298) a spell from
         /// its kit, a status or a shove on the trapped opponents. Pushback is collected into <paramref name="push"/> so the
-        /// pincer pushes each foe once. Crit is handled by <see cref="LendSupportCrit"/>.
+        /// pincer pushes each foe once. Crit is handled by <see cref="LendSupportCrit"/>. GG-T3261: with
+        /// <paramref name="passive"/> it lends that passive instead: the bond (decision 7) scales only Accuracy and Aura
+        /// magnitudes, and an effect with nothing to do still announces, Capped.
         /// </summary>
-        private void PerformSupport(Pincer p, Unit sup, SupportDef def, Team team, Dictionary<Unit, float> push)
+        private void PerformSupport(Pincer p, Unit sup, SupportDef def, Team team, Dictionary<Unit, float> push, PassiveDef passive = null)
         {
             var attacker = p.AttackerOf(sup);
             int bondTier = CohesionTier(sup, attacker);
-            float mag = def.Magnitude * SupportScale(attacker, bondTier);
+            bool scaled = passive == null || def.Effect == SupportEffect.Accuracy || def.Effect == SupportEffect.AbilityCurrency;
+            float mag = def.Magnitude * (scaled ? SupportScale(attacker, bondTier) : 1f);
             var targets = new List<Unit>();
             AbilityDef spell = null;
             if (HitsTrapped(def.Effect)) { foreach (var o in p.Opponents) if (o.Alive && !wardedThisPincer.Contains(o)) targets.Add(o); }
@@ -90,9 +125,11 @@ namespace Convergence.Core.Battle
             }
             var ev = new SupportActionEvent
             {
-                SupporterId = sup.Id, AttackerId = attacker.Id, Effect = def.Effect, Label = SupportLabel(sup, def),
-                AbilityId = spell?.Id, BuffId = def.Effect == SupportEffect.Status || def.Effect == SupportEffect.Volley ? def.Buff : null, Amount = mag,
-                BondTier = bondTier,
+                SupporterId = sup.Id, AttackerId = attacker.Id, Effect = def.Effect,
+                Label = passive != null ? C.Ui(PassiveDef.NameId(passive.Id)) : SupportLabel(sup, def),
+                AbilityId = spell?.Id, BuffId = def.Effect == SupportEffect.Status || def.Effect == SupportEffect.Volley || (passive != null && def.Effect == SupportEffect.Buff) ? def.Buff : null, Amount = mag,
+                BondTier = bondTier, PassiveId = passive?.Id, Step = NextPrepStep(),
+                Capped = passive != null && PassiveIdle(def, targets, team),
             };
             foreach (var t in targets) ev.Targets.Add(t.Id);
             Emit(ev);
@@ -158,6 +195,21 @@ namespace Convergence.Core.Battle
                         push[t] = had + mag;
                     }
                     break;
+            }
+        }
+
+        /// <summary>GG-T3261 (decision 7): a passive with nothing to do here — no target, nothing to cleanse, Aura full or
+        /// an enemy's (the meter is the party's), its buff unknown. It still announces, Capped.</summary>
+        private bool PassiveIdle(SupportDef def, List<Unit> targets, Team team)
+        {
+            if (targets.Count == 0) return true;
+            switch (def.Effect)
+            {
+                case SupportEffect.Cleanse: return !targets.Exists(t => t.Buffs.Exists(b => b.Def.Kind == BuffKind.Debuff));
+                case SupportEffect.AbilityCurrency: return team != Team.Hero || S.PartyAbilityCurrencyFull;
+                case SupportEffect.Buff:
+                case SupportEffect.Status: return C.TryBuff(def.Buff) == null;
+                default: return false;
             }
         }
 

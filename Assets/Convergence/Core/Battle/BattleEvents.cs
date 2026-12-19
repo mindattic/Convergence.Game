@@ -268,8 +268,17 @@ namespace Convergence.Core.Battle
         /// <summary>§25.20 (GG-T1309): the supporter and attacker's cohesion tier; 0 = not bonded. At
         /// <see cref="BattleConfig.BondedSupportTier"/>+ <see cref="Amount"/> already carries the bonded bonus.</summary>
         public int BondTier;
+        /// <summary>GG-T3261 (§1.2.3 "Supporter passives"): the passive this announces (passives.json id); null for the
+        /// class Support action.</summary>
+        public string PassiveId;
+        /// <summary>GG-T3261 (§1.2.4): this announcement's place among the pincer's Prep announcements, 1..n, passives and
+        /// Prep supports alike (GG-T3240's rising cut-ins read it); 0 outside the Prep phase.</summary>
+        public int Step;
+        /// <summary>GG-T3261: a passive that announced but had nothing to do (capped, nothing to cleanse, no target, Aura
+        /// full), so the player still learns who lends what.</summary>
+        public bool Capped;
         public List<int> Targets = new List<int>();
-        public override string ToString() => $"Support {SupporterId}->{AttackerId} {Effect} '{Label}' [{string.Join(",", Targets)}]";
+        public override string ToString() => $"Support {SupporterId}->{AttackerId} {Effect} '{Label}'{(PassiveId != null ? " passive=" + PassiveId : "")}{(Capped ? " capped" : "")} [{string.Join(",", Targets)}]";
     }
 
     public sealed class DamagedEvent : BattleEvent

@@ -328,7 +328,11 @@ namespace Convergence.Core.Battle
             PincerPhaseBegin(PincerPhase.Prep, chainIndex);
             var outerShardEmpowered = shardEmpowered;
             shardEmpowered = ShardCombo(p, team, supporters); // §14.26 (GG-T3122): aligned with a Somnolith shard
+            var outerPrepStep = prepStep;
+            prepStep = 0; // GG-T3261: number this pincer's Prep announcements 1..n
+            PerformPassives(p, supporters, team, supportPush); // GG-T3261 (§1.2.4): what the supporters lend comes first
             PerformSupports(p, supporters, team, prep: true, supportPush);
+            prepStep = outerPrepStep;
             PincerPhaseEnd(PincerPhase.Prep, chainIndex);
 
             // Blows — both attackers strike the line. Double Attack's OnAttack is held back for the Follow-up phase.
