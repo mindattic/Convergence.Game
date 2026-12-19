@@ -10,7 +10,8 @@ using UnityEngine.UIElements;
 
 namespace Convergence.App
 {
-    /// <summary>The Hero screen's Abilities tab (§25.6, GG-T435): the battle bar over the Known / Items / Passives /
+    /// <summary>The Hero screen's Abilities tab (§25.6, GG-T435): the four-slot battle bar (GG-T3520: any mix of abilities
+    /// and items) over the Known / Items / Passives /
     /// Locked sub-tabs, plus a Skill Hex button that opens the hero's skill hexagon page (GG-T2851, <see cref="SkillHexScreen"/>).</summary>
     internal sealed partial class AbilitiesTab : HeroTab
     {
@@ -97,18 +98,22 @@ namespace Convergence.App
             if (slot < unlocked && h.Bar[slot] != null) Ui.MenuRow(UiText.Get("abilities/clear-slot"), "", () => Done(Abilities.Assign(C, S, h, slot, null)), list).KindIcon(RowKind.Close);
             if (tab == 0)
             {
-                // GG-T1043: the bar picks from the abilities the hero owns (known, or on its owned skill hexagon nodes) —
-                // only the ones it can fire (skills and spells); passives work from the Passives tab, not a slot.
-                foreach (var id in HeroBoard.OwnedAbilities(C, h))
+                // GG-T3521: the hero's four roster abilities in unlock order, a locked one with the level it comes at; then any
+                // other ability it owns and can fire (GG-T1043: a Tome's). Passives work from the Passives tab, not a slot.
+                var def = C.TryClass(h.ClassId);
+                var roster = h.Domesticated ? new List<string>() : Progression.RosterActives(C, def);
+                if (roster.Count > 0)
+                    Ui.Section(UiText.Get("abilities/roster-head", ("levels", string.Join(", ", roster.Select(id => Progression.UnlockLevel(C, def, id))))), list).name = "abilities-roster";
+                foreach (var id in roster)
                 {
                     var a = C.TryAbility(id);
-                    if (a == null || !AbilitySources.IsHeroUsable(a)) continue;
-                    var row = Ui.MenuRow(a.Name, KindLabel(a), () => Done(Abilities.Assign(C, S, h, slot, a.Id)), list, null, slot < unlocked);
-                    row.KindIcon(RowKind.Ability, Art.AbilityIcon(a));
-                    if (a.Cost > 0) Ui.CostPips(a.Cost, row);
-                    InspectCard.Attach(row, b => InspectCard.Ability(b, a, wearer: C.TryClass(h.ClassId)));
-                    Describe(a, list);
+                    if (a == null) continue;
+                    if (!h.Known.Contains(a.Id)) { LockedActive(a, Progression.UnlockLevel(C, def, a.Id), list); continue; }
+                    KnownRow(h, a, unlocked, list);
                 }
+                var others = HeroBoard.OwnedAbilities(C, h).Where(id => !roster.Contains(id)).Select(C.TryAbility).Where(a => a != null && AbilitySources.IsHeroUsable(a)).ToList();
+                if (others.Count > 0 && roster.Count > 0) Ui.Section(UiText.Get("abilities/other-head"), list);
+                foreach (var a in others) KnownRow(h, a, unlocked, list);
             }
             else if (tab == 1)
             {
@@ -120,6 +125,27 @@ namespace Convergence.App
                     ItemUi.Row(item, $"×{S.Count(item.Id)}", () => Done(Abilities.Assign(C, S, h, slot, "item:" + item.Id)), list, slot < unlocked, rowName: "item-" + item.Id);
                 }
             }
+        }
+
+        private void KnownRow(HeroSave h, AbilityDef a, int unlocked, VisualElement list)
+        {
+            var row = Ui.MenuRow(a.Name, KindLabel(a), () => Done(Abilities.Assign(C, S, h, slot, a.Id)), list, null, slot < unlocked);
+            row.KindIcon(RowKind.Ability, Art.AbilityIcon(a));
+            row.name = "known-" + a.Id;
+            if (a.Cost > 0) Ui.CostPips(a.Cost, row);
+            InspectCard.Attach(row, b => InspectCard.Ability(b, a, wearer: C.TryClass(h.ClassId)));
+            Describe(a, list);
+        }
+
+        /// <summary>GG-T3521: a roster ability the hero hasn't reached yet, read-only, with the level it comes at.</summary>
+        private void LockedActive(AbilityDef a, int level, VisualElement list)
+        {
+            var row = Ui.MenuRow(a.Name, UiText.Get("abilities/unlocks-at", ("n", level)), null, list);
+            row.KindIcon(RowKind.Ability, Art.AbilityIcon(a));
+            row.name = "unlocks-" + a.Id;
+            row.style.opacity = Dim.Row;
+            InspectCard.Attach(row, b => InspectCard.Ability(b, a, wearer: C.TryClass(Hero?.ClassId)), tap: true);
+            Describe(a, list);
         }
 
         private const int PassivesTab = 2;
@@ -146,7 +172,9 @@ namespace Convergence.App
                 var sources = new List<string>();
                 foreach (var tome in C.Items.Values.Where(i => i.Type == ItemType.Tome && string.Equals(i.TeachesAbility, a.Id, StringComparison.OrdinalIgnoreCase)))
                     sources.Add(UiText.Get("abilities/tome-source", ("name", tome.Name), ("where", string.Join(", ", TomeFoundAt(tome.Id).DefaultIfEmpty(UiText.Get("abilities/not-found"))))));
-                var boardPt = SkillHexProgress.Board(C)?.FindAbility(a.Id);
+                int at = Progression.UnlockLevel(C, def, a.Id);
+                if (at > 0) sources.Add(UiText.Get("abilities/unlocks-at", ("n", at))); // GG-T3521: an own ability comes by level
+                var boardPt = Progression.IsActive(a) ? null : SkillHexProgress.Board(C)?.FindAbility(a.Id);
                 if (boardPt != null) sources.Add(UiText.Get("abilities/talents-source", ("n", SkillHexProgress.Board(C).Price(boardPt.Value))));
                 if (sources.Count == 0) sources.Add(UiText.Get("abilities/not-taught"));
                 result.Add(new LockedSkill { Ability = a, Kit = kit, Sources = sources });

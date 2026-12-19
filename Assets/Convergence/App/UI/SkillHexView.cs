@@ -175,6 +175,15 @@ namespace Convergence.App
             DimIcons();
         }
 
+        /// <summary>GG-T3521: an active on a node is not taught there: the line that says when this hero learns it (its roster
+        /// level) or that actives come with levels; null for a passive or reactive, which the node does teach.</summary>
+        public static string ActiveNote(ContentDb c, ClassDef hero, AbilityDef a)
+        {
+            if (c == null || !Convergence.Meta.Progression.IsActive(a)) return null;
+            int at = Convergence.Meta.Progression.UnlockLevel(c, hero, a.Id);
+            return at > 0 ? UiText.Get("hex/active-at", ("hero", c.ClassName(hero.Id)), ("n", at)) : UiText.Get("hex/active-other");
+        }
+
         /// <summary>Unowned nodes' art sits back; owned nodes' art is full strength.</summary>
         private void DimIcons()
         {
@@ -194,7 +203,9 @@ namespace Convergence.App
                 case SkillHexNodeKind.Ability:
                 {
                     var ab = content.TryAbility(node.Ability);
-                    return ab != null && InspectCard.Ability(body, ab, null, Wearer);
+                    if (ab == null || !InspectCard.Ability(body, ab, null, Wearer)) return false;
+                    if (ActiveNote(content, Wearer, ab) is string note) Ui.Para(note, body, "gold").name = "skill-hex-active-note";
+                    return true;
                 }
                 case SkillHexNodeKind.Passive:
                 {

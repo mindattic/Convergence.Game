@@ -27953,11 +27953,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:837de869f0c3ca1ae4299e451465d6b58768f9c99ac2764eef3abebd159e096d",
+      "hash": "sha256:29a7c60ee3dce0ecfc3eb1d8ab8f04c03df6efb5a77535c20bae7a349cabb01b",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A hero starts with two moves. The rest are bought from the trainer (Learn) or in Talents, or discovered as Tomes.",
+        "short": "A hero learns its own four abilities as it levels: at Lv 1, 3, 6 and 11. Passives and reactions are bought in Talents or read from Tomes.",
         "context": "Abilities tab Locked hint"
       }
     },
@@ -28127,6 +28127,20 @@
       "payload": {
         "short": "On",
         "context": "passive row value"
+      }
+    },
+    "ui:abilities/other-head": {
+      "key": "ui:abilities/other-head",
+      "id": "description-ui-abilities-other-head",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:325a7aba9f8739d28b4ba46b75a6b68e3e0f6c38e0712be930418a2c86f9acf1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Other abilities",
+        "context": "Abilities tab Known list heading over abilities from Tomes and elsewhere"
       }
     },
     "ui:abilities/own-kit": {
@@ -28311,6 +28325,20 @@
         "context": "Abilities sheet slot status: a spell and its price"
       }
     },
+    "ui:abilities/roster-head": {
+      "key": "ui:abilities/roster-head",
+      "id": "description-ui-abilities-roster-head",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b74dfa585c71ccdcf826be1ad2a2eaaa78d721a8d0817756694879f9cd8750e1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Own abilities · learned at Lv {levels}",
+        "context": "Abilities tab Known list heading over the hero's four own abilities; {levels} is their unlock levels, e.g. 1, 3, 6, 11"
+      }
+    },
     "ui:abilities/skill-cd": {
       "key": "ui:abilities/skill-cd",
       "id": "description-ui-abilities-skill-cd",
@@ -28463,6 +28491,20 @@
       "payload": {
         "short": "Tomes in the bag",
         "context": "Abilities tab section"
+      }
+    },
+    "ui:abilities/unlocks-at": {
+      "key": "ui:abilities/unlocks-at",
+      "id": "description-ui-abilities-unlocks-at",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4522ba367946436900de523106b37ddedf71cddc7f8d4cf4d0b1748b56a15cd4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unlocks at Lv {n}",
+        "context": "Abilities tab row value and skill source: an own ability the hero learns at that level"
       }
     },
     "ui:about/engine": {
@@ -33791,11 +33833,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:955879a2720d816039352af8ca66942094c2aff05be92f93e70edf007026777a",
+      "hash": "sha256:ff74a8be24c6bf5211ea27a823dba62423292584148cb3f046db04f5b02a5133",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "The {hero} earned a skill point. Every level gives 1 SP, and every node in Talents costs 1. Buy nodes next to the ones the hero owns: passives add stats, ability nodes teach the ability. The Codex explains Talents and its six families.",
+        "short": "The {hero} earned a skill point. Every level gives 1 SP, and every node in Talents costs 1. Buy nodes next to the ones the hero owns: passives add stats, ability nodes teach a passive or a reaction. Abilities come with levels. The Codex explains Talents and its six families.",
         "context": "camp lesson: a hero has a skill point"
       }
     },
@@ -39469,6 +39511,34 @@
         "context": "Status sheet gear field"
       }
     },
+    "ui:hex/active-at": {
+      "key": "ui:hex/active-at",
+      "id": "description-ui-hex-active-at",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0f1668e59a1b51d5504a4878b7011bdf185c7a8bb345f9a57ececff2719cdea8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The {hero} learns this at Lv {n}. Abilities come with levels, not skill points.",
+        "context": "Talents board node detail and long-press card: an active on a node, the hero's own"
+      }
+    },
+    "ui:hex/active-other": {
+      "key": "ui:hex/active-other",
+      "id": "description-ui-hex-active-other",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c673c211f8cfd98575ff1f7ab6a875690890aa57eac5571e1522ce44f07aefbd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Abilities come with levels, not skill points. This node only opens the way.",
+        "context": "Talents board node detail and long-press card: another class's active on a node"
+      }
+    },
     "ui:hex/add": {
       "key": "ui:hex/add",
       "id": "description-ui-hex-add",
@@ -44857,6 +44927,20 @@
       "payload": {
         "short": "LEVEL UP",
         "context": "Level up fanfare title"
+      }
+    },
+    "ui:levelup/unlocked": {
+      "key": "ui:levelup/unlocked",
+      "id": "description-ui-levelup-unlocked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a913fd4b5c9b5bc2901702f76965e17d420e3febfb1f01e71ded52980b7b003",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New ability: {name}",
+        "context": "Level-up fanfare line when the new level unlocks one of the hero's own abilities"
       }
     },
     "ui:lore/ability-currency": {

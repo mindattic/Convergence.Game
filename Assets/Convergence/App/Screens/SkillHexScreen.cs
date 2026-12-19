@@ -342,6 +342,8 @@ namespace Convergence.App
             bool isAbility = node != null && node.Kind == SkillHexNodeKind.Ability && C.TryAbility(node.Ability) != null;
             // GG-T1803: an ability node explains the whole skill with the battle's own card; the card carries the name.
             if (isAbility) InspectCard.Ability(w, C.TryAbility(node.Ability), null, C.TryClass(h.ClassId));
+            if (isAbility && SkillHexView.ActiveNote(C, C.TryClass(h.ClassId), C.TryAbility(node.Ability)) is string activeNote)
+                Ui.Para(activeNote, w, "gold").name = "hex-active-note";
             else Ui.Heading(NodeName(node), w).style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             if (node != null && node.Kind == SkillHexNodeKind.Passive) Explain(node, w);
             else if (node != null && node.Kind == SkillHexNodeKind.Open) Ui.Para(UiText.Get("hex/open-text"), w, "dim");
@@ -355,7 +357,7 @@ namespace Convergence.App
             Ui.Para(UiText.Get(route.Count == 1 ? "hex/route-one" : "hex/route", ("n", route.Count), ("cost", cost), ("have", h.SkillPoints)), w, h.SkillPoints >= cost ? null : "bad").name = "hex-route-cost";
             var gains = StatLine(board.StatTotals(route));
             if (gains.Length > 0) Ui.Para(UiText.Get("hex/stats", ("stats", gains)), w, "gold").name = "hex-route-stats";
-            var abilities = board.OwnedAbilities(route).Select(id => C.TryAbility(id)?.Name ?? id).ToList();
+            var abilities = board.OwnedAbilities(route).Where(id => !Progression.IsActive(C.TryAbility(id))).Select(id => C.TryAbility(id)?.Name ?? id).ToList();
             if (abilities.Count > 0) Ui.Para(UiText.Get("hex/learns", ("list", string.Join(", ", abilities))), w, "good").name = "hex-route-abilities";
 
             bool isSelected = pt.Equals(selected);

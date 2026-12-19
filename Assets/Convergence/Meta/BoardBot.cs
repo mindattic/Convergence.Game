@@ -104,7 +104,7 @@ namespace Convergence.Meta
                 var pt = (n.Q, n.R);
                 if (owned.Contains(pt) || !board.Contains(pt) || (h.Known != null && h.Known.Contains(n.Ability))) continue;
                 var a = c.TryAbility(n.Ability);
-                if (a == null) continue;
+                if (a == null || Progression.IsActive(a)) continue; // GG-T3521: the board teaches no actives
                 int reach = int.MaxValue;
                 foreach (var nb in board.Neighbors(pt))
                 {
@@ -154,7 +154,7 @@ namespace Convergence.Meta
                     if (!r.Ok) break;
                     var node = board.Node(step);
                     // GG-T1077: an ability node is how the camp routine learns now, so its line carries the learned marker too.
-                    if (node?.Kind == SkillHexNodeKind.Ability)
+                    if (node?.Kind == SkillHexNodeKind.Ability && !Progression.IsActive(c.TryAbility(node.Ability)))
                         log.Add($"{name}{CampRoutine.LearnedMarker}{c.TryAbility(node.Ability)?.Name ?? node.Ability} for {price}{Marker}the skill hexagon");
                     else
                         log.Add($"{name} spent {price}{Marker}{string.Join(" ", (node?.Stats ?? new Dictionary<string, int>()).Select(kv => $"{kv.Key} +{kv.Value}"))} (skill hexagon)");
@@ -178,7 +178,7 @@ namespace Convergence.Meta
             {
                 if (n == null || n.Kind != SkillHexNodeKind.Ability || string.IsNullOrEmpty(n.Ability)) continue;
                 var pt = (n.Q, n.R);
-                if (owned.Contains(pt)) continue;
+                if (owned.Contains(pt) || Progression.IsActive(c.TryAbility(n.Ability))) continue;
                 if (Covers(c.TryAbility(n.Ability)).Any(need => needs.TryGetValue(need, out var w) && w >= Importance[need] - 1e-6f))
                     wanted.Add(pt);
             }

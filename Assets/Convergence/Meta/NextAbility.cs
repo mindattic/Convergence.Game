@@ -6,7 +6,7 @@ using Convergence.Core.Rules;
 namespace Convergence.Meta
 {
     /// <summary>A hero's next ability on the skill hexagon (GG-T1404): the nearest ability node it doesn't own whose ability
-    /// it doesn't know, by <see cref="SkillHexBoard.CheapestRoute"/> from <see cref="HeroBoard.Owned"/> (its class Start path
+    /// it doesn't know (GG-T3521: a passive or reactive; the board teaches no actives), by <see cref="SkillHexBoard.CheapestRoute"/> from <see cref="HeroBoard.Owned"/> (its class Start path
     /// before it has joined). Nearest is the fewest SP, then the shortest route, then (Q, R). The level-up fanfare and the
     /// results show it per hero; their Learn button opens the Board with the route preselected.</summary>
     public static class NextAbility
@@ -35,7 +35,7 @@ namespace Convergence.Meta
                 var pt = (n.Q, n.R);
                 if (owned.Contains(pt)) continue;
                 var a = c.TryAbility(n.Ability);
-                if (a == null) continue;
+                if (a == null || Progression.IsActive(a)) continue; // GG-T3521: actives come by level, never from the board
                 var route = board.CheapestRoute(owned, pt);
                 if (route == null || route.Count == 0) continue;
                 int sp = board.SpCost(route, owned);

@@ -14,7 +14,8 @@ namespace Convergence.App
     /// circumstance... the same tempo and pause that makes video games enjoyable"). Reuses
     /// Tween.SlamIn's reveal and CutIns.ChargeAnim's tween-driven bar-fill idiom.
     /// Only ever reached via <see cref="PostBattleScreen.RouteFrom"/>, which skips it entirely when
-    /// nobody leveled up. Each hero's <see cref="NextAbility"/> shows beneath the stat deltas with a Learn button.
+    /// nobody leveled up. Each hero's <see cref="NextAbility"/> shows beneath the stat deltas with a Learn button, and a
+    /// roster ability the new level unlocked is named after the stats (GG-T3521).
     /// </summary>
     public sealed class LevelUpScreen : GameScreen, ICodexNoticeHost
     {
@@ -236,6 +237,18 @@ namespace Convergence.App
                 row.Q<Label>("value").style.whiteSpace = WhiteSpace.NoWrap; // the column grows row by row; a short value never wraps
                 reveals.Add(App.StartCoroutine(Tween.Pop(row, 1.15f, 0.15f)));
                 yield return Tween.Wait(Timing.Instant);
+            }
+            // GG-T3521: a level that reached one of the hero's roster abilities names it (Progression.LearnRoster taught it).
+            foreach (var id in Progression.RosterActives(App.Content, def))
+            {
+                int at = Progression.UnlockLevel(App.Content, def, id);
+                if (at <= from || at > to || hero == null || !hero.Known.Contains(id) || !(App.Content.TryAbility(id) is AbilityDef ab)) continue;
+                App.Audio.Sfx("battle.powerup", 0.8f);
+                var line = Ui.Para(UiText.Get("levelup/unlocked", ("name", ab.Name)), statColumn, "gold");
+                line.name = "levelup-unlocked-" + id;
+                Ui.Margin(line, top: Space.S16);
+                reveals.Add(App.StartCoroutine(Tween.Pop(line, 1.3f, 0.2f)));
+                yield return Tween.Wait(Timing.Standard);
             }
             yield return Tween.Wait(Timing.Cinematic); // the fanfare hold
             running = null;
