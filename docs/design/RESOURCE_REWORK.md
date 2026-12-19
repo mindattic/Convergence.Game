@@ -157,6 +157,30 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
      - *Left for others:* the starter weapon recipes, weapon enchant recipes and other weapon Forge rows (GG-T3643); the
        battle-side `WeaponId`/`DevWeaponDurability` and the Gloves attack line (GG-T3641); the harness first-forge
        checks, which still expect a forged lantern (GG-T3644).
+   - **Landed (GG-T3643, retired gear leaves every source; GG-T3648, the Forge and Enchant follow):**
+     - *Armor sets* drop their Legs piece: the 5-piece tier becomes 4 and bonuses sit at 2 and 4 pieces
+       (`ArmorSetValidator` wants one piece per `GearSlots.Active` slot).
+     - *Drop tables and settlement stock:* the 124 retired drop-table entries (chests included) and 24 settlement stock
+       entries are swapped, not deleted, so drop odds and shelf sizes hold. A Legs piece becomes another piece of its own
+       set; anything else becomes a four-slot piece of the same rarity and the nearest `BaseCost` (settlement stock from
+       the unvendored, not-yet-stocked pool). The 21 preset weapons of the demo storyline are removed. The full list is
+       under "GG-T3643 swaps" at the end of this record. *Why:* swapping keeps every table's feel; deleting would thin
+       the loot.
+     - *Forge and Enchant:* `Crafting.Recipes` leaves out every recipe whose result is retired gear (402 Forge rows,
+       weapon and jewelry forges and upgrades with the three starter weapons among them, and all 600 Enchant rows);
+       the rows stay so saves load. Every list, tip, camp routine and the automation state read `Crafting.Recipes`, so
+       none can be seen or crafted. *Why:* retired gear sells at full price, so forging it from cheap materials printed
+       gold. A code filter, not a content flag: the item already knows it is retired (`IsRetiredGear`).
+     - *Recipe scrolls:* `scroll_recipe_sword_tempering` (taught the Iron Sword +2 upgrade) and
+       `scroll_recipe_holy_enchant` (taught the Iron Sword holy enchant) are retired, not retargeted: no four-slot
+       upgrade or item enchant recipe exists to teach (armor enchants are their own system). Their drop entries
+       (4% and 6%) are removed; neither was sold anywhere. Their item rows stay for old saves.
+     - *Guards:* `RetiredGearValidator` fails a drop table, settlement stock, quest, bounty or milestone reward that
+       hands out retired gear or a recipe scroll teaching a recipe for it. `Forging.SuitedWearer` checks
+       `GearSlots.Active`, so a retired piece suits nobody.
+     - *Harness:* `firstforge` now checks that no starter or Enchant recipe can be crafted and the Forge opens on the
+       armor step; `firstarmor`, `firstenchant`, `firstskill` and `coachcamp` forge the Wayfarer's Jerkin (Torso) for
+       whoever it suits; the Enchantress Weapons-tab check is gone.
 10. **Order of work** (each lands before the next starts where it is listed as "after"):
     1. GG-T3626 this record.
     2. GG-T3627 engine (recharge, Life cost, Life gains, spell restore cap, Focus, bar switch, foes): first, all
@@ -170,6 +194,25 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
     8. GG-T3524 re-enable abilities: retarget from "spend the whole team bar" to these rules; after 2-4.
     9. GG-T3622 cast budget: retarget to measure uses per ability and team casts per battle (target: decision 1's
        figures, and casts at most about a tenth of a tough battle's actions) and tune this record's dials; last.
+
+## Content as applied (GG-T3628)
+
+- **Hero actives carry explicit values.** All 280 roster actives (70 heroes x 4) store their number in
+  `abilities.json`, so each is visible and hand-tunable in Studio and the lab: 204 Skills a `RechargeSeconds`
+  (P1 75 s x 181, P2 105 s x 23; no hero skill is P3) and 76 Spells a `LifeCost` (P1 0.15 x 1, P2 0.20 x 56,
+  P3 0.25 x 19), all from decisions 1 and 2 with no hand adjustment (neither this record nor the roster names one).
+  `herald_lifegift` keeps its Essence heal price `LifeCost` 0.12 and gains its recharge. Written by a text insertion
+  after each row's `CooldownTurns` line, so the file's formatting is untouched.
+- **Foe-only and unowned abilities rely on the derived defaults** (`LifeRules.RechargeSeconds`/`LifeCostShare`):
+  their numbers follow the dials until a foe needs tuning, when its row gets its own value.
+- **Passive charges stay `AbilityCurrencyCharge`.** The engine already heals N/400 of max Life while the bar is off
+  and still fills the bar if it is switched back on, so the effect kind is kept (switch off, don't delete); only the
+  descriptions changed: Arcane Harvest heals 2.5%, Blood Price 1%, Arcane Insight 1.25% of max Life.
+- **Descriptions:** "Recharges in N turns" is gone from 20 rows (19 sentences and Cleave's clause; the HUD shows
+  the recharge); Echo Encore says a copied spell costs Life. Rows whose whole point is the team bar (Steal, Meditate,
+  Shakedown, Soul Siphon, Overdrive, Aether Pour, Plunder, Mana Siphon, Aether Siphon, the slime glob squish) do
+  nothing to it while it is off; their re-spec is GG-T3649 rather than text that would not match the engine.
+
 
 ## Obsolete or switched off
 
@@ -188,3 +231,179 @@ Code keeps technical ids (`Hp`, `LifeCost`, `RechargeSeconds`, `GuardAction`). P
 tokens: new `{Life}` -> `ui:lore/life` ("Life") for the bar and spell costs; Focus stays `{GuardAction}`. The lore line
 "Life is Aura: the Somnolith is infused with everything" uses Aura as the lore word only. `{AbilityCurrency}`
 (Essence) stays defined but nothing on screen uses it while the bar is off.
+
+## GG-T3643 swaps
+
+Every retired-gear entry swapped or removed by GG-T3643 (decision 9), as `source: old -> new`.
+
+```
+settlement tithe vendor weaver: eq_wayfarer_legs -> eq_bramblehide_gloves
+settlement tithe vendor weaver: eq_sling_leather_plus1 -> eq_gutterscrap_head
+settlement harrowmere vendor quartermaster: eq_militia_legs -> eq_bramblehide_head
+settlement harrowmere vendor quartermaster: eq_spear_militia_plus1 -> eq_bramblehide_torso
+settlement blackwick vendor charcoal: eq_hatchet_hand_ench_flame -> eq_cogwright_torso
+settlement blackwick vendor charcoal: eq_ring_ember -> eq_helm_wizard
+settlement blackwick vendor bowyer: eq_bow_hunter_plus2 -> eq_gutterscrap_torso
+settlement blackwick vendor bowyer: eq_rod_willow_plus2 -> eq_gutterscrap_gloves
+settlement blackwick vendor bowyer: eq_ring_thorn -> eq_sandstrider_torso
+settlement sevenfold vendor lanternwright: eq_lantern_mistveil -> eq_cyclopean_head
+settlement sevenfold vendor armoury: eq_katana_oni -> eq_bonewarden_torso
+settlement sevenfold vendor armoury: eq_staff_pilgrim_plus3 -> eq_hagbound_torso
+settlement sevenfold vendor armoury: eq_amulet_stormglass -> eq_heartwood_head
+settlement cinderhall vendor trialforge: eq_knife_sandmaw -> eq_onikin_head
+settlement keelmoot vendor hagwise: eq_totem_hag -> eq_porcelain_boots
+settlement keelmoot vendor hagwise: eq_scepter_naga -> eq_cyclopean_boots
+settlement whitefold vendor furrier: eq_glaive_frostbite -> eq_templar_head
+settlement whitefold vendor fair: eq_club_glacier -> eq_reaper_torso
+settlement glassdelve vendor glasscutter: eq_sword_shadow -> eq_reaper_head
+settlement glassdelve vendor glasscutter: eq_scythe_reaper -> eq_templar_torso
+settlement glassdelve vendor remedies: eq_knife_sanguine -> eq_templar_boots
+settlement spiremarket vendor tapwright: eq_orb_neural -> eq_templar_gloves
+settlement spiremarket vendor tapwright: eq_ring_eclipse -> eq_armor_dragonscale
+settlement spiremarket vendor nightmarket: eq_amulet_voidlocket -> eq_dreadwyrm_boots
+droptable mountaintroll: eq_ring_ironwill -> eq_reaper_boots
+droptable mountaintroll: eq_ring_titan -> eq_armor_dragonscale
+droptable demonlord: eq_chakram_eclipse -> eq_dreadwyrm_torso
+droptable demonlord: eq_axe_hellforged -> eq_sanguine_torso
+droptable demonlord: eq_tome_ash -> eq_templar_head
+droptable demonlord: eq_amulet_wyrmheart -> eq_dreadwyrm_gloves
+droptable demonlord: eq_ring_runelord -> eq_sanguine_head
+droptable demonlord: eq_earring_dragon -> eq_sanguine_boots
+droptable goblinthug00: eq_amulet_warhorn -> eq_heartwood_head
+droptable treegolem: eq_amulet_mossheart -> eq_helm_horned
+droptable treegolem: eq_ring_thorn -> eq_helm_wizard
+droptable cyclops: eq_hammer_cyclops -> eq_onikin_head
+droptable cyclops: eq_amulet_aegis -> eq_reaper_boots
+droptable cyclops: eq_ring_titan -> eq_dreadwyrm_boots
+droptable scorpion: eq_amulet_viper -> eq_sandstrider_torso
+droptable scorpion: eq_ring_venom -> eq_reaper_gloves
+droptable scorpion: eq_earring_sand -> eq_chitinguard_boots
+droptable naga00: eq_trident_naga -> eq_fenwalker_torso
+droptable naga00: eq_amulet_viper -> eq_chitinguard_boots
+droptable naga00: eq_ring_venom -> eq_reaper_gloves
+droptable naga00: eq_earring_coral -> eq_chitinguard_gloves
+droptable ghost: eq_ring_moonsilver -> eq_helm_horned
+droptable ghost: eq_earring_bell -> eq_chitinguard_gloves
+droptable ghost: eq_earring_ghostlight -> eq_gloves_spellweave
+droptable werewolf00: eq_ring_moonsilver -> eq_gloves_mail
+droptable werewolf00: eq_ring_wolfking -> eq_gloves_spellweave
+droptable slime: eq_earring_dew -> eq_gloves_mail
+droptable wolf: eq_ring_wolfking -> eq_wispweave_torso
+droptable wolf: eq_earring_hunter -> eq_boots_wind
+droptable undead: eq_skullstaff_grave -> eq_fenwalker_torso
+droptable undead: eq_earring_bell -> eq_cogwright_boots
+droptable frog: eq_ring_thorn -> eq_cogwright_boots
+droptable frog: eq_earring_dew -> eq_boots_wind
+droptable ganger: eq_knife_bandit -> eq_chitinguard_torso
+droptable ganger: eq_ring_duelist -> eq_bonewarden_boots
+droptable soldier: eq_amulet_warhorn -> eq_bonewarden_boots
+droptable soldier: eq_ring_sentinel -> eq_bonewarden_gloves
+droptable steppinrazor: eq_ring_duelist -> eq_bonewarden_gloves
+droptable bat: eq_earring_fang -> eq_cogwright_gloves
+droptable desertflyer: eq_ring_sunstone -> eq_wispweave_torso
+droptable desertflyer: eq_earring_hunter -> eq_heartwood_boots
+droptable sandmaw: eq_ring_ember -> eq_cogwright_gloves
+droptable sandmaw: eq_earring_sand -> eq_boots_steel
+droptable purpleprototype: eq_amulet_voidlocket -> eq_dreadwyrm_gloves
+droptable purpleprototype: eq_ring_scholar -> eq_heartwood_boots
+droptable purpleprototype: eq_ring_runelord -> eq_sanguine_torso
+droptable techgremlin: eq_amulet_stormglass -> eq_heartwood_gloves
+droptable techgremlin: eq_ring_spark -> eq_boots_steel
+droptable mechaarmor: eq_amulet_stormglass -> eq_heartwood_gloves
+droptable mechaarmor: eq_ring_sentinel -> eq_armor_plate
+droptable mechaarmor: eq_ring_chrono -> eq_armor_wizard
+droptable mechaarmor: eq_earring_thunder -> eq_templar_boots
+droptable lurker: eq_earring_coral -> eq_fenwalker_boots
+droptable lurker: eq_earring_whisper -> eq_armor_plate
+droptable marshshambler: eq_amulet_mossheart -> eq_armor_wizard
+droptable hag: eq_totem_hag -> eq_bonewarden_torso
+droptable hag: eq_amulet_nightshade -> eq_templar_gloves
+droptable hag: eq_ring_scholar -> eq_frostmaw_boots
+droptable swampmistress: eq_lantern_mistveil -> eq_cyclopean_head
+droptable swampmistress: eq_amulet_nightshade -> eq_wispweave_head
+droptable swampmistress: eq_earring_whisper -> eq_frostmaw_boots
+droptable swampmistress: eq_earring_oracle -> eq_dreadwyrm_head
+droptable skelepede: eq_earring_ash -> eq_fenwalker_boots
+droptable ceramicknight: eq_amulet_saint -> eq_fenwalker_gloves
+droptable ceramicknight: eq_amulet_aegis -> eq_wispweave_head
+droptable ceramicknight: eq_ring_ironwill -> eq_reaper_head
+droptable ceramicknight: eq_earring_ward -> eq_frostmaw_gloves
+droptable icemauler: eq_amulet_frostheart -> eq_heartwood_torso
+droptable icemauler: eq_ring_frost -> eq_fenwalker_gloves
+droptable icemauler: eq_earring_ward -> eq_bonewarden_head
+droptable oni: eq_katana_oni -> eq_porcelain_boots
+droptable oni: eq_amulet_wyrmheart -> eq_dreadwyrm_head
+droptable oni: eq_ring_ember -> eq_gloves_studded
+droptable oni: eq_earring_ash -> eq_helm_steel
+droptable oni: eq_earring_dragon -> eq_sanguine_head
+droptable yeti: eq_amulet_frostheart -> eq_heartwood_torso
+droptable yeti: eq_ring_frost -> eq_gloves_studded
+droptable templar: eq_amulet_saint -> eq_helm_steel
+droptable templar: eq_amulet_reliquary -> eq_wispweave_boots
+droptable templar: eq_ring_sunstone -> eq_wispweave_gloves
+droptable templar: eq_earring_sanctum -> eq_reaper_torso
+droptable cyberzombie: eq_ring_spark -> eq_chitinguard_head
+droptable cyberzombie: eq_earring_thunder -> eq_wispweave_boots
+droptable mannequin: eq_amulet_glassheart -> eq_wispweave_gloves
+droptable mannequin: eq_ring_chrono -> eq_frostmaw_gloves
+droptable phantom: eq_totem_phantom -> eq_templar_torso
+droptable phantom: eq_amulet_glassheart -> eq_reaper_boots
+droptable phantom: eq_amulet_voidlocket -> eq_sanguine_boots
+droptable phantom: eq_earring_ghostlight -> eq_reaper_gloves
+droptable reaper: eq_scythe_reaper -> eq_reaper_torso
+droptable reaper: eq_scepter_abyssal -> eq_dreadwyrm_torso
+droptable reaper: eq_amulet_reliquary -> eq_reaper_gloves
+droptable reaper: eq_ring_eclipse -> eq_sanguine_gloves
+droptable reaper: eq_earring_oracle -> eq_armor_dragonscale
+droptable vampire: eq_knife_sanguine -> eq_templar_head
+droptable vampire: eq_whip_vampire -> eq_reaper_head
+droptable vampire: eq_ring_bloodpact -> eq_reaper_boots
+droptable vampire: eq_ring_eclipse -> eq_sanguine_gloves
+droptable harpy: eq_earring_feather -> eq_armor_padded
+droptable harpy: eq_wand_feather -> eq_chitinguard_torso
+droptable harpy: eq_scepter_veilwind -> eq_reaper_torso
+droptable voidsentinel: eq_amulet_stormglass -> eq_bonewarden_head
+droptable voidsentinel: eq_sword_shadow -> eq_templar_head
+droptable voidsentinel: eq_amulet_voidlocket -> eq_armor_dragonscale
+droptable lich: eq_skullstaff_grave -> eq_cogwright_torso
+droptable lich: eq_scepter_bone -> eq_hagbound_head
+droptable lich: eq_amulet_nightshade -> eq_gloves_spellweave
+droptable infernalist: eq_ring_ember -> eq_chitinguard_head
+droptable infernalist: eq_earring_ash -> eq_cogwright_head
+droptable infernalist: eq_ring_bloodstone -> eq_gloves_spellweave
+droptable infernalist: eq_sword_flame -> eq_reaper_head
+droptable bulwark: eq_ring_sentinel -> eq_onikin_boots
+droptable bulwark: eq_amulet_stormglass -> eq_onikin_gloves
+droptable anchorwatch: eq_amulet_frostheart -> eq_onikin_boots
+droptable anchorwatch: eq_earring_ward -> eq_onikin_gloves
+droptable choir: eq_amulet_saint -> eq_cogwright_head
+droptable choir: eq_ring_scholar -> eq_cyclopean_boots
+droptable choir: eq_earring_sanctum -> eq_wispweave_torso
+droptable choir: eq_amulet_reliquary -> eq_templar_boots
+droptable herd: eq_knuckles_copper -> eq_bramblehide_torso
+droptable herd: eq_amulet_warhorn -> eq_cyclopean_gloves
+droptable hellspawn: eq_ring_ember -> eq_armor_mage
+droptable hellspawn: eq_earring_fang -> eq_sandstrider_head
+droptable hellspawn: eq_ring_bloodpact -> eq_wispweave_torso
+storylines/cdos-demo.json ch1-moors knight: weapon eq_sword_rusty dropped
+storylines/cdos-demo.json ch1-moors barbarian: weapon eq_hatchet_hand dropped
+storylines/cdos-demo.json ch1-moors cleric: weapon eq_staff_quarter dropped
+storylines/cdos-demo.json ch2-reddenwood knight: weapon eq_sword_iron dropped
+storylines/cdos-demo.json ch2-reddenwood barbarian: weapon eq_spear_militia dropped
+storylines/cdos-demo.json ch2-reddenwood cleric: weapon eq_club_oak dropped
+storylines/cdos-demo.json ch3-lanternroad ronin: weapon eq_katana_iron_ench_flame dropped
+storylines/cdos-demo.json ch3-lanternroad warden: weapon eq_halberd_soldier dropped
+storylines/cdos-demo.json ch3-lanternroad redmage: weapon eq_tome_ritual dropped
+storylines/cdos-demo.json ch4-arkgrave warden: weapon eq_halberd_soldier dropped
+storylines/cdos-demo.json ch4-arkgrave blackwitch: weapon eq_skullstaff_grave dropped
+storylines/cdos-demo.json ch4-arkgrave thief: weapon eq_knife_bandit dropped
+storylines/cdos-demo.json ch4-arkgrave cleric: weapon eq_staff_pilgrim dropped
+storylines/cdos-demo.json ch5-emberreach darktemplar: weapon eq_sword_flame dropped
+storylines/cdos-demo.json ch5-emberreach barbarian: weapon eq_sword_shadow dropped
+storylines/cdos-demo.json ch5-emberreach cleric: weapon eq_lantern_seraph dropped
+storylines/cdos-demo.json ch5-emberreach redmage: weapon eq_tome_ash dropped
+storylines/cdos-demo.json ch6-halcyon courier: weapon eq_chakram_eclipse dropped
+storylines/cdos-demo.json ch6-halcyon streetfighter: weapon eq_katana_moonlit dropped
+storylines/cdos-demo.json ch6-halcyon redmage: weapon eq_orb_dragoneye dropped
+storylines/cdos-demo.json ch6-halcyon cleric: weapon eq_staff_worldroot dropped
+```
