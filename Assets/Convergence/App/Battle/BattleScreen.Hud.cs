@@ -353,7 +353,49 @@ namespace Convergence.App
                     int slot = slotCellBar[cellIndex];
                     if (slot >= 0) OnSlot(slot);
                 });
+                InspectCard.Attach(cell, body => BuildSlotTip(body, slotCellBar[cellIndex]));
+                bool hovering = false;
+                cell.RegisterCallback<PointerEnterEvent>(e =>
+                {
+                    if (e.pointerType != UnityEngine.UIElements.PointerType.mouse || TargetingSlot >= 0 || slotCellBar[cellIndex] < 0) return;
+                    hovering = InspectCard.Show(cell, body => BuildSlotTip(body, slotCellBar[cellIndex]));
+                });
+                cell.RegisterCallback<PointerLeaveEvent>(_ =>
+                {
+                    if (!hovering) return;
+                    hovering = false;
+                    if (TargetingSlot < 0) InspectCard.Hide();
+                });
             }
+        }
+
+        /// <summary>GG-T3691: set while the armed ability's tip is up (<see cref="ShowSlotTip"/>), so a hover leaving a cell never
+        /// closes it.</summary>
+        private bool slotTipUp;
+
+        /// <summary>GG-T3691: the loadout cell's tooltip (hover on a mouse, a hold on touch, and while the ability is armed): name,
+        /// kind and recharge or cost, then the description, its glossary words tappable (<see cref="InspectCard.Ability"/>).</summary>
+        private bool BuildSlotTip(VisualElement body, int slot)
+        {
+            var hero = State?.UnitById(SelectedHeroId);
+            var a = hero == null || slot < 0 ? null : BattleEngine.SlotAbility(State, hero, slot);
+            return a != null && InspectCard.Ability(body, a, state: SlotState(hero, slot, a), battle: State);
+        }
+
+        /// <summary>GG-T3691: pins the armed ability's tip over its cell until the cast resolves or is cancelled; it never takes a
+        /// touch, so sliding goes on beneath it.</summary>
+        private void ShowSlotTip(int slot)
+        {
+            var cell = SlotCell(slot);
+            if (cell == null) return;
+            slotTipUp = InspectCard.Tap(cell, body => BuildSlotTip(body, slot));
+        }
+
+        private void HideSlotTip()
+        {
+            if (!slotTipUp) return;
+            slotTipUp = false;
+            InspectCard.Hide();
         }
 
         /// <summary>The slot cell showing bar slot <paramref name="barIndex"/> of the selected hero, or null.</summary>

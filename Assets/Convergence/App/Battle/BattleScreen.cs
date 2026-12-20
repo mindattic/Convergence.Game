@@ -226,6 +226,7 @@ namespace Convergence.App
         public void Commit(BattleCommand cmd, bool skipMovePrefix = false, BattleCommand perfectCmd = null)
         {
             if (!CanCommand()) return;
+            HideSlotTip();
             // A command from another finger (Guard, a confirm) ends a press still live: it may not become a drag later.
             pressing = false;
             activePointerId = -1;
@@ -282,6 +283,7 @@ namespace Convergence.App
                 TargetingSlot = slot;
                 SetPending(hero.Pos);
                 SyncBar();
+                ShowSlotTip(slot);
                 return;
             }
             var targets = BattleEngine.ValidTargets(State, hero.Id, slot);
@@ -292,6 +294,7 @@ namespace Convergence.App
             if (a.Mode == TargetMode.PickDirection) DrawAimArrows(hero, a, Palette.Gold);
             SyncBar();
             SyncPanel();
+            ShowSlotTip(slot);
         }
 
         private string StatusText(SlotStatus s)
@@ -318,6 +321,7 @@ namespace Convergence.App
         {
             CancelOrderAim();
             if (TargetingSlot < 0) return;
+            HideSlotTip();
             TargetingSlot = -1;
             PendingTarget = null;
             multiPicks.Clear();
