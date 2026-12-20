@@ -63,7 +63,7 @@ namespace Convergence.App
 
         private const float InSeconds = 0.4f, OutSeconds = 0.4f, RiseAt = 0.15f, RiseSeconds = 0.3f, MaxStagger = 0.3f,
             SinkSeconds = 0.22f, CalmFade = 0.2f, FigureTiles = 1.9f, CrowdScale = 0.78f, CasterScale = 1.1f, Fov = 30f,
-            MinRadiusTiles = 1.6f, FitMargin = 1.12f, MaxRtSide = 2048f;
+            MinHalfTiles = 1.3f, FitMargin = 1.12f, MaxRtSide = 2048f;
         private const float RigX = -30000f;
 
         public static bool On => FeelDials.Get(OnDial, Enabled) >= 0.5f;
@@ -190,7 +190,8 @@ namespace Convergence.App
         private readonly List<(Figure f, VisualElement e, float seed)> sparks = new List<(Figure, VisualElement, float)>();
         private readonly float W, H, flatDist, aspect;
         private Vector3 centre, casterAt, focusAt;
-        private float radius;
+        private Vector3 extents;
+        private float minHalf;
         private bool skipped, done;
         private StyleEnum<Visibility> boardWas;
 
@@ -308,8 +309,8 @@ namespace Convergence.App
             Pose(0f, 0f);
         }
 
-        /// <summary>The box round every involved unit (feet and heads) on the fully tipped board: its centre, the radius the
-        /// shot fits, the caster's point and the point a push-in drives toward.</summary>
+        /// <summary>The box round every involved unit (feet and heads) on the fully tipped board: its centre and extents
+        /// (which the shot fits), the caster's point and the point a push-in drives toward.</summary>
         private void Frame(float ts)
         {
             pivot.localRotation = calm ? Quaternion.identity : Quaternion.Euler(Tip, 0f, 0f);
@@ -329,7 +330,8 @@ namespace Convergence.App
             centre = b.center;
             if (!haveFocus) focusAt = centre;
             if (casterAt == Vector3.zero) casterAt = centre;
-            radius = Mathf.Max(b.extents.magnitude, ts * MinRadiusTiles);
+            extents = b.extents;
+            minHalf = ts * MinHalfTiles;
             pivot.localRotation = Quaternion.identity;
         }
 
@@ -406,7 +408,7 @@ namespace Convergence.App
                     // Wide and rising: the camera climbs and pulls back over the whole area.
                     yaw = 0.25f * orbit * s;
                     elev = Mathf.Lerp(6f, 40f, s);
-                    dist = Mathf.Lerp(0.95f, 1.25f, s);
+                    dist = Mathf.Lerp(0.95f, 1.12f, s);
                     break;
                 case CastShot.LowOrbit:
                     // Low and slow round the caster.
@@ -428,8 +430,11 @@ namespace Convergence.App
                     elev = 16f;
                     break;
             }
+            // The box's width fits the horizontal view and its height (with half its depth) the vertical one; never further
+            // back than the flat board's own camera, which already shows the whole board.
             float vHalf = fov * 0.5f * Mathf.Deg2Rad, hHalf = Mathf.Atan(Mathf.Tan(vHalf) * aspect);
-            float fit = radius * FitMargin / Mathf.Sin(Mathf.Min(vHalf, hHalf));
+            float dx = Mathf.Max(extents.x, minHalf) / Mathf.Tan(hHalf), dy = Mathf.Max(extents.y + extents.z * 0.5f, minHalf) / Mathf.Tan(vHalf);
+            float fit = Mathf.Min(Mathf.Max(dx, dy) * FitMargin + extents.z, flatDist * 1.05f);
             var dir = Quaternion.Euler(elev, yaw, 0f) * Vector3.back;
             return new CamPose { Pos = look + dir * (fit * dist / Zoom), Look = look, Fov = fov, Roll = dutch ? Dutch * sign : 0f };
         }
