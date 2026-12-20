@@ -10274,7 +10274,7 @@
       "Mechanical",
       "Tech"
     ],
-    "Card": "A Halcyon automaton guarding a sleeping waystone. Immune to all but Lightning.",
+    "Card": "A Halcyon automaton guarding a sleeping waystone. Lightning hits it half again as hard; a plain blow lands for a quarter, and everything else slides off.",
     "Portrait": "mecha-armor",
     "PortraitVariant": 3,
     "Thumbnail": {
@@ -10319,7 +10319,7 @@
       "Wisdom": 0.5
     },
     "Resistances": {
-      "Physical": 0,
+      "Physical": 0.25,
       "Fire": 0,
       "Ice": 0,
       "Lightning": 1.5,

@@ -120,6 +120,17 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Foe_immune_to_physical_and_all_but_one_element_is_reported()
+        {
+            var db = ValidDb();
+            foreach (DamageType t in System.Enum.GetValues(typeof(DamageType)))
+                db.Classes["goblin"].Resistances[t] = t == DamageType.Lightning ? 1.5f : 0f;
+            Assert.That(OneProblem(db), Does.Contain("immune to Physical"));
+            db.Classes["goblin"].Resistances[DamageType.Physical] = 0.25f;
+            Assert.That(ContentLoader.Validate(db), Is.Empty);
+        }
+
+        [Test]
         public void Unknown_class_in_stage_wave_enemy_is_reported()
         {
             var db = ValidDb();

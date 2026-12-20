@@ -8,6 +8,8 @@ namespace Convergence.Core.Content
     /// <summary>The hero and enemy class checks: the class rows themselves, their Supporter effects and how each joins the roster. Part of <see cref="ContentLoader.Validate"/>.</summary>
     internal static class ClassValidator
     {
+        private static bool Open(ClassDef c, DamageType t) => c.Resistances == null || !c.Resistances.TryGetValue(t, out var m) || m > 0f;
+
         internal static void Validate(ContentDb db, Func<string, bool> portraitExists, List<string> p)
         {
             var need = new ValidationRefs(db, p);
@@ -64,6 +66,9 @@ namespace Convergence.Core.Content
                     if (w.Pips < 1 || w.Pips > 6) p.Add($"class {c.Id}: {w.Side} plate Pips {w.Pips} out of range [1, 6] (GG-T3286)");
                 foreach (var g in c.Plates.GroupBy(w => w.Side).Where(g => g.Count() > 1))
                     p.Add($"class {c.Id}: plate side {g.Key} repeated (GG-T3286)");
+                // GG-T3679: no foe is immune to Physical and to every other element but one (prepare-or-brute-force: a party without that one element must still win, at a cost).
+                if (c.Team == Team.Enemy && !(Open(c, DamageType.Physical)) && Enum.GetValues(typeof(DamageType)).Cast<DamageType>().Count(t => t != DamageType.Physical && Open(c, t)) <= 1)
+                    p.Add($"class {c.Id}: immune to Physical and to every other element but one (give Physical a small multiplier so brute force stays possible, GG-T3679)");
                 foreach (var ph in c.BossPhases) need.Ability(ph.OnEnterAbility, $"class {c.Id} boss phase");
             }
         }

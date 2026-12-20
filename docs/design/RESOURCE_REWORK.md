@@ -308,6 +308,14 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
   only this change, seed 3, steady, difficulty 10: stalls 6 -> 0 (cave-07 x2 and cityruins-07 now won at 72-90 turns),
   battles 155 -> 150, won 149 -> 148; the 3 lone-knight bloom stalls also went, likely because the run took another
   path, not this rule (GG-T3678 is their fix). Two new losses at greenvalley-01 (160-166 turns, under the cap, not stalls).
+- **Rule: the cast ceiling does not bind a lone hero (GG-T3678).** `LifeRules.CastsSpent(BattleState, Unit)` is false while
+  `EnemyPlanner.LoneHero(s)` (one living non-remains hero), so `GetSlotStatus` offers the bar again; the last hero cannot
+  pincer, and BIBLE 22.10 forbids endless stalemates. Deterministic (board state only). Measured below.
+- **Rule: no foe is immune to Physical and to every other element but one (GG-T3679).** Prepare-or-brute-force: the one element
+  is the prepared counter, Physical at a small multiplier is the costly brute force. Ward-Engine (the only foe that broke it)
+  now takes Physical x0.25 (was x0), Lightning x1.5 unchanged; its Card says so in plain words. An audit of every class in
+  classes.json found no other foe with Physical x0 (the rest only null Poison or have no immunity). `ClassValidator` reports
+  the pattern; `ContentValidationTests` covers it.
 - **Foes and class skills:** foes use their kit only through charge abilities (all Spells) and the
   lob/bury/sabotage/burrow/rune plans, so foe skill casts tally 0. Whether foes should use class skills is the owner's
   call (GG-T3671, unapproved).
