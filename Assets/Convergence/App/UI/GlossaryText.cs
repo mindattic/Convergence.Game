@@ -1,7 +1,6 @@
-using System.Collections.Generic;
-using System.Text.RegularExpressions;
 using Convergence.Core.Content;
 using Convergence.Meta;
+using Unity.Shared.Glossary;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -21,9 +20,22 @@ namespace Convergence.App
         /// <summary>Hit-area bleed around a term (POL-C2): a ~40 px line becomes ~88 px tall, a word ~32 px wider.</summary>
         public const float HitPadV = 24f, HitPadH = 16f;
 
-        /// <summary>Space advance as a fraction of font size, measured once from the real font (estimate until then).</summary>
-        private static float spaceEm = 0.27f;
-        private static bool spaceMeasured;
+        /// <summary>Convergence's look and wiring for the shared <see cref="LinkedText"/>: Ui.Text labels in the
+        /// <c>glossary-*</c> classes, terms from glossary.json, the InspectCard term card on tap (never hover, BIBLE R4).</summary>
+        private static readonly LinkedTextStyle<GlossaryEntry> Style = new LinkedTextStyle<GlossaryEntry>
+        {
+            ClassPrefix = "glossary",
+            MakeLabel = (text, classes, parent) => Ui.Text(text, classes, parent),
+            Resolve = term => GameApp.I?.Content?.TryTerm(term),
+            IdOf = entry => entry.Id,
+            // GG-T929: a keyword read in the game's own text unlocks its Codex entry.
+            OnShown = entry => { if (entry.Id != null) Codex.Unlock(GameApp.I?.Save, CodexKinds.Keyword, entry.Id); },
+            // The tap reads the word; LinkedText stops it reaching the row/button around it.
+            OnTap = (term, entry) => InspectCard.ShowTerm(term, entry),
+            UnderlineHeight = Size.Underline,
+            HitPadV = HitPadV,
+            HitPadH = HitPadH,
+        };
 
         /// <summary>
         /// Renders <paramref name="text"/> in <paramref name="classes"/>. <paramref name="tappable"/> false draws the terms
@@ -31,144 +43,10 @@ namespace Convergence.App
         /// </summary>
         public static VisualElement Create(string text, string classes, VisualElement parent = null, bool tappable = true, Color? color = null)
         {
-            text ??= "";
-            if (!Glossary.HasTerms(text))
-            {
-                var plain = Ui.Text(text, classes, parent);
-                plain.style.whiteSpace = WhiteSpace.Normal;
-                if (color.HasValue) plain.style.color = color.Value;
-                return plain;
-            }
-
-            var db = GameApp.I?.Content;
-            var box = new VisualElement { name = UssClass, pickingMode = PickingMode.Ignore };
-            box.AddToClassList(UssClass);
-            box.style.flexDirection = FlexDirection.Row;
-            box.style.flexWrap = Wrap.Wrap;
-            box.style.alignItems = Align.FlexStart;
-            box.style.flexShrink = 1;
-            box.userData = Regex.Replace(Glossary.Plain(text), "<[^>]*>", "").Length;
-
-            float gap0 = EstimateSize(classes) * spaceEm;
-            foreach (var word in Glossary.Words(text))
-            {
-                if (word.Count == 0)
-                {
-                    var br = new VisualElement { pickingMode = PickingMode.Ignore };
-                    br.style.flexBasis = Length.Percent(100);
-                    br.style.height = Space.S0;
-                    box.Add(br);
-                    continue;
-                }
-                VisualElement host = box;
-                if (word.Count > 1)
-                {
-                    host = new VisualElement { pickingMode = PickingMode.Ignore };
-                    host.style.flexDirection = FlexDirection.Row;
-                    host.style.flexShrink = 0;
-                    box.Add(host);
-                }
-                VisualElement last = null;
-                foreach (var run in word)
-                {
-                    if (run.IsTerm)
-                    {
-                        var entry = db?.TryTerm(run.Text);
-                        // GG-T929: a keyword read in the game's own text unlocks its Codex entry.
-                        if (entry?.Id != null) Codex.Unlock(GameApp.I?.Save, CodexKinds.Keyword, entry.Id);
-                        last = Term(run.Text, entry, classes, host, tappable && entry != null);
-                    }
-                    else
-                    {
-                        var l = Word(run.Text, classes, host);
-                        if (color.HasValue) l.style.color = color.Value;
-                        last = l;
-                    }
-                }
-                var tail = word.Count > 1 ? host : last;
-                tail?.AddToClassList("glossary-word");
-                // First-frame gap from the class's type size; ApplyGaps corrects it to the real font once laid out.
-                if (last != null) last.style.marginRight = gap0 - (last.pickingMode == PickingMode.Position ? HitPadH : 0f);
-            }
-            box.RegisterCallback<GeometryChangedEvent>(_ => ApplyGaps(box));
-            parent?.Add(box);
-            return box;
-        }
-
-        private static Label Word(string text, string classes, VisualElement parent)
-        {
-            var l = Ui.Text(text, classes, parent);
-            l.style.whiteSpace = WhiteSpace.NoWrap;
-            l.style.flexShrink = 0;
-            l.style.marginLeft = l.style.marginRight = l.style.marginTop = l.style.marginBottom = Space.S0;
-            l.style.paddingLeft = l.style.paddingRight = l.style.paddingTop = l.style.paddingBottom = Space.S0;
-            return l;
-        }
-
-        /// <summary>A term: a host (named <c>term-&lt;id&gt;</c>, the hit area) holding the word's label and an underline
-        /// overlay. The label stays a leaf so it measures its own text; the overlay never changes the line height.</summary>
-        private static VisualElement Term(string shown, GlossaryEntry entry, string classes, VisualElement parent, bool tappable)
-        {
-            var t = new VisualElement { name = "term-" + (entry?.Id ?? shown), pickingMode = PickingMode.Ignore };
-            t.AddToClassList("glossary-term");
-            t.style.flexShrink = 0;
-            parent.Add(t);
-            var l = Word(shown, classes, t);
-            l.style.color = Palette.Term;
-            var u = new VisualElement { pickingMode = PickingMode.Ignore };
-            u.style.position = Position.Absolute;
-            u.style.height = Size.Underline;
-            u.style.backgroundColor = Palette.Term.WithA(0.45f);
-            t.Add(u);
-            float padV = tappable ? HitPadV : 0f, padH = tappable ? HitPadH : 0f;
-            // Finger-sized hit area: padding out, the same negative margin back, so the layout doesn't move (POL-C2).
-            t.style.paddingTop = t.style.paddingBottom = padV;
-            t.style.marginTop = t.style.marginBottom = -padV;
-            t.style.paddingLeft = t.style.paddingRight = padH;
-            t.style.marginLeft = t.style.marginRight = -padH;
-            u.style.left = u.style.right = padH;
-            u.style.bottom = padV + 1;
-            if (!tappable) return t;
-            t.pickingMode = PickingMode.Position;
-            t.RegisterCallback<ClickEvent>(ev =>
-            {
-                // The tap reads the word; it never also acts on the row/button around it.
-                ev.StopPropagation();
-                InspectCard.ShowTerm(t, entry);
-            });
-            return t;
-        }
-
-        /// <summary>Word gaps from the font's real space advance; re-run whenever the row lays out (font size may change).</summary>
-        private static void ApplyGaps(VisualElement box)
-        {
-            foreach (var child in box.Children())
-            {
-                if (!child.ClassListContains("glossary-word")) continue;
-                var label = child as Label ?? child.Q<Label>();
-                if (label == null) continue;
-                float size = label.resolvedStyle.fontSize;
-                if (float.IsNaN(size) || size <= 0) continue;
-                if (!spaceMeasured && label.panel != null)
-                {
-                    float two = label.MeasureTextSize("a a", 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
-                    float one = label.MeasureTextSize("aa", 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
-                    if (two > one) { spaceEm = (two - one) / size; spaceMeasured = true; }
-                }
-                float gap = size * spaceEm;
-                // The word's last piece carries the gap; a tappable term's own margin already pulls back its hit padding.
-                bool multi = !(child is Label) && !child.ClassListContains("glossary-term");
-                var tail = multi ? (child.childCount > 0 ? child[child.childCount - 1] : null) : child;
-                if (tail == null) continue;
-                float want = tail.pickingMode == PickingMode.Position ? gap - HitPadH : gap;
-                if (Mathf.Abs(tail.resolvedStyle.marginRight - want) > 0.25f) tail.style.marginRight = want;
-            }
-        }
-
-        private static float EstimateSize(string classes)
-        {
+            Style.TermColor = Palette.Term;
             // GG-T770: every GUI text class draws at the one size.
-            return TypeScale.Base;
+            Style.FontSizeEstimate = TypeScale.Base;
+            return LinkedText.Create(text, classes, Style, parent, tappable, color);
         }
 
         /// <summary>For text that stays a plain Label: terms tinted (brackets hidden) but not tappable.</summary>

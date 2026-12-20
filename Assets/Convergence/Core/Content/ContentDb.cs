@@ -135,9 +135,9 @@ namespace Convergence.Core.Content
 
         /// <summary>glossary.json (GG-T300), in file order, and by every Id/Term/Alias (case-insensitive).</summary>
         public readonly List<GlossaryEntry> GlossaryOrder = new List<GlossaryEntry>();
-        public readonly Dictionary<string, GlossaryEntry> GlossaryIndex = new Dictionary<string, GlossaryEntry>(StringComparer.OrdinalIgnoreCase);
+        public readonly Unity.Shared.Core.Glossary.TermRegistry<GlossaryEntry> GlossaryIndex = new Unity.Shared.Core.Glossary.TermRegistry<GlossaryEntry>();
         /// <summary>The entry a bracketed <c>[term]</c> names, or null.</summary>
-        public GlossaryEntry TryTerm(string term) => term != null && GlossaryIndex.TryGetValue(term.Trim(), out var g) ? g : null;
+        public GlossaryEntry TryTerm(string term) => GlossaryIndex.TryGet(term);
 
         /// <summary>orders.json (§9.2.2, GG-T1465): the Commander's orders, in file order (the HUD's order), and by id.</summary>
         public readonly List<OrderDef> OrderOrder = new List<OrderDef>();

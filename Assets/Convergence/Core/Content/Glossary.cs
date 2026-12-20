@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using System.Text.RegularExpressions;
+using Unity.Shared.Core.Glossary;
 
 namespace Convergence.Core.Content
 {
@@ -63,133 +63,42 @@ namespace Convergence.Core.Content
         }
 
         /// <summary>
-        /// Splits <paramref name="text"/> into plain and term runs. A term is <c>[</c>, then at least one character that
-        /// is neither bracket nor newline, then <c>]</c>; anything else (an unmatched or nested bracket, <c>[]</c>) stays
-        /// literal, so "[a [b] c]" is "[a ", term "b", " c]" and "[[b]]" is "[", term "b", "]". Adjacent plain pieces merge.
+        /// Splits <paramref name="text"/> into plain and term runs (the shared <see cref="TermMarkup.Parse"/> grammar):
+        /// anything that is not <c>[word]</c> stays literal, so "[a [b] c]" is "[a ", term "b", " c]".
         /// </summary>
-        public static List<GlossaryRun> Parse(string text)
-        {
-            var runs = new List<GlossaryRun>();
-            if (string.IsNullOrEmpty(text)) return runs;
-            var plain = new StringBuilder();
-            int i = 0;
-            while (i < text.Length)
-            {
-                char c = text[i];
-                if (c == '[')
-                {
-                    int j = i + 1;
-                    while (j < text.Length && text[j] != ']' && text[j] != '[' && text[j] != '\n') j++;
-                    if (j < text.Length && text[j] == ']' && j > i + 1 && text.Substring(i + 1, j - i - 1).Trim().Length > 0)
-                    {
-                        if (plain.Length > 0) { runs.Add(new GlossaryRun(plain.ToString(), false)); plain.Clear(); }
-                        runs.Add(new GlossaryRun(text.Substring(i + 1, j - i - 1).Trim(), true));
-                        i = j + 1;
-                        continue;
-                    }
-                }
-                plain.Append(c);
-                i++;
-            }
-            if (plain.Length > 0) runs.Add(new GlossaryRun(plain.ToString(), false));
-            return runs;
-        }
+        public static List<GlossaryRun> Parse(string text) => Runs(TermMarkup.Parse(text));
 
-        public static bool HasTerms(string text) => !string.IsNullOrEmpty(text) && text.IndexOf('[') >= 0 && Parse(text).Exists(r => r.IsTerm);
+        public static bool HasTerms(string text) => TermMarkup.HasTerms(text);
 
         /// <summary>Every bracketed term in <paramref name="text"/>, in order.</summary>
-        public static IEnumerable<string> Terms(string text)
-        {
-            foreach (var r in Parse(text)) if (r.IsTerm) yield return r.Text;
-        }
+        public static IEnumerable<string> Terms(string text) => TermMarkup.Terms(text);
 
         /// <summary>The text without its brackets — what the player reads.</summary>
-        public static string Plain(string text)
-        {
-            if (string.IsNullOrEmpty(text) || text.IndexOf('[') < 0) return text ?? "";
-            var sb = new StringBuilder();
-            foreach (var r in Parse(text)) sb.Append(r.Text);
-            return sb.ToString();
-        }
+        public static string Plain(string text) => TermMarkup.Plain(text);
 
         /// <summary>
         /// GG-T2417: <paramref name="text"/> with at most <paramref name="max"/> of its terms still bracketed (so still
         /// tap tooltips): the first ones not already in <paramref name="seen"/> (which records them). Every other term reads
         /// as plain text, so a list of descriptions links each word once instead of reading as a wall of links.
         /// </summary>
-        public static string LimitTerms(string text, ISet<string> seen, int max = 1)
-        {
-            if (!HasTerms(text)) return text ?? "";
-            var sb = new StringBuilder();
-            int kept = 0;
-            foreach (var r in Parse(text))
-            {
-                bool link = r.IsTerm && kept < max && (seen == null || seen.Add(r.Text));
-                if (link) kept++;
-                sb.Append(link ? r.ToString() : r.Text);
-            }
-            return sb.ToString();
-        }
-
-        private static readonly Regex Tag = new Regex(@"<(/?)([a-zA-Z]+)(=[^>]*)?>");
+        public static string LimitTerms(string text, ISet<string> seen, int max = 1) => TermMarkup.LimitTerms(text, seen, max);
 
         /// <summary>
-        /// Layout words for a wrapping row of labels: each inner list is one unbreakable word — its plain and term pieces
-        /// in order ("[Counterstrike]." is a term then "."; "[healer][buffer]" is two terms) — and an empty list is a
-        /// forced line break (a newline). Whitespace separates words and is dropped. Rich-text tags open in a plain piece
-        /// are closed at the end of every word and reopened on the next plain piece, so each piece is balanced on its own.
+        /// Layout words for a wrapping row of labels (<see cref="TermMarkup.Words"/>): each inner list is one unbreakable
+        /// word, its plain and term pieces in order, and an empty list is a forced line break.
         /// </summary>
         public static List<List<GlossaryRun>> Words(string text)
         {
             var words = new List<List<GlossaryRun>>();
-            var open = new List<(string Name, string Tag)>();
-            List<GlossaryRun> cur = null;
-            var piece = new StringBuilder();
-
-            void FlushPiece()
-            {
-                if (piece.Length == 0) return;
-                string body = piece.ToString();
-                piece.Clear();
-                var prefix = new StringBuilder();
-                foreach (var t in open) prefix.Append(t.Tag);
-                foreach (Match m in Tag.Matches(body))
-                {
-                    if (m.Groups[1].Value == "/")
-                    {
-                        int k = open.FindLastIndex(t => t.Name.Equals(m.Groups[2].Value, StringComparison.OrdinalIgnoreCase));
-                        if (k >= 0) open.RemoveAt(k);
-                    }
-                    else open.Add((m.Groups[2].Value, m.Value));
-                }
-                var suffix = new StringBuilder();
-                for (int k = open.Count - 1; k >= 0; k--) suffix.Append("</").Append(open[k].Name).Append('>');
-                (cur ??= new List<GlossaryRun>()).Add(new GlossaryRun(prefix + body + suffix, false));
-            }
-            void EndWord()
-            {
-                FlushPiece();
-                if (cur != null && cur.Count > 0) words.Add(cur);
-                cur = null;
-            }
-
-            foreach (var r in Parse(text))
-            {
-                if (r.IsTerm)
-                {
-                    FlushPiece();
-                    (cur ??= new List<GlossaryRun>()).Add(r);
-                    continue;
-                }
-                foreach (char c in r.Text)
-                {
-                    if (c == '\n') { EndWord(); words.Add(new List<GlossaryRun>()); }
-                    else if (char.IsWhiteSpace(c)) EndWord();
-                    else piece.Append(c);
-                }
-            }
-            EndWord();
+            foreach (var w in TermMarkup.Words(text)) words.Add(Runs(w));
             return words;
+        }
+
+        private static List<GlossaryRun> Runs(List<TermRun> runs)
+        {
+            var list = new List<GlossaryRun>(runs.Count);
+            foreach (var r in runs) list.Add(new GlossaryRun(r.Text, r.IsTerm));
+            return list;
         }
 
         /// <summary>Every key an entry answers to: its Id, Term and Aliases.</summary>
@@ -204,9 +113,7 @@ namespace Convergence.Core.Content
         public static void Index(ContentDb db)
         {
             db.GlossaryIndex.Clear();
-            foreach (var e in db.GlossaryOrder)
-                foreach (var k in Keys(e))
-                    if (!db.GlossaryIndex.ContainsKey(k)) db.GlossaryIndex[k] = e;
+            foreach (var e in db.GlossaryOrder) db.GlossaryIndex.Add(e, Keys(e));
         }
 
         /// <summary>

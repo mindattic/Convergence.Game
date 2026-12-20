@@ -1,7 +1,7 @@
 {
   "name": "Convergence.Core",
   "rootNamespace": "Convergence.Core",
-  "references": [],
+  "references": ["Unity.Shared.Core"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
