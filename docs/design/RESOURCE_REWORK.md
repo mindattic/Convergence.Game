@@ -310,7 +310,30 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
   path, not this rule (GG-T3678 is their fix). Two new losses at greenvalley-01 (160-166 turns, under the cap, not stalls).
 - **Rule: the cast ceiling does not bind a lone hero (GG-T3678).** `LifeRules.CastsSpent(BattleState, Unit)` is false while
   `EnemyPlanner.LoneHero(s)` (one living non-remains hero), so `GetSlotStatus` offers the bar again; the last hero cannot
-  pincer, and BIBLE 22.10 forbids endless stalemates. Deterministic (board state only). Measured below.
+  pincer, and BIBLE 22.10 forbids endless stalemates. Deterministic (board state only). Measured (GG-T3681) with the same
+  dump on 5fe5fd84 (GG-T3678, 3679 and 3680 all in), steady, difficulty 10; a stall is a battle at its action cap (900 road,
+  3000 campaign):
+
+  | Seed | Before (006714e4, GG-T3677) | After (5fe5fd84) | Battles before -> after | Lost after |
+  |---|---|---|---|---|
+  | 1 | 1: bloom-07 | 0 | 145 -> 141 | greenvalley-01 x2 (173, 494 turns) |
+  | 2 | 5: bloom-01, bloom-03, lanternroad-05, 2 Ward-Engine road Guardians | 1: swamp-05 | 159 -> 141 | greenvalley-01 (180) |
+  | 3 | 6: bloom-02, bloom-03 x2, cave-07 x2, cityruins-07 | 1: swamp-05 | 155 -> 142 | greenvalley-01 x2 (166, 169) |
+  | 4 | 1: bloom-09 | 1: cave-05 | 146 -> 155 | greenvalley-01 (186) |
+
+  13 stalls -> 3; every lone-knight, cornered-regen and Ward-Engine stall is gone. The three left, diagnosed from the dump:
+  1. **swamp-05, seeds 2 and 3: the Arkgrave Naga's tail is out of reach.** Every member but the tail is armored (0,
+     BIBLE 14.2), and the tail trails into a corner ((0,0), seed 3) or a tile its own coils wall in ((3,0) with (4,0) shut by
+     the body, seed 2), so no pincer reaches it; all damage-dealers are at 6 casts. Pincers on the body land 0 for 3000
+     actions. Same pattern as the Ward-Engine (a Physical immunity with one way in), so the GG-T3679 rule points at the fix:
+     an armored member takes a small share (x0.25) of a blow, not 0, and the Card and BIBLE 14.2 say so.
+  2. **cave-05, seed 4: a lone knight against a Hoarfrost Skelepede that rises again.** The ceiling no longer binds
+     (casts 548); the knight kills each pede in about 13 actions, it leaves a `bonepile` (`Remains`), the pile rises as a
+     new pede, and the loop never ends. A stall breaker the lone-hero rule did not cover: remains that rise forever against
+     one hero (fix direction: a pile left by a lone hero's kill does not rise, or the pile can be struck down first).
+  3. **greenvalley-01 lost on every seed (1-2 a run, 166-494 turns).** The first stage, lost under the cap, new since
+     GG-T3680 (two on seed 3 there). Not yet diagnosed: it needs a dump at defeat, not at the cap.
+
 - **Rule: no foe is immune to Physical and to every other element but one (GG-T3679).** Prepare-or-brute-force: the one element
   is the prepared counter, Physical at a small multiplier is the costly brute force. Ward-Engine (the only foe that broke it)
   now takes Physical x0.25 (was x0), Lightning x1.5 unchanged; its Card says so in plain words. An audit of every class in
