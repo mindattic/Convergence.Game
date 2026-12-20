@@ -268,7 +268,8 @@ namespace Convergence.App
             // GG-T495: an elemental hit names its element under Colorblind palette, since its burst says it only in colour.
             if (Colorblind && !armored && d.Type != DamageType.Physical) text += " " + d.Type;
             var color = armored || glanced ? Palette.Vfx.Armored : crit ? Palette.Vfx.Crit : t.IsHero ? Palette.Vfx.HeroHurt : Palette.White;
-            if (tallying && d.SourceId >= 0 && !armored) AddToTally(t, at, d.Amount, crit, note, d.Effectiveness, d.Overkill);
+            if (castShown.Contains(d)) castShown.Remove(d); // GG-T3688: the cast cinematic showed its number
+            else if (tallying && d.SourceId >= 0 && !armored) AddToTally(t, at, d.Amount, crit, note, d.Effectiveness, d.Overkill);
             else
             {
                 // GG-T826: the hit's kind (armored, damage-over-time tick, killing blow, crit, plain hit) picks its
@@ -323,7 +324,7 @@ namespace Convergence.App
             if (!ReduceMotion) App.StartCoroutine(HealBurst(v.Center()));
             v.SetHp(h.HpAfter, t.MaxHp);
             v.SetGlow(Palette.Vfx.HealGlow, 0.8f);
-            Text.Show(v, CombatTextKind.Heal, "+" + h.Amount, HpShare(h.Amount, t));
+            if (!castShown.Remove(h)) Text.Show(v, CombatTextKind.Heal, "+" + h.Amount, HpShare(h.Amount, t)); // GG-T3688
             yield return Tween.Wait(Timing.Standard);
             v.SetGlow(Palette.White, 0f);
         }

@@ -191,13 +191,25 @@ namespace Convergence.App.Dev
             HitGain(HitFeelKind.PipStrip, "Gain: pip strip", "HitFeel.PipStripGain", "each stud's clink as a plate wall is stripped"),
             HitGain(HitFeelKind.WallBreak, "Gain: wall break", "HitFeel.WallBreakGain", "the crash of a plate wall breaking"),
             HitGain(HitFeelKind.Kill, "Gain: kill", "HitFeel.KillGain", "the killing blow's sound and the death cry"),
-            // GG-T3633: the cast cinematic prototype (lab:cast), off in battle unless cast.cinematic is 1.
+            // GG-T3633, GG-T3688: the cast cinematic (lab:cast), on in battle.
             Presentation(CastCinematic.OnDial, "Cast cinematic", "CastCinematic.Enabled", CastCinematic.Enabled, 0f, 1f, 1f,
-                "1 = every skill, spell and item in battle tips the board back in 3D and stands the caster and its targets up as holograms (prototype). 0 = off, as shipped."),
+                "1 = every skill, spell and item in battle tips the board back in 3D, flies a camera shot and stands the caster and its targets up as holograms, as shipped. 0 = off."),
             Presentation(CastCinematic.TipDial, "Cast tip", "CastCinematic.TipDegrees", CastCinematic.TipDegrees, 0f, 80f, 1f,
                 "Degrees the board tips back from facing the player during the cast cinematic."),
             Presentation(CastCinematic.HoldDial, "Cast hold", "CastCinematic.HoldSeconds", CastCinematic.HoldSeconds, 0.2f, 2f, 0.05f,
-                "Seconds the cast cinematic's effect holds on the standing holograms before the board tips back."),
+                "Seconds the cast cinematic holds on the standing holograms between the camera's move in and its move out."),
+            Presentation(CastCinematic.ShotDial, "Cast shot", "CastCinematic.ShotChoice", CastCinematic.ShotChoice, 0f, 5f, 1f,
+                "0 = pick the camera shot from the cast's shape. 1 push-in, 2 arc, 3 crane, 4 low orbit, 5 snap zoom forces that shot on every cast."),
+            Presentation(CastCinematic.ZoomDial, "Cast zoom", "CastCinematic.ZoomStrength", CastCinematic.ZoomStrength, 0.5f, 2f, 0.05f,
+                "How close the cast shot frames its units: 1 fits them all with a margin, higher is closer."),
+            Presentation(CastCinematic.OrbitDial, "Cast orbit", "CastCinematic.OrbitDegrees", CastCinematic.OrbitDegrees, 0f, 90f, 1f,
+                "Degrees an orbiting cast shot (arc, low orbit) swings round the action."),
+            Presentation(CastCinematic.StaggerDial, "Cast rise stagger", "CastCinematic.RiseStagger", CastCinematic.RiseStagger, 0f, 0.15f, 0.01f,
+                "Seconds between one hologram's rise and the next; the caster rises first."),
+            Presentation(CastCinematic.DutchDial, "Cast dutch tilt", "CastCinematic.DutchDegrees", CastCinematic.DutchDegrees, 0f, 20f, 1f,
+                "Degrees of camera roll on a Dutch-tilted cast shot (about one cast in three). 0 = never tilt."),
+            Presentation(CastCinematic.WindUpDial, "Cast wind-up skip", "CastCinematic.WindUpSkip", CastCinematic.WindUpSkip, 0f, 1f, 1f,
+                "1 = a cast that plays the cinematic skips the caster's portrait cut-in. 0 = both play."),
         };
 
         private static FeelDial HitStop(HitFeelKind k, string label, string constant, string what) =>

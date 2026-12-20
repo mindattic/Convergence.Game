@@ -321,6 +321,44 @@ namespace Convergence.App
             return null;
         }
 
+        /// <summary>The cast's results already resolved for this action (GG-T3688): its damage and heal events on the
+        /// units it touched, up to the next action or cast. The cinematic shows their totals on the holograms, and the
+        /// events' own numbers are then skipped (<see cref="castShown"/>) so none plays twice.</summary>
+        private readonly HashSet<BattleEvent> castShown = new HashSet<BattleEvent>();
+
+        private IEnumerator CastCinematicBeat(AbilityResolvedEvent ar, Unit caster, List<Unit> targets, Color c, bool itemUse)
+        {
+            var figs = CastCinematic.Figures(board, caster, targets, c);
+            castShown.Clear();
+            var dmg = new Dictionary<int, int>();
+            var heal = new Dictionary<int, int>();
+            for (int j = playIndex + 1; playEvents != null && playIndex >= 0 && j < playEvents.Count; j++)
+            {
+                var e = playEvents[j];
+                if (EndsAction(e) || e is AbilityResolvedEvent || e is PincerFormedEvent || e is AttackEvent) break;
+                if (e is DamagedEvent d && d.SourceId == ar.CasterId && d.Hit != HitKind.Miss && d.Amount > 0 && ar.Targets.Contains(d.TargetId))
+                {
+                    dmg[d.TargetId] = (dmg.TryGetValue(d.TargetId, out var n) ? n : 0) + d.Amount;
+                    castShown.Add(d);
+                }
+                else if (e is HealedEvent h && h.SourceId == ar.CasterId && h.Amount > 0 && ar.Targets.Contains(h.TargetId))
+                {
+                    heal[h.TargetId] = (heal.TryGetValue(h.TargetId, out var n) ? n : 0) + h.Amount;
+                    castShown.Add(h);
+                }
+            }
+            foreach (var f in figs)
+            {
+                if (dmg.TryGetValue(f.UnitId, out var d)) { f.Number = "-" + d; f.NumberColor = Palette.Bad; }
+                else if (heal.TryGetValue(f.UnitId, out var h)) { f.Number = "+" + h; f.NumberColor = Palette.Good; }
+            }
+            bool self = targets.All(u => u.Id == ar.CasterId);
+            var shape = itemUse ? CastShape.Item : self ? CastShape.Self : targets.Count > 1 || ar.Tiles.Count > 1 ? CastShape.Area
+                : targets[0].Team == caster.Team ? CastShape.Ally : CastShape.Enemy;
+            int seed = unchecked(State.Seed * 31 + State.Results.ActionsTaken * 7 + ar.CasterId);
+            yield return CastCinematic.Play(board, figs, ReduceMotion, shape, seed);
+        }
+
         private IEnumerator AbilityAnim(AbilityResolvedEvent ar)
         {
             var a = BattleEngine.ResolveAbilityId(App.Content, ar.AbilityId);
@@ -333,15 +371,17 @@ namespace Convergence.App
             ShowBanner(a == null ? "" : caster != null ? UiText.Get("battle/actor-action", ("name", caster.Name), ("action", a.Name + who)) : a.Name + who);
             if (a != null && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive) Billboard(a.Name + who, Art.AbilityIcon(a), Palette.White);
             // The caster's portrait is the cast-splash beat: it slides in and out BEFORE the projectile flies, so it never covers the flight.
-            if (a != null && caster != null && a.Kind == AbilityKind.Spell && CutInsEnabled && !ReduceMotion) yield return CasterSlide(caster, a.Name);
+            bool cinematic = CastCinematic.On && caster != null && a != null && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive;
+            // GG-T3688: the cinematic stands in for the caster's cut-in unless the wind-up dial keeps both.
+            if (a != null && caster != null && a.Kind == AbilityKind.Spell && CutInsEnabled && !ReduceMotion && !(cinematic && CastCinematic.SkipWindUp)) yield return CasterSlide(caster, a.Name);
             board.ClearMarks();
             Color c = a == null ? Palette.White : a.BaseHeal > 0 ? Palette.Good : Palette.Element(a.DamageType);
-            if (CastCinematic.On && caster != null && a != null && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive) yield return CastCinematic.Play(board, CastCinematic.Figures(board, caster, ar.Targets.Select(State.UnitById), c), ReduceMotion); // GG-T3633 prototype
-            foreach (var t in ar.Tiles) board.Mark(t, c, 0.22f);
             var targets = ar.Targets.Select(State.UnitById).Where(u => u != null).ToList();
             EndGhost(ar.CasterId, ar.AbilityId);
             SyncCastGhosts(lastAt);
             bool itemUse = pendingItemUser >= 0 && pendingItemUser == ar.CasterId;
+            if (cinematic) yield return CastCinematicBeat(ar, caster, targets, c, itemUse); // GG-T3633, GG-T3688
+            foreach (var t in ar.Tiles) board.Mark(t, c, 0.22f);
             string itemId = pendingItemId;
             pendingItemUser = -1; pendingItemId = null;
             if (itemUse && caster != null && a != null)

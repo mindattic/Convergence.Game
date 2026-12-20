@@ -11,20 +11,22 @@ using UnityEngine.UIElements;
 namespace Convergence.App.Dev
 {
     /// <summary>GG-T3633: the casts the Cast Lab plays.</summary>
-    public enum CastLabMove { Heal, Fire, Rally, Potion }
+    public enum CastLabMove { Heal, Fire, Rally, Potion, Bolt, MassHeal }
 
     /// <summary>
     /// GG-T3633 (prototype, docs/FEEL_LAB.md "Cast Lab"): <c>lab:cast</c>. A three-row strip of a real <see cref="BoardView"/>
     /// with a Cleric, a Red Mage, a Fighter and a wolf on the heroes' side and two frogs across from them. One button per
     /// cast plays <see cref="CastCinematic"/> on it (the board tips back in 3D, the caster and its targets stand up as
     /// holograms, the number and sparkles play, the board tips back); a tap on the board plays the selected one again, a
-    /// tap during it skips it. The room always plays the cinematic; the <c>cast.cinematic</c> dial decides whether battles
-    /// do. Reduce Motion plays the flat fallback here too. Dev text, English only, never shipped.
+    /// tap during it skips it. A second row picks the camera shot (Auto rotates the cast's shape's shots per firing, as a
+    /// battle does per cast; GG-T3688) and toggles the Dutch tilt. The room always plays the cinematic; the
+    /// <c>cast.cinematic</c> dial decides whether battles do. Reduce Motion plays the flat fallback here too. Dev text,
+    /// English only, never shipped.
     /// </summary>
     public sealed class CastLabRoom : LabRoom
     {
         public override string Id => "cast";
-        public override string Purpose => "Fire a cast: the board tips back and the caster and its targets rise as holograms. Tap to skip. Dial cast.cinematic = 1 plays it in battles.";
+        public override string Purpose => "Fire a cast: the board tips back and the caster and its targets rise as holograms. Pick a shot to replay it. Tap to skip. Dial cast.cinematic = 0 turns it off in battles.";
         public override int Seed => 3633;
         public override int Cols => BattleConfig.Cols;
         public override int Rows => 3;
@@ -37,6 +39,9 @@ namespace Convergence.App.Dev
         private BoardView board;
         private readonly Dictionary<int, Unit> units = new Dictionary<int, Unit>();
         private CastLabMove selected = CastLabMove.Heal;
+        private CastShot shot = CastShot.Auto;
+        private bool? dutch;
+        private int fired;
         private Coroutine driver;
         private VisualElement wiredBoard;
 
@@ -74,6 +79,14 @@ namespace Convergence.App.Dev
                 var move = m;
                 Ui.Button(Name(move), () => Fire(move), "btn--small", row).name = "lab-cast-" + move.ToString().ToLowerInvariant();
             }
+            var shots = Ui.El("row", controls);
+            shots.style.flexWrap = Wrap.Wrap;
+            foreach (CastShot k in System.Enum.GetValues(typeof(CastShot)))
+            {
+                var pick = k;
+                Ui.Button(k.ToString(), () => { shot = pick; Fire(selected); }, "btn--small", shots).name = "lab-cast-shot-" + k.ToString().ToLowerInvariant();
+            }
+            Ui.Button("Dutch", () => { dutch = dutch == null ? true : dutch == true ? false : (bool?)null; Fire(selected); }, "btn--small", shots).name = "lab-cast-dutch";
             readout = Ui.Text("", "small", controls);
             readout.name = "lab-cast-readout";
             readout.style.whiteSpace = WhiteSpace.Normal;
@@ -144,7 +157,7 @@ namespace Convergence.App.Dev
         private IEnumerator Drive(CastLabMove move)
         {
             frame?.Responded();
-            yield return CastCinematic.Play(board, Figures(move), App.Settings.ReduceMotion);
+            yield return CastCinematic.Play(board, Figures(move), App.Settings.ReduceMotion, ShapeOf(move), Seed + fired++, shot, dutch);
             driver = null;
         }
 
@@ -165,6 +178,10 @@ namespace Convergence.App.Dev
                     return Cast(Fighter, Palette.GoldLight, (Fighter, "ATK+", Palette.GoldLight), (Wolf, "ATK+", Palette.GoldLight));
                 case CastLabMove.Potion:
                     return Cast(Fighter, Palette.Good, (Fighter, "+30", Palette.Good));
+                case CastLabMove.Bolt:
+                    return Cast(Mage, Palette.Element(DamageType.Dark), (FrogB, "-44", Palette.Bad));
+                case CastLabMove.MassHeal:
+                    return Cast(Cleric, Palette.Good, (Cleric, "+18", Palette.Good), (Mage, "+18", Palette.Good), (Fighter, "+18", Palette.Good), (Wolf, "+18", Palette.Good));
                 default:
                     return Cast(Cleric, Palette.Good, (Wolf, "+20", Palette.Good));
             }
@@ -175,12 +192,23 @@ namespace Convergence.App.Dev
             var figs = CastCinematic.Figures(board, units[caster], hits.Select(h => units[h.id]), c);
             foreach (var h in hits)
             {
-                var fig = figs.FirstOrDefault(x => x.At == BoardView.CenterOf(units[h.id].Pos));
+                var fig = figs.FirstOrDefault(x => x.UnitId == h.id);
                 if (fig == null) continue;
                 fig.Number = h.number;
                 fig.NumberColor = h.color;
             }
             return figs;
+        }
+
+        private static CastShape ShapeOf(CastLabMove m)
+        {
+            switch (m)
+            {
+                case CastLabMove.Fire: case CastLabMove.Rally: case CastLabMove.MassHeal: return CastShape.Area;
+                case CastLabMove.Potion: return CastShape.Item;
+                case CastLabMove.Bolt: return CastShape.Enemy;
+                default: return CastShape.Ally;
+            }
         }
 
         private void OnDial(string id) => ShowReadout();
@@ -189,7 +217,7 @@ namespace Convergence.App.Dev
         {
             if (readout == null) return;
             bool on = CastCinematic.On;
-            readout.text = $"{Name(selected)}  |  tip {CastCinematic.Tip:0} deg, hold {CastCinematic.Hold:0.##} s  |  in battles: {(on ? "ON" : "off (dial cast.cinematic = 1)")}"
+            readout.text = $"{Name(selected)}  |  shot {shot}{(dutch == null ? "" : dutch == true ? " + dutch" : " no dutch")}  |  tip {CastCinematic.Tip:0} deg, hold {CastCinematic.Hold:0.##} s, zoom {CastCinematic.Zoom:0.##}, orbit {CastCinematic.Orbit:0} deg  |  in battles: {(on ? "ON" : "off (dial cast.cinematic = 0)")}"
                 + (App.Settings.ReduceMotion ? "  |  Reduce Motion: flat fallback" : "");
         }
 
@@ -200,6 +228,8 @@ namespace Convergence.App.Dev
                 case CastLabMove.Fire: return "Fire (spell, 2 foes)";
                 case CastLabMove.Rally: return "Rally (skill)";
                 case CastLabMove.Potion: return "Potion (item)";
+                case CastLabMove.Bolt: return "Bolt (spell, 1 foe)";
+                case CastLabMove.MassHeal: return "Mass Heal (4 allies)";
                 default: return "Heal (spell on wolf)";
             }
         }

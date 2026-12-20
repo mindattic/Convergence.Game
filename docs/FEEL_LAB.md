@@ -24,7 +24,7 @@ launch flag), so `tools/scenario.py` opens rooms without touching the device's D
 | `lab:empty` | GG-T3348 | The bare frame: a seeded board whose tiles flash on a tap, the dial panel, the readouts. Each new room starts as a copy. |
 | `lab:turn` | GG-T3351 | 3 heroes vs 3 foes under either arm (Today / Momentum): taps and seconds per party turn, latency, the Momentum dials. See [Turn Lab](#turn-lab). |
 | `lab:hit` | GG-T3349 | Hit feel: a hero pair, a fire-weak, an Agile and a plated dummy; buttons fire a pincer, a multi-hit, a weak hit, a resisted hit, a pip strip, a wall break and a kill. See [Hit Lab](#hit-lab). |
-| `lab:cast` | GG-T3633 | The cast cinematic prototype: the board tips back in 3D and the caster and its targets rise as holograms. See [Cast Lab](#cast-lab). |
+| `lab:cast` | GG-T3633, GG-T3688 | The cast cinematic: the board tips back in 3D, the camera flies a shot, and the caster and its targets rise as holograms. See [Cast Lab](#cast-lab). |
 
 Planned: Grid Lab (GG-T3381) and Reveal Lab
 (GG-T3405). To add a room, subclass `LabRoom` and add one line to `LabRooms.Rooms`.
@@ -189,48 +189,78 @@ App EditMode `HitFeelTests` cover the dials' shipped values, their reach and the
 
     python tools/scenario.py lab:cast
 
-A prototype (owner 2026-12-19: "casting tips the board flat, and the affected characters spawn as holographs out of
-their actor tiles"). It is off in battles unless the `cast.cinematic` dial is 1, and every part of it can come out.
+The cast cinematic (owner 2026-12-19: "casting tips the board flat, and the affected characters spawn as holographs out
+of their actor tiles"). Every battle plays it: `cast.cinematic` ships at 1.
 
-- **What plays.** When a skill, spell or item resolves, the whole board tips back in real 3D and rolls a little. The
-  caster and every unit it touched rise out of their tiles as standing holograms. Each hologram is the unit's own
-  portrait, tinted toward the ability's colour, with scanlines, a thin-film band like ShardCrystal's and a bright seam
-  at the rise line. The effect plays on them: a flash, sparkles drifting up each target, motes swirling round the
-  caster and, in the lab, the number. Then the holograms sink and the board tips back. It runs about 1.8 s at the
-  shipped dials, and a tap anywhere skips it.
+- **Kept (owner 2026-12-19).** "yes, keep cinematic its awesom! game changer!": it is a shipped part of casting, no
+  longer a prototype to take out (GG-T3688).
+- **What plays.** When a skill, spell or item resolves, the whole board tips back in real 3D and the camera flies one
+  of the shots below. The caster and every unit it touched rise out of their tiles as standing holograms, the caster
+  first and each target `cast.stagger` later. Each hologram is the unit's own portrait, tinted toward the ability's
+  colour, with scanlines, a thin-film band like ShardCrystal's and a bright seam at the rise line. The effect plays on
+  them: a flash, sparkles drifting up each target, motes swirling round the caster and the cast's number over each
+  target. Then the holograms sink, and the camera and the board ease back to the flat board. It runs about 1.7 s at the
+  shipped dials (0.4 s in, `cast.hold` 0.9 s, 0.4 s out), and a tap anywhere skips it.
+- **Shots (GG-T3688).** Each shot is a camera path (position, look-at, FOV and roll) over the beat, framed on the box
+  round every involved unit's feet and head on the tipped board, so a far target is never small or off screen. The
+  camera's pose is blended from the flat pose (the one that frames the live board exactly) to the shot's path and back
+  with a smoothstep weight, so every shot starts and ends on the flat board with no jump.
+
+  | Shot | Move | Played for |
+  | --- | --- | --- |
+  | Push-in | From over the caster's shoulder, pushing toward the first target. | One foe; an ally sometimes |
+  | Arc | A swing of `cast.orbit` degrees round the action's centre. | The second shot of every shape |
+  | Crane | Climbs from low to high and pulls back over the whole area. | An area or several targets |
+  | Low orbit | Low and slow round the caster. | Self casts, one ally, an item's second shot |
+  | Snap zoom | A quick FOV punch in on the item's user, then a slow drift. | Items |
+  | Dutch tilt | A camera roll of `cast.dutch` degrees added to any shot. | About one cast in three |
+
+  The shot rotates through its shape's list by a hash of the battle seed, the actions taken and the caster, so a
+  replay picks the same shot and one ability does not always look alike. The orbit's direction and the Dutch tilt come
+  from the same hash.
+- **Numbers.** The cast's damage and heal events are already resolved later in the action's event list. The cinematic
+  sums them per target (the caster's own hits and heals on the units it touched, up to the next action, cast, pincer
+  or attack) and shows them over the holograms. Those events then play without their own floating number, so none
+  shows twice; their HP bars, sounds and feed lines still play.
+- **Crowding.** With more than three figures, every target stands at 0.78 of the usual height and the numbers are
+  smaller and alternate rows. The caster stands 1.1 times taller, rises first and draws on top.
+- **Capture.** The cast's marks and its ghost are cleared, then one frame passes for the panel to repaint before the
+  screen is captured, so the tipped board shows no leftover targeting ring.
+- **Length.** With `cast.windup-skip` at 1, a cast that plays the cinematic skips the caster's portrait cut-in, so a
+  cast is not much longer with the cinematic than without it.
 - **How (`App/Battle/CastCinematic.cs`, `Resources/Shaders/CastHologram.shader`).** The board is UI Toolkit, so at the
   end of a frame the screen is captured into a texture (`ScreenCapture.CaptureScreenshotIntoRenderTexture`). The
   board's rectangle of that capture goes on a quad in a small 3D rig far off on layer 27. A perspective camera
   (30 degree FOV) frames the quad exactly where the board sits on screen, so the first frame matches the live board.
-  The quad then rotates about its horizontal axis. Each hologram is a camera-facing billboard whose feet stay on its
-  tile's 3D point on the tipped plane. The camera renders into a screen-sized texture, which one overlay element shows
-  over the whole panel while the real board is hidden. The overlay also holds the numbers and sparkles, placed at the
-  figures' projected points. This tips the whole board, tiles and tokens together, without rebuilding the board in 3D.
-  The cost is that the tipped board is a still picture of the frame before the cast, which is right for a beat that
-  pauses play.
+  The quad then rotates about its horizontal axis. Each hologram is an upright billboard turned to the camera, with its
+  feet on its tile's 3D point on the tipped plane. The camera renders into a screen-sized texture, which one overlay
+  element shows over the whole panel while the real board is hidden. The overlay also holds the numbers and sparkles,
+  placed at the figures' projected points. The last frame is the flat board with no holograms, rendered once before
+  the live board comes back. The tipped board is a still picture of the frame before the cast, which is right for a
+  beat that pauses play.
 - **Pillars.** It plays inside the battle's playback coroutine, like the caster cut-in, so the battle waits on it like
-  any other beat. A tap skips it, and automation (`Tween.Instant`) never sees it. Under Reduce Motion there is no tip
-  and no rise: the holograms fade in flat over their tiles for the beat, then fade out.
-- **The room.** A Cleric, a Red Mage, a Fighter and a wolf face two frogs. The buttons play Heal (the Cleric heals the
-  wolf, +20, the owner's sketch), Fire (the Mage hits both frogs), Rally (a Fighter skill on itself and the wolf) and
-  Potion (an item on the Fighter). A board tap replays the selected cast. The room always plays the cinematic. Its
-  readout says whether battles play it too.
-- **In a battle.** Turn `cast.cinematic` to 1 in any room's dial panel, then play a battle (for example
-  `python tools/scenario.py lab:turn` and Play). Every skill, spell and item then plays it before its usual effect.
-  In battle there is no number on the holograms yet, because the heal and damage numbers come later in the event
-  stream and still play after the board tips back.
-- **Words.** The cinematic shows no words. The room's buttons and readout are dev text, English only, and never ship.
+  any other beat. A tap skips it, and automation (`Tween.Instant`) never sees it. Under Reduce Motion there is no tip,
+  no rise and no camera move: the holograms fade in flat over their tiles for the beat, then fade out.
+- **The room.** A Cleric, a Red Mage, a Fighter and a wolf face two frogs. The first row plays Heal (the Cleric heals
+  the wolf, +20, the owner's sketch), Fire (the Mage hits both frogs), Rally (a Fighter skill on itself and the wolf),
+  Potion (an item on the Fighter), Bolt (the Mage hits one frog) and Mass Heal (the Cleric heals all four heroes). The
+  second row picks the shot (Auto, or one shot forced) and replays the selected cast; Dutch cycles the tilt through
+  auto, on and off. A board tap replays the selected cast. The room always plays the cinematic. Its readout names the
+  shot and says whether battles play it too.
+- **Words.** The cinematic shows no words, only the numbers. The room's buttons and readout are dev text, English only,
+  and never ship.
 
 | Dial | Kind | Range (step) | Shipped | Drives |
 | --- | --- | --- | --- | --- |
-| `cast.cinematic` | Presentation | 0 to 1 (1) | `CastCinematic.Enabled` 0 | 1 plays the cinematic on every skill, spell and item in battle. |
+| `cast.cinematic` | Presentation | 0 to 1 (1) | `CastCinematic.Enabled` 1 | 1 plays the cinematic on every skill, spell and item in battle; 0 turns it off. |
 | `cast.tip` | Presentation | 0 to 80 (1) | `CastCinematic.TipDegrees` 58 | Degrees the board tips back from facing the player. |
-| `cast.hold` | Presentation | 0.2 to 2 (0.05) | `CastCinematic.HoldSeconds` 0.7 | Seconds the effect holds on the holograms before the board tips back. |
-
-**Taking it out.** Delete `App/Battle/CastCinematic.cs`, `App/Dev/Lab/CastLabRoom.cs`,
-`Resources/Shaders/CastHologram.shader` and their `.meta` files. Then remove the one `CastCinematic.On` line in
-`BattleScreen.AbilityAnim` (`App/Battle/BattleScreen.Playback.Spells.cs`), the `["cast"]` line in `LabRooms.Rooms`,
-the three `cast.*` dials in `FeelDials.All`, and this section.
+| `cast.hold` | Presentation | 0.2 to 2 (0.05) | `CastCinematic.HoldSeconds` 0.9 | Seconds the shot holds on the holograms between the camera's move in and its move out. |
+| `cast.shot` | Presentation | 0 to 5 (1) | `CastCinematic.ShotChoice` 0 | 0 picks the shot from the cast's shape; 1 push-in, 2 arc, 3 crane, 4 low orbit, 5 snap zoom forces one. |
+| `cast.zoom` | Presentation | 0.5 to 2 (0.05) | `CastCinematic.ZoomStrength` 1 | How close the shot frames its units: 1 fits them all with a margin, higher is closer. |
+| `cast.orbit` | Presentation | 0 to 90 (1) | `CastCinematic.OrbitDegrees` 40 | Degrees the arc and low orbit swing round the action. |
+| `cast.stagger` | Presentation | 0 to 0.15 (0.01) | `CastCinematic.RiseStagger` 0.07 | Seconds between one hologram's rise and the next (capped at 0.3 s in all). |
+| `cast.dutch` | Presentation | 0 to 20 (1) | `CastCinematic.DutchDegrees` 8 | Degrees of roll on a Dutch-tilted shot; 0 never tilts. |
+| `cast.windup-skip` | Presentation | 0 to 1 (1) | `CastCinematic.WindUpSkip` 1 | 1 skips the caster's portrait cut-in when the cinematic plays; 0 plays both. |
 
 ## Ticking "tuned in lab, owner signed off"
 
