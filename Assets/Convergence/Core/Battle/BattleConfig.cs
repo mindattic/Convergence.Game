@@ -262,7 +262,7 @@ namespace Convergence.Core.Battle
         public static bool EnemyPincerSwapsHeroes = true;
         /// <summary>GG-T306: a wounded, fleeing foe's step score against a corner tile (no pincer axis reaches it).</summary>
         public static float FleeCornerPenalty = 3f;
-        /// <summary>GG-T3680: the same against a fighting foe, above the adjacency pull (2) so a foe beside its target in a
+        /// <summary>GG-T3680: the same against a fighting foe that regenerates (EnemyPlanner.Regenerates, GG-T3684), above the adjacency pull (2) so a foe beside its target in a
         /// corner steps out rather than camp where it cannot be pincered (RESOURCE_REWORK "Stalls after the ceiling").</summary>
         public static float HoldCornerPenalty = 3f;
 

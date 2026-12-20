@@ -345,12 +345,31 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
      greenvalley-01 (186 turns, item 3).
   3. **greenvalley-01 lost on every seed (1-2 a run, 166-494 turns).** The first stage, lost under the cap, new since
      GG-T3680 (two on seed 3 there). Not yet diagnosed: it needs a dump at defeat, not at the cap.
+     **Diagnosed and fixed (GG-T3684): GG-T3680's corner rule caused it.** A dump at defeat (git-archive copy of f60efd57)
+     showed the same shape every time: the 168-197 HP knight stays near full while the 53-64 HP cleric and barbarian die
+     in waves 2-4 (wolves, frogs, gangers and the captain stepping off the corner tiles beside the knight onto edges
+     beside the fragile heroes), then the lone knight, whose bar holds only Shove, is chipped to 0 by one to four foes over
+     100-400 turns. With only `HoldCornerPenalty` 0 the same runs win greenvalley-01 first try (seed 1: 68 turns, seed 3:
+     96). Fix: the hold-corner penalty applies only to a foe that regenerates (`EnemyPlanner.Regenerates`: a TurnEnd Heal
+     trigger such as Regenerate, or gear regen), the one case where camping a corner is an unwinnable stall; a plain foe
+     in a corner is no stall, since chip damage it cannot heal off still ends the fight. The fleeing-foe penalty (GG-T306)
+     is unchanged. Not bot-only: a player's fresh party meets the same spread. Measured steady, difficulty 10:
+     greenvalley-01 seed 1 lost 1-2 before its win -> won first try, seed 3 lost 2 of 3 -> won first try; seed 1 battles 141,
+     0 lost or stalled; seed 3 battles 142 -> 149, swamp-05 gone this run, one bloom-03 stall at 3000 (406 casts; the
+     lone-hero bar loop, filed as its own task).
 
 - **Rule: no foe is immune to Physical and to every other element but one (GG-T3679).** Prepare-or-brute-force: the one element
   is the prepared counter, Physical at a small multiplier is the costly brute force. Ward-Engine (the only foe that broke it)
   now takes Physical x0.25 (was x0), Lightning x1.5 unchanged; its Card says so in plain words. An audit of every class in
   classes.json found no other foe with Physical x0 (the rest only null Poison or have no immunity). `ClassValidator` reports
   the pattern; `ContentValidationTests` covers it.
+- **Rule: an armored snake member takes a quarter of a blow, not 0 (GG-T3682).** Same rule as GG-T3679 for coilers: the tail is
+  the prepared way in, a blow on any other member is the costly brute force. `BattleRunner.Damage` lands an armored member's
+  blow at `BattleConfig.ArmoredDamageShare` x0.25 (floored, at least 1; Feel Lab dial `core.armored-share`, 0 restores
+  immunity); the App reads ARMORED only when nothing landed and draws a landed share grey; the coiler Cards, the glossary,
+  the Arkgrave Naga text and BIBLE 14.2 say so. Rejected: moving the tail out of corners (the body can still wall it in).
+  Measured on 202dc316, BalanceSim seed 3, steady, difficulty 10: run finished in 81 cycles; swamp-05 no longer stalls, won
+  on the first attempt in 120 party turns with no hero down.
 - **Foes and class skills:** foes use their kit only through charge abilities (all Spells) and the
   lob/bury/sabotage/burrow/rune plans, so foe skill casts tally 0. Whether foes should use class skills is the owner's
   call (GG-T3671, unapproved).
@@ -363,13 +382,6 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
 | GG-T3493 full-bar rule (`TurnRules`), the party pool (GG-T1915), `ActionEconomy.SharedBar`, `Ui.PartyManaBar` | off behind `AbilityCurrencyEnabled`, kept |
 | `AbilityCurrencyCost` | kept: it is the power tier P |
 | Bar sources and content (`GrantsMana100s`, `BattleStartAbilityCurrency100s`, casks, `CarriedMana`, Well Rested mana, Dust from mana left) | unread, kept |
-- **Rule: an armored snake member takes a quarter of a blow, not 0 (GG-T3682).** Same rule as GG-T3679 for coilers: the tail is
-  the prepared way in, a blow on any other member is the costly brute force. `BattleRunner.Damage` lands an armored member's
-  blow at `BattleConfig.ArmoredDamageShare` x0.25 (floored, at least 1; Feel Lab dial `core.armored-share`, 0 restores
-  immunity); the App reads ARMORED only when nothing landed and draws a landed share grey; the coiler Cards, the glossary,
-  the Arkgrave Naga text and BIBLE 14.2 say so. Rejected: moving the tail out of corners (the body can still wall it in).
-  Measured on 202dc316, BalanceSim seed 3, steady, difficulty 10: run finished in 81 cycles; swamp-05 no longer stalls, won
-  on the first attempt in 120 party turns with no hero down.
 | `StealsAbilityCurrency` (Steal, Mug, Snatch, Plunder Strike, Shakedown) | GG-T3652: with the bar off a won Luck+Agility roll makes the robbed foe drop a battle pickup on a free tile beside it (`BattleRunner.DropPickup`, shared with kill drops); recharge and `MaxPickups` keep it from farming Life; the bar grant stays for the bar on; HeroBot scores it by the roll's odds |
 | `pk_mana` (bar-only pickup) | kept; never drawn while the bar is off (`DropPickup`'s `Drawable`, GG-T3652), so kills and steals drop only Life, haste and buff pickups |
 | Hero bar abilities that filled or stole the bar (Meditate, Soul Siphon, Overdrive Tap, Aether Pour, the `mana_siphon` passive) | GG-T3653: Meditate heals the monk 20% of max Life (`AbilityDef.HealMaxLifeShare`, `Triggers.FloorScaled` per friend reached); Soul Siphon drops the bar steal for a 4 HP drain (`BaseHeal` on an EnemyOnly spell mends the caster, within the spell restore cap); Overdrive Tap is 12 Lightning plus Silenced, not a bar feed (an ally recharge could loop Life through heal skills); Aether Pour is a plain 15 HP heal; the `mana_siphon` passive is "Life Siphon", 10% Lifesteal on a landed hit (below Vampire's Kiss 15% and the Lifesteal tome 25%), its tome and armor enchant renamed to match; `deathguard_mana_siphon` is "Spellchoke" and `juggernaut_unstoppable_momentum` "Unstoppable Momentum" (bad `{AbilityCurrency}` token replaces). Ids kept for saves. ABILITY_ROSTER codes follow (GG-T3660): `meditate` S1, `fieldeng_overdrive` C10, `ritualist_soul_siphon` C7 |

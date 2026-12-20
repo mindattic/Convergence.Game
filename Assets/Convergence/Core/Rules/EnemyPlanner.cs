@@ -240,6 +240,7 @@ namespace Convergence.Core.Rules
 
             bool wounded = enemy.HpFraction < RetreatThreshold(enemy) && !LoneHero(s);
             bool seeksPincer = enemy.CanPincer && !enemy.IsMultiTile;
+            bool regenerates = !enemy.IsMultiTile && Regenerates(s, enemy);
             var original = enemy.Pos;
             Coord best = enemy.Pos; float bestScore = float.NegativeInfinity;
             foreach (var c in candidates)
@@ -258,9 +259,10 @@ namespace Convergence.Core.Rules
                 // GG-T306: a fleeing foe never holes up in a corner, the one tile no pincer can reach (no axis has two
                 // sides) — a cornered 8-HP phantom outlasted a buff-only party for 3000 actions.
                 if (wounded && !enemy.IsMultiTile && NoPincerAxis(s, c)) score -= BattleConfig.FleeCornerPenalty;
-                // GG-T3680: nor does a fighting one hold such a tile: a regenerating troll camped in a corner out-healed
+                // GG-T3680: nor does a fighting one that regenerates hold such a tile: a troll camped in a corner out-healed
                 // Thorns chip once the party's casts were spent. It steps out, even at the cost of a blow, so it can be pincered.
-                if (!wounded && !enemy.IsMultiTile && NoPincerAxis(s, c)) score -= BattleConfig.HoldCornerPenalty;
+                // GG-T3684: only a regenerating foe; every foe stepping out spread the first stage's foes onto the fragile heroes.
+                if (!wounded && regenerates && NoPincerAxis(s, c)) score -= BattleConfig.HoldCornerPenalty;
                 if (!wounded) score += BrainScore(s, enemy, brain, target, ward, patient);
                 if (!enemy.IsMultiTile && brain != Brain.Berserker && brain != Brain.Bomber && WouldBeFlanked(s, c)) score -= 100f;
                 if (c == original) score -= 0.5f;
@@ -837,6 +839,12 @@ namespace Convergence.Core.Rules
                 }
             return true;
         }
+
+        /// <summary>The unit heals itself at the end of its turns (a TurnEnd Heal trigger such as Regenerate, or gear regen), so
+        /// chip damage it can outlast is no path to the win while no pincer reaches it (GG-T3680, GG-T3684).</summary>
+        public static bool Regenerates(BattleState s, Unit u) =>
+            u.RegenPerTurn > 0 || (s.Content != null && Triggers.Sources(s.Content, u).Exists(a =>
+                a.Trigger.On == TriggerOn.TurnEnd && a.Trigger.Effects.Exists(e => e.Kind == TriggerEffectKind.Heal)));
 
         /// <summary>A board corner, or a nook walls make one: no axis through <paramref name="c"/> has two walkable sides, so
         /// no pincer can reach a one-tile unit standing there.</summary>

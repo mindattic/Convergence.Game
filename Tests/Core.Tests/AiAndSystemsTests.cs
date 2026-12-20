@@ -40,11 +40,27 @@ namespace Convergence.Tests
             var db = Mini();
             // GG-T3680: the wolf in the (0,0) corner beside the knight cannot be pincered there; it gives up the blow and
             // steps to (0,1), where the edge axis can sandwich it.
+            // GG-T3684: only a foe that regenerates; the corner costs it nothing it can outlast otherwise.
+            db.Abilities["regenerate"] = Real.Ability("regenerate");
             var (s, _) = Battle(db, Stage(("wolf", 0, 0)), ("knight", 1, 0), ("cleric", 4, 6));
             var wolf = Enemy(s, "wolf");
+            wolf.Passives.Add("regenerate");
+            Assert.That(EnemyPlanner.Regenerates(s, wolf), Is.True);
             Assert.That(EnemyPlanner.NoPincerAxis(s, wolf.Pos), Is.True);
             Assert.That(EnemyPlanner.NoPincerAxis(s, new Coord(0, 1)), Is.False);
             Assert.That(EnemyPlanner.PlanStep(s, wolf), Is.EqualTo(new Coord(0, 1)));
+        }
+
+        [Test]
+        public void Fighting_enemy_that_does_not_regenerate_holds_a_corner_beside_its_target()
+        {
+            var db = Mini();
+            // GG-T3684: every foe leaving corners spread greenvalley-01's foes onto the cleric and barbarian; a plain wolf
+            // keeps its blow on the knight from the corner.
+            var (s, _) = Battle(db, Stage(("wolf", 0, 0)), ("knight", 1, 0), ("cleric", 4, 6));
+            var wolf = Enemy(s, "wolf");
+            Assert.That(EnemyPlanner.Regenerates(s, wolf), Is.False);
+            Assert.That(EnemyPlanner.PlanStep(s, wolf), Is.EqualTo(wolf.Pos));
         }
 
         [Test]
