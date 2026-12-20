@@ -244,7 +244,8 @@ namespace Convergence.Core.Battle
             Emit(new TrapPlacedEvent { ById = enemy.Id, At = from, TrapId = enemy.Def.Trail });
         }
 
-        /// <summary>Remains whose turn arrives raise their owner on the same tile at half HP (no loot the second time).</summary>
+        /// <summary>Remains whose turn arrives raise their owner on the same tile at half HP, once: the risen foe pays out
+        /// nothing and leaves no remains when it falls again (GG-T3683).</summary>
         private void RiseAgain(Unit remains)
         {
             var def = C.TryClass(remains.RisesAs);
@@ -255,6 +256,7 @@ namespace Convergence.Core.Battle
             if (u == null) return;
             u.Hp = u.HalfMaxHp;
             u.NoLoot = true;
+            u.AlreadyLooted = true; // GG-T3683: it rises once; its second death leaves no remains
             Emit(new RoseAgainEvent { RemainsId = remains.Id, UnitId = u.Id, At = u.Pos });
             Callout("rises-again", u.Id, ("name", Ref(u)));
         }

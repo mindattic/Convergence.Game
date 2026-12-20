@@ -40,11 +40,27 @@ namespace Convergence.Tests
             var db = Mini();
             // GG-T3680: the wolf in the (0,0) corner beside the knight cannot be pincered there; it gives up the blow and
             // steps to (0,1), where the edge axis can sandwich it.
+            // GG-T3684: only a foe that regenerates; the corner costs it nothing it can outlast otherwise.
+            db.Abilities["regenerate"] = Real.Ability("regenerate");
             var (s, _) = Battle(db, Stage(("wolf", 0, 0)), ("knight", 1, 0), ("cleric", 4, 6));
             var wolf = Enemy(s, "wolf");
+            wolf.Passives.Add("regenerate");
+            Assert.That(EnemyPlanner.Regenerates(s, wolf), Is.True);
             Assert.That(EnemyPlanner.NoPincerAxis(s, wolf.Pos), Is.True);
             Assert.That(EnemyPlanner.NoPincerAxis(s, new Coord(0, 1)), Is.False);
             Assert.That(EnemyPlanner.PlanStep(s, wolf), Is.EqualTo(new Coord(0, 1)));
+        }
+
+        [Test]
+        public void Fighting_enemy_that_does_not_regenerate_holds_a_corner_beside_its_target()
+        {
+            var db = Mini();
+            // GG-T3684: every foe leaving corners spread greenvalley-01's foes onto the cleric and barbarian; a plain wolf
+            // keeps its blow on the knight from the corner.
+            var (s, _) = Battle(db, Stage(("wolf", 0, 0)), ("knight", 1, 0), ("cleric", 4, 6));
+            var wolf = Enemy(s, "wolf");
+            Assert.That(EnemyPlanner.Regenerates(s, wolf), Is.False);
+            Assert.That(EnemyPlanner.PlanStep(s, wolf), Is.EqualTo(wolf.Pos));
         }
 
         [Test]
@@ -616,6 +632,27 @@ namespace Convergence.Tests
             Assert.That(risen.Def.Id, Is.EqualTo("wolf"));
             Assert.That(risen.NoLoot, Is.True);
             Assert.That(remains.Alive, Is.False);
+        }
+
+        [Test]
+        public void A_risen_undead_falls_for_good_and_leaves_no_second_remains()
+        {
+            // GG-T3683: a lone hero who kills a skelepede over and over must not face a pile that rises forever.
+            var db = GraveDb();
+            var (s, _) = Battle(db, Stage(("wolf", 3, 3), ("tank", 0, 0)), ("cleric", 2, 3), ("knight", 5, 2));
+            var wolf = Enemy(s, "wolf");
+            wolf.Hp = 0; wolf.OnBoard = false; s.Timeline.RemoveAll(e => e.OwnerId == wolf.Id);
+            var remains = new Unit { Id = s.NextUnitId++, Def = db.Classes["grave"], Team = Team.Enemy, Level = 1, Pos = new Coord(3, 3), W = 1, H = 1, RisesAs = "wolf", RisesLevel = 1 };
+            remains.LevelStats = Formulas.StatsAtLevel(remains.Def, 1); remains.MaxHp = remains.Hp = 10;
+            s.Units.Add(remains);
+            s.Timeline.Add(new TimelineEntry { Id = s.NextEntryId++, Kind = TimelineKind.Turn, OwnerId = remains.Id, Ip = 990 });
+            var rose = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()).OfType<RoseAgainEvent>().Single();
+            var risen = s.UnitById(rose.UnitId);
+            Assert.That(risen.AlreadyLooted, Is.True, "a risen foe has paid out already");
+            risen.Hp = 1;
+            var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "knight").Id, Path = P((5, 3), (4, 3)) });
+            Assert.That(risen.Alive, Is.False);
+            Assert.That(ev.OfType<RemainsLeftEvent>(), Is.Empty, "it rises once, then stays down");
         }
 
         [Test]
