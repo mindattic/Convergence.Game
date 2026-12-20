@@ -296,6 +296,18 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
   3. **Ward-Engine without Lightning** (2: gv-guardian-river-stone, gv-guardian-mana-drawn-wolves, seed 2; GG-T3676).
      Physical, Fire, Ice, Poison, Holy, Dark and Arcane x0, only Lightning x1.5; the heroes had 0-3 casts, so not the
      ceiling. It has no brute-force path, against prepare-or-brute-force. Fix direction: content, Physical x0.25.
+- **Rule: a fighting foe does not camp on a no-pincer tile (GG-T3680).** Chosen over a bot lure (a) because a real player
+  hits the same wall: a foe beside its target on a board corner (or a nook walls make one) cannot be sandwiched, and a
+  player who does not know to step back and lure it out is stuck with chip damage against Regenerate, which BIBLE 22.10
+  forbids and which is no brute-force path. GG-T306 already kept a *fleeing* foe off corners for the same reason; this
+  extends it to every one-tile foe: `EnemyPlanner.PlanStep` scores such a tile `BattleConfig.HoldCornerPenalty` 3 lower
+  (above the 2 adjacency pull), so the foe gives up a blow to step onto an edge tile the party can pincer.
+  `EnemyPlanner.NoPincerAxis(s, c)` (no axis with two walkable sides) replaces the board-only `IsCorner` for both
+  penalties. Rejected: regen that stops after N turns without moving, or a cornered-damage bonus (hidden timers and
+  modifiers the player cannot read); a bot-only lure (the player keeps the stall). Measured on the GG-T3677 dump tree with
+  only this change, seed 3, steady, difficulty 10: stalls 6 -> 0 (cave-07 x2 and cityruins-07 now won at 72-90 turns),
+  battles 155 -> 150, won 149 -> 148; the 3 lone-knight bloom stalls also went, likely because the run took another
+  path, not this rule (GG-T3678 is their fix). Two new losses at greenvalley-01 (160-166 turns, under the cap, not stalls).
 - **Foes and class skills:** foes use their kit only through charge abilities (all Spells) and the
   lob/bury/sabotage/burrow/rune plans, so foe skill casts tally 0. Whether foes should use class skills is the owner's
   call (GG-T3671, unapproved).
