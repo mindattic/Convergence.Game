@@ -282,12 +282,27 @@ namespace Convergence.Tests
             Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.Ready), "the sixth cast is allowed");
             Turn(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = Tank(s).Pos });
             Assert.That(k.AbilityCasts, Is.EqualTo(6));
-            Assert.That(LifeRules.CastsSpent(k), Is.True);
+            Assert.That(LifeRules.CastsSpent(s, k), Is.True);
             k.SkillCharge["bash"] = LifeRules.RechargeTicks(bash);
             Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.OutOfCharges), "charged, but the battle's casts are spent");
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = Tank(s).Pos });
             Assert.That(ev.OfType<AbilityRefusedEvent>().Any(r => r.CasterId == k.Id && r.Reason == "none-left"), Is.True);
             Assert.That(k.AbilityCasts, Is.EqualTo(6), "a refused cast is not counted");
+        }
+
+        [Test]
+        public void A_lone_hero_is_not_held_to_the_cast_ceiling()
+        {
+            BattleConfig.HeroCastsPerBattle = 6;
+            var (s, k, c) = Board();
+            var bash = s.Content.TryAbility("bash");
+            k.AbilityCasts = 6;
+            k.SkillCharge["bash"] = LifeRules.RechargeTicks(bash);
+            Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.OutOfCharges), "two heroes: the ceiling binds");
+            c.Hp = 0;
+            Assert.That(Convergence.Core.Rules.EnemyPlanner.LoneHero(s), Is.True);
+            Assert.That(LifeRules.CastsSpent(s, k), Is.False);
+            Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.Ready), "the last hero standing may keep casting");
         }
 
         [Test]
@@ -308,7 +323,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 10; i++) LifeRules.Spend(tank, s.Content.TryAbility("bash"));
             Assert.That(tank.AbilityCasts, Is.EqualTo(0));
             tank.AbilityCasts = 99;
-            Assert.That(LifeRules.CastsSpent(tank), Is.False);
+            Assert.That(LifeRules.CastsSpent(s, tank), Is.False);
         }
 
         [Test]
@@ -318,7 +333,7 @@ namespace Convergence.Tests
             var (s, k, _) = Board();
             k.AbilityCasts = 50;
             k.SkillCharge["bash"] = LifeRules.RechargeTicks(s.Content.TryAbility("bash"));
-            Assert.That(LifeRules.CastsSpent(k), Is.False);
+            Assert.That(LifeRules.CastsSpent(s, k), Is.False);
             Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.Ready));
         }
 

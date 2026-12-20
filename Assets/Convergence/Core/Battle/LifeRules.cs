@@ -1,5 +1,6 @@
 using System;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
 namespace Convergence.Core.Battle
 {
@@ -70,9 +71,11 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>GG-T3672: has hero <paramref name="u"/> used its <see cref="BattleConfig.HeroCastsPerBattle"/> skills plus
-        /// spells this battle? Never for a foe, and never while the ceiling is 0.</summary>
-        public static bool CastsSpent(Unit u) =>
-            On && u != null && u.IsHero && BattleConfig.HeroCastsPerBattle > 0 && u.AbilityCasts >= BattleConfig.HeroCastsPerBattle;
+        /// spells this battle? Never for a foe, never while the ceiling is 0, and never for the last hero standing: a lone hero
+        /// cannot pincer, so its bar is its only damage and the battle must close (BIBLE 22.10, <see cref="EnemyPlanner.LoneHero"/>; GG-T3678).</summary>
+        public static bool CastsSpent(BattleState s, Unit u) =>
+            On && u != null && u.IsHero && BattleConfig.HeroCastsPerBattle > 0 && u.AbilityCasts >= BattleConfig.HeroCastsPerBattle
+            && !EnemyPlanner.LoneHero(s);
 
         /// <summary>Starts tracking <paramref name="a"/> on <paramref name="u"/> at its start charge (no-op once tracked).</summary>
         public static void Track(Unit u, AbilityDef a)
