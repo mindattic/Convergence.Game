@@ -264,7 +264,7 @@ namespace Convergence.App
         }
 
         /// <summary>One tappable ability row of the actor section: icon, name, then what it runs on under the Life rules
-        /// (GG-T3629): a skill's recharge, a spell's Life cost, or <paramref name="price"/> (an item's stack).</summary>
+        /// (GG-T3629): a skill's recharge, a spell's recharge and Life cost, or <paramref name="price"/> (an item's stack).</summary>
         private void AbilityRow(VisualElement body, Unit u, AbilityDef a, Texture2D icon, string name, string price)
         {
             var row = Ui.El("row", body);
@@ -279,17 +279,22 @@ namespace Convergence.App
             t.style.flexShrink = 1;
             t.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             if (a != null)
-                price = LifeRules.Recharges(a) ? UiText.Get("info/recharge-secs", ("n", LifeRules.RechargeSeconds(a).ToString("0")))
-                    : LifeRules.CostsLife(a) ? UiText.Get("info/life-cost", ("n", LifeRules.LifeCostHp(a, u))) : null;
-            if (price != null)
             {
-                var p = Ui.Text(price, "t-caption dim", row);
-                p.name = "info-ability-price";
-                p.style.marginLeft = Space.S8;
-                p.style.flexShrink = 0;
-                p.style.whiteSpace = WhiteSpace.NoWrap;
+                if (LifeRules.Recharges(a)) PriceCaption(row, UiText.Get("info/recharge-secs", ("n", LifeRules.RechargeSeconds(a).ToString("0"))));
+                if (LifeRules.CostsLife(a)) PriceCaption(row, UiText.Get("info/life-cost", ("n", LifeRules.LifeCostHp(a, u))));
             }
+            else if (price != null) PriceCaption(row, price);
             if (a != null) Ui.TapTip(row, b => InspectCard.Ability(b, a, battle: State));
+        }
+
+        /// <summary>One price caption of an ability row; a spell has two, its recharge and its Life cost (GG-T3670).</summary>
+        private static void PriceCaption(VisualElement row, string price)
+        {
+            var p = Ui.Text(price, "t-caption dim", row);
+            p.name = "info-ability-price";
+            p.style.marginLeft = Space.S8;
+            p.style.flexShrink = 0;
+            p.style.whiteSpace = WhiteSpace.NoWrap;
         }
 
         /// <summary>The actor's elemental weaknesses and resistances: a hero's always, a foe's through the one
