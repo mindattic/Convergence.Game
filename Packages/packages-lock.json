@@ -20,7 +20,9 @@
       "version": "file:../../Unity.Shared/unity/com.mindattic.unity.shared",
       "depth": 0,
       "source": "local",
-      "dependencies": {}
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      }
     },
     "com.unity.burst": {
       "version": "2.0.0",
