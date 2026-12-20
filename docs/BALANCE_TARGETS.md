@@ -139,6 +139,18 @@ minutes against section 4's 2-5. 5 of 30 boss and 10 of 52 other stages still ha
 per-hero cast ceiling of 6 a battle (`core.hero-casts-max`, RESOURCE_REWORK "Spell recharge"), so the cap holds by
 design whatever the length (built in GG-T3672); stage length itself stays a pacing finding.
 
+**After the cast ceiling** (GG-T3672, `core.hero-casts-max` 6, same settings; before is GG-T3667's run):
+
+| Battle | Battles | Seconds | Party skills | Party spells | Per hero | Busiest hero (median / max) | Over the worst-hero cap |
+|---|---|---|---|---|---|---|---|
+| Boss stage | 31 | 169 (154) | 11 (8) | 2 (2) | 2.5 (1.8) | 5 / 6 (5 / 13) | 0 of 31 (5 of 30) |
+| Other campaign stage | 52 | 168 (160) | 10 (9) | 2 (2) | 2.4 (1.8) | 4.5 / 6 (4 / 15) | 0 of 52 (10 of 52) |
+| Road battle (easy) | 70 | 28 (29) | 0 (0) | 0 (0) | 0.0 (0.0) | 0 / 5 (0 / 3) | 6 of 70 (4 of 69) |
+
+No tough battle has a hero over 6, and the per hero median moved to the middle of the 2-4 target. The run won 146 of 153
+battles against 150 of 151: the ceiling diverges the seeded run, so party skills and seconds shift too. Road battles are
+under a 6 ceiling, not their 2 target; the six over 2 are the long ones, as before.
+
 ## 5. Replays to keep level
 
 | Metric | Target | Why |
