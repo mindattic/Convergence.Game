@@ -245,6 +245,7 @@ namespace Convergence.Core.Battle
             var a = s.Content.TryAbility(sl.AbilityId);
             if (a == null) return SlotStatus.Empty;
             if (a.Kind == AbilityKind.Skill && TurnRules.HeroCooldowns(s) && h.Cooldowns.TryGetValue(a.Id, out var cd) && cd > 0) return SlotStatus.Cooldown;
+            if (LifeRules.Recharges(a) && LifeRules.CastsSpent(h)) return SlotStatus.OutOfCharges; // GG-T3672: the battle's cast ceiling
             if (LifeRules.Recharges(a) && !LifeRules.Charged(h, a)) return SlotStatus.Recharging; // GG-T3627: battle-time recharge
             // GG-T413: a move that needs something on the board says so up front, so the bar greys it instead of offering a
             // tap the engine then refuses: a revive with nobody fallen, an Encore with no ally move it could copy.

@@ -738,6 +738,7 @@ namespace Convergence.App
                 }
                 abilityCurrency = LifeRules.CostsLife(a) ? (status == SlotStatus.Ready ? 1f : -1f) : SpellFill(hero, i);
             }
+            if (status == SlotStatus.OutOfCharges) { sweep = 1f; left = 0; } // GG-T3672: the battle's casts are spent, the ring stays full
             Ui.SetAbilitySlot(v, Art.AbilityIcon(a) ?? Art.Orb, sweep, left, silenced: silenced, ready: abilityCurrency >= 1f && !silenced, lifeCost: lifeCost);
             return abilityCurrency >= 0f && abilityCurrency < 1f;
         }

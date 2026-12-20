@@ -61,11 +61,18 @@ namespace Convergence.Core.Battle
         public static float SecondsUntilReady(Unit u, AbilityDef a) =>
             a == null ? 0f : Math.Max(0, RechargeTicks(a) - ChargeTicks(u, a)) / (float)BattleConfig.TicksPerSecond;
 
-        /// <summary>A use empties the charge.</summary>
+        /// <summary>A use empties the charge and, for a hero, counts against its battle's cast ceiling (GG-T3672).</summary>
         public static void Spend(Unit u, AbilityDef a)
         {
-            if (u != null && a != null) u.SkillCharge[a.Id] = 0;
+            if (u == null || a == null) return;
+            u.SkillCharge[a.Id] = 0;
+            if (u.IsHero) u.AbilityCasts++;
         }
+
+        /// <summary>GG-T3672: has hero <paramref name="u"/> used its <see cref="BattleConfig.HeroCastsPerBattle"/> skills plus
+        /// spells this battle? Never for a foe, and never while the ceiling is 0.</summary>
+        public static bool CastsSpent(Unit u) =>
+            On && u != null && u.IsHero && BattleConfig.HeroCastsPerBattle > 0 && u.AbilityCasts >= BattleConfig.HeroCastsPerBattle;
 
         /// <summary>Starts tracking <paramref name="a"/> on <paramref name="u"/> at its start charge (no-op once tracked).</summary>
         public static void Track(Unit u, AbilityDef a)

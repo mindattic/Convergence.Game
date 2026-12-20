@@ -35,6 +35,9 @@ namespace Convergence.Core.Battle
         /// as a skill does. Turn Lab dials <c>core.spell-recharge-*</c>.</summary>
         public static float SpellRechargeBase = 60f;
         public static float SpellRechargePerTier = 30f;
+        /// <summary>GG-T3667: the most skills plus spells one hero may use in a battle under the Life rules; an Echo's copy does
+        /// not count and foes are not capped. 0 turns the ceiling off. Turn Lab dial <c>core.hero-casts-max</c>.</summary>
+        public static int HeroCastsPerBattle = 6;
         /// <summary>Decision 2: a spell's Life cost is <c>SpellLifeBase + SpellLifePerTier x P</c> of its caster's max Life unless its
         /// row sets <see cref="Content.AbilityDef.LifeCost"/>. Turn Lab dials <c>core.spell-life-*</c>.</summary>
         public static float SpellLifeBase = 0.10f;

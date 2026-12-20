@@ -21,11 +21,13 @@ namespace Convergence.Tests
     public class LifeRulesTests
     {
         private bool bar;
+        private int casts;
 
         [SetUp]
         public void RulesOn()
         {
             bar = BattleConfig.AbilityCurrencyEnabled;
+            casts = BattleConfig.HeroCastsPerBattle;
             BattleConfig.AbilityCurrencyEnabled = false;
         }
 
@@ -33,6 +35,7 @@ namespace Convergence.Tests
         public void Restore()
         {
             BattleConfig.AbilityCurrencyEnabled = bar;
+            BattleConfig.HeroCastsPerBattle = casts;
         }
 
         private static ContentDb Db()
@@ -266,6 +269,57 @@ namespace Convergence.Tests
             }
             Assert.That(charged, Is.True, "the record carries skill charges");
             Assert.That(Charges(BattleRecorder.Snapshot(replay)).ToString(), Is.EqualTo(Charges(BattleRecorder.Snapshot(s)).ToString()), "the replay ends where the battle did");
+        }
+
+        [Test]
+        public void A_heros_seventh_cast_of_a_battle_is_refused()
+        {
+            BattleConfig.HeroCastsPerBattle = 6;
+            var (s, k, _) = Board();
+            var bash = s.Content.TryAbility("bash");
+            k.AbilityCasts = 5;
+            k.SkillCharge["bash"] = LifeRules.RechargeTicks(bash);
+            Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.Ready), "the sixth cast is allowed");
+            Turn(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = Tank(s).Pos });
+            Assert.That(k.AbilityCasts, Is.EqualTo(6));
+            Assert.That(LifeRules.CastsSpent(k), Is.True);
+            k.SkillCharge["bash"] = LifeRules.RechargeTicks(bash);
+            Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.OutOfCharges), "charged, but the battle's casts are spent");
+            var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = Tank(s).Pos });
+            Assert.That(ev.OfType<AbilityRefusedEvent>().Any(r => r.CasterId == k.Id && r.Reason == "none-left"), Is.True);
+            Assert.That(k.AbilityCasts, Is.EqualTo(6), "a refused cast is not counted");
+        }
+
+        [Test]
+        public void An_echos_copy_does_not_count_against_the_cast_ceiling()
+        {
+            var (s, k, c) = EchoBoard();
+            Turn(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = c.Pos });
+            Assert.That(k.AbilityCasts, Is.EqualTo(1), "the Encore counts, the Mend it copied does not");
+            Assert.That(c.AbilityCasts, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void Foes_are_not_capped()
+        {
+            BattleConfig.HeroCastsPerBattle = 1;
+            var (s, _, _) = Board();
+            var tank = Tank(s);
+            for (int i = 0; i < 10; i++) LifeRules.Spend(tank, s.Content.TryAbility("bash"));
+            Assert.That(tank.AbilityCasts, Is.EqualTo(0));
+            tank.AbilityCasts = 99;
+            Assert.That(LifeRules.CastsSpent(tank), Is.False);
+        }
+
+        [Test]
+        public void A_cast_ceiling_of_0_is_off()
+        {
+            BattleConfig.HeroCastsPerBattle = 0;
+            var (s, k, _) = Board();
+            k.AbilityCasts = 50;
+            k.SkillCharge["bash"] = LifeRules.RechargeTicks(s.Content.TryAbility("bash"));
+            Assert.That(LifeRules.CastsSpent(k), Is.False);
+            Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.Ready));
         }
 
         /// <summary>Each recorded unit's id and its skill charges (null when it tracks none).</summary>

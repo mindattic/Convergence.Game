@@ -144,6 +144,8 @@ namespace Convergence.App.Dev
                 "Seconds of battle time every spell's recharge starts from (plus the per-tier seconds x its power tier), on top of its Life cost."),
             Core("core.spell-recharge-tier", "Spell recharge: per tier", nameof(BattleConfig.SpellRechargePerTier), 0f, 90f, 5f,
                 "Seconds each power tier (1-3) adds to a spell's recharge."),
+            Core("core.hero-casts-max", "Hero casts a battle", nameof(BattleConfig.HeroCastsPerBattle), 0f, 12f, 1f,
+                "Most skills plus spells one hero may use in a battle (an Echo's copy does not count; foes are not capped). 0 = no ceiling."),
             Core("core.spell-life-base", "Spell Life: base", nameof(BattleConfig.SpellLifeBase), 0f, 0.5f, 0.01f,
                 "Share of the caster's max Life every spell costs (plus the per-tier share x its power tier)."),
             Core("core.spell-life-tier", "Spell Life: per tier", nameof(BattleConfig.SpellLifePerTier), 0f, 0.2f, 0.01f,

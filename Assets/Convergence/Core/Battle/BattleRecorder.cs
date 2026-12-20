@@ -214,6 +214,7 @@ namespace Convergence.Core.Battle
                     ["buffs"] = new JArray(u.Buffs.Select(b => new JObject { ["id"] = b.Def.Id, ["remaining"] = b.Remaining })),
                 };
                 if (u.SkillCharge.Count > 0) o["skillCharge"] = JObject.FromObject(new SortedDictionary<string, int>(u.SkillCharge)); // GG-T3646: recharge held, in ticks
+                if (u.AbilityCasts > 0) o["abilityCasts"] = u.AbilityCasts; // GG-T3672: against the battle's cast ceiling
                 if (u.IsHero)
                 {
                     o["role"] = u.Def.Role;
