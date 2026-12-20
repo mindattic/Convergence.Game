@@ -280,6 +280,22 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
   the battle (b) is a hidden timer the player cannot read; shortening stages (c) is real but separate pacing work and
   does not make casts bounded by design. This reverses the GG-T3670 rejection of a cast cap: the recharge alone cannot
   cap a battle whose length varies 4x. Built in GG-T3672.
+- **Stalls after the ceiling diagnosed (GG-T3677).** A scratch BalanceSim with a dump at the action cap (who is alive,
+  HP, resistances, buffs, bar, `AbilityCasts`, and the last 60 actions' blows and heals), seed 1-4, steady, difficulty
+  10, on 006714e4: 13 stalls in 4 runs; the pre-93394dba copy (GG-T3674 `old.tsv`) has none but the ward_engine one.
+  Three kinds, none a healer foe or an unreachable foe:
+  1. **Lone hero, casts spent** (8 of 13: bloom-01/02/03/07/09, lanternroad-05, seeds 1-4; the GG-T3674 bloom and
+     lanternroad-05 rows match). The last hero standing (always the knight, `AbilityCasts` 6) cannot pincer, so its bar
+     was its only damage (BIBLE §22.10 "No endless stalemates", `EnemyPlanner.LoneHero`). With the ceiling it Shields
+     every turn while its hit-taken Life out-heals the foes' 2-4 damage blows: neither side can finish. The ceiling broke
+     GG-T123's rule. Fix direction: the ceiling does not bind a lone hero (a stall breaker, not a top-up loop).
+  2. **Cornered regenerating foe, casts spent** (3: cave-07 x2, cityruins-07, seed 3). A mountain troll or ceramic
+     knight on a corner tile cannot be flanked; it regenerates 4-7 a turn against Thorns chip, the damage-dealers are at
+     6 casts and the healer's bar holds no damage. A player steps back to lure it out; the bot does not (a bot gap
+     uncovered by the ceiling).
+  3. **Ward-Engine without Lightning** (2: gv-guardian-river-stone, gv-guardian-mana-drawn-wolves, seed 2; GG-T3676).
+     Physical, Fire, Ice, Poison, Holy, Dark and Arcane x0, only Lightning x1.5; the heroes had 0-3 casts, so not the
+     ceiling. It has no brute-force path, against prepare-or-brute-force. Fix direction: content, Physical x0.25.
 - **Foes and class skills:** foes use their kit only through charge abilities (all Spells) and the
   lob/bury/sabotage/burrow/rune plans, so foe skill casts tally 0. Whether foes should use class skills is the owner's
   call (GG-T3671, unapproved).
