@@ -445,14 +445,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:61c0a3e0e0437aa8098acd015e14c24bdaeac2c9af985dbefac5630c14ee6d67",
+      "hash": "sha256:18502eb71a3406e17a1c16c9d9fb89966c60c7d4ced2c7f2d06461afad716c38",
       "about": [
         "class-arkgravenaga"
       ],
       "speakers": [],
       "payload": {
         "short": "A serpent-woman whose coils run on and on behind her, every scale crusted with bog-iron.",
-        "long": "Her armored body blocks the swamp paths. Only the end of her tail can be cut, and she guards it."
+        "long": "Her armored body blocks the swamp paths. Her coils barely feel a blow; the end of her tail is where she bleeds, and she guards it."
       }
     },
     "class:ashfelltyrant": {

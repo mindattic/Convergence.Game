@@ -3127,7 +3127,7 @@ Added 2026-10-11 (owner: "a tank should be able to taunt enemies"). While any he
 
 **Traps** (`BattleState.Traps`, `traps.json`) — **Amended 2026-10-09:** visible tiles armed by a trap-layer; triggered by a **hero** entering the tile in any way — stepping, being displaced by a slide, being shoved by a boss, or teleporting — once, then removed (damage is environmental; buff applied). Enemies never trigger traps. Trap tiles are excluded from Teleport, Revive and spawn.
 
-**Segmented snake** — a class with `SnakeSegments` n grows n body segments on free adjacent tiles at spawn (`GrowSnake`, preferring up/left/right/down); each segment has half the head's MaxHP, no timeline icon and no plan, and follows the head's vacated trail front-to-back (`FollowSnake`). **Tail-first:** any member is **armored** (damage set to 0, "Armored!") while a later chain member lives. Chain members are immovable to drags. Segments award XP but no coins or kills.
+**Segmented snake** — a class with `SnakeSegments` n grows n body segments on free adjacent tiles at spawn (`GrowSnake`, preferring up/left/right/down); each segment has half the head's MaxHP, no timeline icon and no plan, and follows the head's vacated trail front-to-back (`FollowSnake`). **Tail-first:** any member is **armored** while a later chain member lives: a blow on it lands at `BattleConfig.ArmoredDamageShare` **x0.25** (floored, at least 1; Feel Lab dial `core.armored-share`, 0 = immune and the float reads "ARMORED"), its number drawn grey with the "Armored!" note (GG-T3682, prepare-or-brute-force: a tail cornered or walled in by its own coils, where no pincer reaches, is still a costly fight, never a stalemate, §22.10). Chain members are immovable to drags. Segments award XP but no coins or kills.
 
 ### 14.3 AI hooks
 
@@ -4266,7 +4266,7 @@ persistentDataPath/Profiles/
 
 ## 18. Glossary
 
-The L0 [§9 Glossary](#GG-§9) is canonical; additional terms: **Armored** (snake member taking 0 while a later member lives) · **Escape** (Smoke Bomb exit; wounds kept) · **Control return** (end of an action: hero buffs/cooldowns and enemy Frozen tick) · **Interrupt outcomes** (*Clutch* → resolve now, *Shrug* → no delay, *Stagger* → delay accumulates, *Cancel* → delay ≥ cast time, the spell's mana lost) · **Passive** (always-on class ability: Double Attack, Counter Attack) · **Sentient** (an enemy with a society or that plans ahead — may be a pincer attacker; heroes always; replaced Humanoid 2026-11-06, GG-T289) · **Coins** (gold picked up in battle, banked on victory) · **Materials** (crafting inputs) · targeting axes **Shape / Mode / Filter** ([§5](#5-targeting)).
+The L0 [§9 Glossary](#GG-§9) is canonical; additional terms: **Armored** (snake member taking x0.25 of a blow while a later member lives, GG-T3682) · **Escape** (Smoke Bomb exit; wounds kept) · **Control return** (end of an action: hero buffs/cooldowns and enemy Frozen tick) · **Interrupt outcomes** (*Clutch* → resolve now, *Shrug* → no delay, *Stagger* → delay accumulates, *Cancel* → delay ≥ cast time, the spell's mana lost) · **Passive** (always-on class ability: Double Attack, Counter Attack) · **Sentient** (an enemy with a society or that plans ahead — may be a pincer attacker; heroes always; replaced Humanoid 2026-11-06, GG-T289) · **Coins** (gold picked up in battle, banked on victory) · **Materials** (crafting inputs) · targeting axes **Shape / Mode / Filter** ([§5](#5-targeting)).
 
 ---
 

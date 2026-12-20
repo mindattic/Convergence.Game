@@ -193,11 +193,41 @@ namespace Convergence.Tests
             Assert.That(segs.Count, Is.EqualTo(3));
             Assert.That(BattleEngine.IsArmored(s, head), Is.True);
             Assert.That(BattleEngine.IsArmored(s, segs.Last()), Is.False);
+            Assert.That(BattleConfig.ArmoredDamageShare, Is.GreaterThan(0f), "armored is a share of the blow, not immunity (GG-T3682)");
             var headBefore = head.Pos;
             s.TurnEntryOf(head.Id).Ip = BattleConfig.BarLength - 1;
             BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
             if (head.Pos != headBefore) Assert.That(segs[0].Pos, Is.EqualTo(headBefore));
             AssertInvariants(s);
+        }
+
+        /// <summary>GG-T3682: a blow on an armored snake member lands at <see cref="BattleConfig.ArmoredDamageShare"/> (x0.25,
+        /// floored, at least 1), noted "armored"; at 0 it lands nothing.</summary>
+        [Test]
+        public void An_armored_snake_member_takes_a_quarter_of_the_blow()
+        {
+            int HeadHit(float share)
+            {
+                float was = BattleConfig.ArmoredDamageShare;
+                BattleConfig.ArmoredDamageShare = share;
+                try
+                {
+                    var db = Mini();
+                    db.Classes["naga"] = new ClassDef { Id = "naga", Name = "Naga", Team = Team.Enemy, BaseStats = new Stats { Strength = 5, Vitality = 40, Speed = 1, Agility = 1 }, SnakeSegments = 1, MoveRange = 0 };
+                    var (s, _) = Battle(db, Stage(("naga", 2, 3)), ("knight", 1, 3), ("cleric", 3, 5));
+                    var head = s.Units.First(u => u.Def.Id == "naga" && u.SnakeIndex == 0);
+                    Assert.That(BattleEngine.IsArmored(s, head), Is.True);
+                    var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 4), (3, 3)) });
+                    var hit = ev.OfType<DamagedEvent>().First(d => d.TargetId == head.Id && d.SourceId == Hero(s, "knight").Id);
+                    if (share < 1f) Assert.That(hit.NoteId, Is.EqualTo("armored"));
+                    return hit.Amount;
+                }
+                finally { BattleConfig.ArmoredDamageShare = was; }
+            }
+            int full = HeadHit(1f);
+            Assert.That(full, Is.GreaterThan(0));
+            Assert.That(HeadHit(0.25f), Is.EqualTo(Triggers.FloorScaled(full, 0.25f)));
+            Assert.That(HeadHit(0f), Is.EqualTo(0));
         }
 
         [Test]

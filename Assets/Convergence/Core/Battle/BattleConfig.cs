@@ -52,6 +52,9 @@ namespace Convergence.Core.Battle
         public static float PassiveChargeLifeDivisor = 400f;
         /// <summary>GG-T3654: share of a hero's max Life a foe's siphon draws into itself per orb it would have taken from the bar.</summary>
         public static float SiphonLifeShare = 0.10f;
+        /// <summary>GG-T3682 (§14.2): share of a blow an armored snake member takes while a later member lives (0 = immune).
+        /// Turn Lab dial <c>core.armored-share</c>.</summary>
+        public static float ArmoredDamageShare = 0.25f;
         /// <summary>Decision 5: share of max Life Focus draws, never raising Life past <see cref="FocusLifeCeiling"/> of max.
         /// Turn Lab dials <c>core.focus-life</c>, <c>core.focus-ceiling</c>.</summary>
         public static float FocusLifeShare = 0.05f;

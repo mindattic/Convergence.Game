@@ -231,7 +231,9 @@ namespace Convergence.App
             // physical sound comes from the same resolve; a magic weapon's elemental strike draws its Burst in the hit's
             // element. Spells, other elemental hits and damage-over-time ticks keep their element's burst.
             string note = d.NoteId != null ? UiText.Get("note/" + d.NoteId) : d.Note; // GG-T3193
-            bool armored = d.NoteId == "armored";
+            // GG-T3682: an armored member's blow reads ARMORED only when it took nothing; a share that landed shows its number in grey.
+            bool armored = d.NoteId == "armored" && d.Amount <= 0;
+            bool glanced = d.NoteId == "armored" && d.Amount > 0;
             var hit = d.SourceId >= 0 ? ResolveHit(src, d.NoteId ?? d.Note) : default; // GG-T3330: hit-fx notes are keyed by note id
             // GG-T3539: an extra strike draws one stroke of the attacker's profile, whatever the weapon's count. With the drawn
             // hits off (WeaponHitFx, GG-T3492) Fx is null and it plays the one red slash every physical hit plays.
@@ -265,7 +267,7 @@ namespace Convergence.App
             string text = armored ? UiText.Get("combat/armored") : (crit ? $"{d.Amount}!" : d.Amount.ToString());
             // GG-T495: an elemental hit names its element under Colorblind palette, since its burst says it only in colour.
             if (Colorblind && !armored && d.Type != DamageType.Physical) text += " " + d.Type;
-            var color = armored ? Palette.Vfx.Armored : crit ? Palette.Vfx.Crit : t.IsHero ? Palette.Vfx.HeroHurt : Palette.White;
+            var color = armored || glanced ? Palette.Vfx.Armored : crit ? Palette.Vfx.Crit : t.IsHero ? Palette.Vfx.HeroHurt : Palette.White;
             if (tallying && d.SourceId >= 0 && !armored) AddToTally(t, at, d.Amount, crit, note, d.Effectiveness, d.Overkill);
             else
             {

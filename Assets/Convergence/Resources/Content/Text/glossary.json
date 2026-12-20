@@ -822,14 +822,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4396aa569fd3686b07a527f611a8977a7aa876dbeca90a890f75355e3b66950b",
+      "hash": "sha256:205eca9c601981ec2bb2207eb59e2d69d6f11f91449ca5a92f57cd36b40158f6",
       "about": [
         "concept-coiler"
       ],
       "speakers": [],
       "payload": {
         "term": "Coiler",
-        "definition": "Moves like a snake: its armored body trails behind its head and blocks the way. Only the last piece of its body can be hurt, so cut it down from the tail."
+        "definition": "Moves like a snake: its armored body trails behind its head and blocks the way. Only the last piece of its body takes a full blow; the rest take a quarter, so cut it down from the tail."
       }
     },
     "glossary:combo": {

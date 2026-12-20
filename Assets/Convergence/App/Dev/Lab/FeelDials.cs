@@ -158,6 +158,8 @@ namespace Convergence.App.Dev
                 "Most Life a spell returns to its own party, as a share of what it cost (1 = never more than it cost)."),
             Core("core.passive-life", "Passive Life divisor", nameof(BattleConfig.PassiveChargeLifeDivisor), 50f, 2000f, 10f,
                 "A passive's mana charge of N heals N / this of max Life."),
+            Core("core.armored-share", "Armored share", nameof(BattleConfig.ArmoredDamageShare), 0f, 1f, 0.05f,
+                "Share of a blow an armored coiler segment takes while a later segment lives (0 = no harm at all)."),
             Core("core.focus-life", "Focus Life", nameof(BattleConfig.FocusLifeShare), 0f, 0.25f, 0.01f,
                 "Share of max Life Focus draws."),
             Core("core.focus-ceiling", "Focus ceiling", nameof(BattleConfig.FocusLifeCeiling), 0f, 1f, 0.05f,

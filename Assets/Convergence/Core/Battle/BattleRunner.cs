@@ -703,7 +703,12 @@ namespace Convergence.Core.Battle
             if (amplifierMult != 1f && hit != HitKind.Miss && amount > 0 && source != null && source.Team == Team.Hero && target.Team != Team.Hero)
                 amount = Math.Max(1, (int)Math.Round(amount * amplifierMult));
             // GG-T3330: noteId names a ui:note/<id> line (player text from Prose); note stays for content names.
-            if (hit != HitKind.Miss && amount > 0 && IsArmored(target)) { amount = 0; note = null; noteId = "armored"; }
+            if (hit != HitKind.Miss && amount > 0 && IsArmored(target))
+            {
+                // GG-T3682: an armored member takes a share of the blow, so a tail no pincer can reach is still a brute-force fight.
+                amount = BattleConfig.ArmoredDamageShare <= 0f ? 0 : Triggers.FloorScaled(amount, BattleConfig.ArmoredDamageShare);
+                note = null; noteId = "armored";
+            }
             // Always ReductionMultiplier passives (GG-T296): Tough Hide's physical blows land at 70%, on heroes too now.
             if (hit != HitKind.Miss && amount > 0)
             {

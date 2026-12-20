@@ -29792,7 +29792,7 @@
       "Sentient",
       "Boss"
     ],
-    "Card": "Segmented [coiler]: 5 armored body segments trail it and block the way; only its tail can be hurt, so cut it down from the end.",
+    "Card": "Segmented [coiler]: 5 armored body segments trail it and block the way; a blow on any of them lands for a quarter while its tail lives, so cut it down from the end.",
     "Portrait": "naga",
     "ArtSource": "Naga00",
     "Thumbnail": {
@@ -29922,7 +29922,7 @@
     "Tags": [
       "Boss"
     ],
-    "Card": "Segmented [coiler]: 6 armored body segments trail it and block the way; only its tail can be hurt, so cut it down from the end.",
+    "Card": "Segmented [coiler]: 6 armored body segments trail it and block the way; a blow on any of them lands for a quarter while its tail lives, so cut it down from the end.",
     "Portrait": "sand-maw",
     "ArtSource": "SandMaw",
     "Thumbnail": {
@@ -30180,7 +30180,7 @@
       "Boss",
       "IceAffinity"
     ],
-    "Card": "Segmented [coiler]: 6 armored body segments trail it and block the way; only its tail can be hurt, so cut it down from the end.",
+    "Card": "Segmented [coiler]: 6 armored body segments trail it and block the way; a blow on any of them lands for a quarter while its tail lives, so cut it down from the end.",
     "Portrait": "skelepede",
     "ArtSource": "Skelepede00",
     "Thumbnail": {
