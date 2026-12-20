@@ -25,6 +25,7 @@ launch flag), so `tools/scenario.py` opens rooms without touching the device's D
 | `lab:turn` | GG-T3351 | 3 heroes vs 3 foes under either arm (Today / Momentum): taps and seconds per party turn, latency, the Momentum dials. See [Turn Lab](#turn-lab). |
 | `lab:hit` | GG-T3349 | Hit feel: a hero pair, a fire-weak, an Agile and a plated dummy; buttons fire a pincer, a multi-hit, a weak hit, a resisted hit, a pip strip, a wall break and a kill. See [Hit Lab](#hit-lab). |
 | `lab:cast` | GG-T3633, GG-T3688 | The cast cinematic: the board tips back in 3D, the camera flies a shot, and the caster and its targets rise as holograms. See [Cast Lab](#cast-lab). |
+| `lab:prop` | GG-T3690 | The cast props: every low-poly prop spins on its own tile; buttons play each motion with the picked one. See [Prop Lab](#prop-lab). |
 
 Planned: Grid Lab (GG-T3381) and Reveal Lab
 (GG-T3405). To add a room, subclass `LabRoom` and add one line to `LabRooms.Rooms`.
@@ -261,6 +262,55 @@ of their actor tiles"). Every battle plays it: `cast.cinematic` ships at 1.
 | `cast.stagger` | Presentation | 0 to 0.15 (0.01) | `CastCinematic.RiseStagger` 0.07 | Seconds between one hologram's rise and the next (capped at 0.3 s in all). |
 | `cast.dutch` | Presentation | 0 to 20 (1) | `CastCinematic.DutchDegrees` 8 | Degrees of roll on a Dutch-tilted shot; 0 never tilts. |
 | `cast.windup-skip` | Presentation | 0 to 1 (1) | `CastCinematic.WindUpSkip` 1 | 1 skips the caster's portrait cut-in when the cinematic plays; 0 plays both. |
+
+## Prop Lab
+
+    python tools/scenario.py lab:prop
+
+Low-poly props for the cast cinematic (owner 2026-12-19: "now that it has some 3d elements might needs some simple low
+poly models for daggers and shurikens and clouds and stuff like that to augment the effect of the ability"). They are
+built for the cinematic to call; the per-ability cinematic spec (GG-T3689) names which prop and motion each ability uses.
+
+- **Props (`App/Battle/Cinematic/CastProps.cs`).** Every mesh is built in code, with no imported models: flat-shaded,
+  about 12 to 200 triangles, centred on its bounds, its longest side a set size in board tiles (a tile is 1 unit; a
+  dagger is 0.6, a sword 0.95, a cloud 0.9). A blade or shaft points up +Y and a flat prop faces -Z. Vertex colours
+  give each prop its own dark and light parts (a darker grip, a brighter potion), and the material gives the tint.
+  `CastProps.Build(id)` makes a new mesh, `Shared(id)` keeps one per id, `Spawn(id, parent, material, layer, tile)`
+  makes the object and `NewMaterial(tint)` its material. `CastProps.Ids` lists them all: `dagger`, `sword`,
+  `shuriken`, `arrow`, `axe`, `hammer`, `spear`, `cloud`, `flame`, `bolt`, `ice`, `rock`, `leaf`, `droplet`, `wave`,
+  `orb`, `shield`, `potion`, `star`, `sparkle`, `skull`, `feather`, `note`, `chain`, `gear`.
+- **Material (`Resources/Shaders/CastProp.shader`).** One unlit URP pass in the CastHologram look: the tint times the
+  vertex colour, lit by a light fixed to the camera's upper left on the face normal (taken from screen derivatives, so
+  every facet reads whatever the mesh's winding), a fresnel rim of `prop.rim`, CastHologram's scanlines and flicker,
+  a `_Flash` wash and an `_Alpha` fade. It depth-tests against other props, so a prop hides its own far side.
+- **Motions (`App/Battle/Cinematic/PropMotion.cs`).** `PropMotion.Evaluate` gives a prop's pose from its share of the
+  run, the from and to points, its place in a volley and a seed. It is a pure function, so a replay plays alike;
+  `Run` plays it on the tween clock and jumps to the end under `Tween.Instant`. Distances are in tiles times a `tile`
+  size, so a motion reads alike in this room and in the cinematic's rig.
+
+  | Motion | What it does |
+  | --- | --- |
+  | `fly-to` | From to to on an arc `prop.arc` tiles high, spinning end over end; fades as it lands. |
+  | `orbit` | Circles to at from's distance, a volley spaced round the ring. |
+  | `rain` | Falls onto to from above (from, or 3 tiles over to), a volley scattered and staggered. |
+  | `burst` | Flies outward from from, as far as to, a volley spread round it. |
+  | `hover-bob` | Glides from from to to and bobs there, turning slowly. |
+  | `rise` | Rises from from (or a tile under to) to to, growing in and fading out. |
+  | `slam` | Lifts high over to and tips back, then drops onto to and squashes. |
+
+- **The room.** A 5 x 5 grid of every prop, each spinning on its own tile in a tint of its own, rendered by a small
+  rig far off on layer 27 into a texture over the board. A tap on a tile picks that prop. Each motion button plays the
+  motion with the picked prop on a tilted stage, over and over, so the dials can be turned while it plays (a volley
+  motion flies several). Grid goes back. The readout names the prop, its triangle count and size, the motion and the
+  dials. Dev text, English only, never shipped. A `prop.scale` change shows on the grid after Reset.
+
+| Dial | Kind | Range (step) | Shipped | Drives |
+| --- | --- | --- | --- | --- |
+| `prop.scale` | Presentation | 0.25 to 3 (0.05) | `CastProps.PropScale` 1 | Scale on every prop's size. |
+| `prop.rim` | Presentation | 0 to 3 (0.05) | `CastProps.RimStrength` 1 | Strength of a prop's fresnel rim; 0 is none. |
+| `prop.spin` | Presentation | 0 to 1800 (30) | `PropMotion.SpinDegrees` 720 | Degrees a second a spinning prop turns. |
+| `prop.fly` | Presentation | 0.1 to 3 (0.05) | `PropMotion.FlySeconds` 0.6 | Seconds a motion runs when the cast names no time. |
+| `prop.arc` | Presentation | 0 to 3 (0.05) | `PropMotion.ArcTiles` 0.6 | Tiles a fly-to arcs up at its middle. |
 
 ## Ticking "tuned in lab, owner signed off"
 

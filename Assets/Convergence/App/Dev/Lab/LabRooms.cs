@@ -58,6 +58,7 @@ namespace Convergence.App.Dev
                 ["hit"] = () => new HitLabRoom(), // GG-T3349
                 ["turn"] = () => new TurnLabRoom(), // GG-T3351
                 ["cast"] = () => new CastLabRoom(), // GG-T3633
+                ["prop"] = () => new PropLabRoom(), // GG-T3690
             };
 
         public static bool Allowed => DevOptions.Available && (DevOptions.Enabled || ScenarioMode.Active);

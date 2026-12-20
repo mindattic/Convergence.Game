@@ -170,6 +170,17 @@ namespace Convergence.App.Dev
                 "Seconds a Momentum gain takes to fill into the bar's readout."),
             Presentation("momentum.segment-drain", "Segment drain", "MomentumTiming.SegmentDrainSeconds", MomentumTiming.SegmentDrainSeconds, 0.05f, 1.5f, 0.05f,
                 "Seconds a Momentum spend takes to drain out of the bar's readout."),
+            // GG-T3690: the cast props (lab:prop) and their motions.
+            Presentation(CastProps.ScaleDial, "Prop scale", "CastProps.PropScale", CastProps.PropScale, 0.25f, 3f, 0.05f,
+                "Scale on every cast prop's size (a dagger is 0.6 of a tile at 1)."),
+            Presentation(CastProps.RimDial, "Prop rim", "CastProps.RimStrength", CastProps.RimStrength, 0f, 3f, 0.05f,
+                "Strength of a cast prop's glowing edge (its fresnel rim). 0 = none."),
+            Presentation(PropMotion.SpinDial, "Prop spin", "PropMotion.SpinDegrees", PropMotion.SpinDegrees, 0f, 1800f, 30f,
+                "Degrees a second a spinning cast prop turns (a thrown dagger end over end; orbit, hover and rise turn slower)."),
+            Presentation(PropMotion.FlyDial, "Prop fly time", "PropMotion.FlySeconds", PropMotion.FlySeconds, 0.1f, 3f, 0.05f,
+                "Seconds a cast prop's motion runs when the cast names no time of its own."),
+            Presentation(PropMotion.ArcDial, "Prop arc", "PropMotion.ArcTiles", PropMotion.ArcTiles, 0f, 3f, 0.05f,
+                "Tiles a thrown cast prop (fly-to) arcs up at the middle of its flight."),
             // GG-T3349: the Hit Lab's dials (lab:hit). Hit-stop extras sit on top of the tier's and the profile's own stop.
             HitStop(HitFeelKind.Normal, "Hit-stop: normal", "HitFeel.NormalStopMs", "a plain blow"),
             HitStop(HitFeelKind.Weak, "Hit-stop: weak", "HitFeel.WeakStopMs", "a blow the target is weak to"),
