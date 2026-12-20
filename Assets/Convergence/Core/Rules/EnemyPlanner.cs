@@ -257,7 +257,10 @@ namespace Convergence.Core.Rules
                 if (!wounded && enemy.IsAdjacentTo(target)) score += 2f;
                 // GG-T306: a fleeing foe never holes up in a corner, the one tile no pincer can reach (no axis has two
                 // sides) — a cornered 8-HP phantom outlasted a buff-only party for 3000 actions.
-                if (wounded && !enemy.IsMultiTile && IsCorner(c)) score -= BattleConfig.FleeCornerPenalty;
+                if (wounded && !enemy.IsMultiTile && NoPincerAxis(s, c)) score -= BattleConfig.FleeCornerPenalty;
+                // GG-T3680: nor does a fighting one hold such a tile: a regenerating troll camped in a corner out-healed
+                // Thorns chip once the party's casts were spent. It steps out, even at the cost of a blow, so it can be pincered.
+                if (!wounded && !enemy.IsMultiTile && NoPincerAxis(s, c)) score -= BattleConfig.HoldCornerPenalty;
                 if (!wounded) score += BrainScore(s, enemy, brain, target, ward, patient);
                 if (!enemy.IsMultiTile && brain != Brain.Berserker && brain != Brain.Bomber && WouldBeFlanked(s, c)) score -= 100f;
                 if (c == original) score -= 0.5f;
@@ -835,8 +838,10 @@ namespace Convergence.Core.Rules
             return true;
         }
 
-        private static bool IsCorner(Coord c) =>
-            (c.X == 0 || c.X == BattleConfig.Cols - 1) && (c.Y == 0 || c.Y == BattleConfig.Rows - 1);
+        /// <summary>A board corner, or a nook walls make one: no axis through <paramref name="c"/> has two walkable sides, so
+        /// no pincer can reach a one-tile unit standing there.</summary>
+        public static bool NoPincerAxis(BattleState s, Coord c) =>
+            !(s.Walkable(c + Coord.Left) && s.Walkable(c + Coord.Right)) && !(s.Walkable(c + Coord.Up) && s.Walkable(c + Coord.Down));
 
         private static bool WouldBeFlanked(BattleState s, Coord loc)
         {

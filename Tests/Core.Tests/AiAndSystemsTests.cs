@@ -35,6 +35,19 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Fighting_enemy_steps_out_of_a_corner_beside_its_target()
+        {
+            var db = Mini();
+            // GG-T3680: the wolf in the (0,0) corner beside the knight cannot be pincered there; it gives up the blow and
+            // steps to (0,1), where the edge axis can sandwich it.
+            var (s, _) = Battle(db, Stage(("wolf", 0, 0)), ("knight", 1, 0), ("cleric", 4, 6));
+            var wolf = Enemy(s, "wolf");
+            Assert.That(EnemyPlanner.NoPincerAxis(s, wolf.Pos), Is.True);
+            Assert.That(EnemyPlanner.NoPincerAxis(s, new Coord(0, 1)), Is.False);
+            Assert.That(EnemyPlanner.PlanStep(s, wolf), Is.EqualTo(new Coord(0, 1)));
+        }
+
+        [Test]
         public void Sentient_enemy_seeks_a_pincer_on_a_hero()
         {
             var db = Mini();
