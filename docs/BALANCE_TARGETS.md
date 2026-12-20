@@ -116,6 +116,22 @@ Skills sit near decision 1's arithmetic; spells are the overshoot: the busiest h
 heals, so Life alone does not cap them. Tuning (the `core.recharge-*` and `core.spell-life-*` Feel Lab dials, LifeRules) and
 the spell spam fix follow in GG-T3622's split tasks.
 
+**After the spell recharge** (GG-T3668, GG-T3670: spells recharge 60 + 30 x P s on top of their Life cost; same settings,
+dials otherwise unchanged; the stuck bloom-06 dropped from the before run, none stuck after; the run took fewer road
+battles, 57 against 67):
+
+| Battle | Battles | Seconds | Party skills | Party spells | Per hero | Busiest hero (median / max) | Over the worst-hero cap |
+|---|---|---|---|---|---|---|---|
+| Boss stage | 30 | 153 | 8.5 | 2 | 2.0 | 4 / 15 | 7 of 30 (before 26) |
+| Other campaign stage | 50 | 153 | 7 | 2 | 1.7 | 4 / 18 | 8 of 50 (before 45) |
+| Road battle (easy) | 57 | 25 | 0 | 0 | 0.0 | 0 / 4 | 3 of 57 (before 41) |
+
+Spells fell from 13-15 a tough battle to 2, and the per hero median is inside the targets (tough 1.7-2.0, at the low edge;
+easy 0). Every tough battle over the cap of 6 is a long one: 196-879 s, ten of them over 350 s (cave-05 879 s, busiest
+hero 15; bloom-09 505 s, 18), and their busiest hero is a skill user, because recharge is per second. Raising the recharge
+dials would push the median under 2, so the dials stay; the lever left is those stages' length (GG-T3667). The three
+road battles over 2 are the long ones too (`gv-defend-farm-tithe` 94 s, `gv-wildboss-barrow-king` 102 s, `gv-defend-bridge-town` 145 s).
+
 ## 5. Replays to keep level
 
 | Metric | Target | Why |
