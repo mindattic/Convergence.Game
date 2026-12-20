@@ -88,12 +88,22 @@ namespace Convergence.App
             return Show(anchor, build, true);
         }
 
+        private static bool placeBelow;
+
+        /// <summary>GG-T3694: opens the card below <paramref name="anchor"/> and keeps it until <see cref="Hide"/>: no press closes
+        /// it, and it never takes one (the board stays pickable). For a tip that lives as long as a mode, such as an armed cast.</summary>
+        public static bool Pin(VisualElement anchor, Func<VisualElement, bool> build)
+        {
+            if (anchor == null || anchor.panel == null) return false;
+            return Show(anchor, build, false, true);
+        }
+
         /// <summary>Opens the card at <paramref name="anchor"/> now. Returns false if <paramref name="build"/> had nothing.</summary>
         public static bool Show(VisualElement anchor, Func<VisualElement, bool> build) => Show(anchor, build, false);
 
         /// <summary><paramref name="sticky"/>: the card stays after release and the next press anywhere closes it (a
         /// tapped glossary term, GG-T300); otherwise it is a hold card, gone on release.</summary>
-        private static bool Show(VisualElement anchor, Func<VisualElement, bool> build, bool sticky)
+        private static bool Show(VisualElement anchor, Func<VisualElement, bool> build, bool sticky, bool pinned = false)
         {
             var app = GameApp.I;
             var layer = app?.Overlay;
@@ -113,11 +123,13 @@ namespace Convergence.App
             layer.Add(c);
             card = c;
             shownFor = anchor;
+            placeBelow = pinned;
             c.RegisterCallback<GeometryChangedEvent>(Place);
 
             // A release anywhere closes it, even if the finger drifted off the held element.
             globalRoot = anchor.panel?.visualTree;
-            if (globalRoot != null && !sticky)
+            if (pinned) { }
+            else if (globalRoot != null && !sticky)
             {
                 globalUp = _ => Hide();
                 globalRoot.RegisterCallback(globalUp, TrickleDown.TrickleDown);
@@ -162,7 +174,7 @@ namespace Convergence.App
             float safeBottom = layer.resolvedStyle.height - (screens?.resolvedStyle.bottom ?? 0f) - Space.S16;
             float left = Mathf.Clamp(a.center.x - w / 2f, Space.S32, Mathf.Max(Space.S32, layer.resolvedStyle.width - Space.S32 - w));
             // Above the finger when it fits (the finger hides what is under it), else below.
-            float top = a.yMin - h - Space.S16;
+            float top = placeBelow ? a.yMax + Space.S16 : a.yMin - h - Space.S16;
             if (top < safeTop) top = a.yMax + Space.S16;
             top = Mathf.Clamp(top, safeTop, Mathf.Max(safeTop, safeBottom - h));
             c.style.left = left;

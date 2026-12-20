@@ -382,13 +382,13 @@ namespace Convergence.App
             return a != null && InspectCard.Ability(body, a, state: SlotState(hero, slot, a), battle: State);
         }
 
-        /// <summary>GG-T3691: pins the armed ability's tip over its cell until the cast resolves or is cancelled; it never takes a
-        /// touch, so sliding goes on beneath it.</summary>
+        /// <summary>GG-T3691, GG-T3694: pins the armed ability's tip under its cell (over the timeline, clear of the board) until the
+        /// cast resolves, is cancelled or another slot is armed; presses do not close it and it never takes one.</summary>
         private void ShowSlotTip(int slot)
         {
             var cell = SlotCell(slot);
             if (cell == null) return;
-            slotTipUp = InspectCard.Tap(cell, body => BuildSlotTip(body, slot));
+            slotTipUp = InspectCard.Pin(cell, body => BuildSlotTip(body, slot));
         }
 
         private void HideSlotTip()
