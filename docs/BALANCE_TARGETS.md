@@ -132,6 +132,13 @@ hero 15; bloom-09 505 s, 18), and their busiest hero is a skill user, because re
 dials would push the median under 2, so the dials stay; the lever left is those stages' length (GG-T3667). The three
 road battles over 2 are the long ones too (`gv-defend-farm-tithe` 94 s, `gv-wildboss-barrow-king` 102 s, `gv-defend-bridge-town` 145 s).
 
+**Why the long battles are long** (GG-T3667, same settings; the tally now writes party `turns` and `kills`): the clock is
+game time that follows turns, so these are long for a player, not a slow bot. Tough battles median 58-62 turns (2.5-2.8
+clock s a turn, about 3 turns a kill); the long ones 87-193 turns (3-4.3 s a turn, 6-9 turns a kill), 9-19 modelled
+minutes against section 4's 2-5. 5 of 30 boss and 10 of 52 other stages still had a hero over 6 (busiest 13 and 15). The fix is a
+per-hero cast ceiling of 6 a battle (`core.hero-casts-max`, RESOURCE_REWORK "Spell recharge"), so the cap holds by
+design whatever the length (built in GG-T3672); stage length itself stays a pacing finding.
+
 ## 5. Replays to keep level
 
 | Metric | Target | Why |

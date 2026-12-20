@@ -6,12 +6,12 @@ using Convergence.Core.Content;
 
 namespace Convergence.BalanceSim
 {
-    /// <summary>GG-T3622: counts one battle's skill and spell casts per unit for the ability cast budget (BALANCE_TARGETS
+    /// <summary>GG-T3622: counts one battle's skill and spell casts per unit, with its party turns and kills (GG-T3667: is a long battle long in turns, or only on the clock?), for the ability cast budget (BALANCE_TARGETS
     /// §4.4). A skill cast is its charge emptying (<see cref="Unit.SkillCharge"/> only grows between uses, so any drop is a
     /// use); a spell cast is its Life price (<see cref="DamagedEvent"/> noted <c>life-price</c>). Heroes and foes alike.</summary>
     public sealed class CastTally
     {
-        public const string Header = "stage\troad\tboss\tvictory\tseconds\theroes\theroSkills\theroSpells\tmaxHeroCasts\tfoeSkills\tfoeSpells\ttopSpell";
+        public const string Header = "stage\troad\tboss\tvictory\tseconds\tturns\tkills\theroes\theroSkills\theroSpells\tmaxHeroCasts\tfoeSkills\tfoeSpells\ttopSpell";
 
         readonly Dictionary<int, Dictionary<string, int>> charge = new Dictionary<int, Dictionary<string, int>>();
         readonly Dictionary<int, int> skills = new Dictionary<int, int>(), spells = new Dictionary<int, int>();
@@ -51,7 +51,7 @@ namespace Convergence.BalanceSim
             bool boss = s.Units.Any(u => !u.IsHero && u.Def != null && u.IsBossLike);
             var line = string.Join("\t", stageId, road ? 1 : 0, boss ? 1 : 0, s.Phase == BattlePhase.Victory ? 1 : 0,
                 (s.Clock / (double)BattleConfig.TicksPerSecond).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture),
-                heroes.Count, Sum(skills, true), Sum(spells, true), maxHero, Sum(skills, false), Sum(spells, false),
+                s.Results.PartyTurns, s.Results.Kills.Values.Sum(), heroes.Count, Sum(skills, true), Sum(spells, true), maxHero, Sum(skills, false), Sum(spells, false),
                 spellNames.Count == 0 ? "-" : spellNames.OrderByDescending(kv => kv.Value).Select(kv => kv.Key + ":" + kv.Value).First());
             File.AppendAllText(path, line + "\n");
         }
