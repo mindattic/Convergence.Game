@@ -132,6 +132,24 @@ namespace Convergence.Core.Battle
         public static int PassiveLife(Unit u, float amount) =>
             u == null || !(amount > 0f) ? 0 : Math.Max(1, (int)Math.Round(u.MaxHp * (double)amount / BattleConfig.PassiveChargeLifeDivisor));
 
+        /// <summary>The share of max Life <paramref name="points"/> of charge are worth, for the text that states it.</summary>
+        public static float ChargeShare(float points) => Math.Max(0f, points) / BattleConfig.PassiveChargeLifeDivisor;
+
+        /// <summary>The points an <see cref="SupportEffect.AbilityCurrency"/> support of <paramref name="magnitude"/> gives.</summary>
+        public static int SupportPoints(float magnitude) => Math.Max(1, (int)Math.Round(magnitude * BattleConfig.SupportAbilityCurrencyFactor));
+
+        /// <summary>GG-T3722: does an earned charge of this reason pay its hero Life? Not a pincer (<see cref="StrikeLife"/>) or
+        /// Focus (<see cref="FocusLife"/>), which pay Life their own way, and not a skill's strike or idle regen, which nothing caps.</summary>
+        public static bool ChargePaysLife(string reason)
+        {
+            switch (reason)
+            {
+                case "kill": case "critical": case "clutch": case "amplifier": case "shard combo": case "shard trickle": case "support":
+                case TurnRules.StaggerReason: return true;
+                default: return false;
+            }
+        }
+
         /// <summary>GG-T3654: Life a foe's siphon of <paramref name="orbs"/> draws from <paramref name="u"/>
         /// (<see cref="BattleConfig.SiphonLifeShare"/> of max per orb, at least 1).</summary>
         public static int SiphonLife(Unit u, int orbs) =>

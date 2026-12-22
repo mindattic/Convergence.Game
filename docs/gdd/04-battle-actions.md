@@ -129,14 +129,20 @@ stops at 1 Life.
 | Being hit and surviving | `floor(LifeOnHitTaken 0.10 x Life lost)` | only blows with an attacker, not burns or blasts |
 | FOCUS | `FocusLifeShare` 5% of max Life, to each living hero | never raises Life above `FocusLifeCeiling` 50% |
 | Passive "charge" effects of N points | N / `PassiveChargeLifeDivisor` (400) of max Life: 10 points = 2.5% | the trigger's own event |
+| Battle charges: kill 15, crit 10, foe cast staggered 10, Clutch 20, Power Amplifier 30, Shard Combo 50 (a supporter in it 15, a magic shard x2), a charging support | N / 400 of max Life, to the hero who earned it; a support's goes to the attacker it backs | `LifeChargeCap` 30 points, 7.5% of max Life, per hero per action |
+| Battle-start gear (robes, 4-piece sets) | 25% of the wearer's max Life per 100 points | once, as the battle starts |
 | Heal skills, heal spells, drains | the ability's numbers | recharge, casts per battle |
-| Items | the item's `BaseHealing` | uses left |
+| Items | the item's `BaseHealing`, or a share of max Life (`HealMaxLifeShare`) | uses left |
 | Heart Tonic pickup | 25% of max Life | the pickup |
 | Regen gear and statuses | fixed Life | per party turn, or per second |
 
 **A spell moves Life and never makes it.** All the Life returned to the caster's side while the spell resolves is capped
 at what it cost (`SpellRestoreShare` 1.0). Healing magic passes the caster's Life to an ally. Later ticks of a Regen
-status are outside the cap.
+status are outside the cap. A charge earned while a spell resolves (its crit, its kill) is inside it.
+
+**A good action is a breath, not a refill.** The charge cap is per hero and per action, so a chain of kills, crits and
+Combos gives a hero at most 7.5% (plus the 2% of the blow), and only a hero who is hurt. A pincer's own charge, a skill's
+strike and idle time pay nothing: only finite or earned moments do.
 
 Foes follow the same rules: they recharge, pay Life to cast and regain it the same ways. A foe's siphon draws
 `SiphonLifeShare` 10% of a hero's max Life per orb into itself and never takes the last point.
@@ -223,8 +229,8 @@ nothing to repeat, or too little Life, nothing is copied.
 - An item's damage and healing are its own numbers. No caster stat scales them.
 - A revive needs a fallen hero and a free tile. The Smoke Bomb ends the battle as an escape. A Tent cannot be used in
   battle.
-- Switched off with the team bar: Second Wind, Rally Draught and Greater Rally Draught only fill that bar, so using one
-  does nothing.
+- Second Wind heals its user 50% of max Life. Rally Draught heals every ally 20%, Greater Rally Draught 40%. They scale
+  with the hero, where a potion heals a fixed amount on one ally.
 
 Full list: [item catalogue](catalog/items.md).
 
@@ -417,9 +423,9 @@ battle. Records: [passive catalogue](catalog/passives.md).
 | Purify | removes the attacker's debuffs |
 | Steady Nerves | Steadfast |
 | Shield Ally | Ward |
-| Aura Well | switched off with the team bar: it has no effect |
+| Aura Well | 2.5% of max Life |
 
-The class support action that grants points (`SupportEffect.AbilityCurrency`) is switched off the same way. Class
+The class support action that grants points (`SupportEffect.AbilityCurrency`) heals the attacker the same way. Class
 support actions are [chapter 3](03-battle-board.md).
 
 ## Clutch, combo and other bonuses
@@ -428,8 +434,8 @@ support actions are [chapter 3](03-battle-board.md).
 
 A "Clutch!" is a flash and a callout for a great moment, at most one per action: a cast forced through a hit; a crit
 while Blinded; a kill by a hero at 15% Life or less; the blow that clears a wave; two or more pincers from one move; a
-shove that kills with a hole or hazard; delaying a foe charge with 0.5 s or less left; surviving by Resolve. It pays no
-Life or damage.
+shove that kills with a hole or hazard; delaying a foe charge with 0.5 s or less left; surviving by Resolve. It pays its
+hero 20 points of charge, 5% of max Life ([What restores Life](#what-restores-life)), and no damage.
 
 **Clutch plays** pay experience at battle end, at most 3 a battle and each once: a kill while an ally is under 10% Life;
 winning with one hero standing out of two or more; a critical hit on the last foe; blocking a blow from full Life to
@@ -453,7 +459,7 @@ A, S, SS, SSS start at 10, 30, 60, 100, 150, 220 and 300.
 
 After a party turn with none on the board, one may appear on a free tile: chance `0.12 + 0.003 x party Luck`, at most
 45%. It holds 1 charge, up to 3 with luck. A hero pincer attacker beside it amplifies the whole chain: every hero blow on
-a foe does x1.5, and one charge is used.
+a foe does x1.5, and one charge is used. The attacker beside it heals 7.5% of max Life.
 
 ### Bonds and Trust
 
@@ -580,6 +586,9 @@ penetration 0.25, offence floor 0.20, Evasion 0.2 per Agility and 0.1 per Luck (
 | `SupportMaxCritBonus` / `SupportMaxSupportedCritPercent` | 0.5 / 75 |
 | `PassiveMaxExtraStrikes` / `PassiveMaxAccuracy` / `PassiveMaxSunderPips` | 2 / 40 / 3 |
 | `SupportAbilityCurrencyFactor` | 0.5 |
+| `LifeChargeCap` | 30 |
+| `KillCharge`, `CritCharge`, `ClutchCharge`, `StaggerCharge`, `AmplifierCharge` | 15, 10, 20, 10, 30 |
+| `ShardComboAbilityCurrency` / `ShardSupporterAbilityCurrency` / magic factor | 50 / 15 / 2 |
 | `PincerDamagePerCohesionTier` | 0.03 |
 | `BondedReachTier` / `BondedReachBonus` | 3 / 1 |
 | `BondedSupportTier` / `BondedSupportBonus` | 4 / 0.10 |
@@ -656,11 +665,10 @@ These are read only with `AbilityCurrencyEnabled` true, or fill a bar nothing sp
 | `AbilityCostsWholeBar`, `AbilityCurrencyCostSkill` / `Spell` / `Item` | true, 0 / 0 / 0 |
 | `PincerChargePerHp` / `ChargeFullnessDamping` / `MinPincerCharge` | 105 / 0.7 / 2 |
 | `ChargeParticipantPenalty` / `ChargeChainBonus` (the latter also raises kill XP in a chain) | 0.5 / 0.25 |
-| `KillCharge`, `StrikeCharge`, `CritCharge`, `ClutchCharge`, `StaggerCharge`, `AmplifierCharge` | 15, 5, 10, 20, 10, 30 |
+| `StrikeCharge` | 5 |
 | `WeakHitCharge` / `AbilityCurrencyKillCharge` | 50 / 15 |
 | `AbilityCurrencyPincerChargeScale` / `GuardChargeScale` | 1 / 1 |
 | `RegenCharge` / `RegenIntervalSeconds` | 10 / 5 |
 | `ForfeitTurnForAbilityCurrencyChargePerSecond` / `MaxCharge` | 10 / 40 |
 | `SecondsPerTimeBankAbilityCurrency100` / `MaxTimeBankAbilityCurrency100s` / any-hero cap | 1.25 / 3 / 1 |
-| `ShardComboAbilityCurrency` / `ShardSupporterAbilityCurrency` / magic factor | 50 / 15 / 2 |
 | `HeroTimelineTurnSeconds` (retired turn mode) | 4 |

@@ -1838,7 +1838,7 @@ A faceless figure in a deep black hood and long layered black robes hung with be
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
 | 1 | Festering Mark `hexweaver_festeringmark` | Spell | 2 | 120 s | 20% | Brands the target with a hex sigil that festers into a spreading poison. |
-| 3 | Soul Siphon `ritualist_soul_siphon` | Spell | 2 | 120 s | 20% | Draw the soul out of any foe in sight: 4 Dark damage, and the ritualist heals as much as it drains. |
+| 3 | Soul Siphon `ritualist_soul_siphon` | Spell | 2 | 120 s | 20% | Draw the soul out of any foe in sight: 4 Dark damage, and the ritualist heals 4 HP. |
 | 6 | Binding Circle `ritualist_binding_circle` | Spell | 2 | 120 s | 20% | Draw a binding circle round a tile: 4 Dark damage to every foe in the diamond around it and Silenced. |
 | 11 | Curse of Fate `hexweaver_curseoffate` | Spell | 3 | 150 s | 25% | Unleashes a burst of dark fate magic for 14 dmg, doubled against any foe already marked by your curses, and spreads the hex to anything it leaves alive. |
 

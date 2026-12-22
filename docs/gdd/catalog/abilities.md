@@ -2443,7 +2443,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Soul Siphon `ritualist_soul_siphon`
 
-> Draw the soul out of any foe in sight: 4 Dark damage, and the ritualist heals as much as it drains.
+> Draw the soul out of any foe in sight: 4 Dark damage, and the ritualist heals 4 HP.
 
 - **Owner:** Ritualist (Lv 3)
 - **Kind:** Spell

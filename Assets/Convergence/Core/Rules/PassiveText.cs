@@ -19,7 +19,10 @@ namespace Convergence.Core.Rules
         public static string Name(ContentDb c, string id) => U(c, PassiveDef.NameId(id));
 
         /// <summary>What it counters, for the chip's tap-tip ("Answers Agile foes that dodge, ...").</summary>
-        public static string Tip(ContentDb c, string id) => U(c, PassiveDef.TipId(id));
+        public static string Tip(ContentDb c, string id) => U(c, Ruled(PassiveDef.TipId(id), c?.TryPassive(id)?.Support?.Effect));
+
+        /// <summary>GG-T3722: a team bar passive's line in Life terms ("-life") while the bar is off; any other line as it is.</summary>
+        private static string Ruled(string line, SupportEffect? e) => e == SupportEffect.AbilityCurrency && LifeRules.On ? line + "-life" : line;
 
         /// <summary>The rule sentence: the effect's template with its amount and status filled in ("Gives the attacker
         /// [Steadfast] before it strikes."). The status is a [term] when the glossary has it.</summary>
@@ -27,7 +30,7 @@ namespace Convergence.Core.Rules
         {
             if (p?.Support == null) return "";
             var d = p.Support;
-            return U(c, PassiveDef.RuleId(d.Effect), ("n", Amount(d.Effect, d.Magnitude)), ("buff", BuffTerm(c, d.Buff)));
+            return U(c, Ruled(PassiveDef.RuleId(d.Effect), d.Effect), ("n", Amount(d.Effect, d.Magnitude)), ("buff", BuffTerm(c, d.Buff)));
         }
 
         /// <summary>The float a landing passive shows ("Cheer! +15 Hit"), <paramref name="amount"/> being the lent
@@ -36,7 +39,7 @@ namespace Convergence.Core.Rules
         {
             var p = c?.TryPassive(id);
             var e = p?.Support?.Effect ?? SupportEffect.Buff;
-            return U(c, PassiveDef.ShortId(p?.Id ?? id), ("n", Amount(e, amount)));
+            return U(c, Ruled(PassiveDef.ShortId(p?.Id ?? id), e), ("n", Amount(e, amount)));
         }
 
         /// <summary>The chip's card text: the rule sentence, then what it counters.</summary>
@@ -82,13 +85,15 @@ namespace Convergence.Core.Rules
             c?.Passives.Find(p => p?.Support != null && p.Support.Effect == e);
 
         /// <summary>{n} for an effect: a strike's power as a whole percent (0.5 -> 50), the bar charge after
-        /// <see cref="BattleConfig.SupportAbilityCurrencyFactor"/> (20 -> 10), otherwise the magnitude rounded.</summary>
+        /// <see cref="BattleConfig.SupportAbilityCurrencyFactor"/> (20 -> 10; under the Life rules the share of max Life it heals, "2.5%"), otherwise the magnitude rounded.</summary>
         public static string Amount(SupportEffect e, float magnitude)
         {
             switch (e)
             {
                 case SupportEffect.ExtraStrike: return Int(magnitude * 100f);
-                case SupportEffect.AbilityCurrency: return Math.Max(1, (int)Math.Round(magnitude * BattleConfig.SupportAbilityCurrencyFactor)).ToString(CultureInfo.InvariantCulture);
+                case SupportEffect.AbilityCurrency:
+                    int points = LifeRules.SupportPoints(magnitude);
+                    return LifeRules.On ? RulesText.Pct1(LifeRules.ChargeShare(points)) : points.ToString(CultureInfo.InvariantCulture);
                 default: return Int(magnitude);
             }
         }

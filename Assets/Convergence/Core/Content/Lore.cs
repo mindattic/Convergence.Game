@@ -73,6 +73,7 @@ namespace Convergence.Core.Content
         }
 
         public const string AbilityCurrency = "AbilityCurrency";
+        public const string Life = "Life";
         public const string ForfeitTurnForAbilityCurrency = "ForfeitTurnForAbilityCurrency";
 
         /// <summary>Wraps a content reader so every file it returns comes back filled (<see cref="ContentLoader.Load"/>).</summary>

@@ -375,13 +375,36 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
   call (GG-T3671, unapproved).
 
 
+## Battle charges pay Life (GG-T3722)
+
+- **One rule, one place.** `BattleRunner.EarnAbilityCurrency` hands every earned charge to `ChargeLife` while the bar is off: N points
+  heal the hero who earned them N/400 of max Life (`PassiveChargeLifeDivisor`), the rule passives already follow. Kill 15 = 3.75%,
+  crit 10 and stagger 10 = 2.5%, Clutch 20 = 5%, Power Amplifier 30 = 7.5%, Shard Combo 50 (trickle 15, magic x2). A stagger's
+  goes to the hero who landed the blow. The Life shows as the normal heal float.
+- **Supports** (`SupportEffect.AbilityCurrency`: Machinist, Red Mage, Ritualist, Tinkerer, `aura_well`, the cleric-redmage Duo) heal
+  the attacker they back, at `SupportAbilityCurrencyFactor` 0.5 of their magnitude: 2.5% to 7.5%.
+- **The cap.** `LifeChargeCap` 30 points: one hero turns at most 7.5% of max Life of charges into Life per action (Feel Lab
+  `core.life-charge-cap`), however long the chain. *Why per hero and action:* it bounds a run of small charges without a hidden
+  battle-long counter, it fits the largest ordinary charge (the amplifier, the Duo), and a foe's turn comes between actions. Points that
+  reach a hero at full Life are not counted. A Shard Combo alone meets the cap.
+- **Not paid:** the pincer's charge (`LifeOnStrike` is its Life), Focus (`FocusLifeShare`), a skill's strike and idle regen (nothing finite
+  bounds them), weak hits (bar-only rule). Charges earned while a spell resolves stay inside its restore cap.
+- **Battle-start gear** (`BattleStartAbilityCurrency100s`) heals its wearer 25% of max Life per 100 points as the battle starts: Mage Robes
+  50%, Wizard Robe 75%, Cogwright and Hagbound sets 25%, Wispweave 50%. Wounds carry between battles, so this is the robe's use; at full
+  Life it does nothing.
+- **Draughts** (decision 10.3): Second Wind heals its user 50% of max Life (its 200 points by the rule); Rally Draught and Greater Rally
+  Draught heal every ally 20% and 40% (300 and 600 points shared by a party of four, rounded). *Why:* a rally is for the party, and a share of max Life sets them
+  apart from potions, which heal a fixed amount on any one ally. `ItemDef.HealMaxLifeShare` and `HealsParty` hold the numbers.
+- **Bar abilities re-checked** (GG-T3649): each already does what its name says. Only Soul Siphon's text was wrong ("heals as much as it
+  drains"); it now gives the number, 4 HP.
+
 ## Obsolete or switched off
 
 | Thing | Now |
 |---|---|
 | GG-T3493 full-bar rule (`TurnRules`), the party pool (GG-T1915), `ActionEconomy.SharedBar`, `Ui.PartyManaBar` | off behind `AbilityCurrencyEnabled`, kept |
 | `AbilityCurrencyCost` | kept: it is the power tier P |
-| Bar sources and content (`GrantsMana100s`, `BattleStartAbilityCurrency100s`, casks, `CarriedMana`, Well Rested mana, Dust from mana left) | unread, kept |
+| Bar sources and content (casks, `CarriedMana`, Well Rested mana, Dust from mana left) | unread, kept |
 | `StealsAbilityCurrency` (Steal, Mug, Snatch, Plunder Strike, Shakedown) | GG-T3652: with the bar off a won Luck+Agility roll makes the robbed foe drop a battle pickup on a free tile beside it (`BattleRunner.DropPickup`, shared with kill drops); recharge and `MaxPickups` keep it from farming Life; the bar grant stays for the bar on; HeroBot scores it by the roll's odds |
 | `pk_mana` (bar-only pickup) | kept; never drawn while the bar is off (`DropPickup`'s `Drawable`, GG-T3652), so kills and steals drop only Life, haste and buff pickups |
 | Hero bar abilities that filled or stole the bar (Meditate, Soul Siphon, Overdrive Tap, Aether Pour, the `mana_siphon` passive) | GG-T3653: Meditate heals the monk 20% of max Life (`AbilityDef.HealMaxLifeShare`, `Triggers.FloorScaled` per friend reached); Soul Siphon drops the bar steal for a 4 HP drain (`BaseHeal` on an EnemyOnly spell mends the caster, within the spell restore cap); Overdrive Tap is 12 Lightning plus Silenced, not a bar feed (an ally recharge could loop Life through heal skills); Aether Pour is a plain 15 HP heal; the `mana_siphon` passive is "Life Siphon", 10% Lifesteal on a landed hit (below Vampire's Kiss 15% and the Lifesteal tome 25%), its tome and armor enchant renamed to match; `deathguard_mana_siphon` is "Spellchoke" and `juggernaut_unstoppable_momentum` "Unstoppable Momentum" (bad `{AbilityCurrency}` token replaces). Ids kept for saves. ABILITY_ROSTER codes follow (GG-T3660): `meditate` S1, `fieldeng_overdrive` C10, `ritualist_soul_siphon` C7 |

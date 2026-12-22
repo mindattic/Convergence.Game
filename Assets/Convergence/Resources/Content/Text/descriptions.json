@@ -5747,12 +5747,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d7a6e21ccea02244b71d8c0630ff6732aa6a4fbbb78ba4217fb634a64ff87e6d",
+      "hash": "sha256:da2363398a2ef199306c7150f7a5f844e0d0ffb0bd24158653a205e725c875f0",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Votive Flame",
-        "short": "The Cleric and the Red Mage, bonded to the full: a prayer kindles the Red Mage's focus, and the {AbilityCurrency} meter fills twice as fast as from either alone."
+        "short": "The Cleric and the Red Mage, bonded to the full: a prayer kindles the Red Mage's focus, and the attacker they back heals twice the {Life} the Red Mage alone would give."
       }
     },
     "duo:cleric-sage": {
@@ -6452,13 +6452,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a6a51b744dbbf174e39603a9f993ef0c527884bfc05079cf6ba4a9e21b34f273",
+      "hash": "sha256:a1bb17d938c4a720112cad22d63e7c34c1088b3baa6402a76d043d27b7e6e749",
       "about": [
         "item-eq-armor-mage"
       ],
       "speakers": [],
       "payload": {
-        "short": "Enchanted robes that channel magical energy."
+        "short": "Enchanted robes that hold a little Aura. A wounded wearer draws on it as each battle starts, and heals 50% of max {Life}."
       }
     },
     "item:eq_armor_mage_plus1": {
@@ -6542,13 +6542,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0429a7dbc8d8e1acd994e8d1af11479a4dddadc626a6cfe04a47c150022a9c0c",
+      "hash": "sha256:ce1fca74d4525da3e08924bdd14660b9676a8f9af1b330d19e72bbf807534798",
       "about": [
         "item-eq-armor-wizard"
       ],
       "speakers": [],
       "payload": {
-        "short": "Master's vestments humming with stored Aura — the party starts the fight with {AbilityCurrency} in its bar."
+        "short": "Master's vestments humming with stored Aura. A wounded wearer draws on it as each battle starts, and heals 75% of max {Life}."
       }
     },
     "item:eq_axe_hellforged": {
@@ -24092,13 +24092,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:56a5997823160731329d19725629bed4f88db718c5b8fb69e0b9554aff64b63c",
+      "hash": "sha256:682a8b020065981019568f15f089c27033bd373c46f5e9ab9355dbded6d43de8",
       "about": [
         "item-ether"
       ],
       "speakers": [],
       "payload": {
-        "short": "Restores a little {AbilityCurrency} to the party bar."
+        "short": "Passed hand to hand down the line: every ally heals 20% of max {Life}."
       }
     },
     "item:eye_drops": {
@@ -24273,13 +24273,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:965114b95b412401c5344ab087437ed93b0f1ec26d8b0eca64d67cfbfcf9e3a7",
+      "hash": "sha256:1b9e603b44981e7a888b107ba5ac38c15fce4aebf4a219a5dd0cc6261e88e489",
       "about": [
         "item-hi-ether"
       ],
       "speakers": [],
       "payload": {
-        "short": "Restores a lot of {AbilityCurrency} to the party bar."
+        "short": "A stronger pour, passed hand to hand: every ally heals 40% of max {Life}."
       }
     },
     "item:hi_potion": {
@@ -24318,13 +24318,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6c4583b508eae6006f0de612b62af6475285d7fd3de3fad61de2c9e04b993fd5",
+      "hash": "sha256:1ccc55406d3b683cb6455daa7e87f071a0aefece9a73c7776843101cf9894be3",
       "about": [
         "item-mana-potion-basic"
       ],
       "speakers": [],
       "payload": {
-        "short": "Restores a small amount of {AbilityCurrency}."
+        "short": "One deep breath and a hard swallow: the hero who drinks it heals 50% of max {Life}."
       }
     },
     "item:mat_aetherite_dust": {
@@ -24588,13 +24588,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2828d9f61a85fecd9122d4c9ec16c04f774e759e698a7e859f93dfc73eb7b219",
+      "hash": "sha256:4bc6a8e45ee1a496b7677caba4647c7684be613c048507e655002255afaf2004",
       "about": [
         "item-mat-diamond"
       ],
       "speakers": [],
       "payload": {
-        "short": "Aura made stable: Aura Dust refined into a crystal that holds its Aura instead of dissipating. It pays for a random summon at the circle or a lucky craft at the forge."
+        "short": "Aura made stable: Aura Dust refined into a crystal that holds its Aura instead of dissipating. It pays for a random summon at the circle, an instant Stamina refill, or a lucky craft at the forge."
       }
     },
     "item:mat_dragon_scale": {
@@ -30276,11 +30276,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6d6bfe91e346d1ac5bd4115982478c301cae687ed48c3bffa2ff2be517e49b14",
+      "hash": "sha256:04ea1e42831216932c483a401a99f926e811fcee0c503230601f137ef53e5902",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "When a hero pincer attacker stands on a tile beside it, every hero hit in that attack, chains and supports included, deals ×{multiplier} damage and fills the party's {AbilityCurrency} bar.",
+        "short": "When a hero pincer attacker stands on a tile beside it, every hero hit in that attack, chains and supports included, deals ×{multiplier} damage and gives that attacker some {Life}.",
         "context": "Power Amplifier card bullet"
       }
     },
@@ -42044,6 +42044,62 @@
         "context": "Ability card, what it does"
       }
     },
+    "ui:inspect/does/heals-share": {
+      "key": "ui:inspect/does/heals-share",
+      "id": "description-ui-inspect-does-heals-share",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aafe0890f57263b0bde990878cca63569f37a75f94f31ae69dab2004a9f9c0e7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heals {pct} of max {Life}",
+        "context": "Ability card, what it does; {pct} is a percent"
+      }
+    },
+    "ui:passive/rule/abilitycurrency-life": {
+      "key": "ui:passive/rule/abilitycurrency-life",
+      "id": "description-ui-passive-rule-abilitycurrency-life",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ca7ff5de506e853234aadddaf26feaae33ac3e4aa32bf41052e57e229467c115",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The attacker heals {n} of max {Life} as the pincer starts.",
+        "context": "a supporter passive's rule sentence while the team bar is off; {n} is a percent"
+      }
+    },
+    "ui:passive/aura_well/tip-life": {
+      "key": "ui:passive/aura_well/tip-life",
+      "id": "description-ui-passive-aura-well-tip-life",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:60f8762940f1a75de239936f67942a4bd2d18529918e90a9a19510c90a2018bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Answers foes that siphon {Life}, and attackers who pay for spells with it.",
+        "context": "the passive chip's tap-tip while the team bar is off: what it counters"
+      }
+    },
+    "ui:passive/aura_well/short-life": {
+      "key": "ui:passive/aura_well/short-life",
+      "id": "description-ui-passive-aura-well-short-life",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9b9f74ae5282cd662a1f004e319c81da0f24eaea0e0cedd013a8221236534f85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} {Life}",
+        "context": "the passive's float when it lands while the team bar is off; {n} is the percent of max Life"
+      }
+    },
     "ui:inspect/does/knockback": {
       "key": "ui:inspect/does/knockback",
       "id": "description-ui-inspect-does-knockback",
@@ -43176,6 +43232,48 @@
       "payload": {
         "short": "+{mana} at battle start",
         "context": "item card: gear that starts each battle with {AbilityCurrency}"
+      }
+    },
+    "ui:items/heals-share-party": {
+      "key": "ui:items/heals-share-party",
+      "id": "description-ui-items-heals-share-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f8cf4e20153f9a281c98037a331cc57811449d674b6ac275c20e495eb9892c2a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heals every ally {pct} of max {Life}",
+        "context": "item stat line: a consumable that heals the whole party; {pct} is a percent"
+      }
+    },
+    "ui:items/heals-share": {
+      "key": "ui:items/heals-share",
+      "id": "description-ui-items-heals-share",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0ce36b1217db8215cf96dc2701c8e3335dad7311e13a3a00ecb30fe832ae0939",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heals {pct} of max {Life}",
+        "context": "item stat line: a consumable that heals its user; {pct} is a percent"
+      }
+    },
+    "ui:items/battle-start-life": {
+      "key": "ui:items/battle-start-life",
+      "id": "description-ui-items-battle-start-life",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fcfda4118afaa6f921d11ac6f8219d5394fb58fd469adb98dee3f35083e60db6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heals {pct} of max {Life} at battle start",
+        "context": "item card: gear that heals its wearer as each battle starts; {pct} is a percent"
       }
     },
     "ui:items/broken": {
@@ -59306,20 +59404,6 @@
         "context": "stage row value"
       }
     },
-    "ui:stage/row-ready": {
-      "key": "ui:stage/row-ready",
-      "id": "description-ui-stage-row-ready",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2e4d281c5dd57652b649a05d07bceefa3be8e05a9e578790a494e8ede162f90e",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{state} · Lv {level}",
-        "context": "stage row value while Stamina is off"
-      }
-    },
     "ui:stage/scouts": {
       "key": "ui:stage/scouts",
       "id": "description-ui-stage-scouts",
@@ -59480,11 +59564,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d7720e3915a539a31b694ab2da8bea9152c46f90a7f20a569808b3708edc0003",
+      "hash": "sha256:b074910788b15bf26dd93c7f030808955db037455b6f11e9ead82a0b569de9b6",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{shards} pay for a random summon and a lucky craft. Anything priced in {shards} can also be paid in gold at the same rate.",
+        "short": "{shards} pay for a random summon, an instant Stamina refill and a lucky craft. Anything priced in {shards} can also be paid in gold at the same rate.",
         "context": "Shard Store note; {shards} is the shard plural"
       }
     },
@@ -64268,11 +64352,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1ff2e6a50ac374900adebb60bfc57ecfcb680deb2465e8d522db1b757648ff1c",
+      "hash": "sha256:f2c22d6ba9acb390ffa5977a3fd47df6bad88e40d7a58a5466264a9cf4ff58ca",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, a charging enemy wears a ring and marks its target. Have us hit it with a pincer: each blow pushes the cast back on the timeline and earns {AbilityCurrency}. No cast is ever broken, so push it past our turn, or fell the caster.",
+        "short": "Commander, a charging enemy wears a ring and marks its target. Have us hit it with a pincer: each blow pushes the cast back on the timeline and gives us a little {Life}. No cast is ever broken, so push it past our turn, or fell the caster.",
         "context": "battle tutorial, the interrupt lesson: the description panel's full text"
       }
     },
@@ -64842,11 +64926,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:85721bdaa8f1a297de51d4699623b1ee58235ef648ffe8b71ea1126f1b500eba",
+      "hash": "sha256:bbbca41b0295a7a9da28f097bcf9c557e6f371cde7c4569b06eed4dacbc3cc84",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Pincer with an attacker beside the glowing diamond: the whole attack deals ×{multiplier} damage and fills the party's {AbilityCurrency} bar. Its ring shows the charge left. Walk into it to shove it into place.",
+        "short": "Pincer with an attacker beside the glowing diamond: the whole attack deals ×{multiplier} damage and gives that attacker some {Life}. Its ring shows the charge left. Walk into it to shove it into place.",
         "context": "battle system popup: the Power Amplifier's first time on the board"
       }
     },

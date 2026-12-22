@@ -50,6 +50,10 @@ namespace Convergence.Core.Battle
         public static float SpellRestoreShare = 1f;
         /// <summary>Decision 3: a passive's mana charge of N points heals N / this of max Life (10 -> 2.5%). Turn Lab dial <c>core.passive-life</c>.</summary>
         public static float PassiveChargeLifeDivisor = 400f;
+        /// <summary>GG-T3722: the most points of battle charges (kill, crit, stagger, Clutch, amplifier, Shard Combo, a charging
+        /// support) one hero turns into Life in one action, at N / <see cref="PassiveChargeLifeDivisor"/> of max (30 = 7.5%), so
+        /// one great action is a breath, not a refill. Turn Lab dial <c>core.life-charge-cap</c>.</summary>
+        public static float LifeChargeCap = 30f;
         /// <summary>GG-T3654: share of a hero's max Life a foe's siphon draws into itself per orb it would have taken from the bar.</summary>
         public static float SiphonLifeShare = 0.10f;
         /// <summary>GG-T3682 (§14.2): share of a blow an armored snake member takes while a later member lives (0 = immune).

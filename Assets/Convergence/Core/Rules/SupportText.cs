@@ -35,7 +35,8 @@ namespace Convergence.Core.Rules
                 case SupportEffect.Heal: return $"heals {who} {RulesText.Pct(d.Magnitude)} of max HP";
                 case SupportEffect.Buff: return $"gives {who} {Term(c, BuffName(c, d.Buff))}";
                 case SupportEffect.Haste: return $"[Hastens] {who} {Sec(d.Magnitude)}";
-                case SupportEffect.AbilityCurrency: return $"adds {Math.Max(1, (int)Math.Round(d.Magnitude * BattleConfig.SupportAbilityCurrencyFactor))} {Lore.Name(c, Lore.AbilityCurrency)} charge"; // GG-T3431
+                case SupportEffect.AbilityCurrency when LifeRules.On: return $"heals {who} {RulesText.Pct1(LifeRules.ChargeShare(LifeRules.SupportPoints(d.Magnitude)))} of max {Lore.Name(c, Lore.Life)}"; // GG-T3722
+                case SupportEffect.AbilityCurrency: return $"adds {LifeRules.SupportPoints(d.Magnitude)} {Lore.Name(c, Lore.AbilityCurrency)} charge"; // GG-T3431
                 case SupportEffect.Cleanse: return $"[Cleanses] every debuff from {who}";
                 case SupportEffect.Crit: return $"gives the attacker +{RulesText.Pct(d.Magnitude)} [Crit] chance on its pincer blows";
                 case SupportEffect.Cast: return $"casts a random spell from its kit on each trapped foe at {RulesText.Pct(d.Magnitude)} power";

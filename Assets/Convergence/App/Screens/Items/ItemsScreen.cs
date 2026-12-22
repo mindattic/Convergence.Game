@@ -42,12 +42,15 @@ namespace Convergence.App
             if (i.BaseDamage > 0) parts.Add(UiText.Get("items/atk", ("n", i.BaseDamage)));
             if (i.BaseHealing > 0) parts.Add(UiText.Get("items/heals", ("n", i.BaseHealing)));
             if (i.Durability > 0) parts.Add(UiText.Get("items/durability", ("n", i.Durability)));
-            if (i.BattleStartAbilityCurrency100s > 0) parts.Add(UiText.Get("items/battle-start-mana", ("mana", AbilityCurrencyText.Points(i.BattleStartAbilityCurrency100s * 100))));
+            if (i.BattleStartAbilityCurrency100s > 0 && LifeRules.On) // GG-T3722
+                parts.Add(UiText.Get("items/battle-start-life", ("pct", RulesText.Pct(LifeRules.ChargeShare(i.BattleStartAbilityCurrency100s * BattleConfig.AbilityCurrencyPointsPerCost)))));
+            else if (i.BattleStartAbilityCurrency100s > 0) parts.Add(UiText.Get("items/battle-start-mana", ("mana", AbilityCurrencyText.Points(i.BattleStartAbilityCurrency100s * 100))));
             if (i.PincerDamageBonus > 0) parts.Add(UiText.Get("items/pincer", ("pct", FormattableString.Invariant($"{i.PincerDamageBonus:0%}"))));
             if (i.EvasionBonus > 0) parts.Add(UiText.Get("items/evasion", ("n", i.EvasionBonus.ToString("0")))); // GG-T297
             if (i.RegenPerTurn > 0) parts.Add(UiText.Get("items/regen", ("n", i.RegenPerTurn)));
             if (i.StartsProtected) parts.Add(UiText.Get("items/protected"));
-            if (i.GrantsAbilityCurrency100s > 0) parts.Add(UiText.Get("mana/gain", ("mana", AbilityCurrencyText.Points(i.GrantsAbilityCurrency100s * 100))));
+            if (LifeRules.On && i.HealMaxLifeShare > 0f) parts.Add(UiText.Get(i.HealsParty ? "items/heals-share-party" : "items/heals-share", ("pct", RulesText.Pct(i.HealMaxLifeShare))));
+            else if (i.GrantsAbilityCurrency100s > 0) parts.Add(UiText.Get("mana/gain", ("mana", AbilityCurrencyText.Points(i.GrantsAbilityCurrency100s * 100))));
             if (i.Revives) parts.Add(UiText.Get("items/revives"));
             if (i.Escape) parts.Add(UiText.Get("items/escape"));
             if (i.CuresAll) parts.Add(UiText.Get("items/cures-all"));

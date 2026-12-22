@@ -151,7 +151,8 @@ Plate shoves wait until the whole chain has finished. A pincer's blows cannot be
 Damage, pushback size and the Life an attacker gets back are in [chapter 4](04-battle-actions.md). A boss may ward a
 pincer along one axis ([chapter 6](06-enemies.md)).
 
-Switched off: the team bar (`AbilityCurrencyEnabled`). A pincer charges no bar.
+Switched off: the team bar (`AbilityCurrencyEnabled`). A pincer charges no bar; kills, crits and the like in it pay Life
+([chapter 4](04-battle-actions.md#what-restores-life)).
 
 ### Worked example
 

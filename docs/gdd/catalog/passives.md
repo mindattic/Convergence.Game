@@ -77,8 +77,8 @@ What a hero adds to a pincer it supports. A class carries one or two.
 
 ### Aura Well `aura_well`
 
-- **Rule:** Adds 20 Essence charge as the pincer starts.
-- **Good against:** Answers foes that siphon Essence, and parties hungry for spells.
+- **Rule:** The attacker heals 2.5% of max Life as the pincer starts.
+- **Good against:** Answers foes that siphon Life, and attackers who pay for spells with it.
 - **Counters:** siphon
 - **Support:** ability currency, magnitude 20, target attacker
 - **Heroes:** Courier, Drifter, Harbinger, Hexer, Operative, Vampire
@@ -95,7 +95,7 @@ Replace the plain support when both heroes are in the pincer and their bond has 
 | Wrecking Charge `barbarian-engineer` | Barbarian `barbarian`, Engineer `engineer` | 5 | pushback, magnitude 1.5, target attacker, range 2 | The Barbarian and the Engineer, bonded to the full: a rigged charge goes off behind the Barbarian's swing and blasts every trapped foe far back down the timeline. |
 | Shield and Axe `barbarian-knight` | Barbarian `barbarian`, Knight `knight` | 5 | strike, magnitude 0.9, target attacker, range 2 | The Barbarian and the Knight, bonded to the full: one guards and one swings, and the follow-up lands nearly as hard as a full blow on every trapped foe. |
 | Fated Blow `barbarian-sage` | Barbarian `barbarian`, Sage `sage` | 5 | crit, magnitude 0.45, target attacker, range 3 | The Barbarian and the Sage, bonded to the full: the Sage reads the opening and the Barbarian takes it: the attacker's blows are far likelier to crit. |
-| Votive Flame `cleric-redmage` | Cleric `cleric`, Red Mage `redmage` | 5 | ability currency, magnitude 60, target attacker, range 3 | The Cleric and the Red Mage, bonded to the full: a prayer kindles the Red Mage's focus, and the Essence meter fills twice as fast as from either alone. |
+| Votive Flame `cleric-redmage` | Cleric `cleric`, Red Mage `redmage` | 5 | ability currency, magnitude 60, target attacker, range 3 | The Cleric and the Red Mage, bonded to the full: a prayer kindles the Red Mage's focus, and the attacker they back heals twice the Life the Red Mage alone would give. |
 | Purge Protocol `cleric-engineer` | Cleric `cleric`, Engineer `engineer` | 5 | cleanse, target party, range 3 | The Cleric and the Engineer, bonded to the full: a sanctified antidote mist washes every debuff off the whole party. |
 | Twin Psalm `cleric-sage` | Cleric `cleric`, Sage `sage` | 5 | buff, target party, range 3, buff `regen` | The Cleric and the Sage, bonded to the full: two healers sing as one, and the whole party keeps mending for six ticks. |
 | Cryo Lock `redmage-engineer` | Red Mage `redmage`, Engineer `engineer` | 5 | status, magnitude 0.6, target attacker, range 2, buff `frozen` | The Red Mage and the Engineer, bonded to the full: frost spell and coolant line together freeze most of the trapped foes where they stand. |

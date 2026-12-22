@@ -78,7 +78,11 @@ namespace Convergence.Core.Content
         public int ShopTier;
         public string Icon;
         public DamageType DamageType = DamageType.Physical;
+        /// <summary>Fills the team bar (the bar on). A row that sets it also sets <see cref="HealMaxLifeShare"/>, read while the bar is off.</summary>
         public int GrantsAbilityCurrency100s;
+        /// <summary>GG-T3722: share of max Life the consumable heals its user, or every ally with <see cref="HealsParty"/>, under the Life rules.</summary>
+        public float HealMaxLifeShare;
+        public bool HealsParty;
         public string CuresBuff;
         public bool CuresAll;
         public bool Revives;

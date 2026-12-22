@@ -109,7 +109,7 @@ namespace Convergence.Core.Battle
                 if (item == null) continue;
                 float mastery = masteryById.TryGetValue(itemId, out var m) ? m : 1f;
                 u.GearStats = u.GearStats + item.Stats * mastery;
-                pendingStartAbilityCurrency100s += Math.Max(0, item.BattleStartAbilityCurrency100s);
+                SeedStart(u, item.BattleStartAbilityCurrency100s);
                 u.PincerDamageBonus += item.PincerDamageBonus;
                 u.GearEvasion += item.EvasionBonus;
                 u.RegenPerTurn += item.RegenPerTurn;
@@ -168,11 +168,11 @@ namespace Convergence.Core.Battle
             ResolveSetBonuses(u);
             foreach (var b in u.SetBonuses)
             {
-                pendingStartAbilityCurrency100s += Math.Max(0, b.BattleStartAbilityCurrency100s);
+                SeedStart(u, b.BattleStartAbilityCurrency100s);
                 if (b.StartsProtected && !startProtected.Contains(u.Id)) startProtected.Add(u.Id);
             }
             u.MaxHp = Formulas.MaxHp(u.Effective, u.Level);
-            if (spec.MaxHpScale > 0f && spec.MaxHpScale != 1f) u.MaxHp = Math.Max(1, (int)Math.Round(u.MaxHp * spec.MaxHpScale)); // GG-T2685: true wounds (§34.7); GG-T3721: Well Rested
+            if (spec.MaxHpScale > 0f && spec.MaxHpScale < 1f) u.MaxHp = Math.Max(1, (int)Math.Round(u.MaxHp * spec.MaxHpScale)); // GG-T2685: true wounds (§34.7)
             u.Hp = spec.Hp > 0 ? Math.Min(spec.Hp, u.MaxHp) : u.MaxHp;
             if (spec.Passives != null)
                 foreach (var id in spec.Passives)
@@ -305,12 +305,26 @@ namespace Convergence.Core.Battle
         }
 
         private int pendingStartAbilityCurrency100s;
+        /// <summary>GG-T3722: the wearers of that gear, each with its hundreds of points, which the Life rules pay as Life.</summary>
+        private readonly List<(Unit Hero, int Hundreds)> startLife = new List<(Unit, int)>();
         private int startAbilityCurrency;
         private readonly List<int> startProtected = new List<int>();
 
-        /// <summary>Gear with BattleStartAbilityCurrency100s (Mage/Wizard Robe) seeds the pool in hundreds of points, capped by its capacity (§24.8).</summary>
+        private void SeedStart(Unit hero, int hundreds)
+        {
+            if (hundreds <= 0) return;
+            pendingStartAbilityCurrency100s += hundreds;
+            startLife.Add((hero, hundreds));
+        }
+
+        /// <summary>Gear with BattleStartAbilityCurrency100s (Mage/Wizard Robe) seeds the pool in hundreds of points, capped by its capacity (§24.8).
+        /// GG-T3722: under the Life rules it heals its wearer instead (100 points = 25% of max Life), once, so a wounded hero mends.</summary>
         private void ApplyBattleStartAbilityCurrency()
         {
+            if (LifeRules.On)
+                foreach (var (hero, hundreds) in startLife)
+                    if (hero.Hp < hero.MaxHp) Heal(hero, LifeRules.PassiveLife(hero, hundreds * BattleConfig.AbilityCurrencyPointsPerCost), hero);
+            startLife.Clear();
             // GG-T3340: the Momentum bar opens with its start segments, then the grants on top.
             if (TurnRules.UsesAbilityCurrency(S)) GrantAbilityCurrency(BattleConfig.AbilityCurrencyStartSegments * BattleConfig.AbilityCurrencySegmentPoints, -1, "momentum start");
             GrantAbilityCurrency100s(pendingStartAbilityCurrency100s, -1, "battle start");

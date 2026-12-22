@@ -16,6 +16,7 @@ namespace Convergence.Core.Battle
         private void RunEnemyTurn(Unit enemy)
         {
             lifeStruck.Clear(); // GG-T3627: pincer Life is once per action
+            lifeCharged.Clear();
             List<string> ticking = null;
             if (!enemy.IsRemains && !enemy.IsEgg && enemy.Cooldowns.Count > 0)
                 foreach (var kv in enemy.Cooldowns)

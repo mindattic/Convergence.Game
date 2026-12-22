@@ -29,6 +29,11 @@ namespace Convergence.Core.Battle
             };
             if (item.Escape) { a.Escape = true; a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
             if (item.Revives) { a.Revives = true; a.BaseHeal = Math.Max(1, item.BaseHealing); a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
+            if (LifeRules.On && item.HealMaxLifeShare > 0f) // GG-T3722: the bar draughts heal a share of max Life
+            {
+                a.HealMaxLifeShare = item.HealMaxLifeShare; a.Shape = item.HealsParty ? TargetShape.AllAllies : TargetShape.Self; a.Mode = TargetMode.Auto;
+                return a;
+            }
             if (item.GrantsAbilityCurrency100s > 0) { a.GrantsAbilityCurrency100s = item.GrantsAbilityCurrency100s; a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
             if (item.BaseDamage > 0)
             {
@@ -530,6 +535,25 @@ namespace Convergence.Core.Battle
             if (cost <= 0) return;
             caster.Hp = Math.Max(1, caster.Hp - cost);
             Emit(new DamagedEvent { TargetId = caster.Id, SourceId = -1, Amount = cost, Hit = HitKind.Normal, Type = DamageType.Holy, HpAfter = caster.Hp, NoteId = "life-price" });
+        }
+
+        /// <summary>GG-T3722: the points of charge each hero has turned into Life this action (<see cref="BattleConfig.LifeChargeCap"/>).</summary>
+        private readonly Dictionary<int, int> lifeCharged = new Dictionary<int, int>();
+
+        /// <summary>GG-T3722: the one place a battle charge becomes Life while the team bar is off: N points heal the hero who earned
+        /// them N / <see cref="BattleConfig.PassiveChargeLifeDivisor"/> of max Life, up to <see cref="BattleConfig.LifeChargeCap"/> points
+        /// a hero an action. <see cref="Heal"/> keeps a spell's own charges inside its restore cap. Points that mend nothing
+        /// (a full hero) are not counted.</summary>
+        private void ChargeLife(int points, int heroId, string reason)
+        {
+            var hero = LifeRules.ChargePaysLife(reason) ? S.UnitById(heroId) : null;
+            if (hero == null || !hero.IsHero || !hero.Alive || hero.Hp >= hero.MaxHp) return;
+            lifeCharged.TryGetValue(heroId, out int used);
+            points = Math.Min(points, (int)BattleConfig.LifeChargeCap - used);
+            if (points <= 0) return;
+            int before = hero.Hp;
+            Heal(hero, LifeRules.PassiveLife(hero, points), hero);
+            if (hero.Hp > before) lifeCharged[heroId] = used + points;
         }
 
         /// <summary>GG-T3627: Life a spell may still return to <see cref="spellRestoreTeam"/> while it resolves; -1 = no spell resolving.</summary>

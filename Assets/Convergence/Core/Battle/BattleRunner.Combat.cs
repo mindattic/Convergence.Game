@@ -937,7 +937,8 @@ namespace Convergence.Core.Battle
         private void StaggerPays(TimelineEntry cast, Unit caster, Unit attacker, int leftBefore)
         {
             if (cast.CasterTeam != Team.Enemy) return;
-            EarnAbilityCurrency(BattleConfig.StaggerCharge, caster.Id, TurnRules.StaggerReason);
+            // GG-T3722: the bar's gain is drawn from the staggered caster; Life goes to the hero who staggered it.
+            EarnAbilityCurrency(BattleConfig.StaggerCharge, LifeRules.On ? attacker?.Id ?? -1 : caster.Id, TurnRules.StaggerReason);
             float window = BattleConfig.ClutchLastTickSeconds;
             if (window > 0f && attacker != null && attacker.IsHero && leftBefore <= Formulas.SecondsToTicks(window))
                 Clutch(attacker, ClutchKind.LastTickDelay, cast.Id);

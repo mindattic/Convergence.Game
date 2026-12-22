@@ -363,6 +363,7 @@ namespace Convergence.App
                     : UiText.Get("inspect/does/damage-stat", ("damage", dmg), ("stat", Convergence.Core.Rules.Formulas.PowerStatId(a)))); // GG-T2968: its Skill Hex wedge's stat
             }
             if (a.BaseHeal > 0) does.Add(UiText.Get(a.Revives ? "inspect/does/revives" : "inspect/does/heals", ("n", a.BaseHeal)));
+            if (a.HealMaxLifeShare > 0f) does.Add(UiText.Get("inspect/does/heals-share", ("pct", Convergence.Core.Rules.RulesText.Pct(a.HealMaxLifeShare))));
             if (!string.IsNullOrEmpty(a.ApplyBuff) && GameApp.I?.Content?.TryBuff(a.ApplyBuff) is BuffDef bd)
                 does.Add(a.ApplyBuffChance < 1f ? UiText.Get("inspect/does/may-apply", ("pct", Mathf.RoundToInt(a.ApplyBuffChance * 100)), ("status", TermOf(bd.Name)), ("does", KeywordText.Buff(GameApp.I.Content, bd)))
                     : UiText.Get("inspect/does/applies", ("status", TermOf(bd.Name)), ("does", KeywordText.Buff(GameApp.I.Content, bd))));

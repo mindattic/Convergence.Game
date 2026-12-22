@@ -99,6 +99,7 @@ namespace Convergence.Core.Battle
             var stanceBearer = S.UnitById(BattleEngine.CommandHeroId(cmd));
             var stances = LiftStances(stanceBearer);
             lifeStruck.Clear(); // GG-T3627: pincer Life is once per action
+            lifeCharged.Clear();
             bool acted;
             switch (cmd)
             {
@@ -611,6 +612,7 @@ namespace Convergence.Core.Battle
         /// earned source; whole grants (items, pickups, steal, gear) call GrantAbilityCurrency100s. Earning stops while the pool is full.</summary>
         private void EarnAbilityCurrency(int amount, int sourceId, string reason, int participants = 0, int chain = 0)
         {
+            if (LifeRules.On) { ChargeLife(amount, sourceId, reason); return; } // GG-T3722
             if (S.PartyAbilityCurrencyFull || !TurnRules.Earns(S, reason)) return; // GG-T3340: Momentum fills only from its four sources
             amount = TurnRules.EarnedCharge(S, reason, amount); // GG-T3351: the Turn Lab's Momentum fill dials (shipped: unchanged)
             amount = BattleEngine.DampedCharge(S, amount);

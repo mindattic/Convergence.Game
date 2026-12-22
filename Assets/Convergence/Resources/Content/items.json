@@ -83,6 +83,7 @@
     "Resistances": {},
     "SoldByVendor": false,
     "Icon": null,
+    "HealMaxLifeShare": 0.5,
     "GrantsAbilityCurrency100s": 2
   },
   {
@@ -230,6 +231,8 @@
     "Resistances": {},
     "SoldByVendor": false,
     "Icon": null,
+    "HealMaxLifeShare": 0.2,
+    "HealsParty": true,
     "GrantsAbilityCurrency100s": 3
   },
   {
@@ -259,6 +262,8 @@
     "Resistances": {},
     "SoldByVendor": false,
     "Icon": null,
+    "HealMaxLifeShare": 0.4,
+    "HealsParty": true,
     "GrantsAbilityCurrency100s": 6
   },
   {

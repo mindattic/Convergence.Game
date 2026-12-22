@@ -215,10 +215,11 @@ from the attacker, up to the supporter's `Support.Range`. A prone ally does not 
 | `purify`             | Every debuff cleared.                                                             |
 | `steady_nerves`      | Steadfast.                                                                        |
 | `shield_ally`        | Ward.                                                                             |
-| `aura_well`          | Team bar charge. Switched off with the team bar (`AbilityCurrencyEnabled` false). |
+| `aura_well`          | 2.5% of max Life.                                                                 |
 
-The team bar switch also leaves `AbilityCurrency` support actions (Machinist, Red Mage, Ritualist, Tinkerer) with no
-effect.
+The `AbilityCurrency` support actions heal the attacker they back: Machinist and Red Mage 3.75% of max Life, Ritualist 5%,
+Tinkerer 3%, the Cleric and Red Mage duo 7.5%. They count against the charge cap
+([chapter 4](04-battle-actions.md#what-restores-life)).
 
 ## Joining the party
 

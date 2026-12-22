@@ -13667,7 +13667,7 @@
   "Id": "ritualist_soul_siphon",
   "PowerStat": "AGI",
   "Name": "Soul Siphon",
-  "Description": "Draw the soul out of any foe in sight: 4 Dark damage, and the ritualist heals as much as it drains.",
+  "Description": "Draw the soul out of any foe in sight: 4 Dark damage, and the ritualist heals 4 HP.",
   "Kind": "Spell",
   "Requires": {
    "Vitality": 2

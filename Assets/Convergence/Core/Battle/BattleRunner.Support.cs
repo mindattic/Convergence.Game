@@ -190,7 +190,9 @@ namespace Convergence.Core.Battle
                         if (t.Alive) t.SupportAccuracy = Math.Min(BattleConfig.PassiveMaxAccuracy, t.SupportAccuracy + Math.Max(0f, mag));
                     break;
                 case SupportEffect.AbilityCurrency:
-                    if (team == Team.Hero) EarnAbilityCurrency(Math.Max(1, (int)Math.Round(mag * BattleConfig.SupportAbilityCurrencyFactor)), sup.Id, "support");
+                    if (team != Team.Hero) break;
+                    if (LifeRules.On) foreach (var t in targets) EarnAbilityCurrency(LifeRules.SupportPoints(mag), t.Id, "support"); // GG-T3722: Life for whom it backs
+                    else EarnAbilityCurrency(LifeRules.SupportPoints(mag), sup.Id, "support");
                     break;
                 case SupportEffect.Cleanse:
                     foreach (var t in targets) RemoveBuffsWhere(t, b => b.Def.Kind == BuffKind.Debuff, "cleansed");
@@ -246,7 +248,7 @@ namespace Convergence.Core.Battle
             {
                 case SupportEffect.Cleanse: return !targets.Exists(t => t.Buffs.Exists(b => b.Def.Kind == BuffKind.Debuff));
                 case SupportEffect.ExtraStrike: return targets.TrueForAll(ExtraStrikesCapped); // GG-T3262: already at the cap
-                case SupportEffect.AbilityCurrency: return team != Team.Hero || S.PartyAbilityCurrencyFull;
+                case SupportEffect.AbilityCurrency: return team != Team.Hero || (LifeRules.On ? targets.TrueForAll(t => t.Hp >= t.MaxHp) : S.PartyAbilityCurrencyFull);
                 // GG-T3264: an Accuracy loan that would take its attacker beyond PassiveMaxAccuracy is cut there, Capped.
                 case SupportEffect.Accuracy: return targets.Exists(t => t.SupportAccuracy + mag > BattleConfig.PassiveMaxAccuracy);
                 case SupportEffect.Buff:

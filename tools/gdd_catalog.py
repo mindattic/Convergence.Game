@@ -108,7 +108,7 @@ class Content:
 
         config = read_text(os.path.join(CODE, "Core", "Battle", "BattleConfig.cs"))
         self.config = {name: constant(config, name) for name in (
-            "SkillRechargeBase", "SkillRechargePerTier", "SpellRechargeBase", "SpellRechargePerTier", "SpellLifeBase",
+            "SupportAbilityCurrencyFactor", "PassiveChargeLifeDivisor", "SkillRechargeBase", "SkillRechargePerTier", "SpellRechargeBase", "SpellRechargePerTier", "SpellLifeBase",
             "SpellLifePerTier", "SkillStartCharge", "HeroCastsPerBattle")}
         progression = read_text(os.path.join(CODE, "Meta", "Progression.cs"))
         self.unlock_levels = [int(n) for n in one_match(r"ActiveUnlockLevels = \{([^}]*)\}", progression).split(",")]
@@ -576,13 +576,16 @@ def render_passives(content):
     for p in content.passives:
         key = "ui:passive/" + p["Id"]
         support = p["Support"]
-        rule = content.word(f"ui:passive/rule/{support['Effect'].lower()}")
+        life = "-life" if support["Effect"] == "AbilityCurrency" else ""  # PassiveText: the line while the team bar is off (GG-T3722)
+        rule = content.word(f"ui:passive/rule/{support['Effect'].lower()}{life}")
         amount = support.get("Magnitude", 0.5)
-        shown = number(amount * 100) if support["Effect"] == "ExtraStrike" else number(amount)
+        c = content.config
+        shown = (number(amount * 100) if support["Effect"] == "ExtraStrike"
+                 else number(amount * c["SupportAbilityCurrencyFactor"] / c["PassiveChargeLifeDivisor"] * 100) + "%" if life else number(amount))
         lines += heading(3, content.word(key + "/name"), p["Id"])
         lines += bullets([
             ("Rule", plain(rule.replace("{n}", shown).replace("{buff}", f"`{support.get('Buff')}`"))),
-            ("Good against", plain(content.word(key + "/tip"))),
+            ("Good against", plain(content.word(key + "/tip" + life))),
             ("Counters", ", ".join(p.get("Counters") or [])),
             ("Support", support_text(support)),
             ("Heroes", ", ".join(holders[p["Id"]]) or "none"),
@@ -1009,10 +1012,12 @@ def render_tiles(content):
         [f"{t['Name']} `{t['Id']}`", t["Damage"], t.get("DamageType", "Poison"), f"`{t['ApplyBuff']}`" if t.get("ApplyBuff") else "-", percent(t.get("LayChance", 0.45)),
          ", ".join(dict.fromkeys(layers[t["Id"]])) or "-"] for t in content.traps])
     lines += ["## Pickups", "", "A fallen foe sometimes leaves one; the first hero to step on it takes it.", ""]
-    total = sum(p.get("Weight", 1) for p in content.pickups)
+    # BattleRunner.Drawable: while the Life rules are on, a pickup that only fills the team bar is never drawn.
+    drawn = [p for p in content.pickups if p.get("HealFraction") or p.get("HastenU") or p.get("ApplyBuff") or not p.get("AbilityCurrency100s")]
+    total = sum(p.get("Weight", 1) for p in drawn)
     lines += table(["Pickup", "Share", "What it says", "Rule"], [
         [f"{p['Name']} `{p['Id']}`", percent(p.get("Weight", 1) / total), plain(p["Description"]), fields(p, skip={"Id", "Name", "Description", "Weight"})]
-        for p in content.pickups])
+        for p in drawn])
 
     def reactions(row):
         return "; ".join(f"`{t['On']}` " + (f"becomes `{t['Into']}`" if t["Kind"] == "Becomes" else words(t["Kind"])) for t in row.get("Tiles") or [])
@@ -1023,7 +1028,7 @@ def render_tiles(content):
          ", ".join(e.get("Exploits") or []) or "-", reactions(e) or "-"] for e in content.elements["Elements"]])
     lines += table(["Other reaction", "Tiles"], [[f"`{r['Id']}`", reactions(r)] for r in content.elements["Reactions"]])
     return page("Tiles and traps", "Everything a tile can hold that isn't a unit: rule tiles, traps, pickups, and how elements change them.", lines), (
-        f"{len(content.rules)} board rules, {states} tile states, {len(content.traps)} traps, {len(content.pickups)} pickups")
+        f"{len(content.rules)} board rules, {states} tile states, {len(content.traps)} traps, {len(drawn)} pickups")
 
 
 def render_regions(content):

@@ -345,7 +345,7 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 
 ### Mage Robes `eq_armor_mage`
 
-> Enchanted robes that channel magical energy.
+> Enchanted robes that hold a little Aura. A wounded wearer draws on it as each battle starts, and heals 50% of max Life.
 
 - **Kind:** Uncommon, light armor
 - **Durability:** 120
@@ -365,7 +365,7 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 
 ### Wizard Robe `eq_armor_wizard`
 
-> Master's vestments humming with stored Aura — the party starts the fight with Essence in its bar.
+> Master's vestments humming with stored Aura. A wounded wearer draws on it as each battle starts, and heals 75% of max Life.
 
 - **Kind:** Rare, light armor
 - **Durability:** 120
@@ -1151,10 +1151,10 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 
 ### Second Wind `mana_potion_basic`
 
-> Restores a small amount of Essence.
+> One deep breath and a hard swallow: the hero who drinks it heals 50% of max Life.
 
 - **Kind:** Common, a stack holds 3 uses
-- **Effect:** grants ability currency100s 2
+- **Effect:** heal max life share 0.5, grants ability currency100s 2
 - **Price:** 30 gold, sells for 15
 - **From:** Alchemy tier 1 makes 2: 1 Arcane Dust `mat_arcane_dust` + 1 Slime Gel `mat_slime_gel` + 15 gold; Alchemy tier 1: 1 Empty Bottle `empty_bottle` + 2 Bat Wing `mat_bat_wing`; Red River Apothecary in Cinderhall; quest What the Frogs Know; drops from `chest_wooden`
 
@@ -1178,19 +1178,19 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 
 ### Rally Draught `ether`
 
-> Restores a little Essence to the party bar.
+> Passed hand to hand down the line: every ally heals 20% of max Life.
 
 - **Kind:** Common, a stack holds 3 uses
-- **Effect:** grants ability currency100s 3
+- **Effect:** heal max life share 0.2, heals party, grants ability currency100s 3
 - **Price:** 50 gold, sells for 25
 - **From:** Alchemy tier 2 makes 2: 3 Arcane Dust `mat_arcane_dust` + 40 gold; Alchemy tier 2: 1 Empty Bottle `empty_bottle` + 1 Hag Claw `mat_hag_claw` + 1 Bat Wing `mat_bat_wing` + 5 gold; Lettered House Copyist in Harrowmere; drops from `chest_iron`
 
 ### Greater Rally Draught `hi_ether`
 
-> Restores a lot of Essence to the party bar.
+> A stronger pour, passed hand to hand: every ally heals 40% of max Life.
 
 - **Kind:** Uncommon, a stack holds 3 uses
-- **Effect:** grants ability currency100s 6
+- **Effect:** heal max life share 0.4, heals party, grants ability currency100s 6
 - **Price:** 150 gold, sells for 75
 - **From:** Alchemy tier 2: 6 Arcane Dust `mat_arcane_dust` + 2 Undead Bone `mat_undead_bone` + 120 gold; Lanternwright in Sevenfold Gate; quest Every Voice; quest The Hymn Stops Here; quest A Star to Call Down; quest The Reaper's Shroud; quest Fouled Traps; quest The Toll-Gates
 

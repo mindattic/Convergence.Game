@@ -160,6 +160,8 @@ namespace Convergence.App.Dev
                 "A passive's mana charge of N heals N / this of max Life."),
             Core("core.life-charge-cap", "Life: charges per action", nameof(BattleConfig.LifeChargeCap), 0f, 200f, 5f,
                 "Most points of kill, crit, stagger, Clutch, amplifier, shard and support charge a hero turns into Life in one action."),
+            Core("core.life-charge-cap", "Life: charges per action", nameof(BattleConfig.LifeChargeCap), 0f, 200f, 5f,
+                "Most points of kill, crit, stagger, Clutch, amplifier, shard and support charge a hero turns into Life in one action."),
             Core("core.armored-share", "Armored share", nameof(BattleConfig.ArmoredDamageShare), 0f, 1f, 0.05f,
                 "Share of a blow an armored coiler segment takes while a later segment lives (0 = no harm at all)."),
             Core("core.focus-life", "Focus Life", nameof(BattleConfig.FocusLifeShare), 0f, 0.25f, 0.01f,
