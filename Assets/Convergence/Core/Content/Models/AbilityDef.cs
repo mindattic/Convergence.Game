@@ -352,6 +352,8 @@ namespace Convergence.Core.Content
         /// <see cref="Battle.SkillWounds.PerBattle"/> per hero a battle; a knock-out still wounds as well. No Rng draw.
         /// An enemy Skill or Spell that deals damage only.</summary>
         public bool TrueWound;
+        /// <summary>GG-T3296: smothers a flame cloak on whoever it reaches (smoke, which carries no element or status of its own).</summary>
+        public bool Snuffs;
         public string Icon;
         public string CastVfx;
         public string ProjectileVfx;

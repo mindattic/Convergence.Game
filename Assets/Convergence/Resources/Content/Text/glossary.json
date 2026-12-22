@@ -18,6 +18,21 @@
         "definition": "A Choir Confessor's charge on its most wounded ally: a heal, a [Cleanse] of its debuffs, and a [Ward]. Kill it first, or [Stagger] it."
       }
     },
+    "glossary:acid_spit": {
+      "key": "glossary:acid_spit",
+      "id": "glossary-acid-spit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0f2e58f309621c9580e55c8ca3b9086611bf0af73fac6f86952573624d0e402f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Acid Spit",
+        "definition": "A charged jet of slime acid at one hero: a little Poison damage, and Corroded. Stagger it, or stand beside the slime to stop it.",
+        "aliases": []
+      }
+    },
     "glossary:active": {
       "key": "glossary:active",
       "id": "glossary-active",
@@ -888,6 +903,24 @@
         "definition": "Bends the fight with statuses and the timeline more than raw damage."
       }
     },
+    "glossary:corroded": {
+      "key": "glossary:corroded",
+      "id": "glossary-corroded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13af8a68b5d90b2a96b160d829c90033baaf7b1fb9dc5300dd899ef717928e6a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Corroded",
+        "definition": "Slime acid is eating its weapon: each stack takes 12% off its blows, and another stack forms after each of its own turns, up to 4. A cleanse, a Whetstone supporter or a Pocket Whetstone takes it off. It ends with the battle; gear is never lost to it.",
+        "aliases": [
+          "Corrode",
+          "Corrodes"
+        ]
+      }
+    },
     "glossary:cosmetic": {
       "key": "glossary:cosmetic",
       "id": "glossary-cosmetic",
@@ -1445,6 +1478,23 @@
         "definition": "A line of tall flames on the floor. Whoever steps in takes Fire and starts [Burning], and ending a turn in it burns again. It burns friend and foe alike, even a [Floating] body; Ice douses it.",
         "aliases": [
           "Firewalls"
+        ]
+      }
+    },
+    "glossary:flamecloak": {
+      "key": "glossary:flamecloak",
+      "id": "glossary-flamecloak",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4283850df87b93adec880d24216d6bf2b6b64844d8fd77ad3080478d9dc251ee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Flame Cloak",
+        "definition": "Wreathed in fire: whoever strikes it up close is scorched for 6% of their Life and set Burning. Ranged heroes are safe. An Ice hit, water, smoke or Frozen snuffs it out for the rest of the battle and leaves it Wet.",
+        "aliases": [
+          "Flame Cloaks"
         ]
       }
     },

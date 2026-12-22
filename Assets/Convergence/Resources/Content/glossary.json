@@ -1240,5 +1240,31 @@
     "Id": "cosmetic",
     "Term": "Cosmetic",
     "Aliases": ["Cosmetics"]
+  },
+  {
+    "Id": "corroded",
+    "Term": "Corroded",
+    "Aliases": [
+      "Corrode",
+      "Corrodes"
+    ],
+    "LinkKind": "Buff",
+    "LinkId": "corroded"
+  },
+  {
+    "Id": "flamecloak",
+    "Term": "Flame Cloak",
+    "Aliases": [
+      "Flame Cloaks"
+    ],
+    "LinkKind": "Buff",
+    "LinkId": "flamecloak"
+  },
+  {
+    "Id": "acid_spit",
+    "Term": "Acid Spit",
+    "Aliases": [],
+    "LinkKind": "Ability",
+    "LinkId": "charge_acid_spit"
   }
 ]

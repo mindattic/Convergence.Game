@@ -488,6 +488,9 @@ namespace Convergence.Core.Bot
                     if (RuleBreakRules.WardsPincer(o, pv.Positions.TryGetValue(p.A.Id, out var wa) ? wa : p.A.Pos, pv.Positions.TryGetValue(p.B.Id, out var wb) ? wb : p.B.Pos))
                     { score += 3f; continue; }
                     score += 10f;
+                    foreach (var att in p.A == p.B ? new[] { p.A } : new[] { p.A, p.B }) // GG-T3296, GG-T3239: flames bite back, acid blunts the blow
+                        if (pv.Positions.TryGetValue(att.Id, out var fromAt) && pv.Positions.TryGetValue(o.Id, out var foeAt) && fromAt.Manhattan(foeAt) <= Math.Max(o.W, o.H))
+                            score -= FlameCloak.StrikeCost(att, o) + Corrosion.StrikeCost(att);
                     if (o.HasPlate) // GG-T3232: each attacker against the wall on its own side, in pips
                         foreach (var att in new[] { p.A, p.B })
                             if (pv.Positions.TryGetValue(att.Id, out var ap)) score += PlateValue.PincerAttacker(s.Content, o, att, ap);
@@ -808,6 +811,7 @@ namespace Convergence.Core.Bot
                     if (curse != null && curse.Links) score += CurseLink.Value(s, t); // GG-T873: link a pincer target to a foe out of reach
                     else if (curse != null && curse.Roots) score += BrambleSnare.Value(s, t) * Math.Max(0.25f, a.ApplyBuffChance); // GG-T881: root a Kiter, a fleeing foe, a Line charger or a hooker
                     else if (curse != null && !t.HasBuff(curse.Id)) score += DebuffValue(curse) * Math.Max(0.25f, a.ApplyBuffChance);
+                    if (!kills) score += FlameCloak.SnuffValue(s, a, t); // GG-T3296
                     if (curse != null) score += PlateValue.Shred(t, curse, side) * Math.Max(0.25f, a.ApplyBuffChance); // GG-T864: Flay a plated or tough foe
                     if (a.StealsAbilityCurrency) score += LifeRules.On ? StealPickupValue(s, caster, t) : 3f * PoolHeadroom(s);
                     if (a.HastenU > 0) score -= 5f;
@@ -853,7 +857,7 @@ namespace Convergence.Core.Bot
                     int mend = a.BaseHeal + (a.HealMaxLifeShare > 0f ? Triggers.FloorScaled(t.MaxHp, a.HealMaxLifeShare) : 0);
                     if (mend > 0) score += Math.Min(t.MaxHp - t.Hp, mend) * (t.HpFraction < 0.5f ? 0.9f : 0.2f);
                     if (a.RemovesDebuffs) foreach (var b in t.Buffs) if (b.Def.Kind == BuffKind.Debuff) score += 4f;
-                    if (a.RemovesBuff != null && t.HasBuff(a.RemovesBuff)) score += 5f;
+                    if (a.RemovesBuff != null && t.HasBuff(a.RemovesBuff)) score += 5f + Corrosion.CureValue(t, a.RemovesBuff); // GG-T3239
                     if (s.NetTempo < 0)
                         // GG-T275: lifting a Slow (a negative-tempo debuff) gives the party its tempo back.
                         foreach (var b in t.Buffs)

@@ -460,5 +460,46 @@
     "Wards": ["frightened", "sleep"],
     "Letter": "Q",
     "Color": "#D9B44A"
+  },
+  {
+    "Id": "corroded",
+    "Name": "Corroded",
+    "Kind": "Debuff",
+    "Unit": "Turns",
+    "Duration": 1,
+    "Lasts": true,
+    "Festers": true,
+    "Stacking": "Stack",
+    "MaxStacks": 4,
+    "WeaponDebuff": true,
+    "PhysicalDamageDealtBonus": -0.12,
+    "Letter": "C",
+    "Color": "#A8D84A"
+  },
+  {
+    "Id": "flamecloak",
+    "Name": "Flame Cloak",
+    "Kind": "Buff",
+    "Unit": "Turns",
+    "Duration": 1,
+    "Lasts": true,
+    "Stacking": "Ignore",
+    "ScorchShare": 0.06,
+    "ScorchBuff": "burning",
+    "SnuffedByTypes": [
+      "Ice"
+    ],
+    "SnuffedByBuffs": [
+      "wet",
+      "frozen"
+    ],
+    "SnuffedByTiles": [
+      "smoke",
+      "floodwater",
+      "ice"
+    ],
+    "SnuffLeaves": "wet",
+    "Letter": "I",
+    "Color": "#FF7A1F"
   }
 ]

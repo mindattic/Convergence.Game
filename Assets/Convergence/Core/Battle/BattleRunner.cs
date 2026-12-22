@@ -764,6 +764,7 @@ namespace Convergence.Core.Battle
             // Damage triggers (GG-T296), before WearArmor: the blow that breaks an enchanted piece still pricks (Thorns).
             if (hit != HitKind.Miss && amount > 0)
                 Fire(TriggerOn.OnDamaged, target, new TriggerContext { Attacker = source, Damage = amount, Type = type });
+            if (hit != HitKind.Miss && amount > 0) SnuffByDamage(target, type, source); // GG-T3296
             if (source != null && hit != HitKind.Miss && Triggers.Foes(source, target))
                 Fire(TriggerOn.OnAttackedAny, target, new TriggerContext { Attacker = source, Damage = amount, Type = type });
             if (hit != HitKind.Miss && amount > 0 && target.Hp > 0)
@@ -1127,6 +1128,7 @@ namespace Convergence.Core.Battle
                 AddTempo(source, def.Tempo, turns ? duration : BattleConfig.DefaultTempoTurns, !turns || def.HaltsTimeline);
             }
             Fire(TriggerOn.OnStatusGained, u, new TriggerContext { Status = def.Id });
+            SnuffByStatus(u, def.Id, sourceId); // GG-T3296
         }
 
         /// <summary>GG-T881 (§7 Bramble Snare): roots landing on a unit winding up a Line charge snap the charge off
@@ -1266,6 +1268,7 @@ namespace Convergence.Core.Battle
                 if (!u.Buffs.Contains(b)) continue;
                 if (b.Def.Unit != DurationUnit.Turns) continue;
                 if (b.Def.EndsOnAction) continue; // GG-T882: it lasts until the bearer's next action, not a turn count
+                if (b.Def.Lasts) { if (!haltingOnly) Fester(u, b); continue; } // GG-T3239
                 if (haltingOnly != b.Def.HaltsTimeline) continue;
                 if (b.Def.HaltsTimeline && b.Fresh) { b.Fresh = false; continue; }
                 b.Remaining--;

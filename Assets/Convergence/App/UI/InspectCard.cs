@@ -453,6 +453,7 @@ namespace Convergence.App
             var what = Line(body, Capital(KeywordText.Buff(GameApp.I.Content, d)), "t-body");
             what.style.marginTop = Space.S16;
             bool turns = d.Unit == Convergence.Core.Content.DurationUnit.Turns;
+            if (d.Lasts) return true; // GG-T3239: no turns to count, the effect line says how it ends
             Line(body, remaining >= 0 ? UiText.Get(turns ? "inspect/status/left-turns" : "inspect/status/left-secs", ("n", remaining))
                 : UiText.Get(turns ? "inspect/status/lasts-turns" : "inspect/status/lasts-secs", ("n", d.Duration)), "t-caption", Palette.TextDim);
             return true;
@@ -541,7 +542,7 @@ namespace Convergence.App
                 var pip = Ui.NoTip(Ui.StatusPip(b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter, col, 40, r),
                     "the line beside it names the status as a glossary term and says what it does (GG-T2789)");
                 pip.style.marginRight = Space.S8;
-                var t = GlossaryText.Create(b.Def.EndsOnAction ? UiText.Get("inspect/status/row", ("status", TermOf(b.Def.Name)), ("does", KeywordText.Buff(GameApp.I.Content, b.Def)))
+                var t = GlossaryText.Create(b.Def.EndsOnAction || b.Def.Lasts ? UiText.Get("inspect/status/row", ("status", TermOf(b.Def.Name)), ("does", KeywordText.Buff(GameApp.I.Content, b.Def)))
                     : UiText.Get("inspect/status/row-left", ("status", TermOf(b.Def.Name)), ("does", KeywordText.Buff(GameApp.I.Content, b.Def)), ("n", b.Remaining)), "t-caption", r, false);
                 t.style.flexShrink = 1;
             }

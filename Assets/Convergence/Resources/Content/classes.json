@@ -15491,10 +15491,10 @@
     "RuleImmune": [
       "slime"
     ],
-    "Name": "Slime",
+    "Name": "Acid Slime",
     "Team": "Enemy",
     "Tags": [],
-    "Card": "Lobs a [glob] near the party that hatches into another slime in 8 s: step on it or burn it. A hero beside it stops the lob. Its trail [Slows], and it moves only every other turn. Backing a [pincer], its ooze Slows more often.",
+    "Card": "Its touch and its [Acid Spit] leave you [Corroded]: your blows weaken more each turn until it is cleansed. Kill it first; a Whetstone [Supporter] or a Pocket Whetstone grinds the acid off. A hero beside it stops the spit. Its trail [Slows], and it moves only every other turn.",
     "Portrait": "slime",
     "PortraitVariant": 3,
     "ArtSource": "Slime03",
@@ -15518,8 +15518,8 @@
       "Magnitude": 0.45,
       "Target": "Attacker",
       "Range": 1,
-      "Buff": "slowed",
-      "Label": "Ooze",
+      "Buff": "corroded",
+      "Label": "Acid",
       "Projectile": "Bubble",
       "Motion": "Arc",
       "Sfx": "status.bubble"
@@ -15589,7 +15589,7 @@
     "Resistances": {},
     "Abilities": [
       "gelatinous",
-      "charge_slime_glob"
+      "charge_acid_spit"
     ],
     "DefaultLoadout": [],
     "DropTable": "slime",
@@ -15597,7 +15597,9 @@
     "Targeting": "Closest",
     "XpReward": 10,
     "BossPhases": [],
-    "ChargeAbility": null,
+    "ChargeAbility": "charge_acid_spit",
+    "OnHitBuff": "corroded",
+    "OnHitChance": 1.0,
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
@@ -26716,7 +26718,7 @@
     "Tags": [
       "Beast"
     ],
-    "Card": "Charges a [Red Tide] that floods its target's whole row and sets everyone in it [Burning]: leave the row or [Stagger] it. [Bloodscent]. Can't be [Burned].",
+    "Card": "Wreathed in a [Flame Cloak]: strike it up close and you are scorched and set [Burning]. Shoot it, or snuff it out with Ice, water or smoke; a Frost Flask does it. Its [Red Tide] burns its target's whole row: leave the row or [Stagger] it. [Bloodscent]. Can't be [Burned].",
     "Portrait": "hellspawn-emberheart",
     "ArtSource": "hellspawn03",
     "Thumbnail": {
@@ -26822,6 +26824,7 @@
     "AttackRange": 1,
     "XpReward": 16,
     "BossPhases": [],
+    "Cloak": "flamecloak",
     "ChargeAbility": "charge_red_tide",
     "ChargeShape": "Single",
     "Trap": null,

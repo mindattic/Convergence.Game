@@ -83,7 +83,25 @@ namespace Convergence.Core.Content
         /// <summary>GG-T3259 (Whetstone): a debuff that fouls the bearer's weapon (acid Corroded, GG-T3239). The Hone passive
         /// strips every such status from the attacker it supports. Debuffs only.</summary>
         public bool WeaponDebuff;
-        /// <summary>GG-T3259 (honed): physical damage the bearer deals is raised by this fraction (0.15 = +15%), 0..1.
+        /// <summary>GG-T3239: it never runs out by itself; only what answers it takes it off (a cleanse, a cure, a snuff).
+        /// <see cref="Duration"/> is ignored.</summary>
+        public bool Lasts;
+        /// <summary>GG-T3239 (Corroded): it gets one stack worse as each of the bearer's own turns ends, up to
+        /// <see cref="MaxStacks"/>. Needs <see cref="Lasts"/> and Stack stacking.</summary>
+        public bool Festers;
+        /// <summary>GG-T3296 (Flame Cloak): a foe that strikes the bearer up close loses this share of its own maximum Life
+        /// (0.06 = 6%), and gains <see cref="ScorchBuff"/>. Above 0 makes the buff a cloak (<c>Battle.FlameCloak</c>).</summary>
+        public float ScorchShare;
+        public string ScorchBuff;
+        /// <summary>GG-T3296: what puts the cloak out for good: damage of these types, these statuses landing on the bearer, and
+        /// standing on these tile states when a foe's turn starts. An ability with <see cref="AbilityDef.Snuffs"/> does too.</summary>
+        public List<DamageType> SnuffedByTypes = new List<DamageType>();
+        public List<string> SnuffedByBuffs = new List<string>();
+        public List<string> SnuffedByTiles = new List<string>();
+        /// <summary>The status a snuffed bearer is left with (Wet).</summary>
+        public string SnuffLeaves;
+        /// <summary>GG-T3259 (honed): physical damage the bearer deals is raised by this fraction (0.15 = +15%), 0..1. On a
+        /// debuff (GG-T3239, Corroded) it is negative, -1..0, and every stack adds.
         /// Read by Formulas.PhysicalDealtMultiplier on every physical blow (GG-T3265).</summary>
         public float PhysicalDamageDealtBonus;
         /// <summary>GG-T3259 (steadfast): buff ids this one shields the bearer from while it lasts (a warded status is not

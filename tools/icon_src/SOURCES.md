@@ -80,6 +80,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/flag-objective
 - delapouite/flail
 - delapouite/flanged-mace
+- delapouite/flint-spark
 - delapouite/forest
 - delapouite/gauntlet
 - delapouite/glaive
@@ -375,6 +376,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/fire-ray
 - lorc/fire-ring
 - lorc/fire-shield
+- lorc/fire-silhouette
 - lorc/fire-wave
 - lorc/fire-zone
 - lorc/fireball
@@ -545,6 +547,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/shadow-grasp
 - lorc/sharp-smile
 - lorc/shatter
+- lorc/shattered-sword
 - lorc/shield-bounces
 - lorc/shield-echoes
 - lorc/shield-reflect
@@ -576,6 +579,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/spider-web
 - lorc/spiked-mace
 - lorc/spiked-shell
+- lorc/spill
 - lorc/spinning-blades
 - lorc/spinning-sword
 - lorc/spiral-bloom
@@ -588,6 +592,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/steeltoe-boots
 - lorc/stiletto
 - lorc/stomp
+- lorc/stone-block
 - lorc/stone-tower
 - lorc/stopwatch
 - lorc/striking-arrows

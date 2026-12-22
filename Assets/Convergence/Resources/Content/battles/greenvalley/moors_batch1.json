@@ -2040,7 +2040,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "slime03",
+              "Class": "slime02",
               "Level": 6,
               "X": -1,
               "Y": -1,
@@ -2094,7 +2094,7 @@
         {
           "Enemies": [
             {
-              "Class": "slime03",
+              "Class": "slime02",
               "Level": 8,
               "X": -1,
               "Y": -1,
@@ -3400,7 +3400,7 @@
         {
           "Enemies": [
             {
-              "Class": "slime03",
+              "Class": "slime00",
               "Level": 5,
               "X": -1,
               "Y": -1,

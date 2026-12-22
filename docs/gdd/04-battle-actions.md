@@ -383,6 +383,8 @@ turns on foes. "s" is seconds of battle time. Re-applying refreshes the timer un
 | Taunting | 2 T | draws foes; damage taken x0.75 |
 | Empowered | 3 T | damage dealt x1.3 |
 | Honed | 2 T | physical damage dealt +15% |
+| Corroded | until cured, stacks to 4 | physical damage dealt -12% a stack. After one turn's grace, one stack worse at the end of each of the bearer's own turns. Cleansed by a Whetstone supporter, any cleanse or a Pocket Whetstone; ends with the battle. Gear is never harmed. |
+| Flame Cloak | until snuffed (foe) | whoever lands a blow on it from beside it loses 6% of their Life (never the last point) and gains Burning, once per action. Strikers with reach are safe. An Ice hit, Wet, Frozen, smoke, or standing in smoke, floodwater or ice puts it out for the battle and leaves it Wet. |
 | Blurred | 2 T | Evasion +15 |
 | Guarded | 2 T | a guardian takes the next blow |
 | Rooted | 2 T | cannot be walked or moved; may still act |

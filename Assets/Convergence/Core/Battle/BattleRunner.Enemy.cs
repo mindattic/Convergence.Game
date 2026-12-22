@@ -43,6 +43,7 @@ namespace Convergence.Core.Battle
             enemy.TurnsTaken++;
             firedThisAction.Clear(); // one enemy turn is one action for OncePerAction triggers (GG-T296)
             pushedThisAction.Clear(); // ...and for the one-push-per-target-per-action rule (§2.3)
+            SnuffOnTiles(); // GG-T3296
             TriggersTurnStart(enemy);
             if (S.IsOver || !enemy.Alive) return;
             // A charge with CooldownTurns waits that many of the caster's own turns before it can be charged again

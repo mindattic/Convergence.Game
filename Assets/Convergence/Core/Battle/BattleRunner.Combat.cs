@@ -512,6 +512,7 @@ namespace Convergence.Core.Battle
                     AfterLandedHit(attacker, taker);
                     if (taker.Alive && attacker.Alive && Triggers.Foes(taker, attacker) && taker.IsAdjacentTo(attacker))
                         Fire(TriggerOn.OnAttackedDirect, taker, new TriggerContext { Attacker = attacker, Damage = dealt, Blow = kind, Type = DamageType.Physical });
+                    if (landed) Scorch(attacker, taker); // GG-T3296
                 }
             }
             if (!followUp && kind == BlowKind.Pincer && pincerFollowUps != null && attacker.Alive && target.Alive)

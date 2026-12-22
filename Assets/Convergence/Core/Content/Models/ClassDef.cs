@@ -372,6 +372,8 @@ namespace Convergence.Core.Content
         public float OnHitChance;
         /// <summary>GG-T904: turns the on-hit buff lasts; 0 = the buff's own Duration (a tree golem's Root Grasp roots for 1).</summary>
         public int OnHitTurns;
+        /// <summary>GG-T3296: the cloak this foe enters battle wearing (a buff with a ScorchShare), or null.</summary>
+        public string Cloak;
         /// <summary>Class id of the remains this enemy leaves (gravestone, bone pile — §14.5). Destroy them or it rises again.</summary>
         public string Remains;
         /// <summary>Class id of the egg this enemy lays periodically (§14.8). Optional.</summary>

@@ -275,6 +275,8 @@ namespace Convergence.App
             public static readonly Color WellEye = new Color(0.12f, 0.04f, 0.2f, 0.9f);
             public static readonly Color Burning = new Color(1f, 0.45f, 0.1f);
             public static readonly Color Frozen = new Color(0.6f, 0.9f, 1f);
+            /// <summary>GG-T3296: the wet, dull tint a foe keeps once its flame cloak is out.</summary>
+            public static readonly Color Doused = new Color(0.55f, 0.62f, 0.7f);
             public static readonly Color Poisoned = new Color(0.5f, 1f, 0.3f);
             public static readonly Color Sleep = new Color(0.7f, 0.7f, 1f);
             public static readonly Color EdgeNeutral = new Color(0.8f, 0.8f, 0.9f);

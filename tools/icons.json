@@ -222,6 +222,14 @@
   ]
  },
  "status": {
+  "corroded": [
+   "lorc/shattered-sword",
+   "poison"
+  ],
+  "flamecloak": [
+   "lorc/fire-silhouette",
+   "fire"
+  ],
   "burning": [
    "carl-olsen/flame",
    "fire"
@@ -340,6 +348,14 @@
   ]
  },
  "ability": {
+  "charge_acid_spit": [
+   "lorc/spill",
+   "poison"
+  ],
+  "pocket_whetstone_use": [
+   "delapouite/flint-spark",
+   "silver"
+  ],
   "slasher_rending_slash": [
    "lorc/serrated-slash",
    "rust"
@@ -1854,6 +1870,10 @@
   ]
  },
  "item": {
+  "cons_pocket_whetstone": [
+   "lorc/stone-block",
+   "silver"
+  ],
   "healing_potion_basic": [
    "delapouite/health-potion",
    "crimson"

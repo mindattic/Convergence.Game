@@ -160,6 +160,7 @@ target unit; `Line` marks tiles from the caster to the board edge, so step off t
 | Family | Lesson | Behaviour | Prepared | Brute |
 |---|---|---|---|---|
 | `slime` | Ground control | Sluggish. Slime trail that Slows. Some lob a glob that hatches in 8 s. | Fire clears trail and glob (Fire Flask) | Step on the glob; pincer on the rest turn |
+| Acid Slime (`slime03`) | Tend your gear | Its touch and a charged Acid Spit leave Corroded: weaker blows, worse each turn. First met on The Tithe Moors VII; a pair beside a tree golem on IX. | Whetstone supporter; Pocket Whetstone; cleanse | Kill it first; let a clean hero strike and the corroded one support |
 | `frog`, `toad` | Hitting it has a price | Hopper. Toxic Skin poisons attackers; toad Slows. Weak Lightning. | Storm Flask or `bolt`; Antidote | Pincer and absorb the poison |
 | `bat`, `flyingmonkey` | Some things dodge a pincer | Skirmisher, Erratic, Agile. Bat drains; monkey Blinds. | Cheer! supporter | Keep pincering until it lands |
 | `vulture` | Do not feed it | Scavenger. Heals when an ally falls. | Kill it first, with reach | Burst it in one pincer |
@@ -199,6 +200,7 @@ target unit; `Line` marks tiles from the caster to the board edge, so step off t
 | `demonlord` | Spread and interrupt | Commander. Fireball charge. Lifesteal. Cannot Burn. | Stagger; Frost | Stand beside it |
 | `infernalist` | Know the role | Weak Ice, resist Fire. Zealot burns; Pyromancer calls Hellfire (cross, ignores Ward); Bloodbinder heals; Executioner +50% on the Burning. | Frost Flask or `frost`; cleanse | Healer first |
 | `hellspawn` | Do not stay wounded | Weak Ice, resist Fire. All hit +50% below half HP. Red Tide burns a row; scales burn attackers. | Frost; heals | Leave the row; pincer |
+| Hellspawn Emberheart (`hellspawn03`) | Do not touch the fire | Wears a Flame Cloak that burns close strikers. First met with two escorts on The Ember Reach V; two stand together at the end of IX. | Reach; Frost Flask or any Ice hit; water; smoke | Pay the Life and burst it: a felled foe burns nobody |
 | `harpy` | Stay or scatter with intent | Agile, weak Lightning. Spotter Silences; Shrieker drags heroes in. | Storm Flask; Cheer! | Stand beside the shooter |
 | `heavytrooper` | Dismantle the squad | Weak Lightning, resist Poison. Siege line shot, Aegis Ward, Life siphon, Blinding rifle. | Lightning; stagger | Step off the line; pincer |
 | `wraithknight` | Fire for the Watch | Weak Holy and Fire, resists Ice. Gravestones. Sentry chills attackers; Vigilant gives Regen; Reaver heals once. | Fire or Holy | Break gravestones |

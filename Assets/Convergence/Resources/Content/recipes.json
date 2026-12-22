@@ -22047,5 +22047,23 @@
     "Result": "eq_boots_wind_plus1",
     "ResultCount": 1,
     "Tier": 3
+  },
+  {
+    "Id": "recipe_pocket_whetstone",
+    "Station": "Alchemy",
+    "Inputs": [
+      {
+        "Item": "mat_slime_gel",
+        "Count": 2
+      },
+      {
+        "Item": "mat_tattered_cloth",
+        "Count": 1
+      }
+    ],
+    "Gold": 15,
+    "BaseItem": null,
+    "Result": "cons_pocket_whetstone",
+    "ResultCount": 2
   }
 ]

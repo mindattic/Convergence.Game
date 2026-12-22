@@ -345,6 +345,7 @@ namespace Convergence.Core.Battle
 
                 if (a.RemovesDebuffs) RemoveBuffsWhere(t, b => b.Def.Kind == BuffKind.Debuff, "cleansed");
                 if (a.RemovesBuff != null) RemoveBuffsWhere(t, b => b.Def.Id == a.RemovesBuff, "cured");
+                if (a.Snuffs) Snuff(t, caster); // GG-T3296
 
                 // An ability that both harms and heals harms only foes and mends only friends (GG-T183: Harm into Hope
                 // was scorching allies and knitting enemies).
@@ -402,6 +403,7 @@ namespace Convergence.Core.Battle
                     int hpBefore = t.Hp;
                     Damage(t, dmg, caster, crit ? HitKind.Critical : HitKind.Normal, a.DamageType, wet ? "Shock!" : null);
                     SkillWound(caster, a, t, hpBefore); // GG-T2686 (§34.7.1)
+                    if (a.AdjacentOnly && a.DamageType == DamageType.Physical) Scorch(caster, t); // GG-T3296: a close skill touches the flames too
                     // GG-T673: a hero's skill striking a foe earns mana (spells don't, so mana never feeds itself).
                     if (dmg > 0 && caster.IsHero && t.Team == Team.Enemy && a.Kind == AbilityKind.Skill && BattleConfig.StrikeCharge > 0)
                         EarnAbilityCurrency(BattleConfig.StrikeCharge, caster.Id, "strike");

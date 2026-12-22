@@ -495,6 +495,7 @@ namespace Convergence.Core.Battle
             u.MaxHp = Math.Max(1, (int)Math.Round(Formulas.MaxHp(u.Effective, u.Level) * hpScale));
             u.Hp = u.MaxHp;
             foreach (var p in def.Plates) u.AddWall(p.Side, p.Pips, p.Unyielding); // GG-T3224: no level or difficulty scaling
+            WearCloak(u); // GG-T3296
             if (!AddUnit(u)) return null;
             if (u.PlatePipsMax > 0) TurnWalls(u, false);
             var entry = new TimelineEntry { Id = S.NextEntryId++, Kind = TimelineKind.Turn, OwnerId = u.Id };

@@ -55,6 +55,8 @@ namespace Convergence.Core.Content
                 if (c.Trap != null && !db.Traps.ContainsKey(c.Trap)) p.Add($"class {c.Id}: unknown trap '{c.Trap}'");
                 if (c.Trail != null && !db.Traps.ContainsKey(c.Trail)) p.Add($"class {c.Id}: unknown trail '{c.Trail}'");
                 need.Buff(c.OnHitBuff, $"class {c.Id} on-hit buff");
+                need.Buff(c.Cloak, $"class {c.Id} Cloak");
+                if (db.TryBuff(c.Cloak) is BuffDef cloak && !(cloak.ScorchShare > 0f)) p.Add($"class {c.Id}: Cloak {c.Cloak} has no ScorchShare (GG-T3296)");
                 if (c.OnHitTurns < 0 || (c.OnHitTurns > 0 && string.IsNullOrEmpty(c.OnHitBuff))) p.Add($"class {c.Id}: OnHitTurns {c.OnHitTurns} needs an OnHitBuff and can't be negative (GG-T904)");
                 need.Class(c.Remains, $"class {c.Id} remains");
                 need.Class(c.LaysEgg, $"class {c.Id} egg");

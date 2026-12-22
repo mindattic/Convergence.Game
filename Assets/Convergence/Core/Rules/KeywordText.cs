@@ -55,6 +55,9 @@ namespace Convergence.Core.Rules
             if (d.IncomingDamageMultiplier < 1f) parts.Add(c.Ui("buff/does/takes-less", ("pct", RulesText.Pct(1f - d.IncomingDamageMultiplier))));
             if (d.IncomingDamageMultiplier > 1f) parts.Add(c.Ui("buff/does/takes-more", ("pct", RulesText.Pct(d.IncomingDamageMultiplier - 1f))));
             if (d.PhysicalDamageTakenBonus > 0f) parts.Add(c.Ui("buff/does/takes-more-physical", ("pct", RulesText.Pct(d.PhysicalDamageTakenBonus)))); // GG-T857
+            if (d.PhysicalDamageDealtBonus < 0f) parts.Add(c.Ui("buff/does/blunts-blows", ("pct", RulesText.Pct(-d.PhysicalDamageDealtBonus)))); // GG-T3239
+            if (d.Festers) parts.Add(c.Ui("buff/does/festers", ("n", d.MaxStacks))); // GG-T3239
+            if (d.ScorchShare > 0f) parts.Add(c.Ui("buff/does/scorches", ("pct", RulesText.Pct(d.ScorchShare)), ("status", c.TryBuff(d.ScorchBuff)?.Name))); // GG-T3296
             if (d.PlateChip > 0) parts.Add(c.Ui(d.PlateChip == 1 ? "buff/does/plate-chip-one" : "buff/does/plate-chip", ("n", d.PlateChip)));
             if (d.TimelineSpeedMultiplier < 1f) parts.Add(c.Ui("buff/does/slower"));
             if (d.TimelineSpeedMultiplier > 1f) parts.Add(c.Ui("buff/does/faster"));

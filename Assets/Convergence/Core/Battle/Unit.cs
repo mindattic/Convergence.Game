@@ -163,6 +163,8 @@ namespace Convergence.Core.Battle
         public int TrustTier;
         /// <summary>GG-T1581: this battle's Resolve (survive one lethal blow) has been spent.</summary>
         public bool ResolveUsed;
+        /// <summary>GG-T3296: its flame cloak was put out this battle; the token stays damp and dull.</summary>
+        public bool CloakSnuffed;
 
         public bool Alive => Hp > 0 && OnBoard;
         public bool IsHero => Team == Team.Hero;

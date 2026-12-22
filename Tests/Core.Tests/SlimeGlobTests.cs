@@ -9,7 +9,7 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>The slime's glob (GG-T894, BIBLE §14.23): slime02/slime03 lob a glob (charge_slime_glob) onto a free tile
+    /// <summary>The slime's glob (GG-T894, BIBLE §14.23): slime02 lobs a glob (charge_slime_glob) onto a free tile
     /// within 3 near the party while fewer than 4 slimes stand; left alone for 8 seconds it hatches a slime01 a level below
     /// its slime, a hero who steps on it squishes it for a little mana charge, and fire burns it away.</summary>
     public class SlimeGlobTests
@@ -76,7 +76,7 @@ namespace Convergence.Tests
         {
             var problems = ContentLoader.Validate(Real);
             var mine = problems.Where(p => p.Contains("slime_glob") || p.Contains("slimeglobs") || p.Contains("charge_slime_glob")
-                                           || p.Contains("class slime02") || p.Contains("class slime03")).ToList();
+                                           || p.Contains("class slime02")).ToList();
             Assert.That(mine, Is.Empty, string.Join("\n", mine));
 
             var glob = Real.TryTileState("slime_glob");
@@ -100,13 +100,12 @@ namespace Convergence.Tests
             Assert.That(lob.Mode, Is.EqualTo(TargetMode.PickTile));
             Assert.That(lob.Filter, Is.EqualTo(TargetFilter.EmptyOnly));
             Assert.That(lob.RuleEffects.Any(e => e.Kind == RuleEffectKind.MarkTiles && e.Area == RuleArea.Target && e.State == "slime_glob"), Is.True);
-            foreach (var id in new[] { "slime02", "slime03" })
-                Assert.That(Real.TryClass(id).Abilities, Does.Contain("charge_slime_glob"), id);
+            Assert.That(Real.TryClass("slime02").Abilities, Does.Contain("charge_slime_glob"));
 
             foreach (var stage in new[] { "greenvalley-01", "greenvalley-02" })
             {
                 var st = Real.Stages[stage];
-                Assert.That(st.Waves.SelectMany(w => w.Enemies).Any(e => e.Class == "slime02" || e.Class == "slime03"), Is.True, $"{stage} has a glob-lobbing slime");
+                Assert.That(st.Waves.SelectMany(w => w.Enemies).Any(e => e.Class == "slime02"), Is.True, $"{stage} has a glob-lobbing slime");
             }
         }
 

@@ -223,7 +223,7 @@ namespace Convergence.Core.Rules
         {
             float bonus = 0f;
             foreach (var b in u.Buffs) bonus += b.Def.PhysicalDamageDealtBonus;
-            return 1f + bonus;
+            return Math.Max(0f, 1f + bonus); // GG-T3239: Corroded stacks take from it
         }
 
         /// <summary>Physical pincer / melee attack (§13.1.1).</summary>

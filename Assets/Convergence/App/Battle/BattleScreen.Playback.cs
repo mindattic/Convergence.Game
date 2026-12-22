@@ -255,6 +255,8 @@ namespace Convergence.App
                 case DebuffsRedirectedEvent dr: return RedirectAnim(dr); // GG-T887: Redirect Flow's chi stream
                 case AfterimageLeftEvent al: return AfterimageLeftAnim(al); // GG-T867: the Speedster's dash and its afterimage
                 case AfterimageFadedEvent af: return AfterimageFadedAnim(af);
+                case CloakScorchEvent cs: return ScorchAnim(cs); // GG-T3296
+                case CloakSnuffedEvent cn: return SnuffAnim(cn);
                 case BoonStolenEvent bs: return SwipeAnim(bs); // GG-T866: Swipe Boon's snatch
                 case ShardTelegraphedEvent stg: return ShardTelegraphAnim(stg); // GG-T3112 (BIBLE §14.26): BattleScreen.Shards
                 case ShardLandedEvent sld: return ShardFallAnim(sld);

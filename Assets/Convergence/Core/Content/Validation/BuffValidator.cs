@@ -20,8 +20,22 @@ namespace Convergence.Core.Content
                 }
                 // GG-T3259: Whetstone's weapon debuffs, honed's physical bonus and steadfast's wards.
                 if (b.WeaponDebuff && b.Kind != BuffKind.Debuff) p.Add($"buff {b.Id}: WeaponDebuff must be a Debuff (GG-T3259)");
-                if (!(b.PhysicalDamageDealtBonus >= 0f && b.PhysicalDamageDealtBonus <= 1f))
-                    p.Add($"buff {b.Id}: PhysicalDamageDealtBonus {b.PhysicalDamageDealtBonus} outside 0..1 (GG-T3259)");
+                float lo = b.Kind == BuffKind.Debuff ? -1f : 0f, hi = b.Kind == BuffKind.Debuff ? 0f : 1f;
+                if (!(b.PhysicalDamageDealtBonus >= lo && b.PhysicalDamageDealtBonus <= hi))
+                    p.Add($"buff {b.Id}: PhysicalDamageDealtBonus {b.PhysicalDamageDealtBonus} outside {lo}..{hi} (GG-T3259, GG-T3239)");
+                if (b.PhysicalDamageDealtBonus < 0f && !(b.PhysicalDamageDealtBonus * Math.Max(1, b.MaxStacks) > -1f))
+                    p.Add($"buff {b.Id}: at full stacks it leaves no damage at all (GG-T3239)");
+                if (b.Festers && (!b.Lasts || b.Stacking != BuffStacking.Stack || b.MaxStacks < 2))
+                    p.Add($"buff {b.Id}: Festers needs Lasts, Stack stacking and MaxStacks of 2 or more (GG-T3239)");
+                if (b.Lasts && (b.HaltsTimeline || b.Immobile || b.Unit != DurationUnit.Turns))
+                    p.Add($"buff {b.Id}: Lasts must be a Turns buff that never stops its bearer (GG-T3239)");
+                if (!(b.ScorchShare >= 0f && b.ScorchShare <= 0.25f)) p.Add($"buff {b.Id}: ScorchShare {b.ScorchShare} outside 0..0.25 (GG-T3296)");
+                need.Buff(b.ScorchBuff, $"buff {b.Id} ScorchBuff");
+                need.Buff(b.SnuffLeaves, $"buff {b.Id} SnuffLeaves");
+                foreach (var x in b.SnuffedByBuffs) need.Buff(x, $"buff {b.Id} SnuffedByBuffs");
+                foreach (var x in b.SnuffedByTiles) if (db.TryTileState(x) == null) p.Add($"buff {b.Id}: SnuffedByTiles names no tile state {x} (GG-T3296)");
+                if (b.ScorchShare > 0f && (b.Kind != BuffKind.Buff || !b.Lasts || b.SnuffedByTypes.Count == 0 || b.SnuffedByBuffs.Count == 0))
+                    p.Add($"buff {b.Id}: a cloak must be a Buff that Lasts and can be snuffed by an element and by a status (GG-T3296)");
                 if (b.Wards != null && b.Wards.Count > 0)
                 {
                     if (b.Kind != BuffKind.Buff) p.Add($"buff {b.Id}: Wards must be on a Buff (GG-T3259)");
