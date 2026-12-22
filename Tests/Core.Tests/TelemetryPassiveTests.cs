@@ -292,6 +292,20 @@ namespace Convergence.Tests
             Assert.That(r.Tally("spook").Wards, Is.EqualTo(0), "the refused passive is not credited");
         }
 
+        [Test]
+        public void Steady_Nerves_counts_a_status_its_steadfast_lifted()
+        {
+            var r = TankPincer(db => db.Classes["mage"].Passives.Add("steady_nerves"), s => Wear(s, Hero(s, "knight"), "frightened"));
+            var knight = Hero(r.S, "knight");
+            int lifted = r.Ev.FindIndex(e => e is BuffRemovedEvent b && b.UnitId == knight.Id && b.BuffId == "frightened" && b.Reason == "warded by steadfast");
+            int lent = r.Ev.FindIndex(e => e is BuffAppliedEvent b && b.UnitId == knight.Id && b.BuffId == "steadfast");
+            Assert.That(lifted, Is.GreaterThanOrEqualTo(0), Trace(r.Ev));
+            Assert.That(lent, Is.GreaterThan(lifted), "the lift comes before steadfast itself lands (GG-T3551)");
+            var t = r.Tally("steady_nerves");
+            Assert.That(t.Grants, Is.EqualTo(1));
+            Assert.That(t.Wards, Is.EqualTo(1), Trace(r.Ev));
+        }
+
         // ── BattleResults.PassiveGrants ──
 
         [Test]

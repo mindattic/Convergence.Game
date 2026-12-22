@@ -577,9 +577,12 @@ namespace Convergence.Core.Battle
         {
             if (passiveCtx != null && (br.Reason == "cleansed" || br.Reason == "honed")) Passive(passiveCtx).Cleansed++;
             const string warded = "warded by ";
-            if (br.Reason != null && br.Reason.StartsWith(warded, StringComparison.Ordinal)
-                && lentBuffs.TryGetValue((br.UnitId, br.Reason.Substring(warded.Length)), out var by))
-                Passive(by).Wards++;
+            if (br.Reason != null && br.Reason.StartsWith(warded, StringComparison.Ordinal))
+            {
+                // GG-T3551: a fresh steadfast lifts before its own BuffAppliedEvent, so the lend being announced is the credit.
+                if (!lentBuffs.TryGetValue((br.UnitId, br.Reason.Substring(warded.Length)), out var by)) by = passiveCtx;
+                if (by != null) Passive(by).Wards++;
+            }
             lentBuffs.Remove((br.UnitId, br.BuffId));
         }
 
