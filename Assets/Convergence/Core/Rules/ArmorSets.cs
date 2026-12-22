@@ -75,7 +75,7 @@ namespace Convergence.Core.Rules
             if (b.PincerDamageBonus > 0) parts.Add("Pincer +" + RulesText.Pct(b.PincerDamageBonus));
             if (b.RegenPerTurn > 0) parts.Add($"Regen {b.RegenPerTurn}/turn");
             if (b.BattleStartAbilityCurrency100s > 0 && LifeRules.On) // GG-T3722
-                parts.Add($"Heals {RulesText.Pct(LifeRules.ChargeShare(b.BattleStartAbilityCurrency100s * BattleConfig.AbilityCurrencyPointsPerCost))} of max {Lore.Name(c, Lore.Life)} at battle start");
+                parts.Add($"Heals {RulesText.Pct(LifeRules.StartGearShare(b.BattleStartAbilityCurrency100s))} of max {Lore.Name(c, Lore.Life)} at battle start");
             else if (b.BattleStartAbilityCurrency100s > 0) parts.Add($"+{b.BattleStartAbilityCurrency100s * 100} {Lore.Name(c, Lore.AbilityCurrency)} at battle start"); // GG-T3431
             if (b.StartsProtected) parts.Add("Starts battles Protected");
             return string.Join(", ", parts);

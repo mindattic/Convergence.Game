@@ -108,7 +108,7 @@ namespace Convergence.Tests
                 },
             }, new List<BattleEvent>());
             var k = Hero(s, "knight");
-            Assert.That(k.Hp, Is.EqualTo(1 + LifeRules.PassiveLife(k, 100f)), "100 points = a quarter of max Life");
+            Assert.That(k.Hp, Is.EqualTo(1 + (int)System.Math.Round(k.MaxHp * 0.10)), "100 points = a tenth of max Life");
             Assert.That(Hero(s, "cleric").Hp, Is.EqualTo(1));
         }
 

@@ -130,7 +130,7 @@ stops at 1 Life.
 | FOCUS | `FocusLifeShare` 5% of max Life, to each living hero | never raises Life above `FocusLifeCeiling` 50% |
 | Passive "charge" effects of N points | N / `PassiveChargeLifeDivisor` (400) of max Life: 10 points = 2.5% | the trigger's own event |
 | Battle charges: kill 15, crit 10, foe cast staggered 10, Clutch 20, Power Amplifier 30, Shard Combo 50 (a supporter in it 15, a magic shard x2), a charging support | N / 400 of max Life, to the hero who earned it; a support's goes to the attacker it backs | `LifeChargeCap` 30 points, 7.5% of max Life, per hero per action |
-| Battle-start gear (robes, 4-piece sets) | 25% of the wearer's max Life per 100 points | once, as the battle starts |
+| Battle-start gear (robes, 4-piece sets) | 10% of the wearer's max Life per 100 points | once, as the battle starts |
 | Heal skills, heal spells, drains | the ability's numbers | recharge, casts per battle |
 | Items | the item's `BaseHealing`, or a share of max Life (`HealMaxLifeShare`) | uses left |
 | Heart Tonic pickup | 25% of max Life | the pickup |

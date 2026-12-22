@@ -43,7 +43,7 @@ namespace Convergence.App
             if (i.BaseHealing > 0) parts.Add(UiText.Get("items/heals", ("n", i.BaseHealing)));
             if (i.Durability > 0) parts.Add(UiText.Get("items/durability", ("n", i.Durability)));
             if (i.BattleStartAbilityCurrency100s > 0 && LifeRules.On) // GG-T3722
-                parts.Add(UiText.Get("items/battle-start-life", ("pct", RulesText.Pct(LifeRules.ChargeShare(i.BattleStartAbilityCurrency100s * BattleConfig.AbilityCurrencyPointsPerCost)))));
+                parts.Add(UiText.Get("items/battle-start-life", ("pct", RulesText.Pct(LifeRules.StartGearShare(i.BattleStartAbilityCurrency100s)))));
             else if (i.BattleStartAbilityCurrency100s > 0) parts.Add(UiText.Get("items/battle-start-mana", ("mana", AbilityCurrencyText.Points(i.BattleStartAbilityCurrency100s * 100))));
             if (i.PincerDamageBonus > 0) parts.Add(UiText.Get("items/pincer", ("pct", FormattableString.Invariant($"{i.PincerDamageBonus:0%}"))));
             if (i.EvasionBonus > 0) parts.Add(UiText.Get("items/evasion", ("n", i.EvasionBonus.ToString("0")))); // GG-T297

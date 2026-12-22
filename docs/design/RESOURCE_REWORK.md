@@ -389,8 +389,8 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
   reach a hero at full Life are not counted. A Shard Combo alone meets the cap.
 - **Not paid:** the pincer's charge (`LifeOnStrike` is its Life), Focus (`FocusLifeShare`), a skill's strike and idle regen (nothing finite
   bounds them), weak hits (bar-only rule). Charges earned while a spell resolves stay inside its restore cap.
-- **Battle-start gear** (`BattleStartAbilityCurrency100s`) heals its wearer 25% of max Life per 100 points as the battle starts: Mage Robes
-  50%, Wizard Robe 75%, Cogwright and Hagbound sets 25%, Wispweave 50%. Wounds carry between battles, so this is the robe's use; at full
+- **Battle-start gear** (`BattleStartAbilityCurrency100s`) heals its wearer 10% of max Life per 100 points as the battle starts: Mage Robes
+  20%, Wizard Robe 30%, Cogwright and Hagbound sets 10%, Wispweave 20% (a tenth, not a quarter, so it cannot cancel carried wounds; GG-T3744). Wounds carry between battles, so this is the robe's use; at full
   Life it does nothing.
 - **Draughts** (decision 10.3): Second Wind heals its user 50% of max Life (its 200 points by the rule); Rally Draught and Greater Rally
   Draught heal every ally 20% and 40% (300 and 600 points shared by a party of four, rounded). *Why:* a rally is for the party, and a share of max Life sets them

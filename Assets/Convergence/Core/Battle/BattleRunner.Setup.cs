@@ -323,7 +323,7 @@ namespace Convergence.Core.Battle
         {
             if (LifeRules.On)
                 foreach (var (hero, hundreds) in startLife)
-                    if (hero.Hp < hero.MaxHp) Heal(hero, LifeRules.PassiveLife(hero, hundreds * BattleConfig.AbilityCurrencyPointsPerCost), hero);
+                    if (hero.Hp < hero.MaxHp) Heal(hero, Math.Max(1, (int)Math.Round(hero.MaxHp * (double)LifeRules.StartGearShare(hundreds))), hero);
             startLife.Clear();
             // GG-T3340: the Momentum bar opens with its start segments, then the grants on top.
             if (TurnRules.UsesAbilityCurrency(S)) GrantAbilityCurrency(BattleConfig.AbilityCurrencyStartSegments * BattleConfig.AbilityCurrencySegmentPoints, -1, "momentum start");

@@ -128,6 +128,9 @@ namespace Convergence.Core.Battle
             return Math.Max(0, Math.Min(gain, ceiling - u.Hp));
         }
 
+        /// <summary>GG-T3744: the share of max Life gear with <paramref name="hundreds"/> x 100 points heals as the battle starts.</summary>
+        public static float StartGearShare(int hundreds) => Math.Max(0, hundreds) * BattleConfig.StartGearLifePer100;
+
         /// <summary>Decision 3: Life a passive's mana charge of <paramref name="amount"/> points becomes (N/400 of max, at least 1).</summary>
         public static int PassiveLife(Unit u, float amount) =>
             u == null || !(amount > 0f) ? 0 : Math.Max(1, (int)Math.Round(u.MaxHp * (double)amount / BattleConfig.PassiveChargeLifeDivisor));
