@@ -34,7 +34,7 @@ The Prologue (`campaign.json` `Prologue`) runs on the first stops of the Tithe M
 |---|---|---|
 | Empty | 35 | 12% chance of a wanderer (`WandererChance`). |
 | Gather | 20 | 1 or 2 of the region's material. |
-| Treasure | 15 | Gold and one item from the region's drop table. Gold is `max(25, table roll x 3)` (`TreasureMinGold`, `TreasureCoinMultiplier`); foe tables have no coins, so it is 25. |
+| Treasure | 15 | Gold and one item from the region's drop table. Gold is 25 (`TreasureMinGold`) times the region's place on the road, plus a roll of up to 40% (`TreasureSpread`): 25 to 35 in the first region, 200 to 280 in the eighth. A foe table with coins may pay more (`table roll x 3`), but none has any. |
 | Grind | 15 | 20 XP to each party hero (`GrindXp`). |
 | SideQuest | 15 | A region side-story meeting or an unmet request. |
 
@@ -91,7 +91,7 @@ Levels are the stages' `LevelOverride`. "Stage n" is the place in the region's l
 - **Foes:** wolves, goblin thugs, tree golems, Templars, werewolf, phantom, flying monkey; oni and harpy late.
 - **Region rule:** none.
 - **Settlement:** Blackwick (inn) after stage 6.
-- **Boss:** stage 10, the Heartwood Colossus (2x2). The strongest Templar (`templar05`) is on stage 7. Ripper joins as a guest on stage 1.
+- **Boss:** stage 10, the Heartwood Colossus (2x2) with the Rooted Templar (`templar05`), the region's Guardian, first met on stage 7. Ripper joins as a guest on stage 1.
 - **Teaches:** plate that must be opened, and reading the timeline: whoever acts next is the danger.
 
 ### 3. The Lantern Road
@@ -246,7 +246,7 @@ Every campaign stage and road battle is hand-authored. Only the Crucible is gene
 
 - The picker takes the region's battles of the wanted kinds, in a difficulty tier band, preferring the families of the region's stage foes (weight 4 for the terrain bias, 3 for a quest foe).
 - A road battle is built at the party's level.
-- Each region draws its own battles. Where a region has none of a kind, the picker uses another region's. Today every region has `GameAnimals`, but only the Tithe Moors has `Ambush`, `Hunt`, `Guardian`, `WildBoss` and `Defend`, so all other set pieces are moor battles.
+- Each region draws its own battles. Every region has its own set of every kind, built from its own stage foes: `road.json` holds 5 `Ambush`, 5 `Hunt` and 3 each of `Guardian`, `WildBoss` and `Defend` in each region after the Tithe Moors (whose set is `moors_batch1.json`), and `animals.json` holds the game. An ambush's one wave is about 0.5 to 0.8 of the region's mean stage wave; a set piece's three waves rise from about 0.6 to 1.2. Named bosses stay on the stages, and no road battle fields a ward engine, since only Lightning hurts one well and a set piece blocks the road.
 
 **The Crucible** is an endless arena started from a camp. See [economy](08-economy.md#the-crucible).
 

@@ -2961,7 +2961,7 @@
     "Id": "quest_offer_hags_hand",
     "Title": "How the hags hold",
     "Trigger": { "Kind": "Talk", "Id": "npc:alchemist" },
-    "Conditions": [ { "Type": "QuestAvailable", "Id": "q_hags_hand" }, { "Type": "QuestDone", "Id": "q_antivenom" } ],
+    "Conditions": [ { "Type": "QuestAvailable", "Id": "q_hags_hand" } ],
     "Speakers": [ { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" } ],
     "Nodes": [
       {

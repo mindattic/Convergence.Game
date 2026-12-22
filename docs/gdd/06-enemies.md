@@ -27,7 +27,7 @@ A foe is one `ClassDef` row in `Resources/Content/classes.json` with `Team: "Ene
 | `Heavy`, `Footprint`, `SnakeSegments` | Cannot be moved; 2x2 body; trailing body segments. |
 | `ImmuneBuffs`, `RuleImmune` | Statuses and region rules it ignores. |
 | `Remains`, `DeathBurst`, `OnDeathRule` | What happens where it falls. |
-| `LaysEgg`, `EggInterval` | Lays an egg every Nth turn. No shipped class sets it. |
+| `LaysEgg`, `EggInterval` | Lays an egg every Nth turn; the egg hatches into another of the layer on its own turn. The Naga (`naga00`) lays a `nagaegg` every 4th turn. A hatchling never lays and pays no loot. |
 | `BossPhases` | HP thresholds with an on-enter ability. |
 | `XpReward`, `DropTable`, `Meat` | What it pays. |
 
@@ -216,7 +216,7 @@ target unit; `Line` marks tiles from the caster to the board edge, so step off t
 | Game animals: `badger`, `boar`, `capling`, `coyote`, `elk`, `fox`, `grouse`, `hedgehog`, `pheasant`, `rabbit`, `snowhare`, `squirrel`, `wildgoat` | Hunting | No abilities. Brain only; capling may put to Sleep. | Reach; cleanse Sleep | Pincer |
 
 `chronomancer` and the named bosses are under Bosses. `corpse`, `gravestone` and `bonepile` are remains. `nagaegg`
-exists in data but nothing lays or fields it.
+is laid by the Naga; break it before it hatches. Its answer is Lightning (x1.5).
 
 ## Threats and their counters
 

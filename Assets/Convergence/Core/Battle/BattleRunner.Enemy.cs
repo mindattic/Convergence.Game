@@ -49,7 +49,8 @@ namespace Convergence.Core.Battle
             // (GG-T283: templars charged Smite every turn from the board edge and never closed in). The countdown runs
             // after the turn, in RunEnemyTurn (GG-T566), so N means N full turns.
 
-            if (!string.IsNullOrEmpty(enemy.Def.LaysEgg) && enemy.TurnsTaken % Math.Max(1, enemy.Def.EggInterval) == 0)
+            // GG-T3725: a hatchling (NoLoot) never lays, so one naga makes at most one more per egg and no brood feeds itself.
+            if (!string.IsNullOrEmpty(enemy.Def.LaysEgg) && !enemy.NoLoot && enemy.TurnsTaken % Math.Max(1, enemy.Def.EggInterval) == 0)
                 LayEgg(enemy);
 
             var phase = AdvanceBossPhases(enemy);
@@ -296,6 +297,7 @@ namespace Convergence.Core.Battle
             if (def == null) return;
             var u = SpawnEnemy(def, egg.RisesLevel, at.X, at.Y);
             if (u == null) return;
+            u.NoLoot = true; // GG-T3725: the layer's own kill pays; waiting on eggs is no farm
             Emit(new EggHatchedEvent { EggId = egg.Id, UnitId = u.Id, At = u.Pos });
             Callout("hatches", u.Id, ("name", Ref(u)));
         }

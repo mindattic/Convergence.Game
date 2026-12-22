@@ -10752,7 +10752,7 @@
       "Boss",
       "Sentient"
     ],
-    "Card": "[Coiler] that waits for you to come near, then [Poisons]; struck up close, it may [counter]. A blow on it lands for a quarter while its tail lives: cut it down from the end. Weak to Lightning.",
+    "Card": "[Coiler] that waits for you to come near, then [Poisons]; struck up close, it may [counter]. A blow on it lands for a quarter while its tail lives: cut it down from the end. Left alone it lays an egg: break it before it hatches. Weak to Lightning.",
     "Portrait": "naga",
     "ArtSource": "Naga00",
     "Thumbnail": {
@@ -10860,6 +10860,8 @@
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 3,
+    "LaysEgg": "nagaegg",
+    "EggInterval": 4,
     "OnHitBuff": "poisoned",
     "OnHitChance": 0.4,
     "Brain": "Ambusher"
