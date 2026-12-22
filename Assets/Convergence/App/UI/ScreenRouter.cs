@@ -126,9 +126,9 @@ namespace Convergence.App
         {
             this.host = host;
             this.fade = fade;
+            loading = new LoadingVeil(fade);
             GameApp.StageResized += () =>
             {
-            loading = new LoadingVeil(fade);
                 var c = Current;
                 if (c == null) return;
                 if (busy) resizedInTransition = true;

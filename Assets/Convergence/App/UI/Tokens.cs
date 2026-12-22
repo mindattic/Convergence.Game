@@ -824,12 +824,12 @@ namespace Convergence.App
         public const float TrailSparkEvery = 0.03f, TrailSparkLife = 0.35f;
         /// <summary>The screen change's fade through black (ScreenRouter; Theme.uss .fade runs 0.22 s, so the screen swaps under full black).</summary>
         public const float ScreenFade = 0.2f;
+        /// <summary>The loading spinner shows once a screen change has been black this long, and then stays at least this long (GG-T2872).</summary>
+        public const float LoadingDelay = 0.15f, LoadingMin = 0.3f;
         /// <summary>TestMode pacing: a beat before camp runs, and the time a camp result stays readable.</summary>
         public const float TestModeSettle = 1f, TestModeRead = 1.5f;
     }
 
-        /// <summary>The loading spinner shows once a screen change has been black this long, and then stays at least this long (GG-T2872).</summary>
-        public const float LoadingDelay = 0.15f, LoadingMin = 0.3f;
     /// <summary>GG-T668: a damage number strikes the target (falls onto it big and fast, squashes, settles, holds, drops
     /// away) instead of drifting up like a heal; a critical hit falls further, starts bigger and shakes its target.
     /// Distances and shakes in design px, times in seconds.</summary>
