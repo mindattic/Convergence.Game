@@ -3,10 +3,10 @@ title: A caster on the ridge
 trigger: StageCleared greenvalley-01
 speaker commander $commander
 speaker recruit $recruit
-speaker backer $party:2
+speaker backer $party_2
 
 node meet recruit
-  Easy, I'm not with the Choir. I followed the smoke from Saltmoss. You're the ones who stole their white wagon?
+  Easy, I'm not with the Choir. I followed the wheel ruts from Tithe. You're the ones who stole their white wagon?
   -> reply
 
 node reply commander
@@ -34,7 +34,7 @@ node purpose recruit
 node answer commander
   It was full of the tithe when we took it.
   * Getting the tithe out of the Choir's hands. -> cause
-  * It was the fastest thing in Saltmoss. -> honest
+  * It was the fastest thing on the bridge. -> honest
 
 node cause recruit
   Good answer. Everyone on the moor gives that answer, right up until the Captain's riders crest the hill.
@@ -49,7 +49,7 @@ node doubt recruit
   -> backer
 
 node backer backer
-  Show them the orb, Commander. Out here an orb is a dead stone, but near you they wake. We saw it at Saltmoss.
+  Show them the orb, Commander. Out here an orb is a dead stone, but near you they wake. We saw it in the vault.
   -> orb
 
 node orb recruit
@@ -80,15 +80,15 @@ node warned recruit
 
 node joined recruit
   Then I'm in. In the fens we know what the tithe really takes, and how to make it burn back.
-  do: JoinHero redmage role=Mage
+  do: JoinHero redmage role=Mage else=blackwitch
   * Glad to have you, Red Mage. -> welcome
     do: AddTrust $recruit 10
   * You can thank the one who spoke for you. -> credit
     do: AddTrust $recruit 5
-    do: AddCohesion $recruit $party:2 10
+    do: AddCohesion $recruit $party_2 10
   * Keep that fire pointed at the Choir, not at us. -> terms
     do: AddTrust $recruit -5
-    do: AddCohesion $recruit $party:2 5
+    do: AddCohesion $recruit $party_2 5
 
 node welcome recruit
   Glad to be had. Don't make me regret it before supper.

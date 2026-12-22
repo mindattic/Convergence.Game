@@ -30,7 +30,7 @@ node there engineer
   * Argue this before the fight, both of you, not after. -> before
     do: AddCohesion barbarian engineer 6
     do: SetFlag barbarian_engineer:fight_before
-  * Learn the word. Saltmoss. If the red's up and you need a spot hit, shout that first. -> word
+  * Learn the word. Tithe. If the red's up and you need a spot hit, shout that first. -> word
     if: FlagSet barbarian:rage_word
     do: AddCohesion barbarian engineer 10
     do: AddTrust barbarian 2
@@ -49,7 +49,7 @@ node before barbarian
   -> redline
 
 node word engineer
-  Saltmoss, then "collar". I'm writing that down. Page forty. You're on page forty now, Barbarian, with the good questions.
+  Tithe, then "collar". I'm writing that down. Page forty. You're on page forty now, Barbarian, with the good questions.
   -> redline
 
 node redline barbarian

@@ -1,0 +1,28 @@
+dialogue morrowsshadow_warning
+title: The sealed door
+trigger: StageCleared morrowsshadow-09
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker commander $commander
+
+node a enchantress
+  Bring the lamp. There's Halcyon script over this door. Do you want what it says, or what it means?
+  -> b
+
+node b commander
+  Both.
+  -> c
+
+node c enchantress
+  It says, "Do not drink." The miners thought it was about the water. But who seals a door this thick over a bad well?
+  -> d
+
+node d enchantress
+  There's an engine down there, and it leaks. The Demon Lord was something smaller once. It found the leak, and it drank until it was this. Halcyon knew that could happen. So it buried the engines deep, and it wrote one line, and it told nobody.
+  * Who else has been drinking? -> who
+  * Then we shut the tap. -> tap
+
+node who enchantress
+  That's the right question. I don't like how quickly you got to it.
+
+node tap enchantress
+  And if there's another tap, somewhere with a nicer door?

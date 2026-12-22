@@ -353,13 +353,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:783e71ae9bdb9623248cca5df12d566c50212ed51c284e0112c79963c5794906",
+      "hash": "sha256:f58fddaba8bb66de894f513fce02964ec3e1c952fe9d205a840bf6efcb030526",
       "about": [
         "character-old-hask"
       ],
       "speakers": [],
       "payload": {
-        "short": "The caravan's wagon farrier, who keeps the Armory Wagon wagon."
+        "short": "The caravan's wagon farrier, who keeps the Armory Wagon."
       }
     },
     "character:osk": {
@@ -398,13 +398,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3d0780c49d34134a8aec66d3d9131563885294003e9e1565572087ed9aa49ee7",
+      "hash": "sha256:afa93260f5ff580380eb7f70b81622815f75c1df909d5e02381a9cfc95ee287c",
       "about": [
         "character-wren-and-dace"
       ],
       "speakers": [],
       "payload": {
-        "short": "The caravan's outriders, who keeps the Scouts wagon."
+        "short": "The caravan's outriders, who keep the scouts' wagon."
       }
     },
     "class:alchemist": {
@@ -5143,11 +5143,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:97198a1897ac3d60c5d97954aeb90f9a6ea3f447a00658fc1f361cabaf3bd3ed",
+      "hash": "sha256:11fe7981efb0bba2dcc08f01d9b6206e1bd9ca8c58172f351b387707dab4b763",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Brannoc keeps the caravan's Aura Casks wagon, so every battle starts with {AbilityCurrency} already to hand."
+        "long": "Brannoc keeps the caravan's Aura Casks wagon, looks after everything on it that sloshes, and has painted a duck over the Choir's stamp."
       }
     },
     "codex:character/enchantress": {
@@ -5195,11 +5195,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a63c9feac7f0226b54d6c9445509c5acc3b0bc1fbb66176acd256f6717fe891e",
+      "hash": "sha256:9a6ce6e27fe8c3ccfdf157c885a0a6d5e64ad914d78401a612f96be793a6809f",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "A trader met on the road out of the Tithe Moors, who follows the caravan and sells to the party along the way."
+        "long": "The salvage trader who paid three Moorfolk to open the Commander's vault, and rides with the caravan as the Commander's partner, selling to the party along the way."
       }
     },
     "codex:character/old-hask": {
@@ -5338,11 +5338,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:48733c281e317928f0a4730268e5cdacd6323acf47a1976e79acb9843f9968cc",
+      "hash": "sha256:8edbbd18564561428b1d1e1c289ef40860562d5cbb31a5be86772b39e60d4887",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Where the Hierarch's reservoir broke and the Somnolith's substance came down and took root: red life in a white ruin, the first sign that what is coming is not only death. Nobody has held it since the Cathedral fell. Redline cuts the blossom to sell, Bulwark holdouts and the Choir's last Templars come to burn it, and moss grown over Halcyon's dead stands up to guard it, all in the numbers of a place left alone. The Somnolith is a third larger here than over Halcyon. The wild children and beast tamers of the Wild live out here."
+        "long": "An old red-leaved forest over the Road Builders' ruins: white milestones, moss-wrapped pillars, a bridge with no river under it. Charcoal burners work the clearings, Blackwick keeps its market and its Reaping, and scholars of the Lettered House dig among the roots. Tree golems stand where you took them for trees, werewolves and flying monkeys keep the branches, and the Rooted Templars have guarded their chapterhouse so long that they have taken root. The road under the Road Builders' paving is older than they were."
       }
     },
     "codex:place/cave": {
@@ -5351,11 +5351,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3c9a5d83c886cbb6b18f78c888d5a1bf862c29f4fa36f1e72341ba48864a5747",
+      "hash": "sha256:ffd8acedc120895c11df774786d90d260094a2b0da445e70d6639e7e4632d834",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "A waste crossed by Halcyon's great arches, the Anchors. They are not supports but taps: each one draws Aura down from the Somnolith, and the draw is the pull that brings it closer. The Watch, Halcyon's Anchor guard, still stands at every arch long after it should have died, and the Kiln Guard's porcelain knights walk among them. The cold breeds its own: cyclopes, trolls, yetis and ice maulers. It is worse than the Arkgrave because the ground itself turns on the party: ice that slides a hero past where they meant to stop, and a floor that cracks and is gone. Near the Commander an arch wakes and hums louder, and the Watch's wraith knights salute."
+        "long": "A waste crossed by Halcyon's great arches, the Anchors. They are not supports but taps: each one draws Aura down from the Somnolith, and the draw is the pull that brings it closer. The Watch, Halcyon's Anchor guard, still stands at every arch long after it should have died, and the Kiln Guard's porcelain knights walk among them. The cold breeds its own: cyclopes, trolls, yetis and ice maulers. It is worse than the Ashfells because the ground itself turns on the party: ice that slides a hero past where they meant to stop, and a floor that cracks and is gone. Near the Commander an arch wakes and hums louder, and the Watch's wraith knights salute."
       }
     },
     "codex:place/cityruins": {
@@ -5364,11 +5364,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ecbca8e030a239c05d26aeafc86ee878b7719a0991676a37398fa199504582da",
+      "hash": "sha256:d76ca81b66e43a777de192237380957a61b7691ddf07e4839c6c162b85182e45",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The dead towers of Halcyon under a sky gone pink. Halcyon stopped the Somnolith, sang the first Lullaby, and fell 1,200 years ago. Its archives ran on Aura, so when the city went dark its memory went dark with it. It is worse than the Still because Aura is thinnest here: ghosts, phantoms and the Hollow have almost nothing of their own, mocking echoes turn the party's own moves back on it, and the Kiln Guard holds the stair to the Cathedral. Near the Commander a dead archive wakes for a moment and shows the stopping, the feeding and the fall, and among the commanders who chose to feed the Lullaby is a face the Commander knows."
+        "long": "The dead towers of Halcyon under a sky gone pink. Halcyon stopped the Somnolith, sang the first Lullaby, and fell within a lifetime of it, ten thousand years ago. Its archives ran on Aura, so when the city went dark its memory went dark with it. It is worse than the Still because Aura is thinnest here: ghosts, phantoms and the Hollow have almost nothing of their own, mocking echoes turn the party's own moves back on it, and the Kiln Guard holds the stair to the Cathedral. Near the Commander a dead archive wakes for a moment and shows the stopping, the feeding and the fall, and among the commanders who chose to feed the Lullaby is a face the Commander knows."
       }
     },
     "codex:place/desert": {
@@ -5390,11 +5390,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f99bb9edfe3f23388bb974f7425a75b271cbd275c800510a097564df71e3e8b4",
+      "hash": "sha256:8d7fa0ff516cc0d5f964da68e8e456e638ae8e387bea91b57d0b3b3785736741",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Moor and hill country of the Free Holds, where the Choir's white collectors come once a year to take the tithe of Aura. In Saltmoss, on tithe day, a handful of present-day people stole the Choir's white tithe caravan and ran, and the Commander, brought back 1,200 years late, ran with them. The Somnolith is still a speck over the moors, so the danger is ordinary: wolves, frogs and slimes under strain, and the Captain's soldiers on the caravan's trail. The slimes teach the first lesson of the road: a monster can change the floor, and fire answers it. Halcyon tech wakes here for the first time in twelve centuries: a dead lantern relights in the Commander's hand, and the Aura Orbs the party fights with come alive because the Commander is near."
+        "long": "Moor and hill country of the Free Holds, where the Choir's white collectors come for the tithe of Aura. At Tithe's toll bridge three Moorfolk and the Commander, woken after ten thousand years, broke the Collector's plate and drove off in the white tithe wagon. The Somnolith is still a speck over the moors, so the danger is ordinary: wolves, frogs and slimes under strain, and the Captain's soldiers on the wagon's trail. The slimes teach the first lesson of the road: a monster can change the floor, and fire answers it. Halcyon tech wakes here for the first time since the city fell: a dead lantern relights in the Commander's hand, and the Aura Orbs the party fights with come alive because the Commander is near."
       }
     },
     "codex:place/lanternroad": {
@@ -5416,11 +5416,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a7c14825ad2e5fc3efc810bcf5024f9e0df77cd81d28caf1807acf45f09463e2",
+      "hash": "sha256:575ab49bb703ab1369af019684e153b3244db36a496f24556ed9c8308010f196",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The region named for tomorrow's shadow, out past the last road. Here the Somnolith fills the sky, its crystals close enough to count, with the Moon a small, steady disc beside it. Its pull lifts the ground and thins the light, so anything more than two tiles from a hero is lost in the dark. What lives here thrives in it: dusk stalkers, lamp snuffers, gloom menders, dusk mimics, and the Ember at their most numerous. The Anchors still hold. At the end of this road the Commander decides what happens next."
+        "long": "Black glass, lava and falling ash, high above the red canyons. The miners of Glassdelve dig obsidian and sulphur here, deep in debt to the Choir, and the Infernalists the Ember cast out keep their fires in the high delves. Smoke hides anything more than two tiles from a hero, and what lives here has learned to use it: dusk stalkers, lamp snuffers, gloom menders and dusk mimics. In the deepest delve the rock is warm enough to cook on, and the Demon Lord has fed on what warms it."
       }
     },
     "codex:place/swamp": {
@@ -5429,11 +5429,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:586fd5a56a8cff9f643ed97915c20a63d059b6625984af7d94a70b063b8f4804",
+      "hash": "sha256:8b1e748edab8bf76358d948ce81cffea3a7e2e6de38432e340f1793a03db6e24",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "A fen where Halcyon's Arks lie grounded, far inland. They were ships, built to escape the Somnolith's pull, and the tides threw them here the night Halcyon fell. The witches and healers of the Fen-dark live among the wrecks. It is worse than the Ember Reach because the fen does not burn, it keeps: lurkers, marsh shamblers, tree golems and the dead it has held on to, a lich among the hulls and a swamp mistress with her coven, and every fight wears the party down in the wet. An Ark door that has not moved since Halcyon fell opens for the Commander, and the Choir hears of it."
+        "long": "A fen where Halcyon's Arks lie grounded, far inland. They were ships, built to escape the Somnolith's pull, and the tides threw them here the night Halcyon fell. The witches and healers of the Fen-dark live among the wrecks. It is worse than the Lantern Road because the fen does not burn, it keeps: lurkers, marsh shamblers, tree golems and the dead it has held on to, a lich among the hulls and a swamp mistress with her coven, and every fight wears the party down in the wet. An Ark door that has not moved since Halcyon fell opens for the Commander, and the Choir hears of it."
       }
     },
     "codex:story/chapter/ch01": {
@@ -5572,11 +5572,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2c373b495fe558ba55b014f79ea2f1d2e3d6ba7bf538710c4aa11b7e91f64342",
+      "hash": "sha256:105be05439d0b237819e6356971a973110a5b85f9cc824d29713294c4aee2d8a",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The Walker at the Dig. In the Ember Reach the Choir mines what fell from the Somnolith's shell, and a walker in mecha armour, driven for the Red Seal, guards the dig. Side blows glance off its shield wall, so the party pincers it top to bottom or keeps cracking it until the shield breaks."
+        "long": "The Walker at the Dig. In the Ember Reach the Choir mines what fell from the Somnolith's shell, and a walker in white plate guards the dig: a Halcyon war-frame with no one inside. Side blows glance off its shield wall, so the party pincers it top to bottom or keeps cracking it until the shield breaks."
       }
     },
     "codex:story/dialogue/boss_intro_greenvalley": {
@@ -5637,11 +5637,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:04b01edcb7e4803a562088b37be0e0a33425f24c727cedf38ff68c83ca01e868",
+      "hash": "sha256:93d1262d218c9f7dd946609e968e734694b524e20042071896263e1d11455bae",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Why We Ran. A pause on the road to look back at tithe day in Saltmoss, when the party took the Choir's tithe caravan and ran."
+        "long": "Why We Ran. A pause on the road to look back at the bridge at Tithe, when the party took the Choir's white wagon and ran."
       }
     },
     "codex:story/ending": {
@@ -6347,13 +6347,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bf119cafd53db82a53f72c2c496314b01fd7fa9c346bac917dd68008b0cea255",
+      "hash": "sha256:36700fef1c54ea984b58c3ef598d3f16dba1701166caffe25294be52eacd0f71",
       "about": [
         "item-eq-amulet-voidlocket"
       ],
       "speakers": [],
       "payload": {
-        "short": "Open it and look into nothing; nothing looks back, and lends you its {AbilityCurrency}."
+        "short": "Open it and look into nothing; nothing looks back, and lends you a little of its Aura."
       }
     },
     "item:eq_amulet_warhorn": {
@@ -9497,13 +9497,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0e46af7cb60b02a256fb93e3a45ad6248a490bf2051c213599d2430e5fcee56b",
+      "hash": "sha256:051d12b93a8f0813f8a2e523d463d6cb982b9a38c1bb1918b0192bec243651f4",
       "about": [
         "item-eq-earring-ghostlight"
       ],
       "speakers": [],
       "payload": {
-        "short": "A will-o'-wisp caught in crystal; it holds a little extra {AbilityCurrency}."
+        "short": "A will-o'-wisp caught in crystal; it holds a little extra Aura."
       }
     },
     "item:eq_earring_gold": {
@@ -25711,13 +25711,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bb9dbd1c261859ead815b8065803b43f40a7f3e8f1530cfdacc32b0e20a2a849",
+      "hash": "sha256:e4221a5b3171fafa34a498be6ed0b5c68ed95ca97a37351a0c8131c894514460",
       "about": [
         "character-aetherist"
       ],
       "speakers": [],
       "payload": {
-        "short": "A Choir defector who learned the Lullaby backwards and refines the Somnolith's fallen dust into Aura Shards for the caravan."
+        "short": "Weighed Aura in the Choir's mines for twenty years. Refines the dust that falls from the sky into Aura Shards now, and keeps every receipt."
       }
     },
     "npc:alchemist": {
@@ -25726,13 +25726,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c9d2fc9a49d987c380562b80ffb2a4446096e5b17d77904bf3cf3151dc35da2f",
+      "hash": "sha256:f31220c0e8c7340cac76d0b747d117fcc97562c9223520f00ec539a5e96817dd",
       "about": [
         "character-alchemist"
       ],
       "speakers": [],
       "payload": {
-        "short": "A Street splice-cutter who travels with the caravan and knows exactly what grafts cost."
+        "short": "Studies the Aura in living bodies, brews cures and the flux Halcyon metal needs, and would like another look at your hand."
       }
     },
     "npc:blacksmith": {
@@ -25741,13 +25741,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:96e0e6eaacc9e054fdd813a884095f3f021dcc68765e4177870e413ac60ee2b6",
+      "hash": "sha256:6b82fe646e7056cda03224bc644e9a8440f2149ea7275cbaf12093e00b0771b0",
       "about": [
         "character-blacksmith"
       ],
       "speakers": [],
       "payload": {
-        "short": "A Free Hold armourer who travels with the caravan and refuses to forge for the Captain."
+        "short": "The Captain's smith until the Collector's plate broke. Keeps the caravan's forge now, and doesn't waste words on it."
       }
     },
     "npc:enchantress": {
@@ -25756,13 +25756,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:78f19f5b7504f9e28bda648e075967fe74a52a917d56ce785a73aa1d6147b03d",
+      "hash": "sha256:cc311d66e8c94073f06feac0fb4b9a5bf619eb563ca66af9d0fcd26362f5f05e",
       "about": [
         "character-enchantress"
       ],
       "speakers": [],
       "payload": {
-        "short": "A Choir runaway who travels with the caravan; she still hears the hymn and won't sing it."
+        "short": "A binder from the Fen-dark who reads Halcyon script, mostly, and asks more questions than she answers."
       }
     },
     "npc:innkeeper": {
@@ -25771,13 +25771,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8aa11ae90df62999cb555c54f7205ac4bf4d277a8475cf060a65abed3c632787",
+      "hash": "sha256:b5efa98acbc8cbb0fbe8aa779e5b7b139de372c44616878ab50d5e8792a21cde",
       "about": [
         "character-innkeeper"
       ],
       "speakers": [],
       "payload": {
-        "short": "Saltmoss's tavern-keeper, who hid the crew on tithe day and came along with the caravan."
+        "short": "Kept the table at Tithe, and keeps the caravan's now. Feeds everyone first and takes no side after."
       }
     },
     "npc:merchant": {
@@ -25786,13 +25786,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0af71944fbe50047cb42a6f882d522caca4643da37fa6724c5743695443ae492",
+      "hash": "sha256:64c1d85dce5b671ded72499d4793206d91a9e6ac9bc69c3ce298c4e7df874853",
       "about": [
         "character-merchant"
       ],
       "speakers": [],
       "payload": {
-        "short": "A Lantern Road trader who follows the caravan; sells to everyone, informs on no one."
+        "short": "A salvage trader from the moors who paid to have your vault opened and has called you partner ever since. Sells to everyone, and keeps the tally."
       }
     },
     "order:focus": {
@@ -25801,12 +25801,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b881f5e988f51ada9e76e1ec2ceda5337ad0f75e6259b90d30de1deaab4c3474",
+      "hash": "sha256:c44d89eb3d37ab05dde4649f901ff588138c162ff1e7cf9cd2cc373969cbfb37",
       "about": [],
       "speakers": [],
       "payload": {
-        "name": "Focus",
-        "short": "Mark one foe: pincers on it hit harder for two turns, or until it falls. Free: no orbs, no time. One order a wave."
+        "name": "Press",
+        "short": "Mark one foe: pincers on it hit harder for two turns, or until it falls. Free: no {Life}, no time. One order a wave."
       }
     },
     "order:hold": {
@@ -25815,12 +25815,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6a6acb5f54ecf8ea050c4959703c6cfcc4d48a1d362a0cc9b70574ebd11c273c",
+      "hash": "sha256:4cc0f999a5a31e18285031fee67925414d58db55940f65425f4056f2290bbd57",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Hold",
-        "short": "Every hero takes less damage until the party's next turn. Free: no orbs, no time, no turn given up. One order a wave."
+        "short": "Every hero takes less damage until the party's next turn. Free: no {Life}, no time, no turn given up. One order a wave."
       }
     },
     "order:rally": {
@@ -25829,12 +25829,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:df4f56d9d8cef3cfadab538e3d1fd399080cd84f86a14d674d90c2f01b8539da",
+      "hash": "sha256:f1293ca91faefbeb339f07df29b23c609552f63d35b98d649927c41834039ec4",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Rally",
-        "short": "Every foe's turn comes a step slower for two turns. Free: no orbs, no time. One order a wave."
+        "short": "Every foe's turn comes a step slower for two turns. Free: no {Life}, no time. One order a wave."
       }
     },
     "order:regroup": {
@@ -25843,12 +25843,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d9ec3e2560327a6e7493909370c9cd6e4749d580caf4b154256548534dff9c00",
+      "hash": "sha256:6ffca30cb441cefdbd0af945b07c32b6dcda130c363a20ec942b8999f6ad8cb3",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Regroup",
-        "short": "Two heroes trade places at once, wherever they stand. Free: no orbs, no time. One order a wave."
+        "short": "Two heroes trade places at once, wherever they stand. Free: no {Life}, no time. One order a wave."
       }
     },
     "place:bloom": {
@@ -26487,13 +26487,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9e61ad7a4a7ba74090a077f0f436edd17551fb9247f5886633143e81305b012c",
+      "hash": "sha256:6afc2dd0ed966e156c757af897393bc9f13a89059c72ad30fe60aada00ecf1fa",
       "about": [
         "place-greenvalley-01"
       ],
       "speakers": [],
       "payload": {
-        "short": "Outside Saltmoss the white caravan's ruts are still fresh, and the Captain's soldiers follow them. So do the moor's wolves and goblin thugs, who know a loaded wagon when they see one."
+        "short": "Outside Tithe the white wagon's ruts are still fresh, and the Captain's soldiers follow them. So do the moor's wolves and goblin thugs, who know a loaded wagon when they see one."
       }
     },
     "place:greenvalley-02": {
@@ -36436,11 +36436,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c89099b7a252da5feee7ffd3968b993fa9be05b16e1c43232661318ad218224a",
+      "hash": "sha256:d50c0e8f58232deb1e297366ff7408dae96ef81aaf4aed065d81851e5bb73aa3",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Abilities holds every spell, skill and item; Info reads the field; {ForfeitTurnForAbilityCurrencyCaps} defends and adds {AbilityCurrency} (tap the row).",
+        "short": "These four slots hold the hero's skills, spells and items. {ForfeitTurnForAbilityCurrencyCaps} shields everyone and draws in a little {Life} (tap the row).",
         "context": "battle coach caption on the ability bar"
       }
     },
@@ -36618,11 +36618,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1bb0d74ea58d81abb627710ff6d25b5e743944ff429e8b6c059703c1a7da1a10",
+      "hash": "sha256:fba3d04e64f4ce59185010c3f33482345edd9aa6e18775e566fbebcc49dbe2cd",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Your turn lasts until the next enemy reaches the left. Every hero acts once. Trap a foe between two heroes to hit it, and the trap pushes it back, which buys your team more time.",
+        "short": "Your turn lasts until the next enemy reaches the left. One hero acts each turn, any hero you like. Trap a foe between two heroes to hit it, and the trap pushes it back, which buys your team more time.",
         "context": "The battle loop in one sentence: first drill card, How to play, the Examine empty state"
       }
     },
@@ -36870,11 +36870,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fe9b692b907225c376539bce8f30c3401fce3bce4c95651faaeda00e7c5d3cb1",
+      "hash": "sha256:74ae51d41c15b073d1bae1a7645360f9d7351b81ba69bee06937b8798e56e32a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tap {ForfeitTurnForAbilityCurrencyCaps}: it shields and adds {AbilityCurrency}.",
+        "short": "Tap {ForfeitTurnForAbilityCurrencyCaps}: it shields everyone and draws in a little {Life}.",
         "context": "battle coach caption on the GUARD button"
       }
     },
@@ -38298,11 +38298,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0a7091aa1ec967755aa3cf7d9a605ae56a76379cc0ab5be0f87e3621576b93f2",
+      "hash": "sha256:621041befe28b691f6fd3b50d8171f54a0eee717b2fd4fdce05c788c54fdd655",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A horde that never ends: wave after wave, each one harder, until your team falls or you leave. Wounds, {AbilityCurrency} and items carry from wave to wave, with no camp between. Every wave you clear banks gold, and all the gold, every drop and point of experience earned is <b>kept</b>, even in defeat. The campaign doesn't move.",
+        "short": "A horde that never ends: wave after wave, each one harder, until your team falls or you leave. Wounds and items carry from wave to wave, with no camp between. Every wave you clear banks gold, and all the gold, every drop and point of experience earned is <b>kept</b>, even in defeat. The campaign doesn't move.",
         "context": "the Crucible rules"
       }
     },
@@ -45704,11 +45704,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e9a84d391cb37a42ebc32f55e664d3c12d94ee28fa5dc39ecf7509723646e07e",
+      "hash": "sha256:c5d6230b7cbc9e057f2eb414b5b48fcd4cfbda293cebf32d43e7835d785404a4",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Focus",
+        "short": "Press",
         "context": "struck-through float when a Focus mark ends"
       }
     },
@@ -45718,11 +45718,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e51d8f53451a91ee0e5946945b8ead3ddf27b3aad12617487f0f73cdfe4047bf",
+      "hash": "sha256:451983a53286edfeb43cd9379c48dad00f09fb90c6986f935c94d57966d8a23b",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Focused · {n} turns",
+        "short": "Pressed · {n} turns",
         "context": "float over a foe the commander focused"
       }
     },
@@ -45984,11 +45984,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ed0dd0d1a0667129d76722531bd5dedc2bc53ca5cd7db183aa82127d393fc6b0",
+      "hash": "sha256:6a5351608a561fdd63225a50bfd27931a74070dbe8d08573ee59d1035e5d1186",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tap anything else to read it, or tap Info to close",
+        "short": "Tap anything else to read it, or tap the magnifier to close",
         "context": "battle description panel in Info mode with a card open"
       }
     },
@@ -46040,11 +46040,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:08f26f1d5f7bb7ff8253cb733bad4193b138d89ae38158566346311b8d2e1356",
+      "hash": "sha256:bdf7074cc4e4d7dda1c2bd1e815f6d52c24e2979be7e5b7cf1789c931fccb1a9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Open Abilities: {hero} can use {ability}",
+        "short": "{hero} can use {ability}: tap its slot",
         "context": "battle description panel hint"
       }
     },
@@ -46068,11 +46068,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4b76cd9c2428d9781a29aed012f14c389b594288982a82a7a8397865a7f42a03",
+      "hash": "sha256:2746a1fffa939fae3658b2a69ac20eb6e39c1f67cbf5d3d09bdff157eff382af",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tap Info, then tap anything to read it",
+        "short": "Tap the magnifier, then tap anything to read it",
         "context": "battle description panel hint"
       }
     },
@@ -46096,11 +46096,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:82f1e65fc5c4f4fa06748ea37062bc7db3e0adfd7011a6adb998935fb091c306",
+      "hash": "sha256:26138302f83e9e78a3ef21e13a33d1617d3ccf53bf0b43e8b4cf54ee111edaf8",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Move {hero} to set up a trap, or open Abilities",
+        "short": "Move {hero} to set up a trap, or tap an ability",
         "context": "battle description panel: no pincer spot in reach"
       }
     },
@@ -46166,11 +46166,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8a5d69d34b28b184eaa751b855d723d2c2fe20420482405af62f53a447f161e9",
+      "hash": "sha256:72b59fa8c0788b37369ea9e6d75b668605bc26214719f22b379a7d734405a222",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Hold any hero, foe or icon to read it without Info",
+        "short": "Hold any hero, foe or icon to read it without the magnifier",
         "context": "Info mode tip"
       }
     },
@@ -46194,11 +46194,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:947d5481a43e48fc54b4daaeaafcc8435b75ea16655badb8165698fbce19add7",
+      "hash": "sha256:c6b7d3176cd771fe597a9cf2232906c76cd4089611040e973b5cb81b0f196636",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Hold Abilities to repeat a hero's last move",
+        "short": "Hold a slot to read its card without using it",
         "context": "Info mode tip"
       }
     },
@@ -47454,11 +47454,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a1f95696faf02278de4cff66802f0039f47712e9d40237c5f7aedb1b4b6bfdd3",
+      "hash": "sha256:d1a2f650f48ba05c89a78c7872c9d7dc8deb694399ed8739771c5f3910d68def",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Sooner turn",
+        "short": "Foes slowed",
         "context": "a pickup's haste, in its gain line"
       }
     },
@@ -57590,11 +57590,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9ea364c306bbf6e5e163e66e2aed6b54861018396a1863971644bb6758ee425f",
+      "hash": "sha256:34199bac184c4129ae6447507935b555b849094313f36581d416002a0458e1e0",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "• Drag a hero tile by tile. Anyone in the way swaps into the tile you left.\n• Trap enemies in a straight line between two heroes to pincer them. Allies next to the attackers join in.\n• Moving never hurts. Only pincers and spells deal damage.\n• Time moves only when you act. Icons flow left; whoever reaches the left edge acts, and speed decides who gets there first.\n• Pincer an enemy to push its icon back on the timeline.\n• Your party shares one thin {AbilityCurrency} bar, just above Abilities, Info and {ForfeitTurnForAbilityCurrencyCaps}. Every action fills it: pincers, chain links, kills, breaking a cast and {ForfeitTurnForAbilityCurrencyCaps}.\n• Spells cost {AbilityCurrency} from that bar, 100 for each point of cost. Skills cost no {AbilityCurrency} and recharge over a few turns. Items come in stacks, and each use spends one.\n• Tap a hero, then Abilities, a move and a target, then Cast. Spells charge on the timeline before they land.\n• Roles need each other: Tanks Taunt so enemies leave your casters alone, Healers mend (WIS), Mages hit hardest with spells (INT), Strikers swing Cleave and War Cry (STR).\n• Fallen enemies sometimes drop a pickup. Walk a hero over it before it fades.\n• {ForfeitTurnForAbilityCurrencyCaps} defends and adds {AbilityCurrency}: it skips to the next enemy turn, shields everyone and pours the unused time into the {AbilityCurrency} bar.",
+        "short": "• Drag a hero tile by tile. Anyone in the way swaps into the tile you left.\n• One hero acts each turn, any hero you like, before the next enemy reaches the left edge.\n• Trap enemies in a straight line between two heroes to pincer them. Allies next to the attackers join in.\n• Moving never hurts. Pincers, skills, spells and items deal the damage.\n• Time moves only when you act. Icons flow left; whoever reaches the left edge acts, and a faster unit comes back nearer to it.\n• Pincer an enemy to push its icon back on the timeline.\n• {Life} is a hero's health and what spells cost. A spell spends the caster's own {Life}, and never the last of it. Pincers, {ForfeitTurnForAbilityCurrencyCaps} and healing win it back.\n• Skills cost no {Life}. Skills and spells recharge as battle time passes. Items come in stacks, and each use spends one.\n• Tap a hero, one of the four slots, a target, then Perform, Cast or Use. Most spells charge on the timeline before they land.\n• Roles need each other: Tanks Taunt so enemies leave your casters alone, Healers mend, Mages hit hardest with spells (INT), Strikers hit hardest with pincers (STR).\n• Fallen enemies sometimes drop a pickup. Walk a hero over it before it fades.\n• {ForfeitTurnForAbilityCurrencyCaps} gives up the turn: it skips to the next enemy turn, shields everyone and draws in a little {Life}, up to half.",
         "context": "Settings: How to play, the rules in short (GUARD help)"
       }
     },
@@ -63344,11 +63344,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:98f7fc2025e97da367c32c34b53d486662d4768d1bf048b0882b83ead7271514",
+      "hash": "sha256:7259666f7f4ef6bcc17cd2995836c1821eb35b0d247d3b94fbb658ccb6135d59",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "add {n} [{AbilityCurrency} charge]",
+        "short": "win back a little {Life}",
         "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
       }
     },
@@ -64058,11 +64058,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8a75f0e4bd3fe374768745069c281657de423e6152324c98330351de07ee8224",
+      "hash": "sha256:688130637a9ac9240a815401ffe8af4b1d89597c3348ff83b17bfd86d7477d37",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Example: the Red Mage → Abilities → Spells → Bolt → the Ward-Engine → Cast.",
+        "short": "Example: the Red Mage → Bolt → the Ward-Engine → Cast.",
         "context": "battle tutorial, the bolt lesson: its example line"
       }
     },
@@ -64072,11 +64072,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:063739ddf085b158ef1b0aa71af8110e931368dfade7329af1f1cbab85df75f4",
+      "hash": "sha256:fc17e9921f9113fe668e68150d564b38071e775b1020fcf5fb8da621138d18fd",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, only Lightning answers that engine. Once the party's {AbilityCurrency} bar holds Bolt's cost, have the Red Mage cast it.",
+        "short": "Commander, only Lightning answers that engine. Have the Red Mage cast Bolt: it spends some of their own {Life}.",
         "context": "battle tutorial, the bolt lesson: the popup's one or two lines"
       }
     },
@@ -64086,11 +64086,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:25aea2ebedea902ab4532c9d011d06f8d8f6534aa8c79cbb23ceb18deb3627a5",
+      "hash": "sha256:fe95049e043690a6d1cce07357bad9adae4aafdf361552946f4687f7cc957b05",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, the Red Mage's Bolt is Lightning, the one element the Ward-Engine can't shrug off. Bolt lights once the party's thin {AbilityCurrency} bar above Abilities holds its cost, and casting spends that cost from the bar. Tap the Red Mage, Abilities, Spells, Bolt, the engine, then Cast.",
+        "short": "Commander, the Red Mage's Bolt is Lightning, the one element the Ward-Engine can't shrug off. Bolt lights once it has recharged and the Red Mage has more {Life} than it costs. Tap the Red Mage, Bolt, the engine, then Cast.",
         "context": "battle tutorial, the bolt lesson: the description panel's full text"
       }
     },
@@ -64198,11 +64198,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5351b53f2a03e5160414045b4db10b21e29f0d0988c7b783e3209d5672b4af8c",
+      "hash": "sha256:6ae5df7bba2e72abcee18e14382c97e9d46cd25b2db0f58f3b6a2b618e62565d",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, one order can set off several pincers at once: a CHAIN. Every link strikes and fills our {AbilityCurrency} bar.",
+        "short": "Commander, one order can set off several pincers at once: a CHAIN. Every link strikes and wins back a little {Life}.",
         "context": "battle tutorial, the chain lesson: the popup's one or two lines"
       }
     },
@@ -64212,11 +64212,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0adadd77298da15d2daf929d91bc74a7fa26a29874dd07749d5caf124e0591da",
+      "hash": "sha256:00ae9a6d29ef334336bd21f1fbdd8af45bdd136d706fc0ec75cb61a5ff2c5c81",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, one drag can set off several pincers in a row — a CHAIN. Every link strikes, and every link adds more to our {AbilityCurrency} bar than the last.",
+        "short": "Commander, one drag can set off several pincers in a row: a CHAIN. Every link strikes, every foe it hits is pushed back, and each of us who lands a blow wins back a little {Life}.",
         "context": "battle tutorial, the chain lesson: the description panel's full text"
       }
     },
@@ -64282,11 +64282,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:524e4be077a7fb68b34e3590e16fcac28a46788aa398aa2b58a0ed354f9304c0",
+      "hash": "sha256:5a268db7f636d1684bfe4974c224c3a8337414e2aec11b563b242370ab9006d9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, {ForfeitTurnForAbilityCurrencyCaps} defends and adds {AbilityCurrency}: time skips to the next enemy with all of us shielded, and the time we don't use fills our {AbilityCurrency} bar. Call it when there's no good move or no time.",
+        "short": "Commander, {ForfeitTurnForAbilityCurrencyCaps} gives up the turn: time skips to the next enemy with all of us shielded, and we each draw in a little {Life}. Call it when there's no good move or no time.",
         "context": "battle tutorial, the guard lesson: the popup's one or two lines"
       }
     },
@@ -64296,11 +64296,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8060c255bbbc9d2733079ebd91e0dcd55da8fab4da1baf0692b5023c5e2ee8e5",
+      "hash": "sha256:f5d691010e4f0276bdb45bd05709055397d028a6f4db2745874249b5089adf7b",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, {ForfeitTurnForAbilityCurrencyCaps} gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded. Call it when there is no good move, or when the gap before the next enemy is too short for any action. The turn time we leave unused flows into our {AbilityCurrency} bar.",
+        "short": "Commander, {ForfeitTurnForAbilityCurrencyCaps} gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded, and we each draw in a little {Life}, up to half. Call it when there is no good move, or when the gap before the next enemy is too short for any action.",
         "context": "battle tutorial, the guard lesson: the description panel's full text"
       }
     },
@@ -64380,11 +64380,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:13b135008af879bf5b4fb5fb7fc5b11079edd2246f332fee9ab8795a4457b520",
+      "hash": "sha256:79fac86a6b2eb80bda8a60cf1c56afeb91989c0843d2e502951db5dfaf0e0a74",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Example: Info → the Ward-Engine.",
+        "short": "Example: the magnifier → the Ward-Engine.",
         "context": "battle tutorial, the immune lesson: its example line"
       }
     },
@@ -64394,11 +64394,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:40ab0de6e0bb09e8e6501bb5b7b99f884e313182f3fc1be9bc3f11358972f86d",
+      "hash": "sha256:cd7667bf3612b17f02054e174da4721d54f383d352f17a32fa4d0d18e5d48583",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, every blow reads 0 on that engine. Tap Info, then the engine: its card shows what it's immune to, and what still hurts it.",
+        "short": "Commander, every blow reads 0 on that engine. Tap the magnifier, then the engine: its card shows what it's immune to, and what still hurts it.",
         "context": "battle tutorial, the immune lesson: the popup's one or two lines"
       }
     },
@@ -64408,11 +64408,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:add8c39f95c445722665e552ff70718817bcd14a0d806905976dfb81ecd24728",
+      "hash": "sha256:2d92010ae8f808c70c56962506d08c825a73c386ae96ded751534dda38138a29",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, some foes shrug off whole elements. Tap Info, then a foe, to read its card in the panel: an IMMUNE mark is an element that does nothing, and a lightning mark with x1.5 is the one that hurts. Info stops the clock while it's on; tap Info again to close it.",
+        "short": "Commander, some foes shrug off whole elements. Tap the magnifier, then a foe, to read its card in the panel: an IMMUNE mark is an element that does nothing, and a lightning mark with x1.5 is the one that hurts. The clock stops while it's on; tap it again to close it.",
         "context": "battle tutorial, the immune lesson: the description panel's full text"
       }
     },
@@ -64618,11 +64618,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d876921fd893ed3222f3a65a3c597cc0fa6cd4ed02d836be4d22b64752d300d5",
+      "hash": "sha256:93c0528d6d238a3a9d208de12e3c44e30cf3e55bdcddae16941f0cd42008300b",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, fallen enemies sometimes drop a pickup: a tonic, a {AbilityCurrency} Mote, quicksilver or a might rune. Walk one of us over it before its ring runs out.",
+        "short": "Commander, fallen enemies sometimes drop a pickup: a tonic, quicksilver or a might rune. Walk one of us over it before its ring runs out.",
         "context": "battle tutorial, the pickup lesson: the description panel's full text"
       }
     },
@@ -64800,11 +64800,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8ff20998ef24979fe4085b4b8a4329705d2578fc619a35ddd3da4eb0bf733931",
+      "hash": "sha256:1b8caee74cc835734ee42167a86d9de548d9b6c1c2c0c359a0b9a347cea951ad",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, size them up first: tap any of us, a foe or a timeline icon to read its card; Abilities lists every move. Holding reads it too.",
+        "short": "Commander, size them up first: tap any of us, a foe or a timeline icon to read its card; the slots below hold our moves. Holding reads it too.",
         "context": "battle tutorial, the read lesson: the popup's one or two lines"
       }
     },
@@ -64814,11 +64814,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:69460f0bf3635176b8e1606cda4195af220cfd68411967f8959f9703d171fbc2",
+      "hash": "sha256:40dc6ea6089ad03522b4b3a866ae17715f52285250fb4f4960191a6cbb5961a4",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, size up the field before you order us: tap one of us, an enemy or an icon on the timeline to read its card; in Abilities, open a move that can't be used yet to see why. The card stays until your next tap. Holding anything — a status pip too — reads it without acting.",
+        "short": "Commander, size up the field before you order us: tap one of us, an enemy or an icon on the timeline to read its card; tap a slot that can't be used yet to see why. The card stays until your next tap. Holding anything — a status pip too — reads it without acting.",
         "context": "battle tutorial, the read lesson: the description panel's full text"
       }
     },
@@ -64926,11 +64926,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9421436f9b269f4508ea9ca8d9f4bf0a03587de15e0ce1f043486c2281270da0",
+      "hash": "sha256:8f882db90de49f1e5745a2f4d80188ce559818ade0b62da7832abdb3c02f1bfd",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Example: the Healer → Abilities → Heal → a hurt ally → Cast.",
+        "short": "Example: the Healer → Heal → a hurt ally → Cast.",
         "context": "battle tutorial, the spell lesson: its example line"
       }
     },
@@ -64940,11 +64940,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:986c7e6cc99a1f3a6b0705033dbddc5bd0209c278f086dd9535bbd247efbbbb7",
+      "hash": "sha256:fab14ae20a456b9bcdf4df6e2029228a168592c0cbc16da969f7b875e4fd69a8",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, the thin bar above Abilities is the whole party's {AbilityCurrency}, and every action fills it. A spell lights once the bar holds its cost.",
+        "short": "Commander, a spell is paid for with its caster's own {Life}. It lights once it has recharged and they can spare the cost.",
         "context": "battle tutorial, the spell lesson: the popup's one or two lines"
       }
     },
@@ -64954,11 +64954,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:389515e673e29c6ddef25dfa8c3a1e8da2d16e8e8085fc4966c75b20250607d9",
+      "hash": "sha256:01fa854ea148e3250d580ff2db6e1eba0894bf2b0d8df3cbeda9eb53eb819dc6",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, the thin bar above Abilities, Info and {ForfeitTurnForAbilityCurrencyCaps} is the whole party's {AbilityCurrency}. Every action fills it: pincers, chain links, kills, breaking a cast, {ForfeitTurnForAbilityCurrencyCaps}. A spell lights once the bar holds its cost, and casting spends that cost from the bar. To call one, tap one of us, Abilities, the spell, a target, then Cast; it charges on the timeline, then lands. Skills cost no {AbilityCurrency} and recharge after use, and items come in stacks.",
+        "short": "Commander, magic is paid for in {Life}, and it comes out of whoever casts. A spell lights once it has recharged and the caster can spare its cost, so it never fells them. Pincers and {ForfeitTurnForAbilityCurrencyCaps} win {Life} back. To call one, tap one of us, the spell's slot, a target, then Cast; it charges on the timeline, then lands. Skills cost no {Life} but recharge as battle time passes, and items come in stacks.",
         "context": "battle tutorial, the spell lesson: the description panel's full text"
       }
     },
@@ -65094,11 +65094,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:95e0ac4e4c9546bedc3b01f029dc412911d009e4b16b0057c8a8210ecde1f5a9",
+      "hash": "sha256:9f4107a03b73a2ad61996e210e0b233d5ba5d92a5e9251d3595c73ae6c3c86b8",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Too little time for any hero to act before the next enemy. {ForfeitTurnForAbilityCurrencyCaps} gives the turn up with every hero shielded, and the time left fills the {AbilityCurrency} bar.",
+        "short": "Too little time for any hero to act before the next enemy. {ForfeitTurnForAbilityCurrencyCaps} gives the turn up with every hero shielded, each draws in a little {Life}, and the foes come on slower.",
         "context": "battle system popup: GUARD, when no hero has time to act"
       }
     },
@@ -65220,11 +65220,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a4edb1c406e6c53d99e41d7a6c8efe6a419d06e3bf486a8d971245a5b4916eb6",
+      "hash": "sha256:81c255f11abe509043b0885610eef15951345424a8757039e34813afa54b02d3",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A potion acts at once and costs no {AbilityCurrency}; each drink spends one from its stack. Drink one before a hurt hero falls.",
+        "short": "A potion acts at once, costs no {Life} and never needs to recharge; each drink spends one from its stack. Drink one before a hurt hero falls.",
         "context": "battle system popup: a hurt hero carries a potion"
       }
     },

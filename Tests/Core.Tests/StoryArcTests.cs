@@ -58,6 +58,21 @@ namespace Convergence.Tests
             Assert.That(DialogueRunner.PendingBeat(Real, s, "greenvalley-03"), Is.Null);
         }
 
+        /// <summary>GG-T3729: every region's stage-10 Guardian is introduced, and the Convergence speaks with every council voice.</summary>
+        [Test]
+        public void Every_region_guardian_is_introduced_and_the_convergence_plays_only_as_the_ending()
+        {
+            foreach (var stage in new[] { "greenvalley-10", "bloom-10", "lanternroad-10", "swamp-05", "desert-05", "morrowsshadow-03", "cave-05", "cathedral-03" })
+                Assert.That(Real.DialogueOrder.Any(d => d.Id.StartsWith("boss_intro_") && d.Trigger.Kind == DialogueTriggerKind.StageStart && d.Trigger.Id == stage), stage);
+            var hour = Story.EndingScene(Real);
+            Assert.That(hour, Is.Not.Null);
+            Assert.That(hour.Speakers.Select(x => x.Id), Is.SupersetOf(new[] { "merchant", "smith", "alchemist", "aetherist", "enchantress", "innkeeper" }));
+            var s = Progression.NewGame(Real, "T");
+            Assert.That(DialogueRunner.All(Real, s, hour.Conditions), Is.True);
+            Story.MarkEndingSeen(s);
+            Assert.That(DialogueRunner.All(Real, s, hour.Conditions), Is.False, "a later launch never plays it");
+        }
+
         [Test]
         public void The_level_ten_interlude_waits_for_a_hero_to_reach_level_ten_then_plays_once()
         {

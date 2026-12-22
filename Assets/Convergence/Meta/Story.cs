@@ -31,6 +31,13 @@ namespace Convergence.Meta
         /// null when it names none.</summary>
         public static CrawlDef EndingCard(ContentDb c) => c?.CrawlRecord(c.FullGame?.End?.Card);
 
+        /// <summary>GG-T3729: the scene played before the ending's card: the eighth engine wakes, each council voice speaks for
+        /// its reading, and the Convergence comes. Null when the content has none. Its FlagNotSet <see cref="EndingFlag"/>
+        /// condition keeps a later launch from playing it again.</summary>
+        public const string EndingSceneId = "convergence";
+        public static DialogueDef EndingScene(ContentDb c) =>
+            c != null && c.Dialogues.TryGetValue(EndingSceneId, out var d) ? d : null;
+
         /// <summary>GG-T2933: the opening's crawl record: the full game storyline's <c>Open</c> (<c>crawl:opening/1</c>, a
         /// paged crawl played page by page), or null when it names none.</summary>
         public static CrawlDef OpeningCard(ContentDb c) => c?.CrawlRecord(c.FullGame?.Open);

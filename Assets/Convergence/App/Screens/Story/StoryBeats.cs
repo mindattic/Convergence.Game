@@ -65,15 +65,18 @@ namespace Convergence.App
                 if (nextChapter != null) StorylineRunner.Play(nextChapter, storyline); else StorylineRunner.End(storyline);
                 return;
             }
-            // GG-T2933: the full game storyline's End (Credits): its card, the credits, then the Title.
+            // GG-T2933: the full game storyline's End (Credits): the Convergence scene, its card, the credits, then the Title.
             if (Story.EndingDue(app.Content, app.Save, victory, stageId))
             {
                 Story.MarkEndingSeen(app.Save);
                 app.Persist();
                 var e = Story.EndingCard(app.Content);
                 var credits = new CreditsScreen(() => new TitleScreen());
-                app.Router.ResetTo(e == null ? credits
-                    : new StoryCrawlScreen(e.Title, e.Crawl, e.Backdrop ?? app.Content.ThemeOf(stageId)?.Id, credits));
+                string sky = app.Content.ThemeOf(stageId)?.Id;
+                GameScreen Card() => e == null ? credits : new StoryCrawlScreen(e.Title, e.Crawl, e.Backdrop ?? sky, credits);
+                // GG-T3729: the Convergence comes first, with the council's voices, then the card.
+                var hour = Story.EndingScene(app.Content);
+                app.Router.ResetTo(hour == null ? Card() : Play(hour, Card, sky));
                 return;
             }
             // GG-T386: the chapter crawl this victory earned, then Camp. GG-T537: a vendor's join beat (no crawl of its own)

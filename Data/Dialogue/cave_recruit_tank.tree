@@ -3,7 +3,7 @@ title: A guard on the ice
 trigger: ThemeStart cave
 speaker commander $commander
 speaker recruit $recruit
-speaker backer $party:2
+speaker backer $party_2
 
 node meet recruit
   Halt. That's a Choir wagon on Anchor ice. Give me one reason my hammer stays on my back.
@@ -33,7 +33,7 @@ node post recruit
 
 node beams commander
   The arches throw their light at the sky.
-  * We ran from the tithe at Saltmoss. We're following the beams. -> follow
+  * We took that wagon at Tithe. We're following the beams. -> follow
   * Guarding them for whom? -> whom
 
 node follow recruit
@@ -49,7 +49,7 @@ node doubt recruit
   -> backer
 
 node backer backer
-  It's no story. The Commander pulled the tithe out of the white wagon at Saltmoss, and the orb woke in their hand. Show them, Commander.
+  It's no story. The Commander pulled the tithe out of the white wagon at Tithe, and the orb woke in their hand. Show them, Commander.
   -> orb
 
 node orb recruit
@@ -75,7 +75,7 @@ node offer recruit
   -> sister
 
 node sister recruit
-  Saltmoss paid the same tithe as my hold. If somebody's finally asking where it goes, I want to be there for the answer.
+  Your people paid the same tithe as my hold. If somebody's finally asking where it goes, I want to be there for the answer.
   -> joined
 
 node joined recruit
@@ -85,10 +85,10 @@ node joined recruit
     do: AddTrust $recruit 10
   * Thank the one who spoke for us. -> credit
     do: AddTrust $recruit 5
-    do: AddCohesion $recruit $party:2 10
+    do: AddCohesion $recruit $party_2 10
   * Your oath was to the hold. Don't forget it was the Captain who took it. -> terms
     do: AddTrust $recruit -5
-    do: AddCohesion $recruit $party:2 5
+    do: AddCohesion $recruit $party_2 5
 
 node welcome recruit
   Behind me is the safest place on this ice. Stay there and we'll get along fine.

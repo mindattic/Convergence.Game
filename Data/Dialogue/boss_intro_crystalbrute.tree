@@ -1,0 +1,21 @@
+dialogue boss_intro_crystalbrute
+title: Still collecting
+trigger: StageStart desert-05
+speaker captain captain
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker commander $commander
+
+node a captain
+  There's my wagon. And my smith. Do you know what this glass fetches at Cinderhall? I'm nearly square with the Choir. One more load.
+  -> b
+
+node b smith
+  It was never going to be one more load.
+  -> c
+
+node c captain
+  Somebody has to keep the count. If it isn't me, it's someone worse. Mind the big one. It doesn't care for company, and it stamps.
+  -> d
+
+node d commander
+  When that brute lifts its foot, get clear, or be ready to pincer from wherever it drags you. And nobody lets the Captain walk away this time.

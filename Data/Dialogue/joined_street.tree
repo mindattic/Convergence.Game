@@ -24,7 +24,7 @@ node ruins hero
 
 node who commander
   The orb at the Commander's belt glows a little brighter, as it always does near Halcyon metal.
-  * I was a commander of Halcyon. I died in the Still, and it brought me back. -> truth
+  * I was a commander of Halcyon. I was put to sleep the night it fell, and I woke up on the moors. -> truth
     do: AddTrust $hero 5
   * Someone the old machines remember. I don't remember much else. -> pieces
     do: AddTrust $hero 3
@@ -32,7 +32,7 @@ node who commander
     do: AddTrust $hero -5
 
 node truth hero
-  Died. In the Still. And walked out. Everyone in the Underspire has a story about that vault, and none of them end with somebody walking out.
+  Halcyon. We live in what's left of it. Everyone in the Underspire has a story about that night, and none of them end with somebody walking out.
   -> tithe
 
 node pieces hero

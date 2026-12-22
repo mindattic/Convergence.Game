@@ -20,7 +20,7 @@ node open commander
     do: AddTrust $with 3
 
 node word_kept hero
-  No. I heard it anyway, in my own head. Saltmoss. Turns out once you know who it's for, you don't need it shouted.
+  No. I heard it anyway, in my own head. Tithe. Turns out once you know who it's for, you don't need it shouted.
   -> red
 
 node trusted_kept hero

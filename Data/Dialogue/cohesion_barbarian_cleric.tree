@@ -19,7 +19,7 @@ node red barbarian
   -> places
 
 node places cleric
-  Because I've stood closer to worse. I wore that white, Barbarian. Six years at the tables. I don't know if I was ever at Saltmoss. I never learned the places. Only the people.
+  Because I've stood closer to worse. I wore that white, Barbarian. Six years at the tables. I don't know if I was ever at Tithe. I never learned the places. Only the people.
   * The Cleric walked away from the tables. That's the side that counts. -> vouched
     do: AddCohesion barbarian cleric 10
     do: AddTrust barbarian -3
@@ -31,7 +31,7 @@ node places cleric
     do: AddCohesion barbarian cleric -4
     do: AddTrust cleric 2
     do: SetFlag barbarian_cleric:tables_apart
-  * When the red comes, I shout Saltmoss. Let the Cleric shout it too. -> word
+  * When the red comes, I shout Tithe. Let the Cleric shout it too. -> word
     if: FlagSet barbarian:rage_word
     do: AddCohesion barbarian cleric 10
     do: SetFlag barbarian_cleric:tables_word
@@ -49,11 +49,11 @@ node apart barbarian
   -> book
 
 node word barbarian
-  Saltmoss, from a healer's mouth. Huh. If you shout it, I'll know it's meant. Nobody shouts that word by accident.
+  Tithe, from a healer's mouth. Huh. If you shout it, I'll know it's meant. Nobody shouts that word by accident.
   -> book
 
 node book cleric
-  I keep a book of names. If there's anyone from Saltmoss in it, I'd like you to know who. If there isn't, I'd like to write someone down. You choose who.
+  I keep a book of names. If there's anyone from Tithe in it, I'd like you to know who. If there isn't, I'd like to write someone down. You choose who.
   * Look through it together, both of you, by the same lamp. -> together
     do: AddCohesion barbarian cleric 8
     do: AddTrust cleric -2
@@ -73,7 +73,7 @@ node book cleric
     do: SetFlag barbarian_cleric:book_shut
 
 node together barbarian
-  Same lamp. Go on, then. Read me the names slow. I'm not much for reading, but I'll know a Saltmoss name when I hear one.
+  Same lamp. Go on, then. Read me the names slow. I'm not much for reading, but I'll know a Tithe name when I hear one.
   -> close
 
 node ash barbarian

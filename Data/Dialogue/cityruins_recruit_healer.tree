@@ -3,7 +3,7 @@ title: A healer in the underspire
 trigger: ThemeStart cityruins
 speaker commander $commander
 speaker recruit $recruit
-speaker backer $party:2
+speaker backer $party_2
 
 node meet recruit
   Sit down. You brought the Still's cold out with you. I can see it on your skin.
@@ -33,7 +33,7 @@ node road commander
   * Why mend strangers under the spire? -> strangers
 
 node lantern recruit
-  You know the road. Then you know the lanterns burn on mana, same as the neon up there. I came to see what the city does with it.
+  You know the road. Then you know the lanterns burn on Aura, same as the neon up there. I came to see what the city does with it.
   -> stair
 
 node strangers recruit
@@ -49,11 +49,11 @@ node doubt recruit
   -> backer
 
 node backer backer
-  Because the Commander came out of the Still, and the orbs wake when they're near. We've been mended by worse hands than yours, and we're still walking.
+  Because the Commander slept in one of Halcyon's tanks and woke up, and the orbs wake when they're near. We've been mended by worse hands than yours, and we're still walking.
   -> orb
 
 node orb recruit
-  Out of the Still. That's why the cold won't leave your skin. And the orb in your hand is glowing like a lantern.
+  One of the tanks. That's why the cold won't leave your skin. And the orb in your hand is glowing like a lantern.
   -> ask
 
 node ask commander
@@ -85,10 +85,10 @@ node joined recruit
     do: AddTrust $recruit 10
   * Thank the one who vouched for us. -> credit
     do: AddTrust $recruit 5
-    do: AddCohesion $recruit $party:2 10
+    do: AddCohesion $recruit $party_2 10
   * Your salve is welcome. Your doubts can stay down here. -> terms
     do: AddTrust $recruit -5
-    do: AddCohesion $recruit $party:2 5
+    do: AddCohesion $recruit $party_2 5
 
 node welcome recruit
   Glad to be had. Now hold still, the cold's not out of you yet.

@@ -1,0 +1,47 @@
+dialogue convergence
+title: The hour
+trigger: StageCleared cathedral-03
+when: FlagNotSet story:ending
+speaker commander $commander
+speaker merchant - name='Lantern Merchant' portrait=courier
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker aetherist - name=Aurasmith portrait=aetherist-00
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node a commander
+  The Choir stops. In the quiet, something under the organ loft turns over and wakes. Then the next one answers, out in the snow, and the next, all the way back to a hilltop on the moors.
+  -> b
+
+node b merchant
+  Eight. That's the column full, partner. You never did tell us what it adds up to. So we'll each say our piece, and you can stand there looking like you do.
+  -> c
+
+node c smith
+  A wall. I'd keep the forge lit. Somebody always needs a hinge.
+  -> d
+
+node d alchemist
+  A beacon. I'd keep my notes. I've got every one of you down in them, and somebody ought to know what we were like.
+  -> e
+
+node e aetherist
+  Taps. Some of what went through them had my mark on it. I'd keep the ledger, so nobody can say it didn't happen.
+  -> f
+
+node f enchantress
+  A house, lit for a guest. I'd keep the door. Shouldn't somebody be standing at it?
+  -> g
+
+node g innkeeper
+  I'd keep the table. There's a pot on.
+  -> h
+
+node h merchant
+  And I'd keep this lot, thank you, and the wagon. Well, partner?
+  * Supper, then. -> i
+  * We keep the wagon moving. -> i
+
+node i commander
+  Down in the market every lamp comes up at once. People put down their bowls and look up, and somebody reaches for somebody's hand. Nobody has to be told. It's the hour, and everyone is here.

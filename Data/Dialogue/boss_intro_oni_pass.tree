@@ -1,0 +1,20 @@
+dialogue boss_intro_oni_pass
+title: The Oni of the Pass
+trigger: StageStart lanternroad-10
+speaker boss oni02
+speaker commander $commander
+
+node a boss
+  You again, and the white wagon. You knocked the mask off once. I put it back on. It's a good mask.
+  -> b
+
+node b commander
+  You're sitting on the shrine steps. Why here?
+  -> c
+
+node c boss
+  It's warm here. The lamps never go out. An old oni likes a warm step, and I'll keep it while I have friends to stand on it with me.
+  -> d
+
+node d commander
+  Then it's the friends first, same as before. When the last of them is down, the mask stays down too.

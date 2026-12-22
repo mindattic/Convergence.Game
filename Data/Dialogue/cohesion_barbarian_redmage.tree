@@ -59,7 +59,7 @@ node honoured redmage
 
 node brother barbarian
   That orb of the Commander's wakes up near dead things. You've been eyeing it. If fire near the Commander can reach a Hollow, could it reach a grey one? Could it reach him?
-  * We said we'd try on a Hollow, together. Saltmoss is where we try first. -> saltmoss
+  * We said we'd try on a Hollow, together. Tithe is where we try first. -> saltmoss
     if: FlagSet redmage:test_promised
     do: AddCohesion barbarian redmage 10
     do: AddTrust barbarian 3
@@ -71,14 +71,14 @@ node brother barbarian
     do: AddCohesion barbarian redmage 4
     do: AddTrust redmage -2
     do: SetFlag barbarian_redmage:try_guess
-  * Your brother's still alive in Saltmoss. That's a road, and we'll walk it. -> road
+  * Your brother's still alive in Tithe. That's a road, and we'll walk it. -> road
     if: FlagSet barbarian:tithe_home
     do: AddCohesion barbarian redmage 6
     do: AddTrust barbarian 2
     do: SetFlag barbarian_redmage:try_road
 
 node saltmoss redmage
-  Saltmoss first. Then my aunt's kitchen. I'll hold the coal, you hold the door, and the Commander does whatever it is the Commander does. That's a plan, Barbarian. I like a plan.
+  Tithe first. Then my aunt's kitchen. I'll hold the coal, you hold the door, and the Commander does whatever it is the Commander does. That's a plan, Barbarian. I like a plan.
   -> close
 
 node keepers barbarian

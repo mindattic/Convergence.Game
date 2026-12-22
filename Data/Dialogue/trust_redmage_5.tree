@@ -32,7 +32,7 @@ node warned_back hero
   -> letter
 
 node news hero
-  From a cousin in Saltmoss who can barely spell, so it took a while to read. Sit down.
+  From a cousin in Tithe who can barely spell, so it took a while to read. Sit down.
   -> letter
 
 node letter hero
@@ -41,7 +41,7 @@ node letter hero
 
 node hope commander
   The Red Mage turns the letter over, though the back is blank, and turns it again.
-  * We said we'd try together, with the orb. When the road goes back past Saltmoss, we will. -> promised_kept
+  * We said we'd try together, with the orb. When the road goes back past Tithe, we will. -> promised_kept
     if: FlagSet redmage:test_promised
     do: AddTrust $with 9
     do: SetFlag redmage:thread_promise
@@ -82,7 +82,7 @@ node choose commander
   * Light the camp fire with it. Her hearth can warm all of us now. -> campfire
     do: AddTrust $with 8
     do: SetFlag redmage:fire_camp
-  * Keep carrying it. Take it home to her hearth when we pass Saltmoss. -> home
+  * Keep carrying it. Take it home to her hearth when we pass Tithe. -> home
     do: AddTrust $with 7
     do: SetFlag redmage:fire_home
   * Let it go out. You've carried her long enough. -> out

@@ -1,0 +1,16 @@
+dialogue boss_intro_drowner
+title: The Drowner
+trigger: StageStart swamp-05
+speaker commander $commander
+speaker enchantress - name=Enchantress portrait=whitewitch
+
+node a commander
+  The water's warm this deep. It shouldn't be.
+  -> b
+
+node b enchantress
+  There's an engine room under us, and the drowned have been lying against it for the heat. Wouldn't you? Look how swollen they are. What do you suppose happens when one bursts?
+  -> c
+
+node c commander
+  A flood. Don't be standing next to it. Keep dry, bring lightning, and put the big ones down from as far off as we can.

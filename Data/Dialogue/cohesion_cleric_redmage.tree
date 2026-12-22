@@ -15,12 +15,12 @@ node old cleric
   -> morning
 
 node morning redmage
-  Nine years. I did them myself, the winter after the tithe. You wore the white then, Cleric. Were you at the Saltmoss tables that morning? I've always wanted to ask someone who was.
+  Nine years. I did them myself, the winter after the tithe. You wore the white then, Cleric. Were you at Tithe's tables that morning? I've always wanted to ask someone who was.
   -> places
 
 node places cleric
   I don't know. I sat at a lot of tables and I never learned the places, only the faces. I could tell you what I remember of that winter. It may be nothing. Commander, should I?
-  * Tell the Red Mage all of it, even the parts that might be Saltmoss. -> all
+  * Tell the Red Mage all of it, even the parts that might be Tithe. -> all
     do: AddCohesion cleric redmage 10
     do: AddTrust cleric -3
     do: SetFlag cleric_redmage:morning_told

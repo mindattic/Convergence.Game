@@ -315,7 +315,7 @@ where the next engine is? **Commander:** gains a crew, a caravan and the first e
 #### 2. The Reddenwood (`bloom`), chapter "Into the Reddenwood"
 
 **Revelation (the Merchant):** the Long Road is older than the Road Builders. They paved over Halcyon's road, and the
-waystones are its milestones **(build list)**. **Commander:** knows the way without a map, and does not know how.
+waystones are its milestones (`bloom_milestones`, after IV). **Commander:** knows the way without a map, and does not know how.
 
 Beats: woodcutters and charcoal burners, Lettered House digs, the Reaping, werewolves and flying monkeys, a forest order
 that has guarded its chapterhouse so long it has taken root. The Rooted Templar holds the engine.
@@ -336,14 +336,15 @@ the Pass holds the engine.
 **Commander:** remembers boarding orders, and that they were sent to the vault instead. An Ark door opens for them, and
 from here the Choir hunts the Commander, not only the caravan.
 
-Beats: the Enchantress joins after I; wreck fittings open the caravan's wagons after II; the Swamp Mistress claims a
+Beats: the Enchantress joins after I and reads the manifest before II; wreck fittings open the caravan's wagons after II; the Swamp Mistress claims a
 hull and trades places with her coven; the Drowner holds the engine.
 
 #### 5. The Ember Reach (`desert`), chapter "Into the Ember Reach"
 
-**Revelation (the Blacksmith, the Aurasmith):** the Hollow Suit is a Halcyon war-frame with no one inside. Halcyon armed
-itself before it fell **(build list)**. The Captain is selling tithe-glass to Cinderhall's forges. **Commander:**
-remembers drilling with such a frame, and sees the Captain fall for the last time.
+**Revelation (the Blacksmith, the Aurasmith):** the Hollow Suit is a Halcyon war-frame with no one inside. Halcyon
+armed itself before it fell (`boss_intro_desert` and `council_desert`, drafts awaiting the owner **(build list)**).
+The Captain is selling tithe-glass to Cinderhall's forges. **Commander:** remembers drilling with such a frame, and
+sees the Captain fall for the last time.
 
 Beats: the Engineer joins on arrival; shard-glass opens the Crucible after I; the Aurasmith joins after IV, asking who
 paid for his shards in Halcyon coin; the walker at the dig; the Crystal Brute holds the engine while the Captain
@@ -353,7 +354,7 @@ collects.
 
 **Revelation (the Enchantress):** a warning in Halcyon script over a sealed door. The Demon Lord was something smaller
 and fed on an engine's leak until it became this. Halcyon knew the engines could be drunk from, and buried them
-**(build list)**. **Commander:** begins to ask who else has been drinking.
+(`morrowsshadow_warning`, after the stage before the Guardian). **Commander:** begins to ask who else has been drinking.
 
 Beats: miners paying the Halders' old debts to the Choir, Infernalists in exile, ash that hides anything more than two
 tiles away. The Demon Lord holds the engine.
@@ -423,10 +424,11 @@ stage from its own preset party; nothing carries between them. The viewpoint cha
 
 1. First victory over `cathedral-03`, the Hierarch. The Choir goes quiet, the organ breaks and the skim ends.
 2. The eighth engine wakes and every engine answers at once. Each council voice speaks for its reading and for what it
-   would keep. The Commander says nothing they have not said before **(build list)**.
-3. The **Convergence** comes. The game shows that it has come, never what it is or what follows **(build list)**.
-4. The `crawl:ending` crawl, "Still Here", then the credits, then the title. Its words must match this chapter
-   **(build list)**.
+   would keep. The Commander says nothing they have not said before (`convergence`).
+3. The **Convergence** comes. The game shows that it has come, never what it is or what follows (the last line
+   of `convergence`).
+4. The `crawl:ending` crawl, "Still Here", then the credits, then the title. The words that match this chapter
+   are a Prose draft awaiting the owner; until then the older approved crawl plays **(build list)**.
 
 The save flag `story:ending` stops it replaying; New Game+ clears it. Every stage stays open for replay.
 
@@ -478,4 +480,4 @@ in Prose; only the owner approves and publishes. Flow, keys and commands: [PROSE
 | `Trust`, `Cohesion`, `Joined` | When a bond reaches its tier or a hero joins. |
 
 A scene that a region lists as its own entry in `campaign.json` plays from that row, in list order, never early or twice.
-Each story beat plays once per save. Test Mode saves and bots see no story.
+Each region's stage-10 Guardian has a `StageStart` introduction (`boss_intro_*`). Each story beat plays once per save. Test Mode saves and bots see no story.

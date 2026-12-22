@@ -24,14 +24,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2238ca00d019d735257f0cfa61af624819167df4f06421344ede1bbeec6062ca",
+      "hash": "sha256:ae041d69c5473527048fa335df04da4f48edd422dd08b82d4854432955d8f17b",
       "about": [
         "concept-active"
       ],
       "speakers": [],
       "payload": {
         "term": "Active",
-        "definition": "Used from Abilities on your turn. A spell spends its cost in {Life} from the caster; a skill costs no {Life} and recharges over battle time; an item spends one from its stack.",
+        "definition": "Used from one of a hero's four slots on your turn. A spell spends its cost in {Life} from the caster; a skill costs no {Life} and recharges over battle time; an item spends one from its stack.",
         "aliases": [
           "Actives"
         ]
@@ -79,12 +79,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8fc2c8b2b81d1a164d26a32e32dcf5cef62347842361b4ae1d0a88f47acc7677",
+      "hash": "sha256:f921c0717c9099cfd3f979a0658b013f363c8988fd7d8ca7a511ff46e983f774",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Aura",
-        "definition": "The Somnolith gives off Aura, and it imbues people and monsters alike. The Choir's collectors tithe it from every hold, sung up by the Lullaby. Aura is what casts magic; pay too much and you come back Hollow. In a fight it shows as {Life}: the Somnolith is infused with everything, so Life is the mana.",
+        "definition": "The Somnolith gives off Aura, and it imbues people and monsters alike. The Choir's collectors tithe it from every hold, sung up by the Lullaby. Aura is what casts magic; pay too much and you come back Hollow. In a fight it shows as {Life}, which is why a spell costs the caster some of theirs.",
         "aliases": []
       }
     },
@@ -549,14 +549,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:88803aa0fa14fca9381739324bb705d2e8c5aabb6c28c4bb84c95f32f44522bf",
+      "hash": "sha256:0881f1033d40c214ce306a7f64b19ba310885490ba120ea88e499369e88ba187",
       "about": [
         "concept-cast-time"
       ],
       "speakers": [],
       "payload": {
         "term": "Cast time",
-        "definition": "Seconds a spell charges on the timeline before it goes off. Hitting the caster meanwhile can push the cast back or break it.",
+        "definition": "Seconds a spell charges on the timeline before it goes off. Hitting the caster meanwhile pushes the cast back, but never breaks it.",
         "aliases": [
           "Cast",
           "Charge",
@@ -738,12 +738,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8cd8e4d6bc03502905b4440cb123993fac44e76c422f01b457675106b1e33d22",
+      "hash": "sha256:d1b4c4d428720956dd67ba1bf8564db43cde62019971778a98f12901e414344b",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch Play: Brink",
-        "definition": "A blow that would take a hero from full HP to zero is blocked by Substitution or Resolve: survival that no healer bought. Pays that hero 400 XP at the battle's end."
+        "definition": "A blow that would take a hero from full HP to zero is blocked by Substitution or Resolve: survival that no healer bought. Pays that hero bonus XP at the battle's end."
       }
     },
     "glossary:clutch_play_crit_finale": {
@@ -752,12 +752,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:98858b8351db8f6950edaecb836e41c97527eab9296524e9b75de54bda7ff77d",
+      "hash": "sha256:07d456034bda4c3e5a11cf3588ae6fcfd366aab3f7eece6a6f2a7586791759df",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch Play: Crit Finale",
-        "definition": "A hero's critical hit kills the last foe: the luck and the timing both landed when it mattered most. Pays that hero 400 XP at the battle's end."
+        "definition": "A hero's critical hit kills the last foe: the luck and the timing both landed when it mattered most. Pays that hero bonus XP at the battle's end."
       }
     },
     "glossary:clutch_play_lone_victor": {
@@ -766,12 +766,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:990ef2ddadd9236913d1db88939f0a6c9f03e028873ad4e78da8331f8d1c02b1",
+      "hash": "sha256:0eb13cb5f839eb8569034f7e09011dca5fecb2f058cb2dbe76cb240f7c0c3db6",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch Play: Lone Victor",
-        "definition": "The battle is won with one hero standing from a party of two or more: the battle carried on one pair of shoulders. Pays that hero 400 XP at the battle's end."
+        "definition": "The battle is won with one hero standing from a party of two or more: the battle carried on one pair of shoulders. Pays that hero bonus XP at the battle's end."
       }
     },
     "glossary:clutch_play_rescue": {
@@ -780,12 +780,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c0b361bc26279ea9098b1a559d051a1ce09eb802f922b29d355191e48bec0d22",
+      "hash": "sha256:de2bfc5b37c9f8cdfe2e8d8a2aed6f982fb90729bac191dbda606351dc05580f",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Clutch Play: Rescue",
-        "definition": "A hero lands a finishing blow while an ally is under 10% HP: the turn that pulls a teammate back from the edge. Pays that hero 400 XP at the battle's end."
+        "definition": "A hero lands a finishing blow while an ally is under 10% HP: the turn that pulls a teammate back from the edge. Pays that hero bonus XP at the battle's end."
       }
     },
     "glossary:clutch_resolve": {
@@ -1684,14 +1684,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:62d7697b098c939b37794bbee69b59fc3a459f4e4150c7477878f56d60b75b73",
+      "hash": "sha256:82d661eb3de337ececa3560b02eb2796b25811a482de2fc9a0540bc8088f268f",
       "about": [
         "concept-healer"
       ],
       "speakers": [],
       "payload": {
         "term": "Healer",
-        "definition": "Mends and cleanses; heals grow with WIS."
+        "definition": "Mends and cleanses; heals grow with INT."
       }
     },
     "glossary:heavy": {
@@ -1783,14 +1783,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9ede4a32546838d7225ad9692e98be04fe3a0e514d420475ea08a85813ff2eee",
+      "hash": "sha256:be7923735db096b9695ba952279042aae3e73ab48adbdc84a04580f6efb962de",
       "about": [
         "concept-hp"
       ],
       "speakers": [],
       "payload": {
         "term": "HP",
-        "definition": "A hero's health. At zero the hero is knocked out; resting at camp or an Inn fills it again.",
+        "definition": "A hero's {Life}: their health, and what their spells cost to cast. At zero the hero is knocked out; resting at camp or an Inn fills it again.",
         "aliases": [
           "Hit points"
         ]
@@ -1802,14 +1802,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d4786b706d86e7dabfec3264da3124fbe8a90ebae8b15edd6fe4213b2ec4ec0c",
+      "hash": "sha256:41ef026a569222c4e8dc21090e9db73182e45d6a7b36525884245103652b7394",
       "about": [
         "concept-int"
       ],
       "speakers": [],
       "payload": {
         "term": "Intelligence",
-        "definition": "INT. Raises spell damage.",
+        "definition": "INT. Raises spell damage and healing.",
         "aliases": [
           "INT"
         ]
@@ -1878,14 +1878,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b150c4a265a25e63dfe1143e55acc39e31181cffe27e88e1c081f66a3a741b8c",
+      "hash": "sha256:c3c06f268b96015a2bdf2041142e332bd8dcdee37372977f23612e540049f635",
       "about": [
         "concept-essence"
       ],
       "speakers": [],
       "payload": {
         "term": "Life Price",
-        "definition": "Healing paid for in the healer's own HP instead of {AbilityCurrency}: they give the Aura that is their own life. It never costs the last HP."
+        "definition": "Healing paid for in the healer's own {Life}: they give the Aura that keeps them going. It never costs the last HP."
       }
     },
     "glossary:lifesteal": {
@@ -1974,12 +1974,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:87db7c80b985512e666bf4dc2e8861d43a508ee483744ca4b5ce580c1ca240d5",
+      "hash": "sha256:57c7158494162eb9e55c08cb670b82ae551d82d9d8ae4d7e70eb082650f521fa",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "{AbilityCurrency}",
-        "definition": "The one thin bar the whole party shares, just above Abilities, Info and GUARD. Every action fills it, GUARD adds the turn time you leave, and a spell spends its cost from it: 100 {AbilityCurrency} for each point of cost. Skills recharge instead, and items come in stacks.",
+        "definition": "The power a fight stirs up around you. It has no bar of its own now: every hero and foe carries it as {Life}. A spell spends the caster's {Life}, and pincers, {ForfeitTurnForAbilityCurrency} and healing win it back.",
         "aliases": [
           "{AbilityCurrency} bar",
           "Party bar"
@@ -1992,14 +1992,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:56f5c2d3338fdecb34bb56b9c46bad96d1377ec7ba642f32970304fbf8c83617",
+      "hash": "sha256:0b762351c863d7850b2d1bd2bec562b3584ac3a41feb65a4c3575989f704ff09",
       "about": [
         "concept-mana-charge"
       ],
       "speakers": [],
       "payload": {
         "term": "{AbilityCurrency} charge",
-        "definition": "The {AbilityCurrency} your actions earn: pincers, chain links, kills, breaking a cast, GUARD and more. It fills the party's {AbilityCurrency} bar, a little less as the bar nears full, and stops when the bar is full."
+        "definition": "What some abilities win back when they go off. It returns to the hero as {Life}, a small share of the most they can hold."
       }
     },
     "glossary:mana_dust": {
@@ -2023,12 +2023,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8ddf5c7e0eda4658424bbb4990fd142062d77bff5bc7331edb3f656b38655c7a",
+      "hash": "sha256:27c69c0315db0cb57b723243d40cc39124132d52083a128223a11961983772db",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Aura Orb",
-        "definition": "Halcyon's old batteries, retired as something to collect. In battle the party shares one thin {AbilityCurrency} bar, counted in points: every action fills it and spells spend from it.",
+        "definition": "Halcyon's old batteries. In any other hand they lie dead; near you they wake and glow. The caravan keeps the ones it finds.",
         "aliases": [
           "Aura Orbs"
         ]
@@ -2477,14 +2477,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ca7f999e03e72a2197d411bace37f55cdbfd552a0221e1df07e367b1947d8103",
+      "hash": "sha256:734052bb23757c61102516ed641d31521199b3222862644e5978c5924316d888",
       "about": [
         "concept-pushback"
       ],
       "speakers": [],
       "payload": {
         "term": "Pushback",
-        "definition": "Shoves a foe's timeline icon back by seconds so it acts later: at most 2 s per action. Every hero [pincer] pushes each foe it hits back 1 s.",
+        "definition": "Shoves a foe's timeline icon back by seconds so it acts later: at most 2 s per action. Every hero [pincer] pushes each foe it hits back 1.5 s.",
         "aliases": [
           "Pushes back",
           "Knocks back"
@@ -2958,14 +2958,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5887d4f19942a0ec696f59bca9cd26b277ce6092e93740b1ee9d4349d4009e41",
+      "hash": "sha256:abdf0325681fae639fe785d0dba82a6dc60da9d427d1f7efaabf645aed854dc1",
       "about": [
         "concept-spd"
       ],
       "speakers": [],
       "payload": {
         "term": "Speed",
-        "definition": "SPD. How fast the unit's timeline icon fills, and a little accuracy.",
+        "definition": "SPD. How soon a unit's timeline icon comes round again, and a little accuracy.",
         "aliases": [
           "SPD"
         ]
@@ -3522,14 +3522,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:36cb15b76c31f8c7f32c4f1411000f16fff903642a78752a85832bc69220f6e1",
+      "hash": "sha256:11eaecc8055767ef1d2ca4323973eaba6dea98bd3b2506599dc1944a14b90732",
       "about": [
         "concept-wis"
       ],
       "speakers": [],
       "payload": {
         "term": "Wisdom",
-        "definition": "WIS. Raises healing, resists spells and statuses, and holds a cast together when hit.",
+        "definition": "WIS. Blunts foes' spells, quickens casting, and holds a cast steady when it is hit.",
         "aliases": [
           "WIS"
         ]

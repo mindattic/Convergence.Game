@@ -25,6 +25,7 @@
     "Id": "council_cathedral",
     "Title": "Still here",
     "Trigger": { "Kind": "StageCleared", "Id": "cathedral-03" },
+    "Conditions": [ { "Type": "FlagNotSet", "Id": "story:ending" } ],
     "Speakers": [
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
@@ -267,13 +268,13 @@
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "enchantress", "Next": "n2" },
       { "Id": "n2", "Speaker": "smith", "Next": "n3" },
-      { "Id": "n3", "Speaker": "aetherist", "Next": "n4" },
+      { "Id": "n3", "Speaker": "alchemist", "Next": "n4" },
       { "Id": "n4", "Speaker": "enchantress", "Next": "n5" },
       {
         "Id": "n5", "Speaker": "merchant",
@@ -291,12 +292,12 @@
     "Trigger": { "Kind": "StageCleared", "Id": "swamp-05" },
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
-      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "enchantress", "Next": "n2" },
-      { "Id": "n2", "Speaker": "aetherist", "Next": "n3" },
+      { "Id": "n2", "Speaker": "alchemist", "Next": "n3" },
       {
         "Id": "n3", "Speaker": "merchant",
         "Choices": [
@@ -1078,7 +1079,7 @@
   {
     "Id": "swamp_party_talk",
     "Title": "The manifest",
-    "Trigger": { "Kind": "ThemeStart", "Id": "swamp" },
+    "Trigger": { "Kind": "StageStart", "Id": "swamp-02" },
     "Speakers": [
       { "Id": "trusted", "Class": "$trusted" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
@@ -7763,6 +7764,189 @@
         "Id": "east",
         "Speaker": "hero"
       }
+    ]
+  },
+  {
+    "Id": "bloom_milestones",
+    "Title": "Older stones",
+    "Trigger": { "Kind": "StageCleared", "Id": "bloom-04" },
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "merchant", "Next": "b" },
+      { "Id": "b", "Speaker": "commander", "Next": "c" },
+      { "Id": "c", "Speaker": "merchant", "Next": "d" },
+      {
+        "Id": "d", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "know" },
+          { "Next": "way" }
+        ]
+      },
+      { "Id": "know", "Speaker": "merchant" },
+      { "Id": "way", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "morrowsshadow_warning",
+    "Title": "The sealed door",
+    "Trigger": { "Kind": "StageCleared", "Id": "morrowsshadow-09" },
+    "Speakers": [
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "enchantress", "Next": "b" },
+      { "Id": "b", "Speaker": "commander", "Next": "c" },
+      { "Id": "c", "Speaker": "enchantress", "Next": "d" },
+      {
+        "Id": "d", "Speaker": "enchantress",
+        "Choices": [
+          { "Next": "who" },
+          { "Next": "tap" }
+        ]
+      },
+      { "Id": "who", "Speaker": "enchantress" },
+      { "Id": "tap", "Speaker": "enchantress" }
+    ]
+  },
+  {
+    "Id": "boss_intro_holdwright",
+    "Title": "The Inner Wall",
+    "Trigger": { "Kind": "StageStart", "Id": "greenvalley-10" },
+    "Speakers": [
+      { "Id": "boss", "Class": "holdwright" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "boss", "Next": "b" },
+      { "Id": "b", "Speaker": "commander", "Next": "c" },
+      { "Id": "c", "Speaker": "boss", "Next": "d" },
+      { "Id": "d", "Speaker": "commander" }
+    ]
+  },
+  {
+    "Id": "boss_intro_bloom",
+    "Title": "The Rooted Templar",
+    "Trigger": { "Kind": "StageStart", "Id": "bloom-10" },
+    "Speakers": [
+      { "Id": "boss", "Class": "templar05" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "boss", "Next": "b" },
+      { "Id": "b", "Speaker": "commander", "Next": "c" },
+      { "Id": "c", "Speaker": "boss", "Next": "d" },
+      { "Id": "d", "Speaker": "commander" }
+    ]
+  },
+  {
+    "Id": "boss_intro_oni_pass",
+    "Title": "The Oni of the Pass",
+    "Trigger": { "Kind": "StageStart", "Id": "lanternroad-10" },
+    "Speakers": [
+      { "Id": "boss", "Class": "oni02" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "boss", "Next": "b" },
+      { "Id": "b", "Speaker": "commander", "Next": "c" },
+      { "Id": "c", "Speaker": "boss", "Next": "d" },
+      { "Id": "d", "Speaker": "commander" }
+    ]
+  },
+  {
+    "Id": "boss_intro_drowner",
+    "Title": "The Drowner",
+    "Trigger": { "Kind": "StageStart", "Id": "swamp-05" },
+    "Speakers": [
+      { "Id": "commander", "Class": "$commander" },
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "b", "Speaker": "enchantress", "Next": "c" },
+      { "Id": "c", "Speaker": "commander" }
+    ]
+  },
+  {
+    "Id": "boss_intro_crystalbrute",
+    "Title": "Still collecting",
+    "Trigger": { "Kind": "StageStart", "Id": "desert-05" },
+    "Speakers": [
+      { "Id": "captain", "Class": "captain" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "captain", "Next": "b" },
+      { "Id": "b", "Speaker": "smith", "Next": "c" },
+      { "Id": "c", "Speaker": "captain", "Next": "d" },
+      { "Id": "d", "Speaker": "commander" }
+    ]
+  },
+  {
+    "Id": "boss_intro_demonlord",
+    "Title": "The bottom of the delve",
+    "Trigger": { "Kind": "StageStart", "Id": "morrowsshadow-03" },
+    "Speakers": [
+      { "Id": "boss", "Class": "demonlord" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "boss", "Next": "b" },
+      { "Id": "b", "Speaker": "commander", "Next": "c" },
+      { "Id": "c", "Speaker": "boss", "Next": "d" },
+      { "Id": "d", "Speaker": "commander" }
+    ]
+  },
+  {
+    "Id": "boss_intro_chainwarden",
+    "Title": "The Chain Warden",
+    "Trigger": { "Kind": "StageStart", "Id": "cave-05" },
+    "Speakers": [
+      { "Id": "boss", "Class": "chainwarden" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "boss", "Next": "b" },
+      { "Id": "b", "Speaker": "commander", "Next": "c" },
+      { "Id": "c", "Speaker": "boss", "Next": "d" },
+      { "Id": "d", "Speaker": "commander" }
+    ]
+  },
+  {
+    "Id": "convergence",
+    "Title": "The hour",
+    "Trigger": { "Kind": "StageCleared", "Id": "cathedral-03" },
+    "Conditions": [ { "Type": "FlagNotSet", "Id": "story:ending" } ],
+    "Speakers": [
+      { "Id": "commander", "Class": "$commander" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "b", "Speaker": "merchant", "Next": "c" },
+      { "Id": "c", "Speaker": "smith", "Next": "d" },
+      { "Id": "d", "Speaker": "alchemist", "Next": "e" },
+      { "Id": "e", "Speaker": "aetherist", "Next": "f" },
+      { "Id": "f", "Speaker": "enchantress", "Next": "g" },
+      { "Id": "g", "Speaker": "innkeeper", "Next": "h" },
+      {
+        "Id": "h", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "i" },
+          { "Next": "i" }
+        ]
+      },
+      { "Id": "i", "Speaker": "commander" }
     ]
   }
 ]

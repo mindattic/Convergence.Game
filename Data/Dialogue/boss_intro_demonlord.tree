@@ -1,0 +1,20 @@
+dialogue boss_intro_demonlord
+title: The bottom of the delve
+trigger: StageStart morrowsshadow-03
+speaker boss demonlord
+speaker commander $commander
+
+node a boss
+  Small. I was small. I remember it. I came down out of the cold, and there was a light in the rock, and I put my mouth to it.
+  -> b
+
+node b commander
+  You could have stopped.
+  -> c
+
+node c boss
+  You drink too. I smell it on you, all that old light. Did you stop?
+  -> d
+
+node d commander
+  Stay close to it, everyone, and hit it hard while it's drawing in that fire. A good stagger puts the fire off. Frost will bite.

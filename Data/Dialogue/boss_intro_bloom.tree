@@ -1,0 +1,20 @@
+dialogue boss_intro_bloom
+title: The Rooted Templar
+trigger: StageStart bloom-10
+speaker boss templar05
+speaker commander $commander
+
+node a boss
+  The order keeps this house. The order has always kept this house. I sat down to rest a while ago, and the forest was kind about it.
+  -> b
+
+node b commander
+  There are roots through your armour. What's under the floor?
+  -> c
+
+node c boss
+  Something warm. We were told to guard it. Nobody has come to tell us to stop.
+  -> d
+
+node d commander
+  Then we'll tell you. The big oak answers to fire. Cleanse the roots when they take hold, and keep off the templar's front when that sword goes up.

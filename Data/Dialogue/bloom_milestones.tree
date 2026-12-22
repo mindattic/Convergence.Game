@@ -1,0 +1,28 @@
+dialogue bloom_milestones
+title: Older stones
+trigger: StageCleared bloom-04
+speaker merchant - name='Lantern Merchant' portrait=courier
+speaker commander $commander
+
+node a merchant
+  Hold the wagon. I've scraped the moss off this milestone, and the carving's Road Builder work, nice and square. But look underneath it. That's a Halcyon salvage mark. I've been paid by the pound for those since I was nine.
+  -> b
+
+node b commander
+  The Road Builders paved this road.
+  -> c
+
+node c merchant
+  They paved over it, partner. Somebody laid it first, and set a stone every so often to say how far. Your waystones. We've been driving down Halcyon's own road with the wrong name on it.
+  -> d
+
+node d merchant
+  Which brings me to the last three forks. No map, no sign, and you never once slowed down.
+  * I know the way. I don't know how. -> know
+  * It's this way. -> way
+
+node know merchant
+  That's the most you've told me since the vault. I'll put it in the tally.
+
+node way merchant
+  See, that's exactly what I mean.

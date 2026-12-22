@@ -1,0 +1,20 @@
+dialogue boss_intro_holdwright
+title: The Inner Wall
+trigger: StageStart greenvalley-10
+speaker boss holdwright
+speaker commander $commander
+
+node a boss
+  Gate's shut. It was shut for my mother and it's shut for you. I don't mind who's lord this week. I mind the wall.
+  -> b
+
+node b commander
+  We only want to go east.
+  -> c
+
+node c boss
+  Everybody only wants something. Come at me along the wall and you'll bounce off it, same as the wind does.
+  -> d
+
+node d commander
+  Along the wall won't work. Pincer top to bottom, on the side with no planks in front of it.

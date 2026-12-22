@@ -254,7 +254,7 @@ not carry over. Drill stages offer orders only in the lesson that teaches them.
 |---|---|
 | Rally | 1 tempo step against every foe for 2 party turns |
 | Hold | every hero gains Protection for 1 party turn |
-| Focus | pincer blows on one marked foe deal +25% for 2 party turns, or until it falls |
+| Press (`order:focus`) | pincer blows on one marked foe deal +25% for 2 party turns, or until it falls |
 | Regroup | two heroes swap places; refused, at no cost, if one cannot move |
 
 ### Talk
@@ -278,7 +278,7 @@ dmg = floor(dmg x damage-taken multiplier), at least 1     (0 if immune)
 
 - Variance is a roll in 0.9 to 1.1, tilted by Luck between x0.99 and x1.01 and kept in that range.
 - A crit is x1.6.
-- Multipliers: the blow's own (bond, shard, order Focus, supporter fraction), outgoing statuses and passives. Foes also
+- Multipliers: the blow's own (bond, shard, order Press, supporter fraction), outgoing statuses and passives. Foes also
   get `EnemyStrikeMultiplier` 1.2 and the party-size scale `1 + 0.3 x (party size - 3)`.
 
 Example. A level 1 Knight (Strength 8) with Common gloves (`BaseDamage` 4) hits a level 1 foe with Vitality 12.

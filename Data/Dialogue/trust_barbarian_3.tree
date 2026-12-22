@@ -32,7 +32,7 @@ node answer commander
   * You can't carry that into every fight. One day it'll carry you instead. -> warned
     do: AddTrust $with -3
     do: SetFlag barbarian:tithe_warned
-  * Is that why the word is Saltmoss? -> word
+  * Is that why the word is Tithe? -> word
     if: FlagSet barbarian:rage_word
     do: AddTrust $with 7
     do: SetFlag barbarian:tithe_word
@@ -42,7 +42,7 @@ node avenge hero
   -> where
 
 node home hero
-  Alive. Sitting by a door in Saltmoss, last I heard. I've never once let myself think "go back". You say it like it's a road.
+  Alive. Sitting by a door in Tithe, last I heard. I've never once let myself think "go back". You say it like it's a road.
   -> where
 
 node warned hero

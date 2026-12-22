@@ -2,15 +2,15 @@ dialogue founding
 title: The first fire
 trigger: Founding
 speaker commander $commander
-speaker first $party:1
-speaker second $party:2
-speaker third $party:3
+speaker first $party_1
+speaker second $party_2
+speaker third $party_3
 speaker knight knight
 speaker barbarian barbarian
 speaker cleric cleric
 
 node open commander
-  Night, a day's ride past Saltmoss. The stolen tithe wagon stands in a ring of gorse with its white paint already scraped with mud, and the three who ran with the Commander sit around a fire they are afraid to make any bigger.
+  Night, a day's ride past Tithe. The stolen tithe wagon stands in a ring of gorse with its white paint already scraped with mud, and the three who ran with the Commander sit around a fire they are afraid to make any bigger.
   -> first_word
 
 node first_word first
@@ -18,22 +18,22 @@ node first_word first
   -> who
 
 node who commander
-  The orb at the Commander's belt brightens a little in the dark, as it has since the dead lantern in Saltmoss lit again.
-  * The truth, then. I died in the Still, a long time ago, and woke there this morning. -> truth
-    do: AddTrust $party:2 6
-    do: AddTrust $party:1 2
+  The orb at the Commander's belt brightens a little in the dark, as it has since the dead lantern in the vault lit again.
+  * The truth, then. I'm from Halcyon. I was put to sleep a long time ago, and you were there when I woke. -> truth
+    do: AddTrust $party_2 6
+    do: AddTrust $party_1 2
     do: SetFlag founding:truth
   * I don't know much more than you do. My memory comes back in pieces. -> pieces
-    do: AddTrust $party:1 6
-    do: AddTrust $party:3 2
+    do: AddTrust $party_1 6
+    do: AddTrust $party_3 2
     do: SetFlag founding:pieces
   * Someone the Choir wants back. That should be enough for tonight. -> guarded
-    do: AddTrust $party:3 5
-    do: AddTrust $party:1 -3
+    do: AddTrust $party_3 5
+    do: AddTrust $party_1 -3
     do: SetFlag founding:guarded
 
 node truth second
-  Died. In the Still. And walked out. Every child on the moors has a story about that vault, and none of them end with somebody walking out.
+  Halcyon. Every child on the moors has a story about that city, and none of them end with somebody walking out.
   -> watch
 
 node pieces first
@@ -59,8 +59,8 @@ node watch commander
     do: AddTrust cleric 7
     do: SetFlag founding:watch_cleric
   * I'll take the first watch myself. None of you asked for any of this. -> watch_self
-    do: AddTrust $party:3 5
-    do: AddTrust $party:2 2
+    do: AddTrust $party_3 5
+    do: AddTrust $party_2 2
     do: SetFlag founding:watch_commander
 
 node watch_knight knight
@@ -80,7 +80,7 @@ node watch_self third
   -> plan
 
 node plan second
-  At first light we run hard down the moor road. It's fast, and every hour we stay near Saltmoss is an hour the Captain gets closer.
+  At first light we run hard down the moor road. It's fast, and every hour we stay near Tithe is an hour the Captain gets closer.
   -> plan_other
 
 node plan_other third
@@ -90,16 +90,16 @@ node plan_other third
 node decide commander
   Both of them look to the Commander.
   * We take the road, and we take it fast. -> road
-    do: AddTrust $party:2 6
-    do: AddTrust $party:3 -2
+    do: AddTrust $party_2 6
+    do: AddTrust $party_3 -2
     do: SetFlag founding:plan_road
   * The peat cuts. Slow and unseen beats fast and caught. -> cuts
-    do: AddTrust $party:3 6
-    do: AddTrust $party:2 -2
+    do: AddTrust $party_3 6
+    do: AddTrust $party_2 -2
     do: SetFlag founding:plan_cuts
   * Neither of you is wrong. The road by night, the cuts by day. -> both
-    do: AddTrust $party:2 3
-    do: AddTrust $party:3 3
+    do: AddTrust $party_2 3
+    do: AddTrust $party_3 3
     do: SetFlag founding:plan_both
 
 node road second

@@ -1,0 +1,20 @@
+dialogue boss_intro_chainwarden
+title: The Chain Warden
+trigger: StageStart cave-05
+speaker boss chainwarden
+speaker commander $commander
+
+node a boss
+  Nine winters I've hauled on this chain. It gives a link a year. The Ember's old fires say pull it open and let the sky come home.
+  -> b
+
+node b commander
+  The chains answer to me now. Put it down.
+  -> c
+
+node c boss
+  Then I'll not pull the arch. I'll pull you.
+  -> d
+
+node d commander
+  It hauls the anchor in, and whoever's near comes with it. Keep back when it winds up, or stagger it before it heaves. If we get dragged, we pincer from there.

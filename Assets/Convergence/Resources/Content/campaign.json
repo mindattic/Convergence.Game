@@ -165,9 +165,9 @@
       "Backgrounds": "arkgrave",
       "Entries": [
         { "Kind": "Crawl", "Id": "region/swamp" },
-        { "Kind": "Dialogue", "Id": "swamp_party_talk" },
         { "Kind": "Stage", "Id": "swamp-01" },
         { "Kind": "Dialogue", "Id": "swamp_enchantress" },
+        { "Kind": "Dialogue", "Id": "swamp_party_talk" },
         { "Kind": "Stage", "Id": "swamp-02" },
         { "Kind": "Dialogue", "Id": "swamp_caravan" },
         { "Kind": "Stage", "Id": "swamp-06" },
