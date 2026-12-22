@@ -38,9 +38,9 @@ support tag is useful everywhere but answers nothing in particular.
 | C5 | Lightning | Lightning damage, ×1.5 on Wet; beats Poison and Arcane resistance; sets off shock mines; EMP hits only Tech | `bolt`, `shock_wave`, `fieldcaster_trapline`, `fieldeng_mine`, `technician_emp`, `tinkerer_magnetize` | Storm Flask |
 | C6 | Holy | Holy damage; beats Dark resistance; clears poison cloud | `aegisguard_judgment_of_warding`, `herald_lifegift` (heal) | Blessed Flask, Holy Water (drop) |
 | C7 | Dark | Dark damage, Blinded; beats Holy and Arcane resistance | `blackwitch_shadowbolt`, `hexweaver_curseoffate`, `hex_shot`, `drain_life`, `ritualist_soul_siphon` | Shadow Flask |
-| C8 | Arcane | Arcane damage goes around armour plates; Silenced; beats Physical resistance | `spellblade_overchannel`, `ninja_fang` (caster's element), `stasis` | Mana Flask |
+| C8 | Arcane | Arcane damage goes around armour plates; Silenced; beats Physical resistance | `spellblade_overchannel`, `ninja_fang` (caster's element), `stasis` | Aura Flask |
 | C9 | Poison and wounds | Damage over time for big-HP foes; never on Constructs, golems or cyber zombies | `poison`, `opportunist_exploit`, `attrition_bloodletting`, `hexweaver_festeringmark` | Venom Flask |
-| C10 | Silence and interrupt | Stops a telegraphed charge or a caster: Silenced, or the foe's turn slides back | `silence`, `disrupt`, `duelist_cut_the_casting_hand`, `deathguard_mana_siphon`, `fieldeng_mine`, `fieldeng_overdrive`, `pinning_shot`, `stasis` | Mana Flask (fair chance of Silenced) |
+| C10 | Silence and interrupt | Stops a telegraphed charge or a caster: Silenced, or the foe's turn slides back | `silence`, `disrupt`, `duelist_cut_the_casting_hand`, `deathguard_mana_siphon`, `fieldeng_mine`, `fieldeng_overdrive`, `pinning_shot`, `stasis` | Aura Flask (fair chance of Silenced) |
 | C11 | Guard-break | Breaks armour plates, shreds, or pays off on a broken guard | `sunder` (shatters even Unyielding), `ripper_flay`, `slasher_rending_slash`, `brawler_guard_break`, `duelist_decisivecut` | Arcane or element flasks go around plates (validator rule 4) |
 | C12 | Displacement | Shove, pull, swap: drags kiters into a pincer, pushes foes into walls, hazards and each other | `shield_bash`, `shove`, `grappling_hook`, `juggernaut_war_stomp`, `juggernaut_overrun`, `brawler_wide_cleave`, `undertow`; `drifter_float` lets Heavy foes move | none (positional) |
 | C13 | Mobility | Moves the hero over or out of hazards and onto pincer tiles: teleport, vault, dash, prone | `teleport`, `lancer_polevault`, `skirmisher_runningriot`, `skirmisher_hitandrun`, `prone`, `assassain_shadow_swap` | Disarm Kit, Purifying Salts |
@@ -150,7 +150,7 @@ that already fit are kept, and changing a fight's make-up needs a test-room feel
 
 | Region (chapter) | Stage | Foes that set the test | Share | Counter demanded | Brought by (how the hero is got) | Available by then? (GG-T3598) | Unlocks in time? (GG-T3621) |
 |---|---|---|---|---|---|---|---|
-| greenvalley (1) | `greenvalley-04`, `greenvalley-05` (holds) | `soldier`, `holdwright`, `holdmarksman`, `holdram` behind barricades, all plated | 71%, 76% plated | C11 Guard-break / C8 Arcane | `sunder` (barbarian, Starter); any pincer on an open side | Yes: barbarian Starter (default party); Merchant flasks (tier 2 after `greenvalley-03`, earlier as the stage's NeededCounter) | No hero answer yet, item covers it: `sunder` is the barbarian's 4th active (level 11) and the stages are level 2-3; the Mana Flask and element flasks go around plates (tier 2 after `greenvalley-03`, or as NeededCounter) and pincers work. Left as is; `sunder` is known long before `cathedral-01` |
+| greenvalley (1) | `greenvalley-04`, `greenvalley-05` (holds) | `soldier`, `holdwright`, `holdmarksman`, `holdram` behind barricades, all plated | 71%, 76% plated | C11 Guard-break / C8 Arcane | `sunder` (barbarian, joins in the prologue); any pincer on an open side | Yes: the barbarian joins in the prologue; Merchant flasks (tier 2 after `greenvalley-03`, earlier as the stage's NeededCounter) | No hero answer yet, item covers it: `sunder` is the barbarian's 4th active (level 11) and the stages are level 2-3; the Aura Flask and element flasks go around plates (tier 2 after `greenvalley-03`, or as NeededCounter) and pincers work. Left as is; `sunder` is known long before `cathedral-01` |
 | greenvalley (1) | `greenvalley-01` wave 3 | `frog00-02` (Toxic Skin poisons the attacker; Aquatic, Lightning 1.5) | one wave | C1 Cleanse (taster) | `antidote` (alchemist, Camp NPC); cleric party cleanse (Starter) | Yes: Antidote item, Merchant tier 1 from the start; cleric Starter. (The alchemist is a Camp keeper only, never a party hero: `antidote` the ability is not the answer, the item is) | Item covers it: the cleric's cleanse `aegiswardens_cleansingvigil` is its 2nd active (level 3), not known at level 1; the Antidote (Merchant tier 1) answers the taster. Left as is |
 | bloom (2) | `bloom-06`, `bloom-10` (boss `heartwoodcolossus`) | `treegolem` roots on hit, PlantBased Fire 1.5, poison-immune | 68%, 53% root | C1 Cleanse (root), C3 Fire | cleric cleanse (Starter); `raider_torch` (raider, Mercenary); Fire Flask | Yes: cleric Starter; Fire Flask (Merchant tier 2). Raider only after the Mercenary board (`lanternroad-03`, chapter 3), so later | Yes: cleric cleanse is 2nd (level 3) and the stages are level 8-10. `raider_torch` is the raider's 3rd (level 6); a Mercenary arrives at the roster's average level (11+), so knows it |
 | lanternroad (3) | `lanternroad-01`, `lanternroad-02` | `oni`, `cyclops`, `werewolf00`, `steppinrazor` berserkers and crit supporters, `bat`/`flyingmonkey` fliers | 73%, 78% | C17 Blind, C14 Reach | `shadowstep_smoke_veil` (blackninja, Wanderer); Shadow Flask | Yes: Shadow Flask (Merchant tier 2). blackninja is a lanternroad/desert local Wanderer (25% a stage, 1 of 8 locals) - chance, not promised | Yes: `shadowstep_smoke_veil` is the blackninja's 2nd (level 3); a Wanderer joins at the stage's level (11+), so knows it. Shadow Flask besides |
@@ -165,8 +165,10 @@ that already fit are kept, and changing a fight's make-up needs a test-room feel
 | cityruins (8) | `cityruins-02` | `ghost`, `undead`, `phantom`, `cyberzombie`, `icemauler`: silence and slow; Undead Holy 1.5 | 73% status, 34% Undead | C1 Cleanse, C6 Holy | cleric (`cleric_turn_undead`, Starter); `herald_clarion` (herald, Wanderer) | Yes: cleric Starter. herald a bloom local Wanderer, chance | Yes: `cleric_turn_undead` is the cleric's 3rd (level 6), cleanse 2nd (level 3); `herald_clarion` is the herald's 4th (level 11), a herald met in bloom learns it on reaching 11, stage level 36 |
 | cityruins (8) | `cathedral-01`, `cathedral-03` (boss `cathedralcolossus`) | `templar`, `ceramicknight`, the colossus: plates, Guardian | 40%, 43% plated + the boss | C11 Guard-break / C8 Arcane | `sunder` (barbarian, Starter), `ninja_fang` (chromaninja, Wanderer) | Yes: barbarian Starter. chromaninja a cityruins local Wanderer (met here, ch 8), chance | Yes: `sunder` is the barbarian's 4th (level 11), stages level 39-40; `ninja_fang` is the chromaninja's 2nd (level 3) |
 
-**Availability (checked GG-T3598).** How heroes arrive: Starter = the default party (knight, barbarian,
-cleric). Wanderer = a 25% roll per campaign stage from unowned Wanderers whose faction (`factions.json`) roams the
+**Availability (checked GG-T3598).** How heroes arrive: Starter = `Acquire: Starter` in `classes.json`
+(knight, barbarian, cleric). There is no fixed default party: New Campaign picks any three party heroes, the Red Mage left
+out, and the prologue adds the Barbarian and the Red Mage (`CharacterSelectScreen`, `StoryBeats`, GG-T3724). So the
+Knight and the Cleric are in the party only if picked. Where a row below says "cleric Starter", only the item is certain. Wanderer = a 25% roll per campaign stage from unowned Wanderers whose faction (`factions.json`) roams the
 region (holds: greenvalley, cave; wild: bloom; lantern: lanternroad, desert; fendark: swamp; ember: morrowsshadow;
 street: cityruins), the whole pool only once the locals are all owned; requests (`requests.json`) are fixed meetings.
 Guest = authored in a stage wave (`stages.json`), joins at a victory standing. Summon Circle (gold, chosen Summon hero,
@@ -216,7 +218,7 @@ unique actives there.
 | 4 | `teleport` | Skill | 32 | **yellowninja** | C13 | The fastest ninja (sprint) steps over mire, quicksand, slime and cracking floor; shadowstep_fade_step retires as its copy |
 | 5 | `mug` | Skill | 31 | **raider** | S2 | Hit-and-loot is the Raider; pairs with its unique raider_plunder |
 | 6 | `steal` | Skill | 31 | **thief** | S2 | Aura theft is the Thief identity; mug goes to Raider so the two never sit on one card |
-| 7 | `antidote` | Spell | 29 | **alchemist** | C1 | The Alchemist is the potion healer: the poison-frog stages ask for this hero first |
+| 7 | `antidote` | Spell | 29 | **alchemist** | C1 | The Alchemist is the potion healer. The Alchemist is a Camp keeper (`CampNpc`), never a party hero, so no party hero carries this active: the Antidote item answers |
 | 8 | `silence` | Spell | 27 | **sage** | C10 | The scholar binds a caster's words; answers hags, chronomancer, lich, hierarch, cultists |
 | 9 | `sleep` | Spell | 24 | **doctor** | C15 | An anaesthetic fits the Doctor; it stops one heavy hitter while the team works |
 | 10 | `regen` | Spell | 19 | **herald** | S1 | Herald is the long-fight healer (lifegift); one heal-over-time owner |
@@ -483,6 +485,8 @@ the Lancer, that `CastStagger` lands from a Skill and not only from EMP, and tha
 a Spell. If one does not, the active moves to GG-T3511's new-effect list rather than changing shape.
 
 ### alchemist - poison and slime stages: the first cleanser, and the Wet and oil set-ups for elemental partners
+
+The Alchemist is a Camp keeper (`CampNpc`), never a party hero. These actives are in `classes.json`, but no player can field them.
 
 | Slot | Active | New? | Code | Answers | Note |
 |---|---|---|---|---|---|
