@@ -180,6 +180,8 @@ PASSIVE_CAPS = {"ExtraStrike": "PassiveMaxExtraStrikes", "Accuracy": "PassiveMax
 # The record.Passives tally fields (EncounterTelemetry PassiveTally), in report column order.
 PASSIVE_FIELDS = ["grants", "capped", "extraStrikes", "extraStrikeDamage", "extraStrikePips", "crackPips", "clangs",
                   "cleansed", "bonusDamage", "damagePrevented", "wards", "savedBlows", "savedVsAgile"]
+# GG-T3558: the record.Agile tally fields (EncounterTelemetry AgileTally), per foe class.
+AGILE_FIELDS = ["blows", "pincerDodged", "supportDodged", "extraDodged", "cheerSaved"]
 
 
 def load_passive_knobs():
@@ -259,7 +261,7 @@ def build_rows(sessions, lost, endless_only, band_size):
 def stub_row(seed, stage, outcome, s, band_size, note=""):
     return {"seed": seed, "stage": stage, "location": stage or "?", "outcome": outcome, "win": False, "recorded": False,
             "turns": None, "seconds": None, "band": None, "families": [], "waves": [], "party": [], "party_hp": 0,
-            "damage_taken": 0, "hero_deaths": 0, "threat": None, "by_ability": {}, "passives": {}, "waves_cleared": 0, "total_waves": 0,
+            "damage_taken": 0, "hero_deaths": 0, "threat": None, "by_ability": {}, "passives": {}, "agile": {}, "waves_cleared": 0, "total_waves": 0,
             "session": s["id"] if s else None, "file": s["file"] if s else None, "note": note}
 
 
@@ -289,7 +291,8 @@ def make_row(e, s, band_size):
         "families": families, "waves": waves, "party": party, "party_hp": party_hp,
         "damage_taken": e.get("damageTaken") or 0, "hero_deaths": e.get("heroDeaths") or 0,
         "threat": (e.get("damageTaken") or 0) / party_hp if party_hp else None,
-        "by_ability": e.get("byAbility") or {}, "passives": e.get("passives") or {}, "waves_cleared": e.get("wavesCleared") or 0,
+        "by_ability": e.get("byAbility") or {}, "passives": e.get("passives") or {},
+        "agile": e.get("agile") or {}, "waves_cleared": e.get("wavesCleared") or 0,
         "total_waves": e.get("totalWaves") or 0, "wave_reached": e.get("waveReached") or 0,
         "session": s["id"], "file": s["file"], "note": "",
     }
@@ -421,6 +424,16 @@ def analyze(rows, args, content):
             for k in PASSIVE_FIELDS:
                 p[k] += t.get(k) or 0
     a["passives"] = passives
+
+    # GG-T3558: blows struck at Agile foes, summed per foe class (record.Agile).
+    agile = {}
+    for r in rec:
+        for cls, t in (r.get("agile") or {}).items():
+            g = agile.setdefault(cls, {k: 0 for k in ["encounters"] + AGILE_FIELDS})
+            g["encounters"] += 1
+            for k in AGILE_FIELDS:
+                g[k] += t.get(k) or 0
+    a["agile"] = agile
 
     a["flags"] = flags(a, args, content)
     return a
@@ -791,10 +804,26 @@ def render(name, a, args, source, out_dir):
                       f"{t.get('extraStrikes', 0)} / {t.get('extraStrikeDamage', 0):,} / {t.get('extraStrikePips', 0)}",
                       f"{t.get('crackPips', 0)} / {t.get('clangs', 0)}", t.get("cleansed", 0),
                       num(t.get("bonusDamage", 0), 0), num(t.get("damagePrevented", 0), 0), t.get("wards", 0),
-                      t.get("savedBlows", 0)])
+                      t.get("savedBlows", 0), t.get("savedVsAgile", 0)])
     d.table(["passive", "effect", "magnitude", "buff", "cap", "classes", "encounters", "grants", "capped",
              "extra blows / dmg / pips", "crack pips / clangs", "cleansed", "bonus dmg", "prevented", "wards",
-             "saved blows"], prows)
+             "saved blows", "of them vs Agile"], prows)
+
+    d.h(2, "Agile foes", "agile")
+    d.p("Pincer, supporter and extra blows struck at each Agile foe class (the record's `agile`, by class id), and what "
+        "its Evasion slipped. **dodged** = every dodge over the blows struck. **Cheer! saved** = blows that landed only "
+        "because of a Cheer! accuracy loan. The knobs: `BattleConfig.AgilePincerEvasionFactor`, the class's AGI and Luck, "
+        "and `PassiveMaxAccuracy`.")
+    arows = []
+    for cls, t in sorted(a["agile"].items(), key=lambda kv: (-kv[1]["blows"], kv[0])):
+        dodged = t["pincerDodged"] + t["supportDodged"] + t["extraDodged"]
+        arows.append([cls, t["encounters"], t["blows"], pct(dodged / t["blows"]) if t["blows"] else "–",
+                      t["pincerDodged"], t["supportDodged"], t["extraDodged"], t["cheerSaved"]])
+    if arows:
+        d.table(["class", "encounters", "blows", "dodged", "pincer dodged", "supporter dodged", "extra dodged",
+                 "Cheer! saved"], arows)
+    else:
+        d.p("No recorded encounter struck an Agile foe.")
 
     d.h(2, "Encounters", "encounters")
     d.table(["seed", "location", "levels", "outcome", "waves", "turns", "secs", "deaths", "threat", "families", "session"],
@@ -834,6 +863,7 @@ def write(d, out_dir):
     nav = "".join(f"<a href='#{a}'>{t}</a>" for a, t in [
         ("overview", "Overview"), ("flags", "Flags"), ("family", "Family"), ("class", "Class"), ("location", "Location"),
         ("band", "Level band"), ("heatmaps", "Heatmaps"), ("outliers", "Outliers"), ("passives", "Passives"),
+        ("agile", "Agile foes"),
         ("encounters", "Encounters")])
     body = "\n".join(d.html)
     body = body.replace("</h1>", f"</h1><nav>{nav}</nav>", 1)
