@@ -18,7 +18,7 @@ The full kit is [DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md). These rules bind every 
 | Text | One size (`TypeScale.Base`, 40 to 56 design px), floor 30 (`TypeFloor.ShrinkMin`). No ellipsis: a single line marquees (scroll, hold 1 s, blink 3 times, snap left) | `TextFit`, `Marquee` |
 | Art | Heroes show as thumbnails; full art only on tap. The exceptions are vendor portraits and summon banners | `Ui.Thumb`, `ArtPreview` |
 | Everything explains itself | Every icon, stat, badge and gauge opens a card on tap, or on long-press where tap already acts. Never on hover; no hand cursor | `Ui.TapTip` |
-| Safe area | Every control stays inside it; veils and art bleed to the screen edges | `Ui.SafeArea`, `BleedBackdrops` |
+| Safe area | Every control stays inside it; veils and art bleed to the screen edges. A camera hole the phone leaves inside its safe area is taken out too | `Ui.SafeArea`, `Cutouts`, `BleedBackdrops` |
 | Interruptible | Losing focus on a phone pauses the battle (`OnAppSuspended`); no screen needs a fast reaction | play-anywhere pillar |
 
 Screens are stacked (`ScreenRouter`): one is mounted at a time and a change fades through black (`Timing.ScreenFade`,

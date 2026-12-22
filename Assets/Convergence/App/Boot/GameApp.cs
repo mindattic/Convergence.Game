@@ -406,7 +406,7 @@ namespace Convergence.App
             }
             if (fakeInsets is Vector4 f)
                 return new Rect(f.z, f.y, Mathf.Max(1f, Screen.width - f.z - f.w), Mathf.Max(1f, Screen.height - f.x - f.y));
-            return Screen.safeArea;
+            return Cutouts.Clear(Screen.safeArea, Cutouts.Device(), new Vector2(Screen.width, Screen.height));
         }
 
         /// <summary>Fakes a notch of <paramref name="topPx"/> and a gesture bar of <paramref name="bottomPx"/> (window px), or
@@ -440,6 +440,8 @@ namespace Convergence.App
             if (changed) SafeAreaChanged?.Invoke();
             screens.style.top = SafeTop;
             screens.style.bottom = SafeBottom;
+            screens.style.left = SafeLeft;
+            screens.style.right = SafeRight;
             return changed;
         }
 

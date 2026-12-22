@@ -774,7 +774,7 @@ namespace Convergence.App
         public const float ColumnMax = GameApp.MaxStageWidth;
         /// <summary>A position far outside any stage, for an element laid out only to be measured.</summary>
         public const float Offstage = -20000f;
-        public static float Width => GameApp.StageWidth;
+        public static float Width => GameApp.StageWidth - GameApp.SafeLeft - GameApp.SafeRight;
         public static float Height => GameApp.StageHeight - GameApp.SafeTop - GameApp.SafeBottom;
         /// <summary>The content column's width: the stage width, capped at <see cref="ColumnMax"/>.</summary>
         public static float Column => Mathf.Min(Width, ColumnMax);

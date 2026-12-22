@@ -90,7 +90,8 @@ namespace Convergence.App
             var sheet = Window(null, veil, "window--compact kit-sheet" + (full ? " kit-sheet--full" : ""));
             sheet.name = name;
             sheet.style.position = Position.Absolute;
-            sheet.style.left = sheet.style.right = Fit.Inset + Fit.Edge;
+            sheet.style.left = GameApp.SafeLeft + Fit.Inset + Fit.Edge;
+            sheet.style.right = GameApp.SafeRight + Fit.Inset + Fit.Edge;
             sheet.style.bottom = GameApp.SafeBottom + Space.S16;
             if (full) sheet.style.top = GameApp.SafeTop + Space.S16;
             else sheet.style.height = Fit.H(heightPct);

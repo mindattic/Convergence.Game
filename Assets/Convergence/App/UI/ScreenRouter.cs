@@ -39,6 +39,8 @@ namespace Convergence.App
                 if (c.childCount != 0 && !c.ClassListContains(LivingBackdrop.RootClass)) continue;
                 c.style.top = -GameApp.SafeTop;
                 c.style.bottom = -GameApp.SafeBottom;
+                c.style.left = -GameApp.SafeLeft;
+                c.style.right = -GameApp.SafeRight;
             }
         }
 
