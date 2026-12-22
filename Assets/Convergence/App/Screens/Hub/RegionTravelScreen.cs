@@ -285,7 +285,7 @@ namespace Convergence.App
             if (e == null) return m.Key;
             if (!string.IsNullOrEmpty(e.Name)) return e.Name;
             if (m.Kind == RoadNodeKind.Battle) return C.TryStage(e.Id)?.Name ?? e.Id;
-            return e.Id;
+            return SettlementName(m); // GG-T3609: its title, never the raw id
         }
 
         private VisualElement Bar(RoadMajor m, int index, int progress, int count, RoadSave st, VisualElement parent)

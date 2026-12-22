@@ -80,10 +80,10 @@ namespace Convergence.App
             settings.KindIcon(RowKind.Settings);
             var about = Ui.MenuRow(UiText.Get("title/about"), "", () => App.Router.Push(new AboutScreen()), menu);
             about.name = "title-about";
-            about.KindIcon(RowKind.Codex);
+            about.KindIcon(RowKind.Document);
             var credits = Ui.MenuRow(UiText.Get("credits/title"), "", () => App.Router.Push(new CreditsScreen()), menu);
             credits.name = "title-credits";
-            credits.KindIcon(RowKind.Lore);
+            credits.KindIcon(RowKind.Document); // GG-T3616: one icon for credits and notices; the quill is Story's
             Ui.SelectFirst(menu);
 
             var ver = Ui.Caption(UiText.Get("title/version", ("version", Application.version)), root, "corner-tag"); // GG-T1794: POL-C9 skips corner tags; GG-T2353: not dim (3.98:1)
@@ -188,7 +188,7 @@ namespace Convergence.App
             }, true);
             var buy = Ui.MenuRow(UiText.Get("demo/full-game"), Demo.Price, () => App.Router.Push(new DemoBuyScreen()), menu);
             buy.name = "title-demo-buy";
-            buy.KindIcon(RowKind.Codex);
+            buy.KindIcon(RowKind.Shop);
             OneLine(buy);
             Ui.TapTip(buy, new GlossaryEntry
             {

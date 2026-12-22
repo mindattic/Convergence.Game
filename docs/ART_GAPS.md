@@ -203,6 +203,20 @@ anthropomorphic`) so niji keeps them animals. Each class pins `"Portrait": "mann
 | `adder` | Adder | `Portraits/adder-00.png` | `Adder, a coiled moorland adder, zigzag back pattern, head raised, tongue flicking, full body creature concept art, natural animal anatomy, not anthropomorphic, three-quarter view, painterly anime style, loose ink linework, soft flat shading, muted palette, isolated on plain off-white background, no text, no frame --ar 1:1 --niji 5` |
 | `buffalo` | Buffalo | `Portraits/buffalo-00.png` | `Buffalo, a huge shaggy buffalo, wide horns, lowered head, dust kicked up, full body creature concept art, natural animal anatomy, not anthropomorphic, three-quarter view, painterly anime style, loose ink linework, soft flat shading, muted palette, isolated on plain off-white background, no text, no frame --ar 1:1 --niji 5` |
 
+### 1.8 Icon silhouettes to replace (GG-T3727)
+
+Every item, status, ability and interface icon now has its PNG. These were built offline from silhouettes already in
+`tools/icon_src/`, so they stand in for a closer shape. To swap one, change its line in `tools/icons.json` and run
+`python ../Convergence.Studio/tools/make_icons.py --only <id>` (it downloads the SVG from game-icons.net).
+
+| Icon | Draws today | Wanted |
+|---|---|---|
+| `chrome_delete` | `lorc/broken-skull` | a trash can |
+| `chrome_rename` | `lorc/feather` | a pencil |
+| `set_board_grid` | `delapouite/brick-wall` | a plain square grid |
+
+The Merchant still shares the Courier's face (GG-T3617): no portrait on disk is unused, so row A1 above is the fix.
+
 ## 1b. Road plates for every region (GG-T2613)
 
 The road behind the Journey list and the moving camp (BIBLE 25.9.1, `sky.json` `Road.Themes`): three plates per

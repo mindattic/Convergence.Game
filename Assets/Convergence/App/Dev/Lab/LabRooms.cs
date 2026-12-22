@@ -35,6 +35,18 @@ namespace Convergence.App.Dev
         public virtual void Close() { }
     }
 
+    /// <summary>GG-T3727: who stands on a lab's board: classes picked from the loaded title by team and place, so no lab names
+    /// a title's content (docs/ENGINE.md section 1). Variants of one creature (bat00, bat01) count once.</summary>
+    public static class LabCast
+    {
+        /// <summary>The <paramref name="n"/>th class of <paramref name="team"/> in content order, wrapping round.</summary>
+        public static Convergence.Core.Content.ClassDef Of(Convergence.Core.Content.ContentDb c, Convergence.Core.Content.Team team, int n)
+        {
+            var kinds = c.Classes.Values.Where(x => x.Team == team).GroupBy(x => x.Id.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9')).Select(g => g.First()).ToList();
+            return kinds[n % kinds.Count];
+        }
+    }
+
     /// <summary>GG-T3348: <c>lab:empty</c>, the bare frame: a seeded board whose tiles flash on a tap, the dial panel and the
     /// readouts. Every other room starts as a copy of this one.</summary>
     public sealed class EmptyLabRoom : LabRoom

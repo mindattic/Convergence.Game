@@ -479,6 +479,8 @@
     -unity-text-align: middle-center;
     color: var(--color-label);
 }
+.tabs--many { margin-left: var(--space-4); margin-right: var(--space-4); padding: 0 var(--space-4); } /* GG-T3610: the gaps go to the words */
+.tabs--many > .tab { margin: 0 var(--space-4); border-left-width: 2px; border-right-width: 2px; }
 .tab--active { background-color: var(--color-tab-active); color: var(--color-white); }
 .tab--locked { opacity: 0.8; } /* a dimmed tab still keeps 4.5:1 in every theme (GG-T2161); 0.4 read 2.2:1 */
 

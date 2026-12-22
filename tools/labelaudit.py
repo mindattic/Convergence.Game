@@ -112,6 +112,8 @@ ROMAN = re.compile(r"^[IVXLC]+$")
 CALLOUT_SCREENS = ("battle", "results", "levelup")
 # Pictures that are a control's frame or a wash behind it, not an icon.
 CHROME = re.compile(r"(?i)frame|panel|window|plate|gradient|backdrop|shadow|glow")
+# GG-T3606: the settings icons set-frame-rate-cap and set-window-mode carry those words but are row icons, not frames.
+SET_ICON = re.compile(r"(?i)^set-[a-z0-9-]+-\d+$")
 # GG-T3545: icons that mark a state or an affordance, not what the row is (ICONS.md: badges Locked, New, Cleared; the
 # Confirm check is "confirm / accept / buy", one concept whatever verb its button names; cursor-00 is the selection
 # pointer). They sit beside a thing's own icon, so they never count toward one-icon-two-meanings or one-label-two-icons.
@@ -184,7 +186,7 @@ _REGION_TILES = None
 def is_chrome(src):
     """A frame or wash picture (CHROME), never an item's own icon: mat-essence-shadow-00 names a Shadow Aura, not a drop
     shadow (GG-T3556, the Alchemist row's ICO-M1 false positive)."""
-    if not src or not CHROME.search(src):
+    if not src or not CHROME.search(src) or SET_ICON.match(src):
         return False
     return src.lower() not in item_icons()
 

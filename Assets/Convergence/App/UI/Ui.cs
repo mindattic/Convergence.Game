@@ -326,7 +326,8 @@ namespace Convergence.App
                 t.name = "nav-" + tab.Id;
                 t.EnableInClassList("kit-navtab--active", tab.Id == lit);
                 t.EnableInClassList("kit-navtab--locked", !tab.Open);
-                var icon = t.KindIcon(NavKind(tab.Id), Art.UiIcon("nav-" + tab.Id));
+                // GG-T3620: Journey is the hub button's compass here too; crossed swords mean a fight.
+                var icon = t.KindIcon(NavKind(tab.Id), Art.UiIcon(tab.Id == CampMenu.Campaign ? "hub-stage-select" : "nav-" + tab.Id));
                 if (!tab.Open) RowIcon.Badge(icon, RowKind.Locked, "locked", acts: true); // GG-T2767
                 Marquee(Text(tab.Label, "kit-navtab-label", t));
                 // GG-T2792: the "!" only flags news on the tab's screen, whose own New badges tip; the tab's tap goes there.
@@ -788,11 +789,16 @@ namespace Convergence.App
             return sv;
         }
 
+        /// <summary>A strip of more tabs than this sets them close together (<c>tabs--many</c>).</summary>
+        private const int ManyTabs = 4;
+
         /// <summary>A tab strip. A tab <paramref name="locked"/> says true for is dimmed and runs <paramref name="onLocked"/>
         /// with the error cue instead of picking it.</summary>
         public static VisualElement Tabs(string[] names, int active, Action<int> onPick, VisualElement parent, Func<int, bool> locked = null, Action<int> onLocked = null)
         {
             var bar = El("tabs", parent);
+            // GG-T3610: a strip of many tabs gives its gaps to the words, so "Consumables" shrinks to fit instead of scrolling.
+            bar.EnableInClassList("tabs--many", names.Length > ManyTabs);
             for (int i = 0; i < names.Length; i++)
             {
                 int idx = i;

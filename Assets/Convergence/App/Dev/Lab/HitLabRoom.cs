@@ -127,11 +127,11 @@ namespace Convergence.App.Dev
             text = new CombatText(board, App);
             fx = null;
             units.Clear();
-            Spawn(HeroA, "fighter", Team.Hero, new Coord(1, 1));
-            Spawn(WeakFoe, "frog00", Team.Enemy, new Coord(2, 1));
-            Spawn(AgileFoe, "bat00", Team.Enemy, new Coord(3, 1));
-            Spawn(HeroB, "fencer", Team.Hero, new Coord(4, 1));
-            var plated = Spawn(PlatedFoe, "cyclops00", Team.Enemy, new Coord(1, 2));
+            Spawn(HeroA, LabCast.Of(App.Content, Team.Hero, 0), Team.Hero, new Coord(1, 1));
+            Spawn(WeakFoe, LabCast.Of(App.Content, Team.Enemy, 0), Team.Enemy, new Coord(2, 1));
+            Spawn(AgileFoe, LabCast.Of(App.Content, Team.Enemy, 1), Team.Enemy, new Coord(3, 1));
+            Spawn(HeroB, LabCast.Of(App.Content, Team.Hero, 1), Team.Hero, new Coord(4, 1));
+            var plated = Spawn(PlatedFoe, LabCast.Of(App.Content, Team.Enemy, 2), Team.Enemy, new Coord(1, 2));
             plated.Facing = Up;
             StandWalls(plated);
             Fit();
@@ -147,10 +147,8 @@ namespace Convergence.App.Dev
             stage.style.scale = new Scale(Vector2.one * (w / (BoardView.Tile * BattleConfig.Cols)));
         }
 
-        private Unit Spawn(int id, string classId, Team team, Coord at)
+        private Unit Spawn(int id, ClassDef def, Team team, Coord at)
         {
-            var c = App.Content;
-            var def = c.TryClass(classId) ?? c.Classes.Values.First(x => x.Team == team);
             var u = new Unit { Id = id, Def = def, Team = team, Level = 1, Pos = at, OnBoard = true, MaxHp = DummyHp, Hp = DummyHp };
             if (team == Team.Enemy) u.Facing = new Coord(0, 1);
             units[id] = u;

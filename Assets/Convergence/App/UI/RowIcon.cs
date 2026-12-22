@@ -131,6 +131,14 @@ namespace Convergence.App
         /// <summary>The hamburger, the menu button top-left of every screen that has one (GG-T1910, BIBLE 9.0 row 1): three
         /// big filled, outlined bars across the whole icon, no disc. <see cref="Menu"/> stays the in-list menu-row emblem.</summary>
         Hamburger,
+        /// <summary>Delete for good (a profile, a theme, all game data): the wine skull, never <see cref="Close"/>'s cross (GG-T3615).</summary>
+        Delete,
+        /// <summary>Rename (a profile): a quill feather (GG-T3618).</summary>
+        Rename,
+        /// <summary>Settings: the Wardrobe (GG-T3619): a robe.</summary>
+        Wardrobe,
+        /// <summary>Settings: the board's grid lines (GG-T3619): laid blocks.</summary>
+        BoardGrid,
     }
 
     /// <summary>
@@ -331,6 +339,10 @@ namespace Convergence.App
                 case RowKind.Effects: return "set-effects";
                 case RowKind.TextWrap: return "set-text-wrapping";
                 case RowKind.Hamburger: return "chrome-hamburger";
+                case RowKind.Delete: return "chrome-delete";
+                case RowKind.Rename: return "chrome-rename";
+                case RowKind.Wardrobe: return "set-wardrobe";
+                case RowKind.BoardGrid: return "set-board-grid";
                 default: return "chrome-menu";
             }
         }

@@ -160,7 +160,7 @@ namespace Convergence.App.Dev
                     owners.Add(new Owner { Name = cls.Name, Class = cls, Abilities = list });
                 }
             var rest = c.Abilities.Values.Where(a => CastEffectSheet.Castable(a) && !used.Contains(a.Id)).OrderBy(a => a.Name, StringComparer.Ordinal).ToList();
-            var fighter = c.TryClass("fighter") ?? owners[0].Class;
+            var fighter = LabCast.Of(c, Team.Hero, 0);
             var items = rest.Where(a => a.Kind == AbilityKind.Item).ToList();
             if (items.Count > 0) owners.Add(new Owner { Name = "Items", Class = fighter, Abilities = items });
             var others = rest.Where(a => a.Kind != AbilityKind.Item).ToList();
@@ -237,14 +237,15 @@ namespace Convergence.App.Dev
             // Heroes stand below and foes above, whoever casts.
             bool foeCasts = owner.Class.Team == Team.Enemy;
             int near = ability.AdjacentOnly ? 1 : 3, casterY = foeCasts ? 1 : 4, otherY = foeCasts ? casterY + near : casterY - near;
-            var friend = foeCasts ? "wolf00" : "cleric";
-            Spawn(1, owner.Class.Id, owner.Class.Team, new Coord(mid, casterY));
-            Spawn(2, friend, owner.Class.Team, new Coord(mid - 1, casterY - 1));
-            Spawn(3, foeCasts ? "wolf00" : "knight", owner.Class.Team, new Coord(mid + 1, casterY));
             var other = foeCasts ? Team.Hero : Team.Enemy;
-            Spawn(4, foeCasts ? "fighter" : "frog00", other, new Coord(mid, otherY));
-            Spawn(5, foeCasts ? "cleric" : "wolf00", other, new Coord(mid - 1, otherY));
-            Spawn(6, foeCasts ? "knight" : "frog00", other, new Coord(mid + 1, otherY));
+            ClassDef Mate(int n) => LabCast.Of(App.Content, owner.Class.Team, n);
+            ClassDef Foe(int n) => LabCast.Of(App.Content, other, n);
+            Spawn(1, owner.Class, owner.Class.Team, new Coord(mid, casterY));
+            Spawn(2, Mate(0), owner.Class.Team, new Coord(mid - 1, casterY - 1));
+            Spawn(3, Mate(1), owner.Class.Team, new Coord(mid + 1, casterY));
+            Spawn(4, Foe(0), other, new Coord(mid, otherY));
+            Spawn(5, Foe(1), other, new Coord(mid - 1, otherY));
+            Spawn(6, Foe(2), other, new Coord(mid + 1, otherY));
             Fit();
         }
 
@@ -257,10 +258,8 @@ namespace Convergence.App.Dev
             stage.style.scale = new Scale(Vector2.one * (w / (BoardView.Tile * BattleConfig.Cols)));
         }
 
-        private void Spawn(int id, string classId, Team team, Coord at)
+        private void Spawn(int id, ClassDef def, Team team, Coord at)
         {
-            var c = App.Content;
-            var def = c.TryClass(classId) ?? c.Classes.Values.First(x => x.Team == team);
             var u = new Unit { Id = id, Def = def, Team = team, Level = 1, Pos = at, OnBoard = true, MaxHp = 100, Hp = 100 };
             if (team == Team.Enemy) u.Facing = new Coord(0, 1);
             units[id] = u;

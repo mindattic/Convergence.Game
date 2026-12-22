@@ -13,6 +13,11 @@ namespace Convergence.App
     public sealed class SettingsScreen : HubPage
     {
         public override string Id => "settings";
+
+        /// <summary>Opens scrolled to the How to play section, once (the pause menu's How to play row, GG-T3727).</summary>
+        private bool openAtHelp;
+        public SettingsScreen(bool atHelp = false) => openAtHelp = atHelp;
+
         protected override string Title => UiText.Get("settings/title");
         /// <summary>The active profile (GG-T99), in the header (GG-T454).</summary>
         protected override string Subtitle => UiText.Get("settings/profile", ("name", App.Profile?.Name));
@@ -78,7 +83,7 @@ namespace Convergence.App
                     Confirm.Show(UiText.Get("settings/delete-all-ask-paid", ("shards", ShardText.Plural)), UiText.Get("settings/delete-all-confirm"), () =>
                         App.DeleteAllData(ok => App.Toast(ok ? UiText.Get("settings/delete-all-done") : UiText.Get("settings/delete-all-partial"))))), parent);
             row.name = "settings-delete-all-data";
-            row.KindIcon(RowKind.Close);
+            row.KindIcon(RowKind.Delete);
         }
 
         /// <summary>Party levels the Developer section cycles through.</summary>
@@ -145,7 +150,7 @@ namespace Convergence.App
             var st = App.Settings;
             // GG-T454: one scrolling list (the rows, then How to play), so the last rows are never cut off a short phone.
             // GG-T1223: grouped into sections; GG-T1968 orders them Accessibility, Gameplay, Sound, Graphics, Display, Experimental, Data, then About (GG-T1543).
-            var w = Ui.ListPanel(body, null, "settings-list");
+            var w = Ui.ListPanel(body, null, out var scroll, "settings-list");
             // GG-T750 (§26.7): every setting row leads with its own kind icon (GG-T1886), the save rows with the Save disk.
             VisualElement Row(RowKind kind, string label, string value, Action set, string name = null)
             {
@@ -206,7 +211,7 @@ namespace Convergence.App
                 // GG-T1458: equip and buy cosmetics (unit frames, window themes, hub backdrops).
                 var wardrobe = Ui.MenuRow(UiText.Get("wardrobe/title"), UiText.Get("common/open"), () => App.Router.Push(new WardrobeScreen()), w);
                 wardrobe.name = "settings-wardrobe";
-                wardrobe.KindIcon(RowKind.Frame);
+                wardrobe.KindIcon(RowKind.Wardrobe);
             }
             Section(UiText.Get("settings/section/gameplay"));
             DifficultyControl(st, w); // GG-T309: the 1..10 dial
@@ -214,7 +219,7 @@ namespace Convergence.App
             Toggle(RowKind.Timer, UiText.Get("settings/drag-timer", ("n", BattleConfig.DragTimerSeconds)), st.DragTimer, v => st.DragTimer = v);
             Toggle(RowKind.Confirm, UiText.Get("settings/confirm-actions"), st.ConfirmActions, v => st.ConfirmActions = v);
             Toggle(RowKind.Focus, UiText.Get("settings/pincer-close-ups"), st.PincerCutIns, v => st.PincerCutIns = v);
-            Toggle(RowKind.Frame, UiText.Get("settings/board-grid"), st.BoardGrid, v => st.BoardGrid = v, "settings-board-grid"); // GG-T2429: off by default
+            Toggle(RowKind.BoardGrid, UiText.Get("settings/board-grid"), st.BoardGrid, v => st.BoardGrid = v, "settings-board-grid"); // GG-T2429: off by default
 
             Section(UiText.Get("settings/section/sound"));
             Cycle(RowKind.Speaker, UiText.Get("settings/master-volume"), st.MasterVolume, new[] { 0f, 0.2f, 0.4f, 0.6f, 0.8f, 1f }, "{0:0%}", v => st.MasterVolume = v, "settings-master-volume");
@@ -289,13 +294,20 @@ namespace Convergence.App
             Toggle(RowKind.Status, UiText.Get("settings/share-crash-reports"), st.ShareCrashReports, v => st.ShareCrashReports = v, "settings-share-crash-reports");
             var about = Ui.MenuRow(UiText.Get("settings/credits"), "", () => App.Router.Push(new AboutScreen()), w);
             about.name = "settings-about";
-            about.KindIcon(RowKind.Codex);
+            about.KindIcon(RowKind.Document);
             var version = Ui.Note(UiText.Get("settings/version", ("version", Legal.VersionLine())), w);
             version.name = "settings-version";
             Dev.DevOptions.CountTaps(version); // GG-T1938: seven taps unlock the Developer section
             if (Dev.DevOptions.Unlocked) DeveloperSection(w, Section);
             var help = Ui.El("col", w);
             help.name = "settings-help";
+            if (openAtHelp)
+                scroll.RegisterCallback<GeometryChangedEvent>(_ =>
+                {
+                    if (!openAtHelp || help.layout.height <= 0) return;
+                    openAtHelp = false;
+                    scroll.scrollOffset = new Vector2(0, help.worldBound.y - scroll.contentContainer.worldBound.y);
+                });
             Ui.Section(UiText.Get("settings/how-to-play"), help);
             Ui.Para(Coach.LoopLine, help).name = "settings-loop-line";
             var t = Ui.Para(UiText.Get("settings/how-to-play-text"), help);

@@ -206,7 +206,7 @@ results. A refusal shows its reason in the panel until the next input. An idle p
 order buttons.
 
 **Pause menu** (hamburger, Back, or losing focus on a phone): Resume, Auto battle ON/OFF, Battle log, Settings, How to
-play, and Retreat (asks; keeps 50%, `BattleConfig.RetreatKeepFraction`) or Leave the Crucible (asks; keeps all). Dev
+play (Settings, opened at its How to Play section), and Retreat (asks; keeps 50%, `BattleConfig.RetreatKeepFraction`) or Leave the Crucible (asks; keeps all). Dev
 builds add Note. The pause stops the battle clock, animations, hints and auto battle and holds ringing effects; music
 plays on. Settings pushed from here holds playback until you return.
 

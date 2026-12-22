@@ -79,7 +79,7 @@ Role: nav 72. Where: Ui.NavBar (NavKind), NavBadges.Tabs.
 | Concept | Code id | Today | Source (game-icons.net) | Palette |
 |---|---|---|---|---|
 | Home | `nav-home` | emblem Home | `delapouite/house` | manapunk |
-| Campaign | `nav-campaign` | emblem Place | `lorc/crossed-swords` | manapunk |
+| Journey | `hub-stage-select` | crossed swords | `lorc/compass`, the hub button's own icon (GG-T3620) | manapunk |
 | Heroes | `nav-heroes` | emblem Hero | `lorc/visored-helm` | manapunk |
 | Summon | `nav-summon` | emblem New (sparkle) | `lorc/magic-portal` | manapunk |
 | Shop | `nav-shop` | emblem Shop (coin) | `delapouite/shop` | manapunk |
@@ -271,6 +271,8 @@ Role: button 48 in headers, inline 32 as badges, row 64 as row icons. Where: Row
 | Enter / Go | `RowKind.Enter` | emblem | `delapouite/plain-arrow` (rot270) | manapunk |
 | Home | `RowKind.Home` | emblem | `delapouite/house` | manapunk |
 | Close / cancel | `RowKind.Close` | emblem | `lorc/cross-mark` | manapunk |
+| Delete for good | `RowKind.Delete` | Close's cross | `lorc/broken-skull` (GG-T3615; a trash can when the owner adds one, docs/ART_GAPS.md) | wine |
+| Rename | `RowKind.Rename` | the cog | `lorc/feather` (GG-T3618) | manapunk |
 | Confirm | `RowKind.Confirm` | emblem | `delapouite/check-mark` | manapunk |
 | Locked | `RowKind.Locked` | emblem, glyph U+1F512 | `lorc/padlock` | pewter |
 | Cleared | `RowKind.Cleared` | emblem, glyph U+2714 | `delapouite/check-mark` | jade |
@@ -304,6 +306,8 @@ Role: row 64. Where: SettingsScreen (Settings/SettingsScreen.cs).
 | Screen shake | `RowKind.Shake` | emblem | `delapouite/vibrating-smartphone` | manapunk |
 | Window mode, Windows | `RowKind.Window` | emblem | `delapouite/tv` | manapunk |
 | Resolution | `RowKind.Frame` | emblem | `delapouite/expand` | manapunk |
+| Wardrobe | `RowKind.Wardrobe` | Resolution's icon | `lorc/robe` (GG-T3619) | manapunk |
+| Board grid | `RowKind.BoardGrid` | Resolution's icon | `delapouite/brick-wall` (GG-T3619) | manapunk |
 | Thumb margin | `RowKind.Hand` | emblem | `delapouite/thumb-up` | manapunk |
 | UI scale | `RowKind.Scale` | emblem | `delapouite/resize` | manapunk |
 | Master volume | `RowKind.Speaker` | emblem | `delapouite/speaker` | manapunk |
@@ -318,7 +322,7 @@ Role: row 64. Where: SettingsScreen (Settings/SettingsScreen.cs).
 | Colorblind palette | `RowKind.Eye` | emblem | `lorc/semi-closed-eye` | manapunk |
 | Reduce motion | `RowKind.Pause` | emblem | `lorc/sundial` | manapunk |
 | Transfer / Import save | `RowKind.Save` | emblem | `delapouite/save` | manapunk |
-| About, Legal | `RowKind.Document` | emblem | `lorc/papers` | manapunk |
+| About, Credits, Legal (GG-T3616) | `RowKind.Document` | emblem | `lorc/papers` | manapunk |
 | Developer rows | `RowKind.Settings` | emblem | `lorc/cog` | pewter |
 
 ### Statuses

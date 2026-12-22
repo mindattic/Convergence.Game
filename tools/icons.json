@@ -321,6 +321,22 @@
   "prone": [
    "delapouite/half-body-crawling",
    "earth"
+  ],
+  "honed": [
+   "lorc/sparkling-sabre",
+   "silver"
+  ],
+  "marked": [
+   "delapouite/crosshair",
+   "crimson"
+  ],
+  "steadfast": [
+   "lorc/stone-tower",
+   "gold"
+  ],
+  "grounded": [
+   "lorc/nailed-foot",
+   "iron"
   ]
  },
  "ability": {
@@ -1815,6 +1831,26 @@
   "prone": [
    "delapouite/half-body-crawling",
    "earth"
+  ],
+  "basher_home_run": [
+   "delapouite/wood-club",
+   "wood"
+  ],
+  "blueninja_flash_freeze": [
+   "lorc/frozen-orb",
+   "ice"
+  ],
+  "blueninja_thunderclap": [
+   "lorc/thunder-struck",
+   "spark"
+  ],
+  "operative_cryo_mine": [
+   "lorc/grenade",
+   "ice"
+  ],
+  "pandagirl_avalanche": [
+   "lorc/mountains",
+   "ice"
   ]
  },
  "item": {
@@ -2916,10 +2952,6 @@
    "delapouite/house",
    "manapunk"
   ],
-  "nav_campaign": [
-   "lorc/crossed-swords",
-   "manapunk"
-  ],
   "nav_heroes": [
    "lorc/visored-helm",
    "manapunk"
@@ -3856,6 +3888,22 @@
   "place_swamp": [
    "delapouite/swamp",
    "poison"
+  ],
+  "chrome_delete": [
+   "lorc/broken-skull",
+   "wine"
+  ],
+  "chrome_rename": [
+   "lorc/feather",
+   "manapunk"
+  ],
+  "set_wardrobe": [
+   "lorc/robe",
+   "manapunk"
+  ],
+  "set_board_grid": [
+   "delapouite/brick-wall",
+   "manapunk"
   ]
  },
  "weapon_palette": {

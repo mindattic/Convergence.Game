@@ -110,7 +110,7 @@ namespace Convergence.App
             int left = s.Count(tome.Id);
             var head = Ui.El("row", box);
             head.style.alignItems = Align.Center;
-            var title = Ui.Heading(left > 1 ? $"Teach {a.Name} to ({left} tomes)" : left > 0 ? $"Teach {a.Name} to" : a.Name, head, "gold");
+            var title = Ui.Heading(a.Name, head, "gold");
             title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             title.style.flexShrink = 1;
             head.KindIcon(RowKind.Item, Art.ItemIcon(tome.Id));
@@ -121,6 +121,7 @@ namespace Convergence.App
                 App.StartCoroutine(Tween.Pop(done, 1.12f, Timing.Quick));
             }
             if (left <= 0) return;
+            Ui.Caption(left > 1 ? UiText.Get("tome/teach-to-n", ("n", left)) : UiText.Get("tome/teach-to"), box, "dim");
             TeachRow(box, tome, (id, name, teach, row) =>
             {
                 var b = Ui.Button("", teach, "btn--small", row, confirmTap: true);

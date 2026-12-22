@@ -296,7 +296,7 @@ namespace Convergence.App
             Ui.MenuRow(UiText.Get("pause/log"), logLines.Count > 0 ? Ui.Count(logLines.Count) : "", () => ShowBattleLog(veil, w), w).KindIcon(RowKind.Menu);
             Ui.MenuRow(UiText.Get("pause/settings"), "", () => { veil.style.display = DisplayStyle.None; awayOnSettings = true; App.Router.Push(new SettingsScreen()); }, w).KindIcon(RowKind.Settings); // GG-T1909
             if (Dev.DevOptions.Enabled) Ui.MenuRow(UiText.Get("pause/note"), "", () => Dev.FeedbackNotes.Begin(veil), w).KindIcon(RowKind.Menu); // GG-T1939
-            Ui.MenuRow(UiText.Get("pause/how-to-play"), "", () => { Close(); awayOnSettings = true; App.Router.Push(new SettingsScreen()); }, w).KindIcon(RowKind.Bestiary);
+            Ui.MenuRow(UiText.Get("pause/how-to-play"), "", () => { Close(); awayOnSettings = true; App.Router.Push(new SettingsScreen(atHelp: true)); }, w).KindIcon(RowKind.Bestiary);
             int retreatPct = (int)(BattleConfig.RetreatKeepFraction * 100);
             if (InCrucible)
                 Ui.MenuRow(UiText.Get("pause/leave-crucible"), UiText.Get("pause/keep-all"), () => { Close();

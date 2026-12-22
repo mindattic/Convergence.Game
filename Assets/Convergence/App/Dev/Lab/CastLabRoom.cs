@@ -117,12 +117,12 @@ namespace Convergence.App.Dev
             board = new BoardView(stage);
             board.Root.pickingMode = PickingMode.Ignore;
             units.Clear();
-            Spawn(FrogA, "frog00", Team.Enemy, new Coord(1, 0));
-            Spawn(FrogB, "frog00", Team.Enemy, new Coord(3, 0));
-            Spawn(Wolf, "wolf00", Team.Hero, new Coord(0, 1));
-            Spawn(Fighter, "fighter", Team.Hero, new Coord(2, 1));
-            Spawn(Cleric, "cleric", Team.Hero, new Coord(4, 2));
-            Spawn(Mage, "redmage", Team.Hero, new Coord(1, 2));
+            Spawn(FrogA, LabCast.Of(App.Content, Team.Enemy, 0), Team.Enemy, new Coord(1, 0));
+            Spawn(FrogB, LabCast.Of(App.Content, Team.Enemy, 0), Team.Enemy, new Coord(3, 0));
+            Spawn(Wolf, LabCast.Of(App.Content, Team.Enemy, 1), Team.Hero, new Coord(0, 1));
+            Spawn(Fighter, LabCast.Of(App.Content, Team.Hero, 0), Team.Hero, new Coord(2, 1));
+            Spawn(Cleric, LabCast.Of(App.Content, Team.Hero, 1), Team.Hero, new Coord(4, 2));
+            Spawn(Mage, LabCast.Of(App.Content, Team.Hero, 2), Team.Hero, new Coord(1, 2));
             Fit();
         }
 
@@ -136,10 +136,8 @@ namespace Convergence.App.Dev
             stage.style.scale = new Scale(Vector2.one * (w / (BoardView.Tile * BattleConfig.Cols)));
         }
 
-        private void Spawn(int id, string classId, Team team, Coord at)
+        private void Spawn(int id, ClassDef def, Team team, Coord at)
         {
-            var c = App.Content;
-            var def = c.TryClass(classId) ?? c.Classes.Values.First(x => x.Team == team);
             var u = new Unit { Id = id, Def = def, Team = team, Level = 1, Pos = at, OnBoard = true, MaxHp = 100, Hp = 100 };
             if (team == Team.Enemy) u.Facing = new Coord(0, 1);
             units[id] = u;
