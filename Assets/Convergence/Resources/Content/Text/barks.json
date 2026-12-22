@@ -734,14 +734,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5cabdf439e146f0551d28595df49e2875265f0dd1af1ae54bd929058aab8d59a",
+      "hash": "sha256:b7247299ad6b39e2baba4c3c79bb9188d35311b832773a25b5ac7001a0cef642",
       "about": [],
       "speakers": [],
       "payload": {
         "lines": [
-          "Focus! Everything on that one!",
+          "Press! Everything on that one!",
           "That one. Bring it down.",
-          "Focus fire. Close the line on it."
+          "Press it. Close the line on it."
         ]
       }
     },

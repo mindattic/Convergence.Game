@@ -20,7 +20,7 @@
   {
     "Id": "pk_haste",
     "Name": "Quicksilver",
-    "Description": "The collector's next turn comes sooner.",
+    "Description": "Puts a spring in the whole party's step: every foe's turn comes later for two turns.",
     "Weight": 2,
     "HastenU": 0.3,
     "Color": "#C8F0FF",

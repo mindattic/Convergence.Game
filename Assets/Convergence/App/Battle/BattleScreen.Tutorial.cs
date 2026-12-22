@@ -1027,21 +1027,24 @@ namespace Convergence.App
             return marks;
         }
 
-        private List<CoachStep> GuardMarks() => forfeitTurnForAbilityCurrencyButton == null ? null : new List<CoachStep>
+        /// <summary>GG-T3729: the party bar's own mark only while the bar is drawn (<see cref="BattleConfig.AbilityCurrencyEnabled"/>).</summary>
+        private List<CoachStep> GuardMarks()
         {
-            new CoachStep { Caption = UiText.Get("coach/guard-mana"), Element = () => partyAbilityCurrencyHost, Info = true },
-            new CoachStep { Caption = UiText.Get("coach/tap-guard"), Element = () => forfeitTurnForAbilityCurrencyButton, Done = () => coachCommitted },
-        };
+            if (forfeitTurnForAbilityCurrencyButton == null) return null;
+            var marks = new List<CoachStep>();
+            if (BattleConfig.AbilityCurrencyEnabled)
+                marks.Add(new CoachStep { Caption = UiText.Get("coach/guard-mana"), Element = () => partyAbilityCurrencyHost, Info = true });
+            marks.Add(new CoachStep { Caption = UiText.Get("coach/tap-guard"), Element = () => forfeitTurnForAbilityCurrencyButton, Done = () => coachCommitted });
+            return marks;
+        }
 
-        /// <summary>GG-T1934: the spell lesson opens on the party mana bar and the action row before the cast's own marks.</summary>
+        /// <summary>GG-T1934: the spell lesson opens on the party bar (while it is drawn) and the action row before the cast's own marks.</summary>
         private List<CoachStep> AbilityCurrencyBarMarks(List<CoachStep> cast)
         {
             if (cast == null || partyAbilityCurrencyHost == null) return cast;
-            cast.InsertRange(0, new[]
-            {
-                new CoachStep { Caption = UiText.Get("coach/mana-bar"), Element = () => partyAbilityCurrencyHost, Info = true },
-                new CoachStep { Caption = UiText.Get("coach/ability-bar"), Element = () => abilityBar, Info = true },
-            });
+            cast.Insert(0, new CoachStep { Caption = UiText.Get("coach/ability-bar"), Element = () => abilityBar, Info = true });
+            if (BattleConfig.AbilityCurrencyEnabled)
+                cast.Insert(0, new CoachStep { Caption = UiText.Get("coach/mana-bar"), Element = () => partyAbilityCurrencyHost, Info = true });
             return cast;
         }
 
