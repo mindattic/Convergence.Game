@@ -64,7 +64,12 @@
     "credits": ["heroic-age-00"],
     "crucible": [],
     "boss": [],
-    "finalboss": []
+    "finalboss": [],
+    "settlement": [],
+    "rest": [],
+    "meal": [],
+    "waking": [],
+    "ending": []
   },
   "Themes": [
     {

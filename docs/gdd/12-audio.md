@@ -33,7 +33,12 @@ Files are `Resources/Audio/Music/<word-word-00>`. All are loaded at boot, one pe
 |---|---|---|---|
 | Title | `title` | `teller-of-the-tales-00` | same |
 | Story crawl | `story` | `teller-of-the-tales-00` | same |
+| The waking (the opening, "Tithe Day") | `waking` | empty | `story` |
+| The Convergence (the ending's scene and card) | `ending` | empty | `story` |
 | Camp hub | `HubMusic` | `hearthside-camp-00`, `embers-at-rest-00` | `minstrel-guild-00` |
+| Hub at a settlement | `settlement` | empty | the camp's track goes on |
+| Hub at a camp on the road | `rest` | empty | the camp's track goes on |
+| That camp once a rest has fed the party | `meal` | empty | `rest`, then the camp's track |
 | Party pick | `charselect` | `minstrel-guild-00` | same |
 | Victory, Crucible end, withdrawal | `victory` | `heroic-age-00` | same |
 | Defeat, retreat, escape | `defeat` | `heartbreaking-00` | same |

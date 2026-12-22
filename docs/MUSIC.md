@@ -63,8 +63,8 @@ it borrows.
 ## Moments (GG-T458)
 
 The non-battle moments are playlists too: `campaign.json` `MomentMusic`, one shuffle bag each, drawn once per
-screen. Until the owner's tracks land they hold the old stock tracks, so nothing changes; add a track to a
-list to put it in rotation (replace the stock name to retire it).
+screen. Until the owner's tracks land they hold the tracks the game started with, so nothing changes; add a track to a
+list to put it in rotation (replace the old name to retire it).
 
 | Key | Plays on | Today | Empty list means |
 |---|---|---|---|
@@ -77,92 +77,155 @@ list to put it in rotation (replace the stock name to retire it).
 | `credits` | the end-of-story credits roll | heroic-age-00 | heroic-age-00 |
 | `crucible` | a Crucible run's battle | (empty) | any region's battle track |
 | `boss` | a stage-III finale's boss wave (GG-T459) | (empty) | the stage keeps its track |
-| `finalboss` | the Hierarch's wave (GG-T459) | (empty) | the stage keeps its track |
+| `finalboss` | the Hierarch's wave (GG-T459) | (empty) | `boss`, then the stage keeps its track |
+| `settlement` | the hub while camped at a settlement (GG-T2725) | (empty) | the Camp's track goes on |
+| `rest` | the hub at a camp made on the road (GG-T2725) | (empty) | the Camp's track goes on |
+| `meal` | the same camp once a rest has fed the party (GG-T2725) | (empty) | `rest`, then the Camp's track |
+| `waking` | the opening, "Tithe Day", where the Commander wakes (GG-T2725) | (empty) | `story` |
+| `ending` | the ending: the Convergence scene and "Still Here" after it (GG-T2725) | (empty) | `story` |
 
-Dialogue keeps whatever is playing (it ducks the music instead).
+The five new keys need only a track name in `campaign.json`. A place keeps its track while you move between its menus, and
+the ending's scene and card share one.
+
+Dialogue keeps whatever is playing (it ducks the music instead), except the ending's Convergence scene.
 
 **Boss waves (GG-T459):** when a wave brings on a finale's rule-breaking boss (bible §14.9; a bounty target's
 rule-break doesn't count), the battle crossfades to a `boss` track, or on the stage the `Ending` follows (the
 Hierarch, `cathedral-03`) a `finalboss` track, falling back to `boss`. With both lists empty the stage keeps its
 own track. The boss track then stays for the rest of the stage. A Crucible run never switches.
 
-## Tracks still wanted, in priority order
+## What the game needs: every moment
 
-Target: six per region (90 battle tracks) plus four to six for the Camp. Have 17 battle + 2 Camp.
+"Have" counts the owner's own tracks. A region stops borrowing at four; six is the full target.
 
-1. **Regions with none (8):** two each for The Reddenwood, The drowned Arks, the deep Ember Reach, Under the Anchors.
-2. **Regions with one (6):** one more each for the Hoarfrost, Halcyon, Choir's Cathedral, The Free Holds,
-   The Underspire, the Ashfells.
-3. **Moments (7):** title theme, regional boss, final boss (the Hierarch), Crucible arena, story/dialogue
-   underscore, victory/results, defeat. Each goes straight into its `MomentMusic` list; no code change needed.
-4. **Depth:** the rest of the six per region (about 59 more) and 2–4 more Camp tracks.
+| Moment | List | Have | Wanted first | Full target |
+|---|---|---:|---:|---:|
+| The Tithe Moors, battle | theme `greenvalley` | 3 | 1 | 6 |
+| The Reddenwood, battle | theme `bloom` | 0 | 4 | 6 |
+| The Lantern Road, battle | theme `lanternroad` | 3 | 1 | 6 |
+| The Arkgrave, battle | theme `swamp` | 2 | 2 | 6 |
+| The Ember Reach, battle | theme `desert` | 2 | 2 | 6 |
+| The Ashfells, battle | theme `morrowsshadow` | 1 | 3 | 6 |
+| The Hoarfrost, battle | theme `cave` | 3 | 1 | 6 |
+| Halcyon, battle | theme `cityruins` | 3 | 1 | 6 |
+| Boss wave | `boss` | 0 | 1 | one per region (8) |
+| Final boss, the Hierarch | `finalboss` | 0 | 1 | 1 |
+| Crucible run | `crucible` | 0 | 1 | 2 |
+| Caravan hub | `HubMusic` | 2 | 1 | 6 |
+| Settlement | `settlement` | 0 | 1 | one per settlement (9) |
+| Camp rest | `rest` | 0 | 1 | 2 |
+| The Cook's meal | `meal` | 0 | 1 | 2 |
+| Title | `title` | 0 | 1 | 1 |
+| The waking (opening) | `waking` | 0 | 1 | 1 |
+| Story crawls | `story` | 0 | 1 | 3 |
+| The Convergence (ending) | `ending` | 0 | 1 | 1 |
+| Credits roll | `credits` | 0 | 1 | 1 |
+| Party pick | `charselect` | 0 | 1 | 1 |
+| Victory | `victory` | 0 | 1 | 1 |
+| Defeat | `defeat` | 0 | 1 | 1 |
+| Level up | `levelup` | 0 | 1 | 1 |
 
-## Suno prompts
+**Order to make them in:** the Reddenwood's first two, the boss, the settlement, the final boss with the Convergence, the
+title with the waking, camp rest and meal, then the regions still short of four, then the rest. No moment is silent
+meanwhile: every empty list falls back as the Moments table says.
 
-Use Instrumental, and generate two takes per prompt (pick the better, or keep both as two tracks). For looping,
-favour takes that end at full energy rather than with a long fade; the converter trims silence but cannot
-undo a fade.
+## Briefs
 
-**The Reddenwood** (something fell from the sky and grew; alien, overgrown, uncanny)
-- *Reddenwood Overgrowth*: `instrumental orchestral battle music, eerie alien wonder, shimmering bell textures, detuned
-  synth pads over taut string ostinato, deep taiko hits, otherworldly choir oohs, 130 bpm, tense and beautiful,
-  loopable, no fade out`
-- *Spores on the Wind*: `instrumental fantasy battle theme, bioluminescent and strange, plucked harp and glassy
-  synth arpeggios, pulsing low strings, tribal percussion, brass swells, D minor, 140 bpm, loopable, no fade out`
+Each brief is a Suno prompt. Use Instrumental, and generate two takes per prompt (pick the better, or keep both as two
+tracks). For looping, favour takes that end at full energy rather than with a long fade; the converter trims silence but
+cannot undo a fade.
 
-**The drowned Arks** (grounded ships sinking under a rising tide)
+**The Tithe Moors** (grey-green moor, stone walls, barrows and hill-forts; sheep country that pays the Choir's tithe)
+- *Barricade Song*: `instrumental folk battle music, fiddle lead, acoustic guitar strumming, bodhran and snare,
+  tin whistle counter-melody, hopeful and scrappy, G major, 150 bpm, loopable, no fade out`
+
+**The Reddenwood** (red-leaved forest over Road Builder ruins; woodcutters, charcoal burners, Lettered House scholars)
+- *Reddenwood Overgrowth*: `instrumental orchestral battle music, eerie autumn forest wonder, shimmering bell textures,
+  wooden flute over taut string ostinato, deep taiko hits, low choir oohs, 130 bpm, tense and beautiful, loopable, no
+  fade out`
+- *Charcoal and Axes*: `instrumental folk battle theme, stamping woodcutter rhythm, axe-on-wood percussion, nyckelharpa
+  and low fiddle drone, gruff brass, D dorian, 140 bpm, earthy and driving, loopable, no fade out`
+- *Older Than the Road*: `instrumental ancient ruins battle music, stone percussion, hammered dulcimer ostinato, bowed
+  psaltery, distant horn calls, slow-building strings, E minor, 125 bpm, mysterious and heavy, loopable`
+- *Leaf-Fall Hunt*: `instrumental fantasy chase battle music, running pizzicato strings, plucked harp, frame drums,
+  wolf-like low cello slides, brass swells, B minor, 150 bpm, loopable, no fade out`
+
+**The Lantern Road** (stone stairs up night gorges, torii and paper lanterns; sword-schools that toll the road)
+- *Seven Gates*: `instrumental japanese-inspired battle music, shamisen lead, shakuhachi answer, taiko and wood
+  clappers, orchestral strings underneath, night air, A minor pentatonic, 145 bpm, disciplined and fast, loopable, no
+  fade out`
+
+**The Arkgrave** (wrecked ship hulls in gold-hazed fen; water that keeps the dead)
 - *Rising Tide*: `instrumental dark nautical battle music, low brass and cello ostinato, rolling timpani like waves,
   creaking wood percussion, wordless male choir, accordion drone, 120 bpm, heavy and relentless, loopable`
 - *Hulls Under Water*: `instrumental swamp battle theme, murky and urgent, bowed double bass, muted brass stabs,
   water-drum percussion, dulcimer melody, minor key, 135 bpm, loopable, no fade out`
 
-**The deep Ember Reach** (deep under the crystal desert)
+**The Ember Reach** (red canyons, red rivers, giant horns of rock; the Ember's warrior kingdom)
 - *Crystal Depths*: `instrumental desert battle music, middle-eastern scale, oud and ney flute lead, darbuka and
   frame drums, glassy crystal chimes, heavy low strings, E phrygian, 145 bpm, intense, loopable`
-- *Shards Below*: `instrumental cavern battle theme, resonant crystal mallets, driving cello ostinato, war drums,
+- *Shards Below*: `instrumental canyon battle theme, resonant crystal mallets, driving cello ostinato, war drums,
   distant horn calls, ominous and fast, 150 bpm, loopable, no fade out`
 
-**Under the Anchors** (beneath the great anchor pylons; industrial, cold)
+**The Ashfells** (black glass, lava and ash; miners in debt; fought in the dark)
+- *The Edge of Ash*: `instrumental volcanic battle music, relentless strings and brass, choir, double-time war drums,
+  ominous organ undertone, heroic melody breaking through, C minor, 155 bpm, loopable, no fade out`
+- *Black Glass*: `instrumental dark battle theme, brittle glass percussion, low bass clarinet riff, sparse deep drums,
+  tense string harmonics, sudden brass, F minor, 130 bpm, fighting blind, loopable, no fade out`
+- *Debt of the Mines*: `instrumental industrial folk battle music, chain and pickaxe percussion, work-song rhythm without
+  words, baritone brass, gritty cello, G minor, 140 bpm, weary and defiant, loopable`
+
+**The Hoarfrost** (blue stone arches over pink-lit snow; herding clans; the Still, the Choir's white tithe vault)
+- *Frozen Anchors*: `instrumental orchestral battle music, icy and driving, staccato strings, glockenspiel and
+  celesta sparkle over war drums, French horn melody, A minor, 145 bpm, loopable`
 - *Beneath the Beams*: `instrumental industrial fantasy battle music, metallic percussion, hammered anvils, low
   synth pulse under orchestral strings, brass hits, cold and mechanical, 140 bpm, loopable`
 - *Pylon Dark*: `instrumental dark orchestral battle theme, ticking clockwork rhythm, deep brass, choir stabs,
   sub bass drone, tense minor key, 128 bpm, loopable, no fade out`
 
-**The Hoarfrost** (cold wastes, ice maulers, the Cyclops)
-- *Frozen Anchors*: `instrumental orchestral battle music, icy and driving, staccato strings, glockenspiel and
-  celesta sparkle over war drums, French horn melody, A minor, 145 bpm, loopable`
-
-**Halcyon** (the ruined spire city; tech under old stone)
+**Halcyon** (a lived-in dead city: night markets and guild-gangs below, the Choir's Cathedral on the spire)
+- *Hymn of Iron*: `instrumental epic cathedral battle music, pipe organ and full choir, pounding timpani, soaring
+  strings, dark brass, chant without words, 140 bpm, grand and desperate, loopable`
 - *Spire Breach*: `instrumental synth-orchestral battle music, electric guitar chugs under soaring strings, pulsing
   synth bass, epic drums, heroic brass lead, D minor, 150 bpm, loopable, no fade out`
-
-**The Choir's Cathedral** (the Choir, the Hierarch; the last chapter)
-- *Hymn of Iron*: `instrumental epic cathedral battle music, pipe organ and full choir, pounding timpani, soaring
-  strings, dark brass, latin-style chant without words, 140 bpm, grand and desperate, loopable`
-
-**The Free Holds** (free farm-holds after the war; hopeful, rough)
-- *Barricade Song*: `instrumental folk battle music, fiddle lead, acoustic guitar strumming, bodhran and snare,
-  tin whistle counter-melody, hopeful and scrappy, G major, 150 bpm, loopable, no fade out`
-
-**The Underspire** (under the spire; cracking floors)
 - *Cracking Floor*: `instrumental dark electronic orchestral battle music, glitchy breakbeat drums, deep reese bass,
   staccato strings, distant bells, claustrophobic, 165 bpm, loopable`
 
-**The Ashfells** (the final postgame region)
-- *Morrow's Edge*: `instrumental epic final-dungeon battle music, relentless strings and brass, choir, double-time
-  war drums, ominous organ undertone, heroic melody breaking through, C minor, 155 bpm, loopable, no fade out`
-
-**Moments**
-- *Title (Tellers of the Tithe)*: `instrumental fantasy main theme, gentle solo piano opening into warm strings and
-  french horn melody, hopeful and bittersweet, adventure overture, 90 bpm, loopable`
+**Bosses and the Crucible**
 - *Boss (A Rule Broken)*: `instrumental JRPG-style boss battle music, aggressive string ostinato, distorted guitar
   and brass, choir hits, fast war drums, menacing minor key, 170 bpm, loopable, no fade out`
 - *Final boss (The Hierarch)*: `instrumental epic final boss music, massive choir and pipe organ, full orchestra,
   rock drums and bass, tragic and furious, odd-meter sections, D minor, 160 bpm, loopable`
 - *Crucible (The Arena)*: `instrumental arena battle music, brass fanfare motifs, driving rock drums, strings and
   electric bass, competitive and hype, 155 bpm, loopable, no fade out`
+
+**Rest and road**
+- *Caravan (more)*: `instrumental peaceful camp music, acoustic guitar, soft flute, light strings, crackling warmth,
+  cozy and safe, no drums, 80 bpm, loopable`
+- *Settlement (Market Day)*: `instrumental fantasy town theme, light hand percussion, accordion and fiddle in easy
+  conversation, plucked mandolin, everyday bustle, warm major key, 100 bpm, friendly, loopable`
+- *Camp rest (Banked Fire)*: `instrumental night camp music, solo nylon guitar, soft low cello, faint wind chimes,
+  very quiet, unhurried, major key with a wistful turn, no drums, 65 bpm, loopable`
+- *The Cook's meal (Second Helpings)*: `instrumental cosy cooking music, bouncing clarinet and pizzicato strings,
+  wooden spoon percussion, upright bass, playful and hungry, F major, 105 bpm, loopable`
+
+**Story**
+- *Title (Tellers of the Tithe)*: `instrumental fantasy main theme, gentle solo piano opening into warm strings and
+  french horn melody, hopeful and bittersweet, adventure overture, 90 bpm, loopable`
+- *The waking (Tithe Day)*: `instrumental cinematic prologue, single held string note, distant wordless lullaby choir,
+  slow piano answering, a huge low swell as something falls, then one clear morning flute, 60 bpm, awe then
+  waking, loopable`
 - *Story underscore (Around the Fire)*: `instrumental soft story underscore, acoustic guitar and warm strings,
   light harp, reflective and calm, no drums, 70 bpm, loopable`
+- *The Convergence (Still Here)*: `instrumental ending theme, slow solo piano melody, strings gathering under it, full
+  choir without words at the height, then quiet, unresolved and tender, 72 bpm, loopable`. The game never says what the
+  Convergence is or what follows, so the music should neither celebrate nor mourn.
+- *Credits (The Long Road Home)*: `instrumental end credits music, folk band and orchestra together, walking pace,
+  fiddle and horn trading the lead, warm and proud, G major, 110 bpm, loopable`
+
+**Short moments**
+- *Party pick (Who Goes)*: `instrumental light fantasy gathering music, plucked lute and hand drum, curious woodwinds,
+  small brass pickup, anticipation, 95 bpm, loopable`
 - *Victory (Spoils)*: `instrumental short victory fanfare into a relaxed results loop, bright brass and strings,
   triumphant then easy, major key, 120 bpm, loopable`
 - *Defeat (Fallen Banner)*: `instrumental sad defeat theme, solo piano and cello, slow and quiet, minor key,

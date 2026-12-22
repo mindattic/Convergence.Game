@@ -33,10 +33,16 @@ namespace Convergence.App
         /// checkpoint as it starts).</summary>
         public StoryCrawlScreen(CrawlDef crawl, Func<GameScreen> next, bool firstViewing = true)
             : this(crawl.Title, crawl.Pages.Count > 0 ? crawl.Pages : new List<CrawlPage> { new CrawlPage { Text = crawl.Crawl, Backdrop = crawl.Backdrop } },
-                next, firstViewing) { }
+                next, firstViewing)
+        {
+            if (crawl == Convergence.Meta.Story.OpeningCard(GameApp.I.Content)) moment = MusicPlaylist.Waking;
+        }
         /// <summary>Any crawl (GG-T231): the prologue, a story beat's interlude, the ending.</summary>
         public StoryCrawlScreen(string title, string crawl, string backdrop, GameScreen next, bool firstViewing = true)
-            : this(title, new List<CrawlPage> { new CrawlPage { Text = crawl, Backdrop = backdrop } }, next, firstViewing) { }
+            : this(title, new List<CrawlPage> { new CrawlPage { Text = crawl, Backdrop = backdrop } }, next, firstViewing)
+        {
+            if (crawl != null && crawl == Convergence.Meta.Story.EndingCard(GameApp.I.Content)?.Crawl) moment = MusicPlaylist.Ending;
+        }
         /// <summary>A paged crawl (GG-T1366): <paramref name="title"/> heads the first page; each page's text scrolls
         /// over its own backdrop, cross-fading as the pages turn. A first viewing's Skip asks twice.</summary>
         public StoryCrawlScreen(string title, IEnumerable<CrawlPage> pages, GameScreen next, bool firstViewing = true)
@@ -55,7 +61,10 @@ namespace Convergence.App
             this.next = next; this.firstViewing = firstViewing;
         }
         public override string Id => "crawl";
-        public override string Music => music ??= App.Playlist.Moment(App.Content.Campaign, MusicPlaylist.Story) ?? "teller-of-the-tales-00";
+        /// <summary>GG-T2725: the opening plays the waking's music and the ending its own, which goes on from the
+        /// scene before it; every other crawl the story's.</summary>
+        public override string Music => music ??= App.Playlist.Moment(App.Content.Campaign, moment, App.Audio.CurrentTrack) ?? "teller-of-the-tales-00";
+        private readonly string moment = MusicPlaylist.Story;
         private string music;
         public override bool RebuildOnResize => false; // a rebuild would restart the crawl
 

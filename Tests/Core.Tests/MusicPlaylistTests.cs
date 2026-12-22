@@ -85,10 +85,40 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void APlaceWithNoMusicKeepsTheHubTrack_AndItsOwnListTakesOver()
+        {
+            var camp = new CampaignDef { HubMusic = { "H1", "H2" } };
+            var p = new MusicPlaylist(5);
+            string h = p.Hub(camp);
+            foreach (var place in new[] { MusicPlaylist.Settlement, MusicPlaylist.Rest, MusicPlaylist.Meal })
+                Assert.That(p.Hub(camp, place), Is.EqualTo(h), place + " has no list yet");
+            camp.MomentMusic["rest"] = new List<string> { "R" };
+            Assert.That(p.Hub(camp, MusicPlaylist.Meal), Is.EqualTo("R"), "a meal borrows the camp's rest");
+            camp.MomentMusic["meal"] = new List<string> { "M" };
+            Assert.That(p.Hub(camp, MusicPlaylist.Meal), Is.EqualTo("M"));
+            Assert.That(p.Hub(camp, MusicPlaylist.Settlement), Is.AnyOf("H1", "H2"));
+            Assert.That(p.Hub(camp), Is.AnyOf("H1", "H2"), "back at the caravan");
+        }
+
+        [Test]
+        public void WakingAndEndingFallBackToTheStory_AndAMomentKeepsItsPlayingTrack()
+        {
+            var camp = new CampaignDef { MomentMusic = { ["story"] = new List<string> { "S" } } };
+            var p = new MusicPlaylist(5);
+            Assert.That(p.Moment(camp, MusicPlaylist.Waking), Is.EqualTo("S"));
+            Assert.That(p.Moment(camp, MusicPlaylist.Ending), Is.EqualTo("S"));
+            camp.MomentMusic["ending"] = new List<string> { "C1", "C2" };
+            string scene = p.Moment(camp, MusicPlaylist.Ending);
+            Assert.That(p.Moment(camp, MusicPlaylist.Ending, scene), Is.EqualTo(scene), "the card after the scene keeps the track");
+            Assert.That(p.Moment(camp, MusicPlaylist.Ending, "H1"), Is.Not.EqualTo("H1"));
+        }
+
+        [Test]
         public void EveryMomentKeyIsKnown_AndItsTracksShip()
         {
             var db = TestKit.Real;
             string dir = System.IO.Path.Combine(TestKit.RepoRoot, "Assets", "Convergence", "Resources", "Audio", "Music");
+            Assert.That(db.Campaign.MomentMusic.Keys, Is.EquivalentTo(MusicPlaylist.MomentKeys), "campaign.json lists every moment, empty or not");
             foreach (var kv in db.Campaign.MomentMusic)
             {
                 Assert.That(MusicPlaylist.MomentKeys, Does.Contain(kv.Key), $"unknown MomentMusic key '{kv.Key}'");

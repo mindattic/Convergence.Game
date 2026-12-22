@@ -9,7 +9,8 @@ namespace Convergence.Meta
     /// each region keeps a shuffle bag, so no track repeats until the whole playlist has played, and a refilled bag
     /// never opens with the track that just ended. A region with fewer than <see cref="MinSize"/> tracks of its own
     /// tops its playlist up with its <c>MusicBorrow</c> list (the closest-sounding tracks elsewhere). The Camp draws a
-    /// new peaceful track each time the player comes back from the field.
+    /// new peaceful track each time the player comes back from the field; camped at a settlement, a camp or over a meal it
+    /// plays that place's list instead (GG-T2725), once there is one.
     /// </summary>
     public sealed class MusicPlaylist
     {
@@ -54,12 +55,21 @@ namespace Convergence.Meta
             return Draw(theme?.Id ?? "*", pool);
         }
 
-        /// <summary>The Camp's track: the same one while the player moves between menus, a new draw after a battle.</summary>
-        public string Hub(CampaignDef campaign)
+        /// <summary>The Camp's track: the same one while the player moves between menus, a new draw after a battle.
+        /// <paramref name="place"/> (<see cref="Settlement"/>, <see cref="Rest"/>, <see cref="Meal"/>; null = the caravan)
+        /// plays its own list, and the caravan's while it has none, so a place without music changes nothing.</summary>
+        public string Hub(CampaignDef campaign, string place = null)
         {
-            if (hubStale || hubTrack == null)
+            string key = "hub";
+            var pool = campaign?.HubMusic ?? new List<string>();
+            if (place != null)
             {
-                hubTrack = Draw("hub", campaign?.HubMusic ?? new List<string>());
+                var (moment, tracks) = MomentTracks(campaign, place);
+                if (tracks.Count > 0) { key = "moment:" + moment; pool = tracks; }
+            }
+            if (hubStale || hubTrack == null || !pool.Contains(hubTrack))
+            {
+                hubTrack = Draw(key, pool);
                 hubStale = false;
             }
             return hubTrack;
@@ -68,11 +78,17 @@ namespace Convergence.Meta
         // ── Moments (GG-T458): the non-battle cues, each a playlist in campaign.json's MomentMusic ──
         public const string Title = "title", Story = "story", Victory = "victory", Defeat = "defeat",
             LevelUp = "levelup", Crucible = "crucible", Boss = "boss", FinalBoss = "finalboss",
-            CharSelect = "charselect", Credits = "credits";
+            CharSelect = "charselect", Credits = "credits",
+            // GG-T2725: the hub at a settlement, at a camp, and over a camp's meal; the opening's waking; the ending
+            Settlement = "settlement", Rest = "rest", Meal = "meal", Waking = "waking", Ending = "ending";
 
         /// <summary>Every moment key campaign.json may list (MusicPlaylistTests checks it lists no other).</summary>
         public static readonly string[] MomentKeys =
-            { Title, Story, Victory, Defeat, LevelUp, Crucible, Boss, FinalBoss, CharSelect, Credits };
+            { Title, Story, Victory, Defeat, LevelUp, Crucible, Boss, FinalBoss, CharSelect, Credits, Settlement, Rest, Meal, Waking, Ending };
+
+        /// <summary>The moment whose tracks a moment with an empty list plays (GG-T2725): the closest in mood.</summary>
+        private static readonly Dictionary<string, string> Fallback = new Dictionary<string, string>
+            { [Meal] = Rest, [Waking] = Story, [Ending] = Story };
 
         /// <summary>The moment's playlist (empty when campaign.json lists none).</summary>
         public static List<string> MomentList(CampaignDef campaign, string moment)
@@ -83,12 +99,23 @@ namespace Convergence.Meta
             return list;
         }
 
+        /// <summary>The moment that supplies <paramref name="moment"/>'s tracks (itself, or its <see cref="Fallback"/> while
+        /// its own list is empty) and those tracks.</summary>
+        private static (string moment, List<string> tracks) MomentTracks(CampaignDef campaign, string moment)
+        {
+            var list = MomentList(campaign, moment);
+            while (list.Count == 0 && Fallback.TryGetValue(moment, out var next)) list = MomentList(campaign, moment = next);
+            return (moment, list);
+        }
+
         /// <summary>Draws the moment's next track from its own shuffle bag, or null when it has none (the caller then
-        /// keeps its fallback: the stock track, or for the boss moments the stage's own track).</summary>
-        public string Moment(CampaignDef campaign, string moment)
+        /// keeps its fallback: the stock track, or for the boss moments the stage's own track). A moment told over several
+        /// screens passes the track <paramref name="playing"/>, which goes on when it is one of the moment's.</summary>
+        public string Moment(CampaignDef campaign, string moment, string playing = null)
         {
             if (moment == Crucible) hubStale = true; // a Crucible run is a trip to the field like any battle
-            return Draw("moment:" + moment, MomentList(campaign, moment));
+            var (source, tracks) = MomentTracks(campaign, moment);
+            return playing != null && tracks.Contains(playing) ? playing : Draw("moment:" + source, tracks);
         }
 
         public string Draw(string key, List<string> pool)

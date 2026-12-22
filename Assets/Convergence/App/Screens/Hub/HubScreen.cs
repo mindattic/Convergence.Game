@@ -14,7 +14,19 @@ namespace Convergence.App
     {
         public override string Id => "hub";
         /// <summary>GG-T456: the Camp's peaceful track, redrawn after each trip to the field.</summary>
-        public override string Music => App.Playlist.Hub(App.Content.Campaign) ?? "minstrel-guild-00";
+        public override string Music => App.Playlist.Hub(App.Content.Campaign, MusicPlace()) ?? "minstrel-guild-00";
+        private bool ate;
+
+        /// <summary>GG-T2725: whose music the hub plays: the settlement or the camp the party is at, the meal once a camp's
+        /// rest has fed it, or null for the caravan.</summary>
+        private string MusicPlace()
+        {
+            var s = App.Save;
+            if (s == null || TravelRules.OnTheRoad(s)) return null;
+            if (SettlementHere(App.Content, s) != null) return MusicPlaylist.Settlement;
+            if (ate) return MusicPlaylist.Meal;
+            return Checkpoints.RestIsFree(App.Content, s, RegionScreen.NextRegion(App.Content, s)) ? MusicPlaylist.Rest : null;
+        }
         /// <summary>The bottom nav shows on the hub root too, Home lit (BIBLE §11.3, GG-T1963).</summary>
         public override bool ShowsNav => true;
 
@@ -552,7 +564,10 @@ namespace Convergence.App
                 r = Result.Success(Checkpoints.RestedMessage(App.Content, UiText.Get("hub/inn-rested"), news));
             int left = CampKits.Count(s);
             Ui.Voice(r.Ok, placing && r.Ok ? UiText.Get(left == 1 ? "hub/camp-made-one" : "hub/camp-made", ("n", left), ("message", r.Message)) : r.Message, "battle.heal");
-            if (r.Ok) Refresh();
+            if (!r.Ok) return;
+            ate = Meals.Fed(App.Content, s) != null;
+            Refresh();
+            App.Audio.Music(Music);
         }
 
         /// <summary>GG-T2618: ends the camp visit: the caravan sets out (<see cref="TravelRules.SetOut"/>) and the region list
