@@ -9,7 +9,7 @@ namespace Convergence.App
     internal sealed class ProfileNameForm
     {
         private readonly string renaming;
-        public readonly TextField Field;
+        public readonly InputBox Field;
         public readonly Label Problem;
         public Button Submit;
 

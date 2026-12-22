@@ -473,6 +473,7 @@ namespace Convergence.App
         /// <summary>Back with nowhere to go back to: on Android it asks to quit (a second Back cancels the question).</summary>
         private void HardwareBack()
         {
+            if (OnScreenKeyboard.Close()) return;
             if (quitVeil != null && quitVeil.parent != null) { quitVeil.RemoveFromHierarchy(); quitVeil = null; return; }
             if (ModalSwallowsBack()) return;
             if (Router.Back()) return;

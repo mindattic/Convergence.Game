@@ -128,14 +128,13 @@ namespace Convergence.App
             l.style.display = label.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
-        /// <summary>A text box (§3): an ink well in a frame rim, body text at <c>--type-base</c>, a full target tall.
-        /// <paramref name="multiline"/> wraps from the top left and scrolls (a transfer code); its caller sets the height.</summary>
-        public static TextField Input(string name, string value, VisualElement parent, int maxLength, bool multiline = false,
+        /// <summary>A text box (§3): an ink well in a frame rim, body text at <c>--type-base</c>, a full target tall. It opens the
+        /// in-game keyboard, never the phone's own (GG-T2864). <paramref name="multiline"/> wraps from the top left and scrolls (a transfer code); its caller sets the height.</summary>
+        public static InputBox Input(string name, string value, VisualElement parent, int maxLength, bool multiline = false,
             bool readOnly = false)
         {
-            var f = new TextField { name = name, maxLength = maxLength, multiline = multiline, isReadOnly = readOnly, value = value ?? "" };
-            f.AddToClassList("kit-input");
-            if (multiline) f.AddToClassList("kit-input--multiline");
+            var f = new InputBox(maxLength, multiline, readOnly) { name = name };
+            f.SetValueWithoutNotify(value);
             parent?.Add(f);
             return f;
         }

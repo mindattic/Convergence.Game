@@ -86,7 +86,7 @@ namespace Convergence.App
         {
             if (t.panel == null) return;
             var p = t.parent;
-            if (p == null || p.ClassListContains(Marquee.BoxClass) || t.ClassListContains("fit-off") || p is TextField || p.parent is TextField) return;
+            if (p == null || p.ClassListContains(Marquee.BoxClass) || t.ClassListContains("fit-off")) return;
             var rs = t.resolvedStyle;
             if (rs.display == DisplayStyle.None) return;
             float w = t.contentRect.width;

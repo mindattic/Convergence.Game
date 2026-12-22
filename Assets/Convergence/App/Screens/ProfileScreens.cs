@@ -40,11 +40,11 @@ namespace Convergence.App
                 if (active) row.Q<Label>("label").AddToClassList("gold");
                 var actions = Ui.Actions(card);
                 actions.AddToClassList("kit-note"); // under the row's label
-                var rename = RowIcon.IconButton(UiText.Get("profile/rename"), RowKind.Settings, () => App.Router.Push(new ProfileNameScreen(n)), "btn--small", actions);
+                var rename = RowIcon.IconButton(UiText.Get("profile/rename"), RowKind.Rename, () => App.Router.Push(new ProfileNameScreen(n)), "btn--small", actions);
                 rename.name = "rename-" + n;
                 var spacer = Ui.El("grow", actions);
                 spacer.style.minWidth = Space.S24;
-                var delete = RowIcon.IconButton(UiText.Get("common/delete"), RowKind.Close, () => AskDelete(n), "btn--small btn--danger", actions);
+                var delete = RowIcon.IconButton(UiText.Get("common/delete"), RowKind.Delete, () => AskDelete(n), "btn--small btn--danger", actions);
                 delete.name = "delete-" + n;
                 if (active) Ui.Select(row);
             }
@@ -111,7 +111,7 @@ namespace Convergence.App
 
         /// <summary>A one-line profile-name box (this screen and Create Profile, GG-T1344). Ui.Input's "kit-input" class
         /// already matches .btn's tap-target height (GG-T2170), so Next/Back line up beside it.</summary>
-        internal static TextField NameField(string name, string value, VisualElement parent) =>
+        internal static InputBox NameField(string name, string value, VisualElement parent) =>
             Ui.Input(name, value, parent, ProfileStore.MaxNameLength);
 
         /// <summary>The reason <paramref name="name"/> can't be used, or null when it can.</summary>
@@ -158,7 +158,7 @@ namespace Convergence.App
     internal static class SaveTransferUi
     {
         /// <summary>A tall read/write text box for a transfer code (wraps, scrolls).</summary>
-        public static TextField CodeField(string name, string value, bool readOnly, VisualElement parent)
+        public static InputBox CodeField(string name, string value, bool readOnly, VisualElement parent)
         {
             var f = Ui.Input(name, value, parent, SaveTransfer.MaxCodeChars, multiline: true, readOnly: readOnly);
             f.style.height = Size.CodeBox;
@@ -211,7 +211,7 @@ namespace Convergence.App
     {
         public override string Id => "save-import";
         protected override string Title => UiText.Get("saves/import-title");
-        private TextField field;
+        private InputBox field;
         private Label problem;
         private int slot = -1;
 

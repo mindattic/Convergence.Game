@@ -43850,6 +43850,118 @@
         "context": "The Heavy keyword line while the unit floats; bracketed words are glossary links"
       }
     },
+    "ui:keyboard/caps": {
+      "key": "ui:keyboard/caps",
+      "id": "description-ui-keyboard-caps",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f574dce141549152b2a36af2bd74a0915792f71fccb2d18b871ee49572ac9c78",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Caps",
+        "context": "in-game keyboard: the Shift key while capitals are locked"
+      }
+    },
+    "ui:keyboard/clear": {
+      "key": "ui:keyboard/clear",
+      "id": "description-ui-keyboard-clear",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ee53696ecaa64c40562fb6345dc6178cf75eb50d0b4de4e6ba579fbdc5596e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Clear",
+        "context": "in-game keyboard: empties the box"
+      }
+    },
+    "ui:keyboard/delete": {
+      "key": "ui:keyboard/delete",
+      "id": "description-ui-keyboard-delete",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21d3829407c6ae523da614640686e95464ff14149bc4cd6e23e690411ecf4e50",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Delete",
+        "context": "in-game keyboard: takes away the last character"
+      }
+    },
+    "ui:keyboard/enter": {
+      "key": "ui:keyboard/enter",
+      "id": "description-ui-keyboard-enter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e4f7a2ac6f8fb3e1966e534f7ee0c67b45a5a4f9cd189ed92ba5faef9a123ba4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enter",
+        "context": "in-game keyboard: a new line"
+      }
+    },
+    "ui:keyboard/letters": {
+      "key": "ui:keyboard/letters",
+      "id": "description-ui-keyboard-letters",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bdf5ec58c531644c2e1524763886ac664297a5254e7900e769c0edf45c2f7f75",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ABC",
+        "context": "in-game keyboard: back from the symbols to the letters"
+      }
+    },
+    "ui:keyboard/shift": {
+      "key": "ui:keyboard/shift",
+      "id": "description-ui-keyboard-shift",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2251c68f833602c24b96c28d376cdf2661a7c2ec29766ea6590cbbc512ffb19f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shift",
+        "context": "in-game keyboard: the next letter is a capital"
+      }
+    },
+    "ui:keyboard/space": {
+      "key": "ui:keyboard/space",
+      "id": "description-ui-keyboard-space",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ed9118a00ce549851524cecad0ea1c4603116d1f77a491ce8940042dbef10f37",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Space",
+        "context": "in-game keyboard: the space key"
+      }
+    },
+    "ui:keyboard/symbols": {
+      "key": "ui:keyboard/symbols",
+      "id": "description-ui-keyboard-symbols",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7b6ebf8761ff04b26ed67d9aa9535e0932465f1eb328a2832f83ecf9d8066665",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "#+=",
+        "context": "in-game keyboard: shows the symbols"
+      }
+    },
     "ui:keyword/heavy-line": {
       "key": "ui:keyword/heavy-line",
       "id": "description-ui-keyword-heavy-line",

@@ -416,6 +416,8 @@ namespace Convergence.Core.Content
             "wardrobe/take-off", "wardrobe/equipped", "wardrobe/taken-off", "wardrobe/yours", "shop/short",
             "lucky/shards", "lucky/button", "lucky/pay-both", "lucky/spend", "variant/joins", "variant/hint",
             "variant/female", "variant/male", "commit/tap-ok", "commit/confirm", "commit/confirms",
+            "keyboard/caps", "keyboard/clear", "keyboard/delete", "keyboard/enter", "keyboard/letters", "keyboard/shift", "keyboard/space",
+            "keyboard/symbols",
             "common/done", "common/cant", "common/level", "common/begin", "hub/talk-new", "hub/rest-inn",
             "hub/well-rested-one", "hub/well-rested", "hub/break-camp", "hub/gossip", "hub/season-pass",
             "hub/season-claim", "hub/season-tier", "hub/next", "hub/recommended", "hub/progress", "hub/ngp-ask",

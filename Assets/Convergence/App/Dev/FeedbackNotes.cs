@@ -51,19 +51,8 @@ namespace Convergence.App.Dev
             veil.pickingMode = PickingMode.Position;
             var w = Ui.Window("Note", veil);
             w.style.width = Length.Percent(88);
-            var field = new TextField { name = "feedback-text", multiline = true, maxLength = 2000 };
-            field.style.fontSize = TypeScale.Base;
-            field.style.minHeight = Space.S96 * 3;
-            field.style.marginTop = field.style.marginBottom = Space.S8;
-            var input = field.Q(className: "unity-text-field__input") ?? field.Q(className: "unity-base-text-field__input");
-            if (input != null)
-            {
-                input.style.backgroundColor = Palette.Ink.WithA(0.9f);
-                input.style.color = Palette.White;
-                input.style.whiteSpace = WhiteSpace.Normal;
-                input.style.paddingLeft = input.style.paddingRight = Space.S16;
-            }
-            w.Add(field);
+            var field = Ui.Input("feedback-text", null, w, 2000, multiline: true);
+            field.style.height = Space.S96 * 3;
             void Done()
             {
                 veil.RemoveFromHierarchy();

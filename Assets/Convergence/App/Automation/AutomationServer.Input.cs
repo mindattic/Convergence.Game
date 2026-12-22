@@ -113,9 +113,9 @@ namespace Convergence.App.Automation
                 }
                 case "type":
                 {
-                    // GG-T116: types into a named TextField the way a player would (the value-changed
+                    // GG-T116: types into a named InputBox the way a player would (the value-changed
                     // callbacks run, so a screen's own validation sees it), e.g. the New Profile name field.
-                    var field = app.Stage.Q<TextField>(q["name"]);
+                    var field = app.Stage.Q<InputBox>(q["name"]);
                     if (field == null || field.resolvedStyle.display == DisplayStyle.None || field.worldBound.width <= 0)
                         return new { error = $"no visible text field named '{q["name"]}'" };
                     field.value = q["text"] ?? "";

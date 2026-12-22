@@ -33,7 +33,7 @@ namespace Convergence.App
         private int tab, sel, frameSel, previewTab;
         private float savedScroll;
         private ScrollView list;
-        private TextField nameField;
+        private InputBox nameField;
         private string typedName;
         private readonly List<Action> live = new List<Action>();
 
@@ -69,7 +69,7 @@ namespace Convergence.App
             foot.name = "window-actions";
             foot.style.justifyContent = Justify.FlexEnd;
             Ui.Pad(foot, left: Space.S16, right: Space.S16);
-            var del = RowIcon.IconButton(UiText.Get("common/delete"), RowKind.Close, Delete, "btn--danger", foot);
+            var del = RowIcon.IconButton(UiText.Get("common/delete"), RowKind.Delete, Delete, "btn--danger", foot);
             del.name = "window-delete";
             Ui.El("", foot).style.flexGrow = 1;
             var reset = RowIcon.IconButton(UiText.Get("windows/reset"), RowKind.NewGamePlus, Reset, null, foot);
@@ -165,20 +165,10 @@ namespace Convergence.App
             var row = Ui.El("row window-name-row", c);
             row.style.alignItems = Align.Center;
             // A rebuild (any structural edit, a resize) keeps what the player typed.
-            nameField = new TextField { name = "window-name-field", maxLength = WindowThemeCatalog.MaxNameLength, value = typedName ?? NextName() };
+            nameField = Ui.Input("window-name-field", typedName ?? NextName(), row, WindowThemeCatalog.MaxNameLength);
             nameField.AddToClassList("window-name-field");
             nameField.RegisterValueChangedCallback(e => typedName = e.newValue);
             nameField.style.flexGrow = 1; nameField.style.flexShrink = 1;
-            nameField.style.fontSize = TypeScale.Base;
-            nameField.style.minHeight = Size.Target;
-            var input = nameField.Q(className: "unity-text-field__input") ?? nameField.Q(className: "unity-base-text-field__input");
-            if (input != null)
-            {
-                input.AddToClassList("window-name-input");
-                input.style.backgroundColor = Palette.Ink.WithA(0.9f);
-                input.style.color = Palette.White;
-            }
-            row.Add(nameField);
             RowIcon.IconButton(UiText.Get("windows/save-new"), RowKind.Save, () => SaveAsNew(nameField.value), null, row).name = "window-save-new";
         }
 

@@ -26,7 +26,6 @@ namespace Convergence.Tests
             ("Theme.uss", ".toast", "a toast is a sentence in a fixed-width pane"),
             ("Theme.uss", ".kit-text", "Ui.Para body text"),
             ("Theme.uss", ".kit-empty", "Ui.Empty explains an empty list in a sentence"),
-            ("Theme.uss", ".kit-input--multiline, .kit-input--multiline .unity-base-text-field__input, .kit-input--multiline .unity-text-field__input", "a multiline text box wraps by definition"),
             ("Theme.uss", ".commander-card__line", "commander card description lines"),
             // Battle
             ("BattleScreen.AbilitySheet.cs", "var sum = Ui.Text(TargetText.How(App.Content, a)", "the targeting how-to sentence (GG-T2812)"),

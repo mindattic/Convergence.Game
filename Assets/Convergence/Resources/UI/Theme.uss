@@ -551,11 +551,23 @@
 .kit-field__label { width: 220px; flex-shrink: 0; font-size: var(--type-base); color: var(--color-dim); }
 .kit-field__value { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: var(--type-base); white-space: nowrap; }
 .kit-empty { font-size: var(--type-base); color: var(--color-dim); white-space: normal; -unity-text-align: middle-center; padding: var(--space-24); }
-/* A text box (Ui.Input, GG-T2089): an ink well in a frame rim, a full target tall; multiline wraps from the top left. */
-.kit-input { font-size: var(--type-base); margin: var(--space-8) 0; min-height: var(--size-target); }
-.kit-input .unity-base-text-field__input, .kit-input .unity-text-field__input { background-color: var(--color-ink); color: var(--color-text); padding: 0 var(--space-16); border-width: 3px; border-color: var(--color-frame); border-radius: var(--radius-8); }
-.kit-input--multiline, .kit-input--multiline .unity-base-text-field__input, .kit-input--multiline .unity-text-field__input { white-space: normal; }
-.kit-input--multiline .unity-base-text-field__input, .kit-input--multiline .unity-text-field__input { -unity-text-align: upper-left; padding: var(--space-8) var(--space-16); }
+/* A text box (Ui.Input, GG-T2089): an ink well in a frame rim, a full target tall; multiline wraps from the top left. The rim
+   turns gold while it is typed into, and the well fills when all of it is selected. */
+.kit-input { font-size: var(--type-base); margin: var(--space-8) 0; min-height: var(--size-target); justify-content: center; overflow: hidden; background-color: var(--color-ink); padding: 0 var(--space-16); border-width: 3px; border-color: var(--color-frame); border-radius: var(--radius-8); }
+.kit-input--editing { border-color: var(--color-gold); }
+.kit-input--selected { background-color: rgb(78, 74, 52); }
+.kit-input__text { color: var(--color-text); padding: 0; margin: 0; white-space: pre; align-self: flex-start; }
+.kit-input--multiline { justify-content: flex-start; padding: var(--space-8) var(--space-16); }
+.kit-input--multiline .kit-input__text { white-space: pre-wrap; align-self: stretch; -unity-text-align: upper-left; }
+/* The in-game keyboard (OnScreenKeyboard, GG-T2864): opaque and edge to edge at the foot of the stage. A key's cell takes the
+   tap and its cap shows, so the gaps between caps are not dead. */
+.kit-keyboard { position: absolute; left: 0; right: 0; bottom: 0; padding-top: var(--space-8); background-color: var(--color-ink); border-top-width: 3px; border-color: var(--color-frame); transition-property: translate; transition-duration: 0.15s; }
+.kit-keyboard--down { translate: 0 100%; }
+.kit-lift { transition-property: translate; transition-duration: 0.15s; }
+.kit-keyboard__row { justify-content: center; }
+.kit-key { padding: var(--space-4); }
+.kit-key__cap { flex-grow: 1; margin: 0; padding: 0; font-size: var(--type-base); color: var(--color-text); -unity-text-align: middle-center; white-space: nowrap; background-color: rgb(44, 44, 48); border-radius: var(--radius-8); }
+.kit-key--on > .kit-key__cap, .kit-key--done > .kit-key__cap { background-color: var(--color-gold); color: var(--color-ink); }
 /* A list card's portrait and buttons line up with its first line, however tall its text runs. */
 .card.kit-card { align-items: flex-start; }
 .kit-heading, .kit-name { -unity-text-outline-width: 3px; -unity-text-outline-color: var(--color-text-edge); text-shadow: 4px 4px 0 var(--color-text-drop); }
@@ -1065,7 +1077,6 @@
 .window-sample-footer { margin-top: var(--space-8); }
 .window-name-row { margin-top: var(--space-16); }
 .window-name-field { margin-right: var(--space-12); }
-.window-name-input { padding-left: var(--space-16); padding-right: var(--space-16); }
 .window-theme-grid { padding-left: var(--space-12); padding-right: var(--space-12); }
 .window-theme-cell { padding: var(--space-12); }
 .window-tile-label { padding-left: var(--space-16); padding-right: var(--space-16); }

@@ -272,7 +272,8 @@ replays.
 - The commit button names the move: Perform (skill), Cast (spell), Use (item).
 - UI words come from Prose `ui:*` keys through `UiText.Get`; lore names (Essence, Focus, Life) only through
   `ui:lore/*`. Story text also comes from Prose, never hard-coded.
-- All typing uses the in-game keyboard.
+- All typing uses the in-game keyboard (`Ui.Input`, `OnScreenKeyboard`): digits, letters or symbols, Shift, Delete, Clear and
+  Done along the foot of the screen, the box raised above it. A hardware keyboard types too.
 - No "..." anywhere.
 
 **Dialogue** uses one box at the bottom with a name plate each side. Lines type out; a tap finishes or advances. One
