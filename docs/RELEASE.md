@@ -10,7 +10,7 @@ status: living
 
 ## 1. What this is
 A portrait-mobile tactics RPG (Terra Battle pincers on a Grandia II-style timeline, plus an FF-style Camp) for phone
-players, built in Unity 6 on a deterministic, engine-free battle core.
+players, built in Unity 7000 (7000.0.0b1) on a deterministic, engine-free battle core.
 
 ## 2. The milestone: Convergence 1.0 on Google Play {#milestone}
 - **Milestone:** MS-27, "Convergence.Game 1.0 on Google Play"
@@ -36,10 +36,10 @@ This charter promotes and links the existing release docs rather than repeating 
 
 ## 3. Done when (acceptance checks)
 Each line is also a `tickets milestone check`.
-1. build — `pwsh tools/build.ps1 -Release -Platform Android` writes `Build/AndroidRelease/Convergence.aab` with zero
-   `error CS` (RELEASE_CHECKLIST gates 1-2).
+1. build — `pwsh tools/build.ps1 -Platform Android -Product <P>` writes `Build/AndroidRelease/<P>.aab`
+   (`Prologue.aab`, `FallOfSomnolith.aab`) with zero `error CS` (RELEASE_CHECKLIST gates 1-2).
 2. harness — the release stability check, run once on the release candidate, records no crash, hang or memory drift
-   in `docs/EndlessStability.md`.
+   in `docs/EndlessStability.md` (GG-T1569 writes it; the file does not exist yet).
 3. exists — `docs/release/StoreReadiness.md` has every Google Play row done or accepted by the owner.
 4. signoff — the owner installs the production build from Google Play and plays a fresh install from the splash
    through the drills into the campaign.

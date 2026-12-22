@@ -43,21 +43,22 @@ spectrograms. `Moonlit Conflict (1)` was a byte-identical copy of `Moonlit Confl
 | over-the-pass-00 | Rising Theme (1) | Lantern Road | builds steadily, C major, heroic |
 | lanterns-rising-00 | Rising Theme | Lantern Road | D minor, driving |
 | moonlit-conflict-00 | Moonlit Conflict | Lantern Road | dense, heavy low end, relentless |
-| glass-dunes-00 | Mineral Dark (1) | shardfall-00 | open, C major, mid-weight |
-| shardfall-00 | Mineral Dark | shardfall-00 | D minor, flat-out, crystalline top |
-| grounded-arks-00 | Propulsive Groove | Arkgrave | steady groove |
-| arkgrave-march-00 | Propulsive Groove (1) | Arkgrave | the same groove, longer |
-| anchor-pulse-00 | Propulsive Pulse | the Hoarfrost | A minor, pulsing, builds to the end |
-| winters-edge-00 | Winter's Edge | The Still | A minor, cold, measured |
-| still-frost-00 | Winter's Edge (1) | The Still | sparser take |
+| glass-dunes-00 | Mineral Dark (1) | The Ember Reach | open, C major, mid-weight |
+| shardfall-00 | Mineral Dark | The Ember Reach | D minor, flat-out, crystalline top |
+| grounded-arks-00 | Propulsive Groove | The Arkgrave | steady groove |
+| arkgrave-march-00 | Propulsive Groove (1) | The Arkgrave | the same groove, longer |
+| anchor-pulse-00 | Propulsive Pulse | The Hoarfrost | A minor, pulsing, builds to the end |
+| winters-edge-00 | Winter's Edge | The Hoarfrost | A minor, cold, measured |
+| still-frost-00 | Winter's Edge (1) | The Hoarfrost | sparser take |
 | neon-steel-rush-00 | Neon Steel Rush | Halcyon | electronic, heaviest bass in the set |
-| heartbeat-of-the-brave-00 | 勇者の鼓動 ("the brave one's heartbeat") | The Free Holds | warm, folk-heroic, nearest to the moors tracks |
-| neon-breakbeat-00 | Neon Breakbeat | The Underspire | breakbeat, short (62 s) |
-| the-final-signal-00 | 最終決戦の合図 ("signal of the final battle") | Choir's Cathedral | D minor, big, final-chapter |
-| last-stand-horn-00 | 最終決戦の合図 (1) | the Ashfells | the brighter, heavier take |
+| heartbeat-of-the-brave-00 | 勇者の鼓動 ("the brave one's heartbeat") | The Tithe Moors | warm, folk-heroic, nearest to the moors tracks |
+| neon-breakbeat-00 | Neon Breakbeat | Halcyon | breakbeat, short (62 s) |
+| the-final-signal-00 | 最終決戦の合図 ("signal of the final battle") | Halcyon | D minor, big, final-chapter |
+| last-stand-horn-00 | 最終決戦の合図 (1) | The Ashfells | the brighter, heavier take |
 
-Regions with no music of their own yet (they borrow): The Reddenwood, The drowned Arks, the deep Ember Reach, Under the
-Anchors.
+The Region column is where `campaign.json` lists the track under `Music` (eight regions since the older themes were
+folded into them, [gdd/07-world.md](gdd/07-world.md#regions)). The Reddenwood is the one region with no track of its own;
+it borrows.
 
 ## Moments (GG-T458)
 

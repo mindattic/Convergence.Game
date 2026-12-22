@@ -683,7 +683,7 @@ The hero **combo** is a display-and-stats meter, Devil May Cry style: it builds 
 
 **Amended 2026-11-06 (owner, GG-T303): the Pincer keyword.** `Unit.CanPincer` = hero team **or** `Sentient` **or** the **Pincer** keyword (`Unit.HasPincerKeyword`: a tamed or domesticated monster, or a class tagged `Pincer`). A tamed beast is on the hero team, so it ends and supports *hero* pincers with the party; once its tame wears off it is a mindless enemy again and never pincers ([§25.11.3](#25113-taming-and-domestication-added-2026-11-06-owner-gg-t303)).
 
-Multi-tile actors are never attackers. Sentient 1×1 enemies **seek** pincers (+50 move score, [§14.1.2](#1412-score-weight-cheat-sheet)) — **Amended 2026-11-06 (owner, GG-T306):** and actively **engineer** them, swapping places with monsters and heroes to complete a pincer, set up an end or slot a supporter into the chain ([§14.1.3](#1413-pincer-planning-gg-t306)) — and, **Amended 2026-10-09**, **resolve** them on their turn: after moving, if the enemy is one end of an enemy-team pincer, every such pincer resolves against the trapped heroes (an enemy pincer earns the party no mana); otherwise it melees ([§14.1](#141-enemy-planning)).
+Multi-tile actors are never attackers. Sentient 1×1 enemies **seek** pincers (+50 move score, [§14.1.2](#1411-and-1412-movement-scoring)) — **Amended 2026-11-06 (owner, GG-T306):** and actively **engineer** them, swapping places with monsters and heroes to complete a pincer, set up an end or slot a supporter into the chain ([§14.1.3](#1413-pincer-planning-gg-t306)) — and, **Amended 2026-10-09**, **resolve** them on their turn: after moving, if the enemy is one end of an enemy-team pincer, every such pincer resolves against the trapped heroes (an enemy pincer earns the party no mana); otherwise it melees ([§14.1](#141-enemy-planning)).
 
 ### 1.4 A full action, end-to-end (worked example)
 
@@ -1506,6 +1506,10 @@ Under the old rule the foes out-paced the party (under one hero action per enemy
   - **Skill points become XP points (GG-T3638, GG-T3640):** `HeroSave.SkillPoints` is gone (old saves drop it, no version bump). Every reward that paid skill points now pays **XP points**, one for each old skill point, and each point is worked out at payout for each receiving hero as **a tenth of that hero's own level**: `Formulas.XpForPoints(level, points)` = points × max(`XpPointFloor` 5, round(`XpPointShare` 0.1 × `XpToNext(level)`)), granted through `BalanceLog.GrantXp`. The sources: quest and bounty `RewardXpPoints` (was `RewardSkillPoints`; quests 1, bounties 1 and 2), the dialogue effect `GrantXp` with its `Amount` in XP points (was `GrantSkillPoint`; every Advice quiz pays 1, still once per dialogue per hero under the old `sp:` flag so a point already earned is not paid again), clutch plays (`ClutchPlayPoints`), road, chest and replay finds (`FoundPoints`, `RoadStops.SkillFindPoints`) and summon Echoes (`Gacha.EchoPoints`, `Gacha.EchoXp(hero)`); the storyline preset's `SkillPoints` is dropped. Bonus XP levels a hero like battle XP, so it opens the Lv 1/3/6/11 abilities. One point pays 6 XP at Lv 1, 30 at Lv 5, 105 at Lv 10, 405 at Lv 20 and 905 at Lv 30. *Why a share, not a flat number:* `XpToNext` is 50 + 10L², so no flat amount weighs the same at every level: GG-T3638's flat 400 (a tenth of a level at Lv 20) was one to several whole levels at Lv 1-5 (60-300 XP a level) and moved region 1's arrival level (BALANCE_TARGETS §2), while 40 was 1% of a level at Lv 20 and a reward nobody would feel. A tenth of a level is the weight a skill point had (about a tenth of a 10-SP ability node) at every level. *Why the content keeps points, renamed:* quests and bounties renamed `RewardXp` to `RewardXpPoints` so nobody reads a 1 as one XP; the dialogue effect keeps `GrantXp` and its generic `Amount`, documented as points. *Player text:* a payout to one hero shows that hero's XP (the clutch-play billboard and results row, an Echo's pull line); a party-wide one (quest, bounty, finds, the Echo badge and note) reads level-free as "+N/10 level each", since each hero's number differs. The floor never binds on the shipped curve (XpToNext(1) is 60); it guards a scaled `XpToNextScale`.
 
 ### 3.1 Mana (the party bar)
+
+**Switched off (GG-T3626).** The current resource rules are
+[gdd/04-battle-actions.md, Life](gdd/04-battle-actions.md#life-the-one-resource). The rest of §3.1 is the record of the
+unused team bar.
 
 **Amended 2026-10-10 (owner decision): mana is generic.** ~~Every orb is identical and any spell can be paid from any orbs. `ManaBank` is a capped count (capacity **12**) shared by the party ([GG-LAW-6](#GG-LAW-6)). The HUD draws 12 orb slots; filled slots glow mana-blue, empty slots are dim.~~ **Superseded 2026-11-27 (GG-T1807)** by [§3.1.0](#310-per-spell-mana-meters-gg-t1807-owner-2026-11-27): wherever 3.1.1 to 3.1.9 below say bank, orb row, owned orbs or "mint an orb", read the meter rule; the earning formulas (pincer charge, crits, interrupts, supporters, kills, strikes, regen, Guard) stand and now produce points for every meter. **Superseded again 2026-11-28 (GG-T1915, GG-T1924)** by the party pool of [§3.1.0](#310-the-party-mana-pool-gg-t1915-owner-2026-11-28): wherever 3.1.1 to 3.1.9 below say bank, orb row, meter or "every spell", read the pool rule. The earning formulas stand and add their points to the one pool. **Amended 2026-12-16 (GG-T3141, owner: *"there are no mana 'orbs' any more its a mana bar"*):** orbs are gone from the rules; the unit is points on the one bar, and where a rule below still counts in orbs, one orb is 100 points (`BattleConfig.ManaPointsPerCost`).
 
@@ -3011,6 +3015,9 @@ So a Blind crit that kills at 10 % HP reads as `LastStand`, and a double pincer 
 
 ## 14. AI
 
+The current enemy rules are [gdd/06-enemies.md](gdd/06-enemies.md#how-enemies-decide). Where a paragraph below differs, the
+chapter wins.
+
 ### 14.1 Enemy planning
 
 `BattleRunner.RunEnemyTurn(enemy)`, when its icon arrives:
@@ -3040,38 +3047,10 @@ So a Blind crit that kills at 10 % HP reads as `LastStand`, and a double pincer 
 
 `EnemyPlanner` is pure: it reads state (temporarily moving the enemy's `Pos` to score a candidate, then restoring it) and never commits.
 
-#### 14.1.1 Decision tree
+#### 14.1.1 and 14.1.2 Movement scoring
 
-```
-PlanStep(state, enemy)
-  immobile or snake segment? ─ yes ─▶ stay
-  target = PickTarget: argmin( distance + 8·HPfrac − threat·INT·0.8 )
-  candidates = {stay} ∪ {4 cardinals that are in bounds & free (1×1) | FootprintStepLegal (2×2)}
-  for each c:   wounded (HP < 30%) ? score = +dist : score = −dist
-                not wounded & adjacent to target here      +2
-                1×1 & would be sandwiched by two heroes    −100
-                c == stay                                  −0.5
-                not wounded & Sentient 1×1 & forms pincer  +50
-                not wounded & becomes ally-pincer supporter +25
-  return argmax(score)
-```
-
-The −100 sandwich avoidance (two heroes directly on opposite sides) outweighs the +50 pincer-seek: enemies pick safe pincers, not suicide pincers.
-
-#### 14.1.2 Score weight cheat sheet
-
-| Factor | Weight | Notes |
-|---|---|---|
-| Distance to target | −1 per tile (+1 when wounded) | footprint-aware Manhattan |
-| Adjacent to target | +2 | dropped when wounded |
-| Sandwiched by heroes | −100 | immediate neighbors on one axis; 1×1 only |
-| Stay put | −0.5 | mild advance bias |
-| Forms own pincer | +50 | Sentient 1×1 (`CanPincer`, GG-T289), not wounded |
-| Supports an ally's pincer | +25 | any enemy, not wounded |
-| Threat (target choice) | −(DamageDealt / max) × INT × 0.8 | smart enemies hunt the top damage-dealer |
-| Wounded retreat | below `RetreatHpThreshold` 0.30 | flees; flank-avoid still applies; never against a lone hero (GG-T123, [§22.10](#2210-the-crucible)) |
-
-Constants live in `EnemyPlanner` and `BattleConfig.RetreatHpThreshold`.
+**Superseded (GG-T3728):** the old decision tree and weight table are gone. The current scoring, with its brain terms, is
+[gdd/06-enemies.md, Choosing a tile](gdd/06-enemies.md#choosing-a-tile) (`EnemyPlanner.PlanStep`).
 
 #### 14.1.3 Pincer planning (GG-T306)
 
@@ -3198,7 +3177,8 @@ Owner: "some undead enemies should spawn a solid grave stone like in Darkest Dun
 | Sentinel | never moves | mannequin, remains |
 | Relentless | never retreats | undead, mountain troll |
 
-No two families share brain + targeting + kit (`Every_enemy_family_plays_differently`). Enemy physical strikes carry `EnemyStrikeMultiplier` 0.9 (retuned after the brains with `BalanceReport`). **Amended 2026-11-05 (GG-T262):** enemies spawn with `EnemyHpScale` **0.45** of the MaxHP formula (and plate, §13.5) and strike at **1.2** — faster fights, same threat (AMENDMENTS 2026-11-05). *(Tests: `An_ambusher_waits_until_a_hero_comes_close`, `A_sentinel_never_moves_and_a_sluggish_foe_moves_every_other_turn`, `A_hopper_leaps_two_tiles_over_a_unit`, `A_bomber_dives_where_it_touches_the_most_heroes`, `A_skirmisher_strikes_then_darts_away`, `A_burrower_surfaces_beside_its_target`, `A_guardian_stays_by_its_ward`.)*
+No two families share brain + targeting + kit (`Every_enemy_family_plays_differently`). Enemy physical strikes carry `EnemyStrikeMultiplier` (**1.2** today; current values are in
+[gdd/04-battle-actions.md, Tuning table](gdd/04-battle-actions.md#tuning-table)). **Amended 2026-11-05 (GG-T262):** enemies spawn with `EnemyHpScale` **0.45** of the MaxHP formula (and plate, §13.5) and strike at **1.2** — faster fights, same threat (AMENDMENTS 2026-11-05). *(Tests: `An_ambusher_waits_until_a_hero_comes_close`, `A_sentinel_never_moves_and_a_sluggish_foe_moves_every_other_turn`, `A_hopper_leaps_two_tiles_over_a_unit`, `A_bomber_dives_where_it_touches_the_most_heroes`, `A_skirmisher_strikes_then_darts_away`, `A_burrower_surfaces_beside_its_target`, `A_guardian_stays_by_its_ward`.)*
 
 ### 14.7 Corpses (added 2026-10-11, owner: "add in the corpses for some things so they get in the way like Darkest Dungeon")
 
@@ -4256,7 +4236,7 @@ persistentDataPath/Profiles/
 | Add a buff | `buffs.json` (+ a new knob in `BuffDef` and its hook in `BattleRunner` if needed) | §8 |
 | Add an enemy | `classes.json` + a `stages.json` wave (+ `droptables.json`) | `Resources/Portraits/<name>-<NN>.png` (§12.1.3) + a `Thumbnail` framed in Convergence.Studio's Thumbnails tab (§12.1.1) |
 | Add an item / recipe | `items.json` / `recipes.json` | `Every_recipe_is_craftable_with_its_inputs` |
-| Tweak AI weights | `Core/Rules/EnemyPlanner.cs` | §14.1.2 |
+| Tweak AI weights | `Core/Rules/EnemyPlanner.cs` | [gdd/06](gdd/06-enemies.md#choosing-a-tile) |
 | Add a Camp service | `Meta/MetaServices.cs` + a screen in `App/Screens/Camp/` + hub row + `StartScreens` id | `MetaLoopTests`, harness sweep list |
 | Add a save field | `Meta/SaveData.cs` + `SaveMigrations` (bump `CurrentVersion` when shape changes) | round-trip test |
 | Add a battle animation | `BattleScreen.Playback.cs` `Animate` switch | awaited beat, `Fx` for motion |

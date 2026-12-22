@@ -77,15 +77,15 @@ settlements, camp and story between them; menus left idle for more than 2 minute
 
 | Chapter (DEMO.md 3) | Minutes (median) | First-try win rate | Why |
 |---|---|---|---|
-| 1 The Tithe Moors | **3 to 5** | 90%+ | First contact; the tutorial runs here. |
-| 2 The Reddenwood | **3 to 5** | 90%+ | Town, shop and forge: the fight is the short part. |
-| 3 The Lantern Road | **4 to 6** | 70% to 85% | The Oni needs the hire and the Skill Hex node (DEMO.md 4.1). |
+| 1 The Tithe Moors | **3 to 5** | 90%+ | First contact. |
+| 2 The Reddenwood | **3 to 5** | 90%+ | Opens the town, shop and forge. |
+| 3 The Lantern Road | **4 to 6** | 70% to 85% | Three heroes against an Oni that rises again. |
 | 4 The Arkgrave | **3 to 5** | 75% to 90% | The Camp Kit is the point: skipping it should lose. |
 | 5 The Ember Reach | **4 to 6** | 55% to 75% | The demo's hardest fight, by design. |
 | 6 Halcyon | **3 to 5** | 90%+ | The power fantasy ending. |
-| **Total**, cards and buy page included | **22 to 28** | | DEMO.md: 28 as authored, about 22 for a player who skips every card. Inside the 30-minute promise with room for one retry. |
+| **Total**, cards and buy page included | **22 to 28** | | About 22 for a player who skips every card. Inside the 30-minute promise with room for one retry. |
 
-A lost Prologue battle retries at full HP (DEMO.md 4), so a chapter's minutes include its retries.
+A lost Prologue battle costs nothing and is retried (DEMO.md 4), so a chapter's minutes include its retries.
 
 ## 4a. Ability casts per battle
 
@@ -164,16 +164,15 @@ needed to reach the arrival level do. BalanceSim's profiles tag which replays we
 
 ## 6. Gear tier affordable
 
-A *gear tier* is the armor set ladder in `armorsets.json` (twenty sets, each with a `Level`, 1 to 40) and the weapon
-step that matches it (the Forge's Apprentice, Journeyman and Master recipes, and the Merchant's Common stock). A tier
+A *gear tier* is the armor set ladder in `armorsets.json` (twenty sets of four pieces: Head, Torso, Gloves, Boots; each with a
+`Level`, 1 to 40). There is no weapon slot (GG-T3632): Gloves carry the attack line. A tier
 *opens* when the party level reaches its set's `Level` and its recipe is open (BIBLE 25.0.6 and 25.12.2).
 
 | Metric | Target (steady) | Why |
 |---|---|---|
 | Stages from a tier opening to the first piece of it bought or forged | **at most 3** | New gear is the reward for a new level; waiting a whole region for it breaks the climb. |
-| Stages from a tier opening to a full five-piece set for one hero | **at most 8** | One full set per tier gives the set bonus inside the region it belongs to. |
+| Stages from a tier opening to a full four-piece set for one hero | **at most 8** | One full set per tier gives the set bonus inside the region it belongs to. |
 | Gold short at the moment a tier opens | none: the bank holds the first piece's **gold** cost (forge gold or Merchant price) at most **2 stages** after it opens | When a piece is late, it should be late for its materials (an enemy to hunt), never for gold. |
-| Weapon upgrade | each active hero's weapon is no more than **one tier** behind the party's armor tier at every Guardian | A hero on a starter weapon at the Guardian is a gear wall the player did not see coming. |
 
 Casual may take up to 2 more stages on each count; greedy should be inside steady's numbers.
 

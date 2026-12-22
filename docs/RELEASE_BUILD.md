@@ -110,7 +110,7 @@ Unity's own crash reports likewise move from `%TEMP%\MindAttic\GridGame\Crashes`
 ## Android (Google Play)
 
 **What the bundle is.** Package `com.mindattic.convergence` (Fall of Somnolith) or `com.mindattic.convergence.prologue` (Prologue), min SDK 31 (Android 12; the dev APK stays at 26), target SDK = the highest
-platform installed with Unity (36 with Unity 6000.4.3f1; Play's minimum target rises every August), IL2CPP with
+platform installed with Unity (36 with Unity 7000.0.0b1; Play's minimum target rises every August), IL2CPP with
 "optimize speed" code generation, ARM64 only (every Play device since 2019; x86_64 is only for the emulator APK),
 Unity's default graphics APIs (Vulkan with a GLES3 fallback), portrait.
 
@@ -495,7 +495,8 @@ breaks against GG-T479's epic (GG-T477).
    offered; enable the **In-App Purchase** capability there), SKU (any unique string, e.g. `convergence`).
 4. **Agreements, Tax and Banking**: accept the Paid Apps agreement and fill in banking and tax; in-app purchases can't
    be sold (or even tested in the sandbox reliably) until it is active.
-5. **In-app purchases** (GG-T471): Monetization > In-App Purchases, four **consumables** with product ids
+5. **In-app purchases: none today** (`Monetized` is false in both products), so skip this step. Kept for a later product
+   that sells: Monetization > In-App Purchases, four **consumables** with product ids
    `diamonds_100`, `diamonds_500`, `diamonds_1000`, `diamonds_2500` and the display titles listed in the Play
    Console section above, prices matching $0.99/$4.99/$9.99/$24.99 tiers (BIBLE: $1/$5/$10/$25), a review screenshot
    each. Add a **sandbox tester** (Users and Access > Sandbox) for purchase tests.
@@ -553,9 +554,9 @@ anything older than the iPhone XS/XR.
 
 A code read of `origin/main` for what a non-development player (no `CONVERGENCE_DEV` (Unity 7 dropped `DEVELOPMENT_BUILD`), no editor) exposes. No player
 was built or launched for it (build-only checks, no Unity); run `pwsh tools/build.ps1 -Release -SkipProse` as part of
-the owner's phone check (GG-T1123).
+the owner's closed test (GG-T1527).
 
-- **Release switches** (`Meta/Features.cs`): Enchanter, Taming and InnRespecRow default off; Crucible, Bounties, Caravan
+- **Release switches** (as audited on that date; the current ones are in [RELEASE_CHECKLIST](RELEASE_CHECKLIST.md) gate 5): Enchanter, Taming and InnRespecRow default off; Crucible, Bounties, Caravan
   and DiamondStore on, as RELEASE_SCOPE decided. `LookPresets` is on in code but RELEASE_SCOPE still says DISABLE (GG-T1124).
 - **Launch flags** (`GameApp.cs`, `CommandLine`): in a release player `Has`/`Value` return false/null without
   `-enableDebugOptions`, so `-allfeatures`, `-start`, `-saveRoot`, `-profile`, `-testmode`, `-demo`, `-endless`,

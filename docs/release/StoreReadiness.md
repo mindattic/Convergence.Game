@@ -1,7 +1,7 @@
 # Store readiness (GG-T1509)
 
 What still stands between `main` and Google Play and the App Store, for both apps (Convergence: Fall of Somnolith and the free Convergence: Prologue, `docs/STORE_LISTING.md` section 0): one row per item, with the status found in the
-repo on 2026-11-27. The final re-audit before submission is GG-T1510. Release-candidate gates stay in
+repo on 2026-11-27 and rows corrected on 2026-12-22 (GG-T3728). The final re-audit before submission is GG-T1510. Release-candidate gates stay in
 [RELEASE_CHECKLIST](../RELEASE_CHECKLIST.md); how to build is [RELEASE_BUILD](../RELEASE_BUILD.md).
 Filterable page: [design/store-readiness](../design/store-readiness/index.html) (regenerate its data with `python tools/store_readiness_page.py` after editing the tables here).
 
@@ -9,30 +9,30 @@ Status: **done** (in the repo, verified by reading it), **partial** (started, a 
 (nothing yet), **owner** (only the owner can do it: an account, a console, a device or a decision). Every row that is
 not done names its ticket; "Re-check after" names the sibling slice of GG-T1256 that can change the answer.
 
-Today: 52 rows, 6 missing, 22 partial, 11 owner, 13 done (I1 reopened for the Prologue's bundle id, GG-T3085).
+Today: 52 rows, 1 missing, 17 partial, 11 owner, 23 done.
 
 ## Android (Google Play)
 
 | # | Item | Status | Evidence | Gap ticket | Re-check after |
 |---|---|---|---|---|---|
-| A1 | Android App Bundle (.aab) | **done** | `ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/Convergence.aab` (IL2CPP, release, native symbols in the bundle); RELEASE_CHECKLIST gate 2; GG-T1513 wraps it in the one-command release with its gates | GG-T1513 | - |
-| A2 | Target API level | **partial** | `BuildAndroidRelease` sets `targetSdkVersion = AndroidApiLevelAuto` (highest SDK installed; `ProjectSettings.asset` `AndroidTargetSdkVersion: 0`); nothing logs the resolved level or fails below Play's requirement; API 36 expected for new apps and updates from 31 Aug 2026; GG-T1515 adds the gate and confirms the number on Google's page | GG-T1515 | - |
+| A1 | Android App Bundle (.aab) | **done** | `ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/<Product>.aab` (`Prologue.aab`, `FallOfSomnolith.aab`; IL2CPP, release, native symbols in the bundle); `tools/release.ps1` wraps it with its gates (GG-T1513, GG-T3081); RELEASE_CHECKLIST gate 2 | - | - |
+| A2 | Target API level | **done** | `BuildAndroidRelease` takes the highest installed SDK, logs it and fails the build below API 36 (`CheckPlayTargets`, `PlayRequiredTargetSdk`) | - | - |
 | A3 | Minimum SDK 31 (Android 12) | **done** | `BuildAndroidRelease` sets `AndroidApiLevel31`; only the dev APK keeps 26 for the emulator | - | - |
 | A4 | ARM64 only | **done** | `BuildAndroidRelease` sets `targetArchitectures = ARM64` (the dev APK adds x86_64); GG-T1516 verifies the built bundle carries only arm64-v8a libraries | GG-T1516 | - |
-| A5 | 16 KB memory page size | **partial** | Unity 6000.4.3f1 builds 16 KB-aligned IL2CPP libraries, but nothing checks the built bundle's ELF segments; required for apps targeting Android 15+ | GG-T1516 | - |
+| A5 | 16 KB memory page size | **done** | Built with Unity 7000.0.0b1; `tools/check_aab.py` fails a bundle whose native libraries are not 16 KB aligned (`release.ps1` runs it) | - | - |
 | A6 | Play App Signing and upload key | **owner** | Release build signs with `GG_ANDROID_KEYSTORE` / `android-signing.env` and refuses an unsigned bundle (RELEASE_BUILD 'Signing'); the keystore does not exist yet; Play App Signing enrols on the first upload | GG-T1525, GG-T1526 | - |
-| A7 | Play Billing (Unity IAP) | **partial** | `com.unity.purchasing` 5.4.4 in `Packages/manifest.json`, `App/Services/UnityIapDiamondStore.cs` (with `GG_IAP`); the Play Billing Library version it bundles is not confirmed against Play's minimum; products not created | GG-T1517, GG-T471 | GG-T1289 |
+| A7 | Play Billing (Unity IAP) | **done** | Not needed at launch: `Monetized` is false in both products, so nothing is sold, Unity IAP never starts and the Android build removes the billing permission (`RemoveUnusedPermissions`, GG-T3726). `com.unity.purchasing` 5.4.4 stays installed | - | GG-T1289 |
 | A8 | Data safety form | **partial** | `docs/legal/play-data-safety.md` (GG-T472) predates Play Games sign-in, Saved Games cloud save and the Transfer code | GG-T1540, GG-T1529 | GG-T1289 |
 | A9 | Content rating (IARC) | **partial** | `docs/legal/age-ratings.md` answers exist; to be refreshed for what shipped, then entered by the owner | GG-T1540, GG-T1529 | GG-T1257, GG-T1270, GG-T1289 |
 | A10 | Target audience | **owner** | `docs/legal/privacy-policy.md` still asks the owner to confirm the target age group ('not directed at children under 13') | GG-T1541, GG-T1529 | - |
 | A11 | Store icon 512x512 | **done** | `Assets/Convergence/AppIcon/app-icon-store-00.png` (512x512 PNG; Play accepts 32-bit with alpha) | - | - |
-| A12 | Feature graphic 1024x500 | **missing** | No feature graphic in the repo | GG-T1521 | - |
+| A12 | Feature graphic 1024x500 | **done** | `docs/store/feature-graphic-1024x500.png`, built by `tools/store_feature_graphic.py` (GG-T1521) | - | - |
 | A13 | Phone screenshots | **partial** | `docs/store/screenshots/1080x1920/` (8 shots) predate the hub UX, front door and Summon slices | GG-T1522 | GG-T1258, GG-T1289 |
 | A14 | Listing copy (name, short and full description) | **partial** | `docs/STORE_LISTING.md` has two listings with measured limits (GG-T3085): Convergence: Fall of Somnolith (30 characters, US$4.99 up front) and the free Convergence: Prologue (21); no in-app purchases at launch (GG-T3055) | GG-T1523, GG-T573, GG-T1530 | GG-T1258, GG-T1270, GG-T1289 |
-| A15 | Internal and closed testing (12 testers x 14 days) | **owner** | Nothing uploaded yet; new personal developer accounts must run a closed test with 12+ opted-in testers for 14 days before applying for production | GG-T1526, GG-T1527, GG-T1123 | - |
-| A16 | Android 12+ system splash | **missing** | Unity's splash is off (`EnsureScene`: `SplashScreen.show = false`), so the OS shows its default splash on every cold start | GG-T1519 | - |
+| A15 | Internal and closed testing (12 testers x 14 days) | **owner** | Nothing uploaded yet; new personal developer accounts must run a closed test with 12+ opted-in testers for 14 days before applying for production | GG-T1526, GG-T1527 | - |
+| A16 | Android 12+ system splash | **done** | `Editor/ConvergenceAndroidSplash.cs` gives the Android 12+ system splash the boot background and the adaptive icon foreground (GG-T1519) | - | - |
 | A17 | Adaptive icon | **done** | GG-T486 (closed): `ConvergenceBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/Convergence/AppIcon/` | - | - |
-| A18 | Upload from the command line | **missing** | Uploads are manual through Play Console | GG-T1514, GG-T1528 | - |
+| A18 | Upload from the command line | **done** | `tools/play_upload.py --product <Product>` (GG-T1514); it needs the owner's service account (GG-T1528) | GG-T1528 | - |
 | A19 | Production rollout | **owner** | Waits on A15 and production access | GG-T1531 | - |
 
 ## iOS (App Store)
@@ -42,10 +42,10 @@ Today: 52 rows, 6 missing, 22 partial, 11 owner, 13 done (I1 reopened for the Pr
 | I1 | Bundle ids `com.mindattic.convergence` (Fall of Somnolith) and `com.mindattic.convergence.prologue` (Prologue) | **partial** | `ConvergenceBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS`, is the full game's; the Prologue's id comes from the per-product config (GG-T3078) | GG-T3078 | - |
 | I2 | Signing and provisioning | **owner** | `BuildIOS` turns on automatic signing for `GG_IOS_TEAM_ID` when set (RELEASE_BUILD 'iOS'); needs an Apple Developer account and a Mac | GG-T1535, GG-T479 | - |
 | I3 | App Store Connect record, Paid Apps agreement | **owner** | No App ID or app record yet | GG-T1537, GG-T1536 | - |
-| I4 | App Privacy labels | **missing** | `docs/legal/app-privacy-labels.md` does not exist yet | GG-T1540, GG-T1539 | GG-T1289 |
+| I4 | App Privacy labels | **partial** | `docs/legal/app-privacy-labels.md` holds the answers; the owner has not entered them in App Store Connect | GG-T1539 | GG-T1289 |
 | I5 | App Tracking Transparency | **done** | Not needed: no ads, attribution or analytics SDK (`Packages/manifest.json`; no AdSupport, Analytics, Crashlytics or Sentry in code), so nothing tracks across apps and no `NSUserTrackingUsageDescription` is declared; becomes required if ads, an attribution SDK or a crash/analytics service that shares an identifier is added (watch GG-T1545); GG-T1532 fails the export if AdSupport or AppTrackingTransparency get linked | GG-T1532 | - |
 | I6 | Sign in with Apple | **done** | Not needed: guideline 4.8 applies only when an app offers third-party login; iOS has none (cloud save is the iCloud key-value store, `App/Services/ICloudCloudBackend.cs`; Play Games sign-in is Android-only); becomes required if iOS ever offers Google, Play Games, Facebook or any other third-party sign-in | - | - |
-| I7 | StoreKit through Unity IAP | **partial** | `UnityIapDiamondStore` drives StoreKit on iOS; the In-App Purchase capability is added in Xcode (RELEASE_BUILD 'Signing, archiving and uploading'); no products, no sandbox purchase yet | GG-T471, GG-T1538 | GG-T1289 |
+| I7 | StoreKit through Unity IAP | **done** | Not needed at launch: nothing is sold (`Monetized` false in both products). The StoreKit code (`UnityIapDiamondStore`) stays for later | - | GG-T1289 |
 | I8 | TestFlight | **owner** | No build uploaded yet | GG-T1538 | - |
 | I9 | Privacy manifest (PrivacyInfo.xcprivacy) | **done** | `Assets/Convergence/Plugins/iOS/PrivacyInfo.xcprivacy` (GG-T1532): no tracking, no tracking domains, Purchase history and Other diagnostic data (not linked, no tracking) as in `docs/legal/app-privacy-labels.md`, and the required-reason APIs the game's own code reaches (file timestamps C617.1, UserDefaults CA92.1, system boot time 35F9.1, disk space E174.1); `Editor/IosPrivacyCompliance` puts it in the app target, Unity merges it into UnityFramework's; Unity IAP and Services Core ship their own. Unchecked until the first export is processed on a Mac (I14) | GG-T1532 | GG-T1289 |
 | I10 | Export compliance (ITSAppUsesNonExemptEncryption) | **done** | `Editor/IosPrivacyCompliance` writes `ITSAppUsesNonExemptEncryption = false` into the exported Info.plist (GG-T1532): the game's only cryptography is SHA-256 hashing (`Meta/SaveTransfer`, `Meta/AccountWallet`) and the OS's HTTPS, both exempt, so App Store Connect stops asking per upload | GG-T1532 | - |
@@ -67,14 +67,14 @@ Today: 52 rows, 6 missing, 22 partial, 11 owner, 13 done (I1 reopened for the Pr
 | S5 | Cloud save | **partial** | GG-T500 chain: `App/Services/PlayGamesCloudBackend.cs` (GG-T608) and `ICloudCloudBackend.cs` (GG-T609) are built and inert until the console and Apple steps are done | GG-T500, GG-T1115, GG-T1127, GG-T1128, GG-T1129 | - |
 | S6 | Localization | **missing** | English only: no Localization package, strings in code, content JSON and Prose; launch languages undecided | GG-T1551, GG-T1552 | GG-T1258, GG-T1270 |
 | S7 | Accessibility | **partial** | Settings > Accessibility in `App/Screens/Settings/SettingsScreen.cs` (Text size GG-T495, colorblind palette, reduce motion); no Accessibility Nutrition Labels answers | GG-T1553, GG-T1539 | - |
-| S8 | Performance, battery and thermal on target and low-end devices | **partial** | No idle frame-rate drop (no `OnDemandRendering`), no thermal response (`com.unity.modules.adaptiveperformance` is in the manifest but unused), no on-device profile recorded | GG-T481, GG-T1202, GG-T1547, GG-T1548, GG-T1123 | - |
+| S8 | Performance, battery and thermal on target and low-end devices | **partial** | No idle frame-rate drop (no `OnDemandRendering`), no thermal response (`com.unity.modules.adaptiveperformance` is in the manifest but unused), no on-device profile recorded | GG-T481, GG-T1202, GG-T1547, GG-T1548 | - |
 | S9 | App size | **done** | GG-T2434: the game's data is an install-time asset pack (Unity split application binary); base module 46 MB of Play's 200 MB, total download 197 MB; `tools/release.ps1` fails a base module over 190 MB | GG-T2434 | GG-T1289 |
 | S10 | Icons and splash per platform | **partial** | Android icons done (A17); iOS icon (I11) and launch screen (I12) done; Android 12 splash (A16) open | GG-T1519 | - |
 | S11 | Offline behaviour and interruptions | **partial** | The game plays offline; boot, Shard Store, cloud-save offer/Restore and Play Games sign-in are not audited with no network or a captive portal | GG-T1549 | GG-T1258 |
-| S12 | Versioning | **partial** | `version.txt` = `1` becomes `bundleVersion`; build numbers are the commit count (`ConvergenceBuild.AndroidVersionCode`, iOS `buildNumber`); no semantic version or release notes | GG-T1512 | - |
-| S13 | Release pipeline | **partial** | `tools/build.ps1` builds each platform; no one-command release with gates and no scripted upload | GG-T1513, GG-T1514 | - |
+| S12 | Versioning | **done** | `version.txt` (1.0.0) is the version name; build numbers are the commit count; `tools/release_notes.py` writes the notes (GG-T1512) | - | - |
+| S13 | Release pipeline | **done** | `tools/release.ps1 -Product <Product>` runs the gated release and `tools/play_upload.py` uploads it (GG-T1513, GG-T1514) | - | - |
 | S14 | Support contact | **partial** | Support page written (`docs/legal/support.md`: contact, purchases and refunds, cloud save, Transfer save, deleting data) and its URL is `StoreLinks.Support`; the support email is still the owner's (`docs/STORE_LISTING.md` 7b); Settings > About links it (GG-T1543) | GG-T1541, GG-T1542, GG-T1543 | GG-T1258 |
-| S15 | Stale `Editor/GaidenBuild.cs` duplicate | **missing** | `Assets/Convergence/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook) | GG-T1511 | - |
+| S15 | Stale `Editor/GaidenBuild.cs` duplicate | **done** | `Editor/GaidenBuild.cs` is deleted (GG-T1511) | - | - |
 | S16 | Game name | **owner** | Chosen (owner 2026-12-15, GG-T3057): Convergence: Fall of Somnolith (full game) and Convergence: Prologue (free demo); store copy and legal pages say them (GG-T3085), the game and docs follow (GG-T3083, GG-T3084); trademark searches for both names remain | GG-T573, GG-T3083, GG-T3084 | - |
 | S17 | Story text published from Prose | **owner** | The slice's crawls, descriptions and barks wait for the owner's approval in Prose | GG-T1520 | GG-T1270 |
 
@@ -121,11 +121,8 @@ Every OWNER ticket in this epic (GG-T1476) plus the existing ones. None can be c
 | GG-T1545 | Pick crash reporting service | S4 |
 | GG-T1552 | Launch languages and countries | S6 |
 | GG-T1520 | Publish Commander texts in Prose | S17 |
-| GG-T471 | Store products setup (diamonds_100/500/1000/2500) | A7, I7 |
 | GG-T479 | iOS build pipeline (Mac, Xcode) | I2, I14 |
-| GG-T573 | Choose the game's name | A14, S16 |
 | GG-T1115 | Play Games Console setup | S5 |
-| GG-T1123 | Release phone check | A15, S8 |
 | GG-T1127 | iCloud App ID setup | S5 |
 | GG-T1128 | iCloud Xcode build check | I14, S5 |
 | GG-T1129 | iCloud save phone check | S5 |

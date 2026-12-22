@@ -7,21 +7,17 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Android App Bundle (.aab)",
       "status": "done",
-      "evidence": "`ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/Convergence.aab` (IL2CPP, release, native symbols in the bundle); RELEASE_CHECKLIST gate 2; GG-T1513 wraps it in the one-command release with its gates",
-      "gaps": [
-        "GG-T1513"
-      ],
+      "evidence": "`ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/<Product>.aab` (`Prologue.aab`, `FallOfSomnolith.aab`; IL2CPP, release, native symbols in the bundle); `tools/release.ps1` wraps it with its gates (GG-T1513, GG-T3081); RELEASE_CHECKLIST gate 2",
+      "gaps": [],
       "recheck": []
     },
     {
       "id": "A2",
       "area": "Android",
       "item": "Target API level",
-      "status": "partial",
-      "evidence": "`BuildAndroidRelease` sets `targetSdkVersion = AndroidApiLevelAuto` (highest SDK installed; `ProjectSettings.asset` `AndroidTargetSdkVersion: 0`); nothing logs the resolved level or fails below Play's requirement; API 36 expected for new apps and updates from 31 Aug 2026; GG-T1515 adds the gate and confirms the number on Google's page",
-      "gaps": [
-        "GG-T1515"
-      ],
+      "status": "done",
+      "evidence": "`BuildAndroidRelease` takes the highest installed SDK, logs it and fails the build below API 36 (`CheckPlayTargets`, `PlayRequiredTargetSdk`)",
+      "gaps": [],
       "recheck": []
     },
     {
@@ -48,11 +44,9 @@ window.StoreReadiness = {
       "id": "A5",
       "area": "Android",
       "item": "16 KB memory page size",
-      "status": "partial",
-      "evidence": "Unity 6000.4.3f1 builds 16 KB-aligned IL2CPP libraries, but nothing checks the built bundle's ELF segments; required for apps targeting Android 15+",
-      "gaps": [
-        "GG-T1516"
-      ],
+      "status": "done",
+      "evidence": "Built with Unity 7000.0.0b1; `tools/check_aab.py` fails a bundle whose native libraries are not 16 KB aligned (`release.ps1` runs it)",
+      "gaps": [],
       "recheck": []
     },
     {
@@ -71,12 +65,9 @@ window.StoreReadiness = {
       "id": "A7",
       "area": "Android",
       "item": "Play Billing (Unity IAP)",
-      "status": "partial",
-      "evidence": "`com.unity.purchasing` 5.4.4 in `Packages/manifest.json`, `App/Services/UnityIapDiamondStore.cs` (with `GG_IAP`); the Play Billing Library version it bundles is not confirmed against Play's minimum; products not created",
-      "gaps": [
-        "GG-T1517",
-        "GG-T471"
-      ],
+      "status": "done",
+      "evidence": "Not needed at launch: `Monetized` is false in both products, so nothing is sold, Unity IAP never starts and the Android build removes the billing permission (`RemoveUnusedPermissions`, GG-T3726). `com.unity.purchasing` 5.4.4 stays installed",
+      "gaps": [],
       "recheck": [
         "GG-T1289"
       ]
@@ -136,11 +127,9 @@ window.StoreReadiness = {
       "id": "A12",
       "area": "Android",
       "item": "Feature graphic 1024x500",
-      "status": "missing",
-      "evidence": "No feature graphic in the repo",
-      "gaps": [
-        "GG-T1521"
-      ],
+      "status": "done",
+      "evidence": "`docs/store/feature-graphic-1024x500.png`, built by `tools/store_feature_graphic.py` (GG-T1521)",
+      "gaps": [],
       "recheck": []
     },
     {
@@ -182,8 +171,7 @@ window.StoreReadiness = {
       "evidence": "Nothing uploaded yet; new personal developer accounts must run a closed test with 12+ opted-in testers for 14 days before applying for production",
       "gaps": [
         "GG-T1526",
-        "GG-T1527",
-        "GG-T1123"
+        "GG-T1527"
       ],
       "recheck": []
     },
@@ -191,11 +179,9 @@ window.StoreReadiness = {
       "id": "A16",
       "area": "Android",
       "item": "Android 12+ system splash",
-      "status": "missing",
-      "evidence": "Unity's splash is off (`EnsureScene`: `SplashScreen.show = false`), so the OS shows its default splash on every cold start",
-      "gaps": [
-        "GG-T1519"
-      ],
+      "status": "done",
+      "evidence": "`Editor/ConvergenceAndroidSplash.cs` gives the Android 12+ system splash the boot background and the adaptive icon foreground (GG-T1519)",
+      "gaps": [],
       "recheck": []
     },
     {
@@ -211,10 +197,9 @@ window.StoreReadiness = {
       "id": "A18",
       "area": "Android",
       "item": "Upload from the command line",
-      "status": "missing",
-      "evidence": "Uploads are manual through Play Console",
+      "status": "done",
+      "evidence": "`tools/play_upload.py --product <Product>` (GG-T1514); it needs the owner's service account (GG-T1528)",
       "gaps": [
-        "GG-T1514",
         "GG-T1528"
       ],
       "recheck": []
@@ -269,10 +254,9 @@ window.StoreReadiness = {
       "id": "I4",
       "area": "iOS",
       "item": "App Privacy labels",
-      "status": "missing",
-      "evidence": "`docs/legal/app-privacy-labels.md` does not exist yet",
+      "status": "partial",
+      "evidence": "`docs/legal/app-privacy-labels.md` holds the answers; the owner has not entered them in App Store Connect",
       "gaps": [
-        "GG-T1540",
         "GG-T1539"
       ],
       "recheck": [
@@ -303,12 +287,9 @@ window.StoreReadiness = {
       "id": "I7",
       "area": "iOS",
       "item": "StoreKit through Unity IAP",
-      "status": "partial",
-      "evidence": "`UnityIapDiamondStore` drives StoreKit on iOS; the In-App Purchase capability is added in Xcode (RELEASE_BUILD 'Signing, archiving and uploading'); no products, no sandbox purchase yet",
-      "gaps": [
-        "GG-T471",
-        "GG-T1538"
-      ],
+      "status": "done",
+      "evidence": "Not needed at launch: nothing is sold (`Monetized` false in both products). The StoreKit code (`UnityIapDiamondStore`) stays for later",
+      "gaps": [],
       "recheck": [
         "GG-T1289"
       ]
@@ -519,8 +500,7 @@ window.StoreReadiness = {
         "GG-T481",
         "GG-T1202",
         "GG-T1547",
-        "GG-T1548",
-        "GG-T1123"
+        "GG-T1548"
       ],
       "recheck": []
     },
@@ -565,23 +545,18 @@ window.StoreReadiness = {
       "id": "S12",
       "area": "Shared",
       "item": "Versioning",
-      "status": "partial",
-      "evidence": "`version.txt` = `1` becomes `bundleVersion`; build numbers are the commit count (`ConvergenceBuild.AndroidVersionCode`, iOS `buildNumber`); no semantic version or release notes",
-      "gaps": [
-        "GG-T1512"
-      ],
+      "status": "done",
+      "evidence": "`version.txt` (1.0.0) is the version name; build numbers are the commit count; `tools/release_notes.py` writes the notes (GG-T1512)",
+      "gaps": [],
       "recheck": []
     },
     {
       "id": "S13",
       "area": "Shared",
       "item": "Release pipeline",
-      "status": "partial",
-      "evidence": "`tools/build.ps1` builds each platform; no one-command release with gates and no scripted upload",
-      "gaps": [
-        "GG-T1513",
-        "GG-T1514"
-      ],
+      "status": "done",
+      "evidence": "`tools/release.ps1 -Product <Product>` runs the gated release and `tools/play_upload.py` uploads it (GG-T1513, GG-T1514)",
+      "gaps": [],
       "recheck": []
     },
     {
@@ -603,11 +578,9 @@ window.StoreReadiness = {
       "id": "S15",
       "area": "Shared",
       "item": "Stale `Editor/GaidenBuild.cs` duplicate",
-      "status": "missing",
-      "evidence": "`Assets/Convergence/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook)",
-      "gaps": [
-        "GG-T1511"
-      ],
+      "status": "done",
+      "evidence": "`Editor/GaidenBuild.cs` is deleted (GG-T1511)",
+      "gaps": [],
       "recheck": []
     },
     {
@@ -771,14 +744,6 @@ window.StoreReadiness = {
       ]
     },
     {
-      "ticket": "GG-T471",
-      "what": "Store products setup (diamonds_100/500/1000/2500)",
-      "unblocks": [
-        "A7",
-        "I7"
-      ]
-    },
-    {
       "ticket": "GG-T479",
       "what": "iOS build pipeline (Mac, Xcode)",
       "unblocks": [
@@ -787,26 +752,10 @@ window.StoreReadiness = {
       ]
     },
     {
-      "ticket": "GG-T573",
-      "what": "Choose the game's name",
-      "unblocks": [
-        "A14",
-        "S16"
-      ]
-    },
-    {
       "ticket": "GG-T1115",
       "what": "Play Games Console setup",
       "unblocks": [
         "S5"
-      ]
-    },
-    {
-      "ticket": "GG-T1123",
-      "what": "Release phone check",
-      "unblocks": [
-        "A15",
-        "S8"
       ]
     },
     {

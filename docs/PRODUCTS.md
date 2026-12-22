@@ -58,7 +58,7 @@ on every store either way.
 
 ## 4. The Pioneer Pack across two apps
 
-Finishing the Prologue earns the Pioneer Pack in the full game (DEMO.md 7.5, STORYLINES.md 5): `PioneerPack.RecordDemoCompleted`
+Finishing the Prologue earns the Pioneer Pack in the full game (DEMO.md 5, STORYLINES.md 5): `PioneerPack.RecordDemoCompleted`
 sets `AccountWallet.DemoCompletedUtc` and `PioneerPack.Due` and `Claim` grant it once on a full-game launch. With two apps the two
 installs cannot read each other's storage, so the flag travels through the cloud-save layer the game already has
 (`CloudSaves`, BIBLE 15.2), under the player's store login (the wallet is per login, `AccountWalletStore.KeyOf`):
@@ -78,7 +78,7 @@ installs cannot read each other's storage, so the flag travels through the cloud
   `GameApp.CarryPrologueOver` reads `Profiles\.account` there and marks the pack due in its own wallet, once. *Why:* same user, same machine,
   no cloud round trip; Steam demos are separate app ids by design, so the folder is the only link they need.
 
-Only the completion flag crosses over: no heroes, gear or saves (presets; DEMO.md 7.5). A player who finishes the
+Only the completion flag crosses over: no heroes, gear or saves (presets; DEMO.md 3.1). A player who finishes the
 Prologue signed out of Play Games or iCloud gets the pack on Windows only, or not at all on mobile; *why that is
 acceptable:* the pack is a thank-you of potions, a few materials, a Camp Kit and a frame, never progress the full game
 needs.

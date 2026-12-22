@@ -14,22 +14,20 @@ Gaps found: 4 fix tickets (GG-T2446, GG-T2447, GG-T2448, GG-T2449) and 1 proposa
 
 ## How the game makes money (the facts every row relies on)
 
-- **Currency.** Mana Shards (`mat_diamond`, `ShardText`), held in the account wallet (`Meta/AccountWallet.cs`), bought
-  as consumable packs (`DiamondStore.Packs` through `Meta/StoreCatalog.cs` `StoreProduct.Of`) or exchanged for gold
-  (`Meta/DiamondExchange.cs`). Every Shard price can be paid in gold.
-- **Real-money products.** Shard packs and the starter pack (`starter_pack`: 300 Shards, 5 Summon Tickets, a frame;
-  one per account; `Resources/Content/offers.json`), all consumables, sold through Unity IAP
-  (`App/Services/UnityIapDiamondStore.cs`) in the Shard Store (`App/Screens/DiamondStoreScreen.cs`) and the Shop's
-  offers (`App/Screens/ShopHubScreen.cs`). `StoreCatalog` also lists a season pass and three cosmetic bundles that no
-  screen sells (see GG-T2447).
-- **Paid random items.** Summon banner pulls x1 and x10 (`Meta/Gacha.cs`: Standard and featured banners, featured
-  share 0.5), priced in Shards or Summon Tickets (`Meta/SummonTickets.cs`); the older single draw
-  (`Meta/DiamondSummon.cs`, 100 Shards or one Ticket); the lucky craft at the Blacksmith (a higher Masterwork chance for
-  Shards). No pity, no complete-set bonus, no ads, no rewarded video.
-- **Minors.** The age band is asked once per wallet before the first real-money purchase; under-13 and teen bands get a
-  default monthly limit, under-13 purchases pass a parental gate, and Settings > Spending limit changes the limit
-  behind the gate (`Meta/AccountWallet.cs` `SpendLimits`, `DiamondStoreScreen.SpendGate`,
-  `App/Screens/Settings/SettingsScreen.cs`).
+**Today neither product sells anything in the app** (`Monetized` false in `products.json`, GG-T3055). Fall of Somnolith
+is paid once up front; the Prologue is free. No pack, offer, season pass, restore button or spending limit shows, Unity
+IAP never starts, and the Android build removes the billing permission (GG-T3726). Rows below that walk purchases
+(A-2.1-b, A-3.1.1-a, -c, -d, G-PAY-a, -c, G-DB-b) describe code that is switched off and apply only if a product turns
+`Monetized` on.
+
+- **Currency.** Mana Shards (`mat_diamond`, `ShardText`), held in the account wallet (`Meta/AccountWallet.cs`), earned
+  in play or exchanged for gold (`Meta/DiamondExchange.cs`). Every Shard price can be paid in gold.
+- **Switched-off real-money products.** Shard packs and the starter pack (`Resources/Content/offers.json`) through Unity
+  IAP (`App/Services/UnityIapDiamondStore.cs`). The code stays; nothing is registered or sold.
+- **Random items.** Summon banner pulls x1 and x10 (`Meta/Gacha.cs`), priced in Shards or Summon Tickets; the older
+  single draw (`Meta/DiamondSummon.cs`); the lucky craft at the Blacksmith. None can be bought with money today.
+- **Minors.** The age band and spending limit belong to real-money purchases, so neither is asked today
+  (`Meta/AccountWallet.cs` `SpendLimits`, `DiamondStoreScreen.SpendGate`).
 - **Data.** No accounts, no server, no analytics or ads SDK. Saves stay on the device, optionally in Play Games Saved
   Games or iCloud key-value storage (`App/Services/PlayGamesCloudBackend.cs`, `ICloudCloudBackend.cs`), and in the
   player's own Transfer code. Crash logs stay on the device (`App/Services/CrashReporter.cs`).
@@ -40,7 +38,7 @@ Gaps found: 4 fix tickets (GG-T2446, GG-T2447, GG-T2448, GG-T2449) and 1 proposa
 |---|---|---|---|---|---|
 | A-2.1-a | 2.1 App completeness | Final build, no placeholder content, no crashes, demo account or full access for review | Plays to the end offline with no login. Placeholders remain in what review sees: the owner markers in `docs/legal/*.md` (`[privacy contact email]`, `[support email]`), the legal URLs in `Meta/StoreLinks.cs` are not live yet (StoreReadiness S1), and the product prices are placeholders (`StoreCatalog`, GG-T1445) | owner | GG-T1541, GG-T1542, GG-T1445 |
 | A-2.1-b | 2.1 In-app purchases complete and reviewable | Every IAP visible, working in the sandbox and submitted with the build | Packs and the starter pack are wired end to end (`UnityIapDiamondStore` pending → grant → confirm, `Meta/PurchaseLedger.cs` grants each transaction once); no sandbox purchase yet (StoreReadiness I7) | owner | GG-T471, GG-T1538 |
-| A-2.3 | 2.3 Accurate metadata; 2.3.1 no hidden features | Screenshots and copy show the app as it is; no hidden or undocumented features | Screenshots predate the hub, front door and Summon slices (StoreReadiness I16, GG-T1522). **Hidden feature (fixed, GG-T2446):** tapping the version line seven times unlocked Settings > Developer (Give shards, Cheats, instant turns); store builds (`ConvergenceBuild.BuildAndroidRelease`, release `BuildIOS`) now compile with `CONVERGENCE_STORE`, where `DevOptions.Available` is false and nothing unlocks; only dev and sideload builds keep it | gap (screenshots) | GG-T1522 |
+| A-2.3 | 2.3 Accurate metadata; 2.3.1 no hidden features | Screenshots and copy show the app as it is; no hidden or undocumented features | Screenshots predate the hub, front door and Summon slices (StoreReadiness I16, GG-T1522). **Hidden feature (fixed, GG-T2446):** tapping the version line seven times unlocked Settings > Developer (Give shards, Cheats, instant turns); every release build (Android, iOS, Windows, WebGL) now compiles with `CONVERGENCE_STORE`, where `DevOptions.Available` is false and nothing unlocks; only dev and sideload builds keep it | gap (screenshots) | GG-T1522 |
 | A-3.1.1-a | 3.1.1 Digital goods through IAP | Unlocking content or currency uses in-app purchase; no external payment links | Every real-money product goes through Unity IAP / StoreKit (`UnityIapDiamondStore`); no web purchase, no link to an outside store | pass | - |
 | A-3.1.1-b | 3.1.1 Loot-box odds before purchase | Apps offering loot boxes or other paid random items must disclose the odds before purchase | Summon screen: the odds line under each banner (`summon-odds`, `SummonScreen.RatesLine`), a **Rates** list with every hero's chance (`summon-odds-list`), and the pull confirm repeats the odds for x1 and x10 (`SummonScreen.cs` `Confirm.Show(... RatesLine ...)`); all read from `Gacha.Odds`, the list `Gacha.Roll` draws from. Single draw: `DiamondSummon.Odds` / `OddsLine` (GG-T503). Lucky craft: the Masterwork chance is shown before paying (`App/Screens/Camp/BlacksmithScreen.cs`). Pull history: `App/Screens/Summon/SummonHistoryScreen.cs` | pass | - |
 | A-3.1.1-c | 3.1.1 Restore for non-consumables; currency never expires | A non-consumable or subscription needs a Restore Purchases path; bought currency must not expire | Everything 1.0 sells is consumable. `DiamondStoreScreen` shows **Restore purchases** on iOS (`store.CanRestore`, `UnityIapDiamondStore.Restore`), and Android re-fetches owned non-consumables at connect (`OnPurchasesFetched` → `DrainRestored`). Shards never expire. `UnityIapDiamondStore` registers only `StoreCatalog.OnSale` (the Shard packs and the `offers.json` products), so `season_pass_s1` and the three cosmetic bundles 1.0 does not sell are never registered, and the pass screen offers premium for Shards only (fixed, GG-T2447) | pass | GG-T2447 |
@@ -64,7 +62,7 @@ Gaps found: 4 fix tickets (GG-T2446, GG-T2447, GG-T2448, GG-T2449) and 1 proposa
 | G-PAY-c | Payments: pending and refunded purchases | Grant only once; handle pending (deferred) purchases | Pending orders wait for the store (`UnityIapDiamondStore` `OnPurchasePending`, `Pending` answers); each transaction id is granted once and refunds are recorded (`PurchaseLedger`, `StoreCatalog.Bought` excludes refunded) | pass | - |
 | G-UD-a | User Data: privacy policy | A privacy policy in Play Console and in the app, matching the Data safety form | In-app link as A-5.1.1-p; Data safety answers in `docs/legal/play-data-safety.md`; pages not public yet | owner | GG-T1541, GG-T1542, GG-T1529 |
 | G-UD-b | User Data: data deletion | Apps that let users create an account must offer account deletion in the app and on the web; the Data safety form asks whether users can request deletion | No accounts. In-game erase as A-5.1.1-v covers local and Saved Games copies; `docs/legal/play-data-safety.md` still recommends answering "No" to the deletion question | gap | GG-T2448 |
-| G-UD-c | User Data: permissions | Only permissions the core function needs | `INTERNET`, `ACCESS_NETWORK_STATE`, `BILLING` and AndroidX's unexported-receiver permission; `tools/check_aab.py` fails a bundle asking for more (`docs/legal/play-data-safety.md` Permissions row) | pass | - |
+| G-UD-c | User Data: permissions | Only permissions the core function needs | `INTERNET`, `ACCESS_NETWORK_STATE`, AndroidX's unexported-receiver permission and WorkManager's `WAKE_LOCK` and `RECEIVE_BOOT_COMPLETED` (no `BILLING` while `Monetized` is off); `tools/check_aab.py` fails a bundle asking for more (`docs/legal/play-data-safety.md` Permissions row) | pass | - |
 | G-FAM | Families | Apps targeting children follow the Families policy (certified SDKs, no personalised ads, data limits) | Recommended target 13+, not opted into Families (`docs/legal/age-ratings.md`). The game does ask an age band with an "Under 13" option before purchases (`AgeBand.Under13`) and gates their spending; that is consistent with a general audience that may include children, but the declared target audience and the privacy policy's "not directed at children under 13" must agree with it | owner | GG-T1541, GG-T1529 |
 | G-DB-a | Deceptive Behavior | No hidden or misleading functionality; the app does what the listing says | The hidden Developer section (A-2.3) is compiled out of store builds (GG-T2446). Listing copy and screenshots are refreshed by GG-T1522 / GG-T1523 | pass | GG-T2446 |
 | G-DB-b | Deceptive Behavior: purchases deliver what they say | A purchase grants what it is sold as | Packs and the starter pack grant their listed contents (`AccountWallets.Grant`, `Offers.ClaimOnGrant`); products 1.0 does not sell (the season pass, the cosmetic bundles) are never registered with the store (A-3.1.1-c, GG-T2447) | pass | GG-T2447 |
@@ -118,20 +116,15 @@ available without special access"):
 
 > No login is needed. The game plays offline from the first launch.
 >
-> Fastest path to the Summon and the Shard store: start a new game from the Title screen and play through the short
-> opening; from the Camp hub, open **Summon** to see the banners, the odds line under each banner and the **Rates**
-> list (the odds are repeated on the confirm before every paid pull), and open the **Shop** for the Shard Store and the
-> starter pack offer. The starter offer appears after the fifth campaign stage.
+> There are no in-app purchases and no ads. Convergence: Fall of Somnolith is paid once up front; Convergence: Prologue
+> is free and has one closing page that links to the full game's store page.
 >
-> Purchases use the store's sandbox test account. Before the first purchase the game asks the player's age band;
-> choosing "Under 13" adds a parental gate (a multiplication question) and a monthly spending limit, which Settings >
-> Spending limit changes.
+> Fall of Somnolith has a Summon that draws random heroes, priced in in-game currency earned by playing. Its odds are
+> shown under each banner, in the **Rates** list and on the confirm before every pull.
+> Where the device region is Belgium or the Netherlands, pulls take only Summon Tickets earned in play and the
+> Blacksmith's lucky craft is off.
 >
-> Paid random items (Summon pulls and the lucky craft) are not sold where the storefront country bars them (Belgium,
-> the Netherlands); there, pulls take only Summon Tickets earned in play.
->
-> Data: Settings > Data > Delete all game data erases every save, setting and purchased item on the device and in the
-> player's iCloud or Play Games cloud copy. The privacy policy, terms and support links are under Settings > About.
+> Data: Settings > Data > Delete all game data erases every save and setting on the device and in the player's iCloud or
+> Play Games cloud copy. The privacy policy, terms and support links are under Settings > About.
 
-The note must be re-checked against the build that is submitted (paths and the starter offer's stage, `ShowsAfter` in
-`Resources/Content/offers.json`), and the hidden Developer section must be gone from it (GG-T2446).
+The note must be re-checked against the build that is submitted (paths), and the hidden Developer section must be gone from it (GG-T2446).
