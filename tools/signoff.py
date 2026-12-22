@@ -46,6 +46,8 @@ FOLDERS = {
     "vfx": "Vfx", "fonts": "Fonts",
 }
 EFFECT = "effect"
+# The ability kinds that must have an effect record (Core CastEffectSheet).
+CASTABLE = ("Skill", "Spell", "Item")
 KINDS = [*FOLDERS, EFFECT]
 ASSET_EXTS = {".png", ".jpg", ".jpeg", ".ogg", ".mp3", ".wav", ".prefab", ".fbx", ".ttf", ".otf"}
 TEXT_EXTS = {".prefab", ".mat", ".shader", ".controller", ".anim", ".asset", ".json", ".txt"}
@@ -234,9 +236,13 @@ def table(assets, ledger):
 
 def problems(root):
     """Reasons a release can't be judged at all, beside its unsigned assets."""
-    if effect_records(root) is None:
-        return ["Content/cinematics.json does not exist, so no ability effect can be signed off"]
-    return []
+    records = effect_records(root) or {}
+    abilities = content(root, "abilities.json")
+    bare = [a["Id"] for a in load_json(abilities) if a.get("Kind") in CASTABLE and a["Id"] not in records] if os.path.exists(abilities) else []
+    if not bare:
+        return []
+    return [f"{len(bare)} castable abilities have no effect in Content/cinematics.json to sign off: {', '.join(bare[:5])}"
+            + (" ..." if len(bare) > 5 else "")]
 
 
 def cmd_list(root, a):

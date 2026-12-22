@@ -30,8 +30,8 @@ An asset is one thing the owner judges as a unit. Its id is `<kind>:<name>`:
 | `effect` | one ability's cast effect: `effect:<abilityId>` | its record in `Resources/Content/cinematics.json` |
 
 Thumbs are not listed: `tools/make_thumbs.py` bakes them from the portraits, so signing the portrait covers them.
-Shaders, content and style files are not assets here. While `cinematics.json` does not exist no effect can be judged,
-and `check` fails for that reason alone.
+Shaders, content and style files are not assets here. A castable ability (kind `Skill`, `Spell` or `Item` in
+`abilities.json`) with no record in `cinematics.json` has nothing to sign, and `check` fails while there is one.
 
 ## States
 
