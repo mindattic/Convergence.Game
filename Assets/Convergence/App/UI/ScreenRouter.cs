@@ -102,7 +102,7 @@ namespace Convergence.App
         private readonly Queue<Action> queued = new Queue<Action>();
         // GG-T2028: the screen re-fit after the new top screen was built but before its fade cleared; refreshed then.
         private bool resizedInTransition;
-        private VisualElement loading, loadingFill;
+        private readonly LoadingVeil loading;
         // GG-T2104: the screen root mounted last, for the texture sweep when the next one replaces it.
         private VisualElement mounted;
 
@@ -115,6 +115,9 @@ namespace Convergence.App
 
         public GameScreen Current => stack.Count > 0 ? stack.Peek() : null;
         public IEnumerable<GameScreen> Stack => stack;
+        /// <summary>The change has taken long enough for the loading spinner to be up (GG-T2872).</summary>
+        public bool Loading => loading.Shown;
+
         public event Action<GameScreen> Changed;
 
         public ScreenRouter(VisualElement host, VisualElement fade)
@@ -123,6 +126,7 @@ namespace Convergence.App
             this.fade = fade;
             GameApp.StageResized += () =>
             {
+            loading = new LoadingVeil(fade);
                 var c = Current;
                 if (c == null) return;
                 if (busy) resizedInTransition = true;
@@ -278,6 +282,7 @@ namespace Convergence.App
                 }
                 // Apply this change, then every change queued while the fade was going on, in call order,
                 // and mount only the resulting top screen once.
+                loading.Begin();
                 Apply(mutate);
                 // GG-T1205: the screen about to show gets its Prepare (the battle's stage load) with the old screen
                 // unmounted, so what only it drew can be unloaded; changes queued meanwhile apply after, and a new top
@@ -286,16 +291,21 @@ namespace Convergence.App
                 {
                     while (queued.Count > 0) Apply(queued.Dequeue());
                     var top = Current;
-                    if (top == null || top.Prepared) break;
+                    if (top == null || top.Prepared)
+                    {
+                        if (!loading.Holding) break;
+                        yield return null; // a spinner that has come up stays long enough to be read
+                        continue;
+                    }
                     top.Prepared = true;
                     IEnumerator prep;
-                    try { prep = top.Prepare(SetProgress); }
+                    try { prep = top.Prepare(loading.Progress); }
                     catch (Exception e) { Debug.LogException(e); prep = null; }
                     if (prep == null) continue;
                     host.Clear();
                     fade.AddToClassList("fade--on");
                     fade.pickingMode = PickingMode.Position;
-                    SetProgress(0f);
+                    loading.Progress(0f);
                     Preparing = true;
                     while (true)
                     {
@@ -310,7 +320,6 @@ namespace Convergence.App
                     }
                     Preparing = false;
                 }
-                if (loading != null) loading.style.display = DisplayStyle.None;
                 applied = true;
                 MountTop();
                 yield return null;
@@ -319,7 +328,7 @@ namespace Convergence.App
             {
                 Preparing = false;
                 queued.Clear(); // only left over when the transition broke off; none of them may land later, out of turn
-                if (loading != null) loading.style.display = DisplayStyle.None;
+                loading.End();
                 fade.RemoveFromClassList("fade--on");
                 fade.pickingMode = PickingMode.Ignore;
                 busy = false;
@@ -329,38 +338,6 @@ namespace Convergence.App
                 resizedInTransition = false;
                 if (Current != null && Current.RebuildOnResize) Current.Refresh();
             }
-        }
-
-        /// <summary>The loading bar on the fade (GG-T1205), built on first use.</summary>
-        private void SetProgress(float k)
-        {
-            if (loading == null)
-            {
-                loading = new VisualElement { name = "loading", pickingMode = PickingMode.Ignore };
-                loading.style.position = Position.Absolute;
-                loading.style.left = new Length(25, LengthUnit.Percent);
-                loading.style.right = new Length(25, LengthUnit.Percent);
-                loading.style.bottom = new Length(12, LengthUnit.Percent);
-                loading.style.alignItems = Align.Center;
-                var label = Ui.Text(UiText.Get("common/loading"), "kit-caption", loading);
-                label.style.color = Palette.GoldLight;
-                label.style.marginBottom = Space.S8;
-                var track = new VisualElement { name = "loading-track", pickingMode = PickingMode.Ignore };
-                track.style.alignSelf = Align.Stretch;
-                track.style.height = Size.Track;
-                track.style.backgroundColor = Palette.White.WithA(0.12f);
-                track.style.borderTopLeftRadius = track.style.borderTopRightRadius = Radius.R3;
-                track.style.borderBottomLeftRadius = track.style.borderBottomRightRadius = Radius.R3;
-                track.style.overflow = Overflow.Hidden;
-                loading.Add(track);
-                loadingFill = new VisualElement { name = "loading-fill", pickingMode = PickingMode.Ignore };
-                loadingFill.style.height = new Length(100, LengthUnit.Percent);
-                loadingFill.style.backgroundColor = Palette.Gold;
-                track.Add(loadingFill);
-                fade.Add(loading);
-            }
-            loading.style.display = DisplayStyle.Flex;
-            loadingFill.style.width = new Length(Mathf.Clamp01(k) * 100f, LengthUnit.Percent);
         }
 
         private void MountTop()

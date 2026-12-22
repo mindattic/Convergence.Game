@@ -35,6 +35,7 @@ reason)` marker in code (`App/UI/Kit/Ui.TapTip.cs`), one per deliberate exceptio
 | `InspectCard.TameSection`, `TrustSection` (Bond/Trust gauges) | same: the Bond/Trust label and the note under each gauge (GG-T2789) |
 | `BattleScreen.Timeline` (the `tl-status` pip) | unpickable over the timeline: the turn icon's own tap card names the status (GG-T2791) |
 | `BoardView` (the unit card's HP gauge) | unpickable over the board so a board tap is never swallowed; the unit hold card shows its HP (GG-T2792) |
+| `LoadingVeil` (the loading spinner) | says only that the game is loading, over the word Loading (GG-T2872) |
 | `OnScreenKeyboard.Key` (every key) | the key's own label says what it types or does, and a hold on Delete repeats (GG-T2864) |
 | `Ui.NavBar` (the tab's `!` badge) | only flags news on the tab's screen, whose own New badges tip; the tab's tap goes there (GG-T2792) |
 | `RowIcon.Line` (the `icon-line` row) | its leading icon carries the tip (GG-T2792) |

@@ -23,7 +23,9 @@ The full kit is [DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md). These rules bind every 
 
 Screens are stacked (`ScreenRouter`): one is mounted at a time and a change fades through black (`Timing.ScreenFade`,
 0.2 s). Android Back and Escape pop one screen. A screen that fails to build is dropped and the one under it shows. A
-menu screen rebuilds when the window changes size.
+menu screen rebuilds when the window changes size. A change that stays black longer than `Timing.LoadingDelay` (0.15 s)
+shows the loading spinner, three nested crescents, for at least `Timing.LoadingMin` (0.3 s); Reduce Motion turns it slowly
+(`LoadingVeil`).
 
 ## Screen map
 

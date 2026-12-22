@@ -523,6 +523,8 @@
 /* ── Fade overlay ────────────────────────────────────────────────────────── */
 .fade { background-color: var(--color-black); opacity: 0; transition-property: opacity; transition-duration: 0.22s; }
 .fade--on { opacity: 1; }
+.loading-veil { opacity: 0; transition-property: opacity; transition-duration: 0.15s; }
+.loading-veil--on { opacity: 1; }
 
 /* ── Scroll views ────────────────────────────────────────────────────────── */
 .list { flex-grow: 1; }

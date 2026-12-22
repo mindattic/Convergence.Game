@@ -286,6 +286,7 @@ namespace Convergence.App.Automation
             {
                 ["screen"] = app.Router.Current?.Id,
                 ["stack"] = app.Router.Stack.Select(s => s.Id).ToList(),
+                ["loading"] = app.Router.Loading, // GG-T2872: the loading spinner is up
                 ["transitioning"] = app.Router.Busy, // GG-T1857: the router fade is up, a screenshot now is black
                 ["screen_size"] = new[] { Screen.width, Screen.height },
                 ["fps"] = Mathf.Round(1f / Mathf.Max(0.0001f, Time.smoothDeltaTime)),

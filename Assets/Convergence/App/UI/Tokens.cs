@@ -824,6 +824,8 @@ namespace Convergence.App
         public const float TestModeSettle = 1f, TestModeRead = 1.5f;
     }
 
+        /// <summary>The loading spinner shows once a screen change has been black this long, and then stays at least this long (GG-T2872).</summary>
+        public const float LoadingDelay = 0.15f, LoadingMin = 0.3f;
     /// <summary>GG-T668: a damage number strikes the target (falls onto it big and fast, squashes, settles, holds, drops
     /// away) instead of drifting up like a heal; a critical hit falls further, starts bigger and shakes its target.
     /// Distances and shakes in design px, times in seconds.</summary>
