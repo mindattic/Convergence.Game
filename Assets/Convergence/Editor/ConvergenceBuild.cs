@@ -196,6 +196,11 @@ namespace Convergence.EditorTools
 
         public static void BuildWindowsRelease() => Build(BuildTarget.StandaloneWindows64, "Build/WindowsRelease/Convergence.exe", false, store: true);
 
+        /// <summary>The owner's own copy (tools/run.ps1, never published): the Developer Scene and Developer options are
+        /// compiled in, so an effect opens alone from the Studio or tools/effects.py play. Without -profiler it is not a
+        /// Unity Development build, so it runs like the release and draws no watermark.</summary>
+        public static void BuildWindowsOwner() => Build(BuildTarget.StandaloneWindows64, "Build/WindowsOwner/Convergence.exe", true);
+
         /// <summary>Fall of Somnolith's Play package. A build takes its product's own from products.json (GG-T3079,
         /// <see cref="BuildProductDef"/>); this constant only names the full game's.</summary>
         public const string AndroidPackage = "com.mindattic.convergence";

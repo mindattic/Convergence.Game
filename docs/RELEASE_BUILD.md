@@ -569,4 +569,5 @@ the owner's phone check (GG-T1123).
   connected yet"). No free stub in release.
 - **CrashReporter** is installed first in `GameApp.Awake` in every build; telemetry is a no-op in release
   (`TelemetryUnity.IsTelemetryBuild`). Invariant culture is set at `SubsystemRegistration` and again in `Boot`.
+- **The owner's copy** (`tools/run.ps1`, `BuildWindowsOwner`) is not a release binary: it has the Developer Scene and options, and is never published (GG-T3742).
 - **Build options**: `BuildWindowsRelease` passes `BuildOptions.None` (development only adds `Development | AllowDebugging`).

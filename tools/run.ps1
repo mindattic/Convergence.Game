@@ -2,7 +2,7 @@
 <#
 .SYNOPSIS
     Shuts down any running Convergence player, clears the release build output, rebuilds the Windows
-    Release player from scratch, and publishes a standalone copy to <Release folder>\Convergence.Game\ — same
+    owner player (release settings plus the Developer Scene; never published) from scratch, and puts a standalone copy in <Release folder>\Convergence.Game\ — same
     process UnityEve/Automata/KdpPublish/IdiotProof use to always have a fresh, independent deployed
     copy instead of a possibly-stale one.
 
@@ -12,12 +12,12 @@
        (GG-T21: Get-Process only sees the process name, so an unscoped Stop-Process -Force here
        would silently kill a sibling worktree's unrelated long-running session, indistinguishable
        to that session from an unexplained crash).
-    2. Removes Build\WindowsRelease — the build OUTPUT only, never Library\ (Unity's asset
+    2. Removes Build\WindowsOwner — the build OUTPUT only, never Library\ (Unity's asset
        import / script-compile cache, which survives exactly as it does for a normal
        Editor rebuild) — so the player build below is never a stale incremental copy.
-    3. Runs tools\unity.ps1 -Method Convergence.EditorTools.ConvergenceBuild.BuildWindowsRelease in Unity
-       batch mode (requires the Editor closed) -> Build\WindowsRelease\Convergence.exe.
-    4. Copies Build\WindowsRelease\* -> <Release folder>\Convergence.Game\ (the one deployed copy, MAT-T550; the
+    3. Runs tools\unity.ps1 -Method Convergence.EditorTools.ConvergenceBuild.BuildWindowsOwner in Unity
+       batch mode (requires the Editor closed) -> Build\WindowsOwner\Convergence.exe.
+    4. Copies Build\WindowsOwner\* -> <Release folder>\Convergence.Game\ (the one deployed copy, MAT-T550; the
        Release folder comes from mindattic-agent-standard\shared\paths.ps1). tools\deploy-apk.ps1's APK drop beside it
        is kept.
 
@@ -57,7 +57,7 @@ $repoDir  = Split-Path $PSScriptRoot   # tools\ -> Convergence.Game\
 $out      = Join-Path (Get-MindAtticRelease) 'Convergence.Game'
 $apkDrop  = 'Convergence.apk', 'Convergence.txt', 'GridGame.apk', 'GridGame.txt'   # tools\deploy-apk.ps1's, kept
 $exeName  = 'Convergence.exe'
-$buildDir = Join-Path $repoDir 'Build\WindowsRelease'
+$buildDir = Join-Path $repoDir 'Build\WindowsOwner'
 $runBat = Join-Path $repoDir 'run.bat'
 $marker    = Join-Path $out '.deploy-commit'
 $startHeadless = Join-Path $repoDir '..\Unity.Shared\tools\Start-Headless.ps1'
@@ -122,18 +122,18 @@ if ($procs) {
 }
 
 # ── Clear build output ───────────────────────────────────────────────────────
-# Build\WindowsRelease only — never Library\, which is Unity's import/compile cache, not
+# Build\WindowsOwner only — never Library\, which is Unity's import/compile cache, not
 # build output, and must survive a redeploy exactly as it survives a normal rebuild.
 Write-Host ''
-Write-Host '  Clearing build output (Build\WindowsRelease)...' -ForegroundColor Cyan
+Write-Host '  Clearing build output (Build\WindowsOwner)...' -ForegroundColor Cyan
 if (Test-Path $buildDir) {
     Remove-Item -Recurse -Force $buildDir
 }
 
 # ── Build ────────────────────────────────────────────────────────────────────
 Write-Host ''
-Write-Host '  Building Windows Release player (Unity batch mode)...' -ForegroundColor Cyan
-& (Join-Path $PSScriptRoot 'unity.ps1') -Method Convergence.EditorTools.ConvergenceBuild.BuildWindowsRelease -Log deploy-build
+Write-Host '  Building the owner copy, a Windows player (Unity batch mode)...' -ForegroundColor Cyan
+& (Join-Path $PSScriptRoot 'unity.ps1') -Method Convergence.EditorTools.ConvergenceBuild.BuildWindowsOwner -Log deploy-build
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Build failed (exit $LASTEXITCODE)." -ForegroundColor Red
     exit $LASTEXITCODE
