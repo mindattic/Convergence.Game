@@ -155,8 +155,9 @@ namespace Convergence.Core.Content
         /// <summary>GG-T537: the keeperless Camp stations an OpenStation effect may name (Summon Circle with the Diamond Store,
         /// Bounties with the Mercenaries, the Crucible, the Caravan).</summary>
         public static readonly string[] Stations = { "summon", "bounties", "crucible", "caravan" };
-        /// <summary>GG-T2066: the prologue onboarding steps a Prologue dialogue may name, in play order (docs/STORY_SLICE.md).</summary>
-        public static readonly string[] PrologueSteps = { "Wake", "Drill", "Crawl", "Travel", "Tithe", "Bridge", "Camp", "Rematch", "Glint", "Waystone" };
+        /// <summary>GG-T2066: the prologue onboarding steps a Prologue dialogue may name, in play order (docs/STORY_SLICE.md); Clang
+        /// and Wakes (GG-T3749) play after the bridge fight and after the ward fight.</summary>
+        public static readonly string[] PrologueSteps = { "Wake", "Drill", "Crawl", "Travel", "Tithe", "Bridge", "Clang", "Camp", "Rematch", "Glint", "Waystone", "Wakes" };
         /// <summary>GG-T2066: the prologue's tutorial drills, the Level a Prologue Drill dialogue may name.</summary>
         public const int PrologueDrills = 3;
 

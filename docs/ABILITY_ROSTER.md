@@ -38,10 +38,10 @@ support tag is useful everywhere but answers nothing in particular.
 | C5 | Lightning | Lightning damage, ×1.5 on Wet; beats Poison and Arcane resistance; sets off shock mines; EMP hits only Tech | `bolt`, `shock_wave`, `fieldcaster_trapline`, `fieldeng_mine`, `technician_emp`, `tinkerer_magnetize` | Storm Flask |
 | C6 | Holy | Holy damage; beats Dark resistance; clears poison cloud | `aegisguard_judgment_of_warding`, `herald_lifegift` (heal) | Blessed Flask, Holy Water (drop) |
 | C7 | Dark | Dark damage, Blinded; beats Holy and Arcane resistance | `blackwitch_shadowbolt`, `hexweaver_curseoffate`, `hex_shot`, `drain_life`, `ritualist_soul_siphon` | Shadow Flask |
-| C8 | Arcane | Arcane damage goes around armour plates; Silenced; beats Physical resistance | `spellblade_overchannel`, `ninja_fang` (caster's element), `stasis` | Aura Flask |
+| C8 | Arcane | Beats Physical resistance; Silenced. A plate stops Arcane like any other blow on its side (`BattleRunner.PlateAbsorbs`), so Arcane helps against plated foes only by reach: hit an open side | `spellblade_overchannel`, `ninja_fang` (caster's element), `stasis` | Aura Flask |
 | C9 | Poison and wounds | Damage over time for big-HP foes; never on Constructs, golems or cyber zombies | `poison`, `opportunist_exploit`, `attrition_bloodletting`, `hexweaver_festeringmark` | Venom Flask |
 | C10 | Silence and interrupt | Stops a telegraphed charge or a caster: Silenced, or the foe's turn slides back | `silence`, `disrupt`, `duelist_cut_the_casting_hand`, `deathguard_mana_siphon`, `fieldeng_mine`, `fieldeng_overdrive`, `pinning_shot`, `stasis` | Aura Flask (fair chance of Silenced) |
-| C11 | Guard-break | Breaks armour plates, shreds, or pays off on a broken guard | `sunder` (shatters even Unyielding), `ripper_flay`, `slasher_rending_slash`, `brawler_guard_break`, `duelist_decisivecut` | Arcane or element flasks go around plates (validator rule 4) |
+| C11 | Guard-break | Breaks armour plates, shreds, or pays off on a broken guard | `sunder` (shatters even Unyielding), `ripper_flay`, `slasher_rending_slash`, `brawler_guard_break`, `duelist_decisivecut` | none: strike an open side, or wear the plate down blow by blow |
 | C12 | Displacement | Shove, pull, swap: drags kiters into a pincer, pushes foes into walls, hazards and each other | `shield_bash`, `shove`, `grappling_hook`, `juggernaut_war_stomp`, `juggernaut_overrun`, `brawler_wide_cleave`, `undertow`; `drifter_float` lets Heavy foes move | none (positional) |
 | C13 | Mobility | Moves the hero over or out of hazards and onto pincer tiles: teleport, vault, dash, prone | `teleport`, `lancer_polevault`, `skirmisher_runningriot`, `skirmisher_hitandrun`, `prone`, `assassain_shadow_swap` | Disarm Kit, Purifying Salts |
 | C14 | Reach | Hits any foe in sight: answers fliers and kiters that never stand still for a pincer | `ranged_quickshot`, `skirmisher_retreat_shot`, `grappling_hook`, `hexstalker_flare_shot` | Any flask (thrown, picks a tile) |
@@ -79,7 +79,7 @@ stem (`frog` = `frog00`..`frog03`). Stage themes are `stages.json` `Theme` value
 | C5 Lightning | Weak ×1.5: `harpy01-03`, `heavytrooper01-04`, `minotaur01-04`, `ward_engine`. Wet ×1.5: anything soaked by `drench`/`undertow` or by `tidestrider`'s hit. Tech (EMP): `mechaarmor`, `purpleprototype`, `techgremlin`, `cyberzombie`, `ward_engine`. Beats Poison resist (`heavytrooper` ×0.5) and Arcane resist (`cultist`, `minotaur` ×0.5) | `Resistances` Lightning 1.5; `Exploits` wet; `OnlyVsTag` Tech | greenvalley, lanternroad (harpies, minotaurs); cave, cityruins (troopers); desert (Tech); swamp (Wet) |
 | C6 Holy | Weak: `lich` ×1.75, `voidsentinel` ×1.5. The other 18 Undead-tagged foes have no Holy weakness yet (gap) | `Resistances` Holy | swamp (lich), cave and morrowsshadow (void sentinel) |
 | C7 Dark | Weak ×1.5: `cultist01-03`. Beats Dark-resisting `lich`, `voidsentinel` only via Holy; beats Arcane-resisting cultists and minotaurs | `Resistances` Dark 1.5 | cave, cityruins, morrowsshadow |
-| C8 Arcane | Plated foes (spells go around plates): `soldier`, `ceramicknight`, `mechaarmor`, `templar`, `captain`, `moorcaptain`, `heavytrooper04`, `crystalbrute`, `anchorhulk`, `ironbarkgolem`, `minotaur02`, `voidsentinel`, `shardcaller`, `chainwarden`, `hookthrower`, `tidestrider`, `holdwright`, `holdram`, `holdmarksman`. Beats `ward_engine` Physical ×0 | `Plates`; Arcane `Counters` Physical | greenvalley, desert, cave, cityruins, bloom |
+| C8 Arcane | Plated foes, struck on an open side from range: `soldier`, `ceramicknight`, `mechaarmor`, `templar`, `captain`, `moorcaptain`, `heavytrooper04`, `crystalbrute`, `anchorhulk`, `ironbarkgolem`, `minotaur02`, `voidsentinel`, `shardcaller`, `chainwarden`, `hookthrower`, `tidestrider`, `holdwright`, `holdram`, `holdmarksman`. Beats `ward_engine` Physical ×0 | `Plates`; Arcane `Counters` Physical | greenvalley, desert, cave, cityruins, bloom |
 | C9 Poison and wounds | Big-HP foes with no poison immunity: `cyclops`, `oni`, `mountaintroll`, `minotaur`, `werewolf00`, `greymane`, `yeti`, bosses `demonlord`, `ashfelltyrant`, `greatsandmaw`. Useless on `ceramicknight`, `cyberzombie`, `treegolem`, `ironbarkgolem`, `heartwoodcolossus`, `cathedralcolossus`, `ward_engine` (×0, immune) | `Resistances` Poison 0.0 marks who it skips | lanternroad, desert, morrowsshadow |
 | C10 Silence and interrupt | Telegraphed charges: `captain`/`collector`/`moorcaptain` (rally), `hag` (miasma), `icemauler`, `mechaarmor` (thunder), `templar` (smite), `chronomancer`, `hierarch`, `harpy02`, `voidsentinel`, `lich`, `infernalist02/03`, `heavytrooper02-04`, `wraithknight03`, `cultist`, `hellspawn03`, `demonlord`, `ashfelltyrant`. Casters: Caster tag (`chronomancer`, `shardcaller`, `gloommender`, `hierarch`, `lich`, `stormcaller`); `Support.Effect` Cast (`hag`, `lich`, `infernalist02`, `hellspawn03`) | `charge_*` abilities; `Caster` tag; `Brain` Commander | every theme from greenvalley's captains on; cityruins and swamp most |
 | C11 Guard-break | Same plated list as C8; `collector` (Unyielding, only `sunder`); Guardian brain (`ceramicknight`, `templar`, `icemauler`, `ward_engine`); Protection supporters (29 foes) | `Plates`, `Unyielding`, `Brain` Guardian | greenvalley, desert, cave, cityruins, bloom |
@@ -152,7 +152,7 @@ that already fit are kept, and changing a fight's make-up needs a test-room feel
 
 | Region (chapter) | Stage | Foes that set the test | Share | Counter demanded | Brought by (how the hero is got) | Available by then? (GG-T3598) | Unlocks in time? (GG-T3621) |
 |---|---|---|---|---|---|---|---|
-| greenvalley (1) | `greenvalley-04`, `greenvalley-05` (holds) | `soldier`, `holdwright`, `holdmarksman`, `holdram` behind barricades, all plated | 71%, 76% plated | C11 Guard-break / C8 Arcane | `sunder` (barbarian, joins in the prologue); any pincer on an open side | Yes: the barbarian joins in the prologue; Merchant flasks (tier 2 after `greenvalley-03`, earlier as the stage's NeededCounter) | No hero answer yet, item covers it: `sunder` is the barbarian's 4th active (level 11) and the stages are level 2-3; the Aura Flask and element flasks go around plates (tier 2 after `greenvalley-03`, or as NeededCounter) and pincers work. Left as is; `sunder` is known long before `cathedral-01` |
+| greenvalley (1) | `greenvalley-04`, `greenvalley-05` (holds) | `soldier`, `holdwright`, `holdmarksman`, `holdram` behind barricades, all plated | 71%, 76% plated | C11 Guard-break / C8 Arcane | `sunder` (barbarian, joins in the prologue); any pincer on an open side | Yes: the barbarian joins in the prologue; Merchant flasks (tier 2 after `greenvalley-03`, earlier as the stage's NeededCounter) | No hero answer yet, item covers it: `sunder` is the barbarian's 4th active (level 11) and the stages are level 2-3; until then hit an open side, where the Aura Flask and element flasks hurt most (tier 2 after `greenvalley-03`, or as NeededCounter) and pincers work. Left as is; `sunder` is known long before `cathedral-01` |
 | greenvalley (1) | `greenvalley-01` wave 3 | `frog00-02` (Toxic Skin poisons the attacker; Aquatic, Lightning 1.5) | one wave | C1 Cleanse (taster) | `antidote` (alchemist, Camp NPC); cleric party cleanse (Starter) | Yes: Antidote item, Merchant tier 1 from the start; cleric Starter. (The alchemist is a Camp keeper only, never a party hero: `antidote` the ability is not the answer, the item is) | Item covers it: the cleric's cleanse `aegiswardens_cleansingvigil` is its 2nd active (level 3), not known at level 1; the Antidote (Merchant tier 1) answers the taster. Left as is |
 | bloom (2) | `bloom-06`, `bloom-10` (boss `heartwoodcolossus`) | `treegolem` roots on hit, PlantBased Fire 1.5, poison-immune | 68%, 53% root | C1 Cleanse (root), C3 Fire | cleric cleanse (Starter); `raider_torch` (raider, Mercenary); Fire Flask | Yes: cleric Starter; Fire Flask (Merchant tier 2). Raider only after the Mercenary board (`lanternroad-03`, chapter 3), so later | Yes: cleric cleanse is 2nd (level 3) and the stages are level 8-10. `raider_torch` is the raider's 3rd (level 6); a Mercenary arrives at the roster's average level (11+), so knows it |
 | lanternroad (3) | `lanternroad-01`, `lanternroad-02` | `oni`, `cyclops`, `werewolf00`, `steppinrazor` berserkers and crit supporters, `bat`/`flyingmonkey` fliers | 73%, 78% | C17 Blind, C14 Reach | `shadowstep_smoke_veil` (blackninja, Wanderer); Shadow Flask | Yes: Shadow Flask (Merchant tier 2). blackninja is a lanternroad/desert local Wanderer (25% a stage, 1 of 8 locals) - chance, not promised | Yes: `shadowstep_smoke_veil` is the blackninja's 2nd (level 3); a Wanderer joins at the stage's level (11+), so knows it. Shadow Flask besides |
@@ -309,7 +309,7 @@ unique actives there.
 | 93 | `primalpack_rally` | Skill | 2 | *retired* | C16 | Copy of war_cry |
 | 94 | `skirmisher_retreat_shot` | Skill | 2 | **hexstalker** | C14 | Shoot while falling back; the stalker kites |
 | 95 | `spellblade_followthrough` | Skill | 2 | *retired* | C15 | Copy of quicken + empower |
-| 96 | `spellblade_overchannel` | Spell | 2 | **redmage** | C8 | Arcane spellblade goes around plates; Red Mage is the spellblade |
+| 96 | `spellblade_overchannel` | Spell | 2 | **redmage** | C8 | Arcane spellblade beats Physical resistance; Red Mage is the spellblade |
 | 97 | `spellblade_quickstrike` | Skill | 2 | *retired* | S3 | Generic adjacent hit |
 | 98 | `vanguard_bulwark` | Skill | 2 | **defender** | C2 | Ward every adjacent ally: Defender walls the line |
 | 99 | `warlord_battle_cry` | Skill | 2 | **shieldmaiden** | C16 | Row taunt; the Shieldmaiden holds the line |
@@ -507,7 +507,7 @@ Retired from this hero: `heal`, `mass_heal`, `regen`, `rejuvenate`, `silence`, `
 |---|---|---|---|---|---|
 | 1 | `assassain_shadow_swap` | seed | C12 | Kiters out of reach: hag, chronomancer, harpy03, cultist02; swaps them onto mines, firewalls, pincer lines | Everyday tool: positional, so it feeds sliding |
 | 2 | `assassain_venom_edge` | new | C9 | Big-HP brutes: cyclops, oni, mountaintroll, minotaur, werewolf00, greymane, yeti; bosses demonlord, greatsandmaw | Not on constructs, golems, cyber zombies (Poison x0) |
-| 3 | `duelist_cut_the_casting_hand` | seed | C10 | Casters and charges in melee: hag, lich, infernalist02, hellspawn03, templar smite | Arcane cut: also goes around plates |
+| 3 | `duelist_cut_the_casting_hand` | seed | C10 | Casters and charges in melee: hag, lich, infernalist02, hellspawn03, templar smite | Arcane cut |
 | 4 | `prone` | seed | C13 | True-wound charges no ward stops: charge_soulfire (lich), charge_hellfire (infernalist02), charge_hook_line; area charges | Closes gap 7 for this party: the one answer besides interrupt |
 
 - New `assassain_venom_edge`: "Venom Edge"; Skill; Poison; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 8 + ApplyBuff `poisoned`.
@@ -564,7 +564,7 @@ Retired from this hero: `prone`, `cleave`, `war_cry`, `mug`, `steal`, `teleport`
 | 1 | `blackwitch_shadowbolt` | seed | C7 | cultist01-03 (Dark x1.5); blinds a crit supporter | Everyday tool |
 | 2 | `blackwitch_curselink` | seed | C14 | The foe out of reach (a range-3 kiter or a flier) linked to the one about to be pincered | Reach through the pincer itself |
 | 3 | `hexweaver_bloodharvest` | seed | C7 | cultists down a row; sustains the witch | Pays off curselink |
-| 4 | `blackwitch_unravel` | new | C8 | Protection and Ward supporters (29 + 6 foes), templars, cultist03, ward_engine (Arcane beats Physical x0); goes around plates | Dispel at range: closes half of gap 6 |
+| 4 | `blackwitch_unravel` | new | C8 | Protection and Ward supporters (29 + 6 foes), templars, cultist03, ward_engine (Arcane beats Physical x0) | Dispel at range: closes half of gap 6 |
 
 - New `blackwitch_unravel`: "Unravel"; Spell; Arcane; PickActor, SingleActor, EnemyOnly, any foe in sight; BaseDamage 8 + ApplyBuff `marked` (its `Cancels` takes Protection and Ward off; +15% damage taken for 2 turns).
 
@@ -618,7 +618,7 @@ Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicke
 | Slot | Active | New? | Code | Answers | Note |
 |---|---|---|---|---|---|
 | 1 | `feint` | seed | C17 | Crit supporters and Berserker brains adjacent | Everyday tool: light hit plus Blind |
-| 2 | `ninja_fang` | seed | C8 | Plated foes (Arcane and element strikes go around plates); element rider by caster | Staple owned by Chroma Ninja |
+| 2 | `ninja_fang` | seed | C8 | Plated foes on an open side; element rider by caster | Staple owned by Chroma Ninja |
 | 3 | `chromaninja_crimson_flash` | new | C3 | wraithknight01-03 (Fire x1.5); slime trails, miasma, venom snare, ice tiles; lights oil | Fire tile reactions come with the element |
 | 4 | `chromaninja_radiant_star` | new | C6 | lich (Holy x1.75), voidsentinel (x1.5); Undead once GG-T3522 authors the weakness | Slot 4: Holy at any range |
 
@@ -759,14 +759,14 @@ Retired from this hero: `quicken`, `slow`, `war_cry`, `silence`, `regen`, `rejuv
 
 Retired from this hero besides the shared ones: `engineer_overclock` (Empowered on one ally: the job of `quicken` and `war_cry`, and a second S-code).
 
-### fencer - plated and warded duellists: slowing thrusts, a lunge that swaps places, a bind that strips wards, an Arcane point through plate
+### fencer - plated and warded duellists: slowing thrusts, a lunge that swaps places, a bind that strips wards, an Arcane point
 
 | Slot | Active | New? | Code | Answers | Note |
 |---|---|---|---|---|---|
 | 1 | `duelist_probingthrust` | seed | C15 | Skirmishers and fast brains slowed a turn | Everyday tool: staple owned by Fencer |
 | 2 | `fencer_fleche` | seed | C12 | A foe swapped back into the party's pincer line or onto a trap | Lunge through and trade tiles |
 | 3 | `fencer_bind_blade` | new | C11 | Protection and Ward supporters, templars, cultist03: Marked cancels both and takes +15% | Dispel in melee by existing Marked |
-| 4 | `fencer_needle_point` | new | C8 | Plated foes (Arcane goes around plates): soldier, ceramicknight, mechaarmor, templar, crystalbrute; ward_engine | Slot 4: Arcane owner |
+| 4 | `fencer_needle_point` | new | C8 | Plated foes on an open side: soldier, ceramicknight, mechaarmor, templar, crystalbrute; ward_engine | Slot 4: Arcane owner |
 
 - New `fencer_bind_blade`: "Bind"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 6 + ApplyBuff `marked`.
 - New `fencer_needle_point`: "Needle Point"; Skill; Arcane; PickActor, SingleActor, EnemyOnly, AdjacentOnly; Hits 2, BaseDamage 8.
@@ -826,11 +826,11 @@ Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicke
 
 Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicken`, `ninja_fang`, `shadowstep_fade_step`, `shadowstep_smoke_veil`, `shadowstep_vanishing_cut`.
 
-### harbinger - plated, caster and ice stages: an Arcane omen through plate, an eclipse that blinds, a word that unmakes a cast, and the meteor
+### harbinger - plated, caster and ice stages: an Arcane omen from range, an eclipse that blinds, a word that unmakes a cast, and the meteor
 
 | Slot | Active | New? | Code | Answers | Note |
 |---|---|---|---|---|---|
-| 1 | `harbinger_omen` | seed | C8 | Plated foes at any range (Arcane goes around plates); ward_engine (Physical x0); Slowed | Everyday tool |
+| 1 | `harbinger_omen` | seed | C8 | Plated foes at any range, on an open side; ward_engine (Physical x0); Slowed | Everyday tool |
 | 2 | `harbinger_eclipse` | new | C17 | Crit supporters and Berserker brains in a 3x3 at range | Dark area Blind away from the caster |
 | 3 | `disrupt` | seed | C10 | Casters and charges at any range: hag, lich, hierarch, chronomancer, infernalist02/03, demonlord | Staple owned by Harbinger |
 | 4 | `meteor` | seed | C3 | wraithknight01-03 (Fire x1.5); icemauler, yeti, hoarfrostpede; ice, slime, miasma tiles | Slot 4: staple owned by Harbinger |
@@ -893,14 +893,14 @@ Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicke
 
 Retired from this hero: `quicken`, `slow`, `war_cry`, `silence`, `regen`, `rejuvenate`, `frost`, `antidote`, `fieldeng_mine`, `fieldeng_patch`.
 
-### martialartist - hopper, crowd and plated stages: an unbalancing palm, a sweep that clears a ring, an eye jab, and a ki strike through plate
+### martialartist - hopper, crowd and plated stages: an unbalancing palm, a sweep that clears a ring, an eye jab, and an Arcane ki strike
 
 | Slot | Active | New? | Code | Answers | Note |
 |---|---|---|---|---|---|
 | 1 | `martialartist_palm` | seed | C15 | Hopper and Skirmisher brains Slowed | Everyday tool |
 | 2 | `martialartist_sweep_kick` | new | C12 | Every foe around the hero knocked one tile out, into walls, hazards or the next pincer | A surrounded hero's way out |
 | 3 | `martialartist_eye_jab` | new | C17 | Crit supporters and Berserker brains adjacent | Blind that also slides the foe's turn back |
-| 4 | `martialartist_ki_strike` | new | C8 | Plated foes and ward_engine (Arcane goes around plates, beats Physical x0) | Slot 4: Arcane in a fist |
+| 4 | `martialartist_ki_strike` | new | C8 | Plated foes on an open side, and ward_engine (Arcane beats Physical x0) | Slot 4: Arcane in a fist |
 
 - New `martialartist_sweep_kick`: "Sweep Kick"; Skill; Physical; Auto, Square radius 1 around the caster, EnemyOnly; BaseDamage 6 + Knockback 1.
 - New `martialartist_eye_jab`: "Eye Jab"; Skill; Physical; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 5 + ApplyBuff `blinded` + Pushback 0.5.
@@ -1085,7 +1085,7 @@ Retired from this hero: `cleave`, `war_cry`, `steal`, `teleport`, `quicken`, `ra
 |---|---|---|---|---|---|
 | 1 | `fireball` | seed | C3 | wraithknight01-03, icemauler, yeti, hoarfrostpede, PlantBased foes (Fire x1.5) | Everyday tool: staple owned by Red Mage |
 | 2 | `firewall` | seed | C3 | Chargers and Stalkers walled off; oil from `alchemist_oilflask` lights | Fire terrain |
-| 3 | `spellblade_overchannel` | seed | C8 | Plated foes and ward_engine (Arcane goes around plates, beats Physical x0) | Staple owned by Red Mage |
+| 3 | `spellblade_overchannel` | seed | C8 | Plated foes on an open side, and ward_engine (Arcane beats Physical x0) | Staple owned by Red Mage |
 | 4 | `redmage_dispel` | new | C11 | templar, cultist03 and every Regen, Empowered or Blurred supporter behind its line | Slot 4: closes gap 10 (engine check above) |
 
 - New `redmage_dispel`: "Dispel"; Spell; Arcane; PickActor, SingleActor, EnemyOnly, MaxRange 3; StealsBoon (Empowered, Ward, Protection, Blurred or Regen).
@@ -1292,7 +1292,7 @@ descriptions and card text in Prose and sets numbers in a test room.
 gets five owners (Swordmaster, Technician, Tinkerer, White Ninja, White Witch): infernalist and
 hellspawn stages, mire, quicksand and fire tiles now have eleven parties. C8 Arcane gets five
 (Striker, Swordmaster, Technician, White Ninja, White Witch): plated stages get spells and blades that
-go around plates. C3 Fire gets two (Tinkerer, Warchief) for wraith knights, ice foes and plants. One
+reach an open side. C3 Fire gets two (Tinkerer, Warchief) for wraith knights, ice foes and plants. One
 seed is coded C12 (`tinkerer_magnetize`) and one C10 (`fieldeng_mine`); no new C10 or C12 active.
 
 **Owner counts after batches 1-6** (hero owners, from the rule-check script): C1 11, C2 11, C3 10,
@@ -1308,12 +1308,12 @@ ranged Spell (`tinkerer_freeze_ray`) are new pairings to confirm in a test room.
 **Gaps.** None closed, none found. Note for GG-T3511: C10, C11, C12 and C15 (17 each) are
 the crowded themes; batch 7 should prefer C6, C7 and C17 (9 each) where a class fits.
 
-### striker - plated, Wet and harpy stages: a quick opener, three cuts into the opening, an Arcane mark through plate, and a thunder kick
+### striker - plated, Wet and harpy stages: a quick opener, three cuts into the opening, an Arcane mark, and a thunder kick
 
 | Slot | Active | New? | Code | Answers | Note |
 |---|---|---|---|---|---|
 | 1 | `opportunist` | seed | S3 | none in particular (fast adjacent hit) | Everyday tool: the one S-code |
-| 2 | `striker_arc_strike` | new | C8 | soldier, ceramicknight, templar, captain, crystalbrute: goes around plates and strips Protection and Ward | Marked sets up the pincer |
+| 2 | `striker_arc_strike` | new | C8 | soldier, ceramicknight, templar, captain, crystalbrute: on an open side; strips Protection and Ward | Marked sets up the pincer |
 | 3 | `duelist_exploit_opening` | seed | C11 | Plated and Guardian foes (templar, ceramicknight, icemauler) worn down by three cuts | Staple owned by Striker |
 | 4 | `striker_thunder_kick` | new | C5 | harpies, minotaurs, heavy troopers and Aquatic foes (x1.5), Wet foes; kicked one tile back | Slot 4: Lightning |
 
@@ -1329,7 +1329,7 @@ Retired from this hero: `cleave`, `war_cry`, `mug`, `steal`, `teleport`, `quicke
 | 1 | `swordmaster_pinning_thrust` | seed | C15 | Skirmisher and Hopper brains (fox, rabbit, wildgoat, frog) Rooted in the pincer | Everyday tool |
 | 2 | `duelist_guardstance` | seed | C16 | Squishy and Stalker hunters strike the warded swordmaster first | Staple owned by Swordmaster |
 | 3 | `swordmaster_winter_cut` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5) adjacent, Slowed | Ice blade |
-| 4 | `swordmaster_spirit_blade` | new | C8 | Plated foes at two tiles: soldier, templar, captain, mechaarmor, anchorhulk; ward_engine | Slot 4: Arcane wave through plate |
+| 4 | `swordmaster_spirit_blade` | new | C8 | Plated foes at two tiles: soldier, templar, captain, mechaarmor, anchorhulk; ward_engine | Slot 4: Arcane wave |
 
 - New `swordmaster_winter_cut`: "Winter Cut"; Skill; Ice; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + ApplyBuff `slowed`.
 - New `swordmaster_spirit_blade`: "Spirit Blade"; Skill; Arcane; PickActor, SingleActor, EnemyOnly, MaxRange 2; BaseDamage 12.
@@ -1355,7 +1355,7 @@ Retired from this hero: `shield_bash`, `cleave`, `silence`, `sleep`, `antidote`,
 |---|---|---|---|---|---|
 | 1 | `technician_emp` | seed | C5 | Tech only: mechaarmor, purpleprototype, techgremlin, cyberzombie, ward_engine silenced and staggered | Everyday tool |
 | 2 | `technician_cryo_spray` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5) down a row, Slowed; clears fire tiles, mire, quicksand | Ice row |
-| 3 | `technician_phase_beam` | new | C8 | A column of plated foes: soldier, templar, mechaarmor, heavytrooper04, holdwright | Arcane through plate |
+| 3 | `technician_phase_beam` | new | C8 | A column of plated foes: soldier, templar, mechaarmor, heavytrooper04, holdwright | Arcane |
 | 4 | `shock_wave` | seed | C5 | harpies, minotaurs, heavy troopers, Aquatic and Wet foes (x1.5) in a column | Slot 4: staple owned by Technician |
 
 - New `technician_cryo_spray`: "Cryo Spray"; Spell; Ice; PickDirection, Row, EnemyOnly; BaseDamage 8 + ApplyBuff `slowed`.
@@ -1424,7 +1424,7 @@ Retired from this hero: `taunt`, `shield_bash`, `cleave`, `silence`, `sleep`, `a
 | 1 | `rejuvenate` | seed | C1 | Poison, blind, silence, slow on one ally (frog, toad00, naga00, ganger, phantom, slime) | Everyday tool: staple owned by White Ninja |
 | 2 | `whiteninja_moonlit` | seed | S1 | none in particular (self heal) | The one S-code |
 | 3 | `whiteninja_snow_veil` | new | C4 | infernalist01-04, hellspawn01-04 (Ice x1.5) around the ninja, Slowed; puts out fire tiles | Ice ring |
-| 4 | `whiteninja_moon_slash` | new | C8 | Plated casters adjacent: templar, shardcaller, chainwarden, voidsentinel; Silenced | Slot 4: Arcane through plate |
+| 4 | `whiteninja_moon_slash` | new | C8 | Plated casters adjacent: templar, shardcaller, chainwarden, voidsentinel; Silenced | Slot 4: Arcane |
 
 - New `whiteninja_snow_veil`: "Snow Veil"; Skill; Ice; Auto, Cross radius 1 around the caster, EnemyOnly; BaseDamage 6 + ApplyBuff `slowed`.
 - New `whiteninja_moon_slash`: "Moon Slash"; Skill; Arcane; PickActor, SingleActor, EnemyOnly, AdjacentOnly; BaseDamage 10 + ApplyBuff `silenced`.
@@ -1704,7 +1704,7 @@ GG-T3534.
 | `corpse` (0) | Remains obstacle, immune to every status, weak Rot Miasma poison (range 1) | Answered: an obstacle, not a threat; any pincer clears it, C1 poison cleansers above take the miasma off |
 | `ashfelltyrant` (0) | Huge Commander boss, Hellbrand burning, `charge_fireball`, `infernal_hide` (morrowsshadow-03) | Answered: held-charge C10 at range (`disrupt`, `sellsword_crossbow_bolt`, `ritualist_binding_circle`, `fieldeng_mine`); C1 party cleanse (`aegiswardens_cleansingvigil`); C9 big-HP bosses (`assassain_venom_edge`, `attrition_bloodletting`); C2 wards for the blow |
 | `holdmarksman` (0) | Front plate 3, Kiter range 3, Squishy hunter, barricade death mark (greenvalley-04/05/10) | Answered: Plated C8 at range (`harbinger_omen`, `whitewitch_pale_fire`); range-3 kiters C14/C12 (`ranged_quickshot`, `grappling_hook`, `undertow`); Squishy hunters C16 (`taunt`, `knight_oath`, `prizefighter_call_out`); death marks C13 (`teleport`, `thief_slip_away`, `ronin_drifting_step`) |
-| `cathedralcolossus` (0) | Huge Guardian construct boss, plates front 5 and sides 3 (back open), poison-immune, Kiln Ward supporter (cathedral-03) | Answered: Plated C8 (Arcane goes around plates: `ninja_fang`, `fencer_needle_point`, `spellblade_overchannel`, `martialartist_ki_strike`); Guardian guard-break C11 (`brawler_guard_break`, `duelist_exploit_opening`); Ward dispel (`blackwitch_unravel`, `fencer_bind_blade`, `striker_arc_strike`, `darktemplar_unmake`); the open back is a pincer lesson |
+| `cathedralcolossus` (0) | Huge Guardian construct boss, plates front 5 and sides 3 (back open), poison-immune, Kiln Ward supporter (cathedral-03) | Answered: Plated C8 (Arcane, on an open side: `ninja_fang`, `fencer_needle_point`, `spellblade_overchannel`, `martialartist_ki_strike`); Guardian guard-break C11 (`brawler_guard_break`, `duelist_exploit_opening`); Ward dispel (`blackwitch_unravel`, `fencer_bind_blade`, `striker_arc_strike`, `darktemplar_unmake`); the open back is a pincer lesson |
 | `spireburrower` (0) | Burrower brain, cracked-floor trail, `sapper_buried_charge`, front plate (cityruins-04/05) | Answered: cracking floor C13 (`lancer_polevault`, `redninja_ember_vault`, `vampire_mist_form`, `teleport`); Plated C8/C11 rows; burrowing itself is GG-T3534 |
 | `pitlurker` (0) | Ambusher, Squishy hunter, crumbling death mark, front plate (cityruins-04/05) | Answered: Ambusher and death marks shown by `hexstalker_flare_shot`, crossed by C13 (`teleport`, `thief_slip_away`, `ronin_drifting_step`); Squishy hunters C16 (`taunt`, `pandagirl_slam`, `sellsword_bodyguard`); Plated rows |
 | `reaper` (0) | Weakest hunter, Death Mark crit supporter, lifesteal (cityruins-01..03, morrowsshadow-03..07) | Answered: crit supporters C17 (20 heroes: `shadowstep_smoke_veil`, `fighter_sand_toss`, `herald_dazzle`, `tactician_smoke_signal`, ...); Weakest hunters C16 (`taunt`, `primalpack_challenge`, `jadeknight_tether`) |
@@ -1714,7 +1714,7 @@ GG-T3534.
 | `gravestone` (1) | Remains Sentinel, Grave Chill slow, status-immune | Answered: Sentinels C12 (`basher_home_run`, `shield_bash`, `juggernaut_overrun`); slow C1 rows above |
 | `bonepile` (1) | Remains Sentinel, Rattle pushback, status-immune | Answered: Sentinels C12 (`basher_home_run`, `shield_bash`, `juggernaut_overrun`); `warden_anchorstance` holds against the push |
 | `nagaegg` (1) | Egg Sentinel healing its boss, immune to every status; placed in no stage today | Gap 8, GG-T3533: pushed off by the Sentinel C12 rows and Lightning 1.5 via Aquatic C5, but nothing stops the heal itself |
-| `collector` (1) | Prologue boss, front plate 4 Unyielding, `charge_rally`, Empowered Battle Cry (prologue-bridge-a/b) | Answered: only `sunder` takes the plate, by design; its side is open to any pincer and Arcane C8 goes around the plate; `charge_rally` is a named held charge (`basher_ground_pound`, `fighter_stagger_blow`, `ronin_iaido`, `myrmidon_phalanx_strike`); Empowered dispel (`raider_strip`, `thief_swipeboon`, `darktemplar_unmake`) |
+| `collector` (1) | Prologue boss, front plate 4 Unyielding, `charge_rally`, Empowered Battle Cry (prologue-bridge-a/b) | Answered: only `sunder` takes the plate, by design; its other sides are open to any pincer; `charge_rally` is a named held charge (`basher_ground_pound`, `fighter_stagger_blow`, `ronin_iaido`, `myrmidon_phalanx_strike`); Empowered dispel (`raider_strip`, `thief_swipeboon`, `darktemplar_unmake`) |
 | `gloommender` (1) | Caster, Medic brain, front plate (morrowsshadow-01..07) | Answered: Caster C10 (`deathguard_mana_siphon`, `silence`, `disrupt`, `ritualist_binding_circle`, `fieldeng_mine`, `trapper_snare_net`); Plated rows |
 | `mockingecho` (1) | Kiter, Mimicry Haste, `charge_mockingecho_mock` turns a hero's last move back (cityruins-01/02) | Gap 8, GG-T3533: `quicken` and the Haste-supporter C15 rows race it and the C10 held-charge rows stop the mock, but nothing answers the copy itself |
 | `mannequin` (1) | Puppet Strings Haste supporter, Sentinel (cityruins-01/02) | Answered: Haste supporters C15 (`stasis`, `slow`, `warlord_marked_for_warband`, `speedster_blitz`); Sentinels C12 |

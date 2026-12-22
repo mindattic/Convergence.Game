@@ -1,6 +1,6 @@
 dialogue prologue_stone_wakes
 title: The Stone Wakes
-trigger: Prologue Waystone
+trigger: Prologue Wakes
 backdrop: greenvalley
 speaker commander $commander
 speaker cleric cleric

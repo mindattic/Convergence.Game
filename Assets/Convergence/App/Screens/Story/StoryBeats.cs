@@ -473,11 +473,11 @@ namespace Convergence.App
                 case AmbushBattle: return PrologueAt(OnboardingStep.Hamlet);
                 case SkirmishBattle: return PrologueAt(OnboardingStep.Bridge);
                 case BridgeBattle:
-                    return PrologueAt(on ? OnboardingStep.Withdraw : OnboardingStep.Bridge);
+                    return on ? Scenes("Clang", () => PrologueAt(OnboardingStep.Withdraw), null) : PrologueAt(OnboardingStep.Bridge); // GG-T3749: the plate rang
                 case RematchBattle: return PrologueAt(OnboardingStep.Rematch); // GG-T3724: its scene is the Collector beaten
                 case WardBattle:
                     RegionRoad.WakeStone(app.Content, app.Save); // GG-T2887: the road's waystone
-                    return PrologueStep(PrologueSteps.Length);
+                    return Scenes("Wakes", () => PrologueStep(PrologueSteps.Length), null); // GG-T3749: only once the ward has fallen
                 default: return new HubScreen();
             }
         }

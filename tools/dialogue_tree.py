@@ -65,7 +65,7 @@ DRAFTS = os.path.join("Data", "Prose", "drafts", "dialogue")
 TRIGGERS = {"ThemeStart", "StageCleared", "Talk", "Recruit", "LevelReached", "StageStart",
             "Trust", "Cohesion", "Founding", "Joined", "Prologue"}
 # ContentModels.cs: DialogueDef.PrologueSteps, PrologueDrills (GG-T2066).
-PROLOGUE_STEPS = {"Wake", "Drill", "Crawl", "Travel", "Tithe", "Bridge", "Camp", "Rematch", "Glint", "Waystone"}
+PROLOGUE_STEPS = {"Wake", "Drill", "Crawl", "Travel", "Tithe", "Bridge", "Clang", "Camp", "Rematch", "Glint", "Waystone", "Wakes"}
 CONDITIONS = {"FlagSet", "FlagNotSet", "HasItem", "GoldAtLeast", "PartyHas", "RosterHas", "RosterLacks", "NpcJoined",
               "QuestAvailable", "QuestActive", "QuestDone", "TrustAtLeast", "CohesionAtLeast"}
 EFFECTS = {"SetFlag", "ClearFlag", "GrantGold", "GrantItem", "RecruitHero", "JoinNpc", "JoinHero", "GrantXp",

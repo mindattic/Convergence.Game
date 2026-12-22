@@ -1,6 +1,6 @@
 dialogue prologue_bridge_barks
 title: Every blow clangs
-trigger: Prologue Bridge
+trigger: Prologue Clang
 speaker collector captain name='Tithe Collector' portrait=captain
 speaker barbarian barbarian
 speaker knight knight

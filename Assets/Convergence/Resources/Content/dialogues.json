@@ -5538,7 +5538,7 @@
   {
     "Id": "prologue_bridge_barks",
     "Title": "Every blow clangs",
-    "Trigger": { "Kind": "Prologue", "Id": "Bridge" },
+    "Trigger": { "Kind": "Prologue", "Id": "Clang" },
     "Speakers": [
       { "Id": "collector", "Class": "captain", "Name": "Tithe Collector", "Portrait": "captain" },
       { "Id": "barbarian", "Class": "barbarian" },
@@ -5647,7 +5647,7 @@
   {
     "Id": "prologue_stone_wakes",
     "Title": "The Stone Wakes",
-    "Trigger": { "Kind": "Prologue", "Id": "Waystone" },
+    "Trigger": { "Kind": "Prologue", "Id": "Wakes" },
     "Backdrop": "greenvalley",
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },

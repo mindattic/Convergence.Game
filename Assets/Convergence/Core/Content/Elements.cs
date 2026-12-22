@@ -338,9 +338,10 @@ namespace Convergence.Core.Content
                         if (!counters.Any(k => sold.ContainsKey(k) && mult[k] >= 1f))
                             p.Add($"{w} resists {x}: the Merchant sells nothing of {string.Join("/", counters)} that hurts it at full strength{Tag}");
                     }
-                    // 4. A plate (§13.5) stops Physical blows from the front: an element the Merchant sells goes around it.
-                    if (c.Plates.Count > 0 && !sold.Keys.Any(x => x != DamageType.Physical && mult[x] > t.HeavyResistance))
-                        p.Add($"{w} wears an armor plate and the Merchant sells no non-Physical consumable that gets past it{Tag}");
+                    // 4. A plate (§13.5) stops every blow on its side, spells too (BattleRunner.PlateAbsorbs, GG-T3749), so a foe needs
+                    // an open side or a wall that ordinary blows wear down; only sunder breaks an unyielding one.
+                    if (Enum.GetValues(typeof(PlateSide)).Cast<PlateSide>().All(side => c.Plates.Any(x => x.Side == side && x.Unyielding)))
+                        p.Add($"{w} wears an unyielding plate on every side, so nothing but sunder can hurt it{Tag}");
                     // 5. An element-gated ward: a buff the foe can raise that blocks most damage needs an element that breaks it.
                     foreach (var b in GatedWards(db, c))
                     {
