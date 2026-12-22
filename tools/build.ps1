@@ -136,6 +136,12 @@ if (-not $ApkOnly) {
 # After the private assets are in place: the audio signed off is the audio that ships.
 $isRelease = if ($Target -in "Android", "iOS") { -not $Dev } else { [bool]$Release }
 if ($isRelease) {
+    # GG-T3140: no shipped asset without a licence and source, and the Credits screen says so.
+    & python "$PSScriptRoot/credits.py" --check | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[Credits] release build refused: a shipped asset has no licence record, or the credits are stale (docs/ASSET_LICENCES.md)." -ForegroundColor Red
+        exit 1
+    }
     & python "$PSScriptRoot/signoff.py" check --product $Product | Out-Host
     if ($LASTEXITCODE -ne 0) {
         if (-not $AllowUnsigned) {

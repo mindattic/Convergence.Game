@@ -1,48 +1,65 @@
-CONVERGENCE: FALL OF SOMNOLITH
-A MindAttic game — design, code and direction by Ryan DeBraal.
+{title}
+A MindAttic game - design, code and direction by Ryan DeBraal.
 
 CHARACTER & WORLD ART
-Original illustrations created for Convergence: Fall of Somnolith (MindAttic).
+Original illustrations created for {title} (MindAttic).
 
 MUSIC
-"Teller of the Tales", "Minstrel Guild", "Crusade", "Heroic Age", "Heartbreaking"
+Original music by MindAttic.
+"Crusade", "Heartbreaking", "Heroic Age", "Minstrel Guild", "Teller of the Tales"
 Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
-Changes: loudness-normalized to -18 LUFS for in-game playback.
+Licensed under CC BY 4.0: http://creativecommons.org/licenses/by/4.0/
+Changes: Loudness-normalized to -18 LUFS for in-game playback.
 
 SOUND EFFECTS
 Original sounds synthesized for this game by MindAttic.
-Battle-flow sounds (turn, wave, boss, victory, defeat, wipe, critical hit, knockout, revive, pincer, focus mark) from
-"100 CC0 SFX", "100 CC0 SFX #2" and "80 CC0 RPG SFX" by rubberduck (opengameart.org) — CC0 1.0 (public domain
-dedication); trimmed, normalized and pitch-varied. Per-file list: tools/sfx_src/SOURCES.md.
-Spell, element and status sounds (casts, heals, power-ups, fire, ice, lightning, poison, water, arcane, holy,
-shadow, steam, sleep, debuffs) from Freesound sounds dedicated to the public domain under CC0 1.0 by qubodup, LilMati,
-colorsCrimsonTears, Qvantor and others (freesound.org); trimmed and normalized. Per-file list: tools/sfx_src/SOURCES.md.
-Weapon and creature hit sounds (slash, pierce, blunt, slam, claw, bite, sting, lash, projectile, magic) built from
-CC0 1.0 sounds by Kenney (Impact Sounds, RPG Audio), rubberduck, StarNinjas, artisticdude, Antum Deluge, fvcalderan,
-CoMiGo, Kronbits and lentikula, gathered by untamedpixels (opengameart.org); layered, trimmed and normalized.
-Per-file list: tools/sfx_src/hits_cc0_sources.md.
-Status sounds (a buff taking hold, a status running out) from Freesound sounds released under CC0 1.0 by
-Josethehedgehog, LilMati, Qvantor, SwitchDs, Sadiquecat and elfstonepress (freesound.org); trimmed and normalized.
-Per-file list: tools/sfx_src/SOURCES.md.
-Interface and road sounds from Kenney (kenney.nl) Interface Sounds, UI Audio, RPG Audio, Impact Sounds and Digital
-Audio packs - CC0 1.0; per-file list: tools/sfx_src/SOURCES.md.
+CC0 1.0 (public domain dedication), trimmed and loudness-normalized:
+"100 CC0 SFX #2" by rubberduck (opengameart.org)
+"100 CC0 SFX" by rubberduck (opengameart.org)
+"150 Combat Sound Effects" by untamedpixels (opengameart.org)
+"20 Sword Sound Effects (Attacks and Clashes)" by StarNinjas (opengameart.org)
+"50 RPG Sound Effects (RPG Audio)" by Kenney (opengameart.org)
+"75 CC0 breaking/falling/hit SFX" by rubberduck (opengameart.org)
+"80 CC0 creature SFX" by rubberduck (opengameart.org)
+"80 CC0 RPG SFX" by rubberduck (opengameart.org)
+"Crunchy Bite" by fvcalderan (opengameart.org)
+"Digital Audio" by Kenney (kenney.nl)
+"Impact Sounds" by Kenney (kenney.nl)
+"Interface Sounds" by Kenney (kenney.nl)
+"RPG Audio" by Kenney (kenney.nl)
+"RPG Sound Pack" by artisticdude (opengameart.org)
+"Swishes Sound Pack" by artisticdude (opengameart.org)
+"Thwack Sounds" by Antum Deluge (opengameart.org)
+"UI Audio" by Kenney (kenney.nl)
+"150 Combat Sound Effects" gathers sounds by CoMiGo, Kenney, Kronbits, lentikula.
+Freesound (freesound.org), CC0 1.0: Aleks41, AntumDeluge, Assetsmith, be_to1220, BMacZero, Breviceps, bxyorna, colorsCrimsonTears, danielpodlovics, doudar41, DustyWind, ecfike, egomassive, el_boss, elfstonepress, erkanozan, FireSail_Labs, igroglaz, IndyArts, InMotionAudio, j_p_higgins, joe93barlow, JoelAudio, Josethehedgehog, Julien_Matthey, KieranKeegan, kijjaz, LilMati, moogleoftheages, NearTheAtmoshphere, Nicolas4677, nomiqbomi, NovaSoundTechnology, pengo_au, punisherdan, qubodup, Qvantor, Relenzo2, renatalmar, rombart, Sadiquecat, SkySpeira, spookymodem, suntemple, SwitchDs, swordofkings128, SypherZent, The-Sacha-Rush, TRNGLE, wjl, wubitog, wwstudioswastaken, Za-Games.
+
+VISUAL EFFECTS
+Cast effects and props made for this game by MindAttic.
+Particle effects from asset packs licensed to MindAttic, reworked for this game.
 
 FONTS
-M PLUS Rounded 1c — SIL Open Font License 1.1
-Outfit — SIL Open Font License 1.1
-Cinzel — SIL Open Font License 1.1
-Noto Sans, Noto Sans Symbols 2 — SIL Open Font License 1.1
-
-Inspired by the pincer battles of Terra Battle and the timeline of Grandia II.
-Built with Unity.
+Cinzel - SIL Open Font License 1.1
+Inter - SIL Open Font License 1.1
+Lato - SIL Open Font License 1.1
+M PLUS Rounded 1c - SIL Open Font License 1.1
+Montserrat - SIL Open Font License 1.1
+Noto Sans - SIL Open Font License 1.1
+Noto Sans Symbols 2 - SIL Open Font License 1.1
+Outfit - SIL Open Font License 1.1
+Play - SIL Open Font License 1.1
+Roboto - SIL Open Font License 1.1
 
 ICONS
 Status, ability, item and interface icons are pixel-art renditions of silhouettes from game-icons.net
-(https://game-icons.net) by Lorc, Delapouite, Carl Olsen, Zeromancer, Skoll, sbed, darkzaitzev, faithtoken, Caro Asercion, Felbrigg
-and contributors, licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+(https://game-icons.net) by Carl Olsen, Caro Asercion, darkzaitzev, Delapouite, faithtoken, Felbrigg, Lorc, sbed, Skoll, Zeromancer,
+licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+
+THE SOMNOLITH
+3D model made for this game with Meshy (meshy.ai).
 
 MENU CURSOR
-"Hand cursor" by andreyin — CC0 1.0 (public domain dedication)
-https://opengameart.org/content/hand-cursor (opengameart.org/node/89568)
+"Hand cursor" by andreyin (opengameart.org/content/hand-cursor) - CC0 1.0
 
+Inspired by the pincer battles of Terra Battle and the timeline of Grandia II.
+Built with Unity.

@@ -127,6 +127,7 @@ There are two volume buses over a master. There is no Unity mixer.
    -16 LUFS, peak -1 dBTP.
 3. Sharing another cue's files needs a case in `Audio.Cue`.
 4. Sources go in `tools/sfx_src/` with their credit in `SOURCES.md`; only free or attribution sounds go in this repo.
+   Then `python tools/credits.py --write`: the Credits text is made from these records.
 5. A licensed library sound goes through `tools/sfx_import.py` into the private `MindAttic.Assets` repo. Builds copy it
    in with `tools/private-assets.ps1`. A file of the same name in this repo wins, so remove the placeholder.
 6. A typed hit: add the file name to the type's `Sfx` list in `attacktypes.json`.

@@ -35,8 +35,8 @@ namespace Convergence.App
             Ui.Para(CreditsText(), list);
         }
 
-        /// <summary>Resources/Credits.txt, or a one-line credit when it is missing.</summary>
-        private static string CreditsText() => Resources.Load<TextAsset>("Credits")?.text ?? $"{GameApp.CreditsTitle} by MindAttic";
+        /// <summary>Resources/Credits.txt (written by tools/credits.py, GG-T3140), or a one-line credit when it is missing.</summary>
+        private static string CreditsText() => Legal.TitledText("Credits") ?? $"{GameApp.CreditsTitle} by MindAttic";
 
         private void BuildRoll(VisualElement root)
         {

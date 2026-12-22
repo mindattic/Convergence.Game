@@ -17,8 +17,12 @@ namespace Convergence.App
         /// <summary>Resources path of the bundled third-party notices.</summary>
         public const string ThirdPartyNoticesResource = "Legal/ThirdPartyNotices";
 
-        public static string ThirdPartyNotices() =>
-            Resources.Load<TextAsset>(ThirdPartyNoticesResource)?.text ?? "Built with Unity.";
+        public static string ThirdPartyNotices() => TitledText(ThirdPartyNoticesResource) ?? "Built with Unity.";
+
+        /// <summary>A Resources text written once for both products (tools/credits.py): {title} is the running product's
+        /// full title. Null when the resource is missing.</summary>
+        public static string TitledText(string resource) =>
+            Resources.Load<TextAsset>(resource)?.text.Replace("{title}", GameApp.CreditsTitle);
 
         /// <summary>The version the player reports (version.txt via PlayerSettings) and this build's id: the first 8
         /// characters of <see cref="Application.buildGUID"/>, "editor" when run in the editor.</summary>

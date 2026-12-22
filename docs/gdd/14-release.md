@@ -113,6 +113,7 @@ both products. Images are in `docs/store/` (feature graphic and screenshots). Ca
 | Age ratings | `docs/legal/age-ratings.md` |
 | Review compliance and reviewer notes | `docs/release/ReviewCompliance.md` |
 | In-game third-party notices | `Resources/Legal/ThirdPartyNotices.txt` |
+| Licence and source of every shipped asset (`tools/credits.py` writes it with the Credits text; a release build stops on a missing record) | `docs/ASSET_LICENCES.md` |
 
 - The game links to `https://mindattic.github.io/Convergence.Game/legal/` (`Meta/StoreLinks.cs`).
   `tools/legal_pages.py` builds the page into `docs/design/legal-pages/`. The site does not publish it yet: the owner
