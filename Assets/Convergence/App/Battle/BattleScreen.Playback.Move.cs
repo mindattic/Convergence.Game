@@ -35,18 +35,48 @@ namespace Convergence.App
         private IEnumerator BurrowAnim(BurrowedEvent b)
         {
             if (!board.Units.TryGetValue(b.UnitId, out var v) || v.Dead) yield break;
+            App.Audio.Sfx("battle.slide", 0.9f, 0.5f); // GG-T3743: earth closing over it
+            board.Splat(b.At, Palette.Vfx.Rubble);
             yield return Tween.Fade(v.Root, 1, 0, Timing.Quick);
             v.Root.RemoveFromHierarchy();
             v.Dead = true;
         }
 
+        /// <summary>GG-T3743: burrowers bursting up; the TeleportedEvent that follows each puts its token back without the
+        /// teleport's chime.</summary>
+        private readonly HashSet<int> surfacing = new HashSet<int>();
+
+        /// <summary>GG-T3743: the ground breaks where a burrower comes up: rubble thrown out, a low rumble and a jolt (a softer
+        /// one when it was forced up).</summary>
+        private IEnumerator SurfaceAnim(SurfacedEvent e)
+        {
+            surfacing.Add(e.UnitId);
+            App.Audio.Sfx("battle.explosion", e.Forced ? 0.5f : 0.8f, 0.5f);
+            App.Audio.Sfx("battle.slide", 0.8f, 0.6f);
+            board.Splat(e.To, Palette.Vfx.Rubble);
+            Emit(StyleOf(DamageType.Physical), BoardView.CenterOf(e.To), e.Forced ? 0.5f : 0.8f, quiet: true);
+            if (!ReduceMotion) App.StartCoroutine(Tween.Shake(shake, e.Forced ? 4f : 9f, Timing.Quick));
+            yield break;
+        }
+
+        /// <summary>GG-T3743: a charge aimed at a hero who vanished swings to its new tile: the tile flares and a whoosh turns.</summary>
+        private IEnumerator ChargeReplannedAnim(ChargeReplannedEvent e)
+        {
+            App.Audio.Sfx("battle.whoosh", 0.7f, 1.2f);
+            board.Mark(e.TargetTile, Palette.Bad, 0.85f);
+            yield return Tween.Wait(Timing.Standard);
+            board.ClearMarks();
+        }
+
         private IEnumerator TeleportAnim(TeleportedEvent t)
         {
             if (!board.Units.TryGetValue(t.UnitId, out var v)) yield break;
-            App.Audio.Sfx("element.arcane");
+            bool surfaced = surfacing.Remove(t.UnitId);
+            if (!surfaced) App.Audio.Sfx("element.arcane");
             if (v.Dead) { board.UnitLayer.Add(v.Root); v.Dead = false; v.Root.style.opacity = 0; } // GG-T1159: a burrower coming back up
             else yield return Tween.Fade(v.Root, 1, 0, Timing.Quick);
             board.Place(v, t.To);
+            if (surfaced && !ReduceMotion) App.StartCoroutine(Tween.Pop(v.Root, 1.25f, Timing.Standard));
             yield return Tween.Fade(v.Root, 0, 1, Timing.Quick);
         }
 

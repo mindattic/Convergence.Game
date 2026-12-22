@@ -208,7 +208,10 @@ sound exists (`Resources/Audio/Sfx/<group>-<name>-00.ogg`).
 | AmplifierUsedEvent, EggHatchedEvent | `battle.crit` | shell crack |
 | SpellManaSpentEvent, siphon ManaGainedEvent, AbilityResolvedEvent | `battle.cast` + the ability's VFX cues | per-element casts |
 | TimelineAdvancedEvent | `battle.whoosh` (slot change), `battle.channel` (last seconds) | |
-| HastenedEvent | `battle.cast` (haste burst) | |
+| HastenedEvent | `battle.slide` high (GG-T3743) | |
+| BurrowedEvent | `battle.slide` low (GG-T3743) | earth closing over a body |
+| SurfacedEvent | `battle.explosion` and `battle.slide`, both low (GG-T3743) | the ground bursting open |
+| ChargeReplannedEvent | `battle.whoosh` (GG-T3743) | a heavy aim swinging round |
 | TempoChangedEvent | `battle.powerup` / `status.debuff` | |
 | TurnStartedEvent | `battle.turn` | |
 | TurnSkippedEvent | `status.sleep` asleep, else `ui.cancel` (GG-T465) | |

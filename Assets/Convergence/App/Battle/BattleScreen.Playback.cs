@@ -173,6 +173,8 @@ namespace Convergence.App
                 case RampagedEvent rp: return RampageAnim(rp); // GG-T898: the steam-train whistle
                 case SteppedEvent s: return StepAnim(s.UnitId, s.To, 0.16f, "battle.move");
                 case DisplacedEvent d: return StepAnim(d.UnitId, d.To, 0.14f, "battle.slide");
+                case SurfacedEvent sfe: return SurfaceAnim(sfe); // GG-T3743
+                case ChargeReplannedEvent crp: return ChargeReplannedAnim(crp); // GG-T3743
                 case BurrowedEvent bw: return BurrowAnim(bw); // GG-T1159: a burrowed unit's token goes under with it
                 case TeleportedEvent t: return TeleportAnim(t);
                 case VaultedEvent vt: return VaultAnim(vt); // GG-T868: the Lancer's Pole Vault arc

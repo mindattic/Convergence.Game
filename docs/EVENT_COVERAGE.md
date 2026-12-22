@@ -5,18 +5,14 @@ hand-edit. **Visual** is *effect* when the event draws or moves something on the
 just a banner or a floating word, and *none* when nothing appears. The cue of each sound and what a better one
 would be: [SFX.md](SFX.md).
 
-125 events. No sound: 4. No visual effect: 14. The events below that need neither are listed last.
+125 events. No sound: 0. No visual effect: 12. The events below that need neither are listed last.
 
 ## To fill: no sound
 
-- `ChargeReplannedEvent` (playback ignores it)
-- `HastenedEvent`
-- `BurrowedEvent`
-- `SurfacedEvent` (playback ignores it)
+None.
 
 ## To fill: no visual effect
 
-- `ChargeReplannedEvent`: nothing shown (playback ignores it)
 - `TurnSkippedEvent`: words only
 - `CastCancelledEvent`: words only
 - `TriggeredEvent`: words only
@@ -24,7 +20,6 @@ would be: [SFX.md](SFX.md).
 - `ArmorBrokenEvent`: words only
 - `WeaponShatteredEvent`: words only
 - `RegionFlagEvent`: nothing shown
-- `SurfacedEvent`: nothing shown (playback ignores it)
 - `ComboEndedEvent`: words only
 - `TameFailedEvent`: words only
 - `BondGrewEvent`: words only
@@ -47,7 +42,7 @@ would be: [SFX.md](SFX.md).
 | `VaultedEvent` | `battle.dash`, `battle.whoosh` | effect |
 | `VanishedEvent` | `battle.whoosh` | effect |
 | `ReappearedEvent` | (through its effect) | effect |
-| `ChargeReplannedEvent` | none | none |
+| `ChargeReplannedEvent` | `battle.whoosh` | effect |
 | `PincerFormedEvent` | `battle.pincer` | effect |
 | `PincerPhaseEvent` | (through its effect) | effect |
 | `RespiteEvent` | `battle.whoosh` | effect |
@@ -60,7 +55,7 @@ would be: [SFX.md](SFX.md).
 | `LootEvent` | `ui.buy` | effect |
 | `TimelineAdvancedEvent` | none | effect |
 | `PushedBackEvent` | `battle.slide` | effect |
-| `HastenedEvent` | none | effect |
+| `HastenedEvent` | `battle.slide` | effect |
 | `TempoChangedEvent` | `battle.powerup`, `status.debuff` | effect |
 | `TurnStartedEvent` | `battle.turn` | effect |
 | `TurnSkippedEvent` | `status.sleep`, `ui.cancel` | words only |
@@ -134,8 +129,8 @@ would be: [SFX.md](SFX.md).
 | `FellEvent` | `battle.dash`, `battle.shatter`, `battle.slide` | effect |
 | `BrokeThroughEvent` | `battle.explosion`, `battle.shatter` | effect |
 | `SquishedEvent` | `battle.slide`, `battle.squish` | effect |
-| `BurrowedEvent` | none | effect |
-| `SurfacedEvent` | none | none |
+| `BurrowedEvent` | `battle.slide` | effect |
+| `SurfacedEvent` | `battle.explosion`, `battle.slide` | effect |
 | `HazardLandedEvent` | `battle.explosion`, `battle.shatter` | effect |
 | `ShardTelegraphedEvent` | `battle.channel` | effect |
 | `ShardLandedEvent` | `battle.explosion`, `battle.shatter`, `battle.whoosh` | effect |

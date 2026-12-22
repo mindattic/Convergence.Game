@@ -228,6 +228,7 @@ namespace Convergence.App
 
         private IEnumerator HastenAnim(HastenedEvent h)
         {
+            App.Audio.Sfx("battle.slide", 0.7f, 1.5f); // GG-T3743: the stagger's slide, turned upward
             if (timelineIconViews.ContainsKey(h.EntryId))
                 App.StartCoroutine(GlideOne(h.EntryId, h.FromU, h.ToU, 0.3f));
             yield return FloatText(h.UnitId, CombatTextKind.Buff, UiText.Get("callout/haste"), 0.2f);
