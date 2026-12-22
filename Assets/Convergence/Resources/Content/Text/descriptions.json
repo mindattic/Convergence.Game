@@ -6471,7 +6471,7 @@
       ],
       "speakers": [],
       "payload": {
-        "short": "Enchanted robes that hold a little Aura. A wounded wearer draws on it as each battle starts, and heals 50% of max {Life}."
+        "short": "Enchanted robes that hold a little Aura. A wounded wearer draws on it as each battle starts, and heals 20% of max {Life}."
       }
     },
     "item:eq_armor_mage_plus1": {
@@ -6561,7 +6561,7 @@
       ],
       "speakers": [],
       "payload": {
-        "short": "Master's vestments humming with stored Aura. A wounded wearer draws on it as each battle starts, and heals 75% of max {Life}."
+        "short": "Master's vestments humming with stored Aura. A wounded wearer draws on it as each battle starts, and heals 30% of max {Life}."
       }
     },
     "item:eq_axe_hellforged": {

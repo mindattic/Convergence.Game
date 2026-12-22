@@ -345,7 +345,7 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 
 ### Mage Robes `eq_armor_mage`
 
-> Enchanted robes that hold a little Aura. A wounded wearer draws on it as each battle starts, and heals 50% of max Life.
+> Enchanted robes that hold a little Aura. A wounded wearer draws on it as each battle starts, and heals 20% of max Life.
 
 - **Kind:** Uncommon, light armor
 - **Durability:** 120
@@ -365,7 +365,7 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 
 ### Wizard Robe `eq_armor_wizard`
 
-> Master's vestments humming with stored Aura. A wounded wearer draws on it as each battle starts, and heals 75% of max Life.
+> Master's vestments humming with stored Aura. A wounded wearer draws on it as each battle starts, and heals 30% of max Life.
 
 - **Kind:** Rare, light armor
 - **Durability:** 120
