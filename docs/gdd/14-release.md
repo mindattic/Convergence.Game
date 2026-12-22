@@ -213,7 +213,7 @@ Only the owner can do these. In order:
 | 6 | Finish the music, sound effect library and missing art | GG-T462, GG-T463, GG-T492 | the assets to sign off |
 | 7 | Approve and publish the story text in Prose | GG-T1520 | final words in the build |
 | 8 | Sign off every asset | GG-T3700 | every release build |
-| 9 | Create both Play apps (Fall of Somnolith first) and make the first internal upload, accepting Play App Signing | GG-T1526 | app signing keys, listing, testers |
+| 9 | Create both Play apps (Fall of Somnolith first, as **Paid**; the Prologue as **Free**; Play never lets a free app become paid) and make the first internal upload, accepting Play App Signing | GG-T1526 | app signing keys, listing, testers |
 | 10 | Create the Play API service account | GG-T1528 | scripted upload |
 | 11 | Set up one Play Games Services project for both apps and send an agent its application id | GG-T1115 | cloud save wiring |
 | 12 | Fill App content declarations and enter the store listing for each app | GG-T1529, GG-T1530 | review and testing tracks |
