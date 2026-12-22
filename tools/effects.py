@@ -32,7 +32,7 @@ ROOT = harness.ROOT
 CONTENT = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content")
 OUT = os.path.join(ROOT, "artifacts", "effects")
 HASHES = os.path.join(OUT, "hashes.json")
-DEPLOYED = r"R:\Apps\Convergence.Game\Convergence.Game.exe"
+DEPLOYED = r"R:\Apps\Convergence.Game\Convergence.exe"
 # What every effect is drawn with: a change here makes every film stale.
 DRAWN_BY = [os.path.join(ROOT, "Assets", "Convergence", p) for p in (
     "App/Battle/Cinematic/CastFx.cs", "App/Battle/Cinematic/CastProps.cs", "App/Battle/Cinematic/CastProps.More.cs",
