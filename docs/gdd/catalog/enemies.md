@@ -60,7 +60,7 @@ A massive, iron-skinned hulk wound round and round with anchor chain, its feet l
 
 ### Arkgrave Naga `arkgravenaga`
 
-> Segmented coiler: 5 armored body segments trail it and block the way; a blow on any of them lands for a quarter while its tail lives, so cut it down from the end.
+> Coiler with 5 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. It waits for you to come near, its blows can Poison, and struck up close it may counter. Weak to Lightning. At half HP its next turn comes sooner.
 
 A serpent-woman whose coils run on and on behind her, every scale crusted with bog-iron.
 
@@ -88,7 +88,7 @@ A serpent-woman whose coils run on and on behind her, every scale crusted with b
 
 ### Ashfell Tyrant `ashfelltyrant`
 
-> Huge mauler: fills four tiles, can't be slid past; pincer it along a whole side.
+> Fills four tiles and can't be slid past: pincer it along a whole side. Charges a Fireball: Stagger it, or stand beside it and it can't start. Heals on every blow (Lifesteal), and can't be Burned. At half HP its next turn comes sooner.
 
 A demon king grown vast in the ash of the Shadow, horns scraping the smoke, filling four tiles where it stands.
 
@@ -118,7 +118,7 @@ A demon king grown vast in the ash of the Shadow, horns scraping the smoke, fill
 
 ### Badger `badger00`
 
-> Stubborn game. Holds its ground and bites back.
+> Stubborn game. Guards a companion of another kind, or comes straight at you if it has none: pincer the two together.
 
 A stocky badger with a striped face and a low snarl.
 
@@ -131,7 +131,7 @@ A stocky badger with a striped face and a low snarl.
 
 ### Honey Badger `badger01`
 
-> Stubborn game. Holds its ground and bites back.
+> Stubborn game. Guards a companion of another kind, or comes straight at you if it has none: pincer the two together.
 
 A honey badger that fears nothing at all.
 
@@ -144,7 +144,7 @@ A honey badger that fears nothing at all.
 
 ### Sett Matriarch `badger02`
 
-> Stubborn game. Holds its ground and bites back.
+> Stubborn game, bigger and faster than its kin. Guards a companion of another kind, or comes straight at you if it has none: pincer the two together.
 
 A huge old badger guarding her sett.
 
@@ -157,7 +157,7 @@ A huge old badger guarding her sett.
 
 ### Rock Badger `badger03`
 
-> Stubborn game. Holds its ground and bites back.
+> Stubborn game. Guards a companion of another kind, or comes straight at you if it has none: pincer the two together.
 
 A badger hunched on a rock, claws dug in, watching.
 
@@ -180,7 +180,7 @@ A badger hunched on a rock, claws dug in, watching.
 
 ### Bat `bat00`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Strikes any hero at random, heals on every blow (Lifesteal), then darts a tile away. Agile: it can dodge even a pincer, so keep closing on it; a Cheer! supporter helps you land. Its screech can Blind.
 
 A tan, big-eared bat on wide leathery wings, hooked thumbs spread, its fanged mouth gaping in a shriek.
 
@@ -192,7 +192,7 @@ A tan, big-eared bat on wide leathery wings, hooked thumbs spread, its fanged mo
 
 ### Bat `bat01`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Strikes any hero at random, heals on every blow (Lifesteal), then darts a tile away. Agile: it can dodge even a pincer, so keep closing on it; a Cheer! supporter helps you land. This one bites twice.
 
 A shaggy, sandy-furred bat with huge pink-lined ears and a wide fanged shriek, small clawed feet tucked under it.
 
@@ -204,7 +204,7 @@ A shaggy, sandy-furred bat with huge pink-lined ears and a wide fanged shriek, s
 
 ### Bat `bat02`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Strikes any hero at random, heals on every blow (Lifesteal), then darts a tile away. Agile: it can dodge even a pincer, so keep closing on it; a Cheer! supporter helps you land. This one bites twice, and its screech can Blind.
 
 A dark brown bat with a round head, glowing red eyes and a mouth of small sharp fangs under broad black wings.
 
@@ -250,7 +250,7 @@ A swollen, pale-blue drowned body, bloated twice its size and tight as a drum, d
 
 ### Boar `boar00`
 
-> Charging game. Goes straight for the nearest hero.
+> Charging game. Goes straight for the nearest hero and never backs off, even between two of yours: pincer it there. Slow to fell and hits hard.
 
 A bristling boar, head low, tusks first.
 
@@ -263,7 +263,7 @@ A bristling boar, head low, tusks first.
 
 ### Shaggy Boar `boar03`
 
-> Charging game. Goes straight for the nearest hero.
+> Charging game. Goes straight for the nearest hero and never backs off, even between two of yours: pincer it there. Slow to fell and hits hard.
 
 A shaggy pale boar with upturned tusks, rooting for a fight.
 
@@ -276,7 +276,7 @@ A shaggy pale boar with upturned tusks, rooting for a fight.
 
 ### Mud Boar `boar04`
 
-> Charging game. Goes straight for the nearest hero.
+> Charging game. Goes straight for the nearest hero and never backs off, even between two of yours: pincer it there. Slow to fell and hits hard.
 
 A spotted boar caked in wallow mud, charging head-down.
 
@@ -390,7 +390,7 @@ A heavy white-armoured trooper hunched under an enormous pack, its siege rifle b
 
 ### Capling `capling00`
 
-> Slow game. Shuffles, but bites when cornered.
+> Slow game. Shuffles every other turn, but its blows can put a hero to Sleep: wake them with a cleanse, and pincer it on its rest turn.
 
 A walking toadstool, red-capped and drowsy.
 
@@ -404,7 +404,7 @@ A walking toadstool, red-capped and drowsy.
 
 ### Inkcap `capling01`
 
-> Slow game. Shuffles, but bites when cornered.
+> Slow game. Shuffles every other turn, but its blows can put a hero to Sleep: wake them with a cleanse, and pincer it on its rest turn.
 
 A shaggy inkcap that drips black ink as it shuffles.
 
@@ -418,7 +418,7 @@ A shaggy inkcap that drips black ink as it shuffles.
 
 ### Meadow Capling `capling03`
 
-> Slow game. Shuffles, but bites when cornered.
+> Slow game. Shuffles every other turn, but its blows can put a hero to Sleep: wake them with a cleanse, and pincer it on its rest turn.
 
 A little red-capped capling hiding in the long grass.
 
@@ -432,7 +432,7 @@ A little red-capped capling hiding in the long grass.
 
 ### Ghost Cap `capling04`
 
-> Slow game. Shuffles, but bites when cornered.
+> Slow game. Shuffles every other turn, but its blows can put a hero to Sleep: wake them with a cleanse, and pincer it on its rest turn.
 
 A tall pale mushroom thing that drips as it walks.
 
@@ -454,7 +454,7 @@ A tall pale mushroom thing that drips as it walks.
 
 ### Captain `captain`
 
-> Flexible fighter. Converts openings into combo finishes. Plate guards its front only.
+> Charges Rally, Protection for every ally within 2 tiles: Stagger it, or stand beside him and he can't start. When an ally falls he turns Empowered. Plate guards his front only.
 
 A broad man in black plate and heavy pauldrons, his face hidden by a closed great helm, a white tabard crossed with red straps over a long dark skirt, a sword at his hip.
 
@@ -477,7 +477,7 @@ A broad man in black plate and heavy pauldrons, his face hidden by a closed grea
 
 ### Cathedral Colossus `cathedralcolossus`
 
-> Huge mauler: fills four tiles, can't be slid past; pincer it along a whole side. Plate walls three sides; its back is open.
+> Fills four tiles and can't be slid past: pincer it along a whole side. Plate walls three sides and its back is open; Sunder breaks a wall. Physical blows land at 70%, so bring an element. At half HP its next turn comes sooner.
 
 A ceramic knight raised to the height of a chapel, its glazed plates cracked with gold, four tiles wide.
 
@@ -512,7 +512,7 @@ A ceramic knight raised to the height of a chapel, its glazed plates cracked wit
 
 ### Ceramic Knight `ceramicknight00`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Guards the ally that matters most, behind plate on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be Poisoned. Lends Protection as a supporter.
 
 A slender knight of chipped white porcelain under a tattered white hooded cloak, a red glyph painted on its cape and a long sword hanging at its side.
 
@@ -527,7 +527,7 @@ A slender knight of chipped white porcelain under a tattered white hooded cloak,
 
 ### Ceramic Knight `ceramicknight01`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Guards the ally that matters most, behind plate on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be Poisoned. Lends Protection as a supporter.
 
 A porcelain knight whose white plates have cracked to show dark joints beneath, a red sigil glazed on its chest and red lines running down its legs.
 
@@ -542,7 +542,7 @@ A porcelain knight whose white plates have cracked to show dark joints beneath, 
 
 ### Ceramic Knight `ceramicknight02`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Guards the ally that matters most, behind plate on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be Poisoned. Lends Protection as a supporter.
 
 A porcelain knight hunched under a heavy white shawl, its plating pitted and chipped, the hem of its cloak stained red as if dipped in paint.
 
@@ -557,7 +557,7 @@ A porcelain knight hunched under a heavy white shawl, its plating pitted and chi
 
 ### Ceramic Knight `ceramicknight03`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Guards the ally that matters most, behind plate on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be Poisoned. Lends Protection as a supporter.
 
 A chipped white porcelain knight under a ragged hooded cape, red cords knotted across its chest and its plates spotted with small red marks.
 
@@ -572,7 +572,7 @@ A chipped white porcelain knight under a ragged hooded cape, red cords knotted a
 
 ### Ceramic Knight `ceramicknight04`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Guards the ally that matters most, behind plate on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be Poisoned. Lends Protection as a supporter.
 
 A heavier porcelain knight with broad white pauldrons and red rings glazed at every joint, its hood drawn low over a smooth, faceless helm.
 
@@ -587,7 +587,7 @@ A heavier porcelain knight with broad white pauldrons and red rings glazed at ev
 
 ### Ceramic Knight `ceramicknight05`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Guards the ally that matters most, behind plate on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be Poisoned. Lends Ward as a supporter.
 
 A porcelain knight muffled in a bundled white scarf, red numerals painted on its plates and a red-tipped sword held point down.
 
@@ -602,7 +602,7 @@ A porcelain knight muffled in a bundled white scarf, red numerals painted on its
 
 ### Ceramic Knight `ceramicknight06`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Guards the ally that matters most, behind plate on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be Poisoned. Lends Ward as a supporter.
 
 The most heavily plated of the porcelain knights, layer on layer of chipped white glaze, red cords hanging from its belt and a long blade held low.
 
@@ -747,7 +747,7 @@ A grey skull and crossed bones lying over a dark patch of ground, all that is le
 
 ### Coyote `coyote00`
 
-> Pack game. Hunts in numbers.
+> Pack game. Hunts shoulder to shoulder with its kin: one pincer can catch several.
 
 A lean coyote trotting the dunes' edge.
 
@@ -760,7 +760,7 @@ A lean coyote trotting the dunes' edge.
 
 ### Ash Coyote `coyote01`
 
-> Pack game. Hunts in numbers.
+> Pack game. Hunts shoulder to shoulder with its kin: one pincer can catch several.
 
 A gaunt coyote dusted grey with ash.
 
@@ -773,7 +773,7 @@ A gaunt coyote dusted grey with ash.
 
 ### Prowling Coyote `coyote03`
 
-> Pack game. Hunts in numbers.
+> Pack game. Hunts shoulder to shoulder with its kin: one pincer can catch several.
 
 A coyote slinking low along the ground, nose down.
 
@@ -786,7 +786,7 @@ A coyote slinking low along the ground, nose down.
 
 ### Scruff Coyote `coyote06`
 
-> Pack game. Hunts in numbers.
+> Pack game. Hunts shoulder to shoulder with its kin: one pincer can catch several.
 
 A scruffy grey coyote, all ribs and yellow eyes.
 
@@ -835,7 +835,7 @@ A hulking figure grown over with jagged red-and-white crystal, stone-heavy arms 
 
 ### Cyber Zombie `cyberzombie00`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Dives where it touches the most heroes and blows up when it falls, hurting every hero beside it: finish it from range, or keep the others clear. Its blows can Poison. Weak to Holy.
 
 A gaunt corpse rebuilt on a black mechanical frame, ribs of cable and steel, a skull-like face under a blown-back hood, a pale green scarf flapping and long metal claws for fingers.
 
@@ -850,7 +850,7 @@ A gaunt corpse rebuilt on a black mechanical frame, ribs of cable and steel, a s
 
 ### Cyber Zombie `cyberzombie01`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Dives where it touches the most heroes and blows up when it falls, hurting every hero beside it: finish it from range, or keep the others clear. Its blows can Poison. Weak to Holy.
 
 A hooded, emaciated thing of grey skin and black machine limbs, a pale shawl knotted at its throat, baggy green trousers and one bare white shin of bone.
 
@@ -865,7 +865,7 @@ A hooded, emaciated thing of grey skin and black machine limbs, a pale shawl kno
 
 ### Cyber Zombie `cyberzombie02`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Dives where it touches the most heroes and blows up when it falls, hurting every hero beside it: finish it from range, or keep the others clear. Its blows can Poison. Weak to Holy.
 
 A bare skull grinning over a green scarf, its body more machine than meat: black jointed limbs, exposed cable ribs and grasping metal claws.
 
@@ -880,7 +880,7 @@ A bare skull grinning over a green scarf, its body more machine than meat: black
 
 ### Cyber Zombie `cyberzombie03`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Dives where it touches the most heroes and blows up when it falls, hurting every hero beside it: finish it from range, or keep the others clear. Its blows can Poison. Weak to Holy.
 
 A lurching corpse under a wide pale-green shawl, a red cable trailing from its hip, its arms long black mechanisms ending in clawed hands.
 
@@ -895,7 +895,7 @@ A lurching corpse under a wide pale-green shawl, a red cable trailing from its h
 
 ### Cyber Zombie `cyberzombie04`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Dives where it touches the most heroes and blows up when it falls, hurting every hero beside it: finish it from range, or keep the others clear. Its blows can Poison. Weak to Holy.
 
 A dark-haired corpse with a skull face, red wires spilling from its open chest, a pale green shawl over black machine shoulders and long clawed fingers.
 
@@ -923,7 +923,7 @@ A dark-haired corpse with a skull face, red wires spilling from its open chest, 
 
 ### Cyclops `cyclops00`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Fills four tiles: pincer it along a whole side. Physical blows land at 70%, so bring an element. Below half HP it turns Empowered and its next turn comes sooner.
 
 A hulking, headless giant of grey-white flesh, its single eye set in the middle of its chest inside a ring of teeth, red flecks on its hide and arms that drag the ground.
 
@@ -941,7 +941,7 @@ A hulking, headless giant of grey-white flesh, its single eye set in the middle 
 
 ### Cyclops `cyclops01`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges the nearest hero and never backs off, even between two of yours: pincer it there. Physical blows land at 70%, so bring an element. A hit that drops it below half HP leaves it Empowered; Blind it or finish it.
 
 A grey-white giant bent under its own weight, one great red-irised eye staring from its chest, thin red cracks spreading out around it.
 
@@ -953,7 +953,7 @@ A grey-white giant bent under its own weight, one great red-irised eye staring f
 
 ### Cyclops `cyclops02`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges the nearest hero and never backs off, even between two of yours: pincer it there. Physical blows land at 70%, so bring an element. A hit that drops it below half HP leaves it Empowered; Blind it or finish it.
 
 A massive giant with a small red eye in its chest and more red-ringed eyes opening across its shoulders, its grey hide lumped with muscle.
 
@@ -965,7 +965,7 @@ A massive giant with a small red eye in its chest and more red-ringed eyes openi
 
 ### Cyclops `cyclops03`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges the nearest hero and never backs off, even between two of yours: pincer it there. Physical blows land at 70%, so bring an element. Backing a pincer, its stomp pushes back your turn.
 
 A crouching white giant with a wide red eye in its chest and a scatter of smaller red eyes across its shoulders, its knuckles glowing faintly where they touch the ground.
 
@@ -977,7 +977,7 @@ A crouching white giant with a wide red eye in its chest and a scatter of smalle
 
 ### Cyclops `cyclops04`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges the nearest hero and never backs off, even between two of yours: pincer it there. Physical blows land at 70%, so bring an element. Backing a pincer, its stomp pushes back your turn.
 
 A grey-white giant with a single bulging red eye in its chest and arms long enough to knuckle-walk, its hide creased like poured wax.
 
@@ -989,7 +989,7 @@ A grey-white giant with a single bulging red eye in its chest and arms long enou
 
 ### Cyclops `cyclops06`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges the nearest hero and never backs off, even between two of yours: pincer it there. Physical blows land at 70%, so bring an element. Backing a pincer, its stomp pushes back your turn.
 
 A giant covered in eyes, red rings opening all over its back and shoulders, a grin of teeth under the great eye in its chest.
 
@@ -1009,7 +1009,7 @@ A giant covered in eyes, red rings opening all over its back and shoulders, a gr
 
 ### Demon Lord `demonlord`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges a Fireball from behind its allies: Stagger it, or stand beside it and it can't start one. Heals on every blow (Lifesteal). Can't be Burned.
 
 A towering horned demon armoured in black and crimson spines, a pale beast-face snarling from its chest, its hands ending in long hooked claws.
 
@@ -1077,7 +1077,7 @@ A lean, dark-furred hunter low to the ground, almost invisible in shadow but for
 
 ### Elk `elk00`
 
-> Stubborn game. Holds its ground and bites back.
+> Heavyset game. Slow to fell and hits hard, and guards a companion of another kind if it has one: pincer the two together.
 
 A bull elk, snow on its back and breath like smoke.
 
@@ -1090,7 +1090,7 @@ A bull elk, snow on its back and breath like smoke.
 
 ### Snow Elk `elk01`
 
-> Stubborn game. Holds its ground and bites back.
+> Heavyset game. Slow to fell and hits hard, and guards a companion of another kind if it has one: pincer the two together.
 
 A cow elk wading through the drifts.
 
@@ -1103,7 +1103,7 @@ A cow elk wading through the drifts.
 
 ### Bugling Elk `elk03`
 
-> Stubborn game. Holds its ground and bites back.
+> Heavyset game. Slow to fell and hits hard, and guards a companion of another kind if it has one: pincer the two together.
 
 A bull elk with its head thrown back, bugling a challenge.
 
@@ -1147,7 +1147,7 @@ A heavyset bruiser in a quilted street jacket, iron-shod boots and padded fists,
 
 ### Flying Monkey `flyingmonkey`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Strikes any hero at random, then darts a tile away; its blows can Blind. Agile: each blow it dodges leaves it Blurred and harder to hit. Bring a Cheer! supporter, and cleanse the Blind.
 
 A shaggy black ape on huge black bat wings, crouched on long-clawed hands, its fanged face twisted in a snarl.
 
@@ -1171,7 +1171,7 @@ A shaggy black ape on huge black bat wings, crouched on long-clawed hands, its f
 
 ### Fox `fox00`
 
-> Sly game. Circles to strike the weak.
+> Sly game. Won't step beside two heroes if it can help it: close from both sides in one drag.
 
 A red fox with a sly look over its shoulder.
 
@@ -1184,7 +1184,7 @@ A red fox with a sly look over its shoulder.
 
 ### Silver Fox `fox01`
 
-> Sly game. Circles to strike the weak.
+> Sly game. Won't step beside two heroes if it can help it: close from both sides in one drag.
 
 A silver fox, frost-tipped and cunning.
 
@@ -1197,7 +1197,7 @@ A silver fox, frost-tipped and cunning.
 
 ### Old Vixen `fox02`
 
-> Sly game. Circles to strike the weak.
+> Sly game, bigger and faster than the rest. Won't step beside two heroes if it can help it: close from both sides in one drag.
 
 A grizzled old vixen who has outfoxed every trap.
 
@@ -1210,7 +1210,7 @@ A grizzled old vixen who has outfoxed every trap.
 
 ### Shadow Fox `fox05`
 
-> Sly game. Circles to strike the weak.
+> Sly game. Won't step beside two heroes if it can help it: close from both sides in one drag.
 
 A smoke-and-ink fox with a sweeping tail and a sly grin.
 
@@ -1234,7 +1234,7 @@ A smoke-and-ink fox with a sweeping tail and a sly grin.
 
 ### Frog `frog00`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Leaps over whoever stands in its way. Its blows can Poison, and so can touching its skin: strike it from range, or bring an Antidote. Weak to Lightning. Backing a pincer, it can Poison too.
 
 A squat, warty olive-green frog with a mossy back, a pale belly and one gold eye, built like a boulder.
 
@@ -1248,7 +1248,7 @@ A squat, warty olive-green frog with a mossy back, a pale belly and one gold eye
 
 ### Frog `frog01`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Leaps over whoever stands in its way. Its blows can Poison, and so can touching its skin: strike it from range, or bring an Antidote. Weak to Lightning. Backing a pincer, its tongue pushes back your turn.
 
 A lanky lime-green frog with white spots, standing almost upright, a frill of pink at its waist and long pink-tipped fingers.
 
@@ -1262,7 +1262,7 @@ A lanky lime-green frog with white spots, standing almost upright, a frill of pi
 
 ### Frog `frog02`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Leaps over whoever stands in its way. Its blows can Poison, and so can touching its skin: strike it from range, or bring an Antidote. Weak to Lightning. Backing a pincer, it can Poison too.
 
 A lime-green frog splotched with pink and magenta, a wide pink mouth and long clawed limbs splayed out to spring.
 
@@ -1276,7 +1276,7 @@ A lime-green frog splotched with pink and magenta, a wide pink mouth and long cl
 
 ### Frog `frog03`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Leaps over whoever stands in its way. Its blows can Poison, and so can touching its skin: strike it from range, or bring an Antidote. Weak to Lightning. Backing a pincer, its tongue pushes back your turn.
 
 A bright green frog with pink spots and a strange cross-shaped pupil in its yellow eye, its long arms flung wide.
 
@@ -1304,7 +1304,7 @@ A bright green frog with pink spots and a strange cross-shaped pupil in its yell
 
 ### Ganger `ganger00`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Runs with its gang after your frailest hero, and its blows can Blind. Each ally that falls leaves it Empowered. Taunt or screen the soft hero, and catch several in one pincer. Throws sand as a supporter: another chance to Blind.
 
 A bald, teal-skinned ganger behind a metal face mask, in an orange-red puffer hoodie and baggy dark trousers strapped in red, a mechanical forearm and katanas slung at both hips.
 
@@ -1318,7 +1318,7 @@ A bald, teal-skinned ganger behind a metal face mask, in an orange-red puffer ho
 
 ### Ganger `ganger01`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Runs with its gang after your frailest hero, and its blows can Blind. Each ally that falls leaves it Empowered. Taunt or screen the soft hero, and catch several in one pincer. Lends Crit as a supporter.
 
 A ganger in a black layered jacket with a red-lined hood, a black cap and respirator hiding the face, hands in pockets and red-laced boots.
 
@@ -1332,7 +1332,7 @@ A ganger in a black layered jacket with a red-lined hood, a black cap and respir
 
 ### Ganger `ganger02`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Runs with its gang after your frailest hero, and its blows can Blind. Each ally that falls leaves it Empowered. Taunt or screen the soft hero, and catch several in one pincer. Throws sand as a supporter: another chance to Blind.
 
 A ganger in an orange hood under a grey-teal jacket, black face mask, brown cargo trousers and a belt of straps and buckles.
 
@@ -1346,7 +1346,7 @@ A ganger in an orange hood under a grey-teal jacket, black face mask, brown carg
 
 ### Ganger `ganger03`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Runs with its gang after your frailest hero, and its blows can Blind. Each ally that falls leaves it Empowered. Taunt or screen the soft hero, and catch several in one pincer. Lends Crit as a supporter.
 
 A masked ganger in an oversized orange-red hoodie, dark trousers tied with red cord, two katanas crossed at the hips and red sneakers.
 
@@ -1360,7 +1360,7 @@ A masked ganger in an oversized orange-red hoodie, dark trousers tied with red c
 
 ### Ganger `ganger04`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Runs with its gang after your frailest hero, and its blows can Blind. Each ally that falls leaves it Empowered. Taunt or screen the soft hero, and catch several in one pincer. Throws sand as a supporter: another chance to Blind.
 
 A teal-skinned ganger in a long orange-red coat, a metal mask over the face and a katana held low, red sneakers planted wide.
 
@@ -1374,7 +1374,7 @@ A teal-skinned ganger in a long orange-red coat, a metal mask over the face and 
 
 ### Ganger `ganger05`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Runs with its gang after your frailest hero, and its blows can Blind. Each ally that falls leaves it Empowered. Taunt or screen the soft hero, and catch several in one pincer. Lends Crit as a supporter.
 
 A ganger in a black cape-jacket with a red-lined hood, cap and respirator, red gloves and red straps hanging loose.
 
@@ -1388,7 +1388,7 @@ A ganger in a black cape-jacket with a red-lined hood, cap and respirator, red g
 
 ### Ganger `ganger06`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Runs with its gang after your frailest hero, and its blows can Blind. Each ally that falls leaves it Empowered. Taunt or screen the soft hero, and catch several in one pincer. Throws sand as a supporter: another chance to Blind.
 
 A ganger in a black hooded coat lined in red, face hidden behind a black mask, walking with heavy boots and a slouch.
 
@@ -1410,7 +1410,7 @@ A ganger in a black hooded coat lined in red, face hidden behind a black mask, w
 
 ### Ghost `ghost`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Every second turn it blinks beside a hero, unless one already stands next to it; its blows often Slow. Physical blows land at 80%, Holy ones hit harder. Pincer it where it lands.
 
 A girl dressed all in white: an oversized white hoodie with the hood up, white hair, white jeans and chunky white sneakers, a pale blue backpack on one shoulder.
 
@@ -1432,7 +1432,7 @@ A girl dressed all in white: an oversized white hoodie with the hood up, white h
 
 ### Gloom Mender `gloommender`
 
-> Unseen healer. Mends its allies from out of sight. Plate guards its front only.
+> Stays at the side of its most wounded ally and lends Protection when it backs a pincer. Answers a blow struck beside it with a Counterstrike. Plate guards its front only: come at its sides.
 
 A stooped, veiled figure in grey rags, hands glowing faintly with a cold light that never reaches its face.
 
@@ -1454,7 +1454,7 @@ A stooped, veiled figure in grey rags, hands glowing faintly with a cold light t
 
 ### Goblin Thug `goblinthug00`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Keeps its distance and drops caltrops beside it: route around them, or clear them with a Disarm Kit. Its blows can Blind. Stand next to it and it lays no more.
 
 A hunched green goblin with long pointed ears and a sly grin, swamped in an olive hoodie and baggy brown trousers, sandals on its big feet.
 
@@ -1495,7 +1495,7 @@ A rounded grey headstone carved with a cross, cracked down one side, grass growi
 
 ### Great Sand Maw `greatsandmaw`
 
-> Segmented coiler: 6 armored body segments trail it and block the way; a blow on any of them lands for a quarter while its tail lives, so cut it down from the end.
+> Coiler with 6 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. Every third turn it bursts up beside a hero, unless one stands next to it. Frost clears its quicksand. Below half HP it hits 35% harder.
 
 A desert worm long enough to wall off a road, a ring of teeth at its head and plated rings down its length.
 
@@ -1521,7 +1521,7 @@ A desert worm long enough to wall off a road, a ring of teeth at its head and pl
 
 ### Greymane `greymane`
 
-> Huge mauler: fills four tiles, can't be slid past; pincer it along a whole side.
+> Fills four tiles and can't be slid past: pincer it along a whole side. Hunts the weakest hero and heals on every blow (Lifesteal). Below half HP it hits 35% harder and its next turn comes sooner: burst it from there.
 
 A wolf-headed brute grown as big as a cart, its grey mane matted with moor-mud, wide enough to fill four tiles at once.
 
@@ -1552,7 +1552,7 @@ A wolf-headed brute grown as big as a cart, its grey mane matted with moor-mud, 
 
 ### Grouse `grouse00`
 
-> Skittish game. Bolts from any hero who comes near.
+> Skittish game. Always runs and never comes to you: trap it between two heroes, or hit it from range. Frail.
 
 A plump moor grouse that bursts up underfoot.
 
@@ -1565,7 +1565,7 @@ A plump moor grouse that bursts up underfoot.
 
 ### Ptarmigan `grouse01`
 
-> Skittish game. Bolts from any hero who comes near.
+> Skittish game. Always runs and never comes to you: trap it between two heroes, or hit it from range. Frail.
 
 A ptarmigan, half white for the coming snow.
 
@@ -1578,7 +1578,7 @@ A ptarmigan, half white for the coming snow.
 
 ### Grey Grouse `grouse03`
 
-> Skittish game. Bolts from any hero who comes near.
+> Skittish game. Always runs and never comes to you: trap it between two heroes, or hit it from range. Frail.
 
 A grey grouse that bursts up in a clatter of wings.
 
@@ -1591,7 +1591,7 @@ A grey grouse that bursts up in a clatter of wings.
 
 ### Crested Ptarmigan `grouse04`
 
-> Skittish game. Bolts from any hero who comes near.
+> Skittish game. Always runs and never comes to you: trap it between two heroes, or hit it from range. Frail.
 
 A fat white ptarmigan with a crest, puffed against the cold.
 
@@ -1615,7 +1615,7 @@ A fat white ptarmigan with a crest, puffed against the cold.
 
 ### Hag `hag00`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges a Poison Cloud on a 3×3 and leaves Poison on the ground near her: spread out, or stand beside her to stop both. Striking her up close can Blind. Fire or Holy clears the cloud she leaves. Shoots the weakest hero from up to 3 tiles.
 
 A stooped figure in a dark blue hooded shroud that trails off into dripping water, matted grey-black hair, a skull face with red eyes and long clawed fingers.
 
@@ -1629,7 +1629,7 @@ A stooped figure in a dark blue hooded shroud that trails off into dripping wate
 
 ### Hag `hag01`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges a Poison Cloud on a 3×3 and leaves Poison on the ground near her: spread out, or stand beside her to stop both. Striking her up close can Blind. Fire or Holy clears the cloud she leaves. Shoots the weakest hero from up to 3 tiles.
 
 A hag in a red-spotted blue robe, hood pulled forward over wide staring eyes and a fixed grin of teeth, long hair hanging like weed.
 
@@ -1643,7 +1643,7 @@ A hag in a red-spotted blue robe, hood pulled forward over wide staring eyes and
 
 ### Hag `hag02`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges a Poison Cloud on a 3×3 and leaves Poison on the ground near her: spread out, or stand beside her to stop both. Striking her up close can Blind. Fire or Holy clears the cloud she leaves. She can't shoot, so she only keeps away.
 
 A hag bent nearly double in a dark blue robe flecked with red, a skull face under the hood and one forearm bound in black wrappings, claws curling out of it.
 
@@ -1657,7 +1657,7 @@ A hag bent nearly double in a dark blue robe flecked with red, a skull face unde
 
 ### Hag `hag03`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges a Poison Cloud on a 3×3 and leaves Poison on the ground near her: spread out, or stand beside her to stop both. Striking her up close can Blind. Fire or Holy clears the cloud she leaves. She can't shoot, so she only keeps away.
 
 A hag in a dark blue hood trimmed with red, wrapped forearms ending in hooked claws, her hair and rags trailing into the mud.
 
@@ -1694,7 +1694,7 @@ A girl with huge black-violet feathered wings, curly purple hair, a black hoodie
 
 ### Harpy Shrieker `harpy02`
 
-> Charges a Gale Shriek that blows heroes apart and breaks your pincer lines. Stagger the charge or keep the party spread out. Hastens the harpy it backs as a Supporter.
+> Charges a Gale Shriek that drags its target, and every hero beside them, up to 2 tiles toward it and out of your pincer lines. Stagger the charge or keep the party spread out. Hastens the ally it backs as a Supporter.
 
 A purple-haired girl in a black hood and a neon-green fur collar, violet-and-black wings spread wide, bandaged knees and enormous neon sneakers.
 
@@ -1729,7 +1729,7 @@ A girl in a lime-green beanie with long teal hair, a pink-violet jacket and blac
 
 ### Heartwood Colossus `heartwoodcolossus`
 
-> Huge mauler: fills four tiles, can't be slid past; pincer it along a whole side.
+> Fills four tiles and can't be slid past: pincer it along a whole side. Every blow that lands Roots a hero, and it heals 6% of its HP each turn: cleanse the Root, burn it, and strike on its rest turns. At half HP its next turn comes sooner.
 
 A walking oak gone huge, roots for feet and a trunk four tiles wide, sap glowing amber in its cracks.
 
@@ -1897,7 +1897,7 @@ A bull-man with goggles pushed down over his eyes, a white jacket with a grey ho
 
 ### Hoarfrost Skelepede `hoarfrostpede`
 
-> Segmented coiler: 6 armored body segments trail it and block the way; a blow on any of them lands for a quarter while its tail lives, so cut it down from the end.
+> Coiler with 6 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. Half its blows Poison: bring an Antidote. Weak to Fire and Holy. It falls into a bone pile: break the pile, or it rises again.
 
 A frozen bone-centipede, its segments locked in ice, coiling through the cave as a moving wall.
 
@@ -1926,7 +1926,7 @@ A frozen bone-centipede, its segments locked in ice, coiling through the cave as
 
 ### Hold Marksman `holdmarksman`
 
-> Patient striker. Fires over the walls with a piercing shot. Plate guards its front only.
+> Shoots your frailest hero down a straight line from up to 3 tiles; any body in the line stops the shot. Close in and pincer its sides, since plate guards its front only. Leaves a barricade where it falls.
 
 A lean hold sharpshooter in a green hood and quilted coat, a long crossbow braced on one arm and a quiver of bolts at the hip.
 
@@ -1949,7 +1949,7 @@ A lean hold sharpshooter in a green hood and quilted coat, a long crossbow brace
 
 ### Hold Ram `holdram`
 
-> Heavy bruiser. Smashes barricades and deals knockdown. Plate guards its front only.
+> Charges a battering blow that knocks a hero back a tile and smashes every barricade near it: Stagger it, or stand beside it and it can't start. It counters blows struck beside it. Plate guards its front only.
 
 A huge hold bruiser in padded leather and a dented iron helm, shoulders wrapped in green cloth, built like the door he is about to go through.
 
@@ -2018,7 +2018,7 @@ A wiry figure in a rope-belted coat, a coil of line over one shoulder and an iro
 
 ### Ice Mauler `icemauler`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges Ice at the hero who has hurt it most: Stagger it, or stand beside it and it can't start. Its blows can Freeze, and struck up close it may answer with a Pushback. Weak to Fire.
 
 A four-legged frost beast bristling with spikes of blue ice, its pale scaled hide steaming cold and its broad maw full of fangs.
 
@@ -2183,7 +2183,7 @@ A horned skull in a vast hooded robe of dark violet, bony arms crossed on its ch
 
 ### Lurker `lurker00`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Lies in wait until a hero comes within 2 tiles, then hunts the weakest. Its blows can Poison. Agile: it can dodge even a pincer and counters when it does. Bring a Cheer! supporter and an Antidote.
 
 A hulking lizard-like crawler with a teal plated back crested with red-orange fins, a red underside, spindly dark legs and a long tail.
 
@@ -2197,7 +2197,7 @@ A hulking lizard-like crawler with a teal plated back crested with red-orange fi
 
 ### Lurker `lurker01`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Lies in wait until a hero comes within 2 tiles, then hunts the weakest. Its blows can Poison. Agile: it can dodge even a pincer and counters when it does. Bring a Cheer! supporter and an Antidote.
 
 A teal-scaled crawler with orange-spotted fins down its back, a dripping fanged jaw and a belly of red ribbed scales.
 
@@ -2211,7 +2211,7 @@ A teal-scaled crawler with orange-spotted fins down its back, a dripping fanged 
 
 ### Lurker `lurker02`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Lies in wait until a hero comes within 2 tiles, then hunts the weakest. Its blows can Poison. Agile: it can dodge even a pincer and counters when it does. Bring a Cheer! supporter and an Antidote.
 
 A teal-and-cream mottled crawler with ragged pale patches on its flanks, red fins along its spine and a ribbed red belly.
 
@@ -2233,7 +2233,7 @@ A teal-and-cream mottled crawler with ragged pale patches on its flanks, red fin
 
 ### Mannequin `mannequin`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Never moves, and answers every blow struck beside it with a Counterstrike: hit it from range, or pincer it and take the hits. As a supporter it rushes the attacker's next turn.
 
 A smooth, featureless white figure, blank-faced and jointed like a dressmaker's form, standing perfectly still.
 
@@ -2255,7 +2255,7 @@ A smooth, featureless white figure, blank-faced and jointed like a dressmaker's 
 
 ### Marsh Shambler `marshshambler00`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Moves every other turn and leaves mire that Slows; frost clears it. Physical blows land at 70%, so bring an element, and pincer it on its rest turn. Can't be Poisoned.
 
 A hulking mass of dark blue roots and tangled vines with a single red eye, thorns along its back and green sprigs growing out of its shoulders.
 
@@ -2268,7 +2268,7 @@ A hulking mass of dark blue roots and tangled vines with a single red eye, thorn
 
 ### Marsh Shambler `marshshambler01`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Moves every other turn and leaves mire that Slows; frost clears it. Physical blows land at 70%, so bring an element, and pincer it on its rest turn. Can't be Poisoned.
 
 A slate-dark hulk wrapped in sinewy roots, a bald round head with a grinning mouth of teeth and long thorns jutting from its arms.
 
@@ -2281,7 +2281,7 @@ A slate-dark hulk wrapped in sinewy roots, a bald round head with a grinning mou
 
 ### Marsh Shambler `marshshambler03`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Moves every other turn and leaves mire that Slows; frost clears it. Physical blows land at 70%, so bring an element, and pincer it on its rest turn. Can't be Poisoned.
 
 A hunched shambler dripping with stringy tendrils, a pale face sunk in the weed and muddy roots trailing from its arms.
 
@@ -2304,7 +2304,7 @@ A hunched shambler dripping with stringy tendrils, a pale face sunk in the weed 
 
 ### Mecha Armor `mechaarmor00`
 
-> Tactical engineer controller. Deploys traps turrets gadgets. Plate walls three sides; its back is open.
+> Heavy. Hangs back and charges Thunder: Stagger it, or stand beside it and it can't start. A hit on it may Reflect a fifth of the damage. Plate walls three sides; its back is open.
 
 A white-and-grey armoured walker on dark jointed legs, sheltering behind a towering white shield marked with a green gear-and-circuit seal, a long sword in its other hand.
 
@@ -2319,7 +2319,7 @@ A white-and-grey armoured walker on dark jointed legs, sheltering behind a tower
 
 ### Mecha Armor `mechaarmor01`
 
-> Tactical engineer controller. Deploys traps turrets gadgets. Plate walls three sides; its back is open.
+> Heavy. Hangs back and charges Thunder: Stagger it, or stand beside it and it can't start. A hit on it may Reflect a fifth of the damage. Plate walls three sides; its back is open.
 
 A white power-armoured walker with a visored helm, a tall white tower shield bearing a green circuit seal and a long sword held low.
 
@@ -2334,7 +2334,7 @@ A white power-armoured walker with a visored helm, a tall white tower shield bea
 
 ### Mecha Armor `mechaarmor02`
 
-> Tactical engineer controller. Deploys traps turrets gadgets. Plate walls three sides; its back is open.
+> Heavy. Hangs back and charges Thunder: Stagger it, or stand beside it and it can't start. A hit on it may Reflect a fifth of the damage. Plate walls three sides; its back is open.
 
 A white walker in pale plating and a hanging white tabard, behind a tall shield with a green circuit seal, a long sword at the ready.
 
@@ -2379,7 +2379,7 @@ A smooth, blank, featureless figure like a white mannequin, its surface sheen ca
 
 ### Mountain Troll `mountaintroll`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Heavy, and it heals 6% of its HP every turn; below half HP it hits 35% harder. Chip damage won't do: pincer it where it stands, turn after turn, or lift it with Floating.
 
 A stooped, dark-red troll with a mane of grey-white fur around a grinning face, squeezed into a white shirt, a dark vest and black trousers, huge hands hanging past its knees.
 
@@ -2401,7 +2401,7 @@ A stooped, dark-red troll with a mane of grey-white fur around a grinning face, 
 
 ### Naga `naga00`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Coiler that waits for you to come near, then Poisons; struck up close, it may counter. A blow on it lands for a quarter while its tail lives: cut it down from the end. Weak to Lightning.
 
 A skeletal serpent-woman with a dark sinewy body laced with glowing red veins, a coiling teal tail, a blank head with one cyan eye, and long red tendrils of hair streaming behind her.
 
@@ -2446,7 +2446,7 @@ A leathery, mottled egg, still warm, something moving slowly under the skin.
 
 ### Oni `oni00`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges the hero who has hurt it most and never backs off, even between two of yours. Below half HP it hits 35% harder: Blind it, or burst it down in one push. Can't be Burned.
 
 A blue-skinned oni with curling horns, a snarling demon face and grey-white hair, crouched low in a pale floral kimono and navy hakama, long red-nailed hands on its knees.
 
@@ -2459,7 +2459,7 @@ A blue-skinned oni with curling horns, a snarling demon face and grey-white hair
 
 ### Oni `oni01`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges the hero who has hurt it most and never backs off, even between two of yours. Below half HP it hits 35% harder: Blind it, or burst it down in one push. Can't be Burned.
 
 A red-skinned oni in a red demon mask with a wild mane of red hair, a red floral haori, patterned trousers and straw sandals.
 
@@ -2472,7 +2472,7 @@ A red-skinned oni in a red demon mask with a wild mane of red hair, a red floral
 
 ### Oni `oni02`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges the hero who has hurt it most and never backs off, even between two of yours. Below half HP it hits 35% harder: Blind it, or burst it down in one push. Can't be Burned.
 
 A great blue-faced oni with tall horns and fangs, crouched in a white floral haori with a blue sash, its forearms dark with tattoos.
 
@@ -2496,7 +2496,7 @@ A great blue-faced oni with tall horns and fangs, crouched in a white floral hao
 
 ### Pale Hedgehog `hedgehog01`
 
-> Stubborn game. Holds its ground and bites back.
+> Still game. Never moves, and nips only at a hero beside it: walk up and pincer it, or hit it from range. Frail.
 
 A pale hedgehog curled into a ball of spines.
 
@@ -2509,7 +2509,7 @@ A pale hedgehog curled into a ball of spines.
 
 ### Thornback `hedgehog02`
 
-> Stubborn game. Holds its ground and bites back.
+> Still game, faster and tougher than a common hedgehog. Never moves, and nips only at a hero beside it: walk up and pincer it, or hit it from range.
 
 A big thornback whose spines draw blood.
 
@@ -2522,7 +2522,7 @@ A big thornback whose spines draw blood.
 
 ### Masked Hedgehog `hedgehog03`
 
-> Stubborn game. Holds its ground and bites back.
+> Still game, faster and tougher than a common hedgehog. Never moves, and nips only at a hero beside it: walk up and pincer it, or hit it from range.
 
 A dark-masked hedgehog, nose to the ground, spines bristling.
 
@@ -2535,7 +2535,7 @@ A dark-masked hedgehog, nose to the ground, spines bristling.
 
 ### Piebald Hedgehog `hedgehog05`
 
-> Stubborn game. Holds its ground and bites back.
+> Still game, faster and tougher than a common hedgehog. Never moves, and nips only at a hero beside it: walk up and pincer it, or hit it from range.
 
 A patchy brown-and-white hedgehog that sulks and snaps.
 
@@ -2556,7 +2556,7 @@ A patchy brown-and-white hedgehog that sulks and snaps.
 
 ### Phantom `phantom`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Drifts after your best caster, and its blows can Silence. Physical blows land at 80%. Taunt it away or cleanse the Silence, and pincer it when it arrives.
 
 A girl in a black hooded jacket over a white crop top, black jeans and boots, long dark hair, with white wisps of mist curling from her hands and feet.
 
@@ -2580,7 +2580,7 @@ A girl in a black hooded jacket over a white crop top, black jeans and boots, lo
 
 ### Pheasant `pheasant00`
 
-> Skittish game. Bolts from any hero who comes near.
+> Skittish game. Keeps about 3 tiles away while other beasts fight beside it, and comes at you once only its own kind is left: let it come, or hit it from range. Frail.
 
 A ring-necked pheasant strutting the verge.
 
@@ -2593,7 +2593,7 @@ A ring-necked pheasant strutting the verge.
 
 ### Hen Pheasant `pheasant01`
 
-> Skittish game. Bolts from any hero who comes near.
+> Skittish game. Keeps about 3 tiles away while other beasts fight beside it, and comes at you once only its own kind is left: let it come, or hit it from range. Frail.
 
 A speckled hen pheasant, plain and wary.
 
@@ -2606,7 +2606,7 @@ A speckled hen pheasant, plain and wary.
 
 ### Topknot Quail `pheasant04`
 
-> Skittish game. Bolts from any hero who comes near.
+> Skittish game. Keeps about 3 tiles away while other beasts fight beside it, and comes at you once only its own kind is left: let it come, or hit it from range. Frail.
 
 A plump quail with a bobbing topknot and a mean peck.
 
@@ -2619,7 +2619,7 @@ A plump quail with a bobbing topknot and a mean peck.
 
 ### Long-tail Pheasant `pheasant07`
 
-> Skittish game. Bolts from any hero who comes near.
+> Skittish game. Keeps about 3 tiles away while other beasts fight beside it, and comes at you once only its own kind is left: let it come, or hit it from range. Frail.
 
 A pheasant with a tail twice its length, proud and quarrelsome.
 
@@ -2668,7 +2668,7 @@ A pale, long-limbed thing that clings to the edges of holes, all joints and jaw,
 
 ### Purple Prototype `purpleprototype00`
 
-> Tactical engineer controller. Deploys traps turrets gadgets.
+> Runs down your weakest hero, 2 tiles a turn, and hits 35% harder below half HP. Heal or screen the wounded, Taunt it, and burst it once it's hurt.
 
 A hunched biomechanical horror, black machine limbs swollen with violet muscle, heavy purple shoulders, no face but a dark mouth, and long clawed hands.
 
@@ -2680,7 +2680,7 @@ A hunched biomechanical horror, black machine limbs swollen with violet muscle, 
 
 ### Purple Prototype `purpleprototype01`
 
-> Tactical engineer controller. Deploys traps turrets gadgets.
+> Runs down your weakest hero, 2 tiles a turn, and hits 35% harder below half HP. Heal or screen the wounded, Taunt it, and burst it once it's hurt.
 
 A lanky black machine-body draped with a flap of violet membrane like a torn cape, trailing cables, its long fingers ending in claws.
 
@@ -2692,7 +2692,7 @@ A lanky black machine-body draped with a flap of violet membrane like a torn cap
 
 ### Purple Prototype `purpleprototype02`
 
-> Tactical engineer controller. Deploys traps turrets gadgets.
+> Runs down your weakest hero, 2 tiles a turn, and hits 35% harder below half HP. Heal or screen the wounded, Taunt it, and burst it once it's hurt.
 
 A dark, ribbed machine-thing with violet plating and a mane of trailing purple ribbons, stooped forward on long clawed arms.
 
@@ -2704,7 +2704,7 @@ A dark, ribbed machine-thing with violet plating and a mane of trailing purple r
 
 ### Purple Prototype `purpleprototype03`
 
-> Tactical engineer controller. Deploys traps turrets gadgets.
+> Runs down your weakest hero, 2 tiles a turn, and hits 35% harder below half HP. Heal or screen the wounded, Taunt it, and burst it once it's hurt.
 
 A violet-hooded machine horror with its ribcage of black steel laid open, rows of teeth inside, and long thin clawed limbs.
 
@@ -2716,7 +2716,7 @@ A violet-hooded machine horror with its ribcage of black steel laid open, rows o
 
 ### Purple Prototype `purpleprototype04`
 
-> Tactical engineer controller. Deploys traps turrets gadgets.
+> Runs down your weakest hero, 2 tiles a turn, and hits 35% harder below half HP. Heal or screen the wounded, Taunt it, and burst it once it's hurt.
 
 A biomechanical brute with a bulbous violet head, long pale tendrils, pink lights glowing in its black frame and claws on every finger.
 
@@ -2739,7 +2739,7 @@ A biomechanical brute with a bulbous violet head, long pale tendrils, pink light
 
 ### Rabbit `rabbit00`
 
-> Quick game. Hops clear of a closing pincer.
+> Quick game. Leaps over whoever stands in its way: Root it, or catch it in a long pincer. Frail.
 
 A brown rabbit, ears up, one hop from gone.
 
@@ -2752,7 +2752,7 @@ A brown rabbit, ears up, one hop from gone.
 
 ### Grey Rabbit `rabbit01`
 
-> Quick game. Hops clear of a closing pincer.
+> Quick game. Leaps over whoever stands in its way: Root it, or catch it in a long pincer. Frail.
 
 A grey rabbit with a torn ear, older and warier than the rest.
 
@@ -2765,7 +2765,7 @@ A grey rabbit with a torn ear, older and warier than the rest.
 
 ### Leaping Hare `rabbit03`
 
-> Quick game. Hops clear of a closing pincer.
+> Quick game. Leaps over whoever stands in its way: Root it, or catch it in a long pincer. Frail.
 
 A brown hare in mid-leap, all legs and long ears.
 
@@ -2778,7 +2778,7 @@ A brown hare in mid-leap, all legs and long ears.
 
 ### Screaming Rabbit `rabbit06`
 
-> Quick game. Hops clear of a closing pincer.
+> Quick game. Leaps over whoever stands in its way: Root it, or catch it in a long pincer. Frail.
 
 A grey rabbit with its mouth wide open in a shrill scream.
 
@@ -2799,7 +2799,7 @@ A grey rabbit with its mouth wide open in a shrill scream.
 
 ### Reaper `reaper`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Hunts the weakest hero, heals on every blow (Lifesteal) and again on a kill. Below half HP it slips away: keep everyone healthy, then finish it in one push.
 
 A white-haired girl in an orange hoodie and green bomber jacket, plaid skirt, black tights and sneakers, a huge black scythe resting on her shoulder.
 
@@ -2819,7 +2819,7 @@ A white-haired girl in an orange hoodie and green bomber jacket, plaid skirt, bl
 
 ### Sand Maw `sandmaw`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Every third turn it dives and bursts up beside a hero, unless a hero already stands next to it. Leaves quicksand that hurts and Slows; frost clears it. Below half HP it hits 35% harder: finish it fast.
 
 A colossal segmented sand worm plated in cream and rust-red bands, its open maw ringed with rows of fangs.
 
@@ -2910,7 +2910,7 @@ A robed seer with a veiled face, splinters of glowing crystal circling one raise
 
 ### Skelepede `skelepede00`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Crawls in packs, and half its blows Poison: bring an Antidote. It falls into a bone pile: break the pile, or it rises again. Weak to Holy.
 
 A towering centipede of dark, ragged segments streaked with red, rearing upright under a grinning human skull, its many legs fringed like black rags.
 
@@ -2925,7 +2925,7 @@ A towering centipede of dark, ragged segments streaked with red, rearing upright
 
 ### Skelepede `skelepede01`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Crawls in packs, and half its blows Poison: bring an Antidote. It falls into a bone pile: break the pile, or it rises again. Weak to Holy.
 
 An upright centipede of white bony plates stained red at every seam, many thin legs bristling along its length, a grinning human skull for a head.
 
@@ -2940,7 +2940,7 @@ An upright centipede of white bony plates stained red at every seam, many thin l
 
 ### Skelepede `skelepede02`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Crawls in packs, and half its blows Poison: bring an Antidote. It falls into a bone pile: break the pile, or it rises again. Weak to Holy.
 
 A pale centipede of white segments rearing upright, a clean white skull for a head and a band of red where the skull meets the body.
 
@@ -2966,7 +2966,7 @@ A pale centipede of white segments rearing upright, a clean white skull for a he
 
 ### Slime `slime00`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Oozes along every other turn and leaves a trail that Slows; a hit may firm its jelly into Protection. Pincer it on its rest turn; fire burns the trail away.
 
 A small, glossy blob of lime-green jelly with two dot eyes and a tiny smile, leaving a sticky puddle around it.
 
@@ -2978,7 +2978,7 @@ A small, glossy blob of lime-green jelly with two dot eyes and a tiny smile, lea
 
 ### Slime `slime01`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Oozes along every other turn and leaves a trail that Slows; a hit may firm its jelly into Protection. Pincer it on its rest turn; fire burns the trail away.
 
 A mint-green jelly blob with dot eyes, a faint smile and pink cheeks, wobbling in its own little puddle.
 
@@ -2990,7 +2990,7 @@ A mint-green jelly blob with dot eyes, a faint smile and pink cheeks, wobbling i
 
 ### Slime `slime02`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Lobs a glob near the party that hatches into another slime in 8 s: step on it or burn it. A hero beside it stops the lob. Its trail Slows, and it moves only every other turn.
 
 A pale lavender-blue jelly blob with dot eyes and a wavering mouth, shiny and soft as a soap bubble.
 
@@ -3003,7 +3003,7 @@ A pale lavender-blue jelly blob with dot eyes and a wavering mouth, shiny and so
 
 ### Slime `slime03`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Lobs a glob near the party that hatches into another slime in 8 s: step on it or burn it. A hero beside it stops the lob. Its trail Slows, and it moves only every other turn. Backing a pincer, its ooze Slows more often.
 
 An aqua-blue jelly blob with darker blue blotches inside it, two dot eyes and a small frown.
 
@@ -3027,7 +3027,7 @@ An aqua-blue jelly blob with darker blue blotches inside it, two dot eyes and a 
 
 ### Snow Hare `snowhare00`
 
-> Quick game. Hops clear of a closing pincer.
+> Wary game. Sits still until a hero comes within 2 tiles, for three turns at most: set both ends of the pincer before you step close. Frail.
 
 A white hare, gone against the snow.
 
@@ -3040,7 +3040,7 @@ A white hare, gone against the snow.
 
 ### Brown Hare `snowhare01`
 
-> Quick game. Hops clear of a closing pincer.
+> Wary game. Sits still until a hero comes within 2 tiles, for three turns at most: set both ends of the pincer before you step close. Frail.
 
 A hare still in its summer brown.
 
@@ -3053,7 +3053,7 @@ A hare still in its summer brown.
 
 ### Leaping Snow Hare `snowhare03`
 
-> Quick game. Hops clear of a closing pincer.
+> Wary game. Sits still until a hero comes within 2 tiles, for three turns at most: set both ends of the pincer before you step close. Frail.
 
 A white hare caught mid-bound, ears streaming back.
 
@@ -3066,7 +3066,7 @@ A white hare caught mid-bound, ears streaming back.
 
 ### Mottled Snow Hare `snowhare05`
 
-> Quick game. Hops clear of a closing pincer.
+> Wary game. Sits still until a hero comes within 2 tiles, for three turns at most: set both ends of the pincer before you step close. Frail.
 
 A snow hare still patched with its summer brown, all long legs.
 
@@ -3090,7 +3090,7 @@ A snow hare still patched with its summer brown, all long legs.
 
 ### Soldier `soldier00`
 
-> Flexible fighter. Converts openings into combo finishes. Plate guards its front only.
+> Answers every blow struck beside it with a Counterstrike, and plate guards its front: pincer it from the sides. It wants a duel and dislikes facing two heroes. Lends Protection as a supporter.
 
 A militiaman in a kettle helm with a closed visor, worn plate over mail, a green scarf and cream mantle, a green cape and a short sword at the hip.
 
@@ -3104,7 +3104,7 @@ A militiaman in a kettle helm with a closed visor, worn plate over mail, a green
 
 ### Soldier `soldier01`
 
-> Flexible fighter. Converts openings into combo finishes. Plate guards its front only.
+> Answers every blow struck beside it with a Counterstrike, and plate guards its front: pincer it from the sides. It wants a duel and dislikes facing two heroes. Lends Protection as a supporter.
 
 A militia soldier in a sallet helm and battered plate, a green tabard trimmed in gold, red cords at the waist and a long sword strapped to its back.
 
@@ -3118,7 +3118,7 @@ A militia soldier in a sallet helm and battered plate, a green tabard trimmed in
 
 ### Soldier `soldier02`
 
-> Flexible fighter. Converts openings into combo finishes. Plate guards its front only.
+> Answers every blow struck beside it with a Counterstrike, and plate guards its front: pincer it from the sides. It wants a duel and dislikes facing two heroes. Empowers the ally it backs.
 
 A militiaman with a closed helm and dark plate, a cream shawl, belt pouches and a green tabard, a sword on its back and heavy boots.
 
@@ -3132,7 +3132,7 @@ A militiaman with a closed helm and dark plate, a cream shawl, belt pouches and 
 
 ### Soldier `soldier03`
 
-> Flexible fighter. Converts openings into combo finishes. Plate guards its front only.
+> Answers every blow struck beside it with a Counterstrike, and plate guards its front: pincer it from the sides. It wants a duel and dislikes facing two heroes. Empowers the ally it backs.
 
 A militia soldier in a sallet helm, a cream mantle over a green tabard dotted in gold, a red-hilted sword on its back and one bare foot in the mud.
 
@@ -3181,7 +3181,7 @@ A low, blind tunnelling beast with a ridged, armoured head, huge digging claws a
 
 ### Squirrel `squirrel00`
 
-> Darting game. Nips and dashes off.
+> Darting game. Nips a hero, then hops a tile away: it's still close enough to pincer. Frail.
 
 A red squirrel clutching an acorn it will not share.
 
@@ -3194,7 +3194,7 @@ A red squirrel clutching an acorn it will not share.
 
 ### Grey Squirrel `squirrel01`
 
-> Darting game. Nips and dashes off.
+> Darting game. Nips a hero, then hops a tile away: it's still close enough to pincer. Frail.
 
 A grey squirrel, cheeks stuffed, tail lashing.
 
@@ -3207,7 +3207,7 @@ A grey squirrel, cheeks stuffed, tail lashing.
 
 ### Black Squirrel `squirrel02`
 
-> Darting game. Nips and dashes off.
+> Darting game, faster and tougher than a common squirrel. Nips a hero, then hops a tile away: it's still close enough to pincer.
 
 A black squirrel that chitters curses at anyone below.
 
@@ -3220,7 +3220,7 @@ A black squirrel that chitters curses at anyone below.
 
 ### Butterball Squirrel `squirrel07`
 
-> Darting game. Nips and dashes off.
+> Darting game. Nips a hero, then hops a tile away: it's still close enough to pincer. Frail.
 
 A round, well-fed grey squirrel that guards its hoard.
 
@@ -3245,7 +3245,7 @@ A round, well-fed grey squirrel that guards its hoard.
 
 ### Steppin Razor `steppinrazor00`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Strikes your frailest hero twice, then darts a tile away. Agile: it can dodge even a pincer. Taunt it off the soft hero, close on it again, and bring a Cheer! supporter.
 
 A tall, veiled woman in a long dark skirt and white bodice, her hood pulled low, both arms sheathed in huge mechanical claws with long curved blades.
 
@@ -3257,7 +3257,7 @@ A tall, veiled woman in a long dark skirt and white bodice, her hood pulled low,
 
 ### Steppin Razor `steppinrazor01`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Strikes your frailest hero twice, then darts a tile away. Agile: it can dodge even a pincer. Taunt it off the soft hero, close on it again, and bring a Cheer! supporter.
 
 A barefoot woman in a white hood and white bodice over a long dark skirt, ribbons trailing, her arms ending in great rigs of curved iron talons.
 
@@ -3269,7 +3269,7 @@ A barefoot woman in a white hood and white bodice over a long dark skirt, ribbon
 
 ### Steppin Razor `steppinrazor02`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Strikes your frailest hero twice, then darts a tile away. Agile: it can dodge even a pincer. Taunt it off the soft hero, close on it again, and bring a Cheer! supporter.
 
 A Steppin Razor in a black hood and a red-brown wrap skirt, faceless in shadow, her bladed claw-rigs spread wide like wings.
 
@@ -3281,7 +3281,7 @@ A Steppin Razor in a black hood and a red-brown wrap skirt, faceless in shadow, 
 
 ### Steppin Razor `steppinrazor04`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Strikes your frailest hero twice, then darts a tile away. Agile: it can dodge even a pincer. Taunt it off the soft hero, close on it again, and bring a Cheer! supporter.
 
 A Steppin Razor in a white kerchief and bodice, a long dark skirt and trailing white train, her iron claw-blades tipped with red.
 
@@ -3293,7 +3293,7 @@ A Steppin Razor in a white kerchief and bodice, a long dark skirt and trailing w
 
 ### Steppin Razor `steppinrazor05`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Strikes your frailest hero twice, then darts a tile away. Agile: it can dodge even a pincer. Taunt it off the soft hero, close on it again, and bring a Cheer! supporter.
 
 A Steppin Razor in a white hood, white bodice and brown-wrapped dark skirt, red ribbons streaming from her long iron claw-blades.
 
@@ -3337,7 +3337,7 @@ A drowned figure in a sodden sailcloth robe, weed tangled in its hair, standing 
 
 ### Swamp Mistress `swampmistress00`
 
-> Flexible fighter. Converts openings into combo finishes.
+> Charges Mend, a big heal for its most wounded ally: Stagger it, or stand beside her and she can't start. Shoots from up to 3 tiles, and touching her skin can Poison. Kill her first.
 
 A tall woman in a layered teal and black gown bound with red sashes, a vast mass of green weed-like hair spilling around her and a crown of red flowers, her face hidden in it.
 
@@ -3360,7 +3360,7 @@ A tall woman in a layered teal and black gown bound with red sashes, a vast mass
 
 ### Tech Gremlin `techgremlin00`
 
-> Tactical engineer controller. Deploys traps turrets gadgets.
+> Lays shock mines that hurt and Slow, and turns your mines and barricades to its side: stand beside it to stop both, or jam it with an EMP Pulse. Agile: it can dodge even a pincer. Can Silence as a supporter.
 
 A squat, spotted-brown gremlin with a huge shark-toothed grin and glowing orange eyes under a red hooded bandana, chunky mechanical gauntlets and boots and baggy black trousers.
 
@@ -3373,7 +3373,7 @@ A squat, spotted-brown gremlin with a huge shark-toothed grin and glowing orange
 
 ### Tech Gremlin `techgremlin01`
 
-> Tactical engineer controller. Deploys traps turrets gadgets.
+> Lays shock mines that hurt and Slow, and turns your mines and barricades to its side: stand beside it to stop both, or jam it with an EMP Pulse. Agile: it can dodge even a pincer. As a supporter it rushes the attacker's next turn.
 
 A grinning gremlin with tattooed arms, a red hood, a fanged maw and chains slung across its chest, its hands and feet in heavy scavenged machinery.
 
@@ -3386,7 +3386,7 @@ A grinning gremlin with tattooed arms, a red hood, a fanged maw and chains slung
 
 ### Tech Gremlin `techgremlin02`
 
-> Tactical engineer controller. Deploys traps turrets gadgets.
+> Lays shock mines that hurt and Slow, and turns your mines and barricades to its side: stand beside it to stop both, or jam it with an EMP Pulse. Agile: it can dodge even a pincer. Can Silence as a supporter.
 
 A red-hooded gremlin with a gauge strapped to its chest, pink chevrons on its baggy trousers, oversized metal gauntlets and a mouth full of jagged teeth.
 
@@ -3412,7 +3412,7 @@ A red-hooded gremlin with a gauge strapped to its chest, pink chevrons on its ba
 
 ### Templar `templar00`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Charges Smite, a Holy blow: Stagger it, or stand beside it and it can't start. Plate walls three sides; its back is open. When an ally falls it turns Empowered. Heals the ally it backs in a pincer.
 
 A warden in a white hooded tabard marked with a red cross, a black mask with red eyes, black armour beneath and red banners hanging behind, a sword at its side.
 
@@ -3426,7 +3426,7 @@ A warden in a white hooded tabard marked with a red cross, a black mask with red
 
 ### Templar `templar01`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Charges Smite, a Holy blow: Stagger it, or stand beside it and it can't start. Plate walls three sides; its back is open. When an ally falls it turns Empowered. Cleanses the allies it backs in a pincer.
 
 A warden in a white hooded cloak with red eyes glowing through its black mask, a cross hanging at its chest and red banners at its back.
 
@@ -3440,7 +3440,7 @@ A warden in a white hooded cloak with red eyes glowing through its black mask, a
 
 ### Templar `templar02`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Charges Smite, a Holy blow: Stagger it, or stand beside it and it can't start. Plate walls three sides; its back is open. When an ally falls it turns Empowered. Heals the ally it backs in a pincer.
 
 A warden in a white hooded tabard with a bold red cross on the front, black armour, a black red-eyed mask and long red ribbons.
 
@@ -3454,7 +3454,7 @@ A warden in a white hooded tabard with a bold red cross on the front, black armo
 
 ### Templar `templar03`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Charges Smite, a Holy blow: Stagger it, or stand beside it and it can't start. Plate walls three sides; its back is open. When an ally falls it turns Empowered. Cleanses the allies it backs in a pincer.
 
 A warden in a white hood topped with a red cross, a cross-marked white cape, black armour and a black mask, red banners framing it.
 
@@ -3468,7 +3468,7 @@ A warden in a white hood topped with a red cross, a cross-marked white cape, bla
 
 ### Templar `templar04`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Charges Smite, a Holy blow: Stagger it, or stand beside it and it can't start. Plate walls three sides; its back is open. When an ally falls it turns Empowered. Heals the ally it backs in a pincer.
 
 A warden in white with red crosses on its hood and chest, a black red-eyed mask, black armour and a red sash hanging to its knees.
 
@@ -3482,7 +3482,7 @@ A warden in white with red crosses on its hood and chest, a black red-eyed mask,
 
 ### Templar `templar05`
 
-> Frontline guardian bruiser. Absorbs pressure and taunts. Plate walls three sides; its back is open.
+> Charges Smite, a Holy blow: Stagger it, or stand beside it and it can't start. Plate walls three sides; its back is open. When an ally falls it turns Empowered. Cleanses the allies it backs in a pincer.
 
 A warden in a long white hooded coat with a red cross at the throat, a black mask with red eyes and black armour, red panels hanging behind.
 
@@ -3606,7 +3606,7 @@ The Captain's man in black-and-steel plate under a white surcoat, helm closed, a
 
 ### Toad `toad00`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Leaps over whoever stands in its way. Its blows can Slow, and touching its warts can Poison: strike it from range, or cleanse. Weak to Lightning.
 
 A big, crouching toad mottled green and yellow, its gold eye half lidded and its wide mouth hanging open.
 
@@ -3634,7 +3634,7 @@ A big, crouching toad mottled green and yellow, its gold eye half lidded and its
 
 ### Tree Golem `treegolem00`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Heavy, and every blow that lands Roots a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, cleanse the Root, and pincer it around the pinned hero. It lends Regen as a supporter.
 
 A hulking skeletal beast with a horned animal skull, dark bark-plated limbs with red lights at the joints, a round iron plate in its chest and a mat of leaves and pale flowers on its back.
 
@@ -3650,7 +3650,7 @@ A hulking skeletal beast with a horned animal skull, dark bark-plated limbs with
 
 ### Tree Golem `treegolem01`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Heavy, and every blow that lands Roots a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, cleanse the Root, and pincer it around the pinned hero. It lends Regen as a supporter.
 
 A tall skeletal golem with white ribs showing through bark, a long animal skull, red flowers and trailing vines across its back and dark legs like tree trunks.
 
@@ -3666,7 +3666,7 @@ A tall skeletal golem with white ribs showing through bark, a long animal skull,
 
 ### Tree Golem `treegolem02`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Heavy, and every blow that lands Roots a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, cleanse the Root, and pincer it around the pinned hero. It lends Regen as a supporter.
 
 A moss-golem with a pale horned skull, a ribcage laced with vines, white-flowered greenery on its back and heavy jointed limbs of bark and iron.
 
@@ -3682,7 +3682,7 @@ A moss-golem with a pale horned skull, a ribcage laced with vines, white-flowere
 
 ### Tree Golem `treegolem03`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Heavy, and every blow that lands Roots a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, cleanse the Root, and pincer it around the pinned hero. It lends Regen as a supporter.
 
 A broad moss-golem with plated mossy arms, a grinning animal skull and a thick blanket of leaves and white flowers over its hunched back.
 
@@ -3698,7 +3698,7 @@ A broad moss-golem with plated mossy arms, a grinning animal skull and a thick b
 
 ### Tree Golem `treegolem04`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Heavy, and every blow that lands Roots a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, cleanse the Root, and pincer it around the pinned hero. It lends Regen as a supporter.
 
 A moss-golem with a great open ribcage, its back heaped with leaves and red flowers, long bark-and-bone arms and a pale skull.
 
@@ -3714,7 +3714,7 @@ A moss-golem with a great open ribcage, its back heaped with leaves and red flow
 
 ### Tree Golem `treegolem06`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Heavy, and every blow that lands Roots a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, cleanse the Root, and pincer it around the pinned hero. It can Root as a supporter too.
 
 A moss-golem with a red-eyed skull, a cage of pale ribs bound in vines, a mound of leaves on its back and heavy dark limbs.
 
@@ -3741,7 +3741,7 @@ A moss-golem with a red-eyed skull, a cage of pale ribs bound in vines, a mound 
 
 ### Undead `undead00`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Never retreats, and heals on every blow (Lifesteal). It falls into a grave: smash the grave, or it rises again. Weak to Holy; Turn Undead hits every one on the board.
 
 A shuffling crowd of grey, emaciated figures in white hooded shrouds, led by one in a white hooded cloak and dark trousers, a red glint in its sunken eye.
 
@@ -3755,7 +3755,7 @@ A shuffling crowd of grey, emaciated figures in white hooded shrouds, led by one
 
 ### Undead `undead01`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Never retreats, and heals on every blow (Lifesteal). It falls into a grave: smash the grave, or it rises again. Weak to Holy; Turn Undead hits every one on the board.
 
 A gaunt figure in a white hooded cloak with pale, glowing eyes and a satchel strap across its chest, a crowd of white-shrouded grey bodies behind it.
 
@@ -3769,7 +3769,7 @@ A gaunt figure in a white hooded cloak with pale, glowing eyes and a satchel str
 
 ### Undead `undead02`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Never retreats, and heals on every blow (Lifesteal). It falls into a grave: smash the grave, or it rises again. Weak to Holy; Turn Undead hits every one on the board.
 
 A hooded, skeletal figure in a torn white shroud, ribs showing, dark trousers belted at the waist, a crowd of empty-faced dead pressing behind it.
 
@@ -3783,7 +3783,7 @@ A hooded, skeletal figure in a torn white shroud, ribs showing, dark trousers be
 
 ### Undead `undead04`
 
-> Grim attrition drain. Pressures with fear and rot.
+> Never retreats, and heals on every blow (Lifesteal). It falls into a grave: smash the grave, or it rises again. Weak to Holy; Turn Undead hits every one on the board.
 
 A crowd of skull-faced dead in white shrouds and hoods, the foremost wrapped in a torn white cloak, red eyes in its shadowed face.
 
@@ -3828,7 +3828,7 @@ A tall figure of black smoke with no legs, its pointed head lit by two slit eyes
 
 ### Vulture `vulture`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Hunts the weakest hero, and heals whenever one of its allies falls: kill it before the rest. It flees below half HP, so finish it in one pincer or from range.
 
 A black-feathered vulture with a pale ruff and a bald, red-pink head, wings raised and taloned feet spread.
 
@@ -3924,7 +3924,7 @@ A slate-plated knight with a blue-grey cloak flecked with orange sparks, its fac
 
 ### Werewolf `werewolf00`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Charges the weakest hero, heals on every blow (Lifesteal), and hits 35% harder below half HP. It never retreats: Blind it, and take it from half HP to nothing in one chain.
 
 A hulking wolf-man with shaggy white-grey fur streaked with blood, a trailing red mane, ice-blue eyes and a snarling, fanged muzzle, its hands hooked into long claws.
 
@@ -3949,7 +3949,7 @@ A hulking wolf-man with shaggy white-grey fur streaked with blood, a trailing re
 
 ### Wild Goat `wildgoat00`
 
-> Quick game. Hops clear of a closing pincer.
+> Bold game. Goes for the hero who has hurt it most, leaping over whoever stands between: let it land, then pincer it.
 
 A shaggy goat with curled horns, sure-footed on any ledge.
 
@@ -3962,7 +3962,7 @@ A shaggy goat with curled horns, sure-footed on any ledge.
 
 ### White Goat `wildgoat01`
 
-> Quick game. Hops clear of a closing pincer.
+> Bold game. Goes for the hero who has hurt it most, leaping over whoever stands between: let it land, then pincer it.
 
 A white goat that leaps from rock to rock.
 
@@ -3975,7 +3975,7 @@ A white goat that leaps from rock to rock.
 
 ### Ram King `wildgoat02`
 
-> Quick game. Hops clear of a closing pincer.
+> Bold game, bigger and faster than its herd. Goes for the hero who has hurt it most, leaping over whoever stands between: let it land, then pincer it.
 
 An old ram with horns like millstones.
 
@@ -3988,7 +3988,7 @@ An old ram with horns like millstones.
 
 ### Bighorn Ram `wildgoat03`
 
-> Quick game. Hops clear of a closing pincer.
+> Bold game, bigger and faster than its herd. Goes for the hero who has hurt it most, leaping over whoever stands between: let it land, then pincer it.
 
 A shaggy bighorn ram, curled horns lowered for the charge.
 
@@ -4012,7 +4012,7 @@ A shaggy bighorn ram, curled horns lowered for the charge.
 
 ### Wolf `wolf00`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Hunts the weakest hero beside its pack. Charges a Howl that hastens every ally within 2 tiles: Stagger it. When an ally falls it turns Empowered, so catch several in one wide pincer.
 
 A lean grey-brown wolf sitting watchful, pale-chested, with amber eyes and a thick ruff.
 
@@ -4026,7 +4026,7 @@ A lean grey-brown wolf sitting watchful, pale-chested, with amber eyes and a thi
 
 ### Wolf `wolf01`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Hunts the weakest hero beside its pack. Charges a Howl that hastens every ally within 2 tiles: Stagger it. When an ally falls it turns Empowered, so catch several in one wide pincer.
 
 A white wolf with patches of green moss and lichen growing in its coat, orange eyes and its head held low to stalk.
 
@@ -4040,7 +4040,7 @@ A white wolf with patches of green moss and lichen growing in its coat, orange e
 
 ### Wolf `wolf02`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Hunts the weakest hero beside its pack. Charges a Howl that hastens every ally within 2 tiles: Stagger it. When an ally falls it turns Empowered, so catch several in one wide pincer.
 
 A big cream-white wolf with brown flecks along its flanks and a brown-tipped tail, standing square and alert.
 
@@ -4054,7 +4054,7 @@ A big cream-white wolf with brown flecks along its flanks and a brown-tipped tai
 
 ### Wolf `wolf03`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Hunts the weakest hero beside its pack. Charges a Howl that hastens every ally within 2 tiles: Stagger it. When an ally falls it turns Empowered, so catch several in one wide pincer. Backing a pincer, it Crits more than its kin.
 
 A shaggy, dark grey-brown wolf with ragged fur and a black tail, snarling as it lopes forward.
 
@@ -4076,7 +4076,7 @@ A shaggy, dark grey-brown wolf with ragged fur and a black tail, snarling as it 
 
 ### Yeti `yeti`
 
-> Ferocious pouncer mauler. Disrupts with roar and knockdown.
+> Its blows can Freeze, and it leaves ice that Slows or Freezes whoever steps on it. Struck up close, it may answer with a Pushback. Fire hits it harder and melts the ice.
 
 A huge white-furred ape with a frost-blue face, ice crusted in its shaggy coat and red scars down one massive arm.
 

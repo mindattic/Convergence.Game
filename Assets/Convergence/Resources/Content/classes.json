@@ -556,7 +556,7 @@
       "Flying",
       "Agile"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Strikes any hero at random, heals on every blow ([Lifesteal]), then darts a tile away. [Agile]: it can [dodge] even a [pincer], so keep closing on it; a Cheer! supporter helps you land. Its screech can [Blind].",
     "Portrait": "bat",
     "ArtSource": "Bat00",
     "Thumbnail": {
@@ -672,7 +672,7 @@
       "Flying",
       "Agile"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Strikes any hero at random, heals on every blow ([Lifesteal]), then darts a tile away. [Agile]: it can [dodge] even a [pincer], so keep closing on it; a Cheer! supporter helps you land. This one bites twice.",
     "Portrait": "bat",
     "PortraitVariant": 1,
     "ArtSource": "Bat01",
@@ -789,7 +789,7 @@
       "Flying",
       "Agile"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Strikes any hero at random, heals on every blow ([Lifesteal]), then darts a tile away. [Agile]: it can [dodge] even a [pincer], so keep closing on it; a Cheer! supporter helps you land. This one bites twice, and its screech can [Blind].",
     "Portrait": "bat",
     "PortraitVariant": 2,
     "ArtSource": "Bat02",
@@ -1602,7 +1602,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes]. [Plate] guards its front only.",
+    "Card": "Charges Rally, [Protection] for every ally within 2 tiles: [Stagger] it, or stand beside him and he can't start. When an ally falls he turns [Empowered]. [Plate] guards his front only.",
     "Portrait": "captain",
     "ArtSource": "Captain",
     "Thumbnail": {
@@ -1922,7 +1922,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Guards the ally that matters most, behind [plate] on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be [Poisoned]. Lends [Protection] as a [supporter].",
     "Portrait": "ceramic-knight",
     "ArtSource": "CeramicKnight00",
     "Thumbnail": {
@@ -2044,7 +2044,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Guards the ally that matters most, behind [plate] on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be [Poisoned]. Lends [Protection] as a [supporter].",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 1,
     "ArtSource": "CeramicKnight01",
@@ -2167,7 +2167,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Guards the ally that matters most, behind [plate] on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be [Poisoned]. Lends [Protection] as a [supporter].",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 2,
     "ArtSource": "CeramicKnight02",
@@ -2290,7 +2290,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Guards the ally that matters most, behind [plate] on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be [Poisoned]. Lends [Protection] as a [supporter].",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 3,
     "ArtSource": "CeramicKnight03",
@@ -2413,7 +2413,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Guards the ally that matters most, behind [plate] on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be [Poisoned]. Lends [Protection] as a [supporter].",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 4,
     "ArtSource": "CeramicKnight04",
@@ -2536,7 +2536,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Guards the ally that matters most, behind [plate] on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be [Poisoned]. Lends [Ward] as a [supporter].",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 5,
     "ArtSource": "CeramicKnight05",
@@ -2659,7 +2659,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Guards the ally that matters most, behind [plate] on three sides: come at its open back, or break a wall with Sunder. Physical blows land at 70%, and it can't be [Poisoned]. Lends [Ward] as a [supporter].",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 6,
     "ArtSource": "CeramicKnight06",
@@ -3187,7 +3187,7 @@
       "Undead",
       "Tech"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Dives where it touches the most heroes and blows up when it falls, hurting every hero beside it: finish it from range, or keep the others clear. Its blows can [Poison]. Weak to Holy.",
     "Portrait": "cyber-zombie",
     "ArtSource": "CyberZombie00",
     "Thumbnail": {
@@ -3312,7 +3312,7 @@
       "Undead",
       "Tech"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Dives where it touches the most heroes and blows up when it falls, hurting every hero beside it: finish it from range, or keep the others clear. Its blows can [Poison]. Weak to Holy.",
     "Portrait": "cyber-zombie",
     "PortraitVariant": 1,
     "ArtSource": "CyberZombie01",
@@ -3438,7 +3438,7 @@
       "Undead",
       "Tech"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Dives where it touches the most heroes and blows up when it falls, hurting every hero beside it: finish it from range, or keep the others clear. Its blows can [Poison]. Weak to Holy.",
     "Portrait": "cyber-zombie",
     "PortraitVariant": 2,
     "ArtSource": "CyberZombie02",
@@ -3564,7 +3564,7 @@
       "Undead",
       "Tech"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Dives where it touches the most heroes and blows up when it falls, hurting every hero beside it: finish it from range, or keep the others clear. Its blows can [Poison]. Weak to Holy.",
     "Portrait": "cyber-zombie",
     "PortraitVariant": 3,
     "ArtSource": "CyberZombie03",
@@ -3690,7 +3690,7 @@
       "Undead",
       "Tech"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Dives where it touches the most heroes and blows up when it falls, hurting every hero beside it: finish it from range, or keep the others clear. Its blows can [Poison]. Weak to Holy.",
     "Portrait": "cyber-zombie",
     "PortraitVariant": 4,
     "ArtSource": "CyberZombie04",
@@ -3816,7 +3816,7 @@
       "Boss",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Fills four tiles: [pincer] it along a whole side. Physical blows land at 70%, so bring an element. Below half HP it turns [Empowered] and its next turn comes sooner.",
     "Portrait": "cyclops",
     "ArtSource": "Cyclops00",
     "Thumbnail": {
@@ -3944,7 +3944,7 @@
       "Boss",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges the nearest hero and never backs off, even between two of yours: [pincer] it there. Physical blows land at 70%, so bring an element. A hit that drops it below half HP leaves it [Empowered]; [Blind] it or finish it.",
     "Portrait": "cyclops",
     "PortraitVariant": 1,
     "ArtSource": "Cyclops01",
@@ -4061,7 +4061,7 @@
       "Boss",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges the nearest hero and never backs off, even between two of yours: [pincer] it there. Physical blows land at 70%, so bring an element. A hit that drops it below half HP leaves it [Empowered]; [Blind] it or finish it.",
     "Portrait": "cyclops",
     "PortraitVariant": 2,
     "ArtSource": "Cyclops02",
@@ -4177,7 +4177,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges the nearest hero and never backs off, even between two of yours: [pincer] it there. Physical blows land at 70%, so bring an element. Backing a pincer, its stomp [pushes back] your turn.",
     "Portrait": "cyclops",
     "PortraitVariant": 3,
     "ArtSource": "Cyclops03",
@@ -4292,7 +4292,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges the nearest hero and never backs off, even between two of yours: [pincer] it there. Physical blows land at 70%, so bring an element. Backing a pincer, its stomp [pushes back] your turn.",
     "Portrait": "cyclops",
     "PortraitVariant": 4,
     "ArtSource": "Cyclops04",
@@ -4407,7 +4407,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges the nearest hero and never backs off, even between two of yours: [pincer] it there. Physical blows land at 70%, so bring an element. Backing a pincer, its stomp [pushes back] your turn.",
     "Portrait": "cyclops",
     "PortraitVariant": 5,
     "ArtSource": "Cyclops06",
@@ -4802,7 +4802,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges a Fireball from behind its allies: [Stagger] it, or stand beside it and it can't start one. Heals on every blow ([Lifesteal]). Can't be [Burned].",
     "Portrait": "demon-lord",
     "ArtSource": "DemonLord",
     "Thumbnail": {
@@ -5872,7 +5872,7 @@
       "Flying",
       "Agile"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Strikes any hero at random, then darts a tile away; its blows can [Blind]. [Agile]: each blow it [dodges] leaves it [Blurred] and harder to hit. Bring a Cheer! supporter, and [cleanse] the Blind.",
     "Portrait": "flying-monkey",
     "ArtSource": "FlyingMonkey",
     "Thumbnail": {
@@ -5989,7 +5989,7 @@
       "Aquatic",
       "Sentient"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Leaps over whoever stands in its way. Its blows can [Poison], and so can touching its skin: strike it from range, or bring an Antidote. Weak to Lightning. Backing a [pincer], it can Poison too.",
     "Portrait": "frog",
     "ArtSource": "Frog00",
     "Thumbnail": {
@@ -6108,7 +6108,7 @@
       "Aquatic",
       "Sentient"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Leaps over whoever stands in its way. Its blows can [Poison], and so can touching its skin: strike it from range, or bring an Antidote. Weak to Lightning. Backing a [pincer], its tongue [pushes back] your turn.",
     "Portrait": "frog",
     "PortraitVariant": 1,
     "ArtSource": "Frog01",
@@ -6227,7 +6227,7 @@
       "Aquatic",
       "Sentient"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Leaps over whoever stands in its way. Its blows can [Poison], and so can touching its skin: strike it from range, or bring an Antidote. Weak to Lightning. Backing a [pincer], it can Poison too.",
     "Portrait": "frog",
     "PortraitVariant": 2,
     "ArtSource": "Frog02",
@@ -6347,7 +6347,7 @@
       "Aquatic",
       "Sentient"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Leaps over whoever stands in its way. Its blows can [Poison], and so can touching its skin: strike it from range, or bring an Antidote. Weak to Lightning. Backing a [pincer], its tongue [pushes back] your turn.",
     "Portrait": "frog",
     "PortraitVariant": 3,
     "ArtSource": "Frog03",
@@ -6466,7 +6466,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Runs with its gang after your frailest hero, and its blows can [Blind]. Each ally that falls leaves it [Empowered]. [Taunt] or screen the soft hero, and catch several in one [pincer]. Throws sand as a [supporter]: another chance to Blind.",
     "Portrait": "ganger",
     "ArtSource": "Ganger00",
     "Thumbnail": {
@@ -6584,7 +6584,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Runs with its gang after your frailest hero, and its blows can [Blind]. Each ally that falls leaves it [Empowered]. [Taunt] or screen the soft hero, and catch several in one [pincer]. Lends [Crit] as a [supporter].",
     "Portrait": "ganger",
     "PortraitVariant": 1,
     "ArtSource": "Ganger01",
@@ -6702,7 +6702,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Runs with its gang after your frailest hero, and its blows can [Blind]. Each ally that falls leaves it [Empowered]. [Taunt] or screen the soft hero, and catch several in one [pincer]. Throws sand as a [supporter]: another chance to Blind.",
     "Portrait": "ganger",
     "PortraitVariant": 2,
     "ArtSource": "Ganger02",
@@ -6821,7 +6821,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Runs with its gang after your frailest hero, and its blows can [Blind]. Each ally that falls leaves it [Empowered]. [Taunt] or screen the soft hero, and catch several in one [pincer]. Lends [Crit] as a [supporter].",
     "Portrait": "ganger",
     "PortraitVariant": 3,
     "ArtSource": "Ganger03",
@@ -6939,7 +6939,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Runs with its gang after your frailest hero, and its blows can [Blind]. Each ally that falls leaves it [Empowered]. [Taunt] or screen the soft hero, and catch several in one [pincer]. Throws sand as a [supporter]: another chance to Blind.",
     "Portrait": "ganger",
     "PortraitVariant": 4,
     "ArtSource": "Ganger04",
@@ -7058,7 +7058,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Runs with its gang after your frailest hero, and its blows can [Blind]. Each ally that falls leaves it [Empowered]. [Taunt] or screen the soft hero, and catch several in one [pincer]. Lends [Crit] as a [supporter].",
     "Portrait": "ganger",
     "PortraitVariant": 5,
     "ArtSource": "Ganger05",
@@ -7176,7 +7176,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Runs with its gang after your frailest hero, and its blows can [Blind]. Each ally that falls leaves it [Empowered]. [Taunt] or screen the soft hero, and catch several in one [pincer]. Throws sand as a [supporter]: another chance to Blind.",
     "Portrait": "ganger",
     "PortraitVariant": 6,
     "ArtSource": "Ganger06",
@@ -7294,7 +7294,7 @@
     "Tags": [
       "Undead"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Every second turn it blinks beside a hero, unless one already stands next to it; its blows often [Slow]. Physical blows land at 80%, Holy ones hit harder. [Pincer] it where it lands.",
     "Portrait": "ghost",
     "ArtSource": "Ghost",
     "Thumbnail": {
@@ -7414,7 +7414,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Keeps its distance and drops caltrops beside it: route around them, or clear them with a Disarm Kit. Its blows can [Blind]. Stand next to it and it lays no more.",
     "Portrait": "goblin-thug",
     "ArtSource": "GoblinThug00",
     "Thumbnail": {
@@ -7674,7 +7674,7 @@
       "Ranged",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges a Poison Cloud on a 3×3 and leaves [Poison] on the ground near her: spread out, or stand beside her to stop both. Striking her up close can [Blind]. Fire or Holy clears the cloud she leaves. Shoots the weakest hero from up to 3 tiles.",
     "Portrait": "hag",
     "ArtSource": "Hag00",
     "Thumbnail": {
@@ -7791,7 +7791,7 @@
       "Ranged",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges a Poison Cloud on a 3×3 and leaves [Poison] on the ground near her: spread out, or stand beside her to stop both. Striking her up close can [Blind]. Fire or Holy clears the cloud she leaves. Shoots the weakest hero from up to 3 tiles.",
     "Portrait": "hag",
     "PortraitVariant": 1,
     "ArtSource": "Hag01",
@@ -7908,7 +7908,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges a Poison Cloud on a 3×3 and leaves [Poison] on the ground near her: spread out, or stand beside her to stop both. Striking her up close can [Blind]. Fire or Holy clears the cloud she leaves. She can't shoot, so she only keeps away.",
     "Portrait": "hag",
     "PortraitVariant": 2,
     "ArtSource": "Hag02",
@@ -8024,7 +8024,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges a Poison Cloud on a 3×3 and leaves [Poison] on the ground near her: spread out, or stand beside her to stop both. Striking her up close can [Blind]. Fire or Holy clears the cloud she leaves. She can't shoot, so she only keeps away.",
     "Portrait": "hag",
     "PortraitVariant": 3,
     "ArtSource": "Hag03",
@@ -8281,7 +8281,7 @@
       "IceAffinity",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges Ice at the hero who has hurt it most: [Stagger] it, or stand beside it and it can't start. Its blows can [Freeze], and struck up close it may answer with a [Pushback]. Weak to Fire.",
     "Portrait": "ice-mauler",
     "ArtSource": "IceMauler",
     "Thumbnail": {
@@ -8822,7 +8822,7 @@
       "Sentient",
       "Agile"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Lies in wait until a hero comes within 2 tiles, then hunts the weakest. Its blows can [Poison]. [Agile]: it can [dodge] even a [pincer] and [counters] when it does. Bring a Cheer! supporter and an Antidote.",
     "Portrait": "lurker",
     "ArtSource": "Lurker00",
     "Thumbnail": {
@@ -8940,7 +8940,7 @@
       "Sentient",
       "Agile"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Lies in wait until a hero comes within 2 tiles, then hunts the weakest. Its blows can [Poison]. [Agile]: it can [dodge] even a [pincer] and [counters] when it does. Bring a Cheer! supporter and an Antidote.",
     "Portrait": "lurker",
     "PortraitVariant": 1,
     "ArtSource": "Lurker01",
@@ -9059,7 +9059,7 @@
       "Sentient",
       "Agile"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Lies in wait until a hero comes within 2 tiles, then hunts the weakest. Its blows can [Poison]. [Agile]: it can [dodge] even a [pincer] and [counters] when it does. Bring a Cheer! supporter and an Antidote.",
     "Portrait": "lurker",
     "PortraitVariant": 2,
     "ArtSource": "Lurker02",
@@ -9307,7 +9307,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Never moves, and answers every blow struck beside it with a [Counterstrike]: hit it from range, or [pincer] it and take the hits. As a [supporter] it rushes the attacker's next turn.",
     "Portrait": "mannequin",
     "ArtSource": "Mannequin",
     "Thumbnail": {
@@ -9421,7 +9421,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Moves every other turn and leaves mire that [Slows]; frost clears it. Physical blows land at 70%, so bring an element, and [pincer] it on its rest turn. Can't be [Poisoned].",
     "Portrait": "marsh-shambler",
     "ArtSource": "MarshShambler00",
     "Thumbnail": {
@@ -9538,7 +9538,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Moves every other turn and leaves mire that [Slows]; frost clears it. Physical blows land at 70%, so bring an element, and [pincer] it on its rest turn. Can't be [Poisoned].",
     "Portrait": "marsh-shambler",
     "PortraitVariant": 1,
     "ArtSource": "MarshShambler01",
@@ -9656,7 +9656,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Moves every other turn and leaves mire that [Slows]; frost clears it. Physical blows land at 70%, so bring an element, and [pincer] it on its rest turn. Can't be [Poisoned].",
     "Portrait": "marsh-shambler",
     "PortraitVariant": 2,
     "ArtSource": "MarshShambler03",
@@ -9916,7 +9916,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets]. [Plate] walls three sides; its back is open.",
+    "Card": "[Heavy]. Hangs back and charges Thunder: [Stagger] it, or stand beside it and it can't start. A hit on it may [Reflect] a fifth of the damage. [Plate] walls three sides; its back is open.",
     "Portrait": "mecha-armor",
     "ArtSource": "MechaArmor00",
     "Thumbnail": {
@@ -10035,7 +10035,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets]. [Plate] walls three sides; its back is open.",
+    "Card": "[Heavy]. Hangs back and charges Thunder: [Stagger] it, or stand beside it and it can't start. A hit on it may [Reflect] a fifth of the damage. [Plate] walls three sides; its back is open.",
     "Portrait": "mecha-armor",
     "PortraitVariant": 1,
     "ArtSource": "MechaArmor01",
@@ -10155,7 +10155,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets]. [Plate] walls three sides; its back is open.",
+    "Card": "[Heavy]. Hangs back and charges Thunder: [Stagger] it, or stand beside it and it can't start. A hit on it may [Reflect] a fifth of the damage. [Plate] walls three sides; its back is open.",
     "Portrait": "mecha-armor",
     "PortraitVariant": 2,
     "ArtSource": "MechaArmor02",
@@ -10493,7 +10493,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "[Heavy], and it heals 6% of its HP every turn; below half HP it hits 35% harder. Chip damage won't do: [pincer] it where it stands, turn after turn, or lift it with [Floating].",
     "Portrait": "mountain-troll",
     "ArtSource": "MountainTroll",
     "Thumbnail": {
@@ -10752,7 +10752,7 @@
       "Boss",
       "Sentient"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "[Coiler] that waits for you to come near, then [Poisons]; struck up close, it may [counter]. A blow on it lands for a quarter while its tail lives: cut it down from the end. Weak to Lightning.",
     "Portrait": "naga",
     "ArtSource": "Naga00",
     "Thumbnail": {
@@ -11146,7 +11146,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges the hero who has hurt it most and never backs off, even between two of yours. Below half HP it hits 35% harder: [Blind] it, or burst it down in one push. Can't be [Burned].",
     "Portrait": "oni",
     "ArtSource": "Oni00",
     "Thumbnail": {
@@ -11262,7 +11262,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges the hero who has hurt it most and never backs off, even between two of yours. Below half HP it hits 35% harder: [Blind] it, or burst it down in one push. Can't be [Burned].",
     "Portrait": "oni",
     "PortraitVariant": 1,
     "ArtSource": "Oni01",
@@ -11379,7 +11379,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges the hero who has hurt it most and never backs off, even between two of yours. Below half HP it hits 35% harder: [Blind] it, or burst it down in one push. Can't be [Burned].",
     "Portrait": "oni",
     "PortraitVariant": 2,
     "ArtSource": "Oni02",
@@ -11914,7 +11914,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Drifts after your best caster, and its blows can [Silence]. Physical blows land at 80%. [Taunt] it away or [cleanse] the Silence, and [pincer] it when it arrives.",
     "Portrait": "phantom",
     "ArtSource": "Phantom",
     "Thumbnail": {
@@ -12313,7 +12313,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Runs down your weakest hero, 2 tiles a turn, and hits 35% harder below half HP. Heal or screen the wounded, [Taunt] it, and burst it once it's hurt.",
     "Portrait": "purple-prototype",
     "ArtSource": "PurplePrototype00",
     "Thumbnail": {
@@ -12428,7 +12428,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Runs down your weakest hero, 2 tiles a turn, and hits 35% harder below half HP. Heal or screen the wounded, [Taunt] it, and burst it once it's hurt.",
     "Portrait": "purple-prototype",
     "PortraitVariant": 1,
     "ArtSource": "PurplePrototype01",
@@ -12544,7 +12544,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Runs down your weakest hero, 2 tiles a turn, and hits 35% harder below half HP. Heal or screen the wounded, [Taunt] it, and burst it once it's hurt.",
     "Portrait": "purple-prototype",
     "PortraitVariant": 2,
     "ArtSource": "PurplePrototype02",
@@ -12660,7 +12660,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Runs down your weakest hero, 2 tiles a turn, and hits 35% harder below half HP. Heal or screen the wounded, [Taunt] it, and burst it once it's hurt.",
     "Portrait": "purple-prototype",
     "PortraitVariant": 3,
     "ArtSource": "PurplePrototype03",
@@ -12776,7 +12776,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Runs down your weakest hero, 2 tiles a turn, and hits 35% harder below half HP. Heal or screen the wounded, [Taunt] it, and burst it once it's hurt.",
     "Portrait": "purple-prototype",
     "PortraitVariant": 4,
     "ArtSource": "PurplePrototype04",
@@ -13024,7 +13024,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Hunts the weakest hero, heals on every blow ([Lifesteal]) and again on a kill. Below half HP it slips away: keep everyone healthy, then finish it in one push.",
     "Portrait": "reaper",
     "ArtSource": "Reaper",
     "Thumbnail": {
@@ -13976,7 +13976,7 @@
     "Name": "Sand Maw",
     "Team": "Enemy",
     "Tags": [],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Every third turn it dives and bursts up beside a hero, unless a hero already stands next to it. Leaves quicksand that hurts and [Slows]; frost clears it. Below half HP it hits 35% harder: finish it fast.",
     "Portrait": "sand-maw",
     "ArtSource": "SandMaw",
     "Thumbnail": {
@@ -14634,7 +14634,7 @@
       "Insect",
       "Undead"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Crawls in packs, and half its blows [Poison]: bring an Antidote. It falls into a bone pile: break the pile, or it rises again. Weak to Holy.",
     "Portrait": "skelepede",
     "ArtSource": "Skelepede00",
     "Thumbnail": {
@@ -14754,7 +14754,7 @@
       "Insect",
       "Undead"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Crawls in packs, and half its blows [Poison]: bring an Antidote. It falls into a bone pile: break the pile, or it rises again. Weak to Holy.",
     "Portrait": "skelepede",
     "PortraitVariant": 1,
     "ArtSource": "Skelepede01",
@@ -14875,7 +14875,7 @@
       "Insect",
       "Undead"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Crawls in packs, and half its blows [Poison]: bring an Antidote. It falls into a bone pile: break the pile, or it rises again. Weak to Holy.",
     "Portrait": "skelepede",
     "PortraitVariant": 2,
     "ArtSource": "Skelepede02",
@@ -15128,7 +15128,7 @@
     "Name": "Slime",
     "Team": "Enemy",
     "Tags": [],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Oozes along every other turn and leaves a trail that [Slows]; a hit may firm its jelly into [Protection]. [Pincer] it on its rest turn; fire burns the trail away.",
     "Portrait": "slime",
     "ArtSource": "Slime00",
     "Thumbnail": {
@@ -15241,7 +15241,7 @@
     "Name": "Slime",
     "Team": "Enemy",
     "Tags": [],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Oozes along every other turn and leaves a trail that [Slows]; a hit may firm its jelly into [Protection]. [Pincer] it on its rest turn; fire burns the trail away.",
     "Portrait": "slime",
     "PortraitVariant": 1,
     "ArtSource": "Slime01",
@@ -15366,7 +15366,7 @@
     "Name": "Slime",
     "Team": "Enemy",
     "Tags": [],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Lobs a [glob] near the party that hatches into another slime in 8 s: step on it or burn it. A hero beside it stops the lob. Its trail [Slows], and it moves only every other turn.",
     "Portrait": "slime",
     "PortraitVariant": 2,
     "ArtSource": "Slime02",
@@ -15492,7 +15492,7 @@
     "Name": "Slime",
     "Team": "Enemy",
     "Tags": [],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Lobs a [glob] near the party that hatches into another slime in 8 s: step on it or burn it. A hero beside it stops the lob. Its trail [Slows], and it moves only every other turn. Backing a [pincer], its ooze Slows more often.",
     "Portrait": "slime",
     "PortraitVariant": 3,
     "ArtSource": "Slime03",
@@ -15610,7 +15610,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes]. [Plate] guards its front only.",
+    "Card": "Answers every blow struck beside it with a [Counterstrike], and [plate] guards its front: [pincer] it from the sides. It wants a duel and dislikes facing two heroes. Lends [Protection] as a [supporter].",
     "Portrait": "soldier",
     "ArtSource": "Soldier00",
     "Thumbnail": {
@@ -15726,7 +15726,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes]. [Plate] guards its front only.",
+    "Card": "Answers every blow struck beside it with a [Counterstrike], and [plate] guards its front: [pincer] it from the sides. It wants a duel and dislikes facing two heroes. Lends [Protection] as a [supporter].",
     "Portrait": "soldier",
     "PortraitVariant": 1,
     "ArtSource": "Soldier01",
@@ -15843,7 +15843,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes]. [Plate] guards its front only.",
+    "Card": "Answers every blow struck beside it with a [Counterstrike], and [plate] guards its front: [pincer] it from the sides. It wants a duel and dislikes facing two heroes. [Empowers] the ally it backs.",
     "Portrait": "soldier",
     "PortraitVariant": 2,
     "ArtSource": "Soldier02",
@@ -15960,7 +15960,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes]. [Plate] guards its front only.",
+    "Card": "Answers every blow struck beside it with a [Counterstrike], and [plate] guards its front: [pincer] it from the sides. It wants a duel and dislikes facing two heroes. [Empowers] the ally it backs.",
     "Portrait": "soldier",
     "PortraitVariant": 3,
     "ArtSource": "Soldier03",
@@ -16217,7 +16217,7 @@
       "Sentient",
       "Agile"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Strikes your frailest hero twice, then darts a tile away. [Agile]: it can [dodge] even a [pincer]. [Taunt] it off the soft hero, close on it again, and bring a Cheer! supporter.",
     "Portrait": "steppin-razor",
     "ArtSource": "SteppinRazor00",
     "Thumbnail": {
@@ -16332,7 +16332,7 @@
       "Sentient",
       "Agile"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Strikes your frailest hero twice, then darts a tile away. [Agile]: it can [dodge] even a [pincer]. [Taunt] it off the soft hero, close on it again, and bring a Cheer! supporter.",
     "Portrait": "steppin-razor",
     "PortraitVariant": 1,
     "ArtSource": "SteppinRazor01",
@@ -16448,7 +16448,7 @@
       "Sentient",
       "Agile"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Strikes your frailest hero twice, then darts a tile away. [Agile]: it can [dodge] even a [pincer]. [Taunt] it off the soft hero, close on it again, and bring a Cheer! supporter.",
     "Portrait": "steppin-razor",
     "PortraitVariant": 2,
     "ArtSource": "SteppinRazor02",
@@ -16564,7 +16564,7 @@
       "Sentient",
       "Agile"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Strikes your frailest hero twice, then darts a tile away. [Agile]: it can [dodge] even a [pincer]. [Taunt] it off the soft hero, close on it again, and bring a Cheer! supporter.",
     "Portrait": "steppin-razor",
     "PortraitVariant": 3,
     "ArtSource": "SteppinRazor04",
@@ -16680,7 +16680,7 @@
       "Sentient",
       "Agile"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Strikes your frailest hero twice, then darts a tile away. [Agile]: it can [dodge] even a [pincer]. [Taunt] it off the soft hero, close on it again, and bring a Cheer! supporter.",
     "Portrait": "steppin-razor",
     "PortraitVariant": 4,
     "ArtSource": "SteppinRazor05",
@@ -17077,7 +17077,7 @@
       "Ranged",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Charges Mend, a big heal for its most wounded ally: [Stagger] it, or stand beside her and she can't start. Shoots from up to 3 tiles, and touching her skin can [Poison]. Kill her first.",
     "Portrait": "swamp-mistress",
     "ArtSource": "SwampMistress00",
     "Thumbnail": {
@@ -17470,7 +17470,7 @@
       "Tech",
       "Agile"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Lays shock mines that hurt and [Slow], and turns your mines and barricades to its side: stand beside it to stop both, or jam it with an EMP Pulse. [Agile]: it can [dodge] even a [pincer]. Can [Silence] as a [supporter].",
     "Portrait": "tech-gremlin",
     "ArtSource": "TechGremlin00",
     "Thumbnail": {
@@ -17588,7 +17588,7 @@
       "Tech",
       "Agile"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Lays shock mines that hurt and [Slow], and turns your mines and barricades to its side: stand beside it to stop both, or jam it with an EMP Pulse. [Agile]: it can [dodge] even a [pincer]. As a [supporter] it rushes the attacker's next turn.",
     "Portrait": "tech-gremlin",
     "PortraitVariant": 1,
     "ArtSource": "TechGremlin01",
@@ -17706,7 +17706,7 @@
       "Tech",
       "Agile"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Lays shock mines that hurt and [Slow], and turns your mines and barricades to its side: stand beside it to stop both, or jam it with an EMP Pulse. [Agile]: it can [dodge] even a [pincer]. Can [Silence] as a [supporter].",
     "Portrait": "tech-gremlin",
     "PortraitVariant": 2,
     "ArtSource": "TechGremlin02",
@@ -17956,7 +17956,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Charges Smite, a Holy blow: [Stagger] it, or stand beside it and it can't start. [Plate] walls three sides; its back is open. When an ally falls it turns [Empowered]. Heals the ally it backs in a [pincer].",
     "Portrait": "templar",
     "ArtSource": "Templar00",
     "Thumbnail": {
@@ -18073,7 +18073,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Charges Smite, a Holy blow: [Stagger] it, or stand beside it and it can't start. [Plate] walls three sides; its back is open. When an ally falls it turns [Empowered]. [Cleanses] the allies it backs in a [pincer].",
     "Portrait": "templar",
     "PortraitVariant": 1,
     "ArtSource": "Templar01",
@@ -18190,7 +18190,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Charges Smite, a Holy blow: [Stagger] it, or stand beside it and it can't start. [Plate] walls three sides; its back is open. When an ally falls it turns [Empowered]. Heals the ally it backs in a [pincer].",
     "Portrait": "templar",
     "PortraitVariant": 2,
     "ArtSource": "Templar02",
@@ -18308,7 +18308,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Charges Smite, a Holy blow: [Stagger] it, or stand beside it and it can't start. [Plate] walls three sides; its back is open. When an ally falls it turns [Empowered]. [Cleanses] the allies it backs in a [pincer].",
     "Portrait": "templar",
     "PortraitVariant": 3,
     "ArtSource": "Templar03",
@@ -18425,7 +18425,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Charges Smite, a Holy blow: [Stagger] it, or stand beside it and it can't start. [Plate] walls three sides; its back is open. When an ally falls it turns [Empowered]. Heals the ally it backs in a [pincer].",
     "Portrait": "templar",
     "PortraitVariant": 4,
     "ArtSource": "Templar04",
@@ -18543,7 +18543,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
+    "Card": "Charges Smite, a Holy blow: [Stagger] it, or stand beside it and it can't start. [Plate] walls three sides; its back is open. When an ally falls it turns [Empowered]. [Cleanses] the allies it backs in a [pincer].",
     "Portrait": "templar",
     "PortraitVariant": 5,
     "ArtSource": "Templar05",
@@ -18926,7 +18926,7 @@
       "Aquatic",
       "Sentient"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Leaps over whoever stands in its way. Its blows can [Slow], and touching its warts can [Poison]: strike it from range, or [cleanse]. Weak to Lightning.",
     "Portrait": "toad",
     "ArtSource": "Toad00",
     "Thumbnail": {
@@ -19047,7 +19047,7 @@
       "PlantBased",
       "Mechanical"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "[Heavy], and every blow that lands [Roots] a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, [cleanse] the Root, and [pincer] it around the pinned hero. It lends [Regen] as a [supporter].",
     "Portrait": "tree-golem",
     "ArtSource": "TreeGolem00",
     "Thumbnail": {
@@ -19172,7 +19172,7 @@
       "PlantBased",
       "Mechanical"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "[Heavy], and every blow that lands [Roots] a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, [cleanse] the Root, and [pincer] it around the pinned hero. It lends [Regen] as a [supporter].",
     "Portrait": "tree-golem",
     "PortraitVariant": 1,
     "ArtSource": "TreeGolem01",
@@ -19298,7 +19298,7 @@
       "PlantBased",
       "Mechanical"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "[Heavy], and every blow that lands [Roots] a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, [cleanse] the Root, and [pincer] it around the pinned hero. It lends [Regen] as a [supporter].",
     "Portrait": "tree-golem",
     "PortraitVariant": 2,
     "ArtSource": "TreeGolem02",
@@ -19424,7 +19424,7 @@
       "PlantBased",
       "Mechanical"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "[Heavy], and every blow that lands [Roots] a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, [cleanse] the Root, and [pincer] it around the pinned hero. It lends [Regen] as a [supporter].",
     "Portrait": "tree-golem",
     "PortraitVariant": 3,
     "ArtSource": "TreeGolem03",
@@ -19550,7 +19550,7 @@
       "PlantBased",
       "Mechanical"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "[Heavy], and every blow that lands [Roots] a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, [cleanse] the Root, and [pincer] it around the pinned hero. It lends [Regen] as a [supporter].",
     "Portrait": "tree-golem",
     "PortraitVariant": 4,
     "ArtSource": "TreeGolem04",
@@ -19676,7 +19676,7 @@
       "PlantBased",
       "Mechanical"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "[Heavy], and every blow that lands [Roots] a hero for a turn. Heals 6% of its HP each turn and moves only every other one: burn it, [cleanse] the Root, and [pincer] it around the pinned hero. It can Root as a [supporter] too.",
     "Portrait": "tree-golem",
     "PortraitVariant": 5,
     "ArtSource": "TreeGolem06",
@@ -19926,7 +19926,7 @@
     "Tags": [
       "Undead"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Never retreats, and heals on every blow ([Lifesteal]). It falls into a grave: smash the grave, or it rises again. Weak to Holy; Turn Undead hits every one on the board.",
     "Portrait": "undead",
     "ArtSource": "Undead00",
     "Thumbnail": {
@@ -20044,7 +20044,7 @@
     "Tags": [
       "Undead"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Never retreats, and heals on every blow ([Lifesteal]). It falls into a grave: smash the grave, or it rises again. Weak to Holy; Turn Undead hits every one on the board.",
     "Portrait": "undead",
     "PortraitVariant": 1,
     "ArtSource": "Undead01",
@@ -20163,7 +20163,7 @@
     "Tags": [
       "Undead"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Never retreats, and heals on every blow ([Lifesteal]). It falls into a grave: smash the grave, or it rises again. Weak to Holy; Turn Undead hits every one on the board.",
     "Portrait": "undead",
     "PortraitVariant": 2,
     "ArtSource": "Undead02",
@@ -20282,7 +20282,7 @@
     "Tags": [
       "Undead"
     ],
-    "Card": "Grim [attrition] [drain]. Pressures with [fear] and [rot].",
+    "Card": "Never retreats, and heals on every blow ([Lifesteal]). It falls into a grave: smash the grave, or it rises again. Weak to Holy; Turn Undead hits every one on the board.",
     "Portrait": "undead",
     "PortraitVariant": 3,
     "ArtSource": "Undead04",
@@ -20547,7 +20547,7 @@
       "Beast",
       "Flying"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Hunts the weakest hero, and heals whenever one of its allies falls: kill it before the rest. It flees below half HP, so finish it in one [pincer] or from range.",
     "Portrait": "vulture",
     "ArtSource": "Vulture",
     "Thumbnail": {
@@ -20805,7 +20805,7 @@
       "Beast",
       "Humanoid"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Charges the weakest hero, heals on every blow ([Lifesteal]), and hits 35% harder below half HP. It never retreats: [Blind] it, and take it from half HP to nothing in one chain.",
     "Portrait": "werewolf",
     "ArtSource": "Werewolf00",
     "Thumbnail": {
@@ -21335,7 +21335,7 @@
     "Tags": [
       "Beast"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Hunts the weakest hero beside its pack. Charges a Howl that hastens every ally within 2 tiles: [Stagger] it. When an ally falls it turns [Empowered], so catch several in one wide [pincer].",
     "Portrait": "wolf",
     "ArtSource": "Wolf00",
     "Thumbnail": {
@@ -21454,7 +21454,7 @@
     "Tags": [
       "Beast"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Hunts the weakest hero beside its pack. Charges a Howl that hastens every ally within 2 tiles: [Stagger] it. When an ally falls it turns [Empowered], so catch several in one wide [pincer].",
     "Portrait": "wolf",
     "PortraitVariant": 1,
     "ArtSource": "Wolf01",
@@ -21574,7 +21574,7 @@
     "Tags": [
       "Beast"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Hunts the weakest hero beside its pack. Charges a Howl that hastens every ally within 2 tiles: [Stagger] it. When an ally falls it turns [Empowered], so catch several in one wide [pincer].",
     "Portrait": "wolf",
     "PortraitVariant": 2,
     "ArtSource": "Wolf02",
@@ -21694,7 +21694,7 @@
     "Tags": [
       "Beast"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Hunts the weakest hero beside its pack. Charges a Howl that hastens every ally within 2 tiles: [Stagger] it. When an ally falls it turns [Empowered], so catch several in one wide [pincer]. Backing a pincer, it [Crits] more than its kin.",
     "Portrait": "wolf",
     "PortraitVariant": 3,
     "ArtSource": "Wolf03",
@@ -21971,7 +21971,7 @@
       "Humanoid",
       "IceAffinity"
     ],
-    "Card": "Ferocious [pouncer] [mauler]. Disrupts with [roar] and [knockdown].",
+    "Card": "Its blows can [Freeze], and it leaves ice that [Slows] or Freezes whoever steps on it. Struck up close, it may answer with a [Pushback]. Fire hits it harder and melts the ice.",
     "Portrait": "yeti",
     "ArtSource": "Yeti",
     "Thumbnail": {
@@ -23794,7 +23794,7 @@
       "Sentient",
       "Agile"
     ],
-    "Card": "Charges a [Gale Shriek] that blows heroes apart and breaks your [pincer] lines. [Stagger] the charge or keep the party spread out. Hastens the harpy it backs as a [Supporter].",
+    "Card": "Charges a [Gale Shriek] that drags its target, and every hero beside them, up to 2 tiles toward it and out of your [pincer] lines. [Stagger] the charge or keep the party spread out. Hastens the ally it backs as a [Supporter].",
     "Portrait": "harpy-shrieker",
     "ArtSource": "harpy02",
     "Thumbnail": {
@@ -27071,7 +27071,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Heavy [bruiser]. Smashes barricades and deals [knockdown]. [Plate] guards its front only.",
+    "Card": "Charges a battering blow that knocks a hero back a tile and smashes every barricade near it: [Stagger] it, or stand beside it and it can't start. It [counters] blows struck beside it. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -27187,7 +27187,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Patient [striker]. Fires over the walls with a [piercing shot]. [Plate] guards its front only.",
+    "Card": "Shoots your frailest hero down a straight line from up to 3 tiles; any body in the line stops the shot. Close in and [pincer] its sides, since [plate] guards its front only. Leaves a barricade where it falls.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -29027,7 +29027,7 @@
       "Sentient",
       "Caster"
     ],
-    "Card": "Unseen [healer]. Mends its allies from out of sight. [Plate] guards its front only.",
+    "Card": "Stays at the side of its most wounded ally and lends [Protection] when it backs a [pincer]. Answers a blow struck beside it with a [Counterstrike]. [Plate] guards its front only: come at its sides.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -29522,7 +29522,7 @@
       "Humanoid",
       "Boss"
     ],
-    "Card": "Huge [mauler]: fills four tiles, can't be slid past; pincer it along a whole side.",
+    "Card": "Fills four tiles and can't be slid past: [pincer] it along a whole side. Hunts the weakest hero and heals on every blow ([Lifesteal]). Below half HP it hits 35% harder and its next turn comes sooner: burst it from there.",
     "Portrait": "werewolf",
     "ArtSource": "Werewolf00",
     "Thumbnail": {
@@ -29655,7 +29655,7 @@
       "Mechanical",
       "Boss"
     ],
-    "Card": "Huge [mauler]: fills four tiles, can't be slid past; pincer it along a whole side.",
+    "Card": "Fills four tiles and can't be slid past: [pincer] it along a whole side. Every blow that lands [Roots] a hero, and it heals 6% of its HP each turn: [cleanse] the Root, burn it, and strike on its rest turns. At half HP its next turn comes sooner.",
     "Portrait": "tree-golem",
     "PortraitVariant": 4,
     "ArtSource": "TreeGolem04",
@@ -29792,7 +29792,7 @@
       "Sentient",
       "Boss"
     ],
-    "Card": "Segmented [coiler]: 5 armored body segments trail it and block the way; a blow on any of them lands for a quarter while its tail lives, so cut it down from the end.",
+    "Card": "[Coiler] with 5 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. It waits for you to come near, its blows can [Poison], and struck up close it may [counter]. Weak to Lightning. At half HP its next turn comes sooner.",
     "Portrait": "naga",
     "ArtSource": "Naga00",
     "Thumbnail": {
@@ -29922,7 +29922,7 @@
     "Tags": [
       "Boss"
     ],
-    "Card": "Segmented [coiler]: 6 armored body segments trail it and block the way; a blow on any of them lands for a quarter while its tail lives, so cut it down from the end.",
+    "Card": "[Coiler] with 6 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. Every third turn it bursts up beside a hero, unless one stands next to it. Frost clears its quicksand. Below half HP it hits 35% harder.",
     "Portrait": "sand-maw",
     "ArtSource": "SandMaw",
     "Thumbnail": {
@@ -30050,7 +30050,7 @@
       "Sentient",
       "Boss"
     ],
-    "Card": "Huge [mauler]: fills four tiles, can't be slid past; pincer it along a whole side.",
+    "Card": "Fills four tiles and can't be slid past: [pincer] it along a whole side. Charges a Fireball: [Stagger] it, or stand beside it and it can't start. Heals on every blow ([Lifesteal]), and can't be [Burned]. At half HP its next turn comes sooner.",
     "Portrait": "demon-lord",
     "ArtSource": "DemonLord",
     "Thumbnail": {
@@ -30180,7 +30180,7 @@
       "Boss",
       "IceAffinity"
     ],
-    "Card": "Segmented [coiler]: 6 armored body segments trail it and block the way; a blow on any of them lands for a quarter while its tail lives, so cut it down from the end.",
+    "Card": "[Coiler] with 6 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. Half its blows [Poison]: bring an Antidote. Weak to Fire and Holy. It falls into a bone pile: break the pile, or it rises again.",
     "Portrait": "skelepede",
     "ArtSource": "Skelepede00",
     "Thumbnail": {
@@ -30314,7 +30314,7 @@
       "Sentient",
       "Boss"
     ],
-    "Card": "Huge [mauler]: fills four tiles, can't be slid past; pincer it along a whole side. [Plate] walls three sides; its back is open.",
+    "Card": "Fills four tiles and can't be slid past: [pincer] it along a whole side. [Plate] walls three sides and its back is open; Sunder breaks a wall. Physical blows land at 70%, so bring an element. At half HP its next turn comes sooner.",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 6,
     "ArtSource": "CeramicKnight06",
@@ -30447,7 +30447,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Quick game. Leaps over whoever stands in its way: [Root] it, or catch it in a long [pincer]. Frail.",
     "Portrait": "rabbit",
     "ArtSource": "rabbit00",
     "Thumbnail": {
@@ -30516,7 +30516,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Quick game. Leaps over whoever stands in its way: [Root] it, or catch it in a long [pincer]. Frail.",
     "Portrait": "rabbit",
     "ArtSource": "rabbit01",
     "Thumbnail": {
@@ -30586,7 +30586,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Quick game. Leaps over whoever stands in its way: [Root] it, or catch it in a long [pincer]. Frail.",
     "Portrait": "rabbit",
     "ArtSource": "rabbit00#1",
     "Thumbnail": {
@@ -30656,7 +30656,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Quick game. Leaps over whoever stands in its way: [Root] it, or catch it in a long [pincer]. Frail.",
     "Portrait": "rabbit",
     "ArtSource": "rabbit01#2",
     "Thumbnail": {
@@ -30726,7 +30726,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Darting game. Nips and dashes off.",
+    "Card": "Darting game. Nips a hero, then hops a tile away: it's still close enough to [pincer]. Frail.",
     "Portrait": "squirrel",
     "ArtSource": "squirrel00",
     "Thumbnail": {
@@ -30795,7 +30795,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Darting game. Nips and dashes off.",
+    "Card": "Darting game. Nips a hero, then hops a tile away: it's still close enough to [pincer]. Frail.",
     "Portrait": "squirrel",
     "ArtSource": "squirrel01",
     "Thumbnail": {
@@ -30865,7 +30865,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Darting game. Nips and dashes off.",
+    "Card": "Darting game, faster and tougher than a common squirrel. Nips a hero, then hops a tile away: it's still close enough to [pincer].",
     "Portrait": "squirrel",
     "ArtSource": "squirrel02",
     "Thumbnail": {
@@ -30935,7 +30935,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Darting game. Nips and dashes off.",
+    "Card": "Darting game. Nips a hero, then hops a tile away: it's still close enough to [pincer]. Frail.",
     "Portrait": "squirrel",
     "ArtSource": "squirrel01#4",
     "Thumbnail": {
@@ -31005,7 +31005,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Slow game. Shuffles, but bites when cornered.",
+    "Card": "Slow game. Shuffles every other turn, but its blows can put a hero to [Sleep]: wake them with a [cleanse], and [pincer] it on its rest turn.",
     "Portrait": "capling",
     "ArtSource": "capling00",
     "Thumbnail": {
@@ -31076,7 +31076,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Slow game. Shuffles, but bites when cornered.",
+    "Card": "Slow game. Shuffles every other turn, but its blows can put a hero to [Sleep]: wake them with a [cleanse], and [pincer] it on its rest turn.",
     "Portrait": "capling",
     "ArtSource": "capling01",
     "Thumbnail": {
@@ -31148,7 +31148,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Slow game. Shuffles, but bites when cornered.",
+    "Card": "Slow game. Shuffles every other turn, but its blows can put a hero to [Sleep]: wake them with a [cleanse], and [pincer] it on its rest turn.",
     "Portrait": "capling",
     "ArtSource": "capling00#3",
     "Thumbnail": {
@@ -31220,7 +31220,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Slow game. Shuffles, but bites when cornered.",
+    "Card": "Slow game. Shuffles every other turn, but its blows can put a hero to [Sleep]: wake them with a [cleanse], and [pincer] it on its rest turn.",
     "Portrait": "capling",
     "ArtSource": "capling01#2",
     "Thumbnail": {
@@ -31292,7 +31292,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Card": "Charging game. Goes straight for the nearest hero and never backs off, even between two of yours: [pincer] it there. Slow to fell and hits hard.",
     "Portrait": "boar",
     "ArtSource": "boar00",
     "Thumbnail": {
@@ -31361,7 +31361,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Card": "Charging game. Goes straight for the nearest hero and never backs off, even between two of yours: [pincer] it there. Slow to fell and hits hard.",
     "Portrait": "boar",
     "ArtSource": "boar00#2",
     "Thumbnail": {
@@ -31431,7 +31431,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Card": "Charging game. Goes straight for the nearest hero and never backs off, even between two of yours: [pincer] it there. Slow to fell and hits hard.",
     "Portrait": "boar",
     "ArtSource": "boar00#3",
     "Thumbnail": {
@@ -31501,7 +31501,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Sly game. Circles to strike the weak.",
+    "Card": "Sly game. Won't step beside two heroes if it can help it: close from both sides in one drag.",
     "Portrait": "fox",
     "ArtSource": "fox00",
     "Thumbnail": {
@@ -31570,7 +31570,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Sly game. Circles to strike the weak.",
+    "Card": "Sly game. Won't step beside two heroes if it can help it: close from both sides in one drag.",
     "Portrait": "fox",
     "ArtSource": "fox01",
     "Thumbnail": {
@@ -31640,7 +31640,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Sly game. Circles to strike the weak.",
+    "Card": "Sly game, bigger and faster than the rest. Won't step beside two heroes if it can help it: close from both sides in one drag.",
     "Portrait": "fox",
     "ArtSource": "fox02",
     "Thumbnail": {
@@ -31710,7 +31710,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Sly game. Circles to strike the weak.",
+    "Card": "Sly game. Won't step beside two heroes if it can help it: close from both sides in one drag.",
     "Portrait": "fox",
     "ArtSource": "fox01#1",
     "Thumbnail": {
@@ -31780,7 +31780,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Stubborn game. Guards a companion of another kind, or comes straight at you if it has none: [pincer] the two together.",
     "Portrait": "badger",
     "ArtSource": "badger00",
     "Thumbnail": {
@@ -31849,7 +31849,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Stubborn game. Guards a companion of another kind, or comes straight at you if it has none: [pincer] the two together.",
     "Portrait": "badger",
     "ArtSource": "badger01",
     "Thumbnail": {
@@ -31919,7 +31919,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Stubborn game, bigger and faster than its kin. Guards a companion of another kind, or comes straight at you if it has none: [pincer] the two together.",
     "Portrait": "badger",
     "ArtSource": "badger02",
     "Thumbnail": {
@@ -31989,7 +31989,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Stubborn game. Guards a companion of another kind, or comes straight at you if it has none: [pincer] the two together.",
     "Portrait": "badger",
     "ArtSource": "badger00#1",
     "Thumbnail": {
@@ -32059,7 +32059,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Bold game. Goes for the hero who has hurt it most, leaping over whoever stands between: let it land, then [pincer] it.",
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat00",
     "Thumbnail": {
@@ -32128,7 +32128,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Bold game. Goes for the hero who has hurt it most, leaping over whoever stands between: let it land, then [pincer] it.",
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat01",
     "Thumbnail": {
@@ -32198,7 +32198,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Bold game, bigger and faster than its herd. Goes for the hero who has hurt it most, leaping over whoever stands between: let it land, then [pincer] it.",
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat02",
     "Thumbnail": {
@@ -32268,7 +32268,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Bold game, bigger and faster than its herd. Goes for the hero who has hurt it most, leaping over whoever stands between: let it land, then [pincer] it.",
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat02#1",
     "Thumbnail": {
@@ -32338,7 +32338,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Card": "Skittish game. Always runs and never comes to you: trap it between two heroes, or hit it from range. Frail.",
     "Portrait": "grouse",
     "ArtSource": "grouse00",
     "Thumbnail": {
@@ -32407,7 +32407,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Card": "Skittish game. Always runs and never comes to you: trap it between two heroes, or hit it from range. Frail.",
     "Portrait": "grouse",
     "ArtSource": "grouse01",
     "Thumbnail": {
@@ -32477,7 +32477,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Card": "Skittish game. Always runs and never comes to you: trap it between two heroes, or hit it from range. Frail.",
     "Portrait": "grouse",
     "ArtSource": "grouse00#3",
     "Thumbnail": {
@@ -32547,7 +32547,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Card": "Skittish game. Always runs and never comes to you: trap it between two heroes, or hit it from range. Frail.",
     "Portrait": "grouse",
     "ArtSource": "grouse01#2",
     "Thumbnail": {
@@ -32617,7 +32617,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Card": "Skittish game. Keeps about 3 tiles away while other beasts fight beside it, and comes at you once only its own kind is left: let it come, or hit it from range. Frail.",
     "Portrait": "pheasant",
     "ArtSource": "pheasant00",
     "Thumbnail": {
@@ -32686,7 +32686,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Card": "Skittish game. Keeps about 3 tiles away while other beasts fight beside it, and comes at you once only its own kind is left: let it come, or hit it from range. Frail.",
     "Portrait": "pheasant",
     "ArtSource": "pheasant01",
     "Thumbnail": {
@@ -32756,7 +32756,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Card": "Skittish game. Keeps about 3 tiles away while other beasts fight beside it, and comes at you once only its own kind is left: let it come, or hit it from range. Frail.",
     "Portrait": "pheasant",
     "ArtSource": "pheasant01#3",
     "Thumbnail": {
@@ -32826,7 +32826,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Card": "Skittish game. Keeps about 3 tiles away while other beasts fight beside it, and comes at you once only its own kind is left: let it come, or hit it from range. Frail.",
     "Portrait": "pheasant",
     "ArtSource": "pheasant00#3",
     "Thumbnail": {
@@ -32896,7 +32896,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Still game. Never moves, and nips only at a hero beside it: walk up and [pincer] it, or hit it from range. Frail.",
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog01",
     "Thumbnail": {
@@ -32966,7 +32966,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Still game, faster and tougher than a common hedgehog. Never moves, and nips only at a hero beside it: walk up and [pincer] it, or hit it from range.",
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog02",
     "Thumbnail": {
@@ -33036,7 +33036,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Still game, faster and tougher than a common hedgehog. Never moves, and nips only at a hero beside it: walk up and [pincer] it, or hit it from range.",
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog02#1",
     "Thumbnail": {
@@ -33106,7 +33106,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Still game, faster and tougher than a common hedgehog. Never moves, and nips only at a hero beside it: walk up and [pincer] it, or hit it from range.",
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog02#3",
     "Thumbnail": {
@@ -33176,7 +33176,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Wary game. Sits still until a hero comes within 2 tiles, for three turns at most: set both ends of the [pincer] before you step close. Frail.",
     "Portrait": "snowhare",
     "ArtSource": "snowhare00",
     "Thumbnail": {
@@ -33245,7 +33245,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Wary game. Sits still until a hero comes within 2 tiles, for three turns at most: set both ends of the [pincer] before you step close. Frail.",
     "Portrait": "snowhare",
     "ArtSource": "snowhare01",
     "Thumbnail": {
@@ -33315,7 +33315,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Wary game. Sits still until a hero comes within 2 tiles, for three turns at most: set both ends of the [pincer] before you step close. Frail.",
     "Portrait": "snowhare",
     "ArtSource": "snowhare00#1",
     "Thumbnail": {
@@ -33385,7 +33385,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Card": "Wary game. Sits still until a hero comes within 2 tiles, for three turns at most: set both ends of the [pincer] before you step close. Frail.",
     "Portrait": "snowhare",
     "ArtSource": "snowhare00#4",
     "Thumbnail": {
@@ -33455,7 +33455,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Heavyset game. Slow to fell and hits hard, and guards a companion of another kind if it has one: [pincer] the two together.",
     "Portrait": "elk",
     "ArtSource": "elk00",
     "Thumbnail": {
@@ -33524,7 +33524,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Heavyset game. Slow to fell and hits hard, and guards a companion of another kind if it has one: [pincer] the two together.",
     "Portrait": "elk",
     "ArtSource": "elk01",
     "Thumbnail": {
@@ -33594,7 +33594,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Card": "Heavyset game. Slow to fell and hits hard, and guards a companion of another kind if it has one: [pincer] the two together.",
     "Portrait": "elk",
     "ArtSource": "elk00#1",
     "Thumbnail": {
@@ -33664,7 +33664,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Pack game. Hunts in numbers.",
+    "Card": "Pack game. Hunts shoulder to shoulder with its kin: one [pincer] can catch several.",
     "Portrait": "coyote",
     "ArtSource": "coyote00",
     "Thumbnail": {
@@ -33733,7 +33733,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Pack game. Hunts in numbers.",
+    "Card": "Pack game. Hunts shoulder to shoulder with its kin: one [pincer] can catch several.",
     "Portrait": "coyote",
     "ArtSource": "coyote01",
     "Thumbnail": {
@@ -33803,7 +33803,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Pack game. Hunts in numbers.",
+    "Card": "Pack game. Hunts shoulder to shoulder with its kin: one [pincer] can catch several.",
     "Portrait": "coyote",
     "ArtSource": "coyote00#2",
     "Thumbnail": {
@@ -33873,7 +33873,7 @@
       "Beast",
       "GameAnimal"
     ],
-    "Card": "Pack game. Hunts in numbers.",
+    "Card": "Pack game. Hunts shoulder to shoulder with its kin: one [pincer] can catch several.",
     "Portrait": "coyote",
     "ArtSource": "coyote01#2",
     "Thumbnail": {
