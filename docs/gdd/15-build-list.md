@@ -9,11 +9,7 @@ holds the detail and the live state: `tickets ticket show <ID>`. A row leaves th
 
 ## Agent can close
 
-| Ticket | What it finishes |
-|---|---|
-| GG-T3688 | The camera reel of the cast cinematic, refilmed with the new effects |
-
-The tasks these chapters raised (GG-T3721 to T3738 and their follow-ups) were built and closed on 2026-12-22.
+The tasks these chapters raised (GG-T3721 to T3738, their follow-ups, and the camera reel GG-T3688) were built and closed on 2026-12-22.
 
 **Needs a test, soak or balance run**, which only the owner starts (`/test`, or a request for a balance run): the older failing
 fixtures (GG-T3447 to T3450, T3474, T3480), the suite's move to Life rules (GG-T3647), stage length and the lone-hero stall

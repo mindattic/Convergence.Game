@@ -2,35 +2,28 @@
 
 MA:ARCH(GG-T3688 < GG-T2397) Cast cinematic reference films
   Purpose:   play ten fixed casts (one per hero, every cast shape and shot) on a fixed stage and seed, with
-             cast.cinematic on and/or off, record each with MindAttic.Capture, then cut named clips and an
+             cast.cinematic on and/or off, record each with the game's own frame recorder, then cut named clips and an
              all.mp4 that shows the earlier take beside the new one, so the owner can judge a camera change at full speed.
   Shape:     CASTS = {party: [(n, hero cls, slot-0 entry, label, target)]}, target = self | ally:<cls> | enemy.
              Each take writes one line per cast to <OUT>/logs/takes-<party>.log:
                "<n> <hero> <entry> (<x>, <y>) <secs>s err: ... clip: True None ['<R:\\...mp4>']"
                "shots <n> <arm> [('<Shot>', '<sign>', '<dutch>', '<caster>')]"   (parsed from player.log)
-  Flow:      film:     wait for RAM >= 3.3 GB and no Unity editor -> harness.launch (capture video hq, muted)
+  Flow:      film:     wait for RAM >= 3.3 GB and no Unity editor -> harness.launch (muted)
                        -> scenario camp with the party -> replay start STAGE SEED with cast.cinematic:<arm>
                        -> per cast: guard until the hero may act, setbar slot 0, givemana, set HP so heals show,
-                          start a capture clip, issue the use command, wait out the beats -> quit -> read the shots.
+                          start the recorder, issue the use command, wait out the beats -> quit -> read the shots.
              assemble: read every takes-*.log -> per cast cut "<n>-<hero>-<label>-<shot>-on.mp4" with a caption
                        -> hstack with the v1 "on" clip -> concat all pairs into all.mp4.
   Contracts: never touches the owner's mouse or other windows; closes the player after each arm; one player at a time.
-             A take whose clip is missing ("Capture is disabled") is refilmed, never faked.
-  Files:     tools/cast_film.py (this), tools/harness.py (launch, call, capture), tools/scenario.py (window_size),
+             A take whose clip is missing is refilmed, never faked.
+  Files:     tools/cast_film.py (this), tools/harness.py (launch, call), tools/scenario.py (window_size),
              artifacts/feel/cast-cinematic/2026-12-19 (v1), artifacts/feel/cast-cinematic/2026-12-19-v2 (v2 + logs).
   Mockup:    python tools/cast_film.py film swamp-06 7 B 1 7,8,9,10
                -> films Monk Meditate, Black Witch Shadowbolt, Alchemist Firebomb, Paladin Hi-Potion with the cinematic on
              python tools/cast_film.py assemble
                -> 2026-12-19-v2/01-cleric-heal-arc-dutch-on.mp4 ... and all.mp4 (v1 on | v2 on, one pair per cast)
   History:   moved here from a session scratchpad (film2.py, assemble2.py) after the 2026-12-20 crash nearly lost them (GG-T3696).
-
-State on 2026-12-20, after the crash: v2 takes 1-6 are good (filmed 05:36-05:44Z, after the framing fix 354533e0).
-Takes 7 and 8 have no clip (capture was off), and 9 and 10 were filmed before 354533e0.
 """
-# MA:PLAN(GG-T3688 < GG-T2397): refilm party B with the cinematic on: python tools/cast_film.py film swamp-06 7 B 1 7,8,9,10
-#   (Monk and Black Witch had no clip, Alchemist and Paladin predate the framing fix); check each log line shows clip: True.
-# MA:PLAN(GG-T3688 < GG-T2397): python tools/cast_film.py assemble, look at all.mp4 at full speed for snaps,
-#   show the owner with the preview skill, then close GG-T3688 (this unblocks GG-T3689 and GGS-T160) and delete both markers.
 import ast
 import json
 import os
@@ -47,6 +40,7 @@ FFMPEG = r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
 V1 = os.path.join(ROOT, "artifacts", "feel", "cast-cinematic", "2026-12-19")
 OUT = os.path.join(ROOT, "artifacts", "feel", "cast-cinematic", "2026-12-19-v2")
 LOGS = os.path.join(OUT, "logs")
+FPS, SECONDS = 30, 8
 FONT = "C\\:/Windows/Fonts/arialbd.ttf"
 
 PARTIES = {
@@ -100,6 +94,19 @@ def wait_for_room(log):
         time.sleep(15)
 
 
+def record(harness, run, tag):
+    """Records SECONDS of the running battle frame by frame at a fixed step, so a slow machine drops nothing, and keeps an mp4."""
+    rec = harness.call("record", timeout=400, name=run + "-frames", frames=SECONDS * FPS, step=1 / FPS)
+    if "dir" not in rec:
+        return {"ok": False, "error": str(rec)[:200]}
+    out = os.path.join(ROOT, "artifacts", run, tag + ".mp4")
+    subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(rec["dir"], "f%03d.png"),
+                    "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", out], check=True)
+    for f in os.listdir(rec["dir"]):
+        os.remove(os.path.join(rec["dir"], f))
+    return {"ok": True, "files": [out]}
+
+
 def film_one(harness, scenario, devices, stage, seed, party, arm, n, log):
     """Film cast n of party with cast.cinematic set to arm (1 on, 0 off) in a fresh player, then quit it."""
     def units():
@@ -114,9 +121,8 @@ def film_one(harness, scenario, devices, stage, seed, party, arm, n, log):
     wait_for_room(log)
     run = f"feel-cast-film2-{n:02d}{arm}"
     ww, wh = scenario.window_size(devices.DEFAULT)
-    harness.launch(run, ww, wh, extra=["-capture", "video", "hq"], muted=True, kill_existing=True)
+    harness.launch(run, ww, wh, muted=True, kill_existing=True)
     time.sleep(5)
-    log("capture", harness.capture("status"))
     harness.call("scenario", spec=json.dumps({"target": "camp", "party": PARTIES[party]}))
     time.sleep(3)
     r = harness.call("replay", op="start", stage=stage, seed=seed, dials=f"cast.cinematic:{arm},core.recharge-start:1")
@@ -158,7 +164,7 @@ def film_one(harness, scenario, devices, stage, seed, party, arm, n, log):
         time.sleep(1.5)
         tag = f"{n:02d}-{hero}-{label}-{'on' if arm else 'off'}"
         res = {}
-        th = threading.Thread(target=lambda: res.update(clip=harness.capture("clip", timeout=60, after=11, tag=tag)))
+        th = threading.Thread(target=lambda: res.update(clip=record(harness, run, tag)))
         th.start()
         time.sleep(0.4)
         t0 = time.time()
@@ -169,7 +175,7 @@ def film_one(harness, scenario, devices, stage, seed, party, arm, n, log):
         b = harness.call("state").get("battle", {})
         c = res.get("clip") or {}
         log(n, hero, entry, (tx, ty), f"{dt:.1f}s", "err:", err, "beats:", b.get("beats"), "phase:", b.get("phase"),
-            "clip:", c.get("ok"), c.get("error"), [f for f in (c.get("files") or []) if f.endswith(".mp4")])
+            "clip:", c.get("ok"), c.get("error"), c.get("files") or [])
         wait_idle()
         time.sleep(0.5)
     try:
@@ -206,7 +212,7 @@ def read_takes():
         if not name.startswith("takes-"):
             continue
         for line in open(os.path.join(LOGS, name), encoding="utf-8", errors="replace"):
-            m = re.match(r"(\d+) (\w+) (\S+) .*'(R:[^']+\.mp4)'", line)
+            m = re.match(r"(\d+) (\w+) (\S+) .*'([A-Z]:[^']+\.mp4)'", line)
             if m:
                 takes[int(m.group(1))] = m.group(4).replace("\\\\", "\\")
             m = re.match(r"shots (\d+) 1 (\[.*\])", line)
