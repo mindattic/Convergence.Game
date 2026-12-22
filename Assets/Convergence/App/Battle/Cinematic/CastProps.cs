@@ -304,7 +304,7 @@ namespace Convergence.App
             {
                 float a = 2f * Mathf.PI * i / p.Length;
                 float y = -Mathf.Cos(a) * 0.5f;
-                p[i] = new Vector2(Mathf.Sin(a) * 0.22f * Mathf.Pow(Mathf.Sin(Mathf.Acos(-Mathf.Cos(a))), 0.8f), y);
+                p[i] = new Vector2(Mathf.Sin(a) * 0.22f * Mathf.Pow(Mathf.Abs(Mathf.Sin(a)), 0.8f), y);
             }
             m.Shade = Lit;
             m.Prism(p, 0.02f, M(0f, 0f, 0f), 0.05f);
