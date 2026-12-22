@@ -158,6 +158,8 @@ namespace Convergence.App.Dev
                 "Most Life a spell returns to its own party, as a share of what it cost (1 = never more than it cost)."),
             Core("core.passive-life", "Passive Life divisor", nameof(BattleConfig.PassiveChargeLifeDivisor), 50f, 2000f, 10f,
                 "A passive's mana charge of N heals N / this of max Life."),
+            Core("core.life-charge-cap", "Life: charges per action", nameof(BattleConfig.LifeChargeCap), 0f, 200f, 5f,
+                "Most points of kill, crit, stagger, Clutch, amplifier, shard and support charge a hero turns into Life in one action."),
             Core("core.armored-share", "Armored share", nameof(BattleConfig.ArmoredDamageShare), 0f, 1f, 0.05f,
                 "Share of a blow an armored coiler segment takes while a later segment lives (0 = no harm at all)."),
             Core("core.focus-life", "Focus Life", nameof(BattleConfig.FocusLifeShare), 0f, 0.25f, 0.01f,
@@ -219,6 +221,8 @@ namespace Convergence.App.Dev
                 "Seconds between one hologram's rise and the next; the caster rises first."),
             Presentation(CastCinematic.DutchDial, "Cast dutch tilt", "CastCinematic.DutchDegrees", CastCinematic.DutchDegrees, 0f, 20f, 1f,
                 "Degrees of camera roll on a Dutch-tilted cast shot (about one cast in three). 0 = never tilt."),
+            Presentation(CastCinematic.FloorDial, "Cast floor fade", "CastCinematic.FloorFade", CastCinematic.FloorFade, 0f, 1f, 0.05f,
+                "How much of the board's floor and grid fades out as a cast tips the board, returning as it tips back. 1 = all of it, 0 = none."),
             Presentation(CastCinematic.WindUpDial, "Cast wind-up skip", "CastCinematic.WindUpSkip", CastCinematic.WindUpSkip, 0f, 1f, 1f,
                 "1 = a cast that plays the cinematic skips the caster's portrait cut-in. 0 = both play."),
         };
