@@ -121,7 +121,7 @@ that touches a target is drawn once for every target, up to six.
 
 ## Effect recipe format
 
-`Assets/Convergence/Resources/Content/cinematics.json` holds one record for each of the 365 abilities that can be cast (every
+`Assets/Convergence/Resources/Content/cinematics.json` holds one record for each of the 367 abilities that can be cast (every
 Skill, Spell and Item ability). The full field list, with limits, is the code: `Core/Content/CastEffects.cs`.
 
 ```json

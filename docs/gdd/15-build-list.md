@@ -11,42 +11,30 @@ holds the detail and the live state: `tickets ticket show <ID>`. A row leaves th
 
 | Ticket | What it finishes |
 |---|---|
-| GG-T3721 | No stamina gate; Well Rested works; Aura Casks not sold; no free full heal |
-| GG-T3722 | Every reward that fed the old team bar pays Life |
-| GG-T3723 | Silence, Focus, foe charge timing, the Hierarch's rise, boss tags, rest turns, grounded fliers, wards, counters for the last four foes |
-| GG-T3724 | The Prologue's party and items, character select, the level 11 active, Prologue defeats |
-| GG-T3725 | The Reddenwood's Guardian, unplaced foes, quest order, road battles for every region, road gold |
-| GG-T3726 | Store-clean release builds, release lint, Pioneer Pack on Windows |
-| GG-T3727 | Labels, icons and the "How to play" link |
-| GG-T3728 | Older docs agree with these chapters |
-| GG-T3729 | Player text agrees with canon and rules; the missing story scenes as drafts |
-| GG-T3730 | A true card for every foe |
-| GG-T3734 | The in-game keyboard, the loading veil, camera cutouts |
-| GG-T3735 | Armored and agile foes named before a stage, where to find heroes, weakness in the preview |
-| GG-T3736 | Corroding slimes and flame-cloaked foes |
-| GG-T3737 | The support aura stream, steel walls and their hits |
-| GG-T3738 | Telemetry, generated credits, music briefs |
 | GG-T3688 | The camera reel of the cast cinematic, refilmed with the new effects |
+
+The tasks these chapters raised (GG-T3721 to T3738 and their follow-ups) were built and closed on 2026-12-22.
 
 **Needs a test, soak or balance run**, which only the owner starts (`/test`, or a request for a balance run): the older failing
 fixtures (GG-T3447 to T3450, T3474, T3480), the suite's move to Life rules (GG-T3647), stage length and the lone-hero stall
-(GG-T3675, GG-T3685), the endless soak (GG-T2384), and every "works as one" ticket. Nothing written since 2026-12-21 has been
+(GG-T3675, GG-T3685), the bots paying for a rest as players do (GG-T3746), the endless soak (GG-T2384), and every "works as one" ticket. Nothing written since 2026-12-21 has been
 through the test suite; the release gate requires it.
 
 ## Owner closes
 
 | What | Where |
 |---|---|
-| **Sign off every asset** in Convergence.Studio: art, icons, sounds, music, words, 365 cast effects | [signoff/README.md](../signoff/README.md) |
+| **Sign off every asset** in Convergence.Studio: art, icons, sounds, music, words, 367 cast effects | [signoff/README.md](../signoff/README.md) |
 | Read and publish the drafted story and rules text in Prose | GG-T3729, GG-T3730 |
 | Play it once on a phone, with sound: the slice, performance, the listening pass | GG-T2110, GG-T2105, GG-T1141 |
 | Music from Suno for the moments without a track | GG-T462, [MUSIC.md](../MUSIC.md) |
-| Portraits still on the mannequin or borrowed from another character | GG-T492, GG-T1215, GG-T2235, [ART_BATCH.md](../ART_BATCH.md) |
+| Portraits still on the mannequin or borrowed from another character, the Merchant's among them | GG-T492, GG-T1215, GG-T2235, GG-T3617, [ART_BATCH.md](../ART_BATCH.md) |
 | Whether to buy a sound library at all; the free pass covers every event | GG-T463 |
 | Store accounts, app records, signing keys, agreements, the closed test | GG-T1524 to T1539 |
 | Legal details, the host for the legal pages, crash reporting service | GG-T1541, GG-T1545 |
 | Launch countries and languages | GG-T1552 |
-| Canon: the six advisors' names; when the Blacksmith joins | [chapter 9](09-story.md) |
+| Licences to confirm: which Meshy plan made the Somnolith model, and the names and terms of the VFX packs | [ASSET_LICENCES.md](../ASSET_LICENCES.md) |
+| Canon: the six advisors' names; when the Blacksmith joins; who speaks for the Aurasmith in the Arkgrave; the name "Ashfells Dark" | [chapter 9](09-story.md) |
 
 The order of the release steps is in [chapter 14](14-release.md).
 
