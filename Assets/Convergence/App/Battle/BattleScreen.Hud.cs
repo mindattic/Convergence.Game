@@ -612,6 +612,7 @@ namespace Convergence.App
                 v.SetHp(u.Hp, u.MaxHp);
                 v.SetBuffs(u, Colorblind, State.TurnEntryOf(u.Id)?.StunTicks > 0);
                 v.SetWalls(u); // GG-T3290: every standing wall on its own edge
+                WeaknessBadge.Sync(v, u, KnowsWeaknesses(u.Def)); // GG-T3745
                 var weaponDef = u.IsHero && u.WeaponId != null ? App.Content.TryItem(u.WeaponId) : null;
                 v.SetWeaponCracked(weaponDef != null && weaponDef.Durability > 0 && u.WeaponDurability == 1, !ReduceMotion);
                 bool sel = u.Id == SelectedHeroId;
@@ -885,7 +886,7 @@ namespace Convergence.App
             }
             if (know >= BestiaryKnowledge.Stats) Ui.Text(Ui.StatLine(u.Effective) + "  ·  " + UiText.Get("hud/evasion", ("pct", Convergence.Core.Rules.Formulas.Evasion(u).ToString("0"))), "tiny dim", col); // GG-T297
             else if (know >= BestiaryKnowledge.Speed) Ui.Text(UiText.Get("hud/speed-only", ("speed", u.Effective.Speed.ToString("0"))), "tiny dim", col);
-            if (!u.IsHero && (know >= BestiaryKnowledge.Elements || u.Def.RevealResistances)) Ui.ElementChips(u.Def, col);
+            if (!u.IsHero) Ui.ElementChips(u.Def, col, KnowsWeaknesses(u.Def));
             if (!u.IsHero)
             {
                 int n = BattleEngine.ActionsUntilTurn(State, u.Id);

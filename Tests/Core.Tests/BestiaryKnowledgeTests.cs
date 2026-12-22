@@ -15,6 +15,19 @@ namespace Convergence.Tests
             new BestiaryEntry { Seen = seen, Defeated = defeated, Scanned = scanned };
 
         [Test]
+        public void The_weakness_mark_shows_extra_damage_or_the_one_element_that_hurts()
+        {
+            var plain = new ClassDef();
+            var weak = new ClassDef { Resistances = { [DamageType.Fire] = 1.5f, [DamageType.Ice] = 0.5f } };
+            var locked = new ClassDef();
+            foreach (DamageType t in System.Enum.GetValues(typeof(DamageType)))
+                if (t != DamageType.Holy) locked.Resistances[t] = 0f;
+            Assert.That(BestiaryKnowledge.Weaknesses(plain), Is.Empty);
+            Assert.That(BestiaryKnowledge.Weaknesses(weak), Is.EqualTo(new[] { DamageType.Fire }));
+            Assert.That(BestiaryKnowledge.Weaknesses(locked), Is.EqualTo(new[] { DamageType.Holy }));
+        }
+
+        [Test]
         public void Tier_follows_the_defeat_thresholds()
         {
             Assert.That(BestiaryKnowledge.Tier(null), Is.EqualTo(BestiaryKnowledge.None));

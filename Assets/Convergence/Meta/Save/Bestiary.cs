@@ -140,6 +140,21 @@ namespace Convergence.Meta
             return parts;
         }
 
+        /// <summary>GG-T3745: the elements <paramref name="d"/> takes extra damage from, or the one element that can hurt it at all.</summary>
+        public static List<DamageType> Weaknesses(ClassDef d)
+        {
+            var weak = new List<DamageType>();
+            if (d?.Resistances == null) return weak;
+            var open = new List<DamageType>();
+            foreach (DamageType t in Enum.GetValues(typeof(DamageType)))
+            {
+                float m = d.Resistances.TryGetValue(t, out var x) ? x : 1f;
+                if (m > 0f) open.Add(t);
+                if (m > 1f) weak.Add(t);
+            }
+            return weak.Count == 0 && open.Count == 1 ? open : weak;
+        }
+
         /// <summary>GG-T3735: a foe's card (<see cref="ClassDef.Card"/>: what it does and what beats it), told as soon as the foe is
         /// met. A sentence naming an element the foe is weak or resistant to waits for <paramref name="weaknesses"/>
         /// (<see cref="KnowsWeaknesses(SaveData, ClassDef)"/>), so the first kill still teaches it. A status in [brackets] is no

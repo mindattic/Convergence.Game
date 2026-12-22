@@ -403,6 +403,8 @@ retreated battle still credits its kills.
 - **Stage intel** (`StageIntel`). The stage confirm card and the road's stage sheet name the armored foes with their walls
   and pips, and the Agile foes, that the party has met, or all of them once it has lost there. An unknown stage says nothing.
 - **Aiming.** A foe whose elements are known is tagged "Weak ×1.5", "Resists" or "Immune" to the aimed move.
+- **Weakness mark.** A foe's tile wears its weak elements' icons, "?" before its first kill, and nothing when it has no
+  weakness. Its card says "Weakness: ?" until then, one mark for all eight elements.
 - A class with `RevealResistances` (only `ward_engine`) shows its elements from the start.
 - **Info mode** (the magnifier) taps any tile. A foe's card always shows its next action, any charge and its plate
   walls. The rest is gated by the table above, and a locked row says how many more defeats it needs.

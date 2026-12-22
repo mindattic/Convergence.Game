@@ -464,8 +464,8 @@ namespace Convergence.App
         /// <summary>A unit on the board: level, HP, what it's about to do (a charging foe's whole spell) and its statuses.
         /// <paramref name="knowledge"/> is the <see cref="BestiaryKnowledge"/> tier (§25.11, GG-T290): HP and stats from
         /// Stats, Speed alone from Speed, elements from Elements, its brain and abilities from Abilities.</summary>
-        /// <remarks>GG-T3504: <paramref name="elements"/>, when given, says whether the element chips show (the battle passes
-        /// its one KnowsWeaknesses gate; the Info modal passes false and draws its own Elements section).</remarks>
+        /// <remarks>GG-T3504: <paramref name="elements"/>, when given, says whether the element row shows (the Info modal passes
+        /// false and draws its own Elements section); a foe always has one, "?" until its elements are known (GG-T3745).</remarks>
         public static bool Unit(VisualElement body, BattleState s, Unit u, int knowledge, bool? elements = null)
         {
             bool reveal = knowledge >= BestiaryKnowledge.Stats;
@@ -486,7 +486,7 @@ namespace Convergence.App
             Line(head, reveal ? UiText.Get("inspect/hp", ("hp", u.Hp), ("max", u.MaxHp)) : UiText.Get("inspect/hp-unknown"), "t-caption");
             if (reveal) Line(head, $"{Ui.StatLine(u.Effective)} · EVA {Convergence.Core.Rules.Formulas.Evasion(u):0}%", "t-caption", Palette.TextDim); // GG-T297
             else if (knowledge >= BestiaryKnowledge.Speed) Line(head, $"SPD {u.Effective.Speed:0}", "t-caption", Palette.TextDim);
-            if (elements ?? (!u.IsHero && (knowledge >= BestiaryKnowledge.Elements || u.Def.RevealResistances))) Ui.ElementChips(u.Def, head);
+            if (elements ?? !u.IsHero) Ui.ElementChips(u.Def, head, knowledge >= BestiaryKnowledge.Elements || u.Def.RevealResistances);
             // What it brings as a supporter (GG-T298, §1.2.3): every hero; a foe once its abilities are known.
             if (u.IsHero || knowledge >= BestiaryKnowledge.Abilities)
             {

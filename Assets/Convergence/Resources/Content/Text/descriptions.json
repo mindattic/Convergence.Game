@@ -32089,6 +32089,34 @@
         "context": "Element chip: damage multiplier below 1 (lower case)"
       }
     },
+    "ui:bestiary/element/unknown": {
+      "key": "ui:bestiary/element/unknown",
+      "id": "description-ui-bestiary-element-unknown",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a0bc4de8eb779309e4def4138483effda5ca898d1bfc7969b7a427a5245e6629",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Weakness: ?",
+        "context": "Element chip on a foe's card before the first kill of its kind"
+      }
+    },
+    "ui:bestiary/element/unknown-tip": {
+      "key": "ui:bestiary/element/unknown-tip",
+      "id": "description-ui-bestiary-element-unknown-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0c25e6c6104199fafc42fa7208b1d52297750b999316c95f7cedb43b7fd10b15",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Defeat one to learn what it is weak to and what it resists.",
+        "context": "Card of the Weakness: ? chip, under the title Elements"
+      }
+    },
     "ui:bestiary/element/weak": {
       "key": "ui:bestiary/element/weak",
       "id": "description-ui-bestiary-element-weak",

@@ -309,12 +309,13 @@ namespace Convergence.App
         }
 
         /// <summary>The actor's elemental weaknesses and resistances: a hero's always, a foe's through the one
-        /// <see cref="KnowsWeaknesses"/> gate, else how many defeats that takes.</summary>
+        /// <see cref="KnowsWeaknesses"/> gate, else "?" and how many defeats that takes.</summary>
         private void ElementsSection(VisualElement body, Unit u)
         {
             InfoHead(body, UiText.Get("bestiary/elements"), "info-elements");
-            if (u.IsHero || KnowsWeaknesses(u.Def)) Ui.ElementChips(u.Def, body).name = "info-element-chips";
-            else Ui.Text(LearnHint(u.Def, BestiaryKnowledge.Elements), "t-caption dim", body).name = "info-elements-hint";
+            bool known = u.IsHero || KnowsWeaknesses(u.Def);
+            Ui.ElementChips(u.Def, body, known).name = "info-element-chips";
+            if (!known) Ui.Text(LearnHint(u.Def, BestiaryKnowledge.Elements), "t-caption dim", body).name = "info-elements-hint";
         }
 
         /// <summary>The Power Amplifier explained (§1.2.6), its rule from its own numbers and its charge left (GG-T2424).</summary>

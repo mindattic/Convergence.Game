@@ -48,10 +48,20 @@ namespace Convergence.App
         }
 
         /// <summary>A class's elemental weaknesses and resistances as a wrapping row of chips, each led by its element's set
-        /// icon (<see cref="RowIcon.ElementId"/>); the plain "No elemental weakness" line when it has none (GG-T2052).</summary>
-        public static VisualElement ElementChips(Convergence.Core.Content.ClassDef d, VisualElement parent)
+        /// icon (<see cref="RowIcon.ElementId"/>); the plain "No elemental weakness" line when it has none (GG-T2052).
+        /// Until the first kill of its kind (<paramref name="known"/> false) it is one "Weakness: ?" chip whose card says how to
+        /// find out (GG-T3745): eight elements each marked "?" would say no more.</summary>
+        public static VisualElement ElementChips(Convergence.Core.Content.ClassDef d, VisualElement parent, bool known = true)
         {
             var c = GameApp.I.Content;
+            if (!known)
+            {
+                var hidden = El("row", parent);
+                hidden.name = "element-chips";
+                TapTip(Chip(UiText.Get("bestiary/element/unknown"), hidden, tone: "dim"),
+                    () => new Convergence.Core.Content.GlossaryEntry { Id = "element-unknown", Term = UiText.Get("bestiary/elements"), Text = UiText.Get("bestiary/element/unknown-tip") });
+                return hidden;
+            }
             var parts = Convergence.Meta.BestiaryKnowledge.ElementParts(c, d);
             if (parts.Count == 0) return Text(Convergence.Meta.BestiaryKnowledge.ElementLine(c, d), "tiny dim", parent);
             var row = El("row", parent);

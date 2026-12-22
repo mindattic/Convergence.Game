@@ -1347,6 +1347,8 @@ UI_LINES = (
     "bestiary/element/immune",
     "bestiary/element/weak",
     "bestiary/element/resists",
+    "bestiary/element/unknown",
+    "bestiary/element/unknown-tip",
     "bestiary/hint",
     "coach/loop-line",
     "forge/armor-locked",

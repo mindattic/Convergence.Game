@@ -78,6 +78,8 @@ These play inside a pincer, on the flat board, so they must read at a glance and
   last one's ribbon arrives, so the ribbons overlap.
 - **Armor walls are steel.** A wall fills its whole tile edge: dark metal, a lit top edge, one riveted stud per pip. A
   lost pip is an empty socket. It draws under its owner's HP bar and stops short of the HP bar of the tile above.
+- **The weakness mark sits inside the walls.** It takes the tile's top left corner, one wall thickness in, so no wall,
+  status badge, weight or HP bar meets it whichever way the foe turns.
 - **A wall breaks loudly.** A flash on the edge, large plates with streaks, and its own crash. The battle carries on
   under the shrapnel.
 - **Reduce Motion:** the ribbon is a straight band that fades, and a broken wall throws nothing.

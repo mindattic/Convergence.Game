@@ -36,9 +36,6 @@ namespace Convergence.App
         /// credited when the battle commits, so no kill counts twice. Heroes are always known (callers check IsHero).</summary>
         private bool KnowsWeaknesses(ClassDef d) => BestiaryKnowledge.KnowsWeaknesses(App.Save, d, State?.Results?.Kills);
 
-        /// <summary>Whether a foe's element chips show on its card: never a hero's (its sheet is its own), else <see cref="KnowsWeaknesses"/>.</summary>
-        private bool ShowsElements(Unit u) => u != null && !u.IsHero && KnowsWeaknesses(u.Def);
-
         /// <summary>GG-T1895: a tapped slot that can't be aimed (recharging, no mana, no target ...) still reads, in the
         /// description panel (GG-T1823); no card pops over the board (§9.0).</summary>
         private void TapSlotCard(int idx)
@@ -97,7 +94,7 @@ namespace Convergence.App
             if (e.Kind == TimelineKind.Cast)
                 return InspectCard.Ability(body, App.Content.TryAbility(e.AbilityId)?.ForCaster(owner?.Def), // GG-T1134
                     owner == null ? UiText.Get("inspect/spell-lands") : UiText.Get("inspect/foe-spell-lands", ("name", owner.Name)), battle: State);
-            return owner != null && InspectCard.Unit(body, State, owner, Knowledge(owner), ShowsElements(owner));
+            return owner != null && InspectCard.Unit(body, State, owner, Knowledge(owner));
         }
 
         /// <summary>GG-T2768: a status pip in the panel tap-tips its effect (<see cref="Ui.TapTip{T}(T, Func{VisualElement, bool}, bool?)"/>)
@@ -139,7 +136,7 @@ namespace Convergence.App
                 Ui.Para(UiText.Get("inspect/prone"), body, "dim");
                 return true;
             }
-            if (!InspectCard.Unit(body, State, u, Knowledge(u), elements ?? ShowsElements(u))) return false;
+            if (!InspectCard.Unit(body, State, u, Knowledge(u), elements)) return false;
             if (!u.IsHero) return true;
             IntentSheetLine(body, u);
             var head = Ui.Text(UiText.Get("inspect/skills"), "t-caption gold", body);
