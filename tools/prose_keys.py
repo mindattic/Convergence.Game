@@ -1738,6 +1738,7 @@ UI_LINES = (
     "stage/completed",
     "stage/battles",
     "stage/row-open",
+    "stage/row-ready",
     "stage/row-locked",
     "stage/scouts",
     "stage/drops",
