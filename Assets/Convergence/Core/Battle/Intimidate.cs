@@ -50,7 +50,7 @@ namespace Convergence.Core.Battle
             var path = new List<Coord>();
             if (s == null || foe == null || src == null || foe.IsMultiTile) return path;
             var at = foe.Pos;
-            for (int i = 0; i < Math.Max(0, foe.Def.MoveRange); i++)
+            for (int i = 0; i < Math.Max(0, foe.MoveTiles); i++)
             {
                 int dist = src.DistanceTo(at);
                 int dx = at.X - src.Pos.X, dy = at.Y - src.Pos.Y;

@@ -92,7 +92,7 @@ The row under the board has five buttons: the hero's **four loadout slots**, the
 
 A slot that cannot be used is greyed and says why. The checks, in order (`BattleEngine.GetSlotStatus`): hero down;
 empty or locked; granting gear broken; hero Immobile; turn already taken; window under 1 s; then for an item, no uses
-left; for an ability, cast limit spent, still recharging, no legal target, Silenced (spells), Life too low (spells),
+left; for an ability, cast limit spent, still recharging, no legal target, Silenced, Life too low (spells),
 four hero casts already in flight.
 
 ## Life, the one resource
@@ -167,7 +167,7 @@ So 75 s, 105 s and 135 s. Spells recharge too, with their own numbers (below).
 - **Cast ceiling:** a hero may use `HeroCastsPerBattle` (6) skills and spells per battle, counted together. Items and an
   Echo's copy do not count. Foes have no ceiling. The ceiling does not apply to the last living hero, who cannot pincer
   and must still be able to end the battle.
-- Silence does not stop skills.
+- Silence stops a skill being used, as it stops a spell. It keeps recharging.
 
 With a recharge of R seconds, a battle of T seconds allows `floor((T + R/2) / R)` uses: a 75 s skill is usable twice in
 180 s and three times in 240 s. This keeps abilities to a few uses in a hard fight; sliding is most of the game.
@@ -237,7 +237,7 @@ Full list: [item catalogue](catalog/items.md).
 ## Focus and Guard
 
 FOCUS is the fifth button (the code calls it Guard, `ForfeitTurnForAbilityCurrencyCommand`). It gives up the party's
-turn:
+turn, so all of the party is paid:
 
 1. Every living hero gains **Protection** (damage taken x0.85 until the next party turn).
 2. Every living hero draws `FocusLifeShare` of max Life, up to the `FocusLifeCeiling`.
@@ -366,7 +366,8 @@ turns on foes. "s" is seconds of battle time. Re-applying refreshes the timer un
 | Status | Lasts | Effect |
 |---|---|---|
 | Protection | 1 T | damage taken x0.85 |
-| Ward | 2 T | damage taken x0.7 |
+| Ward | 2 T | damage taken x0.7; takes one true wound in the bearer's place, then breaks |
+| Grounded | 1 T | a flier only: moves 1 tile, dodges no pincer |
 | Burning | 5 s | 4 a second, stacks to 3; leaves Warm |
 | Poisoned | 6 s | 3 a second |
 | Frozen | 1 T | cannot act, icon stops; leaves Wet |
@@ -374,7 +375,7 @@ turns on foes. "s" is seconds of battle time. Re-applying refreshes the timer un
 | Warm | 3 s | longer Sleep |
 | Asleep | 3 T | cannot act; ends on damage or being moved |
 | Slowed | 2 T | icon rate x0.5 (foe) or -1 party tempo (hero) |
-| Silenced | 2 T | no spells |
+| Silenced | 2 T | no skills or spells; a foe lends no support |
 | Blinded | 2 T | hit and crit x0.5 |
 | Shredded | 3 T | +10% physical taken per stack, to 3; chips one armor pip |
 | Marked | 2 T | damage taken x1.15; removes Protection and Ward |
@@ -529,6 +530,7 @@ All in `BattleConfig` unless a source is named. Several are also Feel Lab dials 
 | `SkillRechargeBase` / `SkillRechargePerTier` | 45 / 30 s |
 | `SpellRechargeBase` / `SpellRechargePerTier` | 60 / 30 s |
 | `SkillStartCharge` | 0.5 |
+| `FoeChargeStart` | 1.0 |
 | `HeroCastsPerBattle` | 6 (0 = no ceiling) |
 | `SpellLifeBase` / `SpellLifePerTier` | 0.10 / 0.05 of max Life |
 | `LifeOnStrike` / `LifeOnHitTaken` | 0.02 / 0.10 |

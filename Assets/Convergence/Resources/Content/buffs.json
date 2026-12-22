@@ -20,6 +20,7 @@
   },
   {
     "Id": "ward",
+    "TakesTrueWound": true,
     "Name": "Ward",
     "Kind": "Buff",
     "Unit": "Turns",
@@ -366,6 +367,17 @@
     "Roots": true,
     "Letter": "H",
     "Color": "#9C7A45"
+  },
+  {
+    "Id": "grounded",
+    "Name": "Grounded",
+    "Kind": "Debuff",
+    "Unit": "Turns",
+    "Duration": 1,
+    "Stacking": "Refresh",
+    "Grounds": true,
+    "Letter": "G",
+    "Color": "#B98A5A"
   },
   {
     "Id": "frightened",

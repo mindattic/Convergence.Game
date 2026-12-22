@@ -49,6 +49,8 @@ namespace Convergence.Core.Rules
             if (d.Taunts) parts.Add(c.Ui("buff/does/taunts"));
             if (d.Hides) parts.Add(c.Ui("buff/does/hides")); // GG-T2440
             if (d.HaltsTimeline) parts.Add(c.Ui("buff/does/halts-timeline"));
+            if (d.Grounds) parts.Add(c.Ui("buff/does/grounds")); // GG-T3526
+            if (d.TakesTrueWound) parts.Add(c.Ui("buff/does/takes-true-wound")); // GG-T3528
             if (d.BlocksSpells) parts.Add(c.Ui("buff/does/blocks-spells"));
             if (d.OutgoingDamageMultiplier > 1f) parts.Add(c.Ui("buff/does/deals-more", ("pct", RulesText.Pct(d.OutgoingDamageMultiplier - 1f))));
             if (d.OutgoingDamageMultiplier < 1f) parts.Add(c.Ui("buff/does/deals-less", ("pct", RulesText.Pct(1f - d.OutgoingDamageMultiplier))));

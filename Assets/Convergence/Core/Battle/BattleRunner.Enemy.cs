@@ -107,7 +107,7 @@ namespace Convergence.Core.Battle
             var src = FearSourceOf(enemy);
             if (src != null)
             {
-                int steps = Math.Max(0, enemy.Def.MoveRange);
+                int steps = Math.Max(0, enemy.MoveTiles);
                 for (int i = 0; i < steps && enemy.Alive && !S.IsOver; i++)
                 {
                     int dist = enemy.DistanceTo(src);
@@ -307,7 +307,7 @@ namespace Convergence.Core.Battle
         /// <see cref="EnemyPlanner.PlanStep"/>, a two-tile plan a leap, stopping when the plan holds still or a step fails.</summary>
         private void MarchEnemy(Unit enemy)
         {
-            int steps = Math.Max(0, enemy.Def.MoveRange);
+            int steps = Math.Max(0, enemy.MoveTiles);
             for (int i = 0; i < steps && enemy.Alive && !S.IsOver; i++)
             {
                 var dest = EnemyPlanner.PlanStep(S, enemy);
@@ -354,7 +354,7 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>GG-T3645: a foe's kit (its charge and class abilities) recharges from its first tick on the board, from
-        /// <see cref="BattleConfig.SkillStartCharge"/> as a hero's slotted skills do.</summary>
+        /// <see cref="BattleConfig.SkillStartCharge"/> as a hero's slotted skills do; its charge from <see cref="BattleConfig.FoeChargeStart"/>.</summary>
         private void TrackFoeKit(Unit foe)
         {
             if (foe?.Def == null) return;
@@ -423,7 +423,7 @@ namespace Convergence.Core.Battle
         {
             var plan = EnemyPlanner.PlanSabotage(S, enemy);
             if (plan == null) return false;
-            int steps = Math.Max(1, enemy.Def.MoveRange);
+            int steps = Math.Max(1, enemy.MoveTiles);
             for (int i = 0; i < steps && plan != null && plan.Kind == SabotagePlanKind.Walk && enemy.Alive && !S.IsOver; i++)
             {
                 if (!StepEnemy(enemy, plan.At)) break;

@@ -2756,6 +2756,23 @@
         ]
       }
     },
+    "glossary:grounded": {
+      "key": "glossary:grounded",
+      "id": "glossary-grounded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:29eaf8f77a702cc5ab127bf227356a306aa2b8cdd305104f9161c00a39735d13",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Grounded",
+        "definition": "A flier brought down by a reach shot or a hook: through its next turn it moves 1 tile and can't dodge a pincer.",
+        "aliases": [
+          "Grounds"
+        ]
+      }
+    },
     "glossary:rooted": {
       "key": "glossary:rooted",
       "id": "glossary-rooted",
@@ -2882,14 +2899,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c38bb54af4cb012c75bc22ad1fd981b3d9d8dbc21c8f11f4481994af4b134fa5",
+      "hash": "sha256:878e250481078d1e3094ae0b7bcf6d6f0450f95936544210250622fe0f5d780e",
       "about": [
         "concept-silenced"
       ],
       "speakers": [],
       "payload": {
         "term": "Silenced",
-        "definition": "Can't cast spells; skills and items still work.",
+        "definition": "Can't use skills or cast spells, and a foe can't lend support. Items, slides and Focus still work, and skills keep recharging.",
         "aliases": [
           "Silence",
           "Silences"

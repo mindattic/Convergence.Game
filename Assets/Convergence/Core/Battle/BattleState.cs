@@ -230,14 +230,19 @@ namespace Convergence.Core.Battle
         /// took HP off it (<paramref name="hpBefore"/> is its HP before the hit) and it stands. True when it took one.</summary>
         public static bool Take(BattleState s, Unit caster, AbilityDef a, Unit t, int hpBefore)
         {
+            if (!Wounds(s, caster, a, t, hpBefore)) return false;
+            s.Results.TrueWounds.TryGetValue(t.Def.Id, out var n);
+            s.Results.TrueWounds[t.Def.Id] = n + 1;
+            return true;
+        }
+
+        /// <summary>Would <paramref name="a"/>'s hit wound <paramref name="t"/>? Marks nothing.</summary>
+        public static bool Wounds(BattleState s, Unit caster, AbilityDef a, Unit t, int hpBefore)
+        {
             if (s == null || a == null || !a.TrueWound || t == null || caster == null) return false;
             if (!t.IsHero || t.IsGuest || t.IsVisitor || !t.Alive || t.Hp >= hpBefore) return false;
             if (caster.Team == t.Team) return false;
-            var id = t.Def.Id;
-            s.Results.TrueWounds.TryGetValue(id, out var n);
-            if (n >= PerBattle) return false;
-            s.Results.TrueWounds[id] = n + 1;
-            return true;
+            return !s.Results.TrueWounds.TryGetValue(t.Def.Id, out var n) || n < PerBattle;
         }
     }
 

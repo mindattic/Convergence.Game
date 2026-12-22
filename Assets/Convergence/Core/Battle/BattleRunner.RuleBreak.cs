@@ -33,6 +33,18 @@ namespace Convergence.Core.Battle
         public static bool WardsPincer(Unit target, Coord a, Coord b) =>
             target != null && target.RuleBreak == RuleBreak.AxisWard && target.RuleBreakCount < AxisWardCracks && a.Y == b.Y;
 
+        /// <summary>Undying: does a thrall that lets <paramref name="boss"/> rise still stand? Any other living foe, or only those
+        /// carrying its class's <see cref="ClassDef.UndyingKin"/> tag (GG-T3723: the Hierarch's Choir).</summary>
+        public static bool HasThrall(BattleState s, Unit boss) => s.Units.Exists(e => Raises(e, boss));
+
+        /// <summary>Is <paramref name="u"/> a thrall of a living Undying boss that has not risen yet? For the bot.</summary>
+        public static bool IsThrall(BattleState s, Unit u) =>
+            s.Units.Exists(b => b.Alive && b.Team == Team.Enemy && b.RuleBreak == RuleBreak.Undying && b.RuleBreakCount == 0 && Raises(u, b));
+
+        private static bool Raises(Unit e, Unit boss) =>
+            e != boss && e.Alive && e.Team == Team.Enemy && !e.IsMarker
+            && (string.IsNullOrEmpty(boss.Def.UndyingKin) || e.Def.HasTag(boss.Def.UndyingKin));
+
         /// <summary>Is this own turn (already counted in <see cref="Unit.TurnsTaken"/>) a stamp turn?</summary>
         public static bool StampDue(Unit u) => u.RuleBreak == RuleBreak.GravityStamp && u.TurnsTaken > 0 && u.TurnsTaken % StampEvery == 0;
     }
@@ -138,14 +150,11 @@ namespace Convergence.Core.Battle
             }
         }
 
-        /// <summary>Undying: the first fall while any other foe still stands is refused — it rises at half HP, debuffs shed.</summary>
+        /// <summary>Undying: the first fall while a thrall still stands (<see cref="RuleBreakRules.HasThrall"/>) is refused — it rises at half HP, debuffs shed.</summary>
         private bool DefiesDeath(Unit u)
         {
             if (u.RuleBreak != RuleBreak.Undying || u.RuleBreakCount > 0 || u.Team != Team.Enemy) return false;
-            bool thralls = false;
-            foreach (var e in S.Units)
-                if (e != u && e.Alive && e.Team == Team.Enemy && !e.IsCorpse && !e.IsRemains && !e.IsEgg) thralls = true;
-            if (!thralls) return false;
+            if (!RuleBreakRules.HasThrall(S, u)) return false;
             u.RuleBreakCount = 1;
             u.Hp = u.HalfMaxHp;
             RemoveBuffsWhere(u, b => b.Def.Kind == BuffKind.Debuff, "rose");

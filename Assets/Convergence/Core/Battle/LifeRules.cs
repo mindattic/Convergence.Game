@@ -44,12 +44,19 @@ namespace Convergence.Core.Battle
         public static int ChargeTicks(Unit u, AbilityDef a)
         {
             if (u == null || a == null) return 0;
-            return u.SkillCharge.TryGetValue(a.Id, out var t) ? t : StartTicks(a);
+            return u.SkillCharge.TryGetValue(a.Id, out var t) ? t : StartTicks(u, a);
         }
 
         /// <summary>The charge a skill starts a battle with.</summary>
         public static int StartTicks(AbilityDef a) =>
             Math.Max(0, Math.Min(RechargeTicks(a), (int)Math.Round(RechargeTicks(a) * (double)BattleConfig.SkillStartCharge)));
+
+        /// <summary>The charge <paramref name="u"/> starts a battle with: a foe's telegraphed charge at
+        /// <see cref="BattleConfig.FoeChargeStart"/> (GG-T3723), anything else at <see cref="StartTicks(AbilityDef)"/>.</summary>
+        public static int StartTicks(Unit u, AbilityDef a) =>
+            u != null && u.Team == Team.Enemy && u.Def?.ChargeAbility == a.Id
+                ? Math.Max(0, Math.Min(RechargeTicks(a), (int)Math.Round(RechargeTicks(a) * (double)BattleConfig.FoeChargeStart)))
+                : StartTicks(a);
 
         /// <summary>0..1, how far <paramref name="u"/>'s recharge of <paramref name="a"/> has come (1 = ready). For the HUD.</summary>
         public static float RechargeFraction(Unit u, AbilityDef a) =>
@@ -80,7 +87,7 @@ namespace Convergence.Core.Battle
         /// <summary>Starts tracking <paramref name="a"/> on <paramref name="u"/> at its start charge (no-op once tracked).</summary>
         public static void Track(Unit u, AbilityDef a)
         {
-            if (u != null && Recharges(a) && !u.SkillCharge.ContainsKey(a.Id)) u.SkillCharge[a.Id] = StartTicks(a);
+            if (u != null && Recharges(a) && !u.SkillCharge.ContainsKey(a.Id)) u.SkillCharge[a.Id] = StartTicks(u, a);
         }
 
         /// <summary>One clock tick of recharge for every skill <paramref name="u"/> tracks (a downed unit's charge holds).</summary>

@@ -3941,7 +3941,6 @@
     "Team": "Enemy",
     "Tags": [
       "Humanoid",
-      "Boss",
       "Sentient"
     ],
     "Card": "Charges the nearest hero and never backs off, even between two of yours: [pincer] it there. Physical blows land at 70%, so bring an element. A hit that drops it below half HP leaves it [Empowered]; [Blind] it or finish it.",
@@ -4058,7 +4057,6 @@
     "Team": "Enemy",
     "Tags": [
       "Humanoid",
-      "Boss",
       "Sentient"
     ],
     "Card": "Charges the nearest hero and never backs off, even between two of yours: [pincer] it there. Physical blows land at 70%, so bring an element. A hit that drops it below half HP leaves it [Empowered]; [Blind] it or finish it.",
@@ -10749,7 +10747,6 @@
     "Team": "Enemy",
     "Tags": [
       "Aquatic",
-      "Boss",
       "Sentient"
     ],
     "Card": "[Coiler] that waits for you to come near, then [Poisons]; struck up close, it may [counter]. A blow on it lands for a quarter while its tail lives: cut it down from the end. Left alone it lays an egg: break it before it hatches. Weak to Lightning.",
@@ -14093,7 +14090,7 @@
     "Tags": [
       "Beast"
     ],
-    "Card": "Close-range [brawler] [cleaver]. Wins trades with [stagger].",
+    "Card": "Close-range [brawler]. Burrows, then bursts up under a hero. Flare Shot, any element on its burrow, or a step onto it forces it up with no strike. [Silence] keeps it from digging.",
     "Portrait": "scorpion",
     "ArtSource": "Scorpion",
     "Thumbnail": {
@@ -22475,7 +22472,7 @@
       "Egg",
       "Aquatic"
     ],
-    "Card": "A leathery egg, still warm. Best to break it before it hatches.",
+    "Card": "A leathery egg that mends its brood. No status takes on it. Bring Lightning: it cracks half again as fast. Break it before it hatches.",
     "Portrait": "naga",
     "ArtSource": "naga00",
     "Thumbnail": {
@@ -23046,6 +23043,7 @@
   },
   {
     "Id": "hierarch",
+    "UndyingKin": "Choir",
     "Name": "The Hierarch",
     "Team": "Enemy",
     "Tags": [
@@ -25621,6 +25619,7 @@
     "Name": "Choir Cantor",
     "Team": "Enemy",
     "Tags": [
+      "Choir",
       "Humanoid",
       "Sentient"
     ],
@@ -25741,6 +25740,7 @@
     "Name": "Choir Psalmist",
     "Team": "Enemy",
     "Tags": [
+      "Choir",
       "Humanoid",
       "Sentient"
     ],
@@ -25861,6 +25861,7 @@
     "Name": "Choir Confessor",
     "Team": "Enemy",
     "Tags": [
+      "Choir",
       "Humanoid",
       "Sentient"
     ],
@@ -29032,7 +29033,7 @@
       "Sentient",
       "Caster"
     ],
-    "Card": "Stays at the side of its most wounded ally and lends [Protection] when it backs a [pincer]. Answers a blow struck beside it with a [Counterstrike]. [Plate] guards its front only: come at its sides.",
+    "Card": "Stays at the side of its most wounded ally, charges Mend to heal it ([Stagger] the charge, or drop the mender first) and lends [Protection] when it backs a [pincer]. Answers a blow struck beside it with a [Counterstrike]. [Plate] guards its front only: come at its sides.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -29132,7 +29133,7 @@
     "Targeting": "Closest",
     "XpReward": 12,
     "BossPhases": [],
-    "ChargeAbility": null,
+    "ChargeAbility": "charge_mend",
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
@@ -29148,7 +29149,7 @@
       "Humanoid",
       "Mimic"
     ],
-    "Card": "Deceiving [flanker]. In the dark, its turn looks like a hero's. [Plate] guards its front only.",
+    "Card": "Deceiving [flanker]. In the dark, its turn looks like a hero's. Bring a light: Flare Shot shows its true face. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -29263,7 +29264,7 @@
     "Tags": [
       "Humanoid"
     ],
-    "Card": "Mocking [controller]. Turns a hero's own last move back on the party.",
+    "Card": "Mocking [controller]. Turns a hero's own last move back on the party and hurries its allies. [Silence] stops both.",
     "Portrait": "mocking-echo",
     "ArtSource": "mockingecho",
     "Thumbnail": {

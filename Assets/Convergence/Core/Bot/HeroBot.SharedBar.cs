@@ -145,6 +145,15 @@ namespace Convergence.Core.Bot
         }
 
         /// <summary>GG-T246: a non-taunt buff on an ally in a close fight, valued by its numbers.</summary>
+        /// <summary>GG-T3528: is a true-wound charge winding up on <paramref name="t"/> or beside it?</summary>
+        private static bool WoundIncoming(BattleState s, Unit t)
+        {
+            foreach (var e in s.Timeline)
+                if (e.Kind == TimelineKind.Cast && e.IsCharge && s.Content.TryAbility(e.AbilityId)?.TrueWound == true
+                    && s.UnitById(e.TargetUnitId) is Unit aim && (aim == t || aim.IsAdjacentTo(t))) return true;
+            return false;
+        }
+
         private static float BuffValue(BuffDef d, Unit t, BattleState s)
         {
             float v = 1f;
@@ -153,6 +162,7 @@ namespace Convergence.Core.Bot
             bool exposed = false;
             foreach (var e in s.LivingList(Team.Enemy)) if (e.WeaponReaches(t)) { exposed = true; break; }
             if (d.IncomingDamageMultiplier < 1f) v += (1f - d.IncomingDamageMultiplier) * (exposed ? 15f : 4f);
+            if (d.TakesTrueWound && WoundIncoming(s, t)) v += 8f; // GG-T3528
             if (d.HealPerTick > 0) v += d.HealPerTick * Math.Max(1, d.Duration) * 0.5f * (1f - t.HpFraction);
             if (d.TimelineSpeedMultiplier > 1f) v += (d.TimelineSpeedMultiplier - 1f) * 10f;
             if (d.AccuracyMultiplier > 1f) v += 2f;

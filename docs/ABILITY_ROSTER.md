@@ -118,19 +118,21 @@ Gaps for GG-T3522 (enemy counter tags), GG-T3523 (counter stages) and the batch 
    Fire weakness; only wraith knights do.
 4. **Plants are not weak to Fire.** Fixed (GG-T3522): all 8 PlantBased foes author Fire 1.5. `treegolem`, `ironbarkgolem`, `heartwoodcolossus` (PlantBased)
    resist poison but fear nothing; bloom has no elemental lever.
-5. **Flying means nothing in rules.** Needs an engine rule: proposed GG-T3526. The Flying tag only goes with Erratic/Skirmisher brains and
+5. **Flying means nothing in rules.** Fixed (GG-T3526): the 12 `GroundsFliers` actives ground a flier through its next turn (moves 1 tile, dodges no pincer). The Flying tag only goes with Erratic/Skirmisher brains and
    move 2. C14 answers them by reach, but no rule makes a flier fear a shot or a hook. Recommendation
    (GG-T3522): a flier hit by a C14 active or pulled by `grappling_hook` is grounded for its next turn.
-6. **No dispel staple.** Shared boon-strip active proposed: GG-T3527. 29 foes lend Protection, 6 Ward, 6 Regen, 6 Empowered, 8 heal and 4
+6. **No dispel staple.** Fixed (GG-T3527): `thief_swipeboon`, `darktemplar_unmake`, `raider_strip` and `redmage_dispel` (range 3) take one boon. 29 foes lend Protection, 6 Ward, 6 Regen, 6 Empowered, 8 heal and 4
    cleanse (templars, `cultist03`). Only `thief_swipeboon` takes a boon off a foe. Batches should
    add 2-3 dispel actives (a C11 or C8 owner is the natural home).
-7. **True-wound charges ignore wards.** Proposed: GG-T3528. `charge_soulfire` (lich), `charge_hellfire` (infernalist02)
+7. **True-wound charges ignore wards.** Fixed (GG-T3528): a Ward takes one true wound in the hero's place, then breaks; the damage still lands. `charge_soulfire` (lich), `charge_hellfire` (infernalist02)
    and `charge_hook_line` skip C2 entirely; only C10 interrupt answers them. Fine by design, but each
    stage with one must field an interrupt-friendly layout.
-8. **Commanders and egg healers.** `nagaegg` heals its boss and is immune to every status; it is
+8. **Commanders and egg healers.** Fixed (GG-T3533): the cards name Lightning for `nagaegg` (x1.5), a light (Flare Shot)
+   for `duskmimic`, and Silence for `mockingecho` (it stops Mockery and Mimicry). `nagaegg` heals its boss and is immune to every status; it is
    answered only by damage (S3) or Arcane/element reach. `duskmimic` and `mockingecho` copy or haste
    and have no specific counter.
-9. **Burrowing.** `scorpion_burrow` makes the scorpion untargetable; area hits on its marked tile
+9. **Burrowing.** Fixed (GG-T3534): the scorpion's card names Flare Shot, any element on the burrow, stepping on it, and
+   Silence. `scorpion_burrow` makes the scorpion untargetable; area hits on its marked tile
    are the only answer and no active says so on its card. Hero half closed (5.7):
    `hexstalker_flare_shot`'s `RevealTiles` forces a burrowed foe up early.
 10. **Ranged dispel reaches only Protection and Ward.** Found in 5.1. Ranged `marked` (its `Cancels`)

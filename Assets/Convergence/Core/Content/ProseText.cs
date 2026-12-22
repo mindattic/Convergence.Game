@@ -652,7 +652,7 @@ namespace Convergence.Core.Content
             "announce/warded", "announce/floating", "announce/cleared-away", "announce/laid-to-rest", "note/armored",
             "note/warded", "note/life-price", "note/dev", "note/slam", "note/crash", "note/shatter", "note/fell", "note/shard-crush", "note/blast", "note/echo", "note/immune", "note/guarded",
             "announce/echo", "announce/siphoned", "announce/strikes-afterimage", "announce/ability-called",
-            "announce/burrows", "announce/forced-up", "announce/bursts-up-under", "announce/bursts-up",
+            "announce/burrows", "announce/ward-breaks", "announce/forced-up", "announce/bursts-up-under", "announce/bursts-up",
             "announce/paints-rune", "announce/armor-breaks-off", "announce/armor-shatters", "announce/item-broken",
             "announce/armor-broken", "announce/set-bonus-lost", "announce/self-destructs", "announce/fallen-for-good",
             "announce/fallen", "announce/leaves-remains", "announce/stirs", "announce/flees", "announce/darts-away",

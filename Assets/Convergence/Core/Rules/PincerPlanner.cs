@@ -227,7 +227,7 @@ namespace Convergence.Core.Rules
                     }
                     foreach (var o in LiveTrapped(p, attacker))
                     {
-                        float evade = o.Def != null && o.Def.HasTag(ClassDef.AgileTag) ? Formulas.Evasion(o) * BattleConfig.AgilePincerEvasionFactor : 0f;
+                        float evade = Formulas.Evasion(o) * Formulas.AgileEvasionShare(o);
                         v += PassiveAccuracyPoint * (blindGain + Math.Min(lend, Math.Max(0f, evade)));
                     }
                     return v;
@@ -406,7 +406,7 @@ namespace Convergence.Core.Rules
                 int r = BattleEngine.MaxDragSteps(s);
                 return r == int.MaxValue ? 99 : Math.Max(r, 1);
             }
-            return Math.Max(0, ally.Def.MoveRange);
+            return Math.Max(0, ally.MoveTiles);
         }
 
         /// <summary>Allies of <paramref name="team"/> standing trapped in an opponent pincer right now (and whether the mover is).</summary>

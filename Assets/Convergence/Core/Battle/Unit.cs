@@ -403,6 +403,15 @@ namespace Convergence.Core.Battle
             get { if (IsFloating) return false; foreach (var b in Buffs) if (b.Def.Roots) return true; return false; }
         }
 
+        /// <summary>Carries a Grounds buff (GG-T3526): a flier brought down by a reach shot or a hook.</summary>
+        public bool IsGrounded
+        {
+            get { foreach (var b in Buffs) if (b.Def.Grounds) return true; return false; }
+        }
+
+        /// <summary>Tiles this unit steps on its own turn: its class's MoveRange, 1 at most while <see cref="IsGrounded"/>.</summary>
+        public int MoveTiles => IsGrounded ? Math.Min(1, Def.MoveRange) : Def.MoveRange;
+
         /// <summary>Carries a Frightens buff (GG-T916): flees its <see cref="FearSourceId"/>.</summary>
         public bool IsFrightened
         {

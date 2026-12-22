@@ -79,7 +79,7 @@ namespace Convergence.Core.Battle
             {
                 if (!h.Alive || !h.IsHero || !(h.AfterimageAt is Coord at)) continue;
                 int d = enemy.Pos.Manhattan(at);
-                bool reach = enemy.IsRanged ? d <= enemy.Def.AttackRange : d - 1 <= Math.Max(0, enemy.Def.MoveRange) && !enemy.IsRooted;
+                bool reach = enemy.IsRanged ? d <= enemy.Def.AttackRange : d - 1 <= Math.Max(0, enemy.MoveTiles) && !enemy.IsRooted;
                 if (!reach) continue;
                 if (d < bestD || (d == bestD && best != null && h.Id < best.Id)) { best = h; bestD = d; }
             }

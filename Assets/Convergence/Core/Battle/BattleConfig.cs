@@ -29,6 +29,10 @@ namespace Convergence.Core.Battle
         public static float SkillRechargePerTier = 30f;
         /// <summary>Decision 1: the share of its recharge a skill starts each battle with. Turn Lab dial <c>core.recharge-start</c>.</summary>
         public static float SkillStartCharge = 0.5f;
+        /// <summary>GG-T3723: share of a full recharge a foe's charge (<c>ClassDef.ChargeAbility</c>) starts the battle with. Full:
+        /// a telegraphed charge is how a foe teaches its lesson, and from half no 90 s charge could start before 45 s. Only the
+        /// first one comes early; each use still empties it, so the rhythm after it is the row's own recharge.</summary>
+        public static float FoeChargeStart = 1f;
         /// <summary>GG-T3668: a spell also recharges over battle time, <c>SpellRechargeBase + SpellRechargePerTier x P</c> seconds
         /// (rounded to 5 s) unless its row sets <see cref="Content.AbilityDef.RechargeSeconds"/>, on top of its Life cost: Life comes
         /// back from pincers, hits taken and heals, so Life alone never capped a caster. It starts at <see cref="SkillStartCharge"/>
@@ -69,6 +73,8 @@ namespace Convergence.Core.Battle
 
         // ── Timeline ────────────────────────────────────────────────────────────────
         public const int TicksPerSecond = 10;
+        /// <summary>GG-T3526: the buff a flier hit by a <c>GroundsFliers</c> ability wears.</summary>
+        public const string GroundedBuffId = "grounded";
         /// <summary>A turn icon fills IP up to BarLength, then acts. At <see cref="BaseIpPerTick"/> a full load is 10 s, so a
         /// HastenU of 0.15 is 1.5 s.</summary>
         public const int BarLength = 2000;

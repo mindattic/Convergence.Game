@@ -491,6 +491,7 @@ namespace Convergence.Core.Bot
                     foreach (var att in p.A == p.B ? new[] { p.A } : new[] { p.A, p.B }) // GG-T3296, GG-T3239: flames bite back, acid blunts the blow
                         if (pv.Positions.TryGetValue(att.Id, out var fromAt) && pv.Positions.TryGetValue(o.Id, out var foeAt) && fromAt.Manhattan(foeAt) <= Math.Max(o.W, o.H))
                             score -= FlameCloak.StrikeCost(att, o) + Corrosion.StrikeCost(att);
+                    if (RuleBreakRules.IsThrall(s, o)) score += 4f; // GG-T3723: while a thrall stands its Undying boss rises
                     if (o.HasPlate) // GG-T3232: each attacker against the wall on its own side, in pips
                         foreach (var att in new[] { p.A, p.B })
                             if (pv.Positions.TryGetValue(att.Id, out var ap)) score += PlateValue.PincerAttacker(s.Content, o, att, ap);
@@ -807,6 +808,8 @@ namespace Convergence.Core.Bot
                         score += Math.Min(t.Hp, dmg) * 0.6f + (t.Hp <= dmg ? 8f : 0f);
                         kills = t.Hp <= dmg;
                     }
+                    if (a.GroundsFliers && !kills && t.Def.HasTag(ClassDef.FlyingTag) && !t.IsGrounded) // GG-T3526: a flier held down for the pincer
+                        score += 2f + Math.Max(0, t.Def.MoveRange - 1) + 4f * Formulas.AgileEvasionShare(t);
                     var curse = s.Content.TryBuff(a.ApplyBuff);
                     if (curse != null && curse.Links) score += CurseLink.Value(s, t); // GG-T873: link a pincer target to a foe out of reach
                     else if (curse != null && curse.Roots) score += BrambleSnare.Value(s, t) * Math.Max(0.25f, a.ApplyBuffChance); // GG-T881: root a Kiter, a fleeing foe, a Line charger or a hooker

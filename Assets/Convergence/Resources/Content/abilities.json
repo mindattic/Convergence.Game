@@ -650,9 +650,10 @@
  },
  {
   "Id": "charge_smite",
+  "RestTurns": 1,
   "RecoverSeconds": 0.5,
   "Name": "Smite",
-  "Description": "A telegraphed Smite charge; it rests a turn between charges.",
+  "Description": "A telegraphed Holy charge on one hero. Then it rests a turn: strike while it does, or [Stagger] the charge.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,
@@ -4113,6 +4114,7 @@
  },
  {
   "Id": "wildchild_bramblesnare",
+  "GroundsFliers": true,
   "PowerStat": "SPD",
   "Name": "Bramble Snare",
   "Description": "Brambles burst up round one foe and hold it [Rooted] for 2 turns: a fleeing caster stays in reach, a Line charge is snapped off, a hooker can't step away from the pincer closing on it.",
@@ -7530,6 +7532,7 @@
  },
  {
   "Id": "ranged_quickshot",
+  "GroundsFliers": true,
   "PowerStat": "SPD",
   "Name": "Quickshot",
   "Description": "Two fast, precise shots at any foe in sight — never needs to close the distance.",
@@ -7834,6 +7837,7 @@
  },
  {
   "Id": "skirmisher_retreat_shot",
+  "GroundsFliers": true,
   "PowerStat": "SPD",
   "Name": "Retreat Shot",
   "Description": "A shot loosed while falling back, never losing the range advantage.",
@@ -8155,6 +8159,7 @@
  },
  {
   "Id": "grappling_hook",
+  "GroundsFliers": true,
   "PowerStat": "VIT",
   "Name": "Grappling Hook",
   "Description": "Hurl a hook at a foe in sight: 6 damage, and it is reeled up to three tiles in, toward you.",
@@ -9054,8 +9059,9 @@
  },
  {
   "Id": "charge_siege_shot",
+  "RestTurns": 1,
   "Name": "Siege Shot",
-  "Description": "Charges for 3 s, then fires one round straight down a marked line to the board's edge: a Lightning spell on every hero still on the line. It rests a turn and recovers 2 s. Step off the line, or [Stagger] it.",
+  "Description": "Charges for 3 s, then fires one round straight down a marked line to the board's edge: a Lightning spell on every hero still on the line. Then it rests a turn. Step off the line, or [Stagger] it.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 3.0,
@@ -11003,6 +11009,7 @@
  },
  {
   "Id": "barbarian_hurl_axe",
+  "GroundsFliers": true,
   "PowerStat": "VIT",
   "Name": "Hurl Axe",
   "Description": "Hurl an axe at any foe in sight: 14 damage. Reach for fliers and kiters that stay out of the swing.",
@@ -11117,6 +11124,7 @@
  },
  {
   "Id": "blackninja_shuriken",
+  "GroundsFliers": true,
   "PowerStat": "AGI",
   "Name": "Shadow Shuriken",
   "Category": "Ninjutsu",
@@ -11303,6 +11311,7 @@
  },
  {
   "Id": "blueninja_water_shuriken",
+  "GroundsFliers": true,
   "PowerStat": "AGI",
   "Name": "Water Shuriken",
   "Category": "Ninjutsu",
@@ -11591,6 +11600,7 @@
  },
  {
   "Id": "courier_slingshot",
+  "GroundsFliers": true,
   "PowerStat": "SPD",
   "Name": "Slingshot",
   "Description": "A pebble at any foe in sight: 6 damage, and its turn slips back on the timeline. Fliers and kiters never stay out of reach.",
@@ -12289,6 +12299,7 @@
  },
  {
   "Id": "greenninja_venom_needle",
+  "GroundsFliers": true,
   "PowerStat": "SPD",
   "Name": "Venom Needle",
   "Description": "Two needles at any foe in sight, 4 Poison damage each, and [Poisoned]. Constructs and golems shrug it off.",
@@ -12461,6 +12472,7 @@
  },
  {
   "Id": "knight_javelin",
+  "GroundsFliers": true,
   "PowerStat": "VIT",
   "Name": "Javelin",
   "Description": "A javelin at any foe in sight: 8 damage and [Rooted], so a flier or a runner is pinned where it stands.",
@@ -12811,6 +12823,7 @@
  },
  {
   "Id": "myrmidon_spear_cast",
+  "GroundsFliers": true,
   "PowerStat": "INT",
   "Name": "Spear Cast",
   "Description": "Hurl a spear at any foe in sight: 10 damage, and it is dragged a tile toward you. Fliers come down within reach.",
@@ -13497,6 +13510,7 @@
  },
  {
   "Id": "redninja_cinder_star",
+  "GroundsFliers": true,
   "PowerStat": "SPD",
   "Name": "Cinder Star",
   "Description": "A burning star at any foe in sight: 8 Fire damage and [Burning]. Fliers and kiters never stay out of reach.",

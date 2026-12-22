@@ -247,13 +247,13 @@ namespace Convergence.Core.Battle
             if (a.Kind == AbilityKind.Skill && TurnRules.HeroCooldowns(s) && h.Cooldowns.TryGetValue(a.Id, out var cd) && cd > 0) return SlotStatus.Cooldown;
             if (LifeRules.Recharges(a) && LifeRules.CastsSpent(s, h)) return SlotStatus.OutOfCharges; // GG-T3672: the battle's cast ceiling
             if (LifeRules.Recharges(a) && !LifeRules.Charged(h, a)) return SlotStatus.Recharging; // GG-T3627: battle-time recharge
+            if (h.IsSilenced && (a.Kind == AbilityKind.Skill || a.Kind == AbilityKind.Spell)) return SlotStatus.Silenced; // GG-T3723: skills too (RESOURCE_REWORK decision 1)
             // GG-T413: a move that needs something on the board says so up front, so the bar greys it instead of offering a
             // tap the engine then refuses: a revive with nobody fallen, an Encore with no ally move it could copy.
             if (a.Revives && !s.Units.Exists(u => u.IsHero && !u.Alive && u.Hp <= 0 && !u.IsWildTamed)) return SlotStatus.NoTargets;
             if (a.Echoes && !s.Units.Exists(u => u.IsHero && u.Alive && u != h && Echo.For(s, h, u) != null)) return SlotStatus.NoTargets;
             if (a.Kind == AbilityKind.Spell)
             {
-                if (h.IsSilenced) return SlotStatus.Silenced;
                 if (!TurnRules.UsesAbilityCurrency(s) && !s.SpellReady(h, slot)) return SlotStatus.Unaffordable; // §3.1.0: its own meter is still charging
                 if (LifeRules.CostsLife(a) && !LifeRules.CanPayLife(a, h)) return SlotStatus.NotEnoughLife; // GG-T3627: cost must be under current Life
                 if (a.CastTime > 0f && s.HeroCastsInFlight >= BattleConfig.MaxHeroCastsInFlight) return SlotStatus.CastCapReached;

@@ -295,7 +295,7 @@ namespace Convergence.Core.Rules
             if (PickTarget(s, e) == null) return null;
             var brain = EffectiveBrain(s, e);
             if (e.HpFraction < RetreatThreshold(e) && !LoneHero(s)) return null; // wounded: it retreats (PlanStep)
-            int steps = Math.Max(0, e.Def.MoveRange);
+            int steps = Math.Max(0, e.MoveTiles);
             if (brain == Brain.Sentinel || e.IsRooted) steps = 0; // GG-T920: a rooted foe pincers from where it stands
             if (brain == Brain.Ambusher && NearestHeroDistance(s, e) > 2 && e.TurnsTaken < BattleConfig.AmbushPatienceTurns) steps = 0;
             if (brain == Brain.Sluggish && e.TurnsTaken % 2 == 0) steps = 0;

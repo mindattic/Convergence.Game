@@ -95,7 +95,7 @@ namespace Convergence.Core.Battle
             // GG-T306 (§14.1.3): the Pincer keyword makes it engineer pincers with the party through the shared planner —
             // completing one, setting up an end a hero can close, or joining a chain as a supporter — on its own
             // initiative (it still shoves heroes aside to do it). With nothing to engineer it charges as before.
-            var plan = u.CanPincer ? PincerPlanner.Plan(S, u, Math.Max(0, u.Def.MoveRange)) : null;
+            var plan = u.CanPincer ? PincerPlanner.Plan(S, u, Math.Max(0, u.MoveTiles)) : null;
             if (plan != null && (plan.Kind == PincerPlanKind.None || plan.Score <= 0f || (plan.Kind != PincerPlanKind.Complete && u.IsRanged && RangedFoe(u) != null))) plan = null;
             if (plan != null)
             {
@@ -109,7 +109,7 @@ namespace Convergence.Core.Battle
             else if (!(u.IsRanged && RangedFoe(u) != null))
             {
                 var path = AllyPath(u);
-                int steps = Math.Max(0, u.Def.MoveRange);
+                int steps = Math.Max(0, u.MoveTiles);
                 if (path.Count > steps) path = path.GetRange(0, steps);
                 if (path.Count > 0)
                 {

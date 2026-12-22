@@ -75,8 +75,13 @@ dial with a starting value, tuned in the Feel Lab test rooms (GOLDEN RULE), not 
    window's unused time (as today), and **draws Life**: `FocusLifeShare` 5% of max Life, never raising it above
    `FocusLifeCeiling` 50%. *Why:* "Focusing draws in the Somnolith's power" is the lore of the button, it gives a
    caster a slow, action-costing way back to casting, and the ceiling makes it a recovery, not a top-up loop.
-6. **Enemies use the same rules:** foe skills recharge on the same formula and start half charged (so a counter foe
-   still casts its lesson move early), foe spells cost the foe's own Life under the same "less than current Life"
+   *Who is paid (settled GG-T3723):* whoever gave up the action. In the party's window FOCUS gives up the whole party's
+   turn, so every living hero draws Life, exactly those its Protection covers "as today"; with heroes on the timeline it
+   is one hero's own turn, so only that hero does (`TurnRules.ForfeitTurnForAbilityCurrencyProtects`). The code did this
+   from its first commit (GG-T3627) and GDD chapter 4 says the same.
+6. **Enemies use the same rules:** foe skills recharge on the same formula and start half charged, but its telegraphed
+   charge starts full (`FoeChargeStart`, GG-T3723: from half no charge came before 45 s, so a counter foe never taught its
+   lesson early), foe spells cost the foe's own Life under the same "less than current Life"
    rule, foes gain Life the same ways, and foe `CooldownTurns` is unread. A boss that casts visibly weakens itself.
    *Why:* one rule set (GG-LAW-13 parity, simpler bots, the player reads foes as they read heroes).
 7. **The Life bar looks like the shards:** reuse the thin-film iridescence of

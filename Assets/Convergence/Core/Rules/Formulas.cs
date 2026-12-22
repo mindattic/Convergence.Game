@@ -150,9 +150,9 @@ namespace Convergence.Core.Rules
 
         /// <summary>GG-T3272 (decision 10): the share of <paramref name="defender"/>'s Evasion that slips a pincer, supporter
         /// or extra blow: <see cref="BattleConfig.AgilePincerEvasionFactor"/> for a class tagged
-        /// <see cref="ClassDef.AgileTag"/>, else 0 (§13.1.0: those blows are never dodged).</summary>
+        /// <see cref="ClassDef.AgileTag"/>, else 0 (§13.1.0: those blows are never dodged); 0 too while it is Grounded (GG-T3526).</summary>
         public static float AgileEvasionShare(Unit defender) =>
-            defender?.Def != null && defender.Def.HasTag(ClassDef.AgileTag) ? BattleConfig.AgilePincerEvasionFactor : 0f;
+            defender?.Def != null && defender.Def.HasTag(ClassDef.AgileTag) && !defender.IsGrounded ? BattleConfig.AgilePincerEvasionFactor : 0f;
 
         /// <summary>As above, with the defender's Evasion scaled by <paramref name="evasionScale"/> before Cheer!'s loan
         /// comes off it (GG-T3272: an Agile foe dodges pincer, supporter and extra blows with

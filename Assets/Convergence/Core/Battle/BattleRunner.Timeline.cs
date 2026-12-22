@@ -186,6 +186,7 @@ namespace Convergence.Core.Battle
                     var owner = S.UnitById(next.OwnerId);
                     recoverActorId = owner?.Id ?? -1;
                     turnRecoverSeconds = 0f;
+                    turnRestTurns = 0;
                     // GG-T359: region rules' TurnStart hooks run as the icon arrives, before the unit acts.
                     if (owner != null && owner.Alive) RegionTurn(RuleHook.TurnStart, owner);
                     // A tamed or domesticated monster (GG-T303) acts on its own icon but doesn't end the party's window.
@@ -205,7 +206,7 @@ namespace Convergence.Core.Battle
                         // both, so carry them across or the PushedBack/Hastened event shown would be silently undone.
                         int carriedStun = Math.Max(0, next.StunTicks);
                         int carriedIp = Math.Max(0, next.Ip);
-                        ScheduleReentry(next, owner, BattleConfig.RecoverBaseSeconds + turnRecoverSeconds, space: !owner.IsIndependent);
+                        ScheduleReentry(next, owner, BattleConfig.RecoverBaseSeconds + turnRecoverSeconds + RestSeconds(owner, turnRestTurns), space: !owner.IsIndependent);
                         if (carriedStun > 0) next.StunTicks = carriedStun;
                         if (carriedIp > 0) RushTurn(next, owner, carriedIp / Math.Max(1, BattleEngine.TurnRatePerTick(S, owner)));
                     }
@@ -216,10 +217,17 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T318: the unit whose turn is resolving, and the largest RecoverSeconds keyword it used this turn.</summary>
         private int recoverActorId = -1;
         private float turnRecoverSeconds;
+        private int turnRestTurns;
+
+        /// <summary>GG-T3723: battle time <paramref name="turns"/> of <paramref name="u"/>'s own turns take (recovery plus the
+        /// run from its Speed's entry), for <see cref="AbilityDef.RestTurns"/>.</summary>
+        private static float RestSeconds(Unit u, int turns) =>
+            turns <= 0 ? 0f : turns * (BattleConfig.RecoverBaseSeconds + BattleEngine.EntrySeconds(u));
 
         /// <summary>GG-T318: a RecoverSeconds keyword used by the unit whose turn is resolving adds to that turn's recovery.</summary>
         private void NoteRecover(Unit caster, AbilityDef a)
         {
+            if (caster != null && a != null && caster.Id == recoverActorId) turnRestTurns = Math.Max(turnRestTurns, a.RestTurns);
             if (caster != null && a != null && caster.Id == recoverActorId && a.RecoverSeconds > turnRecoverSeconds)
                 turnRecoverSeconds = a.RecoverSeconds;
         }

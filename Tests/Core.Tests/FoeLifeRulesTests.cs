@@ -90,6 +90,8 @@ namespace Convergence.Tests
             var (s, witch, bolt) = Board(AbilityKind.Skill);
             int full = LifeRules.RechargeTicks(bolt);
             Assert.That(LifeRules.StartTicks(bolt), Is.EqualTo(full / 2).Within(1), "a foe skill starts half charged");
+            Assert.That(LifeRules.Charged(witch, bolt), Is.True, "but its telegraphed charge starts ready (GG-T3723)");
+            witch.SkillCharge[bolt.Id] = full / 2;
             Assert.That(LifeRules.Charged(witch, bolt), Is.False);
             Assert.That(EnemyPlanner.PlanCast(s, witch, false), Is.Null, "half charged: it acts normally");
 

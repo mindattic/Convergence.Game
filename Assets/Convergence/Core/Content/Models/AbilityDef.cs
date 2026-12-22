@@ -275,6 +275,9 @@ namespace Convergence.Core.Content
         /// <see cref="Battle.BattleConfig.RecoverBaseSeconds"/>. Heavy blows recover longer, so a foe's rhythm can be read.
         /// 0..<see cref="Battle.BattleConfig.RecoverMaxSeconds"/>.</summary>
         public float RecoverSeconds;
+        /// <summary>GG-T3723: turns the foe that used this rests afterwards: its next turn comes this many of its own turns
+        /// later, on top of <see cref="RecoverSeconds"/>, so the party gets an opening it can read on the timeline.</summary>
+        public int RestTurns;
         /// <summary>GG-T332: a foe's siphon draws aether out of the party — when it lands on at least one hero, up to this
         /// many hundreds of points leave the party's mana (the Bulwark's aether pack, a portable Still). Enemy charges only (`charge_`),
         /// 0..<see cref="MaxDrainsAbilityCurrency100s"/>.</summary>
@@ -354,6 +357,9 @@ namespace Convergence.Core.Content
         public bool TrueWound;
         /// <summary>GG-T3296: smothers a flame cloak on whoever it reaches (smoke, which carries no element or status of its own).</summary>
         public bool Snuffs;
+        /// <summary>GG-T3526: a reach shot or hook. A foe tagged <see cref="ClassDef.FlyingTag"/> it hits is
+        /// <see cref="Battle.BattleConfig.GroundedBuffId"/> through its next turn.</summary>
+        public bool GroundsFliers;
         public string Icon;
         public string CastVfx;
         public string ProjectileVfx;

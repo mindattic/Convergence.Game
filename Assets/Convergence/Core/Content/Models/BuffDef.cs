@@ -22,6 +22,11 @@ namespace Convergence.Core.Content
         /// <summary>Rooted (GG-T856): the bearer can't step or be displaced (drag swaps, shoves, knockback, pull, swap, rule
         /// moves all stop at it) but still acts, strikes and casts. Unlike <see cref="Immobile"/> it never skips a turn.</summary>
         public bool Roots;
+        /// <summary>Grounded (GG-T3526): a flier is down; it steps 1 tile at most and its Agile tag slips no pincer.</summary>
+        public bool Grounds;
+        /// <summary>GG-T3528: this boon takes the true wound of one enemy blow (<see cref="AbilityDef.TrueWound"/>) in its
+        /// bearer's place, then breaks. The blow's damage still lands, cut as usual.</summary>
+        public bool TakesTrueWound;
         /// <summary>Heavy (GG-T882): while the bearer carries this it is Heavy (<c>Unit.IsHeavy</c>) as a Heavy class is -
         /// no shove, pull, swap or rule drag moves it, unless it floats. The buff-based path to a temporary Heavy (the
         /// Warden's Anchor Stance); the class flag (<see cref="ClassDef.Heavy"/>) stays the permanent one.</summary>

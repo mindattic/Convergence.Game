@@ -24150,11 +24150,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:507e3800c66beec680eeba976a02f941257f6c5a6cbc7c6f74770ea976fd35b9",
+      "hash": "sha256:716db127ccc8c71b51957096a437af1c6c5ef7e751620fa8a56f3553fa86690f",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Raw Aura, humming in a crystal vial. It slips past armor plates and may leave a caster silenced."
+        "short": "Raw Aura, humming in a crystal vial. It may leave a caster silenced."
       }
     },
     "item:flask_fire": {
@@ -30843,6 +30843,20 @@
         "context": "Battle callout over a unit: a foe names the ability it uses"
       }
     },
+    "ui:announce/ward-breaks": {
+      "key": "ui:announce/ward-breaks",
+      "id": "description-ui-announce-ward-breaks",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2a6266f1c3cd8abda70647fb44596404f2c680bc2d282ba94e85bf5f7bd1f966",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}'s Ward takes the wound!",
+        "context": "Battle announcement: a hero's Ward soaks a true wound and breaks"
+      }
+    },
     "ui:announce/forced-up": {
       "key": "ui:announce/forced-up",
       "id": "description-ui-announce-forced-up",
@@ -32963,11 +32977,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:017b3ac949b48f97eea0102212a2b3fd6dea6b126b5475a760edac7641900a61",
+      "hash": "sha256:be0189ca4eac57b66fc0e6940d396d96424a5fae2103044b3e0b59e07f06a786",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "can't cast spells",
+        "short": "can't use skills or cast spells",
         "context": "What a status does, one part of a comma list (lower case, no full stop)"
       }
     },
@@ -33290,6 +33304,34 @@
       "speakers": [],
       "payload": {
         "short": "counts as Heavy, can't be frightened, and Pushback can't set it back",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/grounds": {
+      "key": "ui:buff/does/grounds",
+      "id": "description-ui-buff-does-grounds",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6a5bb33b582550581886965792f1139c28d541f0f7b2f118c0cfbec39c6356bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "can't fly: moves 1 tile and can't dodge a pincer",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/takes-true-wound": {
+      "key": "ui:buff/does/takes-true-wound",
+      "id": "description-ui-buff-does-takes-true-wound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:72476270581d739d79d3843b0e20c6292c2f1255a4b75eb1a41c3d9f8f64142e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "takes one true wound, then breaks",
         "context": "What a status does, one part of a comma list (lower case, no full stop)"
       }
     },
@@ -42264,6 +42306,34 @@
       "speakers": [],
       "payload": {
         "short": "Revives a fallen ally with {n} HP",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/grounds-fliers": {
+      "key": "ui:inspect/does/grounds-fliers",
+      "id": "description-ui-inspect-does-grounds-fliers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ce4049a82949ce1914930a6a4144cca709246783ea84e80c7373100e2b0712a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Grounds a flier through its next turn",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/rests": {
+      "key": "ui:inspect/does/rests",
+      "id": "description-ui-inspect-does-rests",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:95d1693c97b82abad6b0bd8c5bd4fafcaa14e3206bfe16ac9412535a645a2191",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The foe rests a turn afterwards",
         "context": "Ability card, what it does"
       }
     },
@@ -55853,11 +55923,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:981c42d176d4c578408a0abcb704e399184e95a8816c8f21c4d1125d70747ad3",
+      "hash": "sha256:39e581403ee82c9b5cb7a26a3e7f79d0d8304946c599739194714017ac055f7b",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{name} refuses to fall while an ally stands. Slay its thralls first!",
+        "short": "{name} refuses to fall while its thralls stand. Slay them first!",
         "context": "Boss rule-break banner: a Undying boss arrives, naming the rule it breaks and the counterplay"
       }
     },

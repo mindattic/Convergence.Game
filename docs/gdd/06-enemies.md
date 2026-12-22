@@ -146,9 +146,14 @@ off 3, +2 per ally screening it. Bomber +2.5 per adjacent hero. Duelist +2.5 for
 A charge is a telegraphed cast on the timeline (default 2.5 s, or the ability's `CastTime`). `Single` shapes follow the
 target unit; `Line` marks tiles from the caster to the board edge, so step off them.
 
-- **Readiness.** Foes pay as heroes do. A charge spell recharges over 90 s of battle time, starts half full, and costs
-  15% of the caster's max HP. So no foe charges in the first 45 s, and a foe at 15% HP or less cannot charge. A special
-  skill (lob, bury, burrow, rune, sabotage) recharges over 75 s, also from half.
+- **Readiness.** Foes pay as heroes do. A charge spell recharges over 90 s of battle time, starts full
+  (`FoeChargeStart` 1.0) and costs 15% of the caster's max HP. So a caster opens with its lesson, then settles to its
+  own rhythm, and a foe at 15% HP or less cannot charge. A special skill (lob, bury, burrow, rune, sabotage) recharges
+  over 75 s, from half.
+- **Rest turn.** After Smite or Siege Shot (`RestTurns` 1) the foe's next turn comes one of its own turns later: the
+  opening to pincer it.
+- **True wounds.** Soulfire, Hellfire and Hook Line wound. A Ward takes the wound in the hero's place and breaks; the
+  damage still lands, cut as usual. So a brought Ward answers them as an interrupt does.
 - **Stagger.** Any damaging hit on a casting foe delays it: `0.6 x (1 + attacker STR / 20) / (1 + its WIS / 15)`
   seconds. It may shrug the delay, `min(60%, WIS x 1.5%)`. A cast is never cancelled by a hit.
 - Full casting and damage rules: [chapter 4](04-battle-actions.md).
@@ -162,11 +167,11 @@ target unit; `Line` marks tiles from the caster to the board edge, so step off t
 | `slime` | Ground control | Sluggish. Slime trail that Slows. Some lob a glob that hatches in 8 s. | Fire clears trail and glob (Fire Flask) | Step on the glob; pincer on the rest turn |
 | Acid Slime (`slime03`) | Tend your gear | Its touch and a charged Acid Spit leave Corroded: weaker blows, worse each turn. First met on The Tithe Moors VII; a pair beside a tree golem on IX. | Whetstone supporter; Pocket Whetstone; cleanse | Kill it first; let a clean hero strike and the corroded one support |
 | `frog`, `toad` | Hitting it has a price | Hopper. Toxic Skin poisons attackers; toad Slows. Weak Lightning. | Storm Flask or `bolt`; Antidote | Pincer and absorb the poison |
-| `bat`, `flyingmonkey` | Some things dodge a pincer | Skirmisher, Erratic, Agile. Bat drains; monkey Blinds. | Cheer! supporter | Keep pincering until it lands |
+| `bat`, `flyingmonkey` | Some things dodge a pincer | Skirmisher, Erratic, Agile. Bat drains; monkey Blinds. | Reach grounds them; Cheer! supporter | Keep pincering until it lands |
 | `vulture` | Do not feed it | Scavenger. Heals when an ally falls. | Kill it first, with reach | Burst it in one pincer |
 | `ganger` | Protect the weak | Pack, hunts Squishy, Blinds, Empowered by deaths. | Taunt (`tank`); cleanse | Screen the soft hero |
 | `goblinthug` | Look before you step | Trapper. Caltrops. Blinds. | Disarm Kit | Route around; close on it |
-| `soldier` | Flank the plate | Duelist. Front plate. Counter Attack. | `sunder`; Arcane damage | Pincer from the sides |
+| `soldier` | Flank the plate | Duelist. Front plate. Counter Attack. | `sunder`; many-strike skills | Pincer from the sides |
 | `captain`, `collector`, `moorcaptain` | Interrupt and flank | Rally (Protection). Collector's front plate is Unyielding and he never moves. | Stagger or silence; `sunder` | Pincer the flanks; stand beside him |
 | `lurker` | Set up before you approach | Ambusher, hunts Weakest, Agile, poisons, ripostes a dodge. | Cheer!; Antidote | Two adjacent heroes, pincer |
 | `marshshambler` | Mobility | Sluggish. Mire trail. Tough Hide (physical x0.7). | Frost clears mire; an element | Pincer on the rest turn |
@@ -181,14 +186,14 @@ target unit; `Line` marks tiles from the caster to the board edge, so step off t
 | `icemauler` | Weakness and telegraph | Guardian. Ice charge. Freezes. Weak Fire. | Fire; stagger | Stand beside it |
 | `naga` | Cut from the tail | Ambusher snake. Poisons, ripostes. Weak Lightning. | Lightning | Tail first |
 | `sandmaw` | Watch where it surfaces | Burrower. Quicksand trail. Berserk. | Frost clears quicksand | Pincer after it surfaces |
-| `scorpion` | Read the mark | Ambusher. Burrow ambush (10 and Poisoned), venom snare. | `hexstalker_flare_shot` forces it up | Leave the marked tile; step on the burrow |
+| `scorpion` | Read the mark | Ambusher. Burrow ambush (10 and Poisoned), venom snare. | `hexstalker_flare_shot` forces it up; any element on the burrow; Silence | Leave the marked tile; step on the burrow |
 | `hag` | Spread out or close | Kiter. Poison Cloud 3x3 and miasma. May Blind attackers. | Holy or Fire clears miasma; cleanse | Stand beside her |
 | `swampmistress` | Kill the healer | Medic, range 3. Mend 30. Toxic Skin. | Stagger | Reach her and pincer |
 | `cyclops` | Plan the big hitter | Berserker. Tough Hide. Empowered below half HP. | Elements; Blind | Pincer; it walks in |
 | `oni` | Same, faster to kill | Berserker, hunts Threat. +35% below half HP. | Blind | Burst it |
 | `treegolem` | Free your pinned hero | Heavy. Regenerates. Roots on every hit. Weak Fire, immune Poison. | Cleanse; Fire | Pincer around the rooted hero |
-| `ironbarkgolem` | Strip the walls | Relentless, Heavy, plate on all sides. Counter Attack. | `sunder`; Arcane | Break pips with repeated blows |
-| `ceramicknight` | Guard-break | Guardian. Plate on three sides. Tough Hide. Immune Poison. | `sunder`; Arcane | Pincer from the open back |
+| `ironbarkgolem` | Strip the walls | Relentless, Heavy, plate on all sides. Counter Attack. | `sunder`; many-strike skills | Break pips with repeated blows |
+| `ceramicknight` | Guard-break | Guardian. Plate on three sides. Tough Hide. Immune Poison. | `sunder`; many-strike skills | Pincer from the open back |
 | `templar` | Interrupt the holy | Guardian. Plated. Smite. Heals or cleanses as supporter. | Stagger; dispel | Hit the open sides |
 | `mechaarmor` | Technology has a fuse | Kiter, Heavy. Thunder charge. May reflect 20%. Plated. | `technician_emp`; `drifter_float` | Pincer the open sides |
 | `ward_engine` | One element opens a lock | Guardian, Heavy. Lightning x1.5, physical x0.25, all else 0. | `bolt` or Storm Flask | Many plain pincers |
@@ -198,7 +203,7 @@ target unit; `Line` marks tiles from the caster to the board edge, so step off t
 | `steppinrazor` | Speed hunts the soft | Skirmisher, Agile, strikes twice, hunts Squishy. | Cheer!; taunt | Pincer until it lands |
 | `reaper` | Keep everyone healthy | Scavenger. Lifesteal; heals on a kill. | Heals | Burst it below half |
 | `demonlord` | Spread and interrupt | Commander. Fireball charge. Lifesteal. Cannot Burn. | Stagger; Frost | Stand beside it |
-| `infernalist` | Know the role | Weak Ice, resist Fire. Zealot burns; Pyromancer calls Hellfire (cross, ignores Ward); Bloodbinder heals; Executioner +50% on the Burning. | Frost Flask or `frost`; cleanse | Healer first |
+| `infernalist` | Know the role | Weak Ice, resist Fire. Zealot burns; Pyromancer calls Hellfire (cross, true wound); Bloodbinder heals; Executioner +50% on the Burning. | Frost Flask or `frost`; cleanse | Healer first |
 | `hellspawn` | Do not stay wounded | Weak Ice, resist Fire. All hit +50% below half HP. Red Tide burns a row; scales burn attackers. | Frost; heals | Leave the row; pincer |
 | Hellspawn Emberheart (`hellspawn03`) | Do not touch the fire | Wears a Flame Cloak that burns close strikers. First met with two escorts on The Ember Reach V; two stand together at the end of IX. | Reach; Frost Flask or any Ice hit; water; smoke | Pay the Life and burst it: a felled foe burns nobody |
 | `harpy` | Stay or scatter with intent | Agile, weak Lightning. Spotter Silences; Shrieker drags heroes in. | Storm Flask; Cheer! | Stand beside the shooter |
@@ -207,14 +212,14 @@ target unit; `Line` marks tiles from the caster to the board edge, so step off t
 | `cultist` | Scuff the circle | Weak Dark, resist Arcane. Hymn Silences the party; Psalm Empowers; Confessor heals. Three on runes summon or Empower. | Shadow Flask; stagger | Step on a rune; Confessor first |
 | `minotaur` | Kill order | Weak Lightning, resist Arcane. Rage below half HP or when kin fall; stampede; Bull Rush line. Raging is Heavy. | Lightning; stagger | Step off the line; Boss first |
 | `voidsentinel` | Step off the line | Guardian. Void Beam Silences. Ward below half HP. Weak Holy, resists Dark. | Holy; stagger | Pincer the flanks |
-| `mockingecho` | Your moves can be turned | Kiter. Casts your last skill or spell back. May reflect. | Stagger; cast with care | Win by sliding alone |
+| `mockingecho` | Your moves can be turned | Kiter. Casts your last skill or spell back. Hurries its allies. May reflect. | Silence stops both; Stagger | Win by sliding alone |
 | `mannequin` | Bait | Sentinel. Counter Attack. | Heals | Pincer it |
-| `holdwright`, `holdram`, `holdmarksman` | Walls have gaps | Front plate. Raises barricades; rams them; shoots over them. | `sunder`; Arcane | Pincer on an open side |
-| `shardcaller`, `shardskitter`, `crystalbrute` | Read the sky | Calls or triggers shard strikes. Brute is Heavy, all-plated, immune to shards. | Arcane; reach | Stand off the telegraph |
-| `chainwarden`, `hookthrower`, `anchorhulk` | Formation can be broken | Hauls the anchor; hooks a hero 2 tiles (ignores Ward); Hulk is Heavy, all-plated. | Stagger; reach | Re-form; pincer |
+| `holdwright`, `holdram`, `holdmarksman` | Walls have gaps | Front plate. Raises barricades; rams them; shoots over them. | `sunder`; many-strike skills | Pincer on an open side |
+| `shardcaller`, `shardskitter`, `crystalbrute` | Read the sky | Calls or triggers shard strikes. Brute is Heavy, all-plated, immune to shards. | `sunder`; reach | Stand off the telegraph |
+| `chainwarden`, `hookthrower`, `anchorhulk` | Formation can be broken | Hauls the anchor; hooks a hero 2 tiles (true wound); Hulk is Heavy, all-plated. | Stagger; reach | Re-form; pincer |
 | `tidestrider`, `stormcaller`, `bloatdrowner` | Water conducts | Weak Lightning. Leaves you Wet; shocks all in floodwater; bursts into flood. | Lightning; Frost makes ice | Stay dry; pincer |
 | `spireburrower`, `pitlurker`, `spireshover` | The floor fails | Burrows and buries mines; caves in on death; cracks and shoves. | Disarm Kit; mobility | Avoid cracked tiles |
-| `lampsnuffer`, `duskstalker`, `gloommender`, `duskmimic` | Hold the light | Snuffs braziers and blinds; hunts; heals unseen; wears a hero's face in the dark. | `hexstalker_flare_shot` lights tiles | Stand within 2 tiles |
+| `lampsnuffer`, `duskstalker`, `gloommender`, `duskmimic` | Hold the light | Snuffs braziers and blinds; hunts; charges Mend (30) on its most wounded ally from the dark; wears a hero's face in the dark. | `hexstalker_flare_shot` lights tiles; Stagger the Mend | Stand within 2 tiles |
 | Game animals: `badger`, `boar`, `capling`, `coyote`, `elk`, `fox`, `grouse`, `hedgehog`, `pheasant`, `rabbit`, `snowhare`, `squirrel`, `wildgoat` | Hunting | No abilities. Brain only; capling may put to Sleep. | Reach; cleanse Sleep | Pincer |
 
 `chronomancer` and the named bosses are under Bosses. `corpse`, `gravestone` and `bonepile` are remains. `nagaegg`
@@ -226,15 +231,16 @@ is laid by the Naga; break it before it hatches. Its answer is Lightning (x1.5).
 |---|---|---|
 | Poison, Blind, Silence, Slow, Root, Sleep, Freeze, Burn | Cleanse (`aegiswardens_cleansingvigil`, `cleric`); Antidote; immunity passives | Heal through; wait it out |
 | Elemental weakness | The element (hero or flask) | Physical pincers |
-| Plate | `sunder` (`barbarian`, Lv 11) or Arcane damage | Attack an open side; wear pips down |
+| Plate | `sunder` (`barbarian`, Lv 11), or a skill of many strikes: each strike takes one pip, whatever its damage or element | Attack an open side; wear pips down |
 | Heavy | `drifter_float` | Come to it |
 | Agile (dodges pincer, supporter and extra blows) | A Cheer! supporter: `bluelion`, `dervish`, `herald`, `monstertamer`, `pandagirl`, `prizefighter`, `tactician`, `warchief` | Repeat until it hits |
+| Fliers (`Flying` tag) | A reach shot or hook (`GroundsFliers`, 12 actives) grounds one through its next turn: 1 tile, no dodging | Pincer it where it lands |
 | Kiters and shooters | Reach (`ranged_quickshot`, flasks), pulls (`grappling_hook`) | Stand adjacent |
 | Charges | Stagger; `silence`, `disrupt`, `duelist_cut_the_casting_hand` | Hit the caster; step off; spread |
 | Foe buffs | `thief_swipeboon`, `darktemplar_unmake`, `raider_strip`, `redmage_dispel` | Outlast the buff |
 | Backline hunters | Taunt | Screen with bodies |
 | Traps and hazards | Disarm Kit, Purifying Salts, the clearing element | Walk around |
-| Casts turned back (echo) | Stagger | Do not cast |
+| Casts turned back (echo) | Silence; Stagger | Do not cast |
 
 No family lacks both a prepared answer and a brute-force path. The thinnest prepared answers are the game animals and
 `mannequin`, which need none, and `duskmimic`, whose only brought answer is a light.
@@ -244,8 +250,8 @@ Stage-by-stage demands are in [ABILITY_ROSTER.md section 2](../ABILITY_ROSTER.md
 ## Bosses
 
 A foe is **boss-like** (`Unit.IsBossLike`) if it has the `Boss` tag, `BossPhases`, or a stage rule-break. It gets the
-top-bar HP gauge, and cannot be frightened or tamed. The `Boss` tag is also on `naga00`, `cyclops01` and `cyclops02`,
-which are ordinary foes in many waves.
+top-bar HP gauge, and cannot be frightened or tamed. `naga00`, `cyclops01` and `cyclops02` are
+ordinary foes without the tag; a stage that gives one a rule-break makes it boss-like there.
 
 ### Rule-breakers
 
@@ -258,7 +264,7 @@ rule-breaker skips the rule with its turn.
 | `AxisWard` | Every pincer lands | Same-row pincers glance off. The third shatters the ward. | Pincer top to bottom. |
 | `MireSwap` | One tile at a time | With a hero adjacent, swaps with its ally farthest from the party. | Kill the allies first. |
 | `GravityStamp` | Only you move heroes | Every 2nd turn, drags heroes within 3 tiles 2 tiles closer. Warns one turn ahead. | Stay out of reach, or use the drop to pincer. |
-| `Undying` | The fallen stay down | First death with any other foe standing: rises at half HP, debuffs shed. | Kill the others first. |
+| `Undying` | The fallen stay down | First death with a thrall standing: rises at half HP, debuffs shed. A thrall is any other foe, or for the Hierarch only the Choir (the class's `UndyingKin` tag). | Kill the thralls first. |
 
 ### Each boss
 
@@ -324,7 +330,7 @@ Phase thresholds are shares of max HP. "Wave 5/5" is the stage's wave. Stats are
 
 #### Lich (`lich`)
 - **Where.** `swamp-05`, wave 5/5.
-- **Pattern.** Commander, range 3, resists Dark. Soulfire: 3x3 Dark, may Burn, ignores Ward. Leaves a gravestone.
+- **Pattern.** Commander, range 3, resists Dark. Soulfire: 3x3 Dark, may Burn, true wound. Leaves a gravestone.
 - **Phases.** At 50%: Soul Harvest (5 Dark to every hero, heals 6 per hero).
 - **Counter.** Holy (x1.75); spread; smash the gravestone.
 
@@ -370,13 +376,13 @@ Phase thresholds are shares of max HP. "Wave 5/5" is the stage's wave. Stats are
 - **Where.** `cathedral-03`, wave 5/5, with the Hierarch.
 - **Pattern.** 2x2 Guardian. Plate 5 front, 3 each side. Immune to Poison and Sleep.
 - **Phases.** At 50%: Enrage.
-- **Counter.** Its back is open; `sunder` or Arcane.
+- **Counter.** Its back is open; `sunder` or many strikes break a wall.
 
 #### Hierarch (`hierarch`)
 - **Where.** `cathedral-03`, wave 5/5. `Undying`. A Choir Cantor stands with them.
 - **Pattern.** Hunter, hunts Weakest, Vampire's Kiss. Tithe Draught: 5 Dark to all, heals per hero.
 - **Phases.** At 50%: Open the Reservoir (heals 25, Empowered, skips ahead), then charges even with a hero adjacent.
-- **Counter.** Kill every other foe first; stagger the Draught.
+- **Counter.** Kill the Cantor first; stagger the Draught.
 
 ## Bestiary and Info mode
 

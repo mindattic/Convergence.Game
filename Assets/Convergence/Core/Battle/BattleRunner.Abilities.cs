@@ -428,6 +428,8 @@ namespace Convergence.Core.Battle
                 if (a.HealMaxLifeShare > 0f && friend && t.Alive) Heal(t, Triggers.FloorScaled(t.MaxHp, a.HealMaxLifeShare), caster);
 
                 if (a.HastenU > 0f && t.Alive) Hasten(t, a.HastenU, a.Id, a.TempoTurns);
+                if (a.GroundsFliers && !friend && t.Alive && !t.IsNeutral && t.Def.HasTag(ClassDef.FlyingTag) && C.TryBuff(BattleConfig.GroundedBuffId) is BuffDef down)
+                    ApplyBuff(t, down, down.Duration, caster.Id); // GG-T3526
                 float push = a.Pushback + (payoff ? a.BonusVsBuffsPushback : 0f);
                 if (push > 0f && t.Alive && !friend) Pushback(t, push); // the Pushback keyword (GG-T286)
                 if (a.CastStagger > 0f && t.Alive && !friend) JamCast(caster, t, a.CastStagger); // GG-T879: EMP Pulse staggers a tech foe's cast
@@ -459,6 +461,14 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T2686 (§34.7.1): a tagged enemy skill's hit that left a hero standing gives it a true wound.</summary>
         private void SkillWound(Unit caster, AbilityDef a, Unit t, int hpBefore)
         {
+            if (!SkillWounds.Wounds(S, caster, a, t, hpBefore)) return;
+            // GG-T3528: a Ward takes the wound and breaks, so a prepared ward answers a true-wound charge as an interrupt does.
+            if (t.Buffs.Exists(b => b.Def.TakesTrueWound))
+            {
+                RemoveBuffsWhere(t, b => b.Def.TakesTrueWound, "took-wound");
+                Callout("ward-breaks", t.Id, ("name", Ref(t)));
+                return;
+            }
             if (SkillWounds.Take(S, caster, a, t, hpBefore))
                 Emit(new TrueWoundEvent { UnitId = t.Id, ById = caster.Id, AbilityId = a.Id });
         }

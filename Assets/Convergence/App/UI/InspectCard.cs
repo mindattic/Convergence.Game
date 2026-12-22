@@ -382,6 +382,8 @@ namespace Convergence.App
             if (a.Vaults) does.Add(UiText.Get("inspect/does/vault")); // GG-T868
             if (a.RedirectsDebuffs) does.Add(UiText.Get("inspect/does/redirect")); // GG-T887
             if (a.Afterimage > 0) does.Add(UiText.Get("inspect/does/afterimage", ("n", a.Afterimage))); // GG-T867
+            if (a.GroundsFliers) does.Add(UiText.Get("inspect/does/grounds-fliers")); // GG-T3526
+            if (a.RestTurns > 0) does.Add(UiText.Get("inspect/does/rests")); // GG-T3723
             if (a.StealsBoon) does.Add(UiText.Get("inspect/does/steal-boon")); // GG-T866
             if (a.GrantsAbilityCurrency100s > 0) does.Add(UiText.Get("mana/fills", ("n", a.GrantsAbilityCurrency100s * BattleConfig.AbilityCurrencyPointsPerCost)));
             Bullets(body, does);

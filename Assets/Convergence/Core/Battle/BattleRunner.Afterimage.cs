@@ -60,7 +60,7 @@ namespace Convergence.Core.Battle
             bool moved = false;
             if (!enemy.IsRanged)
             {
-                int steps = Math.Max(0, enemy.Def.MoveRange);
+                int steps = Math.Max(0, enemy.MoveTiles);
                 for (int i = 0; i < steps && enemy.Alive && !S.IsOver && enemy.Pos.Manhattan(at) > 1; i++)
                 {
                     Coord? best = null;

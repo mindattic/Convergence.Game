@@ -920,6 +920,13 @@
     "LinkId": "rooted"
   },
   {
+    "Id": "grounded",
+    "Term": "Grounded",
+    "Aliases": ["Grounds"],
+    "LinkKind": "Buff",
+    "LinkId": "grounded"
+  },
+  {
     "Id": "frightened",
     "Term": "Frightened",
     "Aliases": ["Frighten", "Frightens"],

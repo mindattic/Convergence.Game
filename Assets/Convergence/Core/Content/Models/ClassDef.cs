@@ -452,6 +452,13 @@ namespace Convergence.Core.Content
         /// (<see cref="Convergence.Core.Battle.BattleConfig.AgilePincerEvasionFactor"/>); enemy classes only (ClassValidator).</summary>
         public const string AgileTag = "Agile";
 
+        /// <summary>GG-T3526: a foe that flies. A <see cref="AbilityDef.GroundsFliers"/> hit brings it down for a turn.</summary>
+        public const string FlyingTag = "Flying";
+
+        /// <summary>GG-T3723: the tag of the foes whose standing lets this class's Undying rule break raise it (the Hierarch's
+        /// "Choir"). Null = any other foe that stands.</summary>
+        public string UndyingKin;
+
         /// <summary>True when the class has male art (<see cref="MalePortrait"/>).</summary>
         public bool HasMalePortrait => !string.IsNullOrEmpty(MalePortrait);
 
