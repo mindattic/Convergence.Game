@@ -24588,13 +24588,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4bc6a8e45ee1a496b7677caba4647c7684be613c048507e655002255afaf2004",
+      "hash": "sha256:2828d9f61a85fecd9122d4c9ec16c04f774e759e698a7e859f93dfc73eb7b219",
       "about": [
         "item-mat-diamond"
       ],
       "speakers": [],
       "payload": {
-        "short": "Aura made stable: Aura Dust refined into a crystal that holds its Aura instead of dissipating. It pays for a random summon at the circle, an instant Stamina refill, or a lucky craft at the forge."
+        "short": "Aura made stable: Aura Dust refined into a crystal that holds its Aura instead of dissipating. It pays for a random summon at the circle or a lucky craft at the forge."
       }
     },
     "item:mat_dragon_scale": {
@@ -59306,6 +59306,20 @@
         "context": "stage row value"
       }
     },
+    "ui:stage/row-ready": {
+      "key": "ui:stage/row-ready",
+      "id": "description-ui-stage-row-ready",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e4d281c5dd57652b649a05d07bceefa3be8e05a9e578790a494e8ede162f90e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{state} · Lv {level}",
+        "context": "stage row value while Stamina is off"
+      }
+    },
     "ui:stage/scouts": {
       "key": "ui:stage/scouts",
       "id": "description-ui-stage-scouts",
@@ -59466,11 +59480,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b074910788b15bf26dd93c7f030808955db037455b6f11e9ead82a0b569de9b6",
+      "hash": "sha256:d7720e3915a539a31b694ab2da8bea9152c46f90a7f20a569808b3708edc0003",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{shards} pay for a random summon, an instant Stamina refill and a lucky craft. Anything priced in {shards} can also be paid in gold at the same rate.",
+        "short": "{shards} pay for a random summon and a lucky craft. Anything priced in {shards} can also be paid in gold at the same rate.",
         "context": "Shard Store note; {shards} is the shard plural"
       }
     },

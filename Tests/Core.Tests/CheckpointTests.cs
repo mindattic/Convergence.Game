@@ -67,6 +67,20 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Back_at_the_caravan_after_a_win_a_rest_is_not_free_until_a_camp_is_made()
+        {
+            // GG-T3721: the results' Continue takes the party off the road (TravelRules.MakeCamp); that is no camp.
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Assert.That(Checkpoints.RestIsFree(c, s, r), Is.True, "the region's start");
+            Pass(c, s, r, 2);
+            TravelRules.MakeCamp(s);
+            Assert.That(Checkpoints.RestIsFree(c, s, r), Is.False);
+            Assert.That(Checkpoints.MakeCamp(c, s, r.Id, 2).Ok, Is.True);
+            Assert.That(s.CampKitCount, Is.EqualTo(1), "a kit was spent");
+            Assert.That(Checkpoints.RestIsFree(c, s, r), Is.True, "resting again there is free");
+        }
+
+        [Test]
         public void Resting_at_a_camp_never_leaves_the_party_well_rested()
         {
             // GG-T2743 / GG-T2771: camp rest heals but grants no Well Rested.

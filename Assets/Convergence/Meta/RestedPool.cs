@@ -13,7 +13,8 @@ namespace Convergence.Meta
 
     /// <summary>Rested (§25.18, GG-T232): one party-wide energy pool. Every stage launch (the Crucible too) spends
     /// <see cref="LaunchCost"/>; it comes back one point per <see cref="RegenEvery"/> of real time, or all at once
-    /// through the RestedRefill paywall.</summary>
+    /// through the RestedRefill paywall. GG-T3721: off in both products (<see cref="Features.Stamina"/>): every save is
+    /// exempt.</summary>
     public static class RestedPool
     {
         public const int Max = 10;
@@ -23,7 +24,7 @@ namespace Convergence.Meta
         /// <summary>Set by the app for Test Mode, -demo and automation runs, so bots are never blocked.</summary>
         public static bool Unlimited;
 
-        public static bool Exempt(SaveData s) => Unlimited || s == null || s.TestMode;
+        public static bool Exempt(SaveData s) => !Features.Stamina || Unlimited || s == null || s.TestMode;
 
         public static void Regen(SaveData s, DateTime now)
         {

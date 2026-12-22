@@ -74,7 +74,7 @@ namespace Convergence.App
             var foot = Ui.Footer(body, "crucible-footer");
             var costCol = Ui.El("col grow", foot);
             if (!can) Ui.Para(why, costCol, "bad");
-            Ui.Caption(UiText.Get("crucible/cost", ("n", RestedPool.LaunchCost), ("max", RestedPool.Max), ("min", (int)RestedPool.RegenEvery.TotalMinutes)), costCol, "dim");
+            if (!RestedPool.Exempt(S)) Ui.Caption(UiText.Get("crucible/cost", ("n", RestedPool.LaunchCost), ("max", RestedPool.Max), ("min", (int)RestedPool.RegenEvery.TotalMinutes)), costCol, "dim");
             var enter = RowIcon.IconButton(UiText.Get("crucible/enter"), RowKind.Enter, () => CrucibleLauncher.Launch(false), "btn--primary", foot);
             enter.name = "crucible-enter";
             Ui.SetEnabled(enter, can);

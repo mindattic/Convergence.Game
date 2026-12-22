@@ -8,9 +8,35 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>§25.18 (GG-T232): the paywall hooks and the party's Rested pool.</summary>
+    /// <summary>§25.18 (GG-T232): the paywall hooks and the party's Rested pool, with <see cref="Features.Stamina"/> on
+    /// (it ships off, GG-T3721).</summary>
+    [NonParallelizable]
     public class PaywallRestedTests
     {
+        private bool stamina;
+
+        [SetUp]
+        public void StaminaOn()
+        {
+            stamina = Features.Stamina;
+            Features.Stamina = true;
+        }
+
+        [TearDown]
+        public void Restore() => Features.Stamina = stamina;
+
+        [Test]
+        public void With_stamina_off_no_launch_is_gated_or_charged()
+        {
+            Features.Stamina = false;
+            var s = Fresh();
+            for (int i = 0; i < RestedPool.Max * 2; i++) Assert.That(RestedPool.Spend(Real, s, T0).Ok, Is.True);
+            Assert.That(s.Rested.Points, Is.EqualTo(RestedPool.Max));
+            s.Rested.Points = 0; // a save left empty by an older build
+            Assert.That(RestedPool.CanLaunch(Real, s, T0, out _), Is.True);
+            Assert.That(RestedPool.Exempt(s), Is.True, "the App shows no cost or meter for an exempt save");
+        }
+
         private static readonly DateTime T0 = new DateTime(2026, 11, 5, 12, 0, 0, DateTimeKind.Utc);
 
         private static SaveData Fresh()

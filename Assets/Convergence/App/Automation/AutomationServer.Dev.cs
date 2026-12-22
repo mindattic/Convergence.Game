@@ -77,7 +77,7 @@ namespace Convergence.App.Automation
                 {
                     // Test-only (GG-T232): sets the party's Rested points; `limit=1` turns the pool on for this run.
                     if (app.Save == null) return new { error = "no save" };
-                    if (q["limit"] != null) RestedPool.Unlimited = F(q["limit"]) == 0;
+                    if (q["limit"] != null) Features.Stamina = !(RestedPool.Unlimited = F(q["limit"]) == 0);
                     if (q["points"] != null) app.Save.Rested.Points = Math.Max(0, Math.Min(RestedPool.Max, I(q, "points")));
                     app.Save.Rested.RegenUtc = DateTime.UtcNow;
                     return new { ok = true, points = app.Save.Rested.Points, unlimited = RestedPool.Unlimited };

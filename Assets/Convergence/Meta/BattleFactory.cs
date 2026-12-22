@@ -73,7 +73,7 @@ namespace Convergence.Meta
                 Difficulty = difficulty <= DifficultyTable.Neutral ? DifficultyTable.Neutral : DifficultyTable.Clamp(difficulty),
                 // §3.1.0 (GG-T1927): points granted to the party mana pool before wave 1: mana carried on the road, Well
                 // Rested and the Mana Casks.
-                StartAbilityCurrency = (crucible || drill ? 0 : TravelRules.StartAbilityCurrency(s) + CampRestService.WellRestedAbilityCurrency(s)) + (int)CaravanUpgrades.Value(c, s, "mana_casks"),
+                StartAbilityCurrency = (crucible || drill ? 0 : TravelRules.StartAbilityCurrency(s) + CampRestService.WellRestedAbilityCurrency(s)) + (int)CaravanUpgrades.Value(c, s, CaravanUpgrades.AuraCasks),
                 TurnMode = TurnModeSetting.Resolve(s, profileTurnMode), // §2.13 (GG-T773): the save's lock, else the profile's
                 ShardRegion = crucible || drill ? 0 : ShardRegion(c, stage), // §14.26 (GG-T3111): Somnolith shards fall by region
             };
@@ -93,6 +93,7 @@ namespace Convergence.Meta
                 if (setup.Party.Count >= fielded) break;
                 var spec = SpecFor(c, h, s);
                 spec.ItemCounts = owned;
+                if (!crucible && !drill) spec.MaxHpScale *= CampRestService.WellRestedHpScale(s); // GG-T3721
                 setup.Party.Add(spec);
             }
             ItemStacks.ForBattle(c, s, setup.Party); // GG-T3656: each item slot fights with one owned stack

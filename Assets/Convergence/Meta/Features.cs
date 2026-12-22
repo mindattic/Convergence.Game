@@ -1,3 +1,5 @@
+using Convergence.Core.Battle;
+
 namespace Convergence.Meta
 {
     /// <summary>
@@ -54,6 +56,11 @@ namespace Convergence.Meta
         /// decides, never a sweep flag.</summary>
         public static bool Monetized = false;
 
+        /// <summary>GG-T3721: Stamina (the Rested pool, <see cref="RestedPool"/>): a launch cost that refills with time, gold or
+        /// Shards. Off in both products: no fight is ever gated or charged, and no Stamina cost, meter or refill shows.
+        /// <see cref="EnableAll"/> leaves it alone, as it does <see cref="Monetized"/>.</summary>
+        public static bool Stamina = false;
+
         /// <summary>Whether real money can be spent at all: the product is <see cref="Monetized"/> and the Diamond Store is
         /// on (<see cref="DiamondStore"/>).</summary>
         public static bool RealMoney => Monetized && DiamondStore;
@@ -63,8 +70,11 @@ namespace Convergence.Meta
         public static bool Offers(string id) => Taming || (id != TamerClass && id != TamingItem);
 
         /// <summary>Whether the Caravan sells this upgrade (GG-T448): the Enchanter's Wagon discounts armor enchants, so
-        /// it is only offered while the Enchanter is on (<see cref="Enchanter"/>).</summary>
-        public static bool OffersCaravan(string id) => Enchanter || id != CaravanUpgrades.EnchanterWagon;
+        /// it is only offered while the Enchanter is on (<see cref="Enchanter"/>). GG-T3721: the Aura Casks fill the team
+        /// bar, so they are only offered while it is on (<see cref="BattleConfig.AbilityCurrencyEnabled"/>); a save that
+        /// owns them keeps them.</summary>
+        public static bool OffersCaravan(string id) =>
+            (Enchanter || id != CaravanUpgrades.EnchanterWagon) && (BattleConfig.AbilityCurrencyEnabled || id != CaravanUpgrades.AuraCasks);
 
         /// <summary>Turns every switch on (the `-allfeatures` launch flag, for sweeps and the owner's review).</summary>
         public static void EnableAll()

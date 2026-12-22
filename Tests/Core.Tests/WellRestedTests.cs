@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.World;
 using Convergence.Meta;
@@ -52,6 +56,31 @@ namespace Convergence.Tests
             Assert.That(CampRestService.AfterStage(s), Is.EqualTo(0));
             Assert.That(CampRestService.WellRestedAbilityCurrency(s), Is.EqualTo(0), "spent after the last stage");
             Assert.That(CampRestService.AfterStage(s), Is.EqualTo(0), "never below zero");
+            Assert.That(s.WellRested, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void It_raises_max_hp_in_battle_by_the_configured_share_until_it_is_spent()
+        {
+            var c = TestKit.Real; var s = Progression.NewGame(c, "Rest");
+            string stage = c.CampaignStages()[0].Id;
+            int Max() => BattleEngine.Create(c, BattleFactory.Build(c, s, stage, 1), new List<BattleEvent>())
+                .Units.First(u => u.IsHero && u.Def.Id == s.Party[0]).MaxHp;
+            int plain = Max();
+            s.WellRested = 1;
+            Assert.That(Max(), Is.EqualTo((int)Math.Round(plain * (1f + new CampRestConfig().WellRestedHpBonus))));
+            CampRestService.AfterStage(s);
+            Assert.That(Max(), Is.EqualTo(plain));
+        }
+
+        [Test]
+        public void A_settlement_with_no_inn_rests_the_party_but_grants_none()
+        {
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            c.Settlements["town"] = new SettlementDef { Id = "town", Inn = false };
+            foreach (var id in new[] { "s1", "s2", "s3" }) { s.ClearedStages.Add(id); Progression.ClearStage(c, s, id); }
+            Assert.That(Checkpoints.Arrive(c, s, r.Id, 3).Ok, Is.True);
+            Assert.That(s.Roster[0].Hp, Is.EqualTo(0), "rested to full");
             Assert.That(s.WellRested, Is.EqualTo(0));
         }
 

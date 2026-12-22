@@ -27,6 +27,13 @@ namespace Convergence.Tests
             BattleConfig.AbilityCurrencyEnabled = false;
         }
 
+        [Test]
+        public void Aura_casks_are_not_offered_while_the_team_bar_is_off()
+        {
+            Assert.That(Convergence.Meta.Features.OffersCaravan(Convergence.Meta.CaravanUpgrades.AuraCasks), Is.False);
+            Assert.That(Convergence.Meta.Features.OffersCaravan(Convergence.Meta.CaravanUpgrades.MedicWagon), Is.True);
+        }
+
         [TearDown]
         public void Restore()
         {

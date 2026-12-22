@@ -48,6 +48,9 @@ namespace Convergence.Meta
         /// <summary>Upgrade id of the Medic Wagon: patches wounds after each win (GG-T1785).</summary>
         public const string MedicWagon = "medic_wagon";
 
+        /// <summary>Upgrade id of the Aura Casks: every battle starts with points in the team bar.</summary>
+        public const string AuraCasks = "mana_casks";
+
         /// <summary>Upgrade id of the Enchanter's Wagon: armor enchants cost less gold (GG-T75).</summary>
         public const string EnchanterWagon = "enchanter_wagon";
         /// <summary>Upgrade id of the Quartermaster's Ledger: salvage returns more materials (GG-T75).</summary>

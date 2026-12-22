@@ -435,7 +435,7 @@ namespace Convergence.Core.Content
             "stage/stamina", "stage/stamina-cost", "stage/bounty", "stage/party", "stage/hero-line", "stage/no-party",
             "stage/change-party", "stage/locked", "stage/party-first", "stage/enter", "stage/bounty-clue",
             "stage/pick-region", "stage/region-cleared", "stage/region-cleared-rec", "stage/region-done", "stage/next",
-            "stage/more-one", "stage/more", "stage/all-regions", "stage/completed", "stage/battles", "stage/row-open",
+            "stage/more-one", "stage/more", "stage/all-regions", "stage/completed", "stage/battles", "stage/row-open", "stage/row-ready",
             "stage/row-locked", "stage/scouts", "stage/drops",
             "store/age-ask", "store/gate-ask", "store/rate", "store/about", "store/exchange-title", "store/max",
             "store/costs", "store/can-buy", "store/buy-title", "store/processing", "store/restore", "store/checking",

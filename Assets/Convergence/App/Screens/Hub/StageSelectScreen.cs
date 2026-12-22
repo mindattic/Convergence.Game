@@ -143,7 +143,7 @@ namespace Convergence.App
                 int recommended = Recommended(st, index);
                 string state = cleared ? (k > 0 ? UiText.Get("stage/cleared-hunt") : UiText.Get("stage/cleared")) : UiText.Get("stage/new");
                 bool hunted = Features.Bounties && Bounties.OnStage(C, S, st.Id).Count > 0; // a hunted target roams here (GG-T431)
-                var row = Ui.MenuRow(st.Name, can ? UiText.Get("stage/row-open", ("state", state), ("level", recommended), ("n", RestedPool.LaunchCost)) : UiText.Get("stage/row-locked", ("state", state)), () => Launch(st, index), list, null, can);
+                var row = Ui.MenuRow(st.Name, can ? UiText.Get(RestedPool.Exempt(S) ? "stage/row-ready" : "stage/row-open", ("state", state), ("level", recommended), ("n", RestedPool.LaunchCost)) : UiText.Get("stage/row-locked", ("state", state)), () => Launch(st, index), list, null, can);
                 row.name = "stage-" + st.Id;
                 if (hunted) RowIcon.Prefix(row.Q<Label>("value"), "map-bounty");
                 // GG-T715: the region's tile leads every stage, badged Cleared / New / Locked (was a star, open star or

@@ -74,7 +74,7 @@ namespace Convergence.App
 
         /// <summary>GG-T1969 (UX review §2.3): a battle's results, top to bottom: a big centred VICTORY (or DEFEAT) with its
         /// cue, the stage, one summary row (gold, XP, best combo), on the road a "Carried to next battle" box (party HP and
-        /// the mana carried, in points), then one scrolling list (unlocks and offers, the loot grid, a Teach card per Tome,
+        /// the mana carried, in points, while the team bar is on), then one scrolling list (unlocks and offers, the loot grid, a Teach card per Tome,
         /// the rest), and the footer in the thumb zone: To Camp on the left, the one primary (Next battle, Retry) on the right.</summary>
         private void BuildBattle(VisualElement root, VisualElement col, ContentDb c)
         {
@@ -360,7 +360,7 @@ namespace Convergence.App
                 hp += h.Hp <= 0 ? m : Mathf.Min(h.Hp, m); // a full hero reads Hp 0 in the save
             }
             if (max > 0) Tile(row, Art.UiIcon("stat-hp"), $"{Ui.Count(hp)}/{Ui.Count(max)}", UiText.Get("results/party-hp"), hp < max ? "warn" : "good", "travel-hp");
-            Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedAbilityCurrency), UiText.Get("mint/mana"), report.CarriedAbilityCurrency > 0 ? null : "dim", "travel-mana");
+            if (Convergence.Core.Battle.BattleConfig.AbilityCurrencyEnabled) Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedAbilityCurrency), UiText.Get("mint/mana"), report.CarriedAbilityCurrency > 0 ? null : "dim", "travel-mana");
             if (report.MedicHealed > 0) Tile(row, Art.UiIcon("station-caravan"), UiText.Get("results/hp-gain", ("n", report.MedicHealed)), UiText.Get("results/medic"), "good", "travel-medic");
             if (report.WellRestedLeft >= 0) // GG-T2680: this stage spent one; what's left of a night at an Inn
             {

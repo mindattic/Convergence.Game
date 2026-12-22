@@ -11,7 +11,7 @@ Full records: [items](catalog/items.md), [quests](catalog/quests.md), [regions](
 | Currency | Comes from | Goes to |
 |---|---|---|
 | Gold (start 200, `StartingGold`) | Foe kills, chests, road treasure and caches, dialogue, quests, bounties, Crucible waves, selling, stacks over `MaxStack` (auto-sold) | Gear, consumables, recipes, repairs, facilities, hires |
-| Aura Shard (`mat_diamond`) | 3 per region milestone, refined from Dust | Lucky craft, Rested refill, summon pulls. A Shard price can always be paid in gold at 6 per Shard (`GoldPerDiamond`) |
+| Aura Shard (`mat_diamond`) | 3 per region milestone, refined from Dust | Lucky craft, summon pulls. A Shard price can always be paid in gold at 6 per Shard (`GoldPerDiamond`) |
 | Aura Dust (`mat_aetherite_dust`) | 1 per victory, +4 on a first clear (`DustPerVictory`, `FirstClearDustBonus`), ruin finds (15), or 2 gold each (`GoldPerDust`) | 10 Dust refine into 1 Shard at the Aetherist (`DustPerShard`) |
 | Summon Ticket | 10 to start, 1 per first clear, 5 per chapter, 1 per 5 wins, 1 for the first win of a day, 1 per 5 more best Crucible waves (`Meta/SummonTickets.cs`); 10 fragments make 1 | Summon pulls |
 | Food (start 10) | Meat from game animals (`ClassDef.Meat`) | Meals: 1 per party hero per camp rest |
@@ -88,7 +88,7 @@ The camp's vendors, crafting and caravan are closed until the party makes camp.
 | Forge | 600, 2,500, 6,000 | Copper (up to Uncommon) to Iron (Rare), Steel (Epic), Mythril (Legendary) |
 | Alembic | 500, 3,000 | Clay Still (Common) to Glass (Uncommon), Silver (Rare and finer) |
 
-Aura Casks (400, 900, 1,800) adds to the team ability bar, which is switched off. It is not offered for sale. Not yet built: it is still listed and sold.
+Aura Casks (400, 900, 1,800) adds to the team ability bar, which is switched off. It is not offered for sale while the bar is off (`Features.OffersCaravan`); a save that owns it keeps it, with no effect.
 
 ## Crafting, forging and enchanting
 
@@ -126,9 +126,9 @@ A camp rest heals everyone and serves the chosen meal when Food covers the party
 | Viper Jerky | Hits have 30% to poison |
 | Ember Tea | Fire damage x 0.6 |
 
-**Well Rested** comes only from a night at an inn. It lasts 3 stages fought (`WellRestedStages`), won or lost, and raises max HP by 10% (`WellRestedHpBonus`). Not yet built: the HP bonus is not applied, and the other effect (team ability points) is switched off, so it does nothing today. Resting at camp never grants it. The camp menu's Inn row is a free camp rest.
+**Well Rested** comes only from a night at an inn. It lasts 3 stages fought (`WellRestedStages`), won or lost, and raises max HP by 10% (`WellRestedHpBonus`). The Crucible and drills neither use nor spend it. Its other effect (team ability points) is switched off. Resting at camp never grants it, nor does a settlement with no inn. The camp menu's Inn row is a camp rest: free at a camp, settlement or road checkpoint, otherwise 1 Camp Kit.
 
-**Rested points** limit launches (`Meta/RestedPool.cs`, `App/Ui/PaywallUi.cs`): 10 points, 1 per launch, 1 back every 10 minutes. A refill costs `100 + 15 x (highest cleared stage index + 1)` gold, or 25 Shards. The demo, test mode and automation are unlimited.
+**Rested points** (Stamina) are switched off in both products (`Features.Stamina` false): no fight is gated or charged, and no meter, cost or refill shows. The kept code (`Meta/RestedPool.cs`, `App/UI/PaywallUi.cs`), when on, limits launches: 10 points, 1 per launch, 1 back every 10 minutes. A refill costs `100 + 15 x (highest cleared stage index + 1)` gold, or 25 Shards. The demo, test mode and automation are unlimited.
 
 ## Recruitment economy
 
@@ -218,5 +218,6 @@ Targets ([BALANCE_TARGETS](../BALANCE_TARGETS.md) sections 6 and 7):
 |---|---|
 | Real-money packs, purchases, offers, season pass | `Features.Monetized` false. The code stays. |
 | Taming and domestication | `Features.Taming` false |
+| Stamina (Rested points) and its refills | `Features.Stamina` false. The code stays. |
 | Team ability bar, its Dust conversion and Casks | `BattleConfig.AbilityCurrencyEnabled` false |
 | Weapon, legs and jewelry gear, and weapon enchants (`enchants.json`, the Enchant-station recipes) | No slot exists |

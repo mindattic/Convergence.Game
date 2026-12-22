@@ -146,7 +146,9 @@ The caravan is the home screen between battles. It is where the road's takings b
 - **A camp** placed on the road spends 1 Camp Kit. Resting again at a camp already made, or at a settlement, is free. A
   rest heals every hero, up to the max Life that true wounds leave, and becomes the region's checkpoint. Entries after it
   lock again except the next one; XP, gold, items, recruits and first clears are kept.
-- **A settlement** rest also heals every true wound and leaves the party Well Rested.
+- **A settlement** rest also heals every true wound and, where there is an inn, leaves the party Well Rested.
+- Coming back to the caravan after a battle is not a camp: with no camp, settlement or road checkpoint where the party
+  stands, a rest there sets up camp and spends 1 Camp Kit (`Checkpoints.RestIsFree`).
 - **Meals** feed the party for 3 battles. After 6 battles without one, every hero has -2 to six stats until the next
   meal (`Meals`).
 

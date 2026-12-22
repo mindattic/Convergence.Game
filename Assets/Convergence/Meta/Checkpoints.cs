@@ -14,11 +14,11 @@ namespace Convergence.Meta
     /// recruits, gold, items, materials, quest progress, what was ever cleared or seen) is kept. Reaching a settlement rests
     /// there (<see cref="Arrive"/>). Owner rules (§34.3.5, §34.4.4): resting again at a camp already placed, or at a
     /// settlement, is free; only placing a new camp spends a Camp Kit. Before any camp in a region its start is the checkpoint
-    /// (the free camp on entering it: only the first entry stays open), and a wipe (<see cref="Wipe"/>) falls back to the
-    /// region's checkpoint fully healed with the same re-lock, never across regions. A camp or a wipe heals HP only, up to the
-    /// max HP true wounds leave (GG-T2685, <see cref="TrueWoundRules"/>); a settlement's rest also clears every true wound.
-    /// Well Rested is settlement-Inn only (§34.5): a settlement's rest is a night at its Inn (GG-T2771,
-    /// <see cref="CampRestService.InnNight"/>); a camp's never grants it.</summary>
+    /// (the free camp on entering it: only the first entry stays open). A wipe (<see cref="Wipe"/>) heals nothing, re-locks
+    /// nothing and never sends the party back to a checkpoint; it costs only that fight (GG-T2981). A camp heals HP only, up to
+    /// the max HP true wounds leave (GG-T2685, <see cref="TrueWoundRules"/>); a settlement's rest also clears every true wound.
+    /// Well Rested is settlement-Inn only (§34.5): a rest at a settlement with an Inn (<see cref="HasInn"/>) is a night there
+    /// (GG-T2771, <see cref="CampRestService.InnNight"/>); a camp's never grants it.</summary>
     public static class Checkpoints
     {
         /// <summary>The line every rest's message starts with; a settlement's adds the wounds healed and what was restocked
@@ -129,7 +129,7 @@ namespace Convergence.Meta
                     return Result.Fail(c.Ui("result/rest-only-at-a-camp-or-a-settlement"));
             }
             int hpHealed = BalanceLog.PartyMissingHp(c, s);
-            bool ate = HealAll(s, eat: at.Kind != EntryKind.Settlement); // an Inn serves its own meal (CampRestService.InnNight)
+            bool ate = HealAll(s, eat: !HasInn(c, at)); // an Inn serves its own meal (CampRestService.InnNight)
             string healed = null;
             int woundsHealed = 0;
             bool wellRested = false;
@@ -139,7 +139,7 @@ namespace Convergence.Meta
                 var wounds = TrueWoundRules.HealAll(s);
                 woundsHealed = wounds.Sum(w => w.Wounds);
                 healed = TrueWoundRules.HealedLine(c, wounds);
-                wellRested = CampRestService.InnNight(s); // GG-T2771 (§34.5): a night at the settlement Inn leaves the party Well Rested
+                wellRested = HasInn(c, at) && CampRestService.InnNight(s); // GG-T2771 (§34.5): a night at the settlement Inn leaves the party Well Rested
                 ate = ate || wellRested; // the Inn serves the chosen meal
             }
             TravelRules.MakeCamp(s);
@@ -166,7 +166,7 @@ namespace Convergence.Meta
             string.IsNullOrEmpty(news) ? rested : c.Ui("result/rested-news", ("rested", rested), ("news", news));
 
         // GG-T2839: road checkpoints. A won set piece (no heal), a camp made on a dot, a Settlement reached and an entry camp
-        // rested at all set RoadSave.Checkpoint; a wipe returns the party there fully healed.
+        // rested at all set RoadSave.Checkpoint.
 
         /// <summary>The road position (<see cref="RegionRoad.Positions"/>) of a checkpoint entry key: a Camping key
         /// ("Camp:&lt;after&gt;") is the dot or major that camp marks (<see cref="RoadDot.Camp"/>, <see cref="RoadMajor.Camp"/>);
@@ -282,6 +282,29 @@ namespace Convergence.Meta
             if (at < 0 || at >= region.Entries.Count) return null;
             var e = region.Entries[at];
             return e != null && e.Kind == EntryKind.Settlement && IdMatch.Same(Progression.EntryKey(e), key) ? e : null;
+        }
+
+        /// <summary>GG-T3721: whether <paramref name="at"/> is a settlement with an Inn (<see cref="SettlementDef.Inn"/>): only
+        /// there is a rest a night at the Inn.</summary>
+        public static bool HasInn(ContentDb c, EntryDef at) =>
+            at != null && at.Kind == EntryKind.Settlement && !(at.Id != null && c.Settlements.TryGetValue(at.Id, out var town) && town != null && !town.Inn);
+
+        /// <summary>GG-T3721: whether a rest where the party stands in <paramref name="region"/> costs no Camp Kit: a settlement
+        /// it is camped at, a camp already made there, the road's checkpoint, or the region's start. Being off the road
+        /// (<see cref="SaveData.Camped"/>, set when the results return to the caravan) is not a camp. With no region there
+        /// is no road to stand on, so off the road is enough.</summary>
+        public static bool RestIsFree(ContentDb c, SaveData s, ThemeDef region)
+        {
+            if (s == null) return false;
+            if (region == null) return !TravelRules.OnTheRoad(s);
+            if (SettlementHere(c, s, region) != null) return true;
+            int standing = StandingOn(c, s, region);
+            if (HasCamp(s, region.Id, standing < 0 ? "" : Progression.EntryKey(region.Entries[standing]))) return true;
+            var st = RegionRoad.State(s, region.Id);
+            if (string.IsNullOrEmpty(st.At)) return standing < 0;
+            if (IdMatch.Same(st.At, st.Checkpoint ?? "") || IdMatch.Same(st.At, st.Camp ?? "")) return true;
+            var road = RegionRoad.Build(c, s, region.Id);
+            return road.Dot(st.At)?.HasCamp == true || road.Major(st.At)?.Camp != null;
         }
 
         /// <summary>Reaching a Settlement entry: it is seen (the entry below opens) and the party rests there, making it the

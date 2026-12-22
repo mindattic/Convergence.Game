@@ -123,24 +123,25 @@ namespace Convergence.App
             bool road = TravelRules.OnTheRoad(s);
             int wounded = s.Party.Select(s.Hero).Count(h => h != null && Convergence.Meta.Inn.MissingHp(c, s, h) > 0);
             var inn = Dest(CampMenu.Inn);
+            bool restFree = !road && Checkpoints.RestIsFree(c, s, RegionScreen.NextRegion(c, s)); // GG-T3721: back from a battle is not a camp
             var banner = Ui.Window(null, page);
             banner.name = "camp-mode";
             banner.style.flexShrink = 0;
             var modeRow = Ui.El("row", banner);
             modeRow.style.alignItems = Align.Center;
-            var mode = Ui.Para(ModeLine(s, wounded, inn != null && inn.Open), modeRow);
+            var mode = Ui.Para(ModeLine(s, wounded, inn != null && inn.Open, restFree), modeRow);
             mode.name = "camp-travel";
             Ui.Shrink(mode, grow: true);
             if (inn != null && inn.Open)
             {
                 // GG-T2771 (§34.5): camped at a settlement the rest is a night at its Inn, which leaves the party Well Rested.
-                bool innHere = !road && SettlementHere(c, s) != null;
-                var rest = RowIcon.IconButton(road ? UiText.Get("camp/value/set-up-camp") : innHere ? UiText.Get("hub/rest-inn") : UiText.Get("camp/tile/rest"), RowKind.Station, Rest, "btn--small", modeRow, true, Art.UiIcon("hub-inn"));
+                bool innHere = !road && Checkpoints.HasInn(c, SettlementHere(c, s));
+                var rest = RowIcon.IconButton(!restFree ? UiText.Get("camp/value/set-up-camp") : innHere ? UiText.Get("hub/rest-inn") : UiText.Get("camp/tile/rest"), RowKind.Station, Rest, "btn--small", modeRow, true, Art.UiIcon("hub-inn"));
                 rest.name = "camp-inn";
                 rest.style.marginLeft = Space.S16;
-                // GG-T2740 (§34.3): setting up camp on the road spends a Camp Kit; with none the button is dimmed (no tap,
+                // GG-T2740 (§34.3): setting up camp spends a Camp Kit; with none the button is dimmed (no tap,
                 // no hand) and a plain line under the banner says why and how to get one.
-                if (road && CampKits.Count(s) <= 0)
+                if (!restFree && CampKits.Count(s) <= 0)
                 {
                     Ui.SetEnabled(rest, false);
                     Ui.Note(NoKitLine, banner).name = "camp-no-kit";
@@ -149,14 +150,14 @@ namespace Convergence.App
             if (inn != null && !inn.Open && !string.IsNullOrEmpty(inn.Hint)) Ui.Note(inn.Hint, banner).name = "locked-inn";
             MealLine(c, s, banner); // GG-T2983
             // GG-T2771: while Well Rested the banner says so; a tap opens the glossary:well-rested card.
-            bool wellRested = CampRestService.WellRestedAbilityCurrency(s) > 0;
+            bool wellRested = s.WellRested > 0;
             if (wellRested)
             {
                 var rested = Ui.Note(UiText.Get(s.WellRested == 1 ? "hub/well-rested-one" : "hub/well-rested", ("n", s.WellRested)), banner); // GG-T2680: counted per stage fought
                 rested.name = "camp-well-rested";
                 TermTip(rested, "well-rested");
             }
-            else if (inn != null && inn.Open && !road && SettlementHere(c, s) != null)
+            else if (inn != null && inn.Open && !road && Checkpoints.HasInn(c, SettlementHere(c, s)))
             {
                 var innTip = Ui.Note("A night at the Inn leaves the party Well Rested", banner);
                 innTip.name = "camp-inn-tip";
@@ -322,20 +323,23 @@ namespace Convergence.App
             return stages.FirstOrDefault(st => !s.ClearedStages.Contains(st.Id))?.Id;
         }
 
-        /// <summary>GG-T1786: "On the road · N mana carried": the caravan has set out and has not made camp.</summary>
+        /// <summary>GG-T1786: "On the road · N mana carried": the caravan has set out and has not made camp. GG-T3721: while
+        /// the team bar is off nothing is carried, so the line says only that wounds are.</summary>
         internal static string TravelLine(SaveData s)
         {
+            if (!BattleConfig.AbilityCurrencyEnabled) return UiText.Get("hub/road-wounds");
             int n = TravelRules.StartAbilityCurrency(s);
             return n == 0 ? UiText.Get("hub/road-no-mana") : UiText.Get("hub/road-mana", ("mana", AbilityCurrencyText.Points(n)));
         }
 
-        /// <summary>GG-T1962: the mode banner's line. On the road, wounds carry; once camped, the Inn is open.</summary>
-        internal static string ModeLine(SaveData s, int wounded, bool innOpen)
+        /// <summary>GG-T1962: the mode banner's line. On the road, wounds carry; once camped, the Inn is open. GG-T3721: a
+        /// wounded party back from a battle with no camp to rest at (<paramref name="restFree"/> false) reads as on the road.</summary>
+        internal static string ModeLine(SaveData s, int wounded, bool innOpen, bool restFree)
         {
             // GG-T2618: camped names the visit's way out; existing callers read the "Camped" lead.
-            if (!TravelRules.OnTheRoad(s)) return UiText.Get("hub/camped");
+            if (!TravelRules.OnTheRoad(s) && (restFree || wounded == 0)) return UiText.Get("hub/camped");
             if (wounded > 0) return UiText.Get("hub/road-wounded" + (wounded == 1 ? "-one" : "") + (innOpen ? "-heal" : ""), ("n", wounded));
-            int n = TravelRules.StartAbilityCurrency(s);
+            int n = BattleConfig.AbilityCurrencyEnabled ? TravelRules.StartAbilityCurrency(s) : 0;
             return n == 0 ? UiText.Get("hub/road-wounds") : UiText.Get("hub/road-mana-wounds", ("mana", AbilityCurrencyText.Points(n)));
         }
 
@@ -521,12 +525,13 @@ namespace Convergence.App
         private static void TermTip(VisualElement el, string term) => Ui.TapTip(el, term, acts: false); // GG-T2766
 
         /// <summary>The banner's Rest. GG-T2740 (§34.3): on the road it places a camp first (<see cref="CampKits.MakeCamp"/>,
-        /// spending a kit; refused with none); at a camp already made it is free. Then the party eats and sleeps
+        /// spending a kit; refused with none); at a camp already made it is free (GG-T3721: <see cref="Checkpoints.RestIsFree"/>,
+        /// not merely back at the caravan after a battle). Then the party eats and sleeps
         /// (<see cref="CampRestService"/>: the meal; no Well Rested, that is a settlement Inn's).</summary>
         private void Rest()
         {
             var s = App.Save;
-            bool placing = TravelRules.OnTheRoad(s);
+            bool placing = TravelRules.OnTheRoad(s) || !Checkpoints.RestIsFree(App.Content, s, RegionScreen.NextRegion(App.Content, s));
             if (placing)
             {
                 // GG-T2744 (§34.4): the camp is a checkpoint placed after the entry the party stands on in its region
@@ -543,7 +548,7 @@ namespace Convergence.App
                 ? Checkpoints.Rest(App.Content, s, RegionScreen.NextRegion(App.Content, s).Id, settlement, out news)
                 : CampRestService.Rest(App.Content, s, out _);
             // GG-T2687: the Inn's lead keeps what the rest said after it (the true wounds healed, what was restocked)
-            if (settlement != null && r.Ok)
+            if (Checkpoints.HasInn(App.Content, settlement) && r.Ok)
                 r = Result.Success(Checkpoints.RestedMessage(App.Content, UiText.Get("hub/inn-rested"), news));
             int left = CampKits.Count(s);
             Ui.Voice(r.Ok, placing && r.Ok ? UiText.Get(left == 1 ? "hub/camp-made-one" : "hub/camp-made", ("n", left), ("message", r.Message)) : r.Message, "battle.heal");

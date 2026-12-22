@@ -122,6 +122,11 @@ namespace Convergence.Meta
         public static int WellRestedAbilityCurrency(SaveData s, CampRestConfig config = null) =>
             s != null && s.WellRested > 0 ? Math.Max(0, (config ?? new CampRestConfig()).WellRestedAbilityCurrency) : 0;
 
+        /// <summary>GG-T3721: what a battle's max HP is multiplied by while the party is Well Rested
+        /// (1 + <see cref="CampRestConfig.WellRestedHpBonus"/>), else 1.</summary>
+        public static float WellRestedHpScale(SaveData s, CampRestConfig config = null) =>
+            s != null && s.WellRested > 0 ? 1f + Math.Max(0f, (config ?? new CampRestConfig()).WellRestedHpBonus) : 1f;
+
         /// <summary>GG-T2680 (§34.5.3): a stage was fought (any outcome) while Well Rested: one stage of it is spent. Returns
         /// the stages left (0 once it runs out, or when the party was not Well Rested).</summary>
         public static int AfterStage(SaveData s)

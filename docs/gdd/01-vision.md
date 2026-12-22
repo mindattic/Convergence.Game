@@ -116,8 +116,8 @@ and hidden in both products (`Features.Monetized`). They are kept, not deleted.
 | A skill board, skill points or a shared team mana bar | Character building is 4 loadout slots and 4 gear slots. The team bar is switched off (`BattleConfig.AbilityCurrencyEnabled` is false). |
 | Hard-code story or player-facing text | Every word comes from Prose. |
 
-**Note on stamina:** the code still has a Stamina meter (`RestedPool`: 10 points, 1 per battle, 1 back every 10
-minutes, or refilled for gold). The design has none. It is on the [build list](15-build-list.md).
+**Note on stamina:** the design has none. The code keeps a Stamina meter (`RestedPool`) behind `Features.Stamina`, which is
+false in both products, so no fight is gated or charged and nothing of it shows.
 
 ## The series
 

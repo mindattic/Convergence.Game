@@ -1675,7 +1675,7 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 
 ### Aura Shard `mat_diamond`
 
-> Aura made stable: Aura Dust refined into a crystal that holds its Aura instead of dissipating. It pays for a random summon at the circle, an instant Stamina refill, or a lucky craft at the forge.
+> Aura made stable: Aura Dust refined into a crystal that holds its Aura instead of dissipating. It pays for a random summon at the circle or a lucky craft at the forge.
 
 - **Kind:** Epic
 - **Price:** 1 gold, sells for 0

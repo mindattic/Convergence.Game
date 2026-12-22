@@ -73,6 +73,7 @@ namespace Convergence.App
         {
             if (initialized) return;
             initialized = true;
+            if (CommandLine.Has("-rested")) Features.Stamina = true;
             RestedPool.Unlimited = DemoMode.Active || TestMode.Active || CommandLine.Has("-autobattle") ||
                                    (CommandLine.Has("-automation") && !CommandLine.Has("-rested"));
         }

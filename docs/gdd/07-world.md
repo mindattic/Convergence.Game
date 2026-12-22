@@ -183,7 +183,7 @@ A stage lists rules in `Rules`; a theme may add them for every stage. Definition
 
 - Arriving at a settlement past the checkpoint rests the party there automatically.
 - Resting at a settlement heals HP, heals True Wounds, restocks, and at an inn gives Well Rested.
-- A settlement with `"Inn": false` (Harrowmere) rests the party but gives no Well Rested. Not yet built: `Checkpoints.Rest` does not read `Inn`.
+- A settlement with `"Inn": false` (Harrowmere) rests the party but gives no Well Rested, and its meal costs Food as at a camp (`Checkpoints.HasInn`).
 
 **Camps** (`Meta/Checkpoints.cs`, `Meta/CampSupplies.cs`).
 

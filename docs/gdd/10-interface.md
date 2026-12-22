@@ -136,7 +136,7 @@ Equip when new gear would upgrade someone, else on Status.
 |---|---|---|---|---|
 | Region road (`region`) | Journey tab, hub Continue, objective | Walk one region to its boss | See below | Back (previous region's road), nav, a fight |
 | Stage select (`stages`) | Journey, when no region is left | Revisit cleared ground | Step 1 regions with progress; step 2 stages, Cleared or New | Stage, Back |
-| Stage confirm (`stage-confirm`) | A road bar's Enter; stage select | Confirm who goes in | Stage, waves, enemy level, state, travel line, stamina cost, hunted bounty, party with Change party | Enter (replaces itself), Back |
+| Stage confirm (`stage-confirm`) | A road bar's Enter; stage select | Confirm who goes in | Stage, waves, enemy level, state, travel line, hunted bounty, party with Change party | Enter (replaces itself), Back |
 | Story crawl (`crawl`) | Story beats | Scroll story text | Backdrop per page; hold to speed up; Skip asks twice on a first viewing; Back skips | Always to what follows it |
 | Level up (`levelup`) | A battle that levelled someone | Celebrate each level | One hero at a time: XP bar, stat gains, unlocked ability; Skip | Results. Back skips |
 | Results (`postbattle`) | Every battle | Show what happened and offer the next step | See below | To Camp or Continue (left), Next or Retry (right); Back equals Continue |

@@ -125,12 +125,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:061349df49803082fea66c7f2b2faab1bf7aa0d20200d079f4516cddd72ed22b",
+      "hash": "sha256:9b322e1ac61ff16c0e0d96a27845aecd938e7ad43809d25ed194db3b6971a5f1",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Aura Shard",
-        "definition": "Aura made stable. The Aurasmith refines Aura Dust into these crystals, which hold their Aura instead of dissipating. The premium currency, bought in the Aura Shard Store; it pays for a random summon, an instant Stamina refill and a lucky craft.",
+        "definition": "Aura made stable. The Aurasmith refines Aura Dust into these crystals, which hold their Aura instead of dissipating. The premium currency, bought in the Aura Shard Store; it pays for a random summon and a lucky craft.",
         "aliases": [
           "Aura Shards",
           "Shard",
@@ -1577,12 +1577,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c7ef9e77420bac38001f2a92d9acd72c6a66d13d407172e3eb7c5346ba9edea8",
+      "hash": "sha256:9ddd407fa03ce7b46c99e137be6efd3dac4045326210e85296a873da99b57177",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Gold",
-        "definition": "The everyday coin of the road. Every battle pays it, and the Merchant, the Blacksmith's repairs, the Camp's facilities, the Summon Circle, Stamina refills and the Aurasmith's Dust all take it.",
+        "definition": "The everyday coin of the road. Every battle pays it, and the Merchant, the Blacksmith's repairs, the Camp's facilities, the Summon Circle and the Aurasmith's Dust all take it.",
         "aliases": []
       }
     },
@@ -3484,14 +3484,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:92f67e6499a1961f7821057892d36698e1e8824a940a63f2dc40bae3cb5af3b2",
+      "hash": "sha256:c5c288c944c000795ac423ef86e60111101211f69746c8c6b6f4326488dc60fa",
       "about": [
         "concept-well-rested"
       ],
       "speakers": [],
       "payload": {
         "term": "Well Rested",
-        "definition": "What a night at a settlement's Inn gives the party, until the next nightfall: a good night's sleep and a full heart before the road. Resting at a camp heals but never leaves the party Well Rested.",
+        "definition": "What a night at a settlement's Inn gives the party, for its next few stages: more {Life} in every battle. Resting at a camp heals but never leaves the party Well Rested.",
         "aliases": []
       }
     },
