@@ -34,6 +34,7 @@
     { "Id": "linked", "Core": "#B36BFF", "Glow": "#E6D2FF", "Shape": "rune", "Motion": "pulse", "Cue": "status.debuff", "Count": 8, "Size": 16, "Reach": 130, "Time": "Standard" },
     { "Id": "floating", "Core": "#9FD3F0", "Glow": "#E0F6FF", "Shape": "mote", "Motion": "drift", "Cue": "battle.whoosh", "Count": 8, "Size": 14, "Reach": 110, "Time": "Standard" },
     { "Id": "anchored", "Core": "#7A8FA6", "Glow": "#C2CEDB", "Shape": "rune", "Motion": "pulse", "Cue": "status.buff", "Count": 6, "Size": 14, "Reach": 110, "Time": "Standard", "Ring": true },
+    { "Id": "grounded", "Core": "#9C8A6A", "Glow": "#D8C8A0", "Shape": "shard", "Motion": "fall", "Cue": "battle.slide", "Count": 8, "Size": 14, "Reach": 95, "Time": "Standard" },
     { "Id": "prone", "Core": "#8A7F70", "Glow": "#C9BFAF", "Shape": "smoke", "Motion": "fall", "Cue": "battle.slide", "Count": 6, "Size": 34, "Reach": 70, "Time": "Standard" },
     { "Id": "corroded", "Core": "#A8D84A", "Glow": "#E4FF8A", "Accent": "#6E8F2A", "Shape": "bubble", "Motion": "fall", "Cue": "status.bubble", "Count": 12, "Size": 17, "Reach": 105, "Time": "Emphasis", "Tint": "#D3EE9A", "LingerEvery": 2 },
     { "Id": "flamecloak", "Element": "Fire", "Count": 14, "Size": 30, "Reach": 170, "LingerEvery": 1, "Prefab": "Flame.Loop" },

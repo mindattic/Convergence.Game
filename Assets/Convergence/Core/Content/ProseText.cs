@@ -216,6 +216,7 @@ namespace Convergence.Core.Content
             "battle/mana-grant-log", "battle/mana-full-log", "hub/road-mana", "hub/road-no-mana",
             "hub/road-mana-wounds", "hub/road-wounds", "items/battle-start-mana",
             "passive/aura_well/short-life", "passive/aura_well/tip-life", "passive/rule/abilitycurrency-life", "items/battle-start-life", "items/heals-share", "items/heals-share-party", "inspect/does/heals-share",
+            "buff/does/grounds", "buff/does/takes-true-wound", "inspect/does/grounds-fliers", "inspect/does/rests", // GG-T3723
             "tutorial/drill-of", "tutorial/lesson-of", "tutorial/next-wave", "tutorial/got-it", "tutorial/next",
             "tutorial/skip", "tutorial/new", "tutorial/system/guard/title", "tutorial/system/guard/text",
             "tutorial/system/combo/title", "tutorial/system/combo/text", "tutorial/system/reinforce/title",

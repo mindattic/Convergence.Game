@@ -1358,7 +1358,7 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 
 ### Aura Flask `flask_arcane`
 
-> Raw Aura, humming in a crystal vial. It slips past armor plates and may leave a caster silenced.
+> Raw Aura, humming in a crystal vial. It may leave a caster silenced.
 
 - **Kind:** Common, a stack holds 3 uses
 - **Effect:** on use ability `flask_arcane_burst`, damage type arcane

@@ -61,15 +61,15 @@ A rule the owner decided and the code does not yet follow is written as decided,
 | Catalogue | What it lists | Records |
 |---|---|---|
 | [Heroes](gdd/catalog/heroes.md) | Stats, growth, actives, passives, support, how each joins | 70 heroes |
-| [Abilities](gdd/catalog/abilities.md) | Skills, spells and item casts: owner, cost, target, effect, rules | 235 skills, 119 spells, 11 item casts |
+| [Abilities](gdd/catalog/abilities.md) | Skills, spells and item casts: owner, cost, target, effect, rules | 235 skills, 120 spells, 12 item casts |
 | [Passives](gdd/catalog/passives.md) | Supporter passives, Duo supports, passive and reactive abilities | 9 supporter passives, 15 Duos, 40 passive and 36 reactive abilities |
 | [Enemies](gdd/catalog/enemies.md) | Every foe by family: stats, attacks, resistances, boss phases | 224 foes in 98 families, 12 bosses |
-| [Items](gdd/catalog/items.md) | Gear, consumables, materials, sets, enchants, drop tables | 1318 items (111 wearable, 120 other, 1087 retired), 20 sets, 64 drop tables |
-| [Stages](gdd/catalog/stages.md) | Every battle: level, rules, blocked tiles, waves | 93 stages (80 on the campaign road), 120 library battles, 214 encounter groups |
+| [Items](gdd/catalog/items.md) | Gear, consumables, materials, sets, enchants, drop tables | 1319 items (111 wearable, 121 other, 1087 retired), 20 sets, 64 drop tables |
+| [Stages](gdd/catalog/stages.md) | Every battle: level, rules, blocked tiles, waves | 93 stages (80 on the campaign road), 253 library battles, 214 encounter groups |
 | [Regions](gdd/catalog/regions.md) | Each road stop by stop, settlements, factions | 8 regions, 9 settlements, 6 factions |
 | [Quests](gdd/catalog/quests.md) | Objectives, givers and rewards; bounties and road requests | 40 quests, 12 bounties, 2 requests |
-| [Statuses](gdd/catalog/statuses.md) | Every boon and affliction and who gives it | 27 statuses |
-| [Tiles and traps](gdd/catalog/tiles-and-traps.md) | Board rules, tile states, traps, pickups, element reactions | 20 board rules, 25 tile states, 7 traps, 4 pickups |
+| [Statuses](gdd/catalog/statuses.md) | Every boon and affliction and who gives it | 30 statuses |
+| [Tiles and traps](gdd/catalog/tiles-and-traps.md) | Board rules, tile states, traps, pickups, element reactions | 20 board rules, 25 tile states, 7 traps, 3 pickups |
 <!-- gdd_catalog:end -->
 
 ## Changing the design

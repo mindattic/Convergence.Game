@@ -230,5 +230,21 @@ cannot undo a fade.
   triumphant then easy, major key, 120 bpm, loopable`
 - *Defeat (Fallen Banner)*: `instrumental sad defeat theme, solo piano and cello, slow and quiet, minor key,
   60 bpm, loopable`
-- *Camp (more)*: `instrumental peaceful camp music, acoustic guitar, soft flute, light strings, crackling warmth,
-  cozy and safe, no drums, 80 bpm, loopable`
+- *Level up (One Step Higher)*: `instrumental bright level-up fanfare into a sparkling loop, brass, glockenspiel and
+  strings rising by steps, proud, C major, 125 bpm, loopable`
+
+### Later: a boss and a settlement for each region
+
+Take the boss, settlement and region briefs above and change the colour. The `boss` and `settlement` lists are shared by
+every region, so these play in turn anywhere; a list per region would be a small code change once there is a set.
+
+| Region | Boss | Boss music leans on | Settlement | Settlement music leans on |
+|---|---|---|---|---|
+| The Tithe Moors | the Holdwright | bodhran, war horns, stamping | Tithe, Harrowmere | fiddle, sheep bells, a slow reel |
+| The Reddenwood | the Heartwood Colossus | creaking wood, deep taiko, low choir | Blackwick | nyckelharpa, quiet harp |
+| The Lantern Road | the oni and the Cyclops | shamisen, taiko, fast blades | Sevenfold Gate | koto, wind bells, evening calm |
+| The Arkgrave | the Arkgrave Naga and the Lich | timpani tide, drowned choir | Keelmoot | accordion, creaking hulls, low song |
+| The Ember Reach | the Great Sand Maw | darbuka, phrygian brass | Cinderhall | oud, forge rhythm, proud and warm |
+| The Ashfells | the Ashfell Tyrant and the Demon Lord | organ, glass percussion | Glassdelve | baritone brass, tired work song |
+| The Hoarfrost | the Hoarfrost Skelepede | anvils, clicking strings | Whitefold | celesta, felt drum, winter fair |
+| Halcyon | the Cathedral Colossus | pipe organ, synth bass | Spire Market | muted synths, night-market bustle |

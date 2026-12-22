@@ -115,11 +115,11 @@ namespace Convergence.App
         /// <summary>True from the start of a screen change until its fade is gone (GG-T1857: the UI audit waits on it).</summary>
         public bool Busy => busy;
 
-        public GameScreen Current => stack.Count > 0 ? stack.Peek() : null;
-        public IEnumerable<GameScreen> Stack => stack;
         /// <summary>The change has taken long enough for the loading spinner to be up (GG-T2872).</summary>
         public bool Loading => loading.Shown;
 
+        public GameScreen Current => stack.Count > 0 ? stack.Peek() : null;
+        public IEnumerable<GameScreen> Stack => stack;
         public event Action<GameScreen> Changed;
 
         public ScreenRouter(VisualElement host, VisualElement fade)
@@ -282,9 +282,9 @@ namespace Convergence.App
                     fade.pickingMode = PickingMode.Position;
                     yield return new WaitForSecondsRealtime(Timing.ScreenFade);
                 }
+                loading.Begin();
                 // Apply this change, then every change queued while the fade was going on, in call order,
                 // and mount only the resulting top screen once.
-                loading.Begin();
                 Apply(mutate);
                 // GG-T1205: the screen about to show gets its Prepare (the battle's stage load) with the old screen
                 // unmounted, so what only it drew can be unloaded; changes queued meanwhile apply after, and a new top

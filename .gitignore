@@ -67,3 +67,6 @@ play-service-account*.json
 /Assets/Resources.meta
 /Assets/Resources/BillingMode.json
 /Assets/Resources/BillingMode.json.meta
+
+tools/*/bin/
+tools/*/obj/

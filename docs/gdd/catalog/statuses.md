@@ -130,7 +130,7 @@ Every status a unit can carry. A multiplier not listed is 1.
 
 - **Lasts:** 2 turns
 - **Reapplied:** refresh
-- **Rules:** incoming damage multiplier 0.7
+- **Rules:** takes true wound, incoming damage multiplier 0.7
 - **Given by:** Shield Wall, Knight's Oath, Bulwark, Whirling Ward, Hands of Mercy, Preemptive Ward, Sanctuary Rite, Rune Ward, Spellshield, Barrier, Den Mother's Guard, Guard Stance, Second Wind, Last Stand, Void Core, Aegis Field, Oathbound, Absolution, Lantern of the Still, Cover Up, Sanctuary, Barkskin
 
 ## Afflictions
@@ -191,6 +191,14 @@ Every status a unit can carry. A multiplier not listed is 1.
 - **Given by:** Frost, Ninja Edge, Frost Flask, Flash Freeze, Cryo Mine, Avalanche, Freeze Ray
 - **Blows that carry it:** Ice Mauler, Yeti
 
+### Grounded `grounded`
+
+> A flier brought down by a reach shot or a hook: through its next turn it moves 1 tile and can't dodge a pincer.
+
+- **Lasts:** 1 turns
+- **Reapplied:** refresh
+- **Rules:** grounds
+
 ### Linked `linked`
 
 > Bound to another foe by a Curse Link for 2 turns: half of any harm dealt to one echoes to the other. The echo never echoes back, and the link breaks when either falls.
@@ -240,7 +248,7 @@ Every status a unit can carry. A multiplier not listed is 1.
 
 ### Silenced `silenced`
 
-> Can't cast spells; skills and items still work.
+> Can't use skills or cast spells, and a foe can't lend support. Items, slides and Focus still work, and skills keep recharging.
 
 - **Lasts:** 2 turns
 - **Reapplied:** refresh

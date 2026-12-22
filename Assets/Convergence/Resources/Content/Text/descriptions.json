@@ -30843,20 +30843,6 @@
         "context": "Battle callout over a unit: a foe names the ability it uses"
       }
     },
-    "ui:announce/ward-breaks": {
-      "key": "ui:announce/ward-breaks",
-      "id": "description-ui-announce-ward-breaks",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2a6266f1c3cd8abda70647fb44596404f2c680bc2d282ba94e85bf5f7bd1f966",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{name}'s Ward takes the wound!",
-        "context": "Battle announcement: a hero's Ward soaks a true wound and breaks"
-      }
-    },
     "ui:announce/forced-up": {
       "key": "ui:announce/forced-up",
       "id": "description-ui-announce-forced-up",
@@ -31513,6 +31499,20 @@
       "payload": {
         "short": "A wandering {name} fights the monsters! Fight beside them to earn their trust.",
         "context": "Battle callout over a unit: a wandering hero arrives"
+      }
+    },
+    "ui:announce/ward-breaks": {
+      "key": "ui:announce/ward-breaks",
+      "id": "description-ui-announce-ward-breaks",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2a6266f1c3cd8abda70647fb44596404f2c680bc2d282ba94e85bf5f7bd1f966",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}'s Ward takes the wound!",
+        "context": "Battle announcement: a hero's Ward soaks a true wound and breaks"
       }
     },
     "ui:announce/warded": {
@@ -33181,6 +33181,20 @@
         "context": "What a status does, one part of a comma list (lower case, no full stop)"
       }
     },
+    "ui:buff/does/grounds": {
+      "key": "ui:buff/does/grounds",
+      "id": "description-ui-buff-does-grounds",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6a5bb33b582550581886965792f1139c28d541f0f7b2f118c0cfbec39c6356bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "can't fly: moves 1 tile and can't dodge a pincer",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
     "ui:buff/does/halts-timeline": {
       "key": "ui:buff/does/halts-timeline",
       "id": "description-ui-buff-does-halts-timeline",
@@ -33335,34 +33349,6 @@
         "context": "What a status does, one part of a comma list (lower case, no full stop)"
       }
     },
-    "ui:buff/does/grounds": {
-      "key": "ui:buff/does/grounds",
-      "id": "description-ui-buff-does-grounds",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6a5bb33b582550581886965792f1139c28d541f0f7b2f118c0cfbec39c6356bf",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "can't fly: moves 1 tile and can't dodge a pincer",
-        "context": "What a status does, one part of a comma list (lower case, no full stop)"
-      }
-    },
-    "ui:buff/does/takes-true-wound": {
-      "key": "ui:buff/does/takes-true-wound",
-      "id": "description-ui-buff-does-takes-true-wound",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:72476270581d739d79d3843b0e20c6292c2f1255a4b75eb1a41c3d9f8f64142e",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "takes one true wound, then breaks",
-        "context": "What a status does, one part of a comma list (lower case, no full stop)"
-      }
-    },
     "ui:buff/does/roots": {
       "key": "ui:buff/does/roots",
       "id": "description-ui-buff-does-roots",
@@ -33444,6 +33430,20 @@
       "speakers": [],
       "payload": {
         "short": "takes {pct} more physical damage per stack",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/takes-true-wound": {
+      "key": "ui:buff/does/takes-true-wound",
+      "id": "description-ui-buff-does-takes-true-wound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:72476270581d739d79d3843b0e20c6292c2f1255a4b75eb1a41c3d9f8f64142e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "takes one true wound, then breaks",
         "context": "What a status does, one part of a comma list (lower case, no full stop)"
       }
     },
@@ -42225,6 +42225,20 @@
         "context": "Ability card, what it does: a skill's damage line; {damage} is the coloured '18 Fire damage', {stat} the stat that powers it"
       }
     },
+    "ui:inspect/does/grounds-fliers": {
+      "key": "ui:inspect/does/grounds-fliers",
+      "id": "description-ui-inspect-does-grounds-fliers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ce4049a82949ce1914930a6a4144cca709246783ea84e80c7373100e2b0712a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Grounds a flier through its next turn",
+        "context": "Ability card, what it does"
+      }
+    },
     "ui:inspect/does/heals": {
       "key": "ui:inspect/does/heals",
       "id": "description-ui-inspect-does-heals",
@@ -42323,34 +42337,6 @@
         "context": "Ability card, what it does"
       }
     },
-    "ui:inspect/does/revives": {
-      "key": "ui:inspect/does/revives",
-      "id": "description-ui-inspect-does-revives",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:00aa22dca7dcb7bbf166c1c668eef46e4b01c7bcc3f7678d76da0b9ab43156a6",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Revives a fallen ally with {n} HP",
-        "context": "Ability card, what it does"
-      }
-    },
-    "ui:inspect/does/grounds-fliers": {
-      "key": "ui:inspect/does/grounds-fliers",
-      "id": "description-ui-inspect-does-grounds-fliers",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1ce4049a82949ce1914930a6a4144cca709246783ea84e80c7373100e2b0712a",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Grounds a flier through its next turn",
-        "context": "Ability card, what it does"
-      }
-    },
     "ui:inspect/does/rests": {
       "key": "ui:inspect/does/rests",
       "id": "description-ui-inspect-does-rests",
@@ -42362,6 +42348,20 @@
       "speakers": [],
       "payload": {
         "short": "The foe rests a turn afterwards",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/revives": {
+      "key": "ui:inspect/does/revives",
+      "id": "description-ui-inspect-does-revives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:00aa22dca7dcb7bbf166c1c668eef46e4b01c7bcc3f7678d76da0b9ab43156a6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Revives a fallen ally with {n} HP",
         "context": "Ability card, what it does"
       }
     },

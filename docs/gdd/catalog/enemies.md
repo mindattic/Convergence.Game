@@ -659,7 +659,7 @@ A faceless figure in a long white hooded poncho printed with violet circuit-glyp
 - **Charged move:** Tithe Hymn `charge_tithe_hymn`, single
 - **Resistances:** Arcane x0.5 (resists), Dark x1.5 (weak)
 - **Support:** Hush: status, magnitude 0.3, target attacker, range 2, buff `silenced`
-- **Tags:** Humanoid, Sentient
+- **Tags:** Choir, Humanoid, Sentient
 - **Drops:** [`choir`](items.md#drop-tables)
 
 ### Choir Psalmist `cultist02`
@@ -673,7 +673,7 @@ A Choir priest in a white hooded poncho thick with violet glyph-patterns, a long
 - **Charged move:** Psalm of Certainty `charge_psalm_of_certainty`, single
 - **Resistances:** Arcane x0.5 (resists), Dark x1.5 (weak)
 - **Support:** Certainty: buff, magnitude 1, target attacker, range 2, buff `empowered`
-- **Tags:** Humanoid, Sentient
+- **Tags:** Choir, Humanoid, Sentient
 - **Drops:** [`choir`](items.md#drop-tables)
 
 ### Choir Confessor `cultist03`
@@ -687,7 +687,7 @@ A Choir priest in a white poncho with a panel of pink and violet glyphs, one han
 - **Charged move:** Absolution `charge_absolution`, single
 - **Resistances:** Arcane x0.5 (resists), Dark x1.5 (weak)
 - **Support:** Absolve: cleanse, magnitude 1, target chain, range 1
-- **Tags:** Humanoid, Sentient
+- **Tags:** Choir, Humanoid, Sentient
 - **Drops:** [`choir`](items.md#drop-tables)
 
 ## Chronomancer `chronomancer`
@@ -948,7 +948,7 @@ A grey-white giant bent under its own weight, one great red-irised eye staring f
 - **Acts:** brain berserker, targets closest
 - **Abilities:** Tough Hide `tough_hide`, Blood Rage `blood_rage`
 - **Support:** Boulder Toss: pushback, magnitude 1, target attacker, range 2
-- **Tags:** Humanoid, Boss, Sentient
+- **Tags:** Humanoid, Sentient
 - **Drops:** [`cyclops`](items.md#drop-tables)
 
 ### Cyclops `cyclops02`
@@ -960,7 +960,7 @@ A massive giant with a small red eye in its chest and more red-ringed eyes openi
 - **Acts:** brain berserker, targets closest
 - **Abilities:** Tough Hide `tough_hide`, Blood Rage `blood_rage`
 - **Support:** Boulder Toss: pushback, magnitude 1, target attacker, range 2
-- **Tags:** Humanoid, Boss, Sentient
+- **Tags:** Humanoid, Sentient
 - **Drops:** [`cyclops`](items.md#drop-tables)
 
 ### Cyclops `cyclops03`
@@ -1030,7 +1030,7 @@ A towering horned demon armoured in black and crimson spines, a pale beast-face 
 
 ### Dusk Mimic `duskmimic`
 
-> Deceiving flanker. In the dark, its turn looks like a hero's. Plate guards its front only.
+> Deceiving flanker. In the dark, its turn looks like a hero's. Bring a light: Flare Shot shows its true face. Plate guards its front only.
 
 A shape in the dark the size of a person, its outline never quite still, long clawed hands the only part of it that stays the same.
 
@@ -1432,12 +1432,13 @@ A girl dressed all in white: an oversized white hoodie with the hood up, white h
 
 ### Gloom Mender `gloommender`
 
-> Stays at the side of its most wounded ally and lends Protection when it backs a pincer. Answers a blow struck beside it with a Counterstrike. Plate guards its front only: come at its sides.
+> Stays at the side of its most wounded ally, charges Mend to heal it (Stagger the charge, or drop the mender first) and lends Protection when it backs a pincer. Answers a blow struck beside it with a Counterstrike. Plate guards its front only: come at its sides.
 
 A stooped, veiled figure in grey rags, hands glowing faintly with a cold light that never reaches its face.
 
 - **Acts:** brain medic, targets closest
 - **Abilities:** Counter Attack `counter_attack`
+- **Charged move:** Mend `charge_mend`, single
 - **Plates:** front 3 pips
 - **Support:** Close Ranks: buff, target attacker, range 1, buff `protection`
 - **Tags:** Humanoid, Sentient, Caster
@@ -2357,7 +2358,7 @@ A white walker in pale plating and a hanging white tabard, behind a tall shield 
 
 ### Mocking Echo `mockingecho`
 
-> Mocking controller. Turns a hero's own last move back on the party.
+> Mocking controller. Turns a hero's own last move back on the party and hurries its allies. Silence stops both.
 
 A smooth, blank, featureless figure like a white mannequin, its surface sheen catching and holding whatever moves in front of it.
 
@@ -2410,7 +2411,7 @@ A skeletal serpent-woman with a dark sinewy body laced with glowing red veins, a
 - **On hit:** `poisoned`, 40% chance
 - **Resistances:** Lightning x1.5 (weak)
 - **Support:** Coil Venom: status, magnitude 1, target attacker, range 2, buff `poisoned`
-- **Tags:** Aquatic, Boss, Sentient
+- **Tags:** Aquatic, Sentient
 - **Drops:** [`naga00`](items.md#drop-tables)
 - **Other rules:** snake segments 3, lays egg `nagaegg`, egg interval 4
 
@@ -2424,7 +2425,7 @@ A skeletal serpent-woman with a dark sinewy body laced with glowing red veins, a
 
 ### Naga Egg `nagaegg`
 
-> A leathery egg, still warm. Best to break it before it hatches.
+> A leathery egg that mends its brood. No status takes on it. Bring Lightning: it cracks half again as fast. Break it before it hatches.
 
 A leathery, mottled egg, still warm, something moving slowly under the skin.
 
@@ -2839,7 +2840,7 @@ A colossal segmented sand worm plated in cream and rust-red bands, its open maw 
 
 ### Scorpion `scorpion`
 
-> Close-range brawler cleaver. Wins trades with stagger.
+> Close-range brawler. Burrows, then bursts up under a hero. Flare Shot, any element on its burrow, or a step onto it forces it up with no strike. Silence keeps it from digging.
 
 A blue-black armoured scorpion crouched on pale rocks, pincers raised and its stinging tail curled high.
 
@@ -3544,6 +3545,7 @@ A towering winged figure robed in white and gold, its wings folded close and gon
 - **Support:** Mesmerize: status, magnitude 0.5, target attacker, range 2, buff `slowed`
 - **Tags:** Humanoid, Boss, Caster, Sentient
 - **Drops:** [`vampire`](items.md#drop-tables)
+- **Other rules:** undying kin choir
 
 | Phase | From Life at or under | On entering | Prefers its charged move | Says |
 |---|---|---|---|---|

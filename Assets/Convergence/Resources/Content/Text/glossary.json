@@ -1652,6 +1652,23 @@
         "definition": "A good chance: about 50% (43 to 62%)."
       }
     },
+    "glossary:grounded": {
+      "key": "glossary:grounded",
+      "id": "glossary-grounded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:29eaf8f77a702cc5ab127bf227356a306aa2b8cdd305104f9161c00a39735d13",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Grounded",
+        "definition": "A flier brought down by a reach shot or a hook: through its next turn it moves 1 tile and can't dodge a pincer.",
+        "aliases": [
+          "Grounds"
+        ]
+      }
+    },
     "glossary:guard": {
       "key": "glossary:guard",
       "id": "glossary-guard",
@@ -2753,23 +2770,6 @@
         "definition": "A cry that rattles foes or rallies allies.",
         "aliases": [
           "Roars"
-        ]
-      }
-    },
-    "glossary:grounded": {
-      "key": "glossary:grounded",
-      "id": "glossary-grounded",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:29eaf8f77a702cc5ab127bf227356a306aa2b8cdd305104f9161c00a39735d13",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "term": "Grounded",
-        "definition": "A flier brought down by a reach shot or a hook: through its next turn it moves 1 tile and can't dodge a pincer.",
-        "aliases": [
-          "Grounds"
         ]
       }
     },
