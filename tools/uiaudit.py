@@ -109,8 +109,9 @@ def sample_contrast(img, sb, t):
     lightest and darkest tenth give the worst case over a gradient or art. Text colour is composited over the median."""
     W, H = img.size
     s = sb["w"] / sb["design"][0]
-    x0, y0 = max(0, int(sb["x"] + t["x"] * s)), max(0, int(sb["y"] + t["y"] * s))
-    x1, y1 = min(W, int(sb["x"] + (t["x"] + t["w"]) * s)), min(H, int(sb["y"] + (t["y"] + t["h"]) * s))
+    v = t.get("seen") or t  # GG-T3599: only the part its scroll viewport shows; dumps before it carry the whole rect
+    x0, y0 = max(0, int(sb["x"] + v["x"] * s)), max(0, int(sb["y"] + v["y"] * s))
+    x1, y1 = min(W, int(sb["x"] + (v["x"] + v["w"]) * s)), min(H, int(sb["y"] + (v["y"] + v["h"]) * s))
     if x1 - x0 < 2 or y1 - y0 < 2:
         return None
     cell = img.crop((x0, y0, x1, y1)).resize((min(48, x1 - x0), min(16, y1 - y0)))

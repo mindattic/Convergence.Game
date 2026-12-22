@@ -116,8 +116,11 @@ namespace Convergence.App.Automation
                         float oy = Mathf.Min(vis.yMax, pb.yMax) - Mathf.Max(vis.yMin, pb.yMin);
                         if (ox > 0 && oy > 0) covered = Mathf.Max(covered, ox * oy / area);
                     }
+                var seen = D(vis);
                 texts.Add(new
                 {
+                    // GG-T3599: the part of the rect its scroll viewport lets through; uiaudit samples contrast there.
+                    seen = new { x = Mathf.Round(seen.x), y = Mathf.Round(seen.y), w = Mathf.Round(seen.width), h = Mathf.Round(seen.height) },
                     clipped = Round3(clipped), covered = Round3(covered),
                     t = subj,
                     x = Mathf.Round(r.x), y = Mathf.Round(r.y), w = Mathf.Round(r.width), h = Mathf.Round(r.height),
