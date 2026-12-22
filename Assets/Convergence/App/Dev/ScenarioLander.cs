@@ -76,6 +76,7 @@ namespace Convergence.App.Dev
                 else if (t.Kind == ScenarioKind.Screen && t.Region != null) app.Router.Push(new RegionTravelScreen(t.Region, t.Entry)); // GG-T2635
                 else if (t.Kind == ScenarioKind.Screen && Automation.StartScreens.TryGet(t.Screen, out var screen)) app.Router.Push(screen);
 #if CONVERGENCE_DEV || UNITY_EDITOR
+                else if (t.Kind == ScenarioKind.Lab && EffectScene.IsTarget(t.Lab)) app.Router.Push(new EffectScene(EffectScene.AbilityOf(t.Lab))); // GG-T3716
                 else if (t.Kind == ScenarioKind.Lab) app.Router.Push(new LabScreen(LabRooms.Create(t.Lab))); // GG-T3348
 #endif
                 else if (t.Kind == ScenarioKind.Battle && t.Drill) app.Router.Push(new BattleScreen(t.StageId));

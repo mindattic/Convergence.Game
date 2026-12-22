@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using Convergence.App.Dev;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -33,6 +34,9 @@ namespace Convergence.App
     /// <para>It runs inside the battle's playback coroutine, as the caster cut-in does, so the battle waits on it like any
     /// other beat. Reduce Motion: no tip, no rise and no camera move; the holograms fade in flat over their tiles for the
     /// beat and fade out.</para>
+    /// <para>GG-T3715: with the ability's own <see cref="CastEffectDef"/> (cinematics.json) the beat runs as long as the recipe
+    /// says and <see cref="CastFx"/> draws it in the rig; the figures flash, the numbers appear and the camera shakes at its
+    /// impact. Without one, the plain sparkles play.</para>
     /// </summary>
     public sealed class CastCinematic
     {
@@ -86,7 +90,12 @@ namespace Convergence.App
             public bool Caster;
             public string Number;
             public Color NumberColor = Palette.White;
+            /// <summary>GG-T3715: a picked tile with nobody on it: no hologram stands there, but the effect lands on it.</summary>
+            public bool Ground;
         }
+
+        /// <summary>The tile a cast was aimed at, for a cast that touches no unit (a wall, a trap, a teleport).</summary>
+        public static Figure GroundAt(Coord tile, Color c) => new Figure { At = BoardView.CenterOf(tile, 1, 1), Tint = c, Ground = true };
 
         /// <summary>The caster and every unit it touched (once each), at their view tiles, in the ability's colour.</summary>
         public static List<Figure> Figures(BoardView board, Unit caster, IEnumerable<Unit> targets, Color c)
@@ -144,9 +153,13 @@ namespace Convergence.App
         public static void Abort() => current?.Cleanup();
 
         /// <summary>Plays the cinematic over <paramref name="board"/>; returns at once with no panel, no graphics device,
-        /// no figures or under Tween.Instant (automation). <paramref name="dutch"/> null leaves the tilt to the pick.</summary>
+        /// no figures or under Tween.Instant (automation). <paramref name="dutch"/> null leaves the tilt to the pick.
+        /// <paramref name="effect"/> is the ability's recipe, or null for the plain sparkles; <paramref name="onImpact"/> runs
+        /// once as it lands. <paramref name="holdAt"/> freezes the beat at that share of the effect until
+        /// <see cref="Abort"/> (the Developer Scene's stills).</summary>
         public static IEnumerator Play(BoardView board, IList<Figure> figures, bool calm, CastShape shape = CastShape.Ally,
-            int seed = 0, CastShot force = CastShot.Auto, bool? dutch = null)
+            int seed = 0, CastShot force = CastShot.Auto, bool? dutch = null, CastEffectDef effect = null, System.Action onImpact = null,
+            float? holdAt = null)
         {
             if (board?.Root?.panel == null || figures == null || figures.Count == 0 || Tween.Instant
                 || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) yield break;
@@ -158,11 +171,12 @@ namespace Convergence.App
             yield return new WaitForEndOfFrame();
             ScreenCapture.CaptureScreenshotIntoRenderTexture(shot);
             if (board.Root.panel == null) { shot.Release(); Object.Destroy(shot); yield break; }
+            if (force == CastShot.Auto && ForcedShot == CastShot.Auto && effect?.Shot != null && System.Enum.TryParse(effect.Shot, true, out CastShot own)) force = own;
             var pick = Pick(shape, seed, force);
 #if CONVERGENCE_DEV || UNITY_EDITOR
             Debug.Log($"[cast-cinematic] shot {pick.shot} sign {pick.sign} dutch {dutch ?? pick.dutch} caster {figures[0].UnitId} shape {shape}");
 #endif
-            var cine = new CastCinematic(board, figures, shot, calm, pick.shot, pick.sign, dutch ?? pick.dutch);
+            var cine = new CastCinematic(board, figures, shot, calm, pick.shot, pick.sign, dutch ?? pick.dutch, effect, seed) { onImpact = onImpact, holdAt = holdAt };
             current = cine;
             yield return cine.Run();
             cine.Cleanup();
@@ -191,15 +205,25 @@ namespace Convergence.App
         private readonly float W, H, flatDist, aspect;
         private Vector3 centre, casterAt, focusAt;
         private Vector3 extents;
+        /// <summary>Each figure's foot and height on the fully tipped board (<see cref="Holds"/>).</summary>
+        private readonly List<(Vector3 foot, float tall)> stands = new List<(Vector3, float)>();
         private float minHalf;
         private bool skipped, done;
         private StyleEnum<Visibility> boardWas;
+        private readonly CastEffectDef effect;
+        private readonly CastFx fx;
+        private readonly VisualElement blink;
+        private System.Action onImpact;
+        private float? holdAt;
+        private bool landed;
 
         private Vector3 Origin => new Vector3(RigX, 0f, 0f);
 
-        private CastCinematic(BoardView board, IList<Figure> figures, RenderTexture shot, bool calm, CastShot shotKind, int sign, bool dutch)
+        private CastCinematic(BoardView board, IList<Figure> figures, RenderTexture shot, bool calm, CastShot shotKind, int sign, bool dutch,
+            CastEffectDef effect, int seed)
         {
             this.board = board;
+            this.effect = effect;
             this.figures = figures;
             this.shot = shot;
             this.calm = calm;
@@ -253,12 +277,13 @@ namespace Convergence.App
             int order = 0;
             foreach (var f in figures)
             {
+                if (f.Ground) continue;
                 var t = Quad("Hologram", rig.transform, shader);
                 var m = t.GetComponent<Renderer>().sharedMaterial;
                 if (f.Art != null) m.SetTexture("_MainTex", f.Art);
                 m.SetColor("_Tint", f.Tint);
                 m.SetFloat("_Holo", 1f);
-                m.renderQueue = f.Caster ? 3002 : 3001;
+                m.renderQueue = f.Caster ? 3004 : 3003; // CastFx draws the ground under them and light over them
                 float h = ts * (calm ? 1f : FigureTiles * (f.Caster ? CasterScale : crowd ? CrowdScale : 1f));
                 float ar = f.Art != null && f.Art.height > 0 ? (float)f.Art.width / f.Art.height : 0.7f;
                 t.localScale = new Vector3(h * ar, h, 1f);
@@ -290,7 +315,7 @@ namespace Convergence.App
                 numbers.Add((f, l, row++ % 2));
             }
             foreach (var f in figures)
-                for (int i = 0; i < (f.Caster ? 9 : 7); i++)
+                for (int i = 0; effect == null && !f.Ground && i < (f.Caster ? 9 : 7); i++)
                 {
                     var e = new VisualElement { pickingMode = PickingMode.Ignore };
                     e.style.position = Position.Absolute;
@@ -303,6 +328,18 @@ namespace Convergence.App
                 }
 
             foreach (Transform tr in rig.GetComponentsInChildren<Transform>(true)) tr.gameObject.layer = Layer;
+            if (effect != null)
+            {
+                fx = new CastFx(effect, rig.transform, pivot, cam, ts, Layer,
+                    holos.Select(x => new CastFx.Body { Feet = () => Foot(x.f), Height = calm ? 1f : x.h, Caster = x.f.Caster })
+                        .Concat(figures.Where(x => x.Ground).Select(x => new CastFx.Body { Feet = () => Foot(x), Height = ts * 0.4f })), seed, calm);
+                blink = new VisualElement { name = "cast-blink", pickingMode = PickingMode.Ignore };
+                blink.style.position = Position.Absolute;
+                blink.style.left = blink.style.top = blink.style.right = blink.style.bottom = 0f;
+                blink.style.backgroundColor = Color.Lerp(Palette.White, fx.Main, 0.6f);
+                blink.style.opacity = 0f;
+                overlay.Insert(0, blink); // under the numbers
+            }
             boardWas = board.Root.style.visibility;
             board.Root.style.visibility = Visibility.Hidden;
             Frame(ts);
@@ -324,6 +361,7 @@ namespace Convergence.App
                 if (!any) { b = new Bounds(foot, Vector3.zero); any = true; }
                 b.Encapsulate(foot);
                 b.Encapsulate(foot + Vector3.up * h);
+                stands.Add((foot, h));
                 if (f.Caster) casterAt = foot + Vector3.up * h * 0.5f;
                 else if (!haveFocus) { focusAt = foot + Vector3.up * h * 0.5f; haveFocus = true; }
             }
@@ -363,8 +401,14 @@ namespace Convergence.App
             return new Vector2(v.x * W, (1f - v.y) * H);
         }
 
-        private float Total => calm ? CalmFade + Mathf.Max(0.1f, Hold) + CalmFade : InSeconds + Mathf.Max(0.2f, Hold) + OutSeconds;
-        private float OutAt => calm ? CalmFade + Mathf.Max(0.1f, Hold) : InSeconds + Mathf.Max(0.2f, Hold);
+        /// <summary>When the recipe's effect starts: as the caster finishes rising.</summary>
+        private const float FxAt = RiseAt + RiseSeconds * 0.8f;
+        /// <summary>Seconds the shot holds: the dial, or as long as the recipe needs (scaled by the dial, so it still paces every cast).</summary>
+        private float HoldFor => effect == null ? Hold : FxAt + effect.Seconds * Hold / HoldSeconds - InSeconds;
+        private float Total => OutAt + (calm ? CalmFade : OutSeconds);
+        private float OutAt => calm ? CalmFade + Mathf.Max(0.1f, HoldFor) : InSeconds + Mathf.Max(0.2f, HoldFor);
+        /// <summary>The recipe's own time, 0..1, at <paramref name="t"/> seconds into the beat.</summary>
+        private float FxShare(float t) => calm ? Mathf.Clamp01(t / Total) : (t - FxAt) / Mathf.Max(0.05f, OutAt - FxAt);
 
         private IEnumerator Run()
         {
@@ -372,8 +416,10 @@ namespace Convergence.App
             while (t < total && !skipped && !done)
             {
                 Pose(t, clock);
+                if (!landed && effect != null && FxShare(t) >= effect.Impact) { landed = true; onImpact?.Invoke(); }
                 yield return null;
                 float dt = Tween.Dt * Mathf.Max(0.1f, Tween.Speed);
+                if (holdAt is float hold && FxShare(t) >= hold) continue; // a still: this moment, until Abort
                 t += dt;
                 clock += dt;
             }
@@ -436,7 +482,28 @@ namespace Convergence.App
             float dx = Mathf.Max(extents.x, minHalf) / Mathf.Tan(hHalf), dy = Mathf.Max(extents.y + extents.z * 0.5f, minHalf) / Mathf.Tan(vHalf);
             float fit = Mathf.Min(Mathf.Max(dx, dy) * FitMargin + extents.z, flatDist * 1.05f);
             var dir = Quaternion.Euler(elev, yaw, 0f) * Vector3.back;
-            return new CamPose { Pos = look + dir * (fit * dist / Zoom), Look = look, Fov = fov, Roll = dutch ? Dutch * sign : 0f };
+            float back = fit * dist / Zoom, roll = dutch ? Dutch * sign : 0f;
+            // GG-T3715: a shot never cuts a unit off. Its lean toward one figure gives way first, then the camera backs up.
+            for (int i = 0; i < 10 && !Holds(look + dir * back, look, fov, roll); i++)
+            {
+                look = Vector3.Lerp(look, centre, 0.35f);
+                back = Mathf.Min(back * 1.07f, Mathf.Max(back, flatDist * 1.2f));
+            }
+            return new CamPose { Pos = look + dir * back, Look = look, Fov = fov, Roll = roll };
+        }
+
+        /// <summary>A camera there sees every figure whole: feet, head and both sides, on the fully tipped board.</summary>
+        private bool Holds(Vector3 pos, Vector3 look, float fov, float roll)
+        {
+            var inv = Quaternion.Inverse(Quaternion.LookRotation(look - pos, Vector3.up) * Quaternion.Euler(0f, 0f, roll));
+            float v = Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad), h = v * aspect;
+            foreach (var (foot, tall) in stands)
+                for (int c = 0; c < 4; c++)
+                {
+                    var q = inv * (foot + Vector3.up * (c < 2 ? 0f : tall) + Vector3.right * (tall * (c % 2 == 0 ? -0.22f : 0.22f)) - pos);
+                    if (q.z <= 0f || Mathf.Abs(q.x) > q.z * h || Mathf.Abs(q.y) > q.z * v) return false;
+                }
+            return true;
         }
 
         /// <summary>Everything at <paramref name="t"/> seconds into the beat.</summary>
@@ -453,6 +520,13 @@ namespace Convergence.App
             cam.fieldOfView = Mathf.Lerp(flat.Fov, p.Fov, w);
             cam.transform.rotation = Quaternion.LookRotation(look - pos, Vector3.up) * Quaternion.Euler(0f, 0f, p.Roll * w);
             cam.transform.position = pos;
+            if (fx != null)
+            {
+                float u = FxShare(t);
+                fx.Tick(u, clock, calm ? Mathf.Clamp01(t / CalmFade) * (1f - Mathf.Clamp01((t - outAt) / CalmFade)) : 1f);
+                cam.transform.position += fx.ShakeAt(u);
+                blink.style.opacity = fx.FlashAt(u);
+            }
             var fwd = cam.transform.forward;
             fwd.y = 0f;
             if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.forward;
@@ -461,19 +535,22 @@ namespace Convergence.App
 
             foreach (var (f, tr, m, h, riseAt) in holos)
             {
-                float rise, alpha, fx;
+                float rise, alpha, beat;
                 if (calm)
                 {
                     rise = 1f;
                     alpha = Mathf.Clamp01(t / CalmFade) * (1f - Mathf.Clamp01((t - outAt) / CalmFade)) * 0.75f;
-                    fx = t < CalmFade || t > outAt ? 0f : (t - CalmFade) / Mathf.Max(0.05f, outAt - CalmFade);
+                    beat = t < CalmFade || t > outAt ? 0f : (t - CalmFade) / Mathf.Max(0.05f, outAt - CalmFade);
                 }
                 else
                 {
                     float riseEnd = riseAt + RiseSeconds;
                     rise = Ease.Out(Mathf.Clamp01((t - riseAt) / RiseSeconds)) * (1f - Mathf.Clamp01((t - outAt) / SinkSeconds));
                     alpha = rise > 0f ? 1f : 0f;
-                    fx = t < riseEnd || t > outAt ? 0f : (t - riseEnd) / Mathf.Max(0.05f, outAt - riseEnd);
+                    beat = t < riseEnd || t > outAt ? 0f : (t - riseEnd) / Mathf.Max(0.05f, outAt - riseEnd);
+                    // With a recipe the targets flash and the numbers show from its impact on; the caster glows from the start.
+                    if (effect != null && !(f.Caster && string.IsNullOrEmpty(f.Number)))
+                        beat = t > outAt ? 0f : Mathf.Clamp01((FxShare(t) - effect.Impact) / (1f - effect.Impact));
                 }
                 var foot = Foot(f);
                 float lift = calm ? 0f : h * 0.08f * (1f - rise);
@@ -482,32 +559,32 @@ namespace Convergence.App
                 m.SetFloat("_Rise", rise);
                 m.SetFloat("_Alpha", alpha);
                 m.SetFloat("_Phase", clock);
-                m.SetFloat("_Flash", fx > 0f ? Mathf.Sin(Mathf.Clamp01(fx * 2f) * Mathf.PI) * (f.Caster ? 0.7f : 1f) : 0f);
-                PlaceNumber(f, tr, h, fx);
-                PlaceSparks(f, tr, h, fx);
+                m.SetFloat("_Flash", beat > 0f ? Mathf.Sin(Mathf.Clamp01(beat * 2f) * Mathf.PI) * (f.Caster ? 0.7f : 1f) : 0f);
+                PlaceNumber(f, tr, h, beat);
+                PlaceSparks(f, tr, h, beat);
             }
         }
 
-        private void PlaceNumber(Figure f, Transform tr, float h, float fx)
+        private void PlaceNumber(Figure f, Transform tr, float h, float beat)
         {
             foreach (var (nf, l, row) in numbers)
             {
                 if (nf != f) continue;
                 var head = PanelOf(tr.position + Vector3.up * h * (calm ? 0.3f : 0.55f));
-                float k = Mathf.Clamp01(fx * 4f);
-                l.style.opacity = fx > 0f ? Mathf.Min(k, 1f - Mathf.Clamp01((fx - 0.85f) * 6f)) : 0f;
+                float k = Mathf.Clamp01(beat * 4f);
+                l.style.opacity = beat > 0f ? Mathf.Min(k, 1f - Mathf.Clamp01((beat - 0.85f) * 6f)) : 0f;
                 l.style.left = head.x - 60f;
-                l.style.top = head.y - 40f - 40f * fx - row * 34f;
+                l.style.top = head.y - 40f - 40f * beat - row * 34f;
                 l.style.scale = new Scale(Vector2.one * (1f + 0.4f * (1f - k)));
             }
         }
 
-        private void PlaceSparks(Figure f, Transform tr, float h, float fx)
+        private void PlaceSparks(Figure f, Transform tr, float h, float beat)
         {
             foreach (var (sf, e, seed) in sparks)
             {
                 if (sf != f) continue;
-                float o = fx > 0f ? Mathf.Sin(Mathf.Clamp01(fx) * Mathf.PI) : 0f;
+                float o = beat > 0f ? Mathf.Sin(Mathf.Clamp01(beat) * Mathf.PI) : 0f;
                 e.style.opacity = o;
                 if (o <= 0f) continue;
                 Vector3 c = tr.position, right = tr.right;
@@ -515,14 +592,14 @@ namespace Convergence.App
                 if (f.Caster)
                 {
                     // A swirl: the motes orbit the caster, climbing as the beat runs.
-                    float a = (seed + fx * 1.5f) * Mathf.PI * 2f;
-                    p = c + right * (Mathf.Cos(a) * h * 0.32f) + Vector3.up * ((fx - 0.3f + seed * 0.4f) * h * 0.6f);
+                    float a = (seed + beat * 1.5f) * Mathf.PI * 2f;
+                    p = c + right * (Mathf.Cos(a) * h * 0.32f) + Vector3.up * ((beat - 0.3f + seed * 0.4f) * h * 0.6f);
                 }
                 else
                 {
                     // Sparkles drifting up from the feet past the head, each on its own column.
                     float x = (Mathf.Repeat(seed * 7.31f, 1f) - 0.5f) * h * 0.55f;
-                    float y = Mathf.Repeat(seed + fx, 1f) * h * 1.1f - h * 0.5f;
+                    float y = Mathf.Repeat(seed + beat, 1f) * h * 1.1f - h * 0.5f;
                     p = c + right * x + Vector3.up * y;
                 }
                 var at = PanelOf(p);
@@ -538,6 +615,7 @@ namespace Convergence.App
             if (current == this) current = null;
             if (board.Root != null) board.Root.style.visibility = boardWas;
             overlay?.RemoveFromHierarchy();
+            fx?.Dispose();
             if (cam != null) cam.targetTexture = null;
             if (rig != null)
             {

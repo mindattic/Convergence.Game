@@ -326,8 +326,13 @@ namespace Convergence.App
         /// events' own numbers are then skipped (<see cref="castShown"/>) so none plays twice.</summary>
         private readonly HashSet<BattleEvent> castShown = new HashSet<BattleEvent>();
 
-        private IEnumerator CastCinematicBeat(AbilityResolvedEvent ar, Unit caster, List<Unit> targets, Color c, bool itemUse)
+        /// <summary>GG-T3715: the cast now resolving played its landing sound in the cinematic, so its results stay quiet.</summary>
+        private bool castSounded;
+
+        private IEnumerator CastCinematicBeat(AbilityResolvedEvent ar, AbilityDef a, Unit caster, List<Unit> targets, Color c, bool itemUse)
         {
+            var effect = App.Content.CastEffects.Find(a.Id);
+            castSounded = false;
             var figs = CastCinematic.Figures(board, caster, targets, c);
             castShown.Clear();
             var dmg = new Dictionary<int, int>();
@@ -352,11 +357,17 @@ namespace Convergence.App
                 if (dmg.TryGetValue(f.UnitId, out var d)) { f.Number = "-" + d; f.NumberColor = Palette.Bad; }
                 else if (heal.TryGetValue(f.UnitId, out var h)) { f.Number = "+" + h; f.NumberColor = Palette.Good; }
             }
-            bool self = targets.All(u => u.Id == ar.CasterId);
-            var shape = itemUse ? CastShape.Item : self ? CastShape.Self : targets.Count > 1 || ar.Tiles.Count > 1 ? CastShape.Area
+            if (targets.Count == 0 && ar.Tiles.Count > 0) figs.Add(CastCinematic.GroundAt(ar.Anchor, c)); // a wall, a trap, a landing
+            bool self = targets.Count > 0 ? targets.All(u => u.Id == ar.CasterId) : ar.Tiles.Count == 0;
+            var shape = itemUse ? CastShape.Item : self ? CastShape.Self : targets.Count == 0 ? CastShape.Area : targets.Count > 1 || ar.Tiles.Count > 1 ? CastShape.Area
                 : targets[0].Team == caster.Team ? CastShape.Ally : CastShape.Enemy;
             int seed = unchecked(State.Seed * 31 + State.Results.ActionsTaken * 7 + ar.CasterId);
-            yield return CastCinematic.Play(board, figs, ReduceMotion, shape, seed);
+            if (effect != null) App.Audio.Sfx(CastSounds.Start(a), 0.9f);
+            yield return CastCinematic.Play(board, figs, ReduceMotion, shape, seed, effect: effect, onImpact: () =>
+            {
+                castSounded = true;
+                App.Audio.Sfx(CastSounds.Impact(a));
+            });
         }
 
         private IEnumerator AbilityAnim(AbilityResolvedEvent ar)
@@ -380,11 +391,15 @@ namespace Convergence.App
             EndGhost(ar.CasterId, ar.AbilityId);
             SyncCastGhosts(lastAt);
             bool itemUse = pendingItemUser >= 0 && pendingItemUser == ar.CasterId;
-            if (cinematic) yield return CastCinematicBeat(ar, caster, targets, c, itemUse); // GG-T3633, GG-T3688
+            if (cinematic) yield return CastCinematicBeat(ar, a, caster, targets, c, itemUse); // GG-T3633, GG-T3688
+            // GG-T3715: the ability's own 3D effect has just shown the flight and the landing; the flat ones only play without it.
+            // Casts whose flat effect shows a change on the board itself (a pull, a wall, a painted tile) keep theirs.
+            bool shown3D = cinematic && castSounded && App.Content.CastEffects.Find(a.Id) != null;
             foreach (var t in ar.Tiles) board.Mark(t, c, 0.22f);
             string itemId = pendingItemId;
             pendingItemUser = -1; pendingItemId = null;
-            if (itemUse && caster != null && a != null)
+            if (shown3D && (itemUse || targets.Count > 0) && !ShowsBoardChange(a)) yield return Tween.Wait(Timing.Instant);
+            else if (itemUse && caster != null && a != null)
                 yield return ItemVfx(caster, targets, a, itemId);
             else if (caster != null && FloatSpell.Is(a)) yield return FloatVfx(ar); // GG-T872: the updraft and the lift, then Floating
             else if (caster != null && GravityWell.Is(a)) yield return GravityWellVfx(ar); // GG-T883: the vortex, then the pull's slides
@@ -427,6 +442,10 @@ namespace Convergence.App
             else yield return Tween.Wait(Timing.Quick);
             App.StartCoroutine(ClearMarksLater(0.35f));
         }
+
+        /// <summary>The abilities whose flat playback draws something the board keeps or moves, so the 3D effect never replaces it.</summary>
+        private bool ShowsBoardChange(AbilityDef a) => FloatSpell.Is(a) || GravityWell.Is(a) || AnchorStance.Is(State, a) || EmpPulse.Is(a) || Intimidate.Is(App.Content, a)
+            || a.Kind != AbilityKind.Spell && (WallRaisedBy(a) != null || OilFlask.Kindling(App.Content, a) != null || GlobPainted(a) is TileStateDef || FissurePainted(a) is TileStateDef);
 
         /// <summary>Where the last spell mote stopped above each target: the element strike (lightning…) starts there.</summary>
         private readonly Dictionary<int, Vector2> strikeFrom = new Dictionary<int, Vector2>();

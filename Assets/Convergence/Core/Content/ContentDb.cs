@@ -39,6 +39,8 @@ namespace Convergence.Core.Content
         public AttackTypeSheet AttackTypes = new AttackTypeSheet();
         /// <summary>hitfx.json (GG-T3129): how each weapon and attack type's hit is drawn.</summary>
         public HitFxSheet HitFx = new HitFxSheet();
+        /// <summary>cinematics.json (GG-T3715): each castable ability's 3D cast effect.</summary>
+        public CastEffectSheet CastEffects = new CastEffectSheet();
         /// <summary>weapons.json (GG-T3223): strikes per blow and granted moves, per weapon type.</summary>
         public WeaponSheet Weapons = new WeaponSheet();
         /// <summary>vfx.json (GG-T269): the effect prefabs vfxstyle.json points at.</summary>

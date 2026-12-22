@@ -104,6 +104,12 @@ namespace Convergence.App
             var gallery = Ui.MenuRow(UiText.Get("settings-dev/gallery"), UiText.Get("common/open"), () => App.Router.Push(new ComponentGalleryScreen()), w);
             gallery.name = "settings-dev-components";
             gallery.KindIcon(RowKind.Settings);
+#if CONVERGENCE_DEV || UNITY_EDITOR
+            // GG-T3716: one ability effect at a time, on its own. Dev text, like the labs': never shipped, so not a Prose key.
+            var scene = Ui.MenuRow("Developer Scene (ability effects)", UiText.Get("common/open"), () => App.Router.Push(new Dev.EffectScene(null)), w);
+            scene.name = "settings-dev-effects";
+            scene.KindIcon(RowKind.Settings);
+#endif
             if (!cheats) { Ui.Note(UiText.Get("settings-dev/cheats-off"), w); return; }
             var s = App.Save;
             if (s == null) { Ui.Note(UiText.Get("settings-dev/no-save"), w); return; }

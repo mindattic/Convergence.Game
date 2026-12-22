@@ -58,6 +58,7 @@ namespace Convergence.Core.Content
             db.VfxPrefabs = ReadOne<VfxCatalog>(readText, "vfx") ?? new VfxCatalog();
             db.AttackTypes = ReadOne<AttackTypeSheet>(readText, "attacktypes") ?? new AttackTypeSheet(); // GG-T556
             db.HitFx = ReadOne<HitFxSheet>(readText, "hitfx") ?? new HitFxSheet(); // GG-T3129
+            db.CastEffects = ReadOne<CastEffectSheet>(readText, "cinematics") ?? new CastEffectSheet(); // GG-T3715
             db.Weapons = ReadOne<WeaponSheet>(readText, "weapons") ?? new WeaponSheet(); // GG-T3223
             db.Sky = ReadOne<SkyDef>(readText, "sky") ?? new SkyDef(); // GG-T576
             db.Products = ReadOne<ProductSheet>(readText, "products") ?? new ProductSheet(); // GG-T3078
@@ -220,6 +221,7 @@ namespace Convergence.Core.Content
             VfxCatalog.Validate(db, p);
             AttackTypeSheet.Validate(db, p); // GG-T556
             HitFxSheet.Validate(db, p); // GG-T3129
+            CastEffectSheet.Validate(db, p); // GG-T3715
             WeaponSheet.Validate(db, p); // GG-T3223
             p.AddRange(Convergence.Core.Battle.DifficultyTable.Problems()); // the 1..10 dial (GG-T309)
             Glossary.Validate(db, p);

@@ -220,7 +220,14 @@ namespace Convergence.App.Dev
                     // GG-T3348: "lab:<room>" - a feel lab room (docs/FEEL_LAB.md) over a camp-standing save; dev builds only.
 #if CONVERGENCE_DEV || UNITY_EDITOR
                     string room = string.IsNullOrWhiteSpace(arg) ? "empty" : arg.Trim();
-                    if (!LabRooms.Has(room)) throw new ArgumentException($"no lab room '{room}' (one of {LabRooms.Names})");
+                    // GG-T3716: "lab:effect:<abilityId>" is the Developer Scene on that ability's 3D effect ("lab:effect" = the first).
+                    if (EffectScene.IsTarget(room))
+                    {
+                        string ability = EffectScene.AbilityOf(room);
+                        if (ability != null && !(c.Abilities.TryGetValue(ability, out var ad) && CastEffectSheet.Castable(ad)))
+                            throw new ArgumentException($"no castable ability '{ability}'");
+                    }
+                    else if (!LabRooms.Has(room)) throw new ArgumentException($"no lab room '{room}' (one of {LabRooms.Names})");
                     var lab = Camp(CampUnlocks.StagesBeforeStation(c, CampUnlocks.Caravan));
                     lab.Kind = ScenarioKind.Lab;
                     lab.Lab = room.ToLowerInvariant();

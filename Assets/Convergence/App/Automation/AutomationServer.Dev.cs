@@ -163,6 +163,19 @@ namespace Convergence.App.Automation
                             Enum.TryParse<DamageType>(q["element"], true, out var hel) ? hel : DamageType.Physical, F(q["tier"], 1f))
                             ?? new { error = $"no hit-fx profile or foe for '{q["id"]}'" };
                     return NotInBattle;
+                case "effect":
+                    // GG-T3716: the Developer Scene (screen "effects") plays one ability's 3D effect. id= the ability; hold=0..1 freezes it
+                    // at that share of the effect until op=stop; record=<name> films it from its first frame (frames=, every=, step=).
+                    if (app.Router.Current is not Dev.EffectScene fxs) return new { error = "not in the Developer Scene (launch lab:effect)" };
+                    if (q["op"] == "stop") { fxs.StopPlaying(); return new { ok = true }; }
+                    if (q["op"] == "list") return new { ids = fxs.AllIds };
+                    if (!fxs.Show(q["id"], q["hold"] != null ? F(q["hold"]) : (float?)null)) return new { error = $"no castable ability '{q["id"]}'" };
+                    if (q["record"] != null)
+                    {
+                        StartCoroutine(Record(SafeName(q["record"], "effect"), I(q, "frames", 90), Math.Max(1, I(q, "every", 1)), F(q["step"], 1f / 30f), reply));
+                        return Pending;
+                    }
+                    return new { ok = true, id = fxs.Current, seconds = fxs.Seconds };
                 case "devprefab":
                     // GG-T269: play one vfx.json effect prefab on the first foe (the prefab contact sheet).
                     if (InBattle(app, out var dpf))
