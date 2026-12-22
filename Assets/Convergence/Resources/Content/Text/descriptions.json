@@ -2685,7 +2685,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:26eb27c2bb101b45c760add99d07e0df15a889b374664185fde0044f139127da",
+      "hash": "sha256:8f6cbfe007119ac9aee8e87be1957b5a4877887e89f7eba304cebbb3f8a9ad01",
       "about": [
         "class-ironbarkgolem"
       ],
@@ -6465,7 +6465,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a1bb17d938c4a720112cad22d63e7c34c1088b3baa6402a76d043d27b7e6e749",
+      "hash": "sha256:c6b8c6853406814b6c74b984a106ed8b13fa52485ab0615b872f8ecb8f61239f",
       "about": [
         "item-eq-armor-mage"
       ],
@@ -6555,7 +6555,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ce1fca74d4525da3e08924bdd14660b9676a8f9af1b330d19e72bbf807534798",
+      "hash": "sha256:92110b58bb840960796dccca8d7821ebfe7ccc4b187cc508367c462749526a90",
       "about": [
         "item-eq-armor-wizard"
       ],
@@ -38885,7 +38885,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1e4d20ffd20b8c4c8295148c94221599d386a200bbd48457c14d47ffab4e210a",
+      "hash": "sha256:f82bfff8c9199f1bb91bb9f699fb3f87154b48db6b3d38175830c77d0988a102",
       "about": [],
       "speakers": [],
       "payload": {
