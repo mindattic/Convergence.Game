@@ -265,12 +265,13 @@ namespace Convergence.App
             pivot = new GameObject("Board").transform;
             pivot.SetParent(rig.transform, false);
             pivot.localPosition = Local(r.center);
-            boardMat = Piece("Snapshot", r, r, shader, 2999);
+            var seen = Visible(board.Root);
+            boardMat = Piece("Snapshot", seen, r, shader, 2999);
             // GG-T3731: every unit's tile is its own piece of the picture, so it stays while the floor under it fades.
             foreach (var u in board.UnitLayer.Children())
             {
                 var b = u.worldBound;
-                if (u.resolvedStyle.display == DisplayStyle.None || u.resolvedStyle.opacity < 0.5f || !(b.width > 1f) || !(b.height > 1f)) continue;
+                if (u.resolvedStyle.display == DisplayStyle.None || u.resolvedStyle.opacity < 0.5f || !(b.width > 1f) || !(b.height > 1f) || !seen.Contains(b.center)) continue;
                 float inset = UnitView.CardInset * ts / BoardView.Tile; // the card, without the strip of floor round it
                 b = new Rect(b.x + inset, b.y + inset, b.width - 2f * inset, b.height - 2f * inset);
                 Piece("Tile", b, r, shader, 3000).SetFloat("_Corner", Radius.Card(BoardView.Tile) / BoardView.Tile);
@@ -394,6 +395,20 @@ namespace Convergence.App
             rend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             rend.receiveShadows = false;
             return go.transform;
+        }
+
+        /// <summary>GG-T3731: the part of <paramref name="e"/> no clipping parent hides (the Developer Scene shows a few rows of
+        /// the board), so the picture never holds what is drawn below it.</summary>
+        private static Rect Visible(VisualElement e)
+        {
+            var r = e.worldBound;
+            for (var p = e.parent; p != null; p = p.parent)
+            {
+                if (p.style.overflow.keyword != StyleKeyword.Undefined || p.style.overflow.value != Overflow.Hidden) continue;
+                var c = p.worldBound;
+                r = Rect.MinMaxRect(Mathf.Max(r.xMin, c.xMin), Mathf.Max(r.yMin, c.yMin), Mathf.Min(r.xMax, c.xMax), Mathf.Min(r.yMax, c.yMax));
+            }
+            return r.width > 1f && r.height > 1f ? r : e.worldBound;
         }
 
         /// <summary>A crop of the captured screen lying on the board where it was; <paramref name="r"/> is the board's rect.</summary>
