@@ -531,7 +531,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Turn Undead `cleric_turn_undead`
 
-> Raise the holy sign: 12 Holy damage to every Undead foe on the board, wherever it stands. The living are untouched.
+> Raise the holy sign: 12 Holy damage to every [Undead] foe on the board, wherever it stands. The living are untouched.
 
 - **Owner:** Cleric (Lv 6)
 - **Kind:** Spell

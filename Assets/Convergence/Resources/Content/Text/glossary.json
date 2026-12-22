@@ -3423,6 +3423,20 @@
         ]
       }
     },
+    "glossary:undead": {
+      "key": "glossary:undead",
+      "id": "glossary-undead",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:252851cbbbf08d31be71f8e333c475d52937008b0aa0d0bae68aad3cd0bd43ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Undead",
+        "definition": "The dead that will not lie down: bones, ghosts, vampires and drowned things. Holy damage hits nearly all of them harder, and some abilities strike them alone."
+      }
+    },
     "glossary:vendor-new": {
       "key": "glossary:vendor-new",
       "id": "glossary-vendor-new",

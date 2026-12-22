@@ -989,6 +989,10 @@
     "Term": "Agile"
   },
   {
+    "Id": "undead",
+    "Term": "Undead"
+  },
+  {
     "Id": "plate",
     "Term": "Plate",
     "Aliases": [
