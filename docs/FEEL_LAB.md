@@ -272,13 +272,16 @@ poly models for daggers and shurikens and clouds and stuff like that to augment 
 built for the cinematic to call; the per-ability cinematic spec (GG-T3689) names which prop and motion each ability uses.
 
 - **Props (`App/Battle/Cinematic/CastProps.cs`).** Every mesh is built in code, with no imported models: flat-shaded,
-  about 12 to 200 triangles, centred on its bounds, its longest side a set size in board tiles (a tile is 1 unit; a
+  about 12 to 250 triangles, centred on its bounds, its longest side a set size in board tiles (a tile is 1 unit; a
   dagger is 0.6, a sword 0.95, a cloud 0.9). A blade or shaft points up +Y and a flat prop faces -Z. Vertex colours
   give each prop its own dark and light parts (a darker grip, a brighter potion), and the material gives the tint.
   `CastProps.Build(id)` makes a new mesh, `Shared(id)` keeps one per id, `Spawn(id, parent, material, layer, tile)`
   makes the object and `NewMaterial(tint)` its material. `CastProps.Ids` lists them all: `dagger`, `sword`,
   `shuriken`, `arrow`, `axe`, `hammer`, `spear`, `cloud`, `flame`, `bolt`, `ice`, `rock`, `leaf`, `droplet`, `wave`,
-  `orb`, `shield`, `potion`, `star`, `sparkle`, `skull`, `feather`, `note`, `chain`, `gear`.
+  `orb`, `shield`, `potion`, `star`, `sparkle`, `skull`, `feather`, `note`, `chain`, `gear`,
+  `fist`, `boot`, `claw`, `bomb`, `net`, `trap`, `parcel`, `coin`, `crystal`, `thorn`, `lantern`, `bell`, `heart`,
+  `eye`, `hook`, `scythe`, `banner`, `mask`, `hourglass`, `bullet`, `snowflake`, `book`, `wing`, `paw`, `card`. The
+  list equals `CastEffectSheet.Props` in Core, id for id (`CastPropsTests`).
 - **Material (`Resources/Shaders/CastProp.shader`).** One unlit URP pass in the CastHologram look: the tint times the
   vertex colour, lit by a light fixed to the camera's upper left on the face normal (taken from screen derivatives, so
   every facet reads whatever the mesh's winding), a fresnel rim of `prop.rim`, CastHologram's scanlines and flicker,
@@ -298,7 +301,8 @@ built for the cinematic to call; the per-ability cinematic spec (GG-T3689) names
   | `rise` | Rises from from (or a tile under to) to to, growing in and fading out. |
   | `slam` | Lifts high over to and tips back, then drops onto to and squashes. |
 
-- **The room.** A 5 x 5 grid of every prop, each spinning on its own tile in a tint of its own, rendered by a small
+- **The room.** A square grid of every prop, as many tiles a side as they need (8 for 50), each spinning on
+  its own tile in a tint of its own, rendered by a small
   rig far off on layer 27 into a texture over the board. A tap on a tile picks that prop. Each motion button plays the
   motion with the picked prop on a tilted stage, over and over, so the dials can be turned while it plays (a volley
   motion flies several). Grid goes back. The readout names the prop, its triangle count and size, the motion and the

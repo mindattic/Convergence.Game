@@ -8,7 +8,7 @@ namespace Convergence.App
     /// <summary>
     /// GG-T3690 (docs/FEEL_LAB.md "Prop Lab"): the cast cinematic's low-poly props, built in code (no imported models). Owner
     /// 2026-12-19: "simple low poly models for daggers and shurikens and clouds and stuff like that to augment the effect of
-    /// the ability". Each prop is one flat-shaded mesh of about 12 to 200 triangles, centred on its bounds, its longest side
+    /// the ability". Each prop is one flat-shaded mesh of about 12 to 250 triangles, centred on its bounds, its longest side
     /// <see cref="Size"/> board tiles long (a tile is 1 unit). A blade or shaft points up +Y and a flat prop faces -Z. Vertex
     /// colours carry the prop's own light and dark parts (a darker grip, a brighter core); the tint comes from the material
     /// (<see cref="NewMaterial"/>, Resources/Shaders/CastProp.shader). Run one with <see cref="PropMotion"/>.
@@ -53,6 +53,31 @@ namespace Convergence.App
             ("note", 0.5f, Note),
             ("chain", 0.55f, Chain),
             ("gear", 0.5f, Gear),
+            ("fist", 0.55f, Fist),
+            ("boot", 0.6f, Boot),
+            ("claw", 0.6f, Claw),
+            ("bomb", 0.55f, Bomb),
+            ("net", 0.9f, Net),
+            ("trap", 0.7f, Trap),
+            ("parcel", 0.55f, Parcel),
+            ("coin", 0.4f, Coin),
+            ("crystal", 0.8f, Crystal),
+            ("thorn", 0.85f, Thorn),
+            ("lantern", 0.6f, Lantern),
+            ("bell", 0.5f, Bell),
+            ("heart", 0.5f, Heart),
+            ("eye", 0.6f, Eye),
+            ("hook", 0.65f, Hook),
+            ("scythe", 1.05f, Scythe),
+            ("banner", 0.95f, Banner),
+            ("mask", 0.55f, Mask),
+            ("hourglass", 0.55f, Hourglass),
+            ("bullet", 0.45f, Bullet),
+            ("snowflake", 0.55f, Snowflake),
+            ("book", 0.65f, Book),
+            ("wing", 0.85f, Wing),
+            ("paw", 0.5f, Paw),
+            ("card", 0.55f, Card),
         };
 
         private static readonly Dictionary<string, int> index = BuildIndex();
@@ -403,6 +428,397 @@ namespace Convergence.App
             m.Lathe(V(0f, -0.09f, 0.14f, -0.09f, 0.14f, 0.09f, 0f, 0.09f), 6, M(0f, 0f, 0f, 90f, 0f, 0f));
         }
 
+        private static Vector2[] Ellipse(int points, float rx, float ry)
+        {
+            var p = new Vector2[points];
+            for (int i = 0; i < points; i++)
+            {
+                float a = 2f * Mathf.PI * i / points;
+                p[i] = new Vector2(Mathf.Sin(a) * rx, Mathf.Cos(a) * ry);
+            }
+            return p;
+        }
+
+        /// <summary>A heart about 1 wide, its notch at the first point.</summary>
+        private static Vector2[] HeartOutline(int points)
+        {
+            var p = new Vector2[points];
+            for (int i = 0; i < points; i++)
+            {
+                float a = 2f * Mathf.PI * i / points, s = Mathf.Sin(a);
+                p[i] = new Vector2(16f * s * s * s, 13f * Mathf.Cos(a) - 5f * Mathf.Cos(2f * a) - 2f * Mathf.Cos(3f * a) - Mathf.Cos(4f * a)) / 32f;
+            }
+            return p;
+        }
+
+        private static void Fist(PropMesh m)
+        {
+            m.Shade = Dark;
+            m.Lathe(V(0f, -0.62f, 0.2f, -0.62f, 0.17f, -0.2f), 6, M(0f, 0f, 0f, 0f, 0f, 0f, 1f, 1f, 0.8f));
+            m.Box(new Vector3(0.6f, 0.46f, 0.26f), M(0f, 0f, 0.06f));
+            m.Shade = Mid;
+            for (int i = 0; i < 4; i++)
+            {
+                float h = i == 1 ? 0.42f : i == 3 ? 0.34f : 0.39f;
+                m.Prism(V(-0.065f, 0f, 0.065f, 0f, 0.065f, h - 0.05f, 0.035f, h, -0.035f, h, -0.065f, h - 0.05f), 0.32f, M(-0.24f + i * 0.16f, -0.1f, -0.08f));
+            }
+            m.Shade = Lit;
+            m.Prism(V(-0.24f, -0.07f, 0.16f, -0.08f, 0.23f, 0f, 0.16f, 0.08f, -0.24f, 0.09f), 0.16f, M(-0.1f, -0.08f, -0.29f, 0f, 0f, 12f));
+        }
+
+        private static void Boot(PropMesh m)
+        {
+            m.Shade = Mid;
+            m.Prism(V(-0.28f, 0.45f, -0.25f, 0f, -0.3f, -0.36f, 0.52f, -0.36f, 0.52f, -0.22f, 0.4f, -0.1f, 0.14f, -0.02f, 0.1f, 0.45f), 0.3f, M(0f, 0f, 0f));
+            m.Shade = Lit;
+            m.Box(new Vector3(0.46f, 0.14f, 0.36f), M(-0.09f, 0.46f, 0f));
+            m.Box(new Vector3(0.44f, 0.06f, 0.33f), M(-0.07f, 0.02f, 0f));
+            m.Shade = Dark;
+            m.Prism(V(-0.33f, -0.36f, -0.33f, -0.52f, -0.08f, -0.52f, -0.04f, -0.44f, 0.56f, -0.44f, 0.56f, -0.36f), 0.35f, M(0f, 0f, 0f));
+        }
+
+        private static void Claw(PropMesh m)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                var at = M(-0.27f + i * 0.25f, i == 1 ? 0.05f : 0f, 0f, 0f, 0f, 10f - i * 10f);
+                m.Shade = Lit;
+                m.Tube(new[] { new Vector3(0f, -0.3f, 0f), new Vector3(-0.05f, -0.02f, 0f), new Vector3(-0.02f, 0.24f, 0f), new Vector3(0.09f, 0.46f, 0f), new Vector3(0.28f, 0.62f, 0f) },
+                    new[] { 0.1f, 0.105f, 0.085f, 0.055f, 0f }, 5, at);
+                m.Shade = Dark;
+                m.Lathe(Sphere(3, 0.15f), 6, at * M(0f, -0.32f, 0f));
+            }
+        }
+
+        private static void Bomb(PropMesh m)
+        {
+            m.Shade = Dark;
+            m.Lathe(Sphere(6, 0.4f), 9, M(0f, 0f, 0f));
+            m.Shade = Mid;
+            m.Lathe(V(0.13f, 0.34f, 0.13f, 0.48f, 0f, 0.48f), 7, M(0f, 0f, 0f, 0f, 0f, -25f));
+            m.Shade = Lit;
+            m.Tube(new[] { new Vector3(0.2f, 0.43f, 0f), new Vector3(0.27f, 0.56f, 0f), new Vector3(0.38f, 0.6f, 0f), new Vector3(0.47f, 0.54f, 0f) },
+                new[] { 0.03f, 0.03f, 0.03f, 0.03f }, 4, M(0f, 0f, 0f));
+            m.Prism(StarOutline(5, 0.4f), 0.04f, M(0.5f, 0.52f, 0f, 0f, 0f, 0f, 0.14f, 0.14f, 1f), 0.04f);
+        }
+
+        private static void Net(PropMesh m)
+        {
+            const int strands = 5;
+            // A square web pinned at its corners: the sides bow in and the middle sags back.
+            Vector3 Knot(int i, int j)
+            {
+                float x = 2f * i / (strands - 1) - 1f, y = 2f * j / (strands - 1) - 1f;
+                float bow = 0.2f;
+                return new Vector3(x * (1f - bow * (1f - y * y)), y * (1f - bow * (1f - x * x)), 0.45f * (1f - x * x) * (1f - y * y)) * 0.5f;
+            }
+            var thick = new float[strands];
+            for (int i = 0; i < strands; i++)
+            {
+                bool rim = i == 0 || i == strands - 1;
+                for (int k = 0; k < strands; k++) thick[k] = rim ? 0.024f : 0.016f;
+                Vector3[] across = new Vector3[strands], up = new Vector3[strands];
+                for (int j = 0; j < strands; j++)
+                {
+                    across[j] = Knot(j, i);
+                    up[j] = Knot(i, j);
+                }
+                m.Shade = rim ? Lit : Mid;
+                m.Tube(across, thick, 3, M(0f, 0f, 0f));
+                m.Tube(up, thick, 3, M(0f, 0f, 0f));
+            }
+        }
+
+        private static void Trap(PropMesh m)
+        {
+            // One jaw: an arc from the hinge at the bottom up the right side, its inner edge cut into teeth.
+            const int teeth = 5;
+            var jaw = new List<Vector2>();
+            Vector2 At(float t, float r)
+            {
+                float a = Mathf.Lerp(-82f, 58f, t) * Mathf.Deg2Rad;
+                return new Vector2(Mathf.Cos(a) * r, Mathf.Sin(a) * r);
+            }
+            for (int i = 0; i <= 6; i++) jaw.Add(At(i / 6f, 0.5f));
+            for (int i = teeth; i > 0; i--)
+            {
+                jaw.Add(At((float)i / teeth, 0.4f));
+                jaw.Add(At((i - 0.5f) / teeth, 0.2f));
+            }
+            jaw.Add(At(0f, 0.4f));
+            m.Shade = Lit;
+            m.Prism(jaw, 0.1f, M(0.04f, 0f, 0f));
+            m.Prism(jaw, 0.1f, M(-0.04f, 0f, 0f, 0f, 180f, 0f));
+            m.Shade = Dark;
+            m.Box(new Vector3(0.6f, 0.1f, 0.26f), M(0f, -0.52f, 0f));
+            m.Shade = Mid;
+            m.Lathe(V(0.16f, -0.47f, 0.1f, -0.36f, 0f, -0.36f), 6, M(0f, 0f, 0f));
+        }
+
+        private static void Parcel(PropMesh m)
+        {
+            m.Shade = Mid;
+            m.Box(new Vector3(0.8f, 0.58f, 0.56f), M(0f, 0f, 0f));
+            m.Shade = Dark;
+            m.Box(new Vector3(0.09f, 0.62f, 0.6f), M(0f, 0f, 0f));
+            m.Box(new Vector3(0.84f, 0.09f, 0.6f), M(0f, 0f, 0f));
+            m.Shade = Lit;
+            var loop = V(0f, 0f, 0.1f, 0.13f, 0.24f, 0.16f, 0.27f, 0.06f, 0.16f, 0f);
+            m.Prism(loop, 0.07f, M(0f, 0.3f, 0f));
+            m.Prism(loop, 0.07f, M(0f, 0.3f, 0f, 0f, 180f, 0f));
+        }
+
+        private static void Coin(PropMesh m)
+        {
+            m.Shade = Mid;
+            m.Lathe(V(0f, -0.04f, 0.46f, -0.04f, 0.46f, 0.04f, 0f, 0.04f), 14, M(0f, 0f, 0f, 90f, 0f, 0f));
+            m.Shade = Lit;
+            m.Torus(0.45f, 0.06f, 14, 4, M(0f, 0f, 0f));
+            m.Shade = Dark;
+            m.Prism(V(0f, 0.27f, 0.17f, 0f, 0f, -0.27f, -0.17f, 0f), 0.1f, M(0f, 0f, 0f), 0.04f);
+        }
+
+        private static void Crystal(PropMesh m)
+        {
+            m.Shade = Lit;
+            m.Lathe(V(0.2f, 0.12f, 0.24f, 0.2f, 0f, 0.62f), 6, M(0f, 0f, 0f, 0f, 15f, 0f));
+            m.Shade = Mid;
+            m.Lathe(V(0f, -0.62f, 0.13f, -0.4f, 0.2f, 0.12f), 6, M(0f, 0f, 0f, 0f, 15f, 0f));
+        }
+
+        private static void Thorn(PropMesh m)
+        {
+            const int joints = 11;
+            var path = new Vector3[joints];
+            var thick = new float[joints];
+            for (int i = 0; i < joints; i++)
+            {
+                float t = i / (joints - 1f), a = t * 3.2f * Mathf.PI;
+                path[i] = new Vector3(Mathf.Sin(a) * 0.17f, t * 1.2f - 0.6f, Mathf.Cos(a) * 0.12f);
+                thick[i] = i == joints - 1 ? 0f : Mathf.Lerp(0.08f, 0.04f, t);
+            }
+            m.Shade = Mid;
+            m.Tube(path, thick, 5, M(0f, 0f, 0f));
+            m.Shade = Lit;
+            for (int i = 1; i < joints - 1; i++)
+            {
+                var p = path[i];
+                m.Lathe(V(0.055f, 0f, 0f, 0.23f), 4, M(p.x, p.y, p.z, 0f, 0f, i % 2 == 0 ? 62f : -62f));
+            }
+        }
+
+        private static void Lantern(PropMesh m)
+        {
+            m.Shade = Lit;
+            m.Lathe(V(0.2f, -0.3f, 0.25f, -0.05f, 0.2f, 0.2f), 6, M(0f, 0f, 0f));
+            m.Shade = Dark;
+            m.Lathe(V(0f, -0.42f, 0.3f, -0.42f, 0.27f, -0.3f, 0f, -0.3f), 6, M(0f, 0f, 0f));
+            m.Lathe(V(0f, 0.2f, 0.33f, 0.2f, 0.1f, 0.38f, 0.1f, 0.44f, 0f, 0.44f), 6, M(0f, 0f, 0f));
+            for (int i = 0; i < 6; i++) m.Box(new Vector3(0.035f, 0.52f, 0.035f), M(0f, 0f, 0f, 0f, i * 60f, 0f) * M(0.26f, -0.05f, 0f));
+            m.Shade = Mid;
+            m.Torus(0.13f, 0.025f, 8, 3, M(0f, 0.54f, 0f));
+        }
+
+        private static void Bell(PropMesh m)
+        {
+            m.Shade = Lit;
+            m.Lathe(V(0.36f, -0.24f, 0.25f, -0.06f, 0.22f, 0.18f, 0.14f, 0.34f, 0f, 0.38f), 9, M(0f, 0f, 0f));
+            m.Shade = Mid;
+            m.Lathe(V(0f, -0.3f, 0.43f, -0.34f, 0.43f, -0.28f, 0.36f, -0.24f), 9, M(0f, 0f, 0f));
+            m.Torus(0.08f, 0.028f, 7, 3, M(0f, 0.43f, 0f));
+            m.Shade = Dark;
+            m.Lathe(Sphere(4, 0.11f), 6, M(0f, -0.39f, 0f));
+        }
+
+        private static void Heart(PropMesh m)
+        {
+            m.Shade = Lit;
+            m.Prism(HeartOutline(18), 0.14f, M(0f, 0f, 0f), 0.14f);
+        }
+
+        private static void Eye(PropMesh m)
+        {
+            var lid = V(-0.55f, 0f, -0.34f, 0.2f, -0.12f, 0.3f, 0.12f, 0.3f, 0.34f, 0.2f, 0.55f, 0f, 0.34f, -0.2f, 0.12f, -0.28f, -0.12f, -0.28f, -0.34f, -0.2f);
+            m.Shade = Dark;
+            m.Prism(lid, 0.12f, M(0f, 0f, 0.03f, 0f, 0f, 0f, 1.16f, 1.2f, 1f));
+            m.Shade = Lit;
+            m.Prism(lid, 0.1f, M(0f, 0f, -0.02f), 0.08f);
+            m.Shade = Dark;
+            m.Lathe(V(0.21f, 0f, 0.18f, 0.08f, 0f, 0.1f), 10, M(0f, 0f, -0.09f, -90f, 0f, 0f));
+            m.Shade = 0.12f;
+            m.Lathe(V(0.1f, 0f, 0.09f, 0.04f, 0f, 0.05f), 8, M(0f, 0f, -0.17f, -90f, 0f, 0f));
+        }
+
+        private static void Hook(PropMesh m)
+        {
+            var path = new Vector3[11];
+            var thick = new float[11];
+            path[0] = new Vector3(0.25f, 0.5f, 0f);
+            path[1] = new Vector3(0.25f, 0.1f, 0f);
+            for (int i = 0; i < 8; i++)
+            {
+                float a = -i / 7f * Mathf.PI;
+                path[i + 2] = new Vector3(Mathf.Cos(a) * 0.25f, Mathf.Sin(a) * 0.27f - 0.2f, 0f);
+            }
+            path[10] = new Vector3(-0.25f, 0f, 0f);
+            for (int i = 0; i < 11; i++) thick[i] = 0.05f;
+            m.Shade = Mid;
+            m.Tube(path, thick, 5, M(0f, 0f, 0f));
+            m.Shade = Lit;
+            m.Prism(V(-0.31f, -0.04f, -0.24f, 0.24f, -0.02f, -0.1f, -0.2f, -0.03f), 0.08f, M(0f, 0f, 0f));
+            m.Shade = Dark;
+            m.Torus(0.1f, 0.035f, 8, 4, M(0.25f, 0.6f, 0f));
+        }
+
+        private static void Scythe(PropMesh m)
+        {
+            m.Shade = Dark;
+            m.Lathe(V(0.035f, -0.7f, 0.03f, 0.55f), 5, M(0.2f, 0f, 0f));
+            m.Box(new Vector3(0.18f, 0.05f, 0.05f), M(0.28f, -0.1f, 0f));
+            m.Shade = Mid;
+            m.Box(new Vector3(0.14f, 0.18f, 0.12f), M(0.2f, 0.5f, 0f));
+            m.Shade = Lit;
+            m.Prism(V(0.2f, 0.6f, -0.1f, 0.64f, -0.36f, 0.56f, -0.56f, 0.38f, -0.68f, 0.1f, -0.48f, 0.28f, -0.28f, 0.38f, -0.06f, 0.42f, 0.2f, 0.42f), 0.05f, M(0f, 0f, 0f));
+        }
+
+        private static void Banner(PropMesh m)
+        {
+            m.Shade = Dark;
+            m.Lathe(V(0.03f, -0.7f, 0.03f, 0.6f), 5, M(-0.35f, 0f, 0f));
+            m.Shade = Lit;
+            m.Lathe(V(0f, 0.58f, 0.065f, 0.65f, 0f, 0.78f), 4, M(-0.35f, 0f, 0f));
+            const int folds = 7;
+            // The flag at t along its length and v up its height; the fly end is cut into a swallowtail.
+            Vector3 At(int i, float v)
+            {
+                float t = (float)i / folds, a = t * 3f * Mathf.PI;
+                float x = t * 0.85f - (i == folds && v == 0f ? 0.2f : 0f);
+                return new Vector3(x - 0.33f, 0.3f + v * 0.24f + Mathf.Sin(a) * 0.035f, Mathf.Sin(a) * 0.09f * Mathf.Min(1f, 2f * t));
+            }
+            for (int i = 0; i < folds; i++)
+            {
+                m.Shade = i % 2 == 0 ? Lit : Mid;
+                m.Quad(At(i, 0f), At(i, 1f), At(i + 1, 1f), At(i + 1, 0f));
+                m.Quad(At(i, -1f), At(i, 0f), At(i + 1, 0f), At(i + 1, -1f));
+            }
+        }
+
+        private static void Mask(PropMesh m)
+        {
+            m.Shade = Lit;
+            m.Prism(V(-0.42f, 0.5f, -0.2f, 0.43f, 0f, 0.41f, 0.2f, 0.43f, 0.42f, 0.5f, 0.42f, 0.05f, 0.33f, -0.28f, 0.14f, -0.5f, -0.14f, -0.5f, -0.33f, -0.28f, -0.42f, 0.05f), 0.08f,
+                M(0f, 0f, 0f), 0.1f);
+            m.Shade = 0.12f;
+            var eye = V(-0.13f, -0.03f, -0.07f, 0.07f, 0.07f, 0.07f, 0.13f, -0.03f, 0f, 0.015f);
+            m.Prism(eye, 0.14f, M(-0.19f, 0.15f, -0.08f, 0f, 0f, 8f));
+            m.Prism(eye, 0.14f, M(0.19f, 0.15f, -0.08f, 0f, 0f, -8f));
+            m.Prism(V(-0.26f, -0.06f, -0.13f, -0.13f, 0.13f, -0.13f, 0.26f, -0.06f, 0.16f, -0.29f, 0f, -0.36f, -0.16f, -0.29f), 0.14f, M(0f, 0f, -0.08f));
+            m.Shade = Mid;
+            m.Prism(V(-0.05f, -0.06f, 0.05f, -0.06f, 0f, 0.14f), 0.1f, M(0f, 0f, -0.14f));
+        }
+
+        private static void Hourglass(PropMesh m)
+        {
+            m.Shade = Mid;
+            m.Lathe(V(0.2f, -0.2f, 0.04f, 0f), 8, M(0f, 0f, 0f));
+            m.Lathe(V(0.2f, 0.2f, 0.24f, 0.4f), 8, M(0f, 0f, 0f));
+            m.Shade = Lit;
+            m.Lathe(V(0.24f, -0.4f, 0.2f, -0.2f), 8, M(0f, 0f, 0f));
+            m.Lathe(V(0.04f, 0f, 0.2f, 0.2f), 8, M(0f, 0f, 0f));
+            m.Shade = Dark;
+            var plate = V(0f, -0.05f, 0.34f, -0.05f, 0.34f, 0.05f, 0f, 0.05f);
+            m.Lathe(plate, 8, M(0f, 0.44f, 0f));
+            m.Lathe(plate, 8, M(0f, -0.44f, 0f));
+            for (int i = 0; i < 4; i++) m.Box(new Vector3(0.045f, 0.8f, 0.045f), M(0f, 0f, 0f, 0f, 20f + i * 90f, 0f) * M(0.29f, 0f, 0f));
+        }
+
+        private static void Bullet(PropMesh m)
+        {
+            m.Shade = Mid;
+            m.Lathe(V(0.15f, -0.36f, 0.15f, 0.12f), 9, M(0f, 0f, 0f));
+            m.Shade = Dark;
+            m.Lathe(V(0f, -0.48f, 0.18f, -0.48f, 0.18f, -0.4f, 0.12f, -0.36f, 0.15f, -0.32f), 9, M(0f, 0f, 0f));
+            m.Shade = Lit;
+            m.Lathe(V(0.13f, 0.12f, 0.12f, 0.26f, 0.075f, 0.42f, 0f, 0.52f), 9, M(0f, 0f, 0f));
+        }
+
+        private static void Snowflake(PropMesh m)
+        {
+            m.Shade = Lit;
+            for (int i = 0; i < 3; i++) m.Box(new Vector3(0.07f, 1f, 0.06f), M(0f, 0f, 0f, 0f, 0f, i * 60f));
+            for (int i = 0; i < 6; i++)
+            {
+                var arm = M(0f, 0f, 0f, 0f, 0f, i * 60f);
+                m.Box(new Vector3(0.055f, 0.22f, 0.05f), arm * M(0.075f, 0.36f, 0f, 0f, 0f, -48f));
+                m.Box(new Vector3(0.055f, 0.22f, 0.05f), arm * M(-0.075f, 0.36f, 0f, 0f, 0f, 48f));
+            }
+            m.Shade = Mid;
+            m.Prism(Ellipse(6, 0.13f, 0.13f), 0.08f, M(0f, 0f, 0f), 0.03f);
+        }
+
+        private static void Book(PropMesh m)
+        {
+            var page = V(0f, -0.3f, 0.14f, -0.24f, 0.34f, -0.24f, 0.5f, -0.3f, 0.5f, 0.3f, 0.34f, 0.36f, 0.14f, 0.36f, 0f, 0.3f);
+            for (int side = 0; side < 2; side++)
+            {
+                // The right page, then the same turned over the spine.
+                var half = M(0f, 0f, 0f, 0f, side == 0 ? -20f : 200f, 0f);
+                float front = side == 0 ? -1f : 1f;
+                m.Shade = Dark;
+                m.Box(new Vector3(0.56f, 0.72f, 0.04f), half * M(0.28f, 0f, -0.05f * front));
+                m.Shade = Lit;
+                m.Prism(page, 0.08f, half);
+                m.Shade = Dark;
+                for (int i = 0; i < 3; i++) m.Box(new Vector3(0.3f, 0.035f, 0.02f), half * M(0.25f, 0.18f - i * 0.13f, 0.045f * front));
+            }
+        }
+
+        private static void Wing(PropMesh m)
+        {
+            var plume = V(0f, -0.07f, 0.6f, -0.13f, 0.9f, -0.09f, 1f, 0.02f, 0.7f, 0.11f, 0f, 0.07f);
+            // Long flight feathers fan from the wing's tip back to its root, short coverts lie over them.
+            for (int i = 0; i < 6; i++)
+            {
+                float t = i / 5f;
+                m.Shade = i % 2 == 0 ? Lit : Mid;
+                m.Prism(plume, 0.025f, M(Mathf.Lerp(-0.12f, -0.4f, t), Mathf.Lerp(0.3f, -0.22f, t), 0.012f * i, 0f, 0f, Mathf.Lerp(52f, -38f, t), Mathf.Lerp(0.85f, 0.42f, t), 1f, 1f));
+            }
+            for (int i = 0; i < 4; i++)
+            {
+                float t = i / 3f;
+                m.Shade = i % 2 == 0 ? Mid : Lit;
+                m.Prism(plume, 0.025f, M(Mathf.Lerp(-0.14f, -0.4f, t), Mathf.Lerp(0.28f, -0.14f, t), -0.03f, 0f, 0f, Mathf.Lerp(40f, -25f, t), Mathf.Lerp(0.42f, 0.28f, t), 1f, 1f));
+            }
+            m.Shade = Dark;
+            m.Tube(new[] { new Vector3(-0.44f, -0.34f, -0.03f), new Vector3(-0.42f, 0f, -0.03f), new Vector3(-0.28f, 0.26f, -0.03f), new Vector3(-0.02f, 0.46f, -0.03f) },
+                new[] { 0.06f, 0.08f, 0.075f, 0f }, 5, M(0f, 0f, 0f));
+        }
+
+        private static void Paw(PropMesh m)
+        {
+            m.Shade = Mid;
+            m.Prism(V(0f, 0.12f, 0.15f, 0.06f, 0.27f, -0.12f, 0.31f, -0.28f, 0.2f, -0.38f, 0f, -0.33f, -0.2f, -0.38f, -0.31f, -0.28f, -0.27f, -0.12f, -0.15f, 0.06f), 0.06f,
+                M(0f, 0f, 0f), 0.06f);
+            m.Shade = Lit;
+            var toe = Ellipse(8, 0.1f, 0.145f);
+            m.Prism(toe, 0.06f, M(-0.37f, 0.1f, 0f, 0f, 0f, 24f), 0.05f);
+            m.Prism(toe, 0.06f, M(-0.14f, 0.31f, 0f, 0f, 0f, 7f), 0.05f);
+            m.Prism(toe, 0.06f, M(0.14f, 0.31f, 0f, 0f, 0f, -7f), 0.05f);
+            m.Prism(toe, 0.06f, M(0.37f, 0.1f, 0f, 0f, 0f, -24f), 0.05f);
+        }
+
+        private static void Card(PropMesh m)
+        {
+            m.Shade = Lit;
+            m.Prism(V(-0.3f, -0.5f, 0.3f, -0.5f, 0.35f, -0.45f, 0.35f, 0.45f, 0.3f, 0.5f, -0.3f, 0.5f, -0.35f, 0.45f, -0.35f, -0.45f), 0.03f, M(0f, 0f, 0f));
+            m.Shade = 0.2f;
+            m.Prism(HeartOutline(14), 0.05f, M(0f, 0.03f, 0f, 0f, 0f, 180f, 0.4f, 0.42f, 1f));
+            m.Prism(V(-0.08f, -0.22f, 0.08f, -0.22f, 0f, 0f), 0.05f, M(0f, 0f, 0f));
+            var pip = V(0f, 0.07f, 0.05f, 0f, 0f, -0.07f, -0.05f, 0f);
+            m.Prism(pip, 0.05f, M(-0.25f, 0.38f, 0f));
+            m.Prism(pip, 0.05f, M(0.25f, -0.38f, 0f));
+        }
+
         /// <summary>A flat-shaded mesh in progress: every triangle has its own three vertices, so each face reads as a facet.</summary>
         private sealed class PropMesh
         {
@@ -523,6 +939,34 @@ namespace Convergence.App
                 {
                     int i2 = (i + 1) % segments, j2 = (j + 1) % tube;
                     Quad(g[i, j], g[i2, j], g[i2, j2], g[i, j2]);
+                }
+            }
+
+            /// <summary>A tube of <paramref name="sides"/> sides along <paramref name="path"/>, <paramref name="radius"/> thick at
+            /// each point; a radius of 0 ends it in a point. The ends are otherwise open.</summary>
+            public void Tube(IList<Vector3> path, IList<float> radius, int sides, Matrix4x4 m)
+            {
+                int n = path.Count;
+                var g = new Vector3[n, sides];
+                var normal = Vector3.zero;
+                for (int i = 0; i < n; i++)
+                {
+                    var along = (path[Mathf.Min(i + 1, n - 1)] - path[Mathf.Max(i - 1, 0)]).normalized;
+                    if (i == 0) normal = Vector3.Cross(along, Mathf.Abs(along.z) < 0.9f ? Vector3.forward : Vector3.up);
+                    normal = (normal - along * Vector3.Dot(normal, along)).normalized;
+                    var side = Vector3.Cross(along, normal);
+                    for (int j = 0; j < sides; j++)
+                    {
+                        float a = 2f * Mathf.PI * j / sides;
+                        g[i, j] = m.MultiplyPoint3x4(path[i] + (normal * Mathf.Cos(a) + side * Mathf.Sin(a)) * radius[i]);
+                    }
+                }
+                for (int i = 0; i < n - 1; i++)
+                for (int j = 0; j < sides; j++)
+                {
+                    int k = (j + 1) % sides;
+                    if (radius[i + 1] <= 0f) Tri(g[i, j], g[i, k], g[i + 1, 0]);
+                    else Quad(g[i, j], g[i, k], g[i + 1, k], g[i + 1, j]);
                 }
             }
 

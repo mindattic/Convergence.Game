@@ -7,7 +7,7 @@ namespace Convergence.App.Dev
 {
     /// <summary>
     /// GG-T3690 (docs/FEEL_LAB.md "Prop Lab"): <c>lab:prop</c>. Every <see cref="CastProps"/> prop spins on its own tile of a
-    /// 5 x 5 grid, rendered by a small 3D rig far off on <see cref="CastCinematic.Layer"/> into a texture over the board. A tap
+    /// square grid, rendered by a small 3D rig far off on <see cref="CastCinematic.Layer"/> into a texture over the board. A tap
     /// on a tile picks that prop; one button per <see cref="PropMove"/> plays the motion with the picked prop on a tilted
     /// stage, over and over, so the <c>prop.*</c> dials can be turned while it plays; Grid goes back. Dev text, English only,
     /// never shipped.
@@ -20,7 +20,8 @@ namespace Convergence.App.Dev
         public override int Cols => Grid;
         public override int Rows => Grid;
 
-        private const int Grid = 5;
+        /// <summary>Tiles along the grid's side: the smallest square that holds every prop.</summary>
+        private static int Grid => Mathf.CeilToInt(Mathf.Sqrt(CastProps.Ids.Count));
         private const float Fov = 30f, ViewPixels = 640f, Pause = 0.45f;
         private static readonly Vector3 Origin = new Vector3(-30000f, 20000f, 0f);
         private static readonly Color[] Tints =
