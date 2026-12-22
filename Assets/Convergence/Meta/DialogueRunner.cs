@@ -76,7 +76,7 @@ namespace Convergence.Meta
             foreach (var e in def.AllEffects().Where(e => e?.Type == DialogueEffectType.JoinHero))
             {
                 if (recruits.ContainsKey(e)) continue;
-                var pick = Summon.StoryPick(c, s, e.Id, e.Role, promised);
+                var pick = Summon.StoryPick(c, s, e.Id, e.Role, promised, e.Else);
                 recruits[e] = pick;
                 if (pick != null) promised.Add(pick);
             }
@@ -370,7 +370,7 @@ namespace Convergence.Meta
                     s.Flags.Add(CampUnlocks.StationFlagPrefix + e.Id); // GG-T2741: the station opens on this beat
                     return $"{CampUnlocks.StationName(c, e.Id)} opens at Camp!";
                 case DialogueEffectType.JoinHero:
-                    return JoinStoryHero(c, s, Summon.StoryPick(c, s, e.Id, e.Role));
+                    return JoinStoryHero(c, s, Summon.StoryPick(c, s, e.Id, e.Role, second: e.Else));
                 case DialogueEffectType.StartQuest:
                 {
                     var r = Quests.Start(c, s, e.Id);
@@ -443,7 +443,9 @@ namespace Convergence.Meta
 
         /// <summary>A story recruit joins (GG-T118): free, at the roster's average experience, into the party if
         /// there's room (else the reserve) — exactly like a Summon Circle recruit.</summary>
-        private static string JoinStoryHero(ContentDb c, SaveData s, string classId)
+        /// <summary>The story brings <paramref name="classId"/>: the line to toast, or null when already owned. GG-T3724: the
+        /// prologue's own joins come this way too.</summary>
+        public static string JoinStoryHero(ContentDb c, SaveData s, string classId)
         {
             if (classId == null || c.TryClass(classId) == null || s.Hero(classId) != null) return null;
             Summon.Join(c, s, classId, JoinRoute.StoryRecruit);
@@ -462,6 +464,32 @@ namespace Convergence.Meta
         /// Mode saves never get story (GG-T93: bot-only).</summary>
         public static DialogueDef PendingBeat(ContentDb c, SaveData s, string stageId) =>
             s == null || s.TestMode ? null : NextBeat(c, s, stageId);
+
+        /// <summary>GG-T3724: a save that starts at <paramref name="stageId"/> (a storyline chapter's preset) has the story
+        /// before it behind it: the Founding and the prologue, every region begun up to its own, every stage cleared before it,
+        /// its own opening scene (the chapter's card tells that) and each interlude of the party's level count as told.</summary>
+        public static void MarkStoryTold(ContentDb c, SaveData s, string stageId)
+        {
+            var stages = c.CampaignStages();
+            int Stage(string id) => stages.FindIndex(x => IdMatch.Same(x.Id, id));
+            int Region(string id) => c.Campaign.Themes.FindIndex(t => t != null && IdMatch.Same(t.Id, id));
+            int at = Stage(stageId), region = c.ThemeOf(stageId) is ThemeDef here ? Region(here.Id) : -1;
+            int level = s.Roster.Select(Progression.Level).DefaultIfEmpty(1).Max();
+            bool Told(DialogueTrigger t)
+            {
+                switch (t?.Kind)
+                {
+                    case DialogueTriggerKind.Founding:
+                    case DialogueTriggerKind.Prologue: return true;
+                    case DialogueTriggerKind.ThemeStart: return Region(t.Id) is int r && r >= 0 && r <= region;
+                    case DialogueTriggerKind.StageStart: return Stage(t.Id) is int i && i >= 0 && i <= at;
+                    case DialogueTriggerKind.StageCleared: return Stage(t.Id) is int j && j >= 0 && j < at;
+                    case DialogueTriggerKind.LevelReached: return t.Level <= level;
+                    default: return false;
+                }
+            }
+            foreach (var d in c.DialogueOrder) if (Told(d.Trigger)) s.SeenDialogues.Add(d.Id);
+        }
 
         /// <summary>For the bots (balance sims and Test Mode, which never show story): plays every story beat that's
         /// pending before <paramref name="stageId"/> headlessly (first choice each time) so story recruits still

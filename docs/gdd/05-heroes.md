@@ -151,8 +151,9 @@ Worked example, Alchemist at level 5. Base WIS 39, growth 2.7, level 5 milestone
 
 A hero learns its four actives in the order they appear in `Abilities`, at levels **1, 3, 6 and 11**
 (`Progression.ActiveUnlockLevels`). No skill points are spent. A hero who joins late knows every active its level has
-reached. A newly learned active goes into its `DefaultLoadout` slot if empty, else the first empty slot, else it waits
-off the bar. Kit actives ignore the ability's stat requirements.
+reached. A newly learned active goes into its `DefaultLoadout` slot if empty, else the first empty slot. With four full
+slots it waits off the bar and the level-up screen offers it in exchange for any one of them, or to keep the loadout as
+it is. Nothing leaves the bar unasked: the potion may be the entry a player leans on most. Kit actives ignore the ability's stat requirements.
 
 The battle row is five buttons. Buttons 1 to 4 are the loadout (`Progression.MaxBarSlots` = 4). All four are open
 from the start. Button 5 is Focus/Guard ([chapter 4](04-battle-actions.md)).
@@ -160,13 +161,14 @@ from the start. Button 5 is Focus/Guard ([chapter 4](04-battle-actions.md)).
 - A slot holds a known ability or a consumable item stack. An item therefore costs an ability slot.
 - Each item slot takes one owned stack into battle and is used until the stack is gone.
 - The same entry cannot sit in two slots. Assigning it again moves it.
-- The default is three actives and an X-Potion, so the 4th active is the first swap a player makes.
+- The default is three actives and an X-Potion, so the 4th active is the first swap a player is offered.
 
 One early lesson teaches one roster active ahead of its level, free (`Training`); the prologue's is the Barbarian's
 `sunder`.
 
-Tomes teach an ability to a hero allowed to learn it. Most teach a passive or reactive. `tome_bolt` teaches the
-Operative's `bolt`, the one way an active reaches a second hero.
+Tomes teach an ability to a hero allowed to learn it (`LearnableBy`). Most teach a passive or reactive. No active sits on
+two heroes, with one story exception: `bolt` is the Operative's, and the prologue's `tome_bolt` teaches it to the Red
+Mage and nobody else, because the Sleeping Stone opens to Lightning and she is with every party that reaches it.
 
 Casting costs, recharge and the limit of 6 casts per hero per battle are in [chapter 4](04-battle-actions.md).
 
@@ -225,7 +227,11 @@ Tinkerer 3%, the Cleric and Red Mage duo 7.5%. They count against the charge cap
 
 The party holds 6 (`Progression.MaxPartySize`). Extra heroes wait in reserve. At least one hero stays in the party.
 
-A new game has the player pick any 3 heroes from all 70. The default party, used when nothing is picked, is Knight,
+A new game has the player pick any 3 party heroes (`Summon.IsPartyHero`). Three classes are not offered: the Alchemist
+(a caravan keeper), the Monster Tamer while Taming is off, and the Red Mage, whom the prologue frees into every party.
+Any three can finish the prologue: if the Barbarian was not picked, the Barbarian joins at the ford camp, since only
+`sunder` takes the Collector's plate. Played or skipped, the prologue leaves the same party: the three picked, the
+Barbarian and the Red Mage. The default party, used when nothing is picked, is Knight,
 Barbarian and Cleric. It starts with 200 gold. The demo's chapters set their own party
 (`storylines/cdos-demo.json`).
 
@@ -233,7 +239,7 @@ A hero who joins arrives trained to its level and asks for a female or male look
 
 | Route         | Who                                                                                                              | How it works                                                                                                                | Arrives at          |
 |---------------|------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|---------------------|
-| Story         | Red Mage, Engineer, Sage and one Tank                                                                            | Dialogue beats after `greenvalley-01` (Mage) and at the start of the desert (Support), cave (Tank) and city ruins (Healer). | Roster's average XP |
+| Story         | Red Mage (prologue), a Mage, Engineer, Sage and one Tank                                                                            | Dialogue beats after `greenvalley-01` (Mage) and at the start of the desert (Support), cave (Tank) and city ruins (Healer). | Roster's average XP |
 | Wanderer      | 40 classes, plus unowned default-party heroes                                                                    | 25% per campaign stage, then earn Rapport and win.                                                                          | Battle level        |
 | Request       | Druid Brawler, Sword Master                                                                                      | A fixed meeting. Return with the item asked for.                                                                            | Battle level        |
 | Stage guest   | Dervish (`desert-02`), Drifter (`swamp-02`), Lancer (`cave-02`), Machinist (`cityruins-01`), Ripper (`bloom-01`) | Fights with you; joins if standing at victory. A fallen guest is offered again.                                             | Battle level        |
@@ -242,9 +248,10 @@ A hero who joins arrives trained to its level and asks for a female or male look
 | Mercenary     | Courier, Doctor, Myrmidon, Prize Fighter, Raider, Ritualist                                                      | Hire for 3, 5 or 10 battles.                                                                                                | Roster's average XP |
 | Other         | Sellsword, Lancer                                                                                                | Merchant talk, 300 gold; quest `q_forge_frost`.                                                                             | Roster's average XP |
 
-**Story picks.** A beat names a hero. If you already own it, the first free hero of the beat's role joins, by name,
-skipping Summon Circle and guest classes. With the default party the cave beat names the Knight, who is owned, so the
-Dark Templar joins.
+**Story picks.** A beat names a hero and, for when that one is owned, a second who fits the same lines (`Else`). If both
+are owned, the first free hero of the beat's role joins, by name, skipping Summon Circle, guest and keeper classes. The
+Tithe Moors beat brings the Hexer, a Fen-dark witch, since the Red Mage already came at the bridge. The cave beat brings
+the Knight, or the Paladin, another hold oath-keeper, when the Knight is owned.
 
 **Wanderers.** No wanderer appears on a stage that still holds an unwon guest or recruit. The pool is the unowned
 wanderers whose faction roams the region (`factions.json`), or the whole pool once the locals are owned. The wanderer
@@ -269,8 +276,8 @@ real-money purchase is switched on (`Features.Monetized` false). Banner detail i
 - With 1 battle left they offer to renew. Loyalty is 10% per renewal, at most 30%.
 - When the contract ends the hero leaves, the gear returns to the bag and a benched hero fills the seat.
 
-**Switched off.** Taming is off (`Features.Taming` false): the Monster Tamer is not sold for gold (a banner can
-still give it) and monsters do not join. Permadeath is off.
+**Switched off.** Taming is off (`Features.Taming` false): the Monster Tamer is not offered anywhere (party pick,
+Summon Circle, banners; its Featured banner leaves the rotation) and monsters do not join. Permadeath is off.
 
 ## Trust and cohesion
 

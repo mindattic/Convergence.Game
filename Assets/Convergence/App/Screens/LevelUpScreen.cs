@@ -15,7 +15,8 @@ namespace Convergence.App
     /// Tween.SlamIn's reveal and CutIns.ChargeAnim's tween-driven bar-fill idiom.
     /// Only ever reached via <see cref="PostBattleScreen.RouteFrom"/>, which skips it entirely when
     /// nobody leveled up. A
-    /// roster ability the new level unlocked is named after the stats (GG-T3521).
+    /// roster ability the new level unlocked is named after the stats (GG-T3521); one that found the four slots full is then
+    /// offered in exchange for one of them (GG-T3724), and the bar never changes unasked.
     /// </summary>
     public sealed class LevelUpScreen : GameScreen, ICodexNoticeHost
     {
@@ -29,6 +30,11 @@ namespace Convergence.App
         private readonly List<Coroutine> reveals = new List<Coroutine>();
         private VisualElement portraitRow, xpBar, statColumn;
         private Label levelLabel;
+        private Button skipButton;
+        /// <summary>The ability whose swap is on offer, or null during the fanfare.</summary>
+        private string offer;
+        /// <summary>This hero's offers already answered.</summary>
+        private readonly HashSet<string> answered = new HashSet<string>();
         private bool skipHandlerBound;
         /// <summary>Set once the router pops this screen. The fanfare coroutine runs on GameApp, not on this screen, so
         /// without this it played on after a ResetTo (the harness's randombattle calls one mid-fanfare): it rebuilt a
@@ -114,10 +120,12 @@ namespace Convergence.App
             // or each additional hero stacks another handler and a single tap fires Skip() that many times.
             // A tap on the Skip button's own ClickEvent also bubbles up to root — without the Button filter one
             // tap on "Skip ›" ran Skip() twice and jumped past the next hero's fanfare too (GG-T70).
-            if (!skipHandlerBound) { root.RegisterCallback<ClickEvent>(e => { if (!(e.target is Button)) Skip(); }); skipHandlerBound = true; }
+            if (!skipHandlerBound) { root.RegisterCallback<ClickEvent>(e => { if (offer == null && !(e.target is Button)) Skip(); }); skipHandlerBound = true; }
             // The standard footer (as PostBattleScreen's): Skip, the primary.
             var footer = Ui.Footer(col, "levelup-footer");
-            FooterButton(UiText.Get("common/skip"), RowKind.Enter, Skip, true, footer).name = "levelup-skip";
+            skipButton = FooterButton(UiText.Get("common/skip"), RowKind.Enter, Skip, true, footer);
+            skipButton.name = "levelup-skip";
+            offer = null; // a rebuild replays the fanfare, then asks again
             Ui.El("", col).style.height = Kit.Gap;
 
             // A rebuild mid-fanfare (a resize) restarts this hero's fanfare: stop the one already playing, or two ran at
@@ -168,12 +176,61 @@ namespace Convergence.App
             if (hidden) return;
             if (running != null) App.StopCoroutine(running);
             running = null;
+            foreach (var co in reveals) if (co != null) App.StopCoroutine(co);
+            reveals.Clear();
+            if (offer != null) answered.Add(offer);
             Advance();
+        }
+
+        /// <summary>The next ability this level-up brought that the full bar left out, or null. Bots and demos aren't asked.</summary>
+        private string NextOffer()
+        {
+            var (classId, from, to) = report.LevelUps[index];
+            var hero = App.Save?.Hero(classId);
+            if (hero == null || Coach.Suppressed) return null;
+            return Progression.UnlockedBetween(App.Content, App.Content.Class(classId), from, to)
+                .Find(id => hero.Known.Contains(id) && !hero.Bar.Contains(id) && !answered.Contains(id));
+        }
+
+        /// <summary>GG-T3724: the new ability and the four slots; tapping one swaps it in, the footer keeps the loadout.</summary>
+        private void ShowOffer(string id)
+        {
+            offer = id;
+            var c = App.Content;
+            var (classId, _, to) = report.LevelUps[index];
+            var hero = App.Save.Hero(classId);
+            var ability = c.TryAbility(id);
+            portraitRow.style.opacity = 1f; // a Skip can land here mid-slam
+            portraitRow.style.scale = new Scale(Vector2.one);
+            portraitRow.style.rotate = new Rotate(0f);
+            levelLabel.text = UiText.Get("common/level", ("n", to));
+            Ui.SetProgress(xpBar, Mathf.Clamp01((hero.TotalXp - Formulas.TotalXpForLevel(to)) / (float)Formulas.XpToNext(to)));
+            statColumn.Clear();
+            Ui.Margin(Ui.Para(UiText.Get("levelup/unlocked", ("name", ability.Name)), statColumn, "gold"), top: Space.S16);
+            GlossaryText.Create(ability.Description ?? "", "kit-text dim", statColumn).style.whiteSpace = WhiteSpace.Normal;
+            Ui.Margin(Ui.Para(UiText.Get("levelup/swap-ask"), statColumn), top: Space.S16);
+            for (int i = 0; i < hero.Bar.Count && i < Progression.MaxBarSlots; i++)
+            {
+                int slot = i;
+                string entry = hero.Bar[slot];
+                if (entry == null) continue;
+                bool item = entry.StartsWith("item:", System.StringComparison.Ordinal);
+                string name = (item ? c.TryItem(entry.Substring(5))?.Name : c.TryAbility(entry)?.Name) ?? entry;
+                RowIcon.IconButton(UiText.Get("levelup/swap-for", ("name", name)), item ? RowKind.Item : RowKind.Ability, () =>
+                {
+                    if (hidden || leaving || offer != id) return;
+                    if (Abilities.Assign(c, App.Save, hero, slot, id).Ok) { App.Audio.Sfx("ui.buy"); App.Persist(); }
+                    Skip();
+                }, null, statColumn).name = "levelup-swap-" + slot;
+            }
+            skipButton.Q<Label>().text = UiText.Get("levelup/swap-keep");
         }
 
         private void Advance()
         {
             if (hidden || leaving) return;
+            if (NextOffer() is string ask) { ShowOffer(ask); return; }
+            answered.Clear();
             index++;
             if (index >= report.LevelUps.Count) { leaving = true; App.Router.Replace(new PostBattleScreen(report, stageId)); return; }
             Refresh();

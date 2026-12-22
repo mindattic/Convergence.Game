@@ -89,7 +89,7 @@ def _words(s: str, where: str) -> list:
 
 
 def parse_op(s: str, kinds: set, where: str) -> dict:
-    """`Type [Id] [Other] [Amount] [role=Role]` as a DialogueCondition / DialogueEffect dict."""
+    """`Type [Id] [Other] [Amount] [role=Role] [else=hero]` as a DialogueCondition / DialogueEffect dict."""
     w = _words(s, where)
     if not w or w[0] not in kinds:
         raise TreeError(f"{where}: unknown {w[0] if w else '(empty)'!r}")
@@ -97,6 +97,8 @@ def parse_op(s: str, kinds: set, where: str) -> dict:
     for x in w[1:]:
         if x.startswith("role="):
             op["Role"] = x[5:]
+        elif x.startswith("else="):
+            op["Else"] = x[5:]
         elif re.fullmatch(r"[+-]?\d+", x):
             op["Amount"] = int(x)
         else:
@@ -210,7 +212,7 @@ def parse(text: str, path: str = "<tree>") -> dict:
 
 def clean(d: dict) -> dict:
     """The entry in dialogues.json's own key order, without empty or default fields."""
-    def op(o, order=("Type", "Id", "Other", "Amount", "Role")):
+    def op(o, order=("Type", "Id", "Else", "Other", "Amount", "Role")):
         return {k: o[k] for k in order if o.get(k) not in (None, "")}
 
     out = {"Id": d["Id"], "Title": d.get("Title") or d["Id"], "Trigger": op(d["Trigger"], ("Kind", "Id", "Other", "Level"))}
@@ -578,6 +580,8 @@ def _op_text(o: dict) -> str:
         w.append(str(o["Amount"]))
     if o.get("Role"):
         w.append("role=" + o["Role"])
+    if o.get("Else"):
+        w.append("else=" + o["Else"])
     return " ".join(shlex.quote(x) if " " in x else x for x in w)
 
 

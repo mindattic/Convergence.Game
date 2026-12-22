@@ -184,6 +184,8 @@ namespace Convergence.Meta
         private static BattleReport CommitBattle(ContentDb c, SaveData s, BattleState battle)
         {
             if (Drills.IsDrill(battle.Stage)) return Drills.Commit(c, s, battle);
+            // GG-T3724 (DEMO.md 4): a Prologue chapter fought and not won costs nothing and pays nothing; the save stays as it set out.
+            if (battle.Phase != BattlePhase.Victory && Storylines.HasPreset(c, s.StorylineId, s.ChapterId)) return BattleReport.From(battle);
             // Gold paid to a recruitable mid-battle (GG-T132) left the purse at that moment, whatever the outcome.
             if (battle.Results.CoinsSpent > 0)
             {

@@ -12,8 +12,8 @@ namespace Convergence.App
 {
     /// <summary>
     /// Fighting-game-style roster pick (owner request: "a grid at the bottom, select a tile, the full
-    /// artwork appears on top, lock in that character"). Every hero class is open here regardless of
-    /// normal unlocks; <see cref="PartySize"/> picks build the small starting party — the rest of the six join
+    /// artwork appears on top, lock in that character"). Every party hero is open here regardless of
+    /// normal unlocks (<see cref="Offered"/>); <see cref="PartySize"/> picks build the small starting party — the rest of the six join
     /// at story beats (GG-T118). <c>-demo</c> drives the same screen by tapping random tiles instead of a
     /// human, so each attract-mode run shows a different squad.
     /// </summary>
@@ -44,6 +44,11 @@ namespace Convergence.App
 
         /// <summary>The -demo picker: one per screen (a resize rebuild must not start a second one), stopped on hide.</summary>
         private Coroutine autoRoutine;
+
+        /// <summary>GG-T3724: the heroes on offer: real party heroes (<see cref="Summon.IsPartyHero"/>), without the one the
+        /// prologue brings to every party.</summary>
+        private static IEnumerable<ClassDef> Offered =>
+            App.Content.Classes.Values.Where(d => Summon.IsPartyHero(d) && !StoryBeats.PrologueFrees(App.Content, d.Id));
 
         public CharacterSelectScreen(Action<List<string>> onDone, bool auto = false)
         {
@@ -98,7 +103,7 @@ namespace Convergence.App
             grid.style.flexDirection = FlexDirection.Row;
             grid.style.flexWrap = Wrap.Wrap;
             grid.style.justifyContent = Justify.Center;
-            foreach (var def in App.Content.Classes.Values.Where(d => d.Team == Team.Hero && !d.IsCut).OrderBy(d => d.Name))
+            foreach (var def in Offered.OrderBy(d => d.Name))
             {
                 var id = def.Id;
                 var t = Ui.Thumb(id, grid, Size.Cell, thumbOnly: true); // GG-T1210: 100+ cards, baked thumbs only
@@ -143,7 +148,7 @@ namespace Convergence.App
             while (!finishing && locked.Count < PartySize)
             {
                 yield return Tween.Wait(Timing.Emphasis);
-                var pool = App.Content.Classes.Values.Where(d => d.Team == Team.Hero && !d.IsCut && !locked.Contains(d.Id)).ToList();
+                var pool = Offered.Where(d => !locked.Contains(d.Id)).ToList();
                 if (pool.Count == 0) yield break;
                 Pick(pool[rng.Next(pool.Count)].Id);
                 yield return Tween.Wait(Timing.Dramatic);

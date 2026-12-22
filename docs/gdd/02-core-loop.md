@@ -192,7 +192,8 @@ The rule: **a loss costs that fight, not what came before it.**
 - A defeat locks nothing again and does not send the party back to a camp. **Retry** fights the stage again at once.
 - No dead end: retreating needs no item, the Life floor holds without a Camp Kit, and any cleared stage can be replayed
   for XP and materials.
-- **Prologue:** a lost battle costs nothing. The chapter is retried with the party as its preset gave it.
+- **Prologue product:** a battle not won costs nothing and pays nothing: no true wound, no item use, no Life lost. The
+  chapter is retried with the party as it set out.
 
 ## Pacing targets
 

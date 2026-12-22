@@ -113,8 +113,13 @@ namespace Convergence.Meta
             return k < 0 ? 0 : ActiveUnlockLevels[Math.Min(k, ActiveUnlockLevels.Length - 1)];
         }
 
+        /// <summary>GG-T3724: the roster actives a climb from level <paramref name="from"/> to <paramref name="to"/> brings, in order.</summary>
+        public static List<string> UnlockedBetween(ContentDb c, ClassDef def, int from, int to) =>
+            RosterActives(c, def).Where(id => UnlockLevel(c, def, id) is int at && at > from && at <= to).ToList();
+
         /// <summary>GG-T3520: the hero learns every roster active its level has reached (<see cref="ActiveUnlockLevels"/>) and
-        /// slots each new one into its default loadout slot when that slot is empty, else the first empty slot. Returns the
+        /// slots each new one into its default loadout slot when that slot is empty, else the first empty slot. With
+        /// no slot free it waits off the bar and nothing is dropped: the level-up screen offers the swap (GG-T3724). Returns the
         /// ids it learned. A tamed monster has no roster (GG-T303).</summary>
         public static List<string> LearnRoster(ContentDb c, HeroSave h)
         {

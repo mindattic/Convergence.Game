@@ -342,7 +342,8 @@ namespace Convergence.Meta
                     h.Bar ??= new List<string>();
                     foreach (var id in h.Bar)
                         if (id != null && roster.Contains(id) && !h.Known.Contains(id)) h.Known.Add(id);
-                    int forgot = h.Known.RemoveAll(id => Progression.IsActive(c.TryAbility(id)) && !roster.Contains(id));
+                    int forgot = h.Known.RemoveAll(id => Progression.IsActive(c.TryAbility(id)) && !roster.Contains(id)
+                        && !(c.TryAbility(id).Kind == AbilityKind.Spell && RewardCatalog.AllowedFor(c.TryAbility(id), def))); // GG-T3724: the Red Mage keeps the Tome's Bolt
                     if (h.Bar.Count > Progression.MaxBarSlots)
                     {
                         var moves = h.Bar.Where(e => !string.IsNullOrEmpty(e) && !e.StartsWith("item:", StringComparison.Ordinal)).Distinct()

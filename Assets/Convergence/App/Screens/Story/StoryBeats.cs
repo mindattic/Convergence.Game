@@ -290,13 +290,19 @@ namespace Convergence.App
 
         public static bool HasPrologue(ContentDb c) => c?.Campaign?.Prologue != null && c.Campaign.Prologue.Count > 0;
 
+        /// <summary>GG-T3724: <paramref name="classId"/> is the Red Mage and this game's prologue frees her: she joins every party
+        /// at the toll bridge, so the party pick leaves her out.</summary>
+        public static bool PrologueFrees(ContentDb c, string classId) =>
+            HasPrologue(c) && string.Equals(classId, BoltHero, StringComparison.OrdinalIgnoreCase);
+
         /// <summary>GG-T2383: the save is in one of the prologue's steps.</summary>
         public static bool InPrologue(ContentDb c, SaveData s) =>
             HasPrologue(c) && s?.Onboarding != null && Array.IndexOf(PrologueSteps, s.Onboarding.Step) >= 0;
 
         /// <summary>GG-T2383: Start Campaign's Skip, or Skip tutorial during a prologue step: the prologue's outcome without
-        /// playing it. The Red Mage joins, the Barbarian knows Sunder and the Red Mage Bolt, two Healing Potions are in the
-        /// bag and on a bar, the Medic Wagon is granted, every prologue battle is cleared, the onboarding is done and (GG-T2887)
+        /// playing it. GG-T3724: the same party and items a played one leaves, from any three heroes: each battle not yet won pays
+        /// its sure drops and XP (<see cref="Drills.PaySkipped"/>), the Barbarian and the Red Mage join and know Sunder and
+        /// Bolt, the Collector's chest is opened, the Merchant's Healing Potion is on a bar, the Medic Wagon is granted, every prologue battle is cleared, the onboarding is done and (GG-T2887)
         /// every prologue stop on greenvalley's road is passed, its waystone woken and the party standing there, past them
         /// (<see cref="RegionRoad.SkipPrologue"/>); Camp opens, camped. First-time lessons stay on.</summary>
         public static GameScreen SkipPrologue()
@@ -305,25 +311,23 @@ namespace Convergence.App
             var c = app.Content;
             var s = app.Save;
             CampUnlocks.Wake(c, s);
-            if (s.Hero(BoltHero) == null && Summon.StoryPick(c, s, BoltHero, "Mage") is string mage)
-                Summon.Join(c, s, mage, JoinRoute.StoryRecruit);
-            GrantSunder(c, s);
-            var h = s.Hero(BoltHero);
-            if (h != null && !h.Known.Contains(BoltSkill) && c.TryItem(BoltTome) != null)
-            {
-                s.AddItem(BoltTome, 1);
-                if (!Tomes.Teach(c, s, BoltTome, BoltHero).Ok) s.AddItem(BoltTome, -1);
-            }
-            BarBolt(c, s);
-            if (c.TryItem(CampCoach.PotionId) != null)
-            {
-                s.AddItem(CampCoach.PotionId, 2);
-                if (CampCoach.PotionPlan(s) is (HeroSave carrier, int slot)) Abilities.Assign(c, s, carrier, slot, "item:" + CampCoach.PotionId);
-            }
-            CaravanUpgrades.Grant(s, CaravanUpgrades.MedicWagon);
+            GivePotion(c, s);
             s.ClearedDrills ??= new HashSet<string>();
-            foreach (var id in c.Campaign?.Prologue ?? new List<string>())
-                if (id != null) s.ClearedDrills.Add(id);
+            var battles = c.Campaign?.Prologue ?? new List<string>();
+            for (int i = 0; i < battles.Count; i++)
+            {
+                if (i == RematchBattle)
+                {
+                    DialogueRunner.JoinStoryHero(c, s, Training.LearnHero);
+                    GrantSunder(c, s);
+                }
+                Drills.PaySkipped(c, s, c.TryStage(battles[i]));
+                if (battles[i] != null) s.ClearedDrills.Add(battles[i]);
+                if (i == RematchBattle) DialogueRunner.JoinStoryHero(c, s, BoltHero);
+            }
+            TakeTome(c, s);
+            ReadBolt(c, s);
+            CaravanUpgrades.Grant(s, CaravanUpgrades.MedicWagon);
             Onboarding.Finish(s);
             RegionRoad.SkipPrologue(c, s);
             TravelRules.MakeCamp(s);
@@ -354,7 +358,7 @@ namespace Convergence.App
                 // GG-T2886: the step happens at its stops on greenvalley's road: the road opens at the next one, and walking
                 // onto it plays it (PrologueStop); standing on it already (a resume, a lost fight) plays it straight away.
                 string stop = stops.FirstOrDefault(k => !RegionRoad.ProloguePassed(app.Save, k));
-                if (stop == null) return next();
+                if (stop == null) return step == OnboardingStep.Rematch ? AfterRematch(next) : next();
                 return string.Equals(RegionRoad.State(app.Save, RegionRoad.PrologueRegion).At, stop, StringComparison.OrdinalIgnoreCase)
                     ? PlayStop(i, stop) : new RegionTravelScreen(RegionRoad.PrologueRegion, stop);
             }
@@ -374,12 +378,15 @@ namespace Convergence.App
                     int fight = skirmish != null && !Drills.IsCleared(app.Save, skirmish.Id) ? SkirmishBattle : BridgeBattle;
                     return Scenes(step, () => PrologueBattle(fight, next), null);
                 case OnboardingStep.Rematch:
-                    return Scenes(step, () => PrologueBattle(RematchBattle, next), null);
+                    return PrologueStage(c, RematchBattle) is StageDef rematch && !Drills.IsCleared(app.Save, rematch.Id)
+                        ? PrologueBattle(RematchBattle, next) : AfterRematch(next);
+                case OnboardingStep.Hamlet:
+                    return Scenes(step, () => { GivePotion(c, app.Save); app.Persist(); return next(); }, null);
                 case OnboardingStep.Learn:
                     return Scenes(step, () => LearnSunder(next), null);
                 case OnboardingStep.Stone:
                     return LearnBolt(() => Scenes("Glint", () => Scenes(step, () => PrologueBattle(WardBattle, next), null), null));
-                default: // Wake, Hamlet play their scenes; Shop, Equip (no screen yet) and Withdraw pass through
+                default: // Wake plays its scenes; Shop, Equip (no screen yet) and Withdraw pass through
                     return Scenes(step, next, null);
             }
         }
@@ -436,7 +443,7 @@ namespace Convergence.App
                 case OnboardingStep.Road: return Scenes(step, () => PrologueBattle(AmbushBattle, passed), null);
                 case OnboardingStep.Bridge: return Scenes(step, () => PrologueBattle(IsStage(SkirmishBattle) ? SkirmishBattle : BridgeBattle, passed), null);
                 case OnboardingStep.Learn: return Scenes(step, () => LearnSunder(passed), null);
-                case OnboardingStep.Rematch: return Scenes(step, () => PrologueBattle(RematchBattle, passed), null);
+                case OnboardingStep.Rematch: return PrologueBattle(RematchBattle, passed);
                 case OnboardingStep.Stone:
                     if (Is(RegionRoad.LearnBoltBeat)) return LearnBolt(passed);
                     if (Is(RegionRoad.StoneBeat)) return Scenes("Glint", () => Scenes(step, passed, null), null);
@@ -467,12 +474,38 @@ namespace Convergence.App
                 case SkirmishBattle: return PrologueAt(OnboardingStep.Bridge);
                 case BridgeBattle:
                     return PrologueAt(on ? OnboardingStep.Withdraw : OnboardingStep.Bridge);
-                case RematchBattle: return PrologueAt(OnboardingStep.Stone);
+                case RematchBattle: return PrologueAt(OnboardingStep.Rematch); // GG-T3724: its scene is the Collector beaten
                 case WardBattle:
                     RegionRoad.WakeStone(app.Content, app.Save); // GG-T2887: the road's waystone
                     return PrologueStep(PrologueSteps.Length);
                 default: return new HubScreen();
             }
+        }
+
+        /// <summary>GG-T3724: the rematch won: the Red Mage is freed and joins whoever fought it, then its scenes (the plate in
+        /// pieces, the chest on the white wagon), then <paramref name="next"/>. Safe to resume into.</summary>
+        private static GameScreen AfterRematch(Func<GameScreen> next)
+        {
+            Join(BoltHero);
+            return Scenes(OnboardingStep.Rematch, next, null);
+        }
+
+        /// <summary>GG-T3724: the prologue brings <paramref name="classId"/>, saved and said in a toast; nothing when owned.</summary>
+        private static void Join(string classId)
+        {
+            var app = GameApp.I;
+            if (!(DialogueRunner.JoinStoryHero(app.Content, app.Save, classId) is string line)) return;
+            app.Persist();
+            app.Toast(line, 2.8f);
+        }
+
+        /// <summary>GG-T3724: the Merchant's last Healing Potion, handed over at Tithe (prologue_tithe), once: into the bag and
+        /// onto the first free bar slot, for the bridge fight that asks for it.</summary>
+        private static void GivePotion(ContentDb c, SaveData s)
+        {
+            if (c.TryItem(CampCoach.PotionId) == null || !s.Flags.Add("prologue:potion")) return;
+            s.AddItem(CampCoach.PotionId, 1);
+            if (CampCoach.PotionPlan(s) is (HeroSave carrier, int slot)) Abilities.Assign(c, s, carrier, slot, "item:" + CampCoach.PotionId);
         }
 
         private static GameScreen PrologueAt(OnboardingStep step) => PrologueStep(Array.IndexOf(PrologueSteps, step));
@@ -505,11 +538,14 @@ namespace Convergence.App
 
         /// <summary>GG-T2373: the Learn step opens Heroes > Abilities on the Barbarian, whose guided lesson offers
         /// Sunder free (<see cref="Training.First"/>), and a lesson boxes its Learn button (<see cref="Training.Teach"/>);
-        /// then <paramref name="next"/>. With lessons off (or nothing to teach) Sunder is simply granted.</summary>
+        /// then <paramref name="next"/>. With lessons off (or nothing to teach) Sunder is simply granted. GG-T3724: only Sunder
+        /// takes the Collector's plate, and no two heroes share an active, so a party picked without the Barbarian is joined by
+        /// them here: one of the three Moorfolk the Merchant hired, in every scene since the vault.</summary>
         private static GameScreen LearnSunder(Func<GameScreen> next)
         {
             var app = GameApp.I;
             var s = app.Save;
+            Join(Training.LearnHero);
             var plan = Training.First(app.Content, s);
             if (Coach.Suppressed || Coach.Off(s) || plan == null || plan.Skill.Id != Training.LearnSkill)
             {
@@ -571,12 +607,14 @@ namespace Convergence.App
 
         /// <summary>GG-T2381: before the Glint scenes the Collector's chest is opened (if it still sits in the bag) and Items
         /// shows its Tome of Bolt, whose "Teach to" Red Mage button a lesson boxes; once the Red Mage knows Bolt,
-        /// <paramref name="next"/>. With lessons off the Tome is simply read to her. Either way Bolt ends up on her bar.</summary>
+        /// <paramref name="next"/>. With lessons off the Tome is simply read to her. Either way Bolt ends up on her bar.
+        /// GG-T3724: a save past the rematch without her (from before she joined there) gets her now.</summary>
         private static GameScreen LearnBolt(Func<GameScreen> next)
         {
             var app = GameApp.I;
             var c = app.Content;
             var s = app.Save;
+            Join(BoltHero);
             var h = s.Hero(BoltHero);
             var tome = c.TryItem(BoltTome);
             if (h == null || tome == null || h.Known.Contains(BoltSkill))
@@ -586,15 +624,10 @@ namespace Convergence.App
                 return next();
             }
             bool lesson = !Coach.Suppressed && !Coach.Off(s);
-            if (s.Count(BoltTome) <= 0 && s.Count(BoltChest) > 0)
+            if (TakeTome(c, s) is string opened && lesson) app.Toast(opened, 2.8f);
+            if (!lesson)
             {
-                var opened = Chests.Open(c, s, BoltChest, out _);
-                if (lesson && opened.Ok) app.Toast(opened.Message, 2.8f);
-            }
-            if (!lesson || s.Count(BoltTome) <= 0)
-            {
-                Tomes.Teach(c, s, BoltTome, BoltHero);
-                BarBolt(c, s);
+                ReadBolt(c, s);
                 app.Persist();
                 return next();
             }
@@ -614,13 +647,29 @@ namespace Convergence.App
                 Finished = _ =>
                 {
                     if (app.Save != s) return;
-                    if (!Learned()) Tomes.Teach(c, s, BoltTome, BoltHero);
-                    BarBolt(c, s);
+                    ReadBolt(c, s);
                     app.Persist();
                     app.Router.ResetTo(next());
                 },
             });
             return screen;
+        }
+
+        /// <summary>GG-T3724: the Tome of Bolt is in the bag while the Red Mage hasn't read it: out of the Collector's chest when
+        /// that is still shut, else given (the chest was opened and the Tome sold, or the save is older than the chest). Returns
+        /// what the chest held, or null.</summary>
+        private static string TakeTome(ContentDb c, SaveData s)
+        {
+            string opened = s.Count(BoltChest) > 0 && Chests.Open(c, s, BoltChest, out _) is var r && r.Ok ? r.Message : null;
+            if (s.Hero(BoltHero)?.Known.Contains(BoltSkill) == false && c.TryItem(BoltTome) != null && s.Count(BoltTome) <= 0) s.AddItem(BoltTome, 1);
+            return opened;
+        }
+
+        /// <summary>The Red Mage reads the Tome of Bolt if she hasn't, and Bolt is on her bar. Safe to repeat.</summary>
+        private static void ReadBolt(ContentDb c, SaveData s)
+        {
+            if (s.Hero(BoltHero)?.Known.Contains(BoltSkill) == false) Tomes.Teach(c, s, BoltTome, BoltHero);
+            BarBolt(c, s);
         }
 
         /// <summary>Puts Bolt on the Red Mage's battle bar once she knows it (<see cref="Training.SlotFor"/>). Safe to repeat.</summary>

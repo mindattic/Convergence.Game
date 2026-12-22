@@ -140,7 +140,7 @@ Equip when new gear would upgrade someone, else on Status.
 | Stage select (`stages`) | Journey, when no region is left | Revisit cleared ground | Step 1 regions with progress; step 2 stages, Cleared or New | Stage, Back |
 | Stage confirm (`stage-confirm`) | A road bar's Enter; stage select | Confirm who goes in | Stage, waves, enemy level, state, travel line, hunted bounty, known armored and Agile foes, party with Change party | Enter (replaces itself), Back |
 | Story crawl (`crawl`) | Story beats | Scroll story text | Backdrop per page; hold to speed up; Skip asks twice on a first viewing; Back skips | Always to what follows it |
-| Level up (`levelup`) | A battle that levelled someone | Celebrate each level | One hero at a time: XP bar, stat gains, unlocked ability; Skip | Results. Back skips |
+| Level up (`levelup`) | A battle that levelled someone | Celebrate each level | One hero at a time: XP bar, stat gains, unlocked ability, and its swap for one of the four slots when they are full; Skip | Results. Back skips |
 | Results (`postbattle`) | Every battle | Show what happened and offer the next step | See below | To Camp or Continue (left), Next or Retry (right); Back equals Continue |
 
 **The region road** is a top-to-bottom list of full-width buttons, one per space: a stage or settlement (with a Boss,
@@ -250,7 +250,7 @@ never saved mid-fight: it restarts.
 | `prologue-bridge-a`, `prologue-bridge-b` | plate |
 | `prologue-ward` | immune, bolt |
 
-Skip grants the prologue's outcome (the Red Mage joins, Sunder and Bolt learned, two Healing Potions on a bar, the Medic
+Skip grants the prologue's outcome (the Barbarian and the Red Mage join, Sunder and Bolt learned, a Healing Potion on a bar, the chest opened, the Medic
 Wagon, the road passed) and opens a camped hub. Content without a `Prologue` uses `campaign.json` `Tutorial` instead
 (`tutorial-01` to `tutorial-03`): drill 1, opening crawl, Founding scene, drill 2. These drills are also what Settings
 replays.

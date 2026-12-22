@@ -442,7 +442,7 @@
       { "Id": "aunt", "Speaker": "recruit", "Next": "joined" },
       { "Id": "warned", "Speaker": "recruit", "Next": "joined" },
       {
-        "Id": "joined", "Speaker": "recruit", "Effects": [ { "Type": "JoinHero", "Id": "redmage", "Role": "Mage" } ],
+        "Id": "joined", "Speaker": "recruit", "Effects": [ { "Type": "JoinHero", "Id": "redmage", "Else": "blackwitch", "Role": "Mage" } ],
         "Choices": [
           { "Next": "welcome", "Effects": [ { "Type": "AddTrust", "Id": "$recruit", "Amount": 10 } ] },
           { "Next": "credit", "Effects": [ { "Type": "AddTrust", "Id": "$recruit", "Amount": 5 }, { "Type": "AddCohesion", "Id": "$recruit", "Other": "$party_2", "Amount": 10 } ] },
@@ -771,7 +771,7 @@
       { "Id": "offer", "Speaker": "recruit", "Next": "sister" },
       { "Id": "sister", "Speaker": "recruit", "Next": "joined" },
       {
-        "Id": "joined", "Speaker": "recruit", "Effects": [ { "Type": "JoinHero", "Id": "knight", "Role": "Tank" } ],
+        "Id": "joined", "Speaker": "recruit", "Effects": [ { "Type": "JoinHero", "Id": "knight", "Else": "paladin", "Role": "Tank" } ],
         "Choices": [
           { "Next": "welcome", "Effects": [ { "Type": "AddTrust", "Id": "$recruit", "Amount": 10 } ] },
           { "Next": "credit", "Effects": [ { "Type": "AddTrust", "Id": "$recruit", "Amount": 5 }, { "Type": "AddCohesion", "Id": "$recruit", "Other": "$party_2", "Amount": 10 } ] },

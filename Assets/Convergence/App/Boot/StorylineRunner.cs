@@ -161,7 +161,7 @@ namespace Convergence.App
 
         /// <summary>GG-T2941: a fresh save built from <paramref name="chapter"/>'s preset (null without one): the party's
         /// classes, the drills, tutorial and onboarding done, every campaign stage before the start stage cleared and the
-        /// chapter and region crawls up to it seen, each hero raised to the preset's level with its weapon and armor set
+        /// chapter and region crawls and the scenes up to it seen (GG-T3724), each hero raised to the preset's level with its weapon and armor set
         /// worn (an optional enchant on each piece) and its true wounds, then gold, bag, recipes, Camp Kits,
         /// food, HP, a full mana bar and a full ability bar as the preset says.</summary>
         public static Convergence.Meta.SaveData BuildSave(ContentDb c, ChapterDef chapter, string name)
@@ -208,6 +208,7 @@ namespace Convergence.App
                 if (p.FullBar) FillBar(c, s, h);
             }
 
+            DialogueRunner.MarkStoryTold(c, s, start);
             s.Gold = System.Math.Max(0, p.Gold);
             foreach (var kv in p.Bag ?? new Dictionary<string, int>())
                 if (c.TryItem(kv.Key) is ItemDef bagItem) s.AddItem(bagItem.Id, System.Math.Max(1, kv.Value));

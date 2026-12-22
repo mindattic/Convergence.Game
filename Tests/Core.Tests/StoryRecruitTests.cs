@@ -46,6 +46,73 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void A_beat_whose_hero_is_owned_brings_its_second_choice()
+        {
+            var c = Real; var s = Progression.NewGame(c, "Else");
+            Assert.That(new DialogueRunner(c, s, c.Dialogues["cave_recruit_tank"]).Recruit, Is.EqualTo("paladin"), "the Knight is in the starting party");
+            Assert.That(new DialogueRunner(c, s, c.Dialogues["greenvalley_recruit_mage"]).Recruit, Is.EqualTo("redmage"));
+            Summon.Join(c, s, "redmage");
+            Assert.That(new DialogueRunner(c, s, c.Dialogues["greenvalley_recruit_mage"]).Recruit, Is.EqualTo("blackwitch"));
+        }
+
+        [Test]
+        public void Only_party_heroes_are_offered()
+        {
+            Assert.That(Summon.IsPartyHero(Real.Class("alchemist")), Is.False, "a caravan keeper");
+            Assert.That(Summon.IsPartyHero(Real.Class("knight")), Is.True);
+            bool taming = Features.Taming;
+            try
+            {
+                Features.Taming = false;
+                var s = Progression.NewGame(Real, "Offer");
+                Assert.That(Gacha.Summonable(Real, s), Does.Not.Contain("monstertamer"));
+                Assert.That(Summon.Pool(Real, s).Select(d => d.Id), Does.Not.Contain("monstertamer"));
+                var open = Gacha.Open(Real, new System.DateTime(2027, 1, 2, 0, 0, 0, System.DateTimeKind.Utc)).Select(b => b.Id).ToList();
+                Assert.That(open, Does.Not.Contain("featured_monstertamer").And.Contain("featured_vampire"), "the rotation closes over the gap");
+                Features.Taming = true;
+                Assert.That(Gacha.Summonable(Real, s), Does.Contain("monstertamer"));
+            }
+            finally { Features.Taming = taming; }
+        }
+
+        [Test]
+        public void A_chapter_preset_has_the_story_before_it_behind_it()
+        {
+            var c = Real; var s = Progression.NewGame(c, "Told");
+            DialogueRunner.MarkStoryTold(c, s, "desert-05");
+            Assert.That(s.SeenDialogues, Does.Contain("greenvalley_recruit_mage").And.Contain("desert_recruit_support").And.Contain("prologue_wake"));
+            Assert.That(s.SeenDialogues, Does.Not.Contain("cave_recruit_tank"));
+            Assert.That(DialogueRunner.PendingBeat(c, s, "desert-05"), Is.Null);
+        }
+
+        [Test]
+        public void A_skipped_story_battle_pays_its_sure_drops_and_xp_once()
+        {
+            var c = Real; var s = Progression.NewGame(c, "Skip");
+            var rematch = c.TryStage("prologue-bridge-b");
+            Drills.PaySkipped(c, s, rematch);
+            Assert.That(s.Count("chest_tithe"), Is.EqualTo(1));
+            Assert.That(s.Roster.All(h => h.TotalXp > 0), Is.True);
+            s.ClearedDrills.Add(rematch.Id);
+            Drills.PaySkipped(c, s, rematch);
+            Drills.PaySkipped(c, s, c.TryStage("prologue-bridge-a"));
+            Assert.That(s.Count("chest_tithe"), Is.EqualTo(1), "not a won battle twice, nor the one the party withdraws from");
+        }
+
+        [Test]
+        public void The_red_mage_keeps_the_tomes_bolt_across_a_load_and_a_taught_skill_never_takes_an_items_slot()
+        {
+            var c = Real; var s = Progression.NewGame(c, "Bolt");
+            var mage = Summon.Join(c, s, "redmage");
+            s.AddItem("tome_bolt", 1);
+            Assert.That(Tomes.Teach(c, s, "tome_bolt", "redmage").Ok, Is.True);
+            SaveSync.FitLoadouts(s, c);
+            Assert.That(mage.Known, Does.Contain("bolt"));
+            mage.Bar = new System.Collections.Generic.List<string> { "fireball", "firewall", "spellblade_overchannel", "item:x_potion" };
+            Assert.That(Training.SlotFor(s, mage), Is.EqualTo(2));
+        }
+
+        [Test]
         public void Fallback_recruits_leave_the_summon_pool_and_stage_guests_alone()
         {
             var c = Real; var s = Progression.NewGame(c, "Pool");

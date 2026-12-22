@@ -72,6 +72,7 @@
   "Name": "Bolt",
   "Description": "Calls lightning down a foe's whole row: 14 Lightning damage to every foe in it, half again to the [Wet].",
   "Kind": "Spell",
+  "LearnableBy": [ "redmage" ],
   "Requires": { "Intelligence": 5 },
   "Cost": 3,
   "AbilityCurrencyCost": 3,

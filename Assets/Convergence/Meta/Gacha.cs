@@ -39,13 +39,17 @@ namespace Convergence.Meta
             c.BannerOrder.Where(b => b?.Kind == BannerKind.Featured && Closes(c, b, now) != null)
                 .Concat(c.BannerOrder.Where(b => b?.Kind == BannerKind.Standard)).ToList();
 
+        /// <summary>GG-T3724: a Featured banner whose heroes all belong to a switched-off system (<see cref="Features.Offers"/>)
+        /// never opens and leaves the rotation, so the banners left follow one another without a gap.</summary>
+        private static bool Offered(BannerDef banner) => banner.Featured == null || banner.Featured.Count == 0 || banner.Featured.Any(Features.Offers);
+
         /// <summary>When the window of <paramref name="banner"/> open at <paramref name="now"/> closes (UTC); null when it is
         /// closed, or the always-open Standard banner. A rotation slot's windows repeat every full turn of the rotation.</summary>
         public static DateTime? Closes(ContentDb c, BannerDef banner, DateTime now)
         {
-            if (banner == null || banner.Kind == BannerKind.Standard || !(banner.StartUtc is DateTime start) || now < start) return null;
+            if (banner == null || banner.Kind == BannerKind.Standard || !Offered(banner) || !(banner.StartUtc is DateTime start) || now < start) return null;
             if (!banner.IsRotating) return banner.EndUtc is DateTime end && now < end ? end : (DateTime?)null;
-            var slots = c.BannerOrder.Where(b => b != null && b.Kind == BannerKind.Featured && b.IsRotating && b.StartUtc != null)
+            var slots = c.BannerOrder.Where(b => b != null && b.Kind == BannerKind.Featured && Offered(b) && b.IsRotating && b.StartUtc != null)
                 .OrderBy(b => b.Rotation).ToList();
             int turn = slots.Sum(b => b.Days);
             if (turn <= 0) return null;
@@ -58,7 +62,7 @@ namespace Convergence.Meta
         /// <summary>Every summonable hero (Acquire Summon, Wanderer or Starter; uncut, not lost), owned or not, in id order.</summary>
         public static List<string> Summonable(ContentDb c, SaveData s) =>
             c.Classes.Values
-                .Where(d => d.Team == Team.Hero && !d.IsCut && !Permadeath.IsLost(s, d.Id)
+                .Where(d => Summon.IsPartyHero(d) && !Permadeath.IsLost(s, d.Id)
                     && (d.Acquire == Acquire.Summon || d.Acquire == Acquire.Wanderer || d.Acquire == Acquire.Starter))
                 .Select(d => d.Id).OrderBy(id => id, StringComparer.Ordinal).ToList();
 

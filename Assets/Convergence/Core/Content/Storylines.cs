@@ -129,6 +129,11 @@ namespace Convergence.Core.Content
             }
         }
 
+        /// <summary>GG-T3724: <paramref name="chapterId"/> of <paramref name="storylineId"/> starts from its own preset save (a
+        /// Prologue chapter), so losing in it costs nothing.</summary>
+        public static bool HasPreset(ContentDb db, string storylineId, string chapterId) => chapterId != null
+            && db.TryStoryline(storylineId)?.Chapters?.Find(ch => ch != null && string.Equals(ch.Id, chapterId, StringComparison.OrdinalIgnoreCase))?.Preset != null;
+
         /// <summary>The region's stage entries, in order (empty for an unknown region).</summary>
         public static List<string> RegionStages(ContentDb db, string region)
         {

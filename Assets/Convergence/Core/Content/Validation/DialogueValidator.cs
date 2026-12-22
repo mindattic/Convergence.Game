@@ -203,6 +203,7 @@ namespace Convergence.Core.Content
                     case DialogueEffectType.JoinHero:
                         if (e.Id == null && e.Role == null) p.Add($"{where}: JoinHero needs a hero class Id, a Role, or both");
                         if (e.Id != null && !IsHero(e.Id)) p.Add($"{where}: JoinHero needs a hero class, has '{e.Id}'");
+                        if (e.Else != null && !IsHero(e.Else)) p.Add($"{where}: JoinHero's Else needs a hero class, has '{e.Else}'");
                         if (e.Role != null && !HeroRoles.Contains(e.Role)) p.Add($"{where}: JoinHero has unknown Role '{e.Role}'");
                         break;
                     case DialogueEffectType.StartQuest:

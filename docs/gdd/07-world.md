@@ -146,7 +146,7 @@ Levels are the stages' `LevelOverride`. "Stage n" is the place in the region's l
 - **Foes:** cyclopes, ice maulers, infernalists, the Watch, mountain troll, yeti, hellspawn, void sentinels, werewolf, cultists, Bulwark troopers, cyber zombies, ceramic knights, undead, Chronomancer, chain wardens, hookthrowers, anchor hulks, ironbark golem, tech gremlins, Hoarfrost Skelepede.
 - **Region rules:** `icetrail` stage 2; `crackingfloor` stage 3; `landmines` stage 6; `anchor-pull` stages 8 and 10.
 - **Settlement:** Whitefold (inn) after stage 6.
-- **Boss:** stage 10, the Hoarfrost Skelepede with chain wardens, an anchor hulk and a hookthrower. The Chronomancer holds stage 6. Lancer is a guest on stage 2; the Knight rejoins at the region's start.
+- **Boss:** stage 10, the Hoarfrost Skelepede with chain wardens, an anchor hulk and a hookthrower. The Chronomancer holds stage 6. Lancer is a guest on stage 2; a hold guard joins at the region's start (the Knight, or the Paladin when the Knight is owned).
 - **Teaches:** the field fights too, and foes get pincers as often as the player does. Fire melts ice.
 
 ### 8. Halcyon

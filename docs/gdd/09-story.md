@@ -228,14 +228,16 @@ Other heroes have an advice conversation at Camp. A new recruit gets a greeting 
 
 | Beat | Joins |
 |---|---|
-| The opening prologue | The Knight, the Barbarian and the Cleric, three Moorfolk the Merchant hired; then the Red Mage, freed at the toll bridge |
+| The opening prologue | The Knight, the Barbarian and the Cleric, three Moorfolk the Merchant hired (a party picked without the Barbarian is joined by them at the ford camp; the Knight and the Cleric then stay with the caravan and may join on the road); then the Red Mage, freed at the toll bridge |
+| After The Tithe Moors I | A Mage: the Hexer, from the fens (the Red Mage in a save that has not met her) |
 | Start of the Ember Reach | A Support, by default the Engineer, stranded after the Choir's dig |
-| Start of the Hoarfrost | A Tank, by default the Knight, whose scene is a hold guard on the Anchor ice |
+| Start of the Hoarfrost | A Tank, a hold guard on the Anchor ice: the Knight if not yet in the roster, else the Paladin |
 | Start of Halcyon | A Healer, by default the Sage, under the spire |
 | Requests | The Druid Brawler (an oath-staff needing heartwood) and the Swordmaster (a school needing an oni's horn) |
 | Field recruits | The Ronin (Tithe Moors III) and the Sellsword |
 
-If the named hero is already owned, `Summon.StoryPick` gives another free hero of the same role.
+If the named hero is already owned, `Summon.StoryPick` gives the beat's second choice, then another free hero of the same
+role.
 
 ### Antagonists
 
@@ -286,13 +288,19 @@ It plays in this order. The battle detail is in [chapter 2](02-core-loop.md) and
 | 3 | Crawl | The five pages of the opening crawl, "Tithe Day". | `crawl:opening/1` to `/5` |
 | 4 | The vault door | "Whatever you are, our orbs work near you. Come with us." | `prologue_vault_door` |
 | 5 | The road | Wolves in the heather. | `prologue_road`, `prologue-ambush` |
-| 6 | Tithe | Grey paint where colour was. The Collector holds a Red Mage who would not pay. The Merchant gives her last potion. | `prologue_tithe` |
+| 6 | Tithe | Grey paint where colour was. The Collector holds a Red Mage who would not pay. The Merchant gives her last Healing Potion, which goes on the first free slot. | `prologue_tithe` |
 | 7 | Toll bridge | His men fall, but every blow rings off his plate. The party falls back. | `prologue_bridge`, `prologue_bridge_barks` |
-| 8 | Camp at the ford | The Barbarian decides to go through the plate and learns Sunder. | `prologue_camp` |
-| 9 | Rematch | The plate shatters. The Red Mage is freed and joins **(build list: the played prologue does not add the Red Mage to the party)**. The chest holds a Tome of Bolt; the white wagon is theirs. | `prologue_rematch`, `prologue-bridge-b` |
+| 8 | Camp at the ford | The Barbarian decides to go through the plate and learns Sunder, joining first if not in the party. | `prologue_camp` |
+| 9 | Rematch | The plate shatters. The Red Mage is freed and joins. The chest holds a Tome of Bolt; the white wagon is theirs. | `prologue-bridge-b`, then `prologue_rematch` |
 | 10 | The road | Only the Commander sees a glint on a bare hilltop. | `prologue_glint` |
 | 11 | The Sleeping Stone | The hill unfolds into a Ward-Engine that only Lightning hurts. | `prologue_waystone`, `prologue-ward` |
 | 12 | The stone wakes | The engine and the first waystone wake, and the Somnolith eases a hair. The Merchant asks how many more. The Commander does not say. | `prologue_stone_wakes` |
+
+The scenes speak as the three Moorfolk whoever the player fields: they are the Merchant's hands, there from the vault on.
+
+**Skip** leaves what playing leaves: the same party, Sunder and Bolt known, the Merchant's potion, the foes' XP, the
+Collector's sure drops and his chest (the Storm Flask, 150 gold, the Tome read). Only chance drops and foes' coins are the
+fights' own.
 
 ### Region by region
 

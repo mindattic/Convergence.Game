@@ -17,13 +17,18 @@ namespace Convergence.Meta
         public static List<string> Ids(ContentDb c) =>
             c.Classes.Values.Where(d => d.Team == Team.Hero && d.Acquire == Acquire.Summon).Select(d => d.Id).ToList();
 
+        /// <summary>A hero the player may be offered for the party (GG-T3724): not cut, not a caravan keeper (the Alchemist
+        /// sells, never fights) and not a switched-off system's hero (<see cref="Features.Offers"/>).</summary>
+        public static bool IsPartyHero(ClassDef d) =>
+            d != null && d.Team == Team.Hero && !d.IsCut && d.Acquire != Acquire.CampNpc && Features.Offers(d.Id);
+
         public static List<ClassDef> Pool(ContentDb c, SaveData s) =>
-            c.Classes.Values.Where(d => d.Team == Team.Hero && d.Acquire == Acquire.Summon && !Permadeath.IsLost(s, d.Id)).ToList();
+            c.Classes.Values.Where(d => IsPartyHero(d) && d.Acquire == Acquire.Summon && !Permadeath.IsLost(s, d.Id)).ToList();
 
         private static Result CanRecruit(ContentDb c, SaveData s, string classId)
         {
             var def = c.TryClass(classId);
-            if (def == null || def.Team != Team.Hero || def.Acquire != Acquire.Summon) return Result.Fail(c.Ui("result/not-summonable"));
+            if (!IsPartyHero(def) || def.Acquire != Acquire.Summon) return Result.Fail(c.Ui("result/not-summonable"));
             if (Permadeath.IsLost(s, classId)) return Result.Fail(c.Ui("result/fell-in-battle-for-good"));
             if (s.Hero(classId) != null) return Result.Fail(c.Ui("result/already-in-your-roster"));
             if (Paywall.SummonUnderWay(c, s, out var busy)) return busy;
@@ -77,15 +82,16 @@ namespace Convergence.Meta
         }
 
         /// <summary>Who a story JoinHero (GG-T118) brings into a save: <paramref name="preferred"/> if it's a hero the
-        /// player doesn't have; else an unowned hero of <paramref name="role"/>; else one of a role the roster lacks
+        /// player doesn't have; else <paramref name="second"/> on the same terms (GG-T3724); else an unowned hero of <paramref name="role"/>; else one of a role the roster lacks
         /// (<see cref="StoryRoleOrder"/>); else anyone unowned — or null once every hero is owned. The fallbacks skip
         /// the Summon Circle's pool and the stages' guests so those stay worth having; deterministic (name order) so
         /// a beat's speaker and its joiner always agree. <paramref name="exclude"/> holds heroes already promised to
         /// earlier JoinHero effects of the same dialogue.</summary>
-        public static string StoryPick(ContentDb c, SaveData s, string preferred, string role, ICollection<string> exclude = null)
+        public static string StoryPick(ContentDb c, SaveData s, string preferred, string role, ICollection<string> exclude = null, string second = null)
         {
-            bool Free(ClassDef d) => d != null && d.Team == Team.Hero && !d.IsCut && s.Hero(d.Id) == null && !Permadeath.IsLost(s, d.Id) && (exclude == null || !exclude.Contains(d.Id));
+            bool Free(ClassDef d) => IsPartyHero(d) && s.Hero(d.Id) == null && !Permadeath.IsLost(s, d.Id) && (exclude == null || !exclude.Contains(d.Id));
             if (preferred != null && Free(c.TryClass(preferred))) return preferred;
+            if (second != null && Free(c.TryClass(second))) return second;
             var pool = c.Classes.Values.Where(d => Free(d) && d.Acquire != Acquire.Summon && d.Acquire != Acquire.Guest)
                 .OrderBy(d => d.Name, StringComparer.OrdinalIgnoreCase).ThenBy(d => d.Id, StringComparer.Ordinal).ToList();
             if (role != null && pool.FirstOrDefault(d => d.Role == role) is ClassDef byRole) return byRole.Id;

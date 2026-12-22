@@ -46,13 +46,15 @@ namespace Convergence.Meta
 
         private static bool Prologue(SaveData s) => s.Onboarding?.Step == OnboardingStep.Learn;
 
-        /// <summary>The bar slot a newly trained skill goes into: the first empty unlocked slot, else the last unlocked one.</summary>
+        /// <summary>The bar slot a newly trained skill goes into: the first empty unlocked slot, else the last one
+        /// holding an ability, so a carried item never leaves the bar unasked (GG-T3724); all items → the last unlocked slot.</summary>
         public static int SlotFor(SaveData s, HeroSave h)
         {
             int unlocked = Math.Min(Progression.UnlockedSlots(s), Progression.MaxBarSlots);
             if (h == null || unlocked <= 0) return -1;
             while (h.Bar.Count < Progression.MaxBarSlots) h.Bar.Add(null);
             for (int i = 0; i < unlocked; i++) if (h.Bar[i] == null) return i;
+            for (int i = unlocked - 1; i >= 0; i--) if (!h.Bar[i].StartsWith("item:", StringComparison.Ordinal)) return i;
             return unlocked - 1;
         }
 

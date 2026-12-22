@@ -73,7 +73,7 @@ namespace Convergence.Core.Content
 
     /// <summary>Nothing here can remove a hero for good (owner rule: nobody dies permanently).
     /// RecruitHero hires exactly the named class (no-op if owned); JoinHero (GG-T118) is a story recruit that
-    /// always brings someone new: the named class if it's free, else a hero of <see cref="DialogueEffect.Role"/>
+    /// always brings someone new: the named class if it's free, else its <see cref="DialogueEffect.Else"/>, else a hero of <see cref="DialogueEffect.Role"/>
     /// (or of a role the roster lacks) the player doesn't have yet.
     /// GrantXp (GG-T133; GG-T3638 was GrantSkillPoint, at 400 XP a point) gives a hero — <see cref="DialogueEffect.Id"/> as a
     /// class id, or "$with"/null for the Talk partner — <see cref="DialogueEffect.Amount"/> XP, once per dialogue per hero:
@@ -96,6 +96,9 @@ namespace Convergence.Core.Content
         public int Amount;
         /// <summary>JoinHero only: the role to fall back on when <see cref="Id"/> is missing or already owned.</summary>
         public string Role;
+        /// <summary>JoinHero only (GG-T3724): the hero who fits this beat's lines when <see cref="Id"/> is already owned,
+        /// asked before <see cref="Role"/>.</summary>
+        public string Else;
         /// <summary>AddCohesion only: the second hero of the pair.</summary>
         public string Other;
     }

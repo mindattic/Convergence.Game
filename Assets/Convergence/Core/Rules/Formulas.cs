@@ -362,12 +362,14 @@ namespace Convergence.Core.Rules
         public static int SecondsToTicks(float seconds) => Math.Max(1, (int)Math.Round(seconds * BattleConfig.TicksPerSecond));
 
         /// <summary>XP awarded for defeating an enemy (old ExperienceHelper.Calculate shape).</summary>
-        public static int XpReward(Unit enemy)
+        public static int XpReward(Unit enemy) => XpReward(enemy.Def, enemy.Level, enemy.Effective);
+
+        /// <summary>A foe's XP from its class, level and stats (GG-T3724: a skipped story battle's, which has no unit).</summary>
+        public static int XpReward(ClassDef def, int level, Stats s)
         {
-            var s = enemy.Effective;
             float phys = s.Strength + s.Vitality;
             float magic = s.Intelligence + s.Wisdom;
-            float reward = enemy.Def.XpReward + enemy.Level * 2f + phys * 0.10f + magic * 0.08f;
+            float reward = def.XpReward + level * 2f + phys * 0.10f + magic * 0.08f;
             return Math.Max(1, (int)Math.Round(reward));
         }
 

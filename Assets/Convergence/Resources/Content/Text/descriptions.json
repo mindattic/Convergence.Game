@@ -44325,6 +44325,48 @@
         "context": "Level up stat row value"
       }
     },
+    "ui:levelup/swap-ask": {
+      "key": "ui:levelup/swap-ask",
+      "id": "description-ui-levelup-swap-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f685305bafebed33db66e313cf54ffdaa067531166024959233864345b9417e7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "All four slots are full. Swap one out, or keep them. What you swap out stays yours.",
+        "context": "Level-up screen, over the four loadout slots, when a new ability has no free slot"
+      }
+    },
+    "ui:levelup/swap-for": {
+      "key": "ui:levelup/swap-for",
+      "id": "description-ui-levelup-swap-for",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7786126fa349cc85cff401fd2fa475d2d297a7962c51bfb824589857be0009a8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Swap out {name}",
+        "context": "Level-up screen, one button per loadout slot; name is the ability or item in it"
+      }
+    },
+    "ui:levelup/swap-keep": {
+      "key": "ui:levelup/swap-keep",
+      "id": "description-ui-levelup-swap-keep",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:38572d1d2837a81f00e7bf878996e3c7b18d47fab9791138ea410c60fc87335c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Keep loadout",
+        "context": "Level-up screen footer button that declines the swap"
+      }
+    },
     "ui:levelup/title": {
       "key": "ui:levelup/title",
       "id": "description-ui-levelup-title",

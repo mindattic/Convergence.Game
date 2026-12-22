@@ -59,7 +59,7 @@ namespace Convergence.Core.Content
             foreach (var a in db.Abilities.Values)
             {
                 if (a.LearnableBy == null || a.LearnableBy.Count == 0) continue;
-                if (a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive) p.Add($"ability {a.Id}: LearnableBy is for Passive/Reactive abilities");
+                if (a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive && a.Kind != AbilityKind.Spell) p.Add($"ability {a.Id}: LearnableBy is for Passive/Reactive abilities, or a Spell a Tome teaches");
                 foreach (var who in a.LearnableBy)
                     if (who == null || (!ContentLoader.HeroRoles.Contains(who) && !(db.TryClass(who) is ClassDef c && c.Team == Team.Hero)))
                         p.Add($"ability {a.Id}: LearnableBy '{who}' is neither a hero class nor a Role");
@@ -73,11 +73,15 @@ namespace Convergence.Core.Content
         }
 
         /// <summary>Whether <paramref name="cls"/> may learn <paramref name="a"/> (its <see cref="AbilityDef.LearnableBy"/> names
-        /// the class or its Role, or is empty). A Tome's Spell is for a class that lists it (GG-T2074).</summary>
+        /// the class or its Role, or is empty). A Tome's Spell is for a class that lists it (GG-T2074), or that its LearnableBy
+        /// names: no active sits on two heroes' rosters, so the story's one exception (Bolt, read by the Red Mage in the
+        /// prologue) is written on the ability itself (GG-T3724).</summary>
         public static bool AllowedFor(AbilityDef a, ClassDef cls)
         {
             if (a == null || cls == null) return false;
-            if (a.Kind == AbilityKind.Spell) return cls.Abilities.Exists(id => string.Equals(id, a.Id, StringComparison.OrdinalIgnoreCase));
+            if (a.Kind == AbilityKind.Spell)
+                return cls.Abilities.Exists(id => string.Equals(id, a.Id, StringComparison.OrdinalIgnoreCase))
+                    || a.LearnableBy?.Exists(who => string.Equals(who, cls.Id, StringComparison.OrdinalIgnoreCase)) == true;
             if (a.LearnableBy == null || a.LearnableBy.Count == 0) return true;
             foreach (var who in a.LearnableBy)
                 if (string.Equals(who, cls.Id, StringComparison.OrdinalIgnoreCase) || string.Equals(who, cls.Role, StringComparison.OrdinalIgnoreCase)) return true;

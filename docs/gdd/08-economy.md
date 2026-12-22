@@ -144,7 +144,7 @@ The party holds 6 (`MaxPartySize`). A new game starts with the Knight, Barbarian
 | Request (`requests.json`) | Bring an item: Druid Brawler (heartwood), Swordmaster (oni horn). |
 | Mercenary (`Meta/Mercenaries.cs`) | Temporary, see below. |
 
-A hero of a switched-off feature is not offered. Not yet built: the Monster Tamer is still summonable and has a Featured banner while Taming is off.
+A hero of a switched-off feature is not offered: while Taming is off the Monster Tamer is in no pool and its Featured banner leaves the rotation.
 
 **Mercenaries** (`mercenaries.json`) open with bounties.
 

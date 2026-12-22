@@ -4,6 +4,7 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
 namespace Convergence.Meta
 {
@@ -112,6 +113,25 @@ namespace Convergence.Meta
             Codex.Sync(c, s);
             s.UpdatedUtc = DateTime.UtcNow;
             return rep;
+        }
+
+        /// <summary>GG-T3724: Skip prologue pays story battle <paramref name="stage"/> as its win always would, so a skipped
+        /// prologue leaves what a played one does: each foe's XP to the heroes it fields and the drops that never miss (chance
+        /// drops and coins are the fight's own). Nothing for a battle already cleared or one the story withdraws from.</summary>
+        public static void PaySkipped(ContentDb c, SaveData s, StageDef stage)
+        {
+            if (stage == null || stage.Withdraw != null || IsCleared(s, stage.Id)) return;
+            int xp = 0;
+            foreach (var e in stage.Waves.SelectMany(w => w.Enemies))
+            {
+                if (!(c.TryClass(e.Class) is ClassDef foe)) continue;
+                int level = Math.Max(1, e.Level);
+                xp += Formulas.XpReward(foe, level, Formulas.StatsAtLevel(foe, level));
+                if (foe.DropTable == null || !c.DropTables.TryGetValue(foe.DropTable, out var table)) continue;
+                foreach (var drop in table.Entries) if (drop.Chance >= 1f) s.AddItem(drop.Item, drop.Min);
+            }
+            foreach (var id in s.Party.Take(stage.PartySize ?? s.Party.Count))
+                if (s.Hero(id) is HeroSave h) BalanceLog.GrantXp(c, s, h, xp, xp, "drill", stage.Id);
         }
 
         /// <summary>GG-T1647: a finished drill's report, written nowhere (a practice drill from Settings leaves the save as it was).</summary>
