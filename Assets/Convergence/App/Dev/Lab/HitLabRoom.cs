@@ -394,17 +394,16 @@ namespace Convergence.App.Dev
                 int idx = before - 1 - i;
                 if (idx >= 0 && idx < wall.Studs.Count) PopStud(wall.Studs[idx], edge);
                 front.Pips--;
-                App.Audio.Sfx("battle.clang", 0.75f * HitFeel.Gain(HitFeelKind.PipStrip), 1.1f + 0.12f * i);
+                App.Audio.Sfx("battle.wall.hit", 0.85f * HitFeel.Gain(HitFeelKind.PipStrip), 1f + 0.08f * i);
                 if (i < pips - 1) yield return Tween.Wait(beat);
             }
             yield return Tween.Wait(Timing.Quick + (Calm ? 0f : HitFeel.StopSeconds(HitFeelKind.PipStrip)));
             v.SetWall(edge, front.Pips, front.Max);
             if (!breaks || front.Pips > 0) yield break;
             float gain = HitFeel.Gain(HitFeelKind.WallBreak);
-            App.Audio.Sfx("battle.shatter", gain, 0.6f);
-            App.Audio.Sfx("battle.clang", 0.8f * gain, 0.55f);
+            App.Audio.Sfx("battle.wall.break", gain);
             v.SetWall(edge, 0, 1);
-            if (!Calm) Shrapnel(at, edge);
+            if (!Calm) WallBurst.Play(App, board.FxLayer, at, edge);
             App.StartCoroutine(Tween.Shake(host, 10f * HitFeel.Shake * FxScale, Timing.Standard));
             if (!Calm && HitFeel.StopSeconds(HitFeelKind.WallBreak) > 0f) yield return Tween.Wait(HitFeel.StopSeconds(HitFeelKind.WallBreak));
             text.Show(v.Center(), CombatTextKind.Debuff, UiText.Get("callout/armor-broken"), 0.15f, Palette.Vfx.Shatter);
@@ -423,35 +422,13 @@ namespace Convergence.App.Dev
             chip.style.position = Position.Absolute;
             board.FxLayer.Add(chip);
             var vel = new Vector2(edge.X, edge.Y) * Random.Range(160f, 240f) + new Vector2(Random.Range(-90f, 90f), Random.Range(-260f, -160f));
-            float spin = Random.Range(-540f, 540f), half = Size.HpBar * 0.5f;
+            float spin = Random.Range(-540f, 540f), half = Size.Crack * 0.5f;
             App.StartCoroutine(Tween.Run(Timing.Emphasis, k =>
             {
                 var q = at + vel * k + new Vector2(0, 600f * k * k);
                 chip.style.left = q.x - half; chip.style.top = q.y - half; chip.style.rotate = new Rotate(spin * k); chip.style.opacity = 1f - k;
                 if (k >= 1f) chip.RemoveFromHierarchy();
             }));
-        }
-
-        private void Shrapnel(Vector2 at, Coord edge)
-        {
-            var out_ = new Vector2(edge.X, edge.Y);
-            var along = new Vector2(-out_.y, out_.x);
-            for (int i = 0; i < 14; i++)
-            {
-                var shard = new VisualElement { pickingMode = PickingMode.Ignore };
-                shard.style.position = Position.Absolute;
-                shard.style.width = Random.Range(10f, 30f); shard.style.height = Random.Range(6f, 16f);
-                shard.style.backgroundColor = i % 3 == 0 ? Palette.Vfx.Rivet : Palette.Vfx.Shard;
-                board.FxLayer.Add(shard);
-                var vel = out_ * Random.Range(220f, 420f) + along * Random.Range(-300f, 300f) + new Vector2(0, Random.Range(-260f, -80f));
-                float spin = Random.Range(-720f, 720f);
-                App.StartCoroutine(Tween.Run(Timing.Dramatic, k =>
-                {
-                    var q = at + vel * k + new Vector2(0, 700f * k * k);
-                    shard.style.left = q.x; shard.style.top = q.y; shard.style.rotate = new Rotate(spin * k); shard.style.opacity = 1f - k;
-                    if (k >= 1f) shard.RemoveFromHierarchy();
-                }));
-            }
         }
 
         // ── Readout ───────────────────────────────────────────────────────────────────────────────────────────────

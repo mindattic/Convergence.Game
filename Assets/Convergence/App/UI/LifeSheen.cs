@@ -59,7 +59,7 @@ namespace Convergence.App
                 for (int x = 0; x < TexWidth; x++)
                 {
                     float thick = x / (float)TexWidth + v * 0.12f;
-                    var c = new Color(Band(thick, 0f), Band(thick, 0.33f), Band(thick, 0.67f));
+                    var c = FilmAt(thick);
                     c = Color.Lerp(c, Color.white, 0.3f + 0.6f * glint);
                     c.a = Mathf.Clamp01(a);
                     px[y * TexWidth + x] = c;
@@ -69,6 +69,9 @@ namespace Convergence.App
             film.Apply(false, true);
             return film;
         }
+
+        /// <summary>The thin-film colour at <paramref name="thick"/> (it repeats every whole step); <see cref="AuraRibbon"/> shares it.</summary>
+        internal static Color FilmAt(float thick) => new Color(Band(thick, 0f), Band(thick, 0.33f), Band(thick, 0.67f));
 
         private static float Band(float thick, float shift)
         {

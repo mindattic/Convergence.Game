@@ -376,7 +376,7 @@ namespace Convergence.App
             Text.Show(at + new Vector2(0, -30), CombatTextKind.Resist, e.Amount > 0 ? UiText.Get("callout/clang-n", ("n", e.Amount)) : UiText.Get("callout/clang"), 0f, Palette.Info); // GG-T2069: an unyielding plate
             if (e.Amount <= 0)
             {
-                App.Audio.Sfx("battle.clang", 0.9f, 0.8f);
+                App.Audio.Sfx("battle.wall.hit", 1f, 0.8f); // lower than a chipped stud: this one held
                 if (!ReduceMotion) Sparks(at, 12, Palette.Vfx.Spark);
                 yield return Tween.Shake(wall.Wall, 8f * Fx, Timing.Quick);
                 yield break;
@@ -388,7 +388,7 @@ namespace Convergence.App
             {
                 int idx = before - 1 - i;
                 if (idx >= 0 && idx < wall.Studs.Count) PopStud(wall.Studs[idx], edge);
-                App.Audio.Sfx("battle.clang", 0.75f * HitFeel.Gain(HitFeelKind.PipStrip), 1.1f + 0.12f * i);
+                App.Audio.Sfx("battle.wall.hit", 0.85f * HitFeel.Gain(HitFeelKind.PipStrip), 1f + 0.08f * i);
                 if (i < e.Amount - 1) yield return Tween.Wait(beat);
             }
             yield return Tween.Wait(Timing.Quick + (ReduceMotion ? 0f : HitFeel.StopSeconds(HitFeelKind.PipStrip)));
@@ -408,7 +408,7 @@ namespace Convergence.App
             board.FxLayer.Add(chip);
             var out_ = new Vector2(edge.X, edge.Y);
             var vel = out_ * Random.Range(160f, 240f) + new Vector2(Random.Range(-90f, 90f), Random.Range(-260f, -160f));
-            float spin = Random.Range(-540f, 540f), half = Size.HpBar * 0.5f;
+            float spin = Random.Range(-540f, 540f), half = Size.Crack * 0.5f;
             App.StartCoroutine(Tween.Run(Timing.Emphasis, k =>
             {
                 var p = at + vel * k + new Vector2(0, 600f * k * k);
@@ -417,13 +417,13 @@ namespace Convergence.App
             }));
         }
 
-        /// <summary>GG-T2069 (§13.5): a ShattersPlate ability broke the plate outright: a heavy crack and SHATTERED as a
-        /// callout at the plate; the PlateBrokenEvent that follows throws the shards.</summary>
+        /// <summary>GG-T2069 (§13.5): a ShattersPlate ability broke the plate outright: SHATTERED as a callout
+        /// at the plate; the PlateBrokenEvent that follows crashes and throws the shards.</summary>
         private IEnumerator PlateShatteredAnim(PlateShatteredEvent e)
         {
             var u = State.UnitById(e.UnitId);
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
-            App.Audio.Sfx("battle.shatter", 1f, 0.65f);
+            App.Audio.Sfx("battle.wall.hit", 1f, 0.7f);
             if (!ReduceMotion) Sparks(PlateEdge(v, e.Edge), 16, Palette.Vfx.Spark); // GG-T3290: on the wall it shattered
             Text.Show(PlateEdge(v, e.Edge) + new Vector2(0, -30), CombatTextKind.Callout, UiText.Get("callout/shattered"), 0.8f, Palette.Vfx.Shatter);
             yield return Tween.Wait(Timing.Quick);
@@ -434,30 +434,11 @@ namespace Convergence.App
             var u = State.UnitById(e.UnitId);
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
             var at = PlateEdge(v, e.Edge); // GG-T3290: the edge it broke on, not today's facing
-            // GG-T3226: the wall bursts into shrapnel thrown out from the side that broke, under a heavy double crash.
+            // GG-T3226: the wall bursts into shrapnel thrown out from the side that broke, under a heavy crash.
             float gain = HitFeel.Gain(HitFeelKind.WallBreak); // GG-T3349: FeelDials, shipped 1
-            App.Audio.Sfx("battle.shatter", gain, 0.6f);
-            App.Audio.Sfx("battle.clang", 0.8f * gain, 0.55f);
+            App.Audio.Sfx("battle.wall.break", gain);
             v.SetWall(e.Edge, 0, 1);
-            var out_ = new Vector2(e.Edge.X, e.Edge.Y);
-            var along = new Vector2(-out_.y, out_.x);
-            if (!ReduceMotion)
-                for (int i = 0; i < 14; i++)
-                {
-                    var shard = new VisualElement { pickingMode = PickingMode.Ignore };
-                    shard.style.position = Position.Absolute;
-                    shard.style.width = Random.Range(10f, 30f); shard.style.height = Random.Range(6f, 16f);
-                    shard.style.backgroundColor = i % 3 == 0 ? Palette.Vfx.Rivet : Palette.Vfx.Shard;
-                    board.FxLayer.Add(shard);
-                    var vel = out_ * Random.Range(220f, 420f) + along * Random.Range(-300f, 300f) + new Vector2(0, Random.Range(-260f, -80f));
-                    float spin = Random.Range(-720f, 720f);
-                    App.StartCoroutine(Tween.Run(Timing.Dramatic, k =>
-                    {
-                        var p = at + vel * k + new Vector2(0, 700f * k * k);
-                        shard.style.left = p.x; shard.style.top = p.y; shard.style.rotate = new Rotate(spin * k); shard.style.opacity = 1f - k;
-                        if (k >= 1f) shard.RemoveFromHierarchy();
-                    }));
-                }
+            if (!ReduceMotion) WallBurst.Play(App, board.FxLayer, at, e.Edge);
             App.StartCoroutine(Tween.Shake(shake, 10f * HitFeel.Shake * Fx, Timing.Standard));
             if (!ReduceMotion && HitFeel.StopSeconds(HitFeelKind.WallBreak) > 0f) yield return Tween.Wait(HitFeel.StopSeconds(HitFeelKind.WallBreak));
             yield return FloatText(u.Id, CombatTextKind.Debuff, UiText.Get("callout/armor-broken"), 0.3f, 0.15f, Palette.Vfx.Shatter);
@@ -500,7 +481,7 @@ namespace Convergence.App
         /// keeps the clank and the callout.</summary>
         private void WallBump(UnitView mover, UnitView walled, Coord edge, Coord toward, bool callout)
         {
-            App.Audio.Sfx("battle.clang", 0.85f, 0.7f);
+            App.Audio.Sfx("battle.wall.hit", 0.9f, 0.75f);
             var pw = walled?.ShownWallOn(edge);
             Vector2? at = walled != null && !walled.Dead ? PlateEdge(walled, edge) : (Vector2?)null;
             if (callout && at.HasValue) Text?.Show(at.Value + new Vector2(0, -30), CombatTextKind.Callout, UiText.Get("announce/walled"), 0.3f, HeavyTint);
@@ -508,7 +489,7 @@ namespace Convergence.App
             if (at.HasValue) Sparks(at.Value, 10, Palette.Vfx.Spark);
             if (pw != null)
             {
-                var steel = pw.Unyielding ? Palette.Vfx.SteelShadow : Palette.Vfx.Steel;
+                var steel = pw.Unyielding ? Palette.Vfx.SteelShadow : Palette.Vfx.WallSteel;
                 var wall = pw.Wall;
                 App.StartCoroutine(Tween.Run(Timing.Standard, k => wall.style.backgroundColor = Color.Lerp(Palette.Vfx.Spark, steel, k)));
                 App.StartCoroutine(Tween.Shake(wall, 6f * Fx, Timing.Quick));
@@ -651,7 +632,7 @@ namespace Convergence.App
                 if ((g.Reason == "shard combo" || g.Reason == "shard trickle") && shardAbilityCurrencyFrom.HasValue)
                 {
                     // GG-T3125: a Shard Combo's mana streams out of the shard itself into the bar, thinner for the trickle.
-                    yield return ShardAbilityCurrencyStream(to, g.Reason == "shard combo" ? 1.4f : 0.8f, seconds);
+                    yield return ShardAbilityCurrencyStream(to, g.Reason == "shard combo" ? 0.85f : 0.5f, seconds);
                 }
                 else
                 {

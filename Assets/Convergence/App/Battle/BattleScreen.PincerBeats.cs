@@ -12,9 +12,10 @@ namespace Convergence.App
     /// GG-T836 (battle feel, GG-T823): the pincer beat sequencer, keyed on <see cref="PincerPhaseEvent"/>. A pincer plays
     /// as three readable beats instead of one blur:
     /// <list type="bullet">
-    /// <item>Prep — each helping supporter pops in, a ribbon or mote flies from it to the attacker it helps (a buff aura
-    /// ribbon, a heal sparkle, a crit glint) carrying its combat text, and the attacker glows with it.</item>
-    /// <item>Strike — both attackers wind up (pull back, flash), then the blows land.</item>
+    /// <item>Prep — the supporters go one after another in quick steps: each pops in, an <see cref="AuraRibbon"/> of its
+    /// energy flows into the attacker it helps, and the attacker absorbs it with a glow and the combat text. Each step's
+    /// charge sound is a step higher than the last (GG-T3240).</item>
+    /// <item>Strike — the attackers' cut-in, both wind up (pull back, flash), then the blows land.</item>
     /// <item>Follow-up — each supporter that hits the trapped line throws its <c>SupportDef.Projectile</c> at them
     /// (a spinning shuriken, an arcing dagger, a spell echo) and lands a VfxLibrary flourish, then its status text.</item>
     /// </list>
@@ -38,6 +39,9 @@ namespace Convergence.App
         private float actionBeatSeconds, beatStartedClock;
         private readonly List<int> beatAttackers = new List<int>();
         private readonly List<int> beatFoes = new List<int>();
+        /// <summary>GG-T3240: the attackers' cut-in, held back until the supporters have had their Prep beats, so the
+        /// pincer builds to it. Played as the Blows phase begins.</summary>
+        private IEnumerator strikeCutIn;
 
         /// <summary>A new action or turn: its pincers start at normal tempo with a fresh budget.</summary>
         private void ResetPincerBeats()
@@ -46,6 +50,7 @@ namespace Convergence.App
             beatSkip = false;
             actionBeatSeconds = 0f;
             pincerBeatPhase = null;
+            strikeCutIn = null;
         }
 
         /// <summary>A pincer formed (before its cut-in): remember who strikes whom and pick its tempo.</summary>
@@ -55,6 +60,7 @@ namespace Convergence.App
             beatAttackers.Clear(); beatAttackers.Add(p.Attacker1); beatAttackers.Add(p.Attacker2);
             beatFoes.Clear(); beatFoes.AddRange(p.Opponents);
             pincerBeatPhase = null;
+            strikeCutIn = null;
             beatStartedClock = Tween.Clock;
             beatBaseSpeed = Tween.Speed;
             ApplyBeatTempo();
@@ -104,10 +110,18 @@ namespace Convergence.App
             }
             pincerBeatPhase = ph.Phase;
             ApplyBeatTempo(); // the cap may have been crossed mid-chain
-            return ph.Phase == PincerPhase.Blows ? WindUpBeat() : null;
+            return ph.Phase == PincerPhase.Blows ? StrikeBeat() : null;
         }
 
-        // ── Strike beat: the attackers wind up, then the blows (AttackEvent) land ──
+        // ── Strike beat: the attackers' cut-in, they wind up, then the blows (AttackEvent) land ──
+        private IEnumerator StrikeBeat()
+        {
+            var cutIn = strikeCutIn;
+            strikeCutIn = null;
+            if (cutIn != null) yield return cutIn;
+            yield return WindUpBeat();
+        }
+
         private IEnumerator WindUpBeat()
         {
             if (beatSkip || ReduceMotion) yield break;
@@ -136,11 +150,13 @@ namespace Convergence.App
             foreach (var (v, _) in views) { v.Root.style.translate = new Translate(0, 0); App.StartCoroutine(UnglowLater(v, Timing.Quick)); }
         }
 
-        // ── Prep beat: supporter → attacker ribbon, its text at the attacker, the attacker glows ──
+        // ── Prep beat: supporter → attacker ribbon, absorbed with a glow and its text ──
         private static bool PrepFlies(SupportEffect e) => e != SupportEffect.Strike && e != SupportEffect.Volley
             && e != SupportEffect.Cast && e != SupportEffect.Status && e != SupportEffect.Pushback;
 
-        /// <summary>The Prep beat for one helping supporter (called from <see cref="SupportAnim"/>).</summary>
+        /// <summary>The Prep beat for one helping supporter (called from <see cref="SupportAnim"/>). It holds the playback only
+        /// until the ribbon arrives (<see cref="AuraRibbon.Step"/>); the target absorbs the rest of it while the next
+        /// supporter begins, so a long line of supporters overlaps instead of queueing.</summary>
         private IEnumerator PrepBeat(Unit sup, SupportActionEvent sa, string label, string what, Color c, string float_ = null)
         {
             var targets = sa.Targets.Select(State.UnitById).Where(u => u != null && board.Units.ContainsKey(u.Id)).Take(4).ToList();
@@ -153,78 +169,51 @@ namespace Convergence.App
                 if (targets.Count == 0) Text.Show(ViewCenter(sup), CombatTextKind.Support, text, 0f, c);
                 yield break;
             }
-            Vector2 from = ViewCenter(sup);
-            var tos = targets.Select(ViewCenter).ToList();
-            float travel = ReduceMotion ? 0.1f : Mathf.Clamp(tos.Max(t => Vector2.Distance(from, t)) / 1600f, 0.2f, 0.32f);
-            yield return Tween.Run(travel, k =>
-            {
-                board.Lines.ClearLines();
-                foreach (var to in tos) DrawPrepMote(sa.Effect, from, to, k, c);
-            });
-            board.Lines.ClearLines();
-            foreach (var t in targets)
-            {
-                var v = board.Units[t.Id];
-                v.SetGlow(c, 0.85f);
-                App.StartCoroutine(UnglowLater(v, Timing.Emphasis));
-                App.StartCoroutine(Tween.Pop(v.Root, 1.1f, 0.16f));
-                Text.Show(v, kind, text, 0f, c);
-                if (!ReduceMotion) App.StartCoroutine(ArrivalRing(ViewCenter(t), c));
-            }
-            yield return Tween.Wait(ReduceMotion ? 0.06f : Timing.Quick);
+            // GG-T3240: every step of the stack charges a step higher, so a big combo audibly climbs.
+            App.Audio.Sfx("battle.orb", 0.75f, 0.8f * AuraRibbon.PitchOf(sa.Step));
+            foreach (var t in targets) App.StartCoroutine(AuraFlow(ViewCenter(sup), t, kind, text, c));
+            yield return Tween.Wait(ReduceMotion ? 0.16f : AuraRibbon.Step);
         }
 
-        /// <summary>One frame of a Prep mote: a buff's aura ribbon trails behind its head, a heal sparkles as it goes, a
-        /// crit glints (a four-point star) and flies flat and fast; everything else is a plain ribbon.</summary>
-        private void DrawPrepMote(SupportEffect e, Vector2 from, Vector2 to, float k, Color c)
+        /// <summary>One ribbon from <paramref name="from"/> into <paramref name="target"/>: its head runs there, the target
+        /// takes it with a glow and its text, and the tail follows in. Reduce Motion: a straight band that fades.</summary>
+        private IEnumerator AuraFlow(Vector2 from, Unit target, CombatTextKind kind, string text, Color c)
         {
-            if (ReduceMotion) { board.Lines.Dot(Vector2.Lerp(from, to, k), 14f, c); return; }
-            switch (e)
+            var ribbon = ShardFx(new AuraRibbon(from, ViewCenter(target), c, 1f, ReduceMotion));
+            board.FxLayer.Add(ribbon);
+            if (ReduceMotion)
             {
-                case SupportEffect.Crit:
-                {
-                    var p = Vector2.Lerp(from, to, Ease.Snap(k));
-                    float r = 26f * (0.6f + 0.4f * Mathf.Sin(k * Mathf.PI * 6f));
-                    board.Lines.Add(p - Vector2.right * r, p + Vector2.right * r, Palette.White, 5f);
-                    board.Lines.Add(p - Vector2.up * r, p + Vector2.up * r, Palette.White, 5f);
-                    board.Lines.Dot(p, 11f, c);
-                    break;
-                }
-                case SupportEffect.Heal:
-                {
-                    var p = Arcs.Lob(from, to, k, 60f, along: Ease.InOut(k));
-                    board.Lines.Dot(p, 14f, c);
-                    for (int i = 0; i < 4; i++)
-                    {
-                        float ang = k * Mathf.PI * 4f + i * Mathf.PI * 0.5f;
-                        board.Lines.Dot(p + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * 24f, 5f, Palette.White.WithA(0.8f));
-                    }
-                    break;
-                }
-                default:
-                {
-                    // A ribbon: the head pulls a fading tail of segments behind it along a gentle wave.
-                    var n = (to - from).normalized; n = new Vector2(-n.y, n.x);
-                    Vector2 At(float u) => Vector2.Lerp(from, to, u) + n * (26f * Mathf.Sin(u * Mathf.PI * 2f) * (1f - u));
-                    float tail = Mathf.Max(0f, k - 0.35f);
-                    const int segs = 6;
-                    for (int i = 0; i < segs; i++)
-                    {
-                        float u0 = Mathf.Lerp(tail, k, i / (float)segs), u1 = Mathf.Lerp(tail, k, (i + 1) / (float)segs);
-                        float a = (i + 1) / (float)segs;
-                        board.Lines.Add(At(u0), At(u1), c.WithA(0.25f + 0.7f * a), 4f + 8f * a);
-                    }
-                    board.Lines.Dot(At(k), 13f, Palette.White.WithA(0.9f));
-                    break;
-                }
+                Absorb(target, kind, text, c);
+                yield return Tween.Run(Timing.Emphasis, k => ribbon.Show(1f, 0f, k < 0.25f ? k * 4f : (1f - k) / 0.75f));
             }
+            else
+            {
+                yield return Tween.Run(AuraRibbon.Step, k => ribbon.Show(Ease.InOut(k), 0f, Mathf.Min(1f, k * 5f)));
+                Absorb(target, kind, text, c);
+                yield return Tween.Run(Timing.Standard, k => ribbon.Show(1f, k * k, 1f));
+            }
+            ribbon.RemoveFromHierarchy();
         }
 
-        private IEnumerator ArrivalRing(Vector2 at, Color c)
+        /// <summary>The energy reaches <paramref name="target"/>: it glows and pops, its light sinks into it, and its text shows.</summary>
+        private void Absorb(Unit target, CombatTextKind kind, string text, Color c)
         {
-            yield return Tween.Run(Timing.Quick, k => board.Lines.Ring(at, 30f + 50f * k, c.WithA(0.8f * (1f - k)), 6f));
-            board.Lines.Rings.Clear();
-            board.Lines.MarkDirtyRepaint();
+            if (!board.Units.TryGetValue(target.Id, out var v)) return;
+            v.SetGlow(c, 0.9f);
+            App.StartCoroutine(UnglowLater(v, Timing.Emphasis));
+            App.StartCoroutine(Tween.Pop(v.Root, 1.1f, 0.16f));
+            Text.Show(v, kind, text, 0f, c);
+            if (ReduceMotion) return;
+            var at = ViewCenter(target);
+            var disc = ShardFx(UnitFlash(Color.Lerp(c, Palette.White, 0.35f)));
+            App.StartCoroutine(Tween.Run(Timing.Standard, k =>
+            {
+                float size = BoardView.Tile * Mathf.Lerp(1.7f, 0.5f, Ease.Out(k));
+                disc.style.width = disc.style.height = size;
+                disc.style.left = at.x - size / 2; disc.style.top = at.y - size / 2;
+                disc.style.opacity = 0.85f * (1f - k * k);
+                if (k >= 1f) disc.RemoveFromHierarchy();
+            }));
         }
 
         // ── Follow-up beat: the supporter's projectile flies to the trapped foes, a flourish, then its status text ──

@@ -183,8 +183,22 @@ side wall (`UnitView.SetWalls`) stands under the Fighter.
 | `hit.pop-hold` | Presentation | 0 to 3 (0.05) | `HitFeel.PopHoldScale` 1 | Scale on how long a slammed number holds before it drops. |
 | `hit.multi-spacing` | Presentation | 0 to 3 (0.05) | `HitFeel.MultiHitSpacingScale` 1 | Scale on the gap between a multi-hit's strokes (hitfx.json Stagger) and a pip strip's studs. |
 | `hit.gain.<kind>` | Presentation | 0 to 2 (0.05) | `HitFeel.<Kind>Gain` 1 | Gain on each kind's sound (the kill gain also drives the death cry). |
+| `hit.wall-thickness` | Presentation | 24 to 56 px (1) | `HitFeel.WallThickness` 36 | Thickness of an armor wall on its tile's edge (a tile is 180). |
+| `hit.shrapnel-size` | Presentation | 0.5 to 2.5 (0.05) | `HitFeel.ShrapnelScale` 1 | Scale on the plates a wall breaks into (`WallBurst`). |
+| `hit.shrapnel-seconds` | Presentation | 0.3 to 2 s (0.05) | `HitFeel.ShrapnelSeconds` 0.95 | How long the shrapnel flies. It never holds the battle. |
 
 App EditMode `HitFeelTests` cover the dials' shipped values, their reach and the kind order.
+
+The aura ribbons (`AuraRibbon`, GG-T3240) that a pincer's supporters and shards send have no room of their own yet. Set
+these from any room's dial panel, then play a pincer with a supporter:
+
+| Dial | Kind | Range (step) | Shipped | Drives |
+| --- | --- | --- | --- | --- |
+| `aura.width` | Presentation | 16 to 100 px (2) | `AuraRibbon.BandWidth` 46 | Width of the ribbon at its middle. |
+| `aura.wave` | Presentation | 0 to 50 px (2) | `AuraRibbon.WaveSwing` 16 | How far its wave swings each side. 0 = straight. |
+| `aura.opacity` | Presentation | 0.2 to 1 (0.02) | `AuraRibbon.BandOpacity` 0.78 | How solid it is. |
+| `aura.step` | Presentation | 0.08 to 0.8 s (0.02) | `AuraRibbon.StepSeconds` 0.24 | Seconds a ribbon takes to arrive, when the next supporter starts. |
+| `aura.pitch` | Presentation | 0 to 5 semitones (0.5) | `AuraRibbon.PitchSemitones` 2 | How far each supporter's charge sound climbs (14 at most in all). |
 
 ## Cast Lab
 

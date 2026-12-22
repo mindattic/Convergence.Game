@@ -342,6 +342,10 @@ namespace Convergence.Core.Content
         /// <summary>GG-T3208: how far the trail, halo and puff colours are lifted toward white (0-1), so they read as light
         /// through the board's tinted tiles rather than as more of the dusk.</summary>
         public float Lighten = 0.45f;
+        /// <summary>GG-T3209: the dark edge behind each trail: its opacity (0-1, 0 draws none) and colour. It gives the light
+        /// trail something to stand on against bright clouds, and disappears into a dark sky.</summary>
+        public float Edge = 0.6f;
+        public string EdgeTint = "#2A2250";
         /// <summary>Tint of the farthest shard, blended to white at the nearest.</summary>
         public string FarTint = "#A096C7";
         /// <summary>Trail and puff colours, from the Somnolith art; each streak picks one (repeat to weight). They glow, so the
@@ -372,6 +376,8 @@ namespace Convergence.Core.Content
             if (NearShare < 0f || NearShare > 1f) p.Add($"sky: ShardRain NearShare {NearShare} must be in [0, 1]");
             if (Glint < 0f || Glint > 5f) p.Add($"sky: ShardRain Glint {Glint} must be in [0, 5]");
             if (Lighten < 0f || Lighten > 1f) p.Add($"sky: ShardRain Lighten {Lighten} must be in [0, 1]");
+            if (Edge < 0f || Edge > 1f) p.Add($"sky: ShardRain Edge {Edge} must be in [0, 1]");
+            SkyDef.ValidateColors(new List<string> { EdgeTint }, "sky: ShardRain EdgeTint", p);
             if (Opacity < 0f || Opacity > 1f) p.Add($"sky: ShardRain Opacity {Opacity} must be in [0, 1]");
             SkyDef.ValidateColors(new List<string> { FarTint }, "sky: ShardRain FarTint", p);
             SkyDef.ValidateColors(Colors, "sky: ShardRain Colors", p);

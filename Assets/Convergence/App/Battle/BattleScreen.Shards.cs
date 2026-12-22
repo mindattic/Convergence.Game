@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using UnityEngine;
@@ -9,8 +10,8 @@ namespace Convergence.App
     /// <summary>
     /// GG-T3112 (BIBLE §14.26): the falling Somnolith shards played on the board (<see cref="ShardLayer"/>): the telegraph,
     /// the fall from the sky (an accelerating streak, like Ricochet's crates, shortened under Reduce Motion) and its
-    /// impact (shake, flash, debris, the explosion cue), the crush on whoever stood there, the Shard Combo's beams of
-    /// light to the empowered attackers and their supporters, the stream of its mana into the party bar, the shatter on
+    /// impact (shake, flash, debris, the explosion cue), the crush on whoever stood there, the Shard Combo's ribbons of
+    /// light (<see cref="AuraRibbon"/>) to the empowered attackers and their supporters, the stream of its mana into the party bar, the shatter on
     /// its last charge (a magic shard flares and settles until then, GG-T3125), and the dissolve when its time runs out.
     /// </summary>
     public partial class BattleScreen
@@ -39,7 +40,7 @@ namespace Convergence.App
 
         private void SyncShards() => ShardViews.Sync(State, shardEndsToPlay);
 
-        /// <summary>GG-T3145: the overlay pieces a shard beat has out (beams, bloom, stream, ring, flash), so a playback the
+        /// <summary>GG-T3145: the overlay pieces a shard or pincer beat has out (ribbons, bloom, ring, flash), so a playback the
         /// watchdog stops never leaves one on screen.</summary>
         private readonly System.Collections.Generic.List<VisualElement> shardFx = new System.Collections.Generic.List<VisualElement>();
 
@@ -188,7 +189,7 @@ namespace Convergence.App
         /// <summary>The heart of the shard on <paramref name="at"/>, on the board, where its light leaves it.</summary>
         private static Vector2 ShardHeart(Coord at) => BoardView.PosOf(at) + new Vector2(BoardView.Tile * 0.5f + ShardView.Inset(at), ShardView.Heart);
 
-        /// <summary>The Shard Combo: the shard flares, beams of its light reach each empowered attacker and then its
+        /// <summary>The Shard Combo: the shard flares, ribbons of its light flow into each empowered attacker and then its
         /// supporters, a bloom and the callout; then it settles, a fragment fewer for a magic shard. It never breaks here:
         /// its last charge's <see cref="ShardShatteredEvent"/> follows, after its mana streams to the party bar.</summary>
         private IEnumerator ShardComboAnim(ShardComboEvent e)
@@ -201,37 +202,38 @@ namespace Convergence.App
             shardAbilityCurrencyLight = light;
             App.Audio.Sfx("battle.powerup", 1f, e.Magic ? 0.65f : 0.75f);
             App.Audio.Sfx("battle.cast", 0.7f, 0.6f);
-            var main = new System.Collections.Generic.List<VisualElement>();
-            var support = new System.Collections.Generic.List<VisualElement>();
+            var main = new System.Collections.Generic.List<AuraRibbon>();
+            var support = new System.Collections.Generic.List<AuraRibbon>();
             var mainFlash = new System.Collections.Generic.List<(VisualElement Disc, Vector2 At)>();
             var supportFlash = new System.Collections.Generic.List<(VisualElement Disc, Vector2 At)>();
             foreach (int id in e.AttackerIds)
                 if (State.UnitById(id) is Unit a)
                 {
-                    main.Add(ShardFx(Beam(from, ViewCenter(a), light, 1.5f)));
+                    main.Add(ShardFx(new AuraRibbon(from, ViewCenter(a), light, 1.3f, ReduceMotion)));
                     mainFlash.Add((ShardFx(UnitFlash(light)), ViewCenter(a)));
                 }
             foreach (int id in e.SupporterIds)
                 if (State.UnitById(id) is Unit su)
                 {
-                    support.Add(ShardFx(Beam(from, ViewCenter(su), light, 1.1f)));
+                    support.Add(ShardFx(new AuraRibbon(from, ViewCenter(su), light, 0.8f, ReduceMotion)));
                     supportFlash.Add((ShardFx(UnitFlash(light)), ViewCenter(su)));
                 }
+            foreach (var r in main.Concat(support)) board.FxLayer.Add(r);
             var bloom = ShardFx(new VisualElement { pickingMode = PickingMode.Ignore });
             bloom.style.position = Position.Absolute;
             bloom.style.backgroundImage = new StyleBackground(Art.Glow);
             bloom.style.unityBackgroundImageTintColor = light;
             bloom.style.opacity = 0f;
             board.FxLayer.Add(bloom);
-            // The flare swells while the attackers' beams reach out; the supporters' thinner beams follow a beat behind.
+            // The flare swells while the attackers' ribbons reach out; the supporters' thinner ones follow a beat behind.
             yield return Tween.Run(Timing.Emphasis, k =>
             {
                 v?.Flare(k * 0.5f, ReduceMotion);
                 float reach = ReduceMotion ? 1f : Ease.Out(k);
-                foreach (var b in main) { b.style.opacity = Mathf.Min(1f, k * 3f); b.style.scale = new Scale(new Vector2(reach, 1f + (ReduceMotion ? 0f : 0.6f * Mathf.Sin(k * Mathf.PI)))); }
+                foreach (var r in main) r.Show(reach, 0f, k * 3f);
                 float ks = Mathf.Clamp01(k * 1.6f - 0.6f);
-                foreach (var b in support) { b.style.opacity = Mathf.Min(1f, ks * 3f); b.style.scale = new Scale(new Vector2(ReduceMotion ? 1f : Ease.Out(ks), 1f)); }
-                // Each empowered unit flashes as its beam arrives.
+                foreach (var r in support) r.Show(ReduceMotion ? 1f : Ease.Out(ks), 0f, ks * 3f);
+                // Each empowered unit flashes as its ribbon arrives.
                 foreach (var (disc, at) in mainFlash) PlaceFlash(disc, at, Mathf.Clamp01(k * 1.5f - 0.5f));
                 foreach (var (disc, at) in supportFlash) PlaceFlash(disc, at, Mathf.Clamp01(ks * 1.5f - 0.5f));
                 float size = BoardView.Tile * Mathf.Lerp(0.6f, 1.6f, k);
@@ -246,22 +248,20 @@ namespace Convergence.App
                 if (State.UnitById(id) is Unit a) Sparks(ViewCenter(a), ReduceMotion ? 3 : 8, light);
             Billboard(UiText.Get("shard/combo", ("pct", e.Percent)), Art.Glow, light, true);
             if (v != null) v.SetKind(e.Magic, e.ChargesLeft);
-            // Then it settles: the beams and bloom fade as the light sinks back into the crystal.
-            yield return Tween.Run(Timing.Dramatic, k =>
+            // Then it settles: the units absorb the ribbons and the bloom fades (short: the pincer is waiting on it).
+            yield return Tween.Run(Timing.Emphasis, k =>
             {
                 v?.Flare(0.5f + k * 0.5f, ReduceMotion);
                 float size = BoardView.Tile * Mathf.Lerp(1.6f, ReduceMotion ? 2f : 3.4f, Ease.Out(k));
                 bloom.style.width = bloom.style.height = size;
                 bloom.style.left = from.x - size / 2; bloom.style.top = from.y - size / 2;
                 bloom.style.opacity = 0.8f * (1f - k);
-                foreach (var b in main) b.style.opacity = 1f - k;
-                foreach (var b in support) b.style.opacity = 1f - k;
+                foreach (var r in main.Concat(support)) r.Show(1f, ReduceMotion ? 0f : k * k, ReduceMotion ? 1f - k : 1f);
                 foreach (var (disc, _) in mainFlash) disc.style.opacity = 0.9f * (1f - k);
                 foreach (var (disc, _) in supportFlash) disc.style.opacity = 0.9f * (1f - k);
             });
             bloom.RemoveFromHierarchy();
-            foreach (var b in main) b.RemoveFromHierarchy();
-            foreach (var b in support) b.RemoveFromHierarchy();
+            foreach (var r in main.Concat(support)) r.RemoveFromHierarchy();
             foreach (var (disc, _) in mainFlash) disc.RemoveFromHierarchy();
             foreach (var (disc, _) in supportFlash) disc.RemoveFromHierarchy();
             if (v != null) { v.Busy = false; if (v.Landed) v.SetLanded(v.TurnsLeft); }
@@ -269,15 +269,12 @@ namespace Convergence.App
 
         /// <summary>A Shard Combo's mana leaving its shard: a stream of its light shoots from its heart straight into the
         /// party mana bar where the fill will end, holds while the bar fills, and fades. <paramref name="width"/> is the
-        /// stream's thickness (the attackers' share full, the supporters' trickle thinner).</summary>
+        /// ribbon's scale (the attackers' share full, the supporters' trickle thinner).</summary>
         private IEnumerator ShardAbilityCurrencyStream(Vector2 to, float width, float seconds)
         {
-            var stream = ShardFx(Beam(shardAbilityCurrencyFrom.Value, to, shardAbilityCurrencyLight, width, App.Overlay));
-            yield return Tween.Run(seconds, k =>
-            {
-                stream.style.scale = new Scale(new Vector2(Ease.Out(Mathf.Clamp01(k * 2.5f)), 1f));
-                stream.style.opacity = k < 0.6f ? Mathf.Min(1f, k * 5f) : (1f - k) / 0.4f;
-            });
+            var stream = ShardFx(new AuraRibbon(shardAbilityCurrencyFrom.Value, to, shardAbilityCurrencyLight, width, ReduceMotion));
+            App.Overlay.Add(stream);
+            yield return Tween.Run(seconds, k => stream.Show(Ease.Out(Mathf.Clamp01(k * 2.5f)), Mathf.Clamp01((k - 0.6f) / 0.4f), k * 5f));
             stream.RemoveFromHierarchy();
         }
 
@@ -342,30 +339,6 @@ namespace Convergence.App
             disc.style.width = disc.style.height = size;
             disc.style.left = at.x - size / 2; disc.style.top = at.y - size / 2;
             disc.style.opacity = 0.9f * k;
-        }
-
-        /// <summary>A line of light from <paramref name="a"/> to <paramref name="b"/> on <paramref name="layer"/> (the
-        /// board's FX layer when none is given).</summary>
-        private VisualElement Beam(Vector2 a, Vector2 b, Color light, float width, VisualElement layer = null)
-        {
-            var d = b - a;
-            var line = new VisualElement { pickingMode = PickingMode.Ignore };
-            line.style.position = Position.Absolute;
-            line.style.left = a.x; line.style.top = a.y - 9f * width;
-            line.style.width = d.magnitude; line.style.height = 18f * width;
-            line.style.backgroundImage = new StyleBackground(Art.Glow);
-            line.style.unityBackgroundImageTintColor = light;
-            line.style.backgroundSize = new BackgroundSize(Length.Percent(100), Length.Percent(100));
-            line.style.transformOrigin = new TransformOrigin(0, Length.Percent(50));
-            line.style.rotate = new Rotate(Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
-            line.style.opacity = 0f;
-            var core = new VisualElement { pickingMode = PickingMode.Ignore };
-            core.style.position = Position.Absolute;
-            core.style.left = 0; core.style.right = 0; core.style.top = 7f * width; core.style.height = 4f * width;
-            core.style.backgroundColor = Palette.White;
-            line.Add(core);
-            (layer ?? board.FxLayer).Add(line);
-            return line;
         }
 
         private IEnumerator ShardExpireAnim(ShardExpiredEvent e)

@@ -32,7 +32,8 @@ namespace Convergence.App.Tests
                 Assert.That(FeelDials.Find(HitFeel.StopDial(k)), Is.Not.Null, k + " stop");
                 Assert.That(FeelDials.Find(HitFeel.GainDial(k)), Is.Not.Null, k + " gain");
             }
-            foreach (var id in new[] { HitFeel.ShakeDial, HitFeel.PopScaleDial, HitFeel.PopHoldDial, HitFeel.SpacingDial })
+            foreach (var id in new[] { HitFeel.ShakeDial, HitFeel.PopScaleDial, HitFeel.PopHoldDial, HitFeel.SpacingDial, HitFeel.WallThickDial, HitFeel.ShrapnelDial, HitFeel.ShrapnelLifeDial,
+                AuraRibbon.WidthDial, AuraRibbon.WaveDial, AuraRibbon.OpacityDial, AuraRibbon.StepDial, AuraRibbon.PitchDial })
                 Assert.That(FeelDials.Find(id), Is.Not.Null, id);
         }
 
@@ -48,6 +49,15 @@ namespace Convergence.App.Tests
             Assert.That(HitFeel.Pop, Is.EqualTo(Impact.StrikeScale));
             Assert.That(HitFeel.PopHold, Is.EqualTo(1f));
             Assert.That(HitFeel.Spacing, Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void Each_supporter_charges_a_step_higher_up_to_the_cap()
+        {
+            Assert.That(AuraRibbon.PitchOf(0), Is.EqualTo(1f), "outside Prep");
+            Assert.That(AuraRibbon.PitchOf(1), Is.EqualTo(1f));
+            for (int i = 1; i < 8; i++) Assert.That(AuraRibbon.PitchOf(i + 1), Is.GreaterThan(AuraRibbon.PitchOf(i)));
+            Assert.That(AuraRibbon.PitchOf(40), Is.EqualTo(AuraRibbon.PitchOf(8)), "capped");
         }
 
         [Test]

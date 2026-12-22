@@ -94,6 +94,8 @@ at runtime, synthesized by `tools/sfx_src/combo_rank_synth.py`, see the battle t
 | `battle.turn` | `battle-turn-00`..`-03` (4) | Audio, BattleScreen.Fx, BattleScreen.Playback.Spells |
 | `battle.victory` | `battle-victory-00`..`-01` (2) | Audio, BattleScreen.Playback, BattleScreen.Recruit, PostBattleScreen ... |
 | `battle.vomit` | `slime-vomit-00` (shared) | Audio, BattleScreen.Region |
+| `battle.wall.break` | `battle-wall-break-00`..`-01` (2) | BattleScreen.Fx, HitLabRoom (GG-T3297) |
+| `battle.wall.hit` | `battle-wall-hit-00`..`-02` (3) | BattleScreen.Fx, HitLabRoom (GG-T3297) |
 | `battle.warcry` | `battle-warcry-00` | Audio, BattleScreen.Bounty, BattleScreen.Fx, BattleScreen.Intimidate ... |
 | `battle.wave` | `battle-wave-00`..`-01` (2) | BattleScreen.Playback.Waves |
 | `battle.whoosh` | `battle-whoosh-00` | Audio, BattleScreen.AnchorStance, BattleScreen.Bramble, BattleScreen.Float ... |
@@ -187,7 +189,7 @@ sound exists (`Resources/Audio/Sfx/<group>-<name>-00.ogg`).
 | PincerFormedEvent | `battle.pincer`, `battle.dash` (cut-ins) | |
 | RespiteEvent | `battle.whoosh` (GG-T465) | |
 | AttackEvent | `element.arcane` (spell bolt) + the hit's damage cue | |
-| SupportActionEvent | per effect (`SupportSfx`), `battle.pickup` card pop | |
+| SupportActionEvent | per effect (`SupportSfx`); in Prep, `battle.orb` rising two semitones a step (GG-T3240); `battle.pickup` card pop outside it | |
 | DamagedEvent | physical: `battle.hit.<type>` by weapon / foe / skill (docs/AUDIO_ATTACK_TYPES.md, CC0 files since GG-T2898); else the ability style's cue / `battle.crit` / `status.debuff` (DoT) / `battle.miss` | |
 | HealedEvent, ClutchEvent, RevivedEvent | `battle.heal` | |
 | DiedEvent | `battle.death` | per-family death cries |
@@ -214,8 +216,9 @@ sound exists (`Resources/Audio/Sfx/<group>-<name>-00.ogg`).
 | CastCancelledEvent | `battle.fizzle` (GG-T465) | |
 | AbilityRefusedEvent | `ui.error` | |
 | ItemUsedEvent | the item's VFX: `battle.pickup` / `battle.glug` / `battle.whoosh` / `battle.glass` | |
-| PlateHitEvent | `battle.clang` | |
-| PlateBrokenEvent, WeaponShatteredEvent, ArmorBrokenEvent | `battle.shatter` | metal snap for weapons |
+| PlateHitEvent | `battle.wall.hit` | |
+| PlateBrokenEvent | `battle.wall.break` | |
+| WeaponShatteredEvent, ArmorBrokenEvent | `battle.shatter` | metal snap for weapons |
 | PickupDroppedEvent, PickupCollectedEvent | `battle.powerup` | |
 | PickupExpiredEvent | `battle.miss` | |
 | BuffAppliedEvent | the status's cue (buffs `status.buff`, GG-T3473) / `status.debuff` / `battle.taunt` | per-status cues |

@@ -304,7 +304,7 @@ namespace Convergence.App
             var card = ActionCard(sup, 300f, team, tag ?? UiText.Get("pincer/support-tag"), Palette.Vfx.SupportCallout, out var portrait);
             bool left = index % 2 == 0;
             var at = new Vector2(left ? 170f : GameApp.StageWidth - 170f, BoardTop + 330f + 300f * (index / 2));
-            App.Audio.Sfx("battle.pickup", 0.6f, 1.3f + 0.1f * index);
+            if (pincerBeatPhase != PincerPhase.Prep) App.Audio.Sfx("battle.pickup", 0.6f, 1.3f + 0.1f * index); // GG-T3240: a Prep beat sounds its own rising charge
             App.StartCoroutine(TwistCard(card, portrait, at, 0.3f, left ? -18f : 18f, new Vector2(0f, 1f)));
         }
 

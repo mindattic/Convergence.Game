@@ -66,6 +66,24 @@ back flat. It replaces the caster's cut-in and the flat projectile.
 - An ability that changes the board itself (a wall, a pull, painted ground, a push into the air) also plays its flat effect, because
   the player must see which tiles changed.
 
+## Pincer energy and armor walls
+
+These play inside a pincer, on the flat board, so they must read at a glance and never hold a chain of slides up.
+
+- **Energy flows.** Each supporter that helps sends a ribbon of its energy into the attacker it helps: a solid,
+  translucent band with oil-on-water colour over the support's own colour, on a gentle wave. The attacker absorbs it
+  with a glow. A shard sends the same ribbon to the attackers, their supporters and the party bar. No loose particles.
+- **It builds.** Supporters go one at a time, 0.24 seconds apart, each with its portrait and a charge sound two
+  semitones above the last. The attackers' cut-in comes after them, then the blows. The next supporter starts as the
+  last one's ribbon arrives, so the ribbons overlap.
+- **Armor walls are steel.** A wall fills its whole tile edge: dark metal, a lit top edge, one riveted stud per pip. A
+  lost pip is an empty socket. It draws under its owner's HP bar and stops short of the HP bar of the tile above.
+- **A wall breaks loudly.** A flash on the edge, large plates with streaks, and its own crash. The battle carries on
+  under the shrapnel.
+- **Reduce Motion:** the ribbon is a straight band that fades, and a broken wall throws nothing.
+
+Dials: `aura.*`, `hit.wall-thickness` and `hit.shrapnel-*` ([FEEL_LAB.md](../FEEL_LAB.md)).
+
 ## Effect grammar
 
 An effect is three to nine **layers**. Each has a kind, a start and end point, a time window, a count, a size and a colour.

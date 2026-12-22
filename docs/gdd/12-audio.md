@@ -91,6 +91,10 @@ type, the weapon's type, the foe's natural attack, else blunt. A type with no fi
 Elemental hits play their element cue, crits `battle.crit`, damage-over-time `status.debuff`. Details:
 [AUDIO_ATTACK_TYPES.md](../AUDIO_ATTACK_TYPES.md). The full event-to-cue map is in [SFX.md](../SFX.md).
 
+**Armor walls** have their own sounds: `battle.wall.hit` when a blow lands on one, higher for each stud it knocks off and
+low when an unyielding wall holds, and `battle.wall.break` when it breaks. Each supporter's charge in a pincer is
+`battle.orb`, two semitones above the last.
+
 **Camp on the road.** While the hub is shown and the caravan is on the road, `camp.travel` loops under it at 0.35
 (`TravelLevel`), fading over 1.2 s, and `camp.bump` plays at 0.5 (`BumpLevel`) when the backdrop jolts. Neither file
 ships, so both are synthesized at run time.

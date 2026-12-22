@@ -13,8 +13,7 @@ namespace Convergence.App
         /// <c>ui:passive/&lt;id&gt;/short</c> ("Cheer! +15 Hit"), its feed line names the supporter and the passive, and it
         /// sounds the passive's own <c>SupportDef.Sfx</c> (a <c>SupportSfxCues</c> id, validated) else its effect's cue. A
         /// landing passive flies to the attacker through the Prep beat; a Capped one stays over its supporter, dimmed, and
-        /// reads Max (<c>ui:support/passive-max-float</c>). Reduce Motion is honoured by the shared beat and waits. The
-        /// rising cut-ins and aura streams are GG-T3240's.
+        /// reads Max (<c>ui:support/passive-max-float</c>). Reduce Motion is honoured by the shared beat and waits.
         /// </summary>
         private IEnumerator PassiveAnim(Unit sup, UnitView sv, SupportActionEvent sa, string label)
         {

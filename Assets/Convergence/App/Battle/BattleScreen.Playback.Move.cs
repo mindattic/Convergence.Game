@@ -116,12 +116,9 @@ namespace Convergence.App
             if (board.Units.TryGetValue(b.Id, out var bv)) App.StartCoroutine(Tween.Pop(bv.Root, 1.15f, 0.2f));
             // Cut-in modes keep a multi-attacker frenzy readable: the full sweep on the first link (with the supporters
             // sliding up from the bottom), quick pop-up cards beside the attackers on every chained link.
+            // GG-T3240: both wait for the Blows phase, after the supporters' own beats, so the stack builds to the strike.
             if (!CutInsEnabled || ReduceMotion) yield return Tween.Wait(Timing.Standard);
-            else if (chainCount == 1)
-            {
-                yield return PincerCutIn(a, b, p.Team, aAt.At, bAt.At);
-            }
-            else yield return PopUpCards(new[] { a, b }, p.Team); // their views sit on the snapshot tiles (snapped above)
+            else strikeCutIn = chainCount == 1 ? PincerCutIn(a, b, p.Team, aAt.At, bAt.At) : PopUpCards(new[] { a, b }, p.Team); // their views sit on the snapshot tiles (snapped above)
         }
 
         // ── Pincer cut-in (ported from GridGame2026 PortraitManager / Portrait2DInstance, US-145) ──

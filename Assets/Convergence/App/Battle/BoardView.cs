@@ -137,13 +137,13 @@ namespace Convergence.App
             Root.Add(Buffs);
 
             tileSize = tile;
-            // GG-T3226: a solid steel wall on each plated edge, one stud per pip (lit steel standing, a dark socket once
-            // knocked off); an unyielding wall is the darker, heavier one (GG-T3290: per wall).
+            // GG-T3226: a solid steel wall on each plated edge, one riveted stud per pip (bright steel standing, a dark socket
+            // once knocked off); an unyielding wall is the darker, heavier one (GG-T3290: per wall).
             Plates = new VisualElement { name = "plates-" + u.Id, pickingMode = PickingMode.Ignore };
             Plates.style.position = Position.Absolute;
             Plates.style.left = Plates.style.top = 0;
             Plates.style.width = tile * u.W; Plates.style.height = tile * u.H; // the turn pivots on the footprint's centre
-            Root.Add(Plates);
+            Root.Insert(Root.IndexOf(Hp), Plates); // GG-T3297: under its own HP bar and buff badges, never over them
 
             // A cracked badge, not a glyph (GG-LAW-11): a red roundel with two crossed white shards.
             WeaponCrack = new VisualElement { name = "weapon-crack-" + u.Id, pickingMode = PickingMode.Ignore };
@@ -514,7 +514,14 @@ namespace Convergence.App
             wall.style.position = Position.Absolute;
             wall.style.borderTopWidth = wall.style.borderBottomWidth = wall.style.borderLeftWidth = wall.style.borderRightWidth = Size.Hairline;
             wall.style.borderBottomColor = wall.style.borderRightColor = Palette.Ink;
+            wall.style.borderTopWidth = Size.Track; // GG-T3297: the lit top edge
             Ui.Round(wall, Radius.R4);
+            // The upper half catches the light, so the bar reads as a slab of metal.
+            var sheen = new VisualElement { name = "plate-sheen", pickingMode = PickingMode.Ignore };
+            sheen.style.position = Position.Absolute;
+            sheen.style.left = sheen.style.right = sheen.style.top = Space.S0; sheen.style.height = Length.Percent(45);
+            sheen.style.backgroundColor = Palette.White.WithA(0.16f);
+            wall.Add(sheen);
             wall.style.display = DisplayStyle.None;
             wall.style.justifyContent = Justify.SpaceEvenly; wall.style.alignItems = Align.Center;
             Plates.Add(wall);
@@ -540,18 +547,20 @@ namespace Convergence.App
             for (int i = 0; i < studs.Count; i++) SetStud(studs[i], i < pips);
         }
 
-        /// <summary>Lays <paramref name="pw"/> along its edge on the tile's outer rim (half outside the frame), so it never
-        /// covers the HP bar or the art; the inset leaves the corners clear, so three walls never overlap.</summary>
+        /// <summary>Lays <paramref name="pw"/> along the whole of its edge, over the tile's rim (GG-T3297). How far it hangs over
+        /// the next tile depends on the edge: above, only as far as that unit's HP bar starts; below, further, since only
+        /// the top of a portrait is there and its own HP bar needs the room; at the sides, half and half.</summary>
         private void PlaceWall(PlateWall pw)
         {
             var wall = pw.Wall; var side = pw.Side;
-            float thick = Size.Crack + Size.Bar, inset = Size.Gauge, w = tileSize * W, h = tileSize * H, out_ = thick * 0.55f;
+            float thick = HitFeel.WallThick, w = tileSize * W, h = tileSize * H;
+            float out_ = side.Y < 0 ? Space.S8 : thick * (side.Y > 0 ? 0.6f : 0.45f);
             bool horizontal = side.Y != 0;
             wall.style.flexDirection = horizontal ? FlexDirection.Row : FlexDirection.Column;
-            wall.style.left = side.X > 0 ? w - thick + out_ : side.X < 0 ? -out_ : inset;
-            wall.style.top = side.Y > 0 ? h - thick + out_ : side.Y < 0 ? -out_ : inset;
-            wall.style.width = horizontal ? w - inset * 2 : thick;
-            wall.style.height = horizontal ? thick : h - inset * 2;
+            wall.style.left = side.X > 0 ? w - thick + out_ : side.X < 0 ? -out_ : 0f;
+            wall.style.top = side.Y > 0 ? h - thick + out_ : side.Y < 0 ? -out_ : 0f;
+            wall.style.width = horizontal ? w : thick;
+            wall.style.height = horizontal ? thick : h;
         }
 
         /// <summary>GG-T3290: the walls as drawn now, carried round to facing <paramref name="to"/> (each keeps its studs, lit
@@ -571,33 +580,43 @@ namespace Convergence.App
         public PlateWall ShownWallOn(Coord edge) =>
             PlateWalls.Find(w => w.Side == edge && w.Wall.style.display != DisplayStyle.None);
 
-        /// <summary>GG-T3290: an unyielding wall is the darker steel with a dull rim; a plain one is bright steel.</summary>
+        /// <summary>GG-T3290: an unyielding wall is the darkest steel with a dull rim; a plain one is mid steel with a bright
+        /// one (GG-T3297: dark enough to stand off the green board and the foes' red keyline).</summary>
         private static void PaintWall(PlateWall pw, bool unyielding)
         {
             pw.Unyielding = unyielding;
-            pw.Wall.style.backgroundColor = unyielding ? Palette.Vfx.SteelShadow : Palette.Vfx.Steel;
-            pw.Wall.style.borderTopColor = pw.Wall.style.borderLeftColor = unyielding ? Palette.Vfx.Rivet : Palette.White;
+            pw.Wall.style.backgroundColor = unyielding ? Palette.Vfx.SteelShadow : Palette.Vfx.WallSteel;
+            pw.Wall.style.borderTopColor = pw.Wall.style.borderLeftColor = unyielding ? Palette.Vfx.WallSteel : Palette.White;
         }
 
         /// <summary>GG-T3226: one plate stud, lit (the flying chip of a knocked-off pip is one too).</summary>
         public static VisualElement NewStud()
         {
             var stud = new VisualElement { name = "plate-stud", pickingMode = PickingMode.Ignore };
-            stud.style.width = stud.style.height = Size.HpBar;
+            stud.style.width = stud.style.height = Size.Crack;
             stud.style.borderTopWidth = stud.style.borderBottomWidth = stud.style.borderLeftWidth = stud.style.borderRightWidth = Size.Underline;
             Ui.Round(stud, Radius.Pill);
+            // The rivet's highlight, up and to the left: what tells a domed stud from a flat dot.
+            var shine = new VisualElement { name = "stud-shine", pickingMode = PickingMode.Ignore };
+            shine.style.position = Position.Absolute;
+            shine.style.left = shine.style.top = Space.S4;
+            shine.style.width = shine.style.height = Size.Bar;
+            shine.style.backgroundColor = Palette.White;
+            Ui.Round(shine, Radius.Pill);
+            stud.Add(shine);
             SetStud(stud, true);
             return stud;
         }
 
-        /// <summary>GG-T3226: a standing stud is lit steel with a bright rim; a lost one is a dark socket.</summary>
+        /// <summary>GG-T3226: a standing stud is a bright steel rivet with a highlight; a lost one is a dark empty socket.</summary>
         public static void SetStud(VisualElement stud, bool lit)
         {
             stud.style.opacity = 1f;
             stud.style.scale = new Scale(Vector2.one);
-            stud.style.backgroundColor = lit ? Palette.Vfx.Spark : Palette.Ink;
+            stud.style.backgroundColor = lit ? Palette.Vfx.Steel : Palette.Ink;
             stud.style.borderTopColor = stud.style.borderLeftColor = lit ? Palette.White : Palette.Vfx.SteelShadow;
-            stud.style.borderBottomColor = stud.style.borderRightColor = lit ? Palette.Vfx.SteelShadow : Palette.Vfx.Rivet;
+            stud.style.borderBottomColor = stud.style.borderRightColor = lit ? Palette.Ink : Palette.Vfx.Steel;
+            stud[0].style.display = lit ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         /// <summary>

@@ -30,9 +30,14 @@ namespace Convergence.App
         /// <summary>Gain on each kind of blow's sound (1 = as mixed).</summary>
         public const float NormalGain = 1f, WeakGain = 1f, MultiHitGain = 1f, PipStripGain = 1f, WallBreakGain = 1f, KillGain = 1f;
 
+        /// <summary>GG-T3297: an armor wall's thickness on its tile's edge (board px, a tile is 180), the scale on the size of
+        /// the shrapnel it breaks into, and the seconds that shrapnel flies (it never holds the playback).</summary>
+        public const float WallThickness = 36f, ShrapnelScale = 1f, ShrapnelSeconds = 0.95f;
+
         public static string StopDial(HitFeelKind k) => "hit.stop." + Slug(k);
         public static string GainDial(HitFeelKind k) => "hit.gain." + Slug(k);
-        public const string ShakeDial = "hit.shake", PopScaleDial = "hit.pop-scale", PopHoldDial = "hit.pop-hold", SpacingDial = "hit.multi-spacing";
+        public const string ShakeDial = "hit.shake", PopScaleDial = "hit.pop-scale", PopHoldDial = "hit.pop-hold", SpacingDial = "hit.multi-spacing",
+            WallThickDial = "hit.wall-thickness", ShrapnelDial = "hit.shrapnel-size", ShrapnelLifeDial = "hit.shrapnel-seconds";
 
         public static string Slug(HitFeelKind k)
         {
@@ -90,6 +95,9 @@ namespace Convergence.App
         public static float Shake => Mathf.Max(0f, FeelDials.Get(ShakeDial, ShakeScale));
         public static float Pop => Mathf.Max(1f, FeelDials.Get(PopScaleDial, PopScale));
         public static float PopHold => Mathf.Max(0f, FeelDials.Get(PopHoldDial, PopHoldScale));
+        public static float WallThick => FeelDials.Get(WallThickDial, WallThickness);
+        public static float Shrapnel => FeelDials.Get(ShrapnelDial, ShrapnelScale);
+        public static float ShrapnelLife => Mathf.Max(0.1f, FeelDials.Get(ShrapnelLifeDial, ShrapnelSeconds));
         public static float Spacing => Mathf.Max(0f, FeelDials.Get(SpacingDial, MultiHitSpacingScale));
     }
 }

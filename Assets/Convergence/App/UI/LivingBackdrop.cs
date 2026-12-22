@@ -103,7 +103,7 @@ namespace Convergence.App
         /// puff where a far one lands. Rolled afresh each fall; Depth is 0 far to 1 near.</summary>
         private sealed class Streak
         {
-            public VisualElement Shard, Trail, Glow, Puff;
+            public VisualElement Shard, Trail, Glow, Puff, Edge; // Edge: GG-T3209, the dark one behind the trail
             public float Start, Seconds, X0, Land, Depth, Size, Aspect, Spin, Angle0, Opacity;
             public bool Lands, Shown;
             public Color Tint, Color;
@@ -591,7 +591,7 @@ namespace Convergence.App
                 var tex = Load(images[i % images.Count]);
                 if (tex == null) continue;
                 var c = PickColor(shardRain.Colors, rainRnd, SomnolithBlue);
-                var s = new Streak { Trail = Layer(Comet), Glow = Layer(Halo), Shard = Layer(tex), Puff = Layer(Halo), Color = Color.Lerp(c, Palette.White, shardRain.Lighten), Aspect = (float)tex.height / tex.width, Shown = true };
+                var s = new Streak { Edge = Layer(Comet), Trail = Layer(Comet), Glow = Layer(Halo), Shard = Layer(tex), Puff = Layer(Halo), Color = Color.Lerp(c, Palette.White, shardRain.Lighten), Aspect = (float)tex.height / tex.width, Shown = true };
                 Reveal(s, false);
                 Roll(s, 0f);
                 s.Start = (float)rainRnd.NextDouble() * rainGap;
@@ -622,8 +622,9 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T3208: a streak glows, so the backdrop's dimming tint (laid on every layer) is put back off its pieces.</summary>
-        private static void Glow(Streak s)
+        private void Glow(Streak s)
         {
+            s.Edge.style.unityBackgroundImageTintColor = Palette.Hex(shardRain.EdgeTint, Palette.Ink);
             s.Shard.style.unityBackgroundImageTintColor = s.Tint;
             s.Trail.style.unityBackgroundImageTintColor = s.Color;
             s.Glow.style.unityBackgroundImageTintColor = s.Color;
@@ -660,10 +661,14 @@ namespace Convergence.App
             Span(s.Shard, sw, sw * s.Aspect);
             float trail = shardRain.Trail * h * Mathf.Lerp(0.35f, 1f, s.Depth);
             Span(s.Trail, trail, sw * 0.8f);
+            Span(s.Edge, trail, sw * EdgeWidth);
             float glint = sw * shardRain.Glint;
             Span(s.Glow, glint, glint);
             Span(s.Puff, sw * 3f, sw * 1.2f);
         }
+
+        /// <summary>The dark edge's thickness in shard widths; the light trail over it is 0.8.</summary>
+        private const float EdgeWidth = 1.7f;
 
         private static void Span(VisualElement e, float width, float height)
         {
@@ -676,7 +681,7 @@ namespace Convergence.App
             if (s.Shown == on) return;
             s.Shown = on;
             var shown = on ? DisplayStyle.Flex : DisplayStyle.None;
-            s.Shard.style.display = shown; s.Trail.style.display = shown; s.Glow.style.display = shown; s.Puff.style.display = shown;
+            s.Shard.style.display = shown; s.Trail.style.display = shown; s.Glow.style.display = shown; s.Puff.style.display = shown; s.Edge.style.display = shown;
         }
 
         /// <summary>GG-T3126: each waiting streak stays hidden; a falling one streaks down its slant from above the screen
@@ -706,7 +711,7 @@ namespace Convergence.App
                 {
                     float p = landed / PuffSeconds;
                     float px = x0 + (bottom - top) * lean;
-                    s.Shard.style.opacity = 0f; s.Trail.style.opacity = 0f; s.Glow.style.opacity = 0f;
+                    s.Shard.style.opacity = 0f; s.Trail.style.opacity = 0f; s.Glow.style.opacity = 0f; s.Edge.style.opacity = 0f;
                     s.Puff.style.translate = new Translate(px - sw * 1.5f, bottom + follow.y - sw * 0.6f);
                     float grow = Mathf.Lerp(0.4f, 1.3f, Ease.Out(p));
                     s.Puff.style.scale = new Scale(new Vector2(grow, grow));
@@ -718,6 +723,7 @@ namespace Convergence.App
                 s.Shard.style.translate = new Translate(x - sw / 2f, cy - sh / 2f);
                 s.Shard.style.rotate = new Rotate(s.Angle0 + age * s.Spin);
                 s.Shard.style.opacity = s.Opacity;
+                Behind(s.Edge, x, cy, dir, angle, trailLen, sw * EdgeWidth, s.Opacity * shardRain.Edge);
                 Behind(s.Trail, x, cy, dir, angle, trailLen, sw * 0.8f, s.Opacity);
                 float glint = sw * shardRain.Glint;
                 s.Glow.style.translate = new Translate(x - glint / 2f, cy - glint / 2f);

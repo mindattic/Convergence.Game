@@ -336,6 +336,8 @@ namespace Convergence.App
             public static readonly Color VaultDust = new Color(0.78f, 0.70f, 0.56f);
             public static readonly Color VaultPole = new Color(0.92f, 0.86f, 0.70f);
             public static readonly Color Corpse = new Color(0.42f, 0.38f, 0.38f);
+            /// <summary>GG-T3297: a foe's armor wall: darker than <see cref="Steel"/>, lighter than an unyielding one.</summary>
+            public static readonly Color WallSteel = new Color(0.45f, 0.49f, 0.58f);
             public static readonly Color SteelShadow = new Color(0.3f, 0.32f, 0.4f);
             public static readonly Color Rivet = new Color(0.35f, 0.37f, 0.45f);
             public static readonly Color Crack = new Color(0.5f, 0.06f, 0.05f, 0.92f);
