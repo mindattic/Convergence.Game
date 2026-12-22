@@ -80,7 +80,7 @@ node sister recruit
 
 node joined recruit
   My shield is yours. I stand in front. It's what I'm for.
-  do: JoinHero knight role=Tank
+  do: JoinHero knight role=Tank else=paladin
   * Then stand in front, Knight. We'll stand behind you. -> welcome
     do: AddTrust $recruit 10
   * Thank the one who spoke for us. -> credit
