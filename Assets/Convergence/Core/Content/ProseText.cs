@@ -436,7 +436,7 @@ namespace Convergence.Core.Content
             "region/rested", "stage/battle", "stage/gone", "stage/battle-n", "stage/waves", "stage/enemy-level",
             "stage/state", "stage/cleared-hunt", "stage/cleared", "stage/new", "stage/travel", "stage/sets-out",
             "stage/stamina", "stage/stamina-cost", "stage/bounty", "stage/party", "stage/hero-line", "stage/no-party",
-            "stage/change-party", "stage/locked", "stage/party-first", "stage/enter", "stage/bounty-clue",
+            "stage/change-party", "stage/locked", "stage/party-first", "stage/enter", "stage/bounty-clue", "stage/armored", "stage/armored-foe", "stage/wall", "stage/wall-unyielding", "stage/side-flanks", "stage/side-all", "stage/side-open", "stage/rest-open", "stage/agile", "stage/intel-line", "aim/weak", "aim/resists", "aim/immune", "rumour/section", "rumour/all", "rumour/go", "rumour/stage", "rumour/request", "rumour/wanderer", "rumour/ahead", "rumour/mercenary", "rumour/summon", "rumour/keeper", "rumour/story",
             "stage/pick-region", "stage/region-cleared", "stage/region-cleared-rec", "stage/region-done", "stage/next",
             "stage/more-one", "stage/more", "stage/all-regions", "stage/completed", "stage/battles", "stage/row-open", "stage/row-ready",
             "stage/row-locked", "stage/scouts", "stage/drops",

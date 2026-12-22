@@ -208,7 +208,7 @@ namespace Convergence.App
             }
             if (!UnitSheet(body, u, elements: false)) return false;
             if (FaceDownFoe(u) || u.Def == null) return true;
-            if (!u.IsHero) FoeAbilities(body, u); else HeroSlots(body, u);
+            if (!u.IsHero) { FoeCard(body, u); FoeAbilities(body, u); } else HeroSlots(body, u);
             ElementsSection(body, u);
             return true;
         }
@@ -228,6 +228,17 @@ namespace Convergence.App
             // GG-T3506 follow-up: this battle's kills count too (the save takes them at the battle's end), as Knowledge does.
             if (State?.Results?.Kills != null && State.Results.Kills.TryGetValue(d.Id, out var now)) defeated += Math.Max(0, now);
             return UiText.Get("bestiary/hint", ("n", Math.Max(1, BestiaryKnowledge.DefeatsFor(tier) - defeated)), ("what", BestiaryKnowledge.Label(App.Content, tier)));
+        }
+
+        /// <summary>GG-T3735: what the foe does and what beats it (<see cref="BestiaryKnowledge.CardText"/>), under its sheet so its
+        /// next move stays first.</summary>
+        private void FoeCard(VisualElement body, Unit u)
+        {
+            var text = BestiaryKnowledge.CardText(u.Def, KnowsWeaknesses(u.Def));
+            if (text.Length == 0) return;
+            var card = GlossaryText.Create(text, "t-caption", body);
+            card.name = "info-card";
+            card.style.marginTop = Space.S16;
         }
 
         /// <summary>A foe's abilities once the Bestiary knows them, each a tap to read it; else how many defeats that takes.</summary>

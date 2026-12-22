@@ -383,12 +383,18 @@ retreated battle still credits its kills.
 
 | Defeats | Adds |
 |---|---|
-| Seen | Name, description, drops, Heavy and Agile lines |
+| Seen | Name, description, its card (what it does and what beats it), drops, Heavy and Agile lines |
 | 1 | Elemental weaknesses and resistances |
 | 2 | Speed |
 | 3 | HP and stats |
 | 10 | Abilities, support, brain and targeting |
 
+- **The card shows from the first meeting** (`BestiaryKnowledge.CardText`), because losing teaches: a player who lost to a
+  foe can read what beats it. A sentence that names an element the foe is weak or resistant to is held back until the
+  first kill reveals its elements.
+- **Stage intel** (`StageIntel`). The stage confirm card and the road's stage sheet name the armored foes with their walls
+  and pips, and the Agile foes, that the party has met, or all of them once it has lost there. An unknown stage says nothing.
+- **Aiming.** A foe whose elements are known is tagged "Weak ×1.5", "Resists" or "Immune" to the aimed move.
 - A class with `RevealResistances` (only `ward_engine`) shows its elements from the start.
 - **Info mode** (the magnifier) taps any tile. A foe's card always shows its next action, any charge and its plate
   walls. The rest is gated by the table above, and a locked row says how many more defeats it needs.

@@ -28,6 +28,10 @@ namespace Convergence.App
     /// Speed of every pixel scrolled, so far plates go by slower than near ones and the same wrap hides the join. No ride,
     /// slope or jolts: the land moves only as the player scrolls. With Reduce Motion on the plates hold still. The plate set
     /// can be changed in place (<see cref="Swap"/>), so a list that crosses into another region can change its land.
+    ///
+    /// GG-T2724: the Somnolith (<see cref="LivingBackdrop.Somnolith"/>) hangs over the first plate, the one that carries the
+    /// sky, and behind the nearer ones, sized and placed per region from sky.json, so any road art keeps it. It does not
+    /// slide with the plates: it is far beyond them.
     /// </summary>
     public sealed class ScrollingBackdrop
     {
@@ -48,6 +52,8 @@ namespace Convergence.App
         public const float ScrollPace = 5f;
 
         private readonly VisualElement bg, rig;
+        private VisualElement som;
+        private SkyRegionDef region;
         private readonly RoadBumpDef bump;
         private readonly RoadRideDef ride;
         private readonly bool scrolled;
@@ -70,7 +76,7 @@ namespace Convergence.App
         {
             var found = Load(theme, onRoad, out var road);
             if (found == null) return false;
-            new ScrollingBackdrop(bg, found, !onRoad, road.Bump, road.Ride, false);
+            new ScrollingBackdrop(bg, theme, found, !onRoad, road.Bump, road.Ride, false);
             return true;
         }
 
@@ -80,7 +86,7 @@ namespace Convergence.App
         public static ScrollingBackdrop ShowScrolled(VisualElement bg, string theme)
         {
             var found = Load(theme, true, out _);
-            return found == null ? null : new ScrollingBackdrop(bg, found, false, null, null, true);
+            return found == null ? null : new ScrollingBackdrop(bg, theme, found, false, null, null, true);
         }
 
         /// <summary>GG-T2612: the plates follow <paramref name="scroll"/>'s offset from now on: its horizontal one for a
@@ -104,6 +110,7 @@ namespace Convergence.App
             plates.Clear();
             plates.AddRange(found);
             foreach (var p in plates) p.Aspect = (float)p.Tex.width / p.Tex.height;
+            HangSomnolith(theme);
             Layout();
             return true;
         }
@@ -134,7 +141,7 @@ namespace Convergence.App
             return found;
         }
 
-        private ScrollingBackdrop(VisualElement bg, List<Plate> found, bool parked, RoadBumpDef bump, RoadRideDef ride, bool scrolled)
+        private ScrollingBackdrop(VisualElement bg, string theme, List<Plate> found, bool parked, RoadBumpDef bump, RoadRideDef ride, bool scrolled)
         {
             this.bg = bg; this.parked = parked; this.scrolled = scrolled; this.bump = !parked && bump != null && bump.Height > 0f ? bump : null;
             this.ride = !parked && ride != null && (ride.Roughness > 0f || ride.SwayDegrees > 0f || ride.SlopeDegrees > 0f) ? ride : null;
@@ -144,12 +151,27 @@ namespace Convergence.App
             bg.Insert(0, rig);
             plates.AddRange(found);
             foreach (var p in plates) p.Aspect = (float)p.Tex.width / p.Tex.height;
+            HangSomnolith(theme);
             bg.AddToClassList(LivingBackdrop.RootClass);
             bg.style.backgroundImage = StyleKeyword.None;
             bg.style.overflow = Overflow.Hidden;
             bg.RegisterCallback<GeometryChangedEvent>(_ => Layout());
             // The scroll-driven mode moves only when its list scrolls (Follow), so it runs no clock.
             if (!parked && !scrolled) bg.schedule.Execute(Tick).Every(33);
+        }
+
+        /// <summary>GG-T2724: the Somnolith as <paramref name="theme"/>'s sky holds it, alone at the rig's front until
+        /// <see cref="Layout"/> puts the plates around it.</summary>
+        private void HangSomnolith(string theme)
+        {
+            som?.RemoveFromHierarchy();
+            var sky = GameApp.I.Content.Sky;
+            region = sky.RegionFor(theme);
+            som = LivingBackdrop.Somnolith(sky, region, sky.DebrisFor(region));
+            if (som == null) return;
+            som.name = "road-somnolith";
+            som.style.unityBackgroundImageTintColor = tint;
+            rig.Insert(0, som);
         }
 
         /// <summary>Each plate is as tall as the screen and as wide as its aspect makes it; enough copies stand side by
@@ -193,6 +215,12 @@ namespace Convergence.App
                     e.style.width = p.Step + 1f; e.style.height = tall;
                 }
                 at += p.Copies.Count;
+                if (som != null && p == plates[0]) at++; // it stands between the sky's plate and the next
+            }
+            if (som != null)
+            {
+                LivingBackdrop.PlaceSomnolith(som, region, region.Size, w, h, GameApp.I.Content.Sky.Road.SkyBottom * h);
+                som.style.translate = new Translate(padX, pad);
             }
             Tick();
         }
@@ -206,6 +234,7 @@ namespace Convergence.App
             if (t2 != tint)
             {
                 tint = t2;
+                if (som != null) som.style.unityBackgroundImageTintColor = tint;
                 foreach (var p in plates) foreach (var e in p.Copies) e.style.unityBackgroundImageTintColor = tint;
             }
             // The app's own clock, not this screen's, so the road carries on where it was when the hub is rebuilt.

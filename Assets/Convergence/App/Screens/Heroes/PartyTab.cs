@@ -33,6 +33,29 @@ namespace Convergence.App
                 foreach (var h in reserve) HeroCard(list, h, false);
             }
             BondsUi.PairLines(C, S, list);
+            Unmet(list);
+        }
+
+        /// <summary>GG-T2715: how many rumours the tab lists; the Codex holds the rest.</summary>
+        private const int RumoursShown = 5;
+
+        /// <summary>GG-T2715: the heroes still to find: the nearest rumours, each a silhouette that opens its card, then a way to
+        /// the Codex, where every one of them is.</summary>
+        private void Unmet(VisualElement list)
+        {
+            var unmet = HeroRumours.Unmet(C, S);
+            if (unmet.Count == 0) return;
+            Ui.Section(UiText.Get("rumour/section"), list).name = "party-unmet";
+            foreach (var r in unmet.Take(RumoursShown))
+            {
+                var row = Ui.MenuRow(r.Line, "", () => HeroRumourCard.Open(r), list);
+                row.name = "unmet-" + r.ClassId;
+                HeroRumourCard.Silhouette(row.KindIcon(RowKind.Hero, r.ClassId));
+            }
+            if (unmet.Count <= RumoursShown) return;
+            var all = Ui.MenuRow(UiText.Get("rumour/all"), Ui.Count(unmet.Count), () => App.Router.Push(new CodexScreen(CodexKinds.Character)), list);
+            all.name = "unmet-all";
+            all.KindIcon(RowKind.Codex);
         }
 
         /// <summary>Glossary terms already linked on this build of the tab (GG-T2417): each card links its first new term

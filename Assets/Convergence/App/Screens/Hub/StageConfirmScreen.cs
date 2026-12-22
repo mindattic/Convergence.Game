@@ -58,6 +58,10 @@ namespace Convergence.App
                 if (bounties.Count > 0) Ui.Field(UiText.Get("stage/bounty"), string.Join(", ", bounties.Select(b => b.Name)), info, "gold", "stage-confirm-bounty");
             }
 
+            // GG-T3236, GG-T3273: the armored and agile foes the party has met, or lost to here, so it can bring their counter.
+            Intel("armored", StageIntel.Armored(C, S, st), "plate", info);
+            Intel("agile", StageIntel.Agile(C, S, st), "agile", info);
+
             // Who is going into battle: the active party, each with face, name, role, level and HP.
             var party = Ui.ListPanel(body, UiText.Get("stage/party", ("n", S.Party.Count), ("max", Progression.MaxPartySize)), "stage-confirm-party");
             foreach (var id in S.Party)
@@ -80,6 +84,12 @@ namespace Convergence.App
             string why = can ? null : UiText.Get("stage/locked");
             if (can && S.Party.Count == 0) { can = false; why = UiText.Get("stage/party-first"); }
             Foot(body, can, why);
+        }
+
+        private void Intel(string kind, string foes, string term, VisualElement info)
+        {
+            if (foes == null) return;
+            Ui.TapTip(Ui.Field(UiText.Get("stage/" + kind), foes, info, null, "stage-confirm-" + kind), () => C.TryTerm(term));
         }
 
         /// <summary>The footer: Back on the left, the primary Enter on the right, the reason above them when Enter is off.</summary>

@@ -35,6 +35,7 @@ Files live under `Assets/Convergence/Resources`, named `<subject>-<two digits>`.
 | Interface icon | `UI/Icons` | 88 x 88 | One concept, one icon, everywhere |
 | Battle and place background | `Backgrounds` | 768 x 1536 or 1536 x 3072 | Portrait; the middle stays quiet behind the board |
 | Sky | `Skies` | 512 x 1024 | Behind the Somnolith and its debris |
+| Road plate | `Roads` | 4096 x 2048, tiles left to right | Far, middle, near; the far plate carries the sky. Never paint the Somnolith in: the game hangs it over the far plate, per region (`sky.json`), so every road has it |
 | Tile and ground art | `Tiles` | 256 x 256 | Tiles without a seam |
 | Cast effect | `Content/cinematics.json` | data | This chapter |
 | Hit effect | `Content/hitfx.json` | data | This chapter |

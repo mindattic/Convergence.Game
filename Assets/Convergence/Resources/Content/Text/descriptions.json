@@ -59166,6 +59166,342 @@
         "context": "stage card field"
       }
     },
+    "ui:stage/armored": {
+      "key": "ui:stage/armored",
+      "id": "description-ui-stage-armored",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6ae3e3074c30f911d1e95b2d2993084b6c4fbbbb17d3a2ef6af6f362d2d2c4fa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armored foes",
+        "context": "stage card and road stage sheet: label before the known foes with armor walls"
+      }
+    },
+    "ui:stage/armored-foe": {
+      "key": "ui:stage/armored-foe",
+      "id": "description-ui-stage-armored-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e4a97026f8ded05e177321a9e7fd00cc9a64eec9630099efd2bff39f930c3cf8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} ({walls})",
+        "context": "one armored foe family: its name, then its walls"
+      }
+    },
+    "ui:stage/wall": {
+      "key": "ui:stage/wall",
+      "id": "description-ui-stage-wall",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6e4a9a346d41c2e897a49609287ebacb2c7dd5a16d5837f394b86a8a48c6526d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{side} {pips}",
+        "context": "one armor wall on the stage card: its side, then its pips (lower case)"
+      }
+    },
+    "ui:stage/wall-unyielding": {
+      "key": "ui:stage/wall-unyielding",
+      "id": "description-ui-stage-wall-unyielding",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:915e41a078932746317b61d653ac2d6e73e7550190449604e28a3b6a87c22143",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{side} {pips} Unyielding",
+        "context": "one unyielding armor wall on the stage card"
+      }
+    },
+    "ui:stage/side-flanks": {
+      "key": "ui:stage/side-flanks",
+      "id": "description-ui-stage-side-flanks",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b02c398bac011dc7570d75620ef6510e1a880e98aa9bbf2113cdb3bcea4334a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "flanks",
+        "context": "stage card: the left and right armor walls together (lower case)"
+      }
+    },
+    "ui:stage/side-all": {
+      "key": "ui:stage/side-all",
+      "id": "description-ui-stage-side-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9234790417c6819baeef1ff182922287054695b425688b7423b56a4caaaa71a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "all sides",
+        "context": "stage card: the same armor wall on every side (lower case)"
+      }
+    },
+    "ui:stage/side-open": {
+      "key": "ui:stage/side-open",
+      "id": "description-ui-stage-side-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2c865f597df41ec0589608321ea9717b3d5d137e7fd3f8ce480b44e779b5555c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{side} open",
+        "context": "stage card: the one side of an armored foe with no wall (lower case)"
+      }
+    },
+    "ui:stage/rest-open": {
+      "key": "ui:stage/rest-open",
+      "id": "description-ui-stage-rest-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7cf1d89274a1b9882a497ae9075fe47871267eca5689a64e198ade24aa9000e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "rest open",
+        "context": "stage card: every side of an armored foe not named has no wall (lower case)"
+      }
+    },
+    "ui:stage/agile": {
+      "key": "ui:stage/agile",
+      "id": "description-ui-stage-agile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:379d4a83154f39187f04c0b75261ff4ac69af68f1f52671fdf5c0a27eb27667e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Agile foes",
+        "context": "stage card and road stage sheet: label before the known Agile foes"
+      }
+    },
+    "ui:stage/intel-line": {
+      "key": "ui:stage/intel-line",
+      "id": "description-ui-stage-intel-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a100baae4f5db545e5eaac1c45f32cab7ec62774a2623ce9015d584d512cd649",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{label}: {foes}",
+        "context": "road stage sheet: Armored foes or Agile foes, then the names"
+      }
+    },
+    "ui:aim/weak": {
+      "key": "ui:aim/weak",
+      "id": "description-ui-aim-weak",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dae3f922dc49143943985db85a594118a1ec38d3be66b004033f20e22e88dc45",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Weak ×{x}",
+        "context": "tag on a targeted foe and its confirm line: the aimed element is its weakness"
+      }
+    },
+    "ui:aim/resists": {
+      "key": "ui:aim/resists",
+      "id": "description-ui-aim-resists",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d98e1e06eecb8db07d20a7566b78bf27e87e3e3764205747efbf3a6b7894b5d1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Resists",
+        "context": "tag on a targeted foe and its confirm line: it resists the aimed element"
+      }
+    },
+    "ui:aim/immune": {
+      "key": "ui:aim/immune",
+      "id": "description-ui-aim-immune",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:843f44a64146a45dab27b6ed88593fb3e7aa268f863a15b10efa54673e6be869",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Immune",
+        "context": "tag on a targeted foe and its confirm line: the aimed element does nothing"
+      }
+    },
+    "ui:rumour/section": {
+      "key": "ui:rumour/section",
+      "id": "description-ui-rumour-section",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2db336006c948d6442075fac446c5617fcfc6dc7f4748bdd6241f488bf875232",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heroes to find",
+        "context": "Party tab section: rumours of heroes not met yet"
+      }
+    },
+    "ui:rumour/all": {
+      "key": "ui:rumour/all",
+      "id": "description-ui-rumour-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:07704434257ddc35650e8f23725caa2a8eeaadac865e4419df56530662c826a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "All rumours",
+        "context": "Party tab row that opens the Codex on its characters; the count of unmet heroes is beside it"
+      }
+    },
+    "ui:rumour/go": {
+      "key": "ui:rumour/go",
+      "id": "description-ui-rumour-go",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a94d5606cf8cb5fc00b4427ca3bdb5800b386c4bdea305f545f8d0e673002bc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Go to",
+        "context": "button on a rumour: opens the road, or the camp station, where the hero is found"
+      }
+    },
+    "ui:rumour/stage": {
+      "key": "ui:rumour/stage",
+      "id": "description-ui-rumour-stage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cfe50c250c71f4ee906331aa21ac77a32258c3ea91d548104abf94583ff24f85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: seen near {place}, {region}.",
+        "context": "rumour of an unmet hero who stands in a stage the party can enter"
+      }
+    },
+    "ui:rumour/request": {
+      "key": "ui:rumour/request",
+      "id": "description-ui-rumour-request",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4096f5ad98555baf90f91c78e1a691fe147fd03c94af1c3bfa1b46787dea4dec",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: seen near {place}, {region}, asking after {item}.",
+        "context": "rumour of an unmet hero who joins for an item"
+      }
+    },
+    "ui:rumour/wanderer": {
+      "key": "ui:rumour/wanderer",
+      "id": "description-ui-rumour-wanderer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a1def421e2a2c5702039ebdb03af83a7c2ff1c8984f77bf77da92cdc967f7c1c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: walks the roads of {region}. Fight beside them and earn their trust.",
+        "context": "rumour of an unmet wanderer in an open region"
+      }
+    },
+    "ui:rumour/ahead": {
+      "key": "ui:rumour/ahead",
+      "id": "description-ui-rumour-ahead",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:41cfe29df2043629bd8df4cb561b4fe093492edbeb1db49e2ede9f44431c68c7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: word comes from {region}, further down the road.",
+        "context": "rumour of an unmet hero in a place not reached yet"
+      }
+    },
+    "ui:rumour/mercenary": {
+      "key": "ui:rumour/mercenary",
+      "id": "description-ui-rumour-mercenary",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:986d7a7ea899b47ec43e9c8785330e300beacea90e7d572807c1cc53cce82317",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: fights for pay. Ask among the Mercenaries at camp.",
+        "context": "rumour of a hero for hire"
+      }
+    },
+    "ui:rumour/summon": {
+      "key": "ui:rumour/summon",
+      "id": "description-ui-rumour-summon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82be032947208020b2dc2b2533a30d5d07b57ded337b030a66a13980f1da1d3b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: may answer the Summon Circle at camp.",
+        "context": "rumour of a hero the Summon Circle calls"
+      }
+    },
+    "ui:rumour/keeper": {
+      "key": "ui:rumour/keeper",
+      "id": "description-ui-rumour-keeper",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:db2188ce14f1b151cc7a42197a29b8599c6e8677279f732c1e3b5bfe7a3405e7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Someone who would sooner trade than fight.",
+        "context": "rumour of a camp keeper not met yet"
+      }
+    },
+    "ui:rumour/story": {
+      "key": "ui:rumour/story",
+      "id": "description-ui-rumour-story",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1058943ac282b9176e32f0a7a709ca325ebf3912a441526d34b9b1e181763068",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The road has someone in mind for you. Keep walking.",
+        "context": "rumour of a hero the story brings in: no name and no place"
+      }
+    },
     "ui:stage/bounty-clue": {
       "key": "ui:stage/bounty-clue",
       "id": "description-ui-stage-bounty-clue",

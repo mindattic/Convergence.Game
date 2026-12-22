@@ -802,12 +802,14 @@ namespace Convergence.App
             var a = hero == null ? null : BattleEngine.SlotAbility(State, hero, TargetingSlot);
             if (a == null || a.Mode == TargetMode.Auto) return;
             board.ClearMarks();
+            ClearOutcomeTags();
             foreach (var vt in BattleEngine.ValidTargets(State, hero.Id, TargetingSlot)) board.Mark(vt, Palette.Gold, 0.25f);
             if (!TargetResolver.IsValidPick(State, a, hero, tile)) return;
             bool harmful = a.BaseDamage > 0 || a.Filter == TargetFilter.EnemyOnly;
             var color = harmful ? Palette.Vfx.Harmful : Palette.Vfx.Helpful;
             if (a.IsTeleport) { board.Mark(tile, Palette.Mana, 0.6f); return; }
             foreach (var t in TargetResolver.Tiles(tile, a.Shape, a.Radius, hero.Pos)) board.Mark(t, color, 0.38f); // GG-T933: a Wall lies across the caster's line
+            TagAffinities(a, TargetResolver.Collect(State, a, hero, tile));
         }
     }
 }

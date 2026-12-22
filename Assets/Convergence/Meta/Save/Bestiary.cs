@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Convergence.Core;
 using Convergence.Core.Content;
 
@@ -137,6 +138,17 @@ namespace Convergence.Meta
                         : c.Ui(kv.Value > 1f ? "bestiary/element/weak" : "bestiary/element/resists", ("element", kv.Key), ("x", mult))));
                 }
             return parts;
+        }
+
+        /// <summary>GG-T3735: a foe's card (<see cref="ClassDef.Card"/>: what it does and what beats it), told as soon as the foe is
+        /// met. A sentence naming an element the foe is weak or resistant to waits for <paramref name="weaknesses"/>
+        /// (<see cref="KnowsWeaknesses(SaveData, ClassDef)"/>), so the first kill still teaches it. A status in [brackets] is no
+        /// element. Empty when nothing may be said yet.</summary>
+        public static string CardText(ClassDef d, bool weaknesses)
+        {
+            if (string.IsNullOrEmpty(d?.Card) || weaknesses || d.Resistances == null) return d?.Card ?? "";
+            var hidden = d.Resistances.Where(r => Math.Abs(r.Value - 1f) >= 0.001f).Select(r => new Regex(@"(?<!\[)\b" + r.Key + @"\b")).ToList();
+            return string.Join(" ", Regex.Split(d.Card, @"(?<=[.!?])\s+").Where(line => !hidden.Exists(e => e.IsMatch(line))));
         }
 
         /// <summary>"Defeat 2 more to learn its HP and stats", or null when everything is known.</summary>

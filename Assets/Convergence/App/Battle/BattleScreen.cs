@@ -292,6 +292,7 @@ namespace Convergence.App
             board.ClearMarks();
             foreach (var t in targets) board.Mark(t, Palette.Gold, 0.35f);
             if (a.Mode == TargetMode.PickDirection) DrawAimArrows(hero, a, Palette.Gold);
+            TagAffinities(a, targets.Select(State.UnitAt));
             SyncBar();
             SyncPanel();
             ShowSlotTip(slot);
@@ -435,6 +436,7 @@ namespace Convergence.App
             foreach (var id in targetGlows)
                 if (board.Units.TryGetValue(id, out var v)) v.SetGlow(Palette.White, 0f);
             targetGlows.Clear();
+            ClearOutcomeTags();
             if (board.Units.TryGetValue(SelectedHeroId, out var sv)) sv.SetGlow(Palette.Vfx.SelectGlow, 0.65f);
         }
 
@@ -452,9 +454,14 @@ namespace Convergence.App
             bool harmful = a.BaseDamage > 0 || a.Filter == TargetFilter.EnemyOnly;
             var color = a.IsTeleport ? Palette.Mana : harmful ? Palette.Vfx.Harmful : Palette.Vfx.Helpful;
             if (a.Mode == TargetMode.PickDirection) DrawAimArrows(hero, a, color);
-            if (!PendingTarget.HasValue) return;
+            if (!PendingTarget.HasValue)
+            {
+                if (a.Mode != TargetMode.Auto) TagAffinities(a, BattleEngine.ValidTargets(State, hero.Id, TargetingSlot).Select(State.UnitAt));
+                return;
+            }
             var at = PendingTarget.Value;
             var hits = PendingHits(hero, a);
+            TagAffinities(a, hits);
             if (a.Mode == TargetMode.Auto || a.Mode == TargetMode.PickMulti || a.Shape == TargetShape.Self || a.Shape == TargetShape.AllAllies || a.Shape == TargetShape.AllEnemies)
                 foreach (var u in hits) foreach (var t in u.Tiles()) board.Mark(t, color, 0.42f);
             else foreach (var t in TargetResolver.Tiles(at, a.Shape, a.Radius, hero.Pos)) board.Mark(t, color, 0.42f); // GG-T933: Wall oriented from the caster

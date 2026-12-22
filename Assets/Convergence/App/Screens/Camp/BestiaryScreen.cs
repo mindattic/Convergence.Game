@@ -150,6 +150,8 @@ namespace Convergence.App
             Ui.Caption(UiText.Get("bestiary/defeated", ("n", e.Defeated)), top, "gold");
             if (!string.IsNullOrEmpty(d.Description)) GlossaryText.Create(d.Description, "kit-text", w);
             if (!string.IsNullOrEmpty(d.Lore) && d.Lore != d.Description) GlossaryText.Create(d.Lore, "kit-text dim", w);
+            var card = BestiaryKnowledge.CardText(d, BestiaryKnowledge.KnowsWeaknesses(e) || d.RevealResistances);
+            if (card.Length > 0) GlossaryText.Create(card, "kit-text", w).name = "beast-card"; // GG-T3735: what it does and what beats it, once met
             Fact(w, "beast-known", UiText.Get("bestiary/known"), Known(tier));
             if (d.Heavy) GlossaryText.Create(Convergence.Core.Rules.KeywordText.HeavyLine(C), "kit-text gold", w).name = "beast-heavy"; // GG-T892: its keyword and counters, once seen
             if (d.HasTag(Convergence.Core.Content.ClassDef.AgileTag)) GlossaryText.Create(Convergence.Core.Rules.KeywordText.AgileLine(C), "kit-text gold", w).name = "beast-agile"; // GG-T3547: it dodges pincers, and its one counter

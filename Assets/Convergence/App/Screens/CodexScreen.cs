@@ -42,15 +42,15 @@ namespace Convergence.App
             new Tab(CodexKinds.Story, RowKind.Lore),
         };
 
-        /// <summary>The silhouette tint on a locked entry's art (the Bestiary's unseen tint).</summary>
-        private static readonly Color Shadow = Palette.Black.WithA(0.92f);
-
         private int tab;
         private string selected;
         private bool synced;
         private readonly BestiaryScreen bestiary = new BestiaryScreen();
         private VisualElement[] tabIcons;
         private readonly Dictionary<string, VisualElement> rowIcons = new Dictionary<string, VisualElement>();
+
+        /// <param name="kind">The <see cref="CodexKinds"/> tab to open on; null for the first.</param>
+        public CodexScreen(string kind = null) { tab = Math.Max(0, Array.FindIndex(Tabs, t => t.Kind == kind)); }
 
         public override string Id => "codex";
         /// <summary>GG-T1206: the bestiary's heroes and enemies load into its own Screen art scope, released when it closes.</summary>
@@ -84,7 +84,9 @@ namespace Convergence.App
                 string id = e.Id;
                 if (!e.Unlocked)
                 {
-                    var locked = Ui.MenuRow(UiText.Get("common/unknown"), "", null, list, null, false);
+                    // GG-T2715: a hero not met yet tells where to look.
+                    var rumour = t.Kind == CodexKinds.Character ? HeroRumours.Of(C, S, id) : null;
+                    var locked = Ui.MenuRow(UiText.Get("common/unknown"), "", rumour == null ? (Action)null : () => { selected = null; detail.Clear(); HeroRumourCard.Draw(detail, rumour); }, list, null, rumour != null);
                     locked.name = "codex-locked-" + id;
                     LockedKindIcon(locked, t.Kind, id);
                     continue;
@@ -217,8 +219,7 @@ namespace Convergence.App
         {
             var icon = EntryKindIcon(row, kind, id);
             if (RowIcon.IsSetIcon(icon)) { row.KindIcon(RowKind.Locked); return; }
-            icon.style.unityBackgroundImageTintColor = Shadow;
-            icon.Query<VisualElement>().ForEach(e => e.style.unityBackgroundImageTintColor = Shadow);
+            HeroRumourCard.Silhouette(icon);
         }
 
         // ── Reading view ────────────────────────────────────────────────────────────

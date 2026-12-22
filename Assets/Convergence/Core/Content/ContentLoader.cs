@@ -211,6 +211,7 @@ namespace Convergence.Core.Content
             BannerContent.Validate(db, p); // GG-T1418
             SeasonContent.Validate(db, p); // GG-T1462
             WandererContent.ValidateFactions(db, p);
+            HeroSources.Validate(db, p); // GG-T2715
             BattleLibrary.Validate(db, p); // GG-T1709
             FamilyContent.Validate(db, p); // GG-T971
             RoadPlaces.Validate(db, p); // GG-T2973

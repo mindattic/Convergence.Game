@@ -32,7 +32,7 @@ menu screen rebuilds when the window changes size.
 - Start Campaign: save slot, party pick, look pick, "play the prologue or skip", then the story and first battles.
 - Hub (the camp), with the bottom nav: Home, Journey, Heroes, Recruit, Shop.
   - Journey: region road, then a stage confirm or a fight, then level-up, then results.
-  - Heroes: Status, Equip, Abilities, Party tabs.
+  - Heroes: Status, Equip, Abilities, Party tabs. Party ends with rumours of heroes still to find.
   - Recruit: banners and Mercenaries.
   - Shop: the Merchant at camp, else the Shop hub.
   - Craft group: Items, Blacksmith, Alchemist, Aetherist, Enchantress, Caravan.
@@ -90,7 +90,7 @@ The id in brackets is the screen's `Id`. "Back" means the header button, Android
 | Talk (`talk`) | Journal, Talk | Talk to a party member or keeper | A row each with a New badge; a Together section for pair scenes | Row or Back |
 | Hero talk (`talk-partner`) | Talk, a hero with bond scenes | List that hero's scenes | Topic, open scenes, locked ones with the tier needed | Row or Back |
 | Dialogue (`dialogue`) | Talk, vendor Talk, story beats | Play a conversation | See Text and copy | Ends to the next beat, else Back; Skip |
-| Codex (`codex`) | Journal | Read the encyclopedia | A tab per kind with counts; `???` for locked; New badges; linked entries. The Foes tab is the Bestiary | Back |
+| Codex (`codex`) | Journal | Read the encyclopedia | A tab per kind with counts; `???` for locked, where a hero not met yet opens a rumour of where to look, with Go to when the place is open (a story join is only hinted at); New badges; linked entries. The Foes tab is the Bestiary | Back |
 | Bestiary (`bestiary`) | Journal; Codex Foes | Show what is known about foes | Grid grouped by region ("3/12 met"), one `?` card for a region's unmet foes; detail unlocks by defeats (elements first) | Back |
 | Crucible (`crucible`) | Hub card | Start an endless run | Rules, pay, record, team with Change team, Enter | Enter or Back |
 
@@ -136,7 +136,7 @@ Equip when new gear would upgrade someone, else on Status.
 |---|---|---|---|---|
 | Region road (`region`) | Journey tab, hub Continue, objective | Walk one region to its boss | See below | Back (previous region's road), nav, a fight |
 | Stage select (`stages`) | Journey, when no region is left | Revisit cleared ground | Step 1 regions with progress; step 2 stages, Cleared or New | Stage, Back |
-| Stage confirm (`stage-confirm`) | A road bar's Enter; stage select | Confirm who goes in | Stage, waves, enemy level, state, travel line, hunted bounty, party with Change party | Enter (replaces itself), Back |
+| Stage confirm (`stage-confirm`) | A road bar's Enter; stage select | Confirm who goes in | Stage, waves, enemy level, state, travel line, hunted bounty, known armored and Agile foes, party with Change party | Enter (replaces itself), Back |
 | Story crawl (`crawl`) | Story beats | Scroll story text | Backdrop per page; hold to speed up; Skip asks twice on a first viewing; Back skips | Always to what follows it |
 | Level up (`levelup`) | A battle that levelled someone | Celebrate each level | One hero at a time: XP bar, stat gains, unlocked ability; Skip | Results. Back skips |
 | Results (`postbattle`) | Every battle | Show what happened and offer the next step | See below | To Camp or Continue (left), Next or Retry (right); Back equals Continue |
@@ -218,7 +218,8 @@ plays on. Settings pushed from here holds playback until you return.
 - The modal lists, in order: the unit on the tile; everything on the ground (traps, then queued hazards, Somnolith
   shard, pickup, Power Amplifier, region mark); the terrain and its one-line rule, last. A bare tile says it is empty.
 - A unit shows portrait, role, HP, stats, statuses with time left, abilities with recharge and Life cost, and elements.
-  A foe shows only what the Bestiary knows, and says how many more defeats reveal the rest. Weaknesses appear after the
+  A foe shows its card (what it does and what beats it) under its next action, then only what the Bestiary knows, and says
+  how many more defeats reveal the rest. Weaknesses appear after the
   first kill. A trap shows damage, status, when it springs, who laid it and how to clear it.
 - Closing the modal keeps Info mode on. The magnifier or FOCUS turns it off. A tap on the timeline shows an arrow to the
   icon's owner and its turn or cast.

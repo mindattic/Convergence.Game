@@ -404,6 +404,7 @@ namespace Convergence.App
                 if (u == null || (t.DamageMax == 0 && t.HealMax == 0 && t.StatusChance.Count == 0)) continue;
                 if (++shown > 3) break;
                 var parts = OutcomeParts(t);
+                if (AffinityNote(a, u) is (string note, Color tone)) parts.Insert(0, Palette.Tag(note, tone));
                 foreach (var kv in t.StatusChance)
                     parts.Add($"{App.Content.TryBuff(kv.Key)?.Name ?? kv.Key}{(kv.Value < 1f ? " " + RulesText.Pct(kv.Value) : "")}");
                 // Each value stays whole on its line: a damage range or a status name never breaks (GG-T1903).
@@ -431,21 +432,45 @@ namespace Convergence.App
                 var u = State.UnitById(t.UnitId);
                 if (u == null || u.IsHero || t.DamageMax <= 0) continue;
                 var at = pv.Positions.TryGetValue(u.Id, out var pos) ? pos : u.Pos;
-                var c = BoardView.CenterOf(at);
                 string text = $"−{Range(t.DamageMin, t.DamageMax)}" + (t.KillChance > 0f ? " " + (t.KillChance >= 1f ? UiText.Get("outcome/ko") : UiText.Get("outcome/ko-pct", ("pct", Mathf.RoundToInt(t.KillChance * 100)))) : "");
-                var tag = new Label(text) { name = "outcome-tag", pickingMode = PickingMode.Ignore };
-                tag.AddToClassList("shadow");
-                tag.style.position = Position.Absolute;
-                tag.style.width = BoardView.Tile * 1.6f;
-                tag.style.left = c.x - BoardView.Tile * 0.8f;
-                tag.style.top = c.y - BoardView.Tile * 0.46f; // inside the foe's own tile, along its top edge
-                tag.style.unityTextAlign = TextAnchor.MiddleCenter;
-                tag.style.fontSize = TypeScale.Base;
-                tag.style.color = t.KillChance > 0f ? Palette.Gold : Palette.Text;
-                Fonts.UseHeavy(tag);
-                board.FxLayer.Add(tag);
-                outcomeTags.Add(tag);
+                FoeTag(at, text, t.KillChance > 0f ? Palette.Gold : Palette.Text);
             }
+        }
+
+        /// <summary>A small line of text over the foe on <paramref name="at"/>, until <see cref="ClearOutcomeTags"/>.</summary>
+        private void FoeTag(Coord at, string text, Color color)
+        {
+            var c = BoardView.CenterOf(at);
+            var tag = new Label(text) { name = "outcome-tag", pickingMode = PickingMode.Ignore };
+            tag.AddToClassList("shadow");
+            tag.style.position = Position.Absolute;
+            tag.style.width = BoardView.Tile * 1.6f;
+            tag.style.left = c.x - BoardView.Tile * 0.8f;
+            tag.style.top = c.y - BoardView.Tile * 0.46f; // inside the foe's own tile, along its top edge
+            tag.style.unityTextAlign = TextAnchor.MiddleCenter;
+            tag.style.fontSize = TypeScale.Base;
+            tag.style.color = color;
+            Fonts.UseHeavy(tag);
+            board.FxLayer.Add(tag);
+            outcomeTags.Add(tag);
+        }
+
+        /// <summary>GG-T3403: tags each of <paramref name="units"/> whose weakness or resistance to the aimed move is known.</summary>
+        private void TagAffinities(AbilityDef a, IEnumerable<Unit> units)
+        {
+            foreach (var u in units.Where(u => u != null).Distinct())
+                if (AffinityNote(a, u) is (string note, Color tone)) FoeTag(u.Pos, note, tone);
+        }
+
+        /// <summary>GG-T3403: how <paramref name="a"/>'s element lands on foe <paramref name="u"/> ("Weak ×1.5", "Resists", "Immune"),
+        /// once the first kill of its kind has taught it (<see cref="KnowsWeaknesses"/>); null when unknown, plain or no damage.</summary>
+        private (string note, Color tone)? AffinityNote(AbilityDef a, Unit u)
+        {
+            if (u == null || u.IsHero || u.Def == null || !(ElementCounters.DamageOf(a) is DamageType type) || FaceDownFoe(u) || !KnowsWeaknesses(u.Def)) return null;
+            float m = ElementCounters.Multiplier(App.Content, u.Def, type);
+            if (Mathf.Abs(m - 1f) < 0.001f) return null;
+            if (m <= 0f) return (UiText.Get("aim/immune"), Palette.TextDim);
+            return m > 1f ? (UiText.Get("aim/weak", ("x", m.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))), Palette.Good) : (UiText.Get("aim/resists"), Palette.TextDim);
         }
 
         private void ClearOutcomeTags()

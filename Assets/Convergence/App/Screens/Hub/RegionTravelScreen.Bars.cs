@@ -179,8 +179,19 @@ namespace Convergence.App
             state.name = "travel-bar-state";
             Ui.TapTip(state, () => C.TryTerm(cleared ? "cleared" : can ? "new" : "locked")
                 ?? Road(cleared ? "cleared" : can ? "new" : "locked"));
+            IntelLine("armored", StageIntel.Armored(C, S, stage), "plate", sh);
+            IntelLine("agile", StageIntel.Agile(C, S, stage), "agile", sh);
             RequestLine(stage.Id, sh);
             if (can) DropsLine(stage, sh);
+        }
+
+        /// <summary>GG-T3236, GG-T3273: the stage's armored or agile foes the party knows (<see cref="StageIntel"/>); no line for none.</summary>
+        private void IntelLine(string kind, string foes, string term, VisualElement sh)
+        {
+            if (foes == null) return;
+            var line = Line(UiText.Get("stage/intel-line", ("label", UiText.Get("stage/" + kind)), ("foes", foes)), sh);
+            line.name = "travel-bar-" + kind;
+            Ui.TapTip(line, () => C.TryTerm(term));
         }
 
         /// <summary>One open request (met, not joined) tied to the stage: where its hero waits, or where its item drops.</summary>

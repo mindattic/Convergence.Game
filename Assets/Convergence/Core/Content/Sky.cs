@@ -483,6 +483,9 @@ namespace Convergence.Core.Content
         public RoadBumpDef Bump = new RoadBumpDef();
         /// <summary>GG-T2477: the ride between jolts: the road's own roughness and the wagon's sway.</summary>
         public RoadRideDef Ride = new RoadRideDef();
+        /// <summary>GG-T2724: where a road plate's sky ends, as a share of the screen's height from the top: the Somnolith hangs
+        /// in the sky above it.</summary>
+        public float SkyBottom = 0.4f;
         public List<string> PlaceholderColors = new List<string> { "#8FA8C8", "#D8C9A8", "#6F8A6A", "#4F6B4C", "#33492F", "#E0389A" };
 
         public RoadThemeDef For(string theme)

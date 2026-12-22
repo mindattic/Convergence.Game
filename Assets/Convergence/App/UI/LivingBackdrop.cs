@@ -135,8 +135,8 @@ namespace Convergence.App
         private readonly SkyRegionDef region;
         private readonly BackdropLayerDef layer;
         private readonly StageDepthsDef depth;
-        private readonly float aspect, moonAspect, somAspect, somSize, start;
-        private readonly bool live, liveMoon;
+        private readonly float aspect, moonAspect, somSize, start;
+        private readonly bool liveMoon;
         /// <summary>GG-T3199: Reduce Motion as the stage was last laid out and posed; the setting is read every tick, so
         /// turning it on stills a backdrop already on screen (the title is built before any setting changes).</summary>
         private bool laidStill, posedStill;
@@ -180,27 +180,9 @@ namespace Convergence.App
             approach = def.ApproachFor(region);
             BuildDebris(rnd); // behind the body: it sits in front of its own wake
             BuildGrit(rnd);
-            // GG-T679: the Somnolith is the live 3D satellite (SomnolithRig) when its model loads, else the flat art.
-            if (!string.IsNullOrEmpty(def.Somnolith?.Model))
-            {
-                som = Layer(null);
-                if (SomnolithRig.Attach(som))
-                {
-                    live = true;
-                    // GG-T734: the closer it has come, the harder it sheds, its fine dust streaming off along the wake.
-                    SomnolithRig.SetApproach(approach, wake?.Angle ?? new DebrisDef().Angle);
-                }
-                else { bg.Remove(som); som = null; }
-            }
-            if (som == null)
-            {
-                var somTex = Load(def.Somnolith?.Image);
-                som = somTex != null ? Layer(somTex) : null;
-                somAspect = somTex != null ? (float)somTex.height / somTex.width : 1f;
-            }
-            else somAspect = 1f;
+            som = Somnolith(def, region, wake);
+            if (som != null) bg.Add(som);
             if (moon != null) moon.style.opacity = def.Moon.Opacity;
-            if (som != null) som.style.opacity = def.Somnolith.Opacity;
             BuildShards();
             fg = Layer(fgTex);
             if (shardRegion >= 0 && def.ShardRain != null && def.ShardRain.Streaks > 0)
@@ -223,13 +205,53 @@ namespace Convergence.App
 
         private VisualElement Layer(Texture2D tex)
         {
+            var e = Piece(tex);
+            bg.Add(e);
+            return e;
+        }
+
+        private static VisualElement Piece(Texture2D tex)
+        {
             var e = new VisualElement { pickingMode = PickingMode.Ignore, usageHints = UsageHints.DynamicTransform };
             e.style.position = Position.Absolute;
             e.style.backgroundImage = new StyleBackground(tex);
             e.style.backgroundSize = new BackgroundSize(Length.Percent(100), Length.Percent(100));
-            bg.Add(e);
             return e;
         }
+
+        /// <summary>GG-T679, GG-T2724: the Somnolith as <paramref name="region"/>'s sky holds it, for any backdrop to lay over its
+        /// sky (this one and <see cref="ScrollingBackdrop"/>): the live 3D satellite (<see cref="SomnolithRig"/>) when its model
+        /// loads, else the flat art, else null. Not yet in a tree; size it with <see cref="PlaceSomnolith"/>.</summary>
+        internal static VisualElement Somnolith(SkyDef def, SkyRegionDef region, DebrisDef wake)
+        {
+            var e = Piece(null);
+            if (!string.IsNullOrEmpty(def.Somnolith?.Model) && SomnolithRig.Attach(e))
+            {
+                // GG-T734: the closer it has come, the harder it sheds, its fine dust streaming off along the wake.
+                SomnolithRig.SetApproach(def.ApproachFor(region), wake?.Angle ?? new DebrisDef().Angle);
+            }
+            else
+            {
+                var tex = Load(def.Somnolith?.Image);
+                if (tex == null) return null;
+                e.style.backgroundImage = new StyleBackground(tex);
+                e.userData = tex; // the flat art keeps its own aspect and tilt (PlaceSomnolith)
+            }
+            e.style.opacity = def.Somnolith.Opacity;
+            return e;
+        }
+
+        /// <summary>Sizes and places a <see cref="Somnolith"/> of <paramref name="size"/> (a share of the reference width) in the sky
+        /// of a <paramref name="w"/> x <paramref name="h"/> screen whose sky ends at <paramref name="skyBottom"/>.</summary>
+        internal static void PlaceSomnolith(VisualElement e, SkyRegionDef region, float size, float w, float h, float skyBottom)
+        {
+            // The live satellite fills FillHeight of its square frame, so the frame is enlarged to keep the body the
+            // size the flat art was; it tumbles on its own, so no fixed rotation.
+            if (e.userData is Texture2D flat) Place(e, size, (float)flat.height / flat.width, region.X, region.Y, region.Rotation, w, skyBottom, RefWidth(w, h));
+            else Place(e, size / SomnolithRig.FillHeight, 1f, region.X, region.Y, 0f, w, skyBottom, RefWidth(w, h));
+        }
+
+        private static float RefWidth(float w, float h) => Mathf.Min(w, 0.6f * h);
 
         private void BuildShards()
         {
@@ -371,13 +393,10 @@ namespace Convergence.App
             }
             // Where this backdrop's sky ends on screen; bodies sit in the sky above it.
             skyBottom = Mathf.Clamp(top + layer.SkyBottom * coverH, h * 0.15f, h);
-            refW = Mathf.Min(w, 0.6f * h);
+            refW = RefWidth(w, h);
             if (moon != null && liveMoon) Place(moon, def.Moon.Size / MoonRig.FillHeight, 1f, def.Moon.X, def.Moon.Y, 0f);
             else if (moon != null) Place(moon, def.Moon.Size, moonAspect, def.Moon.X, def.Moon.Y, def.Moon.Rotation);
-            // The live satellite fills FillHeight of its square frame, so the frame is enlarged to keep the body the
-            // size the flat art was; it tumbles on its own, so no fixed rotation.
-            if (som != null && live) Place(som, somSize / SomnolithRig.FillHeight, 1f, region.X, region.Y, 0f);
-            else if (som != null) Place(som, somSize, somAspect, region.X, region.Y, region.Rotation);
+            if (som != null) PlaceSomnolith(som, region, somSize, w, h, skyBottom);
             foreach (var sh in shards)
             {
                 float sw = sh.Size * refW;
@@ -419,7 +438,10 @@ namespace Convergence.App
             Tick();
         }
 
-        private void Place(VisualElement e, float size, float imgAspect, float x, float y, float rotation)
+        private void Place(VisualElement e, float size, float imgAspect, float x, float y, float rotation) =>
+            Place(e, size, imgAspect, x, y, rotation, w, skyBottom, refW);
+
+        private static void Place(VisualElement e, float size, float imgAspect, float x, float y, float rotation, float w, float skyBottom, float refW)
         {
             float bw = size * refW, bh = bw * imgAspect;
             e.style.width = bw; e.style.height = bh;
