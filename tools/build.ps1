@@ -1,5 +1,5 @@
 # Builds a player. Windows default: the development player (with the automation endpoint compiled in).
-#   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Product FallOfSomnolith|Prologue] [-Dev] [-Apk|-ApkOnly] [-SkipProse] [-SkipPrivateAssets] [-Profiler]
+#   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Product FallOfSomnolith|Prologue] [-Dev] [-Apk|-ApkOnly] [-SkipProse] [-SkipPrivateAssets] [-Profiler] [-AllowUnsigned]
 # -Product (GG-T3079, docs/PRODUCTS.md): which product to build, default FallOfSomnolith. ConvergenceBuild (GG_PRODUCT) sets
 # its application id, Android launcher label, iOS bundle id and display name, productName, the Prologue's
 # CONVERGENCE_PROLOGUE define and the output names below (<Product> = FallOfSomnolith or Prologue).
@@ -20,6 +20,9 @@
 # GG_SKIP_PRIVATE_ASSETS=1) builds with the tracked placeholder audio only.
 # GG-T3613: a dev player is not a Unity Development build (no 'Development Build' watermark); -Profiler (GG_PROFILER=1)
 # makes it one, for the Unity Profiler, script debugging and PerfStats' GC, texture-memory and UI counters.
+# GG-T3718: a release build (Android or iOS without -Dev, Windows or WebGL with -Release) stops unless the owner has
+# signed off every shipped asset (tools/signoff.py check, docs/signoff/README.md). -AllowUnsigned builds anyway, for a
+# local test of the release player that is never published. Development builds don't check.
 param(
     [switch]$Release,
     [Alias("Platform")]
@@ -32,7 +35,8 @@ param(
     [string]$Product = "FallOfSomnolith",
     [switch]$Apk,
     [switch]$ApkOnly,
-    [switch]$Profiler
+    [switch]$Profiler,
+    [switch]$AllowUnsigned
 )
 if ($ApkOnly) { $Apk = $true }
 if ($Apk -and ($Target -ne "Android" -or $Dev)) {
@@ -127,6 +131,23 @@ if (-not $ApkOnly) {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     # ConvergenceBuild.SyncPrivateAssets sees this and does not copy a second time.
     $env:GG_PRIVATE_ASSETS_SYNCED = "1"
+}
+
+# After the private assets are in place: the audio signed off is the audio that ships.
+$isRelease = if ($Target -in "Android", "iOS") { -not $Dev } else { [bool]$Release }
+if ($isRelease) {
+    & python "$PSScriptRoot/signoff.py" check --product $Product | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        if (-not $AllowUnsigned) {
+            Write-Host "[Signoff] release build refused: every shipped asset needs the owner's sign-off first (docs/signoff/README.md). For a build that will never be published, add -AllowUnsigned." -ForegroundColor Red
+            exit 1
+        }
+        Write-Host ""
+        Write-Host "[Signoff] ************************************************************" -ForegroundColor Yellow
+        Write-Host "[Signoff] *** UNSIGNED ASSETS: THIS BUILD MUST NOT BE PUBLISHED   ***" -ForegroundColor Yellow
+        Write-Host "[Signoff] ************************************************************" -ForegroundColor Yellow
+        Write-Host ""
+    }
 }
 
 if ($Target -eq "Android" -and -not $Dev) {

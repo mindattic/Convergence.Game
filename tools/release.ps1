@@ -12,6 +12,9 @@
 # GG-T3107: the engine version (Assets/Convergence/engine-version.txt, docs/ENGINE.md section 3) is printed first; a
 # real run takes the one the build stamped ('[Build] Engine: version X.Y.Z' in the build log) into release.json as
 # engineVersion and tags engine-v<X.Y.Z> (local) the first time a release ships on it; -DryRun only says whether it would.
+# GG-T3718: a real run stops in tools/build.ps1 while a shipped asset lacks the owner's sign-off (tools/signoff.py,
+# docs/signoff/README.md); there is no way past it here, because this pipeline makes the publishable bundle. -DryRun
+# only reports what is unsigned.
 # Windows PowerShell 5.1 compatible (pwsh is not required).
 param(
     [ValidateSet("FallOfSomnolith", "Prologue")]
@@ -73,6 +76,8 @@ Write-Host "== release_lint"
 Invoke-Native python @("tools/release_lint.py") | Write-Host
 
 if ($DryRun) {
+    Write-Host "== signoff (dry run: reported, not enforced)"
+    & python tools/signoff.py check --product $Product | Out-Host
     $build = [int](git rev-list --count HEAD)
     Write-Host "== release notes (dry run, nothing written)"
     Invoke-Native python @("tools/release_notes.py", "--product", $Product, "--print") | Write-Host

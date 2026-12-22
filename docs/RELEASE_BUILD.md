@@ -26,6 +26,10 @@ and the `CONVERGENCE_PROLOGUE` define for that build only, GG-T3079); only the A
 their file name, so a Windows build of the Prologue still writes `Convergence.exe` (its window title and data folder
 are `Convergence Prologue`).
 
+Release builds (Android and iOS without `-Dev`, Windows and WebGL with `-Release`) stop while any shipped asset lacks
+the owner's sign-off ([signoff/README.md](signoff/README.md), GG-T3718). `-AllowUnsigned` builds anyway, with a loud
+warning, for a local test of the release player that is never published. `tools/release.ps1` has no such switch.
+
 ### Android commands per product (GG-T3079, GG-T3080, GG-T3081)
 
 | Product | Play bundle (`.aab`) | Production APK | Dev APK (emulator/test) |

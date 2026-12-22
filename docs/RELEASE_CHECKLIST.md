@@ -25,6 +25,7 @@ Ground rules (the owner's):
 | 10 | Crash reporter in place | `CrashReporter` writes C# exceptions to `<persistentDataPath>/Diagnostics/errors.jsonl`; native crashes show in Play Console Android vitals | `Assets/Convergence/App/Services/CrashReporter.cs`, [RELEASE_BUILD](RELEASE_BUILD.md) "Crash and error reporting", GG-T484 |
 | 11 | Release content lint | `tools/release_lint.py` reports clean | GG-T1119 (in progress; this line holds once it lands) |
 | 12 | Release player audit | The release player audit passes | GG-T1120 (in progress; this line holds once it lands) |
+| 13 | Every shipped asset signed off | `python tools/signoff.py check --product <Product>` exits 0; `tools/build.ps1` runs it on every release build and refuses otherwise (`-AllowUnsigned` is for a build that is never published) | [signoff/README](signoff/README.md), GG-T3718 |
 
 ## 2. Owner-only
 
@@ -32,6 +33,7 @@ Every store item and its status, owner-only ones included: [release/StoreReadine
 
 Each is already ticketed; this list only gathers them. None blocks the build gates above, but none of them can be closed by an agent.
 
+- **(owner)** Sign off every shipped asset in Convergence.Studio, or with `tools/signoff.py approve`; agents never do (gate 13): GG-T3700.
 - **(owner)** Choose the game's name: GG-T573. Then re-check gate 8.
 - **(owner)** Store products setup: GG-T471.
 - **(owner)** Google Play Console setup, two apps, including the Play Games app id for cloud save: GG-T1115 ([RELEASE_BUILD](RELEASE_BUILD.md) "Google Play Console: two apps (the owner)" and "Cloud save"). Do Fall of Somnolith first:
@@ -58,6 +60,6 @@ Start these only inside the window, one device or game player at a time, and fin
 ## 4. Order
 
 1. Gates 1-2 (build), then 5, 6 and 11-12 (cheap checks).
-2. Gates 3, 4, 7, 8, 9, 10.
+2. Gates 3, 4, 7, 8, 9, 10, 13.
 3. Night section, then the owner section.
 4. Cut the candidate only when sections 1 and 3 are clean and every section 2 line is closed or accepted by the owner.
