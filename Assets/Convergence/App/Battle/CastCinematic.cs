@@ -44,7 +44,7 @@ namespace Convergence.App
 
         public const string OnDial = "cast.cinematic", TipDial = "cast.tip", HoldDial = "cast.hold", ShotDial = "cast.shot",
             ZoomDial = "cast.zoom", OrbitDial = "cast.orbit", StaggerDial = "cast.stagger", DutchDial = "cast.dutch",
-            WindUpDial = "cast.windup-skip";
+            WindUpDial = "cast.windup-skip", FloorDial = "cast.floor-fade";
         /// <summary>Shipped: on. 1 plays the cinematic on every skill, spell and item in battle; 0 turns it off.</summary>
         public const float Enabled = 1f;
         /// <summary>Degrees the board tips back from facing the player.</summary>
@@ -64,6 +64,9 @@ namespace Convergence.App
         /// <summary>1 = a cast that plays the cinematic skips the caster's portrait cut-in, so it is not much longer than
         /// one without; 0 = both play.</summary>
         public const float WindUpSkip = 1f;
+        /// <summary>GG-T3731 (owner): how much of the board's floor (tiles, wash, grid lines) fades away as the board tips
+        /// back, returning as it tips up; the units' own tiles stay. 1 = all of it, 0 = the floor stays.</summary>
+        public const float FloorFade = 1f;
 
         private const float InSeconds = 0.4f, OutSeconds = 0.4f, RiseAt = 0.15f, RiseSeconds = 0.3f, MaxStagger = 0.3f,
             SinkSeconds = 0.22f, CalmFade = 0.2f, FigureTiles = 1.9f, CrowdScale = 0.78f, CasterScale = 1.1f, Fov = 30f,
@@ -78,6 +81,7 @@ namespace Convergence.App
         public static float Orbit => FeelDials.Get(OrbitDial, OrbitDegrees);
         public static float Stagger => Mathf.Max(0f, FeelDials.Get(StaggerDial, RiseStagger));
         public static float Dutch => FeelDials.Get(DutchDial, DutchDegrees);
+        public static float Floor => Mathf.Clamp01(FeelDials.Get(FloorDial, FloorFade));
         public static bool SkipWindUp => FeelDials.Get(WindUpDial, WindUpSkip) >= 0.5f;
 
         /// <summary>One unit standing up: its foot point in board pixels, its art, its tint, and an optional number.</summary>
@@ -261,16 +265,16 @@ namespace Convergence.App
             pivot = new GameObject("Board").transform;
             pivot.SetParent(rig.transform, false);
             pivot.localPosition = Local(r.center);
-            var quad = Quad("Snapshot", pivot, shader);
-            quad.localScale = new Vector3(r.width, r.height, 1f);
-            boardMat = quad.GetComponent<Renderer>().sharedMaterial;
-            boardMat.SetTexture("_MainTex", shot);
-            boardMat.SetFloat("_Holo", 0f);
-            float sx = r.width / W, sy = r.height / H, u0 = r.xMin / W, v0 = 1f - r.yMax / H;
-            // The captured screen comes upside down where UVs start at the top (D3D, Metal, Vulkan).
-            boardMat.SetTextureScale("_MainTex", SystemInfo.graphicsUVStartsAtTop ? new Vector2(sx, -sy) : new Vector2(sx, sy));
-            boardMat.SetTextureOffset("_MainTex", SystemInfo.graphicsUVStartsAtTop ? new Vector2(u0, 1f - v0) : new Vector2(u0, v0));
-            boardMat.renderQueue = 3000;
+            boardMat = Piece("Snapshot", r, r, shader, 2999);
+            // GG-T3731: every unit's tile is its own piece of the picture, so it stays while the floor under it fades.
+            foreach (var u in board.UnitLayer.Children())
+            {
+                var b = u.worldBound;
+                if (u.resolvedStyle.display == DisplayStyle.None || u.resolvedStyle.opacity < 0.5f || !(b.width > 1f) || !(b.height > 1f)) continue;
+                float inset = UnitView.CardInset * ts / BoardView.Tile; // the card, without the strip of floor round it
+                b = new Rect(b.x + inset, b.y + inset, b.width - 2f * inset, b.height - 2f * inset);
+                Piece("Tile", b, r, shader, 3000).SetFloat("_Corner", Radius.Card(BoardView.Tile) / BoardView.Tile);
+            }
 
             // A crowd of figures stands smaller so each reads on its own; the caster stands a little taller and draws on top.
             bool crowd = figures.Count > 3;
@@ -390,6 +394,23 @@ namespace Convergence.App
             rend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             rend.receiveShadows = false;
             return go.transform;
+        }
+
+        /// <summary>A crop of the captured screen lying on the board where it was; <paramref name="r"/> is the board's rect.</summary>
+        private Material Piece(string name, Rect at, Rect r, Shader shader, int queue)
+        {
+            var quad = Quad(name, pivot, shader);
+            quad.localPosition = Local(at.center) - Local(r.center);
+            quad.localScale = new Vector3(at.width, at.height, 1f);
+            var m = quad.GetComponent<Renderer>().sharedMaterial;
+            m.SetTexture("_MainTex", shot);
+            m.SetFloat("_Holo", 0f);
+            float sx = at.width / W, sy = at.height / H, u0 = at.xMin / W, v0 = 1f - at.yMax / H;
+            // The captured screen comes upside down where UVs start at the top (D3D, Metal, Vulkan).
+            m.SetTextureScale("_MainTex", SystemInfo.graphicsUVStartsAtTop ? new Vector2(sx, -sy) : new Vector2(sx, sy));
+            m.SetTextureOffset("_MainTex", SystemInfo.graphicsUVStartsAtTop ? new Vector2(u0, 1f - v0) : new Vector2(u0, v0));
+            m.renderQueue = queue;
+            return m;
         }
 
         /// <summary>A panel point (panel units) on the rig's screen plane, relative to the rig.</summary>
@@ -513,6 +534,7 @@ namespace Convergence.App
             // The weight of the move: 0 is the flat board and the flat camera, 1 the tipped board and the shot's own pose.
             float w = calm ? 0f : t < InSeconds ? Ease.Smooth(Mathf.Clamp01(t / InSeconds)) : 1f - Ease.Smooth(Mathf.Clamp01((t - outAt) / OutSeconds));
             pivot.localRotation = Quaternion.Euler(Tip * w, 0f, 0f);
+            boardMat.SetFloat("_Alpha", 1f - Floor * w);
             var flat = Flat;
             var p = calm ? flat : ShotPose(Ease.Smooth(Mathf.Clamp01(t / total)));
             var pos = Vector3.Lerp(flat.Pos, p.Pos, w);

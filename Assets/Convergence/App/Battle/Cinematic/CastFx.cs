@@ -188,9 +188,10 @@ namespace Convergence.App
             {
                 case CastLayerKind.Prop:
                 {
-                    if ((from - to).sqrMagnitude < 1f) from = Beside(l.Move, to);
-                    // Things that rise, drop or hover in a group stand side by side, so nine flames make a wall and not one flame.
                     var mv = MoveOf(l.Move);
+                    // Something circling or hanging over a unit belongs to it: its path never reaches back to the caster.
+                    if (mv == PropMove.Orbit || mv == PropMove.HoverBob || (from - to).sqrMagnitude < 1f) from = Beside(l.Move, to);
+                    // Things that rise, drop or hover in a group stand side by side, so nine flames make a wall and not one flame.
                     if (l.Count > 1 && (mv == PropMove.Rise || mv == PropMove.Slam || mv == PropMove.HoverBob))
                     {
                         float gap = tile * Mathf.Min(0.5f * l.Size, 3.2f / l.Count);
@@ -410,6 +411,7 @@ namespace Convergence.App
             {
                 case PropMove.Rain: return to + Vector3.up * (AboveTiles * tile);
                 case PropMove.Rise: return to - Vector3.up * (tile * 0.8f);
+                case PropMove.HoverBob: return to + Vector3.up * (tile * 0.4f);
                 case PropMove.FlyTo: return to + Vector3.right * (tile * 1.6f) + Vector3.up * (tile * 0.6f);
                 default: return to + Vector3.right * (tile * 0.9f);
             }

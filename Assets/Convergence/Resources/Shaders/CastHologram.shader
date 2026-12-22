@@ -1,5 +1,5 @@
 // GG-T3633 (prototype, docs/FEEL_LAB.md "Cast Lab"): the cast cinematic's two kinds of quad, one unlit URP pass.
-// _Holo 0 is the board snapshot lying in 3D: the texture as captured, cropped through _MainTex_ST, fully opaque.
+// _Holo 0 is the board snapshot lying in 3D: the texture as captured, cropped through _MainTex_ST; _Corner rounds it (a unit's tile).
 // _Holo 1 is a standing hologram: the unit's art pulled toward _Tint, a ShardCrystal-style thin-film band drifting up
 // the figure, screen-space scanlines, a bright seam at the rise line (_Rise 0..1 reveals it from the feet up) and a
 // _Flash wash for the effect's beat. _Alpha fades the whole quad. Colours are used as given: the project is in Gamma.
@@ -14,6 +14,7 @@ Shader "Convergence/CastHologram"
         _Alpha ("Alpha", Range(0, 1)) = 1
         _Flash ("Flash", Range(0, 1)) = 0
         _Phase ("Clock", Float) = 0
+        _Corner ("Corner radius, share of the side", Range(0, 0.5)) = 0
     }
     SubShader
     {
@@ -26,7 +27,7 @@ Shader "Convergence/CastHologram"
             Cull Off
             ZWrite Off
             ZTest Always
-            Blend SrcAlpha OneMinusSrcAlpha
+            Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha // the view keeps its cover, so the screen under it never shows through
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -42,7 +43,7 @@ Shader "Convergence/CastHologram"
                 float4 _MainTex_ST;
                 half4 _Tint;
                 half _Holo, _Rise, _Alpha, _Flash;
-                float _Phase;
+                float _Phase, _Corner;
             CBUFFER_END
 
             struct Attributes
@@ -70,7 +71,13 @@ Shader "Convergence/CastHologram"
             half4 frag(Varyings i) : SV_Target
             {
                 half4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
-                if (_Holo < 0.5) return half4(col.rgb, _Alpha);
+                if (_Holo < 0.5) 
+                {
+                    float2 q = max(abs(i.local - 0.5) - (0.5 - _Corner), 0.0);
+                    float d = length(q) - _Corner;
+                    half cover = _Corner > 0.0 ? saturate(0.5 - d / max(fwidth(d), 1e-5)) : 1.0;
+                    return half4(col.rgb, _Alpha * cover);
+                }
 
                 float h = i.local.y;
                 clip(_Rise - h);

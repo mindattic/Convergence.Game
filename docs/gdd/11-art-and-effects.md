@@ -56,6 +56,8 @@ back flat. It replaces the caster's cut-in and the flat projectile.
 
 - **Shots.** Five cameras: push-in (over the shoulder), arc, crane (high and wide), low orbit and snap zoom. A recipe names its
   shot, or the cast's shape picks one in rotation. Every unit involved stays whole in the picture. Some casts lean the camera.
+- **The floor fades.** The ground and its grid fade out as the board tips back and return as it tips up, so the units' tiles and
+  the holograms stand clear over the region's painting (owner's direction; dial `cast.floor-fade`).
 - **Impact.** Each recipe says when it lands. At that moment the targets flash, the damage or healing numbers appear, the
   camera shakes, the landing sound plays, and the screen may blink once in the effect's colour.
 - **Tap skips it.** A tap anywhere ends it at once; the result is never delayed by waiting.

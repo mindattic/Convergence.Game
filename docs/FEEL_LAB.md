@@ -261,6 +261,7 @@ of their actor tiles"). Every battle plays it: `cast.cinematic` ships at 1.
 | `cast.orbit` | Presentation | 0 to 90 (1) | `CastCinematic.OrbitDegrees` 40 | Degrees the arc and low orbit swing round the action. |
 | `cast.stagger` | Presentation | 0 to 0.15 (0.01) | `CastCinematic.RiseStagger` 0.07 | Seconds between one hologram's rise and the next (capped at 0.3 s in all). |
 | `cast.dutch` | Presentation | 0 to 20 (1) | `CastCinematic.DutchDegrees` 8 | Degrees of roll on a Dutch-tilted shot; 0 never tilts. |
+| `cast.floor-fade` | Presentation | 0 to 1 (0.05) | `CastCinematic.FloorFade` 1 | How much of the floor and grid fades out as the board tips back, returning as it tips up; unit tiles stay. |
 | `cast.windup-skip` | Presentation | 0 to 1 (1) | `CastCinematic.WindUpSkip` 1 | 1 skips the caster's portrait cut-in when the cinematic plays; 0 plays both. |
 
 ## Prop Lab
