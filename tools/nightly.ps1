@@ -92,7 +92,7 @@ $trx = Join-Path $out "suite.trx"
 Invoke-Step "suite" "dotnet" @("test", "Tests\Core.Tests\Core.Tests.csproj", "--logger", "trx;LogFileName=$trx", "--logger", "console;verbosity=minimal") $wt 120 | Out-Null
 Invoke-Step "glyphs" "python" @("tools\check_glyphs.py") $wt 10 | Out-Null
 Invoke-Step "assets" "python" @("tools\check_assets.py") $wt 15 | Out-Null
-# Release content lint (GG-T1119): lorem, placeholder text, reachable test stages, missing names and art. Report only, never a gate.
+# Release content lint (GG-T1119): lorem, placeholder text, reachable test stages, missing names and art. Its exit code lands in the summary table; only tools/release.ps1 stops on it.
 Invoke-Step "release_lint" "python" @("tools\release_lint.py") $wt 5 | Out-Null
 
 $passed = 0; $failed = 0

@@ -60,3 +60,10 @@ play-service-account*.json
 # Assets/Convergence/engine-version.txt
 /Assets/Convergence/Resources/Generated/
 /Assets/Convergence/Resources/Generated.meta
+
+# GG-T3726: Unity IAP makes the empty folder Assets/Resources on every editor load and sometimes its default
+# BillingMode.json in it. Git can't keep an empty folder, so its .meta would only come and go. The game's own
+# Resources are in Assets/Convergence/Resources.
+/Assets/Resources.meta
+/Assets/Resources/BillingMode.json
+/Assets/Resources/BillingMode.json.meta

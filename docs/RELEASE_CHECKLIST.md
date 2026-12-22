@@ -23,7 +23,7 @@ Ground rules (the owner's):
 | 8 | Store copy is final | Name, subtitle, short and full description, keywords and ratings notes read right and the limits hold (80, 4000, 100 characters) | [STORE_LISTING](STORE_LISTING.md), GG-T489; the name itself is GG-T573 (owner) |
 | 9 | Privacy policy has no open placeholders | No `[Owner: ...]` marker left in the policy; Data Safety and age-rating answers match it | `docs/legal/privacy-policy.md`, `docs/legal/play-data-safety.md`, `docs/legal/age-ratings.md`, GG-T472 |
 | 10 | Crash reporter in place | `CrashReporter` writes C# exceptions to `<persistentDataPath>/Diagnostics/errors.jsonl`; native crashes show in Play Console Android vitals | `Assets/Convergence/App/Services/CrashReporter.cs`, [RELEASE_BUILD](RELEASE_BUILD.md) "Crash and error reporting", GG-T484 |
-| 11 | Release content lint | `tools/release_lint.py` reports clean | GG-T1119 (in progress; this line holds once it lands) |
+| 11 | Release content lint | `tools/release_lint.py` exits 0 (reviewed findings are in `tools/release_lint_baseline.json`) | GG-T1119, GG-T3726 |
 | 12 | Release player audit | The release player audit passes | GG-T1120 (in progress; this line holds once it lands) |
 | 13 | Every shipped asset signed off | `python tools/signoff.py check --product <Product>` exits 0; `tools/build.ps1` runs it on every release build and refuses otherwise (`-AllowUnsigned` is for a build that is never published) | [signoff/README](signoff/README.md), GG-T3718 |
 

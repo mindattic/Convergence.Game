@@ -21,7 +21,8 @@ namespace Convergence.App
             IDiamondStore s;
             if (Application.isEditor || Dev.DevOptions.DevBuild) s = new DevDiamondStore();
 #if GG_IAP
-            else if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer) s = new UnityIapDiamondStore();
+            // GG-T3726: while nothing is sold no screen may start Unity IAP; the billing permission is stripped too.
+            else if (Features.RealMoney && (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)) s = new UnityIapDiamondStore();
 #endif
             else s = new UnconnectedDiamondStore();
             s.Delivered += OnDelivered;

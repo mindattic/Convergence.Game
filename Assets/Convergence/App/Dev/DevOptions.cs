@@ -11,7 +11,7 @@ namespace Convergence.App.Dev
     /// Android-style) unlocks Settings &gt; Developer; its Cheats switch then adds the pause menu's cheat rows and a DEV
     /// badge in the corner. Both live in this device's PlayerPrefs, never in a save, and both start off. Owner-walkthrough
     /// tools such as the pause menu's feedback Note row (GG-T1939) show while <see cref="Enabled"/>.
-    /// GG-T2446: the store builds (the Play bundle and the release iOS export) compile with <see cref="StoreDefine"/>, where
+    /// GG-T2446: every release build (Play bundle, iOS, Windows, WebGL) compiles with <see cref="StoreDefine"/>, where
     /// <see cref="Available"/> is false: the taps do nothing and nothing here reads as unlocked, whatever PlayerPrefs hold.
     /// </summary>
     public static class DevOptions
@@ -33,7 +33,7 @@ namespace Convergence.App.Dev
         private static float lastTap = -10f;
         private static VisualElement stage, badge;
 
-        /// <summary>The scripting define ConvergenceBuild sets on store builds only.</summary>
+        /// <summary>The scripting define ConvergenceBuild sets on release builds only.</summary>
         public const string StoreDefine = "CONVERGENCE_STORE";
 #if CONVERGENCE_STORE
         public static readonly bool Available = false;

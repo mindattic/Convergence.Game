@@ -15,6 +15,8 @@
 # GG-T3718: a real run stops in tools/build.ps1 while a shipped asset lacks the owner's sign-off (tools/signoff.py,
 # docs/signoff/README.md); there is no way past it here, because this pipeline makes the publishable bundle. -DryRun
 # only reports what is unsigned.
+# GG-T3726: release_lint fails on any finding outside tools/release_lint_baseline.json. A real run stops there; -DryRun
+# reports it and goes on.
 # Windows PowerShell 5.1 compatible (pwsh is not required).
 param(
     [ValidateSet("FallOfSomnolith", "Prologue")]
@@ -73,7 +75,8 @@ if ($engineVersion -notmatch '^\d+\.\d+\.\d+$') { throw "Assets/Convergence/engi
 Write-Host "== engine version $engineVersion (Assets/Convergence/engine-version.txt)"
 
 Write-Host "== release_lint"
-Invoke-Native python @("tools/release_lint.py") | Write-Host
+if ($DryRun) { & python tools/release_lint.py | Out-Host }
+else { Invoke-Native python @("tools/release_lint.py") | Write-Host }
 
 if ($DryRun) {
     Write-Host "== signoff (dry run: reported, not enforced)"

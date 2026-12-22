@@ -41,14 +41,15 @@ namespace Convergence.App
             && (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer);
 
         /// <summary>At boot, independent of <see cref="Features.DiamondStore"/>: the country also drives the paid-random-item
-        /// policy for Shards earned in play. Only the iOS wait for the App Store storefront depends on
-        /// <see cref="Features.RealMoney"/> (GG-T3543), since nothing is sold for money while it is off.</summary>
+        /// policy for Shards earned in play. Asking the store for it (Play Billing, GG-T3726; the iOS wait for the App Store
+        /// storefront, GG-T3543) depends on <see cref="Features.RealMoney"/>: while nothing is sold for money the device
+        /// region answers and no billing code runs.</summary>
         public static void Resolve()
         {
             if (!Resolves) return;
             main = SynchronizationContext.Current;
 #if GG_IAP
-            if (Application.platform == RuntimePlatform.Android) { QueryPlay(); return; }
+            if (Application.platform == RuntimePlatform.Android && Features.RealMoney) { QueryPlay(); return; }
             // GG-T2450: on iOS the device region stands in only until the App Store storefront lands, and paid random
             // items wait for that answer (a blocked storefront must never sell one on the device region's word).
             if (Application.platform == RuntimePlatform.IPhonePlayer && Features.RealMoney) LootBoxPolicy.AwaitingStore = true;

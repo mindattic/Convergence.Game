@@ -14,7 +14,7 @@ An asset is one thing the owner judges as a unit. Its id is `<kind>:<name>`:
 - **kind** is the asset's folder under `Assets/Convergence/Resources`, lowercased, the same name the Studio's asset
   manifest uses (`AssetManifest.KindOf`).
 - **name** is the path under that folder without the extension: the Studio's key (`AssetManifest.IdOf`) with the
-  folder taken off. `Portraits/hag-02` is `portraits:hag-02`; `UI/Icons/battle-abilities-00` is `ui:Icons/battle-abilities-00`.
+  folder taken off (`appicon` and `store` live outside Resources, see the table). `Portraits/hag-02` is `portraits:hag-02`; `UI/Icons/battle-abilities-00` is `ui:Icons/battle-abilities-00`.
 
 | Kind | Asset | Its files |
 |---|---|---|
@@ -27,6 +27,8 @@ An asset is one thing the owner judges as a unit. Its id is `<kind>:<name>`:
 | `sfx` | one sound cue: `sfx:battle-boss` | all its numbered variants together |
 | `vfx` | one effect prefab | the prefab and every material, texture, mesh and shader it uses under `Assets/Convergence` |
 | `fonts` | one font | the font file |
+| `appicon` | one launcher or store icon: `appicon:app-icon-ios` | every size of it in `Assets/Convergence/AppIcon` |
+| `store` | one store page image: `store:feature-graphic-1024x500` | the image under `docs/store` |
 | `effect` | one ability's cast effect: `effect:<abilityId>` | its record in `Resources/Content/cinematics.json` |
 
 Thumbs are not listed: `tools/make_thumbs.py` bakes them from the portraits, so signing the portrait covers them.
@@ -82,4 +84,5 @@ and stops the build when it fails. `-AllowUnsigned` builds anyway, with a loud w
 is never published. `tools/release.ps1`, which makes the bundle `tools/play_upload.py` uploads, has no such switch; its
 `-DryRun` only reports. Development builds, and the local copy `tools/run.ps1` deploys, are not checked.
 
-Both products need every asset: the Prologue gates content, not files, so it ships the same Resources.
+Both products need every asset: the Prologue gates content, not files, so it ships the same Resources. The app icons
+and store images are shared by both today; when the Prologue gets its own, they are assets of their own.

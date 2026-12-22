@@ -11,7 +11,7 @@
 MA:ARCH
   Purpose:   one ledger the Studio (or this CLI) writes and the release build reads, so nothing ships that the owner
              has not judged in the form it ships.
-  Flow:      Assets/Convergence/Resources files + Content/cinematics.json -> scan() -> {asset id: Asset(files, hash)}
+  Flow:      Assets/Convergence/Resources and AppIcon files, docs/store images + Content/cinematics.json -> scan() -> {asset id: Asset(files, hash)}
              docs/signoff/signoff.json -> load_ledger() -> state_of(asset, entry): pending | approved | changed | rejected
              approve/reject -> save_ledger(); check -> exit code -> tools/build.ps1 (release builds) -> tools/release.ps1.
   Contracts: an asset is what the owner judges as one thing; its id is '<kind>:<name>', kind and name being the Studio
@@ -45,14 +45,19 @@ FOLDERS = {
     "sky": "Sky", "somnolith": "Somnolith", "tutorial": "Tutorial", "music": "Audio/Music", "sfx": "Audio/Sfx",
     "vfx": "Vfx", "fonts": "Fonts",
 }
+# kind -> its folder in the checkout: what a store or a home screen shows of the game, outside Resources.
+APPICON = "appicon"
+OUTSIDE = {APPICON: os.path.join(GAME, "AppIcon"), "store": os.path.join("docs", "store")}
 EFFECT = "effect"
 # The ability kinds that must have an effect record (Core CastEffectSheet).
 CASTABLE = ("Skill", "Spell", "Item")
-KINDS = [*FOLDERS, EFFECT]
+KINDS = [*FOLDERS, *OUTSIDE, EFFECT]
 ASSET_EXTS = {".png", ".jpg", ".jpeg", ".ogg", ".mp3", ".wav", ".prefab", ".fbx", ".ttf", ".otf"}
 TEXT_EXTS = {".prefab", ".mat", ".shader", ".controller", ".anim", ".asset", ".json", ".txt"}
 # Files that only make sense with another: a breed's recolour mask, and a model's extra texture maps.
 MASK = re.compile(r"^(.*-\d\d)-mask$")
+# One icon is baked at many sizes: app-icon-ios-1024-00 and app-icon-ios-20-00 are both app-icon-ios.
+ICON_SIZE = re.compile(r"^(.*?)(?:-\d+)?-\d\d$")
 MAP = re.compile(r"^(.*)-(?:metallic|normal)(-\d\d)$")
 
 STATES = ("pending", "changed", "rejected", "approved")
@@ -84,6 +89,8 @@ def asset_name(kind, key):
         m = companion.match(key)
         if m:
             key = "".join(m.groups())
+    if kind == APPICON and (m := ICON_SIZE.match(key)):
+        return m.group(1)
     if kind == "sfx":
         parsed = asset_names.parse(key)
         key = parsed[0] if parsed else key
@@ -147,13 +154,13 @@ def effect_records(root):
 
 
 def scan(root):
-    """{asset id: Asset} for everything under Resources the owner judges."""
+    """{asset id: Asset} for everything the owner judges."""
     resources = os.path.join(root, GAME, "Resources")
     if not os.path.isdir(resources):
         raise SignoffError(f"no {rel(root, resources)} under {root}")
     groups = {}
-    for kind, folder in FOLDERS.items():
-        top = os.path.join(resources, folder)
+    tops = {**{k: os.path.join(resources, f) for k, f in FOLDERS.items()}, **{k: os.path.join(root, f) for k, f in OUTSIDE.items()}}
+    for kind, top in tops.items():
         for d, _, names in os.walk(top):
             for n in names:
                 stem, ext = os.path.splitext(n)
@@ -278,6 +285,7 @@ def cmd_judge(root, a):
 
 def cmd_check(root, a):
     # Both products ship every file under Resources (the Prologue gates content, not files), so both need every asset.
+    # Icons and store art are the same files for both today.
     assets, ledger, blocked = scan(root), load_ledger(root), problems(root)
     unsigned = {x.id: s for x in assets.values() if (s := state_of(x, ledger.get(x.id))) != "approved"}
     ok = not unsigned and not blocked

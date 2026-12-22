@@ -1,5 +1,6 @@
 """Static release content lint (GG-T1119): finds player-visible text and content that must not ship, in the style of
-tools/polish_lint.py (a table by default, --json for machines). Report only, never a gate: tools/nightly.ps1 lists it.
+tools/polish_lint.py (a table by default, --json for machines). It exits 1 on any finding that is not in the reviewed
+baseline, which stops tools/release.ps1; tools/nightly.ps1 only lists it.
 
     python tools/release_lint.py            # table
     python tools/release_lint.py --json     # machine-readable
@@ -16,7 +17,11 @@ Checks, over Assets/Convergence/Resources/Content/*.json (+ Content/Text/*.json)
                    tools/engine_boundary_baseline.json does not accept (GG-T3105, docs/ENGINE_COUPLING.md)
 
 Story text tracked by GG-T497 (the crawls and conversations that are lorem until the story lands) is reported in its
-own "known: GG-T497" bucket and is not a failure. The exit code is always 0.
+own "known: GG-T497" bucket and is not a failure.
+
+tools/release_lint_baseline.json holds the findings someone looked at and let ship: groups of finding keys, each group
+with the reason. A key is '<check>|<file>|<text>' for engine-literal and '<check>|<file>|<where>' for the rest, never a
+line number. A key that no longer matches anything is listed as stale: take it out.
 """
 import glob
 import json
@@ -33,6 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "Assets", "Convergence", "Resources")
 CONTENT = os.path.join(RES, "Content")
 APP = os.path.join(ROOT, "Assets", "Convergence", "App")
+BASELINE = os.path.join(ROOT, "tools", "release_lint_baseline.json")
 SKIP_DIRS = {os.path.join(APP, "Automation")}  # dev-only tooling, never shipped
 
 LOREM = re.compile(r"\blorem ipsum\b|\bdolor sit amet\b|\bconsectetur adipiscing\b", re.I)
@@ -163,6 +169,17 @@ def scan_engine_boundary(findings):
         findings.append(("engine-literal", f, f"line {ln} ({cat})", lit[:70]))
 
 
+def key(f):
+    return "|".join((f[0], f[1], f[3] if f[0] == "engine-literal" else f[2]))
+
+
+def load_baseline():
+    """{finding key: why it may ship}"""
+    if not os.path.exists(BASELINE):
+        return {}
+    return {k: g["reason"] for g in load(BASELINE) for k in g["findings"]}
+
+
 def run():
     findings, known, contents = [], [], {}
     for p in sorted(glob.glob(os.path.join(CONTENT, "*.json"))):
@@ -182,12 +199,18 @@ def run():
 
 
 def main():
-    findings, known = run()
+    found, known = run()
+    baseline = load_baseline()
+    findings = [f for f in found if key(f) not in baseline]
+    accepted = [f for f in found if key(f) in baseline]
+    stale = sorted(set(baseline) - {key(f) for f in found})
     cols = ("check", "file", "where", "text")
     if "--json" in sys.argv:
         print(json.dumps({"failures": [dict(zip(cols, f)) for f in findings],
+                          "accepted": [dict(zip(cols, f), reason=baseline[key(f)]) for f in accepted],
+                          "stale": stale,
                           "known_GG_T497": [dict(zip(cols, f)) for f in known]}, indent=2))
-        return
+        return 1 if findings else 0
     print("Release content lint (GG-T1119)\n")
     print(f"{'check':<16}{'findings':>9}   files")
     by = defaultdict(list)
@@ -197,12 +220,17 @@ def main():
         fl = by.get(chk, [])
         print(f"{chk:<16}{len(fl):>9}   " + ", ".join(f"{k} ({v})" for k, v in Counter(f[1] for f in fl).most_common(4)))
     print(f"{'known: GG-T497':<16}{len(known):>9}   " + ", ".join(f"{k} ({v})" for k, v in Counter(f[1] for f in known).most_common(4)))
+    print(f"{'accepted':<16}{len(accepted):>9}   {rel(BASELINE)}")
     print()
     for f in findings[:60]:
         print(f"  {f[0]:<15} {f[1]}  {f[2]}  {f[3]}")
     if len(findings) > 60:
         print(f"  ... {len(findings) - 60} more (--json lists all)")
+    for k in stale:
+        print(f"  stale baseline entry: {k}")
+    print(f"release_lint: {'FAILED' if findings else 'OK'}")
+    return 1 if findings else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

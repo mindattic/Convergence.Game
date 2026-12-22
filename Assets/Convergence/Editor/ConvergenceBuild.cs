@@ -194,7 +194,7 @@ namespace Convergence.EditorTools
             return i >= 0 && i + 1 < a.Length ? a[i + 1] : null;
         }
 
-        public static void BuildWindowsRelease() => Build(BuildTarget.StandaloneWindows64, "Build/WindowsRelease/Convergence.exe", false);
+        public static void BuildWindowsRelease() => Build(BuildTarget.StandaloneWindows64, "Build/WindowsRelease/Convergence.exe", false, store: true);
 
         /// <summary>Fall of Somnolith's Play package. A build takes its product's own from products.json (GG-T3079,
         /// <see cref="BuildProductDef"/>); this constant only names the full game's.</summary>
@@ -272,31 +272,34 @@ namespace Convergence.EditorTools
                     ? "[Build] Android release: GG_ANDROID_KEYSTORE isn't set, so the bundle would be DEBUG-signed and Google Play refuses it (docs/RELEASE_BUILD.md). Pass -allowDebugSigning (or GG_ANDROID_ALLOW_DEBUG_SIGNING=1) for a local test bundle."
                     : $"[Build] Android release: GG_ANDROID_KEYSTORE '{keystore}' doesn't exist (docs/RELEASE_BUILD.md). Pass -allowDebugSigning (or GG_ANDROID_ALLOW_DEBUG_SIGNING=1) for a local test bundle.");
             var nt = UnityEditor.Build.NamedBuildTarget.Android;
-            PlayerSettings.SetScriptingBackend(nt, ScriptingImplementation.IL2CPP);
-            PlayerSettings.SetIl2CppCodeGeneration(nt, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSpeed);
-            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-            // GG-T725: Play release floor is Android 12 (BIBLE 26.3); the dev APK (BuildAndroid) stays at 26 for BlueStacks 5.
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel31;
-            PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
-            ApplyAndroidScreen();
-            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, true);
-            CheckPlayTargets();
+            // GG-T3578: ProjectSettings.asset keeps the dev APK's min SDK and graphics APIs; this build's own are put back below.
+            var oldMinSdk = PlayerSettings.Android.minSdkVersion;
+            bool oldAutoApis = PlayerSettings.GetUseDefaultGraphicsAPIs(BuildTarget.Android);
+            var oldApis = PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
             int oldCode = PlayerSettings.Android.bundleVersionCode;
-            PlayerSettings.Android.bundleVersionCode = AndroidVersionCode();
-            EditorUserBuildSettings.buildAppBundle = true;
-            // GG-T2434 (owner 2026-12-07): the game's data ships as Unity's install-time asset pack (Play Asset Delivery), so
-            // the base module holds the code and first scene and stays far under Play's 200 MB base cap as the world grows;
-            // Play installs the pack with the app, and the player reads it like the base data. Off again afterwards.
             bool hadSplit = PlayerSettings.Android.splitApplicationBinary;
-            PlayerSettings.Android.splitApplicationBinary = true;
-            EmbedAndroidSymbols();
-
             bool hadCustom = PlayerSettings.Android.useCustomKeystore;
             string oldStore = PlayerSettings.Android.keystoreName, oldAlias = PlayerSettings.Android.keyaliasName;
             var store = Environment.GetEnvironmentVariable("GG_ANDROID_KEYSTORE");
             bool signed = !string.IsNullOrEmpty(store) && File.Exists(store);
             try
             {
+                PlayerSettings.SetScriptingBackend(nt, ScriptingImplementation.IL2CPP);
+                PlayerSettings.SetIl2CppCodeGeneration(nt, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSpeed);
+                PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+                // GG-T725: Play release floor is Android 12 (BIBLE 26.3); the dev APK (BuildAndroid) stays at 26 for BlueStacks 5.
+                PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel31;
+                PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+                ApplyAndroidScreen();
+                PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, true);
+                CheckPlayTargets();
+                PlayerSettings.Android.bundleVersionCode = AndroidVersionCode();
+                EditorUserBuildSettings.buildAppBundle = true;
+                // GG-T2434 (owner 2026-12-07): the game's data ships as Unity's install-time asset pack (Play Asset Delivery), so
+                // the base module holds the code and first scene and stays far under Play's 200 MB base cap as the world grows;
+                // Play installs the pack with the app, and the player reads it like the base data. Off again afterwards.
+                PlayerSettings.Android.splitApplicationBinary = true;
+                EmbedAndroidSymbols();
                 if (signed)
                 {
                     PlayerSettings.Android.useCustomKeystore = true;
@@ -325,6 +328,9 @@ namespace Convergence.EditorTools
                 PlayerSettings.Android.useCustomKeystore = hadCustom;
                 if (signed) { PlayerSettings.Android.keystoreName = oldStore; PlayerSettings.Android.keyaliasName = oldAlias; }
                 PlayerSettings.Android.bundleVersionCode = oldCode;
+                PlayerSettings.Android.minSdkVersion = oldMinSdk;
+                PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, oldApis);
+                PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, oldAutoApis);
                 EditorUserBuildSettings.buildAppBundle = false;
                 PlayerSettings.Android.splitApplicationBinary = hadSplit;
                 AssetDatabase.SaveAssets();
@@ -465,6 +471,21 @@ namespace Convergence.EditorTools
             Debug.Log($"[Build] iOS launch screen: logo at {IosLaunchLogoFillPct}% on #{ColorUtility.ToHtmlStringRGB(PlayerSettings.SplashScreen.backgroundColor)}");
         }
 
+        /// <summary>GG-T3578: remembers serialized PlayerSettings properties; the returned action puts them back.</summary>
+        private static Action KeepSerializedSettings(params string[] names)
+        {
+            SerializedObject Open() => new SerializedObject(Unsupported.GetSerializedAssetInterfaceSingleton("PlayerSettings"));
+            var so = Open();
+            var old = names.Select(n => (Name: n, Property: so.FindProperty(n))).Where(x => x.Property != null)
+                .Select(x => (x.Name, Value: x.Property.boxedValue)).ToList();
+            return () =>
+            {
+                var now = Open();
+                foreach (var (name, value) in old) now.FindProperty(name).boxedValue = value;
+                now.ApplyModifiedPropertiesWithoutUndo();
+            };
+        }
+
         /// <summary>
         /// GG-T479: exports the iOS player as an Xcode project folder (Build/iOS, Unity-iPhone.xcodeproj). Windows can
         /// export it; only Xcode on a Mac compiles, signs, archives and uploads it (docs/RELEASE_BUILD.md, "iOS").
@@ -480,24 +501,28 @@ namespace Convergence.EditorTools
         public static void BuildIOS()
         {
             var nt = UnityEditor.Build.NamedBuildTarget.iOS;
-            PlayerSettings.SetScriptingBackend(nt, ScriptingImplementation.IL2CPP);
-            PlayerSettings.SetIl2CppCodeGeneration(nt, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSpeed);
-            PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
-            PlayerSettings.iOS.targetOSVersionString = IosMinimumVersion;
-            PlayerSettings.iOS.requiresFullScreen = true;
-            // GG-T2027: a swipe up from the bottom edge is the game's first (a drag on the board's last row), the system's
-            // only on a second swipe. GG-T2121: the home indicator is shown player-wide; HomeIndicator auto-hides it in battle.
-            PlayerSettings.iOS.deferSystemGesturesMode = UnityEngine.iOS.SystemGestureDeferMode.BottomEdge;
-            PlayerSettings.iOS.hideHomeButton = false;
-            PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
-            ApplyIosLaunchScreen();
-
+            // GG-T3578: iOS-only settings are put back below, so an export leaves ProjectSettings.asset as it was.
+            var oldDevice = PlayerSettings.iOS.targetDevice;
+            var oldGestures = PlayerSettings.iOS.deferSystemGesturesMode;
+            var restoreLaunchScreen = KeepSerializedSettings("iOSLaunchScreenType", "iOSLaunchScreenPortrait",
+                "iOSLaunchScreenBackgroundColor", "iOSLaunchScreenFillPct");
             string oldBuild = PlayerSettings.iOS.buildNumber;
             string oldTeam = PlayerSettings.iOS.appleDeveloperTeamID;
             bool oldAuto = PlayerSettings.iOS.appleEnableAutomaticSigning;
             bool dev = CommandLine("-dev") || Environment.GetEnvironmentVariable("GG_IOS_DEV") == "1";
             try
             {
+                PlayerSettings.SetScriptingBackend(nt, ScriptingImplementation.IL2CPP);
+                PlayerSettings.SetIl2CppCodeGeneration(nt, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSpeed);
+                PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
+                PlayerSettings.iOS.targetOSVersionString = IosMinimumVersion;
+                PlayerSettings.iOS.requiresFullScreen = true;
+                // GG-T2027: a swipe up from the bottom edge is the game's first (a drag on the board's last row), the system's
+                // only on a second swipe. GG-T2121: the home indicator is shown player-wide; HomeIndicator auto-hides it in battle.
+                PlayerSettings.iOS.deferSystemGesturesMode = UnityEngine.iOS.SystemGestureDeferMode.BottomEdge;
+                PlayerSettings.iOS.hideHomeButton = false;
+                PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+                ApplyIosLaunchScreen();
                 var forced = Environment.GetEnvironmentVariable("GG_IOS_BUILD_NUMBER");
                 PlayerSettings.iOS.buildNumber = int.TryParse(forced, out var n) && n > 0
                     ? n.ToString()
@@ -518,6 +543,9 @@ namespace Convergence.EditorTools
                 PlayerSettings.iOS.buildNumber = oldBuild;
                 PlayerSettings.iOS.appleDeveloperTeamID = oldTeam;
                 PlayerSettings.iOS.appleEnableAutomaticSigning = oldAuto;
+                PlayerSettings.iOS.targetDevice = oldDevice;
+                PlayerSettings.iOS.deferSystemGesturesMode = oldGestures;
+                restoreLaunchScreen();
                 AssetDatabase.SaveAssets();
             }
             if (Application.isBatchMode) EditorApplication.Exit(lastResult == BuildResult.Succeeded ? 0 : 1);
@@ -532,7 +560,8 @@ namespace Convergence.EditorTools
             PlayerSettings.WebGL.template = "PROJECT:Convergence";
             PlayerSettings.defaultWebScreenWidth = 585;
             PlayerSettings.defaultWebScreenHeight = 1266;
-            Build(BuildTarget.WebGL, "Build/WebGL", CommandLine("-dev"));
+            bool dev = CommandLine("-dev");
+            Build(BuildTarget.WebGL, "Build/WebGL", dev, store: !dev);
         }
 
         /// <summary>GG-T355: true once this editor session pulled Prose text for the build in progress.</summary>
@@ -693,7 +722,7 @@ namespace Convergence.EditorTools
             return d.Count > 0 ? d.ToArray() : null;
         }
 
-        /// <param name="store">GG-T2446: a store build (Play bundle, release iOS export), compiled with
+        /// <param name="store">GG-T2446: a store build (every release build: Play bundle, iOS, Windows, WebGL), compiled with
         /// <see cref="Convergence.App.Dev.DevOptions.StoreDefine"/> so Settings &gt; Developer can't be unlocked.</param>
         private static void Build(BuildTarget target, string output, bool development, bool exitWhenDone = true, bool store = false)
         {
@@ -728,6 +757,9 @@ namespace Convergence.EditorTools
             string oldName = PlayerSettings.productName;
             string oldAndroid = PlayerSettings.GetApplicationIdentifier(android);
             string oldIos = PlayerSettings.GetApplicationIdentifier(ios);
+            // GG-T3578: TextMesh Pro preloads its settings for the build and takes them out on a later editor tick, which a
+            // batch build exits before; the SaveAssets below would then write them.
+            var oldPreloaded = PlayerSettings.GetPreloadedAssets();
             BuildSummary s;
             try
             {
@@ -742,6 +774,7 @@ namespace Convergence.EditorTools
                 PlayerSettings.productName = oldName;
                 PlayerSettings.SetApplicationIdentifier(android, oldAndroid);
                 PlayerSettings.SetApplicationIdentifier(ios, oldIos);
+                PlayerSettings.SetPreloadedAssets(oldPreloaded);
                 AssetDatabase.SaveAssets();
             }
             Debug.Log($"[Build] {s.result} {target} → {output} size={s.totalSize} errors={s.totalErrors} warnings={s.totalWarnings} time={s.totalTime}");

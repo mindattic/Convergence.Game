@@ -157,7 +157,7 @@ namespace Convergence.App
             Art.IndexSpells(Content.Abilities.Keys);
             OpenProfiles();
             OpenWallet(); // GG-T702: every slot moved into the wallet before the real-money store connects
-            DiamondStores.Warm(); // (only when Features.DiamondStore is on)
+            DiamondStores.Warm(); // (only when Features.RealMoney is on)
             Cloud = CloudSaves.Create();
             Cloud.Start();
             Audio = Audio.Create(transform);
@@ -728,9 +728,26 @@ namespace Convergence.App
                 WalletStore = AccountWalletStore.For(profiles);
                 DiamondExchange.Wallet = WalletStore.Load(WalletLogin);
                 DiamondExchange.WalletDirty = false;
+                CarryPrologueOver(profiles.Root);
                 Debug.Log($"[Wallet] {WalletStore.PathFor(WalletLogin)}: {DiamondExchange.Wallet.Diamonds} Diamonds, {DiamondExchange.Wallet.Granted.Count} purchases");
             }
             catch (Exception e) { Debug.LogError("[Wallet] couldn't open the account wallet: " + e.Message); }
+        }
+
+        /// <summary>GG-T3726 (docs/PRODUCTS.md section 4): on Windows the full game reads, never writes, the Prologue's wallet
+        /// in the sibling data folder, so finishing the Prologue there earns the Pioneer Pack here. Only a game on its real
+        /// profiles folder looks: a harness or test root has no Prologue beside it.</summary>
+        private void CarryPrologueOver(string profilesRoot)
+        {
+            if (Application.platform != RuntimePlatform.WindowsPlayer || Demo.Active || DiamondExchange.Wallet.DemoCompletedUtc != null) return;
+            var data = Application.persistentDataPath;
+            var real = System.IO.Path.GetFullPath(System.IO.Path.Combine(data, Unity.Shared.Core.ProfileStore.FolderName));
+            if (!string.Equals(System.IO.Path.GetFullPath(profilesRoot).TrimEnd('\\', '/'), real, StringComparison.OrdinalIgnoreCase)) return;
+            var prologue = AccountWalletStore.Beside(data, Content?.Products?.Prologue?.ProductName);
+            if (prologue == null || !PioneerPack.CarryOver(DiamondExchange.Wallet, prologue.Load(WalletLogin), DateTime.UtcNow)) return;
+            DiamondExchange.WalletDirty = true;
+            PersistWallet();
+            Debug.Log("[Wallet] the Prologue was finished on this PC: the Pioneer Pack is due");
         }
 
         /// <summary>Writes the account wallet if a spend or grant changed it. True when it is on disk (or unchanged).</summary>

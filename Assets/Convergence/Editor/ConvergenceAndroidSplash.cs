@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Security;
 using System.Text.RegularExpressions;
 using UnityEditor;
@@ -20,7 +21,7 @@ namespace Convergence.EditorTools
         {
             ConvergenceBuild.ApplyAndroidSplash(path);
             ConvergenceBuild.ApplyAndroidLabel(path);
-            ConvergenceBuild.TrimAssetDeliveryPermissions(path);
+            ConvergenceBuild.RemoveUnusedPermissions(path);
         }
     }
 
@@ -82,28 +83,35 @@ namespace Convergence.EditorTools
         private static readonly string[] AssetDeliveryPermissions =
             { "android.permission.FOREGROUND_SERVICE", "android.permission.FOREGROUND_SERVICE_DATA_SYNC" };
 
+        /// <summary>Unity IAP's Google Play Billing library declares this in its own manifest.</summary>
+        private const string BillingPermission = "com.android.vending.BILLING";
+
         /// <summary>
         /// GG-T2434: the split application binary ships the game's data as one install-time asset pack, which Play
         /// installs with the app; the asset delivery library it brings still declares a data-sync foreground service's
         /// permissions for downloading later packs. Convergence has no such pack, so the launcher's manifest removes them
         /// (tools:node="remove" wins the merge): no foreground-service declaration in Play Console, and the merged manifest
         /// keeps to docs/legal/play-data-safety.md (tools/check_aab.py).
+        /// GG-T3726: the billing permission goes the same way while the product sells nothing (products.json
+        /// <c>Monetized</c> false). A manifest rule rather than leaving the package out: the purchase code stays compiled
+        /// and checked, and turning <c>Monetized</c> on brings the permission back with no other change.
         /// </summary>
-        public static void TrimAssetDeliveryPermissions(string libraryPath)
+        public static void RemoveUnusedPermissions(string libraryPath)
         {
             string file = Path.Combine(libraryPath, "..", "launcher", "src", "main", "AndroidManifest.xml");
             if (!File.Exists(file)) { Debug.LogWarning("[Build] android permissions: no launcher AndroidManifest.xml"); return; }
             string xml = File.ReadAllText(file);
             if (!xml.Contains("xmlns:tools="))
                 xml = Regex.Replace(xml, @"<manifest\b","<manifest xmlns:tools=\"http://schemas.android.com/tools\"", RegexOptions.None, TimeSpan.FromSeconds(1));
+            var remove = BuildProductDef().Monetized ? AssetDeliveryPermissions : AssetDeliveryPermissions.Append(BillingPermission).ToArray();
             var add = new System.Text.StringBuilder();
-            foreach (var perm in AssetDeliveryPermissions)
+            foreach (var perm in remove)
                 if (!xml.Contains("\"" + perm + "\" tools:node=\"remove\""))
                     add.Append("  <uses-permission android:name=\"").Append(perm).Append("\" tools:node=\"remove\" />\n");
             int at = xml.IndexOf("<application", StringComparison.Ordinal);
             if (at < 0) { Debug.LogWarning("[Build] android permissions: no <application> in the launcher manifest"); return; }
             File.WriteAllText(file, xml.Insert(at, add.ToString()));
-            Debug.Log("[Build] android permissions: asset delivery's foreground-service permissions removed (GG-T2434)");
+            Debug.Log("[Build] android permissions removed: " + string.Join(", ", remove) + " (GG-T2434, GG-T3726)");
         }
 
         private static bool RewriteXml(string file, string pattern, string replacement)

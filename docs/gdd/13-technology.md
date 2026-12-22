@@ -185,8 +185,8 @@ Screens themselves are [chapter 10](10-interface.md); effects are [chapter 11](1
   the editor.
 - In a release player every launch flag (`-allfeatures`, `-saveRoot`, `-automation` and the rest) is ignored unless
   `-enableDebugOptions` is also given.
-- Settings > Developer appears after seven taps on the version line. It is compiled out of store builds
-  (`CONVERGENCE_STORE`: the Play bundle and the release iOS export).
+- Settings > Developer appears after seven taps on the version line. It is compiled out of every release
+  build (`CONVERGENCE_STORE`: Android, iOS, Windows and WebGL).
 
 **Settings > Developer** has the Cheats switch, the Perf HUD, the component gallery and, with Cheats on, grants on the
 loaded save (gold, items, stages, stations, levels, Shards, story).
@@ -235,13 +235,14 @@ Verification during development is a build only. Tests run when the owner asks.
 
 | Command | Covers |
 |---|---|
-| `pwsh tools/test.ps1` | `dotnet test Tests/Core.Tests` (rules, Meta, content, bot), glyph, asset, kit-icon and design-token checks |
+| `pwsh tools/test.ps1` | `dotnet test Tests/Core.Tests` (rules, Meta, content, bot), glyph, asset, kit-icon and design-token checks, then the App edit-mode tests in Unity |
+| `pwsh tools/test.ps1 -SkipApp` | without the edit-mode tests, so without Unity |
 | `pwsh tools/test.ps1 -Compile` | plus a Unity compile check |
 | `pwsh tools/test.ps1 -Ui` | plus a player build and `tools/uicheck.py` |
 | `tools/nightly.ps1` | suite, checks, lint, balance and an endless run, into `artifacts/nightly/<date>/` |
 | `python -I tools/test_gaps.py` | static list of public names no test mentions ([TEST_GAPS.md](../TEST_GAPS.md)); runs nothing |
 
-Edit-mode tests in `App/Tests/EditMode/` cover the App assembly; `tools/test.ps1` does not run them.
+Edit-mode tests in `App/Tests/EditMode/` cover the App assembly; `tools/test.ps1` runs them in Unity with the Editor closed.
 
 ## Performance budgets
 

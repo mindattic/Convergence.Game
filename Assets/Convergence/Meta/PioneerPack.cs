@@ -54,6 +54,11 @@ namespace Convergence.Meta
             return true;
         }
 
+        /// <summary>GG-T3726: takes a finished Prologue over from its own wallet: the completion only, never its Shards or
+        /// cosmetics. True when <paramref name="w"/> changed.</summary>
+        public static bool CarryOver(AccountWallet w, AccountWallet prologue, DateTime utc) =>
+            prologue?.DemoCompletedUtc != null && RecordDemoCompleted(w, utc);
+
         /// <summary>Whether <paramref name="storyline"/> carries the Pioneer Pack over when it ends.</summary>
         public static bool CarriesOver(StorylineDef storyline) =>
             storyline?.CarryOver != null && storyline.CarryOver.Contains(CarryOverFlag, StringComparer.Ordinal);

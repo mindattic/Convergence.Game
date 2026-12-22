@@ -23,7 +23,10 @@ Two products ship from one codebase ([PRODUCTS.md](../PRODUCTS.md)). Fall of Som
 - The values live in `Resources/Content/products.json`. Package ids are permanent once uploaded.
 - The Prologue is a complete story of its own and never says demo, trial or lite. Its buy page links to the platform's
   own store page for the full game.
-- Purchase, offer and season code stays in the project, switched off. It is never deleted.
+- Purchase, offer and season code stays in the project, switched off. It is never deleted. While a product's `Monetized`
+  is off, its Android build removes the billing permission and Unity IAP never starts.
+- Finishing the Prologue on Windows makes the Pioneer Pack due in the full game on the same PC. Phones need the owner's
+  shared cloud setup first ([PRODUCTS.md](../PRODUCTS.md) section 4).
 - If Apple rejects the Prologue, iOS ships the full game only.
 
 Release is accepted when:
@@ -57,6 +60,9 @@ Every build runs from the command line with the Unity Editor closed ([RELEASE_BU
 | `pwsh tools/build.ps1 -Platform iOS -Product <P>` | `Build/iOS`, an Xcode project to sign on a Mac |
 | `pwsh tools/build.ps1 -Platform WebGL` | `Build/WebGL` |
 
+Every release build, on every platform, is compiled with `CONVERGENCE_STORE`, so Settings > Developer can't be unlocked
+in it. A build leaves `ProjectSettings.asset` as it found it.
+
 Before building, the script pulls story text from Prose and copies the private audio in (`-SkipProse`,
 `-SkipPrivateAssets`).
 
@@ -79,7 +85,8 @@ in an install-time asset pack, base module 190 MB or less.
 
 **One-command release.** `tools/release.ps1 -Product <P>` does this and stops at the first failure:
 
-1. Reads the product from `products.json` and runs `tools/release_lint.py` (a report; it never stops the run).
+1. Reads the product from `products.json` and runs `tools/release_lint.py`, which stops the run on any finding not
+   reviewed in `tools/release_lint_baseline.json`.
 2. Builds the bundle, which includes the sign-off check, and checks the target API.
 3. Fails a base module over 190 MB.
 4. Runs `tools/check_aab.py`: ARM64 only, 16 KB pages, only the permissions in
@@ -126,7 +133,8 @@ signed. Full contract: [signoff/README.md](../signoff/README.md).
 
 **Asset id:** `<kind>:<name>`. The kind is the folder under `Resources`, lowercased (`portraits`, `abilityicons`,
 `itemicons`, `statusicons`, `icons`, `ui`, `tiles`, `backgrounds`, `roads`, `skies`, `sky`, `somnolith`, `tutorial`,
-`music`, `sfx`, `vfx`, `fonts`), or `effect` for one ability's cast effect. Examples: `portraits:hag-02`,
+`music`, `sfx`, `vfx`, `fonts`), `appicon` for the launcher and store icons, `store` for the images in `docs/store`, or
+`effect` for one ability's cast effect. Examples: `portraits:hag-02`,
 `sfx:battle-hit`, `effect:<abilityId>`.
 
 One asset is one thing the owner judges: a portrait with its mask, all variants of a sound cue, an effect prefab with
@@ -180,11 +188,11 @@ for a local build that is never published. `tools/release.ps1` has no override.
 | Quality bar | every shipped story meets the bible's section 8 |
 | Polish | no score in `tools/polish.py` below `docs/polish/baseline.json` |
 | Scope | `Meta/Features.cs` matches intent: Crucible, bounties, caravan, look presets, Enchantress and Shard Store on; Taming off; `Monetized` from the product |
-| Debug | launch flags ignored without `-enableDebugOptions`; Developer section compiled out of store builds |
+| Debug | launch flags ignored without `-enableDebugOptions`; Developer section compiled out of every release build |
 | Size | base module 190 MB or less, per product |
 | Store | listing copy final; no open marker in the legal documents |
 | Errors | crash reporter writes `Diagnostics/errors.jsonl` |
-| Content | `tools/release_lint.py` reports no findings |
+| Content | `tools/release_lint.py` exits 0 |
 | Signoff | `signoff.py check` exits 0 |
 
 Long runs (soaks, balance, polish re-baseline) run only from 00:00 to 10:00, one game player at a time, and only when

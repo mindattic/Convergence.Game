@@ -16,7 +16,7 @@ the build machine today, run the same script with Windows PowerShell 5.1, which 
 | Command | Output | What it is |
 |---|---|---|
 | `pwsh tools/build.ps1` | `Build/Windows/Convergence.exe` | Windows development player (automation endpoint on) |
-| `pwsh tools/build.ps1 -Release` | `Build/WindowsRelease/Convergence.exe` | Windows release player |
+| `pwsh tools/build.ps1 -Release` | `Build/WindowsRelease/Convergence.exe` | Windows release player (a store build: no Developer options, like every release build) |
 | `pwsh tools/build.ps1 -Platform iOS [-Product Prologue]` | `Build/iOS` | **Xcode project** for the App Store: IL2CPP, iPhone only, iOS 17+, release (`-Dev`: development); signed and archived in Xcode on a Mac |
 | `pwsh tools/build.ps1 -Platform WebGL` | `Build/WebGL` | WebGL |
 
@@ -65,6 +65,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Platfor
 "Convergence" is the series name. It ships as two products, each its own store app with its own id ([PRODUCTS.md](PRODUCTS.md)
 section 1 decides every value; `products.json` carries them; `ConvergenceBuild.BuildProductDef` reads the row for the
 build's `-Product` and sets them for that build only, putting `ProjectSettings.asset` back afterwards, GG-T3079).
+**A build leaves `ProjectSettings.asset` clean (GG-T3578).** A setting with one value for every build is committed: the
+Android and iOS ids, scripting backends, IL2CPP code generation, the WebGL template. A setting that differs between builds,
+or that only one build needs, is put back after it: the product's name and ids, the release bundle's min SDK (31; the file
+keeps the dev APK's 26) and graphics APIs, version codes, signing, split binary, the iOS device family, edge gestures and
+launch screen, and the preloaded assets (TextMesh Pro adds its settings during a build).
 "GridGame" was the internal codename, now retired (GG-T2249); "Descent of Somnolith" was the full game's old subtitle
 (the player-facing rename is GG-T3065).
 
@@ -159,7 +164,7 @@ ASTC 6x6 on Android: **196.9 MB**, under Play's cap but over the 190 MB gate. Wh
 so the game's data ships as the install-time asset pack `UnityDataAssetPack` (Play installs it with the app; limit 1.5 GB)
 and the **base module is 46 MB** of Play's 200 MB (total download base + pack: 197 MB). `tools/release.ps1` gates the base
 module (`get-size total --modules=base`, 190 MB) and reports the total. The asset delivery library's foreground-service
-permissions are removed from the launcher manifest (`TrimAssetDeliveryPermissions`): install-time packs never use its
+permissions are removed from the launcher manifest (`RemoveUnusedPermissions`): install-time packs never use its
 download service. Local install with packs: `bundletool build-apks --local-testing` then `install-apks`.
 
 Headroom is about 37 MB. Every new backdrop costs ~0.37 MB, a portrait ~0.2 MB, a minute of music ~0.55 MB. ASTC
@@ -338,6 +343,13 @@ Aetherite Shards", `diamonds_500` "500 Aetherite Shards", `diamonds_1000` "1,000
 "2,500 Aetherite Shards" (the ids keep the old word and must not change; GG-T568), description "Mana Shards for
 Convergence: a random summon, an instant Rested refill or a lucky craft.", the same on App Store Connect.
 
+**No billing permission or billing code while `Monetized` is off (GG-T3726).** Unity IAP stays installed, and its library
+declares `com.android.vending.BILLING`. `RemoveUnusedPermissions` (`Editor/ConvergenceAndroidSplash.cs`) takes the
+permission out of the merged manifest with `tools:node="remove"`, `DiamondStores` never makes the Unity IAP store and
+`StorefrontCountry` never asks Play for the country. `tools/check_aab.py` fails a bundle that still has the permission,
+because [play-data-safety.md](legal/play-data-safety.md) does not list it. Turning `Monetized` on brings all of it back;
+the data safety answers must then change too.
+
 **Play Billing Library (GG-T1517; matters only when a product turns `Monetized` on).** Play requires Billing Library 8 or newer for new apps and updates (version 7 ran out its extension on 1 Nov 2026; check the Play Console deprecation page for the current date). `com.unity.purchasing` 5.4.4 bundles **9.0.0** (`Plugins/UnityPurchasing/Android/IAPResolver/IAPAndroidDependencies.cs`, `com.android.billingclient:billing:9.0.0`), so no package upgrade is needed; re-check the bundled version on every Unity IAP bump. `GG_IAP` is defined by `Convergence.App.asmdef`'s `versionDefines` whenever `com.unity.purchasing` >= 5.0.0 is installed, in every build including the Android release, not by Player Settings.
 
 **One-command release, per product (GG-T1513, GG-T3081).** One run releases one product:
@@ -354,7 +366,8 @@ play_upload.py and release_notes.py agree (`python tools/release_products.py Pro
 order, it:
 
 1. reads the product's row (`AndroidPackage`, `Name`) from `products.json`;
-2. runs `tools/release_lint.py`;
+2. runs `tools/release_lint.py` and stops on any finding not in `tools/release_lint_baseline.json` (`-DryRun` only
+   reports);
 3. builds `Build/AndroidRelease/<Product>.aab` (`tools/build.ps1 -Target Android -Product <Product>`) and checks the
    target SDK in `Logs/build-Android.log` (36 or more);
 4. gates the base module with bundletool `get-size total --modules=base` against the product's limit
@@ -552,7 +565,7 @@ the owner's phone check (GG-T1123).
 - **AutomationServer** (all three files) is inside `#if CONVERGENCE_DEV || UNITY_EDITOR`, and so is its one call in
   `GameApp.Awake`; it also needs `-automation PORT`. Not in a release binary.
 - **Diamond store**: `DiamondStores.Choose` uses the free `DevDiamondStore` only for the editor or a dev player (`DevOptions.DevBuild`, GG-T3613);
-  release is `UnityIapDiamondStore` on Android/iOS (with `GG_IAP`), else `UnconnectedDiamondStore` ("Store not
+  release is `UnityIapDiamondStore` on Android/iOS (with `GG_IAP`, and only while `Features.RealMoney` is on), else `UnconnectedDiamondStore` ("Store not
   connected yet"). No free stub in release.
 - **CrashReporter** is installed first in `GameApp.Awake` in every build; telemetry is a no-op in release
   (`TelemetryUnity.IsTelemetryBuild`). Invariant culture is set at `SubsystemRegistration` and again in `Boot`.

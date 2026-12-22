@@ -74,11 +74,21 @@ installs cannot read each other's storage, so the flag travels through the cloud
   a key-value store this way; `Editor/ICloudEntitlements` writes the entitlement). *Why:* the game already uses the
   key-value store (no CloudKit, no container id to register), so sharing it is one entitlement value, not a new service.
 - **Windows / Steam: the sibling folder.** The full game also looks, read-only, in
-  `LocalLow\MindAttic\Convergence Prologue` for a wallet with `DemoCompletedUtc` set. *Why:* same user, same machine,
+  `LocalLow\MindAttic\Convergence Prologue` for a wallet with `DemoCompletedUtc` set. Built (GG-T3726): at launch
+  `GameApp.CarryPrologueOver` reads `Profiles\.account` there and marks the pack due in its own wallet, once. *Why:* same user, same machine,
   no cloud round trip; Steam demos are separate app ids by design, so the folder is the only link they need.
 
 Only the completion flag crosses over: no heroes, gear or saves (presets; DEMO.md 7.5). A player who finishes the
 Prologue signed out of Play Games or iCloud gets the pack on Windows only, or not at all on mobile; *why that is
 acceptable:* the pack is a thank-you of potions, a few materials, a Camp Kit and a frame, never progress the full game
-needs. Building the cloud carry-over and the sibling-folder read is a follow-up to GG-T3078 (the product config) and
-the cloud-save tickets; this page decides how.
+needs.
+
+**What the owner must set up before the phones can do it** (the code that sends the flag through the cloud waits for it):
+
+| Platform | Owner step | Ticket |
+|---|---|---|
+| Android | In Play Console, one Play Games Services project on Fall of Somnolith with Saved Games on; link the Prologue to that same project with its own OAuth credential (`com.mindattic.convergence.prologue` and its app signing SHA-1). Send an agent the 12-digit application id. | GG-T1115 |
+| iOS | In the Apple developer account, register both app ids under one team and tick **iCloud** (key-value storage) on both. Nothing to send: the shared store's name comes from the team. | GG-T1127 |
+
+An agent then writes the completion flag to the shared store when the Prologue ends, reads it in the full game, and gives
+the Prologue's Xcode export the full game's key-value identifier.

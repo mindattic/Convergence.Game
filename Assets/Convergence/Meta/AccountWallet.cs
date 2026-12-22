@@ -376,6 +376,17 @@ namespace Convergence.Meta
         public static AccountWalletStore For(ProfileStore profiles) =>
             new AccountWalletStore((profiles ?? throw new ArgumentNullException(nameof(profiles))).Root);
 
+        /// <summary>GG-T3726: the wallets of another product whose data folder sits beside <paramref name="dataPath"/> (the
+        /// Prologue's, on Windows), or null when it has none on this machine. For reading only.</summary>
+        public static AccountWalletStore Beside(string dataPath, string productName)
+        {
+            if (string.IsNullOrWhiteSpace(dataPath) || string.IsNullOrWhiteSpace(productName)) return null;
+            string company = Path.GetDirectoryName(Path.GetFullPath(dataPath).TrimEnd('\\', '/'));
+            if (company == null) return null;
+            var store = new AccountWalletStore(Path.Combine(company, productName, ProfileStore.FolderName));
+            return Directory.Exists(store.Folder) ? store : null;
+        }
+
         /// <summary>The file key for a store login (a player id, account id or email): the first 16 hex digits of its
         /// SHA-256, so it is stable and filename-safe and reveals nothing; a blank login is <see cref="DeviceKey"/>.</summary>
         public static string KeyOf(string storeLogin)

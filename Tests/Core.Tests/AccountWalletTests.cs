@@ -27,6 +27,28 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void A_finished_prologue_beside_the_game_makes_the_pioneer_pack_due()
+        {
+            string company = Path.GetDirectoryName(root), full = Path.Combine(company, "Game");
+            Assert.That(AccountWalletStore.Beside(full, "Game Prologue"), Is.Null, "no Prologue on this machine");
+
+            var theirs = new AccountWalletStore(Path.Combine(company, "Game Prologue", ProfileStore.FolderName));
+            var prologue = theirs.Load();
+            AccountWallets.Add(prologue, 50);
+            Assert.That(theirs.Save(prologue), Is.True);
+            var mine = new AccountWallet();
+            var beside = AccountWalletStore.Beside(full, "Game Prologue");
+            Assert.That(PioneerPack.CarryOver(mine, beside.Load(), When), Is.False, "started, not finished");
+
+            PioneerPack.RecordDemoCompleted(prologue, When);
+            Assert.That(theirs.Save(prologue), Is.True);
+            Assert.That(PioneerPack.CarryOver(mine, beside.Load(), When), Is.True);
+            Assert.That(PioneerPack.Due(mine, false), Is.True);
+            Assert.That(mine.Diamonds, Is.EqualTo(0), "only the completion crosses over");
+            Assert.That(PioneerPack.CarryOver(mine, beside.Load(), When), Is.False, "once");
+        }
+
+        [Test]
         public void A_transaction_is_granted_once_per_wallet()
         {
             var w = new AccountWallet();
