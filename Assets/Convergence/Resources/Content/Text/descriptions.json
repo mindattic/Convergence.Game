@@ -27868,11 +27868,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7e971ac3cf8635e6024289433820a2b5a9649b98f01ef43dfb16a7af7db864f5",
+      "hash": "sha256:742a68f9cc4dddc4e6093330665697ec787fd3c216be3bc891148da3dffba627",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Battle bar",
+        "short": "Battle Bar",
         "context": "Abilities tab panel title"
       }
     },
@@ -27910,11 +27910,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7ba8e66c2487377366c72b222d7bd7bc0dab9b80c026a7642660c8a132fdae28",
+      "hash": "sha256:4257f879b414674413afdd48e4a624420bac7addca7c800e518ff41947d1ff3e",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Class passives — always on",
+        "short": "Class Passives — Always on",
         "context": "Abilities tab section"
       }
     },
@@ -28302,11 +28302,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:325a7aba9f8739d28b4ba46b75a6b68e3e0f6c38e0712be930418a2c86f9acf1",
+      "hash": "sha256:573d0d5d9d7c437f810079deb491af97119f1f75ff48406125fd13752b3a5f6a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Other abilities",
+        "short": "Other Abilities",
         "context": "Abilities tab Known list heading over abilities from Tomes and elsewhere"
       }
     },
@@ -28624,11 +28624,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b1e71b91e4d7a361934b57c4ddbc6a68cde4ccbdd98fdce79074a8cff8604f3b",
+      "hash": "sha256:f7b138d62664d67282ab9edbaf4310cf8bdc3fce5f81e01ebe118d6c9eb4f1a3",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tomes in the bag",
+        "short": "Tomes in the Bag",
         "context": "Abilities tab section"
       }
     },
@@ -36282,11 +36282,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0a5d942070cd51b311561cc2daffb2808c13ae1bf5978fcede2100ba6acb55c4",
+      "hash": "sha256:dfe441de32ee9d0e08e1c067688a45f3b65ce18dfc66d454e4a5472070a03ff9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Party complete",
+        "short": "Party Complete",
         "context": "Character select heading"
       }
     },
@@ -37234,11 +37234,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ca14400db64541a7438229e6d1399293ac71ddd5e61f5f82150e541160e0510a",
+      "hash": "sha256:056184783b8cb9a0b61e321e5f05384eae9199a58bf92e758b6d67c40d1f89f3",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "See also",
+        "short": "See Also",
         "context": "Codex entry heading for related entries"
       }
     },
@@ -38410,11 +38410,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2ee79567a64e28478a1e2d26e87b30588592335fdeb0c7e336f3b6708742b509",
+      "hash": "sha256:593568e07065b318314f673ffef03938d062601a21130e26f2b0b05a79fb0942",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Your team {n}/{max}",
+        "short": "Your Team {n}/{max}",
         "context": "Crucible team panel title"
       }
     },
@@ -38620,11 +38620,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:925301a2bb92f7da2e6234940ab653824b216e827e6fbc178677d265aeae3b2d",
+      "hash": "sha256:2a06f08deb46fc131c46d023ed4f3a0a3e457ecf6a841cf419825242e3c9fbb0",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "What the demo skipped",
+        "short": "What the Demo Skipped",
         "context": "demo buy page section"
       }
     },
@@ -38956,11 +38956,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fcf99c3a8d6f88c6ea9ab2236c2b66f66694df30ab1ed301b682cb037869ce8a",
+      "hash": "sha256:29c0535073ff7029897b6e97b713a04846e3caa6a049ae9bdff200ac6ab38c95",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{slot} — your bag",
+        "short": "{slot} — Your Bag",
         "context": "Equip tab section"
       }
     },
@@ -39306,11 +39306,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6abf50b5fcdbbf418c700a1b36e27726598b2a0deaadff6ea70502a8794fb7e5",
+      "hash": "sha256:2bb0a184d9381877ab4436e43374ce7f50cd86b907d271bf6246c7e0815b3dde",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Armor sets",
+        "short": "Armor Sets",
         "context": "Status sheet section"
       }
     },
@@ -39376,11 +39376,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9b152f3aa13f7e6a41dd6dae5697971e576a85733ce793fadeea73a693bcd26e",
+      "hash": "sha256:956b816b4d1220a54ce819857cffd61ff42596d0172a53dc95762c2e23acc135",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Known abilities ({n})",
+        "short": "Known Abilities ({n})",
         "context": "Status sheet section"
       }
     },
@@ -39572,11 +39572,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:32f85160a1dfd36331d3999fe9712b6c033a45a2b3baededb183fc167b69e26b",
+      "hash": "sha256:92e15ea492d78db0c15fbe1ec7510e084c4c43bdeb21c98ae5be64f560ecef61",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "The caravan",
+        "short": "The Caravan",
         "context": "Camp caravan section"
       }
     },
@@ -39782,11 +39782,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0085f6c5e32227b4d7e73e854dc6359c3f84f030cd697c41841740330400beb5",
+      "hash": "sha256:15a521910beed2b413faa5daa4aaf7ba0977640b19a023e5518911c955ee94b7",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Choose the next meal",
+        "short": "Choose the Next Meal",
         "context": "meal sheet heading"
       }
     },
@@ -43380,11 +43380,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:82349c18f365b597a0c646008c14e1bf3b27657fdac3339327d6c0e8c69efcb6",
+      "hash": "sha256:94a16c85329ba6cf572c278f5d5dfdf17a184d2e5c9f295587baf0e05f7513e9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Where to farm",
+        "short": "Where to Farm",
         "context": "item detail section"
       }
     },
@@ -43548,11 +43548,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:50eace64131ea9afa5475de23fc64b1d1290dbca4f156f87ec541a79d8dd3e3a",
+      "hash": "sha256:00d4149ae3ae09b5ae6543f7cff916e9266aab3ad97a46fc91214fd76013524d",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{name} set · {weight} · Lv {level}",
+        "short": "{name} Set · {weight} · Lv {level}",
         "context": "armor set section in item detail"
       }
     },
@@ -44458,11 +44458,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4ef73c85e2d0685338e9a450d2dc71bbae1130ed4873c6a84430cb0459c103de",
+      "hash": "sha256:a300c7b8cf3d9a55d2f54a80d4df53262aecdd4b3181ac35a2eee500b833ed6a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "For hire",
+        "short": "For Hire",
         "context": "Recruit (mercenary) screen section"
       }
     },
@@ -44570,11 +44570,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3a5bea1eb393ce9470278fbcada078412a37b141edf8dbf698c61bb8411f0cdb",
+      "hash": "sha256:ad98f0ce766d9150b20b9342f158cf1009cb963226e111e7eff3fbadc30bc2ff",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Under contract",
+        "short": "Under Contract",
         "context": "Recruit (mercenary) screen section"
       }
     },
@@ -46250,11 +46250,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4bc2d20eeba7aa3ff8460897d1b1bc96569b32a219644a2e3aa929b887c0ec86",
+      "hash": "sha256:19d58c3a35bfd39aa8d240af3296ce9354b3974fb9972422aabc9f82fe395eb4",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Active party {n}/{max}",
+        "short": "Active Party {n}/{max}",
         "context": "Party tab title"
       }
     },
@@ -47776,11 +47776,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f52f47c914d37524f04755df94688f401b9b364332278fd16faa8fd3eeb6b3d5",
+      "hash": "sha256:b3c28fd646d433a291b05cdef5065d1ba22d0f63edbdcc4b5cc160df61362e26",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Pioneer frame",
+        "short": "Pioneer Frame",
         "context": "Pioneer card panel title"
       }
     },
@@ -47860,11 +47860,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0c1dc8568d2be5b3a8320f02e2bc85e57c421dbcb55209934504de3aa6439f02",
+      "hash": "sha256:06c2e665f3d3efe2abdae36d4b983ca9008df235cc3dcc9616d388e2dd631adf",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A gift for a Pioneer",
+        "short": "A Gift for a Pioneer",
         "context": "Pioneer card title"
       }
     },
@@ -48266,11 +48266,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b0b90c09a5308f03ba9d4e412f518b37ea632ec6e164e9fe05c8b9fdfea7417a",
+      "hash": "sha256:aaa3e6b3bb9ea186afaa6d0f38cc8a6d6d340a59bbcf26f25cb7e0de6a660772",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Choose a profile",
+        "short": "Choose a Profile",
         "context": "Profiles list title"
       }
     },
@@ -48448,11 +48448,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b042042d248cac7ef585bd78dba5b83afdb531a90b62fad67eeefe01f11064e4",
+      "hash": "sha256:5e4aceaa3ccf86d953f93bb88291b1d30c9d6bc913244c12c3b007b4d6d653da",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Name your profile",
+        "short": "Name Your Profile",
         "context": "name form panel title"
       }
     },
@@ -48938,11 +48938,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:dcbea19dffa48f72babe2faa240524dc2477f9c0d0f27b400b626694d24f4ac9",
+      "hash": "sha256:1733bddd1d2b2132cadae0ab0a5752f4427188fe5b0f84f25febb154cfb14ebd",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Under way",
+        "short": "Under Way",
         "context": "Quests screen section"
       }
     },
@@ -48952,11 +48952,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0a446d6f99c9c62d333f49044d8e02a7ba1748acf9a824712e723760c7c88604",
+      "hash": "sha256:11802842c4b6a9d942a105057a74b5418b6c2306eee7185ebcea34da73388ee2",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Ask around",
+        "short": "Ask Around",
         "context": "Quests screen section"
       }
     },
@@ -49120,11 +49120,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d73f4ca7cd2e9ed105085718c0edc6fc89583649a92f72c096a7aba592d71c0c",
+      "hash": "sha256:bcc2c448282fc1eefde8fdb0e4780462f37bf76dde8c455afbc2e77a3aa418d9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Ready to hand in",
+        "short": "Ready to Hand In",
         "context": "Quests screen section"
       }
     },
@@ -52690,11 +52690,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0cb6583da6d06c58921d207d06085f5db266f1a101663c1f818a5bd46cb3110b",
+      "hash": "sha256:fbc2a9c7ab97f008e9c30c0485fc207f9f5909f22f0323ba8b1d4a92a0eb6203",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Carried to next battle",
+        "short": "Carried to Next Battle",
         "context": "section on the road"
       }
     },
@@ -53292,11 +53292,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:23c27047b607864b4679b336436ddec3da157a3b3e784f1c36cccfed8ecccf10",
+      "hash": "sha256:4afb460b2bcaac5e6665b097267e2f250699e07c4d5413dcb60540a3aa34018a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "What ended the battle",
+        "short": "What Ended the Battle",
         "context": "section over the last hits after a loss"
       }
     },
@@ -55980,11 +55980,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c892284b2f82047c1ac7c20209d0a437f92cacc1765efed0d6e76ed5dd5078d5",
+      "hash": "sha256:7300a046dd81006a645690e8fc64accfc5b151ffb9b12d59ffcb4600e5123d9d",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Choose a save",
+        "short": "Choose a Save",
         "context": "load panel title"
       }
     },
@@ -55994,11 +55994,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3c3c67ae85757db31a798127178a3ad91c20913599e3656e0edf3e31830fa441",
+      "hash": "sha256:8e6e2e11fd1e3f73e49ec2234993caefce5a1ce290d8ad390248d45ca2360b94",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Choose a slot",
+        "short": "Choose a Slot",
         "context": "new game panel title"
       }
     },
@@ -56232,11 +56232,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:59a15db402f208d5694d4abef640f6a105f38806361516351f879e4402a35cbd",
+      "hash": "sha256:daf67d355ebcffb5161291cf8b587b3b13d2ff77e131487af73169bdb8f304b8",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Into slot",
+        "short": "Into Slot",
         "context": "save import section"
       }
     },
@@ -57576,11 +57576,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e2b90d91620b7d0253d47e267f95b668f6524df2763a7f6a39c3b1194d6b526e",
+      "hash": "sha256:00810c304b3174491518cb39d9b7795c1b5a12b3338f59dc276c9caf4d8c9bcc",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "How to play",
+        "short": "How to Play",
         "context": "Settings: the help section's heading"
       }
     },
@@ -59746,11 +59746,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6196e3e5bb99d78e721392203ae447743b23c6782477d68ee31f98af58719ab1",
+      "hash": "sha256:7deda507102d20a7bd3bc362d2cd0c9d48c810c91a506901f83977e48d5fa886",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Into battle {n}/{max}",
+        "short": "Into Battle {n}/{max}",
         "context": "stage card party title"
       }
     },
@@ -60264,11 +60264,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9cef7ac78e661d5864b0da78305ebce314eaabc69954fd9c95c1140dc9029f5f",
+      "hash": "sha256:e23c06139f70f412628a65ee794e0ab9b626aba310deb12a892d695585d27b33",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Exchange gold",
+        "short": "Exchange Gold",
         "context": "Shard Store panel"
       }
     },
@@ -60978,11 +60978,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8f7dc6524562fcdb7b62640a71e5d7f0fa2caf3af449b68ba7ab2572334c4db2",
+      "hash": "sha256:cd0e4c629dc0e4eb6db84aec28a9a5fa68d01bb170b97f36f4b9b42d7dfdd3c5",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Summon history",
+        "short": "Summon History",
         "context": "Summon history screen title"
       }
     },
@@ -61188,11 +61188,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3b0e33855234c6de61f11505ca0d5cc27e0a90733dc892eb567f107059e21705",
+      "hash": "sha256:4bc7b371aa6bab703f8ff1197e84a77b398645393619c75e89871436f90027bf",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Heroes who answer",
+        "short": "Heroes Who Answer",
         "context": "Recruit tab list title"
       }
     },
@@ -61706,11 +61706,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:221c56e67e2b7bfd9b2cd8a62f6ac354caee4848486be05b737b66c847c63083",
+      "hash": "sha256:e98e4be2b37d60cb1dd618428604827a03a2ff97bbafa5f13758f8720b7a910d",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "New!",
+        "short": "New",
         "context": "Talk list row, one new scene"
       }
     },
@@ -67474,11 +67474,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6c02b59984c2ad5ded34696dfe86c8d3973a6d1cef44e3f71936bfc17087a13b",
+      "hash": "sha256:1f89a8c223600bb1a69d7ff1e0906e869f0da7c4cc1c285621c300ebd90ab4f4",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Hub backdrops",
+        "short": "Hub Backdrops",
         "context": "Wardrobe section"
       }
     },
@@ -67488,11 +67488,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:960a407434e3a965afe50a3fd7b97bcc091abd7f7013cbb73e72e5728bac4ae6",
+      "hash": "sha256:07fe889ad53b1e9c92df65f5d6a8c54612c4d14f5bbbd3ef9ddcf6a5341f8f06",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Unit frames",
+        "short": "Unit Frames",
         "context": "Wardrobe section"
       }
     },
@@ -67502,11 +67502,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c531e4f6fd887067f631644f168cd72f08b7e244147c83d382decf97c446b548",
+      "hash": "sha256:f82a7fc5ada76e89326d044733b428e81ca367a74cc3931f018d896d490b9fb1",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Window themes",
+        "short": "Window Themes",
         "context": "Wardrobe section"
       }
     },
@@ -68818,11 +68818,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0f38ab276f9a39352b688cc7c886d8c781748f823b3e5656b9e06d5b4a750c2e",
+      "hash": "sha256:281c5f9ae7f3a6be66e808c9a983934b6fa434e748c0b8f86470e15cc85b8cbb",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Yours: edit any theme, then Save",
+        "short": "Yours",
         "context": "custom themes section, none yet"
       }
     },

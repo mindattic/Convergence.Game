@@ -62,6 +62,9 @@ The player is the Commander (BIBLE §9.2, §25.11.2.2). The interface talks to t
 | Battle display face: HUD markers, the unit card's stat labels, combat callouts | Capitals, as designed (BIBLE §9.0, §9.1) | YOUR TURN, YOU, NOW, BOSS, HEALTH, RULE BREAKER |
 | Role pills | As named | Tank, Healer, Striker |
 
+A title that asks for a choice is still a title ("Choose a Save", "Name Your Profile"). Lesson, tip and reveal headings
+that speak a whole sentence ("Watch the timeline", "The Alchemist joined") stay in sentence case (GG-T3608).
+
 Title Case keeps short words lower case unless first: a, an, and, at, by, for, in, of, on, or, the, to (except the
 "To" that starts a destination button).
 
@@ -109,6 +112,9 @@ One verb per job. A button starts with its verb; the exits are fixed words.
 | Map and stages tab | Journey | Campaign, Adventure | Decided, GG-T1964 |
 | Gacha and mercenaries tab | Recruit | Summon, Summon Circle | Decided, GG-T1964 |
 | The player | the Commander, "you" | player, user | Decided, section 2 |
+
+"Orb" is retired only as the name of battle mana. The weapon type Orb and its items (Glass Orb, Circuit Orb) keep the
+word: they are held focuses, like a Staff or a Tome (GG-T3605).
 
 GG-T1706 (Rested renamed Stamina) waits on the owner. Until it lands, keep "Rested" in the game and in new copy,
 and do not rename it here or in code.
