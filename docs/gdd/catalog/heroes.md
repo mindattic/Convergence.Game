@@ -115,7 +115,7 @@ Long blonde hair under a black veil, a black habit with puffed sleeves and a lon
 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
-| 1 | Mass Heal `mass_heal` | Spell | 3 | 150 s | 25% | +12 HP everyone |
+| 1 | Mass Heal `mass_heal` | Spell | 3 | 150 s | 25% | Mends every ally for 12 HP. |
 | 3 | Covering Withdrawal `skirmishmenders_coveringwithdrawal` | Skill | 1 | 75 s | - | Haul a beleaguered ally back a step, out of harm's reach: they heal 8 and shake off every ailment as they go. |
 | 6 | Sanctuary `sister_sanctuary` | Spell | 2 | 120 s | 20% | Raise a sanctuary: you and every ally in the 3x3 around you are shielded (Ward). |
 | 11 | Holy Light `sister_holy_light` | Spell | 2 | 120 s | 20% | Call holy light down on a tile: 10 Holy damage to every foe in the 3x3 around it. The undead take half again. |
@@ -150,8 +150,8 @@ A tall figure in layered charcoal robes over a pale lilac gown stitched with dar
 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
-| 1 | Antidote `antidote` | Spell | 2 | 120 s | 20% | strips ALL debuffs |
-| 3 | Drench `drench` | Spell | 2 | 120 s | 20% | Instant: soaks every foe in a 3x3 (Wet) - Lightning then shocks them for x1.5, Fire steams it off. No damage. |
+| 1 | Antidote `antidote` | Spell | 2 | 120 s | 20% | Clears every debuff from one ally. |
+| 3 | Drench `drench` | Spell | 2 | 120 s | 20% | Soaks every foe in a 3x3 at once: Wet, so Lightning hits half again as hard until Fire dries it off. No damage. |
 | 6 | Oil Flask `alchemist_oilflask` | Skill | 1 | 75 s | - | Hurls a flask of lamp oil onto an empty tile: it splashes over that tile and its four neighbours for 15s. A foe that steps in is Slowed. Any Fire that touches the oil sets it ablaze as a firewall that burns friend and foe alike, so a Red Mage's spark turns it into a trap. |
 | 11 | Firebomb `alchemist_firebomb` | Skill | 1 | 75 s | - | Lob a firebomb at a tile: 10 fire damage to every foe in a plus and Burning. The blaze clears slime, ice and miasma, and turns spilled oil into a firewall. |
 
@@ -361,7 +361,7 @@ Navy from hood to hem: a scarf wound into a mask over the lower face, a sleevele
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
 | 1 | Water Shuriken `blueninja_water_shuriken` | Skill | 2 | 105 s | - | Two water stars at any foe in sight, 4 Ice damage each, and Wet: Lightning then shocks it for half again. |
-| 3 | Undertow `undertow` | Spell | 3 | 150 s | 25% | 6 Ice dmg down a column; every foe in it is soaked (Wet) and dragged two tiles toward the caster. |
+| 3 | Undertow `undertow` | Spell | 3 | 150 s | 25% | Floodwater pulls down a foe's column: 6 Ice damage, and every foe in it is Wet and dragged two tiles toward the caster. |
 | 6 | Flash Freeze `blueninja_flash_freeze` | Spell | 2 | 120 s | 20% | Freeze a tile and the 3x3 around it: 8 Ice damage to every foe there and Frozen. The cold clears mire, quicksand and fire, and turns floodwater to ice. |
 | 11 | Thunderclap `blueninja_thunderclap` | Spell | 2 | 120 s | 20% | A thunderclap down a foe's column: 10 Lightning damage to every foe in it, half again to the Wet. |
 
@@ -467,7 +467,7 @@ Round glasses and a white hooded cape trimmed in red and marked with red flower-
 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
-| 1 | Heal `heal` | Spell | 2 | 120 s | 20% | +25 HP |
+| 1 | Heal `heal` | Spell | 2 | 120 s | 20% | Mends one ally for 25 HP. |
 | 3 | Cleansing Vigil `aegiswardens_cleansingvigil` | Spell | 3 | 150 s | 25% | Holds vigil over the whole party: mends every ally and burns away what ails them. |
 | 6 | Turn Undead `cleric_turn_undead` | Spell | 2 | 120 s | 20% | Raise the holy sign: 12 Holy damage to every Undead foe on the board, wherever it stands. The living are untouched. |
 | 11 | Stasis `stasis` | Spell | 3 | 150 s | 25% | Freezes the whole enemy line in the same heartbeat: every foe slides back on the timeline. No damage. |
@@ -502,7 +502,7 @@ Cropped bleached hair, an oversized white hoodie with a bright pink pouch pocket
 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
-| 1 | Quicken `quicken` | Spell | 2 | 120 s | 20% | slides the target's timeline icon forward 0.30u - no damage; the target is also empowered (+30% damage, 3 turns). |
+| 1 | Quicken `quicken` | Spell | 2 | 120 s | 20% | Hurries one unit along, so its side acts sooner, and leaves it Empowered: 30% more damage for 3 turns. |
 | 3 | Slingshot `courier_slingshot` | Skill | 1 | 75 s | - | A pebble at any foe in sight: 6 damage, and its turn slips back on the timeline. Fliers and kiters never stay out of reach. |
 | 6 | Care Package `courier_care_package` | Spell | 1 | 90 s | 15% | Drop a parcel to one ally anywhere on the board: it cleanses every ailment and heals 6. |
 | 11 | Haste Field `haste_field` | Spell | 3 | 150 s | 25% | A humming field that hurries the whole party: every ally slides forward on the timeline. |
@@ -643,7 +643,7 @@ A long white lab coat with red patches and dangling red tags, worn open over a b
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
 | 1 | Field Triage `doctor_triage` | Skill | 1 | 75 s | - | Treats the wound and the ailment in the same breath. |
-| 3 | Sleep `sleep` | Spell | 2 | 120 s | 20% | Asleep (breaks on damage / move) |
+| 3 | Sleep `sleep` | Spell | 2 | 120 s | 20% | Sends any foe in sight to sleep: Asleep until something hits or moves it. |
 | 6 | Toxin Dart `doctor_toxin` | Skill | 1 | 75 s | - | A dart at any foe in sight: 4 Poison damage and Poisoned, so a big foe wears down turn by turn. Constructs and golems shrug it off. |
 | 11 | Resuscitate `doctor_resuscitate` | Spell | 2 | 120 s | 20% | Bring a fallen ally back: they rise on a free tile beside you with 15 HP. |
 
@@ -677,7 +677,7 @@ A dark ponytail and a black face mask, a black crop top under a charcoal jacket 
 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
-| 1 | Frost `frost` | Spell | 3 | 150 s | 25% | 15 Ice dmg in two shards + frozen |
+| 1 | Frost `frost` | Spell | 3 | 150 s | 25% | Two shards of ice on a tile and the 3x3 around it: 15 Ice damage to every foe there and Frozen. |
 | 3 | Float `drifter_float` | Spell | 2 | 120 s | 20% | Lifts one unit, ally or foe, off the ground for 2 turns (Floating). A floating Heavy foe can be slid, shoved, pulled and swapped into a pincer; a floating hero passes over mines, slime and holes. Tall flames still burn it. |
 | 6 | Thundersnow `drifter_thundersnow` | Spell | 2 | 120 s | 20% | Snow and thunder on a tile: 8 Lightning damage to every foe in the 3x3 around it. Wet foes take half again. |
 | 11 | Frost Nova `drifter_frostnova` | Spell | 3 | 150 s | 25% | A burst of killing cold around the chosen point. |
@@ -890,7 +890,7 @@ A fitted black suit edged and lined in neon green, a black mask over the lower f
 | 1 | Pressure Point `pressure_point` | Skill | 1 | 75 s | - | Jab a nerve cluster with precise aim, sapping a foe's footwork for a few steps. |
 | 3 | Venom Needle `greenninja_venom_needle` | Skill | 1 | 75 s | - | Two needles at any foe in sight, 4 Poison damage each, and Poisoned. Constructs and golems shrug it off. |
 | 6 | Antivenom `greenninja_antivenom` | Skill | 1 | 75 s | - | Pass the antidote round: you and every ally in a plus around you shake off every ailment. |
-| 11 | Poison `poison` | Spell | 3 | 150 s | 25% | 6 Poison dmg + poisoned |
+| 11 | Poison `poison` | Spell | 3 | 150 s | 25% | Bursts venom over a tile: 6 Poison damage to every foe in a plus and Poisoned. |
 
 - **Support:** Poison Dagger: volley, magnitude 0.3, target attacker, range 1, buff `poisoned`, chance 0.5
 - **Supporter passives:** Grant Extra Attack `grant_extra_attack`
@@ -926,7 +926,7 @@ Long silver hair, a white long coat embroidered in silver over black plate at th
 | 1 | Omen of Doom `harbinger_omen` | Spell | 2 | 120 s | 20% | An omen that saps the foe's speed and resolve. |
 | 3 | Eclipse `harbinger_eclipse` | Spell | 2 | 120 s | 20% | Darken the sky over a tile: 5 Dark damage to every foe in the 3x3 around it and Blinded. |
 | 6 | Disrupt `disrupt` | Skill | 1 | 75 s | - | A sharp word of unmaking at a foe in sight: it is silenced and its turn (or its spell) slips back. |
-| 11 | Meteor `meteor` | Spell | 3 | 150 s | 25% | 22 Fire dmg + burning |
+| 11 | Meteor `meteor` | Spell | 3 | 150 s | 25% | Brings a burning stone down on a tile: 22 Fire damage to every foe in the wide diamond around it and Burning. |
 
 - **Support:** Arcane Echo: cast, magnitude 0.4, target attacker, range 2
 - **Supporter passives:** Aura Well `aura_well`
@@ -994,7 +994,7 @@ A small hooded figure in a dark blue shroud spotted with red, a skull-thin face 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
 | 1 | Quickshot `ranged_quickshot` | Skill | 1 | 75 s | - | Two fast, precise shots at any foe in sight — never needs to close the distance. |
-| 3 | Pinning Shot `pinning_shot` | Skill | 1 | 75 s | - | 8 dmg to a foe in sight, and the arrow pins it: its next turn slides back. |
+| 3 | Pinning Shot `pinning_shot` | Skill | 1 | 75 s | - | An arrow pins any foe in sight: 8 damage, and its next turn slides back. |
 | 6 | Hex Round `hexsniper_hex_round` | Skill | 1 | 75 s | - | A hexed round at any foe in sight: 12 Dark damage. Cultists take half again. |
 | 11 | Execution Shot `marksman_execution_shot` | Skill | 2 | 105 s | - | A called shot held one beat too long for anything but the kill. |
 
@@ -1063,7 +1063,7 @@ A hooded hex in a ragged blue robe, staring eyes and a thin grin under the cowl,
 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
-| 1 | Grappling Hook `grappling_hook` | Skill | 1 | 75 s | - | Hurl a hook at a foe in sight: 6 dmg and it is reeled up to three tiles in, toward you. |
+| 1 | Grappling Hook `grappling_hook` | Skill | 1 | 75 s | - | Hurl a hook at a foe in sight: 6 damage, and it is reeled up to three tiles in, toward you. |
 | 3 | Hex Shot `hex_shot` | Skill | 1 | 75 s | - | A hexed shot that digs in and slows the leg it strikes. |
 | 6 | Pitfall Volley `trapper_pitfall_volley` | Skill | 2 | 105 s | - | A spread of snares dropped across a square of ground. |
 | 11 | Snare Net `trapper_snare_net` | Skill | 1 | 75 s | - | A weighted net that fouls a foe's footing and stops its voice along with its feet. |
@@ -1134,7 +1134,7 @@ A jade-green greatcoat trimmed in gold over a silver-and-black mechanical breast
 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
-| 1 | Drain Life `drain_life` | Spell | 2 | 120 s | 20% | 12 Dark dmg to a foe, and the stolen vitality mends the caster. |
+| 1 | Drain Life `drain_life` | Spell | 2 | 120 s | 20% | Pulls the life out of any foe in sight: 12 Dark damage, and the caster heals 10 HP. |
 | 3 | Dark Communion `deathguard_dark_communion` | Spell | 2 | 120 s | 20% | Commune with the hunger inside you, feeding on the battle's violence to mend your wounds. |
 | 6 | Jade Tether `jadeknight_tether` | Skill | 1 | 75 s | - | Cast a jade chain at any foe in sight: 4 Dark damage, it is dragged up to two tiles toward you, and it turns on you (Taunting). |
 | 11 | Jade Cleaver `jadeknight_jade_cleaver` | Skill | 1 | 75 s | - | A jade cleaver into an adjacent foe's armor: 10 damage, and two pips come off its plate. |
@@ -1521,7 +1521,7 @@ A lavender hooded poncho marked with a white E over a dark grey armoured bodysui
 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
-| 1 | Bolt `bolt` | Spell | 3 | 150 s | 25% | 14 Lightning dmg (x1.5 if target Wet) + 30% chance blinded |
+| 1 | Bolt `bolt` | Spell | 3 | 150 s | 25% | Calls lightning down a foe's whole row: 14 Lightning damage to every foe in it, half again to the Wet. |
 | 3 | Trapline `fieldcaster_trapline` | Spell | 3 | 150 s | 25% | Seeds a line of snap-traps that jolt and hobble anything that crosses them. |
 | 6 | Cryo Mine `operative_cryo_mine` | Spell | 2 | 120 s | 20% | Lay a cryo mine on a tile: it bursts for 8 Ice damage on every foe in the 3x3 around it and Frozen. The cold clears mire, quicksand and fire, and turns floodwater to ice. |
 | 11 | Time Bomb `operative_timebomb` | Spell | 2 | 120 s | 20% | Plants a bomb on a foe. It rides its carrier and blows 4s later for 16 Fire on the carrier and every unit beside it, heroes too: shove the carrier into a crowd first. |
@@ -1730,7 +1730,7 @@ A long black greatcoat with wide cuffs and flared skirts, lined in red brocade, 
 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
-| 1 | Fireball `fireball` | Spell | 3 | 150 s | 25% | 18 Fire dmg + burning |
+| 1 | Fireball `fireball` | Spell | 3 | 150 s | 25% | Throws fire at any foe in sight: 18 Fire damage and Burning. |
 | 3 | Firewall `firewall` | Spell | 2 | 120 s | 20% | Raises a firewall three tiles wide across the line from the caster, on an empty tile. Whoever steps in takes 6 Fire and burns; ending a turn in it, 4 Fire and burns again. It burns friend and foe alike for 12s; Ice douses it. |
 | 6 | Overchannel `spellblade_overchannel` | Spell | 2 | 120 s | 20% | A dual-woven blade-and-spell blow for 18 Arcane dmg, rising to 27 if the target was already struck in melee this round. |
 | 11 | Dispel `redmage_dispel` | Spell | 2 | 120 s | 20% | Unravel one boon on a foe up to three tiles away (Empowered, Ward, Protection, Blurred or Regen) and wear it, with the time it has left. Only works on a foe that has one. |
@@ -1769,7 +1769,7 @@ A black respirator mask and a long red scarf that streams like a banner, a black
 | 1 | Cinder Star `redninja_cinder_star` | Skill | 1 | 75 s | - | A burning star at any foe in sight: 8 Fire damage and Burning. Fliers and kiters never stay out of reach. |
 | 3 | Ember Vault `redninja_ember_vault` | Skill | 1 | 75 s | - | Leap in a burst of embers over a unit beside you, friend or foe, Heavy or not, onto the free tile beyond. You never touch the tile you clear, so the fire, mines or slime under it stay behind; a landing that closes a pincer springs it. |
 | 6 | Flash Powder `redninja_flash_powder` | Skill | 2 | 105 s | - | Throw flash powder on a tile: 4 Fire damage to every foe in the 3x3 around it, and each one charging a cast slips 1 s (a Stagger; it still goes off). |
-| 11 | Flame Lance `flame_lance` | Spell | 3 | 150 s | 25% | 12 Fire dmg along the whole row + burning; thaws the frozen and steams off the wet. |
+| 11 | Flame Lance `flame_lance` | Spell | 3 | 150 s | 25% | A lance of flame along the whole row: 12 Fire damage to every foe in it and Burning. It thaws the Frozen and dries the Wet. |
 
 - **Support:** Fire Shuriken: volley, magnitude 0.3, target attacker, range 1, buff `burning`, chance 0.4
 - **Supporter passives:** Grant Extra Attack `grant_extra_attack`
@@ -1840,7 +1840,7 @@ A faceless figure in a deep black hood and long layered black robes hung with be
 | 1 | Festering Mark `hexweaver_festeringmark` | Spell | 2 | 120 s | 20% | Brands the target with a hex sigil that festers into a spreading poison. |
 | 3 | Soul Siphon `ritualist_soul_siphon` | Spell | 2 | 120 s | 20% | Draw the soul out of any foe in sight: 4 Dark damage, and the ritualist heals 4 HP. |
 | 6 | Binding Circle `ritualist_binding_circle` | Spell | 2 | 120 s | 20% | Draw a binding circle round a tile: 4 Dark damage to every foe in the diamond around it and Silenced. |
-| 11 | Curse of Fate `hexweaver_curseoffate` | Spell | 3 | 150 s | 25% | Unleashes a burst of dark fate magic for 14 dmg, doubled against any foe already marked by your curses, and spreads the hex to anything it leaves alive. |
+| 11 | Curse of Fate `hexweaver_curseoffate` | Spell | 3 | 150 s | 25% | Unleashes a burst of dark fate magic for 14 damage, doubled against any foe already marked by your curses, and spreads the hex to anything it leaves alive. |
 
 - **Support:** Rite: ability currency, magnitude 40, target attacker, range 2
 - **Supporter passives:** Purify `purify`
@@ -1908,7 +1908,7 @@ Very long pale pink-white hair tied with a red ribbon, and layered white and dar
 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
-| 1 | Silence `silence` | Spell | 2 | 120 s | 20% | Silenced - Spell slots blocked; casts refused with "Silenced!" popup |
+| 1 | Silence `silence` | Spell | 2 | 120 s | 20% | Takes the voice from any foe in sight: Silenced. |
 | 3 | Spellshield `warden_spellshield` | Spell | 2 | 120 s | 20% | Folds a mirrored shell of Aura around one ally: it unpicks every hex and toxin on them and wards them against the next hit. |
 | 6 | Harm Into Hope `hexmenders_harmintohope` | Spell | 3 | 150 s | 25% | Twists a burst of dark magic so it scorches every enemy caught in it and knits every ally beside them. |
 | 11 | Hallowed Word `sage_hallowed_word` | Spell | 2 | 120 s | 20% | Speak a hallowed word at any foe in sight: 12 Holy damage and Slowed. The undead take half again. |
@@ -2190,7 +2190,7 @@ Curly black hair, a high-collared black military greatcoat with a caped shoulder
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
 | 1 | Swift Swap `tempoweave_swap` | Spell | 2 | 120 s | 20% | Trades places with an ally in a blink, pulling them from danger, stepping into it instead, and shaking off whatever ailed them in the swap. |
-| 3 | Slow `slow` | Spell | 2 | 120 s | 20% | Slowed - icon speed x0.5 |
+| 3 | Slow `slow` | Spell | 2 | 120 s | 20% | Drags at the feet of a foe's whole row: every foe in it is Slowed, and its turns come later. |
 | 6 | Smoke Signal `tactician_smoke_signal` | Skill | 2 | 105 s | - | Send up a smoke signal on a tile up to three tiles away: every foe in the 3x3 around it is Blinded. No damage; it covers an advance. |
 | 11 | Countermarch `tactician_countermarch` | Skill | 1 | 75 s | - | Rewrites the order of battle: a foe's turn trades places on the timeline with the foe whose turn is furthest off (Countermarch). |
 
@@ -2262,7 +2262,7 @@ A puffy white hooded parka with red-orange straps and trim and pixel patches on 
 | 1 | EMP Pulse `technician_emp` | Spell | 2 | 120 s | 20% | A burst of static over a 3x3 area that touches only tech foes (gremlins, cyber zombies, mecha, prototypes): each is Silenced and its charging cast slips 1.5 s (a Stagger; it still goes off). Every hidden mine in the burst shows, and every mine in it is set off. The answer to sappers and machines. |
 | 3 | Cryo Spray `technician_cryo_spray` | Spell | 2 | 120 s | 20% | Pick a way and spray the row with frost: 8 Ice damage and Slowed to every foe along it. Infernal foes take half again; the cold clears fire, mire and quicksand. |
 | 6 | Phase Beam `technician_phase_beam` | Spell | 2 | 120 s | 20% | Fire a phase beam down a foe's column: 10 Arcane damage to every foe in it, passing around their plates. |
-| 11 | ShockWave `shock_wave` | Spell | 3 | 150 s | 25% | 10 Lightning dmg |
+| 11 | Shock Wave `shock_wave` | Spell | 3 | 150 s | 25% | Sends a shock down a foe's column: 10 Lightning damage to every foe in it, half again to the Wet. |
 
 - **Support:** Repair: cleanse, target chain, range 2
 - **Supporter passives:** Shield Ally `shield_ally`
@@ -2539,7 +2539,7 @@ A canary-yellow and black oversized armoured puffer with chrome panels, a black 
 | Lv | Active | Kind | Tier | Recharge | Life | What it does |
 |---|---|---|---|---|---|---|
 | 1 | Sprint `sprint` | Skill | 1 | 75 s | - | Dig in and push off the ground, surging ahead in the turn order for a burst of speed. |
-| 3 | Teleport `teleport` | Skill | 1 | 75 s | - | Relocate caster; auto-resolves any new pincer |
+| 3 | Teleport `teleport` | Skill | 1 | 75 s | - | Blinks to any free tile on the board. A landing that closes a pincer springs it. |
 | 6 | Flash Bomb `yellowninja_flash_bomb` | Skill | 1 | 75 s | - | Throw a flash bomb at a tile up to three tiles away: 4 damage and Blinded to every foe in a plus around it. |
 | 11 | Thunder Fang `yellowninja_thunder_fang` | Skill | 1 | 75 s | - | Two lightning-quick strikes into an adjacent foe: 6 Lightning damage each. Wet foes take more. |
 

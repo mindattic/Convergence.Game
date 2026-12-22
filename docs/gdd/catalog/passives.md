@@ -520,7 +520,7 @@ Answer something that happens to the owner.
 
 > When it takes damage, a small chance its jelly firms up and gains Protection.
 
-- **Owner:** Slime x4
+- **Owner:** Slime x3, Acid Slime
 - **Kind:** Reactive
 - **Trigger:** on damaged (chance 0.25, effects [apply buff (buff `protection`)], once per action, callout `Jiggle!`)
 

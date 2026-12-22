@@ -1129,7 +1129,7 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 - **Price:** 985 gold, sells for 492
 - **From:** Night Market in Spire Market; drops from `demonlord`, `cyclops`
 
-## Consumables (28)
+## Consumables (29)
 
 ### Healing Potion `healing_potion_basic`
 
@@ -1358,7 +1358,7 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 
 ### Aura Flask `flask_arcane`
 
-> Raw Aura, humming in a crystal vial. It slips past armor plates and may leave a caster silenced.
+> Raw Aura, humming in a crystal vial. It may leave a caster silenced.
 
 - **Kind:** Common, a stack holds 3 uses
 - **Effect:** on use ability `flask_arcane_burst`, damage type arcane
@@ -1382,6 +1382,15 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 - **Effect:** on use ability `disarm_kit_use`, damage type physical
 - **Price:** 40 gold, sells for 20
 - **From:** shop tier 1
+
+### Pocket Whetstone `cons_pocket_whetstone`
+
+> A palm-sized stone with a groove worn down the middle. It takes slime acid off an edge and leaves the edge better than it was.
+
+- **Kind:** Common, a stack holds 3 uses
+- **Effect:** on use ability `pocket_whetstone_use`, damage type physical
+- **Price:** 35 gold, sells for 17
+- **From:** shop tier 1; Alchemy tier 1 makes 2: 2 Slime Gel `mat_slime_gel` + 1 Tattered Cloth `mat_tattered_cloth` + 15 gold
 
 ## Tomes (11)
 

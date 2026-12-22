@@ -15,7 +15,7 @@ A region, a stage or an ability brings a rule; the rule owns its tile states, ti
 
 > Close to what Halcyon built, overdrew and lost, the ground is a resource that runs out. Cracked tiles give under every step, every turn spent standing and every blow; a crumbling tile caves in when its icon reaches the edge of the timeline, and whoever stands on it falls.
 
-- **Used by:** `cave-03`, `cathedral-02`, `cityruins-04`, `cityruins-05`
+- **Used by:** `cave-03`, `cathedral-02`, `cityruins-04`, `cityruins-05`, `cityruins-wildboss-spire-digger`
 - **Tile `cracked`:** threshold 3, becomes `crumbling`, heavy becomes `hole`
 - **Tile `crumbling`:** on mark [schedule (area self, event `cavein`)]
 - **Tile `hole`:** blocks, pit, fall damage 0.15, life seconds 16
@@ -67,7 +67,7 @@ A region, a stage or an ability brings a rule; the rule owns its tile states, ti
 
 > The Ember Reach is the Ember's own country, and its fire goes with them. Ember beasts leave burning ground behind them; it scorches whoever steps in or stands on it. Ice douses it, and it burns out on its own.
 
-- **Used by:** `desert-03`
+- **Used by:** `desert-03`, `desert-ambush-burning-pack`, `desert-guardian-ember-stone`, `desert-defend-trial-fires`
 - **Tile `fire`:** hazard, tall, element fire, life seconds 10
 - **When:** enter tile (state `fire`): damage (units subject, amount 6, damage type fire); apply buff (units subject, buff `burning`)
 - **When:** turn end (state `fire`): damage (units subject, amount 4, damage type fire)
@@ -93,7 +93,7 @@ A region, a stage or an ability brings a rule; the rule owns its tile states, ti
 
 > On the Hoarfrost the cold breeds its own. Frost beasts leave ice in their tracks; it slows whoever steps on it, and sometimes freezes them solid. Fire melts it.
 
-- **Used by:** `cave-02`
+- **Used by:** `cave-02`, `cave-hunt-yeti-slope`, `cave-guardian-ice-gate`, `cave-defend-herders-camp`
 - **Tile `ice`:** hazard, element ice, life seconds 12
 - **When:** enter tile (state `ice`): apply buff (units subject, buff `slowed`)
 - **When:** enter tile (state `ice`, chance 0.35): apply buff (units subject, buff `frozen`)
@@ -151,7 +151,7 @@ A region, a stage or an ability brings a rule; the rule owns its tile states, ti
 
 > Under the Anchors the arches are taps, and the field itself moves the pieces. An anchor is sunk somewhere on the field each wave. Every few seconds it heaves, and everyone within three tiles is dragged a step toward it. Set up a line the heave will close.
 
-- **Used by:** `cave-04`, `cave-05`
+- **Used by:** `cave-04`, `cave-05`, `cave-guardian-anchor-post`
 - **Tile `anchor-post`:** blocks
 - **Event `anchor-heave`:** seconds 5, repeat, effects [move units (area anchor, anchor `deep`, radius 3, units on area, team any, amount 1, move toward, collide damage 12)]
 - **When:** wave spawn: adjust events (event `anchor-heave`, cancel); clear tiles (area with state, state `anchor-post`); place anchor (area random free, anchor `deep`); mark tiles (area anchor, anchor `deep`, state `anchor-post`); schedule (area anchor, anchor `deep`, radius 3, event `anchor-heave`)
@@ -160,7 +160,7 @@ A region, a stage or an ability brings a rule; the rule owns its tile states, ti
 
 > In the drowned Arks the water is coming up, and the danger is the clock. Each wave the water rises from the bottom row, one row at a time, and you can see each rise coming on the timeline. Anyone who starts a turn in the flood is Slowed and Wet, and lightning finds the Wet.
 
-- **Used by:** `swamp-04`, `swamp-05`
+- **Used by:** `swamp-04`, `swamp-05`, `swamp-guardian-keel-stone`
 - **Tile `floodwater`:** hazard
 - **Event `tide-1`:** seconds 8, hazard, effects [mark tiles (area event tiles, state `floodwater`)]
 - **Event `tide-2`:** seconds 16, hazard, effects [mark tiles (area event tiles, state `floodwater`)]
@@ -211,10 +211,9 @@ A fallen foe sometimes leaves one; the first hero to step on it takes it.
 
 | Pickup | Share | What it says | Rule |
 |---|---|---|---|
-| Heart Tonic `pk_potion` | 33.33% | Restores 25% of max HP to the hero who grabs it. | heal fraction 0.25 |
-| Essence Mote `pk_mana` | 33.33% | +100 Essence to the party bar. | ability currency100s 1 |
-| Quicksilver `pk_haste` | 16.67% | The collector's next turn comes sooner. | hasten u 0.3 |
-| Might Rune `pk_might` | 16.67% | The collector strikes 30% harder for two turns. | apply buff `empowered` |
+| Heart Tonic `pk_potion` | 50% | Restores 25% of max HP to the hero who grabs it. | heal fraction 0.25 |
+| Quicksilver `pk_haste` | 25% | Puts a spring in the whole party's step: every foe's turn comes later for two turns. | hasten u 0.3 |
+| Might Rune `pk_might` | 25% | The collector strikes 30% harder for two turns. | apply buff `empowered` |
 
 ## Elements
 

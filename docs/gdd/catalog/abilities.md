@@ -15,7 +15,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Mass Heal `mass_heal`
 
-> +12 HP everyone
+> Mends every ally for 12 HP.
 
 - **Owner:** Acolyte (Lv 1)
 - **Kind:** Spell
@@ -62,7 +62,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Antidote `antidote`
 
-> strips ALL debuffs
+> Clears every debuff from one ally.
 
 - **Owner:** Alchemist (Lv 1)
 - **Kind:** Spell
@@ -73,7 +73,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Drench `drench`
 
-> Instant: soaks every foe in a 3x3 (Wet) - Lightning then shocks them for x1.5, Fire steams it off. No damage.
+> Soaks every foe in a 3x3 at once: Wet, so Lightning hits half again as hard until Fire dries it off. No damage.
 
 - **Owner:** Alchemist (Lv 3)
 - **Kind:** Spell
@@ -178,6 +178,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 14 Physical damage, scales with VIT
 - **Requires:** Strength 3, Agility 2
+- **Other rules:** grounds fliers
 
 #### Earthsplitter `barbarian_earthsplitter`
 
@@ -263,7 +264,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 4 Dark damage x 3 hits, scales with AGI
 - **Requires:** Agility 3, Intelligence 2
-- **Other rules:** category ninjutsu
+- **Other rules:** grounds fliers, category ninjutsu
 
 #### Smoke Veil `shadowstep_smoke_veil`
 
@@ -276,6 +277,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Effect:** 4 Dark damage, scales with SPD
 - **Status:** `blinded`
 - **Requires:** Agility 3
+- **Other rules:** snuffs
 
 #### Shadow Stitch `blackninja_shadow_stitch`
 
@@ -361,11 +363,11 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Effect:** 4 Ice damage x 2 hits, scales with AGI
 - **Status:** `wet`
 - **Requires:** Agility 3, Intelligence 2
-- **Other rules:** category ninjutsu
+- **Other rules:** grounds fliers, category ninjutsu
 
 #### Undertow `undertow`
 
-> 6 Ice dmg down a column; every foe in it is soaked (Wet) and dragged two tiles toward the caster.
+> Floodwater pulls down a foe's column: 6 Ice damage, and every foe in it is Wet and dragged two tiles toward the caster.
 
 - **Owner:** Blue Ninja (Lv 3)
 - **Kind:** Spell
@@ -507,7 +509,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Heal `heal`
 
-> +25 HP
+> Mends one ally for 25 HP.
 
 - **Owner:** Cleric (Lv 1)
 - **Kind:** Spell
@@ -555,7 +557,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Quicken `quicken`
 
-> slides the target's timeline icon forward 0.30u - no damage; the target is also empowered (+30% damage, 3 turns).
+> Hurries one unit along, so its side acts sooner, and leaves it Empowered: 30% more damage for 3 turns.
 
 - **Owner:** Courier (Lv 1)
 - **Kind:** Spell
@@ -575,7 +577,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 6 Physical damage, scales with SPD
 - **Requires:** Wisdom 2
-- **Other rules:** pushback 0.5
+- **Other rules:** grounds fliers, pushback 0.5
 
 #### Care Package `courier_care_package`
 
@@ -761,7 +763,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Sleep `sleep`
 
-> Asleep (breaks on damage / move)
+> Sends any foe in sight to sleep: Asleep until something hits or moves it.
 
 - **Owner:** Doctor (Lv 3)
 - **Kind:** Spell
@@ -798,7 +800,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Frost `frost`
 
-> 15 Ice dmg in two shards + frozen
+> Two shards of ice on a tile and the 3x3 around it: 15 Ice damage to every foe there and Frozen.
 
 - **Owner:** Drifter (Lv 1)
 - **Kind:** Spell
@@ -1120,6 +1122,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Effect:** 4 Poison damage x 2 hits, scales with SPD
 - **Status:** `poisoned`
 - **Requires:** Speed 2
+- **Other rules:** grounds fliers
 
 #### Antivenom `greenninja_antivenom`
 
@@ -1134,7 +1137,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Poison `poison`
 
-> 6 Poison dmg + poisoned
+> Bursts venom over a tile: 6 Poison damage to every foe in a plus and Poisoned.
 
 - **Owner:** Green Ninja (Lv 11)
 - **Kind:** Spell
@@ -1184,7 +1187,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Meteor `meteor`
 
-> 22 Fire dmg + burning
+> Brings a burning stone down on a tile: 22 Fire damage to every foe in the wide diamond around it and Burning.
 
 - **Owner:** Harbinger (Lv 11)
 - **Kind:** Spell
@@ -1254,10 +1257,11 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 13 Physical damage x 2 hits, scales with SPD
 - **Requires:** Agility 2
+- **Other rules:** grounds fliers
 
 #### Pinning Shot `pinning_shot`
 
-> 8 dmg to a foe in sight, and the arrow pins it: its next turn slides back.
+> An arrow pins any foe in sight: 8 damage, and its next turn slides back.
 
 - **Owner:** Hex Sniper (Lv 3)
 - **Kind:** Skill
@@ -1301,7 +1305,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 12 Physical damage, scales with SPD
 - **Requires:** Agility 3, Speed 2
-- **Other rules:** step back 1
+- **Other rules:** grounds fliers, step back 1
 
 #### Suppressing Fire `ranged_suppressingfire`
 
@@ -1341,7 +1345,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Grappling Hook `grappling_hook`
 
-> Hurl a hook at a foe in sight: 6 dmg and it is reeled up to three tiles in, toward you.
+> Hurl a hook at a foe in sight: 6 damage, and it is reeled up to three tiles in, toward you.
 
 - **Owner:** Hex Warden (Lv 1)
 - **Kind:** Skill
@@ -1349,7 +1353,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 6 Physical damage, scales with VIT
 - **Requires:** Strength 3, Agility 2
-- **Other rules:** pull 3
+- **Other rules:** grounds fliers, pull 3
 
 #### Hex Shot `hex_shot`
 
@@ -1439,7 +1443,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Drain Life `drain_life`
 
-> 12 Dark dmg to a foe, and the stolen vitality mends the caster.
+> Pulls the life out of any foe in sight: 12 Dark damage, and the caster heals 10 HP.
 
 - **Owner:** Jade Knight (Lv 1)
 - **Kind:** Spell
@@ -1521,6 +1525,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Effect:** 8 Physical damage, scales with VIT
 - **Status:** `rooted`
 - **Requires:** Vitality 3
+- **Other rules:** grounds fliers
 
 #### Judgment of Warding `aegisguard_judgment_of_warding`
 
@@ -1879,7 +1884,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 10 Physical damage, scales with INT
 - **Requires:** Vitality 3
-- **Other rules:** pull 1
+- **Other rules:** grounds fliers, pull 1
 
 ### Night Hunter `nighthunter`
 
@@ -1986,7 +1991,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Bolt `bolt`
 
-> 14 Lightning dmg (x1.5 if target Wet) + 30% chance blinded
+> Calls lightning down a foe's whole row: 14 Lightning damage to every foe in it, half again to the Wet.
 
 - **Owner:** Operative (Lv 1)
 - **Kind:** Spell
@@ -1994,6 +1999,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** row, enemy only, pick actor
 - **Effect:** 14 Lightning damage, scales with WIS
 - **Requires:** Intelligence 5
+- **Other rules:** learnable by [`redmage`]
 
 #### Trapline `fieldcaster_trapline`
 
@@ -2281,7 +2287,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Fireball `fireball`
 
-> 18 Fire dmg + burning
+> Throws fire at any foe in sight: 18 Fire damage and Burning.
 
 - **Owner:** Red Mage (Lv 1)
 - **Kind:** Spell
@@ -2338,6 +2344,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Effect:** 8 Fire damage, scales with SPD
 - **Status:** `burning`
 - **Requires:** Speed 2
+- **Other rules:** grounds fliers
 
 #### Ember Vault `redninja_ember_vault`
 
@@ -2364,7 +2371,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Flame Lance `flame_lance`
 
-> 12 Fire dmg along the whole row + burning; thaws the frozen and steams off the wet.
+> A lance of flame along the whole row: 12 Fire damage to every foe in it and Burning. It thaws the Frozen and dries the Wet.
 
 - **Owner:** Red Ninja (Lv 11)
 - **Kind:** Spell
@@ -2466,7 +2473,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Curse of Fate `hexweaver_curseoffate`
 
-> Unleashes a burst of dark fate magic for 14 dmg, doubled against any foe already marked by your curses, and spreads the hex to anything it leaves alive.
+> Unleashes a burst of dark fate magic for 14 damage, doubled against any foe already marked by your curses, and spreads the hex to anything it leaves alive.
 
 - **Owner:** Ritualist (Lv 11)
 - **Kind:** Spell
@@ -2528,7 +2535,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Silence `silence`
 
-> Silenced - Spell slots blocked; casts refused with "Silenced!" popup
+> Takes the voice from any foe in sight: Silenced.
 
 - **Owner:** Sage (Lv 1)
 - **Kind:** Spell
@@ -2938,7 +2945,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Slow `slow`
 
-> Slowed - icon speed x0.5
+> Drags at the feet of a foe's whole row: every foe in it is Slowed, and its turns come later.
 
 - **Owner:** Tactician (Lv 3)
 - **Kind:** Spell
@@ -2957,6 +2964,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** square, enemy only, pick tile, radius 1, range 3
 - **Status:** `blinded`
 - **Requires:** Intelligence 3
+- **Other rules:** snuffs
 
 #### Countermarch `tactician_countermarch`
 
@@ -3056,9 +3064,9 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Effect:** 10 Arcane damage, scales with INT
 - **Requires:** Intelligence 5
 
-#### ShockWave `shock_wave`
+#### Shock Wave `shock_wave`
 
-> 10 Lightning dmg
+> Sends a shock down a foe's column: 10 Lightning damage to every foe in it, half again to the Wet.
 
 - **Owner:** Technician (Lv 11)
 - **Kind:** Spell
@@ -3370,6 +3378,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Status:** `rooted`
 - **Requires:** Wisdom 3
+- **Other rules:** grounds fliers
 
 #### Den Mother's Guard `primalpack_denmother`
 
@@ -3421,7 +3430,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 
 #### Teleport `teleport`
 
-> Relocate caster; auto-resolves any new pincer
+> Blinks to any free tile on the board. A landing that closes a pincer springs it.
 
 - **Owner:** Yellow Ninja (Lv 3)
 - **Kind:** Skill
@@ -3469,6 +3478,18 @@ Used by foes and by no hero.
 - **Effect:** heals 15, scales with INT
 - **Status:** `ward`
 - **Other rules:** removes debuffs, recover seconds 0.5
+
+### Acid Spit `charge_acid_spit`
+
+> Charges, then spits acid at one hero: 5 Poison damage and Corroded. Stagger it to push the cast back, or stand beside it to stop it.
+
+- **Owner:** Acid Slime
+- **Kind:** Spell
+- **Cost:** tier 1, recharge 90 s (from tier), 15% of max Life (from tier), cast time 2.5
+- **Target:** single actor, enemy only, pick actor
+- **Effect:** 5 Poison damage, scales with INT
+- **Status:** `corroded`
+- **Other rules:** recover seconds 1.5
 
 ### Aegis Field `charge_aegis_field`
 
@@ -3602,7 +3623,7 @@ Used by foes and by no hero.
 
 ### Enrage `enrage`
 
-> Boss phase transition: hastens its own timeline icon 0.35u.
+> Pushed to the next stage of the fight, it flies into a rage and its next turn comes sooner.
 
 - **Owner:** Cyclops
 - **Kind:** Skill
@@ -3623,7 +3644,7 @@ Used by foes and by no hero.
 
 ### Fireball `charge_fireball`
 
-> A telegraphed Fireball charge.
+> Charges, then throws fire at one hero. Stagger it to push the cast back.
 
 - **Owner:** Hexer, Red Mage, Ritualist, Sage, Lightweaver, Demon Lord, Ashfell Tyrant
 - **Kind:** Spell
@@ -3688,7 +3709,7 @@ Used by foes and by no hero.
 
 ### Ice `charge_ice`
 
-> A telegraphed Ice charge.
+> Charges, then drives a spike of ice into one hero. Stagger it to push the cast back.
 
 - **Owner:** Ice Mauler
 - **Kind:** Spell
@@ -3700,7 +3721,7 @@ Used by foes and by no hero.
 
 > Heals the most wounded ally for 30.
 
-- **Owner:** Swamp Mistress
+- **Owner:** Swamp Mistress, Gloom Mender
 - **Kind:** Spell
 - **Cost:** tier 1, recharge 90 s (from tier), 15% of max Life (from tier), cast time 2
 - **Target:** single actor, ally only, pick actor
@@ -3809,24 +3830,24 @@ Used by foes and by no hero.
 
 ### Siege Shot `charge_siege_shot`
 
-> Charges for 3 s, then fires one round straight down a marked line to the board's edge: a Lightning spell on every hero still on the line. It rests a turn and recovers 2 s. Step off the line, or Stagger it.
+> Charges for 3 s, then fires one round straight down a marked line to the board's edge: a Lightning spell on every hero still on the line. Then it rests a turn. Step off the line, or Stagger it.
 
 - **Owner:** Bulwark Siege Gunner
 - **Kind:** Spell
 - **Cost:** tier 1, recharge 90 s (from tier), 15% of max Life (from tier), cast time 3
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 4 Lightning damage, scales with INT
-- **Other rules:** recover seconds 2
+- **Other rules:** rest turns 1, recover seconds 2
 
 ### Smite `charge_smite`
 
-> A telegraphed Smite charge; it rests a turn between charges.
+> A telegraphed Holy charge on one hero. Then it rests a turn: strike while it does, or Stagger the charge.
 
 - **Owner:** Templar x6
 - **Kind:** Spell
 - **Cost:** tier 1, recharge 90 s (from tier), 15% of max Life (from tier), cast time 2.5
 - **Target:** single actor, enemy only, pick actor
-- **Other rules:** recover seconds 0.5
+- **Other rules:** rest turns 1, recover seconds 0.5
 
 ### Snuff the Lights `charge_snuff_lights`
 
@@ -3876,7 +3897,7 @@ Used by foes and by no hero.
 
 ### Thunder `charge_thunder`
 
-> A telegraphed Thunder charge.
+> Charges, then calls lightning down on one hero, half again as hard if that hero is Wet. Stagger it to push the cast back.
 
 - **Owner:** Mecha Armor x3
 - **Kind:** Spell
@@ -3922,7 +3943,7 @@ Used by foes and by no hero.
 
 > Lobs a glob of itself onto a free tile near the party. Left alone for 8 seconds it hatches into a slime a level below; a hero who steps on it squishes it and gets a little Life back, and fire burns it away.
 
-- **Owner:** Slime x2
+- **Owner:** Slime
 - **Kind:** Skill
 - **Cost:** tier 1, recharge 75 s (from tier)
 - **Target:** single tile, empty only, pick tile
@@ -3991,6 +4012,15 @@ What a used item does when it needs an ability to do it.
 - **Kind:** Item
 - **Target:** square, enemy only, pick tile, radius 1
 - **Effect:** 28 Fire damage, scales with INT
+
+### Pocket Whetstone `pocket_whetstone_use`
+
+> Grind the acid off one ally: takes away every stack of Corroded and leaves them Honed.
+
+- **Kind:** Item
+- **Target:** single actor, ally only, pick actor
+- **Status:** `honed`
+- **Other rules:** removes buff `corroded`
 
 ### Purifying Salts `purifying_salts_use`
 
@@ -4072,9 +4102,9 @@ No class lists these. A tome, an item, a bond or code may still use one.
 - **Requires:** Agility 3
 - **Other rules:** adjacent only
 
-### CrossHit `cross_hit`
+### Cross Hit `cross_hit`
 
-> 8 Lightning dmg (board-wide +)
+> Lightning runs the whole row and column of a tile: 8 Lightning damage to every foe on them, half again to the Wet.
 
 - **Kind:** Spell
 - **Cost:** tier 3, recharge 150 s (from tier), 25% of max Life (from tier), cast time 1.5

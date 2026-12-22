@@ -152,7 +152,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 |---|---|---|
 | 1 | Slime `slime02` Lv 1 at (2,5); Slime `slime01` Lv 1 at (3,1) |  |
 | 2 | Wolf `wolf00` Lv 2 at (1,2); Wolf `wolf01` Lv 2 at (2,2); Wolf `wolf02` Lv 2 at (3,2) | group `wolf-line-3` |
-| 3 | Bat `bat00` Lv 1; Bat `bat01` Lv 1; Slime `slime03` Lv 1 |  |
+| 3 | Bat `bat00` Lv 1; Bat `bat01` Lv 1; Slime `slime00` Lv 1 |  |
 | 4 | Harpy Raider `harpy01` Lv 1; Harpy Shrieker `harpy02` Lv 1; Goblin Thug `goblinthug00` Lv 1 |  |
 | 5 | Werewolf `werewolf00` Lv 1; Wolf `wolf02` Lv 1; Wolf `wolf03` Lv 1; Wolf `wolf01` Lv 1 |  |
 
@@ -163,7 +163,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 
 | Wave | Foes | Notes |
 |---|---|---|
-| 1 | Slime `slime02` Lv 2 at (2,5); Slime `slime03` Lv 2 at (4,3) | recruitable: Ronin `ronin` at (0,4), level 1, dialogue `recruit_ronin_greenvalley`, conditions [type healed by; type participated in pincer with] |
+| 1 | Slime `slime02` Lv 2 at (2,5); Slime `slime01` Lv 2 at (4,3) | recruitable: Ronin `ronin` at (0,4), level 1, dialogue `recruit_ronin_greenvalley`, conditions [type healed by; type participated in pincer with] |
 | 2 | Wolf `wolf02` Lv 2; Wolf `wolf03` Lv 2; Wolf `wolf00` Lv 2 |  |
 | 3 | 2 x Goblin Thug `goblinthug00` Lv 2; Soldier `soldier01` Lv 2; Soldier `soldier02` Lv 2 |  |
 | 4 | Undead `undead00` Lv 2; Undead `undead01` Lv 2; Undead `undead02` Lv 2 |  |
@@ -218,7 +218,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | Wave | Foes | Notes |
 |---|---|---|
 | 1 | Bat `bat00` Lv 4; Bat `bat01` Lv 4; Wolf `wolf02` Lv 4 |  |
-| 2 | 2 x Goblin Thug `goblinthug00` Lv 4; Slime `slime03` Lv 4; Slime `slime02` Lv 4 |  |
+| 2 | Acid Slime `slime03` Lv 4 at (2,2); Goblin Thug `goblinthug00` Lv 4 at (0,1); Slime `slime00` Lv 4 at (4,3) |  |
 | 3 | Undead `undead00` Lv 4; Undead `undead02` Lv 4; Soldier `soldier02` Lv 4 |  |
 | 4 | Wolf `wolf01` Lv 4; Wolf `wolf02` Lv 4; Werewolf `werewolf00` Lv 4; Bat `bat00` Lv 4 |  |
 | 5 | Captain `captain` Lv 4; Soldier `soldier01` Lv 4; Soldier `soldier03` Lv 4; Undead `undead04` Lv 4 |  |
@@ -244,7 +244,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | Wave | Foes | Notes |
 |---|---|---|
 | 1 | Wolf `wolf00` Lv 5; Wolf `wolf02` Lv 5; Bat `bat01` Lv 5 |  |
-| 2 | Tree Golem `treegolem00` Lv 5; Slime `slime02` Lv 5; Slime `slime03` Lv 5 |  |
+| 2 | Tree Golem `treegolem00` Lv 5 at (2,1); 2 x Acid Slime `slime03` Lv 5 at (1,3) (4,3) |  |
 | 3 | Undead `undead00` Lv 5; Undead `undead01` Lv 5; Undead `undead02` Lv 5; Bat `bat00` Lv 5 |  |
 | 4 | Soldier `soldier00` Lv 5; Soldier `soldier01` Lv 5; Soldier `soldier03` Lv 5; Goblin Thug `goblinthug00` Lv 5 |  |
 | 5 | Tree Golem `treegolem00` Lv 5; Werewolf `werewolf00` Lv 5; Captain `captain` Lv 5; Undead `undead04` Lv 5; Wolf `wolf03` Lv 5 |  |
@@ -395,7 +395,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | 2 | Harpy Raider `harpy01` Lv 10; Templar `templar00` Lv 10; Tree Golem `treegolem01` Lv 10 |  |
 | 3 | Tree Golem `treegolem01` Lv 10; Templar `templar01` Lv 10; Werewolf `werewolf00` Lv 10 |  |
 | 4 | Harpy Raider `harpy01` Lv 10; Tree Golem `treegolem02` Lv 10; Templar `templar02` Lv 10; Phantom `phantom` Lv 10 |  |
-| 5 | Heartwood Colossus `heartwoodcolossus` Lv 10; Templar `templar02` Lv 10; Phantom `phantom` Lv 10 |  |
+| 5 | Heartwood Colossus `heartwoodcolossus` Lv 10; Templar `templar05` Lv 10; Phantom `phantom` Lv 10 |  |
 
 ## The Lantern Road
 
@@ -610,7 +610,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | 2 | 2 x Hag `hag00` Lv 18; Hag `hag02` Lv 18; Lurker `lurker00` Lv 18; Ghost `ghost` Lv 18 |  |
 | 3 | Frog `frog02` Lv 18; 2 x Hag `hag03` Lv 18; Lurker `lurker01` Lv 18; Ghost `ghost` Lv 18 |  |
 | 4 | 2 x Ghost `ghost` Lv 18; Lurker `lurker02` Lv 18; 2 x Naga `naga00` Lv 18 |  |
-| 5 | Frog `frog03` Lv 18; Slime `slime03` Lv 18; 3 x Undead `undead00` Lv 18 |  |
+| 5 | Frog `frog03` Lv 18; Acid Slime `slime03` Lv 18; 3 x Undead `undead00` Lv 18 |  |
 
 ### The Arkgrave VII `swamp-09`
 
@@ -649,7 +649,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | 1 | Frog `frog02` Lv 22; Hag `hag02` Lv 22; Scorpion `scorpion` Lv 22 |  |
 | 2 | 2 x Hag `hag03` Lv 20; Lurker `lurker01` Lv 20; Lurker `lurker02` Lv 20; Scorpion `scorpion` Lv 20 |  |
 | 3 | 2 x Frog `frog03` Lv 20; Marsh Shambler `marshshambler03` Lv 20; Swamp Mistress `swampmistress00` Lv 20; Scorpion `scorpion` Lv 20 |  |
-| 4 | Hag `hag02` Lv 20; Sand Maw `sandmaw` Lv 20; Slime `slime03` Lv 20; 2 x Scorpion `scorpion` Lv 20 |  |
+| 4 | Hag `hag02` Lv 20; Sand Maw `sandmaw` Lv 20; Acid Slime `slime03` Lv 20; 2 x Scorpion `scorpion` Lv 20 |  |
 | 5 | Ghost `ghost` Lv 20; Hag `hag02` Lv 20; 3 x Scorpion `scorpion` Lv 20 |  |
 
 ### The Arkgrave X `swamp-05`
@@ -729,7 +729,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | Wave | Foes | Notes |
 |---|---|---|
 | 1 | Infernalist Zealot `infernalist01` Lv 25; Steppin Razor `steppinrazor00` Lv 25 | recruitable: Sellsword `sellsword` at (5,4), level 1, dialogue `recruit_sellsword_desert`, conditions [type pay gold, amount 150] |
-| 2 | Hellspawn Emberheart `hellspawn03` Lv 23; 2 x Steppin Razor `steppinrazor01` Lv 23; Steppin Razor `steppinrazor02` Lv 23 |  |
+| 2 | Hellspawn Emberheart `hellspawn03` Lv 23 at (2,2); Steppin Razor `steppinrazor01` Lv 23 at (0,1); Steppin Razor `steppinrazor02` Lv 23 at (5,1) |  |
 | 3 | Soldier `soldier00` Lv 23; 3 x Steppin Razor `steppinrazor05` Lv 23 |  |
 | 4 | Hellspawn Emberheart `hellspawn03` Lv 23; Purple Prototype `purpleprototype00` Lv 23; Tech Gremlin `techgremlin01` Lv 23; Steppin Razor `steppinrazor00` Lv 23 |  |
 | 5 | Captain `captain` Lv 23; Soldier `soldier02` Lv 23; Soldier `soldier03` Lv 23; Mecha Armor `mechaarmor01` Lv 23 (rule break axis ward); Steppin Razor `steppinrazor00` Lv 23 |  |
@@ -785,7 +785,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | 2 | Hellspawn Drinker `hellspawn02` Lv 25; Infernalist Executioner `infernalist04` Lv 25; Mecha Armor `mechaarmor02` Lv 25; Skelepede `skelepede01` Lv 25 |  |
 | 3 | 2 x Crystal Brute `crystalbrute` Lv 25; Hellspawn Ravager `hellspawn01` Lv 25; Hellspawn Scaleback `hellspawn04` Lv 25 |  |
 | 4 | 2 x Infernalist Pyromancer `infernalist02` Lv 25; Infernalist Bloodbinder `infernalist03` Lv 25; Skelepede `skelepede01` Lv 25; Mecha Armor `mechaarmor02` Lv 25 |  |
-| 5 | 2 x Hellspawn Emberheart `hellspawn03` Lv 25; 2 x Hellspawn Scaleback `hellspawn04` Lv 25; Mecha Armor `mechaarmor02` Lv 25 |  |
+| 5 | 2 x Hellspawn Emberheart `hellspawn03` Lv 25 at (2,2) (3,2); 2 x Hellspawn Scaleback `hellspawn04` Lv 25 at (1,3) (4,3); Mecha Armor `mechaarmor02` Lv 25 at (2,0) |  |
 
 ### The Ember Reach X `desert-05`
 
@@ -1241,7 +1241,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | 1 | Soldier `soldier00` Lv 1; Soldier `soldier01` Lv 1; Soldier `soldier02` Lv 1; Soldier `soldier03` Lv 1 |  |
 | 2 | Soldier `soldier00` Lv 1; Soldier `soldier01` Lv 1; Soldier `soldier02` Lv 1; Soldier `soldier03` Lv 1 |  |
 | 3 | Soldier `soldier00` Lv 1; Soldier `soldier01` Lv 1; Soldier `soldier02` Lv 1; Soldier `soldier03` Lv 1; Captain `captain` Lv 1 |  |
-| 4 | 4 x Slime `slime00` Lv 1; 4 x Slime `slime01` Lv 1; 4 x Slime `slime02` Lv 1; 4 x Slime `slime03` Lv 1; Scorpion `scorpion` Lv 10 |  |
+| 4 | 4 x Slime `slime00` Lv 1; 4 x Slime `slime01` Lv 1; 4 x Slime `slime02` Lv 1; 4 x Acid Slime `slime03` Lv 1; Scorpion `scorpion` Lv 10 |  |
 | 5 | Yeti `yeti` Lv 1; Scorpion `scorpion` Lv 1; Captain `captain` Lv 1; Bat `bat00` Lv 1; Bat `bat01` Lv 1 |  |
 
 ### Test-01 `test-01`
@@ -1271,7 +1271,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 |---|---|---|
 | 1 | Slime `slime00` Lv 1; Slime `slime01` Lv 1 |  |
 
-## Battle library (120)
+## Battle library (253)
 
 Side battles found on a region's road, pitched at the party's level.
 
@@ -1295,14 +1295,14 @@ Side battles found on a region's road, pitched at the party's level.
 | `gv-hunt-frog-reeds` | greenvalley | hunt | 1 | Frog `frog00`; Frog `frog01` / Frog `frog02`; Frog `frog00` / Toad `toad00` | blocked (2,4), biome `river` |
 | `gv-hunt-bat-hollow` | greenvalley | hunt | 2 | Bat `bat00`; Bat `bat01` / Bat `bat02`; Bat `bat00`; Bat `bat01` / Bat `bat02` | blocked (1,3) (4,3), biome `ridge` |
 | `gv-hunt-wolf-tracks` | greenvalley | hunt | 2 | Wolf `wolf00`; Wolf `wolf01` / Wolf `wolf02` / Wolf `wolf03`; Wolf `wolf00` (delay ticks 20) / Wolf `wolf01` | biome `moor` |
-| `gv-hunt-slime-bog` | greenvalley | hunt | 3 | Slime `slime01` at (1,1); Slime `slime02` at (4,1) / Slime `slime03`; Slime `slime00` / Slime `slime02`; Slime `slime01` (delay ticks 15) / Slime `slime03` | blocked (2,3), Slime Trail `slimetrail`, biome `river` |
+| `gv-hunt-slime-bog` | greenvalley | hunt | 3 | Slime `slime01` at (1,1); Slime `slime02` at (4,1) / Slime `slime02`; Slime `slime00` / Slime `slime02`; Slime `slime01` (delay ticks 15) / Slime `slime02` | blocked (2,3), Slime Trail `slimetrail`, biome `river` |
 | `gv-hunt-skelepede-barrow` | greenvalley | hunt | 3 | Skelepede `skelepede00`; Undead `undead00` / Skelepede `skelepede01` / Undead `undead00`; Skelepede `skelepede00` (delay ticks 20) / Skelepede `skelepede01` | blocked (0,3) (5,3), biome `ridge` |
 | `gv-hunt-harpy-crags` | greenvalley | hunt | 4 | Harpy Raider `harpy01`; Harpy Shrieker `harpy02` / Harpy Raider `harpy01`; Bat `bat02` / Harpy Spotter `harpy03`; Harpy Shrieker `harpy02` (delay ticks 20) / Harpy Spotter `harpy03` | blocked (2,2) (3,4), biome `ridge` |
 | `gv-hunt-goblin-den` | greenvalley | hunt | 4 | Goblin Thug `goblinthug00`; Ganger `ganger00` / Ganger `ganger01`; Ganger `ganger03`; Ganger `ganger04` / Goblin Thug `goblinthug00`; Ganger `ganger00` (delay ticks 20) / Ganger `ganger04`; Ganger `ganger03` | blocked (1,4) (4,2), biome `copse` |
 | `gv-hunt-toad-shallows` | greenvalley | hunt | 5 | Frog `frog01`; Frog `frog03` / Toad `toad00`; Frog `frog02` / Frog `frog00`; Frog `frog01` (delay ticks 15) / Toad `toad00`; Frog `frog03` | blocked (0,5) (5,5), biome `river` |
 | `gv-hunt-wolf-den` | greenvalley | hunt | 5 | Wolf `wolf00`; Wolf `wolf01`; Wolf `wolf02` / Wolf `wolf03`; Werewolf `werewolf00` / Wolf `wolf01`; Wolf `wolf02` (delay ticks 20) / Werewolf `werewolf00` | blocked (2,3) (3,3), biome `copse` |
 | `gv-hunt-barrow-dead` | greenvalley | hunt | 6 | Undead `undead00`; Skelepede `skelepede00`; Skelepede `skelepede01` / 2 x Undead `undead00` / Skelepede `skelepede01`; Skelepede `skelepede00` (delay ticks 20) / Undead `undead00`; Skelepede `skelepede01` / Undead `undead00` | blocked (1,2) (4,2), biome `ridge` |
-| `gv-hunt-high-moor-mix` | greenvalley | hunt | 6 | Wolf `wolf02`; Harpy Shrieker `harpy02`; Slime `slime03` / Bat `bat02`; Frog `frog03`; Wolf `wolf03` / Werewolf `werewolf00`; Harpy Spotter `harpy03` / Slime `slime03`; Wolf `wolf02` (delay ticks 20) / Harpy Spotter `harpy03`; Werewolf `werewolf00` | Slime Trail `slimetrail`, biome `moor` |
+| `gv-hunt-high-moor-mix` | greenvalley | hunt | 6 | Wolf `wolf02`; Harpy Shrieker `harpy02`; Acid Slime `slime03` / Bat `bat02`; Frog `frog03`; Wolf `wolf03` / Werewolf `werewolf00`; Harpy Spotter `harpy03` / Acid Slime `slime03`; Wolf `wolf02` (delay ticks 20) / Harpy Spotter `harpy03`; Werewolf `werewolf00` | Slime Trail `slimetrail`, biome `moor` |
 | `gv-game-deer-glade` | greenvalley | game animals | 1 | 2 x Grouse `grouse00` at (1,1) (4,1) / 2 x Grouse `grouse00` | blocked (0,3) (5,3), biome `copse` |
 | `gv-game-boar-thicket` | greenvalley | game animals | 1 | Boar `boar00` at (2,1) / 2 x Boar `boar00` | blocked (1,4) (4,4), biome `copse` |
 | `gv-game-buffalo-ford` | greenvalley | game animals | 2 | 2 x Boar `boar00` at (2,1) (3,1) / Boar `boar00`; Grouse `grouse00` | blocked (0,4), biome `river` |
@@ -1314,15 +1314,15 @@ Side battles found on a region's road, pitched at the party's level.
 | `gv-wildboss-moor-werewolf` | greenvalley | wild boss | 3 | Wolf `wolf00`; Wolf `wolf01` / Wolf `wolf02`; Wolf `wolf03` / Werewolf `werewolf00` at (2,1) | blocked (0,4) (5,4), biome `moor` |
 | `gv-wildboss-herd-boss` | greenvalley | wild boss | 4 | Herd Gorer `minotaur03`; Herd Breaker `minotaur04` / Ganger `ganger05`; Ganger `ganger06` / Herd Boss `minotaur01` at (3,1) | blocked (1,3) (4,3), biome `ridge` |
 | `gv-wildboss-harpy-queen` | greenvalley | wild boss | 4 | Harpy Raider `harpy01`; Harpy Shrieker `harpy02` / Bat `bat01`; Bat `bat02`; Harpy Raider `harpy01` / Harpy Spotter `harpy03` | biome `ridge` |
-| `gv-wildboss-bog-toad` | greenvalley | wild boss | 5 | Frog `frog00`; Frog `frog01`; Frog `frog03` / Slime `slime02`; Slime `slime03` / Toad `toad00` at (2,1); Frog `frog02` | blocked (1,4) (4,4), Slime Trail `slimetrail`, biome `river` |
+| `gv-wildboss-bog-toad` | greenvalley | wild boss | 5 | Frog `frog00`; Frog `frog01`; Frog `frog03` / Slime `slime02`; Acid Slime `slime03` / Toad `toad00` at (2,1); Frog `frog02` | blocked (1,4) (4,4), Slime Trail `slimetrail`, biome `river` |
 | `gv-wildboss-barrow-king` | greenvalley | wild boss | 6 | Undead `undead00`; Skelepede `skelepede00` / Skelepede `skelepede01`; Undead `undead00` / Undead `undead00`; Skelepede `skelepede01` (delay ticks 20) / Herd Bouncer `minotaur02` at (2,1); Undead `undead00` | blocked (0,3) (5,3), biome `ridge` |
 | `gv-wildboss-tithe-deserter` | greenvalley | wild boss | 6 | Ganger `ganger02`; Ganger `ganger05` / Soldier `soldier03`; Soldier `soldier02` / Ganger `ganger06`; Goblin Thug `goblinthug00` (delay ticks 20) / Captain `captain` at (3,1); Soldier `soldier00` | blocked (2,5) (3,5), biome `moor` |
-| `gv-guardian-stone-slimes` | greenvalley | guardian | 2 | Slime `slime00`; Slime `slime01` / Slime `slime02`; Slime `slime03` / Ward-Engine `ward_engine` at (2,1); Slime `slime00` | blocked (1,4) (4,4), Slime Trail `slimetrail`, biome `moor` |
-| `gv-guardian-mana-drawn-wolves` | greenvalley | guardian | 3 | Wolf `wolf00`; Wolf `wolf01` / Wolf `wolf02`; Wolf `wolf03` / Ward-Engine `ward_engine` at (3,1); Werewolf `werewolf00` | blocked (0,3) (5,3), biome `moor` |
-| `gv-guardian-ridge-stone` | greenvalley | guardian | 4 | Bat `bat00`; Bat `bat01`; Bat `bat02` / Harpy Raider `harpy01`; Harpy Shrieker `harpy02` / Ward-Engine `ward_engine` at (2,1); Harpy Spotter `harpy03` | blocked (1,2) (4,2), biome `ridge` |
-| `gv-guardian-river-stone` | greenvalley | guardian | 4 | Frog `frog00`; Frog `frog01` / Frog `frog03`; Toad `toad00` / Slime `slime03`; Frog `frog02` (delay ticks 15) / Ward-Engine `ward_engine` at (3,1); Toad `toad00` | blocked (2,4), biome `river` |
-| `gv-guardian-barrow-stone` | greenvalley | guardian | 5 | Skelepede `skelepede00`; Skelepede `skelepede01` / 2 x Undead `undead00` / Skelepede `skelepede01`; Undead `undead00` (delay ticks 20) / Ward-Engine `ward_engine` at (2,1); Skelepede `skelepede00` | blocked (0,4) (5,4), biome `ridge` |
-| `gv-guardian-claimant-camp` | greenvalley | guardian | 6 | Soldier `soldier00`; Soldier `soldier01` / Ganger `ganger04`; Ganger `ganger05`; Ganger `ganger06` / Soldier `soldier03`; Captain `captain` / Herd Breaker `minotaur04`; Soldier `soldier02` (delay ticks 20) / Ward-Engine `ward_engine` at (3,1); Captain `captain` | blocked (1,3) (4,3), biome `moor` |
+| `gv-guardian-stone-slimes` | greenvalley | guardian | 2 | Slime `slime00`; Slime `slime01` / Slime `slime02`; Slime `slime00` / Tree Golem `treegolem00` at (2,1); Slime `slime00` | blocked (1,4) (4,4), Slime Trail `slimetrail`, biome `moor` |
+| `gv-guardian-mana-drawn-wolves` | greenvalley | guardian | 3 | Wolf `wolf00`; Wolf `wolf01` / Wolf `wolf02`; Wolf `wolf03` / Tree Golem `treegolem00` at (3,1); Werewolf `werewolf00` | blocked (0,3) (5,3), biome `moor` |
+| `gv-guardian-ridge-stone` | greenvalley | guardian | 4 | Bat `bat00`; Bat `bat01`; Bat `bat02` / Harpy Raider `harpy01`; Harpy Shrieker `harpy02` / Tree Golem `treegolem00` at (2,1); Harpy Spotter `harpy03` | blocked (1,2) (4,2), biome `ridge` |
+| `gv-guardian-river-stone` | greenvalley | guardian | 4 | Frog `frog00`; Frog `frog01` / Frog `frog03`; Toad `toad00` / Acid Slime `slime03`; Frog `frog02` (delay ticks 15) / Tree Golem `treegolem00` at (3,1); Toad `toad00` | blocked (2,4), biome `river` |
+| `gv-guardian-barrow-stone` | greenvalley | guardian | 5 | Skelepede `skelepede00`; Skelepede `skelepede01` / 2 x Undead `undead00` / Skelepede `skelepede01`; Undead `undead00` (delay ticks 20) / Tree Golem `treegolem00` at (2,1); Skelepede `skelepede00` | blocked (0,4) (5,4), biome `ridge` |
+| `gv-guardian-claimant-camp` | greenvalley | guardian | 6 | Soldier `soldier00`; Soldier `soldier01` / Ganger `ganger04`; Ganger `ganger05`; Ganger `ganger06` / Soldier `soldier03`; Captain `captain` / Herd Breaker `minotaur04`; Soldier `soldier02` (delay ticks 20) / Tree Golem `treegolem00` at (3,1); Captain `captain` | blocked (1,3) (4,3), biome `moor` |
 | `gv-defend-hamlet-wolves` | greenvalley | defend | 1 | Wolf `wolf00`; Wolf `wolf01` / Wolf `wolf00`; Wolf `wolf02` / Wolf `wolf03` | blocked (0,5) (5,5), biome `moor` |
 | `gv-defend-mill-gangers` | greenvalley | defend | 2 | Ganger `ganger00`; Ganger `ganger01` / Goblin Thug `goblinthug00`; Ganger `ganger03` / Ganger `ganger00`; Ganger `ganger04` (delay ticks 20) / Ganger `ganger03` | blocked (2,4) (3,4), biome `river` |
 | `gv-defend-shrine-dead` | greenvalley | defend | 3 | Undead `undead00`; Skelepede `skelepede00` / Skelepede `skelepede01`; Undead `undead00` / Skelepede `skelepede00`; Skelepede `skelepede01` | blocked (1,3) (4,3), biome `ridge` |
@@ -1344,13 +1344,13 @@ Side battles found on a region's road, pitched at the party's level.
 | `greenvalley-game-grouse-1` | greenvalley | game animals | 1 | 2 x Grouse `grouse00`; Grey Grouse `grouse03` |  |
 | `greenvalley-game-grouse-2` | greenvalley | game animals | 2 | Grouse `grouse00`; Grey Grouse `grouse03` |  |
 | `greenvalley-game-pheasant-1` | greenvalley | game animals | 1 | 3 x Pheasant `pheasant00`; Long-tail Pheasant `pheasant07` |  |
-| `greenvalley-game-pheasant-2` | greenvalley | game animals | 2 | 2 x Pheasant `pheasant00` |  |
+| `greenvalley-game-pheasant-2` | greenvalley | game animals | 2 | Pheasant `pheasant00`; Hen Pheasant `pheasant01` |  |
 | `greenvalley-game-hedgehog-1` | greenvalley | game animals | 1 | 4 x Pale Hedgehog `hedgehog01` |  |
 | `greenvalley-game-hedgehog-2` | greenvalley | game animals | 2 | Thornback `hedgehog02`; 2 x Pale Hedgehog `hedgehog01` |  |
 | `bloom-game-rabbit-1` | bloom | game animals | 1 | 2 x Rabbit `rabbit00`; Leaping Hare `rabbit03` |  |
 | `bloom-game-rabbit-2` | bloom | game animals | 2 | 2 x Rabbit `rabbit00` |  |
 | `bloom-game-squirrel-1` | bloom | game animals | 1 | 4 x Squirrel `squirrel00` / 3 x Squirrel `squirrel00`; Grey Squirrel `squirrel01` |  |
-| `bloom-game-squirrel-2` | bloom | game animals | 2 | Black Squirrel `squirrel02`; Squirrel `squirrel00` |  |
+| `bloom-game-squirrel-2` | bloom | game animals | 2 | Black Squirrel `squirrel02`; Squirrel `squirrel00`; Butterball Squirrel `squirrel07` |  |
 | `bloom-game-capling-1` | bloom | game animals | 1 | 2 x Capling `capling00`; Meadow Capling `capling03`; Inkcap `capling01` / 2 x Meadow Capling `capling03`; 2 x Capling `capling00` |  |
 | `bloom-game-capling-2` | bloom | game animals | 2 | 2 x Capling `capling00`; Meadow Capling `capling03` |  |
 | `bloom-game-boar-1` | bloom | game animals | 2 | Boar `boar00`; Shaggy Boar `boar03` |  |
@@ -1360,17 +1360,74 @@ Side battles found on a region's road, pitched at the party's level.
 | `bloom-game-fox-1` | bloom | game animals | 1 | 2 x Fox `fox00`; Silver Fox `fox01` |  |
 | `bloom-game-fox-2` | bloom | game animals | 2 | 2 x Fox `fox00` / Old Vixen `fox02`; Fox `fox00` |  |
 | `bloom-game-pheasant-1` | bloom | game animals | 1 | 3 x Pheasant `pheasant00`; Long-tail Pheasant `pheasant07` |  |
-| `bloom-game-pheasant-2` | bloom | game animals | 2 | 3 x Pheasant `pheasant00` |  |
+| `bloom-game-pheasant-2` | bloom | game animals | 2 | 2 x Pheasant `pheasant00`; Topknot Quail `pheasant04` |  |
 | `bloom-game-hedgehog-1` | bloom | game animals | 1 | 4 x Pale Hedgehog `hedgehog01` |  |
-| `bloom-game-hedgehog-2` | bloom | game animals | 2 | Thornback `hedgehog02`; 2 x Pale Hedgehog `hedgehog01` |  |
+| `bloom-game-hedgehog-2` | bloom | game animals | 2 | Thornback `hedgehog02`; Pale Hedgehog `hedgehog01`; Masked Hedgehog `hedgehog03` |  |
+| `bloom-ambush-woodline-wolves` | bloom | ambush | 2 | Wolf `wolf02` at (1,1); Wolf `wolf03` at (4,1); Werewolf `werewolf00` at (2,2) / Werewolf `werewolf00`; Wolf `wolf02`; Wolf `wolf03` | blocked (0,4) (5,4) |
+| `bloom-ambush-branch-raiders` | bloom | ambush | 2 | 2 x Flying Monkey `flyingmonkey` at (1,1) (4,1); Goblin Thug `goblinthug00` at (3,2) / Flying Monkey `flyingmonkey`; 2 x Goblin Thug `goblinthug00`; Harpy Raider `harpy01` |  |
+| `bloom-ambush-charcoal-cutters` | bloom | ambush | 3 | 3 x Goblin Thug `goblinthug00` at (1,1) (2,1) (4,1) / Oni `oni00`; 2 x Goblin Thug `goblinthug00` | blocked (2,4) |
+| `bloom-ambush-chapterhouse-patrol` | bloom | ambush | 3 | Templar `templar00` at (2,1); Phantom `phantom` at (3,2) / Templar `templar03`; Goblin Thug `goblinthug00` | blocked (0,3) (5,3) |
+| `bloom-ambush-red-eaves` | bloom | ambush | 4 | Harpy Raider `harpy01` at (1,1); Flying Monkey `flyingmonkey` at (4,1); Werewolf `werewolf00` at (3,2) / Phantom `phantom`; Flying Monkey `flyingmonkey`; Tree Golem `treegolem02` | blocked (1,4) (4,4) |
+| `bloom-hunt-walking-grove` | bloom | hunt | 2 | Tree Golem `treegolem00`; Tree Golem `treegolem01`; Tree Golem `treegolem02` / Tree Golem `treegolem03`; Tree Golem `treegolem04`; Tree Golem `treegolem06` | blocked (0,3) (5,3) |
+| `bloom-hunt-monkey-troop` | bloom | hunt | 2 | 3 x Flying Monkey `flyingmonkey` / 2 x Flying Monkey `flyingmonkey`; Werewolf `werewolf00` |  |
+| `bloom-hunt-charcoal-kiln-pack` | bloom | hunt | 3 | Werewolf `werewolf00`; Wolf `wolf02`; Wolf `wolf03` / 2 x Werewolf `werewolf00`; Wolf `wolf03` | blocked (2,4) (3,4) |
+| `bloom-hunt-hollow-bole` | bloom | hunt | 3 | Tree Golem `treegolem03`; Phantom `phantom`; Flying Monkey `flyingmonkey` / Tree Golem `treegolem06`; 2 x Phantom `phantom` | blocked (1,3) |
+| `bloom-hunt-stair-harpies` | bloom | hunt | 4 | 2 x Harpy Raider `harpy01`; Tree Golem `treegolem01` / 2 x Harpy Raider `harpy01`; Oni `oni00`; Flying Monkey `flyingmonkey` | blocked (0,4) (5,4) |
+| `bloom-guardian-rootbound-milestone` | bloom | guardian | 2 | Tree Golem `treegolem00`; Tree Golem `treegolem02`; Tree Golem `treegolem03` / 2 x Phantom `phantom`; Tree Golem `treegolem04`; Tree Golem `treegolem06` / Templar `templar04`; Tree Golem `treegolem01`; Tree Golem `treegolem00` | blocked (2,3) (3,3) |
+| `bloom-guardian-bridge-chapter` | bloom | guardian | 3 | Templar `templar01`; Goblin Thug `goblinthug00` / 2 x Phantom `phantom`; 2 x Flying Monkey `flyingmonkey` / Templar `templar05`; Oni `oni00`; Phantom `phantom` | blocked (0,3) (5,3) |
+| `bloom-guardian-leaning-stone` | bloom | guardian | 4 | 2 x Harpy Raider `harpy01`; Flying Monkey `flyingmonkey`; Werewolf `werewolf00` / Templar `templar02`; Tree Golem `treegolem06` / Templar `templar03`; Tree Golem `treegolem01`; Werewolf `werewolf00` | blocked (1,4) (4,4) |
+| `bloom-wildboss-red-grove-elder` | bloom | wild boss | 2 | Tree Golem `treegolem02`; Tree Golem `treegolem03`; Flying Monkey `flyingmonkey` / Werewolf `werewolf00`; Flying Monkey `flyingmonkey`; Tree Golem `treegolem01`; Tree Golem `treegolem00` / 2 x Tree Golem `treegolem06`; Tree Golem `treegolem04`; Phantom `phantom` | blocked (2,4) |
+| `bloom-wildboss-moonlit-alpha` | bloom | wild boss | 3 | 2 x Wolf `wolf02`; Wolf `wolf03` / Wolf `wolf03`; Wolf `wolf02`; Werewolf `werewolf00` / 3 x Werewolf `werewolf00`; Wolf `wolf03` |  |
+| `bloom-wildboss-chapterhouse-deserter` | bloom | wild boss | 4 | 3 x Goblin Thug `goblinthug00` / Oni `oni00`; 2 x Goblin Thug `goblinthug00`; Flying Monkey `flyingmonkey` / Templar `templar05`; Goblin Thug `goblinthug00`; Oni `oni00` | blocked (0,3) (5,3) |
+| `bloom-defend-blackwick-kilns` | bloom | defend | 2 | 2 x Goblin Thug `goblinthug00`; Flying Monkey `flyingmonkey` / 2 x Flying Monkey `flyingmonkey`; Wolf `wolf02` / Oni `oni00`; 2 x Goblin Thug `goblinthug00`; Flying Monkey `flyingmonkey` | blocked (0,4) (5,4) |
+| `bloom-defend-scholars-dig` | bloom | defend | 3 | 2 x Phantom `phantom`; Tree Golem `treegolem01` / Tree Golem `treegolem02`; Phantom `phantom`; Flying Monkey `flyingmonkey` / Templar `templar00`; 2 x Phantom `phantom` | blocked (2,3) |
+| `bloom-defend-reaping-fair` | bloom | defend | 4 | Wolf `wolf02`; Werewolf `werewolf00`; Flying Monkey `flyingmonkey` / 2 x Harpy Raider `harpy01`; 2 x Goblin Thug `goblinthug00` / 2 x Werewolf `werewolf00`; Wolf `wolf03`; Oni `oni00` | blocked (1,4) (4,4) |
 | `swamp-game-capling-1` | swamp | game animals | 1 | Capling `capling00`; Meadow Capling `capling03`; Inkcap `capling01` |  |
-| `swamp-game-capling-2` | swamp | game animals | 2 | 2 x Capling `capling00`; Meadow Capling `capling03` |  |
+| `swamp-game-capling-2` | swamp | game animals | 2 | Capling `capling00`; Ghost Cap `capling04`; Meadow Capling `capling03` |  |
+| `swamp-ambush-hull-lurkers` | swamp | ambush | 3 | Lurker `lurker00` at (1,1); Lurker `lurker01` at (4,1); Lurker `lurker02` at (2,2) / Lurker `lurker01`; Marsh Shambler `marshshambler00`; Lurker `lurker02`; Lurker `lurker00` | blocked (0,4) (5,4) |
+| `swamp-ambush-coven-crossing` | swamp | ambush | 3 | Hag `hag00` at (1,1); Hag `hag01` at (4,1); Frog `frog01` at (2,2) / Hag `hag02`; Frog `frog03`; Hag `hag03` | blocked (2,4) |
+| `swamp-ambush-drowned-crew` | swamp | ambush | 4 | Undead `undead00` at (2,1); Ghost `ghost` at (3,1) / Ghost `ghost`; Undead `undead00`; Acid Slime `slime03` | blocked (0,3) (5,3) |
+| `swamp-ambush-reed-shamblers` | swamp | ambush | 4 | Marsh Shambler `marshshambler00` at (1,1); Marsh Shambler `marshshambler01` at (4,1); Toad `toad00` at (2,2) / Marsh Shambler `marshshambler03`; Toad `toad00`; Frog `frog02` |  |
+| `swamp-ambush-tide-riders` | swamp | ambush | 5 | Tidestrider `tidestrider` at (1,1); Stormcaller `stormcaller` at (4,1); Lurker `lurker01` at (2,2) / Tidestrider `tidestrider`; Frog `frog00`; Stormcaller `stormcaller` | blocked (1,3) (4,3) |
+| `swamp-hunt-frog-chorus` | swamp | hunt | 3 | Frog `frog00`; Frog `frog01`; Frog `frog02` / Toad `toad00`; Frog `frog03`; Frog `frog00` |  |
+| `swamp-hunt-scorpion-bank` | swamp | hunt | 3 | 2 x Scorpion `scorpion` / Scorpion `scorpion`; Sand Maw `sandmaw`; Frog `frog01` | blocked (2,4) (3,4) |
+| `swamp-hunt-naga-nest` | swamp | hunt | 4 | Naga `naga00`; Frog `frog02`; Lurker `lurker00` / Naga `naga00`; Frog `frog03`; Frog `frog01` | blocked (0,4) (5,4) |
+| `swamp-hunt-ghost-lights` | swamp | hunt | 4 | 2 x Ghost `ghost` / Ghost `ghost`; Undead `undead00`; Harpy Shrieker `harpy02` | blocked (2,3) |
+| `swamp-hunt-fen-wings` | swamp | hunt | 5 | 2 x Harpy Shrieker `harpy02`; Acid Slime `slime03` / 2 x Harpy Shrieker `harpy02`; Oni `oni00`; Frog `frog02` | blocked (1,4) (4,4) |
+| `swamp-guardian-ark-door` | swamp | guardian | 3 | Undead `undead00`; Ghost `ghost`; Lurker `lurker01` / 2 x Ghost `ghost`; Undead `undead00` / Bloated Drowner `bloatdrowner`; Undead `undead00`; Ghost `ghost`; Lurker `lurker02` | blocked (0,3) (5,3) |
+| `swamp-guardian-kin-circle-stone` | swamp | guardian | 4 | Hag `hag00`; Hag `hag01`; Frog `frog02` / Hag `hag02`; Hag `hag03`; Toad `toad00`; Marsh Shambler `marshshambler01` / Stormcaller `stormcaller`; Hag `hag01`; Hag `hag02`; Bloated Drowner `bloatdrowner` | blocked (2,3) |
+| `swamp-guardian-keel-stone` | swamp | guardian | 5 | Tidestrider `tidestrider`; Lurker `lurker00`; Frog `frog03` / Stormcaller `stormcaller`; Tidestrider `tidestrider`; Toad `toad00` / Bloated Drowner `bloatdrowner`; Tidestrider `tidestrider`; Stormcaller `stormcaller`; Lurker `lurker02` | blocked (0,4) (5,4), The Rising Tide `rising-tide` |
+| `swamp-wildboss-drowned-hulk` | swamp | wild boss | 3 | Undead `undead00`; Frog `frog01`; Lurker `lurker00` / Ghost `ghost`; Acid Slime `slime03`; Undead `undead00` / 2 x Bloated Drowner `bloatdrowner`; Undead `undead00` | blocked (2,4) |
+| `swamp-wildboss-reed-mother` | swamp | wild boss | 4 | Frog `frog00`; Frog `frog02`; Hag `hag03` / Toad `toad00`; Frog `frog03`; Hag `hag00`; Lurker `lurker01` / 2 x Naga `naga00`; 2 x Toad `toad00` | blocked (1,3) (4,3) |
+| `swamp-wildboss-hag-eldest` | swamp | wild boss | 5 | Marsh Shambler `marshshambler00`; Marsh Shambler `marshshambler01`; Acid Slime `slime03` / Marsh Shambler `marshshambler03`; Hag `hag00`; Frog `frog01`; Hag `hag03` / Hag `hag02`; Hag `hag01`; Hag `hag03`; Ghost `ghost`; Hag `hag00` | blocked (1,4) (4,4) |
+| `swamp-defend-keelmoot-piers` | swamp | defend | 3 | Lurker `lurker00`; Lurker `lurker01`; Frog `frog00` / Lurker `lurker02`; Frog `frog01`; Frog `frog03`; Marsh Shambler `marshshambler00` / Stormcaller `stormcaller`; Tidestrider `tidestrider`; Lurker `lurker00`; Toad `toad00` | blocked (0,4) (5,4) |
+| `swamp-defend-eel-smokehouse` | swamp | defend | 4 | Marsh Shambler `marshshambler00`; Marsh Shambler `marshshambler03`; Frog `frog02` / Marsh Shambler `marshshambler01`; Scorpion `scorpion`; Toad `toad00` / Marsh Shambler `marshshambler03`; 2 x Scorpion `scorpion`; Hag `hag01` | blocked (2,4) (3,4) |
+| `swamp-defend-grave-boats` | swamp | defend | 5 | Ghost `ghost`; Undead `undead00`; Harpy Shrieker `harpy02` / 2 x Undead `undead00`; Ghost `ghost` / 2 x Ghost `ghost`; Undead `undead00`; Harpy Shrieker `harpy02` | blocked (0,3) (5,3) |
 | `cityruins-game-capling-1` | cityruins | game animals | 1 | Capling `capling00`; Meadow Capling `capling03`; Inkcap `capling01` |  |
 | `cityruins-game-capling-2` | cityruins | game animals | 2 | 2 x Capling `capling00`; Meadow Capling `capling03` |  |
 | `cityruins-game-fox-1` | cityruins | game animals | 1 | 2 x Fox `fox00` |  |
 | `cityruins-game-fox-2` | cityruins | game animals | 2 | Old Vixen `fox02` |  |
 | `cityruins-game-hedgehog-1` | cityruins | game animals | 1 | 3 x Pale Hedgehog `hedgehog01` |  |
-| `cityruins-game-hedgehog-2` | cityruins | game animals | 2 | 4 x Pale Hedgehog `hedgehog01` / Thornback `hedgehog02`; 2 x Pale Hedgehog `hedgehog01` |  |
+| `cityruins-game-hedgehog-2` | cityruins | game animals | 2 | 4 x Pale Hedgehog `hedgehog01` / Thornback `hedgehog02`; Pale Hedgehog `hedgehog01`; Piebald Hedgehog `hedgehog05` |  |
+| `cityruins-ambush-night-market-gang` | cityruins | ambush | 5 | Ganger `ganger00` at (1,1); Ganger `ganger02` at (4,1); Ganger `ganger06` at (2,2) / Ganger `ganger02`; Herd Breaker `minotaur04`; Ganger `ganger00`; Ganger `ganger06` | blocked (0,4) (5,4) |
+| `cityruins-ambush-kiln-patrol` | cityruins | ambush | 5 | Ceramic Knight `ceramicknight00` at (2,1); Choir Psalmist `cultist02` at (3,1) / Ceramic Knight `ceramicknight05`; Choir Cantor `cultist01` | blocked (2,4) |
+| `cityruins-ambush-herd-dockers` | cityruins | ambush | 6 | Herd Gorer `minotaur03` at (2,1); Herd Breaker `minotaur04` at (3,1); Herd Boss `minotaur01` at (2,2) / Herd Bouncer `minotaur02`; Herd Gorer `minotaur03`; Ganger `ganger02` | blocked (0,3) (5,3) |
+| `cityruins-ambush-bulwark-checkpoint` | cityruins | ambush | 6 | Bulwark Rifleman `heavytrooper01` at (1,1); Bulwark Siphoner `heavytrooper03` at (4,1); Bulwark Shieldbearer `heavytrooper02` at (2,2) / Bulwark Siege Gunner `heavytrooper04`; Bulwark Shieldbearer `heavytrooper02`; Choir Confessor `cultist03` | blocked (1,3) (4,3) |
+| `cityruins-ambush-echo-street` | cityruins | ambush | 7 | Mocking Echo `mockingecho` at (1,1); Phantom `phantom` at (4,1); Mannequin `mannequin` at (2,2) / Mannequin `mannequin`; 2 x Mocking Echo `mockingecho`; Reaper `reaper` |  |
+| `cityruins-hunt-under-street-lurkers` | cityruins | hunt | 5 | 2 x Pit Lurker `pitlurker`; Spire Burrower `spireburrower` / 2 x Spire Burrower `spireburrower`; Pit Lurker `pitlurker` |  |
+| `cityruins-hunt-ruin-dead` | cityruins | hunt | 5 | Undead `undead00`; Undead `undead01` / Undead `undead02`; Ghost `ghost`; Undead `undead04` | blocked (0,4) (5,4) |
+| `cityruins-hunt-gremlin-exchange` | cityruins | hunt | 6 | Tech Gremlin `techgremlin00`; Tech Gremlin `techgremlin01`; Purple Prototype `purpleprototype00` / Purple Prototype `purpleprototype02`; Purple Prototype `purpleprototype04`; Tech Gremlin `techgremlin01` | blocked (2,3) |
+| `cityruins-hunt-cold-storage` | cityruins | hunt | 6 | Yeti `yeti`; 2 x Ice Mauler `icemauler` / 2 x Yeti `yeti`; Ice Mauler `icemauler` | blocked (2,4) (3,4) |
+| `cityruins-hunt-spire-roost` | cityruins | hunt | 7 | Harpy Raider `harpy01`; 2 x Harpy Spotter `harpy03`; Reaper `reaper` / 2 x Harpy Raider `harpy01`; Floorbreaker `spireshover`; Harpy Spotter `harpy03` | blocked (1,4) (4,4) |
+| `cityruins-guardian-market-stone` | cityruins | guardian | 5 | Cyber Zombie `cyberzombie00`; Cyber Zombie `cyberzombie01`; Mannequin `mannequin` / Mecha Armor `mechaarmor02`; Cyber Zombie `cyberzombie02`; Cyber Zombie `cyberzombie04` / 2 x Mecha Armor `mechaarmor02`; Floorbreaker `spireshover`; Purple Prototype `purpleprototype00` | blocked (2,3) (3,3) |
+| `cityruins-guardian-templar-vigil` | cityruins | guardian | 6 | Templar `templar00`; Choir Psalmist `cultist02`; Choir Confessor `cultist03` / Templar `templar01`; Bulwark Shieldbearer `heavytrooper02`; Choir Cantor `cultist01` / Templar `templar03`; Templar `templar00`; Choir Cantor `cultist01` | blocked (0,3) (5,3) |
+| `cityruins-guardian-processional` | cityruins | guardian | 7 | Ceramic Knight `ceramicknight03`; Choir Psalmist `cultist02`; Choir Confessor `cultist03` / Ceramic Knight `ceramicknight05`; Bulwark Siege Gunner `heavytrooper04`; Bulwark Rifleman `heavytrooper01` / Ceramic Knight `ceramicknight06`; Ceramic Knight `ceramicknight00`; Bulwark Siphoner `heavytrooper03` | blocked (0,4) (5,4) |
+| `cityruins-wildboss-spire-digger` | cityruins | wild boss | 5 | 2 x Spire Burrower `spireburrower`; Pit Lurker `pitlurker` / Floorbreaker `spireshover`; 2 x Spire Burrower `spireburrower`; Pit Lurker `pitlurker` / 3 x Floorbreaker `spireshover`; Spire Burrower `spireburrower` | blocked (2,4), Cracking Floor `crackingfloor` |
+| `cityruins-wildboss-herd-warlord` | cityruins | wild boss | 6 | Ganger `ganger00`; Ganger `ganger06`; Herd Bouncer `minotaur02` / Herd Gorer `minotaur03`; Herd Breaker `minotaur04`; Herd Bouncer `minotaur02` / Herd Boss `minotaur01`; 2 x Herd Bouncer `minotaur02`; Herd Gorer `minotaur03` | blocked (1,3) (4,3) |
+| `cityruins-wildboss-empty-suit` | cityruins | wild boss | 7 | Mannequin `mannequin`; Mocking Echo `mockingecho`; Phantom `phantom` / Mecha Armor `mechaarmor02`; 2 x Mannequin `mannequin` / 2 x Mecha Armor `mechaarmor02`; Mannequin `mannequin`; Mocking Echo `mockingecho` | blocked (1,4) (4,4) |
+| `cityruins-defend-spire-market` | cityruins | defend | 5 | Ganger `ganger02`; Ganger `ganger00`; Bulwark Shieldbearer `heavytrooper02` / Bulwark Siphoner `heavytrooper03`; Bulwark Rifleman `heavytrooper01`; Herd Gorer `minotaur03`; Ganger `ganger06` / Bulwark Siege Gunner `heavytrooper04`; Bulwark Shieldbearer `heavytrooper02`; Herd Bouncer `minotaur02`; Bulwark Rifleman `heavytrooper01` | blocked (0,4) (5,4) |
+| `cityruins-defend-guild-bridge` | cityruins | defend | 6 | Cyber Zombie `cyberzombie03`; Cyber Zombie `cyberzombie01`; Ice Mauler `icemauler` / Cyber Zombie `cyberzombie00`; Cyber Zombie `cyberzombie02`; 2 x Reaper `reaper` / Cyber Zombie `cyberzombie04`; Cyber Zombie `cyberzombie00`; Cyber Zombie `cyberzombie01`; Ghost `ghost` | blocked (2,4) (3,4) |
+| `cityruins-defend-tithe-dodgers` | cityruins | defend | 7 | Reaper `reaper`; Choir Psalmist `cultist02`; Ghost `ghost`; Phantom `phantom` / Ghost `ghost`; Undead `undead04`; Undead `undead01`; Reaper `reaper` / Templar `templar00`; 2 x Ghost `ghost`; Choir Psalmist `cultist02` | blocked (0,3) (5,3) |
 | `lanternroad-game-fox-1` | lanternroad | game animals | 1 | Fox `fox00`; Silver Fox `fox01` / 2 x Fox `fox00`; Shadow Fox `fox05` |  |
 | `lanternroad-game-fox-2` | lanternroad | game animals | 2 | Old Vixen `fox02`; Fox `fox00` |  |
 | `lanternroad-game-badger-1` | lanternroad | game animals | 1 | Badger `badger00`; Rock Badger `badger03`; Honey Badger `badger01` / Badger `badger00`; Rock Badger `badger03` |  |
@@ -1378,25 +1435,101 @@ Side battles found on a region's road, pitched at the party's level.
 | `lanternroad-game-wildgoat-1` | lanternroad | game animals | 1 | 2 x Wild Goat `wildgoat00`; White Goat `wildgoat01` |  |
 | `lanternroad-game-wildgoat-2` | lanternroad | game animals | 2 | Wild Goat `wildgoat00`; White Goat `wildgoat01` / Ram King `wildgoat02` |  |
 | `lanternroad-game-grouse-1` | lanternroad | game animals | 1 | Grouse `grouse00`; Grey Grouse `grouse03`; Ptarmigan `grouse01` |  |
-| `lanternroad-game-grouse-2` | lanternroad | game animals | 2 | 2 x Grouse `grouse00` |  |
+| `lanternroad-game-grouse-2` | lanternroad | game animals | 2 | Grouse `grouse00`; Crested Ptarmigan `grouse04` |  |
 | `lanternroad-game-snowhare-1` | lanternroad | game animals | 1 | Snow Hare `snowhare00`; Leaping Snow Hare `snowhare03`; Mottled Snow Hare `snowhare05` |  |
-| `lanternroad-game-snowhare-2` | lanternroad | game animals | 2 | 2 x Snow Hare `snowhare00`; Leaping Snow Hare `snowhare03` |  |
+| `lanternroad-game-snowhare-2` | lanternroad | game animals | 2 | Snow Hare `snowhare00`; Brown Hare `snowhare01`; Leaping Snow Hare `snowhare03` |  |
 | `lanternroad-game-coyote-1` | lanternroad | game animals | 1 | Coyote `coyote00`; Prowling Coyote `coyote03`; Ash Coyote `coyote01` |  |
 | `lanternroad-game-coyote-2` | lanternroad | game animals | 2 | 2 x Coyote `coyote00` |  |
 | `lanternroad-game-buffalo-1` | lanternroad | game animals | 2 | Boar `boar00`; Shaggy Boar `boar03` |  |
 | `lanternroad-game-buffalo-2` | lanternroad | game animals | 3 | Mud Boar `boar04` |  |
+| `lanternroad-ambush-stair-herd` | lanternroad | ambush | 2 | Herd Bouncer `minotaur02` at (2,1); Herd Gorer `minotaur03` at (3,1) / 2 x Herd Breaker `minotaur04`; Herd Gorer `minotaur03` | blocked (0,3) (5,3) |
+| `lanternroad-ambush-razor-toll` | lanternroad | ambush | 2 | Steppin Razor `steppinrazor00` at (1,1); Steppin Razor `steppinrazor02` at (4,1); Steppin Razor `steppinrazor04` at (2,2) / Steppin Razor `steppinrazor05`; Steppin Razor `steppinrazor04`; Oni `oni01` | blocked (2,4) |
+| `lanternroad-ambush-lantern-oni` | lanternroad | ambush | 3 | Oni `oni00` at (1,1); Oni `oni01` at (4,1); Cyclops `cyclops01` at (2,2) / Oni `oni01`; 2 x Oni `oni00`; Harpy Raider `harpy01` | blocked (0,4) (5,4) |
+| `lanternroad-ambush-gorge-wings` | lanternroad | ambush | 3 | 2 x Harpy Shrieker `harpy02` at (1,1) (3,2); Harpy Raider `harpy01` at (4,1); Harpy Spotter `harpy03` at (2,2) / Harpy Spotter `harpy03`; Harpy Shrieker `harpy02`; Flying Monkey `flyingmonkey`; Harpy Raider `harpy01` |  |
+| `lanternroad-ambush-pass-breakers` | lanternroad | ambush | 4 | Herd Breaker `minotaur04` at (2,1); Herd Bouncer `minotaur02` at (3,1) / Mountain Troll `mountaintroll`; Herd Gorer `minotaur03`; Harpy Spotter `harpy03` | blocked (1,3) (4,3) |
+| `lanternroad-hunt-stair-wolves` | lanternroad | hunt | 2 | Wolf `wolf00`; Wolf `wolf01`; Wolf `wolf02` / Werewolf `werewolf00`; Wolf `wolf01`; Wolf `wolf00` | blocked (2,4) (3,4) |
+| `lanternroad-hunt-lamp-bats` | lanternroad | hunt | 2 | Bat `bat00`; Bat `bat01`; Harpy Spotter `harpy03` / Bat `bat01`; Flying Monkey `flyingmonkey`; Bat `bat00` |  |
+| `lanternroad-hunt-troll-ledge` | lanternroad | hunt | 3 | Mountain Troll `mountaintroll`; Flying Monkey `flyingmonkey`; Harpy Spotter `harpy03` / 2 x Mountain Troll `mountaintroll`; Harpy Shrieker `harpy02` | blocked (0,3) (5,3) |
+| `lanternroad-hunt-gorge-eyes` | lanternroad | hunt | 3 | Cyclops `cyclops01`; Cyclops `cyclops02`; Mountain Troll `mountaintroll` / 2 x Cyclops `cyclops02`; Cyclops `cyclops01`; Harpy Raider `harpy01` | blocked (2,3) |
+| `lanternroad-hunt-spring-frogs` | lanternroad | hunt | 4 | 2 x Frog `frog00`; Marsh Shambler `marshshambler00` / 2 x Lurker `lurker00`; Frog `frog00`; Marsh Shambler `marshshambler00` | blocked (1,4) (4,4) |
+| `lanternroad-guardian-torii-watch` | lanternroad | guardian | 2 | Oni `oni00`; Oni `oni01`; Herd Gorer `minotaur03` / Oni `oni01`; Steppin Razor `steppinrazor00`; Oni `oni00`; Mountain Troll `mountaintroll` / Herd Bouncer `minotaur02`; Oni `oni00`; Oni `oni01`; Herd Gorer `minotaur03` | blocked (0,4) (5,4) |
+| `lanternroad-guardian-stair-keepers` | lanternroad | guardian | 3 | Cyclops `cyclops01`; Mountain Troll `mountaintroll`; Herd Breaker `minotaur04` / Cyclops `cyclops02`; Herd Gorer `minotaur03`; Herd Bouncer `minotaur02` / 2 x Mountain Troll `mountaintroll`; Herd Bouncer `minotaur02`; Harpy Shrieker `harpy02` | blocked (2,3) (3,3) |
+| `lanternroad-guardian-lantern-shrine` | lanternroad | guardian | 4 | Harpy Raider `harpy01`; Harpy Shrieker `harpy02`; Herd Bouncer `minotaur02` / Steppin Razor `steppinrazor02`; Steppin Razor `steppinrazor05`; Oni `oni01`; Herd Gorer `minotaur03` / 2 x Herd Bouncer `minotaur02`; Oni `oni01`; Harpy Spotter `harpy03` | blocked (0,3) (5,3) |
+| `lanternroad-wildboss-gorge-troll` | lanternroad | wild boss | 2 | 2 x Flying Monkey `flyingmonkey`; Harpy Shrieker `harpy02` / Mountain Troll `mountaintroll`; Harpy Spotter `harpy03`; Flying Monkey `flyingmonkey`; Harpy Raider `harpy01` / 3 x Mountain Troll `mountaintroll`; Herd Breaker `minotaur04` | blocked (1,3) (4,3) |
+| `lanternroad-wildboss-herd-toll-boss` | lanternroad | wild boss | 3 | 3 x Herd Breaker `minotaur04` / Herd Gorer `minotaur03`; Herd Bouncer `minotaur02`; Herd Breaker `minotaur04` / Herd Boss `minotaur01`; 2 x Herd Bouncer `minotaur02` | blocked (2,4) |
+| `lanternroad-wildboss-night-stair-pack` | lanternroad | wild boss | 4 | Wolf `wolf00`; Wolf `wolf02`; Bat `bat01` / Werewolf `werewolf00`; Wolf `wolf01`; Bat `bat00`; Harpy Spotter `harpy03` / 2 x Werewolf `werewolf00`; Wolf `wolf02`; Wolf `wolf00` |  |
+| `lanternroad-defend-sevenfold-gate` | lanternroad | defend | 2 | Steppin Razor `steppinrazor00`; Steppin Razor `steppinrazor04`; Herd Gorer `minotaur03` / Steppin Razor `steppinrazor02`; Steppin Razor `steppinrazor05`; Herd Bouncer `minotaur02`; Harpy Spotter `harpy03` / Herd Gorer `minotaur03`; Herd Bouncer `minotaur02`; Oni `oni00`; Steppin Razor `steppinrazor04` | blocked (0,3) (5,3) |
+| `lanternroad-defend-paper-lantern-inn` | lanternroad | defend | 3 | Harpy Raider `harpy01`; Harpy Shrieker `harpy02`; Herd Bouncer `minotaur02` / Flying Monkey `flyingmonkey`; Herd Breaker `minotaur04`; Oni `oni01`; Harpy Shrieker `harpy02` / Herd Bouncer `minotaur02`; Mountain Troll `mountaintroll`; Oni `oni00`; Cyclops `cyclops01` | blocked (1,4) (4,4) |
+| `lanternroad-defend-sword-school` | lanternroad | defend | 4 | Oni `oni00`; Oni `oni01`; Steppin Razor `steppinrazor00`; Harpy Raider `harpy01` / Herd Breaker `minotaur04`; Steppin Razor `steppinrazor05`; Herd Gorer `minotaur03`; Harpy Spotter `harpy03` / 2 x Herd Bouncer `minotaur02`; Herd Gorer `minotaur03` | blocked (2,4) (3,4) |
 | `cave-game-wildgoat-1` | cave | game animals | 1 | 3 x Wild Goat `wildgoat00` |  |
-| `cave-game-wildgoat-2` | cave | game animals | 2 | Ram King `wildgoat02`; Wild Goat `wildgoat00` |  |
+| `cave-game-wildgoat-2` | cave | game animals | 2 | Bighorn Ram `wildgoat03`; Wild Goat `wildgoat00` |  |
 | `cave-game-snowhare-1` | cave | game animals | 1 | Snow Hare `snowhare00`; Leaping Snow Hare `snowhare03`; Mottled Snow Hare `snowhare05` |  |
 | `cave-game-snowhare-2` | cave | game animals | 2 | 2 x Snow Hare `snowhare00` |  |
 | `cave-game-elk-1` | cave | game animals | 2 | Elk `elk00`; Bugling Elk `elk03` |  |
-| `cave-game-elk-2` | cave | game animals | 3 | Elk `elk00` |  |
+| `cave-game-elk-2` | cave | game animals | 3 | Snow Elk `elk01` |  |
+| `cave-ambush-tithe-wagon-escort` | cave | ambush | 5 | Bulwark Rifleman `heavytrooper01` at (1,1); Bulwark Siphoner `heavytrooper03` at (4,1); Choir Psalmist `cultist02` at (2,2) / Bulwark Shieldbearer `heavytrooper02`; Bulwark Siege Gunner `heavytrooper04`; Choir Confessor `cultist03` | blocked (0,4) (5,4) |
+| `cave-ambush-chain-gang` | cave | ambush | 5 | Chain Warden `chainwarden` at (1,1); 2 x Hookthrower `hookthrower` at (4,1) (2,2) / 2 x Chain Warden `chainwarden`; Hookthrower `hookthrower`; Ice Mauler `icemauler` | blocked (2,4) |
+| `cave-ambush-arch-cyclopes` | cave | ambush | 6 | Cyclops `cyclops01` at (1,1); Cyclops `cyclops02` at (4,1); Cyclops `cyclops03` at (2,2) / Cyclops `cyclops04`; Cyclops `cyclops06`; Cyclops `cyclops01`; Cyclops `cyclops02` | blocked (0,3) (5,3) |
+| `cave-ambush-thawed-dead` | cave | ambush | 6 | Cyber Zombie `cyberzombie00` at (1,1); Cyber Zombie `cyberzombie01` at (4,1) / Cyber Zombie `cyberzombie02`; Undead `undead00`; Cyber Zombie `cyberzombie03` | blocked (1,3) (4,3) |
+| `cave-ambush-still-choir` | cave | ambush | 7 | Choir Cantor `cultist01` at (1,1); Choir Psalmist `cultist02` at (4,1); Choir Confessor `cultist03` at (2,2) / Choir Cantor `cultist01`; Watch Vigilant `wraithknight03`; Watch Reaver `wraithknight02` |  |
+| `cave-hunt-yeti-slope` | cave | hunt | 5 | Yeti `yeti`; 2 x Ice Mauler `icemauler` / 2 x Yeti `yeti`; Ice Mauler `icemauler` | blocked (2,4), Ice Trail `icetrail` |
+| `cave-hunt-troll-arch` | cave | hunt | 5 | 2 x Mountain Troll `mountaintroll` / 2 x Mountain Troll `mountaintroll`; Cyclops `cyclops04` | blocked (0,4) (5,4) |
+| `cave-hunt-winter-pack` | cave | hunt | 6 | 2 x Werewolf `werewolf00` / 2 x Werewolf `werewolf00`; Yeti `yeti` |  |
+| `cave-hunt-gremlin-scrap` | cave | hunt | 6 | Tech Gremlin `techgremlin00`; Tech Gremlin `techgremlin01`; Tech Gremlin `techgremlin02` / Tech Gremlin `techgremlin02`; Cyber Zombie `cyberzombie04`; Tech Gremlin `techgremlin00` | blocked (2,3) |
+| `cave-hunt-ironbark-stand` | cave | hunt | 7 | Ironbark Golem `ironbarkgolem`; Ice Mauler `icemauler` / Ironbark Golem `ironbarkgolem`; Hellspawn Scaleback `hellspawn04` | blocked (1,4) (4,4) |
+| `cave-guardian-anchor-post` | cave | guardian | 5 | Anchor Hulk `anchorhulk`; Chain Warden `chainwarden`; Hookthrower `hookthrower` / 2 x Chain Warden `chainwarden`; 2 x Hookthrower `hookthrower` / 2 x Anchor Hulk `anchorhulk`; Chain Warden `chainwarden`; Hookthrower `hookthrower` | blocked (2,3), The Anchor's Heave `anchor-pull` |
+| `cave-guardian-white-vault` | cave | guardian | 6 | Bulwark Rifleman `heavytrooper01`; Choir Confessor `cultist03`; Void Sentinel `voidsentinel` / Bulwark Shieldbearer `heavytrooper02`; Bulwark Siege Gunner `heavytrooper04`; Void Sentinel `voidsentinel` / Ceramic Knight `ceramicknight02`; Void Sentinel `voidsentinel`; Bulwark Siphoner `heavytrooper03` | blocked (0,3) (5,3) |
+| `cave-guardian-ice-gate` | cave | guardian | 7 | 2 x Ice Mauler `icemauler`; Ironbark Golem `ironbarkgolem` / Yeti `yeti`; Void Sentinel `voidsentinel`; Mountain Troll `mountaintroll` / 2 x Ironbark Golem `ironbarkgolem`; Ice Mauler `icemauler` | blocked (0,4) (5,4), Ice Trail `icetrail` |
+| `cave-wildboss-old-ironbark` | cave | wild boss | 5 | Mountain Troll `mountaintroll`; Ice Mauler `icemauler`; Yeti `yeti` / Werewolf `werewolf00`; Mountain Troll `mountaintroll`; Ice Mauler `icemauler`; Yeti `yeti` / 2 x Ironbark Golem `ironbarkgolem`; Yeti `yeti` | blocked (2,4) |
+| `cave-wildboss-arch-bull-cyclops` | cave | wild boss | 6 | Cyclops `cyclops01`; Cyclops `cyclops03`; Cyclops `cyclops06`; Cyclops `cyclops02` / Cyclops `cyclops04`; Mountain Troll `mountaintroll`; Cyclops `cyclops06`; Ice Mauler `icemauler` / Cyclops `cyclops00`; Mountain Troll `mountaintroll` | blocked (1,3) (4,3) |
+| `cave-wildboss-kiln-runaway` | cave | wild boss | 7 | Tech Gremlin `techgremlin01`; Cyber Zombie `cyberzombie02`; Tech Gremlin `techgremlin00` / Cyber Zombie `cyberzombie00`; Cyber Zombie `cyberzombie04`; Cyber Zombie `cyberzombie03` / Ceramic Knight `ceramicknight03`; Ceramic Knight `ceramicknight02`; Tech Gremlin `techgremlin02` | blocked (1,4) (4,4) |
+| `cave-defend-whitefold-fair` | cave | defend | 5 | 2 x Yeti `yeti`; Ice Mauler `icemauler` / Cyclops `cyclops01`; Cyclops `cyclops04`; Mountain Troll `mountaintroll`; Cyclops `cyclops03` / 2 x Yeti `yeti`; Mountain Troll `mountaintroll`; Werewolf `werewolf00` | blocked (0,4) (5,4) |
+| `cave-defend-herders-camp` | cave | defend | 6 | Ice Mauler `icemauler`; 2 x Werewolf `werewolf00` / Hellspawn Scaleback `hellspawn04`; Infernalist Executioner `infernalist04`; Yeti `yeti` / 2 x Hellspawn Scaleback `hellspawn04`; Werewolf `werewolf00`; Ice Mauler `icemauler` | blocked (2,4) (3,4), Ice Trail `icetrail` |
+| `cave-defend-tithe-children` | cave | defend | 7 | Watch Reaver `wraithknight02`; Choir Psalmist `cultist02`; Bulwark Shieldbearer `heavytrooper02` / Watch Vigilant `wraithknight03`; Bulwark Siphoner `heavytrooper03`; Choir Cantor `cultist01`; Choir Confessor `cultist03` / Bulwark Siege Gunner `heavytrooper04`; Watch Reaver `wraithknight02`; Bulwark Shieldbearer `heavytrooper02`; Bulwark Siphoner `heavytrooper03` | blocked (0,3) (5,3) |
 | `desert-game-coyote-1` | desert | game animals | 1 | Coyote `coyote00`; Prowling Coyote `coyote03` / Coyote `coyote00`; Ash Coyote `coyote01` |  |
-| `desert-game-coyote-2` | desert | game animals | 2 | Coyote `coyote00` |  |
+| `desert-game-coyote-2` | desert | game animals | 2 | Coyote `coyote00`; Scruff Coyote `coyote06` |  |
 | `desert-game-buffalo-1` | desert | game animals | 2 | Boar `boar00` / Boar `boar00` |  |
 | `desert-game-buffalo-2` | desert | game animals | 3 | Mud Boar `boar04` |  |
+| `desert-ambush-canyon-razors` | desert | ambush | 3 | Steppin Razor `steppinrazor00` at (1,1); Steppin Razor `steppinrazor01` at (4,1); Steppin Razor `steppinrazor02` at (2,2) / Steppin Razor `steppinrazor04`; Steppin Razor `steppinrazor05`; Lurker `lurker01`; Steppin Razor `steppinrazor00` | blocked (0,4) (5,4) |
+| `desert-ambush-tithe-column` | desert | ambush | 3 | Soldier `soldier00` at (1,1); Soldier `soldier02` at (4,1); Soldier `soldier03` at (2,2) / Soldier `soldier00`; Soldier `soldier03`; Tech Gremlin `techgremlin01` | blocked (2,4) |
+| `desert-ambush-red-river-zealots` | desert | ambush | 4 | 2 x Infernalist Zealot `infernalist01` at (1,1) (2,2); Infernalist Bloodbinder `infernalist03` at (4,1) / Infernalist Pyromancer `infernalist02`; Infernalist Executioner `infernalist04`; Infernalist Bloodbinder `infernalist03` | blocked (0,3) (5,3) |
+| `desert-ambush-scrap-strippers` | desert | ambush | 4 | Tech Gremlin `techgremlin00` at (2,1); Purple Prototype `purpleprototype00` at (3,1); Lurker `lurker01` at (2,2) / Tech Gremlin `techgremlin02`; Mecha Armor `mechaarmor00`; Tech Gremlin `techgremlin01` | blocked (1,3) (4,3) |
+| `desert-ambush-burning-pack` | desert | ambush | 5 | Hellspawn Ravager `hellspawn01` at (1,1); Hellspawn Emberheart `hellspawn03` at (4,1); Hellspawn Drinker `hellspawn02` at (2,2) / Hellspawn Scaleback `hellspawn04`; Hellspawn Ravager `hellspawn01`; Hellspawn Drinker `hellspawn02` | Fire Trail `firetrail` |
+| `desert-hunt-scorpion-flats` | desert | hunt | 3 | 2 x Scorpion `scorpion` / 2 x Scorpion `scorpion`; Vulture `vulture` |  |
+| `desert-hunt-vulture-roost` | desert | hunt | 3 | 2 x Vulture `vulture` / 2 x Vulture `vulture`; Scorpion `scorpion` | blocked (2,4) |
+| `desert-hunt-maw-sands` | desert | hunt | 4 | 2 x Sand Maw `sandmaw` / 2 x Sand Maw `sandmaw`; Scorpion `scorpion` |  |
+| `desert-hunt-horn-skelepedes` | desert | hunt | 4 | Skelepede `skelepede00`; Skelepede `skelepede01` / Skelepede `skelepede02`; Skelepede `skelepede00`; Vulture `vulture` | blocked (0,4) (5,4) |
+| `desert-hunt-shard-field` | desert | hunt | 5 | 3 x Shard Skitter `shardskitter` / 2 x Shard Skitter `shardskitter`; Shardcaller `shardcaller` | blocked (1,3) (4,3) |
+| `desert-guardian-fused-glass` | desert | guardian | 3 | 2 x Shard Skitter `shardskitter`; Shardcaller `shardcaller` / 2 x Shardcaller `shardcaller`; Crystal Brute `crystalbrute` / 2 x Crystal Brute `crystalbrute`; Shard Skitter `shardskitter` | blocked (2,3) (3,3) |
+| `desert-guardian-warframe-post` | desert | guardian | 4 | Tech Gremlin `techgremlin00`; Tech Gremlin `techgremlin01`; Purple Prototype `purpleprototype00` / Purple Prototype `purpleprototype02`; Mecha Armor `mechaarmor00`; Tech Gremlin `techgremlin02` / Mecha Armor `mechaarmor01`; Mecha Armor `mechaarmor02`; Purple Prototype `purpleprototype00` | blocked (0,3) (5,3) |
+| `desert-guardian-ember-stone` | desert | guardian | 5 | Infernalist Zealot `infernalist01`; Infernalist Pyromancer `infernalist02`; Infernalist Bloodbinder `infernalist03` / Hellspawn Ravager `hellspawn01`; Infernalist Executioner `infernalist04`; Hellspawn Emberheart `hellspawn03` / 2 x Hellspawn Scaleback `hellspawn04`; Infernalist Zealot `infernalist01`; Infernalist Bloodbinder `infernalist03` | blocked (0,4) (5,4), Fire Trail `firetrail` |
+| `desert-wildboss-horn-maw` | desert | wild boss | 3 | Scorpion `scorpion`; Sand Maw `sandmaw`; Lurker `lurker01` / 2 x Sand Maw `sandmaw`; Scorpion `scorpion` / 3 x Sand Maw `sandmaw`; Skelepede `skelepede02` | blocked (2,4) |
+| `desert-wildboss-hollow-warframe` | desert | wild boss | 4 | Soldier `soldier00`; Soldier `soldier02`; Tech Gremlin `techgremlin00` / Soldier `soldier03`; Mecha Armor `mechaarmor02`; Tech Gremlin `techgremlin02` / Mecha Armor `mechaarmor01`; Mecha Armor `mechaarmor00`; Tech Gremlin `techgremlin01` | blocked (1,4) (4,4) |
+| `desert-wildboss-canyon-brute` | desert | wild boss | 5 | 2 x Vulture `vulture`; Shard Skitter `shardskitter` / Shardcaller `shardcaller`; Scorpion `scorpion`; Vulture `vulture` / 3 x Crystal Brute `crystalbrute` | blocked (0,3) (5,3) |
+| `desert-defend-cinderhall-gate` | desert | defend | 3 | Steppin Razor `steppinrazor00`; Steppin Razor `steppinrazor04`; Scorpion `scorpion` / Steppin Razor `steppinrazor01`; Steppin Razor `steppinrazor05`; Purple Prototype `purpleprototype02`; Lurker `lurker01` / Soldier `soldier00`; Soldier `soldier03`; Mecha Armor `mechaarmor00`; Soldier `soldier02` | blocked (0,4) (5,4) |
+| `desert-defend-trial-fires` | desert | defend | 4 | Infernalist Bloodbinder `infernalist03`; Infernalist Pyromancer `infernalist02`; Hellspawn Emberheart `hellspawn03` / Hellspawn Drinker `hellspawn02`; Hellspawn Ravager `hellspawn01`; Infernalist Zealot `infernalist01` / Hellspawn Scaleback `hellspawn04`; Infernalist Executioner `infernalist04`; Infernalist Pyromancer `infernalist02`; Hellspawn Drinker `hellspawn02` | blocked (2,4) (3,4), Fire Trail `firetrail` |
+| `desert-defend-water-train` | desert | defend | 5 | Marsh Shambler `marshshambler03`; Frog `frog02`; Lurker `lurker01` / Vulture `vulture`; Frog `frog02`; Scorpion `scorpion` / 2 x Scorpion `scorpion`; Vulture `vulture`; Lurker `lurker01` | blocked (1,3) (4,3) |
 | `morrowsshadow-game-coyote-1` | morrowsshadow | game animals | 1 | 2 x Coyote `coyote00`; Prowling Coyote `coyote03` |  |
 | `morrowsshadow-game-coyote-2` | morrowsshadow | game animals | 2 | 2 x Coyote `coyote00` |  |
+| `morrowsshadow-ambush-snuffed-lamps` | morrowsshadow | ambush | 4 | 2 x Lamp Snuffer `lampsnuffer` at (1,1) (4,1); Dusk Mimic `duskmimic` at (2,2) / Gloom Mender `gloommender`; Lamp Snuffer `lampsnuffer`; Dusk Mimic `duskmimic`; Dusk Stalker `duskstalker` | blocked (0,4) (5,4) |
+| `morrowsshadow-ambush-debt-choir` | morrowsshadow | ambush | 4 | Choir Cantor `cultist01` at (1,1); Choir Psalmist `cultist02` at (4,1); Choir Confessor `cultist03` at (2,2) / Choir Psalmist `cultist02`; Choir Cantor `cultist01`; Gloom Mender `gloommender` | blocked (2,4) |
+| `morrowsshadow-ambush-exiled-flame` | morrowsshadow | ambush | 5 | Infernalist Zealot `infernalist01` at (1,1); Infernalist Bloodbinder `infernalist03` at (4,1); Infernalist Pyromancer `infernalist02` at (2,2) / Infernalist Executioner `infernalist04`; Infernalist Zealot `infernalist01`; Choir Confessor `cultist03` | blocked (0,3) (5,3) |
+| `morrowsshadow-ambush-watch-patrol` | morrowsshadow | ambush | 5 | Watch Sentry `wraithknight01` at (2,1); Watch Reaver `wraithknight02` at (3,1) / Watch Vigilant `wraithknight03`; Watch Reaver `wraithknight02`; Lamp Snuffer `lampsnuffer` | blocked (1,3) (4,3) |
+| `morrowsshadow-ambush-glass-reapers` | morrowsshadow | ambush | 6 | 2 x Reaper `reaper` at (1,1) (4,1); Ice Mauler `icemauler` at (2,2) / Reaper `reaper`; Dusk Stalker `duskstalker`; Watch Vigilant `wraithknight03` |  |
+| `morrowsshadow-hunt-ash-hellspawn` | morrowsshadow | hunt | 4 | Hellspawn Ravager `hellspawn01`; Hellspawn Drinker `hellspawn02`; Hellspawn Emberheart `hellspawn03` / Hellspawn Scaleback `hellspawn04`; Hellspawn Emberheart `hellspawn03`; Hellspawn Drinker `hellspawn02` | blocked (2,4) (3,4) |
+| `morrowsshadow-hunt-dusk-stalkers` | morrowsshadow | hunt | 4 | 3 x Dusk Stalker `duskstalker` / 2 x Dusk Stalker `duskstalker`; Dusk Mimic `duskmimic` |  |
+| `morrowsshadow-hunt-obsidian-burrows` | morrowsshadow | hunt | 5 | Sand Maw `sandmaw`; Scorpion `scorpion` / Skelepede `skelepede01`; Sand Maw `sandmaw`; Scorpion `scorpion` | blocked (0,4) (5,4) |
+| `morrowsshadow-hunt-cinder-yeti` | morrowsshadow | hunt | 5 | Yeti `yeti`; Ice Mauler `icemauler`; Dusk Stalker `duskstalker` / 2 x Yeti `yeti`; Hellspawn Emberheart `hellspawn03` | blocked (2,3) |
+| `morrowsshadow-hunt-scaleback-lair` | morrowsshadow | hunt | 6 | 2 x Hellspawn Scaleback `hellspawn04` / Hellspawn Scaleback `hellspawn04`; Hellspawn Ravager `hellspawn01`; Hellspawn Emberheart `hellspawn03` | blocked (1,4) (4,4) |
+| `morrowsshadow-guardian-delve-stone` | morrowsshadow | guardian | 4 | Void Sentinel `voidsentinel`; Watch Sentry `wraithknight01` / Void Sentinel `voidsentinel`; Lamp Snuffer `lampsnuffer`; Gloom Mender `gloommender` / 2 x Void Sentinel `voidsentinel`; Watch Sentry `wraithknight01` | blocked (2,3) (3,3) |
+| `morrowsshadow-guardian-black-glass` | morrowsshadow | guardian | 5 | Dusk Mimic `duskmimic`; Dusk Stalker `duskstalker`; Watch Reaver `wraithknight02` / Watch Sentry `wraithknight01`; Dusk Mimic `duskmimic`; Watch Vigilant `wraithknight03` / Void Sentinel `voidsentinel`; Watch Sentry `wraithknight01`; Watch Reaver `wraithknight02`; Lamp Snuffer `lampsnuffer` | blocked (0,3) (5,3) |
+| `morrowsshadow-guardian-cold-forge` | morrowsshadow | guardian | 6 | Infernalist Pyromancer `infernalist02`; Infernalist Executioner `infernalist04`; Choir Cantor `cultist01` / Infernalist Zealot `infernalist01`; Choir Confessor `cultist03`; Void Sentinel `voidsentinel` / Infernalist Zealot `infernalist01`; Infernalist Executioner `infernalist04`; Void Sentinel `voidsentinel`; Infernalist Bloodbinder `infernalist03` | blocked (0,4) (5,4) |
+| `morrowsshadow-wildboss-ash-scaleback` | morrowsshadow | wild boss | 4 | Hellspawn Ravager `hellspawn01`; Hellspawn Drinker `hellspawn02`; Hellspawn Emberheart `hellspawn03` / 2 x Hellspawn Emberheart `hellspawn03`; Hellspawn Scaleback `hellspawn04` / 3 x Hellspawn Scaleback `hellspawn04`; Hellspawn Drinker `hellspawn02` | blocked (2,4) |
+| `morrowsshadow-wildboss-watch-deserter` | morrowsshadow | wild boss | 5 | Reaper `reaper`; Choir Psalmist `cultist02`; Watch Vigilant `wraithknight03` / 2 x Watch Reaver `wraithknight02`; Reaper `reaper` / 2 x Watch Sentry `wraithknight01`; Watch Vigilant `wraithknight03` | blocked (1,3) (4,3) |
+| `morrowsshadow-wildboss-lightless-thing` | morrowsshadow | wild boss | 6 | 2 x Lamp Snuffer `lampsnuffer`; Dusk Stalker `duskstalker` / Gloom Mender `gloommender`; 2 x Dusk Mimic `duskmimic`; Dusk Stalker `duskstalker` / 2 x Void Sentinel `voidsentinel`; 2 x Dusk Mimic `duskmimic` | blocked (1,4) (4,4) |
+| `morrowsshadow-defend-glassdelve-lift` | morrowsshadow | defend | 4 | Lamp Snuffer `lampsnuffer`; Infernalist Bloodbinder `infernalist03`; Choir Psalmist `cultist02` / Infernalist Pyromancer `infernalist02`; Infernalist Zealot `infernalist01`; Choir Cantor `cultist01` / Infernalist Executioner `infernalist04`; Infernalist Zealot `infernalist01`; Choir Confessor `cultist03`; Watch Sentry `wraithknight01` | blocked (0,4) (5,4) |
+| `morrowsshadow-defend-sulphur-camp` | morrowsshadow | defend | 5 | Scorpion `scorpion`; Sand Maw `sandmaw`; Choir Confessor `cultist03` / Skelepede `skelepede01`; 2 x Scorpion `scorpion` / 2 x Skelepede `skelepede01`; Sand Maw `sandmaw`; Scorpion `scorpion` | blocked (2,4) (3,4) |
+| `morrowsshadow-defend-miners-shrine` | morrowsshadow | defend | 6 | Reaper `reaper`; Gloom Mender `gloommender`; Watch Reaver `wraithknight02` / Void Sentinel `voidsentinel`; Reaper `reaper`; Watch Vigilant `wraithknight03` / Watch Sentry `wraithknight01`; Void Sentinel `voidsentinel`; Reaper `reaper`; Gloom Mender `gloommender` | blocked (0,3) (5,3) |
 
 ## Encounter groups (214)
 

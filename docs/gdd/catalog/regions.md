@@ -179,9 +179,9 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 | Stop | Kind | What | Level |
 |---|---|---|---|
 | 1 | Crawl | `region/swamp` |  |
-| 2 | Dialogue | The manifest `swamp_party_talk` |  |
-| 3 | Stage | The Arkgrave I `swamp-01` | 16 |
-| 4 | Dialogue | A voice in the fog `swamp_enchantress` |  |
+| 2 | Stage | The Arkgrave I `swamp-01` | 16 |
+| 3 | Dialogue | A voice in the fog `swamp_enchantress` |  |
+| 4 | Dialogue | The manifest `swamp_party_talk` |  |
 | 5 | Stage | The Arkgrave II `swamp-02` | 16 |
 | 6 | Dialogue | Wheels from the wrecks `swamp_caravan` |  |
 | 7 | Stage | The Arkgrave III `swamp-06` | 17 |

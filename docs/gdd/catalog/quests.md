@@ -136,16 +136,16 @@ Every quest by region, then bounties and road requests.
 - **Reward:** 300 gold, 2 Hi-Potion `hi_potion`
 - **Turned in:** Seasoned. The Ronin carries their weight now.
 
-### The Guard Stance `q_ronin_guard`
+### The Unbroken Stance `q_ronin_guard`
 
-> The Ronin's style has a guard stance worth learning. Have the Ronin learn it, so the rest of the party can rest easier.
+> The Ronin's style has a stance that nothing can shake. Have the Ronin learn it, so the rest of the party can rest easier.
 
 - **Giver:** Party
 - **Opens after:** The Lantern Road II `lanternroad-02`
 - **Needs the quest:** The Ronin's Measure `q_ronin_level`
-- **Objective:** learn skill: Guard Stance `duelist_guardstance` (hero `ronin`)
+- **Objective:** learn skill: Unbroken Stance `ronin_unbroken_stance` (hero `ronin`)
 - **Reward:** 350 gold, 1 XP points, 1 summon tickets
-- **Turned in:** The guard is learned. A blade that guards is worth two that swing.
+- **Turned in:** The stance is learned. A blade that can't be moved is worth two that swing.
 
 ### Seasoned `q_seasoned`
 
@@ -175,7 +175,6 @@ Every quest by region, then bounties and road requests.
 
 - **Giver:** Alchemist
 - **Opens after:** The Arkgrave I `swamp-01`
-- **Needs the quest:** Antivenom `q_antivenom`
 - **Objective:** bring: 3 x Hag Claw `mat_hag_claw`
 - **Reward:** 400 gold, 1 Revival Charm `revival_charm`
 - **Turned in:** Bound in the bone itself. Ugly, but it holds. Here -- the first thing I've made that'll survive the worst the fen can sing.
@@ -262,7 +261,7 @@ Every quest by region, then bounties and road requests.
 - **Needs the quest:** Iron for the Forge `q_forge_iron`
 - **Objective:** bring: 3 x Mecha Plating `mat_mecha_plating`
 - **Reward:** 420 gold, 2 Greater Healing Potion `greater_healing_potion`
-- **Turned in:** Halcyon plate, twelve hundred years old and still better than anything new.
+- **Turned in:** Halcyon plate, ten thousand years old and still better than anything new.
 
 ### A Contract Worth Signing `q_sellsword`
 

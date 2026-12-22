@@ -36,6 +36,14 @@ Every status a unit can carry. A multiplier not listed is 1.
 - **Rules:** outgoing damage multiplier 1.3
 - **Given by:** Quicken, Unbowed, Grudge, Blood Rage, Bloodlust, Vengeance, War Cry, Overclock, Blitz Rush, Unstoppable Momentum, Rally Point, Pack Rally, Shortcut, Followthrough, Opening Jab, Adrenaline Rush, Bolster, Open the Reservoir, Pack Leader, Blood Rite, Psalm of Certainty
 
+### Flame Cloak `flamecloak`
+
+> Wreathed in fire: whoever strikes it up close is scorched for 6% of their Life and set Burning. Ranged heroes are safe. An Ice hit, water, smoke or Frozen snuffs it out for the rest of the battle and leaves it Wet.
+
+- **Lasts:** 1 turns
+- **Reapplied:** ignore
+- **Rules:** lasts, scorch share 0.06, scorch buff `burning`, snuffed by types [ice], snuffed by buffs [`wet`; `frozen`], snuffed by tiles [`smoke`; `floodwater`; `ice`], snuff leaves `wet`
+
 ### Floating `floating`
 
 > Hovering just off the ground for 2 turns: even a heavy body can be shoved, pulled and swapped, it passes over mines, slime, globs, cracks, holes and other floor traps without setting them off, quakes don't shake it, and Rooted can't take hold. Tall flames, like a firewall, still burn it.
@@ -60,6 +68,7 @@ Every status a unit can carry. A multiplier not listed is 1.
 - **Lasts:** 2 turns
 - **Reapplied:** refresh
 - **Rules:** physical damage dealt bonus 0.15
+- **Given by:** Pocket Whetstone
 
 ### Prone `prone`
 
@@ -121,7 +130,7 @@ Every status a unit can carry. A multiplier not listed is 1.
 
 - **Lasts:** 2 turns
 - **Reapplied:** refresh
-- **Rules:** incoming damage multiplier 0.7
+- **Rules:** takes true wound, incoming damage multiplier 0.7
 - **Given by:** Shield Wall, Knight's Oath, Bulwark, Whirling Ward, Hands of Mercy, Preemptive Ward, Sanctuary Rite, Rune Ward, Spellshield, Barrier, Den Mother's Guard, Guard Stance, Second Wind, Last Stand, Void Core, Aegis Field, Oathbound, Absolution, Lantern of the Still, Cover Up, Sanctuary, Barkskin
 
 ## Afflictions
@@ -153,6 +162,16 @@ Every status a unit can carry. A multiplier not listed is 1.
 - **Rules:** damage per tick 4, on expire apply `warm`, cancels [`frozen`]
 - **Given by:** Fireball, Meteor, Ninja Edge, Ninja Fang, Flame Lance, Soulfire, Cinder Claws, Hellfire, Red Tide, Searing Scales, Fire Flask, Firebomb, Crimson Flash, Flame Dance, Torch, Cinder Star, Flame Jet, Firebrand
 
+### Corroded `corroded`
+
+> Slime acid is eating its weapon: each stack takes 12% off its blows, and another stack forms after each of its own turns, up to 4. A cleanse, a Whetstone supporter or a Pocket Whetstone takes it off. It ends with the battle; gear is never lost to it.
+
+- **Lasts:** 1 turns
+- **Reapplied:** stack, up to 4
+- **Rules:** lasts, festers, weapon debuff, physical damage dealt bonus -0.12
+- **Given by:** Acid Spit
+- **Blows that carry it:** Acid Slime
+
 ### Frightened `frightened`
 
 > Gripped by fear of what scared it. A frightened foe spends its next turn running straight away from it, as far as it can move, without attacking (even across a hazard), and the fear is spent. A frightened hero won't end a drag beside it. Bosses and Heavy foes are never frightened.
@@ -171,6 +190,14 @@ Every status a unit can carry. A multiplier not listed is 1.
 - **Rules:** immobile, halts timeline, on expire apply `wet`, cancels [`burning`]
 - **Given by:** Frost, Ninja Edge, Frost Flask, Flash Freeze, Cryo Mine, Avalanche, Freeze Ray
 - **Blows that carry it:** Ice Mauler, Yeti
+
+### Grounded `grounded`
+
+> A flier brought down by a reach shot or a hook: through its next turn it moves 1 tile and can't dodge a pincer.
+
+- **Lasts:** 1 turns
+- **Reapplied:** refresh
+- **Rules:** grounds
 
 ### Linked `linked`
 
@@ -221,7 +248,7 @@ Every status a unit can carry. A multiplier not listed is 1.
 
 ### Silenced `silenced`
 
-> Can't cast spells; skills and items still work.
+> Can't use skills or cast spells, and a foe can't lend support. Items, slides and Focus still work, and skills keep recharging.
 
 - **Lasts:** 2 turns
 - **Reapplied:** refresh
