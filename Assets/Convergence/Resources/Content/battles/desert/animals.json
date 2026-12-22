@@ -62,6 +62,13 @@
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
+            },
+            {
+              "Class": "coyote06",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
             }
           ]
         }

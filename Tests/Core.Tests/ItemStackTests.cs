@@ -33,6 +33,20 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Retired_orbs_and_fragments_turn_into_what_replaced_them()
+        {
+            var s = new SaveData();
+            s.Inventory[ItemStacks.RetiredOrb] = 2;
+            s.Inventory[ItemStacks.RetiredFragment] = 13;
+            int tickets = s.Summon?.Tickets ?? 0;
+            ItemStacks.Migrate(TestKit.Real, s);
+            Assert.That(s.Count(ItemStacks.RetiredOrb) + s.Count(ItemStacks.RetiredFragment), Is.EqualTo(0));
+            Assert.That(s.Count(DustEconomy.DustId), Is.EqualTo(2 * AbilityCurrencyRewards.HalcyonFindDust));
+            Assert.That(s.Summon.Tickets, Is.EqualTo(tickets + 1));
+            Assert.That(s.Summon.Fragments, Is.EqualTo(3));
+        }
+
+        [Test]
         public void A_save_written_before_stacks_reads_format_zero()
         {
             var s = JsonConvert.DeserializeObject<SaveData>("{\"Inventory\":{\"" + Potion + "\":4}}");

@@ -63,6 +63,16 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Treasure_gold_rises_along_the_road()
+        {
+            var c = Db(); var region = Theme(c);
+            Assert.That(RoadStops.TreasureFloor(c, region), Is.EqualTo(RoadStops.TreasureMinGold));
+            c.Campaign.Themes.Insert(0, new ThemeDef { Id = "before", Name = "Before" });
+            Assert.That(RoadStops.TreasureFloor(c, region), Is.EqualTo(RoadStops.TreasureMinGold * 2));
+            Assert.That(RoadStops.Pay(c, Save(), region, Dot("a~0", RoadDotKind.Treasure)).Gold, Is.GreaterThanOrEqualTo(RoadStops.TreasureMinGold * 2));
+        }
+
+        [Test]
         public void Treasure_is_deterministic_per_dot()
         {
             var c = Db();

@@ -1,0 +1,1644 @@
+[
+  {
+    "Id": "lanternroad-ambush-stair-herd",
+    "Region": "lanternroad",
+    "Kind": "Ambush",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur02",
+              "Level": 11,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 11,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur04",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-ambush-razor-toll",
+    "Region": "lanternroad",
+    "Kind": "Ambush",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "steppinrazor00",
+              "Level": 11,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "steppinrazor02",
+              "Level": 11,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "steppinrazor04",
+              "Level": 11,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "steppinrazor05",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "steppinrazor04",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni01",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-ambush-lantern-oni",
+    "Region": "lanternroad",
+    "Kind": "Ambush",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "oni00",
+              "Level": 13,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni01",
+              "Level": 13,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops01",
+              "Level": 13,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "oni01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni00",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni00",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-ambush-gorge-wings",
+    "Region": "lanternroad",
+    "Kind": "Ambush",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "harpy02",
+              "Level": 13,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy01",
+              "Level": 13,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 13,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 13,
+              "X": 3,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy03",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "flyingmonkey",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-ambush-pass-breakers",
+    "Region": "lanternroad",
+    "Kind": "Ambush",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur04",
+              "Level": 15,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 15,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mountaintroll",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-hunt-stair-wolves",
+    "Region": "lanternroad",
+    "Kind": "Hunt",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        },
+        {
+          "X": 3,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf02",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-hunt-lamp-bats",
+    "Region": "lanternroad",
+    "Kind": "Hunt",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "bat00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat01",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "bat01",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "flyingmonkey",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-hunt-troll-ledge",
+    "Region": "lanternroad",
+    "Kind": "Hunt",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "mountaintroll",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "flyingmonkey",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mountaintroll",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-hunt-gorge-eyes",
+    "Region": "lanternroad",
+    "Kind": "Hunt",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cyclops01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cyclops02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-hunt-spring-frogs",
+    "Region": "lanternroad",
+    "Kind": "Hunt",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "frog00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "marshshambler00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "lurker00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "marshshambler00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "lurker00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-guardian-torii-watch",
+    "Region": "lanternroad",
+    "Kind": "Guardian",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "oni00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni01",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "oni01",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "steppinrazor00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur02",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni01",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-guardian-stair-keepers",
+    "Region": "lanternroad",
+    "Kind": "Guardian",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        },
+        {
+          "X": 3,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cyclops01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cyclops02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mountaintroll",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-guardian-lantern-shrine",
+    "Region": "lanternroad",
+    "Kind": "Guardian",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "steppinrazor02",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "steppinrazor05",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni01",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur02",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni01",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-wildboss-gorge-troll",
+    "Region": "lanternroad",
+    "Kind": "WildBoss",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "flyingmonkey",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "flyingmonkey",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mountaintroll",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "flyingmonkey",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy01",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mountaintroll",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-wildboss-herd-toll-boss",
+    "Region": "lanternroad",
+    "Kind": "WildBoss",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur04",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur03",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-wildboss-night-stair-pack",
+    "Region": "lanternroad",
+    "Kind": "WildBoss",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf02",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat01",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf02",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-defend-sevenfold-gate",
+    "Region": "lanternroad",
+    "Kind": "Defend",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "steppinrazor00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "steppinrazor04",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "steppinrazor02",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "steppinrazor05",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur03",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni00",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "steppinrazor04",
+              "Level": 11,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-defend-paper-lantern-inn",
+    "Region": "lanternroad",
+    "Kind": "Defend",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "flyingmonkey",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur02",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni00",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops01",
+              "Level": 13,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-defend-sword-school",
+    "Region": "lanternroad",
+    "Kind": "Defend",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        },
+        {
+          "X": 3,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "oni00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "oni01",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "steppinrazor00",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy01",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur04",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "steppinrazor05",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur02",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 15,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

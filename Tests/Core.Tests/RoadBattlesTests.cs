@@ -103,6 +103,26 @@ namespace Convergence.Tests
             Assert.That(RegionRoad.State(s, "r").Fight, Is.Null);
         }
 
+        /// <summary>GG-T3725: no region borrows another's fights: each has every kind, and enough of it is made of its own
+        /// stage foes that the picker's family filter keeps to them.</summary>
+        [Test]
+        public void Every_region_has_its_own_road_battles_of_every_kind()
+        {
+            var c = Real;
+            foreach (var t in c.Campaign.Themes)
+            {
+                var families = RoadBattles.RegionFamilies(c, t);
+                foreach (var kind in RoadBattles.EncounterKinds.Concat(RoadBattles.SetPieceKinds))
+                {
+                    var own = c.Battles.Where(b => b.Kind == kind && b.Region == t.Id).ToList();
+                    Assert.That(own, Is.Not.Empty, $"{t.Id} {kind}");
+                    if (kind == BattleKind.GameAnimals) continue; // game never stands on a stage
+                    Assert.That(own.Any(b => b.Stage.Waves.All(w => w.Enemies.All(e => families.Contains(RoadBattles.FamilyOf(e.Class))))),
+                        Is.True, $"{t.Id} {kind} from its own foes");
+                }
+            }
+        }
+
         // ── GG-T2993: one-wave open-world fights and chain hunting ──
 
         [Test]

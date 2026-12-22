@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
@@ -57,8 +58,10 @@ namespace Convergence.Meta
     {
         /// <summary>A chest beats one foe's purse: the table's coin roll times this.</summary>
         public const int TreasureCoinMultiplier = 3;
-        /// <summary>The least gold a Treasure gives (also what one gives in a region with no drop tables).</summary>
+        /// <summary>The least gold a Treasure gives in the first region (GG-T3725: <see cref="TreasureFloor"/> scales it).</summary>
         public const int TreasureMinGold = 25;
+        /// <summary>GG-T3725: how far above its region's floor a Treasure's own roll can lift it.</summary>
+        public const float TreasureSpread = 0.4f;
         public const int GatherMin = 1, GatherMax = 2;
         /// <summary>Small next to a battle's XP: a top-up on the way, not a level.</summary>
         public const int GrindXp = 20;
@@ -207,13 +210,21 @@ namespace Convergence.Meta
             return ids.Select(id => c.DropTables[id]).ToList();
         }
 
+        /// <summary>GG-T3725: the least gold a Treasure gives in <paramref name="region"/>: <see cref="TreasureMinGold"/> times
+        /// its place on the campaign's road (25 in the first region, 200 in the eighth). Foe tables carry no coins, so without
+        /// this every region's chest paid the first one's 25 while prices and kill gold rose along the road.</summary>
+        public static int TreasureFloor(ContentDb c, ThemeDef region) =>
+            TreasureMinGold * (Math.Max(0, c.Campaign.Themes.FindIndex(t => IdMatch.SameNotNull(t?.Id, region?.Id))) + 1);
+
         private static void Treasure(ContentDb c, ThemeDef region, RoadDot dot, RoadPayout p)
         {
             var tables = RegionTables(c, region);
-            if (tables.Count == 0) { p.Gold = TreasureMinGold; return; }
+            int floor = TreasureFloor(c, region);
+            if (tables.Count == 0) { p.Gold = floor; return; }
             var table = tables[Pick(region.Id, dot.Id, "table", tables.Count)];
             int lo = Math.Max(0, table.CoinsMin), hi = Math.Max(lo, table.CoinsMax);
-            p.Gold = Math.Max(TreasureMinGold, (lo + Pick(region.Id, dot.Id, "coins", hi - lo + 1)) * TreasureCoinMultiplier);
+            floor += Pick(region.Id, dot.Id, "gold", (int)(floor * TreasureSpread) + 1);
+            p.Gold = Math.Max(floor, (lo + Pick(region.Id, dot.Id, "coins", hi - lo + 1)) * TreasureCoinMultiplier);
             var items = table.Entries.Where(e => e?.Item != null && c.Items.ContainsKey(e.Item)).ToList();
             if (items.Count == 0) return;
             var de = items[Pick(region.Id, dot.Id, "item", items.Count)];

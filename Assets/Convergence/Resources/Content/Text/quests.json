@@ -177,7 +177,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:343f713480df11c5879b37fc4816c6104979f821b344762d81116f31d188a364",
+      "hash": "sha256:6ab4cb968ed61161947a70403ce2fd5e1480cb91082f8dff757db5501caef2ba",
       "about": [
         "character-blacksmith",
         "place-desert"
@@ -187,7 +187,7 @@
         "title": "Plate from the Wrecks",
         "brief": "The walkers at the dig are plated with Halcyon steel. Strip three plates for the blacksmith.",
         "giver": "character-blacksmith",
-        "complete": "Halcyon plate, twelve hundred years old and still better than anything new."
+        "complete": "Halcyon plate, ten thousand years old and still better than anything new."
       }
     },
     "quest:q_free_holds": {
@@ -575,17 +575,17 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d992312108063ec172d34cee8580b04ba61ac0282f8e7c5ef191def31f5d0297",
+      "hash": "sha256:ae7ee85cf4212828169889aad412f761392ca5dea0b9bf318591f213cf2a1577",
       "about": [
         "class-ronin",
         "place-lanternroad"
       ],
       "speakers": [],
       "payload": {
-        "title": "The Guard Stance",
-        "brief": "The Ronin's style has a guard stance worth learning. Have the Ronin learn it, so the rest of the party can rest easier.",
+        "title": "The Unbroken Stance",
+        "brief": "The Ronin's style has a stance that nothing can shake. Have the Ronin learn it, so the rest of the party can rest easier.",
         "giver": "$party",
-        "complete": "The guard is learned. A blade that guards is worth two that swing."
+        "complete": "The stance is learned. A blade that can't be moved is worth two that swing."
       }
     },
     "quest:q_ronin_level": {

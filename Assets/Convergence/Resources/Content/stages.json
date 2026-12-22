@@ -181,7 +181,7 @@
             "Y": -1
           },
           {
-            "Class": "slime03",
+            "Class": "slime00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -258,7 +258,7 @@
             "Y": 5
           },
           {
-            "Class": "slime03",
+            "Class": "slime01",
             "Level": 1,
             "X": 4,
             "Y": 3
@@ -1205,26 +1205,20 @@
           {
             "Class": "hellspawn03",
             "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 2,
+            "Y": 2
           },
           {
             "Class": "steppinrazor01",
             "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 0,
+            "Y": 1
           },
           {
             "Class": "steppinrazor02",
             "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "steppinrazor01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 5,
+            "Y": 1
           }
         ]
       },
@@ -6902,28 +6896,22 @@
       {
         "Enemies": [
           {
-            "Class": "goblinthug00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "goblinthug00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "slime03",
             "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 2,
+            "Y": 2
           },
           {
-            "Class": "slime02",
+            "Class": "goblinthug00",
             "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 0,
+            "Y": 1
+          },
+          {
+            "Class": "slime00",
+            "Level": 1,
+            "X": 4,
+            "Y": 3
           }
         ]
       },
@@ -7188,20 +7176,20 @@
           {
             "Class": "treegolem00",
             "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "slime02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 2,
+            "Y": 1
           },
           {
             "Class": "slime03",
             "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 1,
+            "Y": 3
+          },
+          {
+            "Class": "slime03",
+            "Level": 1,
+            "X": 4,
+            "Y": 3
           }
         ]
       },
@@ -8263,7 +8251,7 @@
             "Y": -1
           },
           {
-            "Class": "templar02",
+            "Class": "templar05",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10911,32 +10899,32 @@
           {
             "Class": "hellspawn03",
             "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 2,
+            "Y": 2
           },
           {
             "Class": "hellspawn03",
             "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 3,
+            "Y": 2
           },
           {
             "Class": "hellspawn04",
             "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 1,
+            "Y": 3
           },
           {
             "Class": "hellspawn04",
             "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 4,
+            "Y": 3
           },
           {
             "Class": "mechaarmor02",
             "Level": 1,
-            "X": -1,
-            "Y": -1
+            "X": 2,
+            "Y": 0
           }
         ]
       }

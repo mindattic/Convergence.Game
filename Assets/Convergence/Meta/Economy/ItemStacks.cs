@@ -141,7 +141,9 @@ namespace Convergence.Meta
         /// <see cref="SaveData.ItemFormat"/> is below <see cref="Format"/>; never throws.</summary>
         public static void Migrate(ContentDb c, SaveData s)
         {
-            if (s == null || c == null || s.ItemFormat >= Format) return;
+            if (s == null || c == null) return;
+            CashRetired(s);
+            if (s.ItemFormat >= Format) return;
             s.Inventory ??= new Dictionary<string, int>();
             s.ItemUses ??= new Dictionary<string, List<int>>();
             foreach (var kv in s.Inventory.ToList())
@@ -154,6 +156,28 @@ namespace Convergence.Meta
                 if (rest > 0) s.ItemUses[kv.Key] = new List<int> { rest };
             }
             s.ItemFormat = Format;
+        }
+
+        /// <summary>GG-T3725: two materials nothing hands out or asks for any more. Their rows stay so an old bag loads, and a
+        /// copy still held turns into what replaced it: a Broken Aura Orb into a ruin find's Dust
+        /// (<see cref="AbilityCurrencyRewards.HalcyonFindDust"/>, GG-T1811), a Ticket fragment into the summon counter.</summary>
+        public const string RetiredOrb = "mat_broken_mana_orb", RetiredFragment = "mat_ticket_fragment";
+
+        private static void CashRetired(SaveData s)
+        {
+            if (s.Inventory == null) return;
+            if (s.Inventory.TryGetValue(RetiredOrb, out int orbs))
+            {
+                s.Inventory.Remove(RetiredOrb);
+                if (orbs > 0) s.AddItem(DustEconomy.DustId, orbs * AbilityCurrencyRewards.HalcyonFindDust);
+            }
+            if (!s.Inventory.TryGetValue(RetiredFragment, out int fragments)) return;
+            s.Inventory.Remove(RetiredFragment);
+            if (fragments <= 0) return;
+            s.Summon ??= new SummonState();
+            s.Summon.Fragments += fragments;
+            SummonTickets.Earn(s, s.Summon.Fragments / Gacha.FragmentsPerTicket);
+            s.Summon.Fragments %= Gacha.FragmentsPerTicket;
         }
 
         private static void Inventory(SaveData s, string itemId, int n)

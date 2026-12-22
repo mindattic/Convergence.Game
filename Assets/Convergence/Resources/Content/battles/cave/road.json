@@ -1,0 +1,1573 @@
+[
+  {
+    "Id": "cave-ambush-tithe-wagon-escort",
+    "Region": "cave",
+    "Kind": "Ambush",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "heavytrooper01",
+              "Level": 31,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper03",
+              "Level": 31,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 31,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "heavytrooper02",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper04",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-ambush-chain-gang",
+    "Region": "cave",
+    "Kind": "Ambush",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "chainwarden",
+              "Level": 31,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hookthrower",
+              "Level": 31,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hookthrower",
+              "Level": 31,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "chainwarden",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hookthrower",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "chainwarden",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-ambush-arch-cyclopes",
+    "Region": "cave",
+    "Kind": "Ambush",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cyclops01",
+              "Level": 33,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops02",
+              "Level": 33,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops03",
+              "Level": 33,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cyclops04",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops06",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops01",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops02",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-ambush-thawed-dead",
+    "Region": "cave",
+    "Kind": "Ambush",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cyberzombie00",
+              "Level": 33,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie01",
+              "Level": 33,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cyberzombie02",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie03",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-ambush-still-choir",
+    "Region": "cave",
+    "Kind": "Ambush",
+    "Tier": 7,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cultist01",
+              "Level": 35,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 35,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 35,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cultist01",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight03",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight02",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-hunt-yeti-slope",
+    "Region": "cave",
+    "Kind": "Hunt",
+    "Tier": 5,
+    "Stage": {
+      "Rules": [
+        "icetrail"
+      ],
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "yeti",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "yeti",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "yeti",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-hunt-troll-arch",
+    "Region": "cave",
+    "Kind": "Hunt",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "mountaintroll",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mountaintroll",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops04",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-hunt-winter-pack",
+    "Region": "cave",
+    "Kind": "Hunt",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "yeti",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-hunt-gremlin-scrap",
+    "Region": "cave",
+    "Kind": "Hunt",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "techgremlin00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "techgremlin01",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "techgremlin02",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "techgremlin02",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie04",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "techgremlin00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-hunt-ironbark-stand",
+    "Region": "cave",
+    "Kind": "Hunt",
+    "Tier": 7,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ironbarkgolem",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ironbarkgolem",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn04",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-guardian-anchor-post",
+    "Region": "cave",
+    "Kind": "Guardian",
+    "Tier": 5,
+    "Stage": {
+      "Rules": [
+        "anchor-pull"
+      ],
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "anchorhulk",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "chainwarden",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hookthrower",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "chainwarden",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hookthrower",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hookthrower",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "chainwarden",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "anchorhulk",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "anchorhulk",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "chainwarden",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hookthrower",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-guardian-white-vault",
+    "Region": "cave",
+    "Kind": "Guardian",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "heavytrooper01",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "voidsentinel",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "heavytrooper02",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper04",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "voidsentinel",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ceramicknight02",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "voidsentinel",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper03",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-guardian-ice-gate",
+    "Region": "cave",
+    "Kind": "Guardian",
+    "Tier": 7,
+    "Stage": {
+      "Rules": [
+        "icetrail"
+      ],
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "icemauler",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ironbarkgolem",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "yeti",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "voidsentinel",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ironbarkgolem",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ironbarkgolem",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-wildboss-old-ironbark",
+    "Region": "cave",
+    "Kind": "WildBoss",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "mountaintroll",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "yeti",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "yeti",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ironbarkgolem",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "yeti",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ironbarkgolem",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-wildboss-arch-bull-cyclops",
+    "Region": "cave",
+    "Kind": "WildBoss",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cyclops01",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops03",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops06",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops02",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cyclops04",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops06",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cyclops00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-wildboss-kiln-runaway",
+    "Region": "cave",
+    "Kind": "WildBoss",
+    "Tier": 7,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "techgremlin01",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie02",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "techgremlin00",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cyberzombie00",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie04",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie03",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ceramicknight03",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ceramicknight02",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "techgremlin02",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-defend-whitefold-fair",
+    "Region": "cave",
+    "Kind": "Defend",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "yeti",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "yeti",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cyclops01",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops04",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyclops03",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "yeti",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mountaintroll",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "yeti",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 31,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-defend-herders-camp",
+    "Region": "cave",
+    "Kind": "Defend",
+    "Tier": 6,
+    "Stage": {
+      "Rules": [
+        "icetrail"
+      ],
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        },
+        {
+          "X": 3,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "icemauler",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "hellspawn04",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "infernalist04",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "yeti",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "hellspawn04",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn04",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 33,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cave-defend-tithe-children",
+    "Region": "cave",
+    "Kind": "Defend",
+    "Tier": 7,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wraithknight02",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper02",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wraithknight03",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper03",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist01",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "heavytrooper04",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight02",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper02",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper03",
+              "Level": 35,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

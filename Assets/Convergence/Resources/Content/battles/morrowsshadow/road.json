@@ -1,0 +1,1562 @@
+[
+  {
+    "Id": "morrowsshadow-ambush-snuffed-lamps",
+    "Region": "morrowsshadow",
+    "Kind": "Ambush",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "lampsnuffer",
+              "Level": 26,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "lampsnuffer",
+              "Level": 26,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskmimic",
+              "Level": 26,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "gloommender",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "lampsnuffer",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskmimic",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskstalker",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-ambush-debt-choir",
+    "Region": "morrowsshadow",
+    "Kind": "Ambush",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cultist01",
+              "Level": 26,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 26,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 26,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cultist02",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist01",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "gloommender",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-ambush-exiled-flame",
+    "Region": "morrowsshadow",
+    "Kind": "Ambush",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "infernalist01",
+              "Level": 28,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "infernalist03",
+              "Level": 28,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "infernalist02",
+              "Level": 28,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "infernalist04",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "infernalist01",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-ambush-watch-patrol",
+    "Region": "morrowsshadow",
+    "Kind": "Ambush",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wraithknight01",
+              "Level": 28,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight02",
+              "Level": 28,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wraithknight03",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight02",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "lampsnuffer",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-ambush-glass-reapers",
+    "Region": "morrowsshadow",
+    "Kind": "Ambush",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "reaper",
+              "Level": 30,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "reaper",
+              "Level": 30,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 30,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "reaper",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskstalker",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight03",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-hunt-ash-hellspawn",
+    "Region": "morrowsshadow",
+    "Kind": "Hunt",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        },
+        {
+          "X": 3,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "hellspawn01",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn02",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn03",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "hellspawn04",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn03",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn02",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-hunt-dusk-stalkers",
+    "Region": "morrowsshadow",
+    "Kind": "Hunt",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "duskstalker",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskstalker",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskstalker",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "duskstalker",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskmimic",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskstalker",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-hunt-obsidian-burrows",
+    "Region": "morrowsshadow",
+    "Kind": "Hunt",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "sandmaw",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "scorpion",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede01",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "sandmaw",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "scorpion",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-hunt-cinder-yeti",
+    "Region": "morrowsshadow",
+    "Kind": "Hunt",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "yeti",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskstalker",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "yeti",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "yeti",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn03",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-hunt-scaleback-lair",
+    "Region": "morrowsshadow",
+    "Kind": "Hunt",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "hellspawn04",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn04",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "hellspawn04",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn01",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn03",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-guardian-delve-stone",
+    "Region": "morrowsshadow",
+    "Kind": "Guardian",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        },
+        {
+          "X": 3,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "voidsentinel",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight01",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "voidsentinel",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "lampsnuffer",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "gloommender",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "voidsentinel",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "voidsentinel",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight01",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-guardian-black-glass",
+    "Region": "morrowsshadow",
+    "Kind": "Guardian",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "duskmimic",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskstalker",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight02",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wraithknight01",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskmimic",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight03",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "voidsentinel",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight01",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight02",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "lampsnuffer",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-guardian-cold-forge",
+    "Region": "morrowsshadow",
+    "Kind": "Guardian",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "infernalist02",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "infernalist04",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist01",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "infernalist01",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "voidsentinel",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "infernalist01",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "infernalist04",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "voidsentinel",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "infernalist03",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-wildboss-ash-scaleback",
+    "Region": "morrowsshadow",
+    "Kind": "WildBoss",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "hellspawn01",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn02",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn03",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "hellspawn03",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn03",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn04",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "hellspawn04",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn04",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn04",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hellspawn02",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-wildboss-watch-deserter",
+    "Region": "morrowsshadow",
+    "Kind": "WildBoss",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "reaper",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight03",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wraithknight02",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "reaper",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight02",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wraithknight01",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight01",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight03",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-wildboss-lightless-thing",
+    "Region": "morrowsshadow",
+    "Kind": "WildBoss",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "lampsnuffer",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskstalker",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "lampsnuffer",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "gloommender",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskmimic",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskmimic",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskstalker",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "voidsentinel",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskmimic",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "duskmimic",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "voidsentinel",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-defend-glassdelve-lift",
+    "Region": "morrowsshadow",
+    "Kind": "Defend",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "lampsnuffer",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "infernalist03",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "infernalist02",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "infernalist01",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist01",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "infernalist04",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "infernalist01",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight01",
+              "Level": 26,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-defend-sulphur-camp",
+    "Region": "morrowsshadow",
+    "Kind": "Defend",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        },
+        {
+          "X": 3,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "scorpion",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "sandmaw",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede01",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "scorpion",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "scorpion",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede01",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "sandmaw",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "scorpion",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede01",
+              "Level": 28,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "morrowsshadow-defend-miners-shrine",
+    "Region": "morrowsshadow",
+    "Kind": "Defend",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "reaper",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "gloommender",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight02",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "voidsentinel",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "reaper",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wraithknight03",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wraithknight01",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "voidsentinel",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "reaper",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "gloommender",
+              "Level": 30,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

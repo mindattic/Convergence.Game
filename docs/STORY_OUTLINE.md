@@ -94,8 +94,8 @@ today's join stages, provisional until the cast bible (GG-T2209) sets the order.
 | 8 | Halcyon | the Hierarch (`cathedral-03`, `hierarch`), the last battle | the Kiln Captain (`cityruins-03`, `ceramicknight06`); the Herd Boss (`cityruins-05`, `minotaur01`) | the "bellows" under the organ stop breathing for the Choir, and every engine answers at once | (none: the council is whole) |
 
 The Tithe Moors, the Reddenwood and the Lantern Road have new stage-10 ids (`greenvalley-10`, `bloom-10`,
-`lanternroad-10`) whose Guardian battles are authored by the per-region tickets (GG-T2778); until then their Guardian
-classes fight at the stages named in the mid-region column.
+`lanternroad-10`) whose last wave fields the Guardian; the same class is first met at the stage named in the
+mid-region column.
 
 ## 3. The beats, region by region
 

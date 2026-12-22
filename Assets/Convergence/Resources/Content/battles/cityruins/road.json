@@ -1,0 +1,1621 @@
+[
+  {
+    "Id": "cityruins-ambush-night-market-gang",
+    "Region": "cityruins",
+    "Kind": "Ambush",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ganger00",
+              "Level": 36,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger02",
+              "Level": 36,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger06",
+              "Level": 36,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger02",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger00",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger06",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-ambush-kiln-patrol",
+    "Region": "cityruins",
+    "Kind": "Ambush",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ceramicknight00",
+              "Level": 36,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 36,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ceramicknight05",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist01",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-ambush-herd-dockers",
+    "Region": "cityruins",
+    "Kind": "Ambush",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur03",
+              "Level": 38,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 38,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur01",
+              "Level": 38,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-ambush-bulwark-checkpoint",
+    "Region": "cityruins",
+    "Kind": "Ambush",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "heavytrooper01",
+              "Level": 38,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper03",
+              "Level": 38,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper02",
+              "Level": 38,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "heavytrooper04",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-ambush-echo-street",
+    "Region": "cityruins",
+    "Kind": "Ambush",
+    "Tier": 7,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "mockingecho",
+              "Level": 40,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "phantom",
+              "Level": 40,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mannequin",
+              "Level": 40,
+              "X": 2,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mannequin",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mockingecho",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "reaper",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mockingecho",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-hunt-under-street-lurkers",
+    "Region": "cityruins",
+    "Kind": "Hunt",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "pitlurker",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "pitlurker",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "spireburrower",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "spireburrower",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "spireburrower",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "pitlurker",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-hunt-ruin-dead",
+    "Region": "cityruins",
+    "Kind": "Hunt",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "undead00",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead01",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "undead02",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ghost",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead04",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-hunt-gremlin-exchange",
+    "Region": "cityruins",
+    "Kind": "Hunt",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "techgremlin00",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "techgremlin01",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "purpleprototype00",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "purpleprototype02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "purpleprototype04",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "techgremlin01",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-hunt-cold-storage",
+    "Region": "cityruins",
+    "Kind": "Hunt",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        },
+        {
+          "X": 3,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "yeti",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "yeti",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "yeti",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-hunt-spire-roost",
+    "Region": "cityruins",
+    "Kind": "Hunt",
+    "Tier": 7,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "reaper",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "spireshover",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy01",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-guardian-market-stone",
+    "Region": "cityruins",
+    "Kind": "Guardian",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        },
+        {
+          "X": 3,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cyberzombie00",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie01",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mannequin",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mechaarmor02",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie02",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie04",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mechaarmor02",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mechaarmor02",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "spireshover",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "purpleprototype00",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-guardian-templar-vigil",
+    "Region": "cityruins",
+    "Kind": "Guardian",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "templar00",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "templar01",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist01",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "templar03",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "templar00",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist01",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-guardian-processional",
+    "Region": "cityruins",
+    "Kind": "Guardian",
+    "Tier": 7,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ceramicknight03",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist03",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ceramicknight05",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper04",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper01",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ceramicknight06",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ceramicknight00",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper03",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-wildboss-spire-digger",
+    "Region": "cityruins",
+    "Kind": "WildBoss",
+    "Tier": 5,
+    "Stage": {
+      "Rules": [
+        "crackingfloor"
+      ],
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "spireburrower",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "pitlurker",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "spireburrower",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "spireshover",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "spireburrower",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "pitlurker",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "spireburrower",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "spireshover",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "spireshover",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "spireshover",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "spireburrower",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-wildboss-herd-warlord",
+    "Region": "cityruins",
+    "Kind": "WildBoss",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ganger00",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger06",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur03",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur01",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-wildboss-empty-suit",
+    "Region": "cityruins",
+    "Kind": "WildBoss",
+    "Tier": 7,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "mannequin",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mockingecho",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "phantom",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mechaarmor02",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mannequin",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mannequin",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "mechaarmor02",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mechaarmor02",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mannequin",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "mockingecho",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-defend-spire-market",
+    "Region": "cityruins",
+    "Kind": "Defend",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ganger02",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger00",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper02",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "heavytrooper03",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper01",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur03",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger06",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "heavytrooper04",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper02",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur02",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "heavytrooper01",
+              "Level": 36,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-defend-guild-bridge",
+    "Region": "cityruins",
+    "Kind": "Defend",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        },
+        {
+          "X": 3,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cyberzombie03",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie01",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "icemauler",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cyberzombie00",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie02",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "reaper",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "reaper",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "cyberzombie04",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie00",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cyberzombie01",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ghost",
+              "Level": 38,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "cityruins-defend-tithe-dodgers",
+    "Region": "cityruins",
+    "Kind": "Defend",
+    "Tier": 7,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "reaper",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ghost",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "phantom",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ghost",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead04",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead01",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "reaper",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "templar00",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ghost",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ghost",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cultist02",
+              "Level": 40,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

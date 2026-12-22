@@ -3,10 +3,17 @@
   "greenvalley/moors_batch1",
   "greenvalley/animals",
   "bloom/animals",
+  "bloom/road",
   "swamp/animals",
+  "swamp/road",
   "cityruins/animals",
+  "cityruins/road",
   "lanternroad/animals",
+  "lanternroad/road",
   "cave/animals",
+  "cave/road",
   "desert/animals",
-  "morrowsshadow/animals"
+  "desert/road",
+  "morrowsshadow/animals",
+  "morrowsshadow/road"
 ]

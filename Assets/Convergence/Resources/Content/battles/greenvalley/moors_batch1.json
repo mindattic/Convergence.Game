@@ -1402,7 +1402,7 @@
         {
           "Enemies": [
             {
-              "Class": "slime03",
+              "Class": "slime02",
               "Level": 3,
               "X": -1,
               "Y": -1,
@@ -1438,7 +1438,7 @@
         {
           "Enemies": [
             {
-              "Class": "slime03",
+              "Class": "slime02",
               "Level": 5,
               "X": -1,
               "Y": -1,
@@ -3158,7 +3158,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "slime03",
+              "Class": "slime00",
               "Level": 2,
               "X": -1,
               "Y": -1,
@@ -3169,7 +3169,7 @@
         {
           "Enemies": [
             {
-              "Class": "ward_engine",
+              "Class": "treegolem00",
               "Level": 2,
               "X": 2,
               "Y": 1,
@@ -3247,7 +3247,7 @@
         {
           "Enemies": [
             {
-              "Class": "ward_engine",
+              "Class": "treegolem00",
               "Level": 3,
               "X": 3,
               "Y": 1,
@@ -3329,7 +3329,7 @@
         {
           "Enemies": [
             {
-              "Class": "ward_engine",
+              "Class": "treegolem00",
               "Level": 5,
               "X": 2,
               "Y": 1,
@@ -3418,7 +3418,7 @@
         {
           "Enemies": [
             {
-              "Class": "ward_engine",
+              "Class": "treegolem00",
               "Level": 6,
               "X": 3,
               "Y": 1,
@@ -3511,7 +3511,7 @@
         {
           "Enemies": [
             {
-              "Class": "ward_engine",
+              "Class": "treegolem00",
               "Level": 7,
               "X": 2,
               "Y": 1,
@@ -3629,7 +3629,7 @@
         {
           "Enemies": [
             {
-              "Class": "ward_engine",
+              "Class": "treegolem00",
               "Level": 9,
               "X": 3,
               "Y": 1,

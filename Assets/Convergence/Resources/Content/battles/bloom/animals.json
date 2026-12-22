@@ -162,6 +162,13 @@
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
+            },
+            {
+              "Class": "squirrel07",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
             }
           ]
         }
@@ -550,7 +557,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "pheasant00",
+              "Class": "pheasant04",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -629,7 +636,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "hedgehog01",
+              "Class": "hedgehog03",
               "Level": 1,
               "X": -1,
               "Y": -1,

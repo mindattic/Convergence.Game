@@ -288,7 +288,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "grouse00",
+              "Class": "grouse04",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -353,7 +353,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "snowhare00",
+              "Class": "snowhare01",
               "Level": 1,
               "X": -1,
               "Y": -1,

@@ -30,7 +30,7 @@
     "RewardGold": 300, "RewardItem": "hi_potion", "RewardItemCount": 2
   },
   {
-    "Id": "q_hags_hand", "Name": "The Hag's Hand", "Giver": "Alchemist", "Theme": "swamp", "Unlock": "swamp-01", "Requires": "q_antivenom",
+    "Id": "q_hags_hand", "Name": "The Hag's Hand", "Giver": "Alchemist", "Theme": "swamp", "Unlock": "swamp-01",
     "Objective": { "Kind": "Bring", "Id": "mat_hag_claw", "Count": 3 },
     "RewardGold": 400, "RewardItem": "revival_charm"
   },
@@ -90,8 +90,8 @@
     "RewardGold": 300, "RewardItem": "hi_potion", "RewardItemCount": 2
   },
   {
-    "Id": "q_ronin_guard", "Name": "The Guard Stance", "Giver": "Party", "Theme": "lanternroad", "Unlock": "lanternroad-02", "Requires": "q_ronin_level",
-    "Objective": { "Kind": "LearnSkill", "Id": "duelist_guardstance", "Hero": "ronin" },
+    "Id": "q_ronin_guard", "Name": "The Unbroken Stance", "Giver": "Party", "Theme": "lanternroad", "Unlock": "lanternroad-02", "Requires": "q_ronin_level",
+    "Objective": { "Kind": "LearnSkill", "Id": "ronin_unbroken_stance", "Hero": "ronin" },
     "RewardGold": 350, "RewardXpPoints": 1, "RewardTickets": 1
   },
   {

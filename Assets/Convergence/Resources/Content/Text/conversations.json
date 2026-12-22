@@ -2,6 +2,72 @@
   "schema": "gridgame-text/1",
   "kind": "conversation",
   "texts": {
+    "dialogue:bloom_milestones": {
+      "key": "dialogue:bloom_milestones",
+      "id": "conversation-bloom-milestones",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:022561db173d41854f2badb7319f78cf31693f8a37b1a01427894966d46a5106",
+      "about": [
+        "character-commander",
+        "character-merchant",
+        "place-bloom-04"
+      ],
+      "speakers": [
+        "character-merchant",
+        "character-commander"
+      ],
+      "payload": {
+        "title": "Older stones",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "character-merchant",
+            "line": "Hold the wagon. I've scraped the moss off this milestone, and the carving's Road Builder work, nice and square. But look underneath it. That's a Halcyon salvage mark. I've been paid by the pound for those since I was nine.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-commander",
+            "line": "The Road Builders paved this road.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "character-merchant",
+            "line": "They paved over it, partner. Somebody laid it first, and set a stone every so often to say how far. Your waystones. We've been driving down Halcyon's own road with the wrong name on it.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-merchant",
+            "line": "Which brings me to the last three forks. No map, no sign, and you never once slowed down.",
+            "choices": [
+              {
+                "text": "I know the way. I don't know how.",
+                "next": "know"
+              },
+              {
+                "text": "It's this way.",
+                "next": "way"
+              }
+            ]
+          },
+          {
+            "id": "know",
+            "speaker": "character-merchant",
+            "line": "That's the most you've told me since the vault. I'll put it in the tally."
+          },
+          {
+            "id": "way",
+            "speaker": "character-merchant",
+            "line": "See, that's exactly what I mean."
+          }
+        ]
+      }
+    },
     "dialogue:bloom_party_talk": {
       "key": "dialogue:bloom_party_talk",
       "id": "conversation-bloom-party-talk",
@@ -88,6 +154,52 @@
             "id": "f",
             "speaker": "character-commander",
             "line": "They'll believe it from us."
+          }
+        ]
+      }
+    },
+    "dialogue:boss_intro_bloom": {
+      "key": "dialogue:boss_intro_bloom",
+      "id": "conversation-boss-intro-bloom",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fde7547c6eba0d1049ae3135daf6485509febbb98adadd2b18c6b283c7c04023",
+      "about": [
+        "character-commander",
+        "class-templar05",
+        "place-bloom-10"
+      ],
+      "speakers": [
+        "class-templar05",
+        "character-commander"
+      ],
+      "payload": {
+        "title": "The Rooted Templar",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "class-templar05",
+            "line": "The order keeps this house. The order has always kept this house. I sat down to rest a while ago, and the forest was kind about it.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-commander",
+            "line": "There are roots through your armour. What's under the floor?",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "class-templar05",
+            "line": "Something warm. We were told to guard it. Nobody has come to tell us to stop.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-commander",
+            "line": "Then we'll tell you. The big oak answers to fire. Cleanse the roots when they take hold, and keep off the templar's front when that sword goes up."
           }
         ]
       }
@@ -182,6 +294,52 @@
         ]
       }
     },
+    "dialogue:boss_intro_chainwarden": {
+      "key": "dialogue:boss_intro_chainwarden",
+      "id": "conversation-boss-intro-chainwarden",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:48ba79ff2f914706c50e10ed11361dd8cc82ef2a145183c4d3094509b1c718c4",
+      "about": [
+        "character-commander",
+        "class-chainwarden",
+        "place-cave-05"
+      ],
+      "speakers": [
+        "class-chainwarden",
+        "character-commander"
+      ],
+      "payload": {
+        "title": "The Chain Warden",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "class-chainwarden",
+            "line": "Nine winters I've hauled on this chain. It gives a link a year. The Ember's old fires say pull it open and let the sky come home.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-commander",
+            "line": "The chains answer to me now. Put it down.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "class-chainwarden",
+            "line": "Then I'll not pull the arch. I'll pull you.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-commander",
+            "line": "It hauls the anchor in, and whoever's near comes with it. Keep back when it winds up, or stagger it before it heaves. If we get dragged, we pincer from there."
+          }
+        ]
+      }
+    },
     "dialogue:boss_intro_cityruins": {
       "key": "dialogue:boss_intro_cityruins",
       "id": "conversation-boss-intro-cityruins",
@@ -211,6 +369,100 @@
             "id": "b",
             "speaker": "$commander",
             "line": "Then we come at you top to bottom, and keep cracking until the porcelain gives."
+          }
+        ]
+      }
+    },
+    "dialogue:boss_intro_crystalbrute": {
+      "key": "dialogue:boss_intro_crystalbrute",
+      "id": "conversation-boss-intro-crystalbrute",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2b03624386e036969704d01b2416000ace2fd2208a03ecadf56acce52782cd67",
+      "about": [
+        "character-blacksmith",
+        "character-commander",
+        "class-captain",
+        "place-desert-05"
+      ],
+      "speakers": [
+        "class-captain",
+        "character-blacksmith",
+        "character-commander"
+      ],
+      "payload": {
+        "title": "Still collecting",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "class-captain",
+            "line": "There's my wagon. And my smith. Do you know what this glass fetches at Cinderhall? I'm nearly square with the Choir. One more load.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-blacksmith",
+            "line": "It was never going to be one more load.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "class-captain",
+            "line": "Somebody has to keep the count. If it isn't me, it's someone worse. Mind the big one. It doesn't care for company, and it stamps.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-commander",
+            "line": "When that brute lifts its foot, get clear, or be ready to pincer from wherever it drags you. And nobody lets the Captain walk away this time."
+          }
+        ]
+      }
+    },
+    "dialogue:boss_intro_demonlord": {
+      "key": "dialogue:boss_intro_demonlord",
+      "id": "conversation-boss-intro-demonlord",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b0f8211511909530ebeb4fb07c8a6448447906f17c6b8113f26e64195e8dbd8",
+      "about": [
+        "character-commander",
+        "class-demonlord",
+        "place-morrowsshadow-03"
+      ],
+      "speakers": [
+        "class-demonlord",
+        "character-commander"
+      ],
+      "payload": {
+        "title": "The bottom of the delve",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "class-demonlord",
+            "line": "Small. I was small. I remember it. I came down out of the cold, and there was a light in the rock, and I put my mouth to it.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-commander",
+            "line": "You could have stopped.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "class-demonlord",
+            "line": "You drink too. I smell it on you, all that old light. Did you stop?",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-commander",
+            "line": "Stay close to it, everyone, and hit it hard while it's drawing in that fire. A good stagger puts the fire off. Frost will bite."
           }
         ]
       }
@@ -256,6 +508,46 @@
             "id": "d",
             "speaker": "$lead",
             "line": "Side hits glance off that shield. Pincer it top to bottom, or keep cracking it until it breaks."
+          }
+        ]
+      }
+    },
+    "dialogue:boss_intro_drowner": {
+      "key": "dialogue:boss_intro_drowner",
+      "id": "conversation-boss-intro-drowner",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a4d92972d0d189cc66512e5988b12663f9ec035305e0500fd3a2e5eeb9f2542f",
+      "about": [
+        "character-commander",
+        "character-enchantress",
+        "place-swamp-05"
+      ],
+      "speakers": [
+        "character-commander",
+        "character-enchantress"
+      ],
+      "payload": {
+        "title": "The Drowner",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "character-commander",
+            "line": "The water's warm this deep. It shouldn't be.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-enchantress",
+            "line": "There's an engine room under us, and the drowned have been lying against it for the heat. Wouldn't you? Look how swollen they are. What do you suppose happens when one bursts?",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "character-commander",
+            "line": "A flood. Don't be standing next to it. Keep dry, bring lightning, and put the big ones down from as far off as we can."
           }
         ]
       }
@@ -306,6 +598,52 @@
         ]
       }
     },
+    "dialogue:boss_intro_holdwright": {
+      "key": "dialogue:boss_intro_holdwright",
+      "id": "conversation-boss-intro-holdwright",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dd1a8b5fecc2ca11d73dc04636b200bfbc65d1a543f8ec8bbfa221e1a8e3e848",
+      "about": [
+        "character-commander",
+        "class-holdwright",
+        "place-greenvalley-10"
+      ],
+      "speakers": [
+        "class-holdwright",
+        "character-commander"
+      ],
+      "payload": {
+        "title": "The Inner Wall",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "class-holdwright",
+            "line": "Gate's shut. It was shut for my mother and it's shut for you. I don't mind who's lord this week. I mind the wall.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-commander",
+            "line": "We only want to go east.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "class-holdwright",
+            "line": "Everybody only wants something. Come at me along the wall and you'll bounce off it, same as the wind does.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-commander",
+            "line": "Along the wall won't work. Pincer top to bottom, on the side with no planks in front of it."
+          }
+        ]
+      }
+    },
     "dialogue:boss_intro_lanternroad": {
       "key": "dialogue:boss_intro_lanternroad",
       "id": "conversation-boss-intro-lanternroad",
@@ -335,6 +673,52 @@
             "id": "b",
             "speaker": "$commander",
             "line": "Then we cut down its raiders first. With no one left standing beside it, that mask stays down."
+          }
+        ]
+      }
+    },
+    "dialogue:boss_intro_oni_pass": {
+      "key": "dialogue:boss_intro_oni_pass",
+      "id": "conversation-boss-intro-oni-pass",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f65f80af77b2559da6ac53f60b060c9ad4e7418c55824fb786704b269ffeca92",
+      "about": [
+        "character-commander",
+        "class-oni02",
+        "place-lanternroad-10"
+      ],
+      "speakers": [
+        "class-oni02",
+        "character-commander"
+      ],
+      "payload": {
+        "title": "The Oni of the Pass",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "class-oni02",
+            "line": "You again, and the white wagon. You knocked the mask off once. I put it back on. It's a good mask.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-commander",
+            "line": "You're sitting on the shrine steps. Why here?",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "class-oni02",
+            "line": "It's warm here. The lamps never go out. An old oni likes a warm step, and I'll keep it while I have friends to stand on it with me.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-commander",
+            "line": "Then it's the friends first, same as before. When the last of them is down, the mask stays down too."
           }
         ]
       }
@@ -880,7 +1264,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9c937ea59e63f16964db1c5bd8604bb11edcae492430532f2ca32a455a6054db",
+      "hash": "sha256:bc9b8b30c07d0cf285bd0baefc64b28418339efe8d9dd3fecc92a881357f677c",
       "about": [
         "character-blacksmith",
         "place-cave2"
@@ -902,7 +1286,7 @@
           {
             "id": "b",
             "speaker": "character-blacksmith",
-            "line": "Because only Halcyon's Aura opens or closes them, and yours is the last of it. He held his post twelve hundred years for someone to hand them to. Every way this ends runs through you now. I'll forge whatever you need. You choose."
+            "line": "Because only Halcyon's Aura opens or closes them, and yours is the last of it. He held his post ten thousand years for someone to hand them to. Every way this ends runs through you now. I'll forge whatever you need. You choose."
           }
         ]
       }
@@ -989,7 +1373,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b4a0f0442f51b8dd7a90039e023aa09c12d67ac1c5d6d99de0dc2b6b75160826",
+      "hash": "sha256:ccaf846096c2727dc0b1e10c08c15d325498edf5bcef702b5edf2a627da0dee0",
       "about": [
         "character-commander",
         "place-cave"
@@ -1058,7 +1442,7 @@
             "line": "The arches throw their light at the sky.",
             "choices": [
               {
-                "text": "We ran from the tithe at Saltmoss. We're following the beams.",
+                "text": "We took that wagon at Tithe. We're following the beams.",
                 "next": "follow"
               },
               {
@@ -1088,7 +1472,7 @@
           {
             "id": "backer",
             "speaker": "$party_2",
-            "line": "It's no story. The Commander pulled the tithe out of the white wagon at Saltmoss, and the orb woke in their hand. Show them, Commander.",
+            "line": "It's no story. The Commander pulled the tithe out of the white wagon at Tithe, and the orb woke in their hand. Show them, Commander.",
             "next": "orb"
           },
           {
@@ -1137,7 +1521,7 @@
           {
             "id": "sister",
             "speaker": "$recruit",
-            "line": "Saltmoss paid the same tithe as my hold. If somebody's finally asking where it goes, I want to be there for the answer.",
+            "line": "Your people paid the same tithe as my hold. If somebody's finally asking where it goes, I want to be there for the answer.",
             "next": "joined"
           },
           {
@@ -1297,7 +1681,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d864a4af8d9b8babc6b9e80189da8f887de10c1f34560759e93d2fea3116d9cc",
+      "hash": "sha256:7118469ae579ca1ad7823f9788e1ea142585e2308b8cd22ce018dbf87a03259a",
       "about": [
         "character-commander",
         "place-cityruins"
@@ -1396,13 +1780,13 @@
           {
             "id": "backer",
             "speaker": "$party_2",
-            "line": "Because the Commander came out of the Still, and the orbs wake when they're near. We've been mended by worse hands than yours, and we're still walking.",
+            "line": "Because the Commander slept in one of Halcyon's tanks and woke up, and the orbs wake when they're near. We've been mended by worse hands than yours, and we're still walking.",
             "next": "orb"
           },
           {
             "id": "orb",
             "speaker": "$recruit",
-            "line": "Out of the Still. That's why the cold won't leave your skin. And the orb in your hand is glowing like a lantern.",
+            "line": "One of the tanks. That's why the cold won't leave your skin. And the orb in your hand is glowing like a lantern.",
             "next": "ask"
           },
           {
@@ -1497,7 +1881,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:66b0bccaeb9d82e04e0a3a8d8f6b9d3f05887aaeb16faff3cd5c5be3338cb786",
+      "hash": "sha256:0cef8eb99b1d13c69aa7e8001ab2bb7e9f4eb95193054244356e5c96465ed9df",
       "about": [
         "character-commander",
         "class-barbarian",
@@ -1533,7 +1917,7 @@
           {
             "id": "places",
             "speaker": "class-cleric",
-            "line": "Because I've stood closer to worse. I wore that white, Barbarian. Six years at the tables. I don't know if I was ever at Saltmoss. I never learned the places. Only the people.",
+            "line": "Because I've stood closer to worse. I wore that white, Barbarian. Six years at the tables. I don't know if I was ever at Tithe. I never learned the places. Only the people.",
             "choices": [
               {
                 "text": "The Cleric walked away from the tables. That's the side that counts.",
@@ -1548,7 +1932,7 @@
                 "next": "apart"
               },
               {
-                "text": "When the red comes, I shout Saltmoss. Let the Cleric shout it too.",
+                "text": "When the red comes, I shout Tithe. Let the Cleric shout it too.",
                 "next": "word",
                 "tags": [
                   "conditional"
@@ -1577,13 +1961,13 @@
           {
             "id": "word",
             "speaker": "class-barbarian",
-            "line": "Saltmoss, from a healer's mouth. Huh. If you shout it, I'll know it's meant. Nobody shouts that word by accident.",
+            "line": "Tithe, from a healer's mouth. Huh. If you shout it, I'll know it's meant. Nobody shouts that word by accident.",
             "next": "book"
           },
           {
             "id": "book",
             "speaker": "class-cleric",
-            "line": "I keep a book of names. If there's anyone from Saltmoss in it, I'd like you to know who. If there isn't, I'd like to write someone down. You choose who.",
+            "line": "I keep a book of names. If there's anyone from Tithe in it, I'd like you to know who. If there isn't, I'd like to write someone down. You choose who.",
             "choices": [
               {
                 "text": "Look through it together, both of you, by the same lamp.",
@@ -1612,7 +1996,7 @@
           {
             "id": "together",
             "speaker": "class-barbarian",
-            "line": "Same lamp. Go on, then. Read me the names slow. I'm not much for reading, but I'll know a Saltmoss name when I hear one.",
+            "line": "Same lamp. Go on, then. Read me the names slow. I'm not much for reading, but I'll know a Tithe name when I hear one.",
             "next": "close"
           },
           {
@@ -1647,7 +2031,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:22698966e65c02dfdc5f8b79c49ccc02e3fc782d6090c9af70c9301a87576e1c",
+      "hash": "sha256:dd789da82f86549e7379c1fd448e5ddfa7427d75b80685a5c9362d9474e78bb3",
       "about": [
         "character-commander",
         "class-barbarian",
@@ -1698,7 +2082,7 @@
                 "next": "before"
               },
               {
-                "text": "Learn the word. Saltmoss. If the red's up and you need a spot hit, shout that first.",
+                "text": "Learn the word. Tithe. If the red's up and you need a spot hit, shout that first.",
                 "next": "word",
                 "tags": [
                   "conditional"
@@ -1727,7 +2111,7 @@
           {
             "id": "word",
             "speaker": "class-engineer",
-            "line": "Saltmoss, then \"collar\". I'm writing that down. Page forty. You're on page forty now, Barbarian, with the good questions.",
+            "line": "Tithe, then \"collar\". I'm writing that down. Page forty. You're on page forty now, Barbarian, with the good questions.",
             "next": "redline"
           },
           {
@@ -1947,7 +2331,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5a6e1b04f3ae4cd8c8bff0328638ddc013ef449543bf01e3f95fa959811c866c",
+      "hash": "sha256:56ed38be0db051d8df470ed3381c2095131e9ab0bfc4de793fed417184a3c82b",
       "about": [
         "character-commander",
         "class-barbarian",
@@ -2042,7 +2426,7 @@
             "line": "That orb of the Commander's wakes up near dead things. You've been eyeing it. If fire near the Commander can reach a Hollow, could it reach a grey one? Could it reach him?",
             "choices": [
               {
-                "text": "We said we'd try on a Hollow, together. Saltmoss is where we try first.",
+                "text": "We said we'd try on a Hollow, together. Tithe is where we try first.",
                 "next": "saltmoss",
                 "tags": [
                   "conditional"
@@ -2057,7 +2441,7 @@
                 "next": "guess"
               },
               {
-                "text": "Your brother's still alive in Saltmoss. That's a road, and we'll walk it.",
+                "text": "Your brother's still alive in Tithe. That's a road, and we'll walk it.",
                 "next": "road",
                 "tags": [
                   "conditional"
@@ -2068,7 +2452,7 @@
           {
             "id": "saltmoss",
             "speaker": "class-redmage",
-            "line": "Saltmoss first. Then my aunt's kitchen. I'll hold the coal, you hold the door, and the Commander does whatever it is the Commander does. That's a plan, Barbarian. I like a plan.",
+            "line": "Tithe first. Then my aunt's kitchen. I'll hold the coal, you hold the door, and the Commander does whatever it is the Commander does. That's a plan, Barbarian. I like a plan.",
             "next": "close"
           },
           {
@@ -2559,7 +2943,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:af481c8971cd423d9bf192dfa99621eec96088c5afe007c4eec2821ee6d8982d",
+      "hash": "sha256:bb17387d20cb962596feb4b5c9fd86997aa86b1162eeacfc689d59902c7e4f8e",
       "about": [
         "character-commander",
         "class-cleric",
@@ -2589,7 +2973,7 @@
           {
             "id": "morning",
             "speaker": "class-redmage",
-            "line": "Nine years. I did them myself, the winter after the tithe. You wore the white then, Cleric. Were you at the Saltmoss tables that morning? I've always wanted to ask someone who was.",
+            "line": "Nine years. I did them myself, the winter after the tithe. You wore the white then, Cleric. Were you at Tithe's tables that morning? I've always wanted to ask someone who was.",
             "next": "places"
           },
           {
@@ -2598,7 +2982,7 @@
             "line": "I don't know. I sat at a lot of tables and I never learned the places, only the faces. I could tell you what I remember of that winter. It may be nothing. Commander, should I?",
             "choices": [
               {
-                "text": "Tell the Red Mage all of it, even the parts that might be Saltmoss.",
+                "text": "Tell the Red Mage all of it, even the parts that might be Tithe.",
                 "next": "all"
               },
               {
@@ -4506,6 +4890,101 @@
         ]
       }
     },
+    "dialogue:convergence": {
+      "key": "dialogue:convergence",
+      "id": "conversation-convergence",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:381b699eda2be2b54b98c071ec70d4398c6514469ae3e7f15c97f56553f77059",
+      "about": [
+        "character-aetherist",
+        "character-alchemist",
+        "character-blacksmith",
+        "character-commander",
+        "character-enchantress",
+        "character-innkeeper",
+        "character-merchant",
+        "place-cathedral-03"
+      ],
+      "speakers": [
+        "character-commander",
+        "character-merchant",
+        "character-blacksmith",
+        "character-alchemist",
+        "character-aetherist",
+        "character-enchantress",
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "The hour",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "character-commander",
+            "line": "The Choir stops. In the quiet, something under the organ loft turns over and wakes. Then the next one answers, out in the snow, and the next, all the way back to a hilltop on the moors.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-merchant",
+            "line": "Eight. That's the column full, partner. You never did tell us what it adds up to. So we'll each say our piece, and you can stand there looking like you do.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "character-blacksmith",
+            "line": "A wall. I'd keep the forge lit. Somebody always needs a hinge.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-alchemist",
+            "line": "A beacon. I'd keep my notes. I've got every one of you down in them, and somebody ought to know what we were like.",
+            "next": "e"
+          },
+          {
+            "id": "e",
+            "speaker": "character-aetherist",
+            "line": "Taps. Some of what went through them had my mark on it. I'd keep the ledger, so nobody can say it didn't happen.",
+            "next": "f"
+          },
+          {
+            "id": "f",
+            "speaker": "character-enchantress",
+            "line": "A house, lit for a guest. I'd keep the door. Shouldn't somebody be standing at it?",
+            "next": "g"
+          },
+          {
+            "id": "g",
+            "speaker": "character-innkeeper",
+            "line": "I'd keep the table. There's a pot on.",
+            "next": "h"
+          },
+          {
+            "id": "h",
+            "speaker": "character-merchant",
+            "line": "And I'd keep this lot, thank you, and the wagon. Well, partner?",
+            "choices": [
+              {
+                "text": "Supper, then.",
+                "next": "i"
+              },
+              {
+                "text": "We keep the wagon moving.",
+                "next": "i"
+              }
+            ]
+          },
+          {
+            "id": "i",
+            "speaker": "character-commander",
+            "line": "Down in the market every lamp comes up at once. People put down their bowls and look up, and somebody reaches for somebody's hand. Nobody has to be told. It's the hour, and everyone is here."
+          }
+        ]
+      }
+    },
     "dialogue:council_bloom": {
       "key": "dialogue:council_bloom",
       "id": "conversation-council-bloom",
@@ -5893,7 +6372,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0fe6c8dc39252611836f0948a095e67945cde77fbb148f67d50eee0e5584557d",
+      "hash": "sha256:7550f07eb9dffa9cfc6a3c03366d261dab0c428629049fae9c6ca1770677069d",
       "about": [
         "character-commander",
         "class-barbarian",
@@ -5916,7 +6395,7 @@
           {
             "id": "open",
             "speaker": "character-commander",
-            "line": "Night, a day's ride past Saltmoss. The stolen tithe wagon stands in a ring of gorse with its white paint already scraped with mud, and the three who ran with the Commander sit around a fire they are afraid to make any bigger.",
+            "line": "Night, a day's ride past Tithe. The stolen tithe wagon stands in a ring of gorse with its white paint already scraped with mud, and the three who ran with the Commander sit around a fire they are afraid to make any bigger.",
             "next": "first_word"
           },
           {
@@ -5928,10 +6407,10 @@
           {
             "id": "who",
             "speaker": "character-commander",
-            "line": "The orb at the Commander's belt brightens a little in the dark, as it has since the dead lantern in Saltmoss lit again.",
+            "line": "The orb at the Commander's belt brightens a little in the dark, as it has since the dead lantern in the vault lit again.",
             "choices": [
               {
-                "text": "The truth, then. I died in the Still, a long time ago, and woke there this morning.",
+                "text": "The truth, then. I'm from Halcyon. I was put to sleep a long time ago, and you were there when I woke.",
                 "next": "truth"
               },
               {
@@ -5947,7 +6426,7 @@
           {
             "id": "truth",
             "speaker": "$party_2",
-            "line": "Died. In the Still. And walked out. Every child on the moors has a story about that vault, and none of them end with somebody walking out.",
+            "line": "Halcyon. Every child on the moors has a story about that city, and none of them end with somebody walking out.",
             "next": "watch"
           },
           {
@@ -6021,7 +6500,7 @@
           {
             "id": "plan",
             "speaker": "$party_2",
-            "line": "At first light we run hard down the moor road. It's fast, and every hour we stay near Saltmoss is an hour the Captain gets closer.",
+            "line": "At first light we run hard down the moor road. It's fast, and every hour we stay near Tithe is an hour the Captain gets closer.",
             "next": "plan_other"
           },
           {
@@ -6263,7 +6742,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5da32fe97f54a9310e5c4e60e61f9fcf1fd9014d7134bd624d3581fac87b1454",
+      "hash": "sha256:a293b9abd4854aeed09bf3a53bc397901404316b1379dfbb29011cbba37e13b8",
       "about": [
         "character-commander",
         "place-greenvalley-01"
@@ -6280,7 +6759,7 @@
           {
             "id": "meet",
             "speaker": "$recruit",
-            "line": "Easy, I'm not with the Choir. I followed the smoke from Saltmoss. You're the ones who stole their white wagon?",
+            "line": "Easy, I'm not with the Choir. I followed the wheel ruts from Tithe. You're the ones who stole their white wagon?",
             "next": "reply"
           },
           {
@@ -6336,7 +6815,7 @@
                 "next": "cause"
               },
               {
-                "text": "It was the fastest thing in Saltmoss.",
+                "text": "It was the fastest thing on the bridge.",
                 "next": "honest"
               }
             ]
@@ -6362,7 +6841,7 @@
           {
             "id": "backer",
             "speaker": "$party_2",
-            "line": "Show them the orb, Commander. Out here an orb is a dead stone, but near you they wake. We saw it at Saltmoss.",
+            "line": "Show them the orb, Commander. Out here an orb is a dead stone, but near you they wake. We saw it in the vault.",
             "next": "orb"
           },
           {
@@ -6614,7 +7093,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:90c5f9e74f6768f13474f51449f2b070537653804dd14f1e7f53ee678f0c7616",
+      "hash": "sha256:d960c962488d75d9ff45224df2774a6589703d4fe75704fd65644527f4323c7e",
       "about": [
         "character-innkeeper"
       ],
@@ -6629,7 +7108,7 @@
           {
             "id": "a",
             "speaker": "character-innkeeper",
-            "line": "We've come a long way from Saltmoss. Those wrecks out there were people running, too. Can I ask you something?",
+            "line": "We've come a long way from Tithe. Those wrecks out there were people running, too. Can I ask you something?",
             "next": "b"
           },
           {
@@ -7369,7 +7848,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:48c1a63705cc1555f354f102ecbc5d35b54e1ddf847be0abad53116c6129afed",
+      "hash": "sha256:7b2212b9b75eb8be1a957b2a3816dda37a8a8833f1fa72bcc23c11b4381d163b",
       "about": [
         "character-commander"
       ],
@@ -7423,7 +7902,7 @@
             "line": "The orb at the Commander's belt glows a little brighter, as it always does near Halcyon metal.",
             "choices": [
               {
-                "text": "I was a commander of Halcyon. I died in the Still, and it brought me back.",
+                "text": "I was a commander of Halcyon. I was put to sleep the night it fell, and I woke up on the moors.",
                 "next": "truth"
               },
               {
@@ -7439,7 +7918,7 @@
           {
             "id": "truth",
             "speaker": "$hero",
-            "line": "Died. In the Still. And walked out. Everyone in the Underspire has a story about that vault, and none of them end with somebody walking out.",
+            "line": "Halcyon. We live in what's left of it. Everyone in the Underspire has a story about that night, and none of them end with somebody walking out.",
             "next": "tithe"
           },
           {
@@ -7813,6 +8292,72 @@
             "id": "b",
             "speaker": "character-merchant",
             "line": "Fourteen engines, partner. One road left. Whatever you've got planned, it's on this road."
+          }
+        ]
+      }
+    },
+    "dialogue:morrowsshadow_warning": {
+      "key": "dialogue:morrowsshadow_warning",
+      "id": "conversation-morrowsshadow-warning",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aa612bd291caf06700d9138ca731e526d85fd7bf3e8d5e26d999b8f8294e3b40",
+      "about": [
+        "character-commander",
+        "character-enchantress",
+        "place-morrowsshadow-09"
+      ],
+      "speakers": [
+        "character-enchantress",
+        "character-commander"
+      ],
+      "payload": {
+        "title": "The sealed door",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "character-enchantress",
+            "line": "Bring the lamp. There's Halcyon script over this door. Do you want what it says, or what it means?",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-commander",
+            "line": "Both.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "character-enchantress",
+            "line": "It says, \"Do not drink.\" The miners thought it was about the water. But who seals a door this thick over a bad well?",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-enchantress",
+            "line": "There's an engine down there, and it leaks. The Demon Lord was something smaller once. It found the leak, and it drank until it was this. Halcyon knew that could happen. So it buried the engines deep, and it wrote one line, and it told nobody.",
+            "choices": [
+              {
+                "text": "Who else has been drinking?",
+                "next": "who"
+              },
+              {
+                "text": "Then we shut the tap.",
+                "next": "tap"
+              }
+            ]
+          },
+          {
+            "id": "who",
+            "speaker": "character-enchantress",
+            "line": "That's the right question. I don't like how quickly you got to it."
+          },
+          {
+            "id": "tap",
+            "speaker": "character-enchantress",
+            "line": "And if there's another tap, somewhere with a nicer door?"
           }
         ]
       }
@@ -9764,7 +10309,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:93568a04f6480ab7e2ad30608d2a0aa1a889cfe20376ded85a08f64191dad77f",
+      "hash": "sha256:7b316fe6f337d74293ddd734441d3eab65cde34cb25fb215e502d40a345a019a",
       "about": [],
       "speakers": [
         "$with"
@@ -9776,7 +10321,7 @@
           {
             "id": "ask",
             "speaker": "$with",
-            "line": "I watched the Ronin fight. There's a guard stance in that style worth learning. Teach it, and the rest of us will rest easier.",
+            "line": "I watched the Ronin fight. There's a stance in that style that nothing can shake. Teach it, and the rest of us will rest easier.",
             "choices": [
               {
                 "text": "We'll train it.",
@@ -9791,7 +10336,7 @@
           {
             "id": "yes",
             "speaker": "$with",
-            "line": "Good. A blade that guards is worth two that swing."
+            "line": "Good. A blade that can't be moved is worth two that swing."
           },
           {
             "id": "no",
@@ -10614,7 +11159,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9e579a84dbd94491c43a99e8c6c9e180efafe3b98d66ed7ce86b7f0bf62cfcf3",
+      "hash": "sha256:8b310612b6abfe040ca43ac7ffea3689f8707b6979f9be70f4e8e99bd1623e36",
       "about": [
         "character-merchant",
         "place-swamp-02"
@@ -10630,7 +11175,7 @@
           {
             "id": "a",
             "speaker": "character-merchant",
-            "line": "Those Ark hulls are full of fittings nobody has touched in twelve hundred years. Springs, plates, axles that never rust.",
+            "line": "Those Ark hulls are full of fittings nobody has touched since Halcyon fell. Springs, plates, axles that never rust.",
             "next": "b"
           },
           {
@@ -16897,7 +17442,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:281fc431b9ad556e27a4d6a76688de16c8932eb694c4729b9c47c57f73a97875",
+      "hash": "sha256:66a18ae7b9f56d5eb79e8bb237aa1534f9082ea86c3db4ba85a5a9b4177d090f",
       "about": [
         "character-commander"
       ],
@@ -16989,7 +17534,7 @@
           {
             "id": "word",
             "speaker": "$with",
-            "line": "A word. Huh. Then shout \"Saltmoss\". That's where the red started. It'll remind me who it's for.",
+            "line": "A word. Huh. Then shout \"Tithe\". That's where the red started. It'll remind me who it's for.",
             "next": "origin"
           },
           {
@@ -17018,7 +17563,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:96ba21b08cc134122ea4e37f4f8fdb6497bc1e6f3886e2192e3505cf47c424d6",
+      "hash": "sha256:95ca92cab2f9946b4d1f9ce86fabdcdfd24f87b29290a64436106349a0d5f850",
       "about": [
         "character-commander"
       ],
@@ -17072,7 +17617,7 @@
                 "next": "warned"
               },
               {
-                "text": "Is that why the word is Saltmoss?",
+                "text": "Is that why the word is Tithe?",
                 "next": "word",
                 "tags": [
                   "conditional"
@@ -17089,7 +17634,7 @@
           {
             "id": "home",
             "speaker": "$with",
-            "line": "Alive. Sitting by a door in Saltmoss, last I heard. I've never once let myself think \"go back\". You say it like it's a road.",
+            "line": "Alive. Sitting by a door in Tithe, last I heard. I've never once let myself think \"go back\". You say it like it's a road.",
             "next": "where"
           },
           {
@@ -17167,7 +17712,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:feb601a497b4f5006464cacf7fa362b1f944595bd2902120ed00a864c226d478",
+      "hash": "sha256:46f0bb1ffe35ad157577cb39ab00f3c3342adf62a59c976da576b4b326a88a71",
       "about": [
         "character-commander"
       ],
@@ -17214,7 +17759,7 @@
           {
             "id": "word_kept",
             "speaker": "$with",
-            "line": "No. I heard it anyway, in my own head. Saltmoss. Turns out once you know who it's for, you don't need it shouted.",
+            "line": "No. I heard it anyway, in my own head. Tithe. Turns out once you know who it's for, you don't need it shouted.",
             "next": "red"
           },
           {
@@ -18948,7 +19493,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:73980bceb2af96dbd78d3e09ddaf32a3e532f592e0be5230d9849636ee28b422",
+      "hash": "sha256:c245411a20f94391a7ddfdd3f07e1fd194c512df9215db397f81757dd810d87a",
       "about": [
         "character-commander"
       ],
@@ -19013,7 +19558,7 @@
           {
             "id": "news",
             "speaker": "$with",
-            "line": "From a cousin in Saltmoss who can barely spell, so it took a while to read. Sit down.",
+            "line": "From a cousin in Tithe who can barely spell, so it took a while to read. Sit down.",
             "next": "letter"
           },
           {
@@ -19028,7 +19573,7 @@
             "line": "The Red Mage turns the letter over, though the back is blank, and turns it again.",
             "choices": [
               {
-                "text": "We said we'd try together, with the orb. When the road goes back past Saltmoss, we will.",
+                "text": "We said we'd try together, with the orb. When the road goes back past Tithe, we will.",
                 "next": "promised_kept",
                 "tags": [
                   "conditional"
@@ -19094,7 +19639,7 @@
                 "next": "campfire"
               },
               {
-                "text": "Keep carrying it. Take it home to her hearth when we pass Saltmoss.",
+                "text": "Keep carrying it. Take it home to her hearth when we pass Tithe.",
                 "next": "home"
               },
               {

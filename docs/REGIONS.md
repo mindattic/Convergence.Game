@@ -82,7 +82,7 @@ sea; the Grey Isles and the Sunward Kingdoms stay off-map (`08-world.md`).
   forest festivals at Reaping.
 - **Enemies:** tree golems, werewolves, flying monkeys, phantoms and the Rooted Templars of a forest order.
 - **Guardian (stage 10):** the Rooted Templar (`templar05`, from `bloom-03`, which becomes the mid-region boss at
-  stage 7; stage 10 is the region's strongest Templar battle).
+  stage 7; on stage 10 he fights beside the Heartwood Colossus, `heartwoodcolossus`).
 - **Settlement:** Blackwick, the charcoal-burners' market town (after stage 5; *wick* is an old word for a village, black for the charcoal).
 - **Transition:** stages 1-2 still have moor clearings and wolves; stages 8-10 climb, pines replace the red trees and
   the first harpies and stone stairs appear.

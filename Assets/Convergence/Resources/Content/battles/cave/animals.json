@@ -46,7 +46,7 @@
         {
           "Enemies": [
             {
-              "Class": "wildgoat02",
+              "Class": "wildgoat03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -169,7 +169,7 @@
         {
           "Enemies": [
             {
-              "Class": "elk00",
+              "Class": "elk01",
               "Level": 1,
               "X": -1,
               "Y": -1,
