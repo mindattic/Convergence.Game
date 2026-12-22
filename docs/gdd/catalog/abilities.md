@@ -178,7 +178,6 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 14 Physical damage, scales with VIT
 - **Requires:** Strength 3, Agility 2
-- **Other rules:** grounds fliers
 
 #### Earthsplitter `barbarian_earthsplitter`
 
@@ -264,7 +263,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 4 Dark damage x 3 hits, scales with AGI
 - **Requires:** Agility 3, Intelligence 2
-- **Other rules:** grounds fliers, category ninjutsu
+- **Other rules:** category ninjutsu
 
 #### Smoke Veil `shadowstep_smoke_veil`
 
@@ -363,7 +362,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Effect:** 4 Ice damage x 2 hits, scales with AGI
 - **Status:** `wet`
 - **Requires:** Agility 3, Intelligence 2
-- **Other rules:** grounds fliers, category ninjutsu
+- **Other rules:** category ninjutsu
 
 #### Undertow `undertow`
 
@@ -577,7 +576,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 6 Physical damage, scales with SPD
 - **Requires:** Wisdom 2
-- **Other rules:** grounds fliers, pushback 0.5
+- **Other rules:** pushback 0.5
 
 #### Care Package `courier_care_package`
 
@@ -1122,7 +1121,6 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Effect:** 4 Poison damage x 2 hits, scales with SPD
 - **Status:** `poisoned`
 - **Requires:** Speed 2
-- **Other rules:** grounds fliers
 
 #### Antivenom `greenninja_antivenom`
 
@@ -1257,7 +1255,6 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 13 Physical damage x 2 hits, scales with SPD
 - **Requires:** Agility 2
-- **Other rules:** grounds fliers
 
 #### Pinning Shot `pinning_shot`
 
@@ -1305,7 +1302,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 12 Physical damage, scales with SPD
 - **Requires:** Agility 3, Speed 2
-- **Other rules:** grounds fliers, step back 1
+- **Other rules:** step back 1
 
 #### Suppressing Fire `ranged_suppressingfire`
 
@@ -1353,7 +1350,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 6 Physical damage, scales with VIT
 - **Requires:** Strength 3, Agility 2
-- **Other rules:** grounds fliers, pull 3
+- **Other rules:** pull 3
 
 #### Hex Shot `hex_shot`
 
@@ -1525,7 +1522,6 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Effect:** 8 Physical damage, scales with VIT
 - **Status:** `rooted`
 - **Requires:** Vitality 3
-- **Other rules:** grounds fliers
 
 #### Judgment of Warding `aegisguard_judgment_of_warding`
 
@@ -1884,7 +1880,7 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 10 Physical damage, scales with INT
 - **Requires:** Vitality 3
-- **Other rules:** grounds fliers, pull 1
+- **Other rules:** pull 1
 
 ### Night Hunter `nighthunter`
 
@@ -1999,7 +1995,6 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** row, enemy only, pick actor
 - **Effect:** 14 Lightning damage, scales with WIS
 - **Requires:** Intelligence 5
-- **Other rules:** learnable by [`redmage`]
 
 #### Trapline `fieldcaster_trapline`
 
@@ -2344,7 +2339,6 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Effect:** 8 Fire damage, scales with SPD
 - **Status:** `burning`
 - **Requires:** Speed 2
-- **Other rules:** grounds fliers
 
 #### Ember Vault `redninja_ember_vault`
 
@@ -3378,7 +3372,6 @@ Grouped by the hero who owns them, in the order the hero learns them.
 - **Target:** single actor, enemy only, pick actor
 - **Status:** `rooted`
 - **Requires:** Wisdom 3
-- **Other rules:** grounds fliers
 
 #### Den Mother's Guard `primalpack_denmother`
 
@@ -3721,7 +3714,7 @@ Used by foes and by no hero.
 
 > Heals the most wounded ally for 30.
 
-- **Owner:** Swamp Mistress, Gloom Mender
+- **Owner:** Swamp Mistress
 - **Kind:** Spell
 - **Cost:** tier 1, recharge 90 s (from tier), 15% of max Life (from tier), cast time 2
 - **Target:** single actor, ally only, pick actor
@@ -3830,24 +3823,24 @@ Used by foes and by no hero.
 
 ### Siege Shot `charge_siege_shot`
 
-> Charges for 3 s, then fires one round straight down a marked line to the board's edge: a Lightning spell on every hero still on the line. Then it rests a turn. Step off the line, or Stagger it.
+> Charges for 3 s, then fires one round straight down a marked line to the board's edge: a Lightning spell on every hero still on the line. It rests a turn and recovers 2 s. Step off the line, or Stagger it.
 
 - **Owner:** Bulwark Siege Gunner
 - **Kind:** Spell
 - **Cost:** tier 1, recharge 90 s (from tier), 15% of max Life (from tier), cast time 3
 - **Target:** single actor, enemy only, pick actor
 - **Effect:** 4 Lightning damage, scales with INT
-- **Other rules:** rest turns 1, recover seconds 2
+- **Other rules:** recover seconds 2
 
 ### Smite `charge_smite`
 
-> A telegraphed Holy charge on one hero. Then it rests a turn: strike while it does, or Stagger the charge.
+> A telegraphed Smite charge; it rests a turn between charges.
 
 - **Owner:** Templar x6
 - **Kind:** Spell
 - **Cost:** tier 1, recharge 90 s (from tier), 15% of max Life (from tier), cast time 2.5
 - **Target:** single actor, enemy only, pick actor
-- **Other rules:** rest turns 1, recover seconds 0.5
+- **Other rules:** recover seconds 0.5
 
 ### Snuff the Lights `charge_snuff_lights`
 
