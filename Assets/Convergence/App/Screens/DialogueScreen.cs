@@ -90,8 +90,11 @@ namespace Convergence.App
             new DialogueScreen(next, runner.Def, runner.With) { run = runner };
 
         public override string Id => "dialogue";
-        /// <summary>Keeps whatever was playing (the crawl's theme before a beat, camp music for a chat).</summary>
-        public override string Music => null;
+        /// <summary>Keeps whatever was playing (the crawl's theme before a beat, camp music for a chat), except the ending's
+        /// scene, which starts the ending's music (GG-T2725).</summary>
+        public override string Music => def?.Id != Story.EndingSceneId ? null
+            : music ??= App.Playlist.Moment(App.Content.Campaign, MusicPlaylist.Ending);
+        private string music;
         public override bool RebuildOnResize => false; // a rebuild would replay the scene from its first line
 
         /// <summary>Without this, a screen change away from a still-playing dialogue (demo-mode AutoPlay is the
