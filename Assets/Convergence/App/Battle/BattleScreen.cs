@@ -59,7 +59,8 @@ namespace Convergence.App
         /// <summary>The battle's session seam (GG-LAW-13): one local seat over the battle authority. Re-wrapped if the
         /// state is ever replaced, so commands always reach the battle on screen.</summary>
         private LocalSession Session => session != null && session.State == State ? session : (session = new LocalSession(State));
-        public bool Busy => playing || dragging;
+        /// <summary>Also while the battle loads (GG-T3763): the router makes it Current, its state built, some time before it is mounted.</summary>
+        public bool Busy => !built || playing || dragging;
         public int SelectedHeroId { get; private set; } = -1;
         public int TargetingSlot { get; private set; } = -1;
         /// <summary>The picked anchor awaiting Confirm (owner direction 2026-10-11: select, confirm, act).</summary>
@@ -129,8 +130,9 @@ namespace Convergence.App
         /// <summary>Not while a drag is in progress either: a second finger tapping GUARD or a slot mid-drag would
         /// commit that instead and silently drop the drag, leaving the previewed units out of place (GG-T70).
         /// CommitDrag clears <c>dragging</c> before it commits, so the drag's own command still goes through. Nor while
-        /// examining (GG-T1918): no battle time passes until Examine mode closes.</summary>
-        public bool CanCommand() => !playing && !ended && !State.IsOver && !dragging && !Paused && !examining;
+        /// examining (GG-T1918): no battle time passes until Examine mode closes. Nor before Build (GG-T3763): during the stage
+        /// load the state exists but the board and the opening playback don't, so a command (automation's cmd) would resolve unseen.</summary>
+        public bool CanCommand() => built && !playing && !ended && !State.IsOver && !dragging && !Paused && !examining;
 
         /// <summary>Dev/automation helper: add n x 100 points to the party mana bar (cheat — development builds only call this).</summary>
         public void DevGiveAbilityCurrency(int n)
@@ -182,7 +184,7 @@ namespace Convergence.App
         /// beats that hang off a win (the ending, interludes, rescues) can be reached without fighting every wave.</summary>
         public bool DevWin()
         {
-            if (playing || ended || State.IsOver || App.Save == null || !CommitsToSave) return false;
+            if (!built || playing || ended || State.IsOver || App.Save == null || !CommitsToSave) return false; // GG-T3763: not while it loads
             ended = true;
             State.Phase = BattlePhase.Victory;
             var rep = BattleFactory.Commit(App.Content, App.Save, State);
