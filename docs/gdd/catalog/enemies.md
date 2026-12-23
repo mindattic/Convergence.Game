@@ -21,7 +21,7 @@ Foes with phases; each is described under its family.
 | Great Sand Maw `greatsandmaw` | 88 | 2 | Boss |
 | Greymane `greymane` | 88 | 2 | Beast, Humanoid, Boss |
 | Heartwood Colossus `heartwoodcolossus` | 88 | 2 | PlantBased, Mechanical, Boss |
-| Hoarfrost Skelepede `hoarfrostpede` | 53 | 2 | Insect, Undead, Boss, IceAffinity |
+| Hoarfrost Skelepede `hoarfrostpede` | 108 | 2 | Insect, Undead, Boss, IceAffinity |
 | Lich `lich` | 83 | 2 | Undead, Sentient, Caster, Boss |
 | The Captain `moorcaptain` | 88 | 2 | Humanoid, Boss, Sentient |
 | The Hierarch `hierarch` | 88 | 2 | Humanoid, Boss, Caster, Sentient |
@@ -1894,7 +1894,7 @@ A bull-man with goggles pushed down over his eyes, a white jacket with a grey ho
 
 | Foe | Life Lv 1 | STR | VIT | AGI | SPD | INT | WIS | Move | Reach | XP |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Hoarfrost Skelepede `hoarfrostpede` | 53 | 18 +0.85 | 8 +0.9 | 10 +0.5 | 8 +0.5 | 10 +0.55 | 12 +0.7 | 1 | 1 | 40 |
+| Hoarfrost Skelepede `hoarfrostpede` | 108 | 18 +0.85 | 19 +0.9 | 10 +0.5 | 8 +0.5 | 10 +0.55 | 12 +0.7 | 1 | 1 | 40 |
 
 ### Hoarfrost Skelepede `hoarfrostpede`
 

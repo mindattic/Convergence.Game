@@ -2473,5 +2473,5 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 
 ## 2026-12-22: three long stages shortened (GG-T3675)
 
-- **Was:** The Reddenwood IX, The Arkgrave VIII and The Hoarfrost X took 74 to 112 party turns (7 to 11 modelled minutes), and the Hoarfrost Skelepede had 6 segments.
-- **Now:** 46 to 56 turns, with the same XP and gold. The Arkgrave VIII has no Nagas, the Reddenwood IX trades two Rooted Templars for Onis, and the Hoarfrost X ends on the Chain Warden and a 3-segment Skelepede with no escorts. Its Ironbark Golem (GG-T3462) gives its place back to the Anchor Hulk; `cave-06` and `cave-07` keep theirs. Numbers in [BALANCE_TARGETS 4a](BALANCE_TARGETS.md).
+- **Was:** The Reddenwood IX, The Arkgrave VIII and The Hoarfrost X took 67 to 124 party turns (7 to 12 modelled minutes), and the Hoarfrost Skelepede had 6 segments.
+- **Now:** 50 to 52 turns, with the same XP and gold. The Arkgrave VIII has no Nagas, the Reddenwood IX trades two Rooted Templars for Onis, and the Hoarfrost X ends on the Chain Warden and a 3-segment Skelepede with no escorts. Its Ironbark Golem (GG-T3462) gives its place back to the Anchor Hulk; `cave-06` and `cave-07` keep theirs. Numbers in [BALANCE_TARGETS 4a](BALANCE_TARGETS.md).
