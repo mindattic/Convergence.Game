@@ -71,7 +71,7 @@ namespace Convergence.App
                 if (def == null) continue;
                 var u = Progression.Preview(C, h);
                 int hp = h.Hp > 0 ? Math.Min(h.Hp, u.MaxHp) : u.MaxHp; // 0 = full (§15.1)
-                Ui.Card(party, id, def.Name, out var col, "stage-hero-" + id);
+                Ui.Card(party, id, HeroNames.Short(C, S, id), out var col, "stage-hero-" + id);
                 var meta = Ui.El("row", col);
                 meta.style.alignItems = Align.Center;
                 Ui.Margin(Ui.RoleBadge(Ui.RoleOf(h, def), meta), left: Space.S0);

@@ -131,7 +131,7 @@ namespace Convergence.App
         {
             var app = GameApp.I;
             var def = app.Content.TryClass(classId);
-            string name = def?.Name ?? classId;
+            string name = joining ? def?.Name ?? classId : HeroNames.Short(app.Content, app.Save, classId);
             var veil = Ui.El("fill veil col center", app.Overlay);
             veil.name = VeilName;
             veil.pickingMode = PickingMode.Position;

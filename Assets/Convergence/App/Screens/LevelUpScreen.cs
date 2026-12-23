@@ -96,7 +96,7 @@ namespace Convergence.App
             Ui.Margin(info, left: Space.S24);
             info.style.flexShrink = 1;
             info.style.alignItems = Align.FlexStart;
-            Ui.Heading(def.Name, info, "shadow").name = "levelup-name";
+            HeroNameUi.Fit(Ui.Heading(HeroNames.Short(App.Content, App.Save, classId), info, "shadow"), App.Save.Hero(classId)).name = "levelup-name";
             Ui.Margin(Ui.RoleBadge(def.Role, info), bottom: Space.S8);
             levelLabel = Ui.Heading(UiText.Get("common/level", ("n", from)), info, "shadow gold");
             levelLabel.name = "levelup-level";

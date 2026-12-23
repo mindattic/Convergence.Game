@@ -235,7 +235,7 @@ namespace Convergence.Meta
             for (int i = 0; i < job.Batch.Count; i++)
             {
                 var id = job.Batch[i];
-                string name = c.ClassName(id);
+                string name = HeroNames.Short(c, s, id);
                 if (s.Hero(id) != null)
                 {
                     int xp = EchoXp(s.Hero(id));

@@ -43,8 +43,7 @@ namespace Convergence.App
             head.KindIcon(RowKind.Ability, Art.AbilityIcon(plan.Skill));
             Ui.Heading(plan.Skill.Name, head, "grow");
             GlossaryText.Create(plan.Skill.Description ?? "", "kit-text dim", card);
-            string hero = C.ClassName(plan.Hero.ClassId);
-            Ui.Para(plan.Slot >= 0 ? UiText.Get("lesson/first-slot", ("hero", hero), ("slot", plan.Slot + 1)) : UiText.Get("lesson/first", ("hero", hero)), card, "gold");
+            Ui.Para(HeroNames.Say(C, S, plan.Hero.ClassId, hero => plan.Slot >= 0 ? UiText.Get("lesson/first-slot", ("hero", hero), ("slot", plan.Slot + 1)) : UiText.Get("lesson/first", ("hero", hero))), card, "gold");
             var btn = RowIcon.IconButton(UiText.Get("lesson/learn"), RowKind.Confirm, () => Done(Training.Teach(C, S)), "btn--primary", Ui.Actions(card));
             btn.name = CampTips.CraftButton;
         }

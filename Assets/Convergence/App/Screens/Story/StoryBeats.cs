@@ -548,12 +548,11 @@ namespace Convergence.App
             }
             CampTips.MarkSeen(s, Training.TipStation); // this lesson is the training tip
             var screen = new AbilitiesScreen(plan.Hero.ClassId); // GG-T3634: the guided lesson heads the Abilities tab
-            string hero = app.Content.ClassName(plan.Hero.ClassId);
             bool Learned() => app.Save != s || s.Hero(Training.LearnHero)?.Known.Contains(Training.LearnSkill) == true;
             CoachWhenShown(screen, s, () => new CoachLesson
             {
                 Id = SunderLesson, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/sunder/title", ("skill", plan.Skill.Name)),
-                Text = UiText.Get("camp-coach/sunder/text", ("hero", hero), ("skill", plan.Skill.Name)),
+                Text = HeroNames.Say(app.Content, s, plan.Hero.ClassId, hero => UiText.Get("camp-coach/sunder/text", ("hero", hero), ("skill", plan.Skill.Name))),
                 Image = "Tutorial/" + SunderLesson,
                 Steps = new List<CoachStep>
                 {
@@ -626,16 +625,15 @@ namespace Convergence.App
             }
             app.Persist();
             var screen = new ItemsScreen(tome);
-            string hero = c.ClassName(BoltHero);
             string spell = c.TryAbility(BoltSkill)?.Name ?? BoltSkill;
             bool Learned() => app.Save != s || s.Hero(BoltHero)?.Known.Contains(BoltSkill) == true;
             CoachWhenShown(screen, s, () => new CoachLesson
             {
                 Id = BoltLesson, Kicker = UiText.Get("camp-coach/bolt/kicker"), Title = UiText.Get("camp-coach/bolt/title", ("tome", tome.Name)),
-                Text = UiText.Get("camp-coach/bolt/text", ("tome", tome.Name), ("hero", hero), ("spell", spell)),
+                Text = HeroNames.Say(c, s, BoltHero, hero => UiText.Get("camp-coach/bolt/text", ("tome", tome.Name), ("hero", hero), ("spell", spell))),
                 Steps = new List<CoachStep>
                 {
-                    new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero)), Element = () => CampTipOverlay.Find("teach-" + BoltHero), Done = Learned },
+                    new CoachStep { Caption = HeroNames.Say(c, s, BoltHero, hero => UiText.Get("coach/tap-the", ("name", hero))), Element = () => CampTipOverlay.Find("teach-" + BoltHero), Done = Learned },
                 },
                 Finished = _ =>
                 {

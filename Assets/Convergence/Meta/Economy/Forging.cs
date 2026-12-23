@@ -95,8 +95,7 @@ namespace Convergence.Meta
             s.Flags.Add(flag);
             if (hero == null) return made;
             var equipped = Equipment.Equip(c, s, hero, item.Slot, item.Id);
-            string name = c.ClassName(hero.ClassId);
-            return equipped.Ok ? Result.Success(c.Ui(equipsKey, ("made", made.Message), ("name", name))) : made;
+            return equipped.Ok ? Result.Success(HeroNames.Say(c, s, hero.ClassId, name => c.Ui(equipsKey, ("made", made.Message), ("name", name)))) : made;
         }
 
         /// <summary>The starter recipe the Forge's camp tip walks and the Forge preselects, or null once the first forge

@@ -73,7 +73,7 @@ namespace Convergence.App
             var who = Ui.El("col grow", head);
             who.style.flexShrink = 1;
             who.style.minWidth = 0;
-            Ui.Name(C.ClassName(h.ClassId), who);
+            Ui.Name(HeroNames.Short(C, S, h.ClassId), who);
             Ui.Caption(UiText.Get("abtree/caption"), who, "dim").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             Ui.IconButton(RowKind.Close, () => CloseTree(true), head).name = "abtree-close";
 

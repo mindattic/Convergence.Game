@@ -187,7 +187,7 @@ namespace Convergence.Meta
             k.BattlesLeft += term;
             k.Term = term;
             k.Reoffered = false;
-            return Result.Success(c.Ui("result/renews", ("name", c.Class(classId).Name), ("n", term)));
+            return Result.Success(c.Ui("result/renews", ("name", HeroNames.Short(c, s, classId)), ("n", term)));
         }
 
         /// <summary>Keep the merc for the last battle already paid for, then let them go.</summary>
@@ -197,10 +197,11 @@ namespace Convergence.Meta
         {
             var k = Contract(s, classId);
             if (k == null) return Result.Fail(c.Ui("result/no-such-contract"));
+            string name = HeroNames.Short(c, s, classId); // read before the hero, and its own name, leave the roster
             Depart(c, s, k);
             // GG-T2586: the player chose this, so Camp doesn't later announce "their contract is up".
             s.Mercenaries.Departed.RemoveAll(id => IdMatch.Same(id, k.ClassId));
-            return Result.Success(c.Ui("result/parts-ways", ("name", c.Class(classId).Name)));
+            return Result.Success(c.Ui("result/parts-ways", ("name", name)));
         }
 
         /// <summary>Departures not yet announced; announcing clears them.</summary>

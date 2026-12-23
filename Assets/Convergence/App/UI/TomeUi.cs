@@ -77,7 +77,7 @@ namespace Convergence.App
             row.style.flexWrap = Wrap.Wrap;
             foreach (var h in s.Roster.OrderByDescending(x => s.Party.Contains(x.ClassId)).ToList())
             {
-                string id = h.ClassId, name = c.ClassName(id);
+                string id = h.ClassId, name = HeroNames.Short(c, s, id);
                 string why = Tomes.WhyNot(c, s, tome.Id, id);
                 var b = button(id, name, () =>
                 {
@@ -130,7 +130,7 @@ namespace Convergence.App
                 b.style.flexGrow = 1; b.style.flexShrink = 1; b.style.flexBasis = Length.Percent(22); b.style.minWidth = Size.Target;
                 Ui.Pad(b, Space.S8, Space.S8, Space.S8, Space.S8);
                 Ui.Thumb(id, b, Size.Avatar).pickingMode = PickingMode.Ignore;
-                Ui.Caption(name, b).pickingMode = PickingMode.Ignore;
+                HeroNameUi.Fit(Ui.Caption(name, b), s.Hero(id)).pickingMode = PickingMode.Ignore;
                 return b;
             }, (r, name) => DrawTeachCard(box, tome, r.Ok ? name : null));
         }

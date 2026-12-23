@@ -45,6 +45,17 @@ namespace Convergence.App
                 Text = UiText.Get("heroname/tip", ("name", HeroNames.Full(c, s, h.ClassId)), ("began", HeroNames.Began(c, h.ClassId))),
             }, acts: false);
         }
+
+        /// <summary>GG-T3756: a label showing <paramref name="h"/>'s name in a list, card or row. A name the player gave stays on
+        /// one line in the room its neighbours leave, and scrolls past that; a class name keeps the label as it was. In a <paramref name="row"/> it gives way before the
+        /// badges beside it.</summary>
+        public static Label Fit(Label name, HeroSave h, bool row = false)
+        {
+            if (HeroNames.Own(h) == null) return name;
+            Ui.Marquee(name, grow: false).style.maxWidth = Length.Percent(100);
+            if (row) name.style.flexShrink = 100f;
+            return name;
+        }
     }
 
     /// <summary>GG-T3754: type a hero's name and class title, or put both back to the class's own. The title box stays shut, with

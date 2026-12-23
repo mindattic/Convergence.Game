@@ -874,12 +874,11 @@ namespace Convergence.App
             var route = new List<Coord>(m.Path);
             var dest = route[route.Count - 1];
             int id = hero.Id;
-            string name = hero.Name;
             return new List<CoachStep>
             {
                 new CoachStep
                 {
-                    Caption = UiText.Get(hint ?? "tutorial/move-hint", ("hero", name)),
+                    Caption = HeroNames.Say(hero.CustomName, hero.Name, n => UiText.Get(hint ?? "tutorial/move-hint", ("hero", n))),
                     // While the hero is lifted the whole route stays lit, so the held token isn't dimmed.
                     Area = () => dragging && dragHeroId == id ? RouteRect(start, route) : TileRect(start),
                     Path = () => { var pts = new List<Vector2> { TileCenter(start) }; foreach (var c in route) pts.Add(TileCenter(c)); return pts; },
@@ -904,7 +903,7 @@ namespace Convergence.App
             {
                 new CoachStep
                 {
-                    Caption = UiText.Get("coach/lift-cancel", ("hero", hero.Name)),
+                    Caption = HeroNames.Say(hero.CustomName, hero.Name, n => UiText.Get("coach/lift-cancel", ("hero", n))),
                     Area = () => dragging && dragHeroId == id ? board.Root.worldBound : TileRect(start),
                     Done = () => coachCancelDone,
                     Dock = true,
@@ -981,7 +980,7 @@ namespace Convergence.App
             bool Ready() => coachCommitted || (SelectedHeroId == id && BattleEngine.GetSlotStatus(State, id, slot) == SlotStatus.Ready);
             var marks = new List<CoachStep>
             {
-                new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero.Name)), Area = () => UnitRect(id),
+                new CoachStep { Caption = HeroNames.Say(hero.CustomName, hero.Name, n => UiText.Get("coach/tap-the", ("name", n))), Area = () => UnitRect(id),
                     Done = () => coachCommitted || (SelectedHeroId == id && !pressing), Valid = () => State.UnitById(id) is Unit u && u.Alive },
                 // The slot cell maps to the selected hero's bar, so it is only looked up once that hero is selected.
                 new CoachStep { Caption = UiText.Get("coach/tap", ("name", a.Name)), Element = () => SelectedHeroId == id ? SlotCell(slot) : null,

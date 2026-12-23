@@ -34,7 +34,7 @@ namespace Convergence.App
                 bool npc = partner != null && partner.StartsWith(ContentLoader.NpcFlagPrefix);
                 bool townsfolk = partner != null && partner.StartsWith(ContentLoader.TownTalkPrefix); // GG-T2999
                 string who = npc ? DialogueRunner.Npc(partner.Substring(ContentLoader.NpcFlagPrefix.Length))
-                    : townsfolk ? d.Title ?? UiText.Get("settlement/townsfolk") : c.TryClass(partner)?.Name ?? d.Title ?? partner;
+                    : townsfolk ? d.Title ?? UiText.Get("settlement/townsfolk") : c.TryClass(partner) != null ? HeroNames.Short(c, s, partner) : d.Title ?? partner;
                 bool open = !(d.Once && s.SeenDialogues.Contains(d.Id)) && DialogueRunner.All(c, s, d.Conditions);
                 string value = !open ? UiText.Get("settlement/nothing-new") : s.SeenDialogues.Contains(d.Id) ? d.Title ?? UiText.Get("camp/tile/talk") : UiText.Get("settlement/new");
                 var row = Ui.MenuRow(who, value, open ? (Action)(() => App.Router.Push(new DialogueScreen(d, npc || townsfolk ? null : partner, null))) : null, w, null, open);

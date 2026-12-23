@@ -27,7 +27,7 @@ namespace Convergence.App
             int n = h?.TrueWounds ?? 0;
             float scale = TrueWoundRules.Scale(n);
             int baseMax = scale > 0f ? (int)Math.Round(maxHp / scale) : maxHp;
-            string name = (h == null ? null : c?.TryClass(h.ClassId)?.Name) ?? UiText.Get("wound/this-hero");
+            string name = HeroNames.Own(h) ?? (h == null ? null : c?.TryClass(h.ClassId)?.Name) ?? UiText.Get("wound/this-hero");
             string line = n <= 0 ? UiText.Get("wound/none", ("hero", name))
                 : UiText.Get(n == 1 ? "wound/some-one" : "wound/some", ("hero", name), ("n", n), ("hp", maxHp), ("max", baseMax), ("badge", Badge(n)), ("lost", baseMax - maxHp));
             var g = c?.TryTerm(Term);

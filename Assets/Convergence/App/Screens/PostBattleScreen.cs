@@ -171,7 +171,7 @@ namespace Convergence.App
                 string gid = Convergence.Core.Battle.ClutchPlays.GlossaryId(play);
                 string term = c.TryTerm(gid)?.Term;
                 string move = string.IsNullOrEmpty(term) ? play.ToString() : term.StartsWith("Clutch Play: ", System.StringComparison.Ordinal) ? term.Substring(13) : term;
-                var cr = Ui.MenuRow(UiText.Get("results/clutch", ("name", c.Class(cpHero).Name)), UiText.Get("results/clutch-value", ("move", move), ("xp", cpXp)), null, list).WithKindIcon(RowKind.Hero, cpHero);
+                var cr = Ui.MenuRow(UiText.Get("results/clutch", ("name", HeroNames.Short(c, App.Save, cpHero))), UiText.Get("results/clutch-value", ("move", move), ("xp", cpXp)), null, list).WithKindIcon(RowKind.Hero, cpHero);
                 cr.name = "results-clutch-play";
                 cr.Q<Label>("label")?.AddToClassList("gold");
                 Ui.TapTip(cr, gid, acts: false);
@@ -190,7 +190,7 @@ namespace Convergence.App
             {
                 var wh = App.Save.Hero(w);
                 if (wh == null || c.TryClass(w) == null) continue;
-                var wr = Ui.MenuRow(UiText.Get("results/true-wound", ("name", c.Class(w).Name)), UiText.Get("results/true-wound-value", ("badge", TrueWoundUi.Badge(wh.TrueWounds))), null, list).WithKindIcon(RowKind.Hero, w);
+                var wr = Ui.MenuRow(UiText.Get("results/true-wound", ("name", HeroNames.Short(c, App.Save, w))), UiText.Get("results/true-wound-value", ("badge", TrueWoundUi.Badge(wh.TrueWounds))), null, list).WithKindIcon(RowKind.Hero, w);
                 wr.name = "results-true-wound";
                 wr.Q<Label>("label").AddToClassList("bad");
                 TrueWoundUi.Tip(wr, c, wh, Progression.Preview(c, wh).MaxHp);
@@ -288,7 +288,7 @@ namespace Convergence.App
             int i = 0;
             foreach (var hit in report.LastHits)
             {
-                string target = c.TryClass(hit.TargetClass)?.Name ?? UiText.Get("results/your-hero");
+                string target = c.TryClass(hit.TargetClass) != null ? HeroNames.Short(c, App.Save, hit.TargetClass) : UiText.Get("results/your-hero");
                 string with = c.TryAbility(hit.AbilityId)?.Name;
                 string label = hit.BuffId != null ? UiText.Get("results/hit", ("who", c.TryBuff(hit.BuffId)?.Name ?? UiText.Get("results/a-status")), ("target", target))
                     : hit.Trap ? UiText.Get("results/trap-hit", ("target", target))
@@ -638,7 +638,7 @@ namespace Convergence.App
             if (best) BestComboRow(list);
             if (report.TopSupporter != null && report.TopSupporterPoints > 0)
             {
-                string who = c.ClassName(report.TopSupporter);
+                string who = HeroNames.Short(c, App.Save, report.TopSupporter);
                 Ui.MenuRow(UiText.Get("results/top-supporter"), UiText.Get("results/top-supporter-value", ("name", who), ("n", report.TopSupporterPoints)), null, list).WithKindIcon(RowKind.Hero, report.TopSupporter).name = "results-top-supporter";
             }
             // GG-T1828: each hero's combo points, attacking and supporting, most first.
@@ -648,7 +648,7 @@ namespace Convergence.App
                 .OrderByDescending(h => h.atk + h.sup).ThenBy(h => h.id, System.StringComparer.Ordinal);
             foreach (var (id, atk, sup) in heroes)
             {
-                string name = c.ClassName(id);
+                string name = HeroNames.Short(c, App.Save, id);
                 string split = atk > 0 && sup > 0 ? UiText.Get("results/split", ("atk", atk), ("sup", sup)) : sup > 0 ? UiText.Get("results/split-sup", ("sup", sup)) : UiText.Get("results/split-atk", ("atk", atk));
                 Ui.MenuRow(UiText.Get("results/hero-combo", ("name", name)), UiText.Get("results/hero-combo-value", ("n", atk + sup), ("split", split)), null, list).WithKindIcon(RowKind.Hero, id).name = "results-combo-hero";
             }
@@ -686,7 +686,7 @@ namespace Convergence.App
             bool TierUp(BondChange b) => Bonds.Tier(b.After) > Bonds.Tier(b.Before);
             rows = rows.OrderBy(r => TierUp(r.change) ? 0 : 1).ThenByDescending(r => r.change.After - r.change.Before).ToList();
 
-            string Name(string id) => c.ClassName(id);
+            string Name(string id) => HeroNames.Short(c, App.Save, id);
             Ui.Section(UiText.Get("bonds/bonds"), list).name = "results-bonds-head";
             var shown = new List<(VisualElement row, bool tierUp)>();
             foreach (var (ids, b) in rows.Take(BondRowsShown))

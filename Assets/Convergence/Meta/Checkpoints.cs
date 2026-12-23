@@ -140,7 +140,7 @@ namespace Convergence.Meta
                 // GG-T2685 (§34.5.6, §34.7): only a settlement heals true wounds; GG-T2687: the arrival names them
                 var wounds = TrueWoundRules.HealAll(s);
                 woundsHealed = wounds.Sum(w => w.Wounds);
-                healed = TrueWoundRules.HealedLine(c, wounds);
+                healed = TrueWoundRules.HealedLine(c, s, wounds);
                 wellRested = HasInn(c, at) && CampRestService.InnNight(s); // GG-T2771 (§34.5): a night at the settlement Inn leaves the party Well Rested
                 ate = ate || wellRested; // the Inn serves the chosen meal
             }

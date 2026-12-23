@@ -117,23 +117,40 @@ namespace Convergence.Meta
         /// <summary>The hero's own name, else the class name (also for a class the save doesn't hold). Cleaned on the way out
         /// too, so a hand-edited save can't put markup on screen.</summary>
         public static string Short(ContentDb c, SaveData s, string classId) =>
-            Clean(s?.Hero(classId)?.CustomName, MaxName) ?? c.ClassName(classId);
+            Own(s?.Hero(classId)) ?? c.ClassName(classId);
+
+        /// <summary>The name the player gave this hero, cleaned; null when it has none.</summary>
+        public static string Own(HeroSave h) => Clean(h?.CustomName, MaxName);
+
+        /// <summary>Stands in front of a custom name while <see cref="Say(string, string, Func{string, string})"/> fills a sentence.</summary>
+        private const string Mark = "\u0001";
+
+        /// <summary>GG-T3756: a sentence about a hero. Most are written for a class ("the {hero} equips it"), so a hero with a name
+        /// of its own loses the article ("Romina equips it"); without one the sentence is exactly as written.
+        /// <paramref name="line"/> fills the sentence with the name it is given.</summary>
+        public static string Say(ContentDb c, SaveData s, string classId, Func<string, string> line) =>
+            Say(Own(s?.Hero(classId)), c.ClassName(classId), line);
+
+        /// <summary>The same from a name already read, as a battle's unit carries it: <paramref name="own"/> is null when the hero
+        /// has no custom name, and <paramref name="cls"/> is said instead.</summary>
+        public static string Say(string own, string cls, Func<string, string> line) =>
+            own == null ? line(cls) : line(Mark + own)?.Replace("the " + Mark, "").Replace("The " + Mark, "").Replace(Mark, "");
 
         /// <summary>The hero's own class title, cleaned; null when it has none (a tamed monster never has one).</summary>
         public static string Title(HeroSave h) => h == null || h.Domesticated ? null : Clean(h.CustomTitle, MaxTitle);
 
         /// <summary>Has the player given this hero a name or a title?</summary>
-        public static bool IsCustom(HeroSave h) => Title(h) != null || Clean(h?.CustomName, MaxName) != null;
+        public static bool IsCustom(HeroSave h) => Title(h) != null || Own(h) != null;
 
         /// <summary>GG-T3755: the custom name a battle shows, null when the hero has none. Its spaces don't break, so a battle
         /// sentence that wraps (the log, a hint) keeps the name whole.</summary>
-        public static string InBattle(HeroSave h) => Clean(h?.CustomName, MaxName)?.Replace(' ', '\u00A0');
+        public static string InBattle(HeroSave h) => Own(h)?.Replace(' ', '\u00A0');
 
         /// <summary>"Romina, The Cold Blooded Killer"; named but untitled, "Romina, The Alchemist"; neither, the class name.</summary>
         public static string Full(ContentDb c, SaveData s, string classId)
         {
             var h = s?.Hero(classId);
-            return Full(c, classId, Clean(h?.CustomName, MaxName), Title(h));
+            return Full(c, classId, Own(h), Title(h));
         }
 
         /// <summary>The same from a cleaned name and title (either may be null), as a battle's unit carries them.</summary>

@@ -301,9 +301,9 @@ namespace Convergence.App
             if (r.Station == CraftStation.Forge)
                 Ui.Para($"{RulesText.Pct1(Crafting.MasterworkChance(c, s))} chance of a Masterwork result", RowIcon.Line("cur-masterwork", need), "gold");
             if (Forging.IsGuided(s, r) && Forging.SuitedHero(c, s, result) is HeroSave suited)
-                Ui.Para(UiText.Get("vendor/blacksmith/first-forge", ("hero", c.ClassName(suited.ClassId))), need, "gold");
+                Ui.Para(HeroNames.Say(c, s, suited.ClassId, hero => UiText.Get("vendor/blacksmith/first-forge", ("hero", hero))), need, "gold");
             if (Forging.IsGuidedArmor(c, s, r) && Forging.SuitedWearer(c, s, result) is HeroSave wearer)
-                Ui.Para(UiText.Get("vendor/blacksmith/first-armor", ("hero", c.ClassName(wearer.ClassId))), need, "gold");
+                Ui.Para(HeroNames.Say(c, s, wearer.ClassId, hero => UiText.Get("vendor/blacksmith/first-armor", ("hero", hero))), need, "gold");
             string verb = r.Station == CraftStation.Alchemy ? UiText.Get("camp/verb/brew") : r.Station == CraftStation.Enchant ? UiText.Get("camp/verb/enchant") : UiText.Get("camp/verb/craft");
             var btn = RowIcon.IconButton(verb, RowKind.Confirm, () => UpgradeGuard(c, s, r, () =>
             {
@@ -424,7 +424,7 @@ namespace Convergence.App
                 if (cost <= 0) { sound++; continue; } // GG-T1865: full-durability pieces collapse into one row below
                 worn++;
                 bool bad = cost > 0 && Repair.IsUneconomical(p.Item, p.Durability, p.Repairs, p.Mastery);
-                var row = Ui.MenuRow($"{C.Class(p.Hero.ClassId).Name} — {p.Item.Name}  {p.Durability}/{p.Max}", cost > 0 ? Ui.Gold(cost) : "OK",
+                var row = Ui.MenuRow($"{HeroNames.Short(C, S, p.Hero.ClassId)} — {p.Item.Name}  {p.Durability}/{p.Max}", cost > 0 ? Ui.Gold(cost) : "OK",
                     () => Done(Repair.Mend(C, S, piece.Hero, piece.Slot), cue: "camp.repair"),
                     list, null, cost > 0);
                 row.name = p.RowName;

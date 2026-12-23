@@ -328,7 +328,7 @@ namespace Convergence.Meta
                     int dead = -1;
                     for (int i = 0; i < unlocked && i < h.Bar.Count; i++) if (IsDeadSlot(s, h.Bar[i])) { dead = i; break; }
                     if (dead < 0) continue;
-                    if (Abilities.Assign(c, s, h, dead, entry).Ok) log.Add($"{c.ClassName(h.ClassId)} slotted {item.Name} (slot {dead + 1})");
+                    if (Abilities.Assign(c, s, h, dead, entry).Ok) log.Add($"{HeroNames.Short(c, s, h.ClassId)} slotted {item.Name} (slot {dead + 1})");
                     break;
                 }
             }
@@ -361,7 +361,7 @@ namespace Convergence.Meta
                 var h = s.Hero(id);
                 if (h == null) continue;
                 while (h.Bar.Count < Progression.MaxBarSlots) h.Bar.Add(null);
-                string heroName = c.ClassName(h.ClassId);
+                string heroName = HeroNames.Short(c, s, h.ClassId);
                 for (int i = 0; i < unlocked; i++)
                 {
                     bool dead = IsDeadSlot(s, h.Bar[i]);

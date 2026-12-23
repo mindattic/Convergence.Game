@@ -633,7 +633,7 @@ namespace Convergence.App
             if (p.FindPoints > 0) parts.Add(UiText.Get("results/skill-find-value", ("n", p.FindPoints)));
             foreach (var (hero, from, to) in p.LevelUps)
             {
-                parts.Add(UiText.Get("travel/reached-level", ("name", C.ClassName(hero)), ("level", to)));
+                parts.Add(UiText.Get("travel/reached-level", ("name", HeroNames.Short(C, S, hero)), ("level", to)));
                 foreach (var id in Progression.UnlockedBetween(C, C.TryClass(hero), from, to)) parts.Add(UiText.Get("levelup/unlocked", ("name", C.TryAbility(id).Name))); // GG-T3724
             }
             if (p.Request != null) parts.Add(UiText.Get("travel/asks-help"));

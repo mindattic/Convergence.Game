@@ -308,7 +308,7 @@ namespace Convergence.App
             foreach (var id in S.Party)
             {
                 var hero = id;
-                var b = RowIcon.IconButton(C.ClassName(id), RowKind.Hero, () => { selected = it; Done(Camp.Use(C, S, it.Id, hero)); }, "btn--small", row);
+                var b = RowIcon.IconButton(HeroNames.Short(C, S, id), RowKind.Hero, () => { selected = it; Done(Camp.Use(C, S, it.Id, hero)); }, "btn--small", row);
                 var face = b.KindIcon(RowKind.Hero, id); // GG-T750 (§26.7): the hero's own thumbnail, else the Hero emblem
                 face.style.width = face.style.height = Size.IconS; Ui.Margin(face, right: Space.S8);
                 Ui.Shrink(b, grow: true).style.flexBasis = Length.Percent(25);

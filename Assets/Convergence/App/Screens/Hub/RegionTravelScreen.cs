@@ -238,7 +238,7 @@ namespace Convergence.App
             for (int i = System.Math.Max(0, progress); i < model.Majors.Count && next == null; i++)
                 if (model.Majors[i]?.Kind == RoadNodeKind.Settlement) next = model.Majors[i];
             string town = next != null ? SettlementName(next) : null;
-            string who = string.Join(", ", hurt.Select(h => $"{C.ClassName(h.ClassId)} {TrueWoundUi.Badge(h.TrueWounds)}"));
+            string who = string.Join(", ", hurt.Select(h => $"{HeroNames.Short(C, S, h.ClassId)} {TrueWoundUi.Badge(h.TrueWounds)}"));
 
             var flag = new VisualElement { name = "travel-wounds" };
             flag.style.flexDirection = FlexDirection.Row;
@@ -263,7 +263,7 @@ namespace Convergence.App
                     int max = Progression.Preview(C, h).MaxHp;
                     float scale = TrueWoundRules.Scale(h);
                     int baseMax = scale > 0f ? (int)System.Math.Round(max / scale) : max;
-                    return UiText.Get(h.TrueWounds == 1 ? "travel/wound-line-one" : "travel/wound-line", ("name", C.ClassName(h.ClassId)), ("n", h.TrueWounds), ("max", max), ("base", baseMax));
+                    return UiText.Get(h.TrueWounds == 1 ? "travel/wound-line-one" : "travel/wound-line", ("name", HeroNames.Short(C, S, h.ClassId)), ("n", h.TrueWounds), ("max", max), ("base", baseMax));
                 });
                 return Ui.WithLive(C.TryTerm(TrueWoundUi.Term) ?? Road("true-wound"),
                     UiText.Get(town != null ? "travel/wounds-heal" : "travel/wounds-heal-none", ("lines", string.Join(" ", lines)), ("town", town)));

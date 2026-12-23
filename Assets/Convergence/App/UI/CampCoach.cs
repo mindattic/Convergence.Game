@@ -363,21 +363,21 @@ namespace Convergence.App
 
         private static CoachLesson PotionLessonFor(ContentDb c, HeroSave h, int barSlot)
         {
-            string hero = c.ClassName(h.ClassId);
+            string Say(System.Func<string, string> line) => HeroNames.Say(HeroNames.Own(h), c.ClassName(h.ClassId), line);
             string id = h.ClassId;
             bool OnAbilities() => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "abilities";
             bool OnHero() => OnAbilities() && GameApp.I.Router.Current is HeroScreen hs && hs.HeroId == id;
             return new CoachLesson
             {
                 Id = PotionLesson, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/potion/title"),
-                Text = UiText.Get("camp-coach/potion/text", ("hero", hero)),
+                Text = Say(hero => UiText.Get("camp-coach/potion/text", ("hero", hero))),
                 Image = "Tutorial/" + PotionLesson,
                 Steps = new List<CoachStep>
                 {
                     new CoachStep { Caption = UiText.Get("camp-coach/tap-heroes"), Element = () => CampTipOverlay.Find("camp-heroes"),
                         Done = () => GameApp.I.Router.Current is HeroScreen },
                     new CoachStep { Caption = UiText.Get("camp-coach/tap-abilities"), Element = () => CampTipOverlay.Find("tab-abilities"), Done = OnAbilities },
-                    new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero)), Element = () => CampTipOverlay.Find("hero-pick-" + id), Done = OnHero },
+                    new CoachStep { Caption = Say(hero => UiText.Get("coach/tap-the", ("name", hero))), Element = () => CampTipOverlay.Find("hero-pick-" + id), Done = OnHero },
                     new CoachStep { Caption = UiText.Get("camp-coach/tap-slot", ("n", barSlot + 1)), Element = () => OnHero() ? CampTipOverlay.Find("bar-slot-" + barSlot) : null },
                     new CoachStep { Caption = UiText.Get("camp-coach/tap-items"), Element = () => OnHero() ? CampTipOverlay.Find("tab-items") : null },
                     new CoachStep { Caption = UiText.Get("camp-coach/potion/tap-potion"), Element = () => OnHero() ? CampTipOverlay.Find("item-" + PotionId) : null,
@@ -414,21 +414,21 @@ namespace Convergence.App
 
         private static CoachLesson EquipLesson(ContentDb c, SaveData s, HeroSave h, EquipmentSlot slot, ItemDef item)
         {
-            string hero = c.ClassName(h.ClassId);
+            string Say(System.Func<string, string> line) => HeroNames.Say(HeroNames.Own(h), c.ClassName(h.ClassId), line);
             string slotName = ItemUi.SlotName(slot);
             string id = h.ClassId;
             bool OnEquip() => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "equip";
             return new CoachLesson
             {
                 Id = "equip", Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/equip/title"),
-                Text = UiText.Get("camp-coach/equip/text", ("item", item.Name), ("hero", hero), ("slot", slotName)),
+                Text = Say(hero => UiText.Get("camp-coach/equip/text", ("item", item.Name), ("hero", hero), ("slot", slotName))),
                 Image = "Tutorial/equip",
                 Steps = new List<CoachStep>
                 {
                     new CoachStep { Caption = UiText.Get("camp-coach/tap-heroes"), Element = () => CampTipOverlay.Find("camp-heroes"),
                         Done = () => GameApp.I.Router.Current is HeroScreen },
                     new CoachStep { Caption = UiText.Get("camp-coach/tap-equip"), Element = () => CampTipOverlay.Find("tab-equip"), Done = OnEquip },
-                    new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero)), Element = () => CampTipOverlay.Find("hero-pick-" + id),
+                    new CoachStep { Caption = Say(hero => UiText.Get("coach/tap-the", ("name", hero))), Element = () => CampTipOverlay.Find("hero-pick-" + id),
                         Done = () => OnEquip() && GameApp.I.Router.Current is HeroScreen hs && hs.HeroId == id },
                     new CoachStep { Caption = UiText.Get("camp-coach/equip/tap-slot", ("slot", slotName)), Element = () => CampTipOverlay.Find("equip-slot-" + slot) },
                     new CoachStep { Caption = UiText.Get("camp-coach/equip/compare", ("item", item.Name)), Element = () => CampTipOverlay.Find("equip-ok-" + item.Id) },

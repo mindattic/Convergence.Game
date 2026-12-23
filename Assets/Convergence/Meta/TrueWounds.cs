@@ -71,10 +71,10 @@ namespace Convergence.Meta
 
         /// <summary>GG-T2687: the arrival's line naming the wounds a settlement healed ("True wounds healed: Ranger (2),
         /// Cleric."), or null when none were.</summary>
-        public static string HealedLine(ContentDb c, List<(string ClassId, int Wounds)> healed)
+        public static string HealedLine(ContentDb c, SaveData s, List<(string ClassId, int Wounds)> healed)
         {
             if (healed == null || healed.Count == 0) return null;
-            var names = healed.Select(x => (c.ClassName(x.ClassId)) + (x.Wounds > 1 ? $" ({x.Wounds})" : ""));
+            var names = healed.Select(x => HeroNames.Short(c, s, x.ClassId) + (x.Wounds > 1 ? $" ({x.Wounds})" : ""));
             int total = healed.Sum(x => x.Wounds);
             return c.Ui(total == 1 ? "wound/healed-one" : "wound/healed", ("heroes", string.Join(", ", names)));
         }

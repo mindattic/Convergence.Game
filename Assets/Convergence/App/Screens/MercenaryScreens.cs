@@ -35,7 +35,7 @@ namespace Convergence.App
                     var def = C.TryClass(k.ClassId);
                     if (def == null) continue;
                     var top = Row(hired, k.ClassId, null, out var col);
-                    Ui.Name(def.Name, top);
+                    HeroNameUi.Fit(Ui.Name(HeroNames.Short(C, S, k.ClassId), top), S.Hero(k.ClassId), row: true);
                     MercenaryCamp.Tag(S, k.ClassId, top);
                     Ui.Caption(UiText.Get(k.BattlesLeft == 1 ? "merc/left-one" : "merc/left", ("n", k.BattlesLeft), ("rate", Ui.Gold(k.Rate))), col);
                 }
@@ -277,7 +277,7 @@ namespace Convergence.App
             box.style.position = Position.Absolute;
             box.style.left = box.style.right = Fit.Inset + Fit.Edge; box.style.bottom = Space.S64;
             var plate = Ui.El("row", box);
-            Ui.Heading(def.Name, plate, "gold");
+            HeroNameUi.Fit(Ui.Heading(HeroNames.Short(C, S, classId), plate, "gold"), S.Hero(classId), row: true);
             MercenaryCamp.Tag(S, classId, plate);
             var line = Ui.Para("", box);
             line.style.minHeight = Size.Thumb; // the line types out into a box already its height
@@ -297,7 +297,7 @@ namespace Convergence.App
                     Ui.SetEnabled(b, S.Gold >= price);
                 }
             }
-            var finish = RowIcon.IconButton(UiText.Get("merc/finish"), RowKind.Confirm, () => { Mercenaries.FinishContract(S, classId); Answer(Result.Success(UiText.Get("merc/finish-done", ("name", def.Name)))); }, null, choices, confirmTap: false);
+            var finish = RowIcon.IconButton(UiText.Get("merc/finish"), RowKind.Confirm, () => { Mercenaries.FinishContract(S, classId); Answer(Result.Success(UiText.Get("merc/finish-done", ("name", HeroNames.Short(C, S, classId))))); }, null, choices, confirmTap: false);
             finish.name = "merc-finish";
             var part = RowIcon.IconButton(UiText.Get("merc/part"), RowKind.Close, () => Answer(Mercenaries.PartWays(C, S, classId)), null, choices);
             part.name = "merc-part";

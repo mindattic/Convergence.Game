@@ -73,7 +73,7 @@ namespace Convergence.Meta
             if (tip.Station != "blacksmith") return tip;
             var worn = Repair.MostWorn(c, s);
             if (worn == null || worn.Durability >= worn.Max) return tip;
-            string hero = c.ClassName(worn.Hero.ClassId);
+            string hero = HeroNames.Short(c, s, worn.Hero.ClassId);
             int pct = (int)System.Math.Round(worn.Fraction * 100);
             return new CampTip
             {
@@ -124,7 +124,7 @@ namespace Convergence.Meta
         {
             var plan = Forging.First(c, s);
             if (plan == null) return tip;
-            string hero = c.ClassName(plan.Hero.ClassId);
+            string Say(System.Func<string, string> line) => HeroNames.Say(c, s, plan.Hero.ClassId, line);
             string Name(ItemCount i) => c.ItemName(i.Item);
             if (plan.Ready)
             {
@@ -132,7 +132,7 @@ namespace Convergence.Meta
                 return new CampTip
                 {
                     Station = tip.Station, Title = tip.Title, Target = CraftButton,
-                    Text = c.Ui("camptip/blacksmith-forge/ready", ("loot", loot), ("weapon", plan.Weapon.Name), ("hero", hero)),
+                    Text = Say(hero => c.Ui("camptip/blacksmith-forge/ready", ("loot", loot), ("weapon", plan.Weapon.Name), ("hero", hero))),
                 };
             }
             string missing = And(c, plan.Recipe.Inputs.Where(i => s.Count(i.Item) < i.Count)
@@ -140,7 +140,7 @@ namespace Convergence.Meta
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title, Target = RecipeRowPrefix + plan.Recipe.Id,
-                Text = c.Ui("camptip/blacksmith-forge/short", ("weapon", plan.Weapon.Name), ("hero", hero), ("missing", missing)),
+                Text = Say(hero => c.Ui("camptip/blacksmith-forge/short", ("weapon", plan.Weapon.Name), ("hero", hero), ("missing", missing))),
             };
         }
 
@@ -152,7 +152,7 @@ namespace Convergence.Meta
         {
             var plan = Forging.FirstArmor(c, s);
             if (plan == null) return tip;
-            string hero = c.ClassName(plan.Hero.ClassId);
+            string Say(System.Func<string, string> line) => HeroNames.Say(c, s, plan.Hero.ClassId, line);
             string set = c.TryArmorSetOf(plan.Weapon.Id)?.Name;
             string piece = set != null && !plan.Weapon.Name.StartsWith(set) ? c.Ui("camptip/piece-of-set", ("piece", plan.Weapon.Name), ("set", set)) : plan.Weapon.Name;
             string Name(ItemCount i) => c.ItemName(i.Item);
@@ -162,7 +162,7 @@ namespace Convergence.Meta
                 return new CampTip
                 {
                     Station = tip.Station, Title = tip.Title, Target = CraftButton,
-                    Text = c.Ui("camptip/blacksmith-armor/ready", ("loot", loot), ("piece", piece), ("hero", hero)),
+                    Text = Say(hero => c.Ui("camptip/blacksmith-armor/ready", ("loot", loot), ("piece", piece), ("hero", hero))),
                 };
             }
             var short1 = plan.Recipe.Inputs.Where(i => s.Count(i.Item) < i.Count)
@@ -171,7 +171,7 @@ namespace Convergence.Meta
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title, Target = RecipeRowPrefix + plan.Recipe.Id,
-                Text = c.Ui("camptip/blacksmith-armor/short", ("piece", piece), ("hero", hero), ("missing", And(c, short1))),
+                Text = Say(hero => c.Ui("camptip/blacksmith-armor/short", ("piece", piece), ("hero", hero), ("missing", And(c, short1)))),
             };
         }
 
@@ -182,7 +182,7 @@ namespace Convergence.Meta
         {
             var plan = ArmorEnchanting.First(c, s);
             if (plan == null) return tip;
-            string hero = c.ClassName(plan.Target.Hero.ClassId);
+            string Say(System.Func<string, string> line) => HeroNames.Say(c, s, plan.Target.Hero.ClassId, line);
             string passive = c.TryAbility(plan.Enchant.Passive)?.Name ?? plan.Enchant.Name;
             string Name(ItemCount i) => c.ItemName(i.Item);
             if (plan.Ready)
@@ -191,7 +191,7 @@ namespace Convergence.Meta
                 return new CampTip
                 {
                     Station = tip.Station, Title = tip.Title, Target = CraftButton,
-                    Text = c.Ui("camptip/enchantress/ready", ("loot", loot), ("enchant", plan.Enchant.Name), ("hero", hero), ("item", plan.Target.Item.Name), ("passive", passive)),
+                    Text = Say(hero => c.Ui("camptip/enchantress/ready", ("loot", loot), ("enchant", plan.Enchant.Name), ("hero", hero), ("item", plan.Target.Item.Name), ("passive", passive))),
                 };
             }
             string missing = And(c, plan.Enchant.Inputs.Where(i => s.Count(i.Item) < i.Count)
@@ -199,7 +199,7 @@ namespace Convergence.Meta
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title, Target = ArmorEnchanting.EnchantRowPrefix + plan.Enchant.Id,
-                Text = c.Ui("camptip/enchantress/short", ("enchant", plan.Enchant.Name), ("hero", hero), ("item", plan.Target.Item.Name), ("passive", passive), ("missing", missing)),
+                Text = Say(hero => c.Ui("camptip/enchantress/short", ("enchant", plan.Enchant.Name), ("hero", hero), ("item", plan.Target.Item.Name), ("passive", passive), ("missing", missing))),
             };
         }
 
@@ -210,11 +210,11 @@ namespace Convergence.Meta
         {
             var plan = Training.First(c, s);
             if (plan == null) return tip;
-            string hero = c.ClassName(plan.Hero.ClassId);
+            string Say(System.Func<string, string> line) => HeroNames.Say(c, s, plan.Hero.ClassId, line);
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title, Target = CraftButton,
-                Text = c.Ui(plan.Slot >= 0 ? "camptip/abilities-learn/first-slot" : "camptip/abilities-learn/first", ("hero", hero), ("skill", plan.Skill.Name), ("slot", plan.Slot + 1)),
+                Text = Say(hero => c.Ui(plan.Slot >= 0 ? "camptip/abilities-learn/first-slot" : "camptip/abilities-learn/first", ("hero", hero), ("skill", plan.Skill.Name), ("slot", plan.Slot + 1))),
             };
         }
 

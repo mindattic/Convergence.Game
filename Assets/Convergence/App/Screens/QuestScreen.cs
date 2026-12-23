@@ -71,7 +71,7 @@ namespace Convergence.App
             else
             {
                 Ui.Para(q.Summary, col);
-                Ui.Para(st == QuestState.Done ? Quests.Describe(C, q) : $"{Quests.Describe(C, q)}  {Quests.Progress(S, q)}/{Quests.Goal(q)}", col, st == QuestState.Ready ? "good" : "gold");
+                Ui.Para(st == QuestState.Done ? Quests.Describe(C, q, S) : $"{Quests.Describe(C, q, S)}  {Quests.Progress(S, q)}/{Quests.Goal(q)}", col, st == QuestState.Ready ? "good" : "gold");
                 Ui.Para(UiText.Get("quests/reward", ("reward", Quests.RewardText(C, q))), col, "dim");
                 if (st == QuestState.Ready && TravelRules.OnTheRoad(S)) Ui.Para(UiText.Get("quests/at-camp"), col, "good").name = "quest-turnin-at-" + q.Id;
             }

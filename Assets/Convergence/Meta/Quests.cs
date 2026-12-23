@@ -267,8 +267,9 @@ namespace Convergence.Meta
             return Result.Success(paid.Count > 0 ? c.Ui("result/quest-complete-paid", ("name", q.Name), ("paid", string.Join(" + ", paid))) : c.Ui("result/quest-complete", ("name", q.Name)));
         }
 
-        /// <summary>The objective in one line ("Defeat 6× Wolf", "Clear &lt;stage&gt; with 3 heroes or fewer").</summary>
-        public static string Describe(ContentDb c, QuestDef q)
+        /// <summary>The objective in one line ("Defeat 6× Wolf", "Clear &lt;stage&gt; with 3 heroes or fewer"). With <paramref name="s"/>, a hero of
+        /// the save goes by its own name (GG-T3756).</summary>
+        public static string Describe(ContentDb c, QuestDef q, SaveData s = null)
         {
             var o = q.Objective;
             switch (o.Kind)
@@ -283,8 +284,8 @@ namespace Convergence.Meta
                     return c.Ui("quest/defeat-kin", ("n", Goal(q)), ("foe", name));
                 }
                 case QuestObjectiveKind.Recruit: return c.Ui("quest/recruit", ("hero", c.ClassName(o.Id)));
-                case QuestObjectiveKind.ReachLevel: return c.Ui("quest/reach-level", ("hero", HeroName(c, o.Hero)), ("level", Goal(q)));
-                case QuestObjectiveKind.LearnSkill: return c.Ui("quest/learn", ("hero", HeroName(c, o.Hero)), ("skill", c.TryAbility(o.Id)?.Name ?? o.Id));
+                case QuestObjectiveKind.ReachLevel: return c.Ui("quest/reach-level", ("hero", HeroName(c, s, o.Hero)), ("level", Goal(q)));
+                case QuestObjectiveKind.LearnSkill: return c.Ui("quest/learn", ("hero", HeroName(c, s, o.Hero)), ("skill", c.TryAbility(o.Id)?.Name ?? o.Id));
                 case QuestObjectiveKind.PayGold: return c.Ui("quest/pay", ("n", Goal(q)));
                 default:
                 {
@@ -310,7 +311,7 @@ namespace Convergence.Meta
             return string.Join(" + ", parts);
         }
 
-        private static string HeroName(ContentDb c, string hero) => hero == null ? c.Ui("quest/any-hero") : c.ClassName(hero);
+        private static string HeroName(ContentDb c, SaveData s, string hero) => hero == null ? c.Ui("quest/any-hero") : HeroNames.Short(c, s, hero);
 
         /// <summary>The chain a quest belongs to (GG-T434), or null for a lone quest: "Part 2 of 3: Iron for the Forge
         /// (done) › Plate from the Wrecks › Quenched in Frost". A step not offered yet shows as "?".</summary>

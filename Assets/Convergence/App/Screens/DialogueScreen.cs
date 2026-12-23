@@ -365,6 +365,11 @@ namespace Convergence.App
             Ui.PortraitThumb(s.Tile, portrait, true, thumbOnly: true);
             s.Emblem.style.display = portrait == null && s.HasTile ? DisplayStyle.Flex : DisplayStyle.None;
             s.NameLabel.text = name ?? "";
+            // GG-T3756: a name the player gave stays on one line in half the box (the other speaker's plate has the rest) and scrolls past that.
+            bool own = name != null && App.Save.Roster.Exists(h => HeroNames.Own(h) == name);
+            s.NameLabel.style.whiteSpace = own ? WhiteSpace.NoWrap : (StyleEnum<WhiteSpace>)StyleKeyword.Null;
+            s.NameLabel.style.maxWidth = own ? Length.Percent(100) : (StyleLength)StyleKeyword.Null;
+            s.Plate.style.maxWidth = own ? Length.Percent(48) : (StyleLength)StyleKeyword.Null;
             s.Plate.style.display = string.IsNullOrEmpty(name) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
@@ -565,7 +570,7 @@ namespace Convergence.App
         /// the text and sound and drops the slide and pop. <paramref name="order"/> staggers chips from one choice.</summary>
         private void ShowBond(DialogueRunner.BondChange b, int order)
         {
-            string Name(string id) => App.Content.ClassName(id);
+            string Name(string id) => HeroNames.Short(App.Content, App.Save, id);
             var chip = Ui.El("kit-chip dlg-bond" + (b.TierUp ? " dlg-bond--tier" : ""), bondChips);
             chip.name = "dlg-bond-" + (b.B == null ? b.A : b.A + "-" + b.B);
             chip.pickingMode = PickingMode.Ignore;
@@ -654,7 +659,7 @@ namespace Convergence.App
                 bool npc = who.StartsWith(ContentLoader.NpcFlagPrefix);
                 string npcId = npc ? who.Substring(ContentLoader.NpcFlagPrefix.Length) : null;
                 var topic = DialogueRunner.TalkTopic(C, S, who);
-                string name = npc ? DialogueRunner.Npc(npcId) : C.ClassName(who);
+                string name = npc ? DialogueRunner.Npc(npcId) : HeroNames.Short(C, S, who);
                 var own = npc ? new List<BondScene>() : TalkPartnerScreen.ScenesOf(scenes, who);
                 int fresh = (topic != null && !S.SeenDialogues.Contains(topic.Id) ? 1 : 0) + own.Count(b => b.Unlocked);
                 string value = fresh > 1 ? UiText.Get("talk/fresh", ("n", fresh)) : fresh == 1 ? UiText.Get("talk/new")

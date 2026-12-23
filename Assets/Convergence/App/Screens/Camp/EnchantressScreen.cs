@@ -80,7 +80,7 @@ namespace Convergence.App
             if (sheetOpen) EnchantSheet();
         }
 
-        private string HeroName(ArmorEnchanting.Target t) => C.ClassName(t.Hero.ClassId);
+        private string HeroName(ArmorEnchanting.Target t) => HeroNames.Short(C, S, t.Hero.ClassId);
 
         private void OpenSheet(ArmorEnchanting.Target target)
         {
@@ -214,8 +214,8 @@ namespace Convergence.App
             if (!ArmorEnchanting.IsUnlocked(S, enchant))
                 Ui.Para(UiText.Get("vendor/requires-rank", ("rank", StationProgress.TierName(enchant.Tier)), ("station", StationProgress.Id(StationKind.Alchemist)), ("level", StationProgress.LevelName(S, StationKind.Alchemist))), RowIcon.Line("chrome-locked", detail), "bad");
             var old = C.TryArmorEnchant(piece.Piece.Enchant);
-            if (old == enchant) Ui.Para(UiText.Get("vendor/enchantress/already", ("hero", HeroName(piece)), ("item", piece.Item.Name), ("enchant", enchant.Name)), detail, "dim");
-            else Ui.Para(UiText.Get("vendor/enchantress/into", ("hero", HeroName(piece)), ("item", piece.Item.Name)) + (old != null ? " " + UiText.Get("vendor/enchantress/replaces", ("name", old.Name)) : ""), detail, "gold");
+            if (old == enchant) Ui.Para(HeroNames.Say(C, S, piece.Hero.ClassId, hero => UiText.Get("vendor/enchantress/already", ("hero", hero), ("item", piece.Item.Name), ("enchant", enchant.Name))), detail, "dim");
+            else Ui.Para(HeroNames.Say(C, S, piece.Hero.ClassId, hero => UiText.Get("vendor/enchantress/into", ("hero", hero), ("item", piece.Item.Name))) + (old != null ? " " + UiText.Get("vendor/enchantress/replaces", ("name", old.Name)) : ""), detail, "gold");
         }
     }
 }

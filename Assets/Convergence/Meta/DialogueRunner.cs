@@ -142,14 +142,15 @@ namespace Convergence.Meta
             Bonds.PairKey(a, b) is string key ? $"{ContentLoader.PairSceneFlagPrefix}{dialogueId}:{key}" : null;
 
         /// <summary>A speaker's display name and portrait id, with "$lead"/"$with"/"$party_N"/"$trusted" bound to this
-        /// save's heroes and "$commander" to the <see cref="Commander"/> (GG-T2189: no portrait, ever).</summary>
+        /// save's heroes and "$commander" to the <see cref="Commander"/> (GG-T2189: no portrait, ever). GG-T3756: a hero the player
+        /// named speaks under that name, over an authored one; its portrait stays.</summary>
         public (string name, string portrait) Resolve(DialogueSpeaker sp)
         {
             if (sp == null) return ("", null);
             if (sp.Class == Commander.Token) return (sp.Name ?? Commander.Name(s), null);
             string cls = sp.Class == "$lead" ? s.Party.FirstOrDefault() : Who(sp.Class);
             var def = c.TryClass(cls);
-            return (sp.Name ?? def?.Name ?? sp.Id, sp.Portrait ?? def?.Id);
+            return (HeroNames.Own(s.Hero(def?.Id)) ?? sp.Name ?? def?.Name ?? sp.Id, sp.Portrait ?? def?.Id);
         }
 
         /// <summary>The hero a bond effect or condition names: "$with", "$recruit", "$hero", "$party_N" and "$trusted" bound
@@ -399,7 +400,7 @@ namespace Convergence.Meta
             string heroId = e.Id == null || e.Id == "$with" ? with : e.Id;
             var h = heroId == null ? null : s.Hero(heroId);
             if (h == null) return null;
-            string name = c.ClassName(heroId);
+            string name = HeroNames.Short(c, s, heroId);
             if (!s.Flags.Add(XpFlag(dialogueId, heroId))) return $"{name}'s XP was already earned";
             int n = Convergence.Core.Rules.Formulas.XpForPoints(Progression.Level(h), Math.Max(1, e.Amount));
             BalanceLog.GrantXp(c, s, h, n, n, "dialogue", dialogueId);
@@ -419,14 +420,15 @@ namespace Convergence.Meta
         {
             change = null;
             if (e == null || e.Amount == 0) return null;
-            string Name(string id) => c.ClassName(id);
+            string The(string id) => HeroNames.Own(s.Hero(id)) ?? "the " + c.ClassName(id);
+            string Opens(string id) => HeroNames.Own(s.Hero(id)) ?? "The " + c.ClassName(id);
             if (e.Type == DialogueEffectType.AddTrust)
             {
                 if (!Bonds.HasTrust(s, a) || !Bonds.PayChoiceOnce(s, dialogueId ?? "-", $"{place ?? "-"}:trust:{Bonds.Key(a)}")) return null;
                 int before = Bonds.Trust(s, a), after = Bonds.AddTrust(s, a, Bonds.ClampChoice(e.Amount)), moved = after - before;
                 if (moved == 0) return null;
                 change = new BondChange { A = a, Moved = moved, Value = after, TierBefore = Bonds.Tier(before), TierAfter = Bonds.Tier(after) };
-                return $"The {Name(a)}'s Trust {moved:+0;-0}";
+                return $"{Opens(a)}'s Trust {moved:+0;-0}";
             }
             if (e.Type == DialogueEffectType.AddCohesion)
             {
@@ -436,7 +438,7 @@ namespace Convergence.Meta
                 int before = Bonds.Cohesion(s, a, b), after = Bonds.AddCohesion(s, a, b, Bonds.ClampChoice(e.Amount)), moved = after - before;
                 if (moved == 0) return null;
                 change = new BondChange { A = a, B = b, Moved = moved, Value = after, TierBefore = Bonds.Tier(before), TierAfter = Bonds.Tier(after) };
-                return $"The {Name(a)} and the {Name(b)}: cohesion {moved:+0;-0}";
+                return $"{Opens(a)} and {The(b)}: cohesion {moved:+0;-0}";
             }
             return null;
         }

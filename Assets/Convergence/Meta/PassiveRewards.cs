@@ -116,7 +116,7 @@ namespace Convergence.Meta
             h.Known.Add(a.Id);
             Codex.Unlock(s, CodexKinds.Ability, a.Id); // GG-T929
             PassiveLoadout.OnLearned(c, h, a.Id);
-            string hero = c.ClassName(heroId);
+            string hero = HeroNames.Short(c, s, heroId);
             bool on = !RewardCatalog.Teachable(a) || PassiveLoadout.IsActive(c, h, a.Id);
             return Result.Success(c.Ui(on ? "result/hero-learned" : "result/hero-learned-off", ("hero", hero), ("name", a.Name)));
         }

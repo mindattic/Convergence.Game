@@ -117,7 +117,7 @@ namespace Convergence.Meta
             StationProgress.Gain(s, StationKind.Alchemist, Crafting.CraftXp);
             s.Flags.Add(FirstEnchantFlag);
             string passive = c.TryAbility(e.Passive)?.Name ?? e.Name;
-            string hero = c.ClassName(h.ClassId);
+            string hero = HeroNames.Short(c, s, h.ClassId);
             return Result.Success(replaced != null
                 ? c.Ui("result/enchanted-replacing", ("hero", hero), ("item", item.Name), ("passive", passive), ("old", replaced))
                 : c.Ui("result/enchanted", ("hero", hero), ("item", item.Name), ("passive", passive)));

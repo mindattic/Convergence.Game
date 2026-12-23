@@ -56,7 +56,7 @@ namespace Convergence.App
                 col.style.flexGrow = 1; col.style.flexBasis = 0; col.style.minWidth = 0;
                 col.style.alignItems = Align.Center;
                 Ui.Thumb(id, col, Kit.Avatar);
-                var name = Ui.Marquee(Ui.Caption(c.ClassName(id), col), grow: false);
+                var name = Ui.Marquee(Ui.Caption(HeroNames.Short(c, s, id), col), grow: false);
                 name.style.unityTextAlign = TextAnchor.MiddleCenter;
                 Ui.Caption(UiText.Get("bonds/tier", ("n", Bonds.Tier(value))), col, Bonds.Tier(value) > 0 ? "gold" : "dim");
             }
@@ -102,8 +102,9 @@ namespace Convergence.App
             Ui.Section(UiText.Get("bonds/cohesion"), parent).name = "party-cohesion";
             foreach (var (a, b, tier) in pairs)
             {
-                var line = Ui.Caption(UiText.Get("bonds/pair", ("a", c.ClassName(a)), ("b", c.ClassName(b)), ("tier", tier), ("max", BondsConfig.MaxTier)),
+                var line = Ui.Caption(UiText.Get("bonds/pair", ("a", HeroNames.Short(c, s, a)), ("b", HeroNames.Short(c, s, b)), ("tier", tier), ("max", BondsConfig.MaxTier)),
                     parent, tier >= BondsConfig.DuoTier ? "gold" : "good");
+                HeroNameUi.Fit(HeroNameUi.Fit(line, s.Hero(a)), s.Hero(b));
                 line.name = "party-pair-" + Bonds.PairKey(a, b);
             }
         }

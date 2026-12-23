@@ -192,7 +192,7 @@ namespace Convergence.Meta
             upgrade = false;
             if (i == null || i.Type != ItemType.Equipment) return null;
             var fits = GearFit(c, s, i);
-            string Names(IEnumerable<(HeroSave hero, bool upgrade)> xs) => string.Join(", ", xs.Select(x => c.ClassName(x.hero.ClassId)));
+            string Names(IEnumerable<(HeroSave hero, bool upgrade)> xs) => string.Join(", ", xs.Select(x => HeroNames.Short(c, s, x.hero.ClassId)));
             if (fits.Count == 0) return c.Ui("shop/fit/nobody");
             var ups = fits.Where(x => x.upgrade).ToList();
             var rest = fits.Where(x => !x.upgrade).ToList();

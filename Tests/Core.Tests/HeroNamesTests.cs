@@ -198,6 +198,35 @@ namespace Convergence.Tests
             }
         }
 
+        /// <summary>GG-T3756: a named hero speaks under its own name, whatever the scene calls it; the art stays the class's.</summary>
+        [Test]
+        public void A_renamed_hero_speaks_under_its_name_with_its_class_portrait()
+        {
+            var s = NewSave();
+            var def = new DialogueDef { Id = "names-test", Speakers = new List<DialogueSpeaker>(), Nodes = new List<DialogueNode>() };
+            var run = new DialogueRunner(Real, s, def);
+            var plain = new DialogueSpeaker { Id = "a", Class = Id };
+            var authored = new DialogueSpeaker { Id = "a", Class = Id, Name = "The Old Hand" };
+            Assert.That(run.Resolve(plain), Is.EqualTo((Real.ClassName(Id), Real.Class(Id).Id)), "no custom name: the class");
+            Assert.That(run.Resolve(authored).name, Is.EqualTo("The Old Hand"));
+
+            HeroNames.SetName(Real, s, Id, "Romina");
+            Assert.That(run.Resolve(plain), Is.EqualTo(("Romina", Real.Class(Id).Id)));
+            Assert.That(run.Resolve(authored), Is.EqualTo(("Romina", Real.Class(Id).Id)), "an authored name doesn't hide it");
+            Assert.That(run.Resolve(new DialogueSpeaker { Id = "b", Class = "knight" }).name, Is.EqualTo(Real.ClassName("knight")));
+            Assert.That(run.Resolve(new DialogueSpeaker { Id = "smith", Name = "Blacksmith", Portrait = "tinkerer" }), Is.EqualTo(("Blacksmith", "tinkerer")));
+        }
+
+        [Test]
+        public void A_sentence_drops_the_article_before_a_custom_name_only()
+        {
+            var s = NewSave();
+            string Line(string n) => $"The {n} learns it. Tap the smith, then the {n}'s bar.";
+            Assert.That(HeroNames.Say(Real, s, Id, Line), Is.EqualTo(Line(Real.ClassName(Id))));
+            s.Hero(Id).CustomName = "smith";
+            Assert.That(HeroNames.Say(Real, s, Id, Line), Is.EqualTo("smith learns it. Tap the smith, then smith's bar."));
+        }
+
         [Test]
         public void An_old_save_without_the_fields_loads_with_class_names()
         {
