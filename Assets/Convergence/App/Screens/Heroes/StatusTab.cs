@@ -25,6 +25,7 @@ namespace Convergence.App
             // numbers, gear, lore and the build sections under kit section headers. It scrolls inside itself, so a long
             // Known list or lots of gear never pushes anything off the screen (GG-T48).
             var sheet = Ui.ListPanel(body, null, "status-sheet");
+            if (Features.HeroRename) HeroNameUi.StatusHeader(C, S, h, sheet); // GG-T3754
             // GG-T48: the build summary — class, tree investment and role, all read off the numbers below.
             Ui.Para(Progression.BuildSummary(C, h), sheet, "gold");
             var top = Ui.El("row", sheet);

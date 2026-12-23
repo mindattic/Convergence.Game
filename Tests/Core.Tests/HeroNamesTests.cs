@@ -137,6 +137,26 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Saving_the_rename_page_sets_both_or_neither()
+        {
+            var s = NewSave();
+            var h = s.Hero(Id);
+            Assert.That(HeroNames.IsCustom(h), Is.False);
+            Assert.That(HeroNames.Set(Real, s, Id, "Romina", "The Bold").Ok, Is.False, "the title is still locked");
+            Assert.That(h.CustomName, Is.Null, "a refused title takes the name back too");
+            Assert.That(HeroNames.Set(Real, s, Id, "Romina", null).Ok, Is.True, "a shut title box leaves the title alone");
+            Assert.That(HeroNames.IsCustom(h), Is.True);
+            Assert.That(HeroNames.Title(h), Is.Null);
+
+            Learn(h, HeroNames.TitleAt);
+            Assert.That(HeroNames.Set(Real, s, Id, "Vale", "<>").Ok, Is.False);
+            Assert.That(h.CustomName, Is.EqualTo("Romina"));
+            Assert.That(HeroNames.Set(Real, s, Id, "Vale", "The Bold").Message, Does.Contain("Vale, The Bold"));
+            Assert.That(HeroNames.Title(h), Is.EqualTo("The Bold"));
+            Assert.That(HeroNames.Set(Real, s, "nobody", "Vale", "The Bold").Ok, Is.False);
+        }
+
+        [Test]
         public void Began_takes_the_right_article()
         {
             Assert.That(HeroNames.Began(Real, Id), Is.EqualTo("began as an Alchemist"));

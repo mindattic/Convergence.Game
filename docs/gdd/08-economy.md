@@ -219,5 +219,6 @@ Targets ([BALANCE_TARGETS](../BALANCE_TARGETS.md) sections 6 and 7):
 | Real-money packs, purchases, offers, season pass | `Features.Monetized` false. The code stays. |
 | Taming and domestication | `Features.Taming` false |
 | Stamina (Rested points) and its refills | `Features.Stamina` false. The code stays. |
+| Renaming a hero and its class title | `Features.HeroRename` false until GG-T3756 shows the name on every screen |
 | Team ability bar, its Dust conversion and Casks | `BattleConfig.AbilityCurrencyEnabled` false |
 | Weapon, legs and jewelry gear, and weapon enchants (`enchants.json`, the Enchant-station recipes) | No slot exists |

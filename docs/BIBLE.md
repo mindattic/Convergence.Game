@@ -5730,7 +5730,9 @@ Owner 2026-12-10: "each character can eventually become your own custom class th
 - **Text rules** (`HeroNames.Clean`): trimmed, whitespace collapsed, rich-text tags, braces, backslashes, control and invisible characters and emoji dropped; at most 16 characters for a name, 28 for a title. Applied on reading too, so an edited save can't put markup on screen.
 - **Wording** (Prose `ui:heroname/*`): `Short` is the name; `Full` is "Romina, The Cold Blooded Killer", "Romina, The Alchemist" without a title, or the class name alone; `Began` is "began as an Alchemist". The title is shown as typed, "The" included.
 - **Words only.** `ClassId`, rules, content and art stay the class's. Both fields are null by default, so older saves load unchanged with no save version bump.
-- *(Tests: `HeroNamesTests`. The Rename page is GG-T3754; battle, menus and dialogue are GG-T3755 and GG-T3756.)*
+- **The Rename page (GG-T3754, `HeroNameScreen`, `hero-name`).** The hero screen's Status tab opens with the hero's `Full` name on one line, a **Custom class** badge under it once a title is set, and a **Rename** row. A tap on a renamed hero's name or badge reads "Romina, The Cold Blooded Killer - began as an Arbalist". The page has a Name box and a Class title box, both typed on the in-game keyboard and capped at the lengths above; the title box stays shut beside "2 of 3 Tome abilities" until it opens. **Save** keeps both or neither (`HeroNames.Set`); **Reset to default** clears both. A tamed monster has no title box.
+- **Switched off for now:** `Features.HeroRename` is false, so the Status tab shows none of this, until every other screen shows the name (battle GG-T3755; menus, results and dialogue GG-T3756, which turns it on).
+- *(Tests: `HeroNamesTests`.)*
 
 ### 25.7 Shared Camp utilities
 

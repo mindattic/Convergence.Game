@@ -91,6 +91,19 @@ namespace Convergence.Meta
             return Result.Success(c.Ui("heroname/set", ("name", Full(c, s, classId))));
         }
 
+        /// <summary>The rename page's Save: the name and the title together, or neither. A null title leaves it as it is (the
+        /// page's title box is shut).</summary>
+        public static Result Set(ContentDb c, SaveData s, string classId, string rawName, string rawTitle)
+        {
+            var h = s?.Hero(classId);
+            string was = h?.CustomName;
+            var named = SetName(c, s, classId, rawName);
+            if (!named.Ok || rawTitle == null) return named;
+            var titled = SetTitle(c, s, classId, rawTitle);
+            if (!titled.Ok) h.CustomName = was;
+            return titled;
+        }
+
         /// <summary>Back to the class's own name and title.</summary>
         public static Result Reset(ContentDb c, SaveData s, string classId)
         {
@@ -106,12 +119,18 @@ namespace Convergence.Meta
         public static string Short(ContentDb c, SaveData s, string classId) =>
             Clean(s?.Hero(classId)?.CustomName, MaxName) ?? c.ClassName(classId);
 
+        /// <summary>The hero's own class title, cleaned; null when it has none (a tamed monster never has one).</summary>
+        public static string Title(HeroSave h) => h == null || h.Domesticated ? null : Clean(h.CustomTitle, MaxTitle);
+
+        /// <summary>Has the player given this hero a name or a title?</summary>
+        public static bool IsCustom(HeroSave h) => Title(h) != null || Clean(h?.CustomName, MaxName) != null;
+
         /// <summary>"Romina, The Cold Blooded Killer"; named but untitled, "Romina, The Alchemist"; neither, the class name.</summary>
         public static string Full(ContentDb c, SaveData s, string classId)
         {
             var h = s?.Hero(classId);
             string name = Short(c, s, classId);
-            string title = h == null || h.Domesticated ? null : Clean(h.CustomTitle, MaxTitle);
+            string title = Title(h);
             if (title != null) return c.Ui("heroname/full", ("name", name), ("title", title));
             return Clean(h?.CustomName, MaxName) == null ? name : c.Ui("heroname/full-class", ("name", name), ("class", c.ClassName(classId)));
         }

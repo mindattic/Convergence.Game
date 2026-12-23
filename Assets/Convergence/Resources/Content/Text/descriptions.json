@@ -39719,6 +39719,20 @@
         "context": "Status sheet gear field"
       }
     },
+    "ui:heroname/badge": {
+      "key": "ui:heroname/badge",
+      "id": "description-ui-heroname-badge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0388bdb5899cc61e5f863f018d36dab40c47836686b54847d7a0a2e0b069ff3b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Custom class",
+        "context": "Badge under the name of a hero with a title of the player's own, and the headword of that name's tap-tip"
+      }
+    },
     "ui:heroname/began-a": {
       "key": "ui:heroname/began-a",
       "id": "description-ui-heroname-began-a",
@@ -39775,6 +39789,34 @@
         "context": "A renamed hero with no custom title: {name} the hero's name, {class} the class name"
       }
     },
+    "ui:heroname/name-hint": {
+      "key": "ui:heroname/name-hint",
+      "id": "description-ui-heroname-name-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:14d1f11e1aaea834321033aecbbe98fdd3d109e089b84284e3efea90a2b61f2f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Leave it blank to go back to {class}.",
+        "context": "Rename page: under the name box; {class} the hero's class name"
+      }
+    },
+    "ui:heroname/name-label": {
+      "key": "ui:heroname/name-label",
+      "id": "description-ui-heroname-name-label",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:25ba972a1181b0d4c1a782870474cf33f32bfe37b686c223d0cc731afb61f294",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Name, up to {max} letters",
+        "context": "Rename page: over the name box; {max} the most characters"
+      }
+    },
     "ui:heroname/no-such-hero": {
       "key": "ui:heroname/no-such-hero",
       "id": "description-ui-heroname-no-such-hero",
@@ -39787,6 +39829,62 @@
       "payload": {
         "short": "That hero isn't with you",
         "context": "Rename refused: the save doesn't hold the hero"
+      }
+    },
+    "ui:heroname/page": {
+      "key": "ui:heroname/page",
+      "id": "description-ui-heroname-page",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3cab99a31d24e02c66109e83331d440531a880d20e0509f5f70da11ba4ec7100",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rename hero",
+        "context": "Page title: type a hero's own name and class title"
+      }
+    },
+    "ui:heroname/rename": {
+      "key": "ui:heroname/rename",
+      "id": "description-ui-heroname-rename",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c3bfe4b0306f34aea04ece8aea43bdee710ab75d99a4901e0b013d3a601f2c67",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rename",
+        "context": "Hero screen, Status tab: the row that opens the page for a hero's own name and class title"
+      }
+    },
+    "ui:heroname/reset": {
+      "key": "ui:heroname/reset",
+      "id": "description-ui-heroname-reset",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1a2cae7aa646bf2370f07e7dbf90bd4e5bad6a6897f94351316e95962528d0c6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reset to default",
+        "context": "Rename page: button that puts the class's own name and title back"
+      }
+    },
+    "ui:heroname/save": {
+      "key": "ui:heroname/save",
+      "id": "description-ui-heroname-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d5311e943a6e216a578a7231aaa4cf71e0c18c39a4af60cc24cc5cce878dbe55",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Save",
+        "context": "Rename page: button that keeps the typed name and title"
       }
     },
     "ui:heroname/set": {
@@ -39817,6 +39915,48 @@
         "context": "Custom title refused for a tamed monster"
       }
     },
+    "ui:heroname/tip": {
+      "key": "ui:heroname/tip",
+      "id": "description-ui-heroname-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fa0f6643e14e8bd8787c8723af278f66db475abb8739273444a8d15f3dfd661f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} - {began}",
+        "context": "Tap-tip on a renamed hero: {name} the full name, {began} the class it began as, e.g. Romina, The Cold Blooded Killer - began as an Arbalist"
+      }
+    },
+    "ui:heroname/title-hint": {
+      "key": "ui:heroname/title-hint",
+      "id": "description-ui-heroname-title-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ac6843deceb6cc475c15e005c69620d88b660ed117f263888613aab4d5e3814e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shown as you type it, like The Cold Blooded Killer. Leave it blank to go back to the class.",
+        "context": "Rename page: under the open class title box"
+      }
+    },
+    "ui:heroname/title-label": {
+      "key": "ui:heroname/title-label",
+      "id": "description-ui-heroname-title-label",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e244fbd6525669f94a70c4b38ff89516b73ed81c05d249b947fbd67dc22cc536",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Class title, up to {max} letters",
+        "context": "Rename page: over the class title box; {max} the most characters"
+      }
+    },
     "ui:heroname/title-locked": {
       "key": "ui:heroname/title-locked",
       "id": "description-ui-heroname-title-locked",
@@ -39829,6 +39969,48 @@
       "payload": {
         "short": "Learn {need} abilities from Tomes to choose a title ({have} so far)",
         "context": "Custom title refused: {need} the abilities outside the class it takes, {have} how many the hero knows"
+      }
+    },
+    "ui:heroname/title-progress": {
+      "key": "ui:heroname/title-progress",
+      "id": "description-ui-heroname-title-progress",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:834b0d3e7650b6dbeb897eee70c08221ad566305f532e0578e56a3d6be363233",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{have} of {need} Tome abilities",
+        "context": "Rename page: beside the lock on the class title box; {have} abilities learned outside the class, {need} how many open it"
+      }
+    },
+    "ui:heroname/title-term": {
+      "key": "ui:heroname/title-term",
+      "id": "description-ui-heroname-title-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21485440f67491a925a8d76a30bc9d66838008914acbeee4096042a6e86e762e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Class title",
+        "context": "Rename page: headword of the locked class title's tap-tip"
+      }
+    },
+    "ui:heroname/title-tip": {
+      "key": "ui:heroname/title-tip",
+      "id": "description-ui-heroname-title-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5dce4a9c2e2e7c47dbef0feb6b530a3e126d4124f587cb8f3d0dc83c24fdfd06",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Once this hero has learned {need} abilities outside its class from Tomes, you can write its class title yourself. A title you have set is never taken away.",
+        "context": "Rename page: the locked class title's tap-tip; {need} how many abilities it takes"
       }
     },
     "ui:heroname/unreadable": {

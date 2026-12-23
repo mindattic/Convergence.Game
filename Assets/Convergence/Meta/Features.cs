@@ -61,6 +61,11 @@ namespace Convergence.Meta
         /// <see cref="EnableAll"/> leaves it alone, as it does <see cref="Monetized"/>.</summary>
         public static bool Stamina = false;
 
+        /// <summary>GG-T3754 (§25.6.8): renaming a hero and its class title: the name line, the Custom class badge and the Rename
+        /// row on the hero screen's Status tab. Off until every screen shows the custom name: battle is GG-T3755, menus, results
+        /// and dialogue are GG-T3756, which turns this on.</summary>
+        public static bool HeroRename = false;
+
         /// <summary>Whether real money can be spent at all: the product is <see cref="Monetized"/> and the Diamond Store is
         /// on (<see cref="DiamondStore"/>).</summary>
         public static bool RealMoney => Monetized && DiamondStore;
@@ -79,7 +84,7 @@ namespace Convergence.Meta
         /// <summary>Turns every switch on (the `-allfeatures` launch flag, for sweeps and the owner's review).</summary>
         public static void EnableAll()
         {
-            Crucible = Bounties = Caravan = LookPresets = Taming = Enchanter = DiamondStore = true;
+            Crucible = Bounties = Caravan = LookPresets = Taming = Enchanter = DiamondStore = HeroRename = true;
         }
     }
 }

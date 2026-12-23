@@ -41,6 +41,7 @@ namespace Convergence.App.Automation
                 case "stages": screen = new StageSelectScreen(); break;
                 case "items": screen = new ItemsScreen(); break;
                 case "status": screen = new StatusScreen(hero); break;
+                case "hero-name": screen = new HeroNameScreen(hero); break; // GG-T3754
                 case "equip": screen = new EquipScreen(hero); break;
                 case "abilities": screen = new AbilitiesScreen(hero); break;
                 case "party": screen = new PartyScreen(); break;
