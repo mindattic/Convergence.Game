@@ -32,6 +32,10 @@ RISE_FLOOR = 0.90       # a stage may dip to 90% of the one before
 LAST_WAVE_SLACK = 0.90  # the last wave is the strongest, or within 10% of it
 FIRST_WAVE_FLOOR = 0.60
 RULE_BONUS = 1.25       # a stage with a board rule (slime, barricades, flood...) fights harder than its roster
+# Stages kept short on purpose: static power counts long fights as hard ones, so the rise and last-wave rules are skipped.
+PACED = {
+    "cave-05": "GG-T3675: the Chain Warden and the Skelepede stand alone; the coiler's tail and the Warden's rule are not in power",
+}
 
 
 def load(name):
@@ -141,12 +145,12 @@ def check(db, theme):
     for k, sid in enumerate(ids):
         ws = db.stage_waves(sid)
         total = sum(p for _, p in ws) * (RULE_BONUS if db.stages[sid].get("Rules") else 1)
-        if prev_total and total < RISE_FLOOR * prev_total:
+        if sid not in PACED and prev_total and total < RISE_FLOOR * prev_total:
             probs.append(f"stage {k + 1} {sid}: power {total:.0f} is under {RISE_FLOOR:.0%} of the stage before ({prev_total:.0f})")
         prev_total = total
         if ws:
             top = max(p for _, p in ws)
-            if ws[-1][1] < LAST_WAVE_SLACK * top:
+            if sid not in PACED and ws[-1][1] < LAST_WAVE_SLACK * top:
                 probs.append(f"stage {k + 1} {sid}: last wave {ws[-1][1]:.0f} is not its strongest ({top:.0f})")
             for j, (_, p) in enumerate(ws[1:], 2):
                 if p < FIRST_WAVE_FLOOR * ws[0][1]:

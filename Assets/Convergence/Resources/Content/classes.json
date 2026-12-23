@@ -30186,7 +30186,7 @@
       "Boss",
       "IceAffinity"
     ],
-    "Card": "[Coiler] with 6 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. Half its blows [Poison]: bring an Antidote. Weak to Fire and Holy. It falls into a bone pile: break the pile, or it rises again.",
+    "Card": "[Coiler] with 3 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. Half its blows [Poison]: bring an Antidote. Weak to Fire and Holy. It falls into a bone pile: break the pile, or it rises again.",
     "Portrait": "skelepede",
     "ArtSource": "Skelepede00",
     "Thumbnail": {
@@ -30217,7 +30217,7 @@
     },
     "BaseStats": {
       "Strength": 18,
-      "Vitality": 19,
+      "Vitality": 8,
       "Agility": 10,
       "Speed": 8,
       "Intelligence": 10,
@@ -30304,7 +30304,7 @@
     "ChargeAbility": null,
     "ChargeShape": "Single",
     "Trap": null,
-    "SnakeSegments": 6,
+    "SnakeSegments": 3,
     "OnHitBuff": "poisoned",
     "OnHitChance": 0.5,
     "Remains": "bonepile",

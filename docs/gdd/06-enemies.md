@@ -363,7 +363,7 @@ Phase thresholds are shares of max HP. "Wave 5/5" is the stage's wave. Stats are
 
 #### Hoarfrost Skelepede (`hoarfrostpede`)
 - **Where.** `cave-05`, wave 5/5.
-- **Pattern.** 6-segment Pack snake. Poisons. Leaves a bone pile.
+- **Pattern.** 3-segment Pack snake. Poisons. Leaves a bone pile.
 - **Phases.** At 50%: Enrage.
 - **Counter.** Tail first; Fire or Holy (x1.5); break the pile.
 

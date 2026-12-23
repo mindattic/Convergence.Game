@@ -151,6 +151,24 @@ No tough battle has a hero over 6, and the per hero median moved to the middle o
 battles against 150 of 151: the ceiling diverges the seeded run, so party skills and seconds shift too. Road battles are
 under a 6 ceiling, not their 2 target; the six over 2 are the long ones, as before.
 
+**The three long stages shortened** (GG-T3675, 2026-12-22). Measured alone, not in a campaign run: 12 seeds a stage before
+and after, HeroBot, difficulty 10, a party built at the level the campaign runs above brought (17, 25 and 37; four heroes in
+bloom-09, six in the others), best armor set for the level. Minutes are modelled at 6 s a party turn, not timed with players.
+
+| Stage | Turns, median (worst) | Minutes, median | Wins of 12 | XP each | Kill and wave gold |
+|---|---|---|---|---|---|
+| `bloom-09` | 74 (267) -> 54.5 (103) | 7.4 -> 5.5 | 11 -> 12 | 874 -> 873 | 447 -> 450 |
+| `swamp-04` | 109.5 (325) -> 56 (90) | 11.0 -> 5.6 | 12 -> 12 | 2293 -> 2286 | 909 -> 884 |
+| `cave-05` | 112 (450, the cap) -> 46.5 (176) | 11.2 -> 4.7 | 10 -> 12 | 3978 -> 3947 | 1598 -> 1604 |
+
+- **What made them long.** swamp-04: two Nagas, whose coils and eggs took over half its turns. cave-05: the Skelepede's six
+  segments with four escorts around it, up to 270 turns once heroes fell. bloom-09: five Rooted Templars, walled on three sides.
+- **What changed.** Fewer foes (16 to 14, 18 to 14, 22 to 14): the Nagas are gone (six other Arkgrave stages field them), two
+  Templars give way to Onis, and cave-05 ends on the Chain Warden and the Skelepede alone, the coil cut to 3 segments and a
+  lighter body (Vitality 19 to 8; no other stage fields it). Stage `XpMultiplier` and wave `ClearCoins` pay what the cut foes paid.
+- **Still open.** bloom-09 and swamp-04 sit about half a minute over section 4's 5, level with the median tough battle (58 to 62
+  turns), and medians here move by about 4 turns from sample to sample. Trimming more takes them under `region_waves.py`'s 90% rise floor.
+
 ## 5. Replays to keep level
 
 | Metric | Target | Why |

@@ -2470,3 +2470,8 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 
 - **Was:** a supporter did only its class Support action; a pincer's Prep phase held the helping supports (Crit, Buff, Heal, Haste, Cleanse, Mana).
 - **Now:** every hero class also lends a passive from `passives.json` (`ClassDef.Passives`): Grant Extra Attack, Cheer!, Whetstone, Mark Weakness, Crack Armor, Purify, Steady Nerves, Shield Ally, Aura Well, through new `SupportEffect` values `ExtraStrike`, `Accuracy`, `Hone`, `Sunder` and the existing Cleanse, Buff, Status and Mana. Prep runs Shard Combo, then every supporter's passives (supporter order, list order), then the Prep supports; `SupportActionEvent.Step` numbers them 1..n. Caps: 2 extra strikes, 40 accuracy points, 3 pips per Crack Armor. A lend with nothing to do announces Capped and reads Max. Crack Armor strips the wall on the attacker's side only (owner GG-T3275), unyielding walls clang. Telemetry: `PassiveTally` per passive, `BattleResults.PassiveGrants` per class. See [BIBLE §1.2.3](BIBLE.md), §1.2.4 and §13.1.0.
+
+## 2026-12-22: three long stages shortened (GG-T3675)
+
+- **Was:** The Reddenwood IX, The Arkgrave VIII and The Hoarfrost X took 74 to 112 party turns (7 to 11 modelled minutes), and the Hoarfrost Skelepede had 6 segments.
+- **Now:** 46 to 56 turns, with the same XP and gold. The Arkgrave VIII has no Nagas, the Reddenwood IX trades two Rooted Templars for Onis, and the Hoarfrost X ends on the Chain Warden and a 3-segment Skelepede with no escorts. Its Ironbark Golem (GG-T3462) gives its place back to the Anchor Hulk; `cave-06` and `cave-07` keep theirs. Numbers in [BALANCE_TARGETS 4a](BALANCE_TARGETS.md).

@@ -5088,100 +5088,87 @@
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
+    "XpMultiplier": 1.8,
     "Waves": [
       {
         "Enemies": [
           {
             "Class": "hag01",
-            "Level": 1,
+            "Level": 20,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "hag02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "naga00",
-            "Level": 1,
+            "Class": "frog03",
+            "Level": 20,
             "X": -1,
             "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 50
       },
       {
         "Enemies": [
           {
             "Class": "lurker02",
-            "Level": 1,
+            "Level": 20,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "tidestrider",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "tidestrider",
-            "Level": 1,
+            "Level": 20,
             "X": -1,
             "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 50
       },
       {
         "Enemies": [
           {
-            "Class": "frog03",
-            "Level": 1,
+            "Class": "hag02",
+            "Level": 20,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "ghost",
-            "Level": 1,
+            "Level": 20,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "stormcaller",
-            "Level": 1,
+            "Class": "frog03",
+            "Level": 20,
             "X": -1,
             "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 50
       },
       {
         "Enemies": [
           {
             "Class": "marshshambler03",
-            "Level": 1,
+            "Level": 20,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "marshshambler03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "naga00",
-            "Level": 1,
+            "Class": "frog03",
+            "Level": 20,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "stormcaller",
-            "Level": 1,
+            "Level": 20,
             "X": -1,
             "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 50
       },
       {
         "Enemies": [
@@ -5198,13 +5185,7 @@
             "Y": -1
           },
           {
-            "Class": "lurker02",
-            "Level": 21,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "stormcaller",
+            "Class": "frog03",
             "Level": 21,
             "X": -1,
             "Y": -1
@@ -5215,7 +5196,8 @@
             "X": -1,
             "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 50
       }
     ],
     "LevelOverride": 19
@@ -5532,6 +5514,7 @@
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
+    "XpMultiplier": 1.5,
     "Waves": [
       {
         "Enemies": [
@@ -5552,19 +5535,14 @@
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
-          {
-            "Class": "cyclops04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 115
       },
       {
         "Enemies": [
           {
-            "Class": "ironbarkgolem",
+            "Class": "anchorhulk",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5580,24 +5558,13 @@
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
-          {
-            "Class": "cyclops04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 115
       },
       {
         "Enemies": [
           {
-            "Class": "ceramicknight02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "icemauler",
             "Level": 1,
             "X": -1,
@@ -5610,12 +5577,13 @@
             "Y": -1
           },
           {
-            "Class": "icemauler",
+            "Class": "yeti",
             "Level": 1,
             "X": -1,
             "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 115
       },
       {
         "Enemies": [
@@ -5636,55 +5604,27 @@
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
-          {
-            "Class": "yeti",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "techgremlin02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 115
       },
       {
         "Enemies": [
           {
             "Class": "chainwarden",
-            "Level": 1,
+            "Level": 37,
             "X": -1,
             "Y": -1,
             "RuleBreak": "GravityStamp"
           },
           {
             "Class": "hoarfrostpede",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "anchorhulk",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hookthrower",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "chainwarden",
-            "Level": 1,
+            "Level": 36,
             "X": -1,
             "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 115
       }
     ],
     "LevelOverride": 35
@@ -8026,122 +7966,116 @@
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
+    "XpMultiplier": 1.05,
     "Waves": [
       {
         "Enemies": [
+          {
+            "Class": "oni00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
           {
             "Class": "treegolem02",
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
+          }
+        ],
+        "ClearCoins": 4
+      },
+      {
+        "Enemies": [
           {
             "Class": "templar03",
             "Level": 1,
             "X": -1,
             "Y": -1
+          },
+          {
+            "Class": "flyingmonkey",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 4
       },
       {
         "Enemies": [
           {
             "Class": "oni00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "treegolem00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "flyingmonkey",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "flyingmonkey",
-            "Level": 1,
+            "Level": 11,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "phantom",
-            "Level": 1,
+            "Level": 11,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "templar05",
-            "Level": 1,
+            "Level": 11,
             "X": -1,
             "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 4
       },
       {
         "Enemies": [
           {
             "Class": "oni00",
-            "Level": 1,
+            "Level": 12,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "treegolem01",
-            "Level": 1,
+            "Class": "oni00",
+            "Level": 12,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "templar01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "flyingmonkey",
-            "Level": 1,
+            "Class": "treegolem00",
+            "Level": 12,
             "X": -1,
             "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 4
       },
       {
         "Enemies": [
           {
             "Class": "templar01",
-            "Level": 1,
+            "Level": 12,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni00",
+            "Level": 12,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni00",
+            "Level": 12,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "flyingmonkey",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "treegolem03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "templar03",
-            "Level": 1,
+            "Level": 12,
             "X": -1,
             "Y": -1
           }
-        ]
+        ],
+        "ClearCoins": 4
       }
     ],
     "LevelOverride": 10

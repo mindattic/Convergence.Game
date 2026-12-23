@@ -21,7 +21,7 @@ Foes with phases; each is described under its family.
 | Great Sand Maw `greatsandmaw` | 88 | 2 | Boss |
 | Greymane `greymane` | 88 | 2 | Beast, Humanoid, Boss |
 | Heartwood Colossus `heartwoodcolossus` | 88 | 2 | PlantBased, Mechanical, Boss |
-| Hoarfrost Skelepede `hoarfrostpede` | 108 | 2 | Insect, Undead, Boss, IceAffinity |
+| Hoarfrost Skelepede `hoarfrostpede` | 53 | 2 | Insect, Undead, Boss, IceAffinity |
 | Lich `lich` | 83 | 2 | Undead, Sentient, Caster, Boss |
 | The Captain `moorcaptain` | 88 | 2 | Humanoid, Boss, Sentient |
 | The Hierarch `hierarch` | 88 | 2 | Humanoid, Boss, Caster, Sentient |
@@ -1894,11 +1894,11 @@ A bull-man with goggles pushed down over his eyes, a white jacket with a grey ho
 
 | Foe | Life Lv 1 | STR | VIT | AGI | SPD | INT | WIS | Move | Reach | XP |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Hoarfrost Skelepede `hoarfrostpede` | 108 | 18 +0.85 | 19 +0.9 | 10 +0.5 | 8 +0.5 | 10 +0.55 | 12 +0.7 | 1 | 1 | 40 |
+| Hoarfrost Skelepede `hoarfrostpede` | 53 | 18 +0.85 | 8 +0.9 | 10 +0.5 | 8 +0.5 | 10 +0.55 | 12 +0.7 | 1 | 1 | 40 |
 
 ### Hoarfrost Skelepede `hoarfrostpede`
 
-> Coiler with 6 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. Half its blows Poison: bring an Antidote. Weak to Fire and Holy. It falls into a bone pile: break the pile, or it rises again.
+> Coiler with 3 armored segments: a blow lands for a quarter while its tail lives, so cut it down from the end. Half its blows Poison: bring an Antidote. Weak to Fire and Holy. It falls into a bone pile: break the pile, or it rises again.
 
 A frozen bone-centipede, its segments locked in ice, coiling through the cave as a moving wall.
 
@@ -1910,7 +1910,7 @@ A frozen bone-centipede, its segments locked in ice, coiling through the cave as
 - **Tags:** Insect, Undead, Boss, IceAffinity
 - **Drops:** [`skelepede`](items.md#drop-tables)
 - **Leaves:** Bone Pile `bonepile`
-- **Other rules:** snake segments 6
+- **Other rules:** snake segments 3
 
 | Phase | From Life at or under | On entering | Prefers its charged move | Says |
 |---|---|---|---|---|
