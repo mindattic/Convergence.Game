@@ -164,8 +164,8 @@ namespace Convergence.BalanceSim
         }
 
         /// <summary>GG-T3090: the Prologue's chapters in play order, each from its own preset save (as the demo starts them),
-        /// playing its region's stages from its start to its exit stage. A chapter's <see cref="ChapterDef.Opens"/> decides
-        /// whether the road is walked and whether the party camps between battles. Finished once the last exit stage is won.</summary>
+        /// playing its region's stages from its start to its exit stage. The road is never walked (GG-T3783); a
+        /// chapter's <see cref="ChapterDef.Opens"/> decides whether the party camps between battles. Finished once the last exit stage is won.</summary>
         static bool PlayPrologue(Run run, StorylineDef storyline, int maxCycles, ref int cycle)
         {
             var c = run.C;
@@ -180,7 +180,9 @@ namespace Convergence.BalanceSim
                 run.Wiped = false;
                 string exit = Storylines.ExitStage(c, chapter);
                 var region = Storylines.RegionStages(c, chapter.Region);
-                bool road = chapter.Allows(StorySystem.Road), camp = chapter.Allows(StorySystem.Camp);
+                // GG-T3783: the card opens straight onto the chapter's battle (DEMO.md 3: no road walk), whatever Opens lists.
+                const bool road = false;
+                bool camp = chapter.Allows(StorySystem.Camp);
                 int losses = 0;
                 bool cleared = false;
                 for (; cycle < maxCycles && !cleared; cycle++)
@@ -227,11 +229,43 @@ namespace Convergence.BalanceSim
         {
             var s = Progression.NewGame(c, "Sim");
             s.TutorialDone = true;
+            PayPrologue(c, s);
             Drills.MarkAllCleared(c, s);
             Onboarding.Finish(s);
             Story.MarkAllChaptersSeen(c, s);
             s.StorylineId = storyline?.Id ?? ContentDb.FullGameId;
             return s;
+        }
+
+        /// <summary>GG-T3783: what the story prologue leaves a real player, played or skipped (StoryBeats.SkipPrologue): each
+        /// battle's sure drops and XP, the Barbarian with Sunder, the Red Mage with Bolt, and the Medic Wagon. Without it the
+        /// sim met The Tithe Moors I three strong at level 1, which no player does.</summary>
+        static void PayPrologue(ContentDb c, SaveData s)
+        {
+            const int rematch = 4; // StoryBeats.RematchBattle: she joins at the toll bridge
+            void Teach(string hero, string ability)
+            {
+                var h = s.Hero(hero);
+                if (h == null || c.TryAbility(ability) == null) return;
+                if (!h.Known.Contains(ability)) h.Known.Add(ability);
+                int slot = h.Bar.Contains(ability) ? -1 : Training.SlotFor(s, h);
+                if (slot >= 0) Abilities.Assign(c, s, h, slot, ability);
+            }
+            CampUnlocks.Wake(c, s);
+            var battles = c.Campaign?.Prologue ?? new List<string>();
+            for (int i = 0; i < battles.Count; i++)
+            {
+                if (i == rematch)
+                {
+                    DialogueRunner.JoinStoryHero(c, s, Training.LearnHero);
+                    Teach(Training.LearnHero, Training.LearnSkill);
+                }
+                Drills.PaySkipped(c, s, c.TryStage(battles[i]));
+                if (i == rematch) DialogueRunner.JoinStoryHero(c, s, "redmage");
+            }
+            Teach("redmage", "bolt");
+            CaravanUpgrades.Grant(s, CaravanUpgrades.MedicWagon);
+            RegionRoad.SkipPrologue(c, s);
         }
 
         /// <summary>The full game's chapters are its regions (Storylines.ValidateFullGame), so the chapter is the stage's region's.</summary>
