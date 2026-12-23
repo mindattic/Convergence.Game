@@ -5,11 +5,12 @@ development of more and more systems, need to refine and balance everything that
 which doesn't."*
 
 **The core loop:** make a profile and start with basic heroes → fight 5-wave stages (pincers + the timeline) → earn gold
-to repair and buy weapons, learn skills, buy items → a story scroll every 5 stages → wanderers joined by Trust and a game
+to repair and buy gear (Head, Torso, Gloves, Boots; the weapon slot is retired), learn skills, buy items → a story scroll every 5 stages → wanderers joined by Trust and a game
 of wits → Diamond and gold summons → a simple stage select to replay stages and hunt XP and heroes → Camp.
-**Paywall hooks that stay:** summon, Diamond lucky craft, Rested refill (party energy), mercenary contracts. **Diamonds
-(GG-T455):** 6 G each, 100 for $1.00; every Diamond price is payable in gold; the Diamond Store's real-money packs are not
-connected to billing yet (release builds say "Store not connected yet").
+**Paywall hooks that stay:** summon, Diamond lucky craft, mercenary contracts. The Rested refill is off with Stamina
+(`Features.Stamina` false, GG-T3721). **Diamonds (GG-T455; "Shards" to the player):** 6 G each; every Diamond price is
+payable in gold. Nothing is sold for real money: `Monetized` is false in both products, so no packs are offered
+(GG-T3055).
 
 ## The switch
 
@@ -32,16 +33,15 @@ cover the hidden systems.
 | Items | KEEP | Basic roster management | — |
 | Heroes: Status, Equip, Abilities, Party as the tabs of one Hero screen (GG-T435) | KEEP (merged) | Basic roster management; one Camp row instead of four | — |
 | Abilities tab (Learn, kit trainer, Locked tab, Passives, Tomes and Chests) | KEEP | "Learn skills" | — |
-| Talents (skill trees) with its per-hero Respec button, now the Abilities tab's Talents sub-tab (GG-T435) | KEEP (merged) | Spends the skill points level-ups give; removing it would strand them | — |
-| Camp row **Inn: Respec** | SIMPLIFY (hidden) | The Talents sub-tab's Respec button already does the same job with the same price and the same Inn rule | `Features.InnRespecRow = true` |
-| Merchant (Buy, Sell, Bargain shelf) | KEEP | "Buy items / weapons"; the bargain shelf is the early cheap-weapon gamble | — |
-| Blacksmith (Repair, Forge, Upgrade, Salvage, masterwork, recipe discovery) | KEEP | "Repair and buy weapons" | — |
+| Talent trees, the Talents sub-tab and every Respec (GG-T435's verdict) | REMOVED (GG-T1081) | The trees were retired; the Skill Hex that followed had its stats folded into class growth. `Features.InnRespecRow` no longer exists | — |
+| Merchant (Buy, Sell, Bargain shelf) | KEEP | "Buy items" and gear; the bargain shelf is the early cheap gamble | — |
+| Blacksmith (Repair, Forge, Upgrade, Salvage, masterwork, recipe discovery) | KEEP | Repair and forge gear | — |
 | Lucky craft (Diamond) | KEEP | Paywall hook | — |
 | Alchemist | KEEP | Cheap potions from drops; onboarding step 3 | — |
-| Enchantress (armor enchants, weapon enchants) | ENABLE (GG-T2285, GG-T2457; was DISABLE, owner 2026-11-19, GG-T436) | Back on: her Camp row, the Enchanter's Wagon and the onboarding enchant step (first armor, then first enchant, then first skill) return. Gems stay parked. Plan: docs/plans/enchanting-and-gems.md | `Features.Enchanter = false` |
+| Enchantress (armor enchants only) | ENABLE (GG-T2285, GG-T2457; was DISABLE, owner 2026-11-19, GG-T436) | Back on: her Camp row, the Enchanter's Wagon and the onboarding enchant step (first armor, then first enchant, then first skill) return. Weapon enchants went with the weapon slot (GG-T3642). Gems stay parked. Plan: docs/plans/enchanting-and-gems.md | `Features.Enchanter = false` |
 | Armor sets | KEEP | Forged at the Blacksmith | — |
 | Inn rest | KEEP | Healing between expeditions | — |
-| Rested pool (party energy) and its refill | KEEP | Paywall hook | — |
+| Rested pool (Stamina) and its refill | DISABLE (GG-T3721) | No fight is gated or charged, and no Stamina cost, meter or refill shows. `-allfeatures` leaves it off | `Features.Stamina = true` |
 | Summon Circle (gold summon + Diamond draw) | KEEP | Loop step + paywall hook | — |
 | Mercenaries | KEEP | Paywall hook. It still opens at the bounty milestone (`Mercenaries.Open` reads `CampUnlocks.BountiesOpen`, which is unchanged) | — |
 | Talk (Camp conversations) | KEEP | Delivers story recruits and the side-quest offers | — |
@@ -55,7 +55,7 @@ cover the hidden systems.
 | Taming / domestication (Monster Tamer, Dog Whistle) | DISABLE (owner 2026-11-19, GG-T433) | A fourth way to grow the roster with half-heroes. The Summon Circle doesn't list the Monster Tamer and the Merchant doesn't stock the Dog Whistle (`Features.Offers`), the only ways in | `Features.Taming = true` |
 | **The Crucible** | KEEP (owner 2026-11-19, GG-T430) | The game's "toilet play" horde mode: pick one team, endless generated waves that ramp in level, size and elites (`BattleConfig.Crucible*`), gold banked every wave and kept when the team falls, best wave and best haul recorded. Not a replay of cleared stages, so it no longer duplicates the hunt. Ready for the switch | `Features.Crucible = true` |
 | **Bounty board** | KEEP (owner 2026-11-19, GG-T431) | Rebuilt as hunts for **marked targets**: 3 posters (seeded, turning over every 3 stage battles) for titled, tougher variants of existing foes (`BattleConfig.Bounty*`: +2 levels, ×2.5 HP, ×1.3 stats but Speed, optional rule-break trait), each with a clue "Seen wandering *stage*". The target spawns in its wave on that stage wearing a ☠ skull, the inspect card names it a bounty target, and its reward (150 G + 50 G per stage index, plus an item or SP) is collected at the board. The kill-N contracts that duplicated the side quests are gone. Bots skip it. Ready for the switch | `Features.Bounties = true` |
-| **Caravan upgrades + crew barks** | KEEP (on since 2026-11-19, GG-T432) | A gold sink outside the loop, plus a flavor panel on Camp. Upgrades already bought keep working (Mana Casks, Armory discount, Scouts line, …). **2026-11-19, owner:** the caravan comes back as the loop's gold sink — the Forge and Alchemist **facilities** (Copper → Iron 400 → Steel 1,500 → Mythril 3,000 G; Clay → Glass 300 → Silver 1,200 G) gate material tiers (result rarity). The facility gate is rules, live whatever the switch says, and each facility is also built at its own station (the Blacksmith and Alchemist are KEEP), so the switch only adds the Caravan row | `Features.Caravan = true` |
+| **Caravan upgrades + crew barks** | KEEP (on since 2026-11-19, GG-T432) | A gold sink outside the loop, plus a flavor panel on Camp. Upgrades already bought keep working (Aura Casks, Armory discount, Scouts line, …; the Aura Casks are sold only while the team bar is on, and it is off: `BattleConfig.AbilityCurrencyEnabled`). **2026-11-19, owner:** the caravan comes back as the loop's gold sink — the Forge and Alchemist **facilities** (Copper → Iron 400 → Steel 1,500 → Mythril 3,000 G; Clay → Glass 300 → Silver 1,200 G) gate material tiers (result rarity). The facility gate is rules, live whatever the switch says, and each facility is also built at its own station (the Blacksmith and Alchemist are KEEP), so the switch only adds the Caravan row | `Features.Caravan = true` |
 | Gambits (GG-T299, on hold) | not built | Nothing reaches the player | — |
 | Monster meat (GG-T304) | not built | Nothing reaches the player | — |
 | Endless mode (`-demo -endless`), Test Mode (`-testmode`), automation server, `-start` screens, test stages | dev only | Command-line flags or development builds only; test stages are in no campaign region | — |
@@ -63,6 +63,17 @@ cover the hidden systems.
 ## Balance watch-list (from reading content; nothing measured)
 
 None of these were run (balance tools are test-gated). Each is a number to look at in the next owner `/test` balance pass.
+
+**Read the notes below as history (checked 2026-12-22).** They were written and measured under the old economy. Today:
+
+- The team bar is off (`BattleConfig.AbilityCurrencyEnabled` false). A spell costs the caster's Life, a skill waits for its
+  recharge and an item spends its stack's uses (BIBLE 3.0). Orb and mana-bank arithmetic applies only with the bar on.
+- Stamina is off, so there is no Rested pool, launch cost or refill.
+- There is no weapon slot and there are no weapon enchants.
+- The trainer charges 200 G + 100 G × the skill's `AbilityCurrencyCost` for a skill, and 120 G + 80 G × `Cost` for a spell
+  (`Meta/Heroes/Abilities.cs`).
+
+None of the win rates, gold totals or prices below has been measured again under these rules.
 
 - **XP curve vs the one-level-a-stage campaign.** `XpToNext(L) = 50 + 10·L²` is quadratic, but kill XP is roughly
   linear (`XpReward + 2·Lv + stats/10`, ×1.5 at difficulty 10). Early on a party out-levels the curve: Lv 1→2 needs 60 XP,
@@ -91,7 +102,7 @@ None of these were run (balance tools are test-gated). Each is a number to look 
 - **Armor enchants** are 40 G (tier 1) and 150 G (tier 3), cheap next to a mid weapon (~200–335 G).
 - **Mercenaries** charge 45–70 G per battle up front for 3/5/10 battles, about a third of an early stage's pay per battle.
   The 10-battle term at 10% cheaper per step is fine, but check it against stage pay at Lv 10–20.
-- **Rested:** 10 max, 1 per launch, so a refill covers 10 stages. Hunts also cost 1, so a hunting player refills often.
+- ~~**Rested:**~~ (off, GG-T3721) 10 max, 1 per launch, so a refill covers 10 stages. Hunts also cost 1, so a hunting player refills often.
   That is the hook working, but it also taxes the grind the XP curve above demands.
 - ~~**Paywall placeholders.**~~ **Tuned 2026-11-19 (owner /goal, GG-T427).** Summon, lucky craft and Rested refill were all
   still 1 g / 1 s. First-pass real prices now: deliberate gold Summon 800 g, one Diamond (LuckyDiamond) 250 g, Rested's
@@ -318,7 +329,8 @@ choose Keep and accept the soak's 0% stages as the intended wall.
 3. **Side quests:** ship them, plus more quests and quest chains (fetch materials, kill monsters, recruit people, reach a
    level, unlock a skill; GG-T434). The text stays lorem until the story is written "by examining the shape of things".
 4. **Weapon enchants:** ~~the Enchanter is left out of release (GG-T436)~~ the Enchanter is back on (GG-T2285,
-   GG-T2457); gems are still a plan (docs/plans/enchanting-and-gems.md).
+   GG-T2457), for armor only (weapon enchants went
+   with the weapon slot, GG-T3642); gems are still a plan (docs/plans/enchanting-and-gems.md).
 5–6. **Hero screens:** merge Status / Equip / Abilities / Party into one tabbed hero screen, Talents folded into
    Abilities (GG-T435).
 7. **Gambits (GG-T299) and monster meat (GG-T304):** closed as out of scope.

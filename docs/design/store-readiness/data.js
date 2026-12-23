@@ -7,7 +7,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Android App Bundle (.aab)",
       "status": "done",
-      "evidence": "`ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/<Product>.aab` (`Prologue.aab`, `FallOfSomnolith.aab`; IL2CPP, release, native symbols in the bundle); `tools/release.ps1` wraps it with its gates (GG-T1513, GG-T3081); RELEASE_CHECKLIST gate 2",
+      "evidence": "`ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/<Product>.aab` (`Prologue.aab`, `FallOfSomnolith.aab`; IL2CPP, release, native symbols in the bundle); `tools/release.ps1` wraps it with its gates (GG-T1513, GG-T3081); RELEASE_CHECKLIST gate 2. The 2026-12-19 bundles fail `check_aab.py` (see A7)",
       "gaps": [],
       "recheck": []
     },
@@ -65,9 +65,11 @@ window.StoreReadiness = {
       "id": "A7",
       "area": "Android",
       "item": "Play Billing (Unity IAP)",
-      "status": "done",
-      "evidence": "Not needed at launch: `Monetized` is false in both products, so nothing is sold, Unity IAP never starts and the Android build removes the billing permission (`RemoveUnusedPermissions`, GG-T3726). `com.unity.purchasing` 5.4.4 stays installed",
-      "gaps": [],
+      "status": "partial",
+      "evidence": "Not needed at launch: `Monetized` is false in both products, so nothing is sold, Unity IAP never starts and the Android build removes the billing permission (`RemoveUnusedPermissions`, GG-T3726). `com.unity.purchasing` 5.4.4 stays installed. Not proven in a bundle: those of 2026-12-19 fail `check_aab.py` on `com.android.vending.BILLING`, and none has been built since the fix (`4f9f21428`)",
+      "gaps": [
+        "GG-T1526"
+      ],
       "recheck": [
         "GG-T1289"
       ]
@@ -77,7 +79,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Data safety form",
       "status": "partial",
-      "evidence": "`docs/legal/play-data-safety.md` (GG-T472) predates Play Games sign-in, Saved Games cloud save and the Transfer code",
+      "evidence": "`docs/legal/play-data-safety.md`, rewritten as a draft for the owner (GG-T3760, 2026-12-22); its 'Check before submitting' list is still to be done; not entered in Play Console",
       "gaps": [
         "GG-T1540",
         "GG-T1529"
@@ -91,7 +93,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Content rating (IARC)",
       "status": "partial",
-      "evidence": "`docs/legal/age-ratings.md` answers exist; to be refreshed for what shipped, then entered by the owner",
+      "evidence": "`docs/legal/age-ratings.md` holds the answers, redrafted 2026-12-22 (GG-T3760); the owner has still to approve and enter them",
       "gaps": [
         "GG-T1540",
         "GG-T1529"
@@ -107,7 +109,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Target audience",
       "status": "owner",
-      "evidence": "`docs/legal/privacy-policy.md` still asks the owner to confirm the target age group ('not directed at children under 13')",
+      "evidence": "The legal documents still carry `[TARGET AGE GROUP]` for the owner to fill",
       "gaps": [
         "GG-T1541",
         "GG-T1529"
@@ -168,7 +170,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Internal and closed testing (12 testers x 14 days)",
       "status": "owner",
-      "evidence": "Nothing uploaded yet; new personal developer accounts must run a closed test with 12+ opted-in testers for 14 days before applying for production",
+      "evidence": "Nothing uploaded yet. [Google requires](https://support.google.com/googleplay/android-developer/answer/14151465) personal developer accounts created after 2023-11-13 to run a closed test with at least 12 testers opted in for 14 continuous days before applying for production; the page does not mention organisation accounts",
       "gaps": [
         "GG-T1526",
         "GG-T1527"
@@ -405,7 +407,7 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "Privacy policy and terms at public URLs",
       "status": "partial",
-      "evidence": "GG-T1542: the policy, terms and `docs/legal/support.md` are built into one self-contained page, `docs/design/legal-pages/` (regenerated from the .md by `tools/legal_pages.py`), and the game's URLs are in `Assets/Convergence/Meta/StoreLinks.cs`: `https://mindattic.github.io/Convergence.Game/legal/#privacy`, `#terms`, `#support`. Not live yet: the Pages site publishes only the brochure (see Legal pages hosting below), and the docs still carry the owner's `[privacy contact email]` / `[support email]` / `[URL]` markers",
+      "evidence": "GG-T1542: the policy, terms and `docs/legal/support.md` are built into one self-contained page, `docs/design/legal-pages/` (regenerated from the .md by `tools/legal_pages.py`), and the game's URLs are in `Assets/Convergence/Meta/StoreLinks.cs`: `https://mindattic.github.io/Convergence.Game/legal/#privacy`, `#terms`, `#support`. Not live yet: the Pages site publishes only the brochure (see Legal pages hosting below), and the docs still carry the owner's `[PRIVACY EMAIL]` / `[SUPPORT EMAIL]` / `[PRIVACY POLICY URL]` markers",
       "gaps": [
         "GG-T1541",
         "GG-T1542"
@@ -417,7 +419,7 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "GDPR / COPPA (target audience)",
       "status": "partial",
-      "evidence": "Policy says the game is not directed at under-13s, pending the owner's confirmation; no personal data leaves the device except through the stores' purchase and cloud-save services",
+      "evidence": "The privacy policy draft leaves the age group as `[TARGET AGE GROUP]`, pending the owner; no personal data leaves the device except through the stores' purchase and cloud-save services, neither of which is on for Android at launch",
       "gaps": [
         "GG-T1541",
         "GG-T1534"

@@ -1,7 +1,7 @@
 # Store readiness (GG-T1509)
 
 What still stands between `main` and Google Play and the App Store, for both apps (Convergence: Fall of Somnolith and the free Convergence: Prologue, `docs/STORE_LISTING.md` section 0): one row per item, with the status found in the
-repo on 2026-11-27 and rows corrected on 2026-12-22 (GG-T3728). The final re-audit before submission is GG-T1510. Release-candidate gates stay in
+repo on 2026-11-27 and rows corrected on 2026-12-22 (GG-T3728, GG-T3762). The final re-audit before submission is GG-T1510. Release-candidate gates stay in
 [RELEASE_CHECKLIST](../RELEASE_CHECKLIST.md); how to build is [RELEASE_BUILD](../RELEASE_BUILD.md).
 Filterable page: [design/store-readiness](../design/store-readiness/index.html) (regenerate its data with `python tools/store_readiness_page.py` after editing the tables here).
 
@@ -9,27 +9,27 @@ Status: **done** (in the repo, verified by reading it), **partial** (started, a 
 (nothing yet), **owner** (only the owner can do it: an account, a console, a device or a decision). Every row that is
 not done names its ticket; "Re-check after" names the sibling slice of GG-T1256 that can change the answer.
 
-Today: 52 rows, 1 missing, 17 partial, 11 owner, 23 done.
+Today: 52 rows, 1 missing, 18 partial, 11 owner, 22 done.
 
 ## Android (Google Play)
 
 | # | Item | Status | Evidence | Gap ticket | Re-check after |
 |---|---|---|---|---|---|
-| A1 | Android App Bundle (.aab) | **done** | `ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/<Product>.aab` (`Prologue.aab`, `FallOfSomnolith.aab`; IL2CPP, release, native symbols in the bundle); `tools/release.ps1` wraps it with its gates (GG-T1513, GG-T3081); RELEASE_CHECKLIST gate 2 | - | - |
+| A1 | Android App Bundle (.aab) | **done** | `ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/<Product>.aab` (`Prologue.aab`, `FallOfSomnolith.aab`; IL2CPP, release, native symbols in the bundle); `tools/release.ps1` wraps it with its gates (GG-T1513, GG-T3081); RELEASE_CHECKLIST gate 2. The 2026-12-19 bundles fail `check_aab.py` (see A7) | - | - |
 | A2 | Target API level | **done** | `BuildAndroidRelease` takes the highest installed SDK, logs it and fails the build below API 36 (`CheckPlayTargets`, `PlayRequiredTargetSdk`) | - | - |
 | A3 | Minimum SDK 31 (Android 12) | **done** | `BuildAndroidRelease` sets `AndroidApiLevel31`; only the dev APK keeps 26 for the emulator | - | - |
 | A4 | ARM64 only | **done** | `BuildAndroidRelease` sets `targetArchitectures = ARM64` (the dev APK adds x86_64); GG-T1516 verifies the built bundle carries only arm64-v8a libraries | GG-T1516 | - |
 | A5 | 16 KB memory page size | **done** | Built with Unity 7000.0.0b1; `tools/check_aab.py` fails a bundle whose native libraries are not 16 KB aligned (`release.ps1` runs it) | - | - |
 | A6 | Play App Signing and upload key | **owner** | Release build signs with `GG_ANDROID_KEYSTORE` / `android-signing.env` and refuses an unsigned bundle (RELEASE_BUILD 'Signing'); the keystore does not exist yet; Play App Signing enrols on the first upload | GG-T1525, GG-T1526 | - |
-| A7 | Play Billing (Unity IAP) | **done** | Not needed at launch: `Monetized` is false in both products, so nothing is sold, Unity IAP never starts and the Android build removes the billing permission (`RemoveUnusedPermissions`, GG-T3726). `com.unity.purchasing` 5.4.4 stays installed | - | GG-T1289 |
-| A8 | Data safety form | **partial** | `docs/legal/play-data-safety.md` (GG-T472) predates Play Games sign-in, Saved Games cloud save and the Transfer code | GG-T1540, GG-T1529 | GG-T1289 |
-| A9 | Content rating (IARC) | **partial** | `docs/legal/age-ratings.md` answers exist; to be refreshed for what shipped, then entered by the owner | GG-T1540, GG-T1529 | GG-T1257, GG-T1270, GG-T1289 |
-| A10 | Target audience | **owner** | `docs/legal/privacy-policy.md` still asks the owner to confirm the target age group ('not directed at children under 13') | GG-T1541, GG-T1529 | - |
+| A7 | Play Billing (Unity IAP) | **partial** | Not needed at launch: `Monetized` is false in both products, so nothing is sold, Unity IAP never starts and the Android build removes the billing permission (`RemoveUnusedPermissions`, GG-T3726). `com.unity.purchasing` 5.4.4 stays installed. Not proven in a bundle: those of 2026-12-19 fail `check_aab.py` on `com.android.vending.BILLING`, and none has been built since the fix (`4f9f21428`) | GG-T1526 | GG-T1289 |
+| A8 | Data safety form | **partial** | `docs/legal/play-data-safety.md`, rewritten as a draft for the owner (GG-T3760, 2026-12-22); its 'Check before submitting' list is still to be done; not entered in Play Console | GG-T1540, GG-T1529 | GG-T1289 |
+| A9 | Content rating (IARC) | **partial** | `docs/legal/age-ratings.md` holds the answers, redrafted 2026-12-22 (GG-T3760); the owner has still to approve and enter them | GG-T1540, GG-T1529 | GG-T1257, GG-T1270, GG-T1289 |
+| A10 | Target audience | **owner** | The legal documents still carry `[TARGET AGE GROUP]` for the owner to fill | GG-T1541, GG-T1529 | - |
 | A11 | Store icon 512x512 | **done** | `Assets/Convergence/AppIcon/app-icon-store-00.png` (512x512 PNG; Play accepts 32-bit with alpha) | - | - |
 | A12 | Feature graphic 1024x500 | **done** | `docs/store/feature-graphic-1024x500.png`, built by `tools/store_feature_graphic.py` (GG-T1521) | - | - |
 | A13 | Phone screenshots | **partial** | `docs/store/screenshots/1080x1920/` (8 shots) predate the hub UX, front door and Summon slices | GG-T1522 | GG-T1258, GG-T1289 |
 | A14 | Listing copy (name, short and full description) | **partial** | `docs/STORE_LISTING.md` has two listings with measured limits (GG-T3085): Convergence: Fall of Somnolith (30 characters, US$4.99 up front) and the free Convergence: Prologue (21); no in-app purchases at launch (GG-T3055) | GG-T1523, GG-T573, GG-T1530 | GG-T1258, GG-T1270, GG-T1289 |
-| A15 | Internal and closed testing (12 testers x 14 days) | **owner** | Nothing uploaded yet; new personal developer accounts must run a closed test with 12+ opted-in testers for 14 days before applying for production | GG-T1526, GG-T1527 | - |
+| A15 | Internal and closed testing (12 testers x 14 days) | **owner** | Nothing uploaded yet. [Google requires](https://support.google.com/googleplay/android-developer/answer/14151465) personal developer accounts created after 2023-11-13 to run a closed test with at least 12 testers opted in for 14 continuous days before applying for production; the page does not mention organisation accounts | GG-T1526, GG-T1527 | - |
 | A16 | Android 12+ system splash | **done** | `Editor/ConvergenceAndroidSplash.cs` gives the Android 12+ system splash the boot background and the adaptive icon foreground (GG-T1519) | - | - |
 | A17 | Adaptive icon | **done** | GG-T486 (closed): `ConvergenceBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/Convergence/AppIcon/` | - | - |
 | A18 | Upload from the command line | **done** | `tools/play_upload.py --product <Product>` (GG-T1514); it needs the owner's service account (GG-T1528) | GG-T1528 | - |
@@ -60,8 +60,8 @@ Today: 52 rows, 1 missing, 17 partial, 11 owner, 23 done.
 
 | # | Item | Status | Evidence | Gap ticket | Re-check after |
 |---|---|---|---|---|---|
-| S1 | Privacy policy and terms at public URLs | **partial** | GG-T1542: the policy, terms and `docs/legal/support.md` are built into one self-contained page, `docs/design/legal-pages/` (regenerated from the .md by `tools/legal_pages.py`), and the game's URLs are in `Assets/Convergence/Meta/StoreLinks.cs`: `https://mindattic.github.io/Convergence.Game/legal/#privacy`, `#terms`, `#support`. Not live yet: the Pages site publishes only the brochure (see Legal pages hosting below), and the docs still carry the owner's `[privacy contact email]` / `[support email]` / `[URL]` markers | GG-T1541, GG-T1542 | - |
-| S2 | GDPR / COPPA (target audience) | **partial** | Policy says the game is not directed at under-13s, pending the owner's confirmation; no personal data leaves the device except through the stores' purchase and cloud-save services | GG-T1541, GG-T1534 | GG-T1289 |
+| S1 | Privacy policy and terms at public URLs | **partial** | GG-T1542: the policy, terms and `docs/legal/support.md` are built into one self-contained page, `docs/design/legal-pages/` (regenerated from the .md by `tools/legal_pages.py`), and the game's URLs are in `Assets/Convergence/Meta/StoreLinks.cs`: `https://mindattic.github.io/Convergence.Game/legal/#privacy`, `#terms`, `#support`. Not live yet: the Pages site publishes only the brochure (see Legal pages hosting below), and the docs still carry the owner's `[PRIVACY EMAIL]` / `[SUPPORT EMAIL]` / `[PRIVACY POLICY URL]` markers | GG-T1541, GG-T1542 | - |
+| S2 | GDPR / COPPA (target audience) | **partial** | The privacy policy draft leaves the age group as `[TARGET AGE GROUP]`, pending the owner; no personal data leaves the device except through the stores' purchase and cloud-save services, neither of which is on for Android at launch | GG-T1541, GG-T1534 | GG-T1289 |
 | S3 | Account deletion / data erasure | **done** | No accounts, so the account-deletion rules do not apply. Settings > Data > **Delete all game data** (GG-T1580, BIBLE §15.4) erases, after two confirms, every profile, save slot and setting on the device, the account wallet (Shards, owned products, cosmetics; not refunded) and every slot's cloud copy (Play Games snapshot delete, iCloud key removal, GG-T1544). GDPR erasure is self-service in the game; the privacy policy should name this row as the way to erase data | - | - |
 | S4 | Crash reporting and analytics consent | **partial** | `App/Services/CrashReporter.cs` writes C# exceptions to `Diagnostics/errors.jsonl` on the device only; native crashes reach Android vitals and the Xcode Organizer; no analytics, so no consent toggle yet | GG-T1545, GG-T1546, GG-T1543 | - |
 | S5 | Cloud save | **partial** | GG-T500 chain: `App/Services/PlayGamesCloudBackend.cs` (GG-T608) and `ICloudCloudBackend.cs` (GG-T609) are built and inert until the console and Apple steps are done | GG-T500, GG-T1115, GG-T1127, GG-T1128, GG-T1129 | - |

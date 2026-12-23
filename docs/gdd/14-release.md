@@ -119,7 +119,7 @@ both products. Images are in `docs/store/` (feature graphic and screenshots). Ca
 - The game links to `https://mindattic.github.io/Convergence.Game/legal/` (`Meta/StoreLinks.cs`).
   `tools/legal_pages.py` builds the page into `docs/design/legal-pages/`. The site does not publish it yet: the owner
   picks the host.
-- The policy, terms and age ratings hold `[Owner: ...]` markers that must be resolved.
+- The legal documents hold bracketed capital markers (`[PRIVACY EMAIL]`, `[TARGET AGE GROUP]` and others) that must be resolved.
 - No ads, no tracking, no accounts. Crash records stay on the device.
 - Paid random items are not sold in Belgium or the Netherlands (`Meta/LootBoxPolicy.cs`). This matters only if a
   product turns `Monetized` on.
