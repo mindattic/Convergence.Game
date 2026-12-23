@@ -29,7 +29,10 @@ Play: Copyright 2011 Jonas Hecksher, Playtypes, e-types AS, with Reserved Font N
 Roboto: Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
 
 MUSIC
-Crusade, Heartbreaking, Heroic Age, Minstrel Guild, Teller of the Tales by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Loudness-normalized to -18 LUFS for in-game playback.
+Crusade by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Loudness-normalized to -18 LUFS for in-game playback.
+Heartbreaking by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Loudness-normalized to -18 LUFS and silence trimmed from both ends for in-game playback.
+Heroic Age by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Loudness-normalized to -18 LUFS, silence trimmed from the start and the end faded out for in-game playback.
+Minstrel Guild, Teller of the Tales by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Loudness-normalized to -18 LUFS and near-silence trimmed from the end for in-game playback.
 
 ICONS
 Status, ability, item and interface icons are pixel-art renditions of silhouettes from game-icons.net by Carl Olsen, Caro Asercion, darkzaitzev, Delapouite, faithtoken, Felbrigg, Lorc, sbed, Skoll, Zeromancer, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).

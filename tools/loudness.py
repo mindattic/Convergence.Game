@@ -6,7 +6,7 @@ A clip shorter than one 400 ms block has no gated measure, so it is measured ung
 
     python tools/loudness.py                 # report every SFX and music file (exit 1 if any is off target)
     python tools/loudness.py --json          # machine-readable, read by tools/polish.py
-    python tools/loudness.py --music-apply   # re-encode the music tracks to the music target (two-pass loudnorm)
+    python tools/loudness.py --music-apply   # re-encode the music tracks (.ogg and .mp3) to the music target (two-pass loudnorm)
 
 SFX are normalized where they are made: Convergence.Studio/tools/make_sfx.py calls normalize() on every synthesized cue.
 """
@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SFX_DIR = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Audio", "Sfx")
 MUSIC_DIR = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Audio", "Music")
 
+MUSIC_EXTS = (".ogg", ".mp3")
 SFX_TARGET, MUSIC_TARGET, TOLERANCE = -16.0, -18.0, 2.0
 SFX_PEAK_CEILING, MUSIC_PEAK_CEILING = -1.0, -1.0
 # Normalize a little under the ceiling: lossy encoding adds a few tenths of a dB of overshoot.
@@ -130,9 +131,10 @@ def measure_dir(folder, ext, target, ceiling):
 
 
 def music_apply():
-    """Two-pass loudnorm of every music track to the music target, re-encoded at 320 kbps."""
+    """Two-pass loudnorm of every music track to the music target, re-encoded in its own format: Vorbis q6 for .ogg
+    (as the importer writes it), 320 kbps for .mp3."""
     for name in sorted(os.listdir(MUSIC_DIR)):
-        if not name.endswith(".mp3"):
+        if not name.endswith(MUSIC_EXTS):
             continue
         src = os.path.join(MUSIC_DIR, name)
         tgt = f"I={MUSIC_TARGET}:TP={MUSIC_PEAK_CEILING - PEAK_HEADROOM}:LRA=11"
@@ -142,16 +144,18 @@ def music_apply():
         m = json.loads(tail[:tail.index("}") + 1])
         af = (f"loudnorm={tgt}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
               f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-        tmp = src + ".tmp.mp3"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af", af, "-ar", "44100", "-c:a", "libmp3lame",
-                        "-b:a", "320k", tmp], check=True)
+        ext = os.path.splitext(name)[1]
+        tmp = src + ".tmp" + ext
+        codec = ["-c:a", "libvorbis", "-q:a", "6"] if ext == ".ogg" else ["-c:a", "libmp3lame", "-b:a", "320k"]
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:a", "-af", af, "-ar", "44100", *codec, tmp],
+                       check=True)
         os.replace(tmp, src)
         print(f"{name}: {m['input_i']} LUFS -> {MUSIC_TARGET}")
 
 
 def report():
     sfx = measure_dir(SFX_DIR, ".ogg", SFX_TARGET, SFX_PEAK_CEILING)
-    music = measure_dir(MUSIC_DIR, ".mp3", MUSIC_TARGET, MUSIC_PEAK_CEILING)
+    music = measure_dir(MUSIC_DIR, MUSIC_EXTS, MUSIC_TARGET, MUSIC_PEAK_CEILING)
 
     def spread(rows):
         v = [r["lufs"] for r in rows if math.isfinite(r["lufs"])]

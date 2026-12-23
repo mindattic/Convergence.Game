@@ -211,7 +211,7 @@
    "Source": "https://incompetech.com",
    "Licence": "CC BY 4.0",
    "LicenceUrl": "http://creativecommons.org/licenses/by/4.0/",
-   "Changes": "Loudness-normalized to -18 LUFS for in-game playback.",
+   "Changes": "Loudness-normalized to -18 LUFS and near-silence trimmed from the end for in-game playback.",
    "Files": [
     "Audio/Music/teller-of-the-tales-00.mp3"
    ]
@@ -224,7 +224,7 @@
    "Source": "https://incompetech.com",
    "Licence": "CC BY 4.0",
    "LicenceUrl": "http://creativecommons.org/licenses/by/4.0/",
-   "Changes": "Loudness-normalized to -18 LUFS for in-game playback.",
+   "Changes": "Loudness-normalized to -18 LUFS and near-silence trimmed from the end for in-game playback.",
    "Files": [
     "Audio/Music/minstrel-guild-00.mp3"
    ]
@@ -250,7 +250,7 @@
    "Source": "https://incompetech.com",
    "Licence": "CC BY 4.0",
    "LicenceUrl": "http://creativecommons.org/licenses/by/4.0/",
-   "Changes": "Loudness-normalized to -18 LUFS for in-game playback.",
+   "Changes": "Loudness-normalized to -18 LUFS, silence trimmed from the start and the end faded out for in-game playback.",
    "Files": [
     "Audio/Music/heroic-age-00.mp3"
    ]
@@ -263,7 +263,7 @@
    "Source": "https://incompetech.com",
    "Licence": "CC BY 4.0",
    "LicenceUrl": "http://creativecommons.org/licenses/by/4.0/",
-   "Changes": "Loudness-normalized to -18 LUFS for in-game playback.",
+   "Changes": "Loudness-normalized to -18 LUFS and silence trimmed from both ends for in-game playback.",
    "Files": [
     "Audio/Music/heartbreaking-00.mp3"
    ]
