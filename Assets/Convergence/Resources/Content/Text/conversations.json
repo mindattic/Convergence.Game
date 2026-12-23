@@ -8707,7 +8707,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:071b35b4f773a58bf5479b63616dde4e326b38d98516216a8101f52207842884",
+      "hash": "sha256:8e4bc7dd2a4d6b929ddb43717eb6b6b07f9d09592bfbd5ecd3b0c1195d904193",
       "about": [],
       "speakers": [
         "$commander",
@@ -8734,7 +8734,7 @@
           {
             "id": "bridge",
             "speaker": "$cleric",
-            "line": "He's holding a Red Mage at the toll bridge. She wouldn't pay, and he wants the whole hamlet to see what that costs.",
+            "line": "He's holding a Red Mage at the toll bridge, one who wouldn't pay. He wants the whole hamlet to see what that costs.",
             "next": "merchant"
           },
           {
@@ -9284,7 +9284,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2fb80f503052950aa2fa88050f5051957a0afe1b7e526751c1b508b637d664ef",
+      "hash": "sha256:f6db10b8f24a0d8b1977eb0dff4f276c5a22c6af3636f27d20652618e235f290",
       "about": [
         "character-blacksmith"
       ],
@@ -9298,7 +9298,7 @@
           {
             "id": "ask",
             "speaker": "character-blacksmith",
-            "line": "Steel quenched in frost-core holds an edge forever. Two frost cores from the Wastes, and I'll show you.",
+            "line": "Steel quenched in frost-core holds an edge forever. Two frost cores from the Hoarfrost, and I'll show you.",
             "choices": [
               {
                 "text": "We'll get them.",
@@ -9730,7 +9730,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ff6838c1e252bbf087be63d8aee8bfa64bf3edc1e191cc81412bded28a81a04f",
+      "hash": "sha256:fbc305025a12e76e61f3c4ad1e642c38bed822fec59f61b29101fac9b492c0f2",
       "about": [
         "character-alchemist"
       ],
@@ -9744,7 +9744,7 @@
           {
             "id": "ask",
             "speaker": "character-alchemist",
-            "line": "The Still's tanks are full of tithe, and some of it's turned holy. Three vials of holy Aura and I can brew something that brings people back.",
+            "line": "The Still's tanks are full of tithe, and some of it's turned holy. Two vials of holy Aura and I can brew something that brings people back.",
             "choices": [
               {
                 "text": "We'll fetch it.",
@@ -9759,7 +9759,7 @@
           {
             "id": "yes",
             "speaker": "character-alchemist",
-            "line": "Three vials. Hold them gently, they remember who they were."
+            "line": "Two vials. Hold them gently, they remember who they were."
           },
           {
             "id": "no",

@@ -30,7 +30,7 @@ through the test suite; the release gate requires it.
 | Legal details, the host for the legal pages, crash reporting service | GG-T1541, GG-T1545 |
 | Launch countries and languages | GG-T1552 |
 | Licences to confirm: which Meshy plan made the Somnolith model, and the names and terms of the VFX packs | [ASSET_LICENCES.md](../ASSET_LICENCES.md) |
-| Canon: the six advisors' names; when the Blacksmith joins; who speaks for the Aurasmith in the Arkgrave; the name "Ashfells Dark" | [chapter 9](09-story.md) |
+| Canon: the six advisors' names; when the Blacksmith joins; the name "Ashfells Dark" | [chapter 9](09-story.md) |
 
 The order of the release steps is in [chapter 14](14-release.md).
 

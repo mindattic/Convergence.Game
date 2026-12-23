@@ -2,14 +2,14 @@ dialogue swamp_enchantress
 title: A voice in the fog
 trigger: StageCleared swamp-01
 speaker enchantress - name=Enchantress portrait=whitewitch
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker merchant - name="Lantern Merchant" portrait=courier
 
 node hail enchantress
-  Stop. You're walking straight into a hag's song. And you, refiner. Your shards always come in the same knot. I've paid for them in Halcyon coin for years.
+  Stop. You're walking straight into a hag's song. And you, merchant, what are you weighing me for? I pay in Halcyon coin. Ask my refiner, he's had years of it.
   -> know
 
-node know aetherist
-  So you're the broker. I've been wanting a word.
+node know merchant
+  Halcyon coin? I've counted two in my whole life. I'd like a word with you.
   -> ask
 
 node ask enchantress

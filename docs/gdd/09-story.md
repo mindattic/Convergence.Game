@@ -347,6 +347,12 @@ from here the Choir hunts the Commander, not only the caravan.
 Beats: the Enchantress joins after I and reads the manifest before II; wreck fittings open the caravan's wagons after II; the Swamp Mistress claims a
 hull and trades places with her coven; the Drowner holds the engine.
 
+**Who answers the Enchantress (`swamp_enchantress`, decided 2026-12-22, GG-T3773; the owner may change it):** the
+Merchant. The Aurasmith joins a region later, so he can't be there. The Merchant has been on the wagon since the wake,
+and Halcyon coin is her subject. The Enchantress still says she pays a refiner in it, which sets up the Aurasmith's
+question when he joins in the Ember Reach. The Alchemist was the other choice, but she already wrote to that refiner and
+would have to say so. The new words are a Prose draft awaiting the owner.
+
 #### 5. The Ember Reach (`desert`), chapter "Into the Ember Reach"
 
 **Revelation (the Blacksmith, the Aurasmith):** the Hollow Suit is a Halcyon war-frame with no one inside. Halcyon

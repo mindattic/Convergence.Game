@@ -16,7 +16,7 @@ node monthly knight
   -> bridge
 
 node bridge cleric
-  He's holding a Red Mage at the toll bridge. She wouldn't pay, and he wants the whole hamlet to see what that costs.
+  He's holding a Red Mage at the toll bridge, one who wouldn't pay. He wants the whole hamlet to see what that costs.
   -> merchant
 
 node merchant merchant

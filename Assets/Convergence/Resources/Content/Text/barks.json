@@ -1130,7 +1130,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3c8b7f841c4513506a97ab8565d8f0a12dbb68908899f7f14701b315968206bf",
+      "hash": "sha256:ea8481f3d030ab6bd44f2fa75379c6a895d21619c3b1c8583bbd402c0a2b0a83",
       "about": [
         "class-captain",
         "place-greenvalley-01"
@@ -1142,7 +1142,7 @@
         "speaker": "class-captain",
         "context": "surprise wave",
         "lines": [
-          "Imperial scum! Exterminate every last one of them!"
+          "Tithe runaways! Take them, and take back that wagon!"
         ]
       }
     }

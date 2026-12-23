@@ -1060,11 +1060,11 @@
     "Trigger": { "Kind": "StageCleared", "Id": "swamp-01" },
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
-      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" }
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
       { "Id": "hail", "Speaker": "enchantress", "Next": "know" },
-      { "Id": "know", "Speaker": "aetherist", "Next": "ask" },
+      { "Id": "know", "Speaker": "merchant", "Next": "ask" },
       {
         "Id": "ask", "Speaker": "enchantress",
         "Choices": [
