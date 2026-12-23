@@ -38,6 +38,12 @@ namespace Convergence.Meta
         /// (<see cref="Progression.NewHero"/>); the game asks at its next quiet moment and clears it, or clears it silently
         /// (Female) when the class has no male art yet.</summary>
         public bool VariantPending;
+        /// <summary>GG-T3753: the player's own name for this hero; null = the class name. Read and written through
+        /// <see cref="HeroNames"/>; an older save simply lacks it.</summary>
+        public string CustomName;
+        /// <summary>GG-T3753: the player's own class title ("The Cold Blooded Killer"); null = the class.
+        /// <see cref="HeroNames.SetTitle"/> has the unlock rule.</summary>
+        public string CustomTitle;
         /// <summary>GG-T1917: the player's arrangement of this hero's Abilities sheet (folders, order, pins), laid over the
         /// default tree by <see cref="ActionTree.Arrange"/>.</summary>
         public ActionLayout Actions = new ActionLayout();

@@ -39705,6 +39705,132 @@
         "context": "Status sheet gear field"
       }
     },
+    "ui:heroname/began-a": {
+      "key": "ui:heroname/began-a",
+      "id": "description-ui-heroname-began-a",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b91ebcf1a4ac5f92a80d1010a0b51aea8ff5d82bf5b9e5a25af0c5e2af41e33d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "began as a {class}",
+        "context": "Tap-tip on a custom hero, after the name: the original class, one that takes 'a'"
+      }
+    },
+    "ui:heroname/began-an": {
+      "key": "ui:heroname/began-an",
+      "id": "description-ui-heroname-began-an",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d271d15a44245d4e808aed7919c98dbab8d18d86e9d39e6c8c72e5f4c893f8eb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "began as an {class}",
+        "context": "Tap-tip on a custom hero, after the name: the original class, one that takes 'an'"
+      }
+    },
+    "ui:heroname/full": {
+      "key": "ui:heroname/full",
+      "id": "description-ui-heroname-full",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:44f90cbd06a6e4a37720066d217212f9a3dbd69ba58e1cb3e23cf86197212f5a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}, {title}",
+        "context": "A renamed hero with a custom title: {name} the hero's name, {title} the player's title, e.g. The Cold Blooded Killer"
+      }
+    },
+    "ui:heroname/full-class": {
+      "key": "ui:heroname/full-class",
+      "id": "description-ui-heroname-full-class",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f3712fb3bfbb3cee74bb81dc1687a2836dd0c73448aff7b9e85711ad4e8b3ab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}, The {class}",
+        "context": "A renamed hero with no custom title: {name} the hero's name, {class} the class name"
+      }
+    },
+    "ui:heroname/no-such-hero": {
+      "key": "ui:heroname/no-such-hero",
+      "id": "description-ui-heroname-no-such-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b9940bf8509021f81f3948a5fb6e616f18ac86d41f8c6d5caa09db966f6f4283",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That hero isn't with you",
+        "context": "Rename refused: the save doesn't hold the hero"
+      }
+    },
+    "ui:heroname/set": {
+      "key": "ui:heroname/set",
+      "id": "description-ui-heroname-set",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:27ec324df6763db156a8e4d9ce37afe2e4a68ecc00e03e916f7df24465a0ac89",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Now known as {name}",
+        "context": "Toast after a rename, a new title or a reset; {name} the hero's full name"
+      }
+    },
+    "ui:heroname/tamed-no-title": {
+      "key": "ui:heroname/tamed-no-title",
+      "id": "description-ui-heroname-tamed-no-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dc9f1af0904b36142ac691850739820366e0be362c9ff221a7146a7b8f9b57b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A tamed monster can't take a title",
+        "context": "Custom title refused for a tamed monster"
+      }
+    },
+    "ui:heroname/title-locked": {
+      "key": "ui:heroname/title-locked",
+      "id": "description-ui-heroname-title-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5133bcbeb0956dcfc2e4bc26a7b4b735f64f550cc65c9d782d681eb532d5aa58",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learn {need} abilities from Tomes to choose a title ({have} so far)",
+        "context": "Custom title refused: {need} the abilities outside the class it takes, {have} how many the hero knows"
+      }
+    },
+    "ui:heroname/unreadable": {
+      "key": "ui:heroname/unreadable",
+      "id": "description-ui-heroname-unreadable",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:94006df834789e50d1079cfd543612ecd16a0b74d2cadd468ff181bf1dd352b9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That name has no letters the game can show",
+        "context": "Rename refused: nothing is left once unusable characters are removed"
+      }
+    },
     "ui:hub/break-camp": {
       "key": "ui:hub/break-camp",
       "id": "description-ui-hub-break-camp",

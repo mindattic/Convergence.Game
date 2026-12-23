@@ -1,0 +1,169 @@
+using System.Collections.Generic;
+using System.Linq;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
+using Convergence.Meta;
+using Newtonsoft.Json.Linq;
+using NUnit.Framework;
+
+namespace Convergence.Tests
+{
+    /// <summary>GG-T3753 (BIBLE 25.6.8): a hero's custom name and class title: the unlock rule, cleaning, wording and saving.</summary>
+    public class HeroNamesTests
+    {
+        private const string Id = "alchemist";
+        private static ContentDb Real => TestKit.Real;
+        private static SaveData NewSave() => Progression.NewGame(Real, "Names", new[] { Id, "knight" });
+
+        /// <summary>The abilities Tomes can teach <paramref name="cls"/> that its class doesn't have.</summary>
+        private static List<string> TomesFor(ClassDef cls) =>
+            Real.Items.Values.Where(i => i.Type == ItemType.Tome).Select(i => RewardCatalog.TaughtBy(Real, i))
+                .Where(a => RewardCatalog.AllowedFor(a, cls) && !cls.Abilities.Contains(a.Id)).Select(a => a.Id).Distinct().ToList();
+
+        private static void Learn(HeroSave h, int n) => h.Known.AddRange(TomesFor(Real.Class(h.ClassId)).Take(n));
+
+        [Test]
+        public void The_title_opens_at_the_threshold_and_not_one_before()
+        {
+            var s = NewSave();
+            var h = s.Hero(Id);
+            Learn(h, HeroNames.TitleAt - 1);
+            Assert.That(HeroNames.OffPath(Real, h), Is.EqualTo(HeroNames.TitleAt - 1));
+            Assert.That(HeroNames.TitleUnlocked(Real, h), Is.False);
+            Assert.That(HeroNames.SetTitle(Real, s, Id, "The Bold").Ok, Is.False);
+            Assert.That(h.CustomTitle, Is.Null);
+
+            h.Known.Add(TomesFor(Real.Class(Id))[HeroNames.TitleAt - 1]);
+            Assert.That(HeroNames.TitleUnlocked(Real, h), Is.True);
+            Assert.That(HeroNames.SetTitle(Real, s, Id, "The Bold").Ok, Is.True);
+            Assert.That(h.CustomTitle, Is.EqualTo("The Bold"));
+        }
+
+        [Test]
+        public void Class_abilities_repeats_and_unknown_ids_do_not_count()
+        {
+            var h = NewSave().Hero(Id);
+            h.Known.AddRange(Real.Class(Id).Abilities);
+            h.Known.Add("no_such_ability");
+            Assert.That(HeroNames.OffPath(Real, h), Is.Zero);
+            Learn(h, 1);
+            Learn(h, 1);
+            Assert.That(HeroNames.OffPath(Real, h), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Every_hero_class_can_reach_the_title()
+        {
+            foreach (var cls in Real.Classes.Values.Where(x => x.Team == Team.Hero))
+                Assert.That(TomesFor(cls).Count, Is.GreaterThanOrEqualTo(HeroNames.TitleAt), cls.Id);
+        }
+
+        [Test]
+        public void A_title_once_set_stays_and_stays_editable()
+        {
+            var s = NewSave();
+            var h = s.Hero(Id);
+            h.CustomTitle = "The Bold";
+            Assert.That(HeroNames.OffPath(Real, h), Is.Zero);
+            Assert.That(HeroNames.Full(Real, s, Id), Does.EndWith("The Bold"));
+            Assert.That(HeroNames.SetTitle(Real, s, Id, "The Bolder").Ok, Is.True);
+            Assert.That(h.CustomTitle, Is.EqualTo("The Bolder"));
+        }
+
+        [Test]
+        public void A_tamed_monster_takes_a_name_but_no_title()
+        {
+            var s = NewSave();
+            var h = s.Hero(Id);
+            h.Domesticated = true;
+            Learn(h, HeroNames.TitleAt);
+            Assert.That(HeroNames.TitleUnlocked(Real, h), Is.False);
+            Assert.That(HeroNames.SetTitle(Real, s, Id, "The Bold").Ok, Is.False);
+            Assert.That(HeroNames.SetName(Real, s, Id, "Fang").Ok, Is.True);
+            Assert.That(HeroNames.Short(Real, s, Id), Is.EqualTo("Fang"));
+        }
+
+        [TestCase("  Romina \t\n  Vale ", "Romina Vale")]
+        [TestCase("<b>Romina</b>", "Romina")]
+        [TestCase("Ro<mi{na}\\", "Romina")]
+        [TestCase("Ro\u200Bmi\u0007na\uD83D\uDE00", "Romina")]
+        [TestCase("Zo\u00EB O'Neil", "Zo\u00EB O'Neil")]
+        [TestCase("<>", null)]
+        [TestCase("   ", null)]
+        [TestCase(null, null)]
+        public void Clean_keeps_plain_text(string raw, string kept) =>
+            Assert.That(HeroNames.Clean(raw, HeroNames.MaxName), Is.EqualTo(kept));
+
+        [Test]
+        public void Names_and_titles_are_capped_with_no_trailing_space()
+        {
+            Assert.That(HeroNames.Clean(new string('a', 50), HeroNames.MaxName), Has.Length.EqualTo(HeroNames.MaxName));
+            Assert.That(HeroNames.Clean(new string('a', HeroNames.MaxName - 1) + " b", HeroNames.MaxName), Is.EqualTo(new string('a', HeroNames.MaxName - 1)));
+            Assert.That(HeroNames.Clean("The Cold Blooded Killer", HeroNames.MaxTitle), Is.EqualTo("The Cold Blooded Killer"));
+        }
+
+        [Test]
+        public void The_wording_follows_what_is_set_and_reset_clears_it()
+        {
+            var s = NewSave();
+            var h = s.Hero(Id);
+            string cls = Real.ClassName(Id);
+            Assert.That(HeroNames.Short(Real, s, Id), Is.EqualTo(cls));
+            Assert.That(HeroNames.Full(Real, s, Id), Is.EqualTo(cls));
+
+            Assert.That(HeroNames.SetName(Real, s, Id, "Romina").Ok, Is.True);
+            Assert.That(HeroNames.Short(Real, s, Id), Is.EqualTo("Romina"));
+            Assert.That(HeroNames.Full(Real, s, Id), Is.EqualTo("Romina, The " + cls));
+
+            Learn(h, HeroNames.TitleAt);
+            HeroNames.SetTitle(Real, s, Id, "The Cold Blooded Killer");
+            Assert.That(HeroNames.Full(Real, s, Id), Is.EqualTo("Romina, The Cold Blooded Killer"));
+            Assert.That(h.ClassId, Is.EqualTo(Id));
+
+            Assert.That(HeroNames.SetName(Real, s, Id, "<>").Ok, Is.False);
+            Assert.That(h.CustomName, Is.EqualTo("Romina"), "a refused name changes nothing");
+            Assert.That(HeroNames.SetName(Real, s, Id, "").Ok, Is.True);
+            Assert.That(h.CustomName, Is.Null);
+            HeroNames.SetName(Real, s, Id, cls);
+            Assert.That(h.CustomName, Is.Null, "the class's own name is no custom name");
+
+            h.CustomName = "Romina";
+            Assert.That(HeroNames.Reset(Real, s, Id).Ok, Is.True);
+            Assert.That(h.CustomName, Is.Null);
+            Assert.That(h.CustomTitle, Is.Null);
+            Assert.That(HeroNames.Full(Real, s, Id), Is.EqualTo(cls));
+            Assert.That(HeroNames.SetName(Real, s, "nobody", "Romina").Ok, Is.False);
+        }
+
+        [Test]
+        public void Began_takes_the_right_article()
+        {
+            Assert.That(HeroNames.Began(Real, Id), Is.EqualTo("began as an Alchemist"));
+            Assert.That(HeroNames.Began(Real, "knight"), Is.EqualTo("began as a " + Real.ClassName("knight")));
+        }
+
+        [Test]
+        public void Name_and_title_survive_a_save_round_trip()
+        {
+            var s = NewSave();
+            s.Hero(Id).CustomName = "Romina";
+            s.Hero(Id).CustomTitle = "The Cold Blooded Killer";
+            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(s)), Real);
+            Assert.That(HeroNames.Full(Real, back, Id), Is.EqualTo("Romina, The Cold Blooded Killer"));
+            Assert.That(back.Hero("knight").CustomName, Is.Null);
+        }
+
+        [Test]
+        public void An_old_save_without_the_fields_loads_with_class_names()
+        {
+            var s = NewSave();
+            var root = JObject.Parse(SaveFiles.Serialize(s));
+            foreach (JObject h in (JArray)root["Roster"]) { h.Remove("CustomName"); h.Remove("CustomTitle"); }
+            var back = SaveSync.Sync(SaveFiles.Deserialize(root.ToString()), Real);
+            Assert.That(back.Roster.Select(h => h.ClassId), Is.EqualTo(s.Roster.Select(h => h.ClassId)));
+            Assert.That(back.Roster.All(h => h.CustomName == null && h.CustomTitle == null), Is.True);
+            Assert.That(HeroNames.Full(Real, back, Id), Is.EqualTo(Real.ClassName(Id)));
+        }
+    }
+}

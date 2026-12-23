@@ -688,6 +688,8 @@ namespace Convergence.Core.Content
             "goal/blows", "goal/one-turn", "goal/turns", "domesticate/why/no-such-monster",
             "domesticate/why/already-with-you", "tome/why/not-a-tome", "tome/why/no-such-hero",
             "tome/why/tamed-cant-read", "tome/why/already-knows", "tome/why/cant-cast", "tome/why/only-for",
+            "heroname/full", "heroname/full-class", "heroname/began-a", "heroname/began-an", "heroname/set",
+            "heroname/title-locked", "heroname/tamed-no-title", "heroname/unreadable", "heroname/no-such-hero",
             "action/move", "action/shield", "action/talk",
             "aim/how/trigger", "aim/how/escape", "aim/how/revives", "aim/how/vanishes", "aim/how/self",
             "aim/how/whole-board", "aim/how/own-tile", "aim/how/own-row", "aim/how/around-you", "aim/how/pick-units",

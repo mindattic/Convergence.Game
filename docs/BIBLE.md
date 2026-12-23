@@ -4105,7 +4105,8 @@ SaveData                       (Meta/SaveData.cs; one per slot)
 ├─ HighestClearedStage (campaign index, −1 = none), ClearedStages{}, SeenCrawls{}, LastStage
 ├─ Roster[]  HeroSave: ClassId, TotalXp, Hp (0 = full), Known[], Bar[5], SkillPoints,
 │                       WeaponId/Durability/Repairs, ArmorId/Durability/Repairs, Relics[3],
-│                       Variant (Female/Male) + VariantPending (v14, GG-T532, §25.11.2.3)
+│                       Variant (Female/Male) + VariantPending (v14, GG-T532, §25.11.2.3),
+│                       CustomName, CustomTitle (null = the class, GG-T3753, §25.6.8)
 ├─ Party[]   class ids of the active squad (≤ 6, `Progression.MaxPartySize`, GG-T291)
 ├─ Inventory { itemId → count }, Recruits
 ├─ Bounty    Taken[], Slain[], Claimed{}, Refresh, Battles, Used
@@ -5716,6 +5717,19 @@ Nothing in battle, progression or the skill trees reads `Family` yet: `HomeTree`
 **Open.** GG-T1054: the Wild hero has 22 Open slots and auto-picked signatures, awaiting an owner decision.
 
 *(Tests: `SkillHexRuntimeTests`, `SkillHexLoaderTests`, `SkillHexProgressTests`, `BoardRulesTests`, `HexBoardMigrationTests`.)*
+
+### 25.6.8 Custom class: a hero's own name and title (GG-T2863, rules GG-T3753)
+
+Owner 2026-12-10: "each character can eventually become your own custom class that you can then rename, so Leia, The Arbalist might become Romina, The Cold Blooded Killer."
+
+- **The name is free, at any time.** `HeroSave.CustomName`; blank text or the class's own name goes back to the class name. A tamed monster can be named too.
+- **The title is earned.** `HeroSave.CustomTitle` opens once the hero knows **3** abilities outside its class (`HeroNames.TitleAt`): different ids in `HeroSave.Known` that are neither its roster actives nor innate. With the Skill Hex retired (GG-T3631) those come from Tomes ([§25.6.4](#2564-learnable-passive-rewards-tomes-and-chests-gg-t301)); passives an older save bought still count.
+- *Why 3:* one Tome is luck and two fill the first passive slots, so the third is the first deliberate step away from the class. Every hero class can learn at least 9 from Tomes, and 10 Tomes are guaranteed by quests, bounties and milestones, so a title never waits on a random chest.
+- **A title is never taken away.** Once set it shows and stays editable, whatever the count is later; only Reset (or blank text) clears it. A tamed monster has no title.
+- **Text rules** (`HeroNames.Clean`): trimmed, whitespace collapsed, rich-text tags, braces, backslashes, control and invisible characters and emoji dropped; at most 16 characters for a name, 28 for a title. Applied on reading too, so an edited save can't put markup on screen.
+- **Wording** (Prose `ui:heroname/*`): `Short` is the name; `Full` is "Romina, The Cold Blooded Killer", "Romina, The Alchemist" without a title, or the class name alone; `Began` is "began as an Alchemist". The title is shown as typed, "The" included.
+- **Words only.** `ClassId`, rules, content and art stay the class's. Both fields are null by default, so older saves load unchanged with no save version bump.
+- *(Tests: `HeroNamesTests`. The Rename page is GG-T3754; battle, menus and dialogue are GG-T3755 and GG-T3756.)*
 
 ### 25.7 Shared Camp utilities
 
