@@ -1,79 +1,56 @@
 # Convergence: Terms of Service
 
-> **DRAFT for the owner's review (GG-T472, 2026-11-20; refreshed GG-T1540, 2026-11-27). Not legal advice.** Fill in the bracketed fields and have it
-> reviewed before release; host it at a public URL and link it from the store listings (and in-game, from Settings or
-> the Shard Store, if you want it one tap away).
+> **DRAFT for the owner's review and approval (GG-T3760, 2026-12-22). Not legal advice, and not published.** Fill in the
+> capitalised brackets and have it reviewed before release. These terms describe games that sell nothing inside them;
+> rewrite sections 2 and 3 before any in-game purchase is switched on.
 
-> **Amended 2026-12-17 (GG-T3085):** this document covers both apps: **Convergence: Fall of Somnolith** (the full game,
-> US$4.99 up front, Android package and iOS bundle id `com.mindattic.convergence`) and **Convergence: Prologue** (the
-> free demo, `com.mindattic.convergence.prologue`). Both are built from the same code and do the same things with data.
-> In-app purchases are switched off in both at launch (GG-T3055): the Mana Shard and purchase passages describe the
-> game with that switch on, and apply only once it is.
-
-**Effective date:** [date of first release]
-**Developer:** MindAttic, [legal entity name, address, country]
-**Contact:** [support email, owner decision GG-T1558]
+**Effective date:** [RELEASE DATE]
+**Developer:** [COMPANY NAME], [POSTAL ADDRESS] ("we", "us")
+**Contact:** [SUPPORT EMAIL]
 
 ## 1. The game
 
-Convergence: Fall of Somnolith and its free demo Convergence: Prologue (each "the Game") are single-player games licensed, not sold, to you for personal, non-commercial use on
-devices you own or control, under these terms and the terms of the store you got it from (Google Play's Terms of
-Service or Apple's Licensed Application End User License Agreement, which also apply). If these terms conflict with
-the store's mandatory terms, the store's terms win.
+Convergence: Fall of Somnolith and Convergence: Prologue (each "the Game") are single-player games for Android phones and
+Windows PCs. They are licensed, not sold, to you for personal, non-commercial use on devices you own or control, under
+these terms and the terms of the store you got the Game from. If the two conflict, the store's mandatory terms win.
 
-## 2. Mana Shards (virtual currency)
+## 2. Price and refunds
 
-- Mana Shards ("Shards") are an in-game currency. They can be **earned in play, exchanged for in-game gold** at
-  the rate shown in the Shard Store (currently 6 gold per Shard), or **bought with real money** in packs through Google
-  Play or the App Store at the prices the store shows (currently 100 Shards per US$1.00 or the local equivalent the
-  store sets).
-- Shards and everything bought with them (a random hero summon, an instant Rested refill, a lucky craft) are a
-  **limited, revocable licence** to use in-game content. They have no cash value, can't be exchanged for real money or
-  anything outside the Game, and can't be sold or transferred.
-- **Random items.** The Shard summon brings one hero at random from the heroes you don't yet have; every one of them
-  is equally likely. A lucky craft raises the chance of a Masterwork result by the amount the Forge shows; it does not
-  guarantee one. [Owner: keep this paragraph in step with the in-game odds disclosure.]
-- Your Shards live in your save on your device. If you use the optional cloud save (Google Play Games or iCloud) or a
-  Transfer save code, copies of your save, Shards included, are held by Google or Apple, or by you. **We can't restore
-  Shards lost because a save was deleted, a device was lost or reset without a backup or cloud copy, or the app was
-  uninstalled without one**, because we hold no copy of your save. Purchases are tied to the save that was loaded when the purchase completed.
-- We may change Shard prices, packs, exchange rates and what Shards buy in future updates. We won't take away
-  Shards you already have except as stated in section 3.
+- Fall of Somnolith is paid for once, up front, at the price the store shows. The Prologue is free.
+- **Nothing is sold inside either Game.** There are no in-app purchases, subscriptions or ads.
+- The store takes the payment, so ask the store for a refund. Its refund policy applies.
+- Where consumer law gives you rights that can't be waived, these terms don't affect them.
 
-## 3. Payments and refunds
+## 3. In-game currencies and random items
 
-- All real-money payments are processed by Google or Apple. Their refund policies apply; contact them for refunds.
-- If a purchase is refunded or reversed, we may remove the Shards it granted, but only those still unspent; we never
-  take gold or other items in their place.
-- If you were charged but your Shards didn't arrive, restart the Game with the same save loaded and an internet
-  connection: an unfinished purchase is delivered again automatically. If it still doesn't arrive, contact [support
-  email] with the store's order number.
-- Where local consumer law gives you rights that can't be waived (for example, EU/UK withdrawal rules for digital
-  content), those rights are not affected. By buying Shards you ask for them to be delivered immediately, and you
-  acknowledge that, where the law allows, this means the right of withdrawal no longer applies once they're delivered.
+- Gold, Mana Shards and Summon Tickets are earned in play. Gold can be exchanged for Mana Shards in the Game. None of
+  them can be bought with real money, has any cash value, or can be sold or exchanged for anything outside the Game.
+- Some in-game items are random, such as a hero summon or a lucky craft. The Game shows the chances before you confirm.
+  Random items priced in Mana Shards may be switched off on phones set to some regions, currently Belgium and the
+  Netherlands.
+- We may change what these currencies buy, and their in-game prices, in updates.
 
-## 4. Fair use
+## 4. Your saves
 
-The optional cloud save depends on Google Play Games or iCloud and is provided as is; those services' terms apply
-to it, and a cloud copy may be unavailable or replaced by a newer one from another device (the Game asks first). A
-Transfer save code contains your whole save: keep it to yourself; a code that was edited or came from someone else is
-used at your own risk.
+- Your saves are kept on your device. There is no cloud save in this version, and we hold no copy, so **we can't restore a
+  save that was deleted or lost** with a device or a Windows user folder.
+- A Transfer save code contains a whole save slot. You can use one as your own backup. A code that was edited or came
+  from someone else is used at your own risk.
 
-Don't reverse-engineer, cheat-modify or redistribute the Game except as the law allows. Single-player saves are yours to
-play as you like; we don't police them, but we can't help with saves that were edited.
+## 5. Fair use
 
-## 5. Availability and changes
+Don't reverse-engineer, modify or redistribute the Game except as the law allows. Single-player saves are yours to play as
+you like, but we can't help with saves that were edited.
 
-We may update, change or stop offering the Game or any feature. The Game is provided "as is", to the extent the law
-allows, without warranties. To the extent the law allows, our total liability to you is limited to the amount you paid
-for the Game and for Mana Shards in the 12 months before the claim.
+## 6. Availability and liability
 
-## 6. Privacy
+We may update, change or stop offering the Game or any feature. To the extent the law allows, the Game is provided "as
+is", without warranties, and our total liability to you is limited to the amount you paid for the Game.
 
-See the Privacy Policy ([URL]). In short: no accounts of our own, no ads, no analytics SDK; optional cloud save through Google Play Games or iCloud;
-purchases go through Google/Apple.
+## 7. Privacy
 
-## 7. Law and contact
+See the [Privacy Policy](privacy-policy.md). In short: no accounts, ads or analytics, and your saves stay on your device.
 
-These terms are governed by the laws of [jurisdiction], except where your local consumer law says otherwise.
-Questions: [support email].
+## 8. Law
+
+These terms are governed by the laws of [JURISDICTION], except where your local consumer law says otherwise.

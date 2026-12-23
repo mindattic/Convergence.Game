@@ -1,115 +1,99 @@
 # Convergence: Privacy Policy
 
-> **DRAFT for the owner's review (GG-T472, 2026-11-20; refreshed GG-T1540, 2026-11-27). Not legal advice.** Written from what the code does at the
-> commit that adds it. Fill in the bracketed fields, have it reviewed, then host it at a public URL (both stores need
-> one). Re-check it whenever a package, SDK or network feature is added.
+> **DRAFT for the owner's review and approval (GG-T3760, 2026-12-22). Not legal advice, and not published.** Written
+> from what the code does today. Fill in the capitalised brackets, have it reviewed, then host it at a public URL.
+> Check it again whenever a package, SDK, network feature, cloud save or purchase is added or switched on.
 
-> **Amended 2026-12-17 (GG-T3085):** this document covers both apps: **Convergence: Fall of Somnolith** (the full game,
-> US$4.99 up front, Android package and iOS bundle id `com.mindattic.convergence`) and **Convergence: Prologue** (the
-> free demo, `com.mindattic.convergence.prologue`). Both are built from the same code and do the same things with data.
-> In-app purchases are switched off in both at launch (GG-T3055): the Mana Shard and purchase passages describe the
-> game with that switch on, and apply only once it is.
-
-**Effective date:** [date of first release]
-**Developer:** MindAttic ("we", "us")
-**Contact:** [privacy contact email, owner decision GG-T1558]
-**Policy URL:** [public URL, owner decision GG-T1558]
-**Apps:** Convergence: Fall of Somnolith (Android package and iOS bundle id `com.mindattic.convergence`) and Convergence: Prologue, its free demo (`com.mindattic.convergence.prologue`). This policy covers both; they handle data the same way.
+**Effective date:** [RELEASE DATE]
+**Developer:** [COMPANY NAME], [POSTAL ADDRESS] ("we", "us")
+**Privacy contact:** [PRIVACY EMAIL]
+**Games:** Convergence: Fall of Somnolith (the full game, paid once up front) and Convergence: Prologue (free), on Android phones and Windows PCs. Where the two platforms differ, this policy says so.
 
 ## The short version
 
-Convergence is a single-player game. It has **no accounts of our own, no ads, no analytics SDK and no online play.**
-Your progress is saved on your device. If you choose, it is also backed up to **Google Play Games** (Android) or
-**iCloud** (iOS), which Google or Apple hold under your own account; we never receive it. We don't collect your name,
-email, location, contacts, photos or device identifiers. When you buy Mana Shards, Google Play or the Apple App Store handles the payment; we never see your card
-or bank details.
+Convergence is a single-player game that plays offline. It has **no accounts, no ads, no analytics, no online play and
+nothing for sale inside the game.** Your progress is saved on your own device. The game doesn't send it, or anything
+else about you, to us or to anyone else.
 
-## What stays on your device
+## What the game keeps on your device
 
-- **Save files and settings.** Your save slots (heroes, items, progress, Mana Shards, and the list of store transaction
-  ids already granted, so a purchase is never paid out twice), your player-profile name and your settings are written
-  to the app's private storage on your device. They are not sent to us.
-- **Error log.** If the game hits an unexpected error, it writes a short record to a log file in its private storage:
-  the time, app version, platform, OS version, device model and the error's technical text, with folder paths and your
-  profile name removed. It never contains your save, a device id or an account. It stays on the device; the release
-  game doesn't upload it. (Separately, Google Play may collect crash and "app not responding" reports through Android
-  vitals, and Apple may share crash logs if you opted in to share analytics with developers, under their policies.)
-- **Device backups.** Android's Auto Backup and iCloud/iTunes device backups may copy the app's private storage as part
-  of your own device backup, under your Google or Apple account and their policies. We cannot read those backups. This
-  is also how a reinstall can bring your progress (and purchased Mana Shards) back, as can the cloud save above.
+- **Saves.** Your save slots: heroes, items, progress, play time, dates, gold and Summon Tickets. A save also
+  holds your Commander's name.
+- **Profiles and settings.** The profile names you type, and each profile's settings.
+- **A game wallet.** A small file with your Mana Shards and cosmetics, and whether you finished the Prologue. It holds
+  no payment details, because nothing is sold in the game.
+- **An error log.** If something goes wrong, the game writes down the time, the game version, the platform, the system
+  version, the device model and the technical text of the error. It is written to leave out your home folder and your
+  profile name. It never includes your save, an account or a device id. The game does not upload it. Settings has a
+  **Share crash reports** switch, but it does nothing in this version: nothing is sent whether it is on or off.
 
-## Cloud save (optional, through Google or Apple)
+**On Android** these files are in the app's own folder and are removed when you uninstall. If Android's backup is on,
+Google may copy them into your own device backup under your Google account. We can't see that backup.
 
-- **Android: Google Play Games Saved Games.** On Android the game signs in to Google Play Games when it starts, using
-  the Google account on your phone, to keep your save slots in your Play Games cloud storage. What is stored: for each
-  save slot, the same text the Transfer save code holds (your heroes, items, progress, Mana Shards, the list of store
-  transaction ids already granted, and your player-profile name), plus the play time and a short description such as
-  "Name, 12 heroes, 3:20 played". Google also gives the game your Play Games player id and name for the sign-in.
-  This is held by Google under your Google account and [Google's privacy policy](https://policies.google.com/privacy)
-  and Play Games terms; we run no server and cannot read it. If you decline or aren't signed in, the game works
-  normally and keeps the save on the device only.
-- **iOS: iCloud key-value storage.** If iCloud is on for your Apple ID and for the game, each save slot (the same
-  contents as above) is stored in your iCloud under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
-  The game has no sign-in of its own for this; with iCloud off it does nothing. We cannot read it.
-- **How it is used.** Uploads happen after you save (at most about once a minute and when you leave the game). When a
-  cloud copy is newer than the one on the device, the game asks before replacing anything. Deleting a single save in the game
-  does not delete its cloud copy; to erase cloud copies too, use Settings > Data > Delete all game data (see "Your choices").
+**On Windows** they are in `AppData\LocalLow\MindAttic\Convergence` (or `Convergence Prologue`) in your user folder, and
+other programs you run can read them. Three things differ from the phone:
 
-## Transfer save code
+- Uninstalling or deleting the game may leave that folder behind. The game makes no backup of it.
+- The game engine also writes its own log there (`Player.log`), with your graphics card, driver and file paths, which can
+  include your Windows user name. After a serious crash it may leave a crash report in your temporary files folder,
+  under `MindAttic`. The game sends neither anywhere.
+- When Fall of Somnolith starts, it looks in the Prologue's folder on the same PC to see whether you finished the
+  Prologue, so it can give you a thank-you gift. It only reads that folder.
 
-Settings has **Transfer save** and **Import save**. Transfer save shows a slot as a block of text (a code starting
-`GGS1.`) that you can copy; Import save reads one into an empty slot. The code contains your save, so anyone you give
-it to can load it, and anyone who edits it can change it. It never leaves the device unless you copy it somewhere
-yourself. A code whose purchases are already in another slot on the same device is refused.
+## Cloud save
 
-## In-app purchases
+There is no cloud save in this version. The Android game does not sign in to Google Play Games, the Windows game has no
+cloud save, and no save is uploaded. If we add it, we will update this policy first.
 
-Mana Shards can be bought with real money through **Google Play Billing** (Android) or **Apple's App Store / StoreKit**
-(iOS), using Unity's In-App Purchasing library.
+An iPhone version is not out yet. It is being built to keep save slots in the player's own iCloud, and we will add it to
+this policy before it is released.
 
-- The store collects and processes your payment information under its own privacy policy
-  ([Google](https://policies.google.com/privacy), [Apple](https://www.apple.com/legal/privacy/)). We receive only
-  what the store gives the app to complete the order: the product bought, a transaction id / purchase token and a
-  receipt. The app uses them on your device to add the Shards once and records the transaction id in your save.
-- **Unity In-App Purchasing** may send purchase-related diagnostics (for example, that a purchase of a product
-  succeeded, its price and currency, the store, and app and device attributes) to Unity Technologies, depending on the
-  Unity project's Developer Data settings. See Unity's privacy policy: <https://unity.com/legal/privacy-policy>.
-  [Owner: confirm the project's Unity Dashboard > Project Settings > Developer Data choices before release and update
-  this paragraph to match.]
+## Transfer save
 
-## What the release game does NOT do
+Settings > Data > **Transfer save** shows a save slot as text (a code starting `GGS1.`). The game copies it to your
+clipboard only when you tap copy, and **Import save** reads the clipboard only when you paste. The code holds the whole
+save, including your Commander's name, and it isn't encrypted, so share it only with people you'd give the save to. The
+game doesn't send it anywhere.
 
-- No advertising, ad SDKs or advertising identifiers.
-- No analytics or crash-reporting SDK at present. (Unity Analytics, Cloud Diagnostics crash reporting and performance
-  reporting are turned off in the project.) [Owner: the crash-reporting service choice O_C2 is open. If one is adopted
-  it will send scrubbed error records only when a Settings switch, off by default, is on (GG-T1546); update this
-  policy, Data safety and the App Privacy labels first. If none is chosen, keep this line.]
-- No sign-in of our own (the optional Google Play Games / iCloud cloud save above is the only sign-in), no social
-  features, chat or user-generated content shared with others.
-- No location, camera, microphone, contacts or photo access.
-- Our own developer tools are compiled out of, or switched off in, release builds: the automation server exists only in
-  development builds; MindAttic.Telemetry (battle logs) and MindAttic.Media.Capture (screen recording) only run in the editor
-  and development builds, write only to the developer's own computer, and never transmit anything.
+## Buying the game
+
+Fall of Somnolith is bought from a store, and the Prologue is downloaded from one. The store handles any payment under
+its own privacy policy, and we never see your card or bank details. Nothing is sold inside either game.
+
+Stores may also give developers sales figures and crash reports from their own systems, depending on your device
+settings. On Android, that is Google Play, under [Google's privacy policy](https://policies.google.com/privacy).
+
+## Links and permissions
+
+- Links in the game (this policy, the terms, support, and the Prologue's link to the full game) open your browser or
+  store app. The page you open has its own privacy policy.
+- The game doesn't ask for your location, camera, microphone, contacts or photos, and doesn't read an advertising id.
+- The Android app lists internet, network state, keep-awake and start-up permissions. They come from the engine and
+  Google libraries built into the app. The game's own code doesn't use them to send your data.
+- On phones, the game reads the region set on your device, because some random in-game items are switched off in some
+  countries. It uses the region while it runs and doesn't send it.
 
 ## Children
 
-The game is not directed at children under 13 [owner: confirm the target age group you declare in Play Console's
-Target audience and App Store Connect]. We don't knowingly collect personal information from anyone, including
-children. Purchases on a child's device are subject to the store's parental controls (Google Play's purchase
-approval / Family Link, Apple's Ask to Buy); a purchase waiting for approval shows as pending in the game and arrives
-when approved.
+The game is intended for this age group: [TARGET AGE GROUP]. We don't collect personal information from anyone,
+including children.
 
-## Your choices and rights
+## Deleting your data
 
-Because we don't collect personal data, there is nothing for us to access, correct, export or delete on our side.
-To erase everything the game keeps, use Settings > Data > **Delete all game data** in the game: it deletes every profile,
-save slot and setting on the device, the account wallet, and every slot's cloud copy (Google Play Games or iCloud).
-Deleting a single save slot removes only that slot on the device; uninstalling removes the device data but not cloud
-copies or device backups. You can also remove cloud copies yourself through Google Play Games (delete the game's saved
-data or your Play Games data) or, on iOS, Settings > [your name] > iCloud > Manage Account Storage > Convergence. Purchase history is kept by Google or Apple; refunds and purchase records are handled through them.
-If you have questions, or believe we hold data about you, contact [privacy contact email].
+We hold no copy of your data, so there is nothing for us to look up, export or delete. You can delete it yourself:
+
+- **Everything in one game:** Settings > Data > **Delete all game data** erases every profile, save slot, setting and
+  the game wallet on that device. It can't be undone. It leaves the error log, and on Windows the engine's log and crash
+  reports.
+- **One profile:** deleting a profile takes it out of the game but keeps its files in a hidden folder (`.trash`) until
+  you use Delete all game data.
+- **The rest, on Android:** uninstall the game, and delete its device backup in your Google account if you have one.
+- **The rest, on Windows:** close the game and delete its folder in `AppData\LocalLow\MindAttic`.
+
+The two games are separate: deleting data in one leaves the other's alone. Transfer save codes you copied elsewhere are
+yours to delete. For any question, write to the privacy contact above.
 
 ## Changes
 
-If the game starts collecting anything (for example, analytics or crash reports), we will update this policy and the
-store listings before that version ships, and change the effective date above.
+If the game starts collecting or sending anything, we will update this policy and the store listings before that version
+is released, and change the date at the top.
