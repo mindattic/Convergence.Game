@@ -11,7 +11,7 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>GG-T3769: a party that has drawn no blood for a few windows stops going round: a board it already stood in
-    /// costs it, whichever hero holds which tile, and it strikes a coil's armored body for its share of the blow.</summary>
+    /// costs it, whichever hero holds which tile, and it strikes an armored coil member for its share of the blow.</summary>
     public class BotShuffleTests
     {
         private static object Get(HeroBot bot, string field) =>
@@ -51,8 +51,9 @@ namespace Convergence.Tests
 
         [TestCase(0, false, -1f)]
         [TestCase(HeroBot.RepeatAfter, false, 2.5f)]
-        [TestCase(HeroBot.RepeatAfter, true, -1f)]
-        public void Only_a_stalled_party_takes_the_armored_share_and_never_from_the_head(int bloodless, bool atHead, float worth)
+        [TestCase(0, true, -1f)]
+        [TestCase(HeroBot.RepeatAfter, true, 2.5f)]
+        public void Only_a_stalled_party_takes_the_armored_share(int bloodless, bool atHead, float worth)
         {
             var (s, head, body, cleric) = Coil();
             var foe = atHead ? head : body;

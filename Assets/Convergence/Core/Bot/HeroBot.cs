@@ -607,7 +607,7 @@ namespace Convergence.Core.Bot
 
         /// <summary>GG-T3769: a foe on foot that no pincer can close on where it stands (both its lines end at a wall or the
         /// board's edge) and that no hero can slide out of there (<see cref="Unit.WontBudge"/>). A coil is cornered when its
-        /// tail, the only member worth striking, is; one that lost its head never moves again, so it isn't waited for.</summary>
+        /// tail, the only member worth striking, is.</summary>
         private static bool Cornered(BattleState s, Unit e)
         {
             if (!e.WontBudge || e.IsMultiTile) return false;
@@ -634,9 +634,9 @@ namespace Convergence.Core.Bot
             return End(1) && End(-1);
         }
 
-        /// <summary>GG-T3769: a stalled party takes the armored share of the blow (GG-T3682) on a coil's body over walking in
-        /// circles. Never on the head: with it gone the body lies where it is, out of any pincer's reach in a corner.</summary>
-        private bool BruteForces(Unit armored) => stalled >= RepeatAfter && armored.IsSnakeSegment;
+        /// <summary>GG-T3769: a stalled party takes the armored share of the blow (GG-T3682) on a coil over walking in
+        /// circles. Its head is as good as its body: the body falls with it (GG-T3775).</summary>
+        private bool BruteForces(Unit armored) => stalled >= RepeatAfter && armored.IsSnakeMember;
 
         /// <summary>Base score of collecting one pickup on the way (GG-T2423: enough to out-weigh a free move's positional terms).</summary>
         private const float PickupWorth = 8f;

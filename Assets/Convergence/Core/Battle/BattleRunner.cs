@@ -910,6 +910,18 @@ namespace Convergence.Core.Battle
             if (killer != null && killer.Alive && Triggers.Foes(killer, u)) Fire(TriggerOn.OnKill, killer, new TriggerContext { Target = u });
             var team = u.Team;
             if (team != Team.Neutral) FireAll(TriggerOn.OnAllyKO, x => x.Team == team && x != u && !x.IsCorpse && !x.IsRemains && !x.IsEgg, _ => new TriggerContext { Target = u, Attacker = killer });
+            if (u.SnakeHeadId == u.Id) FellBody(u);
+        }
+
+        /// <summary>GG-T3775 (§14.2): a coil's body falls with its head, front to back, one <see cref="DiedEvent"/> each. A body
+        /// left without a head has no turn and never moves, so in a corner, past any pincer, it would hold the battle open for
+        /// ever once the casts are spent. Each segment pays the XP it always pays; nobody is credited with the kill, so no
+        /// OnKill passive fires for it.</summary>
+        private void FellBody(Unit head)
+        {
+            var body = S.Units.FindAll(x => x.Alive && x.IsSnakeSegment && x.SnakeHeadId == head.Id);
+            body.Sort((a, b) => a.SnakeIndex.CompareTo(b.SnakeIndex));
+            foreach (var seg in body) if (seg.Alive) Kill(seg, null);
         }
 
         // ─────────────────────────────────────────────────────────────────────────────
