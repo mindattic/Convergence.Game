@@ -62,6 +62,10 @@ namespace Convergence.Tests
                 {
                     DialogueRunner.PlayPendingBeatsHeadless(c, s, stage.Id);
                     CampRoutine.Run(c, s);
+                    // GG-T3757: the road to the stage, untallied and on seeds of its own.
+                    int roadSeed = 1000000 + battleSeed * 64;
+                    TestKit.WalkTo(c, s, stage.Id, roadSeed, id => BattleFactory.Commit(c, s,
+                        BotRunner.Play(c, BattleFactory.Build(c, s, id, roadSeed++), new HeroBot(roadSeed, randomness), 900)));
                     var setup = BattleFactory.Build(c, s, stage.Id, battleSeed++);
                     int turn = 0, firstFull = -1, atCap = 0, afford2 = 0;
                     var st = BotRunner.Play(c, setup, new HeroBot(battleSeed, randomness), 900, (cmd, ev, state) =>

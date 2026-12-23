@@ -107,6 +107,29 @@ namespace Convergence.Tests
         }
 
         /// <summary>A tiny, fully controlled content set for rules tests (stats chosen so outcomes are predictable).</summary>
+        /// <summary>GG-T3757: walks a campaign harness's party to <paramref name="stageId"/> before it fights there, as BalanceSim
+        /// and Test Mode do (<see cref="TestLoop.Walk"/>), so its rests are priced where it really stands instead of reading
+        /// every rest after the first camp as free. <paramref name="fight"/> plays and commits one road battle, given its stage id.
+        /// A lost road battle takes the bot's rest at a player's price (<see cref="CampRoutine.RestStep"/>, once the Innkeeper has
+        /// joined) and walks again, <see cref="TestLoop.LossesBeforeStepBack"/> walks at most; road losses never use up a stage's
+        /// tries. A party still short of the stage (beaten back, or a closed road) is stood on it, launched from the list as
+        /// Test Mode does, so the harness always goes on. Returns the last walk.</summary>
+        public static RoadWalk WalkTo(ContentDb c, SaveData s, string stageId, int seed, Func<string, BattleReport> fight)
+        {
+            RoadWalk walk = null;
+            bool wiped = false;
+            for (int n = 0; n < TestLoop.LossesBeforeStepBack; n++)
+            {
+                walk = TestLoop.Walk(c, s, stageId, b => fight(b.Stage.Id), seed: seed, rightAfterWipe: wiped);
+                if (!walk.Lost) break;
+                wiped = walk.Wiped;
+                if (CampNpcs.Joined(s, CampNpcs.Innkeeper) && s.Roster.Any(h => Inn.MissingHp(c, s, h) > 0)) CampRoutine.RestStep(c, s);
+            }
+            var region = c.ThemeOf(stageId);
+            if (region != null && RegionRoad.Build(c, s, region.Id).Major("Stage:" + stageId) is RoadMajor major) RegionRoad.State(s, region.Id).At = major.Key;
+            return walk;
+        }
+
         public static ContentDb Mini()
         {
             var db = new ContentDb();

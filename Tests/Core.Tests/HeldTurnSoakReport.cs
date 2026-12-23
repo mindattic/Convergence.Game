@@ -295,6 +295,14 @@ namespace Convergence.Tests
                     {
                         DialogueRunner.PlayPendingBeatsHeadless(c, s, stage.Id);
                         CampRoutine.Run(c, s, counters: prep); // GG-T3344: CONVERGENCE_SOAK_PREP
+                        // GG-T3757: the road to the stage, untallied and on seeds of its own (the paired arms share them).
+                        int roadSeed = unchecked(seed * 1000003 + si * 64 + attempt * 16);
+                        TestKit.WalkTo(c, s, stage.Id, roadSeed, id =>
+                        {
+                            var road = BattleFactory.Build(c, s, id, roadSeed++, difficulty, SoakTurnMode);
+                            road.ActionEconomy = economy;
+                            return BattleFactory.Commit(c, s, BotRunner.Play(c, road, new HeroBot(roadSeed, randomness), 900));
+                        });
                         if (paired) battleSeed = seed * 1000 + si * 4 + attempt; // GG-T3344: the same battle in both arms
                         bool tally = stageTallied && (!paired || attempt == 0);
                         var setup = BattleFactory.Build(c, s, stage.Id, battleSeed++, difficulty, SoakTurnMode); // GG-T777: CONVERGENCE_TURN_MODE

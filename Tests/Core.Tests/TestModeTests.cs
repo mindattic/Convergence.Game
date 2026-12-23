@@ -410,6 +410,28 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void A_campaign_harness_stands_on_the_stage_it_fights_so_an_earlier_camp_is_not_a_free_rest()
+        {
+            // GG-T3757: a harness that never walked stayed on its first camp's spot, and every rest after it read as free.
+            var c = TownDb(); var s = WalkSave(c);
+            WalkTo(c, s, "s2", 1, id => new BattleReport { Victory = true });
+            var st = RegionRoad.State(s, WalkRegion());
+            Assert.That(st.At, Is.EqualTo("Stage:s2"));
+            s.ClearedStages.Add("s2");
+            Progression.ClearStage(c, s, "s2");
+            TravelRules.MakeCamp(s);
+            Assert.That(Checkpoints.RestIsFree(c, s, c.Campaign.Themes.First(r => r.Id == WalkRegion())), Is.False, "s2 has no camp");
+
+            // Beaten back every time, the party still reaches the stage, in a bounded number of road fights.
+            var c2 = TownDb(); var s2 = WalkSave(c2);
+            int fights = 0;
+            var walk = WalkTo(c2, s2, "s2", 1, id => { fights++; return new BattleReport(); });
+            Assert.That(walk.Lost, Is.True, walk.ToString());
+            Assert.That(fights, Is.EqualTo(TestLoop.LossesBeforeStepBack));
+            Assert.That(RegionRoad.State(s2, WalkRegion()).At, Is.EqualTo("Stage:s2"));
+        }
+
+        [Test]
         public void After_a_wipe_the_next_walk_carries_on_from_where_the_party_stands()
         {
             var c = TownDb(); var s = WalkSave(c);

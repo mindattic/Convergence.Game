@@ -84,7 +84,7 @@ namespace Convergence.Tests
 
         /// <summary>GG-T276: the save a campaign player brings to each stage — gear forged and bought, abilities trained,
         /// talents spent, potions stocked — taken from one greedy bot managing its camp through the main campaign in order
-        /// (story beats, then <see cref="CampRoutine"/>, then the fight, up to four tries a stage). Snapshot just before the
+        /// (story beats, then <see cref="CampRoutine"/>, the road, then the fight, up to four tries a stage). Snapshot just before the
         /// stage's first try. A bare new hero is only what a player has at the first stage (no Forge or Merchant yet).</summary>
         internal static Dictionary<string, SaveData> CampaignSnapshots(ContentDb c, List<StageDef> stages, int difficulty)
         {
@@ -101,6 +101,10 @@ namespace Convergence.Tests
                     // A seeded Masterwork roll per stage and try: unseeded, the camp's forging rolled off the clock, so the
                     // same content gave a different snapshot (and win rate) every run.
                     CampRoutine.Run(c, s, rng: new Rng(9000 + si * 4 + attempt));
+                    // GG-T3757: the road to the stage, on seeds of its own so the stage's fights keep theirs.
+                    int roadSeed = 1000000 + si * 64 + attempt * 16;
+                    WalkTo(c, s, stage.Id, roadSeed, id => BattleFactory.Commit(c, s,
+                        BotRunner.Play(c, BattleFactory.Build(c, s, id, roadSeed++, difficulty, TestKit.SoakTurnMode), new HeroBot(roadSeed, 0f), 900)));
                     if (attempt == 0) snaps[stage.Id] = SaveFiles.Deserialize(SaveFiles.Serialize(s));
                     var setup = BattleFactory.Build(c, s, stage.Id, seed++, difficulty, TestKit.SoakTurnMode);
                     var st = BotRunner.Play(c, setup, new HeroBot(seed, 0f), 3000);

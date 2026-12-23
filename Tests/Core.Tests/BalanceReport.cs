@@ -68,6 +68,11 @@ namespace Convergence.Tests
                         Add(visit, "#salvages", camp.Count(m => m.StartsWith("Salvaged ")));
                     }
                     else if (CampNpcs.Joined(s, CampNpcs.Innkeeper) && s.Roster.Any(h => Inn.MissingHp(c, s, h) > 0)) CampRoutine.RestStep(c, s); // GG-T3746: at the price a player pays
+                    // GG-T3757: the road to the stage, its battles apart from the stage's row; "road" is its net gold (gains negative).
+                    int beforeRoad = s.Gold, roadSeed = unchecked(seed * 1000003 + si * 64 + attempt * 16);
+                    WalkTo(c, s, stage.Id, roadSeed, id => BattleFactory.Commit(c, s,
+                        BotRunner.Play(c, BattleFactory.Build(c, s, id, roadSeed++, BotDifficulty.FromEnv()), new HeroBot(roadSeed, randomness), 900)));
+                    if (s.Gold != beforeRoad) Add(visit, "road", beforeRoad - s.Gold);
                     var setup = BattleFactory.Build(c, s, stage.Id, battleSeed++, BotDifficulty.FromEnv()); // GG-T309
                     var st = BotRunner.Play(c, setup, new HeroBot(battleSeed, randomness), 3000); // the first battle is a 20-wave gauntlet; GG-T311: forced Guards count
                     if (!rows.TryGetValue(stage.Id, out var row)) rows[stage.Id] = row = new Row();
