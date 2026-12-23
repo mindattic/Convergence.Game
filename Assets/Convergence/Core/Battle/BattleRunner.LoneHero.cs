@@ -63,7 +63,12 @@ namespace Convergence.Core.Battle
             foreach (var u in S.Units)
                 if (u.IsCommandable && !u.IsRemains && u.Hp > 0 && (u.OnBoard || u.Vanished)) { hero = u; commanded++; }
             if (taught || BattleConfig.LoneHeroTireSeconds <= 0f || commanded != 1) { S.LoneQuietSince = S.LoneGainSince = -1; S.LoneWarned = false; S.LoneTiredTurns = 0; return; }
-            if (S.LoneQuietSince < 0) { RestLoneHero(true); return; }
+            if (S.LoneQuietSince < 0)
+            {
+                foreach (var u in S.Units) u.LoneLowestHp = int.MaxValue; // GG-T3779: a low mark from an earlier lone spell would hide real progress
+                RestLoneHero(true);
+                return;
+            }
             float left = LoneSecondsLeft();
             if (!S.LoneWarned)
             {

@@ -360,6 +360,22 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void A_new_lone_spell_forgets_how_low_a_foe_once_was()
+        {
+            var (s, k, c) = Board();
+            c.Hp = 0;
+            GuardAlone(s, k, 20f);
+            Tank(s).LoneLowestHp = 1; // GG-T3779: nearly felled in the first spell, healed since
+            c.Hp = c.MaxHp;
+            GuardAlone(s, k, 20f);
+            Assert.That(s.LoneQuietSince, Is.EqualTo(-1), "a second hero ends the spell");
+            c.Hp = 0;
+            GuardAlone(s, k, 20f);
+            Assert.That(s.LoneQuietSince, Is.GreaterThanOrEqualTo(0));
+            Assert.That(Tank(s).LoneLowestHp, Is.GreaterThan(1), "new harm counts as progress again");
+        }
+
+        [Test]
         public void A_drill_never_tires_a_lone_hero()
         {
             var (s, k, c) = Board();
