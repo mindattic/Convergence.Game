@@ -251,7 +251,8 @@ namespace Convergence.App
             if (!RestedPool.Exempt(s) && RestedPool.Points(s, DateTime.UtcNow) < RestedPool.Max) RestedGate.PanelIn(campaign, Refresh);
             // The card's one filled button closes it, lowest on the body, so it sits in the thumb zone (GG-T2085).
             // GG-T1739: while a region map places the next stage, Continue opens that map (its node card enters the stage).
-            bool fight = next != null && RegionScreen.NextRegion(c, s) == null; // GG-T2608: Continue opens the region list
+            // GG-T2608: Continue opens the region list. GG-T3770: in a Prologue chapter it is the chapter's own battle.
+            bool fight = next != null && (StorylineRunner.NextStage(c, s, out _) || RegionScreen.NextRegion(c, s) == null);
             var cont = RowIcon.IconButton(fight ? UiText.Get("hub/fight") : adv?.Label ?? UiText.Get("camp/tile/journey"), fight ? RowKind.Enter : RowKind.Place, () =>
             {
                 if (fight) StageLauncher.Launch(next, false);
@@ -329,6 +330,7 @@ namespace Convergence.App
         /// region entries in order; failing that, the first uncleared campaign stage.</summary>
         internal static string NextStage(ContentDb c, SaveData s)
         {
+            if (StorylineRunner.NextStage(c, s, out var chapterStage)) return chapterStage; // GG-T3770: the Prologue's own order
             var stages = c.CampaignStages();
             for (int i = 0; i < stages.Count; i++)
                 if (!s.ClearedStages.Contains(stages[i].Id) && Progression.IsStageUnlocked(c, s, i)) return stages[i].Id;

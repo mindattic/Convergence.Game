@@ -17,6 +17,8 @@ namespace Convergence.App
         public static void Launch(string stageId, bool replaceCurrent)
         {
             var app = GameApp.I;
+            // GG-T3770: a Prologue chapter fights its own stages only, whichever button asked (the results, a stage page, the hub).
+            if (!StorylineRunner.StageOpen(stageId)) { app.Toast(UiText.Get("demo/not-in-demo")); app.Audio.Sfx("ui.error"); return; }
             if (app.Save != null)
             {
                 // GG-T1379: a drill is practice, so launching or retrying one costs no Rested.

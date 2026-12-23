@@ -84,7 +84,8 @@ namespace Convergence.App
             Subhead(NameOf(c, report, stageId), col);
             reveals.Add(App.StartCoroutine(TitleCue(title, report.Victory)));
 
-            bool onRoad = report.Victory && TravelRules.OnTheRoad(App.Save);
+            bool chapterDone = StorylineRunner.EndsChapter(report.Victory, stageId); // GG-T3770: a Prologue chapter won
+            bool onRoad = report.Victory && !chapterDone && TravelRules.OnTheRoad(App.Save); // nothing carries between chapters
             bool comboTile = report.BestComboRank != Convergence.Core.Battle.ComboRank.None;
             if (report.Victory || report.Retreated) SummaryRow(col, comboTile);
             if (onRoad) CarriedBox(c, col);
@@ -99,8 +100,9 @@ namespace Convergence.App
                 if (report.CampaignComplete) Ui.MenuRow(UiText.Get("results/campaign-complete"), UiText.Get("results/ngp-unlocked"), null, list).WithKindIcon(RowKind.NewGamePlus).Q<Label>("label").AddToClassList("gold");
                 if (report.Milestone != null) // GG-T301: a theme's first full clear
                     Ui.MenuRow(UiText.Get("results/milestone-cleared", ("name", report.Milestone)), UiText.Get("results/milestone", ("item", c.ItemName(report.MilestoneItem))), null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(report.MilestoneItem)).name = "results-milestone";
-                if (report.UnlockedStage != null) Ui.MenuRow(UiText.Get("results/new-stage"), report.UnlockedStage, null, list).WithKindIcon(RowKind.Stage).Q<Label>("value").AddToClassList("gold");
-                if (report.UnlockedRegion != null) // GG-T2984: the boss fell, the next region opens
+                // GG-T3770: a Prologue chapter's win opens the next chapter, not a campaign stage or region: neither is announced.
+                if (report.UnlockedStage != null && !chapterDone) Ui.MenuRow(UiText.Get("results/new-stage"), report.UnlockedStage, null, list).WithKindIcon(RowKind.Stage).Q<Label>("value").AddToClassList("gold");
+                if (report.UnlockedRegion != null && !chapterDone) // GG-T2984: the boss fell, the next region opens
                 {
                     var opened = Ui.MenuRow(UiText.Get("results/new-region"), report.UnlockedRegion, null, list).WithKindIcon(RowKind.Stage);
                     opened.name = "result-region-open";
@@ -213,8 +215,11 @@ namespace Convergence.App
             // region's next stage (its beats play on the way in), else the campaign's next.
             // GG-T2732: when the entry right after the stage is an open beat (talk, crawl), Next entry plays it directly and
             // its end lands on the region list scrolled past it; else it fights the next stage as above.
-            var nextBeat = !ending && report.Victory ? RegionScreen.NextBeat(c, App.Save, stageId) : null;
-            string nextId = !ending && report.Victory && nextBeat == null ? RegionScreen.NextStageEntry(c, App.Save, stageId) ?? NextBattle(c, stageId) : null;
+            // GG-T3770: a won Prologue chapter has no region or campaign Next: Continue is the one primary and plays the next
+            // chapter, or the ending (StoryBeats.AfterResults).
+            bool campaignOn = report.Victory && !ending && !chapterDone;
+            var nextBeat = campaignOn ? RegionScreen.NextBeat(c, App.Save, stageId) : null;
+            string nextId = campaignOn && nextBeat == null ? RegionScreen.NextStageEntry(c, App.Save, stageId) ?? NextBattle(c, stageId) : null;
             var home = RegionTravelScreen.After(c, stageId, report); // GG-T2843: the road, at the stage's bar; GG-T2821: a road fight settles and returns to its dot
             bool toCamp = onRoad && !ending;
             bool canRetry = !report.Victory && c.TryStage(stageId) != null; // a pruned generated stage can't be retried

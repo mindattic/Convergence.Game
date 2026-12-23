@@ -61,7 +61,7 @@ namespace Convergence.App
                 if (themes == null) return null;
                 int at = themes.FindIndex(t => t != null && string.Equals(t.Id, regionId, System.StringComparison.OrdinalIgnoreCase));
                 for (int i = at - 1; i >= 0; i--)
-                    if (themes[i] != null && themes[i].Entries.Count > 0) return themes[i];
+                    if (themes[i] != null && themes[i].Entries.Count > 0) return StorylineRunner.RegionOpen(themes[i].Id) ? themes[i] : null; // GG-T3770: a Prologue chapter has one road
                 return null;
             }
         }
@@ -112,7 +112,7 @@ namespace Convergence.App
                 int at = themes.FindIndex(t => t != null && string.Equals(t.Id, regionId, System.StringComparison.OrdinalIgnoreCase));
                 if (at < 0) return null;
                 for (int i = at + 1; i < themes.Count; i++)
-                    if (themes[i] != null && themes[i].Entries.Count > 0) return themes[i];
+                    if (themes[i] != null && themes[i].Entries.Count > 0) return StorylineRunner.RegionOpen(themes[i].Id) ? themes[i] : null; // GG-T3770: a Prologue chapter has one road
                 return null;
             }
         }
@@ -377,7 +377,7 @@ namespace Convergence.App
         private void NextRegionButton(ThemeDef region, VisualElement parent)
         {
             var next = Progression.NextRegion(C, region);
-            if (next == null) return;
+            if (next == null || !StorylineRunner.RegionOpen(next.Id)) return; // GG-T3770
             bool open = Progression.IsRegionOpen(C, S, next);
             string nid = next.Id;
             var b = new Button(open ? () => App.Router.Replace(new RegionTravelScreen(nid)) : (System.Action)(() => App.Toast(UiText.Get("travel/beat-boss")))) { text = "", name = "travel-next-region" };

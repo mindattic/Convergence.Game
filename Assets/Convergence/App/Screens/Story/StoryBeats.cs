@@ -57,14 +57,7 @@ namespace Convergence.App
         {
             var app = GameApp.I;
             // GG-T2946: victory over the running chapter's exit stage plays the storyline's next chapter, or its End.
-            var running = StorylineRunner.Chapter;
-            if (victory && running != null && string.Equals(Storylines.ExitStage(app.Content, running), stageId, StringComparison.OrdinalIgnoreCase))
-            {
-                var storyline = StorylineRunner.Storyline;
-                var nextChapter = StorylineRunner.NextChapter(storyline, running);
-                if (nextChapter != null) StorylineRunner.Play(nextChapter, storyline); else StorylineRunner.End(storyline);
-                return;
-            }
+            if (StorylineRunner.Advance(victory, stageId)) return;
             // GG-T2933: the full game storyline's End (Credits): the Convergence scene, its card, the credits, then the Title.
             if (Story.EndingDue(app.Content, app.Save, victory, stageId))
             {

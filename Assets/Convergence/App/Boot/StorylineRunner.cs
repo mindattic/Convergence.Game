@@ -69,13 +69,65 @@ namespace Convergence.App
         /// opens (nothing between chapters).</summary>
         public static bool Allows(StorySystem system) => !Demo.Active || (Chapter != null && Chapter.Allows(system));
 
-        /// <summary>The storyline's chapter after <paramref name="chapter"/>, or null at its end.</summary>
-        public static ChapterDef NextChapter(StorylineDef storyline, ChapterDef chapter)
+        /// <summary>GG-T3770: may campaign stage <paramref name="stageId"/> be launched? Always in the full game; in the demo
+        /// only the running chapter's (<see cref="StoryRoute.StageOpen"/>), once a run is on (<see cref="DemoGate.Active"/>:
+        /// the -demo tour plays the campaign and never enters a chapter).</summary>
+        public static bool StageOpen(string stageId) => !DemoGate.Active || StoryRoute.StageOpen(GameApp.I?.Content, Chapter, stageId);
+
+        /// <summary>GG-T3770: may <paramref name="regionId"/>'s road open? Always in the full game; in the demo only the
+        /// running chapter's own.</summary>
+        public static bool RegionOpen(string regionId) => !DemoGate.Active || StoryRoute.RegionOpen(Chapter, regionId);
+
+        /// <summary>GG-T3770: true when this result ends the running chapter, so the way on is the story's
+        /// (<see cref="Advance"/>), not the campaign's next stage. Never in the full game, which runs no chapter here.</summary>
+        public static bool EndsChapter(bool victory, string stageId) =>
+            StoryRoute.AfterBattle(GameApp.I?.Content, Storyline, Chapter, victory, stageId, out _) != StoryStep.None;
+
+        /// <summary>GG-T2946, GG-T3770: a result that ends the running chapter plays the next one, or the storyline's End.
+        /// False (nothing done) for any other result.</summary>
+        public static bool Advance(bool victory, string stageId) =>
+            Go(StoryRoute.AfterBattle(GameApp.I?.Content, Storyline, Chapter, victory, stageId, out var next), next, Storyline);
+
+        /// <summary>GG-T3770: Continue in the demo, on the save just loaded: a chapter already won (the app closed on its
+        /// results) goes on to the next one, a finished run to its end. False in the full game, and for a chapter still to
+        /// win: the hub opens, its main button that chapter's battle (<see cref="NextStage"/>).</summary>
+        public static bool Resume()
         {
-            var list = storyline?.Chapters;
-            if (list == null) return null;
-            int i = chapter == null ? -1 : list.IndexOf(chapter);
-            return i + 1 < list.Count ? list[i + 1] : null;
+            if (!Demo.Active) return false;
+            var storyline = Demo.Storyline;
+            return Go(StoryRoute.Resume(GameApp.I?.Content, storyline, GameApp.I?.Save, out var chapter), chapter, storyline);
+        }
+
+        private static bool Go(StoryStep step, ChapterDef next, StorylineDef storyline)
+        {
+            if (step == StoryStep.Chapter) Play(next, storyline);
+            else if (step == StoryStep.End) End(storyline);
+            else return false;
+            return true;
+        }
+
+        /// <summary>GG-T3770: true when <paramref name="s"/> is a run of the demo's storyline, whose next stage is
+        /// <paramref name="stageId"/>: the chapter's it is in, or the one its last win earned; null once finished. False in
+        /// the full game, where the campaign's order says.</summary>
+        public static bool NextStage(ContentDb c, Convergence.Meta.SaveData s, out string stageId)
+        {
+            stageId = null;
+            if (!Demo.Active || StoryRoute.Resume(c, Demo.Storyline, s, out var chapter) == StoryStep.None) return false;
+            stageId = Storylines.StartStage(c, chapter);
+            return true;
+        }
+
+        /// <summary>GG-T3770: the demo has no slot page, so a run started from the title takes the slot of the run already
+        /// there (the one Continue shows), else the first empty one. With neither (only saves of another storyline, in a
+        /// development player) it stays unsaved rather than write over them.</summary>
+        private static void TakeSlot(StorylineDef storyline)
+        {
+            var app = GameApp.I;
+            if (!Demo.Active || app.Slot >= 0 || app.Saves == null) return;
+            int recent = app.Saves.MostRecent();
+            if (recent >= 0 && string.Equals(app.Saves.Load(recent, app.Content)?.StorylineId, storyline?.Id, System.StringComparison.OrdinalIgnoreCase)) { app.Slot = recent; return; }
+            for (int i = 0; i < SaveStore.Slots; i++)
+                if (!app.Saves.Exists(i)) { app.Slot = i; return; }
         }
 
         /// <summary>The crawl screen for a storyline crawl key, then <paramref name="next"/>; <paramref name="next"/> itself
@@ -149,6 +201,7 @@ namespace Convergence.App
             var save = BuildSave(c, chapter, Commander.Name(app.Save, app.Profile?.Name));
             if (save != null)
             {
+                TakeSlot(storyline);
                 if (stage != null && c.ThemeOf(stage) != null) TravelRules.SetOut(save);
                 app.Save = save;
                 app.ApplySettings();

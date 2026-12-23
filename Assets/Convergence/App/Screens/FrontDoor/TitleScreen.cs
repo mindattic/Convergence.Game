@@ -167,6 +167,7 @@ namespace Convergence.App
                 App.Save = chosen; App.Slot = slot;
                 App.ApplySettings();
                 StorylineRunner.Restore(chosen); // GG-T2947: the storyline and chapter it was in
+                if (StorylineRunner.Resume()) return; // GG-T3770: a Prologue chapter already won goes on to the next
                 // GG-T2938: a Pioneer Pack still waiting is claimed into the continued campaign first.
                 PioneerCardScreen.ShowIfDue(() => App.Router.ResetTo(StoryBeats.Resume() ?? StoryBeats.WithChapter(new HubScreen()))); // GG-T1480: e.g. ch05, held past the ending's credits
             });

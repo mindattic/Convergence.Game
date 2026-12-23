@@ -38157,11 +38157,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:755bb3467b4ae886c79243f958de6ed56d3232a886c6c738307d5c48b6458142",
+      "hash": "sha256:061d72a8bd5dfc3d9498341c1986feae2609d2d93667345dfcb34c2cf3c80928",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Finish the demo, then start the full game",
+        "short": "Finish the Prologue, then start the full game",
         "context": "How the Pioneer Pack cosmetic is got"
       }
     },
@@ -38745,11 +38745,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:86b398bfc4f329e57cd4af216ac191e9037fbeb8823881f58b7058ea2ac9c5a4",
+      "hash": "sha256:b0215ed8ef84da917b93e51039e8f1b10c0af1ccccc47d762e5a1e8218cc6fa5",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Not in the demo",
+        "short": "Not in this chapter",
         "context": "Toast on a destination the free demo keeps shut"
       }
     },
@@ -38815,11 +38815,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b113b7cb6621e6a4a20fe3b7af0185068669eded3e34beb0a5c21c42a665d90d",
+      "hash": "sha256:eed5d767c58fac9582e1283b3cbb9273cf04a8491f4111fe4d36be18aed9c9f4",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Play any of the demo's six chapters again, each from its own start.",
+        "short": "Play any of the Prologue's six chapters again, each from its own start.",
         "context": "tap tip"
       }
     },
@@ -38829,11 +38829,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2a06f08deb46fc131c46d023ed4f3a0a3e457ecf6a841cf419825242e3c9fbb0",
+      "hash": "sha256:b9c242fcef41d4badea856be58965ddcf30b8b5965cdc84f6fd2cb4102c799f8",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "What the Demo Skipped",
+        "short": "Beyond the Prologue",
         "context": "demo buy page section"
       }
     },
@@ -38913,11 +38913,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8f632da8fd199eda5fda134ac196f827cb01673962a689e17cb384f0e1c5c817",
+      "hash": "sha256:f4e2128d6c1b8439eaf701603d753fc4bba3000b54d9fdb1f8b301a48adf0c71",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "The demo visits six; the full game crosses all eight, end to end.",
+        "short": "The Prologue visits six; the full game crosses all eight, end to end.",
         "context": "tap tip"
       }
     },
@@ -48419,11 +48419,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a14b08a339d7ff859dadb4f3a00efb8a3a166fda6637f0f5d5ed75988e9eac82",
+      "hash": "sha256:f6c3f18a879bc122f5d378505a7fc6b98eac7c3d73b259e92b17f3d19c04d891",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "A portrait frame earned only in the demo. Equip it here or any time from the Wardrobe in Settings.",
+        "short": "A portrait frame earned only in the Prologue. Equip it here or any time from the Wardrobe in Settings.",
         "context": "tap tip"
       }
     },
@@ -48447,11 +48447,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:73a892bb47000f1bc6cf265148e2d7ae2fdd25245af55655cce571881fd17f03",
+      "hash": "sha256:3b6972bc605ef5c49dc78a5ff60887a7ff7028aab15582baa83f1380766f30cf",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Thank you for walking the demo's road. These are yours for the long one.",
+        "short": "Thank you for walking the Prologue's road. These are yours for the long one.",
         "context": "Pioneer card line until the crawl is authored"
       }
     },
@@ -63035,11 +63035,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fcd78fc144234f4a736449b30e19ff9dbaf15407fa44a503c678333971a62ff4",
+      "hash": "sha256:7fd28853c3c6a25d6829efd0f736087b4f893f5ed1e857ddeac8ebd65301ed88",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "What the full game adds, its one-time price and its store page. Replay a demo chapter there too.",
+        "short": "What the full game adds, its one-time price and its store page. Replay a Prologue chapter there too.",
         "context": "tap tip"
       }
     },
@@ -63049,11 +63049,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:17d52c142e9069f46f1e4f2a0a5bf566fb0574ba426a6197e1b74cd4bfed1684",
+      "hash": "sha256:02dd5ca6184c60f8e913c572fb9b19836eaf4883e44737e988ea9dbc4cee3de4",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Play the demo",
+        "short": "Play the Prologue",
         "context": "Title menu row and tip term"
       }
     },
@@ -63063,11 +63063,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7ea321836c71d5d4c7cbff3763f8fcd74f44a5bc3caa930839bd1868e6e4bdf2",
+      "hash": "sha256:a459456ff2df6a75d7d53841c5891f59a3961f427d5def7b491e2f93f40b3f90",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Starts the demo from its opening, then chapter 1. Each chapter brings its own party and gear.",
+        "short": "Starts the Prologue from its opening, then chapter 1. Each chapter brings its own party and gear.",
         "context": "tap tip"
       }
     },

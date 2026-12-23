@@ -32,6 +32,15 @@ namespace Convergence.App
     {
         public override string Id => "demo-buy";
 
+        /// <summary>GG-T3770: opened from the title, Back pops to it. After the last card nothing is under the page, so Back
+        /// goes to the title itself (the run is saved first), or the player would have no way off it.</summary>
+        public override bool OnBack()
+        {
+            if (System.Linq.Enumerable.Count(App.Router.Stack) > 1) return true;
+            HubScreen.ToTitle();
+            return false;
+        }
+
         protected override void Build(VisualElement root)
         {
             LivingBackdrop.FrontDoor(root, dim: false);

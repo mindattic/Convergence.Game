@@ -181,7 +181,8 @@ A first playthrough ends near level 40 (target 38 to 42).
 
 **The Prologue** is six chapters played in order. Each starts from its own preset party, shows a card, plays one stage
 and opens only the systems that chapter lists (`storylines/cdos-demo.json`). Then the closing card and the buy page. A
-chapter can be replayed from there. The save records the running chapter.
+chapter can be replayed from there. The save records the running chapter. After a win the results' main button always goes
+on to the next chapter or the ending, and no chapter launches a campaign stage but its own.
 
 ## Failure and recovery
 

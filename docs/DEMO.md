@@ -89,9 +89,13 @@ last line is the full game's first scene without naming it.
 
 - **Entry:** title screen **Play** row: the cold open, then card 1 (`StorylineRunner.Begin` on `cdos-demo`). The title
   also has the full game row (the buy page) and no Start Campaign or Load. The save records the running storyline and
-  chapter (`SaveData.StorylineId`/`ChapterId`), so Continue puts the demo's gate back on the right chapter.
+  chapter (`SaveData.StorylineId`/`ChapterId`), so Continue puts the demo's gate back on the right chapter. A run started
+  from the title takes the slot Continue shows, else the first empty one (GG-T3770).
+- **What comes next** is one rule, `StoryRoute` (Meta, GG-T3770). A win on the chapter's stage plays the next chapter, or
+  the ending after the sixth: **Continue** is the results screen's main button and there is no **Next**. Continue on the
+  title goes on from a chapter already won; a chapter still to win opens the hub, whose main button is that battle.
 - **No access to the rest of the game:** the world list, other regions, Crucible, caravan and bounties never open; each
-  segment opens only the systems listed above.
+  segment opens only the systems listed above and fights only its own stage (`StageLauncher.Launch` refuses any other).
 - **Fail state:** a battle not won costs nothing and pays nothing
   ([02-core-loop.md](gdd/02-core-loop.md#failure-and-recovery)): the save is left alone (`Storylines.HasPreset`), and Retry
   fights it with the party as it set out, hires and forged gear kept.

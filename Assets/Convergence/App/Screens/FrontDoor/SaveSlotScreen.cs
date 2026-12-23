@@ -85,6 +85,7 @@ namespace Convergence.App
                     App.Save = chosen; App.Slot = slot;
                     App.ApplySettings();
                     StorylineRunner.Restore(chosen); // GG-T2947: the storyline and chapter it was in
+                    if (StorylineRunner.Resume()) return; // GG-T3770
                     // GG-T2938: a Pioneer Pack still waiting is claimed into the loaded campaign before its road.
                     PioneerCardScreen.ShowIfDue(() => App.Router.ResetTo(StoryBeats.Resume() ?? new HubScreen()));
                 });

@@ -41,6 +41,7 @@ namespace Convergence.App
         public static bool Refuses(GameScreen screen)
         {
             if (!Active || screen == null) return false;
+            if (screen is RegionTravelScreen road && !StorylineRunner.RegionOpen(road.RegionId)) return true; // GG-T3770: only the chapter's own region
             var system = SystemOf(screen, out bool never);
             return never || (system.HasValue && !StorylineRunner.Allows(system.Value)); // GG-T2926: the running chapter's rule
         }

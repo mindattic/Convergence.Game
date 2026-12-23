@@ -459,14 +459,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cf34cd9148280306f7e3d72d2ebe7be2263cc9165d51a16de798ab0ce33b9261",
+      "hash": "sha256:80badcd84de21e2d1cff2a88f540336cffc957ab443aed5d6c5672b55b16a8c5",
       "about": [],
       "speakers": [],
       "payload": {
         "title": "The full game",
         "paragraphs": [
           "The waking is where the full game begins.",
-          "Finish the demo, buy the game, get the Pioneer Pack."
+          "Finish the Prologue, buy the full game, get the Pioneer Pack."
         ]
       }
     },
