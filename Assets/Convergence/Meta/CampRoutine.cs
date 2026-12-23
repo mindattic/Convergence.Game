@@ -212,8 +212,11 @@ namespace Convergence.Meta
         /// <summary>GG-T2619: on the road a Camp Kit is spent only when some party hero is below this share of max HP.</summary>
         public const float CampBelowFraction = 0.5f;
 
-        /// <summary>GG-T2619: the bot's rest (§34.3-34.5). Camped: the free hub rest (a night at the Inn when camped at a
-        /// settlement, Well Rested). On the road, walking the travelled region's list (<see cref="TestLoop.TravelRegion"/>):
+        /// <summary>GG-T2619: the bot's rest (§34.3-34.5). Off the road where a rest is free (<see cref="Checkpoints.RestIsFree"/>):
+        /// the hub rest (a night at the Inn when camped at a settlement, Well Rested). GG-T3746: off the road anywhere else (back
+        /// at the caravan after a battle, a loss too) it pays what the player's Rest does, one Camp Kit, by the same rules as on
+        /// the road below, except that it never reaches a settlement it is not at: that has to be walked to
+        /// (<see cref="TestLoop.Walk"/>). On the road, walking the travelled region's list (<see cref="TestLoop.TravelRegion"/>):
         /// a settlement where the party stands or next on the list is a free rest that also heals true wounds
         /// (<see cref="Checkpoints.Arrive"/> / <see cref="Checkpoints.Rest"/>); a camp already placed where it stands is a free
         /// rest; only then is a Camp Kit spent (<see cref="Checkpoints.MakeCamp"/>; standing on a road dot of that region,
@@ -224,7 +227,8 @@ namespace Convergence.Meta
         public static Result RestStep(ContentDb c, SaveData s)
         {
             var region = TestLoop.TravelRegion(c, s);
-            if (!TravelRules.OnTheRoad(s))
+            bool onRoad = TravelRules.OnTheRoad(s);
+            if (!onRoad && Checkpoints.RestIsFree(c, s, region))
             {
                 var settlement = Checkpoints.SettlementHere(c, s, region);
                 return settlement != null ? Checkpoints.Rest(c, s, region.Id, settlement) : CampRestService.Rest(c, s, out _);
@@ -232,7 +236,7 @@ namespace Convergence.Meta
             int standing = region == null ? -1 : Checkpoints.StandingOn(c, s, region);
             if (region != null)
             {
-                for (int i = System.Math.Max(0, standing); i <= standing + 1 && i < region.Entries.Count; i++)
+                for (int i = System.Math.Max(0, standing); onRoad && i <= standing + 1 && i < region.Entries.Count; i++)
                 {
                     var e = region.Entries[i];
                     if (e == null || e.Kind != EntryKind.Settlement || !Progression.IsEntryOpen(c, s, region, i)) continue;
@@ -244,7 +248,7 @@ namespace Convergence.Meta
                 var positions = road.Positions();
                 int f = road.PositionIndex(st.At ?? "");
                 // GG-T2989: true wounds stacked, the party heads for the nearest open settlement on the road and rests there.
-                if (NeedsSettlement(s))
+                if (onRoad && NeedsSettlement(s))
                 {
                     var town = road.Majors
                         .Where(m => m.Kind == RoadNodeKind.Settlement && Progression.IsEntryOpen(c, s, region, Checkpoints.Anchor(region, m.Entry)))

@@ -80,6 +80,59 @@ namespace Convergence.Tests
             Assert.That(Checkpoints.RestIsFree(c, s, r), Is.True, "resting again there is free");
         }
 
+        // ── GG-T3746: the bot's rest (CampRoutine.RestStep) costs what the player's does ──
+
+        /// <summary>The party back at the caravan after stage index 2, off the road, nowhere a rest is free.</summary>
+        private static SaveData BackAtTheCaravan(ContentDb c, int kits)
+        {
+            // NeedsCamp reads max HP off the class, which the small db lacks; lend it the test kit's.
+            foreach (var kv in TestKit.Mini().Classes) c.Classes[kv.Key] = kv.Value;
+            var s = Save(); var r = c.Campaign.Themes[0];
+            s.CampKitCount = kits;
+            s.Hero("knight").Hp = s.Hero("cleric").Hp = 1; // 0 is full in the save: well under CampBelowFraction
+            Pass(c, s, r, 2);
+            TravelRules.MakeCamp(s); // as after a loss, or the results' Continue
+            Assert.That(TravelRules.OnTheRoad(s), Is.False);
+            Assert.That(Checkpoints.RestIsFree(c, s, r), Is.False);
+            return s;
+        }
+
+        [Test]
+        public void The_bots_rest_back_at_the_caravan_spends_a_Camp_Kit_and_resting_there_again_is_free()
+        {
+            var c = Db(); var s = BackAtTheCaravan(c, 2); var r = c.Campaign.Themes[0];
+            Assert.That(CampRoutine.RestStep(c, s).Ok, Is.True);
+            Assert.That(s.CampKitCount, Is.EqualTo(1), "one kit, as the player's Rest");
+            Assert.That(s.Roster.All(h => h.Hp == 0), "every hero at max HP");
+            Assert.That(Checkpoints.HasCamp(s, r.Id, "Stage:s3"), Is.True, "a camp is placed where the party stands");
+
+            s.Hero("knight").Hp = 1;
+            Assert.That(CampRoutine.RestStep(c, s).Ok, Is.True);
+            Assert.That(s.CampKitCount, Is.EqualTo(1), "the camp already made is free");
+            Assert.That(s.Hero("knight").Hp, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void The_bot_back_at_the_caravan_without_a_Camp_Kit_is_not_healed()
+        {
+            var c = Db(); var s = BackAtTheCaravan(c, 0);
+            Assert.That(CampRoutine.RestStep(c, s).Ok, Is.False);
+            Assert.That(s.Hero("knight").Hp, Is.EqualTo(1));
+            Assert.That(s.Hero("cleric").Hp, Is.EqualTo(1));
+            Assert.That(s.CampKitCount, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void The_bot_back_at_the_caravan_walks_to_a_settlement_and_never_rests_there_from_afar()
+        {
+            var c = Db(); var s = BackAtTheCaravan(c, 2); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 4); // the settlement is the next entry
+            s.Hero("knight").TrueWounds = CampRoutine.WoundsBeforeSettlement;
+            CampRoutine.RestStep(c, s);
+            Assert.That(s.Hero("knight").TrueWounds, Is.EqualTo(CampRoutine.WoundsBeforeSettlement), "only being there heals true wounds");
+            Assert.That(s.SeenEntries, Does.Not.Contain("Settlement:town"), "it has not arrived");
+        }
+
         [Test]
         public void Resting_at_a_camp_never_leaves_the_party_well_rested()
         {

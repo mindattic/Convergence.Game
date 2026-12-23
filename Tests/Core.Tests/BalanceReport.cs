@@ -67,7 +67,7 @@ namespace Convergence.Tests
                         Add(visit, "#repairs", camp.Count(m => m.StartsWith("Repaired ")));
                         Add(visit, "#salvages", camp.Count(m => m.StartsWith("Salvaged ")));
                     }
-                    else if (CampNpcs.Joined(s, CampNpcs.Innkeeper) && s.Roster.Any(h => Inn.MissingHp(c, s, h) > 0)) { TravelRules.MakeCamp(s); CampRestService.Rest(c, s, out _); } // GG-T1790: free camp rest
+                    else if (CampNpcs.Joined(s, CampNpcs.Innkeeper) && s.Roster.Any(h => Inn.MissingHp(c, s, h) > 0)) CampRoutine.RestStep(c, s); // GG-T3746: at the price a player pays
                     var setup = BattleFactory.Build(c, s, stage.Id, battleSeed++, BotDifficulty.FromEnv()); // GG-T309
                     var st = BotRunner.Play(c, setup, new HeroBot(battleSeed, randomness), 3000); // the first battle is a 20-wave gauntlet; GG-T311: forced Guards count
                     if (!rows.TryGetValue(stage.Id, out var row)) rows[stage.Id] = row = new Row();
