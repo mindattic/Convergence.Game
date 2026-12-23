@@ -68,12 +68,15 @@ numbers, and presets make each segment replayable alone. The tutorial, drills an
 | 2 | Knight, Barbarian, Cleric, Thief | 9 | Gutterscrap | 600 gold, 6 iron ore, the Iron Sword recipe |
 | 3 | Ronin, Warden, Red Mage, Cleric, Knight | 16 | Bonewarden | 1500 gold |
 | 4 | Warden, Hexer, Thief, Cleric | 19 | Oni-Kin | 1 Camp Kit, 2 Food, party at 55% HP, one true wound on the Warden |
-| 5 | Dark Templar, Barbarian, Cleric, Red Mage | 25 | Templar's, Chitinguard, Wispweave | 2 Hi-Potions |
+| 5 | Dark Templar, Barbarian, Cleric, Red Mage | 27 | Templar's, Chitinguard, Wispweave | 2 Hi-Potions |
 | 6 | Courier, Street Fighter, Red Mage, Cleric | 37 | Sanguine, enchanted | a full ability bar |
 
 Levels and chapter 3's party were raised on 2026-12-23 (GG-T3783). *Why:* simulated players won chapter 3 with
 three heroes and no healer in 15 of 4,241 tries, and won chapters 1, 2 and 4 on only 39, 59 and 27% of first tries. On 100
 fresh seeds the first try now wins 97, 95, 94, 84, 100 and 98% of the time, chapter by chapter.
+
+Chapter 5 went from level 25 to 27 the same day, and two of its stage's four Crystal Brutes became Infernalists: the
+median fight fell from 176 turns to 138. It is still never lost (40 of 40), above BALANCE_TARGETS.md's 55 to 75%.
 
 The Iron Sword recipe does nothing: the weapon slot is retired, so the Forge does not list it.
 

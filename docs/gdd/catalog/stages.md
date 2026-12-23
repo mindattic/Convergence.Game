@@ -800,8 +800,8 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | 1 | Infernalist Zealot `infernalist01` Lv 25; Shardcaller `shardcaller` Lv 25; Shard Skitter `shardskitter` Lv 25 |  |
 | 2 | Purple Prototype `purpleprototype02` Lv 25; Shard Skitter `shardskitter` Lv 25; Soldier `soldier00` Lv 25; Scorpion `scorpion` Lv 25 |  |
 | 3 | Sand Maw `sandmaw` Lv 25; 2 x Tech Gremlin `techgremlin00` Lv 25; Scorpion `scorpion` Lv 25 |  |
-| 4 | 2 x Crystal Brute `crystalbrute` Lv 25; Scorpion `scorpion` Lv 25; Shard Skitter `shardskitter` Lv 25 |  |
-| 5 | Crystal Brute `crystalbrute` Lv 25 (rule break gravity stamp); Captain `captain` Lv 25; Great Sand Maw `greatsandmaw` Lv 25; Crystal Brute `crystalbrute` Lv 25 |  |
+| 4 | Crystal Brute `crystalbrute` Lv 25; Scorpion `scorpion` Lv 25; Shard Skitter `shardskitter` Lv 25; Infernalist Zealot `infernalist01` Lv 25 |  |
+| 5 | Crystal Brute `crystalbrute` Lv 25 (rule break gravity stamp); Captain `captain` Lv 25; Great Sand Maw `greatsandmaw` Lv 25; Infernalist Zealot `infernalist01` Lv 25 |  |
 
 ## The Ashfells
 

@@ -160,7 +160,7 @@
       "Exit": "desert-05",
       "Card": "crawl:story/cdos-demo/ch5-emberreach",
       "Preset": {
-        "Level": 25,
+        "Level": 27,
         "Party": [
           {
             "Class": "darktemplar",
