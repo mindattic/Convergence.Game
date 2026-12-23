@@ -3335,7 +3335,7 @@
   },
   {
     "Id": "soldier-column-2",
-    "Name": "Imperial Column",
+    "Name": "Captain's Column",
     "Formation": "Column",
     "Level": 1,
     "Enemies": [
@@ -3353,7 +3353,7 @@
   },
   {
     "Id": "soldier-wedge-3",
-    "Name": "Imperial Wedge",
+    "Name": "Captain's Wedge",
     "Formation": "Wedge",
     "Level": 2,
     "Enemies": [
@@ -3376,7 +3376,7 @@
   },
   {
     "Id": "soldier-diamond-4",
-    "Name": "Imperial Diamond",
+    "Name": "Captain's Diamond",
     "Formation": "Diamond",
     "Level": 3,
     "Enemies": [
@@ -3404,7 +3404,7 @@
   },
   {
     "Id": "soldier-chevron-5",
-    "Name": "Imperial Chevron",
+    "Name": "Captain's Chevron",
     "Formation": "Chevron",
     "Level": 4,
     "Enemies": [
@@ -3437,7 +3437,7 @@
   },
   {
     "Id": "soldier-pincer-3",
-    "Name": "Imperial Pincer",
+    "Name": "Captain's Pincer",
     "Formation": "Pincer",
     "Level": 2,
     "Enemies": [
@@ -3460,7 +3460,7 @@
   },
   {
     "Id": "soldier-pincer-5",
-    "Name": "Imperial Pincer",
+    "Name": "Captain's Pincer",
     "Formation": "Pincer",
     "Level": 4,
     "Enemies": [

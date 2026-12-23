@@ -802,7 +802,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:493d1cceaac1686dc3402aa856a8e827d8094204f697e5641181ddb24623d55b",
+      "hash": "sha256:26fd8486b9f3ad7f35cfd4aec980becc3c1ad2199e74d707e9ab67ff21255bb5",
       "about": [
         "class-courier"
       ],
@@ -813,7 +813,7 @@
         "speaker": "class-courier",
         "context": "mercenary pitch",
         "lines": [
-          "Fastest legs in the underspire. I run orders, I run checkpoints, and I run the price up if you dawdle."
+          "Fastest legs in the Underspire. I run orders, I run checkpoints, and I run the price up if you dawdle."
         ]
       }
     },

@@ -1255,7 +1255,7 @@ Every item: the gear a hero can wear, consumables, tomes, chests and materials, 
 - **Kind:** Uncommon, a stack holds 3 uses
 - **Effect:** base healing 999, out of battle only
 - **Price:** 300 gold, sells for 150
-- **From:** shop tier 4; Alchemy tier 2: 4 Leather `mat_leather` + 3 Wood Plank `mat_wood_plank` + 2 Cloth `mat_cloth` + 120 gold; quest Furs for the Long Cold; quest Heartwood of the Bloom
+- **From:** shop tier 4; Alchemy tier 2: 4 Leather `mat_leather` + 3 Wood Plank `mat_wood_plank` + 2 Cloth `mat_cloth` + 120 gold; quest Furs for the Long Cold; quest Heartwood of the Reddenwood
 
 ### Sleep Dart `cons_sleep_dart`
 

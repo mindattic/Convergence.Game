@@ -1,5 +1,5 @@
 dialogue cityruins_recruit_healer
-title: A healer in the underspire
+title: A healer in the Underspire
 trigger: ThemeStart cityruins
 speaker commander $commander
 speaker recruit $recruit

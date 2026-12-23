@@ -847,7 +847,7 @@
   },
   {
     "Id": "cityruins_recruit_healer",
-    "Title": "A healer in the underspire",
+    "Title": "A healer in the Underspire",
     "Trigger": { "Kind": "ThemeStart", "Id": "cityruins" },
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
@@ -966,7 +966,7 @@
   },
   {
     "Id": "bloom_party_talk",
-    "Title": "Where it came down",
+    "Title": "Red leaves",
     "Trigger": { "Kind": "ThemeStart", "Id": "bloom" },
     "Speakers": [
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
@@ -993,7 +993,7 @@
   },
   {
     "Id": "desert2_party_talk",
-    "Title": "Marching north",
+    "Title": "Who buys the glass",
     "Trigger": { "Kind": "StageStart", "Id": "desert-04" },
     "Speakers": [
       { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" }
@@ -1005,7 +1005,7 @@
   },
   {
     "Id": "swamp2_party_talk",
-    "Title": "Passage offered",
+    "Title": "The hand that opens them",
     "Trigger": { "Kind": "StageStart", "Id": "swamp-04" },
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
@@ -1018,7 +1018,7 @@
   },
   {
     "Id": "cave2_party_talk",
-    "Title": "Older than the arches",
+    "Title": "Given back",
     "Trigger": { "Kind": "StageStart", "Id": "cave-04" },
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
@@ -1043,7 +1043,7 @@
   },
   {
     "Id": "morrowsshadow_party_talk",
-    "Title": "Under the face",
+    "Title": "Under the smoke",
     "Trigger": { "Kind": "ThemeStart", "Id": "morrowsshadow" },
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
@@ -6328,7 +6328,7 @@
   },
   {
     "Id": "council_morrowsshadow",
-    "Title": "The last engine",
+    "Title": "The deepest delve",
     "Trigger": { "Kind": "StageStart", "Id": "morrowsshadow-03" },
     "Speakers": [
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },

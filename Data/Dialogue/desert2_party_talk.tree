@@ -1,5 +1,5 @@
 dialogue desert2_party_talk
-title: Marching north
+title: Who buys the glass
 trigger: ThemeStart desert2
 speaker aetherist - name=Manasmith portrait=aetherist-00
 

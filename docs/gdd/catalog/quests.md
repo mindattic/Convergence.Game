@@ -11,13 +11,13 @@ Every quest by region, then bounties and road requests.
 
 ### Wolves at the Wells `q_wells_wolves`
 
-> The moor wolves run bold these days, and they've learned the water carriers' path to the last clean well. Thin the pack so the barrels come back full -- and the carriers come back at all.
+> The moor wolves run bold these days, and they've learned the water carriers' path to the last clean well. Thin the pack so the barrels come back full, and the carriers come back at all.
 
 - **Giver:** Innkeeper
 - **Opens after:** The Tithe Moors I `greenvalley-01`
 - **Objective:** defeat: Wolf `wolf00` (stage `greenvalley-03`)
 - **Reward:** 250 gold, 1 Hi-Potion `hi_potion`
-- **Turned in:** The carriers made the round without a single howl behind them. Drinks are on the house -- well, these are.
+- **Turned in:** The carriers made the round without a single howl behind them. Drinks are on the house. Well, these are.
 
 ### What the Frogs Know `q_frog_glands`
 
@@ -93,7 +93,7 @@ Every quest by region, then bounties and road requests.
 
 ## The Reddenwood
 
-### Heartwood of the Bloom `q_heartwood`
+### Heartwood of the Reddenwood `q_heartwood`
 
 > The Reddenwood grows trees where nothing should. Their heartwood burns warm for days. The innkeeper wants three pieces for the camp.
 
@@ -177,7 +177,7 @@ Every quest by region, then bounties and road requests.
 - **Opens after:** The Arkgrave I `swamp-01`
 - **Objective:** bring: 3 x Hag Claw `mat_hag_claw`
 - **Reward:** 400 gold, 1 Revival Charm `revival_charm`
-- **Turned in:** Bound in the bone itself. Ugly, but it holds. Here -- the first thing I've made that'll survive the worst the fen can sing.
+- **Turned in:** Bound in the bone itself. Ugly, but it holds. Here, the first thing I've made that'll survive the worst the fen can sing.
 
 ### Every Voice `q_hold_the_ward`
 
@@ -187,7 +187,7 @@ Every quest by region, then bounties and road requests.
 - **Opens after:** The Arkgrave II `swamp-02`
 - **Objective:** clear stage: The Arkgrave V `swamp-03` (none fallen)
 - **Reward:** 1 Greater Rally Draught `hi_ether`, 1 XP points, 1 summon tickets
-- **Turned in:** Not one voice dropped. That is what a hymn sounds like when people sing it for each other. Keep this -- you've earned the harder lessons.
+- **Turned in:** Not one voice dropped. That is what a hymn sounds like when people sing it for each other. Keep this. You've earned the harder lessons.
 
 ### Ichor of the Lurkers `q_lurker_ichor`
 
@@ -230,7 +230,7 @@ Every quest by region, then bounties and road requests.
 - **Opens after:** The Ember Reach I `desert-01`
 - **Objective:** bring: 4 x Gremlin Cog `mat_gremlin_cog`
 - **Reward:** 350 gold, 1 Tome of Life Siphon `tome_mana_siphon`, story flag `quest:smith_cogs`
-- **Turned in:** Look at the grain -- it runs round the teeth like a tree ring. Nobody forged this. It was grown. I need to sit down.
+- **Turned in:** Look at the grain. It runs round the teeth like a tree ring. Nobody forged this. It was grown. I need to sit down.
 
 ### Antivenom `q_antivenom`
 
@@ -240,7 +240,7 @@ Every quest by region, then bounties and road requests.
 - **Opens after:** The Ember Reach II `desert-02`
 - **Objective:** defeat: 4 x Scorpion `scorpion`
 - **Reward:** 300 gold, 2 Hi-Potion `hi_potion`
-- **Turned in:** Fresh enough. The new strain clots the old cure -- so I'll make a new cure. Take these, they're the last of the old ones that still work.
+- **Turned in:** Fresh enough. The new strain clots the old cure, so I'll make a new one. Take these, they're the last of the old ones that still work.
 
 ### Iron for the Forge `q_forge_iron`
 
@@ -305,7 +305,7 @@ Every quest by region, then bounties and road requests.
 - **Opens after:** The Hoarfrost I `cave-01`
 - **Objective:** bring: 3 x Yeti Fur `mat_yeti_fur`
 - **Reward:** 500 gold, 2 Tent `tent`
-- **Turned in:** Warm bunks, warm crew. The arches can hum all night if they like -- we'll sleep through it.
+- **Turned in:** Warm bunks, warm crew. The arches can hum all night if they like. We'll sleep through it.
 
 ### Cold Iron `q_cold_iron`
 
@@ -363,7 +363,7 @@ Every quest by region, then bounties and road requests.
 
 ### The Ones Who Paid `q_city_that_stopped`
 
-> Halcyon's ghosts are what's left of people tithed past Hollow -- nothing but the shape of someone. Lay five of them to rest. Somebody should.
+> Halcyon's ghosts are what's left of people tithed past Hollow, nothing but the shape of someone. Lay five of them to rest. Somebody should.
 
 - **Giver:** Party
 - **Opens after:** Halcyon I `cityruins-01`

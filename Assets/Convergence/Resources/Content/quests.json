@@ -155,7 +155,7 @@
     "RewardGold": 900, "RewardItem": "x_potion", "RewardItemCount": 2, "RewardXpPoints": 1, "RewardTickets": 1
   },
   {
-    "Id": "q_heartwood", "Name": "Heartwood of the Bloom", "Giver": "Innkeeper", "Theme": "bloom", "Unlock": "bloom-01",
+    "Id": "q_heartwood", "Name": "Heartwood of the Reddenwood", "Giver": "Innkeeper", "Theme": "bloom", "Unlock": "bloom-01",
     "Objective": { "Kind": "Bring", "Id": "mat_heartwood", "Count": 3 },
     "RewardGold": 900, "RewardItem": "tent", "RewardItemCount": 2, "RewardXpPoints": 1, "RewardTickets": 1
   },

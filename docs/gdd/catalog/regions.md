@@ -94,7 +94,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 | Stop | Kind | What | Level |
 |---|---|---|---|
 | 1 | Crawl | `region/bloom` |  |
-| 2 | Dialogue | Where it came down `bloom_party_talk` |  |
+| 2 | Dialogue | Red leaves `bloom_party_talk` |  |
 | 3 | Stage | The Reddenwood I `bloom-01` | 6 |
 | 4 | Stage | The Reddenwood II `bloom-02` | 6 |
 | 5 | Stage | The Reddenwood III `bloom-04` | 7 |
@@ -114,7 +114,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 
 - **Inn:** yes
 - **People:** Garrow the Collier `town_blackwick_collier`, Pell of the Lettered House `town_blackwick_scholar`
-- **Quests:** Cold Kilns `q_blackwick_kilns`, Heartwood of the Bloom `q_heartwood`
+- **Quests:** Cold Kilns `q_blackwick_kilns`, Heartwood of the Reddenwood `q_heartwood`
 - **Restocks:** Enchant: Phantom Wisp `mat_phantom_wisp`, Flame Aura `mat_essence_flame`; Alchemy: Holy Aura `mat_essence_holy`
 
 | Vendor | Role | Sells |
@@ -191,7 +191,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 | 11 | Settlement | Keelmoot `keelmoot` |  |
 | 12 | Stage | The Arkgrave VI `swamp-08` | 18 |
 | 13 | Stage | The Arkgrave VII `swamp-09` | 19 |
-| 14 | Dialogue | Passage offered `swamp2_party_talk` |  |
+| 14 | Dialogue | The hand that opens them `swamp2_party_talk` |  |
 | 15 | Stage | The Arkgrave VIII `swamp-04` | 19 |
 | 16 | Stage | The Arkgrave IX `swamp-10` | 20 |
 | 17 | Stage | The Arkgrave X `swamp-05` | 20 |
@@ -237,7 +237,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 | 12 | Settlement | Cinderhall `cinderhall` |  |
 | 13 | Stage | The Ember Reach VI `desert-08` | 23 |
 | 14 | Stage | The Ember Reach VII `desert-09` | 24 |
-| 15 | Dialogue | Marching north `desert2_party_talk` |  |
+| 15 | Dialogue | Who buys the glass `desert2_party_talk` |  |
 | 16 | Stage | The Ember Reach VIII `desert-04` | 24 |
 | 17 | Stage | The Ember Reach IX `desert-10` | 25 |
 | 18 | Stage | The Ember Reach X `desert-05` | 25 |
@@ -271,7 +271,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 | Stop | Kind | What | Level |
 |---|---|---|---|
 | 1 | Crawl | `region/morrowsshadow` |  |
-| 2 | Dialogue | Under the face `morrowsshadow_party_talk` |  |
+| 2 | Dialogue | Under the smoke `morrowsshadow_party_talk` |  |
 | 3 | Stage | The Ashfells I `morrowsshadow-01` | 26 |
 | 4 | Stage | The Ashfells II `morrowsshadow-02` | 26 |
 | 5 | Stage | The Ashfells III `morrowsshadow-04` | 27 |
@@ -282,7 +282,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 | 10 | Stage | The Ashfells VII `morrowsshadow-08` | 29 |
 | 11 | Stage | The Ashfells VIII `morrowsshadow-09` | 29 |
 | 12 | Stage | The Ashfells IX `morrowsshadow-10` | 30 |
-| 13 | Dialogue | The last engine `council_morrowsshadow` |  |
+| 13 | Dialogue | The deepest delve `council_morrowsshadow` |  |
 | 14 | Stage | The Ashfells X `morrowsshadow-03` | 30 |
 | 15 | Crawl | Into the Hoarfrost `ch03` |  |
 
@@ -326,7 +326,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 | 12 | Dialogue | The Keeper of the Clocks `boss_intro_still` |  |
 | 13 | Stage | The Hoarfrost VI `still-03` | 33 |
 | 14 | Stage | The Hoarfrost VII `cave-06` | 34 |
-| 15 | Dialogue | Older than the arches `cave2_party_talk` |  |
+| 15 | Dialogue | Given back `cave2_party_talk` |  |
 | 16 | Stage | The Hoarfrost VIII `cave-04` | 34 |
 | 17 | Stage | The Hoarfrost IX `cave-07` | 35 |
 | 18 | Stage | The Hoarfrost X `cave-05` | 35 |
@@ -360,7 +360,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 | Stop | Kind | What | Level |
 |---|---|---|---|
 | 1 | Crawl | `region/cityruins` |  |
-| 2 | Dialogue | A healer in the underspire `cityruins_recruit_healer` |  |
+| 2 | Dialogue | A healer in the Underspire `cityruins_recruit_healer` |  |
 | 3 | Dialogue | The council in the archive `cityruins_party_talk` |  |
 | 4 | Stage | Halcyon I `cityruins-01` | 36 |
 | 5 | Stage | Halcyon II `cityruins-02` | 36 |

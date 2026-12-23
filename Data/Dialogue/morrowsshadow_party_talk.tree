@@ -1,5 +1,5 @@
 dialogue morrowsshadow_party_talk
-title: Under the face
+title: Under the smoke
 trigger: ThemeStart morrowsshadow
 speaker enchantress - name=Enchantress portrait=whitewitch
 speaker merchant - name='Lantern Merchant' portrait=courier

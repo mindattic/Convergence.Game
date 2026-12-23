@@ -139,7 +139,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | 1 | Slime `slime00` Lv 1; Slime `slime02` Lv 1 |  |
 | 2 | Wolf `wolf00` Lv 1; Bat `bat00` Lv 1 |  |
 | 3 | Frog `frog00` Lv 1; Frog `frog01` Lv 1; Frog `frog02` Lv 1 (delay ticks 240) |  |
-| 4 | Goblin Thug `goblinthug00` Lv 1; Ganger `ganger00` Lv 1; Ganger `ganger01` Lv 1; Soldier `soldier00` Lv 1 (delay ticks 240) | reinforcements announced by Captain `captain`: "Imperial scum! Exterminate every last one of them!" |
+| 4 | Goblin Thug `goblinthug00` Lv 1; Ganger `ganger00` Lv 1; Ganger `ganger01` Lv 1; Soldier `soldier00` Lv 1 (delay ticks 240) | reinforcements announced by Captain `captain`: "Tithe runaways! Take them, and take back that wagon!" |
 | 5 | Captain `captain` Lv 1; Soldier `soldier02` Lv 1 (delay ticks 240); Soldier `soldier03` Lv 1 (delay ticks 480); Wolf `wolf01` Lv 1 |  |
 
 ### The Tithe Moors II `greenvalley-02`
@@ -1668,12 +1668,12 @@ Ready-made waves that stages name and the Crucible draws from.
 | Slime Phalanx `slime-phalanx-5` | Phalanx | 4 | `slime00` (0,1); `slime01` (1,1); `slime02` (2,1); `slime03` (3,1); `slime00` (4,1) |
 | Slime Wedge `slime-wedge-3` | Wedge | 2 | `slime02` (2,3); `slime03` (1,2); `slime00` (3,2) |
 | Slime Chevron `slime-chevron-5` | Chevron | 4 | `slime02` (0,0); `slime03` (1,1); `slime00` (2,2); `slime01` (3,1); `slime02` (4,0) |
-| Imperial Column `soldier-column-2` | Column | 1 | `captain` (2,0); `soldier00` (2,2) |
-| Imperial Wedge `soldier-wedge-3` | Wedge | 2 | `captain` (2,3); `soldier00` (1,2); `soldier01` (3,2) |
-| Imperial Diamond `soldier-diamond-4` | Diamond | 3 | `captain` (2,0); `soldier00` (1,2); `soldier01` (3,2); `soldier02` (2,4) |
-| Imperial Chevron `soldier-chevron-5` | Chevron | 4 | `captain` (0,0); `soldier00` (1,1); `soldier01` (2,2); `soldier02` (3,1); `soldier03` (4,0) |
-| Imperial Pincer `soldier-pincer-3` | Pincer | 2 | `soldier01` (0,3); `soldier02` (5,3); `soldier03` (2,0) |
-| Imperial Pincer `soldier-pincer-5` | Pincer | 4 | `soldier01` (0,1); `soldier02` (0,3); `soldier03` (5,1); `captain` (5,3); `soldier00` (2,0) |
+| Captain's Column `soldier-column-2` | Column | 1 | `captain` (2,0); `soldier00` (2,2) |
+| Captain's Wedge `soldier-wedge-3` | Wedge | 2 | `captain` (2,3); `soldier00` (1,2); `soldier01` (3,2) |
+| Captain's Diamond `soldier-diamond-4` | Diamond | 3 | `captain` (2,0); `soldier00` (1,2); `soldier01` (3,2); `soldier02` (2,4) |
+| Captain's Chevron `soldier-chevron-5` | Chevron | 4 | `captain` (0,0); `soldier00` (1,1); `soldier01` (2,2); `soldier02` (3,1); `soldier03` (4,0) |
+| Captain's Pincer `soldier-pincer-3` | Pincer | 2 | `soldier01` (0,3); `soldier02` (5,3); `soldier03` (2,0) |
+| Captain's Pincer `soldier-pincer-5` | Pincer | 4 | `soldier01` (0,1); `soldier02` (0,3); `soldier03` (5,1); `captain` (5,3); `soldier00` (2,0) |
 | Steppin Razor Vanguard `steppinrazor-vanguard-2` | Vanguard | 5 | `steppinrazor00` (1,4); `steppinrazor01` (4,4) |
 | Steppin Razor Pincer `steppinrazor-pincer-3` | Pincer | 6 | `steppinrazor00` (0,3); `steppinrazor01` (5,3); `steppinrazor02` (2,0) |
 | Steppin Razor Pincer `steppinrazor-pincer-4` | Pincer | 7 | `steppinrazor00` (0,1); `steppinrazor01` (0,3); `steppinrazor02` (5,1); `steppinrazor04` (5,3) |

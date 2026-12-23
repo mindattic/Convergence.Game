@@ -1,5 +1,5 @@
 dialogue council_morrowsshadow
-title: The last engine
+title: The deepest delve
 trigger: StageStart morrowsshadow-03
 speaker merchant - name='Lantern Merchant' portrait=courier
 speaker smith - name=Blacksmith portrait=tinkerer

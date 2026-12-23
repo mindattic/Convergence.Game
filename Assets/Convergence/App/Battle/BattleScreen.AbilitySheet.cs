@@ -472,9 +472,11 @@ namespace Convergence.App
             return price > 0 ? ShownAbilityCurrency(hero.Id, slot) / (float)price : -1f;
         }
 
-        /// <summary>A spell's price against the bar for the sheet ("Costs 300 mana · bar 120").</summary>
+        /// <summary>A spell's price for the sheet: in the caster's Life while the team bar is off (GG-T3778), else against the bar ("Costs 300 · bar 120").</summary>
         private string SpellReadyText(Unit hero, int slot)
         {
+            var spell = App.Content.TryAbility(hero.Bar[slot].AbilityId);
+            if (!BattleConfig.AbilityCurrencyEnabled && LifeRules.CostsLife(spell)) return UiText.Get("info/life-cost", ("n", LifeRules.LifeCostHp(spell, hero)));
             int price = State.SpellPrice(hero, slot);
             return price <= 0 ? UiText.Get("abilities/no-mana") : UiText.Get("abilities/spell-cost", ("mana", AbilityCurrencyText.Points(price)), ("pool", ShownPool));
         }

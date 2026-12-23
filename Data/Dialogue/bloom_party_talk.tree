@@ -1,5 +1,5 @@
 dialogue bloom_party_talk
-title: Where it came down
+title: Red leaves
 trigger: ThemeStart bloom
 speaker alchemist - name=Alchemist portrait=alchemist
 

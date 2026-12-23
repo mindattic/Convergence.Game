@@ -1921,7 +1921,7 @@ Very long pale pink-white hair tied with a red ribbon, and layered white and dar
 - **Tags:** Humanoid, Magic, Healer
 - **Factions:** the Lantern Road
 - **Stat recipe:** WIS 4
-- **Joins:** Story: joins in the dialogue "A healer in the underspire" `cityruins_recruit_healer` (theme start `cityruins`)
+- **Joins:** Story: joins in the dialogue "A healer in the Underspire" `cityruins_recruit_healer` (theme start `cityruins`)
 - **Other rules:** charge ability `charge_fireball`
 
 ## Sellsword `sellsword`

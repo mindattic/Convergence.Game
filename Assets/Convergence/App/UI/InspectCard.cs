@@ -352,7 +352,7 @@ namespace Convergence.App
             var head = Header(body, itemTex ?? Art.AbilityIcon(a), a.Name, kind, Palette.Gold);
             // Mana in points (§3.1.0): the live meter when the slot gives one, else how many points fill it.
             string meter = !string.IsNullOrEmpty(state) ? state
-                : a.Cost > 0 && a.Kind == AbilityKind.Spell ? UiText.Get("mana/from-bar", ("mana", AbilityCurrencyText.Points(a.Cost * BattleConfig.AbilityCurrencyPointsPerCost))) : null;
+                : BattleConfig.AbilityCurrencyEnabled && a.Cost > 0 && a.Kind == AbilityKind.Spell ? UiText.Get("mana/from-bar", ("mana", AbilityCurrencyText.Points(a.Cost * BattleConfig.AbilityCurrencyPointsPerCost))) : null;
             if (meter != null) { var m = Line(head, meter, "t-caption", a.Kind == AbilityKind.Spell ? Palette.Mana : Palette.Gold); m.name = "ability-state"; }
 
             var does = new List<string>();
