@@ -79,7 +79,7 @@ settlements, camp and story between them; menus left idle for more than 2 minute
 |---|---|---|---|
 | 1 The Tithe Moors | **3 to 5** | 90%+ | First contact. |
 | 2 The Reddenwood | **3 to 5** | 90%+ | Opens the town, shop and forge. |
-| 3 The Lantern Road | **4 to 6** | 70% to 85% | Three heroes against an Oni that rises again. |
+| 3 The Lantern Road | **4 to 6** | 70% to 85% | Five heroes against an Oni that rises again (three won 15 of 4,241 tries: GG-T3783, 2026-12-23). |
 | 4 The Arkgrave | **3 to 5** | 75% to 90% | The Camp Kit is the point: skipping it should lose. |
 | 5 The Ember Reach | **4 to 6** | 55% to 75% | The demo's hardest fight, by design. |
 | 6 Halcyon | **3 to 5** | 90%+ | The power fantasy ending. |

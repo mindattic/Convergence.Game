@@ -188,7 +188,8 @@ namespace Convergence.Meta
         {
             if (Drills.IsDrill(battle.Stage)) return Drills.Commit(c, s, battle, utc);
             // GG-T3724 (DEMO.md 4): a Prologue chapter fought and not won costs nothing and pays nothing; the save stays as it set out.
-            if (battle.Phase != BattlePhase.Victory && Storylines.HasPreset(c, s.StorylineId, s.ChapterId)) return BattleReport.From(battle);
+            bool preset = Storylines.HasPreset(c, s.StorylineId, s.ChapterId);
+            if (battle.Phase != BattlePhase.Victory && preset) return BattleReport.From(battle);
             // Gold paid to a recruitable mid-battle (GG-T132) left the purse at that moment, whatever the outcome.
             if (battle.Results.CoinsSpent > 0)
             {
@@ -228,7 +229,8 @@ namespace Convergence.Meta
             foreach (var id in r.Seen) Entry(s, id).Seen = true;
             // GG-T2685 (§34.7, §34.4.3): every hero down at the end takes a true wound, a wipe's included; before the HP lines
             // below so the retreat floor reads the lowered max. A scripted withdrawal costs nothing.
-            if (!rep.Withdrawn) rep.TrueWounded = TrueWoundRules.AfterBattle(s, battle);
+            // GG-T3783: nor does a Prologue chapter's road win: most chapters have nowhere to rest, so its wounds would hurt every Retry.
+            if (!rep.Withdrawn && !preset) rep.TrueWounded = TrueWoundRules.AfterBattle(s, battle);
             PayClutchPlays(c, s, battle, rep); // GG-T2858: whatever the outcome; the in-battle toast already promised it
 
 
@@ -248,8 +250,10 @@ namespace Convergence.Meta
                     if (h == null) continue;
                     var (before, after) = BalanceLog.GrantXp(c, s, h, rep.XpEach, Formulas.CatchUpXp(rep.XpEach, Progression.Level(h), foeLevel), "battle", battle.Stage.Id);
                     if (after > before) NoteLevelUp(rep, h.ClassId, before, after);
-                    // Wounds carry; a hero who fell revives at 1 HP; a level-up refreshes to full.
-                    h.Hp = after > before ? 0 : (u.Alive ? (u.Hp >= u.MaxHp ? 0 : u.Hp) : 1);
+                    // Wounds carry; a hero who fell revives at 1 HP; a level-up refreshes to full. GG-T3783: a Prologue chapter
+                    // keeps the HP it set out with (DEMO.md 4), unless a level-up fills it.
+                    if (preset) { if (after > before) h.Hp = 0; }
+                    else h.Hp = after > before ? 0 : (u.Alive ? (u.Hp >= u.MaxHp ? 0 : u.Hp) : 1);
                     SyncGear(s, h, u, r);
                 }
                 // Shattered weapons and broken armor become salvage-only Broken fragments instead of

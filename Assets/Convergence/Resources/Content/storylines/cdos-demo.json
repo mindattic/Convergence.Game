@@ -9,7 +9,7 @@
       "Exit": "greenvalley-04",
       "Card": "crawl:story/cdos-demo/ch1-moors",
       "Preset": {
-        "Level": 2,
+        "Level": 4,
         "Party": [
           {
             "Class": "knight",
@@ -41,7 +41,7 @@
       "Exit": "bloom-05",
       "Card": "crawl:story/cdos-demo/ch2-reddenwood",
       "Preset": {
-        "Level": 7,
+        "Level": 9,
         "Party": [
           {
             "Class": "knight",
@@ -84,19 +84,27 @@
       "Exit": "lanternroad-03",
       "Card": "crawl:story/cdos-demo/ch3-lanternroad",
       "Preset": {
-        "Level": 14,
+        "Level": 16,
         "Party": [
           {
             "Class": "ronin",
-            "ArmorSet": "bramblehide"
+            "ArmorSet": "bonewarden"
           },
           {
             "Class": "warden",
-            "ArmorSet": "militia"
+            "ArmorSet": "bonewarden"
           },
           {
             "Class": "redmage",
-            "ArmorSet": "fenwalker"
+            "ArmorSet": "bonewarden"
+          },
+          {
+            "Class": "cleric",
+            "ArmorSet": "bonewarden"
+          },
+          {
+            "Class": "knight",
+            "ArmorSet": "bonewarden"
           }
         ],
         "Gold": 1500
@@ -114,7 +122,7 @@
       "Exit": "swamp-06",
       "Card": "crawl:story/cdos-demo/ch4-arkgrave",
       "Preset": {
-        "Level": 17,
+        "Level": 19,
         "Party": [
           {
             "Class": "warden",

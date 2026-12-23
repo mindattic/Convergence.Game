@@ -23,9 +23,15 @@ namespace Convergence.Core.Content
     }
 
     /// <summary>A chapter's preset save (GG-T2918's demo presets, folded in): the runner builds a fresh save from it.
-    /// <see cref="Level"/> is the start stage's REGIONS.md band level (its <c>LevelOverride</c>, GG-T2915).</summary>
+    /// <see cref="Level"/> is the start stage's REGIONS.md band level (its <c>LevelOverride</c>, GG-T2915) or up to
+    /// <see cref="MaxLevelLead"/> above it.</summary>
     public sealed class StoryPresetDef
     {
+        /// <summary>GG-T3783: a preset party has none of the campaign's growth (forged gear, bonds, learned abilities), and at
+        /// the stage's own level it won 0 to 59% of first tries in chapters 1 to 4; two levels over, 84 to 97%.</summary>
+        public const int MaxLevelLead = 2;
+        /// <summary>The game's party size (Meta's Progression.MaxPartySize).</summary>
+        public const int MaxParty = 6;
         public int Level;
         public List<StoryHeroDef> Party = new List<StoryHeroDef>();
         public int Gold;
@@ -302,11 +308,11 @@ namespace Convergence.Core.Content
 
         private static void ValidatePreset(ContentDb db, StoryPresetDef p, string startStage, string at, List<string> problems)
         {
-            if (startStage != null && db.Stages.TryGetValue(startStage, out var stage) && stage.LevelOverride.HasValue && stage.LevelOverride.Value != p.Level)
-                problems.Add($"{at}: preset level {p.Level} is not start stage {startStage}'s band level {stage.LevelOverride.Value}");
+            if (startStage != null && db.Stages.TryGetValue(startStage, out var stage) && stage.LevelOverride is int band && (p.Level < band || p.Level > band + StoryPresetDef.MaxLevelLead))
+                problems.Add($"{at}: preset level {p.Level} is not within {StoryPresetDef.MaxLevelLead} levels above start stage {startStage}'s band level {band}");
             if (startStage != null && !db.Stages.ContainsKey(startStage)) problems.Add($"{at}: unknown start stage '{startStage}'");
             if (p.Level < 1) problems.Add($"{at}: level {p.Level} below 1");
-            if (p.Party == null || p.Party.Count == 0 || p.Party.Count > 4) problems.Add($"{at}: party must hold 1-4 heroes");
+            if (p.Party == null || p.Party.Count == 0 || p.Party.Count > StoryPresetDef.MaxParty) problems.Add($"{at}: party must hold 1-{StoryPresetDef.MaxParty} heroes");
             foreach (var h in p.Party ?? new List<StoryHeroDef>())
             {
                 if (!new ValidationRefs(db, problems).RequiredClass(h?.Class, at)) continue;

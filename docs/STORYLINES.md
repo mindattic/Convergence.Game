@@ -68,8 +68,8 @@ GG-T2926 moves that onto the running chapter of any storyline.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `Level` | int >= 1 | The party level. Must equal the start stage's `LevelOverride` (its REGIONS.md band level) when it has one. |
-| `Party` | 1-4 StoryHeroDef | The heroes, in order. |
+| `Level` | int >= 1 | The party level. From the start stage's `LevelOverride` (its REGIONS.md band level) to 2 above it, when it has one (GG-T3783: at the stage's own level, preset parties won 0 to 59% of first tries in chapters 1 to 4). |
+| `Party` | 1-6 StoryHeroDef | The heroes, in order. |
 | `Gold` | int >= 0 | Gold in the purse. |
 | `Bag` | item id -> count | Items in the bag; each id must exist, count >= 1. |
 | `Recipes` | recipe ids | Recipes already open. |

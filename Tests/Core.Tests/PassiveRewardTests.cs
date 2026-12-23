@@ -229,6 +229,24 @@ namespace Convergence.Tests
             Assert.That(s.Count(theme.MilestoneReward), Is.EqualTo(1), "paid once");
         }
 
+        /// <summary>GG-T3783: a Prologue chapter has nowhere to rest, so a battle won in it leaves no wounds behind.</summary>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void A_win_in_a_prologue_chapter_leaves_no_wounds(bool chapter)
+        {
+            var s = NewSave();
+            var line = Real.TryStoryline(Real.Products.Prologue.Storyline);
+            if (chapter) { s.StorylineId = line.Id; s.ChapterId = line.Chapters[0].Id; }
+            var won = Won(s, "greenvalley-04");
+            won.Results.Xp = 0; // a level-up would fill the HP either way
+            var fallen = won.Units.First(u => u.IsHero);
+            fallen.Hp = 0;
+            BattleFactory.Commit(Real, s, won);
+            var h = s.Hero(fallen.Def.Id);
+            Assert.That(h.TrueWounds, Is.EqualTo(chapter ? 0 : 1));
+            Assert.That(h.Hp, Is.EqualTo(chapter ? 0 : 1), "0 reads as full HP; a fallen hero otherwise revives at 1");
+        }
+
         [Test]
         public void Battle_finish_loot_carries_tomes_and_chests_into_the_bag()
         {

@@ -64,12 +64,16 @@ numbers, and presets make each segment replayable alone. The tutorial, drills an
 
 | # | Party | Level | Armor sets | Also given |
 |---|---|---|---|---|
-| 1 | Knight, Barbarian, Cleric | 2 | Wayfarer's | 200 gold, 1 Healing Potion |
-| 2 | Knight, Barbarian, Cleric, Thief | 7 | Gutterscrap | 600 gold, 6 iron ore, the Iron Sword recipe |
-| 3 | Ronin, Warden, Red Mage | 14 | Bramblehide, Militia, Fenwalker | 1500 gold |
-| 4 | Warden, Hexer, Thief, Cleric | 17 | Oni-Kin | 1 Camp Kit, 2 Food, party at 55% HP, one true wound on the Warden |
+| 1 | Knight, Barbarian, Cleric | 4 | Wayfarer's | 200 gold, 1 Healing Potion |
+| 2 | Knight, Barbarian, Cleric, Thief | 9 | Gutterscrap | 600 gold, 6 iron ore, the Iron Sword recipe |
+| 3 | Ronin, Warden, Red Mage, Cleric, Knight | 16 | Bonewarden | 1500 gold |
+| 4 | Warden, Hexer, Thief, Cleric | 19 | Oni-Kin | 1 Camp Kit, 2 Food, party at 55% HP, one true wound on the Warden |
 | 5 | Dark Templar, Barbarian, Cleric, Red Mage | 25 | Templar's, Chitinguard, Wispweave | 2 Hi-Potions |
 | 6 | Courier, Street Fighter, Red Mage, Cleric | 37 | Sanguine, enchanted | a full ability bar |
+
+Levels and chapter 3's party were raised on 2026-12-23 (GG-T3783). *Why:* simulated players won chapter 3 with
+three heroes and no healer in 15 of 4,241 tries, and won chapters 1, 2 and 4 on only 39, 59 and 27% of first tries. On 100
+fresh seeds the first try now wins 97, 95, 94, 84, 100 and 98% of the time, chapter by chapter.
 
 The Iron Sword recipe does nothing: the weapon slot is retired, so the Forge does not list it.
 
@@ -102,7 +106,8 @@ last line is the full game's first scene without naming it.
   segment opens only the systems listed above and fights only its own stage (`StageLauncher.Launch` refuses any other).
 - **Fail state:** a battle not won costs nothing and pays nothing
   ([02-core-loop.md](gdd/02-core-loop.md#failure-and-recovery)): the save is left alone (`Storylines.HasPreset`), and Retry
-  fights it with the party as it set out, hires and forged gear kept. Retreat promises no share, and a rest never locks
+  fights it with the party as it set out, hires and forged gear kept. A road battle won in a chapter leaves no wounds
+  either (GG-T3783): most chapters have nowhere to rest, so they would make every Retry harder. Retreat promises no share, and a rest never locks
   the road ahead again (`Progression.Relock`, GG-T3780).
 - **Full-game scenes** up to the chapter's stage count as told in its preset save, so none of them plays here.
 - **Story text** is all Prose, pulled by the conduit (GG-T2914).
