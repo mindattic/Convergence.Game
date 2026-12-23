@@ -90,7 +90,9 @@ last line is the full game's first scene without naming it.
 - **Entry:** title screen **Play** row: the cold open, then card 1 (`StorylineRunner.Begin` on `cdos-demo`). The title
   also has the full game row (the buy page) and no Start Campaign or Load. The save records the running storyline and
   chapter (`SaveData.StorylineId`/`ChapterId`), so Continue puts the demo's gate back on the right chapter. A run started
-  from the title takes the slot Continue shows, else the first empty one (GG-T3770).
+  from the title, or a chapter replayed, starts over the run Continue shows, asking first unless that run is finished
+  (GG-T3777). Otherwise it takes the first empty slot; with every slot taken, a finished run's, and it asks before
+  replacing any other save. The hub counts chapters cleared out of six.
 - **What comes next** is one rule, `StoryRoute` (Meta, GG-T3770). A win on the chapter's stage plays the next chapter, or
   the ending after the sixth: **Continue** is the results screen's main button and there is no **Next**. Continue on the
   title goes on from a chapter already won; a chapter still to win opens the hub, whose main button is that battle.

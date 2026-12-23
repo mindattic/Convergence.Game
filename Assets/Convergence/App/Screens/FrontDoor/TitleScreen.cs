@@ -178,7 +178,7 @@ namespace Convergence.App
         private void DemoRows(VisualElement menu)
         {
             var storyline = Demo.Storyline;
-            var play = Ui.MenuRow(UiText.Get("title/demo-play"), UiText.Get("title/demo-begin"), () => StorylineRunner.Begin(storyline), menu, null, storyline != null);
+            var play = Ui.MenuRow(UiText.Get("title/demo-play"), UiText.Get("title/demo-begin"), () => StorylineRunner.Start(storyline, () => StorylineRunner.Begin(storyline)), menu, null, storyline != null);
             play.name = "title-demo-play";
             play.KindIcon(RowKind.New);
             OneLine(play);

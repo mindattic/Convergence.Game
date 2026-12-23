@@ -117,17 +117,26 @@ namespace Convergence.App
             return true;
         }
 
-        /// <summary>GG-T3770: the demo has no slot page, so a run started from the title takes the slot of the run already
-        /// there (the one Continue shows), else the first empty one. With neither (only saves of another storyline, in a
-        /// development player) it stays unsaved rather than write over them.</summary>
-        private static void TakeSlot(StorylineDef storyline)
+        /// <summary>GG-T3777: a run the player starts (Play, Replay a chapter): takes its save slot
+        /// (<see cref="StoryRoute.SlotFor"/>; the demo has no slot page), then <paramref name="begin"/>. Over a run in
+        /// progress, or with every slot holding another game's save, it asks first; Cancel changes nothing.</summary>
+        public static void Start(StorylineDef storyline, System.Action begin)
         {
             var app = GameApp.I;
-            if (!Demo.Active || app.Slot >= 0 || app.Saves == null) return;
-            int recent = app.Saves.MostRecent();
-            if (recent >= 0 && string.Equals(app.Saves.Load(recent, app.Content)?.StorylineId, storyline?.Id, System.StringComparison.OrdinalIgnoreCase)) { app.Slot = recent; return; }
-            for (int i = 0; i < SaveStore.Slots; i++)
-                if (!app.Saves.Exists(i)) { app.Slot = i; return; }
+            if (app == null || storyline == null) return;
+            if (!Demo.Active || app.Saves == null) { begin(); return; }
+            var used = Enumerable.Range(0, SaveStore.Slots).Select(app.Saves.Exists).ToArray();
+            var saves = used.Select((u, i) => u ? app.Saves.Load(i, app.Content) : null).ToArray();
+            int slot = StoryRoute.SlotFor(storyline, app.Slot >= 0 ? app.Slot : app.Saves.MostRecent(), saves, used, out bool ask);
+            void Go() { app.Slot = slot; begin(); }
+            if (!ask) { Go(); return; }
+            var held = saves[slot];
+            int at = held == null ? -1 : storyline.Chapters.FindIndex(ch => ch != null && StoryRoute.InProgress(storyline, held) && ch.Id == held.ChapterId);
+            string question = UiText.Get("saves/overwrite-ask", ("n", slot + 1));
+            string what = held == null ? null
+                : at >= 0 ? UiText.Get("demo/chapter", ("n", at + 1), ("land", app.Content.Campaign.Themes.Find(x => x?.Id == storyline.Chapters[at].Region)?.Name ?? storyline.Chapters[at].Region))
+                : UiText.Get("saves/slot", ("n", slot + 1), ("name", Commander.Name(held, app.Profile?.Name)));
+            Confirm.Show(held == null ? UiText.Get("saves/overwrite-damaged", ("n", slot + 1)) : what + "\n" + question, UiText.Get("saves/overwrite"), Go);
         }
 
         /// <summary>The crawl screen for a storyline crawl key, then <paramref name="next"/>; <paramref name="next"/> itself
@@ -201,7 +210,6 @@ namespace Convergence.App
             var save = BuildSave(c, chapter, Commander.Name(app.Save, app.Profile?.Name));
             if (save != null)
             {
-                TakeSlot(storyline);
                 if (stage != null && c.ThemeOf(stage) != null) TravelRules.SetOut(save);
                 app.Save = save;
                 app.ApplySettings();

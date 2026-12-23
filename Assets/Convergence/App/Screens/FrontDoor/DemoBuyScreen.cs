@@ -142,7 +142,7 @@ namespace Convergence.App
                 if (ch == null) continue;
                 var land = App.Content.Campaign.Themes.Find(t => t?.Id == ch.Region)?.Name ?? ch.Region;
                 int number = i + 1;
-                var row = Ui.MenuRow(UiText.Get("demo/chapter", ("n", number), ("land", land)), UiText.Get("common/play"), () => StorylineRunner.Play(ch, storyline), list);
+                var row = Ui.MenuRow(UiText.Get("demo/chapter", ("n", number), ("land", land)), UiText.Get("common/play"), () => StorylineRunner.Start(storyline, () => StorylineRunner.Play(ch, storyline)), list);
                 row.name = "demo-chapter-" + ch.Id;
                 Ui.TapTip(row, new GlossaryEntry
                 {

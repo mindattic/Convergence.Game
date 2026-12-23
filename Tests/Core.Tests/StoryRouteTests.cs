@@ -115,6 +115,46 @@ namespace Convergence.Tests
             Assert.That(StoryRoute.Resume(Real, Prologue, new SaveData { StorylineId = Prologue.Id, ChapterId = "gone" }, out _), Is.EqualTo(StoryStep.None), "unknown chapter");
         }
 
+        private static int Slot(int shown, SaveData[] saves, out bool ask) =>
+            StoryRoute.SlotFor(Prologue, shown, saves, saves.Select(x => x != null).ToArray(), out ask);
+
+        [Test]
+        public void A_new_run_asks_only_over_a_run_in_progress()
+        {
+            var ch = Prologue.Chapters[3];
+            Assert.That(Slot(-1, new SaveData[3], out var ask), Is.EqualTo(0));
+            Assert.That(ask, Is.False, "no run yet");
+            Assert.That(Slot(1, new[] { null, In(ch), null }, out ask), Is.EqualTo(1));
+            Assert.That(ask, Is.True, "in chapter 4");
+            Assert.That(Slot(1, new[] { null, In(Prologue.Chapters[5], Prologue.Chapters[5].Exit), null }, out ask), Is.EqualTo(1));
+            Assert.That(ask, Is.True, "the last chapter won, its ending not yet played");
+            Assert.That(Slot(1, new[] { null, In(null), null }, out ask), Is.EqualTo(1));
+            Assert.That(ask, Is.False, "a finished run");
+        }
+
+        [Test]
+        public void A_new_run_never_takes_another_save_unasked()
+        {
+            var full = new SaveData { StorylineId = Real.FullGame.Id };
+            Assert.That(Slot(0, new[] { full, null, full }, out var ask), Is.EqualTo(1), "the free slot");
+            Assert.That(ask, Is.False);
+            Assert.That(Slot(0, new[] { full, full, In(null) }, out ask), Is.EqualTo(2), "a finished run's slot");
+            Assert.That(ask, Is.False);
+            Assert.That(Slot(2, new[] { full, In(Prologue.Chapters[0]), full }, out ask), Is.EqualTo(2), "every slot taken");
+            Assert.That(ask, Is.True);
+            Assert.That(StoryRoute.SlotFor(Prologue, -1, new SaveData[3], new[] { true, true, true }, out ask), Is.EqualTo(0), "none can be read");
+            Assert.That(ask, Is.True);
+        }
+
+        [Test]
+        public void The_hub_counts_chapters_won()
+        {
+            Assert.That(StoryRoute.ChaptersWon(Real, Prologue, In(Prologue.Chapters[0])), Is.EqualTo(0));
+            Assert.That(StoryRoute.ChaptersWon(Real, Prologue, In(Prologue.Chapters[2])), Is.EqualTo(2));
+            Assert.That(StoryRoute.ChaptersWon(Real, Prologue, In(Prologue.Chapters[2], Prologue.Chapters[2].Exit)), Is.EqualTo(3));
+            Assert.That(StoryRoute.ChaptersWon(Real, Prologue, In(null)), Is.EqualTo(6));
+        }
+
         /// <summary>PRODUCTS.md 3 (Apple 2.2): the Prologue never calls itself a demo, a trial or lite.</summary>
         [Test]
         public void No_player_text_says_demo()

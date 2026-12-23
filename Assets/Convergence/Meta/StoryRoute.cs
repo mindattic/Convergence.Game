@@ -50,6 +50,42 @@ namespace Convergence.Meta
             return StoryStep.Stay;
         }
 
+        /// <summary>GG-T3777: <paramref name="s"/> is a run of <paramref name="storyline"/> its End has not played, so a new
+        /// start over it loses something. A finished run (between chapters) loses nothing.</summary>
+        public static bool InProgress(StorylineDef storyline, SaveData s) =>
+            storyline != null && s?.ChapterId != null && Same(s.StorylineId, storyline.Id);
+
+        /// <summary>GG-T3777: how many chapters of <paramref name="storyline"/> the run <paramref name="s"/> is past.</summary>
+        public static int ChaptersWon(ContentDb c, StorylineDef storyline, SaveData s)
+        {
+            switch (Resume(c, storyline, s, out var at))
+            {
+                case StoryStep.Stay: case StoryStep.Chapter: return storyline.Chapters.IndexOf(at);
+                case StoryStep.End: return storyline.Chapters.Count;
+                default: return 0;
+            }
+        }
+
+        /// <summary>GG-T3777: the save slot a new run of <paramref name="storyline"/> goes in. The run Continue shows
+        /// (<paramref name="shown"/>: the slot in play, else the most recent) is started over; else the first free slot; with
+        /// every slot taken, a finished run's, else the shown one. <paramref name="ask"/>: the slot holds a run in progress or
+        /// a save that is not this storyline's (or can't be read), so the player must agree first.</summary>
+        /// <param name="saves">Each slot's save; null for an empty slot or one that can't be read.</param>
+        /// <param name="used">Whether each slot holds a file.</param>
+        public static int SlotFor(StorylineDef storyline, int shown, SaveData[] saves, bool[] used, out bool ask)
+        {
+            bool Run(int i) => storyline != null && Same(saves[i]?.StorylineId, storyline.Id);
+            bool valid = shown >= 0 && shown < saves.Length;
+            ask = false;
+            if (valid && Run(shown)) { ask = InProgress(storyline, saves[shown]); return shown; }
+            int free = Array.IndexOf(used, false);
+            if (free >= 0) return free;
+            for (int i = 0; i < saves.Length; i++)
+                if (Run(i) && !InProgress(storyline, saves[i])) return i;
+            ask = true;
+            return valid ? shown : 0;
+        }
+
         /// <summary>May <paramref name="stageId"/> be fought in <paramref name="running"/>? Only the campaign stages of its
         /// region from its start to its exit; a stage no region lists (a road fight, a drill) is not the campaign's and is
         /// left to the systems the chapter opens. Between chapters (null) no campaign stage is.</summary>

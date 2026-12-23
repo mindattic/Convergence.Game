@@ -233,7 +233,9 @@ namespace Convergence.App
                 title.name = "camp-next";
                 Ui.Caption(UiText.Get("hub/recommended", ("n", Progression.StageRecommendedLevel(c, s, st))), campaign, "dim");
             }
-            Ui.Caption(UiText.Get("hub/progress", ("time", TimeSpan.FromSeconds(s.PlaySeconds).ToString(@"h\:mm\:ss")), ("n", s.ClearedStages.Count(id => c.Stages.ContainsKey(id) && !c.Stage(id).IsTest)), ("max", c.CampaignStages().Count)), campaign, "dim");
+            bool chapters = StorylineRunner.NextStage(c, s, out _); // GG-T3777: the Prologue counts its chapters, not the campaign's stages
+            int cleared = chapters ? StoryRoute.ChaptersWon(c, Demo.Storyline, s) : s.ClearedStages.Count(id => c.Stages.ContainsKey(id) && !c.Stage(id).IsTest);
+            Ui.Caption(UiText.Get("hub/progress", ("time", TimeSpan.FromSeconds(s.PlaySeconds).ToString(@"h\:mm\:ss")), ("n", cleared), ("max", chapters ? Demo.Segments.Count : c.CampaignStages().Count)), campaign, "dim");
             if (s.NewGamePlus > 0) Ui.Caption(UiText.Get("camp/tile/new-game-plus", ("n", s.NewGamePlus)), campaign, "gold");
             var ngp = Dest(CampMenu.NewGamePlus);
             if (ngp != null)
