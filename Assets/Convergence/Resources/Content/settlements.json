@@ -370,7 +370,7 @@
         "Id": "remedies",
         "Name": "settlement:glassdelve/vendor/remedies",
         "Role": "healer",
-        "Portrait": "red-mage-male-00",
+        "Portrait": "tactician-male-00",
         "Inventory": [
           "tome_lifesteal",
           "tome_thorns",

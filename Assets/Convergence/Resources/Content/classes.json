@@ -141,18 +141,11 @@
     ],
     "Card": "Mobile [striker] [flanker]. Leans on [crit] and [backstab] windows.",
     "Portrait": "assassin-female",
-    "MalePortrait": "assassin-male",
     "ArtSource": "Assassain",
     "Thumbnail": {
       "Zoom": 2.6234,
       "X": 0.5107,
       "Y": 0.1802
-    },
-    "MaleFigure": {
-      "X": 0.0957,
-      "Y": 0.0371,
-      "W": 0.8076,
-      "H": 0.9248
     },
     "Figure": {
       "X": 0.3662,
@@ -4522,11 +4515,18 @@
     ],
     "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
     "Portrait": "dark-templar-female",
+    "MalePortrait": "dark-templar-male",
     "ArtSource": "DarkTemplar",
     "Thumbnail": {
       "Zoom": 2.4296,
       "X": 0.5784,
       "Y": 0.2062
+    },
+    "MaleFigure": {
+      "X": 0.0957,
+      "Y": 0.0371,
+      "W": 0.8076,
+      "H": 0.9248
     },
     "Figure": {
       "X": 0.041,
@@ -4919,11 +4919,18 @@
     ],
     "Card": "Backline [healer] [buffer]. Restores tempo with [cleanse] and [aid].",
     "Portrait": "dervish-female",
+    "MalePortrait": "dervish-male",
     "ArtSource": "Dervish",
     "Thumbnail": {
       "Zoom": 2.3764,
       "X": 0.5319,
       "Y": 0.2103
+    },
+    "MaleFigure": {
+      "X": 0.2217,
+      "Y": 0,
+      "W": 0.5557,
+      "H": 1
     },
     "Figure": {
       "X": 0.2793,
@@ -5464,18 +5471,11 @@
     ],
     "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
     "Portrait": "engineer-female",
-    "MalePortrait": "engineer-male",
     "ArtSource": "Engineer",
     "Thumbnail": {
       "Zoom": 2.3905,
       "X": 0.531,
       "Y": 0.2092
-    },
-    "MaleFigure": {
-      "X": 0.2217,
-      "Y": 0,
-      "W": 0.5557,
-      "H": 1
     },
     "Figure": {
       "X": 0,
@@ -12040,9 +12040,9 @@
       "Y": 0.2095
     },
     "MaleFigure": {
-      "X": 0.1182,
+      "X": 0.2695,
       "Y": 0,
-      "W": 0.7637,
+      "W": 0.4609,
       "H": 1
     },
     "Figure": {
@@ -12181,9 +12181,9 @@
       "Y": 0.2056
     },
     "MaleFigure": {
-      "X": 0.2695,
+      "X": 0.2676,
       "Y": 0,
-      "W": 0.4609,
+      "W": 0.4648,
       "H": 1
     },
     "Figure": {
@@ -12892,11 +12892,18 @@
     ],
     "Card": "Close-range [brawler] [cleaver]. Wins trades with [stagger].",
     "Portrait": "raider",
+    "MalePortrait": "raider-male",
     "ArtSource": "Raider",
     "Thumbnail": {
       "Zoom": 2.468,
       "X": 0.5534,
       "Y": 0.2037
+    },
+    "MaleFigure": {
+      "X": 0.1758,
+      "Y": 0,
+      "W": 0.6475,
+      "H": 1
     },
     "Figure": {
       "X": 0.1602,
@@ -13141,18 +13148,11 @@
     ],
     "Card": "Arcane [controller] [debuffer]. Shapes fights with [aoe] [curse].",
     "Portrait": "red-mage-female",
-    "MalePortrait": "red-mage-male",
     "ArtSource": "RedMage",
     "Thumbnail": {
       "Zoom": 2.3831,
       "X": 0.4928,
       "Y": 0.2022
-    },
-    "MaleFigure": {
-      "X": 0.2324,
-      "Y": 0,
-      "W": 0.5352,
-      "H": 1
     },
     "Figure": {
       "X": 0.2549,
@@ -16798,18 +16798,11 @@
     ],
     "Card": "Close-range [brawler] [cleaver]. Wins trades with [stagger].",
     "Portrait": "street-fighter-female",
-    "MalePortrait": "street-fighter-male",
     "ArtSource": "StreetFighter",
     "Thumbnail": {
       "Zoom": 2.4732,
       "X": 0.505,
       "Y": 0.2023
-    },
-    "MaleFigure": {
-      "X": 0.1758,
-      "Y": 0,
-      "W": 0.6475,
-      "H": 1
     },
     "Figure": {
       "X": 0.3057,
@@ -16939,18 +16932,11 @@
     ],
     "Card": "Mobile [striker] [flanker]. Leans on [crit] and [backstab] windows.",
     "Portrait": "striker-female",
-    "MalePortrait": "striker-male",
     "ArtSource": "Striker",
     "Thumbnail": {
       "Zoom": 2.587,
       "X": 0.5053,
       "Y": 0.1943
-    },
-    "MaleFigure": {
-      "X": 0.2676,
-      "Y": 0,
-      "W": 0.4648,
-      "H": 1
     },
     "Figure": {
       "X": 0.3301,
@@ -17337,11 +17323,18 @@
     ],
     "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
     "Portrait": "tank-female",
+    "MalePortrait": "tank-male",
     "ArtSource": "Tank",
     "Thumbnail": {
       "Zoom": 2.5209,
       "X": 0.5743,
       "Y": 0.2145
+    },
+    "MaleFigure": {
+      "X": 0.1182,
+      "Y": 0,
+      "W": 0.7637,
+      "H": 1
     },
     "Figure": {
       "X": 0.0635,
@@ -18663,11 +18656,23 @@
     ],
     "Card": "Mobile [striker] [flanker]. Leans on [crit] and [backstab] windows.",
     "Portrait": "thief-female",
+    "MalePortrait": "thief-male",
     "ArtSource": "Thief",
     "Thumbnail": {
       "Zoom": 2.4296,
       "X": 0.5383,
       "Y": 0.206
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.2,
+      "X": 0.44,
+      "Y": 0.16
+    },
+    "MaleFigure": {
+      "X": 0.1768,
+      "Y": 0,
+      "W": 0.6465,
+      "H": 1
     },
     "Figure": {
       "X": 0.2188,
@@ -21208,11 +21213,18 @@
     ],
     "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
     "Portrait": "wild-child-female",
+    "MalePortrait": "monster-tamer-male",
     "ArtSource": "WildChild",
     "Thumbnail": {
       "Zoom": 2.5115,
       "X": 0.5016,
       "Y": 0.2056
+    },
+    "MaleFigure": {
+      "X": 0.2373,
+      "Y": 0,
+      "W": 0.5254,
+      "H": 1
     },
     "Figure": {
       "X": 0.2568,
@@ -22557,23 +22569,11 @@
     ],
     "Card": "Ranged precision. Converts [patience] into a [piercing shot] nothing else in the party can match.",
     "Portrait": "hex-sniper-female",
-    "MalePortrait": "hex-sniper-male",
     "ArtSource": "hexsniper",
     "Thumbnail": {
       "Zoom": 3.8854,
       "X": 0.5027,
       "Y": 0.3152
-    },
-    "MaleThumbnail": {
-      "Zoom": 3.2,
-      "X": 0.44,
-      "Y": 0.16
-    },
-    "MaleFigure": {
-      "X": 0.1768,
-      "Y": 0,
-      "W": 0.6465,
-      "H": 1
     },
     "Figure": {
       "X": 0.1875,
@@ -23549,11 +23549,18 @@
     ],
     "Card": "[Countermarch]: a foe's turn goes to the back of the line.",
     "Portrait": "tactician-female",
+    "MalePortrait": "tactician-male",
     "ArtSource": "tactician",
     "Thumbnail": {
       "Zoom": 2.69,
       "X": 0.4917,
       "Y": 0.1162
+    },
+    "MaleFigure": {
+      "X": 0.2324,
+      "Y": 0,
+      "W": 0.5352,
+      "H": 1
     },
     "Figure": {
       "X": 0.2314,

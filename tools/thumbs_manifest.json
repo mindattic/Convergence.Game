@@ -53,15 +53,6 @@
   "hash": "f4e2b09ee4eb7646b0cd",
   "owner": "assassain"
  },
- "assassin-male-00": {
-  "framing": {
-   "X": 0.5107,
-   "Y": 0.1802,
-   "Zoom": 2.6234
-  },
-  "hash": "4e1c723501d3775b420e",
-  "owner": "assassain (male)"
- },
  "barbarian-female-00": {
   "framing": {
    "X": 0.4589,
@@ -494,6 +485,15 @@
   "hash": "09ed56fe636a29ea3e2c",
   "owner": "darktemplar"
  },
+ "dark-templar-male-00": {
+  "framing": {
+   "X": 0.5784,
+   "Y": 0.2062,
+   "Zoom": 2.4296
+  },
+  "hash": "afa3b304ef3af278435d",
+  "owner": "darktemplar (male)"
+ },
  "defender-female-00": {
   "framing": {
    "X": 0.363,
@@ -529,6 +529,15 @@
   },
   "hash": "94f0f49329bab42236fb",
   "owner": "dervish"
+ },
+ "dervish-male-00": {
+  "framing": {
+   "X": 0.5319,
+   "Y": 0.2103,
+   "Zoom": 2.3764
+  },
+  "hash": "d0dfb58fd35588a4c402",
+  "owner": "dervish (male)"
  },
  "doctor-female-00": {
   "framing": {
@@ -583,15 +592,6 @@
   },
   "hash": "b73a148699fd32e9b81b",
   "owner": "engineer"
- },
- "engineer-male-00": {
-  "framing": {
-   "X": 0.531,
-   "Y": 0.2092,
-   "Zoom": 2.3905
-  },
-  "hash": "388e74c4d19c5b2335a8",
-  "owner": "engineer (male)"
  },
  "fencer-female-00": {
   "framing": {
@@ -944,15 +944,6 @@
   "hash": "0673b86d1ee95d2c3e05",
   "owner": "hexsniper"
  },
- "hex-sniper-male-00": {
-  "framing": {
-   "X": 0.44,
-   "Y": 0.16,
-   "Zoom": 3.2
-  },
-  "hash": "e2e7b994bc7b0cdaa4ab",
-  "owner": "hexsniper (male)"
- },
  "hex-stalker-00": {
   "framing": {
    "X": 0.5331,
@@ -1266,7 +1257,7 @@
    "Zoom": 2.5115
   },
   "hash": "75eb14d4f59c0b5a515b",
-  "owner": "monstertamer (male)"
+  "owner": "wildchild (male)"
  },
  "mountain-troll-00": {
   "framing": {
@@ -1436,7 +1427,7 @@
    "Y": 0.2095,
    "Zoom": 2.3834
   },
-  "hash": "ebab98be4ce98eb44d77",
+  "hash": "1b6f7fa07efc17cd2b1d",
   "owner": "prizefighter (male)"
  },
  "pugilist-female-00": {
@@ -1454,7 +1445,7 @@
    "Y": 0.2056,
    "Zoom": 2.4355
   },
-  "hash": "cc11ec8f6a088e5a1abf",
+  "hash": "aab18cf3e205a0144bd5",
   "owner": "pugilist (male)"
  },
  "purple-prototype-00": {
@@ -1511,6 +1502,15 @@
   "hash": "090f46fc4cf53bcf9d03",
   "owner": "raider"
  },
+ "raider-male-00": {
+  "framing": {
+   "X": 0.5534,
+   "Y": 0.2037,
+   "Zoom": 2.468
+  },
+  "hash": "f13ff2e9beeb8b005bb5",
+  "owner": "raider (male)"
+ },
  "reaper-00": {
   "framing": {
    "X": 0.4372,
@@ -1528,15 +1528,6 @@
   },
   "hash": "599d4205b39cf452773c",
   "owner": "redmage"
- },
- "red-mage-male-00": {
-  "framing": {
-   "X": 0.4928,
-   "Y": 0.2022,
-   "Zoom": 2.3831
-  },
-  "hash": "e8aee57590b28ae35fd5",
-  "owner": "redmage (male)"
  },
  "red-ninja-female-00": {
   "framing": {
@@ -1853,15 +1844,6 @@
   "hash": "4f0596a33aa484bf6b53",
   "owner": "streetfighter"
  },
- "street-fighter-male-00": {
-  "framing": {
-   "X": 0.505,
-   "Y": 0.2023,
-   "Zoom": 2.4732
-  },
-  "hash": "dbba80720fdb9adff1eb",
-  "owner": "streetfighter (male)"
- },
  "striker-female-00": {
   "framing": {
    "X": 0.5053,
@@ -1870,15 +1852,6 @@
   },
   "hash": "e1fa01a8a7999e60da24",
   "owner": "striker"
- },
- "striker-male-00": {
-  "framing": {
-   "X": 0.5053,
-   "Y": 0.1943,
-   "Zoom": 2.587
-  },
-  "hash": "0e213f2ad872fba00f5d",
-  "owner": "striker (male)"
  },
  "swamp-mistress-00": {
   "framing": {
@@ -1916,6 +1889,15 @@
   "hash": "3ab5f060acd23e416683",
   "owner": "tactician"
  },
+ "tactician-male-00": {
+  "framing": {
+   "X": 0.4917,
+   "Y": 0.1162,
+   "Zoom": 2.69
+  },
+  "hash": "af71dbd194c806c91654",
+  "owner": "tactician (male)"
+ },
  "tank-female-00": {
   "framing": {
    "X": 0.5743,
@@ -1924,6 +1906,15 @@
   },
   "hash": "d9d7d037f612694fed69",
   "owner": "tank"
+ },
+ "tank-male-00": {
+  "framing": {
+   "X": 0.5743,
+   "Y": 0.2145,
+   "Zoom": 2.5209
+  },
+  "hash": "e6899de45005c73f8274",
+  "owner": "tank (male)"
  },
  "tech-gremlin-00": {
   "framing": {
@@ -2032,6 +2023,15 @@
   },
   "hash": "883cc83fff3466c7f6fb",
   "owner": "thief"
+ },
+ "thief-male-00": {
+  "framing": {
+   "X": 0.44,
+   "Y": 0.16,
+   "Zoom": 3.2
+  },
+  "hash": "e2e7b994bc7b0cdaa4ab",
+  "owner": "thief (male)"
  },
  "tinkerer-female-00": {
   "framing": {

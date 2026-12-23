@@ -7205,7 +7205,7 @@
       {
         "Id": "kettil",
         "Name": "Kettil",
-        "Portrait": "street-fighter-male-00"
+        "Portrait": "raider-male-00"
       }
     ],
     "Nodes": [
@@ -7300,7 +7300,7 @@
       {
         "Id": "durst",
         "Name": "Durst",
-        "Portrait": "engineer-male-00"
+        "Portrait": "dervish-male-00"
       }
     ],
     "Nodes": [
@@ -7398,7 +7398,7 @@
       {
         "Id": "durst",
         "Name": "Durst",
-        "Portrait": "engineer-male-00"
+        "Portrait": "dervish-male-00"
       }
     ],
     "Nodes": [
