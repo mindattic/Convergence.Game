@@ -194,7 +194,15 @@ namespace Convergence.EditorTools
             return i >= 0 && i + 1 < a.Length ? a[i + 1] : null;
         }
 
-        public static void BuildWindowsRelease() => Build(BuildTarget.StandaloneWindows64, "Build/WindowsRelease/Convergence.exe", false, store: true);
+        /// <summary>GG-T3761: the Windows release player, one folder per product (<see cref="WindowsReleaseOutput"/>), so
+        /// building one product never overwrites the other. tools/release_windows.ps1 packages it.</summary>
+        public static void BuildWindowsRelease() => Build(BuildTarget.StandaloneWindows64, WindowsReleaseOutput, false, store: true);
+
+        /// <summary>Build/WindowsRelease/&lt;Product&gt;/Convergence.exe, or Build/WindowsUnsigned/&lt;Product&gt;/Convergence.exe when
+        /// tools/build.ps1 -AllowUnsigned (GG_UNSIGNED=1) skipped the asset sign-off: a build that must not be published
+        /// never sits where a release is packaged from.</summary>
+        public static string WindowsReleaseOutput =>
+            $"Build/{(Environment.GetEnvironmentVariable("GG_UNSIGNED") == "1" ? "WindowsUnsigned" : "WindowsRelease")}/{ProductFileName}/Convergence.exe";
 
         /// <summary>The owner's own copy (tools/run.ps1, never published): the Developer Scene and Developer options are
         /// compiled in, so an effect opens alone from the Studio or tools/effects.py play. Without -profiler it is not a

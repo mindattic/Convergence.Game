@@ -23,6 +23,9 @@
 # GG-T3718: a release build (Android or iOS without -Dev, Windows or WebGL with -Release) stops unless the owner has
 # signed off every shipped asset (tools/signoff.py check, docs/signoff/README.md). -AllowUnsigned builds anyway, for a
 # local test of the release player that is never published. Development builds don't check.
+# GG-T3761: the Windows release player is Build/WindowsRelease/<Product>/Convergence.exe. With -AllowUnsigned it goes to
+# Build/WindowsUnsigned/<Product>/ instead, with a NOT_FOR_PUBLISHING.txt beside the exe. tools/release_windows.ps1 makes
+# the package from the first and never from the second.
 param(
     [switch]$Release,
     [Alias("Platform")]
@@ -44,6 +47,8 @@ if ($Apk -and ($Target -ne "Android" -or $Dev)) {
     exit 2
 }
 $env:GG_PRODUCT = $Product.ToLowerInvariant()
+# ConvergenceBuild.WindowsReleaseOutput reads this; set either way, so an earlier build's value never carries over.
+$env:GG_UNSIGNED = if ($AllowUnsigned) { "1" } else { "" }
 $root = Split-Path -Parent $PSScriptRoot
 
 # GG-T3080: bundletool build-apks --mode=universal on Build/AndroidRelease/<Product>.aab, signed with the upload key from
@@ -187,5 +192,12 @@ $method = switch ($Target) {
     "Windows" { if ($Release) { "Convergence.EditorTools.ConvergenceBuild.BuildWindowsRelease" } else { "Convergence.EditorTools.ConvergenceBuild.BuildWindowsDev" } }
 }
 & "$PSScriptRoot/unity.ps1" -Method $method -Log "build-$Target"
-if ($LASTEXITCODE -ne 0 -or -not $Apk) { exit $LASTEXITCODE }
+$code = $LASTEXITCODE
+if ($code -eq 0 -and $Target -eq "Windows" -and $Release -and $AllowUnsigned) {
+    $unsignedDir = Join-Path $root "Build/WindowsUnsigned/$Product"
+    "NOT FOR PUBLISHING. $Product, built $(Get-Date -Format 'yyyy-MM-dd HH:mm') with -AllowUnsigned: the owner's asset sign-off was not enforced. For local testing only." |
+        Set-Content (Join-Path $unsignedDir "NOT_FOR_PUBLISHING.txt") -Encoding ascii
+    Write-Host "[Signoff] $unsignedDir is NOT FOR PUBLISHING (built with -AllowUnsigned)" -ForegroundColor Yellow
+}
+if ($code -ne 0 -or -not $Apk) { exit $code }
 exit (Build-UniversalApk)

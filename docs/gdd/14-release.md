@@ -53,7 +53,8 @@ Every build runs from the command line with the Unity Editor closed ([RELEASE_BU
 | Command | Output |
 |---|---|
 | `pwsh tools/build.ps1` | `Build/Windows/Convergence.exe`, development player |
-| `pwsh tools/build.ps1 -Release` | `Build/WindowsRelease/Convergence.exe` |
+| `pwsh tools/build.ps1 -Release -Product <P>` | `Build/WindowsRelease/<P>/Convergence.exe` |
+| `pwsh tools/release_windows.ps1 -Product <P>` | `Build/WindowsRelease/<P>-<version>-<build>-windows.zip`, its `.sha256` and `<P>.release.json` |
 | `pwsh tools/build.ps1 -Platform Android -Product <P>` | `Build/AndroidRelease/<P>.aab`, the Play bundle |
 | `... -Platform Android -Product <P> -Apk` | also `<P>.apk`, the same release for sideloading |
 | `... -Platform Android -Product <P> -Dev` | `Build/Android/<P>.apk`, development, debug-signed |
@@ -167,8 +168,7 @@ python tools/signoff.py check [--product P] [--json]              exit 1 when an
 ```
 
 `approve` takes ids, never a pattern or `all`, and writes nothing if one id is wrong. The owner signs in
-Convergence.Studio or with this tool; both write the same ledger. The Studio screen is not built yet
-([build list](15-build-list.md)).
+Convergence.Studio's Sign-off tab or with this tool; both write the same ledger.
 
 A castable ability (`Skill`, `Spell` or `Item` in `abilities.json`) with no record in `cinematics.json` has nothing to
 sign, and `check` fails while there is one.
@@ -188,8 +188,8 @@ for a local build that is never published. `tools/release.ps1` has no override.
 | Builds | Windows release and both Android bundles compile; `check_aab.py` passes |
 | Quality bar | every shipped story meets the bible's section 8 |
 | Polish | no score in `tools/polish.py` below `docs/polish/baseline.json` |
-| Scope | `Meta/Features.cs` matches intent: Crucible, bounties, caravan, look presets, Enchantress and Shard Store on; Taming off; `Monetized` from the product |
-| Debug | launch flags ignored without `-enableDebugOptions`; Developer section compiled out of every release build |
+| Scope | `Meta/Features.cs` matches intent: Crucible, bounties, caravan, look presets, Enchantress and Shard Store on; Taming and Stamina off; `Monetized` from the product |
+| Debug | launch flags ignored without `-enableDebugOptions` (`--tour` excepted: it plays itself on a throwaway profile); Developer section compiled out of every release build |
 | Size | base module 190 MB or less, per product |
 | Store | listing copy final; no open marker in the legal documents |
 | Errors | crash reporter writes `Diagnostics/errors.jsonl` |
@@ -212,13 +212,13 @@ Only the owner can do these. In order:
 | 5 | Create the upload keystore and `android-signing.env` | GG-T1525 | any bundle Play accepts |
 | 6 | Finish the music, sound effect library and missing art | GG-T462, GG-T463, GG-T492 | the assets to sign off |
 | 7 | Approve and publish the story text in Prose | GG-T1520 | final words in the build |
-| 8 | Sign off every asset | GG-T3700 | every release build |
+| 8 | Sign off every asset | no open ticket (GG-T3700 built the gate and is closed) | every release build |
 | 9 | Create both Play apps (Fall of Somnolith first, as **Paid**; the Prologue as **Free**; Play never lets a free app become paid) and make the first internal upload, accepting Play App Signing | GG-T1526 | app signing keys, listing, testers |
 | 10 | Create the Play API service account | GG-T1528 | scripted upload |
 | 11 | Set up one Play Games Services project for both apps and send an agent its application id | GG-T1115 | cloud save wiring |
 | 12 | Fill App content declarations and enter the store listing for each app | GG-T1529, GG-T1530 | review and testing tracks |
 | 13 | Install the Play build on a real phone and play from a fresh start | RELEASE.md check 4 | production request |
-| 14 | Run a closed test with 12 or more testers for 14 days, per app | GG-T1527 | production access |
+| 14 | Run a closed test per app: at least 12 testers opted in for 14 continuous days ([required](https://support.google.com/googleplay/android-developer/answer/14151465) of personal accounts created after 2023-11-13) | GG-T1527 | production access |
 | 15 | Roll out to production, staged, and push the release tags | GG-T1531 | release |
 
 For iOS (MS-105), after the above:

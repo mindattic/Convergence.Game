@@ -16,15 +16,15 @@ the build machine today, run the same script with Windows PowerShell 5.1, which 
 | Command | Output | What it is |
 |---|---|---|
 | `pwsh tools/build.ps1` | `Build/Windows/Convergence.exe` | Windows development player (automation endpoint on) |
-| `pwsh tools/build.ps1 -Release` | `Build/WindowsRelease/Convergence.exe` | Windows release player (a store build: no Developer options, like every release build) |
+| `pwsh tools/build.ps1 -Release [-Product Prologue]` | `Build/WindowsRelease/<Product>/Convergence.exe` | Windows release player (a store build: no Developer options, like every release build); package it with `tools/release_windows.ps1` ("Windows" below) |
 | `pwsh tools/build.ps1 -Platform iOS [-Product Prologue]` | `Build/iOS` | **Xcode project** for the App Store: IL2CPP, iPhone only, iOS 17+, release (`-Dev`: development); signed and archived in Xcode on a Mac |
 | `pwsh tools/build.ps1 -Platform WebGL` | `Build/WebGL` | WebGL |
 
 `-Platform` and `-Target` are the same switch. Add `-SkipProse` to build with the committed story text instead of
 pulling the latest from Prose first. `-Product` works on every platform (it sets the build's `productName`, ids, label
-and the `CONVERGENCE_PROLOGUE` define for that build only, GG-T3079); only the Android outputs carry the product in
-their file name, so a Windows build of the Prologue still writes `Convergence.exe` (its window title and data folder
-are `Convergence Prologue`).
+and the `CONVERGENCE_PROLOGUE` define for that build only, GG-T3079). The Android outputs carry the product in their
+file name and the Windows release player in its folder; the exe is `Convergence.exe` for both (the Prologue's window
+title and data folder are `Convergence Prologue`).
 
 Release builds (Android and iOS without `-Dev`, Windows and WebGL with `-Release`) stop while any shipped asset lacks
 the owner's sign-off ([signoff/README.md](signoff/README.md), GG-T3718). `-AllowUnsigned` builds anyway, with a loud
@@ -106,6 +106,31 @@ each file checked; files already in the new folder kept; the old folder never ch
 the old key, logs what it copied (`[Profiles] copied N files from ...`) and writes `migrated-from-GridGame.txt` so it runs
 once. `tools/import_feedback.py` reads `LocalLow\MindAttic\Convergence\feedback`, falling back to the GridGame folder.
 Unity's own crash reports likewise move from `%TEMP%\MindAttic\GridGame\Crashes` to `%TEMP%\MindAttic\Convergence\Crashes`.
+
+## Windows (GG-T3761)
+
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/release_windows.ps1 -Product Prologue` (or
+`FallOfSomnolith`) runs `release_lint`, builds the release player into `Build/WindowsRelease/<Product>/` and writes beside
+that folder:
+
+- `<Product>-<version>-<build>-windows.zip`: the player in one top folder, without Unity's
+  `..._ButDontShipItWithYourGame` and `..._BurstDebugInformation_DoNotShip` folders. The build number is the commit count.
+- the same name with `.sha256`, and `<Product>.release.json` (product, version, build number, commit, SHA-256, sizes).
+
+It uploads, tags and pushes nothing.
+
+- **One commit.** It stops on uncommitted changes to tracked files and on untracked files under `Assets`, `Packages` or
+  `ProjectSettings`, and again if the tree or HEAD changed during the build. In a checkout other agents are committing
+  to, pause them or use a clean clone. It builds the committed story text; pull from Prose and commit first for newer text.
+- **Sign-off.** The build stops while a shipped asset lacks the owner's sign-off, as on Android.
+- **`-DryRun`** reports the tree, the lint and the sign-off, and builds nothing.
+- **`-AllowUnsigned`** only proves that the release player compiles. It builds into `Build/WindowsUnsigned/<Product>/` with
+  a `NOT_FOR_PUBLISHING.txt`, and makes no zip, hash or `release.json`. Never publish it.
+- **Not code-signed.** There is no Windows signing certificate, so SmartScreen warns players on first launch.
+- **Scripting backend.** Nothing sets one for Windows, so it is Unity 7's default, CoreCLR; Android and iOS set IL2CPP.
+
+**Not yet proven (2026-12-22).** The packaging has only run on a stand-in build folder; no real Windows release build has
+been made with this script.
 
 ## Android (Google Play)
 
@@ -550,25 +575,22 @@ together; a slot is tens of KB packed). Each owner step is its own ticket with t
 models, so the iPhone SE and 12/13 mini are "not designed for" rather than blocked; the iOS 17.0 floor already drops
 anything older than the iPhone XS/XR.
 
-## Release player audit (2026-11-25, GG-T1120)
+## Release player audit (2026-11-25, GG-T1120; re-checked 2026-12-22, GG-T3762)
 
-A code read of `origin/main` for what a non-development player (no `CONVERGENCE_DEV` (Unity 7 dropped `DEVELOPMENT_BUILD`), no editor) exposes. No player
-was built or launched for it (build-only checks, no Unity); run `pwsh tools/build.ps1 -Release -SkipProse` as part of
-the owner's closed test (GG-T1527).
+What a release player (no `CONVERGENCE_DEV`, no editor; Unity 7 dropped `DEVELOPMENT_BUILD`) exposes.
 
-- **Release switches** (as audited on that date; the current ones are in [RELEASE_CHECKLIST](RELEASE_CHECKLIST.md) gate 5): Enchanter, Taming and InnRespecRow default off; Crucible, Bounties, Caravan
-  and DiamondStore on, as RELEASE_SCOPE decided. `LookPresets` is on in code but RELEASE_SCOPE still says DISABLE (GG-T1124).
-- **Launch flags** (`GameApp.cs`, `CommandLine`): in a release player `Has`/`Value` return false/null without
-  `-enableDebugOptions`, so `-allfeatures`, `-start`, `-saveRoot`, `-profile`, `-testmode`, `-demo`, `-endless`,
-  `-automation`, `-turnMode`, `-skill` and the headless session do nothing. The profile folder is pinned to
-  `persistentDataPath/Profiles` (`OpenProfiles`). Unity.Shared's own `--headless`, `-muted` and `-profiles-root`
-  readers are not behind that gate (GG-T1125).
-- **AutomationServer** (all three files) is inside `#if CONVERGENCE_DEV || UNITY_EDITOR`, and so is its one call in
-  `GameApp.Awake`; it also needs `-automation PORT`. Not in a release binary.
-- **Diamond store**: `DiamondStores.Choose` uses the free `DevDiamondStore` only for the editor or a dev player (`DevOptions.DevBuild`, GG-T3613);
-  release is `UnityIapDiamondStore` on Android/iOS (with `GG_IAP`, and only while `Features.RealMoney` is on), else `UnconnectedDiamondStore` ("Store not
-  connected yet"). No free stub in release.
-- **CrashReporter** is installed first in `GameApp.Awake` in every build; telemetry is a no-op in release
-  (`TelemetryUnity.IsTelemetryBuild`). Invariant culture is set at `SubsystemRegistration` and again in `Boot`.
-- **The owner's copy** (`tools/run.ps1`, `BuildWindowsOwner`) is not a release binary: it has the Developer Scene and options, and is never published (GG-T3742).
-- **Build options**: `BuildWindowsRelease` passes `BuildOptions.None` (development only adds `Development | AllowDebugging`).
+**Every point below is checked in code only.** No release player was built or launched for the audit or the re-check.
+Run one as part of the owner's closed test (GG-T1527) before calling checklist gate 12 proven.
+
+| Point | In the code (2026-12-22) | Release player |
+|---|---|---|
+| Release switches | `Meta/Features.cs`: Crucible, Bounties, Caravan, LookPresets, Enchanter and DiamondStore on; Taming and Stamina off; `Monetized` from `products.json` (false in both). `InnRespecRow` no longer exists. Matches [RELEASE_CHECKLIST](RELEASE_CHECKLIST.md) gate 5 | not checked |
+| Launch flags | `CommandLine.Has`/`Value` (`GameApp.cs`) return false/null without `-enableDebugOptions`, so `-allfeatures`, `-start`, `-saveRoot`, `-profile`, `-testmode`, `-demo`, `-endless`, `-scenario`, `-automation`, `-turnMode`, `-storefront`, `-skill` and the headless session do nothing | not checked |
+| `--tour` | The deliberate exception (GG-T3525): read without `-enableDebugOptions`, as is `-tourStallSeconds`. It plays itself on a throwaway profile folder under the temporary cache, cleared at each start, and Esc quits | not checked |
+| Profiles and shared readers | Without the opt-in the profile folder is `persistentDataPath/Profiles` (the throwaway folder on a tour), and `GameApp.Awake` undoes the mute and run-in-background that Unity.Shared's `-muted` and `--headless` set (GG-T1125). MindAttic.Media.Capture ignores `-capture` outside a capture build | not checked |
+| AutomationServer | Every `AutomationServer*.cs` file and its calls in `GameApp.Awake` are inside `#if CONVERGENCE_DEV \|\| UNITY_EDITOR` | not checked |
+| Developer options | Every release build is compiled with `CONVERGENCE_STORE`, so Settings > Developer can't be unlocked (GG-T2446) | not checked |
+| Diamond store | The free `DevDiamondStore` is chosen only in the editor or a dev player. A release gets `UnityIapDiamondStore` on Android/iOS only with `GG_IAP` and `Features.RealMoney` on, else `UnconnectedDiamondStore`. `RealMoney` is off today, so no packs are offered | not checked |
+| Crash, telemetry, culture | `CrashReporter.Install` is first in `GameApp.Awake`; `TelemetryUnity.IsTelemetryBuild` is false outside the editor, a Unity Development build and `MINDATTIC_TELEMETRY`; the invariant culture is set at `SubsystemRegistration` and again in `Boot` | not checked |
+| The owner's copy | `tools/run.ps1` (`BuildWindowsOwner`) is not a release binary: it is built with `CONVERGENCE_DEV`, has the Developer Scene and options, and is never published (GG-T3742) | - |
+| Build options | `BuildWindowsRelease` is a store build without `CONVERGENCE_DEV` and passes `BuildOptions.None`; `Development \| AllowDebugging` needs a dev build asked for with `-profiler` | not checked |
