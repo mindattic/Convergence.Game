@@ -378,7 +378,7 @@ namespace Convergence.App
             var abilityStyle = StyleForAbility(a);
             DodgeBillboard(ar.Tiles.Concat(ar.Targets.Select(State.UnitById).Where(u => u != null).SelectMany(ViewTiles)));
             var caster = State.UnitById(ar.CasterId);
-            var hit = ar.Targets.Select(State.UnitById).Where(u => u != null).Select(u => u.Name).Distinct().ToList();
+            var hit = ar.Targets.Select(State.UnitById).Where(u => u != null).GroupBy(u => u.CustomName != null ? "#" + u.Id : u.Name).Select(g => g.First().Name).ToList(); // GG-T3755: two heroes may share a custom name
             string who = hit.Count == 0 ? "" : hit.Count <= 2 ? " → " + string.Join(" & ", hit) : " → " + UiText.Get("cast/targets", ("n", hit.Count));
             ShowBanner(a == null ? "" : caster != null ? UiText.Get("battle/actor-action", ("name", caster.Name), ("action", a.Name + who)) : a.Name + who);
             if (a != null && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive) Billboard(a.Name + who, Art.AbilityIcon(a), Palette.White);

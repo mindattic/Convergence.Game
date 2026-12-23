@@ -267,7 +267,11 @@ namespace Convergence.Core.Battle
         /// <summary>A bounty target's own title ("Grimjaw the Mauler"); null = the class name.</summary>
         public string Title;
         public bool IsBountyTarget => BountyId != null;
-        public string Name => Title ?? Def.Name;
+        /// <summary>GG-T3755 (BIBLE 25.6.8): the player's own name and class title for this hero, from <see cref="HeroSpec"/>; null on
+        /// every other unit and on a hero not renamed. Words only: rules, saves and records go by <see cref="Def"/>'s id.</summary>
+        public string CustomName, CustomTitle;
+        /// <summary>The name on screen. Never compare it or use it as a key: two units can share one.</summary>
+        public string Name => Title ?? CustomName ?? Def.Name;
         /// <summary>A boss for every rule that asks (immunities, taming's too-mighty refusal, the battle's boss bar and BOSS tag,
         /// GG-T1952): a Boss tag, a rule break, or boss phases.</summary>
         public bool IsBossLike => Def.HasTag("Boss") || RuleBreak != RuleBreak.None || (Def.BossPhases != null && Def.BossPhases.Count > 0);

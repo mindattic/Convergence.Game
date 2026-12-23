@@ -473,6 +473,13 @@ namespace Convergence.App
             var head = Header(body, null, UiText.Get("inspect/unit-title", ("name", u.Name), ("level", u.Level)), u.Wanderer && u.IsHero ? UiText.Get("inspect/side/wanderer", ("role", u.Def.Role)) : u.IsIndependent ? UiText.Get(u.Domesticated ? "inspect/side/tamed-ally" : "inspect/side/tamed") : u.IsHero ? u.Def.Role : UiText.Get(u.IsNeutral ? "inspect/side/neutral" : "inspect/side/enemy"),
                 // GG-T525: the team colour as text, lifted to 4.5:1 on the window (enemy red was 2.1:1, hero blue 3.5:1).
                 Palette.OnWindow(u.Wanderer && u.IsHero ? Palette.Wanderer : u.IsIndependent ? Palette.Tamed : u.IsHero ? Palette.Hero : u.IsNeutral ? Palette.Neutral : Palette.Enemy));
+            if (u.CustomName != null) Ui.Marquee(head.Q<Label>(), grow: false); // GG-T3755: a player's own name stays on one line
+            if ((u.CustomName ?? u.CustomTitle) != null && GameApp.I?.Content is ContentDb names)
+            {
+                var began = Line(head, UiText.Get("heroname/tip", ("name", HeroNames.Full(names, u.Def.Id, u.CustomName, u.CustomTitle)), ("began", HeroNames.Began(names, u.Def.Id))), "t-caption", Palette.TextDim);
+                began.name = "inspect-began";
+                Ui.Marquee(began, grow: false);
+            }
             if (u.IsBountyTarget)
             {
                 // §22.4, GG-T431: the marked target says so, and where its reward waits.

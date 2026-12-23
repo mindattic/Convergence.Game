@@ -125,14 +125,23 @@ namespace Convergence.Meta
         /// <summary>Has the player given this hero a name or a title?</summary>
         public static bool IsCustom(HeroSave h) => Title(h) != null || Clean(h?.CustomName, MaxName) != null;
 
+        /// <summary>GG-T3755: the custom name a battle shows, null when the hero has none. Its spaces don't break, so a battle
+        /// sentence that wraps (the log, a hint) keeps the name whole.</summary>
+        public static string InBattle(HeroSave h) => Clean(h?.CustomName, MaxName)?.Replace(' ', '\u00A0');
+
         /// <summary>"Romina, The Cold Blooded Killer"; named but untitled, "Romina, The Alchemist"; neither, the class name.</summary>
         public static string Full(ContentDb c, SaveData s, string classId)
         {
             var h = s?.Hero(classId);
-            string name = Short(c, s, classId);
-            string title = Title(h);
-            if (title != null) return c.Ui("heroname/full", ("name", name), ("title", title));
-            return Clean(h?.CustomName, MaxName) == null ? name : c.Ui("heroname/full-class", ("name", name), ("class", c.ClassName(classId)));
+            return Full(c, classId, Clean(h?.CustomName, MaxName), Title(h));
+        }
+
+        /// <summary>The same from a cleaned name and title (either may be null), as a battle's unit carries them.</summary>
+        public static string Full(ContentDb c, string classId, string name, string title)
+        {
+            string cls = c.ClassName(classId);
+            if (title != null) return c.Ui("heroname/full", ("name", name ?? cls), ("title", title));
+            return name == null ? cls : c.Ui("heroname/full-class", ("name", name), ("class", cls));
         }
 
         /// <summary>"began as an Alchemist": the class under a custom name.</summary>

@@ -92,7 +92,7 @@ namespace Convergence.App
             {
                 var shown = BillboardRows(billboard);
                 var last = shown.Count > 0 ? shown[shown.Count - 1] : null;
-                if (last != null && last.ClassListContains(BannerRowClass) && last.Q<Label>()?.text == text)
+                if (last != null && last.ClassListContains(BannerRowClass) && TextFit.SourceOf(last.Q<Label>()) == text) // the line's own words: a scrolling one holds the marquee's hiding tag
                 {
                     var again = new object();
                     last.userData = again;

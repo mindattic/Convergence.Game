@@ -17,6 +17,8 @@ namespace Convergence.Core.Battle
     public sealed class HeroSpec
     {
         public string ClassId;
+        /// <summary>GG-T3755 (BIBLE 25.6.8): the player's own name and class title for the hero, cleaned; null = the class name / no title.</summary>
+        public string CustomName, CustomTitle;
         public int Level = 1;
         /// <summary>Current HP carried between battles; 0 or less = full.</summary>
         public int Hp;

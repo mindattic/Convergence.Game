@@ -89,6 +89,8 @@ namespace Convergence.Core.Battle
             {
                 Id = S.NextUnitId++,
                 Def = def,
+                CustomName = spec.CustomName, // GG-T3755
+                CustomTitle = spec.CustomTitle,
                 Team = Team.Hero,
                 Level = Math.Max(1, spec.Level),
                 Pos = at ?? new Coord(0, 0),

@@ -845,6 +845,7 @@ namespace Convergence.App
             top.style.alignItems = Align.Center;
             var nm = Ui.Text(u.Name, "h2 grow", top);
             nm.style.flexShrink = 1;
+            if (u.CustomName != null) Ui.Marquee(nm).style.flexBasis = 0f; // GG-T3755: one line in the room the badge and level leave
             if (u.IsIndependent && !u.Wanderer) Ui.RoleBadge(Ui.TamedRole, top); // GG-T303
             else if (u.Wanderer && !string.IsNullOrEmpty(u.Def.Role)) Ui.RoleBadge(u.Def.Role, top); // a wanderer is a hero class (GG-T342)
             else if (u.IsHero && !string.IsNullOrEmpty(u.Def.Role)) Ui.RoleBadge(u.Def.Role, top);

@@ -174,6 +174,30 @@ namespace Convergence.Tests
             Assert.That(back.Hero("knight").CustomName, Is.Null);
         }
 
+        /// <summary>GG-T3755: the battle shows the custom name; everything the rules read stays the class's.</summary>
+        [Test]
+        public void A_renamed_hero_fights_under_its_name_and_its_class_id()
+        {
+            var s = NewSave();
+            HeroNames.SetName(Real, s, Id, "Romina Vale");
+            Learn(s.Hero(Id), HeroNames.TitleAt);
+            HeroNames.SetTitle(Real, s, Id, "The Bold");
+            var state = BattleEngine.Create(Real, BattleFactory.Build(Real, s, Real.CampaignStages()[0].Id, 7), new List<BattleEvent>());
+            foreach (var battle in new[] { state, state.Clone() })
+            {
+                var u = battle.Units.Single(x => x.IsHero && x.Def.Id == Id);
+                Assert.That(u.Name, Is.EqualTo("Romina\u00A0Vale"), "its space doesn't break, so a wrapped line keeps it whole");
+                Assert.That(u.CustomTitle, Is.EqualTo("The Bold"));
+                Assert.That(u.Title, Is.Null, "a bounty's title is something else");
+                Assert.That(u.Def.Name, Is.EqualTo(Real.Class(Id).Name));
+                foreach (var other in battle.Units.Where(x => x != u))
+                {
+                    Assert.That(other.CustomName, Is.Null);
+                    Assert.That(other.Name, Is.EqualTo(other.Title ?? other.Def.Name));
+                }
+            }
+        }
+
         [Test]
         public void An_old_save_without_the_fields_loads_with_class_names()
         {

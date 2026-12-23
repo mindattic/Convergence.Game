@@ -16,6 +16,7 @@ namespace Convergence.Meta
             var spec = new HeroSpec
             {
                 ClassId = h.ClassId, Level = Progression.Level(h), Hp = h.Hp,
+                CustomName = HeroNames.InBattle(h), CustomTitle = HeroNames.Title(h), // GG-T3755
             };
             foreach (var kv in h.Armor)
             {
