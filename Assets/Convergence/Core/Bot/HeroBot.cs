@@ -57,6 +57,12 @@ namespace Convergence.Core.Bot
         private StageDef stallStage;
         private int stallWave = -1;
         private long stallClock = -1;
+        /// <summary>GG-T3769: the boards (<see cref="BoardKey"/>) the party has stood in since it last took enemy HP, with how
+        /// many windows each. From <see cref="RepeatAfter"/> bloodless windows on, a drag with no pincer that goes back to one
+        /// costs <see cref="RepeatCost"/> a visit, so a stalled party tries something new instead of going round.</summary>
+        private readonly Dictionary<ulong, int> stoodIn = new Dictionary<ulong, int>();
+        public const int RepeatAfter = 3;
+        public const float RepeatCost = 2f;
 
         /// <summary>
         /// GG-T311: seconds the bot hesitates with a hero held before it moves (route planning), on top of the human drag
@@ -122,8 +128,31 @@ namespace Convergence.Core.Bot
             foreach (var e in s.LivingList(Team.Enemy)) hp += e.Hp;
             stalled = lastEnemyHp >= 0 && hp >= lastEnemyHp ? stalled + 1 : 0;
             lastEnemyHp = hp;
+            if (stalled == 0) stoodIn.Clear();
+            ulong board = BoardKey(s, null);
+            stoodIn[board] = stoodIn.TryGetValue(board, out var times) ? times + 1 : 1;
             stallStage = s.Stage; stallWave = s.Wave; stallClock = s.Clock;
         }
+
+        /// <summary>GG-T3769: which tiles the party holds and where each foe stands, on <paramref name="pv"/>'s board (null: as it
+        /// is now). Which hero holds which tile is left out: heroes trading places make the same board.</summary>
+        private static ulong BoardKey(BattleState s, MovePreview pv)
+        {
+            ulong key = 0;
+            foreach (var u in s.Units)
+            {
+                if (!u.Alive || u.IsCorpse) continue;
+                var at = pv != null && pv.Positions.TryGetValue(u.Id, out var p) ? p : u.Pos;
+                ulong h = (ulong)((u.IsHero ? 1 : u.Id + 2) * 1024 + at.Y * 32 + at.X + 1) * 0x9E3779B97F4A7C15UL;
+                h = (h ^ (h >> 30)) * 0xBF58476D1CE4E5B9UL;
+                key += h ^ (h >> 27);
+            }
+            return key;
+        }
+
+        /// <summary>GG-T3769: what a drag with no pincer pays for a board the stalled party has already stood in.</summary>
+        private float RepeatPenalty(BattleState s, MovePreview pv) =>
+            stalled >= RepeatAfter && stoodIn.TryGetValue(BoardKey(s, pv), out var times) ? RepeatCost * times : 0f;
 
         private BattleCommand Decide(BattleState s, bool movesOnly)
         {
@@ -189,6 +218,7 @@ namespace Convergence.Core.Bot
                             foreach (var o in p.Opponents)
                                 if (!o.IsCorpse && !BattleEngine.IsArmored(s, o)) pincerFoes.Add(o.Id);
                     }
+                    else if (TimelineAware && !lone && pv.Pincers.Count == 0) score -= RepeatPenalty(s, pv);
                     float push = lone ? 0f : DisplacementScore(s, pv, h, TimelineAware);
                     if (push > 0f) displacement.Add((candidates.Count, push));
                     candidates.Add((new MoveCommand { HeroId = h.Id, Path = new List<Coord>(pv.StepsTaken), HeldSeconds = held }, score));
@@ -482,7 +512,7 @@ namespace Convergence.Core.Bot
             {
                 foreach (var o in p.Opponents)
                 {
-                    if (BattleEngine.IsArmored(s, o)) { score -= 1f; continue; }
+                    if (BattleEngine.IsArmored(s, o)) { score += BruteForces(o) ? 10f * BattleConfig.ArmoredDamageShare : -1f; continue; }
                     if (o.IsCorpse) { score += 1f; continue; } // clearing a body is worth little on its own
                     // An AxisWard (§14.9) turns a row pincer aside: it only cracks the ward, so a column pincer is worth far more.
                     if (RuleBreakRules.WardsPincer(o, pv.Positions.TryGetValue(p.A.Id, out var wa) ? wa : p.A.Pos, pv.Positions.TryGetValue(p.B.Id, out var wb) ? wb : p.B.Pos))
@@ -551,13 +581,62 @@ namespace Convergence.Core.Bot
                     {
                         int nearest = 99;
                         foreach (var e in s.LivingList(Team.Enemy))
-                            if (!e.IsCorpse && pv.Positions.TryGetValue(e.Id, out var ep)) nearest = Math.Min(nearest, ep.Manhattan(at));
+                        {
+                            if (e.IsCorpse) continue;
+                            if (Cornered(s, e))
+                            {
+                                // Nothing can close on it where it stands and it won't be slid out: step off it and it comes out.
+                                if (!e.IsSnakeSegment) foreach (var h in s.LivingList(Team.Hero)) // the allies this walk slides count too
+                                {
+                                    if (e.Pos.Manhattan(h.Pos) == 1) score += StepOffWorth;
+                                    if (pv.Positions.TryGetValue(h.Id, out var to) && e.Pos.Manhattan(to) == 1) score -= StepOffWorth;
+                                }
+                                continue;
+                            }
+                            if (pv.Positions.TryGetValue(e.Id, out var ep)) nearest = Math.Min(nearest, ep.Manhattan(at));
+                        }
                         score += 0.4f * (8 - Math.Min(8, nearest));
                     }
                 }
             }
             return score + rng.NextFloat() * 0.01f;
         }
+
+        /// <summary>GG-T3769: what each hero no longer beside a <see cref="Cornered"/> foe is worth to a stalled party.</summary>
+        private const float StepOffWorth = 2f;
+
+        /// <summary>GG-T3769: a foe on foot that no pincer can close on where it stands (both its lines end at a wall or the
+        /// board's edge) and that no hero can slide out of there (<see cref="Unit.WontBudge"/>). A coil is cornered when its
+        /// tail, the only member worth striking, is; one that lost its head never moves again, so it isn't waited for.</summary>
+        private static bool Cornered(BattleState s, Unit e)
+        {
+            if (!e.WontBudge || e.IsMultiTile) return false;
+            Unit legs = e, struck = e;
+            if (e.IsSnakeMember)
+            {
+                legs = s.UnitById(e.SnakeHeadId);
+                foreach (var u in s.LivingList(Team.Enemy)) if (u.SnakeHeadId == e.SnakeHeadId && u.SnakeIndex > struck.SnakeIndex) struck = u;
+            }
+            if (legs == null || !legs.Alive || legs.MoveTiles <= 0 || legs.IsImmobile) return false;
+            return !LineOpen(s, struck.Pos, new Coord(1, 0)) && !LineOpen(s, struck.Pos, new Coord(0, 1));
+        }
+
+        /// <summary>Can heroes stand at both ends of the unbroken line of foes through <paramref name="at"/> along <paramref name="d"/>?</summary>
+        private static bool LineOpen(BattleState s, Coord at, Coord d)
+        {
+            bool End(int sign)
+            {
+                var c = at;
+                do c = new Coord(c.X + sign * d.X, c.Y + sign * d.Y);
+                while (BattleState.InBounds(c) && s.UnitAt(c) is Unit u && u.Team == Team.Enemy && !u.IsNeutral);
+                return s.Walkable(c);
+            }
+            return End(1) && End(-1);
+        }
+
+        /// <summary>GG-T3769: a stalled party takes the armored share of the blow (GG-T3682) on a coil's body over walking in
+        /// circles. Never on the head: with it gone the body lies where it is, out of any pincer's reach in a corner.</summary>
+        private bool BruteForces(Unit armored) => stalled >= RepeatAfter && armored.IsSnakeSegment;
 
         /// <summary>Base score of collecting one pickup on the way (GG-T2423: enough to out-weigh a free move's positional terms).</summary>
         private const float PickupWorth = 8f;
@@ -797,7 +876,12 @@ namespace Convergence.Core.Bot
                 if (t.IsNeutral && a.BaseHeal > 0 && t.Recruitable != null && t.Recruitable.WantsHealing && !t.RecruitMarks.Contains("healed")) score += 10f;
                 if (t.Team != caster.Team && !t.IsNeutral)
                 {
-                    if (BattleEngine.IsArmored(s, t)) continue;
+                    if (BattleEngine.IsArmored(s, t))
+                    {
+                        if (BruteForces(t) && a.BaseDamage > 0)
+                            score += Math.Min(t.Hp, Formulas.SpellDamage(a, t, false) * Formulas.CasterPower(a, caster) * caster.OutgoingDamageMultiplier * BattleConfig.ArmoredDamageShare) * 0.6f;
+                        continue;
+                    }
                     bool kills = false;
                     var side = BattleRunner.SideOf(t, caster);
                     score += PlateValue.Ability(t, a, side); // GG-T3230: plate rules reach the struck side only
