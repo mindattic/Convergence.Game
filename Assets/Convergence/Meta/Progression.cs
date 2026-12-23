@@ -372,9 +372,11 @@ namespace Convergence.Meta
         /// <summary>A checkpoint reset (§34.4: a rest at a camp or settlement, or a wipe back to it) at
         /// <paramref name="entry"/> of <paramref name="regionId"/>: every entry after it locks again except the very next
         /// one. -1 locks all but the region's first entry. It only ever moves the frontier back, only in that region, and
-        /// keeps everything ever cleared or seen.</summary>
+        /// keeps everything ever cleared or seen. GG-T3780: never in a Prologue chapter (<see cref="Storylines.HasPreset"/>):
+        /// it fights only its own stage, so the ones before it could not be won again to reopen it.</summary>
         public static void Relock(ContentDb c, SaveData s, string regionId, int entry)
         {
+            if (Storylines.HasPreset(c, s.StorylineId, s.ChapterId)) return;
             var region = Region(c, regionId);
             if (region == null || entry < -1 || entry >= region.Entries.Count) return;
             if (Frontier(c, s, region) <= entry + 1) return;

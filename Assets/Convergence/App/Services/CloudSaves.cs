@@ -169,8 +169,9 @@ namespace Convergence.App
 
         /// <summary>Delete all game data (GG-T1544): every slot of every profile in <paramref name="profiles"/> is removed
         /// from the cloud, and nothing waiting is uploaded afterwards. <paramref name="done"/> gets how many deletes failed
-        /// (0 also when there is no signed-in cloud, so nothing is held there).</summary>
-        public void DeleteAll(IEnumerable<string> profiles, Action<int> done)
+        /// (0 also when there is no signed-in cloud, so nothing is held there). GG-T3780: a delete not answered within
+        /// <see cref="LoadWaitSeconds"/> ends the run: it and every one after it count as failed.</summary>
+        public void DeleteAll(GameApp app, IEnumerable<string> profiles, Action<int> done)
         {
             pending = null; pendingName = null;
             if (!Active || profiles == null) { done(0); return; }
@@ -178,12 +179,24 @@ namespace Convergence.App
             foreach (var p in profiles)
                 for (int i = 0; i < SaveStore.Slots; i++) names.Enqueue(CloudSave.SnapshotName(p, i));
             int failed = 0;
+            bool settled = false;
+            void Settle() { if (settled) return; settled = true; done(failed); }
             void Next()
             {
-                if (names.Count == 0) { done(failed); return; }
+                if (names.Count == 0) { Settle(); return; }
                 var name = names.Dequeue();
+                bool answered = false;
+                app.StartCoroutine(Timeout(() =>
+                {
+                    if (answered || settled) return;
+                    Debug.LogWarning($"[Cloud] no answer deleting {name}; {names.Count} more not tried");
+                    failed += 1 + names.Count;
+                    Settle();
+                }, LoadWaitSeconds));
                 backend.Delete(name, ok =>
                 {
+                    if (answered || settled) return;
+                    answered = true;
                     if (!ok) { failed++; Debug.LogWarning($"[Cloud] couldn't delete {name}"); }
                     Next();
                 });

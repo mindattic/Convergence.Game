@@ -47783,6 +47783,20 @@
         "context": "confirm"
       }
     },
+    "ui:pause/retreat-confirm-chapter": {
+      "key": "ui:pause/retreat-confirm-chapter",
+      "id": "description-ui-pause-retreat-confirm-chapter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fac62d52f225a437d5aef44d8799e88ede328f744d2e1c2cc2527ceb00bdfa72",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Retreat from battle? You'll keep nothing from this fight, and it can be fought again from its start.",
+        "context": "confirm in a Prologue chapter"
+      }
+    },
     "ui:pause/settings": {
       "key": "ui:pause/settings",
       "id": "description-ui-pause-settings",

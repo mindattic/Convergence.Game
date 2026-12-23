@@ -476,6 +476,7 @@ UI_LINES = (
     "pause/retreat",
     "pause/keep-pct",
     "pause/retreat-confirm",
+    "pause/retreat-confirm-chapter",
     "pause/log-empty",
     "coach/lesson",
     "camp-coach/kicker",

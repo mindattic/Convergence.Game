@@ -803,17 +803,26 @@ namespace Convergence.App
             var names = new List<string>(store.List());
             void Erase(int cloudFailed)
             {
-                bool local = EraseLocalData(store);
-                Profile = new ProfileSession(store);
-                ProfileChanged();
-                if (WalletStore != null) DiamondExchange.Wallet = WalletStore.Load(WalletLogin);
-                DiamondExchange.WalletDirty = false;
-                Router.ResetTo(new TitleScreen());
-                veil?.RemoveFromHierarchy(); // the router's fade covers the way to the title from here
+                bool local = false;
+                try
+                {
+                    local = EraseLocalData(store);
+                    Profile = new ProfileSession(store);
+                    ProfileChanged();
+                    if (WalletStore != null) DiamondExchange.Wallet = WalletStore.Load(WalletLogin);
+                    DiamondExchange.WalletDirty = false;
+                }
+                catch (Exception e) { local = false; Debug.LogException(e); }
+                finally
+                {
+                    // GG-T3780: whatever failed, the title replaces the stack and the veil goes; it takes every tap while it is up.
+                    try { Router.ResetTo(new TitleScreen()); }
+                    finally { veil?.RemoveFromHierarchy(); } // the router's fade covers the way to the title from here
+                }
                 Debug.Log($"[Profiles] deleted all game data: {names.Count} profiles, {cloudFailed} cloud deletes failed, local {(local ? "erased" : "partly left")}");
                 done?.Invoke(local && cloudFailed == 0);
             }
-            if (Cloud != null && Cloud.Active) Cloud.DeleteAll(names, Erase);
+            if (Cloud != null && Cloud.Active) Cloud.DeleteAll(this, names, Erase);
             else Erase(0);
         }
 

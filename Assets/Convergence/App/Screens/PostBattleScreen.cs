@@ -152,7 +152,9 @@ namespace Convergence.App
             }
             else
             {
-                var t = Ui.Para(report.Retreated ? UiText.Get("results/retreat-line") :
+                // GG-T3780: a Prologue chapter not won keeps nothing of the fight and costs nothing (BattleFactory.CommitBattle).
+                var t = Ui.Para(Storylines.HasPreset(c, App.Save?.StorylineId, App.Save?.ChapterId) ? UiText.Get("travel/woke") :
+                    report.Retreated ? UiText.Get("results/retreat-line") :
                     report.Escaped ? UiText.Get("results/escape-line") :
                     UiText.Get("results/defeat-line"), list);
                 t.style.whiteSpace = WhiteSpace.Normal;
@@ -244,8 +246,9 @@ namespace Convergence.App
                 }, true, footer).name = "next";
             // GG-T749: named "retry" (tools/playthrough_sim.py looks for that name).
             if (canRetry) FooterButton(UiText.Get("results/retry"), RowKind.NewGamePlus, () => StageLauncher.Launch(stageId, true), true, footer).name = "retry";
-            // GG-T2626: a won region stage can be fought again at once for its drops (a replay, GG-T2625); never primary.
-            bool canReplay = report.Victory && !ending && !report.Escaped && home != null && c.TryStage(stageId) != null;
+            // GG-T2626: a won region stage can be fought again at once for its drops (a replay, GG-T2625); never primary. GG-T3780: not a won
+            // Prologue chapter: its exit stays cleared, so a replay lost would leave the hub on the next chapter's stage, which it can't launch.
+            bool canReplay = report.Victory && !ending && !chapterDone && !report.Escaped && home != null && c.TryStage(stageId) != null;
             if (canReplay) FooterButton(UiText.Get("results/replay"), RowKind.NewGamePlus, () => { if (continued) return; continued = true; StageLauncher.Launch(stageId, true); }, false, footer).name = "replay";
             // GG-T2993: chain hunting (Bravely Default II): a won road encounter can hunt on at the same spot, one more wave of
             // its game, each link paying more XP; never primary (Continue back to the road is the safe exit).

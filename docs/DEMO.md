@@ -95,12 +95,15 @@ last line is the full game's first scene without naming it.
   replacing any other save. The hub counts chapters cleared out of six.
 - **What comes next** is one rule, `StoryRoute` (Meta, GG-T3770). A win on the chapter's stage plays the next chapter, or
   the ending after the sixth: **Continue** is the results screen's main button and there is no **Next**. Continue on the
-  title goes on from a chapter already won; a chapter still to win opens the hub, whose main button is that battle.
+  title goes on from a chapter already won; a chapter still to win opens the hub, whose main button is that battle. A won
+  chapter offers no **Replay** on its results, and a save whose chapter no longer exists plays the first one not yet won
+  (GG-T3780).
 - **No access to the rest of the game:** the world list, other regions, Crucible, caravan and bounties never open; each
   segment opens only the systems listed above and fights only its own stage (`StageLauncher.Launch` refuses any other).
 - **Fail state:** a battle not won costs nothing and pays nothing
   ([02-core-loop.md](gdd/02-core-loop.md#failure-and-recovery)): the save is left alone (`Storylines.HasPreset`), and Retry
-  fights it with the party as it set out, hires and forged gear kept.
+  fights it with the party as it set out, hires and forged gear kept. Retreat promises no share, and a rest never locks
+  the road ahead again (`Progression.Relock`, GG-T3780).
 - **Full-game scenes** up to the chapter's stage count as told in its preset save, so none of them plays here.
 - **Story text** is all Prose, pulled by the conduit (GG-T2914).
 

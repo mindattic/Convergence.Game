@@ -291,7 +291,7 @@ namespace Convergence.Core.Content
             "timeline/one-hero", "timeline/fit-move", "timeline/fit-skill", "timeline/boss", "pause/title", "pause/resume",
             "pause/auto-on", "pause/auto-off", "pause/log", "pause/settings", "pause/note", "pause/how-to-play",
             "pause/leave-crucible", "pause/keep-all", "pause/leave-confirm-one", "pause/leave-confirm", "pause/leave",
-            "pause/retreat", "pause/keep-pct", "pause/retreat-confirm", "pause/log-empty",
+            "pause/retreat", "pause/keep-pct", "pause/retreat-confirm", "pause/retreat-confirm-chapter", "pause/log-empty",
             "callout/afterimage", "callout/anchored", "callout/braced", "callout/scuffed", "choir/answers",
             "choir/swells", "combo/rank", "callout/float", "callout/linked", "callout/echo", "callout/magnetize",
             "callout/redirect", "callout/sabotaged", "callout/crushed", "callout/substitution", "callout/stolen", "callout/scorched", "callout/snuffed",

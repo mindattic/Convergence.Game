@@ -108,11 +108,41 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_save_of_another_storyline_or_an_unknown_chapter_is_left_alone()
+        public void A_save_of_another_storyline_or_none_is_left_alone()
         {
             Assert.That(StoryRoute.Resume(Real, Prologue, new SaveData(), out _), Is.EqualTo(StoryStep.None), "no storyline recorded");
             Assert.That(StoryRoute.Resume(Real, Prologue, new SaveData { StorylineId = Real.FullGame.Id }, out _), Is.EqualTo(StoryStep.None), "the full game's");
-            Assert.That(StoryRoute.Resume(Real, Prologue, new SaveData { StorylineId = Prologue.Id, ChapterId = "gone" }, out _), Is.EqualTo(StoryStep.None), "unknown chapter");
+        }
+
+        /// <summary>GG-T3780: a chapter renamed or cut since the save is not a finished run.</summary>
+        [Test]
+        public void An_unknown_chapter_plays_the_first_one_not_yet_won()
+        {
+            var chapters = Prologue.Chapters;
+            for (int won = 0; won <= chapters.Count; won++)
+            {
+                var s = In(null, chapters.Take(won).Select(ch => ch.Exit).ToArray());
+                s.ChapterId = "gone";
+                bool all = won == chapters.Count;
+                Assert.That(StoryRoute.Resume(Real, Prologue, s, out var at), Is.EqualTo(all ? StoryStep.End : StoryStep.Chapter), won + " won");
+                Assert.That(at, Is.SameAs(all ? null : chapters[won]), won + " won");
+            }
+        }
+
+        /// <summary>GG-T3780: why the results offer no Replay on a won chapter: its exit stays cleared, so after a replay
+        /// lost the run stands at the next chapter, whose stage the running one can't launch.</summary>
+        [Test]
+        public void A_won_chapter_replayed_and_lost_would_strand_the_hub_on_the_next_chapters_stage()
+        {
+            var chapters = Prologue.Chapters;
+            for (int i = 0; i < chapters.Count - 1; i++)
+            {
+                var ch = chapters[i];
+                Assert.That(StoryRoute.AfterBattle(Real, Prologue, ch, true, ch.Exit, out _), Is.Not.EqualTo(StoryStep.None), ch.Id + ": the win ends it, so no Replay");
+                Assert.That(StoryRoute.AfterBattle(Real, Prologue, ch, false, ch.Exit, out _), Is.EqualTo(StoryStep.None), ch.Id + ": a loss goes to the hub");
+                Assert.That(StoryRoute.Resume(Real, Prologue, In(ch, ch.Exit), out var next), Is.EqualTo(StoryStep.Chapter), ch.Id);
+                Assert.That(StoryRoute.StageOpen(Real, ch, Storylines.StartStage(Real, next)), Is.False, ch.Id);
+            }
         }
 
         private static int Slot(int shown, SaveData[] saves, out bool ask) =>

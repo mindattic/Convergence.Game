@@ -35,17 +35,22 @@ namespace Convergence.Meta
         }
 
         /// <summary>Where a saved run of <paramref name="storyline"/> stands: Stay with the chapter it is in, Chapter with the
-        /// one its last win earned (the app closed on the results), or End once the last is won. None for a save of another
-        /// storyline, or of a chapter this one does not have.</summary>
+        /// one its last win earned (the app closed on the results), or End once the last is won. A chapter this storyline does
+        /// not have (GG-T3780: renamed or cut since the save) plays the first chapter not yet won. None for a save of another
+        /// storyline, or of none.</summary>
         public static StoryStep Resume(ContentDb c, StorylineDef storyline, SaveData s, out ChapterDef chapter)
         {
             chapter = null;
             if (storyline == null || s == null || !Same(s.StorylineId, storyline.Id)) return StoryStep.None;
             if (s.ChapterId == null) return StoryStep.End; // between chapters: only the end leaves a save there
             var running = storyline.Chapters.Find(ch => ch != null && Same(ch.Id, s.ChapterId));
-            if (running == null) return StoryStep.None;
-            var exit = Storylines.ExitStage(c, running);
-            if (exit != null && s.ClearedStages.Contains(exit)) return After(storyline, running, out chapter);
+            bool Won(ChapterDef ch) => Storylines.ExitStage(c, ch) is string exit && s.ClearedStages.Contains(exit);
+            if (running == null)
+            {
+                chapter = storyline.Chapters.Find(ch => ch != null && !Won(ch));
+                return chapter != null ? StoryStep.Chapter : StoryStep.End;
+            }
+            if (Won(running)) return After(storyline, running, out chapter);
             chapter = running;
             return StoryStep.Stay;
         }

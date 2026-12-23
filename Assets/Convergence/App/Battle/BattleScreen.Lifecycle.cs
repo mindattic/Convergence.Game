@@ -302,8 +302,12 @@ namespace Convergence.App
                 Ui.MenuRow(UiText.Get("pause/leave-crucible"), UiText.Get("pause/keep-all"), () => { Close();
                     Confirm.Show(UiText.Get(State.Wave == 1 ? "pause/leave-confirm-one" : "pause/leave-confirm", ("n", State.Wave)), UiText.Get("pause/leave"), Retreat); }, w).KindIcon(RowKind.Quit);
             else
-                Ui.MenuRow(UiText.Get("pause/retreat"), UiText.Get("pause/keep-pct", ("pct", retreatPct)), () => { Close();
-                    Confirm.Show(UiText.Get("pause/retreat-confirm", ("pct", retreatPct)), UiText.Get("pause/retreat"), Retreat); }, w).KindIcon(RowKind.Back);
+            {
+                // GG-T3780: a Prologue chapter not won keeps nothing (BattleFactory.CommitBattle), so no share is promised.
+                bool chapter = App.Save != null && Storylines.HasPreset(App.Content, App.Save.StorylineId, App.Save.ChapterId);
+                Ui.MenuRow(UiText.Get("pause/retreat"), chapter ? "" : UiText.Get("pause/keep-pct", ("pct", retreatPct)), () => { Close();
+                    Confirm.Show(chapter ? UiText.Get("pause/retreat-confirm-chapter") : UiText.Get("pause/retreat-confirm", ("pct", retreatPct)), UiText.Get("pause/retreat"), Retreat); }, w).KindIcon(RowKind.Back);
+            }
             if (Dev.DevOptions.Cheats) DevCheatRows(w, Close); // GG-T1938
             Ui.Select(w[1]);
         }

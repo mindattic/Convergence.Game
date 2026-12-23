@@ -32,6 +32,37 @@ namespace Convergence.Tests
             return s;
         }
 
+        /// <summary>GG-T3780: a Prologue chapter fights only its own stage, so a rest that locked it could never be undone.</summary>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void A_rest_in_a_prologue_chapter_never_locks_its_stage(bool camp)
+        {
+            var c = TestKit.Real;
+            var line = c.TryStoryline(c.Products.Prologue.Storyline);
+            var ch = line.Chapters[0]; // the moors: Tithe stands two stages before the chapter's own
+            var region = Progression.Region(c, ch.Region);
+            int stage = region.Entries.FindIndex(e => e.Kind == EntryKind.Stage && e.Id == ch.Exit);
+            int town = region.Entries.FindIndex(e => e.Kind == EntryKind.Settlement);
+            Assert.That(town, Is.InRange(0, stage - 1));
+
+            SaveData Rested(string storyline, string chapter)
+            {
+                var s = Progression.NewGame(c, "Rest");
+                s.StorylineId = storyline;
+                s.ChapterId = chapter;
+                s.CampKitCount = 1;
+                Pass(c, s, region, stage - 1);
+                RegionRoad.State(s, region.Id).At = Progression.EntryKey(region.Entries[town]);
+                Assert.That(Progression.IsStageEntryOpen(c, s, region, stage), Is.True, "open before the rest");
+                var r = camp ? Checkpoints.MakeCamp(c, s, region.Id, town - 1) : Checkpoints.Rest(c, s, region.Id, region.Entries[town]);
+                Assert.That(r.Ok, Is.True, r.Message);
+                return s;
+            }
+
+            Assert.That(Progression.IsStageEntryOpen(c, Rested(line.Id, ch.Id), region, stage), Is.True, "in the chapter");
+            Assert.That(Progression.IsStageEntryOpen(c, Rested(null, null), region, stage), Is.False, "in the campaign a rest still locks the road ahead");
+        }
+
         private static void Pass(ContentDb c, SaveData s, ThemeDef r, int through)
         {
             for (int i = 0; i <= through; i++)

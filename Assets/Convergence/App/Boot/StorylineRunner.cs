@@ -41,14 +41,19 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T2947: Continue and a slot Load: makes <paramref name="save"/>'s recorded storyline and chapter the
-        /// running ones again (the build's own storyline, between chapters, when it records none or an unknown one).</summary>
+        /// running ones again (the build's own storyline, between chapters, when it records none or an unknown one). GG-T3780: in the demo
+        /// the save keeps what it recorded, since no chapter would read as a finished run (<see cref="Resume"/>).</summary>
         public static void Restore(Convergence.Meta.SaveData save)
         {
             var c = GameApp.I?.Content;
             var storyline = c?.TryStoryline(save?.StorylineId) ?? c?.TryStoryline(BuildStorylineId);
             var chapter = save?.ChapterId == null ? null
                 : storyline?.Chapters?.Find(ch => ch != null && string.Equals(ch.Id, save.ChapterId, System.StringComparison.OrdinalIgnoreCase));
+            string storylineId = save?.StorylineId, chapterId = save?.ChapterId;
             Enter(storyline, chapter);
+            if (!Demo.Active || save == null) return;
+            save.StorylineId = storylineId;
+            save.ChapterId = chapterId;
         }
 
         /// <summary>GG-T2947: the demo title's Play: the storyline's cold open (<see cref="StorylineDef.Open"/>), then its
