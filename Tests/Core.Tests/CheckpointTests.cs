@@ -39,11 +39,78 @@ namespace Convergence.Tests
                 else Progression.MarkSeen(c, s, r.Id, i);
         }
 
+        private static void StandAt(SaveData s, ThemeDef r, int entry) =>
+            RegionRoad.State(s, r.Id).At = Progression.EntryKey(r.Entries[entry]);
+
+        // ── GG-T3768 (§34.10): a settlement is arrived at or rested at only where the party stands ──
+
+        [Test]
+        public void A_settlement_the_party_is_not_at_neither_rests_it_nor_changes_anything()
+        {
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 7);
+            StandAt(s, r, 7);
+            Assert.That(Checkpoints.StandsAt(c, s, r, 5), Is.False);
+            Assert.That(Checkpoints.Rest(c, s, r.Id, r.Entries[5]).Ok, Is.False, "visited, but further back on the road");
+            Assert.That(s.Roster.Select(h => h.Hp), Is.EqualTo(new[] { 7, 3 }), "no heal");
+            Assert.That(s.RegionCheckpoint.ContainsKey(r.Id), Is.False);
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, 8), Is.True, "nothing locks again");
+            StandAt(s, r, 5);
+            Assert.That(Checkpoints.Rest(c, s, r.Id, r.Entries[5]).Ok, Is.True, "walked back to it");
+        }
+
+        [Test]
+        public void A_settlement_never_reached_is_not_arrived_at_from_down_the_road()
+        {
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 4);
+            StandAt(s, r, 4);
+            Assert.That(Checkpoints.Arrive(c, s, r.Id, 5).Ok, Is.False);
+            Assert.That(Progression.IsSeen(s, r.Entries[5]), Is.False, "not seen, so its first arrival is still to come");
+            StandAt(s, r, 5);
+            Assert.That(Checkpoints.Arrive(c, s, r.Id, 5).Ok, Is.True);
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, 6), Is.True, "the arrival opens the stage below");
+        }
+
+        [TestCase("")]
+        [TestCase(null)]
+        [TestCase("Stage:gone")]
+        public void A_save_with_no_place_on_the_road_is_never_shut_out(string at)
+        {
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 4);
+            RegionRoad.State(s, r.Id).At = at;
+            Assert.That(Checkpoints.Arrive(c, s, r.Id, 5).Ok, Is.True, "the settlement next on the list opens as it did");
+            RegionRoad.State(s, r.Id).At = at;
+            Assert.That(Checkpoints.Rest(c, s, r.Id, r.Entries[5]).Ok, Is.True, "and rests again while nothing past it is won");
+            Pass(c, s, r, 6);
+            RegionRoad.State(s, r.Id).At = at;
+            Assert.That(Checkpoints.Rest(c, s, r.Id, r.Entries[5]).Ok, Is.False, "a stage won past it: walk back");
+        }
+
+        [Test]
+        public void Camped_at_a_settlement_ends_when_the_party_walks_off_it()
+        {
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 4);
+            StandAt(s, r, 5);
+            Assert.That(Checkpoints.Arrive(c, s, r.Id, 5).Ok, Is.True);
+            Assert.That(Checkpoints.SettlementHere(c, s, r), Is.SameAs(r.Entries[5]));
+            var road = RegionRoad.Build(c, s, r.Id);
+            string next = road.Positions()[road.PositionIndex("Settlement:town") + 1];
+            Assert.That(RegionRoad.Move(c, s, r.Id, next).Ok, Is.True);
+            Assert.That(Checkpoints.SettlementHere(c, s, r), Is.Null, "the hub's Inn is not carried along");
+            Assert.That(Checkpoints.RestIsFree(c, s, r), Is.False);
+            Assert.That(RegionRoad.Move(c, s, r.Id, "Settlement:town").Ok, Is.True, "back is always open");
+            Assert.That(Checkpoints.SettlementHere(c, s, r), Is.SameAs(r.Entries[5]));
+        }
+
         [Test]
         public void Resting_at_the_settlement_after_three_more_opens_only_the_first_of_them()
         {
             var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
             Pass(c, s, r, 8);
+            StandAt(s, r, 5); // GG-T3768: a settlement is rested at only where the party stands
             Assert.That(Checkpoints.Rest(c, s, r.Id, r.Entries[5]).Ok, Is.True);
             Assert.That(Progression.IsStageEntryOpen(c, s, r, 6), Is.True, "the first of the 3 opens");
             Assert.That(Progression.IsStageEntryOpen(c, s, r, 7), Is.False);
@@ -151,6 +218,7 @@ namespace Convergence.Tests
         {
             var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
             Pass(c, s, r, 8);
+            StandAt(s, r, 5);
             Checkpoints.Rest(c, s, r.Id, r.Entries[5]);
             Checkpoints.Wipe(c, s, r.Id);
             Assert.That(s.Gold, Is.EqualTo(120));
@@ -178,6 +246,7 @@ namespace Convergence.Tests
             Assert.That(view[6].Kind, Is.EqualTo(EntryKind.Settlement));
             Assert.That(Checkpoints.MakeCamp(c, s, r.Id, 4).Ok, Is.True);
             Assert.That(s.CampKitCount, Is.EqualTo(1), "resting again at a placed camp is free");
+            StandAt(s, r, 5); // the camp's rest stood the party on s5
             Assert.That(Checkpoints.Arrive(c, s, r.Id, 5).Ok, Is.True);
             Assert.That(s.RegionCheckpoint[r.Id], Is.EqualTo("Settlement:town"), "the settlement is the new checkpoint");
         }

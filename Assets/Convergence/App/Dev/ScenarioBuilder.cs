@@ -313,6 +313,7 @@ namespace Convergence.App.Dev
             {
                 // GG-T2963: the party reaches the settlement and rests there (camped, its checkpoint, its restocks in).
                 var (theme, at) = FindSettlement(c, target.Settlement);
+                RegionRoad.State(s, theme.Id).At = Progression.EntryKey(theme.Entries[at]); // GG-T3768: a settlement is rested at only where the party stands
                 var r = Checkpoints.Arrive(c, s, theme.Id, at);
                 if (!r.Ok) throw new ArgumentException($"settlement '{target.Settlement}': {r.Message}");
             }

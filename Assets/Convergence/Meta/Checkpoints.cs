@@ -99,7 +99,8 @@ namespace Convergence.Meta
         }
 
         /// <summary>Rests at a Camping or Settlement entry of the region (free): every hero to max HP, the entry becomes the
-        /// region's checkpoint, and every entry after it locks again except the very next one.</summary>
+        /// region's checkpoint, and every entry after it locks again except the very next one. A settlement only where the
+        /// party stands (GG-T3768, <see cref="StandsAt"/>).</summary>
         public static Result Rest(ContentDb c, SaveData s, string regionId, EntryDef at) => Rest(c, s, regionId, at, out _);
 
         /// <summary><see cref="Rest(ContentDb, SaveData, string, EntryDef)"/> that also gives what the rest said after the
@@ -124,6 +125,7 @@ namespace Convergence.Meta
                     break;
                 case EntryKind.Settlement:
                     if (anchor < 0 || !Progression.IsEntryOpen(c, s, region, anchor)) return Result.Fail(c.Ui("result/the-party-hasnt-reached-it"));
+                    if (!StandsAt(c, s, region, anchor)) return Result.Fail(c.Ui("result/walk-there-to-rest"));
                     break;
                 default:
                     return Result.Fail(c.Ui("result/rest-only-at-a-camp-or-a-settlement"));
@@ -272,7 +274,7 @@ namespace Convergence.Meta
         }
 
         /// <summary>GG-T2771: the Settlement entry the party is camped at in <paramref name="region"/> (off the road, the region's
-        /// checkpoint is that settlement and it is the entry the party stands on), else null: there the hub's rest is a night
+        /// checkpoint is that settlement, it is the last entry passed and the party stands there, <see cref="StandsAt"/>), else null: there the hub's rest is a night
         /// at its Inn (<see cref="Rest"/>).</summary>
         public static EntryDef SettlementHere(ContentDb c, SaveData s, ThemeDef region)
         {
@@ -281,7 +283,7 @@ namespace Convergence.Meta
             int at = StandingOn(c, s, region);
             if (at < 0 || at >= region.Entries.Count) return null;
             var e = region.Entries[at];
-            return e != null && e.Kind == EntryKind.Settlement && IdMatch.Same(Progression.EntryKey(e), key) ? e : null;
+            return e != null && e.Kind == EntryKind.Settlement && IdMatch.Same(Progression.EntryKey(e), key) && StandsAt(c, s, region, at) ? e : null;
         }
 
         /// <summary>GG-T3721: whether <paramref name="at"/> is a settlement with an Inn (<see cref="SettlementDef.Inn"/>): only
@@ -307,14 +309,35 @@ namespace Convergence.Meta
             return road.Dot(st.At)?.HasCamp == true || road.Major(st.At)?.Camp != null;
         }
 
-        /// <summary>Reaching a Settlement entry: it is seen (the entry below opens) and the party rests there, making it the
-        /// new checkpoint.</summary>
+        /// <summary>GG-T3768 (§34.10 item 2): whether the party stands at content entry <paramref name="entry"/>, a settlement:
+        /// its road position (<see cref="RoadSave.At"/>) is that entry's. A party with no place on this road, never having
+        /// walked it (a save that only launched from the bars) or standing on a spot the road no longer has, stands where its
+        /// progress is instead: at the settlement it would reach next, or the last one it passed with no battle or settlement
+        /// passed since. So no save is shut out of a settlement it could enter.</summary>
+        public static bool StandsAt(ContentDb c, SaveData s, ThemeDef region, int entry)
+        {
+            if (s == null || region == null || entry < 0 || entry >= region.Entries.Count) return false;
+            var road = RegionRoad.Build(c, s, region.Id);
+            var st = RegionRoad.State(s, region.Id);
+            string key = Progression.EntryKey(region.Entries[entry]);
+            bool walked = !string.IsNullOrEmpty(st.At) || st.Steps > 0 || st.Visited.Count > 0;
+            if (walked && road.PositionIndex(st.At) != -2 && road.PositionIndex(key) >= 0) return IdMatch.Same(st.At ?? "", key);
+            int standing = StandingOn(c, s, region);
+            if (entry > standing) return entry == standing + 1;
+            for (int i = entry + 1; i <= standing; i++)
+                if (region.Entries[i]?.Kind == EntryKind.Stage || region.Entries[i]?.Kind == EntryKind.Settlement) return false;
+            return true;
+        }
+
+        /// <summary>Reaching a Settlement entry, where the party must stand (<see cref="StandsAt"/>): it is seen (the entry
+        /// below opens) and the party rests there, making it the new checkpoint.</summary>
         public static Result Arrive(ContentDb c, SaveData s, string regionId, int entry)
         {
             var region = Progression.Region(c, regionId);
             if (region == null || entry < 0 || entry >= region.Entries.Count || region.Entries[entry]?.Kind != EntryKind.Settlement)
                 return Result.Fail(c.Ui("result/no-settlement-here"));
             if (!Progression.IsEntryOpen(c, s, region, entry)) return Result.Fail(c.Ui("result/the-party-hasnt-reached-it"));
+            if (!StandsAt(c, s, region, entry)) return Result.Fail(c.Ui("result/walk-there-to-rest"));
             Progression.MarkSeen(c, s, region.Id, entry);
             return Rest(c, s, region.Id, region.Entries[entry]);
         }

@@ -561,7 +561,7 @@ namespace Convergence.Core.Content
             "result/cant-be-salvaged", "result/nowhere-to-camp", "result/no-camp-kit",
             "result/pick-an-amount", "result/a-summoning-is-already-under-way",
             "result/nothing-equipped", "result/not-on-the-board", "result/settlement-rest",
-            "result/the-party-fights-on", "result/nowhere-to-rest", "result/the-party-hasnt-reached-it",
+            "result/the-party-fights-on", "result/nowhere-to-rest", "result/the-party-hasnt-reached-it", "result/walk-there-to-rest",
             "result/no-road-here", "result/not-in-test-mode", "result/no-one-is-left-to-answer",
             "result/not-a-term-they-offer", "result/no-such-contract", "result/already-under-way",
             "result/not-under-way", "result/the-party-is-already-rested",

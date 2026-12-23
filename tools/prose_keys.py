@@ -2341,6 +2341,7 @@ UI_LINES = (
     "result/the-party-fights-on",
     "result/nowhere-to-rest",
     "result/the-party-hasnt-reached-it",
+    "result/walk-there-to-rest",
     "result/no-road-here",
     "result/not-in-test-mode",
     "result/no-one-is-left-to-answer",

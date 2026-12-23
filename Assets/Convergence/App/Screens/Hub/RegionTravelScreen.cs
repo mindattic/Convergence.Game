@@ -395,7 +395,8 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T2843: a reached bar's action, as the old region list's rows were: a battle to its confirm page, a
-        /// settlement arrived at the first time (<see cref="Checkpoints.Arrive"/>), rested at after (<see cref="Checkpoints.Rest"/>).
+        /// settlement the party stands at (GG-T3768, <see cref="Checkpoints.StandsAt"/>; any other has to be walked to) arrived
+        /// at the first time (<see cref="Checkpoints.Arrive"/>), rested at after (<see cref="Checkpoints.Rest"/>).
         /// Null otherwise (GG-T2844: the bar sheet then shows no action).</summary>
         private System.Action BarTap(RoadMajor m, bool reached)
         {
@@ -407,22 +408,28 @@ namespace Convergence.App
                 return C.TryStage(e.Id) is StageDef st ? () => App.Router.Push(new StageConfirmScreen(st.Id)) : (System.Action)null;
             if (m.Kind != RoadNodeKind.Settlement) return null;
             int index = region.Entries.IndexOf(e);
-            if (index < 0) return null;
+            if (index < 0 || !Checkpoints.StandsAt(C, S, region, index)) return null;
             return () =>
             {
                 bool first = !Progression.IsSeen(S, e);
                 var r = first ? Checkpoints.Arrive(C, S, rid, index) : Checkpoints.Rest(C, S, rid, e);
-                // GG-T2962: the first arrival plays the settlement's crawl before the camped hub
-                if (first && r.Ok && e.Id != null && C.Settlements.TryGetValue(e.Id, out var town)
-                    && HubScreen.SettlementCrawl(C, town, out var mark) is CrawlDef crawl && (mark == null || !S.SeenCrawls.Contains(mark)))
-                {
-                    App.Persist();
-                    App.Toast(r.Message ?? UiText.Get("region/rested"));
-                    HubScreen.PlaySettlementCrawl(crawl, mark, true);
-                    return;
-                }
-                RegionScreen.Rested(r, () => new RegionTravelScreen(rid, key));
+                EnterTown(e, r, first, rid, key);
             };
+        }
+
+        /// <summary>A settlement rested at (<paramref name="r"/>), by its bar or by walking in for the first time (GG-T3768): the
+        /// first arrival plays its crawl before the camped hub (GG-T2962), any other lands on the hub.</summary>
+        private void EnterTown(EntryDef e, Result r, bool first, string rid, string key)
+        {
+            if (first && r.Ok && e.Id != null && C.Settlements.TryGetValue(e.Id, out var town)
+                && HubScreen.SettlementCrawl(C, town, out var mark) is CrawlDef crawl && (mark == null || !S.SeenCrawls.Contains(mark)))
+            {
+                App.Persist();
+                App.Toast(r.Message ?? UiText.Get("region/rested"));
+                HubScreen.PlaySettlementCrawl(crawl, mark, true);
+                return;
+            }
+            RegionScreen.Rested(r, () => new RegionTravelScreen(rid, key));
         }
 
         private void DrawChain(RegionRoad model, RoadChain chain, RoadSave st, int atPos, VisualElement parent, Dictionary<string, VisualElement> byKey)

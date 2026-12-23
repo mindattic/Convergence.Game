@@ -317,7 +317,11 @@ namespace Convergence.App
             public DialogueDef Meeting;
             /// <summary>GG-T2886: the unpassed prologue stop arrived at (its dot id), played as the walk ends.</summary>
             public string Prologue;
-            public bool Halt => Failed || Story || Battle != null || Meeting != null || Prologue != null;
+            /// <summary>GG-T3768: the settlement just walked into for the first time, and the rest it gave: its crawl and the
+            /// camped hub follow as the walk ends.</summary>
+            public EntryDef Town;
+            public Result Rested;
+            public bool Halt => Failed || Story || Battle != null || Meeting != null || Prologue != null || Town != null;
         }
 
         /// <summary>GG-T2822: seconds the marker takes from one stop to the next (short: play-anywhere).</summary>
@@ -382,8 +386,11 @@ namespace Convergence.App
             string rid = region.Id;
             var st = RegionRoad.State(S, rid);
             var d = RegionRoad.Build(C, S, rid).Dot(id);
+            var entry = RegionRoad.Build(C, S, rid).Major(id)?.Entry;
+            bool unseen = entry != null && entry.Kind == EntryKind.Settlement && !Progression.IsSeen(S, entry);
             var moved = RegionRoad.Move(C, S, rid, id);
             if (!moved.Ok) { App.Toast(moved.Message ?? UiText.Get("travel/road-closed")); App.Audio.Sfx("ui.error"); return new Arrival { Failed = true }; }
+            if (unseen && Progression.IsSeen(S, entry)) return new Arrival { Town = entry, Rested = moved }; // GG-T3768
             if (!string.IsNullOrEmpty(moved.Message)) notes.Add(moved.Message);
             if (d == null)
             {
@@ -433,6 +440,7 @@ namespace Convergence.App
             if (!string.IsNullOrEmpty(note)) App.Toast(note);
             else if (last != null && !last.Halt && RegionRoad.Build(C, S, rid).Dot(at) is RoadDot quiet && quiet.EncounterCapable)
                 App.Toast(UiText.Get("travel/road-quiet")); // GG-T2972: the space's encounter roll came up empty
+            if (last?.Town != null) { EnterTown(last.Town, last.Rested, true, rid, at); return; } // GG-T3768: as its bar's Arrive
             if (last?.Prologue != null) { App.Router.Replace(StoryBeats.PrologueStop(last.Prologue)); return; } // GG-T2886
             if (last?.Meeting != null) { App.Router.Replace(StoryBeats.Play(last.Meeting, () => new RegionTravelScreen(rid, at), rid)); return; }
             if (last != null && last.Story && RegionRoad.Build(C, S, rid).Dot(at) is RoadDot d)

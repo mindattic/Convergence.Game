@@ -52753,6 +52753,20 @@
         "context": "Action result toast (Caravan)"
       }
     },
+    "ui:result/walk-there-to-rest": {
+      "key": "ui:result/walk-there-to-rest",
+      "id": "description-ui-result-walk-there-to-rest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cece58c7779856d9e9fb17acb747eb8f5e9b9f9e5889981fa79af931d4a670ed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party has to walk there to rest.",
+        "context": "A settlement away from the party: its stop sheet on the region road, and the refusal toast (Checkpoints)"
+      }
+    },
     "ui:result/you-dont-have-one": {
       "key": "ui:result/you-dont-have-one",
       "id": "description-ui-result-you-dont-have-one",

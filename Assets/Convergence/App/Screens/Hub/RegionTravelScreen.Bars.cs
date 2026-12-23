@@ -42,6 +42,7 @@ namespace Convergence.App
             bool here = string.Equals(st.At, key, System.StringComparison.OrdinalIgnoreCase);
             bool battle = m.Kind == RoadNodeKind.Battle;
             var stage = battle && e != null ? C.TryStage(e.Id) : null;
+            bool stands = !battle && e != null && Checkpoints.StandsAt(C, S, region, region.Entries.IndexOf(e));
             string name = MajorName(m);
 
             var head = Ui.El("row", sh);
@@ -62,9 +63,10 @@ namespace Convergence.App
             if (stage != null) StageInfo(stage, reached, sh);
             else if (!battle)
             {
-                bool seen = e != null && Progression.IsSeen(S, e);
-                var line = Line(UiText.Get(seen ? "travel/visited" : "travel/not-reached"), sh, "dim");
-                Ui.TapTip(line, Road("settlement", "reach"));
+                // GG-T3768: a visited settlement rests the party only where it stands; from elsewhere the sheet says to walk there
+                bool seen = e != null && Progression.IsSeen(S, e), away = seen && !stands;
+                var line = Line(UiText.Get(away ? "result/walk-there-to-rest" : seen ? "travel/visited" : "travel/not-reached"), sh, "dim");
+                Ui.TapTip(line, away ? Road("walk-on", "far") : Road("settlement", "reach"));
             }
             if (here) Ui.TapTip(Line(UiText.Get("travel/party-here"), sh, "gold"), Road("you-are-here"));
             if (m.Camp != null) Ui.TapTip(Line(UiText.Get("travel/camp-made"), sh), Road("camp"));
@@ -76,7 +78,8 @@ namespace Convergence.App
                 go.name = "travel-bar-go";
                 Ui.TapTip(go, Road("step-here", "stop"), true);
             }
-            else if (!here && SpacesAway(road, region, key) is string far) Ui.TapTip(Line(far, sh, "dim"), Road("walk-on", "far"));
+            else if (!here && !stands && SpacesAway(road, region, key) is string far) Ui.TapTip(Line(far, sh, "dim"), Road("walk-on", "far"));
+            else if (!here && !stands && !battle) Ui.TapTip(Line(UiText.Get("road/walk-on/shut"), sh, "dim"), Road("walk-on", "far")); // GG-T3768: the way there is shut
             var act = BarTap(m, reached);
             if (act != null && stage != null)
             {
