@@ -5,7 +5,8 @@ Ward-Engine each region holds and which Guardian keeps it, what each region reve
 the Commander gains or loses, and where every crawl falls. The regions, their order, stage ids, Guardians and
 mid-region bosses are [REGIONS.md](REGIONS.md) (GG-T2728); the canon is in `Data/Prose/canon/` (the premise in
 `01-preamble.md`, the arc in `06-arc.md`, the regions and Ward-Engines in `07-regions.md`, the road in `08-world.md`)
-and BIBLE §27.3.5, §27.3.6 and §34.2. Where they ever disagree, REGIONS.md and the canon win and this file is fixed. It
+and BIBLE §27.3.5, §27.3.6 and §34.2. [GDD chapter 9](gdd/09-story.md) is the story as it
+ships. Where they ever disagree, chapter 9 wins and this file is fixed. It
 is **not** story text: every word a player reads is written and approved in Prose (BIBLE §27.2, [PROSE.md](PROSE.md)).
 
 **The story in one paragraph.** For ten thousand years the Somnolith has circled the world, and now it is coming down.
@@ -35,7 +36,7 @@ the Convergence comes: the game's one ending, its outcome never shown (GG-T2721)
   war council argues about it at every fire (the wall, the beacon, the guest: `07-regions.md`, "When the last one
   wakes"), and no text picks one, not even at the Convergence.
 - **The advisors carry the story, not the heroes.** The fixed cast of caravan advisors (the vendors, collected in cast
-  order: the Merchant first, then the Blacksmith; the rest of the order is the cast bible's, GG-T2209) is the war
+  order: the Merchant first, then the Blacksmith; the order is GDD chapter 9's) is the war
   council, and each revelation belongs to one of them. Heroes fight, bond and bark about themselves; they do not deliver
   plot (GG-T2212). Guardians, the Captain and the Hierarch speak in their own boss introductions.
 - **Talking to an advisor is optional.** The spine is in the crawls, the boss introductions and the engine-wake scene,
@@ -43,7 +44,7 @@ the Convergence comes: the game's one ending, its outcome never shown (GG-T2721)
 - **The Commander learns what Halcyon did.** Their memory is in pieces except for the plan. Each region gives back a
   piece, and the pieces add up to Halcyon's choice to stop, feed and drink from the Somnolith, the Commander's own part
   in it, and why they were the one laid down.
-- **Strength and target are the same thing.** Halcyon keyed its machines to its own people's mana. That is why the orbs
+- **Strength and target are the same thing.** Halcyon keyed its machines to its own people's Aura. That is why the orbs
   fight for this party and the engines answer; it is also why the Choir hunts the Commander from the Arkgrave on.
 - **Tone: bittersweet** (GG-ARC, Decisions). **Keep it simple:** one revelation per region at most, one carrier each.
 
@@ -60,12 +61,12 @@ chapter's exit, `cathedral-03` (`Story.EndingStage`).
 | Slot | Title (today's, `campaign.json`) | Plays after (stage, index) | Region it opens (stages) | Engines awake after its region |
 |---|---|---|---|---|
 | Prologue | Tithe Day | the new campaign, after the party pick | The Tithe Moors (1-10) | 1 |
-| `ch05` | What Came Down | The Tithe Moors' last, `greenvalley-10` (10) | The Reddenwood (11-20) | 2 |
+| `ch05` | Into the Reddenwood | The Tithe Moors' last, `greenvalley-10` (10) | The Reddenwood (11-20) | 2 |
 | `ch01` | Over the Pass | The Reddenwood's last, `bloom-10` (20) | The Lantern Road (21-30) | 3 |
 | `ch02` | The Grounded Arks | The Lantern Road's last, `lanternroad-10` (30) | The Arkgrave (31-40) | 4 |
-| `ch07` | The March on the Anchors | The Arkgrave's last, `swamp-05` (40) | The Ember Reach (41-50) | 5 |
-| `ch08` | Morrow Holds | The Ember Reach's last, `desert-05` (50) | The Ashfells (51-60) | 6 |
-| `ch03` | Where the Beams Go | The Ashfells' last, `morrowsshadow-03` (60) | The Hoarfrost (61-70) | 7 |
+| `ch07` | Into the Ember Reach | The Arkgrave's last, `swamp-05` (40) | The Ember Reach (41-50) | 5 |
+| `ch08` | Into the Ashfells | The Ember Reach's last, `desert-05` (50) | The Ashfells (51-60) | 6 |
+| `ch03` | Into the Hoarfrost | The Ashfells' last, `morrowsshadow-03` (60) | The Hoarfrost (61-70) | 7 |
 | `ch04` | The Spire Stair | The Hoarfrost's last, `cave-05` (70) | Halcyon (71-80) | 8 |
 | Ending | Still Here | Halcyon's last, `cathedral-03` (80) | (the Convergence; credits) | (8 of 8) |
 
@@ -79,18 +80,17 @@ the three endings and the final choice are retired for the one Convergence (GG-T
 
 Each region is one leg: stop to stop along the road, then the engine, held by its Guardian (stage 10). Where each
 engine sleeps is in `07-regions.md`, "Ward-Engines". Mid-region bosses are fought on the way and do not hold the
-engine. The advisors join in cast order; the Merchant and the Blacksmith are the owner's (GG-T2198); the rest are
-today's join stages, provisional until the cast bible (GG-T2209) sets the order.
+engine. The advisors join in the order GDD chapter 9 gives.
 
 | # | Region | Guardian, stage 10 (battle, class) | Mid-region bosses (battle, class) | The engine wakes and | Advisor who joins here |
 |---|---|---|---|---|---|
-| 1 | The Tithe Moors | the Ward-Engine itself (`prologue-ward`, `ward_engine`); then the Holdwright of the Inner Wall (`holdwright`) | the Captain (`greenvalley-03`); the Holdwright first met at the Free Holds (`greenvalley-05`) | the first waystone wakes with it; the Inner Wall's gate stands open | **the Merchant**, at the wake; **the Blacksmith**, after the Captain falls (`greenvalley-03`) |
-| 2 | The Reddenwood | the Rooted Templar (`templar05`) | the Rooted Templar first met at `bloom-03` (stage 7) | the ground under the chapterhouse steams, and every red tree drops its leaves at once | (cast bible) |
-| 3 | The Lantern Road | the Oni of the Pass (`oni02`) | the Oni first met at the climb's peak, `lanternroad-03` (stage 8) | the shrine's lamps flare | the Alchemist (`lanternroad-01`, provisional) |
-| 4 | The Arkgrave | the Drowner (`swamp-05`, `bloatdrowner`) | the Swamp Mistress (`swamp-03`, `swampmistress00`) | the water over the sunk Ark boils | the Enchantress (`swamp-01`, provisional) |
-| 5 | The Ember Reach | the Crystal Brute (`desert-05`, `crystalbrute`), the Captain collecting | the Hollow Suit beside the Captain (`desert-03`, `mechaarmor01`) | Cinderhall's trial-fires burn white for a night | the Manasmith (`desert-02`, provisional) |
-| 6 | The Ashfells | the Demon Lord (`morrowsshadow-03`, `demonlord`) | (none yet; the per-region ticket may add one) | the delve's warm rock cools to the touch | (cast bible) |
-| 7 | The Hoarfrost | the Chain Warden (`cave-05`, `chainwarden`) | the Cyclops of the Thaw (`cave-03`, `cyclops02`); the Chronomancer at the Still (`still-03`, `chronomancer`) | the chains between the arches go slack for a breath | (cast bible) |
+| 1 | The Tithe Moors | the Ward-Engine itself (`prologue-ward`, `ward_engine`); then the Holdwright of the Inner Wall (`holdwright`) | the Captain (`greenvalley-03`); the Holdwright first met at the Free Holds (`greenvalley-05`) | the first waystone wakes with it; the Inner Wall's gate stands open | **the Merchant**, at the wake; **the Blacksmith**, after The Tithe Moors I; **the Innkeeper** and **the Alchemist**, after The Tithe Moors II |
+| 2 | The Reddenwood | the Rooted Templar (`templar05`) | the Rooted Templar first met at `bloom-03` (stage 7) | the ground under the chapterhouse steams, and every red tree drops its leaves at once | (none) |
+| 3 | The Lantern Road | the Oni of the Pass (`oni02`) | the Oni first met at the climb's peak, `lanternroad-03` (stage 8) | the shrine's lamps flare | (none) |
+| 4 | The Arkgrave | the Drowner (`swamp-05`, `bloatdrowner`) | the Swamp Mistress (`swamp-03`, `swampmistress00`) | the water over the sunk Ark boils | the Enchantress (`swamp-01`) |
+| 5 | The Ember Reach | the Crystal Brute (`desert-05`, `crystalbrute`), the Captain collecting | the Hollow Suit beside the Captain (`desert-03`, `mechaarmor01`) | Cinderhall's trial-fires burn white for a night | the Aurasmith (`desert-02`) |
+| 6 | The Ashfells | the Demon Lord (`morrowsshadow-03`, `demonlord`) | (none yet; the per-region ticket may add one) | the delve's warm rock cools to the touch | (none) |
+| 7 | The Hoarfrost | the Chain Warden (`cave-05`, `chainwarden`) | the Cyclops of the Thaw (`cave-03`, `cyclops02`); the Chronomancer at the Still (`still-03`, `chronomancer`) | the chains between the arches go slack for a breath | (none) |
 | 8 | Halcyon | the Hierarch (`cathedral-03`, `hierarch`), the last battle | the Kiln Captain (`cityruins-03`, `ceramicknight06`); the Herd Boss (`cityruins-05`, `minotaur01`) | the "bellows" under the organ stop breathing for the Choir, and every engine answers at once | (none: the council is whole) |
 
 The Tithe Moors, the Reddenwood and the Lantern Road have new stage-10 ids (`greenvalley-10`, `bloom-10`,
@@ -111,16 +111,15 @@ by role.
 - **Beats** (the scripted slice, [STORY_SLICE.md](STORY_SLICE.md), played as Tithe Moors road stops): Tithe is an
   Ark-salvage town on the Ladders, the scorch-arcs where Arks fell back; the Merchant buys and sells what the
   salvagers pull out, and the Hullpickers are the rival crew. The Merchant has paid three moorfolk (the Knight, the
-  Barbarian, the Cleric) to crack a vault in a struck-out Ark berth. Slimes come in after the leaking mana; a tank
+  Barbarian, the Cleric) to crack a vault in a struck-out Ark berth. Slimes come in after the leaking Aura; a tank
   cracks, a sleeper wakes, and the party's dead orbs light. The Merchant has found the Commander and decides to keep
   them. The Captain's Tithe Collector holds a Red Mage at the toll bridge; the party loses, camps, learns Sunder and
   wins, and the Collector's white tithe wagon becomes the caravan. Only the Commander sees the glint on the Sleeping
-  Stone; the housing unfolds; Bolt breaks it; the engine and the first waystone wake together. The Captain gives chase
-  and is beaten at The Tithe Moors III, and the Blacksmith, the Captain's forced smith, walks out to the people who
-  broke his plate. Then the hill holds: the Free Holds walled up in a succession quarrel, the Captain's last bargain
+  Stone; the housing unfolds; Bolt breaks it; the engine and the first waystone wake together. The Blacksmith, the
+  Captain's forced smith, walks out after The Tithe Moors I to the people who broke his plate. The Captain gives chase
+  and is beaten at The Tithe Moors III. Then the hill holds: the Free Holds walled up in a succession quarrel, the Captain's last bargain
   with them at the Free Holds, and the Holdwright at the Inner Wall. The pull the sleeper feels east is never named.
-  The free Prologue demo ends at the region's first boss; its cliffhanger is every grounded Ark on the Ladders lighting
-  at once.
+  The free product, Convergence: Prologue, is a separate story set the year before (GDD chapter 9).
 - **Revelation:** none yet, only the questions: why does Halcyon's tech wake for this stranger, and why does the stranger
   already know where the next engine is?
 - **Who carries it:** the Merchant, who asks the Commander "how many more?" at the woken stone and starts the tally;
@@ -128,7 +127,7 @@ by role.
 - **The Commander:** gains a crew, a caravan and the first engine. Has nothing else: no name anyone knows, no home that
   still stands, and a plan they will not explain.
 
-### 2. ch05: What Came Down (the Reddenwood, stages 11-20)
+### 2. ch05: Into the Reddenwood (the Reddenwood, stages 11-20)
 - **Engine and Guardian:** under the oldest Road Builder bridge, where a forest order built its chapterhouse because the
   ground never froze; held by the Rooted Templar, grown through his own armour (met at `bloom-03`, the Guardian at
   stage 10).
@@ -149,10 +148,10 @@ by role.
   with a blade; the Arakawas at Sevenfold Gate. Oni, harpies and ronin on the stairs. When the shrine's engine wakes, a
   mural behind its lamps lights.
 - **Revelation:** the mural shows Halcyon's commanders climbing this pass in procession, each carrying an orb that is
-  lit. The Commander's mana is whole where everyone else's is thin.
-- **Who carries it:** the Alchemist (joins at The Lantern Road I), who reads the mural and notices the Commander's
-  mana.
-- **The Commander:** recognises the procession without knowing why. Learns their mana is not like anyone else's.
+  lit. The Commander's Aura is whole where everyone else's is thin.
+- **Who carries it:** the Alchemist, who reads the mural and notices the Commander's
+  Aura.
+- **The Commander:** recognises the procession without knowing why. Learns their Aura is not like anyone else's.
 
 ### 4. ch02: The Grounded Arks (the Arkgrave, stages 31-40)
 - **Engine and Guardian:** in the engine room of an Ark that sank instead of grounding, under the deepest water; held by
@@ -167,7 +166,7 @@ by role.
 - **The Commander:** remembers boarding orders, and that they were not on a ship: they were ordered to the vault instead.
   The opened door is noticed: from here the Choir hunts the Commander, not only the caravan.
 
-### 5. ch07: The March on the Anchors (the Ember Reach, stages 41-50)
+### 5. ch07: Into the Ember Reach (the Ember Reach, stages 41-50)
 - **Engine and Guardian:** under a canyon floor of fused glass, where Cinderhall's trial-fires have burned for
   generations without wood; held by the Crystal Brute, more stone than beast, with the Captain still collecting
   (`desert-05`). The Hollow Suit walks beside the Captain mid-region (`desert-03`).
@@ -178,11 +177,11 @@ by role.
 - **Revelation:** Halcyon built war-frames. The Hollow Suit was made to fight, and Halcyon armed itself against
   someone before it fell.
 - **Who carries it:** the Blacksmith knows the Hollow Suit for Halcyon work and names the Ember's creed from the forges
-  that buy the glass; the Manasmith (joins at The Ember Reach II), who has refined it, names what the Captain was selling.
+  that buy the glass; the Aurasmith (joins at The Ember Reach IV), who has refined it, names what the Captain was selling.
 - **The Commander:** remembers drilling with a frame like it. Sees the Captain fall for the last time, and gains
   nothing from it but the road.
 
-### 6. ch08: Morrow Holds (the Ashfells, stages 51-60)
+### 6. ch08: Into the Ashfells (the Ashfells, stages 51-60)
 - **Engine and Guardian:** in the deepest delve, where the miners stopped digging because the rock was warm enough to
   cook on; held by the Demon Lord, the oldest thing that has fed on any engine (`morrowsshadow-03`).
 - **Beats:** black glass, lava rivers and ash falls; nothing can be seen coming through the smoke. Obsidian and sulphur
@@ -194,7 +193,7 @@ by role.
 - **The Commander:** learns that Halcyon knew the engines could be drunk from, and buried them anyway. Begins to ask
   who else has been drinking.
 
-### 7. ch03: Where the Beams Go (the Hoarfrost, stages 61-70)
+### 7. ch03: Into the Hoarfrost (the Hoarfrost, stages 61-70)
 - **Engine and Guardian:** between the blue arches, under ice that never freezes over it; held by the Chain Warden, who
   means to open it the Ember's way (`cave-05`). The Cyclops of the Thaw (`cave-03`) and the Chronomancer, keeping the
   Still's clocks (`still-03`), are fought on the way.
@@ -205,7 +204,7 @@ by role.
 - **Revelation:** the Still's tanks hold the tithe, more of it than the Lullaby needs, and the tank-house the Commander
   woke in on the moors was one of the Still's. The tithe running to the Still is what kept them alive through the
   sleep.
-- **Who carries it:** the Merchant, who reads the Choir's tank ledgers like a price list; the Manasmith reads the
+- **Who carries it:** the Merchant, who reads the Choir's tank ledgers like a price list; the Aurasmith reads the
   arches as taps.
 - **The Commander:** gains the Anchors, and learns their life was paid for with other people's.
 
@@ -217,7 +216,7 @@ by role.
 - **Beats:** a city of people, not a ruin: the Underspire's guild-gangs and the Spire Market in the rain, street food,
   neon and old taps, under the dead towers of Halcyon. A dead archive wakes for a moment near the Commander. The Choir
   sings the tithe up into the organ; the Hierarch at Cathedral III, Undying while the Choir stands.
-- **Revelation:** the archive shows the stopping, the feeding and the fall: the mana in everyone is the Somnolith's.
+- **Revelation:** the archive shows the stopping, the feeding and the fall: the Aura in everyone is the Somnolith's.
   At the top of the spire the organ is the reservoir, and the Hierarch drinks the skim.
 - **Who carries it:** the Enchantress reads the archive's script; the Hierarch, the only one who knows the whole truth,
   tells the rest in the boss introduction and wants the Commander as Halcyon's key.
@@ -235,7 +234,7 @@ by role.
 
 | Crawl | Count | Key | Where it falls |
 |---|---|---|---|
-| Opening | 5 pages | `crawl:opening/<n>` (1 to 5) | after the first drill on a new campaign (STORY_SLICE); it tells the premise of BIBLE §27.3.5 in short pages: the ten-thousand-year orbit, a world on its mana, Halcyon's stop and fall, the sleeper laid down with a plan, and the plan in one vague line. It does not name the Merchant or any engine. |
+| Opening | 5 pages | `crawl:opening/<n>` (1 to 5) | after the first drill on a new campaign (STORY_SLICE); it tells the premise of BIBLE §27.3.5 in short pages: the ten-thousand-year orbit, a world on its Aura, Halcyon's stop and fall, the sleeper laid down with a plan, and the plan in one vague line. It does not name the Merchant or any engine. |
 | Chapter | 7 | `crawl:chapter/<id>` | after the first victory on a region's last stage (§2), on the way back to Camp; each names the region ahead and says nothing the advisors say |
 | Region entry | 8 | `crawl:region/<themeId>` (engine GG-T1478) | once, when a region first unlocks: on the way back to Camp after the first victory on the previous region's last stage (the Tithe Moors' with the prologue) |
 | Ending | 1 | `crawl:ending` | after the first victory on The Choir's Cathedral III: the Convergence, then the credits |
@@ -286,10 +285,7 @@ Who is who, as drawn, is in canon (`05-factions.md`) and BIBLE §14.11 to §14.1
 
 ## 6. Open points
 
-- **Chapter titles that name the old road** (for Prose, with the region names of GG-T2777): `ch05` "What Came Down"
-  now opens a forest and read as the Somnolith taking root; `ch07` "The March on the Anchors" opens the Ember Reach;
-  `ch08` "Morrow Holds" names Morrow's Shadow, now the Ashfells; `ch03` "Where the Beams Go" opens the Hoarfrost.
-  Default: Prose retitles them to the region each opens; the ids stay.
+- **Chapter titles** name the region each opens (§2, `campaign.json`); the ids stay.
 - **The new revelations** for the Reddenwood (Halcyon's road under the Road Builders'), the Ember Reach (Halcyon's
   war-frames) and the Ashfells (what drinking an engine makes of a thing) are planner defaults (owner delegates design
   calls), chosen so that each region's beat is about Halcyon and its own people, not about the Somnolith. The Reddenwood's
@@ -298,15 +294,12 @@ Who is who, as drawn, is in canon (`05-factions.md`) and BIBLE §14.11 to §14.1
 - **The Demon Lord's foreshadow.** `cityruins-03` (the Kiln Captain) still has the Demon Lord arriving in its fourth
   wave, but the Demon Lord now falls earlier, at the end of the Ashfells. The Halcyon region ticket (GG-T2778) drops or
   replaces that wave.
-- **The cast order past the Blacksmith** and the Innkeeper's place (council member or keeper only) are the cast bible's
-  (GG-T2209). With today's join stages the road order is now Alchemist, Enchantress, Manasmith (was Alchemist,
-  Manasmith, Enchantress); the regions marked "(cast bible)" in §2.1 get an advisor only if the cast bible adds one.
-  The Merchant's join moves from The Tithe Moors I (`greenvalley_road_merchant`) to the prologue's wake; the scene and
-  unlock tasks make that change.
+- **Cast order.** The Merchant at the wake; the Blacksmith after The Tithe Moors I; the Innkeeper and the Alchemist
+  after The Tithe Moors II; the Enchantress after The Arkgrave I; the Aurasmith after The Ember Reach IV (GDD chapter 9).
 - **Reveals re-homed from heroes** (done in the seeds, GG-T2212; the Hierarch's boss introduction is a Prose draft for
   GG-T2218; still to write: the Blacksmith's line on the Ember creed in the Ember Reach, GG-T2214):
   the Lantern Road sage's mural (to the Alchemist), the Ember deserter's creed (to the Blacksmith), the Street engineer's
-  arch (to the Manasmith), the Innkeeper's tank (to the Merchant's ledgers; she may keep the line if the cast bible
+  arch (to the Aurasmith), the Innkeeper's tank (to the Merchant's ledgers; she may keep the line if the cast bible
   puts her on the council), the Fen-dark witch's archive (to the Enchantress), the Choir runaway's skim (to the
   Hierarch), the Free Holds knight's oath (to the Blacksmith), the Watch's last captain (kept as an event: handing over
   the Anchors explains nothing).

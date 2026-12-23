@@ -1,4 +1,24 @@
-# Story questions for the owner (prep for GG-T498)
+# Story questions for the owner (GG-T498): superseded
+
+**Status: history.** The story these questions were about has since been decided. The current story is
+[GDD chapter 9](gdd/09-story.md). Nothing below needs an answer unless the owner reopens it.
+
+| Question | What stands now |
+|---|---|
+| Q1. What the player learns, and when | One revelation per region at most; the truth about the Aura is shown at Halcyon, before the Hierarch |
+| Q2. Factions | Six peoples give the heroes their origins; there are no endings for them to back |
+| Q3. The crew | Heroes are named by role; the war council (the caravan's vendors) carries the plot; the caravan crew bark only |
+| Q4. The Hierarch | The villain: the Choir's human leader, who alone knows the whole truth |
+| Q5. Chapters and order | Eight regions on the Long Road, one Ward-Engine and Guardian each; no postgame |
+| Q6. The ending | One ending: the Convergence comes, and its outcome is never shown (GG-T2721) |
+| Q7. Delivery | Agents draft in Prose; only the owner approves and publishes ([PROSE.md](PROSE.md), always with `--batch`) |
+
+---
+
+## History: the questions as written (superseded, not canon)
+
+Kept because they quote the owner. They describe three endings, a player's choice, a postgame and the old road, none of
+which ships.
 
 **Status:** prepared by an agent; the owner discussion has NOT happened. GG-T498 stays open until the owner answers
 and the answers are recorded under "Decisions" below (and then in BIBLE §27 and the Prose canon, the source of truth,
@@ -8,7 +28,7 @@ and the answers are recorded under "Decisions" below (and then in BIBLE §27 and
 Shardfall, the Anchor Wastes, the Bloom, Morrow's Shadow and the rest). [REGIONS.md](REGIONS.md) replaces it with eight
 regions; read the old names through its Renames table.
 
-## What is already decided (do not reopen unless the owner asks)
+### What is already decided (do not reopen unless the owner asks)
 
 From the Prose canon `Data/Prose/canon/` (05-factions, 06-arc) and BIBLE §27:
 
@@ -29,7 +49,7 @@ From the Prose canon `Data/Prose/canon/` (05-factions, 06-arc) and BIBLE §27:
   for the Somnolith, heroes as sleepers, Echo class, the Longmother/spider-town premise (GG-T120), *Under Morrow*, *A War
   in Heaven*.
 
-## Housekeeping before the discussion
+### Housekeeping before the discussion
 
 - **GG-T277** (open in USER_STORIES, 2026-11-05) still describes the Longmother premise and says to hold lore until the
   owner gives direction. The owner has since given direction (the Somnolith, 2026-11-21). Options: (a) close GG-T277 as
@@ -38,9 +58,9 @@ From the Prose canon `Data/Prose/canon/` (05-factions, 06-arc) and BIBLE §27:
 - `docs/STORY_OUTLINE.md` is marked superseded but still carries the old open questions (what the moon is, who the
   Herald is, where the purple prototypes are made, whether the Captain survives). Some are now answered; see Q3 and Q5.
 
-## Questions
+### Questions
 
-### Q1. Premise: how much does the player learn, and when?
+#### Q1. Premise: how much does the player learn, and when?
 
 The canon holds a lot (the bond, the skim, the blanking, the shell, the Bloom). The reveal order in 06-arc is: the
 Somnolith is not on the oldest art (Lantern Road), the shell and its body (Shardfall), the arches are taps (Anchor
@@ -50,7 +70,7 @@ Wastes), the Still's surplus, Halcyon's archive (the mana in everyone is the Som
   the bigger reveal.
 - C. Reveal the bond early (Lantern Road) so the whole campaign is played knowing the trap.
 
-### Q2. Factions: what part does each of the six peoples play?
+#### Q2. Factions: what part does each of the six peoples play?
 
 Street, Free Holds, Lantern Road, Fen-dark, Ember, Wild are heroes' origins. Only the Ember have a stated stance (most
 want the Somnolith down; a few don't). The others have no stated stake in the endings.
@@ -60,7 +80,7 @@ want the Somnolith down; a few don't). The others have no stated stake in the en
 - C. Only two or three peoples matter to the plot (Ember, Street, Free Holds); the rest stay flavour.
 - Sub-question: do the Ember's few dissenters become a recruitable or boss-turned-ally beat?
 
-### Q3. The crew
+#### Q3. The crew
 
 Today the prologue says "a handful of present-day people" steal the white tithe caravan; heroes are unnamed by role; the
 caravan wagons have named crew NPCs (Brannoc, Sister Ilsabet, Old Hask, Penny Tallow, Wren and Dace, Lio, Osk) with
@@ -74,7 +94,7 @@ barks only. Recruits join at story beats (4th after Tithe Moors I, 5th at Shardf
   (he still appears in Deep Shardfall)? Options for the Captain: killed at Tithe Moors III; spared and later an ally;
   returns as a postgame foe.
 
-### Q4. The Hierarch
+#### Q4. The Hierarch
 
 Canon: human, knows the whole truth, drinks the skim from the organ, falls at the Cathedral III (Undying rule; the first
 win triggers the ending crawl "Still Here"). The class currently uses the mannequin art as a placeholder (GG-T351).
@@ -85,7 +105,7 @@ win triggers the ending crawl "Still Here"). The class currently uses the manneq
 - Sub-questions: Is the Hierarch's death final or does the Choir name a successor? What does the boss say before the
   fight (one speech, with a choice for the player or none)? Does the Hierarch's portrait need new art first?
 
-### Q5. The eight chapters and their order
+#### Q5. The eight chapters and their order
 
 Main campaign: Tithe Moors, Lantern Road, Shardfall, Arkgrave, Anchor Wastes, Still, Halcyon, Cathedral (the Hierarch).
 Postgame: Bloom, Free Holds / Underspire / Drowned Arks, Deep Shardfall / Under the Anchors, Morrow's Shadow. The arc
@@ -96,7 +116,7 @@ table numbers crawls 1 to 8 over those, plus a prologue; the Shardfall, Still an
 - Sub-question: chapter 6 (Free Holds, Underspire, Drowned Arks) says everyone wants the empty spire; confirm the
   postgame is "the world after the Hierarch" and who the antagonists are before the Ember march.
 
-### Q6. The ending, and one real contradiction to resolve
+#### Q6. The ending, and one real contradiction to resolve
 
 Two statements conflict: the arc says "the postgame regions reflect the choice", but the choice is made at the very end,
 at Morrow's Shadow. The current ending crawl ("Still Here") plays on the first win over the Cathedral, before any choice.
@@ -109,7 +129,7 @@ at Morrow's Shadow. The current ending crawl ("Still Here") plays on the first w
   reversible with New Game+ (the ending flag already resets per cycle)? Do the three choices need a visible cost in the
   party (a hero speaks against it, a crew member leaves)?
 
-### Q7. Delivery and process
+#### Q7. Delivery and process
 
 - Who drafts: agents draft crawls and dialogues in Prose (`prose --texts-draft`), the owner approves and publishes.
   Option A: agents draft everything once Q1-Q6 are answered; B: agents draft only the prologue, boss intros and ending
@@ -117,7 +137,7 @@ at Morrow's Shadow. The current ending crawl ("Still Here") plays on the first w
 - Placeholder text now: the prologue, interlude "Why We Ran", boss intros and ending crawl are in place or placeholder.
   Which are rewritten first?
 
-## Decisions
+### Decisions
 
 (To be filled in with the owner's answers, each with date and the follow-up tickets filed.)
 

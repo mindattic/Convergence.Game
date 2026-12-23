@@ -31,15 +31,15 @@ Both are being written alongside this one; the links resolve once they land.
 4. **Tabs:** **Recruit** (was Summon) and **Journey** (was Campaign). Approved, GG-T1964.
 5. **The currency is "Aura Shards"** (singular "Aura Shard"), GG-T1974, renamed from Mana Shards by GG-T3241. Never
    Diamonds, Shards on its own, or Aetherite.
-6. **The battle bar has one lore name, written as a token:** the one thin bar the whole party shares (BIBLE GG-LAW-6,
-   §3.1.0) is `{AbilityCurrency}` in every text (owner, 2026-12-16, GG-T3431: its friendly name lives only in Prose
-   `ui:lore/*`). Never "mana" or orbs. Grants are worded in points ("+200 {AbilityCurrency}").
+6. **Life is the one battle resource.** There is no party mana bar: a spell costs the caster's own Life, and Focus
+   gives some back ([GDD chapter 4](gdd/04-battle-actions.md)). Write it as the `{Life}` token (Focus is
+   `{ForfeitTurnForAbilityCurrency}`), never "mana" or orbs; friendly names live only in Prose `ui:lore/*` (GG-T3431).
 
 ## 2. Voice: the Commander, in the second person
 
 The player is the Commander (BIBLE §9.2, §25.11.2.2). The interface talks to them as **you**.
 
-- Second person, present tense: "You need 200 more Mana Shards." "Your party rests until morning."
+- Second person, present tense: "You need 200 more Aura Shards." "Your party rests until morning."
 - Never "the player", never "we", never "the user". Heroes are named ("Mira is down"), not "unit" or "character".
 - The Commander's own lines (advice, orders, story beats) are spoken by the Commander to the party: imperative,
   short, naming the hero ("Mira, flank the frog."). They live in Prose barks (`bark:commander/...`), not in code.
@@ -52,7 +52,7 @@ The player is the Commander (BIBLE §9.2, §25.11.2.2). The interface talks to t
 
 | Text | Case | Examples |
 | --- | --- | --- |
-| Screen titles, nav tabs, sub-tabs, section headers | Title Case | Mana Shard Store, Journey, Summon History |
+| Screen titles, nav tabs, sub-tabs, section headers | Title Case | Aura Shard Store, Journey, Summon History |
 | Destination buttons (name a place) | Title Case, "To" + place | To Camp, To Journey |
 | Action buttons | Sentence case, verb first | Set up camp, Next battle, Replay tutorials |
 | Body, rows, captions, toasts, confirms, empty states | Sentence case | Wounds carry to the next battle. |
@@ -75,7 +75,7 @@ One verb per job. A button starts with its verb; the exits are fixed words.
 | Verb | Means | Where |
 | --- | --- | --- |
 | **Perform** | Commit a skill or weapon move | Battle ability sheet and confirm row |
-| **Cast** | Commit a spell (spends from the party mana bar) | Same |
+| **Cast** | Commit a spell (costs the caster's Life) | Same |
 | **Use** | Use an item from the bar or the bag | Same; Items |
 | **GUARD** | The battle Guard action | Battle action row (kept as built, see section 11) |
 | **To Camp** | Leave results for camp; on the road this sets up camp | Results footer |
@@ -104,7 +104,7 @@ One verb per job. A button starts with its verb; the exits are fixed words.
 | Its store | Aura Shard Store | Diamond Store, Shard Store, Mana Shard Store | Decided, GG-T1974, renamed GG-T3241 |
 | Soft currency | gold, printed "1,250 G" | coins, money | As built (`Ui.Gold`) |
 | Summon currency | Summon Tickets (1 Summon Ticket) | Tickets on its own | Default, section 11 |
-| Battle resource | the `{AbilityCurrency}` token: the party bar, in points | mana, orbs, MP, per-hero pools | Decided, GG-LAW-6, GG-T3431 |
+| Battle resource | the `{Life}` token: each hero's own, which spells spend | mana, orbs, MP, a party bar, per-hero pools | Decided, one resource (GDD chapter 4) |
 | Road energy pool | Rested (unchanged for now) | Energy | **Pending owner, GG-T1706** proposes Stamina |
 | Camp buff | Well Rested | Rested on its own | Follows GG-T1706 |
 | Hero progression board | Talents | Board, Skill Board, Skill Hex | Default, section 11 |
@@ -113,7 +113,7 @@ One verb per job. A button starts with its verb; the exits are fixed words.
 | Gacha and mercenaries tab | Recruit | Summon, Summon Circle | Decided, GG-T1964 |
 | The player | the Commander, "you" | player, user | Decided, section 2 |
 
-"Orb" is retired only as the name of battle mana. The weapon type Orb and its items (Glass Orb, Circuit Orb) keep the
+"Orb" is retired only as the name of the old battle mana. The weapon type Orb and its items (Glass Orb, Circuit Orb) keep the
 word: they are held focuses, like a Staff or a Tome (GG-T3605).
 
 GG-T1706 (Rested renamed Stamina) waits on the owner. Until it lands, keep "Rested" in the game and in new copy,
@@ -126,9 +126,9 @@ player-facing text follows this table.
 
 - **Digits always** in UI text ("3 heroes", not "three heroes"). Spelled-out numbers belong in story text only.
 - **Thousands commas:** "1,250", the same on every device (`Ui.Count`, `Ui.Gold`); never the phone's culture.
-- **Gold:** number, space, G: "5,000 G". **Mana Shards and tickets:** number then the full name: "40 Mana Shards",
+- **Gold:** number, space, G: "5,000 G". **Aura Shards and tickets:** number then the full name: "40 Aura Shards",
   "1 Summon Ticket" (`ShardText.Of`). Singular at exactly 1.
-- **Mana:** points, lower-case word: "Costs 300 mana", "+200 mana". The bar holds 1000.
+- **Life:** points: "Costs 12 {Life}", "+8 {Life}". Each hero has their own; there is no shared bar.
 - **Seconds:** number, space, s: "3.7 s", at most one decimal in the HUD (as `SupportText.Sec` prints). Minutes and
   longer: "2 min", "1 h 20 min".
 - **Percent:** no space: "30%". Chances in descriptions use the band words ([slight], [small], [fair], [good],
@@ -153,9 +153,9 @@ cap is the same box at the 30 px shrink floor (`TypeFloor.ShrinkMin`).
 | Footer button, 2 across, with icon | 425 | 15 | 28 | Set up camp (11) |
 | Footer button, 3 across, with icon | 235 | 8 | 15 | Perform (7) |
 | Battle commit button | 425 | 15 | 28 | Perform (7) |
-| Page title (back and action buttons beside it) | 826 | 29 | 55 | Mana Shard Store (16) |
+| Page title (back and action buttons beside it) | 826 | 29 | 55 | Aura Shard Store (16) |
 | Menu row label beside a value | 447 | 15 a line, 2 lines | 29 | Replay tutorials (16, 2 lines) |
-| Menu row value (at most 55% of the row) | 546 | 19 | 36 | 1,000 Mana Shards (17) |
+| Menu row value (at most 55% of the row) | 546 | 19 | 36 | 1,000 Aura Shards (17) |
 | Chip or badge | 150 | 5 | 10 | ×15 |
 | Combat float or callout | 420 | 15 | 28 | Resolve! |
 | Toast, confirm body, empty state | 1122, wraps | 40 a line, 2 lines (80) | 74 a line | No quests yet. Talk to people in town to find one. (51) |
@@ -167,7 +167,7 @@ Box widths come from the kit tokens: 24 px gutters (`Fit.Edge`), 16 px gaps (`Ki
 - The budget is the target: a label within it fits on every in-target device at Text size 100% without shrinking.
 - Beyond the budget, `TextFit` shrinks it, then marquees it; both count as a miss to fix in the copy.
 - At Text size 115% and 130%, shrink to fit is expected and fine.
-- Price buttons are the tightest case: "1,000 Mana Shards" (17) goes in a row value or on two lines, not on a
+- Price buttons are the tightest case: "1,000 Aura Shards" (17) goes in a row value or on two lines, not on a
   3-across button.
 
 ## 8. Fitting without truncation
@@ -184,10 +184,10 @@ Box widths come from the kit tokens: 24 px gutters (`Fit.Edge`), 16 px gaps (`Ki
 - **Empty state:** one sentence that says what will be here and how to get it, then the action button if there is
   one. "No quests yet. Talk to people in town to find one." with `[To Journey]`. Never just "Empty" or "None".
 - **Locked:** say what unlocks it: "Unlocks after The Tithe Moors III." Never "Locked" on its own.
-- **Not enough:** name the shortfall and the fix: "You need 200 more Mana Shards." with `[Mana Shard Store]`.
+- **Not enough:** name the shortfall and the fix: "You need 200 more Aura Shards." with `[Aura Shard Store]`.
 - **Error:** what happened, in plain words, and what to do: "Couldn't save. Free some space and try again." No
   codes or exception text in player-facing copy (log them instead), no blame, no "Oops".
-- **Disabled button:** the reason shows beside it or in a toast on tap ("No mana", "Recharging: 2 turns"), never a
+- **Disabled button:** the reason shows beside it or in a toast on tap ("Not enough {Life}", "Recharging: 2 turns"), never a
   silent grey button.
 
 ## 10. `[glossary]` links

@@ -54,12 +54,23 @@ prose --texts-draft gridgame <dir>        # drafts; identical content changes no
 python -m unittest tools/test_prose_apply.py   # the applier's tests (run only when the owner asks)
 ```
 
-**Approval is the owner's** (RFC 0009; agents never approve or publish). One kind at a time, dry run first:
+**Approval is the owner's** (RFC 0009; agents never approve or publish).
+
+> **WARNING: every approve or publish command must name a batch (`--batch <batch>`).** Without it, `--texts-approve-all`
+> takes the newest draft of **every** text of that kind that is waiting, including about 900 older drafts. They carry
+> retired words (such as "Manalith") and at least one lorem ipsum text, and publishing them replaces finished words in
+> the next build. The same applies to `--texts-publish-all`, and to `--texts-publish` run with no text ids.
+> Never pass `--batch lorem-387` (placeholder conversations, below).
+
+A batch is the tag its drafting pass gave `prose --texts-draft ... --batch <batch>`. It is named on the ticket that
+drafted the words, normally as the ticket id, the same as its folder under `Data/Prose/drafts/`. Do one batch and one
+kind at a time, dry run first, and read the list before publishing. The publish line takes exactly the dry run's flags.
 
 ```powershell
-prose --texts-approve-all gridgame --kind crawl --by <name> --dry-run
-prose --texts-approve-all gridgame --kind crawl --by <name> --publish
-# likewise --kind conversation | description | quest | glossary | bark; narrow with --prefix item: or --about class-lich
+cd D:\Projects\MindAttic\Convergence.Game
+prose --texts-approve-all gridgame --kind crawl --batch <batch> --by <name> --dry-run
+prose --texts-approve-all gridgame --kind crawl --batch <batch> --by <name> --publish
+# likewise --kind conversation | description | quest | glossary | bark; narrow further with --prefix item: or --about class-lich
 ```
 
 ## Dialogue trees (GG-T1295, GG-T1589)
