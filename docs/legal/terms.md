@@ -23,10 +23,10 @@ these terms and the terms of the store you got the Game from. If the two conflic
 
 ## 3. In-game currencies and random items
 
-- Gold, Mana Shards and Summon Tickets are earned in play. Gold can be exchanged for Mana Shards in the Game. None of
+- Gold, Aura Shards and Summon Tickets are earned in play. Gold can be exchanged for Aura Shards in the Game. None of
   them can be bought with real money, has any cash value, or can be sold or exchanged for anything outside the Game.
 - Some in-game items are random, such as a hero summon or a lucky craft. The Game shows the chances before you confirm.
-  Random items priced in Mana Shards may be switched off on phones set to some regions, currently Belgium and the
+  Random items priced in Aura Shards may be switched off on phones set to some regions, currently Belgium and the
   Netherlands.
 - We may change what these currencies buy, and their in-game prices, in updates.
 

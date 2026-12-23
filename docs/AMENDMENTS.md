@@ -2475,3 +2475,9 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 
 - **Was:** The Reddenwood IX, The Arkgrave VIII and The Hoarfrost X took 67 to 124 party turns (7 to 12 modelled minutes), and the Hoarfrost Skelepede had 6 segments.
 - **Now:** 50 to 52 turns, with the same XP and gold. The Arkgrave VIII has no Nagas, the Reddenwood IX trades two Rooted Templars for Onis, and the Hoarfrost X ends on the Chain Warden and a 3-segment Skelepede with no escorts. Its Ironbark Golem (GG-T3462) gives its place back to the Anchor Hulk; `cave-06` and `cave-07` keep theirs. Numbers in [BALANCE_TARGETS 4a](BALANCE_TARGETS.md).
+
+## 2026-12-22: Delete all game data erases every file, and purchase words follow the switch (GG-T3771)
+
+- **Was:** Delete all game data (BIBLE §15.4) left the error log and the battle records on the device, its questions spoke of purchased Shards, refunds and cloud copies on every build, the Shard exchange quoted a price in dollars, and Settings showed a Share crash reports switch that sent nothing.
+- **Now:** it also erases every other file the game writes (`Meta/Save/GameDataErase`: error log, battle records, telemetry, walkthrough notes, screenshots, Windows crash reports and previous log) and the PlayerPrefs. Unity holds the current `Player.log` open, so that one is erased at the next start. Purchase and refund words and the dollar rate show only while `Monetized` is on; cloud copies are named only when a cloud is signed in. The crash-report switch is hidden until `CrashReporter.CanShare`; its saved setting stays.
+- **Why:** the shipping games sell nothing and have no cloud save on Android or Windows, and the privacy policy must be true.

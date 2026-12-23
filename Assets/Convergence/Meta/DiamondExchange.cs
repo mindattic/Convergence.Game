@@ -21,6 +21,10 @@ namespace Convergence.Meta
         /// <summary>The real-money store's name (Camp row, screen title, every "not enough Aura Shards" offer).</summary>
         public const string Store = "Aura Shard Store";
 
+        /// <summary>The exchange page's rate line (a ui: id): with a real-money price only while the product sells Shards
+        /// (<see cref="Features.Monetized"/>, GG-T3771).</summary>
+        public static string RateId => Features.Monetized ? "store/rate" : "store/rate-gold";
+
         /// <summary>"1 Aura Shard", "250 Aura Shards".</summary>
         public static string Of(int n) => CountText.Of(n, Name, Plural);
     }

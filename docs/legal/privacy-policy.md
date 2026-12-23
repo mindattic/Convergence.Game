@@ -1,6 +1,6 @@
 # Convergence: Privacy Policy
 
-> **DRAFT for the owner's review and approval (GG-T3760, 2026-12-22). Not legal advice, and not published.** Written
+> **DRAFT for the owner's review and approval (GG-T3760, GG-T3771, 2026-12-22). Not legal advice, and not published.** Written
 > from what the code does today. Fill in the capitalised brackets, have it reviewed, then host it at a public URL.
 > Check it again whenever a package, SDK, network feature, cloud save or purchase is added or switched on.
 
@@ -20,12 +20,13 @@ else about you, to us or to anyone else.
 - **Saves.** Your save slots: heroes, items, progress, play time, dates, gold and Summon Tickets. A save also
   holds your Commander's name.
 - **Profiles and settings.** The profile names you type, and each profile's settings.
-- **A game wallet.** A small file with your Mana Shards and cosmetics, and whether you finished the Prologue. It holds
+- **A game wallet.** A small file with your Aura Shards and cosmetics, and whether you finished the Prologue. It holds
   no payment details, because nothing is sold in the game.
 - **An error log.** If something goes wrong, the game writes down the time, the game version, the platform, the system
   version, the device model and the technical text of the error. It is written to leave out your home folder and your
-  profile name. It never includes your save, an account or a device id. The game does not upload it. Settings has a
-  **Share crash reports** switch, but it does nothing in this version: nothing is sent whether it is on or off.
+  profile name. It never includes your save, an account or a device id. The game does not upload it.
+- **Battle records.** The game keeps a file for each of your last 50 battles: when it was, the stage, the heroes and their
+  gear, and every move. It holds no name you typed. The game does not upload these.
 
 **On Android** these files are in the app's own folder and are removed when you uninstall. If Android's backup is on,
 Google may copy them into your own device backup under your Google account. We can't see that backup.
@@ -83,12 +84,14 @@ including children.
 We hold no copy of your data, so there is nothing for us to look up, export or delete. You can delete it yourself:
 
 - **Everything in one game:** Settings > Data > **Delete all game data** erases every profile, save slot, setting and
-  the game wallet on that device. It can't be undone. It leaves the error log, and on Windows the engine's log and crash
-  reports.
+  the game wallet on that device, with the error log and the battle records. It can't be undone.
+- **On Windows, that also covers** the engine's crash reports and older log. The engine keeps its current log open while the
+  game runs, so the game erases that one the next time you start it. If you don't plan to start it again, delete the folder
+  by hand.
 - **One profile:** deleting a profile takes it out of the game but keeps its files in a hidden folder (`.trash`) until
   you use Delete all game data.
-- **The rest, on Android:** uninstall the game, and delete its device backup in your Google account if you have one.
-- **The rest, on Windows:** close the game and delete its folder in `AppData\LocalLow\MindAttic`.
+- **Android backups:** if Android backed up the game's files, delete that backup in your Google account.
+- **By hand, on Windows:** close the game and delete its folder in `AppData\LocalLow\MindAttic`.
 
 The two games are separate: deleting data in one leaves the other's alone. Transfer save codes you copied elsewhere are
 yours to delete. For any question, write to the privacy contact above.

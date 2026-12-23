@@ -35,6 +35,14 @@ namespace Convergence.App
         private static int written, dropped;
         private static bool installed;
 
+        /// <summary>Whether a build can send reports anywhere. Off until a service is chosen (GG-T1546), and while it is off
+        /// Settings hides the Share crash reports switch (GG-T3771); the saved setting stays as it is.</summary>
+        public static readonly bool CanShare = false;
+
+        /// <summary>Runs <paramref name="act"/> with no record being written: Delete all game data erases the log inside it
+        /// (GG-T3771).</summary>
+        public static bool Hold(Func<bool> act) { lock (Gate) return act(); }
+
         /// <summary>Exceptions seen this launch (written or not).</summary>
         public static int SessionCount { get; private set; }
 
@@ -121,6 +129,7 @@ namespace Convergence.App
             if (file == null) return;
             try
             {
+                Directory.CreateDirectory(folder); // Delete all game data may have removed it since Install
                 if (File.Exists(file) && new FileInfo(file).Length > MaxBytes)
                 {
                     var old = file + ".1";

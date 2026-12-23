@@ -75,12 +75,14 @@ namespace Convergence.App
         }
 
         /// <summary>Delete all game data (§15, GG-T1580): two questions, then <see cref="GameApp.DeleteAllData"/> erases this
-        /// device's profiles, slots, settings and wallet, and the cloud copies, and the app starts over at the title.</summary>
+        /// device's profiles, slots, settings, wallet, logs and records, and the cloud copies, and the app starts over at the title.
+        /// The words come from <see cref="GameDataErase"/>: purchases only while the product sells something, cloud copies only
+        /// when there is a cloud (GG-T3771).</summary>
         private void DeleteAllDataRow(VisualElement parent)
         {
             var row = Ui.MenuRow(UiText.Get("settings/delete-all"), UiText.Get("settings/delete-all-erase"), () =>
-                Confirm.Show(UiText.Get("settings/delete-all-ask"), UiText.Get("settings/delete-all-delete"), () =>
-                    Confirm.Show(UiText.Get("settings/delete-all-ask-paid", ("shards", ShardText.Plural)), UiText.Get("settings/delete-all-confirm"), () =>
+                Confirm.Show(UiText.Get(GameDataErase.AskId(App.Cloud != null && App.Cloud.Active)), UiText.Get("settings/delete-all-delete"), () =>
+                    Confirm.Show(UiText.Get(GameDataErase.LastAskId, ("shards", ShardText.Plural)), UiText.Get("settings/delete-all-confirm"), () =>
                         App.DeleteAllData(ok => App.Toast(ok ? UiText.Get("settings/delete-all-done") : UiText.Get("settings/delete-all-partial"))))), parent);
             row.name = "settings-delete-all-data";
             row.KindIcon(RowKind.Delete);
@@ -291,7 +293,8 @@ namespace Convergence.App
             Link(RowKind.Document, UiText.Get("settings/privacy"), Legal.PrivacyPolicyUrl, "settings-privacy");
             Link(RowKind.Document, UiText.Get("settings/terms"), Legal.TermsUrl, "settings-terms");
             Link(RowKind.Talk, UiText.Get("settings/support"), Legal.SupportUrl, "settings-support");
-            Toggle(RowKind.Status, UiText.Get("settings/share-crash-reports"), st.ShareCrashReports, v => st.ShareCrashReports = v, "settings-share-crash-reports");
+            if (CrashReporter.CanShare) // GG-T3771: hidden while there is nothing to send to
+                Toggle(RowKind.Status, UiText.Get("settings/share-crash-reports"), st.ShareCrashReports, v => st.ShareCrashReports = v, "settings-share-crash-reports");
             var about = Ui.MenuRow(UiText.Get("settings/credits"), "", () => App.Router.Push(new AboutScreen()), w);
             about.name = "settings-about";
             about.KindIcon(RowKind.Document);

@@ -18,7 +18,7 @@
 - **Alcohol and tobacco:** passing mentions (barley ale, a tavern, a tobacco tin).
 - **Sexual content:** not something the code can show; see the owner's checks.
 - **Purchases:** none inside the game. `Monetized` is false for both products. The full game is paid for in the store.
-- **Random items:** hero summons and the lucky craft, paid for with Summon Tickets, Mana Shards or gold, all earned in
+- **Random items:** hero summons and the lucky craft, paid for with Summon Tickets, Aura Shards or gold, all earned in
   play. None can be bought with real money, directly or indirectly. The odds are shown before the player confirms.
 - **Gambling:** no real-money or casino-style games.
 - **Other players:** none. No chat, no shared content, no online play. Transfer save is text the player copies.

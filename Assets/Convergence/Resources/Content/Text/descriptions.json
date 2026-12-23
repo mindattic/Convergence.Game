@@ -58171,6 +58171,34 @@
         "context": "First confirm before deleting all game data"
       }
     },
+    "ui:settings/delete-all-ask-device": {
+      "key": "ui:settings/delete-all-ask-device",
+      "id": "description-ui-settings-delete-all-ask-device",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9e6d0bdd3a1f5906fb28f832cc791ba4f2bbd6b8a5d3fc70ca9a7d1c140d57cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Delete all game data? Every profile, save slot and setting on this device is erased, and so is the error log. This can't be undone.",
+        "context": "First confirm before deleting all game data, on a device with no cloud saves"
+      }
+    },
+    "ui:settings/delete-all-ask-last": {
+      "key": "ui:settings/delete-all-ask-last",
+      "id": "description-ui-settings-delete-all-ask-last",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d5204bff64c962ba8cf809a17d637722deb7c0621423dd5bbaf9b2ef5272c397",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your heroes, items, {shards} and cosmetics will be gone for good. Delete everything?",
+        "context": "Second confirm before deleting all game data, while the game sells nothing; {shards} is the Shard name"
+      }
+    },
     "ui:settings/delete-all-ask-paid": {
       "key": "ui:settings/delete-all-ask-paid",
       "id": "description-ui-settings-delete-all-ask-paid",
@@ -61291,6 +61319,20 @@
       "payload": {
         "short": "1 {shard} = {gold} G · {dollar} = $1.00",
         "context": "Shard Store rate line; {shard} is the shard name, {dollar} the shards a dollar buys"
+      }
+    },
+    "ui:store/rate-gold": {
+      "key": "ui:store/rate-gold",
+      "id": "description-ui-store-rate-gold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:00e98767d27c964210b42f8780fb226438bd67b877c933e02f6f2591cf370473",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "1 {shard} = {gold} G",
+        "context": "The Shard exchange rate, while the game sells nothing for real money"
       }
     },
     "ui:store/restore": {

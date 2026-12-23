@@ -314,7 +314,7 @@ Settings are per profile (`Profiles/<name>/settings.json`, `SettingsSave`) and a
 | | Thumb margin (phones) | **off**, 24, 48, 72, 96 px |
 | | UI scale | 80, 90, **100%** |
 | Data | Transfer save, Import save, Delete all data (two confirmations) | Spending limit is hidden while real money is off |
-| About | Privacy, Terms, Support, Share crash reports (**off**; nothing sends yet), Credits, version | |
+| About | Privacy, Terms, Support, Share crash reports (**hidden** until there is somewhere to send them, GG-T3771), Credits, version | |
 | How to play | The rules text, Replay tutorials, Play a drill | |
 
 Seven taps on the version line unlock a Developer section.

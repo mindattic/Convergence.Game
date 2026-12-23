@@ -199,7 +199,7 @@ namespace Convergence.App
             img.style.width = img.style.height = Size.Icon;
             img.AddToClassList("icon-gap");
             Ui.Heading(ShardText.Of(have), head, "gold").name = "diamond-count";
-            Ui.Caption(UiText.Get("store/rate", ("shard", ShardText.Name), ("gold", DiamondExchange.GoldPerDiamond), ("dollar", ShardText.Of(DiamondExchange.DiamondsPerDollar))), bal, "dim");
+            Ui.Caption(UiText.Get(ShardText.RateId, ("shard", ShardText.Name), ("gold", DiamondExchange.GoldPerDiamond), ("dollar", ShardText.Of(DiamondExchange.DiamondsPerDollar))), bal, "dim");
             Ui.Para(UiText.Get("store/about", ("shards", ShardText.Plural)), bal, "dim");
 
             var ex = Ui.Panel(body, UiText.Get("store/exchange-title"), false, "diamond-exchange-panel");

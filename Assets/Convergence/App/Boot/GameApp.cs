@@ -691,6 +691,7 @@ namespace Convergence.App
             }
             else
             {
+                GameDataErase.FinishLogs(Application.persistentDataPath, (p, e) => Debug.LogWarning($"[Profiles] couldn't erase {p} yet: {e.Message}")); // GG-T3771
                 MigrateProductRename();
                 // GG-T566: UseDataPath honours the -profiles-root / MINDATTIC_PROFILES_ROOT override itself; a release build
                 // without -enableDebugOptions pins the real folder instead.
@@ -785,8 +786,9 @@ namespace Convergence.App
 
         /// <summary>Delete all game data (§15, GG-T1580): every profile's cloud slots (when the cloud is signed in), then
         /// everything under the profiles folder on this device: each profile, <c>.trash</c>, the account wallet
-        /// (<c>.account</c>: Shards, owned products, cosmetics) and <c>current.txt</c>, plus the legacy
-        /// <c>Saves.migrated</c> folders when the profiles folder is the real one. The app then starts over on a fresh
+        /// (<c>.account</c>: Shards, owned products, cosmetics) and <c>current.txt</c>, plus, when the profiles folder is the
+        /// real one, every other file the game writes (<see cref="GameDataErase"/>: error log, battle records, old saves,
+        /// Windows logs and crash reports; GG-T3771) and the PlayerPrefs. The app then starts over on a fresh
         /// Default profile at the title screen. <paramref name="done"/> gets true when nothing failed to delete.</summary>
         public void DeleteAllData(Action<bool> done)
         {
@@ -816,7 +818,8 @@ namespace Convergence.App
         }
 
         /// <summary>Erases the profiles folder's contents (every profile, the trash, the account wallet, current.txt), and
-        /// the legacy Saves.migrated folders beside it only when it is persistentDataPath/Profiles. False if any is left.</summary>
+        /// the game's other files (<see cref="GameDataErase"/>) and PlayerPrefs only when it is persistentDataPath/Profiles.
+        /// False if any is left.</summary>
         private static bool EraseLocalData(Unity.Shared.Core.ProfileStore store)
         {
             bool ok = true;
@@ -837,7 +840,12 @@ namespace Convergence.App
             var real = System.IO.Path.Combine(data, Unity.Shared.Core.ProfileStore.FolderName);
             if (string.Equals(System.IO.Path.GetFullPath(store.Root).TrimEnd('\\', '/'), System.IO.Path.GetFullPath(real).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase)
                 && System.IO.Directory.Exists(data))
-                foreach (var dir in System.IO.Directory.GetDirectories(data, LegacySaveMigration.MigratedFolderName + "*")) Remove(dir);
+            {
+                ok &= CrashReporter.Hold(() => GameDataErase.Run(data, Application.temporaryCachePath,
+                    (p, e) => Debug.LogError($"[Profiles] couldn't delete {p}: {e.Message}")));
+                PlayerPrefs.DeleteAll();
+                PlayerPrefs.Save();
+            }
             return ok;
         }
 
