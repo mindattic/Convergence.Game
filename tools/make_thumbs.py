@@ -124,6 +124,7 @@ def meta_text(guid):
     t = re.sub(r"^guid: [0-9a-f]{32}$", "guid: " + guid, t, count=1, flags=re.M)
     t = t.replace("    enableMipMap: 0", "    enableMipMap: 1", 1)
     t = t.replace("    filterMode: 1", "    filterMode: 2", 1)
+    t = re.sub(r"nPOTScale: \d+", "nPOTScale: 1", t)  # Editor/ThumbImport.cs scales thumbs to a power of two (GG-T2434)
     t = re.sub(r"maxTextureSize: \d+", "maxTextureSize: 512", t)  # importer and every platform (SIZE 320 fits, no downscale)
     assert "enableMipMap: 1" in t and "filterMode: 2" in t, "template meta changed shape"
     return t
