@@ -46,6 +46,8 @@ namespace Convergence.Tests
                     Assert.That(ch.Dots.Count(d => d.Kind != RoadDotKind.Story), Is.InRange(RegionRoad.MinDots, RegionRoad.MaxDots), region.Id + " " + ch.FromKey);
                     Assert.That(ch.Dots.Count(d => d.Kind == RoadDotKind.SetPiece), Is.LessThanOrEqualTo(1));
                     Assert.That(ch.Dots[0].Kind, Is.Not.EqualTo(RoadDotKind.SetPiece));
+                    if (ch.To.Kind == RoadNodeKind.Settlement)
+                        Assert.That(ch.Dots.Any(d => d.Kind == RoadDotKind.SetPiece), Is.False, ch.FromKey + ": a beaten party can reach the settlement (GG-T3783)");
                     foreach (var d in ch.Dots)
                     {
                         Assert.That(d.Bend, Is.InRange(-1f, 1f));

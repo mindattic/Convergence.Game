@@ -134,7 +134,8 @@ namespace Convergence.Meta
         public const int WeightEmpty = 35, WeightGather = 20, WeightTreasure = 15, WeightGrind = 15, WeightSideQuest = 15;
 
         /// <summary>Chance a chain holds one set-piece battle: some chains are gated, most aren't. Never more than one a chain,
-        /// never on its first dot (stepping off a major never lands straight in a fixed fight).</summary>
+        /// never on its first dot (stepping off a major never lands straight in a fixed fight) and never on the way into a
+        /// settlement (GG-T3783, <see cref="Build(string, IList{EntryDef})"/>).</summary>
         public const double SetPieceChainChance = 0.35;
 
         /// <summary>Chance a non-set-piece dot can hold a random encounter: occasional, not on every step (owner sketch).</summary>
@@ -420,6 +421,11 @@ namespace Convergence.Meta
                     var from = road.Majors[road.Majors.Count - 1];
                     // Generated from the leaving major's key alone, so the beats between two majors never renumber its dots.
                     into = new RoadChain { From = from, FromKey = from.Key, Dots = Dots(road.RegionId, from.Key) };
+                    // GG-T3783: no set piece stands between a party and its next settlement. Only a settlement heals true wounds,
+                    // so a party beaten there could neither pass nor rest (the Leaning Stone before Blackwick).
+                    if (major.Kind == RoadNodeKind.Settlement)
+                        foreach (var d in into.Dots)
+                            if (d.Kind == RoadDotKind.SetPiece) d.Kind = RoadDotKind.Empty;
                     road.Chains.Add(into);
                 }
                 into.To = major;

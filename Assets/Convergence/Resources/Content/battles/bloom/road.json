@@ -922,14 +922,14 @@
         {
           "Enemies": [
             {
-              "Class": "templar02",
+              "Class": "treegolem06",
               "Level": 10,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "treegolem06",
+              "Class": "phantom",
               "Level": 10,
               "X": -1,
               "Y": -1,
@@ -948,13 +948,6 @@
             },
             {
               "Class": "treegolem01",
-              "Level": 10,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "werewolf00",
               "Level": 10,
               "X": -1,
               "Y": -1,

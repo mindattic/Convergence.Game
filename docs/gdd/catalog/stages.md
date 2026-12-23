@@ -139,8 +139,8 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 | 1 | Slime `slime00` Lv 1; Slime `slime02` Lv 1 |  |
 | 2 | Wolf `wolf00` Lv 1; Bat `bat00` Lv 1 |  |
 | 3 | Frog `frog00` Lv 1; Frog `frog01` Lv 1; Frog `frog02` Lv 1 (delay ticks 240) |  |
-| 4 | Goblin Thug `goblinthug00` Lv 1; Ganger `ganger00` Lv 1; Ganger `ganger01` Lv 1; Soldier `soldier00` Lv 1 (delay ticks 240) | reinforcements announced by Captain `captain`: "Tithe runaways! Take them, and take back that wagon!" |
-| 5 | Captain `captain` Lv 1; Soldier `soldier02` Lv 1 (delay ticks 240); Soldier `soldier03` Lv 1 (delay ticks 480); Wolf `wolf01` Lv 1 |  |
+| 4 | Goblin Thug `goblinthug00` Lv 1; Soldier `soldier00` Lv 1 (delay ticks 240) | reinforcements announced by Captain `captain`: "Tithe runaways! Take them, and take back that wagon!" |
+| 5 | Captain `captain` Lv 1; Soldier `soldier02` Lv 1 (delay ticks 240); Wolf `wolf01` Lv 1 |  |
 
 ### The Tithe Moors II `greenvalley-02`
 
@@ -1378,7 +1378,7 @@ Side battles found on a region's road, pitched at the party's level.
 | `bloom-hunt-stair-harpies` | bloom | hunt | 4 | 2 x Harpy Raider `harpy01`; Tree Golem `treegolem01` / 2 x Harpy Raider `harpy01`; Oni `oni00`; Flying Monkey `flyingmonkey` | blocked (0,4) (5,4) |
 | `bloom-guardian-rootbound-milestone` | bloom | guardian | 2 | Tree Golem `treegolem00`; Tree Golem `treegolem02`; Tree Golem `treegolem03` / 2 x Phantom `phantom`; Tree Golem `treegolem04`; Tree Golem `treegolem06` / Templar `templar04`; Tree Golem `treegolem01`; Tree Golem `treegolem00` | blocked (2,3) (3,3) |
 | `bloom-guardian-bridge-chapter` | bloom | guardian | 3 | Templar `templar01`; Goblin Thug `goblinthug00` / 2 x Phantom `phantom`; 2 x Flying Monkey `flyingmonkey` / Templar `templar05`; Oni `oni00`; Phantom `phantom` | blocked (0,3) (5,3) |
-| `bloom-guardian-leaning-stone` | bloom | guardian | 4 | 2 x Harpy Raider `harpy01`; Flying Monkey `flyingmonkey`; Werewolf `werewolf00` / Templar `templar02`; Tree Golem `treegolem06` / Templar `templar03`; Tree Golem `treegolem01`; Werewolf `werewolf00` | blocked (1,4) (4,4) |
+| `bloom-guardian-leaning-stone` | bloom | guardian | 4 | 2 x Harpy Raider `harpy01`; Flying Monkey `flyingmonkey`; Werewolf `werewolf00` / Tree Golem `treegolem06`; Phantom `phantom` / Templar `templar03`; Tree Golem `treegolem01` | blocked (1,4) (4,4) |
 | `bloom-wildboss-red-grove-elder` | bloom | wild boss | 2 | Tree Golem `treegolem02`; Tree Golem `treegolem03`; Flying Monkey `flyingmonkey` / Werewolf `werewolf00`; Flying Monkey `flyingmonkey`; Tree Golem `treegolem01`; Tree Golem `treegolem00` / 2 x Tree Golem `treegolem06`; Tree Golem `treegolem04`; Phantom `phantom` | blocked (2,4) |
 | `bloom-wildboss-moonlit-alpha` | bloom | wild boss | 3 | 2 x Wolf `wolf02`; Wolf `wolf03` / Wolf `wolf03`; Wolf `wolf02`; Werewolf `werewolf00` / 3 x Werewolf `werewolf00`; Wolf `wolf03` |  |
 | `bloom-wildboss-chapterhouse-deserter` | bloom | wild boss | 4 | 3 x Goblin Thug `goblinthug00` / Oni `oni00`; 2 x Goblin Thug `goblinthug00`; Flying Monkey `flyingmonkey` / Templar `templar05`; Goblin Thug `goblinthug00`; Oni `oni00` | blocked (0,3) (5,3) |

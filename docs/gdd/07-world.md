@@ -38,7 +38,8 @@ The Prologue (`campaign.json` `Prologue`) runs on the first stops of the Tithe M
 | Grind | 15 | 20 XP to each party hero (`GrindXp`). |
 | SideQuest | 15 | A region side-story meeting or an unmet request. |
 
-- A road has at most one set piece per gap between stops, with chance 0.35 (`SetPieceChainChance`), never on the first space.
+- A road has at most one set piece per gap between stops, with chance 0.35 (`SetPieceChainChance`), never on the first space, and never in
+  the gap before a settlement: only a settlement heals true wounds, so a beaten party must be able to reach it (GG-T3783).
 - Each space has a 0.3 chance to show as an encounter space (`EncounterDotChance`) and 0.15 to show as a mystery (`MysteryDotChance`). The road is revealed 2 spaces ahead (`RevealAhead`).
 - Gather spaces regrow after 4 steps (`RegrowSteps`).
 - The first payout of a Treasure, SideQuest or mystery space has a 0.1 chance of an XP find (`SkillFindChance`).
