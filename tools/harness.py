@@ -24,7 +24,7 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py coachcamp [RUN] [--nocapture]  # GG-T542: repair, Forge, armor, enchant and training lessons followed mark by mark
     python tools/harness.py coachskip [RUN] [--nocapture]  # GG-T542: Skip tutorial (and its confirm), then Settings > How to play > Replay tutorials
     python tools/harness.py frontdoor [RUN] [--name NAME] [--nocapture]  # GG-T1408: fresh -saveRoot first run: splash, Create Profile, Main Menu,
-                                             #   Start Campaign, crawl Skip, drills 1-5 by coach mark, graduation, Camp's first lesson.
+                                             #   Start Journey, crawl Skip, drills 1-5 by coach mark, graduation, Camp's first lesson.
                                              #   One game player, run when the owner asks; not a soak.
     python tools/harness.py prologue [RUN] [--device DEVICE] [--nocapture]  # GG-T2083: fresh -saveRoot, -coach, every prologue
                                              #   beat to the woken waystone, a screenshot per beat; DEVICE from tools/devices.json
@@ -697,7 +697,7 @@ def smoke(run="smoke"):
     _wait_screen("title")
     time.sleep(0.6)  # the title's fade-in swallows a tap sent the moment the server answers
     files = [shot("01-title")]
-    _tap_until(lambda: call("clicktext", text="Start Campaign"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
+    _tap_until(lambda: call("click", name="title-start"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
     _tap_until(lambda: call("clicktext", text="Slot 1"), lambda: call("state")["screen"] == "charselect", tries=4)
     files.append(shot("02-charselect"))
     pick_party()
@@ -1778,7 +1778,7 @@ def fullloop(run="fullloop", battles=4, speed=3):
     fails, notes = [], []
     launch(run, extra=("-allfeatures",), fresh=True)
     _wait_screen("title"); time.sleep(0.6)
-    _tap_until(lambda: call("clicktext", text="Start Campaign"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
+    _tap_until(lambda: call("click", name="title-start"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
     _tap_until(lambda: call("clicktext", text="Slot 1"), lambda: call("state")["screen"] == "charselect", tries=4, wait=1.0)
     if not pick_party():
         print("FAIL: party select"); return False
@@ -2163,7 +2163,7 @@ def coach(run="coach", camp=False, capture=True):
     launch(run, extra=("-coach",) + (("-capture", "video", "hq") if capture else ()), fresh=True)
     try:
         _wait_screen("title"); time.sleep(0.8)
-        _tap_until(lambda: call("clicktext", text="Start Campaign"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
+        _tap_until(lambda: call("click", name="title-start"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
         _tap_until(lambda: call("clicktext", text="Slot 1"), lambda: call("state")["screen"] == "charselect", tries=4)
         if not pick_party():
             fails.append("party pick didn't reach Camp")
@@ -2363,7 +2363,7 @@ def _onboarding_step(run):
 
 def prologue(run="prologue", device=devices.DEFAULT, capture=True, timeout=3600):
     """GG-T2083: the whole prologue as a new player meets it, on a fresh -saveRoot with -coach at a devices.json shape:
-    Start Campaign, the team pick, New to Convergence? -> Play the prologue, then every beat (the wake, the vault fight,
+    Start Journey, the team pick, New to Convergence? -> Play the prologue, then every beat (the wake, the vault fight,
     the crawl, the road ambush, the hamlet, the bridge and the Collector's withdraw, Sunder, the rematch, the Tome of
     Bolt, the glint and the Ward-Engine) to the woken waystone and Camp. Each beat (a new onboarding step or screen) is
     screenshot to artifacts/<run>/NN-<step>-<screen>.png; dialogue and crawls are played through, every coach lesson
@@ -2446,7 +2446,7 @@ def prologue(run="prologue", device=devices.DEFAULT, capture=True, timeout=3600)
 
 
 def skipprologue(run="skipprologue", device=None):
-    """GG-T2385: a fresh profile's Start Campaign, the team pick, then Skip on New to Convergence? (newgame-drills).
+    """GG-T2385: a fresh profile's Start Journey, the team pick, then Skip on New to Convergence? (newgame-drills).
     Checks: Camp opens; the save (slot1.json) has the onboarding done and the caravan camped at the hamlet of Tithe
     (World greenvalley / tithe, no route, not on the road); no log errors. Exit 1 on any failure. device (GG-T2083): a
     tools/devices.json device or shape id to size the player like."""
@@ -2526,7 +2526,7 @@ def frontdoor(run="frontdoor", capture=True, name="Rowan", retries=2):
     """GG-T1408 (BIBLE 11.2 front door, 15.4, 9 drills, 27.0): the whole first run as a player meets it, on a fresh
     -saveRoot (artifacts/<run>/saves, wiped first), one game player, with -coach so every lesson runs. Not a soak.
       splash (-start splash: the boot a player gets; automation otherwise opens on the Title) -> Create Profile, all
-      three steps (name typed, Next, Next, Begin) -> Main Menu (the profile row shows the name) -> Start Campaign (no
+      three steps (name typed, Next, Next, Begin) -> Main Menu (the profile row shows the name) -> Start Journey (no
       slot picker: every slot is empty) -> team pick -> New to Convergence? -> Play the drills -> opening crawl, Skip ->
       any Founding dialogue -> drills 1..5 played through coach_battle (each popup and mark followed, the bot's move
       between lessons; a lost drill is retried) -> the last drill's To Camp -> the graduation card (Lead on) -> Camp's
@@ -2573,12 +2573,12 @@ def frontdoor(run="frontdoor", capture=True, name="Rowan", retries=2):
         if not any(name in t for t in call("texts")):
             fails.append(f"the Main Menu doesn't show {name}")
 
-        # 4. Start Campaign: every slot is empty, so it goes straight to the team pick in slot 1.
+        # 4. Start Journey: every slot is empty, so it goes straight to the team pick in slot 1.
         _step("start-campaign")
         _tap_until(lambda: call("click", name="title-start"), lambda: call("state")["screen"] != "title", tries=4)
         scr = call("state")["screen"]
         if scr == "newgame":
-            fails.append("Start Campaign opened the slot picker with every slot empty")
+            fails.append("Start Journey opened the slot picker with every slot empty")
             call("clicktext", text="Slot 1"); time.sleep(1.0)
         shot("06-team-pick")
         if not _lock_party():
@@ -3073,7 +3073,7 @@ def variants(run="t532-variants", capture=True):
     launch(run, fresh=True, extra=("-variants",) + (("-capture", "video", "hq") if capture else ()))
     _wait_screen("title"); time.sleep(0.8)
     shot("01-title")
-    _tap_until(lambda: call("clicktext", text="Start Campaign"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
+    _tap_until(lambda: call("click", name="title-start"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
     _tap_until(lambda: call("clicktext", text="Slot 1"), lambda: call("state")["screen"] == "charselect", tries=4, wait=1.0)
     time.sleep(0.6)
     shot("02-charselect")
@@ -3382,7 +3382,7 @@ def story_recruits(run="recruits", speed=3):
     launch(run, fresh=True)
     _wait_screen("title"); time.sleep(0.6)
     ok = {}
-    _tap_until(lambda: call("clicktext", text="Start Campaign"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
+    _tap_until(lambda: call("click", name="title-start"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
     _tap_until(lambda: call("clicktext", text="Slot 1"), lambda: call("state")["screen"] == "charselect", tries=4, wait=1.0)
     shot("01-charselect")
     ok["charselect_hint"] = any("more heroes join" in t for t in call("texts"))
@@ -3528,7 +3528,7 @@ def storyarc(run="storyarc", capture=True):
     launch(run, fresh=True, extra=("-capture", "video", "hq") if capture else ())
     _step("storyarc-part1-new-campaign")
     _wait_screen("title", 15); time.sleep(1.5); shot("01-title"); shot("fc_title")
-    _tap_until(lambda: call("clicktext", text="Start Campaign"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
+    _tap_until(lambda: call("click", name="title-start"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
     _tap_until(lambda: call("clicktext", text="Slot 1"), lambda: st()["screen"] == "charselect", tries=4, wait=1.0)
     pick_party()
     # Since GG-T546 pick_party skips through the opening story itself and lists what it skipped in PICK_STORY.

@@ -10,9 +10,16 @@ res = []
 def check(n, ok, d=""): res.append(ok); print(("PASS " if ok else "FAIL ") + n + ("" if ok else " — " + d))
 st = h.call("state"); check("app boots to the title on Android", st["screen"] == "title", str(st))
 check("UI tree is laid out at device resolution", h.call("stagebounds")["w"] > 0)
-h.call("clicktext", text="Start Campaign"); time.sleep(2)
-h.call("clicktext", text="Slot 1"); time.sleep(3)
-h.pick_party()  # New Game goes through character select (preview + lock in per hero), then the prologue, to camp
+h.call("click", name="title-start")
+end = time.time() + 40
+while time.time() < end and h.call("state")["screen"] == "title": time.sleep(1)
+if h.call("state")["screen"] == "newgame": h.call("clicktext", text="Slot 1"); time.sleep(3)  # only when a slot is taken
+check("New Game opens the team pick and locks in the party", h._lock_party(timeout=40))
+end = time.time() + 40  # New to Convergence? -> Skip, straight to Camp (GG-T2385)
+while time.time() < end and h.call("state")["screen"] != "hub":
+    if h.call("names", prefix="variant-female"): h.call("click", name="variant-female")
+    elif h.call("names", prefix="choose-second"): time.sleep(1); h.call("click", name="choose-second")
+    time.sleep(1.5)
 check("touch input reaches the menu (New Game → Slot 1 → party → camp)", h.call("state")["screen"] == "hub")
 h.call("clicktext", text="Journey"); time.sleep(2)
 h.enter_stage("The Tithe Moors I"); time.sleep(3)

@@ -326,6 +326,11 @@ at 480 x 800). LDPlayer 4 is Android 7.1 and can't install
 Convergence (min SDK 26); BlueStacks 5 (Android 9) can. Run one emulator at a time. The development APK shows Unity's
 "Development Build" mark and has the automation endpoint (`tools/androidcheck.py` drives it over `adb forward`).
 
+An x86_64 Android 14 image (the `gaiden` AVD) crashes the Unity 7 APK with SIGILL soon after the title, logged as
+`ndk_translation: Undefined instruction 0xd50320bf`: Unity's `libunity.so` uses the ARM64 `SEVL` instruction, which that
+image's ARM translator lacks. It is an emulator limit, not a game bug: every ARM64 phone has `SEVL` (GG-T3782,
+2026-12-23).
+
 ### Google Play Console: two apps (the owner)
 
 Two products are **two Play apps** under one developer account: **Convergence: Prologue**
