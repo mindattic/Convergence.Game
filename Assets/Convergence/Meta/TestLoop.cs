@@ -123,8 +123,9 @@ namespace Convergence.Meta
         /// with a hero below <see cref="CampRoutine.CampBelowFraction"/> of max HP, a Camp Kit and a campable dot underfoot
         /// makes camp there (<see cref="Checkpoints.MakeCampOnDot"/>) and sets out again. Stops on arrival, a blocked step,
         /// any fight not won, or <paramref name="maxSteps"/> steps, so it never stalls. A stage not on the road arrives at once.
+        /// GG-T3758: a won stage's own space may spring an ambush too (GG-T2980), as on the travel screen.
         /// GG-T2988: once per walk, a party whose true wounds reach <see cref="CampRoutine.WoundsBeforeSettlement"/> detours to
-        /// the nearest open settlement on the road (behind or ahead), rests there (<see cref="Checkpoints.Arrive"/> or
+        /// the nearest open settlement it can walk to (<see cref="TownToRest"/>, behind or ahead), rests there (<see cref="Checkpoints.Arrive"/> or
         /// <see cref="Checkpoints.Rest"/>, unless <see cref="RegionRoad.Move"/> already arrived), runs
         /// <see cref="CampRoutine.SettlementStep"/>, sets out and goes on to the stage; it never camps right before a settlement.
         /// The default fight is the headless bot (<see cref="BotRunner.Play"/> with a <see cref="HeroBot"/>, committed by
@@ -172,10 +173,7 @@ namespace Convergence.Meta
                 if (!triedTown && CampRoutine.NeedsSettlement(s))
                 {
                     triedTown = true;
-                    town = road.Majors
-                        .Where(m => m.Kind == RoadNodeKind.Settlement && road.PositionIndex(m.Key) >= 0
-                            && Progression.IsEntryOpen(c, s, region, Checkpoints.Anchor(region, m.Entry)))
-                        .OrderBy(m => Math.Abs(road.PositionIndex(m.Key) - f)).FirstOrDefault();
+                    town = TownToRest(c, s, region, road, f, st);
                     if (town != null) walk.Log.Add($"[Road] wounds stacked: heading to {town.Key} to rest");
                 }
                 if (town != null && road.PositionIndex(town.Key) == f)
@@ -184,6 +182,8 @@ namespace Convergence.Meta
                     var rested = restedOnMove ? Result.Success("rested on arrival")
                         : Progression.IsSeen(s, town.Entry) ? Checkpoints.Rest(c, s, rid, town.Entry) : Checkpoints.Arrive(c, s, rid, anchor);
                     walk.Log.Add($"[Road] settlement {town.Key}: {(rested.Ok ? "rested" : rested.Message)}");
+                    // GG-T3758: a turn-back that got there: the party grows before it turns back again (TownToRest).
+                    if (rested.Ok && TurnBacksOf.GetOrCreateValue(st) is TurnBacks turns && turns.Count > 0) turns.Count = MaxTurnBacks;
                     if (rested.Ok)
                         CampRoutine.SettlementStep(c, s, r => { if (r.Ok && !string.IsNullOrEmpty(r.Message)) walk.Log.Add($"[Road] {town.Key}: {r.Message}"); });
                     TravelRules.SetOut(s);
@@ -235,14 +235,14 @@ namespace Convergence.Meta
                 if (!string.IsNullOrEmpty(moved.Message)) walk.Log.Add($"[Road] {next}: {moved.Message}");
                 if (town != null && IdMatch.Same(next, town.Key) && !string.IsNullOrEmpty(moved.Message))
                     restedOnMove = true;
-                if (d == null) continue;
-                var pay = RoadStops.Reach(c, s, rid, d.Id);
-                if (pay != null && !pay.IsEmpty) walk.Log.Add($"[Road] {d.Id} {d.Kind}: +{pay.Gold} gold, {pay.Items.Count} item(s), +{pay.XpEach} XP each");
+                var pay = d == null ? null : RoadStops.Reach(c, s, rid, d.Id);
+                if (pay != null && !pay.IsEmpty) walk.Log.Add($"[Road] {next} {d.Kind}: +{pay.Gold} gold, {pay.Items.Count} item(s), +{pay.XpEach} XP each");
                 bool afterWipe = rightAfterWipe;
                 rightAfterWipe = false;
-                var battle = d.Kind == RoadDotKind.SetPiece
+                // GG-T3758: a major (d is null) rolls too: a won stage's own space can spring an ambush (GG-T2980).
+                var battle = d != null && d.Kind == RoadDotKind.SetPiece
                     ? (st.Won.Contains(d.Id) ? null : RoadBattles.SetPiece(c, s, rid, d.Id))
-                    : RoadBattles.Encounter(c, s, rid, d.Id, afterWipe);
+                    : RoadBattles.Encounter(c, s, rid, next, afterWipe);
                 if (battle == null) continue;
 
                 // The fight and its settlement, as RegionTravelScreen.After.
@@ -252,24 +252,70 @@ namespace Convergence.Meta
                 if (report.Victory)
                 {
                     var mats = RoadBattles.Won(c, s, battle, report.Meat);
-                    walk.Log.Add($"[Road] {kind} at {d.Id}: VICTORY, {mats.Sum(m => m.Count)} material(s)");
+                    walk.Log.Add($"[Road] {kind} at {next}: VICTORY, {mats.Sum(m => m.Count)} material(s)");
                     continue;
                 }
                 walk.Lost = true;
                 if (report.Retreated || report.Escaped || report.Withdrawn)
                 {
                     RoadBattles.Retreat(c, s, battle);
-                    walk.Log.Add($"[Road] {kind} at {d.Id}: retreated");
+                    walk.Log.Add($"[Road] {kind} at {next}: retreated");
                 }
                 else
                 {
                     RoadBattles.Retreat(c, s, battle); // unregisters the stage
                     Checkpoints.Wipe(c, s, rid);
                     walk.Wiped = true;
-                    walk.Log.Add($"[Road] {kind} at {d.Id}: DEFEAT, back to the checkpoint");
+                    walk.Log.Add($"[Road] {kind} at {next}: DEFEAT, back to the checkpoint");
                 }
                 return walk;
             }
+        }
+
+        /// <summary>GG-T3758: walks a wounded party may start back toward a settlement whose rest locks stages it has won,
+        /// before it has to grow (a stage first cleared or a party level): a lost ambush ends a walk, so the way back gets a
+        /// few tries.</summary>
+        public const int MaxTurnBacks = 3;
+
+        private sealed class TurnBacks
+        {
+            public int Growth = -1;
+            public int Count;
+        }
+
+        /// <summary>Each road's turn-backs so far: the bot's own memory, never saved.</summary>
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<RoadSave, TurnBacks> TurnBacksOf =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<RoadSave, TurnBacks>();
+
+        /// <summary>GG-T3758: the settlement a party at position <paramref name="f"/> walks to for its true wounds, or null: it
+        /// goes on to the stage wounded. The nearest open one it can reach on foot; failing that, one further on past an unwon
+        /// set piece, which is on the way to the stage anyway. Never stuck: a settlement behind whose rest would lock won stages
+        /// again (<see cref="Checkpoints.RelockCount"/>) is tried at most <see cref="MaxTurnBacks"/> times, once if the party
+        /// gets there, until it has grown past every earlier turn-back (stages ever cleared plus party level), so each is
+        /// paid for by growth; any other settlement costs no progress and the same walk goes on to the stage.</summary>
+        private static RoadMajor TownToRest(ContentDb c, SaveData s, ThemeDef region, RegionRoad road, int f, RoadSave st)
+        {
+            var positions = road.Positions();
+            var turns = TurnBacksOf.GetOrCreateValue(st);
+            int growth = Progression.EverCleared(c, s).Count + Progression.PartyLevel(s);
+            if (growth > turns.Growth) { turns.Growth = growth; turns.Count = 0; }
+
+            bool Behind(RoadMajor m) => road.PositionIndex(m.Key) < f;
+            bool Locks(RoadMajor m) => Checkpoints.RelockCount(c, s, region, Checkpoints.Anchor(region, m.Entry)) > 0;
+            bool Blocked(RoadMajor m)
+            {
+                for (int i = f, t = road.PositionIndex(m.Key); i < t; i++)
+                    if (!road.CanMove(c, s, region, i < 0 ? "" : positions[i], positions[i + 1])) return true;
+                return false;
+            }
+
+            var town = road.Majors
+                .Where(m => m.Kind == RoadNodeKind.Settlement && road.PositionIndex(m.Key) >= 0
+                    && Progression.IsEntryOpen(c, s, region, Checkpoints.Anchor(region, m.Entry))
+                    && (!Behind(m) || turns.Count < MaxTurnBacks || !Locks(m)))
+                .OrderBy(Blocked).ThenBy(m => Math.Abs(road.PositionIndex(m.Key) - f)).FirstOrDefault();
+            if (town != null && Behind(town) && Locks(town)) turns.Count++;
+            return town;
         }
 
         /// <summary>The level range the stage's enemies will spawn at for this save — the same

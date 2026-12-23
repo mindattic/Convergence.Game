@@ -212,23 +212,21 @@ namespace Convergence.Meta
         /// <summary>GG-T2619: on the road a Camp Kit is spent only when some party hero is below this share of max HP.</summary>
         public const float CampBelowFraction = 0.5f;
 
-        /// <summary>GG-T2619: the bot's rest (§34.3-34.5). Off the road where a rest is free (<see cref="Checkpoints.RestIsFree"/>):
-        /// the hub rest (a night at the Inn when camped at a settlement, Well Rested). GG-T3746: off the road anywhere else (back
-        /// at the caravan after a battle, a loss too) it pays what the player's Rest does, one Camp Kit, by the same rules as on
-        /// the road below, except that it never reaches a settlement it is not at: that has to be walked to
-        /// (<see cref="TestLoop.Walk"/>). On the road, walking the travelled region's list (<see cref="TestLoop.TravelRegion"/>):
-        /// a settlement where the party stands or next on the list is a free rest that also heals true wounds
-        /// (<see cref="Checkpoints.Arrive"/> / <see cref="Checkpoints.Rest"/>); a camp already placed where it stands is a free
-        /// rest; only then is a Camp Kit spent (<see cref="Checkpoints.MakeCamp"/>; standing on a road dot of that region,
+        /// <summary>GG-T2619: the bot's rest (§34.3-34.5), at the price a player pays (GG-T3746) and only where the party
+        /// stands: a settlement is reached by walking there (<see cref="TestLoop.Walk"/>), never from afar (GG-T3758).
+        /// Off the road where a rest is free (<see cref="Checkpoints.RestIsFree"/>): the hub rest (a night at the Inn when
+        /// camped at a settlement, Well Rested). Anywhere else, back at the caravan after a battle or on the travelled region's
+        /// road (<see cref="TestLoop.TravelRegion"/>): at a settlement on the road, a free rest that also heals true wounds
+        /// (<see cref="Checkpoints.Arrive"/> / <see cref="Checkpoints.Rest"/>); at a camp already placed, a free rest; else one
+        /// Camp Kit (<see cref="Checkpoints.MakeCamp"/>; standing on a road dot of that region,
         /// <see cref="Checkpoints.MakeCampOnDot"/> there instead, GG-T2848), and only when the party needs it (a hero
-        /// below <see cref="CampBelowFraction"/> of max HP). Otherwise the party fights on wounded. GG-T2989: with
-        /// <see cref="NeedsSettlement"/> the nearest open settlement on the road is the rest, and no camp is ever made on the
-        /// spot right before a settlement (the party walks on and rests there).</summary>
+        /// below <see cref="CampBelowFraction"/> of max HP). GG-T2989: no camp is ever made on the spot right before a
+        /// settlement (the party walks on and rests there). Otherwise, with no kit and no rest underfoot, it fails and the
+        /// party fights on wounded: one pass, no waiting, so the caller always goes on to the next battle.</summary>
         public static Result RestStep(ContentDb c, SaveData s)
         {
             var region = TestLoop.TravelRegion(c, s);
-            bool onRoad = TravelRules.OnTheRoad(s);
-            if (!onRoad && Checkpoints.RestIsFree(c, s, region))
+            if (!TravelRules.OnTheRoad(s) && Checkpoints.RestIsFree(c, s, region))
             {
                 var settlement = Checkpoints.SettlementHere(c, s, region);
                 return settlement != null ? Checkpoints.Rest(c, s, region.Id, settlement) : CampRestService.Rest(c, s, out _);
@@ -236,29 +234,16 @@ namespace Convergence.Meta
             int standing = region == null ? -1 : Checkpoints.StandingOn(c, s, region);
             if (region != null)
             {
-                for (int i = System.Math.Max(0, standing); onRoad && i <= standing + 1 && i < region.Entries.Count; i++)
-                {
-                    var e = region.Entries[i];
-                    if (e == null || e.Kind != EntryKind.Settlement || !Progression.IsEntryOpen(c, s, region, i)) continue;
-                    var r = Progression.IsSeen(s, e) ? Checkpoints.Rest(c, s, region.Id, e) : Checkpoints.Arrive(c, s, region.Id, i);
-                    if (r.Ok) return Result.Success(c.Ui("result/settlement-rest"));
-                }
                 var road = RegionRoad.Build(c, s, region.Id);
                 var st = RegionRoad.State(s, region.Id);
                 var positions = road.Positions();
                 int f = road.PositionIndex(st.At ?? "");
-                // GG-T2989: true wounds stacked, the party heads for the nearest open settlement on the road and rests there.
-                if (onRoad && NeedsSettlement(s))
+                // GG-T3758: standing at a settlement, rest there; one further off has to be walked to (TestLoop.Walk).
+                if (road.Major(st.At ?? "") is RoadMajor town && town.Kind == RoadNodeKind.Settlement)
                 {
-                    var town = road.Majors
-                        .Where(m => m.Kind == RoadNodeKind.Settlement && Progression.IsEntryOpen(c, s, region, Checkpoints.Anchor(region, m.Entry)))
-                        .OrderBy(m => System.Math.Abs(road.PositionIndex(m.Key) - f)).FirstOrDefault();
-                    if (town != null)
-                    {
-                        int at = Checkpoints.Anchor(region, town.Entry);
-                        var r = Progression.IsSeen(s, town.Entry) ? Checkpoints.Rest(c, s, region.Id, town.Entry) : Checkpoints.Arrive(c, s, region.Id, at);
-                        if (r.Ok) return Result.Success(c.Ui("result/settlement-rest"));
-                    }
+                    var r = Progression.IsSeen(s, town.Entry) ? Checkpoints.Rest(c, s, region.Id, town.Entry)
+                        : Checkpoints.Arrive(c, s, region.Id, Checkpoints.Anchor(region, town.Entry));
+                    if (r.Ok) return Result.Success(c.Ui("result/settlement-rest"));
                 }
                 // GG-T2989: never camp on the spot right before a settlement: it is the next step, so the party walks on to rest there.
                 bool settlementNext = f >= -1

@@ -343,6 +343,72 @@ namespace Convergence.Tests
             Assert.That(RegionRoad.State(s, WalkRegion()).At, Is.EqualTo("Stage:s2"), "then it walks on to the stage");
         }
 
+        // ── GG-T3758: a settlement is reached only on foot, and a wounded party is never parked ──
+
+        [Test]
+        public void The_bots_rest_on_the_road_uses_a_settlement_only_where_the_party_stands()
+        {
+            var c = TownDb(); var s = WalkSave(c);
+            TravelRules.SetOut(s);
+            s.CampKitCount = 0;
+            s.Roster[0].Hp = 1;
+            s.Roster[0].TrueWounds = CampRoutine.WoundsBeforeSettlement;
+            Assert.That(CampRoutine.RestStep(c, s).Ok, Is.False, "the settlement is further on: walk there");
+            Assert.That(s.Roster[0].Hp, Is.EqualTo(1));
+            Assert.That(s.Roster[0].TrueWounds, Is.EqualTo(CampRoutine.WoundsBeforeSettlement));
+
+            RegionRoad.State(s, WalkRegion()).At = "Settlement:tw-town";
+            Assert.That(CampRoutine.RestStep(c, s).Ok, Is.True, "standing there, the rest is free");
+            Assert.That(s.Roster[0].Hp, Is.EqualTo(0));
+            Assert.That(s.Roster[0].TrueWounds, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void A_wounded_party_turns_back_to_a_settlement_once_until_it_grows_then_walks_on()
+        {
+            var c = TownDb(); var s = WalkSave(c);
+            c.Campaign.Themes.First(r => r.Id == WalkRegion()).Entries.Add(new EntryDef { Kind = EntryKind.Stage, Id = "s3" }); // s1, tw-town, s2, s3
+            s.CampKitCount = 0;
+            var st = RegionRoad.State(s, WalkRegion());
+            s.ClearedStages.Add("s2");
+            RoadWalk FromS2Wounded(int xp)
+            {
+                Progression.MarkSeen(c, s, WalkRegion(), 1);
+                Progression.ClearStage(c, s, "s2"); // won (again): the rest at the town locked it
+                st.At = "Stage:s2";
+                s.Roster[0].TotalXp = xp; // the road's own finds never count as growth here
+                s.Roster[0].TrueWounds = CampRoutine.WoundsBeforeSettlement;
+                return TestLoop.Walk(c, s, "s3", b => new BattleReport { Victory = true });
+            }
+
+            var first = FromS2Wounded(300);
+            Assert.That(first.Log.Any(l => l.Contains("heading to Settlement:tw-town")), Is.True, first.ToString());
+            Assert.That(first.Log.Any(l => l.StartsWith("[Road] settlement Settlement:tw-town: rested")), Is.True, first.ToString());
+
+            var second = FromS2Wounded(300);
+            Assert.That(second.Log.Any(l => l.Contains("heading to")), Is.False, second.ToString());
+            Assert.That(second.Arrived, Is.True, "no reachable rest left: it walks on wounded");
+            Assert.That(st.At, Is.EqualTo("Stage:s3"));
+
+            var grown = FromS2Wounded(300000);
+            Assert.That(grown.Log.Any(l => l.Contains("heading to Settlement:tw-town")), Is.True, "levels gained: it may turn back again");
+        }
+
+        [Test]
+        public void A_wounded_party_with_no_kit_that_always_loses_still_ends_every_walk_and_reaches_for_the_stage()
+        {
+            var c = TownDb(); var s = WalkSave(c);
+            s.CampKitCount = 0;
+            for (int n = 0; n < 20; n++)
+            {
+                s.Roster[0].Hp = 1;
+                s.Roster[0].TrueWounds = CampRoutine.WoundsBeforeSettlement;
+                CampRoutine.RestStep(c, s);
+                var walk = TestLoop.Walk(c, s, "s2", b => new BattleReport(), maxSteps: 50, rightAfterWipe: n > 0);
+                Assert.That(walk.Arrived || walk.Lost, Is.True, "a walk ends at the stage or in a fight, never on its step cap: " + walk);
+            }
+        }
+
         [Test]
         public void After_a_wipe_the_next_walk_carries_on_from_where_the_party_stands()
         {
