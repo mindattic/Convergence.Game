@@ -53,6 +53,42 @@
   "hash": "f4e2b09ee4eb7646b0cd",
   "owner": "assassain"
  },
+ "badger-00": {
+  "framing": {
+   "X": 0.23,
+   "Y": 0.32,
+   "Zoom": 2.222
+  },
+  "hash": "53d0f72ffd80c73995f8",
+  "owner": "badger00"
+ },
+ "badger-01": {
+  "framing": {
+   "X": 0.75,
+   "Y": 0.26,
+   "Zoom": 2.0
+  },
+  "hash": "c88aedee0da6fa4d2663",
+  "owner": "badger01"
+ },
+ "badger-02": {
+  "framing": {
+   "X": 0.77,
+   "Y": 0.38,
+   "Zoom": 2.381
+  },
+  "hash": "48a66588ad15695c9c5f",
+  "owner": "badger02"
+ },
+ "badger-03": {
+  "framing": {
+   "X": 0.66,
+   "Y": 0.46,
+   "Zoom": 2.174
+  },
+  "hash": "167e18341989d5a2ebee",
+  "owner": "badger03"
+ },
  "barbarian-female-00": {
   "framing": {
    "X": 0.4589,
@@ -161,6 +197,33 @@
   "hash": "7a7a201ee0610e689825",
   "owner": "blueninja (male)"
  },
+ "boar-00": {
+  "framing": {
+   "X": 0.77,
+   "Y": 0.55,
+   "Zoom": 2.174
+  },
+  "hash": "6c3bb2a156d6e9fc91f3",
+  "owner": "boar00"
+ },
+ "boar-03": {
+  "framing": {
+   "X": 0.23,
+   "Y": 0.54,
+   "Zoom": 2.174
+  },
+  "hash": "b164ccd5cf43f8b208ed",
+  "owner": "boar03"
+ },
+ "boar-04": {
+  "framing": {
+   "X": 0.24,
+   "Y": 0.5,
+   "Zoom": 2.083
+  },
+  "hash": "9416f571b604d7432886",
+  "owner": "boar04"
+ },
  "bone-pile-00": {
   "framing": {
    "X": 0.5004,
@@ -223,6 +286,42 @@
   },
   "hash": "ddda65e37673ac5a7e05",
   "owner": "heavytrooper03"
+ },
+ "capling-00": {
+  "framing": {
+   "X": 0.502,
+   "Y": 0.355,
+   "Zoom": 1.856
+  },
+  "hash": "ed31ee79d39d62bfa5f3",
+  "owner": "capling00"
+ },
+ "capling-01": {
+  "framing": {
+   "X": 0.498,
+   "Y": 0.325,
+   "Zoom": 1.769
+  },
+  "hash": "18bdcfa2416767d61e1e",
+  "owner": "capling01"
+ },
+ "capling-03": {
+  "framing": {
+   "X": 0.5,
+   "Y": 0.43,
+   "Zoom": 1.667
+  },
+  "hash": "336d296ae39b38244f4d",
+  "owner": "capling03"
+ },
+ "capling-04": {
+  "framing": {
+   "X": 0.505,
+   "Y": 0.318,
+   "Zoom": 1.712
+  },
+  "hash": "f214b92bf17419c00717",
+  "owner": "capling04"
  },
  "captain-00": {
   "framing": {
@@ -376,6 +475,42 @@
   },
   "hash": "20aa922001bdd55a7bea",
   "owner": "courier (male)"
+ },
+ "coyote-00": {
+  "framing": {
+   "X": 0.22,
+   "Y": 0.3,
+   "Zoom": 2.273
+  },
+  "hash": "368b27ce3320b27df646",
+  "owner": "coyote00"
+ },
+ "coyote-01": {
+  "framing": {
+   "X": 0.27,
+   "Y": 0.24,
+   "Zoom": 2.083
+  },
+  "hash": "1276dd0c019d2fd96695",
+  "owner": "coyote01"
+ },
+ "coyote-03": {
+  "framing": {
+   "X": 0.77,
+   "Y": 0.27,
+   "Zoom": 2.273
+  },
+  "hash": "8a47b6ead21202e22ffa",
+  "owner": "coyote03"
+ },
+ "coyote-06": {
+  "framing": {
+   "X": 0.73,
+   "Y": 0.24,
+   "Zoom": 2.174
+  },
+  "hash": "c02e1bf892e1e1b6ecb1",
+  "owner": "coyote06"
  },
  "cyber-zombie-00": {
   "framing": {
@@ -584,6 +719,33 @@
   "hash": "9ac8b6c9f3a8de248958",
   "owner": "duelist (male)"
  },
+ "elk-00": {
+  "framing": {
+   "X": 0.28,
+   "Y": 0.28,
+   "Zoom": 1.786
+  },
+  "hash": "8547ea15a466eee62c5a",
+  "owner": "elk00"
+ },
+ "elk-01": {
+  "framing": {
+   "X": 0.3,
+   "Y": 0.32,
+   "Zoom": 1.667
+  },
+  "hash": "8b0093f15494c8071328",
+  "owner": "elk01"
+ },
+ "elk-03": {
+  "framing": {
+   "X": 0.31,
+   "Y": 0.28,
+   "Zoom": 1.667
+  },
+  "hash": "c9c80a6bf46ee8753d0b",
+  "owner": "elk03"
+ },
  "engineer-female-00": {
   "framing": {
    "X": 0.531,
@@ -619,6 +781,42 @@
   },
   "hash": "70a8dd3aa9b9be6534f6",
   "owner": "flyingmonkey"
+ },
+ "fox-00": {
+  "framing": {
+   "X": 0.74,
+   "Y": 0.22,
+   "Zoom": 2.273
+  },
+  "hash": "856fe2181524bdd8c20b",
+  "owner": "fox00"
+ },
+ "fox-01": {
+  "framing": {
+   "X": 0.75,
+   "Y": 0.25,
+   "Zoom": 2.0
+  },
+  "hash": "33dcebff2623acb94e52",
+  "owner": "fox01"
+ },
+ "fox-02": {
+  "framing": {
+   "X": 0.24,
+   "Y": 0.25,
+   "Zoom": 2.174
+  },
+  "hash": "37034d3af2f60a30b69e",
+  "owner": "fox02"
+ },
+ "fox-05": {
+  "framing": {
+   "X": 0.25,
+   "Y": 0.24,
+   "Zoom": 2.083
+  },
+  "hash": "adeb3aa6ac7dd1b7e07a",
+  "owner": "fox05"
  },
  "frog-00": {
   "framing": {
@@ -764,6 +962,42 @@
   "hash": "ef918feb890c02c100e1",
   "owner": "greenninja (male)"
  },
+ "grouse-00": {
+  "framing": {
+   "X": 0.39,
+   "Y": 0.36,
+   "Zoom": 2.273
+  },
+  "hash": "cd6efcb72b49500de9df",
+  "owner": "grouse00"
+ },
+ "grouse-01": {
+  "framing": {
+   "X": 0.42,
+   "Y": 0.26,
+   "Zoom": 2.273
+  },
+  "hash": "d1df35df9e4b63b1fb7c",
+  "owner": "grouse01"
+ },
+ "grouse-03": {
+  "framing": {
+   "X": 0.26,
+   "Y": 0.44,
+   "Zoom": 2.273
+  },
+  "hash": "6047ae3bbc72db9e2664",
+  "owner": "grouse03"
+ },
+ "grouse-04": {
+  "framing": {
+   "X": 0.62,
+   "Y": 0.23,
+   "Zoom": 2.273
+  },
+  "hash": "e4ca2873dc9769b61363",
+  "owner": "grouse04"
+ },
  "hag-00": {
   "framing": {
    "X": 0.5043,
@@ -844,6 +1078,42 @@
   },
   "hash": "0ce9a70dedcc7a3405d8",
   "owner": "harpy03"
+ },
+ "hedgehog-01": {
+  "framing": {
+   "X": 0.68,
+   "Y": 0.56,
+   "Zoom": 1.786
+  },
+  "hash": "791e956e8b2917b0101a",
+  "owner": "hedgehog01"
+ },
+ "hedgehog-02": {
+  "framing": {
+   "X": 0.32,
+   "Y": 0.48,
+   "Zoom": 1.786
+  },
+  "hash": "bc96539358eff459eb0b",
+  "owner": "hedgehog02"
+ },
+ "hedgehog-03": {
+  "framing": {
+   "X": 0.3,
+   "Y": 0.6,
+   "Zoom": 1.852
+  },
+  "hash": "d4a944cdaeaa4ce71566",
+  "owner": "hedgehog03"
+ },
+ "hedgehog-05": {
+  "framing": {
+   "X": 0.74,
+   "Y": 0.48,
+   "Zoom": 2.0
+  },
+  "hash": "5b91d33eb4f45fa92741",
+  "owner": "hedgehog05"
  },
  "hellspawn-drinker-00": {
   "framing": {
@@ -1412,6 +1682,42 @@
   "hash": "f474a40e9865f923d2a8",
   "owner": "phantom"
  },
+ "pheasant-00": {
+  "framing": {
+   "X": 0.67,
+   "Y": 0.2,
+   "Zoom": 2.5
+  },
+  "hash": "23e9b51ce5c7e0369b6e",
+  "owner": "pheasant00"
+ },
+ "pheasant-01": {
+  "framing": {
+   "X": 0.36,
+   "Y": 0.26,
+   "Zoom": 2.174
+  },
+  "hash": "27200f1a2cd856158214",
+  "owner": "pheasant01"
+ },
+ "pheasant-04": {
+  "framing": {
+   "X": 0.41,
+   "Y": 0.27,
+   "Zoom": 2.273
+  },
+  "hash": "7cde4035cc60a9a83d38",
+  "owner": "pheasant04"
+ },
+ "pheasant-07": {
+  "framing": {
+   "X": 0.75,
+   "Y": 0.2,
+   "Zoom": 2.5
+  },
+  "hash": "f60a947900e7096ad3bc",
+  "owner": "pheasant07"
+ },
  "prize-fighter-female-00": {
   "framing": {
    "X": 0.5107,
@@ -1492,6 +1798,42 @@
   },
   "hash": "e0e3ab559c6b01f61214",
   "owner": "purpleprototype04"
+ },
+ "rabbit-00": {
+  "framing": {
+   "X": 0.53,
+   "Y": 0.25,
+   "Zoom": 2.0
+  },
+  "hash": "95bed3866cefbdfbd0c8",
+  "owner": "rabbit00"
+ },
+ "rabbit-01": {
+  "framing": {
+   "X": 0.54,
+   "Y": 0.24,
+   "Zoom": 2.174
+  },
+  "hash": "89dabf6909bd68f410f6",
+  "owner": "rabbit01"
+ },
+ "rabbit-03": {
+  "framing": {
+   "X": 0.47,
+   "Y": 0.26,
+   "Zoom": 1.852
+  },
+  "hash": "e75e1a7bf0c7a2c12387",
+  "owner": "rabbit03"
+ },
+ "rabbit-06": {
+  "framing": {
+   "X": 0.38,
+   "Y": 0.24,
+   "Zoom": 2.174
+  },
+  "hash": "c88db89767c076696151",
+  "owner": "rabbit06"
  },
  "raider-00": {
   "framing": {
@@ -1736,6 +2078,42 @@
   "hash": "95386113d37752d23500",
   "owner": "slime03"
  },
+ "snowhare-00": {
+  "framing": {
+   "X": 0.26,
+   "Y": 0.3,
+   "Zoom": 2.0
+  },
+  "hash": "5da1a49f785fa7a413b3",
+  "owner": "snowhare00"
+ },
+ "snowhare-01": {
+  "framing": {
+   "X": 0.66,
+   "Y": 0.21,
+   "Zoom": 2.381
+  },
+  "hash": "fca0fff88334d3014f9c",
+  "owner": "snowhare01"
+ },
+ "snowhare-03": {
+  "framing": {
+   "X": 0.66,
+   "Y": 0.26,
+   "Zoom": 2.174
+  },
+  "hash": "0bcdc7cd7c486fe7b2b7",
+  "owner": "snowhare03"
+ },
+ "snowhare-05": {
+  "framing": {
+   "X": 0.75,
+   "Y": 0.27,
+   "Zoom": 2.083
+  },
+  "hash": "8b71dafd5a7fc907b3ce",
+  "owner": "snowhare05"
+ },
  "soldier-00": {
   "framing": {
    "X": 0.4727,
@@ -1789,6 +2167,42 @@
   },
   "hash": "8d83c67fe35216ae0996",
   "owner": "speedster (male)"
+ },
+ "squirrel-00": {
+  "framing": {
+   "X": 0.32,
+   "Y": 0.42,
+   "Zoom": 2.174
+  },
+  "hash": "0cba8172aa92ee9494ad",
+  "owner": "squirrel00"
+ },
+ "squirrel-01": {
+  "framing": {
+   "X": 0.29,
+   "Y": 0.38,
+   "Zoom": 2.174
+  },
+  "hash": "b18cd99b3c729660ef7e",
+  "owner": "squirrel01"
+ },
+ "squirrel-02": {
+  "framing": {
+   "X": 0.22,
+   "Y": 0.25,
+   "Zoom": 2.273
+  },
+  "hash": "43933c6c7049d07b04a2",
+  "owner": "squirrel02"
+ },
+ "squirrel-07": {
+  "framing": {
+   "X": 0.73,
+   "Y": 0.4,
+   "Zoom": 2.083
+  },
+  "hash": "23eae979f98e30ff623b",
+  "owner": "squirrel07"
  },
  "steppin-razor-00": {
   "framing": {
@@ -2284,6 +2698,42 @@
   },
   "hash": "b9a74caf26dbf51cbcc7",
   "owner": "wildchild"
+ },
+ "wildgoat-00": {
+  "framing": {
+   "X": 0.46,
+   "Y": 0.21,
+   "Zoom": 2.273
+  },
+  "hash": "9260247630cda815fcdc",
+  "owner": "wildgoat00"
+ },
+ "wildgoat-01": {
+  "framing": {
+   "X": 0.27,
+   "Y": 0.22,
+   "Zoom": 2.273
+  },
+  "hash": "1e425b4d5646a32acd93",
+  "owner": "wildgoat01"
+ },
+ "wildgoat-02": {
+  "framing": {
+   "X": 0.29,
+   "Y": 0.46,
+   "Zoom": 1.852
+  },
+  "hash": "2d62c5cab01d07ac74ca",
+  "owner": "wildgoat02"
+ },
+ "wildgoat-03": {
+  "framing": {
+   "X": 0.75,
+   "Y": 0.24,
+   "Zoom": 2.0
+  },
+  "hash": "8325f3098d4290eefa04",
+  "owner": "wildgoat03"
  },
  "wolf-00": {
   "framing": {

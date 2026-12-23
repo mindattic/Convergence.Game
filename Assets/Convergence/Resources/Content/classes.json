@@ -30464,9 +30464,9 @@
     "Portrait": "rabbit",
     "ArtSource": "rabbit00",
     "Thumbnail": {
-      "Zoom": 1.652,
-      "X": 0.5,
-      "Y": 0.304
+      "Zoom": 2.0,
+      "X": 0.53,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0156,
@@ -30533,9 +30533,9 @@
     "Portrait": "rabbit",
     "ArtSource": "rabbit01",
     "Thumbnail": {
-      "Zoom": 1.824,
-      "X": 0.478,
-      "Y": 0.333
+      "Zoom": 2.174,
+      "X": 0.54,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0752,
@@ -30603,9 +30603,9 @@
     "Portrait": "rabbit",
     "ArtSource": "rabbit00#1",
     "Thumbnail": {
-      "Zoom": 1.614,
-      "X": 0.476,
-      "Y": 0.306
+      "Zoom": 1.852,
+      "X": 0.47,
+      "Y": 0.26
     },
     "Figure": {
       "X": 0.0283,
@@ -30673,9 +30673,9 @@
     "Portrait": "rabbit",
     "ArtSource": "rabbit01#2",
     "Thumbnail": {
-      "Zoom": 1.853,
-      "X": 0.484,
-      "Y": 0.339
+      "Zoom": 2.174,
+      "X": 0.38,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0977,
@@ -30743,9 +30743,9 @@
     "Portrait": "squirrel",
     "ArtSource": "squirrel00",
     "Thumbnail": {
-      "Zoom": 1.781,
-      "X": 0.484,
-      "Y": 0.324
+      "Zoom": 2.174,
+      "X": 0.32,
+      "Y": 0.42
     },
     "Figure": {
       "X": 0.0352,
@@ -30812,9 +30812,9 @@
     "Portrait": "squirrel",
     "ArtSource": "squirrel01",
     "Thumbnail": {
-      "Zoom": 1.916,
-      "X": 0.531,
-      "Y": 0.335
+      "Zoom": 2.174,
+      "X": 0.29,
+      "Y": 0.38
     },
     "Figure": {
       "X": 0.1133,
@@ -30882,9 +30882,9 @@
     "Portrait": "squirrel",
     "ArtSource": "squirrel02",
     "Thumbnail": {
-      "Zoom": 1.622,
-      "X": 0.496,
-      "Y": 0.312
+      "Zoom": 2.273,
+      "X": 0.22,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0029,
@@ -30952,9 +30952,9 @@
     "Portrait": "squirrel",
     "ArtSource": "squirrel01#4",
     "Thumbnail": {
-      "Zoom": 1.739,
-      "X": 0.515,
-      "Y": 0.319
+      "Zoom": 2.083,
+      "X": 0.73,
+      "Y": 0.4
     },
     "Figure": {
       "X": 0.0596,
@@ -31165,9 +31165,9 @@
     "Portrait": "capling",
     "ArtSource": "capling00#3",
     "Thumbnail": {
-      "Zoom": 1.96,
-      "X": 0.494,
-      "Y": 0.346
+      "Zoom": 1.667,
+      "X": 0.5,
+      "Y": 0.43
     },
     "Figure": {
       "X": 0.0859,
@@ -31309,9 +31309,9 @@
     "Portrait": "boar",
     "ArtSource": "boar00",
     "Thumbnail": {
-      "Zoom": 2.4,
-      "X": 0.5,
-      "Y": 0.3
+      "Zoom": 2.174,
+      "X": 0.77,
+      "Y": 0.55
     },
     "Figure": {
       "X": 0,
@@ -31378,9 +31378,9 @@
     "Portrait": "boar",
     "ArtSource": "boar00#2",
     "Thumbnail": {
-      "Zoom": 1.606,
-      "X": 0.498,
-      "Y": 0.323
+      "Zoom": 2.174,
+      "X": 0.23,
+      "Y": 0.54
     },
     "Figure": {
       "X": 0,
@@ -31448,9 +31448,9 @@
     "Portrait": "boar",
     "ArtSource": "boar00#3",
     "Thumbnail": {
-      "Zoom": 2.4,
-      "X": 0.5,
-      "Y": 0.3
+      "Zoom": 2.083,
+      "X": 0.24,
+      "Y": 0.5
     },
     "Figure": {
       "X": 0,
@@ -31518,9 +31518,9 @@
     "Portrait": "fox",
     "ArtSource": "fox00",
     "Thumbnail": {
-      "Zoom": 1.624,
-      "X": 0.493,
-      "Y": 0.324
+      "Zoom": 2.273,
+      "X": 0.74,
+      "Y": 0.22
     },
     "Figure": {
       "X": 0,
@@ -31587,9 +31587,9 @@
     "Portrait": "fox",
     "ArtSource": "fox01",
     "Thumbnail": {
-      "Zoom": 1.705,
-      "X": 0.478,
-      "Y": 0.32
+      "Zoom": 2.0,
+      "X": 0.75,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0088,
@@ -31657,9 +31657,9 @@
     "Portrait": "fox",
     "ArtSource": "fox02",
     "Thumbnail": {
-      "Zoom": 1.629,
-      "X": 0.501,
-      "Y": 0.338
+      "Zoom": 2.174,
+      "X": 0.24,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0098,
@@ -31727,9 +31727,9 @@
     "Portrait": "fox",
     "ArtSource": "fox01#1",
     "Thumbnail": {
-      "Zoom": 1.611,
-      "X": 0.503,
-      "Y": 0.317
+      "Zoom": 2.083,
+      "X": 0.25,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0068,
@@ -31797,9 +31797,9 @@
     "Portrait": "badger",
     "ArtSource": "badger00",
     "Thumbnail": {
-      "Zoom": 1.609,
-      "X": 0.497,
-      "Y": 0.315
+      "Zoom": 2.222,
+      "X": 0.23,
+      "Y": 0.32
     },
     "Figure": {
       "X": 0,
@@ -31866,9 +31866,9 @@
     "Portrait": "badger",
     "ArtSource": "badger01",
     "Thumbnail": {
-      "Zoom": 1.629,
-      "X": 0.509,
-      "Y": 0.304
+      "Zoom": 2.0,
+      "X": 0.75,
+      "Y": 0.26
     },
     "Figure": {
       "X": 0.0176,
@@ -31936,9 +31936,9 @@
     "Portrait": "badger",
     "ArtSource": "badger02",
     "Thumbnail": {
-      "Zoom": 2.4,
-      "X": 0.5,
-      "Y": 0.3
+      "Zoom": 2.381,
+      "X": 0.77,
+      "Y": 0.38
     },
     "Figure": {
       "X": 0,
@@ -32006,9 +32006,9 @@
     "Portrait": "badger",
     "ArtSource": "badger00#1",
     "Thumbnail": {
-      "Zoom": 1.64,
-      "X": 0.494,
-      "Y": 0.323
+      "Zoom": 2.174,
+      "X": 0.66,
+      "Y": 0.46
     },
     "Figure": {
       "X": 0.0059,
@@ -32076,9 +32076,9 @@
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat00",
     "Thumbnail": {
-      "Zoom": 1.658,
-      "X": 0.482,
-      "Y": 0.325
+      "Zoom": 2.273,
+      "X": 0.46,
+      "Y": 0.21
     },
     "Figure": {
       "X": 0.0381,
@@ -32145,9 +32145,9 @@
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat01",
     "Thumbnail": {
-      "Zoom": 1.662,
-      "X": 0.509,
-      "Y": 0.312
+      "Zoom": 2.273,
+      "X": 0.27,
+      "Y": 0.22
     },
     "Figure": {
       "X": 0.0498,
@@ -32215,9 +32215,9 @@
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat02",
     "Thumbnail": {
-      "Zoom": 1.716,
-      "X": 0.514,
-      "Y": 0.321
+      "Zoom": 1.852,
+      "X": 0.29,
+      "Y": 0.46
     },
     "Figure": {
       "X": 0.0479,
@@ -32285,9 +32285,9 @@
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat02#1",
     "Thumbnail": {
-      "Zoom": 1.621,
-      "X": 0.497,
-      "Y": 0.311
+      "Zoom": 2.0,
+      "X": 0.75,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0029,
@@ -32355,9 +32355,9 @@
     "Portrait": "grouse",
     "ArtSource": "grouse00",
     "Thumbnail": {
-      "Zoom": 1.667,
-      "X": 0.478,
-      "Y": 0.301
+      "Zoom": 2.273,
+      "X": 0.39,
+      "Y": 0.36
     },
     "Figure": {
       "X": 0.0137,
@@ -32424,9 +32424,9 @@
     "Portrait": "grouse",
     "ArtSource": "grouse01",
     "Thumbnail": {
-      "Zoom": 1.613,
-      "X": 0.504,
-      "Y": 0.369
+      "Zoom": 2.273,
+      "X": 0.42,
+      "Y": 0.26
     },
     "Figure": {
       "X": 0.0078,
@@ -32494,9 +32494,9 @@
     "Portrait": "grouse",
     "ArtSource": "grouse00#3",
     "Thumbnail": {
-      "Zoom": 1.745,
-      "X": 0.534,
-      "Y": 0.29
+      "Zoom": 2.273,
+      "X": 0.26,
+      "Y": 0.44
     },
     "Figure": {
       "X": 0.082,
@@ -32564,9 +32564,9 @@
     "Portrait": "grouse",
     "ArtSource": "grouse01#2",
     "Thumbnail": {
-      "Zoom": 1.621,
-      "X": 0.494,
-      "Y": 0.308
+      "Zoom": 2.273,
+      "X": 0.62,
+      "Y": 0.23
     },
     "Figure": {
       "X": 0,
@@ -32634,9 +32634,9 @@
     "Portrait": "pheasant",
     "ArtSource": "pheasant00",
     "Thumbnail": {
-      "Zoom": 2.4,
-      "X": 0.5,
-      "Y": 0.3
+      "Zoom": 2.5,
+      "X": 0.67,
+      "Y": 0.2
     },
     "Figure": {
       "X": 0,
@@ -32703,9 +32703,9 @@
     "Portrait": "pheasant",
     "ArtSource": "pheasant01",
     "Thumbnail": {
-      "Zoom": 1.732,
-      "X": 0.513,
-      "Y": 0.325
+      "Zoom": 2.174,
+      "X": 0.36,
+      "Y": 0.26
     },
     "Figure": {
       "X": 0.0508,
@@ -32773,9 +32773,9 @@
     "Portrait": "pheasant",
     "ArtSource": "pheasant01#3",
     "Thumbnail": {
-      "Zoom": 1.934,
-      "X": 0.533,
-      "Y": 0.327
+      "Zoom": 2.273,
+      "X": 0.41,
+      "Y": 0.27
     },
     "Figure": {
       "X": 0.1426,
@@ -32843,9 +32843,9 @@
     "Portrait": "pheasant",
     "ArtSource": "pheasant00#3",
     "Thumbnail": {
-      "Zoom": 1.7,
-      "X": 0.436,
-      "Y": 0.297
+      "Zoom": 2.5,
+      "X": 0.75,
+      "Y": 0.2
     },
     "Figure": {
       "X": 0.0068,
@@ -32913,9 +32913,9 @@
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog01",
     "Thumbnail": {
-      "Zoom": 1.769,
-      "X": 0.501,
-      "Y": 0.318
+      "Zoom": 1.786,
+      "X": 0.68,
+      "Y": 0.56
     },
     "Figure": {
       "X": 0.0488,
@@ -32983,9 +32983,9 @@
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog02",
     "Thumbnail": {
-      "Zoom": 1.686,
-      "X": 0.518,
-      "Y": 0.31
+      "Zoom": 1.786,
+      "X": 0.32,
+      "Y": 0.48
     },
     "Figure": {
       "X": 0.043,
@@ -33053,9 +33053,9 @@
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog02#1",
     "Thumbnail": {
-      "Zoom": 1.67,
-      "X": 0.505,
-      "Y": 0.303
+      "Zoom": 1.852,
+      "X": 0.3,
+      "Y": 0.6
     },
     "Figure": {
       "X": 0.0264,
@@ -33123,9 +33123,9 @@
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog02#3",
     "Thumbnail": {
-      "Zoom": 1.737,
-      "X": 0.514,
-      "Y": 0.334
+      "Zoom": 2.0,
+      "X": 0.74,
+      "Y": 0.48
     },
     "Figure": {
       "X": 0.0537,
@@ -33193,8 +33193,8 @@
     "Portrait": "snowhare",
     "ArtSource": "snowhare00",
     "Thumbnail": {
-      "Zoom": 2.4,
-      "X": 0.5,
+      "Zoom": 2.0,
+      "X": 0.26,
       "Y": 0.3
     },
     "Figure": {
@@ -33262,9 +33262,9 @@
     "Portrait": "snowhare",
     "ArtSource": "snowhare01",
     "Thumbnail": {
-      "Zoom": 2.4,
-      "X": 0.5,
-      "Y": 0.3
+      "Zoom": 2.381,
+      "X": 0.66,
+      "Y": 0.21
     },
     "Figure": {
       "X": 0,
@@ -33332,9 +33332,9 @@
     "Portrait": "snowhare",
     "ArtSource": "snowhare00#1",
     "Thumbnail": {
-      "Zoom": 1.847,
-      "X": 0.454,
-      "Y": 0.318
+      "Zoom": 2.174,
+      "X": 0.66,
+      "Y": 0.26
     },
     "Figure": {
       "X": 0.0342,
@@ -33402,9 +33402,9 @@
     "Portrait": "snowhare",
     "ArtSource": "snowhare00#4",
     "Thumbnail": {
-      "Zoom": 1.609,
-      "X": 0.497,
-      "Y": 0.365
+      "Zoom": 2.083,
+      "X": 0.75,
+      "Y": 0.27
     },
     "Figure": {
       "X": 0,
@@ -33472,9 +33472,9 @@
     "Portrait": "elk",
     "ArtSource": "elk00",
     "Thumbnail": {
-      "Zoom": 2.4,
-      "X": 0.5,
-      "Y": 0.3
+      "Zoom": 1.786,
+      "X": 0.28,
+      "Y": 0.28
     },
     "Figure": {
       "X": 0,
@@ -33541,9 +33541,9 @@
     "Portrait": "elk",
     "ArtSource": "elk01",
     "Thumbnail": {
-      "Zoom": 2.4,
-      "X": 0.5,
-      "Y": 0.3
+      "Zoom": 1.667,
+      "X": 0.3,
+      "Y": 0.32
     },
     "Figure": {
       "X": 0,
@@ -33611,9 +33611,9 @@
     "Portrait": "elk",
     "ArtSource": "elk00#1",
     "Thumbnail": {
-      "Zoom": 1.632,
-      "X": 0.49,
-      "Y": 0.298
+      "Zoom": 1.667,
+      "X": 0.31,
+      "Y": 0.28
     },
     "Figure": {
       "X": 0,
@@ -33681,9 +33681,9 @@
     "Portrait": "coyote",
     "ArtSource": "coyote00",
     "Thumbnail": {
-      "Zoom": 1.684,
-      "X": 0.515,
-      "Y": 0.354
+      "Zoom": 2.273,
+      "X": 0.22,
+      "Y": 0.3
     },
     "Figure": {
       "X": 0.04,
@@ -33750,9 +33750,9 @@
     "Portrait": "coyote",
     "ArtSource": "coyote01",
     "Thumbnail": {
-      "Zoom": 1.7,
-      "X": 0.497,
-      "Y": 0.322
+      "Zoom": 2.083,
+      "X": 0.27,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0293,
@@ -33820,9 +33820,9 @@
     "Portrait": "coyote",
     "ArtSource": "coyote00#2",
     "Thumbnail": {
-      "Zoom": 1.701,
-      "X": 0.509,
-      "Y": 0.338
+      "Zoom": 2.273,
+      "X": 0.77,
+      "Y": 0.27
     },
     "Figure": {
       "X": 0.0391,
@@ -33890,9 +33890,9 @@
     "Portrait": "coyote",
     "ArtSource": "coyote01#2",
     "Thumbnail": {
-      "Zoom": 1.658,
-      "X": 0.51,
-      "Y": 0.323
+      "Zoom": 2.174,
+      "X": 0.73,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0273,

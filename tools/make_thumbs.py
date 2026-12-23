@@ -146,6 +146,8 @@ def plan():
     jobs = []
     for p in sorted(PORTRAITS.glob("*.png")):
         name = p.stem
+        if name.endswith("-mask"):
+            continue  # a breed recolour mask (tools/breed_masks.py), not art: a thumb of it would misalign the recolour
         if name in fr:
             th, owner = fr[name]
             th = {"Zoom": th.get("Zoom", 1.0), "X": th.get("X", 0.5), "Y": th.get("Y", 0.5)}
