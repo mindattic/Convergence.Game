@@ -102,6 +102,8 @@ namespace Convergence.Core.Battle
         public Dictionary<string, int> SkillCharge = new Dictionary<string, int>();
         /// <summary>GG-T3672: skills plus spells this hero has used this battle, against <see cref="BattleConfig.HeroCastsPerBattle"/>.</summary>
         public int AbilityCasts;
+        /// <summary>GG-T3685: the lowest HP a blow has left this foe at while a hero stood alone; int.MaxValue before one has.</summary>
+        public int LoneLowestHp = int.MaxValue;
         /// <summary>Passive/Reactive ability ids this hero learned (skill-tree nodes, rewards), from <see cref="HeroSpec.Passives"/>
         /// (GG-T296). One of the trigger sources (<see cref="Convergence.Core.Rules.Triggers.Sources"/>).</summary>
         public List<string> Passives = new List<string>();

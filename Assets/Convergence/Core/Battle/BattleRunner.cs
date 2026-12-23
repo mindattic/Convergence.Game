@@ -34,6 +34,7 @@ namespace Convergence.Core.Battle
             if (PreviewOnly) return;
             if (e is BattleEndedEvent) { CloseCombo(); ObserveClutchPlays(e); } // §1.2.8: the combo window closes with the battle
             ev.Add(e);
+            NoteLoneHarm(e); // GG-T3685
             if (!(e is ComboChangedEvent) && !(e is ComboEndedEvent)) ObserveCombo(e);
             if (!(e is BattleEndedEvent) && !(e is ClutchPlayEvent)) ObserveClutchPlays(e);
         }
@@ -529,6 +530,7 @@ namespace Convergence.Core.Battle
                 foreach (var h in S.LivingList(Team.Hero))
                     if (!S.IsOver && h.Alive && !h.IsIndependent) Fire(TriggerOn.RoundStart, h, new TriggerContext());
             if (!S.IsOver && S.Region.Rules.Count > 0) CheckEnd(); // a region rule's turn hook may have felled someone
+            TireLoneHero(); // GG-T3685: after the turn's regen, which must not outlast it
             if (S.IsOver) return;
             Emit(new PlayerControlEvent());
         }

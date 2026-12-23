@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core;
@@ -303,6 +304,70 @@ namespace Convergence.Tests
             Assert.That(Convergence.Core.Rules.EnemyPlanner.LoneHero(s), Is.True);
             Assert.That(LifeRules.CastsSpent(s, k), Is.False);
             Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.Ready), "the last hero standing may keep casting");
+        }
+
+        /// <summary>GG-T3685: guards at full Life until the battle ends, <paramref name="seconds"/> of battle time pass, or the hero starts to tire (from then on nothing heals it but its own rules).</summary>
+        private static List<BattleEvent> GuardAlone(BattleState s, Unit k, float seconds, Action before = null)
+        {
+            var all = new List<BattleEvent>();
+            long end = s.Clock + (long)(seconds * BattleConfig.TicksPerSecond);
+            for (int i = 0; i < 2000 && s.Clock < end && !s.IsOver; i++)
+            {
+                if (s.LoneTiredTurns == 0) k.Hp = k.MaxHp;
+                before?.Invoke();
+                all.AddRange(BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand()));
+            }
+            return all;
+        }
+
+        [Test]
+        public void A_lone_hero_that_hurts_nothing_is_warned_then_tires_and_falls()
+        {
+            var (s, k, c) = Board();
+            c.Hp = 0;
+            var ev = GuardAlone(s, k, BattleConfig.LoneHeroTireSeconds * 3);
+            int warned = ev.FindIndex(e => e is AnnounceEvent a && a.Id == "tiring"), worn = ev.FindIndex(e => e is DamagedEvent d && d.NoteId == "worn-out");
+            Assert.That(ev.OfType<AnnounceEvent>().Count(a => a.Id == "tiring"), Is.EqualTo(1), "warned once");
+            Assert.That(warned, Is.GreaterThanOrEqualTo(0));
+            Assert.That(worn, Is.GreaterThan(warned), "no HP goes before the warning");
+            Assert.That(ev.Skip(warned).Take(worn - warned).OfType<PlayerControlEvent>().Any(), Is.True, "the player acts between the two");
+            Assert.That(s.Phase, Is.EqualTo(BattlePhase.Defeat), "the battle ends by itself");
+        }
+
+        [Test]
+        public void Harming_a_foe_or_a_second_hero_keeps_a_lone_hero_from_tiring()
+        {
+            var (s, k, c) = Board();
+            GuardAlone(s, k, 20f);
+            Assert.That(s.LoneQuietSince, Is.EqualTo(-1), "two heroes can pincer");
+            c.Hp = 0;
+            var tank = Tank(s);
+            var bash = s.Content.TryAbility("bash");
+            var ev = new List<BattleEvent>();
+            for (int i = 0; i < 4; i++) // a blow every 150 s, the slowest recharge, on a foe that heals it all back
+            {
+                ev.AddRange(GuardAlone(s, k, 150f));
+                tank.Hp = tank.MaxHp;
+                k.SkillCharge["bash"] = LifeRules.RechargeTicks(bash);
+                ev.AddRange(BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = tank.Pos }));
+            }
+            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.TargetId == tank.Id && d.Amount > 0), Is.True, "the blows land");
+            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.NoteId == "worn-out"), Is.False);
+            Assert.That(s.IsOver, Is.False);
+            s.LoneGainSince = s.Clock - (long)(BattleConfig.LoneHeroFutileSeconds * BattleConfig.TicksPerSecond);
+            GuardAlone(s, k, BattleConfig.LoneHeroTireSeconds);
+            Assert.That(s.Phase, Is.EqualTo(BattlePhase.Defeat), "harm the foe always heals back holds it off only so long");
+        }
+
+        [Test]
+        public void A_drill_never_tires_a_lone_hero()
+        {
+            var (s, k, c) = Board();
+            s.Stage.Lessons.Add(new StageLessonDef { Id = "hold" });
+            c.Hp = 0;
+            var ev = GuardAlone(s, k, BattleConfig.LoneHeroTireSeconds * 2);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "tiring"), Is.False);
+            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.NoteId == "worn-out"), Is.False);
         }
 
         [Test]
