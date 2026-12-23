@@ -83,7 +83,7 @@ namespace Convergence.Meta
         /// <summary>Commits a finished drill: only the Bestiary and, on a win, the drill's clear. GG-T2138: a Prologue battle
         /// is a story battle, so its win also pays its gold, loot and XP, and its scripted withdrawal (GG-T2070) counts as
         /// played so the story goes on. A Tutorial drill earns nothing.</summary>
-        public static BattleReport Commit(ContentDb c, SaveData s, BattleState battle)
+        public static BattleReport Commit(ContentDb c, SaveData s, BattleState battle, DateTime? utc = null)
         {
             var r = battle.Results;
             var rep = Report(battle);
@@ -111,7 +111,7 @@ namespace Convergence.Meta
                 rep.FirstClear = s.ClearedDrills.Add(battle.Stage.Id);
             }
             Codex.Sync(c, s);
-            s.UpdatedUtc = DateTime.UtcNow;
+            s.UpdatedUtc = utc ?? DateTime.UtcNow;
             return rep;
         }
 

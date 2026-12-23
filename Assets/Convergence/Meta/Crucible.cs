@@ -162,7 +162,7 @@ namespace Convergence.Meta
         /// kills, bounty progress and gear wear. The party then recovers to full HP like after a defeat. Campaign
         /// progress (cleared stages, the frontier, unlocks, the last stage) and the road are never touched.
         /// </summary>
-        public static BattleReport Commit(ContentDb c, SaveData s, BattleState battle)
+        public static BattleReport Commit(ContentDb c, SaveData s, BattleState battle, DateTime? utc = null)
         {
             var r = battle.Results;
             BattleEngine.SnapshotGear(battle); // a wipe/retreat never wrote end-of-battle wear; the run keeps it
@@ -197,7 +197,7 @@ namespace Convergence.Meta
             BattleFactory.KeepBrokenFragments(s, r);
             s.HealParty(); // everyone staggers out and recovers
 
-            if (rep.Victory) rep.TicketsEarned = SummonTickets.AfterWin(s) + SummonTickets.DailyFirstWin(s, DateTime.UtcNow); // GG-T1422
+            if (rep.Victory) rep.TicketsEarned = SummonTickets.AfterWin(s) + SummonTickets.DailyFirstWin(s, utc ?? DateTime.UtcNow); // GG-T1422
             rep.CrucibleWaves = WavesSurvived(battle);
             s.Crucible ??= new CrucibleSave();
             // GG-T945 (§2.13.1): records are kept per turn mode, since wave counts across modes aren't comparable.
@@ -213,7 +213,7 @@ namespace Convergence.Meta
             // GG-T929: the arena's theme (a generated stage has no entry of its own), then what the run showed.
             Codex.UnlockStage(c, s, battle.Stage.Id);
             Codex.Sync(c, s);
-            s.UpdatedUtc = DateTime.UtcNow;
+            s.UpdatedUtc = utc ?? DateTime.UtcNow;
             return rep;
         }
     }

@@ -13,4 +13,8 @@
   <ItemGroup>
     <ProjectReference Include="../Convergence.Core/Convergence.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- GG-T3776: the simulator's own clock, so BalanceSimSeedTests pins a campaign exactly as BalanceSim does. -->
+    <Compile Include="../BalanceSim/SimClock.cs" Link="BalanceSim/SimClock.cs" />
+  </ItemGroup>
 </Project>

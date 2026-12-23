@@ -21,6 +21,8 @@ namespace Convergence.BalanceSim
     /// dial 1..10 (default 10, the player's default and the level every balance pass targets; 0 is unscaled), <c>--storyline cdos-demo</c> plays the Prologue's chapters instead, each from
     /// its own preset save as the demo starts them, and <c>--overrides</c> applies balance multipliers in memory
     /// (<see cref="SimOverrides"/>; the content files are never written).
+    /// GG-T3776: a seed replays exactly: the save's clock and every roll come from it (<see cref="SimClock"/>), never from the
+    /// machine. Only the session's id, its <c>run</c> tag and its <c>atUtc</c> stamps differ between two plays of one seed.
     /// Usage: BalanceSim [--seed N] [--runs N] [--max-cycles N] [--content DIR] [--out DIR] [--profile casual|steady|greedy]
     /// [--difficulty 0..10] [--storyline cdos|cdos-demo] [--overrides file.json] [--casts file.tsv]</summary>
     public static class Program
@@ -108,7 +110,8 @@ namespace Convergence.BalanceSim
             };
             if (opts.Overrides.Label != null) tags["overrides"] = opts.Overrides.Label;
             var session = Telemetry.Begin(options, "convergence", seed, null, tags);
-            var run = new Run { C = c, Opts = opts, Rng = new Rng(seed), BattleSeed = seed * 100000 };
+            var run = new Run { C = c, Opts = opts, Seed = seed, Rng = new Rng(seed), BattleSeed = seed * 100000 };
+            SimClock.PinStatics(seed);
             BalanceLog.BeginRun();
             BalanceLog.Sink = new SessionSink(session);
             bool finished = false;
@@ -134,6 +137,7 @@ namespace Convergence.BalanceSim
         {
             public ContentDb C;
             public RunOptions Opts;
+            public int Seed;
             public Rng Rng;
             public SaveData Save;
             public int BattleSeed;
@@ -145,7 +149,7 @@ namespace Convergence.BalanceSim
         static bool PlayFullGame(Run run, StorylineDef storyline, int maxCycles, ref int cycle)
         {
             var c = run.C;
-            var s = run.Save = NewSave(c, storyline);
+            var s = run.Save = SimClock.Pin(NewSave(c, storyline), run.Seed);
             string ending = Story.EndingStage(c);
             int losses = 0;
             for (; cycle < maxCycles; cycle++)
@@ -169,7 +173,7 @@ namespace Convergence.BalanceSim
             if (chapters.Count == 0) return false;
             foreach (var chapter in chapters)
             {
-                var s = run.Save = PresetSave(c, chapter, "Sim");
+                var s = run.Save = SimClock.Pin(PresetSave(c, chapter, "Sim"), run.Seed);
                 if (s == null) return false;
                 s.StorylineId = storyline.Id;
                 s.ChapterId = chapter.Id;
@@ -247,7 +251,7 @@ namespace Convergence.BalanceSim
                 casts == null ? null : casts.Observe);
             casts?.Write(run.Opts.Casts, stageId, maxActions < 3000, st);
             s.PlaySeconds += st.Results.PartyTurns * SecondsPerPartyTurn;
-            return BattleFactory.Commit(c, s, st);
+            return BattleFactory.Commit(c, s, st, SimClock.Now(s));
         }
 
         /// <summary>A camp visit with the profile's spending habits: the routine sees only <see cref="SimProfile.SpendShare"/>

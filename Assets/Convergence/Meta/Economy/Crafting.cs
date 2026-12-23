@@ -43,6 +43,10 @@ namespace Convergence.Meta
 
         private static int masterworkSeed = Environment.TickCount;
 
+        /// <summary>GG-T3776: pins the Masterwork rolls of crafts given no <c>rng</c>, for a simulation that must replay from
+        /// its seed (BalanceSim). The game never calls it: a player's rolls stay clock-seeded, so a reload can't foretell them.</summary>
+        public static void SeedMasterwork(int seed) => masterworkSeed = seed;
+
         public static StationKind StationFor(CraftStation station) => station == CraftStation.Forge ? StationKind.Blacksmith : StationKind.Alchemist;
 
         /// <summary>The station's recipes, leaving out those that make retired-slot gear (GG-T3648): their rows stay so

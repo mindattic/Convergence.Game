@@ -161,12 +161,14 @@ namespace Convergence.Meta
         }
 
         /// <summary>Commits a finished battle into the save (XP, gold, loot, wounds, durability, kills, bestiary, unlocks).
-        /// GG-T3087: counts the try (<see cref="SaveData.StageAttempts"/>) and writes the balance <c>stage.result</c>.</summary>
-        public static BattleReport Commit(ContentDb c, SaveData s, BattleState battle)
+        /// GG-T3087: counts the try (<see cref="SaveData.StageAttempts"/>) and writes the balance <c>stage.result</c>.
+        /// GG-T3776: <paramref name="utc"/> is the time the battle ended (the day's first win, the season, the save's stamp);
+        /// null, as the game passes, is now. BalanceSim passes its own clock so a seed replays the same on any day.</summary>
+        public static BattleReport Commit(ContentDb c, SaveData s, BattleState battle, DateTime? utc = null)
         {
             int attempt = CountAttempt(s, battle.Stage.Id);
             var partyLevels = BalanceLog.Enabled ? BalanceLog.PartyLevels(s) : Array.Empty<int>();
-            var rep = CommitBattle(c, s, battle);
+            var rep = CommitBattle(c, s, battle, utc ?? DateTime.UtcNow);
             BalanceLog.StageResult(c, s, battle, rep, attempt, partyLevels);
             return rep;
         }
@@ -181,9 +183,9 @@ namespace Convergence.Meta
             return s.StageAttempts[stageId] = n + 1;
         }
 
-        private static BattleReport CommitBattle(ContentDb c, SaveData s, BattleState battle)
+        private static BattleReport CommitBattle(ContentDb c, SaveData s, BattleState battle, DateTime utc)
         {
-            if (Drills.IsDrill(battle.Stage)) return Drills.Commit(c, s, battle);
+            if (Drills.IsDrill(battle.Stage)) return Drills.Commit(c, s, battle, utc);
             // GG-T3724 (DEMO.md 4): a Prologue chapter fought and not won costs nothing and pays nothing; the save stays as it set out.
             if (battle.Phase != BattlePhase.Victory && Storylines.HasPreset(c, s.StorylineId, s.ChapterId)) return BattleReport.From(battle);
             // Gold paid to a recruitable mid-battle (GG-T132) left the purse at that moment, whatever the outcome.
@@ -196,8 +198,8 @@ namespace Convergence.Meta
             Mercenaries.CountBattle(s); // every contract loses a battle, fought in or not (GG-T233)
             if (Crucible.IsStage(battle.Stage.Id))
             {
-                var run = Crucible.Commit(c, s, battle);
-                run.PassXp = SeasonPass.AfterBattle(c, s, run, DateTime.UtcNow); // GG-T1462
+                var run = Crucible.Commit(c, s, battle, utc);
+                run.PassXp = SeasonPass.AfterBattle(c, s, run, utc); // GG-T1462
                 return run;
             }
             var r = battle.Results;
@@ -260,8 +262,8 @@ namespace Convergence.Meta
                 if (!rep.FirstClear) PayReplaySkillFind(c, s, battle.Seed, battle.Stage.Id, heroes.Select(u => u.Def.Id), rep); // GG-T2859
                 Progression.ClearStage(c, s, battle.Stage.Id); // GG-T2607: the entry below opens
                 if (rep.FirstClear && index >= 0) rep.TicketsEarned += SummonTickets.AfterFirstClear(c, s, battle.Stage.Id); // GG-T1422
-                rep.TicketsEarned += SummonTickets.AfterWin(s) + SummonTickets.DailyFirstWin(s, DateTime.UtcNow);
-                rep.PassXp = SeasonPass.AfterBattle(c, s, rep, DateTime.UtcNow); // GG-T1462
+                rep.TicketsEarned += SummonTickets.AfterWin(s) + SummonTickets.DailyFirstWin(s, utc);
+                rep.PassXp = SeasonPass.AfterBattle(c, s, rep, utc); // GG-T1462
                 // GG-T623: a slow, repeatable trickle of Aetherite Dust on every victory, paid out before the Aetherist
                 // joins the caravan just as gold is — it simply has nowhere to refine until then.
                 rep.DustEarned = DustEconomy.DustPerVictory + (rep.FirstClear ? DustEconomy.FirstClearDustBonus : 0);
@@ -358,7 +360,7 @@ namespace Convergence.Meta
             // GG-T929: the place fought in, then everything else the battle showed (foes seen, loot, joiners, kits).
             Codex.UnlockStage(c, s, battle.Stage.Id);
             Codex.Sync(c, s);
-            s.UpdatedUtc = DateTime.UtcNow;
+            s.UpdatedUtc = utc;
             return rep;
         }
 

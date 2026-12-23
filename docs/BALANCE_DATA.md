@@ -65,6 +65,11 @@ Battle sessions keep the tags they already have (`stage`, `diffEnemyHp` and the 
 adapter adds the ones above to them. The run's seed is `SessionStart.seed` for sim runs (the battle's seed for a battle
 session, as today).
 
+**A sim seed replays exactly (GG-T3776).** The same build, content, seed and options give the same events: BalanceSim takes the
+save's creation time, the time each battle ends and every craft roll from the seed (`Tests/BalanceSim/SimClock.cs`), not from the
+machine. Only the session id, the `run` tag and `atUtc` differ. Results from before this fix can't be compared seed by seed, with
+each other or with later ones: their shops, summons and wanderers followed the clock.
+
 ## 3. Fields on every balance event
 
 | Field | Type | Meaning | Why |
