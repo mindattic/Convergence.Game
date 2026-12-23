@@ -338,13 +338,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:458ed789b2e61ab830b58e2eb67c2207bd29ea1e9bf0f73cbeef457266680555",
+      "hash": "sha256:b3771db2c79b2ed2eaa282bab877752d90e8be7f5a7221b213b4438ba6a476b3",
       "about": [
         "character-lio"
       ],
       "speakers": [],
       "payload": {
-        "short": "The caravan's rune apprentice, who keeps the Enchanter's Wagon wagon."
+        "short": "The caravan's rune apprentice, who keeps the Enchanter's Wagon."
       }
     },
     "character:old-hask": {
@@ -383,13 +383,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ffe9bc33bbde080a71315fa84d27adfba5c37f27b5509eabf724f4d1cecb72a8",
+      "hash": "sha256:3677efcda9ecdb4d9fb422c829447cfaa69a545a809f3d36f6ac148c7fb9309b",
       "about": [
         "character-sister-ilsabet"
       ],
       "speakers": [],
       "payload": {
-        "short": "The caravan's wagon medic, who keeps the Medic Wagon wagon."
+        "short": "The caravan's wagon medic, who keeps the Medic Wagon."
       }
     },
     "character:wren-and-dace": {
@@ -4813,14 +4813,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ce13a81d1fb53facbc1f67fa6f7011a43ab3de6eac8ab18147cd76341bca2d34",
+      "hash": "sha256:4c71b1c2534b7dce0eecc90d97133a11998bf67b1abdf4d17166e7f5a2891556",
       "about": [
         "class-ward-engine"
       ],
       "speakers": [],
       "payload": {
         "short": "A pale Halcyon automaton folded around a sleeping waystone, its tall white shield etched with a lightning mark.",
-        "long": "Halcyon built the Ward-Engines to keep its waystones until someone came who could wake them, then left them on the hills for twelve hundred years. Steel, flame and prayer slide off its wards; only Lightning still answers the old key. No one but the Commander sees the stone it guards, so no one else has ever come to try."
+        "long": "Halcyon built the Ward-Engines to keep its waystones until someone came who could wake them, then left them on the hills for ten thousand years. Steel, flame and prayer slide off its wards; only Lightning still answers the old key. No one but the Commander sees the stone it guards, so no one else has ever come to try."
       }
     },
     "class:warden": {
@@ -5325,11 +5325,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e26a1db92cc5ddd45a3ce1bdcf729569a7e04ae9d62a8c78bd06542c7de0cf5e",
+      "hash": "sha256:f08cc917af595fb02f2248d816a23d248aefa1f79e3b18e1e68a5149f5ccfac4",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Wild children, beast tamers and things the Reddenwood has touched, living out where the Somnolith's fallen substance takes root."
+        "long": "Herding clans bound by marriage, who meet at the great fairs and argue over grazing and the young who leave. Beast tamers and wild children come from them, and so do the people the Reddenwood has touched."
       }
     },
     "codex:place/bloom": {
@@ -5611,11 +5611,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2f337d1845ae9e3a6b5d87e5425e755e0aea796f7165371797756e3c2910257b",
+      "hash": "sha256:cbb2b47adfb72525811714e0eb8852190d70fe0f2028d518963e98a8149a0736",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The Keeper of the Clocks. In the Still, the vault where the Commander woke, the Choir's keeper minds the tanks that hold the tithe on its way up to the Cathedral. Given room, the keeper takes two turns, so the party closes in and keeps someone beside the keeper every turn."
+        "long": "The Keeper of the Clocks. In the Still, the white dome under the Anchors, the Choir's keeper minds the tanks that hold the tithe on its way up to the Cathedral. Given room, the keeper takes two turns, so the party closes in and keeps someone beside the keeper every turn."
       }
     },
     "codex:story/dialogue/boss_intro_swamp": {
@@ -5650,11 +5650,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:126ec04c10722f5876fd83606aced36d021090a09cd601e9f35cec73fb6214f5",
+      "hash": "sha256:b4bbe2227d1b049db8a97901e1fe8528e7e7733df2b4b28e43f24d132021f06f",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Still Here. In the Choir's Cathedral the Hierarch falls, and the skim ends. But the Somnolith is still in the sky, and it is still coming closer."
+        "long": "Still Here. In the Choir's Cathedral the Hierarch falls, the organ breaks and the skim ends. The eighth Ward-Engine wakes, and all eight answer at once. Then the hour the Commander was woken for comes, with everyone gathered in one place, and the Convergence arrives."
       }
     },
     "duo:barbarian-cleric": {
@@ -27400,11 +27400,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a25026fadd7a52fa5cce5c52f969a596a41a0a12f35b2a14a2bfad121aa848f3",
+      "hash": "sha256:da0a1bc71f4292a040108f2387612b3f0499a7a6708303d212f0525c9bc2459d",
       "about": [],
       "speakers": [],
       "payload": {
-        "name": "Shardfall",
+        "name": "Falling Shards",
         "short": "In the deep Ember Reach the Somnolith's shell is breaking. Shards fall on the party: each strike shows on the timeline and its tiles light up before it lands. Where one lands it leaves a crystal; end a turn on it for a Ward."
       }
     },
@@ -34447,11 +34447,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e2983f5f5703440aac809dad817fc7e7d4d7b159ef24e20743bde736539f45bc",
+      "hash": "sha256:8093d8517c6bdaca8f700546882db23114d6021259d178b0a3fc637e5ca56e8a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "The Collector's blows wore your gear down. Edric Vane, the smith who forged that plate, offers to mend it. Worn gear shatters in battle, so repair it while camped or at a settlement.",
+        "short": "The Collector's blows wore your gear down. The Blacksmith, who forged the Collector's own plate, offers to mend yours. Worn gear shatters in battle, so repair it while camped or at a settlement.",
         "context": "camp lesson: repair worn gear"
       }
     },

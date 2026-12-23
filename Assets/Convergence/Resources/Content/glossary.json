@@ -693,7 +693,7 @@
   },
   {
     "Id": "aether_siphon",
-    "Term": "Aether Siphon",
+    "Term": "Aura Siphon",
     "LinkKind": "Ability",
     "LinkId": "charge_aether_siphon"
   },

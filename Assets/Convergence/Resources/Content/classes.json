@@ -25006,7 +25006,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges [Aether Siphon] at one hero, and when it lands it takes a tenth of that hero's max Life into itself: spend it on spells first, or [Stagger] it.",
+    "Card": "Charges [Aura Siphon] at one hero, and when it lands it takes a tenth of that hero's max Life into itself: spend it on spells first, or [Stagger] it.",
     "Portrait": "bulwark-siphoner",
     "ArtSource": "heavytrooper03",
     "Thumbnail": {

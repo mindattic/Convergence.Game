@@ -136,7 +136,7 @@ A region, a stage or an ability brings a rule; the rule owns its tile states, ti
 - **Tile `machinist_barricade`:** blocks, threshold 3, life seconds 20, gadget
 - **When:** turn end (team enemy): modify tiles (area self, radius 1, state `machinist_barricade`, amount 1)
 
-### Shardfall `shardfall-strikes`
+### Falling Shards `shardfall-strikes`
 
 > In the deep Ember Reach the Somnolith's shell is breaking. Shards fall on the party: each strike shows on the timeline and its tiles light up before it lands. Where one lands it leaves a crystal; end a turn on it for a Ward.
 

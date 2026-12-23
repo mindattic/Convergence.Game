@@ -766,7 +766,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 
 - **Level:** 24
 - **Region:** The Ember Reach
-- **Stage rules:** Shardfall `shardfall-strikes`
+- **Stage rules:** Falling Shards `shardfall-strikes`
 
 | Wave | Foes | Notes |
 |---|---|---|
@@ -793,7 +793,7 @@ Every authored battle in road order. A foe spawns at its authored level or the s
 
 - **Level:** 25
 - **Region:** The Ember Reach
-- **Stage rules:** Shardfall `shardfall-strikes`
+- **Stage rules:** Falling Shards `shardfall-strikes`
 
 | Wave | Foes | Notes |
 |---|---|---|

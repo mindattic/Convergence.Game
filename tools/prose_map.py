@@ -114,7 +114,9 @@ def stage_summary(theme: dict) -> str:
 
 
 def crew_summary(u: dict) -> str:
-    return f"The caravan's {u.get('CrewRole') or 'crew'}, who keeps the {u.get('Name') or u.get('Id')} wagon."
+    name = u.get('Name') or u.get('Id')
+    wagon = name if name.endswith("Wagon") else f"{name} wagon"
+    return f"The caravan's {u.get('CrewRole') or 'crew'}, who keeps the {wagon}."
 
 
 def is_boss(c: dict) -> bool:

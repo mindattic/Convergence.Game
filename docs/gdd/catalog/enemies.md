@@ -348,13 +348,13 @@ A white-armoured soldier with a rounded helm and orange visor, a massive pack on
 
 ### Bulwark Siphoner `heavytrooper03`
 
-> Charges Aether Siphon at one hero, and when it lands it takes a tenth of that hero's max Life into itself: spend it on spells first, or Stagger it.
+> Charges Aura Siphon at one hero, and when it lands it takes a tenth of that hero's max Life into itself: spend it on spells first, or Stagger it.
 
 A soldier in white power armour with a bulky open pack on its back, an orange-marked shoulder plate, a sealed helm and a long rifle.
 
 - **Acts:** brain kiter, targets caster
-- **Abilities:** Aether Siphon `charge_aether_siphon`
-- **Charged move:** Aether Siphon `charge_aether_siphon`, single
+- **Abilities:** Aura Siphon `charge_aether_siphon`
+- **Charged move:** Aura Siphon `charge_aether_siphon`, single
 - **Resistances:** Lightning x1.5 (weak), Poison x0.5 (resists)
 - **Support:** Vent Steam: haste, magnitude 1, target attacker, range 2
 - **Tags:** Humanoid, Sentient

@@ -9029,7 +9029,7 @@
  },
  {
   "Id": "charge_aether_siphon",
-  "Name": "Aether Siphon",
+  "Name": "Aura Siphon",
   "Description": "Charges, then draws the life out of one hero: 4 Arcane, and it takes a tenth of that hero's max Life into itself (never their last). Spend that Life on spells before it lands, or [Stagger] it.",
   "Kind": "Spell",
   "Cost": 0,
@@ -9729,7 +9729,7 @@
   "LingerVfx": "BuffLife",
   "Sfx": null,
   "Id": "aetherist_aetherpour",
-  "Name": "Aether Pour",
+  "Name": "Aura Pour",
   "Description": "Pours the caster's own Aura into an ally, who mends 15 HP."
  },
  {

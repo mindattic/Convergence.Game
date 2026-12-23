@@ -3502,7 +3502,7 @@ Used by foes and by no hero.
 - **Status:** `ward`
 - **Other rules:** recover seconds 0.5
 
-### Aether Siphon `charge_aether_siphon`
+### Aura Siphon `charge_aether_siphon`
 
 > Charges, then draws the life out of one hero: 4 Arcane, and it takes a tenth of that hero's max Life into itself (never their last). Spend that Life on spells before it lands, or Stagger it.
 
@@ -4060,7 +4060,7 @@ What a used item does when it needs an ability to do it.
 
 No class lists these. A tome, an item, a bond or code may still use one.
 
-### Aether Pour `aetherist_aetherpour`
+### Aura Pour `aetherist_aetherpour`
 
 > Pours the caster's own Aura into an ally, who mends 15 HP.
 

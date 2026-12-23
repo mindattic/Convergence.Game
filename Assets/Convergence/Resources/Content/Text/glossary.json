@@ -109,13 +109,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e47548649d9c87459cc1fa5a3832c5188c65617429e6de9aef2a9e6f4585a726",
+      "hash": "sha256:3970384e32a425d8bfa0b03ad22dbdac9fc254c20360fb6fc47af999a075487a",
       "about": [
         "concept-aether-siphon"
       ],
       "speakers": [],
       "payload": {
-        "term": "Aether Siphon",
+        "term": "Aura Siphon",
         "definition": "A Bulwark Siphoner's charge: it hits one hero and, when it lands, takes a tenth of that hero's max Life into itself (never their last). Spend that Life on spells first, or [Stagger] it."
       }
     },
