@@ -65,6 +65,8 @@ namespace Convergence.Tests
             ("InspectCard.cs", "private static Label Line(", "inspect card body lines"),
             ("LuckyCraftUi.cs", "var text = Ui.Text(\"\", \"h2\", veil)", "the lucky-craft result sentence"),
             ("TextFit.cs", "t.layout.width > row + 1f", "a glossary word wider than its whole row hyphenates (GG-T305)"),
+            ("ItemsScreen.cs", "line.name = \"grants-\" + a.Id", "the item card's sentence naming the ability a piece grants"),
+            ("LevelUpScreen.cs", "GlossaryText.Create(ability.Description ?? \"\", \"kit-text dim\", statColumn)", "the unlocked ability's description"),
             ("TomeUi.cs", "\"Teaches \" + Sentence", "the tome's teaches sentence"),
             ("TomeUi.cs", "if (sentence) GlossaryText.Create(Sentence(c, a), \"kit-text\", box)", "the tome card's ability sentence"),
             ("TomeUi.cs", "GlossaryText.Create(Sentence(c, a), \"kit-text dim\", box)", "the tome row's ability sentence"),

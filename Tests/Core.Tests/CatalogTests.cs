@@ -55,6 +55,25 @@ namespace Convergence.Tests
             AssertInvariants(s);
         }
 
+        /// <summary>GG-T3785: Turn Undead aims itself, so its slot must grey out with no undead on the board (it read Ready
+        /// and the tap was refused) and be ready with one.</summary>
+        [TestCase(false, SlotStatus.NoTargets)]
+        [TestCase(true, SlotStatus.Ready)]
+        public void Turn_undead_is_offered_only_with_an_undead_on_the_board(bool undead, SlotStatus expected)
+        {
+            var c = Real;
+            var foe = c.Classes.Values.First(x => x.Team == Team.Enemy && x.Tags.Contains("Undead") == undead);
+            var stage = new StageDef { Id = "turn", IsTest = true, Waves = { new WaveDef { Enemies = { new SpawnDef { Class = foe.Id, Level = 1, X = 2, Y = 2 } } } } };
+            var setup = new BattleSetup { Stage = stage, Seed = 11, UnlockedSlots = 5 };
+            setup.Party.Add(new HeroSpec { ClassId = "cleric", Level = 5, Start = new Coord(2, 5), Bar = new List<string> { "cleric_turn_undead" } });
+            var s = BattleEngine.Create(c, setup, new List<BattleEvent>());
+            GrantAbilityCurrency(s, 12);
+            var h = s.Units.First(u => u.IsHero);
+            Assert.That(BattleEngine.GetSlotStatus(s, h.Id, 0), Is.EqualTo(expected));
+            var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = h.Id, Slot = 0, Target = h.Pos });
+            Assert.That(ev.Any(e => e is AbilityRefusedEvent), Is.EqualTo(!undead), "the slot and the engine agree");
+        }
+
         public static IEnumerable<object[]> ChargeAbilities() =>
             Real.Abilities.Values.Where(a => a.Id.StartsWith("charge_")).Select(a => new object[] { a.Id });
         [TestCaseSource(nameof(ChargeAbilities))]
