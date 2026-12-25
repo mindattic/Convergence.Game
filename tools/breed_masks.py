@@ -23,6 +23,8 @@ from PIL import Image
 from scipy import ndimage
 from scipy.cluster.vq import kmeans2
 
+import asset_guard
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORTRAITS = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Portraits")
 BREEDS = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "breeds.json")
@@ -198,11 +200,13 @@ def write_meta(mask_png, art_png):
 
 
 def cmd_masks(names):
+    record = asset_guard.recorder()
     for name in names:
         rgb, alpha = load(name)
         mask, info = make_mask(rgb, alpha)
         out = art_path(name)[:-4] + "-mask.png"
         Image.fromarray((mask * 255 + 0.5).astype(np.uint8), "RGB").save(out)
+        record(out)
         if not os.path.exists(out + ".meta"):
             write_meta(out, art_path(name))
         print(f"{name}: body {info['body']} secondary {info['secondary']} keep {info['keep_px']} px -> {os.path.relpath(out, ROOT)}")

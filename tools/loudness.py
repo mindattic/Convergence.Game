@@ -133,6 +133,8 @@ def measure_dir(folder, ext, target, ceiling):
 def music_apply():
     """Two-pass loudnorm of every music track to the music target, re-encoded in its own format: Vorbis q6 for .ogg
     (as the importer writes it), 320 kbps for .mp3."""
+    import asset_guard
+    record = asset_guard.recorder()
     for name in sorted(os.listdir(MUSIC_DIR)):
         if not name.endswith(MUSIC_EXTS):
             continue
@@ -150,6 +152,7 @@ def music_apply():
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:a", "-af", af, "-ar", "44100", *codec, tmp],
                        check=True)
         os.replace(tmp, src)
+        record(src)
         print(f"{name}: {m['input_i']} LUFS -> {MUSIC_TARGET}")
 
 

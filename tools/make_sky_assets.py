@@ -21,6 +21,8 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+import asset_guard
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Sky")
 ART = os.path.join(ROOT, "Art")
@@ -74,15 +76,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--somnolith", help="a new Somnolith source image (transparent PNG)")
     args = ap.parse_args()
+    record = asset_guard.recorder()
     os.makedirs(OUT, exist_ok=True)
     if args.somnolith:
         os.makedirs(os.path.dirname(SOMNOLITH_SRC), exist_ok=True)
         shutil.copyfile(args.somnolith, SOMNOLITH_SRC)
     som = somnolith(SOMNOLITH_SRC)
-    som.save(os.path.join(OUT, "somnolith-00.png"), optimize=True)
+    path = os.path.join(OUT, "somnolith-00.png")
+    som.save(path, optimize=True)
+    record(path)
     print("somnolith", som.size)
     for i, s in enumerate(shards(som)):
-        s.save(os.path.join(OUT, f"somnolith-shard-{i:02d}.png"), optimize=True)
+        path = os.path.join(OUT, f"somnolith-shard-{i:02d}.png")
+        s.save(path, optimize=True)
+        record(path)
         print("shard", i, s.size)
 
 

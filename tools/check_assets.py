@@ -2,10 +2,12 @@
 an ability, item or status has no pixel icon, or an art asset breaks the art standard outright
 (docs/POLISH.md section H). Softer art-standard misses are printed as warnings and scored by tools/polish.py.
 Ability icons must also be unique: no shared SVG, no byte-identical PNG (GG-T2870).
+Also fails on every asset Convergence.Studio did not put in the game (tools/asset_guard.py, GGS-T201).
 Needs Pillow: run it as `py -3.12 tools/check_assets.py` (the python -I 3.13 has no Pillow)."""
 import glob, hashlib, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import asset_guard  # noqa: E402
 import asset_names  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -186,8 +188,15 @@ def main():
     soft = [(r, s, d) for r, s, ok, d, hard in findings if not ok and not hard]
     for r, s, d in soft:
         print(f"art warning {r if r != 'warn' else '(composition)'} {s}: {d}")
+    outside = asset_guard.findings()
+    if outside:
+        print(f"ASSETS NOT PUT IN BY CONVERGENCE.STUDIO ({len(outside)}); put each in with the command beside it:")
+        for line in outside:
+            print("  " + line)
     if missing or broken:
-        print("MISSING ASSETS:", ", ".join(missing + broken)); sys.exit(1)
+        print("MISSING ASSETS:", ", ".join(missing + broken))
+    if missing or broken or outside:
+        sys.exit(1)
     print(f"asset check OK ({len(cues)} cues, {len(tracks)} tracks, pixel icons, "
           f"{len(soft)} art warnings, see docs/POLISH.md section H)")
 

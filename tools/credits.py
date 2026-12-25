@@ -272,9 +272,13 @@ def main():
     problems += [f"recorded, but nothing ships under that name: {f}" for f in unused]
     texts = {CREDITS: credits_text(covered), NOTICES: notices_text(read(NOTICES), covered), LEDGER: ledger_text(files, covered, missing)}
     if a.write:
+        import asset_guard
+        record = asset_guard.recorder()
         for path, text in texts.items():
             with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(text)
+            if path != LEDGER:
+                record(path)
             print("wrote", os.path.relpath(path, ROOT))
     elif a.check:
         problems += [f"stale: {os.path.relpath(p, ROOT)} (run python tools/credits.py --write)"
