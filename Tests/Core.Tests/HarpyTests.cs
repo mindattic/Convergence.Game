@@ -37,18 +37,14 @@ namespace Convergence.Tests
         [Test]
         public void A_raiders_talons_slow_its_prey_and_cost_the_party_tempo()
         {
-            var rake = Real.Abilities["talon_rake"];
-            float keep = rake.Trigger.Chance;
+            var db = FreshReal(); // written below: never the shared Real (GG-T527)
+            var rake = db.Abilities["talon_rake"];
             rake.Trigger.Chance = 1f;
-            try
-            {
-                var (s, _) = Battle(Real, Stage(("harpy01", 2, 5)), ("paladin", 2, 6), ("cleric", 5, 7));
-                var paladin = Hero(s, "paladin");
-                for (int i = 0; i < 12 && !paladin.HasBuff("slowed") && !s.IsOver; i++) Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
-                Assert.That(s.Units.Any(u => u.IsHero && u.HasBuff("slowed")), Is.True, "a landed rake Slows the hero it hits");
-                Assert.That(s.NetTempo, Is.LessThan(0), "a Slowed hero costs the party tempo, so every foe acts sooner");
-            }
-            finally { rake.Trigger.Chance = keep; }
+            var (s, _) = Battle(db, Stage(("harpy01", 2, 5)), ("paladin", 2, 6), ("cleric", 5, 7));
+            var paladin = Hero(s, "paladin");
+            for (int i = 0; i < 12 && !paladin.HasBuff("slowed") && !s.IsOver; i++) Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
+            Assert.That(s.Units.Any(u => u.IsHero && u.HasBuff("slowed")), Is.True, "a landed rake Slows the hero it hits");
+            Assert.That(s.NetTempo, Is.LessThan(0), "a Slowed hero costs the party tempo, so every foe acts sooner");
         }
 
         [Test]
@@ -73,19 +69,15 @@ namespace Convergence.Tests
         [Test]
         public void A_spotters_ranged_dart_can_silence_a_caster()
         {
-            var darts = Real.Abilities["jammer_darts"];
-            float keep = darts.Trigger.Chance;
+            var db = FreshReal(); // written below: never the shared Real (GG-T527)
+            var darts = db.Abilities["jammer_darts"];
             darts.Trigger.Chance = 1f;
-            try
-            {
-                var (s, _) = Battle(Real, Stage(("harpy03", 3, 3)), ("paladin", 0, 7), ("cleric", 3, 6));
-                var spotter = s.Units.Single(u => u.Def.Id == "harpy03");
-                Assert.That(spotter.IsRanged, Is.True);
-                Assert.That(spotter.Def.Targeting, Is.EqualTo(Targeting.Caster));
-                for (int i = 0; i < 12 && !s.Units.Any(u => u.IsHero && u.HasBuff("silenced")) && !s.IsOver; i++) Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
-                Assert.That(s.Units.Any(u => u.IsHero && u.HasBuff("silenced")), Is.True, "a landed dart jams a hero's casting");
-            }
-            finally { darts.Trigger.Chance = keep; }
+            var (s, _) = Battle(db, Stage(("harpy03", 3, 3)), ("paladin", 0, 7), ("cleric", 3, 6));
+            var spotter = s.Units.Single(u => u.Def.Id == "harpy03");
+            Assert.That(spotter.IsRanged, Is.True);
+            Assert.That(spotter.Def.Targeting, Is.EqualTo(Targeting.Caster));
+            for (int i = 0; i < 12 && !s.Units.Any(u => u.IsHero && u.HasBuff("silenced")) && !s.IsOver; i++) Turn(s, new ForfeitTurnForAbilityCurrencyCommand());
+            Assert.That(s.Units.Any(u => u.IsHero && u.HasBuff("silenced")), Is.True, "a landed dart jams a hero's casting");
         }
     }
 }

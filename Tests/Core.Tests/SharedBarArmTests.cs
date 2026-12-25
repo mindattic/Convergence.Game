@@ -15,6 +15,7 @@ namespace Convergence.Tests
     /// spending it does not end the turn, heroes have no cooldowns, and only pincers, kills, weak hits and Guard fill it.
     /// The Today arm is unchanged.
     /// </summary>
+    [NonParallelizable] // sets AbilityCostsWholeBar (process-wide): no other fixture may run while it does (GG-T3480)
     public class SharedBarArmTests
     {
         // GG-T3493: these pin the per-ability segment prices, which only apply with the whole-bar rule off

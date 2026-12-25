@@ -49,12 +49,11 @@ namespace Convergence.Tests
         [Test]
         public void The_verdict_reads_as_a_sentence_and_validation_rejects_an_unknown_status()
         {
-            var verdict = Real.Abilities["executioners_verdict"];
-            Assert.That(TriggerText.Describe(Real, verdict), Does.Contain("the foe has [Burning]"));
-            var keep = verdict.Trigger.Condition.OtherHasStatus;
+            var db = FreshReal(); // written below: never the shared Real (GG-T527)
+            var verdict = db.Abilities["executioners_verdict"];
+            Assert.That(TriggerText.Describe(db, verdict), Does.Contain("the foe has [Burning]"));
             verdict.Trigger.Condition.OtherHasStatus = "no_such_status";
-            try { Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains("executioners_verdict") && p.Contains("no_such_status")), Is.True); }
-            finally { verdict.Trigger.Condition.OtherHasStatus = keep; }
+            Assert.That(ContentLoader.Validate(db).Any(p => p.Contains("executioners_verdict") && p.Contains("no_such_status")), Is.True);
         }
 
         [Test]

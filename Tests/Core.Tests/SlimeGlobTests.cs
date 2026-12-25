@@ -12,6 +12,7 @@ namespace Convergence.Tests
     /// <summary>The slime's glob (GG-T894, BIBLE §14.23): slime02 lobs a glob (charge_slime_glob) onto a free tile
     /// within 3 near the party while fewer than 4 slimes stand; left alone for 8 seconds it hatches a slime01 a level below
     /// its slime, a hero who steps on it squishes it for a little mana charge, and fire burns it away.</summary>
+    [NonParallelizable] // sets AbilityCurrencyEnabled (process-wide): no other fixture may run while it does (GG-T3480)
     public class SlimeGlobTests
     {
         /// <summary>Mini content plus the real slimeglobs rule, the real lob and element table, a "slimer" foe (slime portrait,
@@ -189,7 +190,7 @@ namespace Convergence.Tests
             AssertInvariants(s);
         }
 
-        [Test, NonParallelizable] // turns the team bar off, which the rest of the suite plays with on
+        [Test] // turns the team bar off, which the rest of the suite plays with on
         public void With_the_life_rules_on_a_squish_heals_the_hero_who_squishes_it()
         {
             bool bar = BattleConfig.AbilityCurrencyEnabled;

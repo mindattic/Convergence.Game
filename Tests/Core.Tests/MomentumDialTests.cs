@@ -12,6 +12,7 @@ namespace Convergence.Tests
     /// it is open. Shipped, they change nothing; set, they move the Momentum arm only, never Today. Each test puts the
     /// fields back.
     /// </summary>
+    [NonParallelizable] // sets the Momentum dials (process-wide): no other fixture may run while it does (GG-T3480)
     public class MomentumDialTests
     {
         // GG-T3493: these pin the per-ability segment prices, which only apply with the whole-bar rule off.

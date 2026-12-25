@@ -8,6 +8,7 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
+    [NonParallelizable] // sets DiagonalSlipEnabled (process-wide): no other fixture may run while it does (GG-T3480)
     public class BoardRulesTests
     {
         [Test]

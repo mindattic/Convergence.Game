@@ -58,17 +58,13 @@ namespace Convergence.Tests
         [Test]
         public void Bloodscent_reads_as_a_sentence_and_validation_keeps_the_fraction_in_range()
         {
-            var scent = Real.Abilities["bloodscent"];
-            Assert.That(TriggerText.Describe(Real, scent), Does.Contain("the foe is below 50% HP"));
-            var keep = scent.Trigger.Condition.OtherHpBelow;
-            try
-            {
-                scent.Trigger.Condition.OtherHpBelow = 1.5f;
-                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains("bloodscent") && p.Contains("OtherHpBelow")), Is.True);
-                scent.Trigger.Condition.OtherHpBelow = -0.1f;
-                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains("bloodscent") && p.Contains("OtherHpBelow")), Is.True);
-            }
-            finally { scent.Trigger.Condition.OtherHpBelow = keep; }
+            var db = FreshReal(); // written below: never the shared Real (GG-T527)
+            var scent = db.Abilities["bloodscent"];
+            Assert.That(TriggerText.Describe(db, scent), Does.Contain("the foe is below 50% HP"));
+            scent.Trigger.Condition.OtherHpBelow = 1.5f;
+            Assert.That(ContentLoader.Validate(db).Any(p => p.Contains("bloodscent") && p.Contains("OtherHpBelow")), Is.True);
+            scent.Trigger.Condition.OtherHpBelow = -0.1f;
+            Assert.That(ContentLoader.Validate(db).Any(p => p.Contains("bloodscent") && p.Contains("OtherHpBelow")), Is.True);
         }
 
         [Test]

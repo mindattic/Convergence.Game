@@ -11,6 +11,7 @@ namespace Convergence.Tests
     /// never carry over, Rally's tempo, Focus's pincer bonus and countdown, a Regroup that can't swap keeps its charge, and
     /// the recorder writes an order the codec reads back. OrdersTests covers spending, refusal, Hold, the codec itself and
     /// validation.</summary>
+    [NonParallelizable] // sets OrderChargesPerWave (process-wide): no other fixture may run while it does (GG-T3480)
     public class OrderTests
     {
         private static ContentDb WithOrders()

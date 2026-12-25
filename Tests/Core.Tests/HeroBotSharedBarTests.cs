@@ -14,6 +14,7 @@ namespace Convergence.Tests
     /// the party turn (a strip that sets up the pincer), keeps Momentum for a heal when a hero is low, and plays a scripted
     /// stage with no refused command.
     /// </summary>
+    [NonParallelizable] // sets AbilityCostsWholeBar (process-wide): no other fixture may run while it does (GG-T3480)
     public class HeroBotSharedBarTests
     {
         // GG-T3493: these boards price abilities per segment, which only applies with the whole-bar rule off.

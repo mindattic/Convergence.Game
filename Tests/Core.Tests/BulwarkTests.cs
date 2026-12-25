@@ -11,6 +11,7 @@ namespace Convergence.Tests
 {
     /// <summary>The Bulwark (GG-T332, BIBLE §14.15): four Pale Concord power-armour soldiers. Their aether packs are portable
     /// Stills, so the Siphoner's charge drains orbs from the party's bank — the new <see cref="AbilityDef.DrainsAbilityCurrency100s"/>.</summary>
+    [NonParallelizable] // sets AbilityCurrencyEnabled (process-wide): no other fixture may run while it does (GG-T3480)
     public class BulwarkTests
     {
         private static readonly string[] Family = { "heavytrooper01", "heavytrooper02", "heavytrooper03", "heavytrooper04" };
@@ -61,7 +62,7 @@ namespace Convergence.Tests
             Assert.That(seen.OfType<AnnounceEvent>().Any(a => a.Id == "siphoned"), Is.True);
         }
 
-        [Test, NonParallelizable] // turns the team bar off, which the rest of the suite plays with on
+        [Test] // turns the team bar off, which the rest of the suite plays with on
         public void With_the_life_rules_on_the_siphon_draws_life_from_the_hero_into_the_foe()
         {
             bool bar = BattleConfig.AbilityCurrencyEnabled;
@@ -137,18 +138,15 @@ namespace Convergence.Tests
         [Test]
         public void Validation_keeps_the_siphon_on_enemy_charges_and_in_range()
         {
-            var siphon = Real.Abilities["charge_aether_siphon"];
-            var cleave = Real.Abilities.Values.First(a => a.Kind == AbilityKind.Skill && !a.Id.StartsWith("charge_"));
+            var db = FreshReal(); // written below: never the shared Real (GG-T527)
+            var siphon = db.Abilities["charge_aether_siphon"];
+            var cleave = db.Abilities.Values.First(a => a.Kind == AbilityKind.Skill && !a.Id.StartsWith("charge_"));
             int keep = siphon.DrainsAbilityCurrency100s;
-            try
-            {
-                siphon.DrainsAbilityCurrency100s = AbilityDef.MaxDrainsAbilityCurrency100s + 1;
-                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains("charge_aether_siphon") && p.Contains("DrainsAbilityCurrency100s")), Is.True);
-                siphon.DrainsAbilityCurrency100s = keep;
-                cleave.DrainsAbilityCurrency100s = 1;
-                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains(cleave.Id) && p.Contains("DrainsAbilityCurrency100s")), Is.True, "a hero skill can't siphon");
-            }
-            finally { siphon.DrainsAbilityCurrency100s = keep; cleave.DrainsAbilityCurrency100s = 0; }
+            siphon.DrainsAbilityCurrency100s = AbilityDef.MaxDrainsAbilityCurrency100s + 1;
+            Assert.That(ContentLoader.Validate(db).Any(p => p.Contains("charge_aether_siphon") && p.Contains("DrainsAbilityCurrency100s")), Is.True);
+            siphon.DrainsAbilityCurrency100s = keep;
+            cleave.DrainsAbilityCurrency100s = 1;
+            Assert.That(ContentLoader.Validate(db).Any(p => p.Contains(cleave.Id) && p.Contains("DrainsAbilityCurrency100s")), Is.True, "a hero skill can't siphon");
             Assert.That(AbilitySources.IsHeroUsable(siphon), Is.False, "charges are never learnable");
         }
 

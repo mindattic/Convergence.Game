@@ -14,6 +14,7 @@ namespace Convergence.Tests
     /// usable only on a full bar and a cast empties it. Items keep their own price, a SpendsTurn action stays free, and Today
     /// is unchanged. Abilities are forced on here (GG-T3490 ships them off) so the rule is checked as GG-T3524 will play it.
     /// </summary>
+    [NonParallelizable] // sets AbilityCostsWholeBar and the bar dials (process-wide): no other fixture may run while it does (GG-T3480)
     public class WholeBarCastTests
     {
         private bool wholeBar;

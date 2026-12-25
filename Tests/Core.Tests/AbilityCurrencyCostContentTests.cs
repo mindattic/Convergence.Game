@@ -58,22 +58,15 @@ namespace Convergence.Tests
         [Test]
         public void Validation_is_clean_and_catches_a_bad_price()
         {
-            Assert.That(ContentLoader.Validate(Real).Where(p => p.Contains("GG-T3341")), Is.Empty);
-            var bash = Real.Ability("shield_bash");
-            var enrage = Real.Ability("enrage");
-            try
-            {
-                bash.AbilityCurrencyCost = BattleConfig.MaxAbilityCurrencyCost + 1; // 0 is allowed: it is the unset default and prices 1
-                enrage.AbilityCurrencyCost = 1;
-                var problems = ContentLoader.Validate(Real).Where(p => p.Contains("GG-T3341")).ToList();
-                Assert.That(problems.Any(p => p.Contains("shield_bash")), Is.True);
-                Assert.That(problems.Any(p => p.Contains("enrage")), Is.True);
-            }
-            finally
-            {
-                bash.AbilityCurrencyCost = 1;
-                enrage.AbilityCurrencyCost = 0;
-            }
+            var db = FreshReal(); // written below: never the shared Real (GG-T527)
+            Assert.That(ContentLoader.Validate(db).Where(p => p.Contains("GG-T3341")), Is.Empty);
+            var bash = db.Ability("shield_bash");
+            var enrage = db.Ability("enrage");
+            bash.AbilityCurrencyCost = BattleConfig.MaxAbilityCurrencyCost + 1; // 0 is allowed: it is the unset default and prices 1
+            enrage.AbilityCurrencyCost = 1;
+            var problems = ContentLoader.Validate(db).Where(p => p.Contains("GG-T3341")).ToList();
+            Assert.That(problems.Any(p => p.Contains("shield_bash")), Is.True);
+            Assert.That(problems.Any(p => p.Contains("enrage")), Is.True);
         }
 
         [Test]

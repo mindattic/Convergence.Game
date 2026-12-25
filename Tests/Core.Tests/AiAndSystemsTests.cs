@@ -10,6 +10,7 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
+    [NonParallelizable] // sets ArmoredDamageShare (process-wide): no other fixture may run while it does (GG-T3480)
     public class AiAndSystemsTests
     {
         private static Unit Enemy(BattleState s, string cls) => s.Units.First(u => u.Def.Id == cls && u.Alive);
