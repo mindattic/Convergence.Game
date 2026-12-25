@@ -233,6 +233,9 @@ namespace Convergence.Core.Content
         public int Radius;
         public TargetMode Mode = TargetMode.PickActor;
         public TargetFilter Filter = TargetFilter.EnemyOnly;
+        /// <summary>GG-T3382: the id of the <see cref="TargetPattern"/> (patterns.json) this ability aims with. Null: none yet;
+        /// until the abilities move over (GG-T3383), Shape, Radius, Mode, Filter, MaxRange and MaxPicks decide.</summary>
+        public string Pattern;
         public ProjectileMotion Motion = ProjectileMotion.None;
         public DamageType DamageType = DamageType.Arcane;
         public int BaseDamage;

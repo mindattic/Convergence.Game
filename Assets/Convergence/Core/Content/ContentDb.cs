@@ -8,6 +8,8 @@ namespace Convergence.Core.Content
     {
         public readonly Dictionary<string, ClassDef> Classes = new Dictionary<string, ClassDef>(StringComparer.OrdinalIgnoreCase);
         public readonly Dictionary<string, AbilityDef> Abilities = new Dictionary<string, AbilityDef>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>patterns.json (GG-T3382): the targeting patterns abilities name (<see cref="AbilityDef.Pattern"/>).</summary>
+        public readonly Dictionary<string, TargetPattern> Patterns = new Dictionary<string, TargetPattern>(StringComparer.OrdinalIgnoreCase);
         public readonly Dictionary<string, BuffDef> Buffs = new Dictionary<string, BuffDef>(StringComparer.OrdinalIgnoreCase);
         public readonly Dictionary<string, ItemDef> Items = new Dictionary<string, ItemDef>(StringComparer.OrdinalIgnoreCase);
         public readonly Dictionary<string, RecipeDef> Recipes = new Dictionary<string, RecipeDef>(StringComparer.OrdinalIgnoreCase);
@@ -186,6 +188,7 @@ namespace Convergence.Core.Content
         public RecipeDef Recipe(string id) => Get(Recipes, id, "recipe");
 
         public AbilityDef TryAbility(string id) => id != null && Abilities.TryGetValue(id, out var a) ? a : null;
+        public TargetPattern TryPattern(string id) => id != null && Patterns.TryGetValue(id, out var t) ? t : null;
         public ItemDef TryItem(string id) => id != null && Items.TryGetValue(id, out var a) ? a : null;
         public string ItemName(string id) => TryItem(id)?.Name ?? id;
         public BuffDef TryBuff(string id) => id != null && Buffs.TryGetValue(id, out var a) ? a : null;

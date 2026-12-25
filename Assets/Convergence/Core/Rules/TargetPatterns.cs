@@ -1,0 +1,152 @@
+using System;
+using System.Collections.Generic;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+
+namespace Convergence.Core.Rules
+{
+    /// <summary>Resolves a <see cref="TargetPattern"/> on a board (GG-T3382, BIBLE §5.5): which anchors can be picked and which
+    /// tiles a pick covers. Pure: reads the state, changes nothing, and the same input gives the same list in the same order.
+    /// Rules of one ability (a tame, a vault, a trap its element clears) are not a pattern's business.</summary>
+    public static class TargetPatterns
+    {
+        /// <summary>The pickable anchor tiles, row by row. A Unit anchor lists every tile of a legal unit's footprint. A Caster
+        /// or None anchor has nothing to pick and gives the caster's own tile, so a caller always has one to pass to
+        /// <see cref="Affected"/>. A wall tile can be picked unless the filter is EmptyOnly.</summary>
+        public static List<Coord> Anchors(BattleState s, Unit caster, TargetPattern pattern)
+        {
+            var list = new List<Coord>();
+            if (pattern.Anchor == PatternAnchor.Caster || pattern.Anchor == PatternAnchor.None)
+            {
+                list.Add(caster.Pos);
+                return list;
+            }
+            foreach (var c in Board())
+                if (InReach(s, caster, pattern, c) && Accepts(s, caster, pattern, c)) list.Add(c);
+            return list;
+        }
+
+        /// <summary>The tiles the pattern covers when set down on <paramref name="anchor"/>, clipped to the board: row by row,
+        /// except a LineToEdge, which runs outward from the caster. Walls are covered like any tile; only a LineToEdge stops at
+        /// them. The filter is not applied, so a preview can draw an anchor that catches nobody. Empty for an anchor off the
+        /// board, or a Direction or AdjacentSide anchor that is not beside the caster (on the axis the shape needs).</summary>
+        public static List<Coord> Affected(BattleState s, Unit caster, TargetPattern pattern, Coord anchor)
+        {
+            var list = new List<Coord>();
+            if (pattern.Shape == PatternShape.AllEnemies || pattern.Shape == PatternShape.AllAllies)
+            {
+                var team = pattern.Shape == PatternShape.AllAllies ? caster.Team : caster.Team.Opposite();
+                foreach (var c in Board())
+                {
+                    var u = s.UnitAt(c);
+                    if (u != null && u.Team == team && TargetResolver.Passes(pattern.Filter, caster, u)) list.Add(c);
+                }
+                return list;
+            }
+            if (!BattleState.InBounds(anchor)) return list;
+            Coord? dir = null;
+            if (IsBeside(pattern.Anchor))
+            {
+                dir = DirectionOf(caster, pattern.Shape, anchor);
+                if (dir == null) return list;
+            }
+            if (pattern.Shape == PatternShape.LineToEdge)
+            {
+                if (dir == null) return list;
+                for (var c = anchor; s.Walkable(c); c += dir.Value) list.Add(c);
+                return list;
+            }
+            foreach (var c in Board())
+                if (Covers(pattern, caster.Pos, anchor, c)) list.Add(c);
+            return list;
+        }
+
+        /// <summary>Can <paramref name="shape"/> be set down on <paramref name="anchor"/>? The validator refuses the rest.</summary>
+        public static bool Supports(PatternShape shape, PatternAnchor anchor)
+        {
+            switch (shape)
+            {
+                case PatternShape.AllEnemies:
+                case PatternShape.AllAllies: return anchor == PatternAnchor.None;
+                case PatternShape.AdjacentRow:
+                case PatternShape.AdjacentColumn:
+                case PatternShape.LineToEdge: return anchor == PatternAnchor.Direction;
+                case PatternShape.Wall: return anchor == PatternAnchor.Tile || anchor == PatternAnchor.Unit || anchor == PatternAnchor.Direction;
+                case PatternShape.Single: return anchor != PatternAnchor.None;
+                default: return anchor != PatternAnchor.None && anchor != PatternAnchor.AdjacentSide;
+            }
+        }
+
+        /// <summary>Does <paramref name="shape"/> read <see cref="TargetPattern.Size"/>?</summary>
+        public static bool IsSized(PatternShape shape) =>
+            shape == PatternShape.Square || shape == PatternShape.Diamond || shape == PatternShape.Cross
+            || shape == PatternShape.Ring || shape == PatternShape.Wall;
+
+        private static bool IsBeside(PatternAnchor a) => a == PatternAnchor.Direction || a == PatternAnchor.AdjacentSide;
+
+        /// <summary>Every board tile, row by row.</summary>
+        private static IEnumerable<Coord> Board()
+        {
+            for (int y = 0; y < BattleConfig.Rows; y++)
+                for (int x = 0; x < BattleConfig.Cols; x++)
+                    yield return new Coord(x, y);
+        }
+
+        private static bool InReach(BattleState s, Unit caster, TargetPattern pattern, Coord c)
+        {
+            if (IsBeside(pattern.Anchor)) return DirectionOf(caster, pattern.Shape, c) != null;
+            if (pattern.Range <= 0) return true;
+            if (pattern.Anchor != PatternAnchor.Unit) return caster.DistanceTo(c) <= pattern.Range;
+            var u = s.UnitAt(c);
+            return u != null && caster.DistanceTo(u) <= pattern.Range;
+        }
+
+        private static bool Accepts(BattleState s, Unit caster, TargetPattern pattern, Coord c)
+        {
+            var u = s.UnitAt(c);
+            if (pattern.Anchor == PatternAnchor.Unit) return u != null && TargetResolver.Passes(pattern.Filter, caster, u);
+            if (pattern.Filter == TargetFilter.Any) return true;
+            if (pattern.Filter == TargetFilter.EmptyOnly) return u == null && s.TrapAt(c) == null && s.Walkable(c);
+            foreach (var t in Affected(s, caster, pattern, c))
+            {
+                var hit = s.UnitAt(t);
+                if (hit != null && TargetResolver.Passes(pattern.Filter, caster, hit)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>The step from the caster to <paramref name="anchor"/> when it is one of its four neighbour tiles
+        /// (<see cref="TargetResolver.DirectionTile"/>) on an axis the shape allows; else null.</summary>
+        private static Coord? DirectionOf(Unit caster, PatternShape shape, Coord anchor)
+        {
+            foreach (var d in Coord.Cardinals)
+            {
+                if (shape == PatternShape.AdjacentRow && d.Y == 0) continue;
+                if (shape == PatternShape.AdjacentColumn && d.X == 0) continue;
+                if (TargetResolver.DirectionTile(caster, d) == anchor) return d;
+            }
+            return null;
+        }
+
+        private static bool Covers(TargetPattern pattern, Coord from, Coord anchor, Coord c)
+        {
+            int dx = Math.Abs(c.X - anchor.X), dy = Math.Abs(c.Y - anchor.Y), size = pattern.Size;
+            switch (pattern.Shape)
+            {
+                case PatternShape.Single: return dx == 0 && dy == 0;
+                case PatternShape.Square: return Math.Max(dx, dy) <= size;
+                case PatternShape.Diamond: return dx + dy <= size;
+                case PatternShape.Cross: return (dx == 0 && dy <= size) || (dy == 0 && dx <= size);
+                case PatternShape.Plus: return dx == 0 || dy == 0;
+                case PatternShape.Row:
+                case PatternShape.AdjacentRow: return dy == 0;
+                case PatternShape.Column:
+                case PatternShape.AdjacentColumn: return dx == 0;
+                case PatternShape.Ring: return Math.Max(dx, dy) == size;
+                case PatternShape.Wall: // across the line from the caster: a column when that line runs mostly sideways
+                    return Math.Abs(anchor.X - from.X) > Math.Abs(anchor.Y - from.Y) ? dx == 0 && dy <= size : dy == 0 && dx <= size;
+                default: return false;
+            }
+        }
+    }
+}

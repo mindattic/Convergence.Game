@@ -38,6 +38,7 @@ namespace Convergence.Core.Content
             foreach (var kv in CutClasses) // GG-T1037: a class row's own CutInto wins
                 if (db.Classes.TryGetValue(kv.Key, out var cut) && !cut.IsCut) cut.CutInto = kv.Value;
             AddAll(db.Abilities, ReadList<AbilityDef>(readText, "abilities"), c => c.Id);
+            AddAll(db.Patterns, ReadList<TargetPattern>(readText, "patterns"), c => c.Id); // GG-T3382
             AddAll(db.Buffs, ReadList<BuffDef>(readText, "buffs"), c => c.Id);
             AddAll(db.Items, ReadList<ItemDef>(readText, "items"), c => c.Id);
             AddAll(db.Recipes, ReadList<RecipeDef>(readText, "recipes"), c => c.Id);
@@ -190,6 +191,7 @@ namespace Convergence.Core.Content
             p.AddRange(db.LoadProblems);
             ClassValidator.Validate(db, portraitExists, p);
             AbilityValidator.Validate(db, p);
+            PatternValidator.Validate(db, p); // GG-T3382
             BuffValidator.Validate(db, p);
             ItemValidator.Validate(db, p);
             StageValidator.Validate(db, p);

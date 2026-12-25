@@ -46,7 +46,7 @@ MIN_CONTENT_ID = 4  # shorter ids ("hp", "red") are too often plain engine words
 # Mechanic vocabularies: ids the engine's rules are keyed on (statuses, orders, families, breeds, enchants, region
 # rules, pickups, traps). Naming one is the engine implementing its own mechanic, not naming a title's content.
 MECHANIC_FILES = {"buffs.json", "glossary.json", "orders.json", "families.json", "breeds.json", "enchants.json",
-                  "armorenchants.json", "regionrules.json", "pickups.json", "traps.json"}
+                  "armorenchants.json", "regionrules.json", "pickups.json", "traps.json", "patterns.json"}
 # A plain one-word id ("gold", "small", "heal") is counted only from these files, whose ids are proper names; from any
 # other file it collides with ordinary engine words far more often than it names content.
 NAMED_FILES = {"classes.json", "settlements.json", "stages.json", "bounties.json", "quests.json", "armorsets.json",

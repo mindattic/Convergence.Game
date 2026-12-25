@@ -2041,6 +2041,32 @@ tap slot ──▶ GetSlotStatus ≠ Ready ─▶ banner reason (no state change
 
 Invariant: while the event player is busy (`BattleScreen.Busy`) no command can be committed (`CanCommand`), so two uses can never overlap. A 20 s playback watchdog resyncs the view if an animation ever stalls.
 
+### 5.5 Targeting patterns
+
+*Added 2026-12-24, GG-T3382.* The catalogue that replaces the enums above. No ability names a pattern yet, so nothing plays differently; GG-T3383 moves the abilities over and deletes `TargetShape` and `TargetMode`.
+
+`Resources/Content/patterns.json` lists `TargetPattern { Id, Anchor, Shape, Size, Range, Filter, Picks }`; an ability names one by id (`AbilityDef.Pattern`).
+
+| Anchor | What is picked | Shapes it takes |
+|---|---|---|
+| None | nothing | AllEnemies, AllAllies |
+| Caster | nothing; the caster's tile | Single, Square, Diamond, Cross, Ring, Plus, Row, Column |
+| Tile, Unit | a tile, or a unit, within `Range` (0 = anywhere) | the Caster ones and Wall |
+| Direction | one of the 4 tiles beside the caster | the Tile ones, AdjacentRow (up or down), AdjacentColumn (left or right), LineToEdge |
+| AdjacentSide | one of the same 4 tiles, as a side to face | Single |
+
+The shapes shared with §5.1 cover the same tiles, with `Size` for the radius. New ones:
+- **Ring(r)**: Chebyshev distance of exactly r, the rim of a Square.
+- **AdjacentRow / AdjacentColumn**: the whole row or column beside the caster.
+- **LineToEdge**: from the tile beside the caster to the board edge. It stops before a wall or other blocking tile and runs through units.
+
+`TargetPatterns.Anchors(state, caster, pattern)` gives the tiles that can be picked and `Affected(state, caster, pattern, anchor)` the tiles a pick covers; both only read the state.
+- With EnemyOnly or AllyOnly, a picked tile must catch such a unit.
+- With EmptyOnly, the picked tile must have no unit, trap or wall.
+- With Any, every tile in reach can be picked.
+
+`Picks` above 1 (up to 6) needs a Unit anchor and a Single shape. `ContentLoader.Validate` rejects an anchor its shape can't take, a number out of range or unused, and an unknown pattern id. *(Tests: `TargetPatternTests`, one drawn board per catalogue entry.)*
+
 ---
 
 ## 6. The Spell Dispatcher
