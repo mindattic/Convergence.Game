@@ -384,7 +384,10 @@ namespace Convergence.App
         {
             string Say(System.Func<string, string> line) => HeroNames.Say(HeroNames.Own(h), c.ClassName(h.ClassId), line);
             string id = h.ClassId;
+            // GG-T3819: the potion is on the Items page under Abilities, so being there finishes the steps to it.
+            bool OnItems() => GameApp.I.Router.Current is BarItemsPage p && p.HeroId == id;
             bool OnAbilities() => OnPage(id, "abilities");
+            bool There() => OnItems() || OnAbilities();
             return new CoachLesson
             {
                 Id = PotionLesson, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/potion/title"),
@@ -392,12 +395,12 @@ namespace Convergence.App
                 Image = "Tutorial/" + PotionLesson,
                 Steps = new List<CoachStep>
                 {
-                    ToHeroes(id, OnAbilities),
-                    ToHero(id, OnAbilities, Say(hero => UiText.Get("coach/tap-the", ("name", hero)))),
-                    new CoachStep { Caption = UiText.Get("camp-coach/tap-abilities"), Element = () => CampTipOverlay.Find("tab-abilities"), Done = OnAbilities },
-                    new CoachStep { Caption = UiText.Get("camp-coach/tap-slot", ("n", barSlot + 1)), Element = () => OnAbilities() ? CampTipOverlay.Find("bar-slot-" + barSlot) : null },
-                    new CoachStep { Caption = UiText.Get("camp-coach/tap-items"), Element = () => OnAbilities() ? CampTipOverlay.Find("tab-items") : null },
-                    new CoachStep { Caption = UiText.Get("camp-coach/potion/tap-potion"), Element = () => OnAbilities() ? CampTipOverlay.Find("item-" + PotionId) : null,
+                    ToHeroes(id, There),
+                    ToHero(id, There, Say(hero => UiText.Get("coach/tap-the", ("name", hero)))),
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-abilities"), Element = () => CampTipOverlay.Find("tab-abilities"), Done = There },
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-slot", ("n", barSlot + 1)), Element = () => OnAbilities() ? CampTipOverlay.Find("bar-slot-" + barSlot) : null, Also = OnItems },
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-items"), Element = () => OnAbilities() ? CampTipOverlay.Find("tab-items") : null, Done = OnItems },
+                    new CoachStep { Caption = UiText.Get("camp-coach/potion/tap-potion"), Element = () => CampTipOverlay.Find(OnItems() ? "item-" + PotionId : "tab-items"), // back on Abilities, the way in again
                         Done = () => h.Bar.Contains("item:" + PotionId) },
                 },
             };

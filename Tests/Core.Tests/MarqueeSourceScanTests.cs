@@ -58,7 +58,7 @@ namespace Convergence.Tests
             ("RegionTravelScreen.Dots.cs", "UiText.Get(\"travel/cant-make-out\")", "a travel dot's about paragraph"),
             ("BattleScreen.AbilitySheet.cs", "UiText.Get(\"abilities/gear-tip\"", "the gear-granted ability's tap-tip sentence"),
             ("BattleScreen.AbilitySheet.cs", "UiText.Get(\"abilities/price-tip\")", "the price preview's tap-tip sentence (GG-T3433)"),
-            ("AbilitiesTab.Tree.cs", "UiText.Get(\"abilities/gear-tip\"", "the gear-granted ability's tap-tip sentence"),
+            ("ArrangePage.cs", "UiText.Get(\"abilities/gear-tip\"", "the gear-granted ability's tap-tip sentence"),
             // App/UI
             ("Coach.cs", "captionText.style.whiteSpace", "the coach caption"),
             ("GlossaryText.cs", "plain.style.whiteSpace", "GlossaryText with no terms is a plain sentence"),

@@ -27942,12 +27942,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6a7942fa6d50401894a29449977c496c4d7143142169e05f843fda5fd41feb92",
+      "hash": "sha256:c13fea77565a730e1620208b0df2396c4770b7635c1b1ea42d0007464de78e33",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Arrange sheet",
-        "context": "Abilities tab button"
+        "short": "Arrange",
+        "context": "Abilities page row and page name: arranges the battle Abilities sheet"
       }
     },
     "ui:abilities/bar": {
@@ -27970,12 +27970,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1e57448937404eac09e31e24c0011c2b652cbd45c91a578063395c8594235907",
+      "hash": "sha256:a78be3b2d7d3f72422e4f92fdadc3f326adb0936b399d54dac1dae121373bcfa",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Pick a slot, then choose what goes in it — or move it along the bar.",
-        "context": "Abilities tab hint"
+        "short": "Pick a slot, then fill it from Known or Items. Or move it along the bar.",
+        "context": "Abilities page hint under the battle bar"
       }
     },
     "ui:abilities/cast-secs": {
@@ -34872,12 +34872,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:475ebde9c5258d826bd4885ad6209c367b0b514fcb2e823c1f0e41ee7aba4943",
+      "hash": "sha256:21d3e2e266416932ea9dd9ff0add6f7788ab916d7bea139e7d333f1323bae0fd",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Tap Abilities.",
-        "context": "camp coach caption on the Abilities tab"
+        "context": "camp coach caption on the hero page's Abilities row"
       }
     },
     "ui:camp-coach/tap-buy": {
@@ -34928,12 +34928,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ddb4c236280c02c7865c615211de8681d9092799057e102e207f1af5c81b75db",
+      "hash": "sha256:92c3a58057a60b1ba414b815a256654377c4f4e286df4dfb4ff58b6711439257",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Tap Items.",
-        "context": "camp coach caption on the Items tab"
+        "context": "camp coach caption on the Abilities page's Items row"
       }
     },
     "ui:camp-coach/tap-learn": {

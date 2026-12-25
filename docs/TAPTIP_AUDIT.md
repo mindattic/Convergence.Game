@@ -187,7 +187,7 @@ every other header) tips its balances: the Tickets chip `summon_ticket` on a tap
 | Screens/HeroScreen.cs | 3 | 2 | 1 | badge 2 (tipped, GG-T2788), icon-line 1 |
 | Screens/ShopHubScreen.cs | 3 | 0 | 3 | chip 3 |
 | Screens/Camp/AetheristScreen.cs | 2 | 0 | 2 | chip 2 (shard wallet) |
-| Screens/Heroes/AbilitiesTab.Tree.cs | 2 | 0 | 2 | chip 2 |
+| Screens/Heroes/ArrangePage.cs | 2 | 0 | 2 | chip 2 |
 | Screens/Heroes/BondsUi.cs | 2 | 0 | 2 | gauge 1, pip 1 |
 | Screens/Heroes/EquipItemPage.cs | 2 | 0 | 2 | icon-line 2 |
 | Screens/SkillHexTab.cs | 2 | 0 | 2 | icon-line 2 |

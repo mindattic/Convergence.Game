@@ -45,13 +45,13 @@ namespace Convergence.App
 
         private readonly HeroTab page;
 
-        protected HeroScreen(int tab, string heroId = null, int abilitiesSubTab = -1)
+        protected HeroScreen(int tab, string heroId = null, bool guide = false)
         {
             HeroId = heroId;
             switch (tab)
             {
                 case EquipTabIndex: page = new EquipTab(); break;
-                case AbilitiesTabIndex: page = new AbilitiesTab(abilitiesSubTab); break;
+                case AbilitiesTabIndex: page = new AbilitiesTab(guide); break;
                 case PartyTabIndex: page = new PartyTab(); break;
                 default: page = new StatusTab(); break;
             }
@@ -128,11 +128,11 @@ namespace Convergence.App
         public EquipScreen(string heroId) : base(EquipTabIndex, heroId) { }
     }
 
-    /// <summary>Opens the <see cref="HeroScreen"/> on Abilities (`-start abilities`; onboarding step 7 opens it on Learn).</summary>
+    /// <summary>Opens the <see cref="HeroScreen"/> on Abilities (`-start abilities`).</summary>
     public sealed class AbilitiesScreen : HeroScreen
     {
-        /// <param name="subTab">Its first sub-tab; unset, it opens on the hero the guided first skill is for, if one waits.</param>
-        public AbilitiesScreen(string heroId, int subTab = -1) : base(AbilitiesTabIndex, heroId, subTab) { }
+        /// <param name="guide">True: it opens on the hero the guided first skill is for, if one waits. False: on this hero, whatever waits.</param>
+        public AbilitiesScreen(string heroId, bool guide = true) : base(AbilitiesTabIndex, heroId, guide) { }
     }
 
     /// <summary>Opens the <see cref="HeroScreen"/> on Party (the Crucible's "Change team", `-start party`).</summary>

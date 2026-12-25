@@ -12,7 +12,7 @@ namespace Convergence.App.Automation
     {
         public static readonly string[] All =
         {
-            "title", "hub", "stages", "items", "heroes", "hero", "status", "equip", "equip-slot", "equip-item", "abilities", "party", "shop", "merchant", "smith", "blacksmith",
+            "title", "hub", "stages", "items", "heroes", "hero", "status", "equip", "equip-slot", "equip-item", "abilities", "ability-known", "ability-items", "ability-passives", "ability-locked", "ability-arrange", "party", "shop", "merchant", "smith", "blacksmith",
             "alchemy", "alchemist", "manasmith", "aetherist", "enchant", "enchantress", "talk", "summon", "caravan", "bounties", "crucible", "bestiary", "settings", "windows", "credits", "newgame", "load",
             "profiles", "newprofile", "createprofile", "splash", "diamonds", "mercenaries", "summon-history", "quests", "about", "components", "drill-picker",
             "codex",
@@ -48,6 +48,11 @@ namespace Convergence.App.Automation
                 case "equip-slot": screen = new EquipSlotPage(hero, Convergence.Meta.Equipment.AllSlots[0]); break; // GG-T3818
                 case "equip-item": screen = PreviewPiece(app, hero); break; // unknown while the bag has nothing to put on
                 case "abilities": screen = new AbilitiesScreen(hero); break;
+                case "ability-known": screen = new KnownPage(hero, 0); break; // GG-T3819: the pages under Abilities, for the first bar slot
+                case "ability-items": screen = new BarItemsPage(hero, 0); break;
+                case "ability-passives": screen = new PassivesPage(hero); break;
+                case "ability-locked": screen = new LockedPage(hero); break;
+                case "ability-arrange": screen = new ArrangePage(hero); break;
                 case "party": screen = new PartyScreen(); break;
                 case "shop": screen = new ShopScreen(); break;
                 case "merchant": screen = new MerchantPage(); break; // GG-T2223

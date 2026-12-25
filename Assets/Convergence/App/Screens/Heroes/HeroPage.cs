@@ -33,7 +33,7 @@ namespace Convergence.App
                 UiText.Get("hero/page/worn", ("n", slots.Count(x => Equipment.Equipped(h, x) != null)), ("max", slots.Count)), () => new EquipScreen(id));
             int open = Math.Min(Progression.UnlockedSlots(S), Progression.MaxBarSlots);
             Row(rows, "tab-abilities", RowKind.Ability, UiText.Get("hero/page/abilities"),
-                UiText.Get("hero/page/bar", ("n", h.Bar.Take(open).Count(x => x != null)), ("max", open)), () => new AbilitiesScreen(id, 0));
+                UiText.Get("hero/page/bar", ("n", h.Bar.Take(open).Count(x => x != null)), ("max", open)), () => new AbilitiesScreen(id, guide: false));
             Row(rows, "tab-status", RowKind.Hero, UiText.Get("hero/page/status"),
                 UiText.Get("hero/next-xp", ("n", XpLeft(h))), () => new StatusScreen(id));
             bool active = S.Party.Contains(id);

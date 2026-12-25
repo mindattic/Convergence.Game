@@ -2482,6 +2482,14 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 - **Now:** it also erases every other file the game writes (`Meta/Save/GameDataErase`: error log, battle records, telemetry, walkthrough notes, screenshots, Windows crash reports and previous log) and the PlayerPrefs. Unity holds the current `Player.log` open, so that one is erased at the next start. Purchase and refund words and the dollar rate show only while `Monetized` is on; cloud copies are named only when a cloud is signed in. The crash-report switch is hidden until `CrashReporter.CanShare`; its saved setting stays.
 - **Why:** the shipping games sell nothing and have no cloud save on Android or Windows, and the privacy policy must be true.
 
+## 2026-12-25: Abilities is the bar and a page per list (GG-T2831, GG-T3819)
+
+- **Was:** one page held the battle bar and four sub-tabs (Known, Items, Passives, Locked), with the Abilities sheet arranger in a sheet over it.
+- **Now:** Abilities has the bar, then rows Known, Items, Passives, Locked and Arrange, each opening its own page. The rules are the same.
+- **Filling a slot:** pick a slot, open Known or Items (each says which slot it fills), pick. The player is back on Abilities with the bar as it is now.
+- **The guided first skill** still heads Abilities. In the opening's Learn step the rows are left out, so the lesson can't be walked away from.
+- **The potion lesson** goes Heroes, the hero, Abilities, the slot, Items, the potion.
+
 ## 2026-12-25: Equipment is a page per step (GG-T2831, GG-T3818)
 
 - **Was:** one page held the slot tiles, Auto-equip, the stat compare and the bag. The first tap on a piece previewed it and a second put it on.

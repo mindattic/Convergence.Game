@@ -9,14 +9,19 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     /// <summary>
-    /// The per-hero Abilities tree editor (GG-T1917, GG-T2159): this hero's battle Abilities sheet, out of battle, in a sheet.
+    /// Heroes, a hero, Abilities, Arrange (GG-T1917, GG-T2159; a page since GG-T3819): this hero's battle Abilities sheet, out of battle.
     /// Pick a folder or a move (pressed in), then move it up or down, file the move in a folder, pin it, or rename, make and
     /// remove folders. Every change starts from a capture of the arranged tree (<see cref="ActionLayout.Capture"/>) and is
     /// saved on the hero (<see cref="HeroSave.Actions"/>) at once.
     /// </summary>
-    internal sealed partial class AbilitiesTab
+    public sealed class ArrangePage : AbilityPage
     {
-        private VisualElement treeSheet;
+        public ArrangePage(string heroId) : base(heroId) { }
+
+        public override string Id => "ability-arrange";
+        protected override string PageName => UiText.Get("abilities/arrange");
+
+        private ScrollView list;
         private int treeTab;
         /// <summary>The picked move's key, or the picked folder's name when <see cref="pickedFolder"/>; null when nothing is.</summary>
         private string picked;
@@ -27,23 +32,6 @@ namespace Convergence.App
         private List<ActionNode> Tree(HeroSave h) =>
             ActionTree.Arrange(ActionTree.MovesOf(C, C.TryClass(h.ClassId), h.Bar, Progression.UnlockedSlots(S), Equipment.Granted(C, h)), h.Actions, keepEmpty: true);
 
-        private void OpenTree()
-        {
-            CloseTree(false);
-            treeTab = 0;
-            picked = target = null;
-            VisualElement s = null;
-            s = treeSheet = Ui.Sheet("abtree-sheet", () => { if (treeSheet == s) treeSheet = null; }, full: true);
-            RenderTree();
-        }
-
-        private void CloseTree(bool animate)
-        {
-            var s = treeSheet;
-            treeSheet = null;
-            if (s != null) Ui.CloseSheet(s, animate);
-        }
-
         private void EditTree(Action<ActionLayout> edit)
         {
             var h = Hero;
@@ -52,36 +40,21 @@ namespace Convergence.App
             h.Actions = l;
             App.Persist();
             App.Audio.Sfx("ui.select");
-            RenderTree();
+            Refresh();
         }
 
-        private void RenderTree()
+        protected override void BuildPage(HeroSave h, VisualElement body)
         {
-            var sh = treeSheet;
-            var h = Hero;
-            if (sh == null || sh.parent?.parent == null || h == null) { CloseTree(false); return; }
-            float scroll = sh.Q<ScrollView>("abtree-list")?.scrollOffset.y ?? 0f;
-            sh.Clear();
+            float scroll = list?.scrollOffset.y ?? 0f;
             var tree = Tree(h);
             var pins = h.Actions?.Pins ?? new List<string>();
-
-            var head = Ui.El("row", sh);
-            head.name = "abtree-header";
-            head.style.alignItems = Align.Center;
-            head.style.marginBottom = Space.S8;
-            Ui.Margin(Ui.Thumb(h.ClassId, head, Size.Avatar), right: Space.S16);
-            var who = Ui.El("col grow", head);
-            who.style.flexShrink = 1;
-            who.style.minWidth = 0;
-            Ui.Name(HeroNames.Short(C, S, h.ClassId), who);
-            Ui.Caption(UiText.Get("abtree/caption"), who, "dim").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
-            Ui.IconButton(RowKind.Close, () => CloseTree(true), head).name = "abtree-close";
-
-            Ui.Tabs(ActionTree.Tabs, treeTab, i => { treeTab = i; picked = target = null; RenderTree(); }, sh).name = "abtree-tabs";
+            var sh = Ui.Panel(body, fill: true, name: "abtree-page");
+            Ui.Caption(UiText.Get("abtree/caption"), sh, "dim").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
+            Ui.Tabs(ActionTree.Tabs, treeTab, i => { treeTab = i; picked = target = null; Refresh(); }, sh).name = "abtree-tabs";
             var tab = tree[treeTab];
             TreeTools(sh, tab, pins);
 
-            var list = Ui.List(sh);
+            list = Ui.List(sh);
             list.name = "abtree-list";
             list.style.flexGrow = 1;
             if (tab.Children.Count == 0) Ui.Empty(UiText.Get("abtree/none", ("group", tab.Name.ToLowerInvariant())), list);
@@ -91,7 +64,8 @@ namespace Convergence.App
                 TreeFolder(list, c);
                 foreach (var m in c.Children) TreeMove(list, h, m, false, true);
             }
-            list.schedule.Execute(() => list.scrollOffset = new Vector2(0f, scroll));
+            var sv = list;
+            sv.schedule.Execute(() => sv.scrollOffset = new Vector2(0f, scroll));
         }
 
         /// <summary>The actions for what is picked: New folder always; a folder's Move up / down, Rename and Remove; a move's
@@ -161,7 +135,7 @@ namespace Convergence.App
             Ui.Caption(UiText.Get("abtree/file-in"), dest, "dim").style.marginRight = Space.S16;
             void Dest(string label, string where, string id)
             {
-                var chip = Ui.Chip(label, dest, onClick: () => { target = where == at ? null : where; RenderTree(); },
+                var chip = Ui.Chip(label, dest, onClick: () => { target = where == at ? null : where; Refresh(); },
                     selected: target == where, tone: where == at ? "dim" : null, name: id);
                 Ui.Margin(chip, right: Space.S8, bottom: Space.S8);
             }
@@ -220,7 +194,7 @@ namespace Convergence.App
             row.name = "abtree-move-" + m.Slot;
             if (inFolder) Ui.Margin(row, left: Space.S48);
             bool gear = m.Key.StartsWith(ActionTree.GrantKey, StringComparison.Ordinal); // GG-T3229: a gear move, read-only
-            Ui.Margin(row.KindIcon(RowKind.Ability, EntryIcon(gear ? m.Key.Substring(ActionTree.GrantKey.Length) : h.Bar[m.Slot])), right: Space.S16);
+            Ui.Margin(row.KindIcon(RowKind.Ability, BarEntry.Icon(C, gear ? m.Key.Substring(ActionTree.GrantKey.Length) : h.Bar[m.Slot])), right: Space.S16);
             var name = Ui.Text(m.Name, "kit-text grow", row);
             name.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             name.style.flexShrink = 1;
@@ -243,7 +217,7 @@ namespace Convergence.App
             picked = same ? null : id;
             pickedFolder = folder;
             target = null;
-            RenderTree();
+            Refresh();
         }
 
         /// <summary>The name window: a new folder (<paramref name="from"/> null) or a rename. The answer stays off until the
@@ -266,7 +240,7 @@ namespace Convergence.App
             var ok = RowIcon.IconButton(UiText.Get(from == null ? "abtree/make" : "abtree/rename"), RowKind.Confirm, () =>
             {
                 var name = layout.CheckName(t, field.value, from);
-                if (name == null) return;
+                if (name == null || App.Router.Current != this) return;
                 veil.RemoveFromHierarchy();
                 if (from == null) { pickedFolder = true; picked = name; }
                 else if (pickedFolder && picked == from) picked = name;
