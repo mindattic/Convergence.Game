@@ -61,6 +61,93 @@ namespace Convergence.Core.Rules
             return list;
         }
 
+        /// <summary>The pattern <paramref name="a"/> aims with (GG-T3383): the catalogue entry it names, or, for an ability built
+        /// in code (a consumable's), one read from its own fields. Null for no ability.</summary>
+        public static TargetPattern Of(AbilityDef a) =>
+            a == null ? null : a.Pattern != null && a.NamedPattern != null ? a.NamedPattern : FromFields(a);
+
+        /// <summary>The pattern an ability's Shape, Radius, Mode, Filter, MaxRange, MaxPicks and AdjacentOnly describe.
+        /// AdjacentOnly gives a range of 1 to a picked unit or a picked empty tile; the resolver still asks for the side.</summary>
+        public static TargetPattern FromFields(AbilityDef a)
+        {
+            var t = new TargetPattern { Id = a.Pattern, Shape = ShapeOf(a.Shape), Filter = a.Filter };
+            if (a.Shape == TargetShape.Self) // the caster, whatever the filter says
+            {
+                t.Anchor = PatternAnchor.Caster;
+                t.Filter = TargetFilter.Any;
+                return t;
+            }
+            if (IsTeam(t)) { t.Anchor = PatternAnchor.None; return t; }
+            if (IsSized(t.Shape)) t.Size = a.Radius;
+            switch (a.Mode)
+            {
+                case TargetMode.Auto: t.Anchor = PatternAnchor.Caster; break;
+                case TargetMode.PickDirection: t.Anchor = PatternAnchor.Direction; break;
+                case TargetMode.PickTile:
+                    t.Anchor = PatternAnchor.Tile;
+                    t.Range = a.AdjacentOnly && a.Filter == TargetFilter.EmptyOnly && !a.Vaults && a.Afterimage <= 0 ? 1 : a.MaxRange;
+                    break;
+                default:
+                    t.Anchor = PatternAnchor.Unit;
+                    t.Range = a.AdjacentOnly ? 1 : a.MaxRange;
+                    if (a.Mode == TargetMode.PickMulti) t.Picks = Math.Max(1, a.MaxPicks);
+                    break;
+            }
+            return t;
+        }
+
+        private static PatternShape ShapeOf(TargetShape shape)
+        {
+            switch (shape)
+            {
+                case TargetShape.Square: return PatternShape.Square;
+                case TargetShape.Diamond: return PatternShape.Diamond;
+                case TargetShape.Cross: return PatternShape.Cross;
+                case TargetShape.Plus: return PatternShape.Plus;
+                case TargetShape.Row: return PatternShape.Row;
+                case TargetShape.Column: return PatternShape.Column;
+                case TargetShape.Wall: return PatternShape.Wall;
+                case TargetShape.AllEnemies: return PatternShape.AllEnemies;
+                case TargetShape.AllAllies: return PatternShape.AllAllies;
+                default: return PatternShape.Single;
+            }
+        }
+
+        /// <summary>Do the two patterns aim alike, whatever their ids?</summary>
+        public static bool SameAim(TargetPattern a, TargetPattern b) =>
+            a.Anchor == b.Anchor && a.Shape == b.Shape && a.Size == b.Size && a.Range == b.Range && a.Filter == b.Filter && a.Picks == b.Picks;
+
+        internal static string Describe(TargetPattern t) => $"{t.Anchor} {t.Shape} size {t.Size} range {t.Range} {t.Filter} x{t.Picks}";
+
+        /// <summary>Nothing to pick: the ability resolves on the caster's tile or on a whole team.</summary>
+        public static bool IsAuto(TargetPattern t) => t.Anchor == PatternAnchor.None || t.Anchor == PatternAnchor.Caster;
+
+        public static bool IsAuto(AbilityDef a) => IsAuto(Of(a));
+
+        /// <summary>The caster alone.</summary>
+        public static bool IsSelf(TargetPattern t) => t.Anchor == PatternAnchor.Caster && t.Shape == PatternShape.Single && t.Filter == TargetFilter.Any;
+
+        /// <summary>A whole team, wherever it stands.</summary>
+        public static bool IsTeam(TargetPattern t) => t.Shape == PatternShape.AllEnemies || t.Shape == PatternShape.AllAllies;
+
+        /// <summary>One picked unit and nothing around it.</summary>
+        public static bool IsOneUnit(TargetPattern t) => t.Anchor == PatternAnchor.Unit && t.Shape == PatternShape.Single && t.Picks == 1;
+
+        /// <summary>One picked tile that must be empty, whatever is covered around it.</summary>
+        public static bool IsEmptyTile(TargetPattern t) => t.Anchor == PatternAnchor.Tile && t.Filter == TargetFilter.EmptyOnly;
+
+        /// <summary>The tiles the shape covers around <paramref name="anchor"/>, clipped to the board, row by row, wherever the
+        /// caster now stands (a cast can land after it moved, so unlike <see cref="Affected"/> a Direction anchor need not be
+        /// beside it). <paramref name="from"/>, the caster's tile, orients a Wall; without it the wall is a row. Empty for a
+        /// whole team and for a LineToEdge, which need the board: use <see cref="Affected"/>.</summary>
+        public static List<Coord> Tiles(TargetPattern pattern, Coord anchor, Coord? from = null)
+        {
+            var list = new List<Coord>();
+            foreach (var c in Board())
+                if (Covers(pattern, from ?? anchor, anchor, c)) list.Add(c);
+            return list;
+        }
+
         /// <summary>Can <paramref name="shape"/> be set down on <paramref name="anchor"/>? The validator refuses the rest.</summary>
         public static bool Supports(PatternShape shape, PatternAnchor anchor)
         {
@@ -92,7 +179,8 @@ namespace Convergence.Core.Rules
                     yield return new Coord(x, y);
         }
 
-        private static bool InReach(BattleState s, Unit caster, TargetPattern pattern, Coord c)
+        /// <summary>Is tile <paramref name="c"/> near enough to pick: beside the caster on the shape's axis, or within Range?</summary>
+        public static bool InReach(BattleState s, Unit caster, TargetPattern pattern, Coord c)
         {
             if (IsBeside(pattern.Anchor)) return DirectionOf(caster, pattern.Shape, c) != null;
             if (pattern.Range <= 0) return true;

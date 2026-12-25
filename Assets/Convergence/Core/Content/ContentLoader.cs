@@ -39,6 +39,7 @@ namespace Convergence.Core.Content
                 if (db.Classes.TryGetValue(kv.Key, out var cut) && !cut.IsCut) cut.CutInto = kv.Value;
             AddAll(db.Abilities, ReadList<AbilityDef>(readText, "abilities"), c => c.Id);
             AddAll(db.Patterns, ReadList<TargetPattern>(readText, "patterns"), c => c.Id); // GG-T3382
+            foreach (var a in db.Abilities.Values) a.NamedPattern = db.TryPattern(a.Pattern); // GG-T3383
             AddAll(db.Buffs, ReadList<BuffDef>(readText, "buffs"), c => c.Id);
             AddAll(db.Items, ReadList<ItemDef>(readText, "items"), c => c.Id);
             AddAll(db.Recipes, ReadList<RecipeDef>(readText, "recipes"), c => c.Id);

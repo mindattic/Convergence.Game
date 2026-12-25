@@ -233,9 +233,13 @@ namespace Convergence.Core.Content
         public int Radius;
         public TargetMode Mode = TargetMode.PickActor;
         public TargetFilter Filter = TargetFilter.EnemyOnly;
-        /// <summary>GG-T3382: the id of the <see cref="TargetPattern"/> (patterns.json) this ability aims with. Null: none yet;
-        /// until the abilities move over (GG-T3383), Shape, Radius, Mode, Filter, MaxRange and MaxPicks decide.</summary>
+        /// <summary>GG-T3382: the id of the <see cref="TargetPattern"/> (patterns.json) this ability aims with, read
+        /// through <see cref="Rules.TargetPatterns.Of"/> (GG-T3383). An ability built in code may name none: its Shape, Radius,
+        /// Mode, Filter, MaxRange and MaxPicks then decide. One that names a pattern keeps those fields in step with it, as
+        /// the App still reads them (PatternValidator).</summary>
         public string Pattern;
+        /// <summary>The catalogue entry <see cref="Pattern"/> names, set by <see cref="ContentLoader.Load"/>; not in the JSON.</summary>
+        internal TargetPattern NamedPattern;
         public ProjectileMotion Motion = ProjectileMotion.None;
         public DamageType DamageType = DamageType.Arcane;
         public int BaseDamage;

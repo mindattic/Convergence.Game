@@ -7,7 +7,8 @@ namespace Convergence.Core.Content
 {
     /// <summary>The patterns.json checks (GG-T3382, BIBLE §5.5), part of <see cref="ContentLoader.Validate"/>: each pattern's
     /// anchor is one its shape supports, its numbers are in range and set only where they are read, its filter fits, and
-    /// every <see cref="AbilityDef.Pattern"/> names a known pattern.</summary>
+    /// every <see cref="AbilityDef.Pattern"/> names a known pattern that aims as the ability's own Shape, Mode and
+    /// range do (GG-T3383).</summary>
     internal static class PatternValidator
     {
         internal static void Validate(ContentDb db, List<string> p)
@@ -44,7 +45,14 @@ namespace Convergence.Core.Content
                 if (t.Shape == PatternShape.AllAllies && t.Filter != TargetFilter.AllyOnly) p.Add($"{w}: AllAllies needs the AllyOnly filter");
             }
             foreach (var a in db.Abilities.Values)
-                if (a.Pattern != null && db.TryPattern(a.Pattern) == null) p.Add($"ability {a.Id}: unknown pattern '{a.Pattern}'");
+            {
+                if (a.Pattern == null) continue;
+                var named = db.TryPattern(a.Pattern);
+                if (named == null) { p.Add($"ability {a.Id}: unknown pattern '{a.Pattern}'"); continue; }
+                var own = TargetPatterns.FromFields(a);
+                if (!TargetPatterns.SameAim(named, own))
+                    p.Add($"ability {a.Id}: pattern '{a.Pattern}' ({TargetPatterns.Describe(named)}) disagrees with its own fields ({TargetPatterns.Describe(own)})");
+            }
         }
     }
 }
