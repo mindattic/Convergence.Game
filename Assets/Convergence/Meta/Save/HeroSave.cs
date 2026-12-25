@@ -47,6 +47,8 @@ namespace Convergence.Meta
         /// <summary>GG-T1917: the player's arrangement of this hero's Abilities sheet (folders, order, pins), laid over the
         /// default tree by <see cref="ActionTree.Arrange"/>.</summary>
         public ActionLayout Actions = new ActionLayout();
+        /// <summary>GG-T3396: the setups this hero can go back to (<see cref="LoadoutProfiles"/>); an older save lacks them.</summary>
+        public HeroProfiles Profiles = new HeroProfiles();
 
         public string WeaponId;
         public int WeaponDurability;
@@ -66,8 +68,8 @@ namespace Convergence.Meta
 
         /// <summary>GG-T3334: a copy that can be changed without touching this hero: every list and dictionary is new and every
         /// worn armor piece is copied, so a preview (<see cref="Equipment.Compare"/>, the respec check) reads exactly the stats
-        /// the real hero has: true wounds, passives, enchants and wear included. <see cref="Actions"/> is shared,
-        /// since no preview edits it.</summary>
+        /// the real hero has: true wounds, passives, enchants and wear included. <see cref="Actions"/> and
+        /// <see cref="Profiles"/> are shared, since no preview edits them.</summary>
         public HeroSave Clone()
         {
             var c = (HeroSave)MemberwiseClone();

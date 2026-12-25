@@ -43,7 +43,7 @@ The game ships with the answer in the second column unless the owner says otherw
 | Should combos pay bonus experience and gold? (GG-T3406; the owner asked for it on 2026-12-16) | No: combos are shown and recorded |
 | Should a foe shoved between two heroes be pincered? (GG-T3388) | No: only swaps, vaults and teleports check |
 | Should foes use their class skills? (GG-T3671) | No: foes charge, lob, burrow and command |
-| Named loadout profiles? (GG-T3396) | Not built |
+| Named loadout profiles? (GG-T3396) | Rules built; players get them with the picker (GG-T3397) |
 | Should a hero raise a shield wall on a chosen side? (GG-T3284) | Not built: the Knight's four actives are set |
 | May the player rename a hero or class? (GG-T2863) | Not built |
 

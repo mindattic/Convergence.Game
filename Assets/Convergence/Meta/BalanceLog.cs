@@ -205,6 +205,17 @@ namespace Convergence.Meta
             });
         }
 
+        /// <summary>GG-T3396: <c>profile.apply</c>, one loadout profile put on, from <see cref="LoadoutProfiles.Apply"/>.</summary>
+        public static void ProfileApply(ContentDb c, SaveData s, string hero, ProfileKind kind, string by, IReadOnlyCollection<ProfileSkip> skipped)
+        {
+            if (!Enabled || s == null) return;
+            Write("profile.apply", c, s, null, new Dictionary<string, object>
+            {
+                ["hero"] = hero, ["kind"] = kind.ToString(), ["by"] = by, ["skipped"] = skipped.Count,
+                ["reasons"] = skipped.GroupBy(k => k.Reason.ToString()).ToDictionary(g => g.Key, g => g.Count()),
+            });
+        }
+
         /// <summary>HP the party is missing now (what a full heal restores), for <c>camp.rest</c>'s <c>hpHealed</c>.</summary>
         public static int PartyMissingHp(ContentDb c, SaveData s)
         {

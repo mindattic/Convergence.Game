@@ -70,6 +70,7 @@ namespace Convergence.Meta
                 h.TrueWounds = MathUtil.Clamp(h.TrueWounds, 0, TrueWoundRules.MaxCount);
                 h.Actions ??= new ActionLayout();
                 h.Actions.Sanitize();
+                LoadoutProfiles.Sanitize(h);
                 // A variant the enum doesn't know (a hand-edited save) reads as the female default.
                 if (h.Variant != HeroVariant.Female && h.Variant != HeroVariant.Male) h.Variant = HeroVariant.Female;
                 h.Armor ??= new Dictionary<EquipmentSlot, EquippedArmor>();

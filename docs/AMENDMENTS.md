@@ -2482,6 +2482,15 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 - **Now:** it also erases every other file the game writes (`Meta/Save/GameDataErase`: error log, battle records, telemetry, walkthrough notes, screenshots, Windows crash reports and previous log) and the PlayerPrefs. Unity holds the current `Player.log` open, so that one is erased at the next start. Purchase and refund words and the dollar rate show only while `Monetized` is on; cloud copies are named only when a cloud is signed in. The crash-report switch is hidden until `CrashReporter.CanShare`; its saved setting stays.
 - **Why:** the shipping games sell nothing and have no cloud save on Android or Windows, and the privacy policy must be true.
 
+## 2026-12-24: Loadout profiles, rules (GG-T3396)
+
+- **Was:** changing a hero's setup for one foe and back meant re-equipping and re-slotting by hand.
+- **Now:** each hero has four profiles: Recommended, Last used (written at every battle start) and two saves with an optional name of up to 16 characters. A profile holds the four worn gear slots and the four-slot bar. Applying one lists what it left out: gear that is missing, broken, on another hero or not wearable, items with none in the bag, and abilities not known. There is no screen yet (GG-T3397).
+- **Against the ticket:** it was written for the ability grid, `GridAuto`, weapons and jewelry. The grid was closed wont-do for the four-slot bar (GG-T3520, GG-T3319) and weapons and jewelry are retired (GG-T3632), so the bar stands in for the grid and there is no auto flag to turn off.
+- **Recommended** keeps the gear worn and sets only the bar: the class's default loadout, then its other known actives. Best gear stays Auto-equip's job.
+- **A profile never empties a slot:** a skipped or empty entry leaves what is there, so applying one never sends a hero out barer than before.
+- **Camp routine:** after its gear pass it applies a save whose name contains "armor", "armour" or "agile" when the party knows such a foe on the next campaign stage.
+
 ## 2026-12-22: A coil's body falls with its head (GG-T3775)
 
 - **Was:** killing a coil's head (Naga, Arkgrave Naga, Great Sand Maw, Hoarfrost Skelepede) left its body on the board with no turn and no way to move. In a corner no pincer reaches it and nobody can slide it out, so a party that had spent its casts could neither win nor lose.

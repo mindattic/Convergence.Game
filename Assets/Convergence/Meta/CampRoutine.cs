@@ -163,6 +163,11 @@ namespace Convergence.Meta
                 }
             }
 
+            // GG-T3396: a save the player named for what the next stage fields ("Anti-armor") goes on over the best-score gear.
+            foreach (var h in s.Party.Select(s.Hero).Where(h => h != null))
+                if (LoadoutProfiles.ForStage(c, s, h, NextStage(c, s)) is ProfileKind kind && LoadoutProfiles.Apply(c, s, h, kind, "camp").Applied)
+                    log.Add($"{HeroNames.Short(c, s, h.ClassId)} changed to {LoadoutProfiles.Get(c, s, h, kind).Name}");
+
             Phase("gear");
             // Keep a potion stock — brewing it (reagents from field drops) undercuts the shop price
             // (GG-T44), so brew first and only fall back to buying once the reagents run dry. Every pass
@@ -308,12 +313,15 @@ namespace Convergence.Meta
         /// <summary>Copies of each counter consumable the routine keeps for the next stage (GG-T371).</summary>
         public const int CounterStock = 1;
 
+        /// <summary>The next uncleared campaign stage, or null past the last.</summary>
+        private static StageDef NextStage(ContentDb c, SaveData s) => c.CampaignStages().Skip(s.HighestClearedStage + 1).FirstOrDefault();
+
         /// <summary>GG-T371: buy <see cref="ElementCounters.CountersFor"/> the next uncleared campaign stage, one of each, only
         /// while it is cheap against the purse (a quarter of the gold or less), and slot it into a dead bar slot so the battle
         /// bot can throw it.</summary>
         private static void StockCounters(ContentDb c, SaveData s, List<string> log, System.Action<Result> note)
         {
-            var next = c.CampaignStages().Skip(s.HighestClearedStage + 1).FirstOrDefault();
+            var next = NextStage(c, s);
             int unlocked = System.Math.Min(Progression.UnlockedSlots(s), Progression.MaxBarSlots);
             foreach (var item in ElementCounters.CountersFor(c, next))
             {

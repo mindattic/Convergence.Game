@@ -273,6 +273,18 @@ One event per rest. Called from `Checkpoints.Rest` (camp and settlement; `MakeCa
 | `relocked` | Entries locked again (`Checkpoints.RelockCount` before the rest). |
 | `ate` | Whether the party ate (a camp meal or the Inn's). |
 
+### profile.apply
+
+One event per loadout profile put on (GG-T3396). Called from `LoadoutProfiles.Apply`.
+
+| Field | Meaning |
+|---|---|
+| `hero` | Class id. |
+| `kind` | `Recommended`, `LastUsed`, `Save1` or `Save2`. |
+| `by` | `player`, or `camp` when `CampRoutine` matched a save's name to the next stage. |
+| `skipped` | Entries left out. |
+| `reasons` | Count per `ProfileSkipReason` (`Missing`, `Broken`, `WornElsewhere`, `CannotWear`, `NotLearned`). |
+
 ### wipe
 
 One event per party wipe, written right after that battle's `stage.result` (`outcome` `wipe`), with what the wipe cost.

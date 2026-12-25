@@ -5764,6 +5764,18 @@ Owner 2026-12-10: "each character can eventually become your own custom class th
 - **Switched off for now:** `Features.HeroRename` is false, so the Status tab shows none of this, until a build with it on has been checked (GG-T3756). Every screen already shows the name.
 - *(Tests: `HeroNamesTests`.)*
 
+### 25.6.9 Loadout profiles (rules GG-T3396, picker GG-T3397)
+
+A hero goes back to a whole setup, the four worn gear slots and the four-slot bar, in one step (`Meta/Heroes/LoadoutProfiles.cs`).
+
+- **Four per hero:** Recommended, Last used, and two saves with an optional name (16 characters, cleaned like a hero's). `HeroSave.Profiles` stores ids only; an older save lacks it.
+- **Recommended** is worked out, never stored: the gear worn now, and the class's default loadout with its other known actives in the slots left.
+- **Last used** is written for each hero fielded when a battle is built (`BattleFactory.Build`).
+- **Applying** never takes gear off another hero. It lists what it left out: gear missing, broken, on another hero or not wearable, an item with none in the bag, an ability not known. A skipped or empty entry leaves its slot as it was.
+- **The camp routine** applies a save whose name contains "armor", "armour" or "agile" when the party knows such a foe on the next campaign stage.
+- **No screen yet:** the picker is GG-T3397.
+- *(Tests: `LoadoutProfileTests`.)*
+
 ### 25.7 Shared Camp utilities
 
 `App/UI/Ui.cs` (windows, menu rows, lists, tabs, gauges, cost pips, buttons, gold formatting), `ItemUi` (item rows, glyphs, detail pane), `Confirm` (modal), `GameApp.Toast`.

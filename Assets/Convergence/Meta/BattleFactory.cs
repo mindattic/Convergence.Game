@@ -96,6 +96,7 @@ namespace Convergence.Meta
                 spec.ItemCounts = owned;
                 if (!crucible && !drill) spec.MaxHpScale *= CampRestService.WellRestedHpScale(s); // GG-T3721
                 setup.Party.Add(spec);
+                LoadoutProfiles.NoteUsed(h); // GG-T3396
             }
             ItemStacks.ForBattle(c, s, setup.Party); // GG-T3656: each item slot fights with one owned stack
             // §25.20 (GG-T1308): each bonded pair of the party's tier, for the pincer damage bonus.
