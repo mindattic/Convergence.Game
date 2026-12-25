@@ -110,7 +110,7 @@ namespace Convergence.App
             {
                 case QuestObjectiveKind.Recruit: return (UiText.Get("quests/to-recruit"), () => new SummonScreen());
                 case QuestObjectiveKind.ReachLevel:
-                case QuestObjectiveKind.LearnSkill: return (UiText.Get("quests/to-heroes"), () => new HeroScreen());
+                case QuestObjectiveKind.LearnSkill: return (UiText.Get("quests/to-heroes"), () => new HeroesPage());
                 default: return (UiText.Get("quests/to-journey"), () => new StageSelectScreen());
             }
         }

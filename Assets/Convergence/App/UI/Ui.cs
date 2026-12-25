@@ -363,7 +363,7 @@ namespace Convergence.App
             switch (above)
             {
                 case StageSelectScreen _: case StageConfirmScreen _: case RegionTravelScreen _: return CampMenu.Campaign;
-                case HeroScreen _: case ItemsScreen _: return CampMenu.Heroes; // Status, Abilities, Party; the bag is the hero's own gear
+                case HeroTrailPage _: case ItemsScreen _: return CampMenu.Heroes; // every page of the drill-down; the bag is the hero's own gear
                 case SummonScreen _: case SummonHistoryScreen _: case MercenaryScreen _: return CampMenu.Summon;
                 case ShopHubScreen _: case MerchantPage _: case ShopScreen _: case DiamondStoreScreen _: case SeasonPassScreen _: return CampMenu.Shop;
                 default: return NavBadges.Home;
@@ -383,7 +383,7 @@ namespace Convergence.App
         }
 
         /// <summary>The page a Camp destination (a <see cref="CampMenu"/> id) opens, shared by the nav tabs and the hub's
-        /// tiles and group menus: Heroes opens Abilities while a skill waits to be trained, else Status; Shop opens the
+        /// tiles and group menus: Heroes opens Abilities while a skill waits to be trained, else its root; Shop opens the
         /// Merchant's vendor screen once he has joined (GG-T2223), else the Shop hub (GG-T1637). Null for a destination
         /// that is an action rather than a page (Inn, New Game+,
         /// Save &amp; Quit) or an unknown id.</summary>
@@ -394,11 +394,10 @@ namespace Convergence.App
                 case CampMenu.Campaign: return CampaignPage(GameApp.I.Content, s);
                 case CampMenu.Crucible: return new CrucibleScreen();
                 case CampMenu.Heroes:
-                    string lead = s.Party.FirstOrDefault();
-                    if (Training.Step(s)) return new AbilitiesScreen(lead);
+                    if (Training.Step(s)) return new AbilitiesScreen(Training.First(GameApp.I.Content, s)?.Hero.ClassId ?? s.Party.FirstOrDefault());
                     // GG-T2061: new gear in the bag opens Equip on the hero it upgrades.
                     var gear = AutoEquip.FirstNew(GameApp.I.Content, s);
-                    return gear != null ? new EquipScreen(gear.Value.Hero.ClassId) : (GameScreen)new StatusScreen(lead);
+                    return gear != null ? new EquipScreen(gear.Value.Hero.ClassId) : (GameScreen)new HeroesPage();
                 case CampMenu.Summon: return !CampUnlocks.SummonOpen(s) && Mercenaries.Open(s) ? new MercenaryScreen() : (GameScreen)new SummonScreen();
                 case CampMenu.Shop: // GG-T2746: the Merchant trades at camp; on the road the Shop tab opens the Shop hub
                     return CampUnlocks.NpcOpen(s, CampNpcs.Merchant) && !TravelRules.OnTheRoad(s) ? new MerchantPage() : (GameScreen)new ShopHubScreen();

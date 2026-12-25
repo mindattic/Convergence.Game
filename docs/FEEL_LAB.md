@@ -211,7 +211,7 @@ these from any room's dial panel, then play a pincer with a supporter:
 | `aura.pitch` | Presentation | 0 to 5 semitones (0.5) | `AuraRibbon.PitchSemitones` 2 | How far each supporter's charge sound climbs (14 at most in all). |
 
 The hero page's loadout profiles (`ProfileTiming`, GG-T3397) have no room either. Set these from any room's dial panel, then
-tap a profile on Heroes > Equip:
+tap a profile on a hero's page (Heroes, then the hero):
 
 | Dial | Kind | Range (step) | Shipped | Drives |
 | --- | --- | --- | --- | --- |

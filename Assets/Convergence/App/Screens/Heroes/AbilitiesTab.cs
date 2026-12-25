@@ -21,7 +21,9 @@ namespace Convergence.App
 
         public AbilitiesTab(int subTab = -1) { tab = subTab; }
         public override string Id => "abilities";
-        public override string TipStation => Training.Step(S) ? Training.TipStation : "abilities";
+        /// <summary>The guided first skill's tip shows only on its own hero's page: another hero's has no Learn button to ring.</summary>
+        public override string TipStation => !Training.Step(S) ? "abilities"
+            : Training.First(C, S) is Training.Plan plan && plan.Hero != Hero ? null : Training.TipStation;
 
         /// <summary>GG-T180/GG-T1086: during onboarding step 7 the tab opens on the hero the guided first skill is for, so
         /// its guided lesson shows.</summary>

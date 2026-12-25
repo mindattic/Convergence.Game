@@ -700,6 +700,8 @@ namespace Convergence.Core.Content
             "loadout/skip/worn", "loadout/skip/cannot-wear", "loadout/skip/not-learned", "loadout/page",
             "loadout/name-label", "loadout/name-hint", "loadout/now", "loadout/stored", "loadout/overwrite",
             "loadout/saved", "loadout/renamed",
+            "hero/page/equipment", "hero/page/abilities", "hero/page/status", "hero/page/party", "hero/page/worn",
+            "hero/page/bar", "hero/page/swap-in", "hero/page/swap-out", "hero/page/in-party", "hero/page/reserves",
             "action/move", "action/shield", "action/talk",
             "aim/how/trigger", "aim/how/escape", "aim/how/revives", "aim/how/vanishes", "aim/how/self",
             "aim/how/whole-board", "aim/how/own-tile", "aim/how/own-row", "aim/how/around-you", "aim/how/pick-units",

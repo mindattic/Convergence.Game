@@ -50,7 +50,7 @@ namespace Convergence.App
 
         /// <summary>Screens the picker may open over when someone is waiting (never the battle, a story scene or a crawl).</summary>
         private static readonly HashSet<string> QuietScreens = new HashSet<string>
-            { "hub", "postbattle", "summon", "mercenaries", "quests", "party", "status", "bounties" };
+            { "hub", "postbattle", "summon", "mercenaries", "quests", "heroes", "hero", "party", "status", "bounties" };
 
         private static readonly List<Action> waiting = new List<Action>();
 

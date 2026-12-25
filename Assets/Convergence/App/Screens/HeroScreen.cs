@@ -1,17 +1,17 @@
+using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Convergence.App
 {
     // ─────────────────────────────────────────────────────────────────────────────
-    // Heroes: one tabbed screen for Status / Equip / Abilities (+ Talents) / Party (§25.0, GG-T435)
+    // Heroes: the page that hosts one of Status / Equipment / Abilities / Party (§25.0, GG-T435, GG-T3817)
     // ─────────────────────────────────────────────────────────────────────────────
 
-    /// <summary>One tab of the <see cref="HeroScreen"/>. It renders into the screen's body column and reads and writes the
-    /// screen's selected hero, so every tab shows the same hero and a hero picked on one tab is still picked on the next.</summary>
+    /// <summary>The body of a <see cref="HeroScreen"/> page. It renders into the screen's body column and reads and writes the
+    /// screen's hero.</summary>
     public abstract class HeroTab
     {
         internal HeroScreen Host;
@@ -19,9 +19,7 @@ namespace Convergence.App
         public abstract string Id { get; }
         /// <summary>The camp tip this tab shows on opening (its own <see cref="Id"/> by default); null = none.</summary>
         public virtual string TipStation => Id;
-        /// <summary>False for a tab that lists every hero itself (Party), so the roster strip above it is left out.</summary>
-        public virtual bool ShowsPicker => true;
-        /// <summary>Runs before the roster strip draws, so a tab that picks its own hero (Abilities in onboarding) is marked.</summary>
+        /// <summary>Runs before the breadcrumb draws, so a page that picks its own hero (Abilities in onboarding) names it.</summary>
         public virtual void Prepare() { }
         /// <summary>Forgets per-hero picks (a previewed piece, a selected node) when another hero is picked.</summary>
         public virtual void OnHeroChanged() { }
@@ -37,131 +35,55 @@ namespace Convergence.App
     }
 
     /// <summary>
-    /// The Hero screen (GG-T435, §25.0): Camp's single <b>Heroes</b> row in place of Status, Equip, Abilities, Talents and
-    /// Party. Tabs <b>Status | Equip | Abilities | Party</b> over a roster strip (the party first and marked), then the tab's
-    /// own body. Abilities keeps its sub-tabs. The old
-    /// screen classes are thin wrappers that open this screen on their tab, so every place that pushed one still works.
+    /// One hero's Status, Equipment or Abilities page, or the Party page (GG-T3817; the tabs and roster strip of GG-T435 are gone):
+    /// the breadcrumb over one <see cref="HeroTab"/>'s body. <see cref="HeroPage"/> and <see cref="HeroesPage"/> open them, and the
+    /// thin wrappers below open one directly.
     /// </summary>
-    public class HeroScreen : HubPage
+    public class HeroScreen : HeroTrailPage
     {
         public const int StatusTabIndex = 0, EquipTabIndex = 1, AbilitiesTabIndex = 2, PartyTabIndex = 3;
-        private static readonly string[] TabNames = { "Status", "Equip", "Abilities", "Party" };
 
-        internal string HeroId;
-        private int tab;
-        private readonly HeroTab[] tabs;
+        private readonly HeroTab page;
 
-        public HeroScreen(int tab = StatusTabIndex, string heroId = null, int abilitiesSubTab = -1)
+        protected HeroScreen(int tab, string heroId = null, int abilitiesSubTab = -1)
         {
-            this.tab = Mathf.Clamp(tab, 0, TabNames.Length - 1);
             HeroId = heroId;
-            tabs = new HeroTab[] { new StatusTab(), new EquipTab(), new AbilitiesTab(abilitiesSubTab), new PartyTab() };
-            foreach (var t in tabs) t.Host = this;
+            switch (tab)
+            {
+                case EquipTabIndex: page = new EquipTab(); break;
+                case AbilitiesTabIndex: page = new AbilitiesTab(abilitiesSubTab); break;
+                case PartyTabIndex: page = new PartyTab(); break;
+                default: page = new StatusTab(); break;
+            }
+            page.Host = this;
         }
 
-        private HeroTab Active => tabs[tab];
-        internal HeroSave Hero => S.HeroOrFirst(HeroId);
+        private bool AllHeroes => page is PartyTab;
 
-        /// <summary>The active tab's id ("status", "equip", "abilities", "talents", "party"): the automation's screen check and
-        /// the camp tips key off it exactly as they did off the separate screens.</summary>
-        public override string Id => Active.Id;
-        /// <summary>GG-T1206: the roster and party picker's heroes (party and benched) load into its own Screen art scope, released when it closes.</summary>
+        /// <summary>The page's id ("status", "equip", "abilities", "party"): the automation's screen check and the camp tips key
+        /// off it.</summary>
+        public override string Id => page.Id;
+        /// <summary>GG-T1206: the heroes shown (party and benched) load into its own Screen art scope, released when it closes.</summary>
         public override bool HoldsScreenArt => true;
-        protected override string Title => "Heroes";
-        protected override string TipStation => Active.TipStation;
-
-        protected override void Build(VisualElement root)
-        {
-            // Switching tabs rebuilds in place, so the root's "screen-<id>" name follows the tab.
-            root.name = "screen-" + Id;
-            base.Build(root);
-        }
+        protected override string TipStation => page.TipStation;
+        protected override string PageName => UiText.Get(
+            page is EquipTab ? "hero/page/equipment" : page is AbilitiesTab ? "hero/page/abilities" : AllHeroes ? "hero/page/party" : "hero/page/status");
+        protected override IEnumerable<Crumb> Above => AllHeroes ? new[] { RootCrumb } : new[] { RootCrumb, HeroCrumb };
+        /// <summary>The stage card and the Crucible open Party to change the team and come back, so Back from it always does.</summary>
+        protected override bool BackGoesUp => !AllHeroes;
 
         internal void TabDone(Result r, bool persist, string cue) => Done(r, persist, cue);
 
-        protected override void BuildBody(VisualElement body)
+        protected override void Arrive()
         {
-            Active.Prepare();
+            page.Prepare();
+            if (AllHeroes) return;
             var was = HeroId;
             HeroId = Hero?.ClassId;
-            if (was != null && was != HeroId) foreach (var t in tabs) t.OnHeroChanged(); // the picked hero is gone
-            Ui.Tabs(TabNames, tab, i => { tab = i; Refresh(); }, body).name = "hero-tabs";
-            if (Active.ShowsPicker && Hero != null)
-            {
-                Picker(body);
-                // GG-T3397: not over the guided first skill, and a tamed monster has no profiles.
-                if (!Hero.Domesticated && !Training.Step(S))
-                    ProfilePicker.Row(C, S, Hero, body, () => { foreach (var t in tabs) t.OnHeroChanged(); Refresh(); });
-            }
-            Active.BuildBody(body);
+            if (was != null && was != HeroId) page.OnHeroChanged(); // the hero it was opened for is gone
         }
 
-        /// <summary>Compact roster cards the strip fits across before it scrolls sideways (GG-T1876).</summary>
-        private const int PickerAcross = 5;
-
-        /// <summary>The roster strip: one row of compact cards (thumbnail with the level on it, name under), the party first
-        /// and reserves dimmed, the picked hero highlighted. Up to <see cref="PickerAcross"/> share the row; more scroll
-        /// sideways (GG-T1876: the wrapped grid spent two rows of the tab on four heroes).</summary>
-        private void Picker(VisualElement body)
-        {
-            var w = Ui.Panel(body, name: "hero-picker");
-            Ui.Margin(w, top: Space.S0); // sits on the tab strip
-            // Edge = gap = 24 (row padding 12 + card margin 12): the Camp party window's even gutters (POL-C8). The 12 sits
-            // on the scrolled row, not the window, so the row's own box shows it and scrolled cards reach the window edge.
-            Ui.Pad(w, Space.S0, Space.S8, Space.S0, Space.S8);
-            var strip = new ScrollView(ScrollViewMode.Horizontal) { name = "hero-strip" };
-            strip.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
-            strip.verticalScrollerVisibility = ScrollerVisibility.Hidden;
-            w.Add(strip);
-            var row = strip.contentContainer;
-            row.style.flexDirection = FlexDirection.Row;
-            row.style.minWidth = Length.Percent(100);
-            Ui.Pad(row, left: Space.TargetHalfGap, right: Space.TargetHalfGap);
-            float cardW = Mathf.Floor((Fit.Width - 2 * Kit.Gutter - 2 * Space.TargetHalfGap) / PickerAcross - 2 * Space.TargetHalfGap);
-
-            var heroes = S.PartyFirst();
-            VisualElement picked = null;
-            foreach (var h in heroes)
-            {
-                string id = h.ClassId;
-                bool inParty = S.Party.Contains(id);
-                bool sel = id == HeroId;
-                var card = Ui.El("card" + (sel ? " tap--selected" : ""), row); // R3: the picked hero pressed in
-                card.name = "hero-pick-" + id;
-                card.style.flexDirection = FlexDirection.Column;
-                card.style.alignItems = Align.Center;
-                card.style.flexGrow = 1; card.style.flexShrink = 0; card.style.flexBasis = cardW;
-                Ui.Margin(card, Space.TargetHalfGap, Space.S16, Space.TargetHalfGap, Space.TargetHalfGap);
-                Ui.Pad(card, Space.S8, Space.S8, Space.S8, Space.S8);
-                // GG-T2408: the level sits beside the thumb, not on it, so the face stays clear (a corner plate still
-                // covered a quarter of it); the New badge keeps the thumb's bottom-right.
-                var face = Ui.El(null, card);
-                face.style.flexDirection = FlexDirection.Row;
-                face.style.alignItems = Align.Center;
-                var thumb = Ui.Thumb(id, face, Kit.Thumb);
-                var lv = Ui.Badge(Progression.Level(h).ToString(), face, "gold");
-                lv.name = "hero-level";
-                lv.style.backgroundColor = Palette.Ink;
-                Ui.Margin(lv, left: Space.S8);
-                Ui.TapTip(lv, "level", acts: true); // GG-T2788: the card's tap picks the hero, so the badge tips on a long-press
-                var name = Ui.Caption(HeroNames.Short(C, S, id), card, inParty ? "t-heavy" : "t-heavy dim");
-                Ui.Margin(name, top: Space.S8);
-                name.style.alignSelf = Align.Stretch;
-                name.style.unityTextAlign = TextAnchor.MiddleCenter;
-                Ui.Marquee(name);
-                card.AddToClassList("card-tap");
-                Ui.Tappable(card, () =>
-                {
-                    if (HeroId == id) return;
-                    HeroId = id;
-                    foreach (var t in tabs) t.OnHeroChanged();
-                    Refresh();
-                }, "ui.select");
-                if (sel) picked = card;
-            }
-            // Keep the picked hero in view when the roster runs wider than the strip.
-            if (picked != null) strip.schedule.Execute(() => strip.ScrollTo(picked)).ExecuteLater(30);
-        }
+        protected override void BuildPage(VisualElement body) => page.BuildBody(body);
     }
 
     /// <summary>The Heroes screens' set icons (docs/ICONS.md): a stat's icon beside its short name, an equipment slot's
@@ -209,7 +131,8 @@ namespace Convergence.App
     /// <summary>Opens the <see cref="HeroScreen"/> on Abilities (`-start abilities`; onboarding step 7 opens it on Learn).</summary>
     public sealed class AbilitiesScreen : HeroScreen
     {
-        public AbilitiesScreen(string heroId) : base(AbilitiesTabIndex, heroId) { }
+        /// <param name="subTab">Its first sub-tab; unset, it opens on the hero the guided first skill is for, if one waits.</param>
+        public AbilitiesScreen(string heroId, int subTab = -1) : base(AbilitiesTabIndex, heroId, subTab) { }
     }
 
     /// <summary>Opens the <see cref="HeroScreen"/> on Party (the Crucible's "Change team", `-start party`).</summary>

@@ -2482,6 +2482,17 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 - **Now:** it also erases every other file the game writes (`Meta/Save/GameDataErase`: error log, battle records, telemetry, walkthrough notes, screenshots, Windows crash reports and previous log) and the PlayerPrefs. Unity holds the current `Player.log` open, so that one is erased at the next start. Purchase and refund words and the dollar rate show only while `Monetized` is on; cloud copies are named only when a cloud is signed in. The crash-report switch is hidden until `CrashReporter.CanShare`; its saved setting stays.
 - **Why:** the shipping games sell nothing and have no cloud save on Android or Windows, and the privacy policy must be true.
 
+## 2026-12-25: Heroes is a drill-down with a breadcrumb (GG-T2831, GG-T3817)
+
+Owner 2026-12-10: "each layer down is a dedicate page just for that kind of configuration and a bullet crumb back to the base of Heroes".
+
+- **Was:** Heroes opened on one hero's Status, with four tabs (Status, Equip, Abilities, Party) under a strip of every hero.
+- **Now:** Heroes opens on a card per party hero (tile, name, class, level, HP, three highest stats) and a Party row. A hero's page has Equipment, Abilities and Status, a row that moves the hero in or out of the party, and the loadout profiles (moved from the tabs). Each opens a page of its own with the old tab's content.
+- **The breadcrumb** ("Heroes › Mira › Equipment") is on every one of these pages. Each level above the page is a tap target. All of them stay on the line when it is long; a name that doesn't fit scrolls.
+- **Back goes up one level,** also from a page opened directly (a Camp party card, new gear). Party is the exception when the stage card or the Crucible opened it: Back returns there. In the guided lesson of the opening there is no way up, as before.
+- **Reserves:** each card on the Party page has an Open button to that hero's page, since the strip that listed them is gone.
+- **Straight to a page:** Heroes still opens Abilities while a skill waits to be trained, and Equipment on the hero that new gear suits.
+
 ## 2026-12-25: Loadout profiles, the picker (GG-T3397)
 
 - **Was:** the profile rules (GG-T3396) had no screen.

@@ -15,7 +15,6 @@ namespace Convergence.App
     internal sealed class PartyTab : HeroTab
     {
         public override string Id => "party";
-        public override bool ShowsPicker => false;
 
         public override void BuildBody(VisualElement body)
         {
@@ -83,6 +82,14 @@ namespace Convergence.App
             if (active) PartyBoards.Row(C, S, h, col); // GG-T1891: the bar, in place of the mini boards
             card.AddToClassList("card-tap");
             Ui.Tappable(card, () => Done(Party.Toggle(C, S, h.ClassId)), "ui.confirm", confirmTap: true);
+            // GG-T3817: the hero's own page, the way to a reserve's gear and abilities. Its tap isn't the card's.
+            string id = h.ClassId;
+            var open = RowIcon.IconButton(UiText.Get("common/open"), RowKind.Enter, () => App.Router.Push(new HeroPage(id)), "btn--small", card);
+            open.name = "party-open-" + id;
+            open.style.flexShrink = 0;
+            open.style.alignSelf = Align.Center;
+            Ui.Margin(open, left: Space.S24);
+            open.RegisterCallback<ClickEvent>(e => e.StopPropagation());
         }
     }
 }

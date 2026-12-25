@@ -34914,12 +34914,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:38801c1b9b687f178f0431c2dbe12aa6ac835bfa18589f50577e9e1fb9ba6b5e",
+      "hash": "sha256:a431ccdb763bfa9142165b61f65c8e0af4b518b30f3b6a5794e99de6754c2fc1",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tap Equip.",
-        "context": "camp coach caption on the Equip tab"
+        "short": "Tap Equipment.",
+        "context": "camp coach caption on the hero page's Equipment row"
       }
     },
     "ui:camp-coach/tap-heroes": {
@@ -39792,6 +39792,146 @@
       "payload": {
         "short": "None learned yet.",
         "context": "Status sheet note"
+      }
+    },
+    "ui:hero/page/abilities": {
+      "key": "ui:hero/page/abilities",
+      "id": "description-ui-hero-page-abilities",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5616c51b388e90a699b4a88c126cc170f6856aa31bfdf9575b256f9153c6808b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Abilities",
+        "context": "hero page row, page title and breadcrumb"
+      }
+    },
+    "ui:hero/page/bar": {
+      "key": "ui:hero/page/bar",
+      "id": "description-ui-hero-page-bar",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ed5e4bd74b3871eb3501986b943ee11fc8ae1e2bf8117e7dd4ad633a413ab00c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} of {max} on the bar",
+        "context": "hero page: Abilities row value, how many battle bar slots are filled"
+      }
+    },
+    "ui:hero/page/equipment": {
+      "key": "ui:hero/page/equipment",
+      "id": "description-ui-hero-page-equipment",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:28afc0164ea2ad215d0594f1db26291c16ef45d64c9237b341b8b5bf225fde51",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Equipment",
+        "context": "hero page row, page title and breadcrumb: the worn gear"
+      }
+    },
+    "ui:hero/page/in-party": {
+      "key": "ui:hero/page/in-party",
+      "id": "description-ui-hero-page-in-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:303f73815f92fcadba9b8488ca0d7d2483a7a087ed39ace8bc02c4c1eefd43af",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "In the party",
+        "context": "hero page: the party row's value for a hero in the party"
+      }
+    },
+    "ui:hero/page/party": {
+      "key": "ui:hero/page/party",
+      "id": "description-ui-hero-page-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d632a0434f1bebf6372042131186d552a0724ae4cb2acf3327dc76f4000ad424",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Party",
+        "context": "Heroes page row, page title and breadcrumb: who is in the party"
+      }
+    },
+    "ui:hero/page/reserves": {
+      "key": "ui:hero/page/reserves",
+      "id": "description-ui-hero-page-reserves",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7bc729a97f1bc7765eeea3ca306bce2cff8a88133c4ca67acc8f983a8e4c22f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} in reserve",
+        "context": "Heroes page: Party row value, how many heroes are not in the party"
+      }
+    },
+    "ui:hero/page/status": {
+      "key": "ui:hero/page/status",
+      "id": "description-ui-hero-page-status",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d41452e5aed88bb0beb513be9a7269bcc42939e386479c6ef2703cb81a435187",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Status",
+        "context": "hero page row, page title and breadcrumb: the character sheet"
+      }
+    },
+    "ui:hero/page/swap-in": {
+      "key": "ui:hero/page/swap-in",
+      "id": "description-ui-hero-page-swap-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aec359f74d69edb43fbb64d6c7e6c5442e9c06f6e26b0ee5ac1ff6af91919ccb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Put in the party",
+        "context": "hero page row: moves a reserve hero into the party"
+      }
+    },
+    "ui:hero/page/swap-out": {
+      "key": "ui:hero/page/swap-out",
+      "id": "description-ui-hero-page-swap-out",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e869bf59b09223fb7825f93fcc73b554ca2f7d65cd77531f1f90bca3b8fd242c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move to reserve",
+        "context": "hero page row: takes the hero out of the party"
+      }
+    },
+    "ui:hero/page/worn": {
+      "key": "ui:hero/page/worn",
+      "id": "description-ui-hero-page-worn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:08c887e15e266037a1b163d4111006cebbc602c5b8b0f38386eb0eb981e7784b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} of {max} worn",
+        "context": "hero page: Equipment row value, how many gear slots are filled"
       }
     },
     "ui:hero/proficiencies": {

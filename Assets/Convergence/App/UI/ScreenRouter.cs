@@ -12,6 +12,8 @@ namespace Convergence.App
     {
         public VisualElement Root { get; private set; }
         public abstract string Id { get; }
+        /// <summary>What tells this page from another of its kind: <see cref="Id"/>, with the hero on a hero's page (GG-T3817).</summary>
+        public virtual string RouteKey => Id;
         /// <summary>Music track for this screen (null = keep current).</summary>
         public virtual string Music => null;
 
@@ -166,13 +168,30 @@ namespace Convergence.App
             if (DemoRefused(s)) return;
             foreach (var on in stack)
             {
-                if (on.GetType() != s.GetType() || on.Id != s.Id) continue;
+                if (on.GetType() != s.GetType() || on.RouteKey != s.RouteKey) continue;
                 if (on == Current) return;
                 var target = on;
                 Go(() => { while (stack.Count > 1 && stack.Peek() != target) Leave(stack.Pop()); });
                 return;
             }
             Push(s);
+        }
+
+        /// <summary>GG-T3817: up the Heroes drill-down to <paramref name="level"/> in one fade: back to it when it is on the stack, else
+        /// it takes the place of the drill-down's pages on top, so whatever opened them stays under it (<see cref="Crumbs.Plan"/>).
+        /// Nothing happens during a transition, when the stack is about to change.</summary>
+        public void UpTo(GameScreen level)
+        {
+            if (busy || DemoRefused(level)) return;
+            var route = new List<(string, bool)>();
+            foreach (var s in stack) route.Add((s.RouteKey, s is HeroTrailPage));
+            var (pops, push) = Crumbs.Plan(route, level.RouteKey);
+            if (pops == 0 && !push) return;
+            Go(() =>
+            {
+                for (int i = 0; i < pops; i++) Leave(stack.Pop());
+                if (push) stack.Push(level);
+            });
         }
 
         /// <summary>GG-T1341: true when every screen above the <see cref="HubScreen"/> is a <see cref="HubPage"/>, so the nav

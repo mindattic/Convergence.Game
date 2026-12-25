@@ -12,7 +12,7 @@ namespace Convergence.App.Automation
     {
         public static readonly string[] All =
         {
-            "title", "hub", "stages", "items", "status", "equip", "abilities", "party", "shop", "merchant", "smith", "blacksmith",
+            "title", "hub", "stages", "items", "heroes", "hero", "status", "equip", "abilities", "party", "shop", "merchant", "smith", "blacksmith",
             "alchemy", "alchemist", "manasmith", "aetherist", "enchant", "enchantress", "talk", "summon", "caravan", "bounties", "crucible", "bestiary", "settings", "windows", "credits", "newgame", "load",
             "profiles", "newprofile", "createprofile", "splash", "diamonds", "mercenaries", "summon-history", "quests", "about", "components", "drill-picker",
             "codex",
@@ -40,6 +40,8 @@ namespace Convergence.App.Automation
                 case "windows": screen = new WindowEditorScreen(); break; // GG-T407
                 case "stages": screen = new StageSelectScreen(); break;
                 case "items": screen = new ItemsScreen(); break;
+                case "heroes": screen = new HeroesPage(); break; // GG-T3817: the root of the Heroes drill-down
+                case "hero": screen = new HeroPage(hero); break;
                 case "status": screen = new StatusScreen(hero); break;
                 case "hero-name": screen = new HeroNameScreen(hero); break; // GG-T3754
                 case "equip": screen = new EquipScreen(hero); break;
