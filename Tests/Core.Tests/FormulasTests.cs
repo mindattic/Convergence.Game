@@ -81,8 +81,10 @@ namespace Convergence.Tests
             Assert.That(Formulas.CastTime(4f, s), Is.EqualTo(1f).Within(1e-3)); // 0.25 * 4
         }
         [TestCase(1, 60)]
-        [TestCase(2, 90)]
-        [TestCase(5, 300)]
+        [TestCase(2, 150)]
+        [TestCase(5, 3000)]
+        [TestCase(6, 3860)]
+        [TestCase(20, 8200)]
         public void XpToNext_matches_formula(int level, int expected)
         {
             Assert.That(Formulas.XpToNext(level), Is.EqualTo(expected));

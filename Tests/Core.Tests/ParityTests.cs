@@ -487,13 +487,13 @@ namespace Convergence.Tests
         }
 
         [Test] // US-217
-        public void Xp_curve_is_50_plus_10_level_squared()
+        public void Xp_curve_is_cheap_for_two_levels_then_climbs()
         {
             Assert.That(Formulas.XpToNext(1), Is.EqualTo(60));
-            Assert.That(Formulas.XpToNext(2), Is.EqualTo(90));
+            Assert.That(Formulas.XpToNext(2), Is.EqualTo(150));
             Assert.That(Formulas.LevelFromTotalXp(60), Is.EqualTo((2, 0)));
-            Assert.That(Formulas.LevelFromTotalXp(150), Is.EqualTo((3, 0)));
-            Assert.That(Formulas.TotalXpForLevel(3), Is.EqualTo(150));
+            Assert.That(Formulas.LevelFromTotalXp(210), Is.EqualTo((3, 0)));
+            Assert.That(Formulas.TotalXpForLevel(3), Is.EqualTo(210));
         }
 
         [Test] // US-216

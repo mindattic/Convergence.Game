@@ -388,10 +388,18 @@ namespace Convergence.Core.Rules
         /// only); always 1 in the game.</summary>
         public static float XpToNextScale = 1f;
 
-        /// <summary>Total XP needed to go from <paramref name="level"/> to level+1.</summary>
-        public static int XpToNext(int level) => XpToNextScale == 1f
-            ? 50 + level * level * 10
-            : Math.Max(1, (int)Math.Round((50 + level * level * 10) * XpToNextScale, MidpointRounding.AwayFromZero));
+        /// <summary>Total XP needed to go from <paramref name="level"/> to level+1. GG-T3787: fitted to what a simulated campaign
+        /// earns, so the party gains about five levels a region and ends near 40 (docs/BALANCE_TARGETS.md section 2). Levels 1
+        /// and 2 are cheap (<see cref="EarlyXp"/>), so the opening drills bring the party to level 3 for the first stage.</summary>
+        public static int XpToNext(int level)
+        {
+            int xp = level <= EarlyXp.Length ? EarlyXp[Math.Max(1, level) - 1] : XpCurveBase + XpCurvePerLevel * level;
+            return XpToNextScale == 1f ? xp : Math.Max(1, (int)Math.Round(xp * XpToNextScale, MidpointRounding.AwayFromZero));
+        }
+
+        /// <summary>GG-T3787: the XP curve's numbers.</summary>
+        public const int XpCurveBase = 2000, XpCurvePerLevel = 310;
+        static readonly int[] EarlyXp = { 60, 150, 2000, 2600, 3000 };
 
         public static (int level, int intoLevel) LevelFromTotalXp(int totalXp)
         {

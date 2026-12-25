@@ -39,6 +39,12 @@ again after its first clear.
 The XP curve, not the stage list, is what moves these: XP per kill, `XpToNext` and the road's grind spaces. Region 1
 counts from the vault (level 1) and has no arrival check.
 
+**Measured** (GG-T3787, 2026-12-25, `Formulas.XpToNext` = 60, 150, 2000, 2600, 3000, then 2000 + 310 L; 12 seeds, steady,
+difficulty 10, before the foe tuning of region 2): median party level on each region's stage 1 from region 2 on was 6, 13.5,
+17.5, 21.5, 26, 31 and 36, at each Guardian win 6, 13, 16.5, 21.5, 25.5, 30, 35 and 41, and 41 at the end. Casual and greedy
+(6 seeds) matched within a level. Region 2 is still over: bloom-02, 04 and 05 are lost many times a run, and the XP kept from
+those losses and their retries is what puts the party at 13.5 on entering region 3 (target 11).
+
 ## 3. First-try win rate per stage band
 
 Bands follow REGIONS.md's layout: every region has an opening, a middle with a mid-region boss (a named stage, e.g.

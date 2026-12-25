@@ -69,7 +69,8 @@ def csround(x):
 # ---- Formulas.cs mirrors -------------------------------------------------------------------------------------------
 
 def xp_to_next(level):
-    return 50 + level * level * 10
+    early = (60, 150, 2000, 2600, 3000)  # Formulas.EarlyXp
+    return early[max(1, level) - 1] if level <= len(early) else 2000 + 310 * level
 
 
 def stats_at_level(cls, level):
