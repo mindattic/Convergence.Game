@@ -216,6 +216,8 @@ def _other_players():
         out = subprocess.run(
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"" + " OR ".join(f"Name='{n}'" for n in EXE_NAMES) + "\""
+             # GG-T3800: a killed player can stay listed for hours while Windows clears it; it has exited, so it isn't running.
+             " | Where-Object { $q = Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue; $q -and -not $q.HasExited }"
              " | Select-Object ProcessId,CommandLine | ConvertTo-Json"],
             capture_output=True, text=True, timeout=30).stdout.strip()
         rows = json.loads(out) if out else []
