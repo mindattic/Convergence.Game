@@ -27,14 +27,6 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_spell_slot_stays_locked_with_abilities_off()
-        {
-            var (s, c) = Board(2);
-            c.Bar[0] = new AbilitySlot { AbilityId = "heal" };
-            Assert.That(BattleEngine.GetSlotStatus(s, c.Id, 0), Is.EqualTo(SlotStatus.Locked));
-        }
-
-        [Test]
         public void A_tap_uses_one_from_the_stack_and_it_resolves()
         {
             var (s, c) = Board(2);

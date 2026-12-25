@@ -26,12 +26,21 @@ namespace Convergence.Tests
             ["herald_rebloom"] = "inner_calm",
         };
 
-        /// <summary>The new signature of each re-signed hero.</summary>
-        private static readonly Dictionary<string, string> Signatures = new Dictionary<string, string>
+        /// <summary>GG-T3519 gave every hero four actives no other hero class holds, so each survivor now sits on one hero.</summary>
+        private static readonly Dictionary<string, string> Holders = new Dictionary<string, string>
         {
-            ["redmage"] = "firewall", ["ritualist"] = "blood_price", ["darktemplar"] = "dark_retribution",
-            ["monk"] = "monk_redirectflow", ["vampire"] = "attrition_soulfeast", ["blackwitch"] = "blackwitch_curselink",
-            ["whiteninja"] = "whiteninja_substitution",
+            ["firewall"] = "redmage",
+            ["blood_price"] = "ritualist",
+            ["dark_retribution"] = "darktemplar",
+            ["monk_redirectflow"] = "monk",
+            ["attrition_soulfeast"] = "vampire",
+            ["blackwitch_curselink"] = "blackwitch",
+            ["whiteninja_substitution"] = "whiteninja",
+            ["meteor"] = "harbinger",
+            ["hexweaver_festeringmark"] = "ritualist",
+            ["attrition_bloodletting"] = "vampire",
+            ["blackwitch_shadowbolt"] = "blackwitch",
+            ["whiteninja_moonlit"] = "whiteninja",
         };
 
         /// <summary>Ids this slice leaves live on purpose.</summary>
@@ -67,21 +76,13 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Each_member_class_holds_its_survivor_and_a_signature_of_its_own()
+        public void Each_survivor_sits_on_one_hero()
         {
-            foreach (var kv in Signatures)
+            foreach (var kv in Holders)
             {
-                Assert.That(Real.Classes[kv.Key].Abilities, Does.Contain(kv.Value), kv.Key);
-                var others = Real.Classes.Values.Where(c => c.Id != kv.Key && (c.Abilities.Contains(kv.Value) || c.DefaultLoadout.Contains(kv.Value))).Select(c => c.Id);
-                Assert.That(others, Is.Empty, $"{kv.Key}'s signature {kv.Value} is its own");
+                var holders = Real.Classes.Values.Where(c => c.Team == Team.Hero && !c.IsCut && c.Abilities.Contains(kv.Key)).Select(c => c.Id);
+                Assert.That(holders, Is.EqualTo(new[] { kv.Value }), kv.Key);
             }
-            Assert.That(Real.Classes["redmage"].Abilities, Does.Contain("meteor"));
-            Assert.That(Real.Classes["ritualist"].Abilities, Does.Contain("hexweaver_festeringmark"));
-            foreach (var c in new[] { "vampire", "darktemplar", "jadeknight" })
-                Assert.That(Real.Classes[c].Abilities, Does.Contain("attrition_bloodletting"), c);
-            Assert.That(Real.Classes["darktemplar"].Abilities, Does.Contain("blackwitch_shadowbolt"));
-            Assert.That(Real.Classes["monk"].Abilities, Does.Contain("whiteninja_moonlit"));
-            Assert.That(Real.Classes["herald"].Abilities, Does.Contain("inner_calm"));
         }
 
         [Test]

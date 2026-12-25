@@ -26,8 +26,9 @@ namespace Convergence.Tests
         {
             foreach (var a in Real.Abilities.Values.Where(a => a.Kind == AbilityKind.Spell && AbilitySources.IsHeroUsable(a)))
             {
-                Assert.That(a.AbilityCurrencyCost, Is.GreaterThanOrEqualTo(2), a.Id);
-                Assert.That(a.AbilityCurrencyCost, Is.EqualTo(a.Cost <= 2 ? 2 : 3), a.Id);
+                // The 2026-12-19 kits store a power tier (the Life rules' P), no longer derived from the dead orb Cost;
+                // a spell with no orb Cost (care package) may be tier 1.
+                Assert.That(a.AbilityCurrencyCost, Is.InRange(a.Cost > 0 ? 2 : 1, 3), a.Id);
             }
         }
 

@@ -26,20 +26,26 @@ namespace Convergence.Tests
             ["slasher_flurry"] = "brawler_wide_cleave",
             ["basher_skullcrack"] = "berserker_skullrattle",
             ["streetfighter_dirtytrick"] = "berserker_skullrattle",
-            ["bruiser_haymaker"] = "combobrawler_knockoutcombo",
             ["prizefighter_knockout"] = "combobrawler_knockoutcombo",
             ["fighter_combo"] = "combobrawler_onetwoflurry",
             ["pugilist_jabcross"] = "combobrawler_onetwoflurry",
         };
 
-        /// <summary>The new signature of each hero whose old one was folded.</summary>
-        private static readonly Dictionary<string, string> Signatures = new Dictionary<string, string>
+        /// <summary>GG-T3519 gave every hero four actives no other hero class holds, so each survivor now sits on one hero.</summary>
+        private static readonly Dictionary<string, string> Holders = new Dictionary<string, string>
         {
-            ["warchief"] = "warlord_rally_point", ["tank"] = "juggernaut_overrun", ["myrmidon"] = "grappling_hook",
-            ["swordmaster"] = "duelist_decisivecut", ["odachi"] = "brawler_guard_break", ["lancer"] = "skirmisher_runningriot",
-            ["ronin"] = "skirmisher_hitandrun", ["slasher"] = "brawler_wide_cleave", ["basher"] = "berserker_skullrattle",
-            ["bruiser"] = "blood_rage", ["streetfighter"] = "dirty_fighting", ["prizefighter"] = "combobrawler_knockoutcombo",
-            ["fighter"] = "combobrawler_onetwoflurry", ["pugilist"] = "counterpunch",
+            ["juggernaut_overrun"] = "tank",
+            ["grappling_hook"] = "hexwarden",
+            ["duelist_decisivecut"] = "duelist",
+            ["brawler_guard_break"] = "odachi",
+            ["skirmisher_runningriot"] = "speedster",
+            ["skirmisher_hitandrun"] = "lancer",
+            ["brawler_wide_cleave"] = "slasher",
+            ["berserker_skullrattle"] = "bruiser",
+            ["dirty_fighting"] = "streetfighter",
+            ["combobrawler_knockoutcombo"] = "prizefighter",
+            ["combobrawler_onetwoflurry"] = "pugilist",
+            ["counterpunch"] = "pugilist",
         };
 
         [Test]
@@ -67,15 +73,13 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Each_member_class_holds_its_survivor_and_its_signature()
+        public void Each_survivor_sits_on_one_hero()
         {
-            foreach (var kv in Signatures)
-                Assert.That(Real.Classes[kv.Key].Abilities, Does.Contain(kv.Value), kv.Key);
-            Assert.That(Real.Classes["odachi"].Abilities, Does.Contain("duelist_decisivecut"));
-            Assert.That(Real.Classes["bruiser"].Abilities, Does.Contain("combobrawler_knockoutcombo"));
-            Assert.That(Real.Classes["streetfighter"].Abilities, Does.Contain("berserker_skullrattle"));
-            Assert.That(Real.Classes["pugilist"].Abilities, Does.Contain("combobrawler_onetwoflurry"));
-            Assert.That(Real.Classes["myrmidon"].Abilities, Does.Contain("grappling_hook"));
+            foreach (var kv in Holders)
+            {
+                var holders = Real.Classes.Values.Where(c => c.Team == Team.Hero && !c.IsCut && c.Abilities.Contains(kv.Key)).Select(c => c.Id);
+                Assert.That(holders, Is.EqualTo(new[] { kv.Value }), kv.Key);
+            }
         }
 
         [Test]

@@ -125,16 +125,10 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Early_kits_open_with_spells_a_first_wave_can_pay_for()
+        public void The_first_heal_and_ward_are_the_cheapest_spells()
         {
-            // Two bar slots are open from the start (§4.7): their spells cost at most 3 orbs, and the starting roster's
-            // and the tutorial's first spells (the Cleric's Heal and Pre-emptive Ward) one each.
-            foreach (var c in Real.Classes.Values.Where(x => x.Team == Team.Hero))
-                foreach (var id in c.DefaultLoadout.Take(2))
-                {
-                    var a = id == null || id.StartsWith("item:") ? null : Real.TryAbility(id);
-                    if (a != null && a.Kind == AbilityKind.Spell) Assert.That(a.Cost, Is.LessThanOrEqualTo(3), $"{c.Id} opens with {a.Id} at {a.Cost} orbs");
-                }
+            // Spells are paid in Life since GG-T3626, so the orb ceiling on a class's opening spells is gone; the starting
+            // roster's and the tutorial's first spells (the Cleric's Heal and Pre-emptive Ward) stay at the lowest Cost.
             Assert.That(Real.Ability("heal").Cost, Is.EqualTo(1));
             Assert.That(Real.Ability("aegiswardens_preemptiveward").Cost, Is.EqualTo(1));
         }

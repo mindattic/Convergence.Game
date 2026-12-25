@@ -77,8 +77,8 @@ namespace Convergence.Tests
             foreach (var c in new[] { "blackninja", "blueninja", "redninja", "yellowninja" })
                 Assert.That(Real.Classes[c].Abilities, Does.Contain("ninja_edge"), c);
             Assert.That(Real.Classes["greenninja"].Abilities, Does.Contain("venom_edge"), "venom_edge stays the Poison edge");
-            Assert.That(Real.Classes["blackninja"].Abilities, Does.Contain("ninja_fang"));
-            Assert.That(Real.Classes["blackninja"].DefaultLoadout, Does.Contain("ninja_fang"));
+            Assert.That(Real.Classes["chromaninja"].Abilities, Does.Contain("ninja_fang"), "GG-T3519: the fang is one hero's active");
+            Assert.That(Real.Classes["chromaninja"].DefaultLoadout, Does.Contain("ninja_fang"));
             Assert.That(Real.Classes.Values.Where(c => c.Element != null).Select(c => c.Id), Is.EquivalentTo(elements.Keys));
         }
 
@@ -140,10 +140,10 @@ namespace Convergence.Tests
         [Test]
         public void In_battle_the_wearer_fires_its_own_variant()
         {
-            // TestKit.Battle leaves every bar empty, so the heroes carry their class's starting bar here.
+            // TestKit.Battle leaves every bar empty. A Black Ninja given the fang (it is the Chroma Ninja's active since GG-T3519) strikes Dark.
             var setup = new BattleSetup { Stage = Stage(("wraithknight01", 2, 2)), Seed = 7, UnlockedSlots = 5 };
             foreach (var (cls, x, y) in new[] { ("redninja", 2, 7), ("blackninja", 4, 7) })
-                setup.Party.Add(new HeroSpec { ClassId = cls, Start = new Coord(x, y), Bar = new List<string>(Real.Classes[cls].DefaultLoadout) });
+                setup.Party.Add(new HeroSpec { ClassId = cls, Start = new Coord(x, y), Bar = cls == "blackninja" ? new List<string> { "ninja_fang" } : new List<string>(Real.Classes[cls].DefaultLoadout) });
             var s = BattleEngine.Create(Real, setup, new List<BattleEvent>());
             var red = Hero(s, "redninja");
             var edge = Triggers.Sources(Real, red).Single(a => a.Id == "ninja_edge");

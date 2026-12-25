@@ -34,12 +34,25 @@ namespace Convergence.Tests
             ["tinkerer_juryrig"] = "fieldeng_patch",
         };
 
-        /// <summary>The new signature of each hero whose old one was folded.</summary>
-        private static readonly Dictionary<string, string> Signatures = new Dictionary<string, string>
+        /// <summary>GG-T3519 gave every hero four actives no other hero class holds, so each survivor now sits on one hero.</summary>
+        private static readonly Dictionary<string, string> Holders = new Dictionary<string, string>
         {
-            ["assassain"] = "assassain_shadow_swap", ["ripper"] = "ripper_flay", ["bluelion"] = "bluelion_intimidate",
-            ["hexsniper"] = "marksman_execution_shot", ["hexwarden"] = "trapper_snare_net", ["hexstalker"] = "hexstalker_flare_shot",
-            ["operative"] = "operative_timebomb", ["tinkerer"] = "tinkerer_magnetize",
+            ["assassain_shadow_swap"] = "assassain",
+            ["ripper_flay"] = "ripper",
+            ["bluelion_intimidate"] = "bluelion",
+            ["marksman_execution_shot"] = "hexsniper",
+            ["trapper_snare_net"] = "hexwarden",
+            ["hexstalker_flare_shot"] = "hexstalker",
+            ["operative_timebomb"] = "operative",
+            ["tinkerer_magnetize"] = "tinkerer",
+            ["hex_shot"] = "hexwarden",
+            ["duelist_exploit_opening"] = "striker",
+            ["opportunist_exploit"] = "nighthunter",
+            ["fieldeng_overdrive"] = "machinist",
+            ["fieldeng_mine"] = "tinkerer",
+            ["fieldeng_patch"] = "engineer",
+            ["ranged_quickshot"] = "hexsniper",
+            ["ranged_suppressingfire"] = "hexstalker",
         };
 
         /// <summary>Ids this slice leaves live on purpose.</summary>
@@ -75,23 +88,13 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Each_member_class_holds_its_survivor_and_a_signature_of_its_own()
+        public void Each_survivor_sits_on_one_hero()
         {
-            foreach (var kv in Signatures)
+            foreach (var kv in Holders)
             {
-                Assert.That(Real.Classes[kv.Key].Abilities, Does.Contain(kv.Value), kv.Key);
-                var others = Real.Classes.Values.Where(c => c.Id != kv.Key && c.Abilities.Contains(kv.Value)).Select(c => c.Id);
-                Assert.That(others, Is.Empty, $"{kv.Key}'s signature {kv.Value} is its own");
+                var holders = Real.Classes.Values.Where(c => c.Team == Team.Hero && !c.IsCut && c.Abilities.Contains(kv.Key)).Select(c => c.Id);
+                Assert.That(holders, Is.EqualTo(new[] { kv.Value }), kv.Key);
             }
-            foreach (var h in new[] { "hexsniper", "hexwarden", "hexstalker" })
-                Assert.That(Real.Classes[h].Abilities, Does.Contain("hex_shot"), h);
-            Assert.That(Real.Classes["assassain"].Abilities, Does.Contain("duelist_exploit_opening"));
-            Assert.That(Real.Classes["ripper"].Abilities, Does.Contain("opportunist_exploit"));
-            Assert.That(Real.Classes["bluelion"].Abilities, Does.Contain("primalpack_rally"));
-            Assert.That(Real.Classes["operative"].Abilities, Does.Contain("fieldeng_overdrive"));
-            Assert.That(Real.Classes["operative"].Abilities, Does.Contain("fieldeng_mine"));
-            Assert.That(Real.Classes["drifter"].Abilities, Does.Contain("fieldeng_mine"));
-            Assert.That(Real.Classes["tinkerer"].Abilities, Does.Contain("fieldeng_patch"));
         }
 
         [Test]
