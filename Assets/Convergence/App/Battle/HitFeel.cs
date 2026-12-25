@@ -10,7 +10,7 @@ namespace Convergence.App
     /// <summary>
     /// GG-T3349 (epic GG-T3335 decision 7, docs/FEEL_LAB.md): the hit-feel constants the Hit Lab (<c>lab:hit</c>) tunes,
     /// read through <see cref="FeelDials"/>. Each constant is its dial's shipped default and is chosen so the battle plays
-    /// exactly as it did before the dials: every hit-stop extra is 0 ms (the tier's and the profile's own stop still apply),
+    /// exactly as it did before the dials: every hit-stop extra but the weak hit's (GG-T3404) is 0 ms (the tier's and the profile's own stop still apply),
     /// every scale and gain is 1, and the damage number's pop is <see cref="Impact.StrikeScale"/>. Outside a dev build, or
     /// with no tuned value, every read is the constant. DamageAnim, the death cry, CombatText's slam, the hit-fx strokes,
     /// and the plate beats read these; the Hit Lab plays the same values.
@@ -18,7 +18,7 @@ namespace Convergence.App
     public static class HitFeel
     {
         /// <summary>Extra hit-stop (ms) held on the impact frame of each kind of blow, on top of the tier's and profile's.</summary>
-        public const float NormalStopMs = 0f, WeakStopMs = 0f, MultiHitStepStopMs = 0f, PipStripStopMs = 0f, WallBreakStopMs = 0f, KillStopMs = 0f;
+        public const float NormalStopMs = 0f, WeakStopMs = 90f, MultiHitStepStopMs = 0f, PipStripStopMs = 0f, WallBreakStopMs = 0f, KillStopMs = 0f;
         /// <summary>Scale on a hit's screen shake (the tier's shake times the profile's).</summary>
         public const float ShakeScale = 1f;
         /// <summary>The size a plain damage number slams in at before it squashes to rest (a crit keeps its ratio over it).</summary>
@@ -33,6 +33,13 @@ namespace Convergence.App
         /// <summary>GG-T3297: an armor wall's thickness on its tile's edge (board px, a tile is 180), the scale on the size of
         /// the shrapnel it breaks into, and the seconds that shrapnel flies (it never holds the playback).</summary>
         public const float WallThickness = 36f, ShrapnelScale = 1f, ShrapnelSeconds = 0.95f;
+
+        /// <summary>GG-T3404: the "Weak!" callout's size over its style's, and the seconds it stays up.</summary>
+        public const float WeakCalloutScale = 1.3f, WeakCalloutSeconds = 1f;
+        /// <summary>GG-T3404: the seconds a foe's "?" takes to flip into its weak elements once a kill has taught them, and the
+        /// gain on the chime it flips with.</summary>
+        public const float RevealFlipSeconds = 0.5f, RevealChimeGain = 1f;
+        public const string WeakScaleDial = "hit.weak-callout-scale", WeakSecondsDial = "hit.weak-callout-seconds", FlipDial = "reveal.flip-seconds", ChimeDial = "reveal.chime-gain";
 
         public static string StopDial(HitFeelKind k) => "hit.stop." + Slug(k);
         public static string GainDial(HitFeelKind k) => "hit.gain." + Slug(k);
@@ -95,6 +102,10 @@ namespace Convergence.App
         public static float Shake => Mathf.Max(0f, FeelDials.Get(ShakeDial, ShakeScale));
         public static float Pop => Mathf.Max(1f, FeelDials.Get(PopScaleDial, PopScale));
         public static float PopHold => Mathf.Max(0f, FeelDials.Get(PopHoldDial, PopHoldScale));
+        public static float WeakScale => Mathf.Max(0.5f, FeelDials.Get(WeakScaleDial, WeakCalloutScale));
+        public static float WeakSeconds => Mathf.Max(0.2f, FeelDials.Get(WeakSecondsDial, WeakCalloutSeconds));
+        public static float FlipSeconds => Mathf.Max(0f, FeelDials.Get(FlipDial, RevealFlipSeconds));
+        public static float ChimeGain => Mathf.Max(0f, FeelDials.Get(ChimeDial, RevealChimeGain));
         public static float WallThick => FeelDials.Get(WallThickDial, WallThickness);
         public static float Shrapnel => FeelDials.Get(ShrapnelDial, ShrapnelScale);
         public static float ShrapnelLife => Mathf.Max(0.1f, FeelDials.Get(ShrapnelLifeDial, ShrapnelSeconds));

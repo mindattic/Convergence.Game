@@ -664,7 +664,7 @@ namespace Convergence.Core.Content
             "announce/pincers", "announce/watches-from-side", "announce/looks-grateful", "announce/fought-beside-you",
             "announce/joins-fight", "announce/stamps-next-turn", "announce/resists", "announce/tamed",
             "announce/breaks-free", "announce/trusts-completely", "announce/banked", "announce/wanderer-arrives",
-            "announce/trusts-you", "announce/walled", "announce/tiring",
+            "announce/trusts-you", "announce/walled", "announce/tiring", "announce/weak", "announce/resisted",
             "refuse/no-such-hero", "refuse/silenced", "refuse/still-charging", "refuse/no-momentum", "refuse/too-many-spells",
             "refuse/recharging", "refuse/none-left", "refuse/cant-act", "refuse/locked", "refuse/empty", "refuse/gear-gone",
             "refuse/no-target", "refuse/nobody-to-revive", "refuse/no-room", "refuse/nothing-to-echo",

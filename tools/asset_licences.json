@@ -345,6 +345,21 @@
    ]
   },
   {
+   "Id": "own-weakness-sfx",
+   "Kind": "sfx",
+   "Title": "Synthesized weakness sounds",
+   "Author": "MindAttic",
+   "Source": "tools/sfx_src/weakness_synth.py",
+   "Licence": "All rights reserved (MindAttic)",
+   "Files": [
+    "Audio/Sfx/battle-resist-00.ogg",
+    "Audio/Sfx/battle-resist-01.ogg",
+    "Audio/Sfx/battle-reveal-00.ogg",
+    "Audio/Sfx/battle-weak-00.ogg",
+    "Audio/Sfx/battle-weak-01.ogg"
+   ]
+  },
+  {
    "Id": "gridgame-vfx",
    "Kind": "vfx",
    "Title": "Particle effects",

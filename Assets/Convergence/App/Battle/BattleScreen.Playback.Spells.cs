@@ -50,10 +50,11 @@ namespace Convergence.App
 
         /// <summary>Where a mint or a charge came from, in Overlay (stage) coordinates, from the real event (GG-T405): Guard
         /// from the GUARD cell (the bottom row's right end), time-banked mana from the drag timer, battle-start gear and
-        /// carried mana from the top bar, and everything else from its source unit's tile (the pincer's attacker, the robbed foe, the hero on the
+        /// carried mana from the top bar, and everything else from its source unit's tile (the pincer's attacker, the foe a weak hit struck, the robbed foe, the hero on the
         /// pickup, the rule's unit, the caster).</summary>
         private Vector2 MintFrom(string reason, int sourceId)
         {
+            if (reason == TurnRules.WeakHitReason) sourceId = WeakHitFoe(sourceId);
             VisualElement anchor = reason == "guard" ? forfeitTurnForAbilityCurrencyButton : reason == "time bank" ? timerLabel
                 : reason == "battle start" || reason == "carried" ? waveLabel : null;
             if (anchor != null && !float.IsNaN(anchor.worldBound.x) && anchor.worldBound.width > 0f)
@@ -61,6 +62,15 @@ namespace Convergence.App
             if (sourceId >= 0 && board.Units.TryGetValue(sourceId, out var v))
                 return new Vector2(BoardLeft, BoardTop) + v.Center();
             return new Vector2(GameApp.StageWidth / 2f, BoardTop + BoardView.Tile * BattleConfig.Rows / 2f);
+        }
+
+        /// <summary>GG-T3404: a weak hit's motes leave the foe that was hit, not the hero whose blow it was: the target of the
+        /// last weak blow <paramref name="heroId"/> landed before the gain now playing (the hero itself if there is none).</summary>
+        private int WeakHitFoe(int heroId)
+        {
+            for (int i = playEvents != null ? Mathf.Min(playIndex, playEvents.Count - 1) : -1; i >= 0; i--)
+                if (playEvents[i] is DamagedEvent d && d.SourceId == heroId && d.Effectiveness == HitEffectiveness.Weak) return d.TargetId;
+            return heroId;
         }
 
         /// <summary>The player-facing name of a mana gain's source (AbilityCurrencyGainedEvent.Reason).</summary>

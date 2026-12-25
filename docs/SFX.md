@@ -84,6 +84,8 @@ at runtime, synthesized by `tools/sfx_src/combo_rank_synth.py`, see the battle t
 | `battle.pickup` | `battle-pickup-00` | Audio, BattleScreen.Bounty, BattleScreen.CutIns, BattleScreen.Fx ... |
 | `battle.pincer` | `battle-pincer-00`..`-03` (4) | Audio, BattleScreen.Playback.Move |
 | `battle.powerup` | `battle-powerup-00`..`-03` (4) | AbilitiesTab, Audio, BattleScreen.Choir, BattleScreen.Combo ... |
+| `battle.resist` | `battle-resist-00`..`-01` (2, synthesized by `tools/sfx_src/weakness_synth.py`) | BattleScreen.Playback.Combat, HitLabRoom (GG-T3404) |
+| `battle.reveal` | `battle-reveal-00` (synthesized, same script) | BattleScreen.Hud, HitLabRoom (GG-T3404) |
 | `battle.revive` | `battle-revive-00`..`-02` (3) | BattleScreen.Playback.Waves |
 | `battle.shatter` | `battle-shatter-00` | Audio, BattleScreen.Afterimage, BattleScreen.Fx, BattleScreen.Playback ... |
 | `battle.slide` | `battle-slide-00` | Audio, BattleScreen.Afterimage, BattleScreen.Choir, BattleScreen.Input ... |
@@ -98,6 +100,7 @@ at runtime, synthesized by `tools/sfx_src/combo_rank_synth.py`, see the battle t
 | `battle.wall.hit` | `battle-wall-hit-00`..`-02` (3) | BattleScreen.Fx, HitLabRoom (GG-T3297) |
 | `battle.warcry` | `battle-warcry-00` | Audio, BattleScreen.Bounty, BattleScreen.Fx, BattleScreen.Intimidate ... |
 | `battle.wave` | `battle-wave-00`..`-01` (2) | BattleScreen.Playback.Waves |
+| `battle.weak` | `battle-weak-00`..`-01` (2, synthesized by `tools/sfx_src/weakness_synth.py`) | BattleScreen.Playback.Combat, HitLabRoom (GG-T3404) |
 | `battle.whoosh` | `battle-whoosh-00` | Audio, BattleScreen.AnchorStance, BattleScreen.Bramble, BattleScreen.Float ... |
 | `battle.wipe` | `battle-wipe-00`..`-01` (2) | BattleScreen.Playback.Combat |
 | `camp.bump` | **no file**: silent or a coded stand-in | Audio |
@@ -190,7 +193,7 @@ sound exists (`Resources/Audio/Sfx/<group>-<name>-00.ogg`).
 | RespiteEvent | `battle.whoosh` (GG-T465) | |
 | AttackEvent | `element.arcane` (spell bolt) + the hit's damage cue | |
 | SupportActionEvent | per effect (`SupportSfx`); in Prep, `battle.orb` rising two semitones a step (GG-T3240); `battle.pickup` card pop outside it | |
-| DamagedEvent | physical: `battle.hit.<type>` by weapon / foe / skill (docs/AUDIO_ATTACK_TYPES.md, CC0 files since GG-T2898); else the ability style's cue / `battle.crit` / `status.debuff` (DoT) / `battle.miss` | |
+| DamagedEvent | physical: `battle.hit.<type>` by weapon / foe / skill (docs/AUDIO_ATTACK_TYPES.md, CC0 files since GG-T2898); else the ability style's cue / `battle.crit` / `status.debuff` (DoT) / `battle.miss`; over it `battle.weak` on a weakness and `battle.resist` on a resistance (GG-T3404) | |
 | HealedEvent, ClutchEvent, RevivedEvent | `battle.heal` | |
 | DiedEvent | `battle.death` | per-family death cries |
 | LootEvent, WaveClearedEvent | `ui.buy` (coin burst) | coins scatter |

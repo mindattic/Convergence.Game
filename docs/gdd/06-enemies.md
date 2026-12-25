@@ -405,6 +405,11 @@ retreated battle still credits its kills.
 - **Aiming.** A foe whose elements are known is tagged "Weak ×1.5", "Resists" or "Immune" to the aimed move.
 - **Weakness mark.** A foe's tile wears its weak elements' icons, "?" before its first kill, and nothing when it has no
   weakness. Its card says "Weakness: ?" until then, one mark for all eight elements.
+  The kill that teaches it flips every "?" of that kind over into the icons, with one chime (`battle.reveal`, GG-T3404).
+- **Weak and resisted hits (GG-T3404).** A blow on a weakness holds its frame 90 ms longer, rings (`battle.weak`) and
+  calls a big "Weak!". A resisted one gives a dull clink and "Resisted". Both play in pincers and after the cast
+  cinematic too. A miss adds nothing. Under the Momentum arm the bar's motes leave the foe that was hit. The dials are
+  in the Hit Lab ([FEEL_LAB](../FEEL_LAB.md)).
 - A class with `RevealResistances` (only `ward_engine`) shows its elements from the start.
 - **Info mode** (the magnifier) taps any tile. A foe's card always shows its next action, any charge and its plate
   walls. The rest is gated by the table above, and a locked row says how many more defeats it needs.

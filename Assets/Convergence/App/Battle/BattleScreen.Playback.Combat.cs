@@ -257,6 +257,10 @@ namespace Convergence.App
             var burn = d.Amount > 0 ? FireTileBurn(d, v.Tile) : null; // GG-T933: scorched by a firewall
             if (burn != null) FireCrackle(0.9f); else if (castSounded && castShown.Contains(d)) { } else App.Audio.Sfx(cue, d.SourceId < 0 ? 1f : HitFeel.Gain(feel));
             Feed(UiText.Get(src != null ? "combat/feed-hit-from" : "combat/feed-hit", ("source", src?.Name), ("target", t.Name), ("amount", d.Amount), ("crit", crit ? " " + UiText.Get("combat/crit") : ""), ("note", note != null ? " " + UiText.Get("combat/note", ("note", note)) : "")), t.IsHero ? Palette.Vfx.HeroHurtFeed : Palette.White.WithA(0.9f), d.SourceId < 0 ? BountySkull.Icon : null); // GG-T3564: a tick leads with the set's skull, not a ☠/† glyph
+            // GG-T3404: a weak hit rings over its blow and a resisted one clinks dully, through the cast cinematic too.
+            bool read = d.SourceId >= 0 && d.Amount > 0;
+            if (read && d.Effectiveness == HitEffectiveness.Weak) App.Audio.Sfx("battle.weak", HitFeel.Gain(HitFeelKind.Weak));
+            else if (read && d.Effectiveness == HitEffectiveness.Resist) App.Audio.Sfx("battle.resist", 0.8f);
             // Anticipation (POL-E6): the target braces for a beat before the hit lands.
             if (!ReduceMotion) yield return Tween.Run(Timing.Instant, k => v.Root.style.scale = new Scale(Vector2.one * (1f - 0.06f * Ease.Out(k))));
             if (d.Amount > 0 && !ReduceMotion && !blow)
@@ -268,7 +272,11 @@ namespace Convergence.App
             // GG-T495: an elemental hit names its element under Colorblind palette, since its burst says it only in colour.
             if (Colorblind && !armored && d.Type != DamageType.Physical) text += " " + d.Type;
             var color = armored || glanced ? Palette.Vfx.Armored : crit ? Palette.Vfx.Crit : t.IsHero ? Palette.Vfx.HeroHurt : Palette.White;
-            if (castShown.Contains(d)) castShown.Remove(d); // GG-T3688: the cast cinematic showed its number
+            if (castShown.Contains(d))
+            {
+                castShown.Remove(d); // GG-T3688: the cast cinematic showed its number, not how the element took it (GG-T3404)
+                Text.Effect(at, d.Effectiveness, CombatText.MagnitudeOf(CombatText.TierOf(d.Amount, t.MaxHp)));
+            }
             else if (tallying && d.SourceId >= 0 && !armored) AddToTally(t, at, d.Amount, crit, note, d.Effectiveness, d.Overkill);
             else
             {
@@ -285,7 +293,7 @@ namespace Convergence.App
                 else if (kind == CombatTextKind.Immune || kind == CombatTextKind.StatusTick)
                     Text.Show(at, kind, text, HpShare(d.Amount, t), kind == CombatTextKind.Immune ? color : (Color?)null);
                 // GG-T827: a hit's number reads by its share of max HP in four sizes (chip, solid, heavy, massive), tagged
-                // WEAK / RESIST / IMMUNE by the target's elemental multiplier, with OVERKILL over a kill that overshot.
+                // Weak! / Resisted / IMMUNE by the target's elemental multiplier, with OVERKILL over a kill that overshot.
                 else Text.Damage(at, kind, text, d.Amount, t.MaxHp, d.Effectiveness, d.Overkill, kind == CombatTextKind.Damage ? color : (Color?)null);
             }
             if (d.NoteId == "life-price") App.StartCoroutine(v.LifePriceDrain(d.HpAfter, d.Amount, t.MaxHp)); // GG-T3629
@@ -428,7 +436,14 @@ namespace Convergence.App
             tl.Terms.Add(crit ? amount + "!" : amount.ToString());
             if (ampTally && tl.Terms.Count == 1) tl.Terms.Add("AMP");
             tl.Total += amount; tl.Crit |= crit; tl.Overkill += overkill;
-            if (tl.Effect == HitEffectiveness.Normal) tl.Effect = effect;
+            if (tl.Effect == HitEffectiveness.Normal && effect != HitEffectiveness.Normal)
+            {
+                tl.Effect = effect;
+                // GG-T3404: "Weak!" and "Resisted" land with the first blow that earned them, clear of the column of terms: over
+                // it, or under its first lines on the top row, where the HUD would hide it.
+                if (amount > 0 && effect != HitEffectiveness.Immune)
+                    Text.Effect(at + new Vector2(0f, BoardView.Tile * (at.y < BoardView.Tile ? 0.85f : -0.5f)), effect, CombatText.MagnitudeOf(CombatText.TierOf(amount, t.MaxHp)));
+            }
             // Each hit lands on its own line below the last, stacking downward like a fighting-game combo list.
             tl.El.text = string.Join("\n+ ", tl.Terms).Replace("+ AMP", UiText.Get("combat/tally-amp"));
             tl.El.style.color = tl.Crit ? Palette.Gold : Palette.White;
@@ -456,9 +471,10 @@ namespace Convergence.App
             TalliesBurst++;
             yield return Tween.Run(Timing.Quick, k => { tl.El.style.scale = new Scale(Vector2.one * (1f - 0.5f * k)); tl.El.style.opacity = 1f - 0.6f * k; });
             tl.El.RemoveFromHierarchy();
-            // GG-T827: the total bursts in the damage style: sized by its share of the target's max HP, tagged, OVERKILL on a spill.
+            // GG-T827: the total bursts in the damage style: sized by its share of the target's max HP, OVERKILL on a spill.
             int maxHp = State.UnitById(tl.UnitId)?.MaxHp ?? 0;
-            var total = Text.Damage(tl.At, tl.Crit ? CombatTextKind.Crit : CombatTextKind.Combo, tl.Crit ? tl.Total + "!" : tl.Total.ToString(), tl.Total, maxHp, tl.Effect, tl.Overkill);
+            var total = Text.Damage(tl.At, tl.Crit ? CombatTextKind.Crit : CombatTextKind.Combo, tl.Crit ? tl.Total + "!" : tl.Total.ToString(), tl.Total, maxHp,
+                tl.Effect == HitEffectiveness.Immune ? tl.Effect : HitEffectiveness.Normal, tl.Overkill); // GG-T3404: a weak or resisted blow was already called
             total.name = "tally-total";
             App.Audio.Sfx("battle.crit", 0.7f, 0.9f);
             App.StartCoroutine(Tween.Shake(shake, 10f * Fx, Timing.Quick));

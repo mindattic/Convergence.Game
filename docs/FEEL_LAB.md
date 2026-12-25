@@ -173,16 +173,20 @@ side wall (`UnitView.SetWalls`) stands under the Fighter.
   shake), the death cry (kill gain), `CombatText`'s slam (pop scale and hold), `HitFxPlayer` (stroke spacing) and the
   plate beats in `BattleScreen.Fx` (pip strip and wall break stop and gain, the strip's rhythm, the break's shake). A
   blow's kind is a kill over a weak hit over a multi-stroke blow over a plain one (`HitFeel.KindOf`). Damage-over-time
-  ticks read none of them. Every shipped value plays the battle as it was before the dials.
+  ticks read none of them. Every shipped value but the weak hit's (GG-T3404) plays the battle as it was before the dials.
 
 | Dial | Kind | Range (step) | Shipped | Drives |
 | --- | --- | --- | --- | --- |
-| `hit.stop.<kind>` | Presentation | 0 to 250 ms (5) | `HitFeel.<Kind>StopMs` 0 | Extra hit-stop on top of the tier's and the profile's, for `normal`, `weak`, `multi-step` (once per stroke after the first), `pip-strip`, `wall-break` and `kill`. Reduce Motion skips it. |
+| `hit.stop.<kind>` | Presentation | 0 to 250 ms (5) | `HitFeel.<Kind>StopMs` 0, weak 90 (GG-T3404) | Extra hit-stop on top of the tier's and the profile's, for `normal`, `weak`, `multi-step` (once per stroke after the first), `pip-strip`, `wall-break` and `kill`. Reduce Motion skips it. |
 | `hit.shake` | Presentation | 0 to 3 (0.05) | `HitFeel.ShakeScale` 1 | Scale on a hit's screen shake and a wall break's. |
 | `hit.pop-scale` | Presentation | 1 to 3 (0.05) | `HitFeel.PopScale` 1.45 (`Impact.StrikeScale`) | How big a damage number slams in; a crit keeps its ratio over it. |
 | `hit.pop-hold` | Presentation | 0 to 3 (0.05) | `HitFeel.PopHoldScale` 1 | Scale on how long a slammed number holds before it drops. |
 | `hit.multi-spacing` | Presentation | 0 to 3 (0.05) | `HitFeel.MultiHitSpacingScale` 1 | Scale on the gap between a multi-hit's strokes (hitfx.json Stagger) and a pip strip's studs. |
-| `hit.gain.<kind>` | Presentation | 0 to 2 (0.05) | `HitFeel.<Kind>Gain` 1 | Gain on each kind's sound (the kill gain also drives the death cry). |
+| `hit.gain.<kind>` | Presentation | 0 to 2 (0.05) | `HitFeel.<Kind>Gain` 1 | Gain on each kind's sound (the kill gain also drives the death cry, the weak gain the `battle.weak` ring). |
+| `hit.weak-callout-scale` | Presentation | 0.5 to 2.5 (0.05) | `HitFeel.WeakCalloutScale` 1.3 | Scale on the "Weak!" callout's size (GG-T3404). |
+| `hit.weak-callout-seconds` | Presentation | 0.3 to 2.5 s (0.05) | `HitFeel.WeakCalloutSeconds` 1 | How long "Weak!" stays up. It never holds the battle. |
+| `reveal.flip-seconds` | Presentation | 0 to 2 s (0.05) | `HitFeel.RevealFlipSeconds` 0.5 | How long a foe's "?" takes to flip into its weak elements. The **Reveal** button plays it. |
+| `reveal.chime-gain` | Presentation | 0 to 2 (0.05) | `HitFeel.RevealChimeGain` 1 | Gain on the flip's chime (`battle.reveal`). |
 | `hit.wall-thickness` | Presentation | 24 to 56 px (1) | `HitFeel.WallThickness` 36 | Thickness of an armor wall on its tile's edge (a tile is 180). |
 | `hit.shrapnel-size` | Presentation | 0.5 to 2.5 (0.05) | `HitFeel.ShrapnelScale` 1 | Scale on the plates a wall breaks into (`WallBurst`). |
 | `hit.shrapnel-seconds` | Presentation | 0.3 to 2 s (0.05) | `HitFeel.ShrapnelSeconds` 0.95 | How long the shrapnel flies. It never holds the battle. |

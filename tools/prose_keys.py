@@ -2759,6 +2759,8 @@ UI_LINES = (
     "announce/trusts-you",
     "announce/walled",
     "announce/tiring",
+    "announce/weak",
+    "announce/resisted",
     "refuse/no-such-hero",
     "refuse/silenced",
     "refuse/still-charging",

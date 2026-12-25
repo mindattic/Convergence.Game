@@ -11,14 +11,14 @@ using UnityEngine.UIElements;
 namespace Convergence.App.Dev
 {
     /// <summary>GG-T3349: the blows the Hit Lab fires.</summary>
-    public enum HitLabMove { Pincer, MultiHit, Weak, Resisted, PipStrip, WallBreak, Kill }
+    public enum HitLabMove { Pincer, MultiHit, Weak, Resisted, PipStrip, WallBreak, Kill, Reveal }
 
     /// <summary>
     /// GG-T3349 (epic GG-T3335 decision 7, docs/FEEL_LAB.md): <c>lab:hit</c>. A fixed three-row strip of a real
     /// <see cref="BoardView"/>: a hero pair (Fighter, Fencer) flanking two dummies on row 1, a fire-weak one (which shrugs off
     /// ice) and an Agile one (it dodges a pincer's blow), and a plated dummy on row 2 under the Fighter with a front and a
     /// side wall (<see cref="UnitView.SetWalls(Unit)"/>). One button per blow (pincer, multi-hit, weak, resisted, pip strip,
-    /// wall break, kill) fires it; Repeat fires the last one again and again; a tap on the board fires it too and is timed.
+    /// wall break, kill) fires it, and Reveal flips the dummies' "?" marks (GG-T3404); Repeat fires the last one again and again; a tap on the board fires it too and is timed.
     /// Every blow plays the battle's own pieces (the hit-fx profile through <see cref="HitFxPlayer"/>, the damage number
     /// through <see cref="CombatText"/>, the tier's shake and hit-stop) with the <see cref="HitFeel"/> dials on top, read at
     /// the moment it lands, so a dial turned in the panel is felt on the next blow. The dummies stand back up between blows.
@@ -258,7 +258,22 @@ namespace Convergence.App.Dev
                     board.Units[agile.Id].SetHp(agile.Hp, agile.MaxHp);
                     yield return Blow(a, agile, 32, HitEffectiveness.Normal, DamageType.Physical, "greatsword", VfxTier.Minor);
                     break;
+                case HitLabMove.Reveal:
+                    yield return Reveal();
+                    break;
             }
+        }
+
+        /// <summary>GG-T3404: the dummies wear "?", then the first kill of their kinds answers it, as SyncAll does in battle.</summary>
+        private IEnumerator Reveal()
+        {
+            foreach (var u in units.Values) if (!u.IsHero) WeaknessBadge.Sync(board.Units[u.Id], u, false);
+            yield return Tween.Wait(Timing.Emphasis);
+            bool revealed = false;
+            foreach (var u in units.Values) if (!u.IsHero) revealed |= WeaknessBadge.Sync(board.Units[u.Id], u, true);
+            if (revealed) App.Audio.Sfx("battle.reveal", HitFeel.ChimeGain);
+            frame.Responded();
+            yield return Tween.Wait(HitFeel.FlipSeconds + Timing.Standard);
         }
 
         /// <summary>Every dummy standing again at full HP, walls up, before the next blow.</summary>
@@ -333,6 +348,8 @@ namespace Convergence.App.Dev
             }
             string cue = element == DamageType.Fire ? "element.fire" : element == DamageType.Ice ? "element.ice" : HitCue(profile);
             App.Audio.Sfx(cue, HitFeel.Gain(kind));
+            if (effect == HitEffectiveness.Weak) App.Audio.Sfx("battle.weak", HitFeel.Gain(HitFeelKind.Weak)); // GG-T3404
+            else if (effect == HitEffectiveness.Resist) App.Audio.Sfx("battle.resist", 0.8f);
             frame.Responded();
             if (!Calm) yield return Tween.Run(Timing.Instant, k => v.Root.style.scale = new Scale(Vector2.one * (1f - 0.06f * Ease.Out(k))));
             int after = Mathf.Max(0, t.Hp - amount), overkill = Mathf.Max(0, amount - t.Hp);
@@ -457,6 +474,8 @@ namespace Convergence.App.Dev
             var parts = new List<string>();
             foreach (var k in kinds)
                 parts.Add($"{HitFeel.Slug(k)}: stop +{FeelDials.Get(HitFeel.StopDial(k)):0} ms, gain {HitFeel.Gain(k):0.##}");
+            if (selected == HitLabMove.Weak) parts.Add($"Weak! x{HitFeel.WeakScale:0.##} for {HitFeel.WeakSeconds:0.##} s");
+            if (selected == HitLabMove.Reveal) { parts.Clear(); parts.Add($"flip {HitFeel.FlipSeconds:0.##} s, chime {HitFeel.ChimeGain:0.##}"); }
             readout.text = $"{Name(selected)}  |  {string.Join("  |  ", parts)}  |  shake x{HitFeel.Shake:0.##}, pop {HitFeel.Pop:0.##}, hold x{HitFeel.PopHold:0.##}, spacing x{HitFeel.Spacing:0.##}";
         }
 
@@ -484,6 +503,7 @@ namespace Convergence.App.Dev
                 case HitLabMove.PipStrip: return "Pip strip";
                 case HitLabMove.WallBreak: return "Wall break";
                 case HitLabMove.Kill: return "Kill";
+                case HitLabMove.Reveal: return "Reveal";
                 default: return "Pincer";
             }
         }

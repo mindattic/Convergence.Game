@@ -166,9 +166,11 @@ namespace Convergence.App
         /// <summary>Shows a combat text at a board point (design px). <paramref name="magnitude"/> 0..1 says how big the
         /// moment is (damage as a share of max HP, a chain's length) and grows the text; <paramref name="tint"/>
         /// overrides the style's colour (team colours, an element's hue).</summary>
-        public Label Show(Vector2 at, CombatTextKind kind, string text, float magnitude = 0f, Color? tint = null)
+        public Label Show(Vector2 at, CombatTextKind kind, string text, float magnitude = 0f, Color? tint = null) =>
+            Show(at, kind, StyleOf(kind), text, magnitude, tint);
+
+        private Label Show(Vector2 at, CombatTextKind kind, CombatTextStyle s, string text, float magnitude, Color? tint)
         {
-            var s = StyleOf(kind);
             float size = s.SizeAt(magnitude);
             var cell = new Vector2Int(Mathf.RoundToInt(at.x / (BoardView.Tile * 0.5f)), Mathf.RoundToInt(at.y / (BoardView.Tile * 0.5f)));
             if (!slots.TryGetValue(cell, out var used)) slots[cell] = used = new HashSet<int>();
@@ -198,15 +200,29 @@ namespace Convergence.App
         /// <summary>GG-T827: the magnitude (0..1) a tier sizes its number at: chip 0, solid 1/3, heavy 2/3, massive 1.</summary>
         public static float MagnitudeOf(DamageTier tier) => (int)tier / 3f;
 
-        /// <summary>GG-T827: the tag an elemental read puts beside the number (null for a normal hit).</summary>
+        /// <summary>GG-T827: the tag an elemental read puts beside the number (null for a normal hit). GG-T3404: "Weak!" and
+        /// "Resisted" are Prose's.</summary>
         public static string TagOf(HitEffectiveness e) =>
-            e == HitEffectiveness.Weak ? "WEAK" : e == HitEffectiveness.Resist ? "RESIST" : e == HitEffectiveness.Immune ? "IMMUNE" : null;
+            e == HitEffectiveness.Weak ? UiText.Get("announce/weak") : e == HitEffectiveness.Resist ? UiText.Get("announce/resisted")
+            : e == HitEffectiveness.Immune ? "IMMUNE" : null;
+
+        /// <summary>GG-T3404: how the target's element took a blow, in its own callout: a big "Weak!" that holds (its size and
+        /// seconds are <see cref="HitFeel"/>'s dials), a plain "Resisted", or IMMUNE. Null, and nothing shown, for a normal hit.</summary>
+        public Label Effect(Vector2 at, HitEffectiveness effect, float magnitude = 0f)
+        {
+            var tag = TagOf(effect);
+            if (tag == null) return null;
+            if (effect != HitEffectiveness.Weak) return Show(at, effect == HitEffectiveness.Resist ? CombatTextKind.Resist : CombatTextKind.Immune, tag);
+            var s = StyleOf(CombatTextKind.Weak);
+            float by = HitFeel.WeakScale;
+            return Show(at, CombatTextKind.Weak, new CombatTextStyle(s.Face, s.Color, s.Scale * by, s.Grow * by, s.Outline, s.OutlineColor, s.Shadow, s.Motion, HitFeel.WeakSeconds, s.Lift), tag, magnitude, null);
+        }
 
         /// <summary>
         /// GG-T827: a damage number read by magnitude. <paramref name="kind"/> (Damage, Crit, Overkill, Combo for a pincer
         /// tally) picks the look; the blow's share of <paramref name="maxHp"/> picks one of four sizes
-        /// (<see cref="TierOf"/>); a weakness, resistance or immunity tags it (WEAK / RESIST / IMMUNE in their own kinds,
-        /// on the next stacking slot); a kill with damage to spare (<paramref name="overkill"/> above 0) prints OVERKILL.
+        /// (<see cref="TierOf"/>); a weakness, resistance or immunity tags it (<see cref="Effect"/>, on the next
+        /// stacking slot); a kill with damage to spare (<paramref name="overkill"/> above 0) prints OVERKILL.
         /// </summary>
         public Label Damage(Vector2 at, CombatTextKind kind, string text, int amount, int maxHp, HitEffectiveness effect = HitEffectiveness.Normal, int overkill = 0, Color? tint = null)
         {
@@ -215,12 +231,7 @@ namespace Convergence.App
             var tier = TierOf(amount, maxHp);
             var l = Show(at, kind, text, MagnitudeOf(tier), tint);
             l.AddToClassList("combat-text--" + tier.ToString().ToLowerInvariant());
-            var tag = TagOf(effect);
-            if (tag != null)
-            {
-                var tagKind = effect == HitEffectiveness.Weak ? CombatTextKind.Weak : effect == HitEffectiveness.Resist ? CombatTextKind.Resist : CombatTextKind.Immune;
-                Show(at, tagKind, tag, effect == HitEffectiveness.Weak ? MagnitudeOf(tier) : 0f);
-            }
+            Effect(at, effect, MagnitudeOf(tier));
             if (overkill > 0)
                 Show(at, CombatTextKind.Callout, "OVERKILL", maxHp > 0 ? Mathf.Clamp01((float)overkill / maxHp) : 0.5f, StyleOf(CombatTextKind.Overkill).Color);
             return l;

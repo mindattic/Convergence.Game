@@ -31263,6 +31263,20 @@
         "context": "Battle callout over a unit (Enemy)"
       }
     },
+    "ui:announce/resisted": {
+      "key": "ui:announce/resisted",
+      "id": "description-ui-announce-resisted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:027363de50a335552eacd45c9307c5e0223ef57919b1c605d246c1be6a8013e1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Resisted",
+        "context": "Battle callout over a unit: a hit of an element it resists"
+      }
+    },
     "ui:announce/resists": {
       "key": "ui:announce/resists",
       "id": "description-ui-announce-resists",
@@ -31569,6 +31583,20 @@
       "payload": {
         "short": "{name} watches from the side — talk to them!",
         "context": "Battle callout over a unit: a recruitable neutral waits by the fight"
+      }
+    },
+    "ui:announce/weak": {
+      "key": "ui:announce/weak",
+      "id": "description-ui-announce-weak",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a1d88b0c4498fa607445efa486bf2206bb00b40c6893e355662fefd0abf9dd51",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Weak!",
+        "context": "Battle callout over a unit: a hit of an element it is weak to"
       }
     },
     "ui:announce/wont-budge": {

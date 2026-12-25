@@ -594,6 +594,7 @@ namespace Convergence.App
         public void SyncAll()
         {
             SyncTempo();
+            bool revealed = false;
             foreach (var u in State.Units)
             {
                 if (!board.Units.TryGetValue(u.Id, out var v))
@@ -612,7 +613,7 @@ namespace Convergence.App
                 v.SetHp(u.Hp, u.MaxHp);
                 v.SetBuffs(u, Colorblind, State.TurnEntryOf(u.Id)?.StunTicks > 0);
                 v.SetWalls(u); // GG-T3290: every standing wall on its own edge
-                WeaknessBadge.Sync(v, u, KnowsWeaknesses(u.Def)); // GG-T3745
+                revealed |= WeaknessBadge.Sync(v, u, KnowsWeaknesses(u.Def)); // GG-T3745
                 var weaponDef = u.IsHero && u.WeaponId != null ? App.Content.TryItem(u.WeaponId) : null;
                 v.SetWeaponCracked(weaponDef != null && weaponDef.Durability > 0 && u.WeaponDurability == 1, !ReduceMotion);
                 bool sel = u.Id == SelectedHeroId;
@@ -621,6 +622,7 @@ namespace Convergence.App
                 else if (aura.a > 0f && !ReduceMotion) v.SetGlow(aura, 0.45f);
                 else v.SetGlow(Palette.White, 0f);
             }
+            if (revealed) App.Audio.Sfx("battle.reveal", HitFeel.ChimeGain); // GG-T3404: one chime, however many of the kind flip
             board.SyncTraps(State);
             SyncShards(); // GG-T3112
             board.SyncRegion(State); // GG-T359

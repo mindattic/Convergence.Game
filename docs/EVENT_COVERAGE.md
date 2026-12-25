@@ -48,7 +48,7 @@ None.
 | `RespiteEvent` | `battle.whoosh` | effect |
 | `AttackEvent` | `element.arcane` | effect |
 | `SupportActionEvent` | (through its effect) | effect |
-| `DamagedEvent` | `battle.crit`, `battle.hit`, `battle.miss`, `status.debuff` | effect |
+| `DamagedEvent` | `battle.crit`, `battle.hit`, `battle.miss`, `battle.resist`, `battle.weak`, `status.debuff` | effect |
 | `DodgedEvent` | `battle.whoosh` | effect |
 | `HealedEvent` | `battle.heal` | effect |
 | `DiedEvent` | `battle.death`, `battle.ko`, `battle.wipe` | effect |

@@ -33,6 +33,7 @@ namespace Convergence.App.Tests
                 Assert.That(FeelDials.Find(HitFeel.GainDial(k)), Is.Not.Null, k + " gain");
             }
             foreach (var id in new[] { HitFeel.ShakeDial, HitFeel.PopScaleDial, HitFeel.PopHoldDial, HitFeel.SpacingDial, HitFeel.WallThickDial, HitFeel.ShrapnelDial, HitFeel.ShrapnelLifeDial,
+                HitFeel.WeakScaleDial, HitFeel.WeakSecondsDial, HitFeel.FlipDial, HitFeel.ChimeDial,
                 AuraRibbon.WidthDial, AuraRibbon.WaveDial, AuraRibbon.OpacityDial, AuraRibbon.StepDial, AuraRibbon.PitchDial })
                 Assert.That(FeelDials.Find(id), Is.Not.Null, id);
         }
@@ -42,7 +43,7 @@ namespace Convergence.App.Tests
         {
             foreach (HitFeelKind k in System.Enum.GetValues(typeof(HitFeelKind)))
             {
-                Assert.That(HitFeel.StopSeconds(k, 3), Is.EqualTo(0f), k + ": no extra hit-stop");
+                Assert.That(HitFeel.StopSeconds(k, 3), Is.EqualTo(k == HitFeelKind.Weak ? HitFeel.WeakStopMs / 1000f : 0f).Within(1e-5f), k + ": only a weak hit holds longer");
                 Assert.That(HitFeel.Gain(k), Is.EqualTo(1f), k + ": sound as mixed");
             }
             Assert.That(HitFeel.Shake, Is.EqualTo(1f));
@@ -69,6 +70,16 @@ namespace Convergence.App.Tests
             Assert.That(HitFeel.Gain(HitFeelKind.Weak), Is.EqualTo(1.4f).Within(1e-5f));
             Assert.That(HitFeel.StopSeconds(HitFeelKind.Normal), Is.EqualTo(0f), "other kinds keep theirs");
             StringAssert.Contains("HitFeel.WeakStopMs = 60;", FeelDials.Snippet("hit"));
+        }
+
+        [Test]
+        public void A_weak_hit_ships_with_a_longer_stop_and_a_bigger_callout()
+        {
+            Assert.That(HitFeel.StopSeconds(HitFeelKind.Weak), Is.GreaterThan(HitFeel.StopSeconds(HitFeelKind.Normal)));
+            Assert.That(HitFeel.WeakScale, Is.GreaterThan(1f));
+            Assert.That(HitFeel.WeakSeconds, Is.GreaterThan(CombatText.StyleOf(CombatTextKind.Weak).Duration));
+            FeelDials.Set(HitFeel.WeakSecondsDial, 1.5f);
+            Assert.That(HitFeel.WeakSeconds, Is.EqualTo(1.5f).Within(1e-5f));
         }
 
         [Test]
