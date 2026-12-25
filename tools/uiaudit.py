@@ -166,6 +166,8 @@ def measure(device, name, method, png):
         hidden = hidden_reason(t)
         texts.append({"text": t["t"], "rect": [t["x"], t["y"], t["w"], t["h"]], "size": u.both(t["size"]),
                       "large": t["large"], "covered": hidden,
+                      # GG-T2099: the part its scroll viewport shows; uiaudit_baseline.py judges the insets by it
+                      "seen": [t["seen"][k] for k in "xywh"] if t.get("seen") else None,
                       "clip": t.get("clipped", 0), "cover": t.get("covered", 0), "alpha": t["color"][3],
                       # GG-T2094 (tools/labelaudit.py): the whole string, the label's and its control's classes, how it fits
                       "raw": t.get("raw"), "cls": t.get("cls"), "host": t.get("host"), "marquee": t.get("marquee"),

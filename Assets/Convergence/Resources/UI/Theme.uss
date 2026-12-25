@@ -942,7 +942,7 @@
 .theme-dark .btn--danger { background-color: rgb(58, 24, 30); border-color: rgb(110, 42, 52); border-bottom-color: rgb(30, 10, 14); color: rgb(255, 160, 160); }
 .theme-dark .btn--danger:hover { background-color: rgb(78, 30, 38); border-color: rgb(140, 52, 64); border-bottom-color: rgb(30, 10, 14); }
 .theme-dark .btn.is-pressed { border-bottom-width: 2px; translate: 0 3px; background-color: rgb(28, 28, 34); }
-.theme-dark .btn--primary.is-pressed { background-color: rgb(70, 115, 180); }
+.theme-dark .btn--primary.is-pressed { background-color: rgb(84, 130, 198); } /* GG-T2099: 70,115,180 read 3.8:1 under the dark label; 4.7 now */
 .theme-dark .btn--danger.is-pressed { background-color: rgb(44, 18, 22); }
 .theme-dark .btn--small { border-bottom-width: 3px; }
 .theme-dark .btn--small.is-pressed { border-bottom-width: 2px; translate: 0 2px; }
@@ -1019,7 +1019,7 @@
 .theme-manapunk .btn--danger { background-color: rgb(60, 26, 38); border-color: rgb(150, 54, 89); border-bottom-color: rgb(30, 12, 18); color: rgb(255, 176, 184); }
 .theme-manapunk .btn--danger:hover { background-color: rgb(80, 32, 48); border-color: rgb(193, 112, 140); border-bottom-color: rgb(30, 12, 18); }
 .theme-manapunk .btn.is-pressed { border-bottom-width: 2px; translate: 0 3px; background-color: rgb(30, 29, 48); }
-.theme-manapunk .btn--primary.is-pressed { background-color: rgb(84, 99, 170); }
+.theme-manapunk .btn--primary.is-pressed { background-color: rgb(104, 122, 188); } /* GG-T2099: 84,99,170 read 3.5:1 under the dark label; 4.7 now */
 .theme-manapunk .btn--danger.is-pressed { background-color: rgb(44, 18, 28); }
 .theme-manapunk .btn--small { border-bottom-width: 3px; }
 .theme-manapunk .btn--small.is-pressed { border-bottom-width: 2px; translate: 0 2px; }

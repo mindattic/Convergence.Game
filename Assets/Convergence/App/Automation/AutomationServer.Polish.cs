@@ -59,6 +59,7 @@ namespace Convergence.App.Automation
             foreach (var t in stage.Query<TextElement>().ToList())
             {
                 if (string.IsNullOrWhiteSpace(t.text) || !Dev.VisualTreeQuery.Visible(t)) continue;
+                if (t.name == "dev-badge") continue; // GG-T2099: the DEV badge (DevOptions.SyncBadge) is never in a release
                 var wb = t.worldBound;
                 if (wb.width < 1 || wb.height < 1) continue;
                 var r = D(wb);
@@ -104,6 +105,8 @@ namespace Convergence.App.Automation
                 Tally("POL-C5", why.Count == 0, subj, string.Join("; ", why));
 
                 var c = t.resolvedStyle.color;
+                // GG-T2099: a marquee's copy blinks at the end of its scroll; its alpha is the line's at rest, not mid-blink.
+                float alpha = Opacity(t.parent != null && t.parent.ClassListContains(Marquee.BoxClass) ? t.parent : t);
                 float clipped = 0f, covered = 0f;
                 float area = wb.width * wb.height;
                 var vis = TappableBound(t);
@@ -125,8 +128,8 @@ namespace Convergence.App.Automation
                     t = subj,
                     x = Mathf.Round(r.x), y = Mathf.Round(r.y), w = Mathf.Round(r.width), h = Mathf.Round(r.height),
                     size = Mathf.Round(size),
-                    color = new[] { Round3(c.r), Round3(c.g), Round3(c.b), Round3(c.a * Opacity(t)) },
-                    fading = Opacity(t) > 0.02f && Opacity(t) < 0.98f,
+                    color = new[] { Round3(c.r), Round3(c.g), Round3(c.b), Round3(c.a * alpha) },
+                    fading = alpha > 0.02f && alpha < 0.98f,
                     large = size >= 54f || (isHeavy && size >= 42f),
                     // GG-T2094 (tools/labelaudit.py): the whole string (t is cut at 40), what kind of label it is (its own
                     // classes and those of the control it sits in) and how it is fitted.

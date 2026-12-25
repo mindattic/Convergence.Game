@@ -50,7 +50,7 @@ def screen_findings(device, f):
         if t.get("covered"):
             covered_text.append({"text": t["text"], "by": t["covered"]})
             continue
-        r = device_rect(f, t["rect"])
+        r = device_rect(f, t.get("seen") or t["rect"])  # GG-T2099: a scroll row runs past its viewport unseen
         if r[1] >= H or r[3] <= 0:
             continue  # scrolled out of view
         hit = cut_rect is not None and overlaps(r, cut_rect)

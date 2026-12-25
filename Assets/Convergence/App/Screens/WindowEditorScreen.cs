@@ -187,8 +187,14 @@ namespace Convergence.App
                 var theme = t;
                 if (locked != null && locked(t.Name))
                 {
-                    tile.style.opacity = 0.55f;
-                    Ui.Text(UiText.Get("common/locked"), "small dim", tile).name = "window-tile-locked";
+                    // GG-T2099: a shade over the swatch, under the words; fading the whole tile put Locked at 2.4-2.9:1.
+                    var shade = Ui.El("fill veil", tile);
+                    shade.pickingMode = PickingMode.Ignore;
+                    Ui.Round(shade, Space.S16);
+                    tile.Q(className: "window-tile-label").BringToFront();
+                    var note = Ui.Text(UiText.Get("common/locked"), "small", tile);
+                    note.name = "window-tile-locked";
+                    OnPlate(note);
                     var how = CosmeticLooks.HowToGet(CosmeticLooks.ThemeNamed(t.Name));
                     Ui.Tappable(tile, () => App.Toast(UiText.Get("windows/locked", ("theme", theme.Name), ("how", how))), "ui.error");
                     continue;
@@ -217,10 +223,15 @@ namespace Convergence.App
             l.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             l.style.alignSelf = Align.Stretch; // spans the tile's width, not its own shrink-wrapped one
             // A dark plate under white text: the swatch behind the name runs from near-white to saturated, so no one text colour clears 4.5:1 on all of them.
+            OnPlate(l);
+            return tile;
+        }
+
+        private static void OnPlate(Label l)
+        {
             l.style.color = Palette.White;
             l.style.backgroundColor = Palette.Ink.WithA(0.8f);
             Ui.Round(l, Space.S16);
-            return tile;
         }
 
         private void Pick(WindowThemeDef t)
