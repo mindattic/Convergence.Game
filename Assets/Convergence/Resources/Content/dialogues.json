@@ -5576,10 +5576,12 @@
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "redmage", "Class": "redmage" },
-      { "Id": "knight", "Class": "knight" }
+      { "Id": "knight", "Class": "knight" },
+      { "Id": "merchant", "Name": "Merchant" }
     ],
     "Nodes": [
-      { "Id": "tome", "Speaker": "redmage", "Next": "glint" },
+      { "Id": "tome", "Speaker": "redmage", "Next": "coin" },
+      { "Id": "coin", "Speaker": "commander", "Next": "glint" },
       { "Id": "glint", "Speaker": "commander", "Next": "nothing" },
       { "Id": "nothing", "Speaker": "knight", "Next": "them" },
       { "Id": "them", "Speaker": "redmage" }
@@ -5628,7 +5630,8 @@
       { "Id": "barbarian", "Class": "barbarian" }
     ],
     "Nodes": [
-      { "Id": "sky", "Speaker": "commander", "Next": "road" },
+      { "Id": "sky", "Speaker": "commander", "Next": "ladders" },
+      { "Id": "ladders", "Speaker": "barbarian", "Next": "road" },
       { "Id": "road", "Speaker": "knight", "Next": "heather" },
       { "Id": "heather", "Speaker": "barbarian" }
     ]
@@ -5672,7 +5675,8 @@
       { "Id": "merchant", "Name": "Merchant" }
     ],
     "Nodes": [
-      { "Id": "arrive", "Speaker": "commander", "Next": "monthly" },
+      { "Id": "arrive", "Speaker": "commander", "Next": "short" },
+      { "Id": "short", "Speaker": "cleric", "Next": "monthly" },
       { "Id": "monthly", "Speaker": "knight", "Next": "bridge" },
       { "Id": "bridge", "Speaker": "cleric", "Next": "merchant" },
       { "Id": "merchant", "Speaker": "merchant", "Next": "plan" },
@@ -5704,7 +5708,9 @@
     ],
     "Nodes": [
       { "Id": "look", "Speaker": "commander", "Next": "knight" },
-      { "Id": "knight", "Speaker": "knight", "Next": "cleric" },
+      { "Id": "knight", "Speaker": "knight", "Next": "manifest" },
+      { "Id": "manifest", "Speaker": "commander", "Next": "seat" },
+      { "Id": "seat", "Speaker": "commander", "Next": "cleric" },
       { "Id": "cleric", "Speaker": "cleric", "Next": "barbarian" },
       { "Id": "barbarian", "Speaker": "barbarian", "Next": "follow" },
       { "Id": "follow", "Speaker": "knight" }

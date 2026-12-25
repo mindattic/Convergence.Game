@@ -7,11 +7,19 @@ speaker barbarian barbarian
 speaker cleric cleric
 
 node look commander
-  Three Moorfolk stand in the broken doorway, slime on their boots and dead Mana Orbs at their belts. All three orbs are glowing.
+  Three Moorfolk stand in the broken doorway, slime on their boots and dead Aura Orbs at their belts. All three orbs are glowing.
   -> knight
 
 node knight knight
   I saw the lights come on when you moved. Every lamp in the vault, and then our orbs.
+  -> manifest
+
+node manifest commander
+  A boarding manifest hangs by the door. One name is struck through and stamped again in red: VAULT.
+  -> seat
+
+node seat commander
+  I had a seat.
   -> cleric
 
 node cleric cleric

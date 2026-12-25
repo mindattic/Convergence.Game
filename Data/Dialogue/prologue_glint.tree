@@ -5,9 +5,14 @@ backdrop: greenvalley
 speaker commander $commander
 speaker redmage redmage
 speaker knight knight
+speaker merchant - name=Merchant
 
 node tome redmage
   Bolt. A lightning spell, and an old one. The Collector had no idea what he was sitting on.
+  -> coin
+
+node coin commander
+  The Merchant drops a coin. It rolls uphill, toward the Somnolith. The Merchant picks it up and walks on.
   -> glint
 
 node glint commander

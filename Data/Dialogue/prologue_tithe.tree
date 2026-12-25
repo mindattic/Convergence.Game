@@ -5,10 +5,14 @@ backdrop: greenvalley
 speaker commander $commander
 speaker knight knight
 speaker cleric cleric
-speaker merchant - name=Merchant portrait=courier
+speaker merchant - name=Merchant
 
 node arrive commander
   A dozen turf roofs around a well, and every door shut. Grey paint on every wall where the colour used to be.
+  -> short
+
+node short cleric
+  The Fennocks dig Ark metal out of the bog for their living. They came up short for this year's tithe.
   -> monthly
 
 node monthly knight

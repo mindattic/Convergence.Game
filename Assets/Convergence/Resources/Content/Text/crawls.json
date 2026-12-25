@@ -383,7 +383,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bc80229664fe6b491abbf3ecb27a0e38f0f7d9833a13e2b1560e8a5e4cdb8a9f",
+      "hash": "sha256:dc28f7238d567bf1f4180d36fe988d8ba10d2241959b968c9778804e4bdc6e9d",
       "about": [
         "place-greenvalley"
       ],
@@ -391,8 +391,8 @@
       "payload": {
         "title": "The Tithe Moors",
         "paragraphs": [
-          "The toll bridge at Tithe is behind you, and the Choir's white wagon rattles under your crew. Ahead the moors roll grey and green, stone wall after stone wall, barrow after barrow, and every hold you pass has paid the tithe for longer than it has kept records. Farther on, the Free Holds' hill-forts watch the road, and their lords are quarrelling over who will sit the High Seat.",
-          "This is the west, home ground, and it is still not safe. Wolves and slimes nose around the old stones, rival salvagers work the Ladders, and the Captain's men ride the tithe road behind you. Low in the east the Somnolith is a speck over the hills, as it has always been. Stand in slime and it holds you; fire lets you go. When the Holds wall off the field, wear the wall down."
+          "The toll bridge at Tithe is behind you, and the Choir's white wagon rattles under your crew. Ahead the moors roll grey and green, stone wall after stone wall, barrow after barrow, and every hold you pass has paid the tithe for longer than it has kept records. Tithe lives on Ark metal, dug out of the bogs and sold by weight, and at least one family there is short for this year's tithe. Farther on, the Free Holds' hill-forts watch the road, and their lords are quarrelling over who will sit the High Seat.",
+          "This is the west, home ground, and it is still not safe. Wolves and slimes nose around the old stones, rival salvagers work under the Ladders, the black arcs where Arks rose and fell back, and the Captain's men ride the tithe road behind you. Moorfolk say that nothing climbs the Ladders twice. Low in the east the Somnolith is a speck over the hills, as it has always been. Stand in slime and it holds you; fire lets you go. When the Holds wall off the field, wear the wall down."
         ]
       }
     },
@@ -602,13 +602,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f2b85c0e8ff9fdc584700078d6b0352ac7d1d0bc9fa5153f6ea0a4ce674673c2",
+      "hash": "sha256:8c58e7935f41c85d330ab1dfeac19cbaecaf5981a7945104b2056b2625c016e1",
       "about": [],
       "speakers": [],
       "payload": {
         "title": "Stoneset",
         "paragraphs": [
-          "Far to the west, on the moors, something old opened its eyes."
+          "Far to the west, on the moors, something old opened its eyes.",
+          "Across the land, one by one, the grounded Arks lit. And something answered."
         ]
       }
     },

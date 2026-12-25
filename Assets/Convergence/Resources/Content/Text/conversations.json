@@ -8479,12 +8479,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f23c46f150dcc146fb694f17c878bbee8ef9bd4bbcb368552f404be8290e77a1",
-      "about": [],
+      "hash": "sha256:598b2b474293a00b6beea5c1c76eeddb6de6ad632a13bd10aa40cc548094bec6",
+      "about": [
+        "character-commander",
+        "class-knight",
+        "class-redmage"
+      ],
       "speakers": [
-        "$redmage",
-        "$commander",
-        "$knight"
+        "class-redmage",
+        "character-commander",
+        "class-knight"
       ],
       "payload": {
         "title": "The Glint",
@@ -8492,25 +8496,31 @@
         "nodes": [
           {
             "id": "tome",
-            "speaker": "$redmage",
+            "speaker": "class-redmage",
             "line": "Bolt. A lightning spell, and an old one. The Collector had no idea what he was sitting on.",
+            "next": "coin"
+          },
+          {
+            "id": "coin",
+            "speaker": "character-commander",
+            "line": "The Merchant drops a coin. It rolls uphill, toward the Somnolith. The Merchant picks it up and walks on.",
             "next": "glint"
           },
           {
             "id": "glint",
-            "speaker": "$commander",
+            "speaker": "character-commander",
             "line": "On a bare hilltop by the road, something catches the light. It glints at you, and only at you.",
             "next": "nothing"
           },
           {
             "id": "nothing",
-            "speaker": "$knight",
+            "speaker": "class-knight",
             "line": "There's nothing there. Grass and a rock.",
             "next": "them"
           },
           {
             "id": "them",
-            "speaker": "$redmage",
+            "speaker": "class-redmage",
             "line": "There is for them. Look at the orbs. Take us up there."
           }
         ]
@@ -8602,7 +8612,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0201b5acf23aa035d266db9a817433f09ca9e4865cb064758af3aceb48b521e0",
+      "hash": "sha256:af03ef99361781dc893983e21e5a0c236e88394a3c442f39f563a4df9c85f007",
       "about": [
         "character-commander",
         "class-barbarian",
@@ -8610,8 +8620,8 @@
       ],
       "speakers": [
         "character-commander",
-        "class-knight",
-        "class-barbarian"
+        "class-barbarian",
+        "class-knight"
       ],
       "payload": {
         "title": "The Road to Tithe",
@@ -8621,6 +8631,12 @@
             "id": "sky",
             "speaker": "character-commander",
             "line": "Wind, heather and a grey sky. Far off, the Somnolith hangs over the moor, bigger than the Moorfolk say it used to be.",
+            "next": "ladders"
+          },
+          {
+            "id": "ladders",
+            "speaker": "class-barbarian",
+            "line": "See those black arcs up there? The Ladders. Nothing climbs the Ladders twice, my mother said.",
             "next": "road"
           },
           {
@@ -8707,13 +8723,18 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8e4bc7dd2a4d6b929ddb43717eb6b6b07f9d09592bfbd5ecd3b0c1195d904193",
-      "about": [],
+      "hash": "sha256:5cea95ee34dfec48e3ecd5b173f30e4243268b39c947d7fe5965f7f1cab2dd4d",
+      "about": [
+        "character-commander",
+        "character-merchant",
+        "class-cleric",
+        "class-knight"
+      ],
       "speakers": [
-        "$commander",
-        "$knight",
-        "$cleric",
-        "$merchant"
+        "character-commander",
+        "class-cleric",
+        "class-knight",
+        "character-merchant"
       ],
       "payload": {
         "title": "The Hamlet of Tithe",
@@ -8721,31 +8742,37 @@
         "nodes": [
           {
             "id": "arrive",
-            "speaker": "$commander",
+            "speaker": "character-commander",
             "line": "A dozen turf roofs around a well, and every door shut. Grey paint on every wall where the colour used to be.",
+            "next": "short"
+          },
+          {
+            "id": "short",
+            "speaker": "class-cleric",
+            "line": "The Fennocks dig Ark metal out of the bog for their living. They came up short for this year's tithe.",
             "next": "monthly"
           },
           {
             "id": "monthly",
-            "speaker": "$knight",
+            "speaker": "class-knight",
             "line": "The Captain's Tithe Collector takes the colour every month now. Paint, cloth, flowers, anything bright. He says the Choir needs it.",
             "next": "bridge"
           },
           {
             "id": "bridge",
-            "speaker": "$cleric",
+            "speaker": "class-cleric",
             "line": "He's holding a Red Mage at the toll bridge, one who wouldn't pay. He wants the whole hamlet to see what that costs.",
             "next": "merchant"
           },
           {
             "id": "merchant",
-            "speaker": "$merchant",
+            "speaker": "character-merchant",
             "line": "If you're going to that bridge, I've one Healing Potion left. Take it. I'd rather it went your way than his.",
             "next": "plan"
           },
           {
             "id": "plan",
-            "speaker": "$knight",
+            "speaker": "class-knight",
             "line": "One potion. Give it to whoever stands in front. That's me."
           }
         ]
@@ -8787,13 +8814,18 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b73eaef0f5456a1d4f301fcd6030de480771e9fbee0aadbde120f41437754ef7",
-      "about": [],
+      "hash": "sha256:19d8aa410f20ddd0820c9a5f00d80c01631ec094b0d44f18fd9ee888b9e0bf1d",
+      "about": [
+        "character-commander",
+        "class-barbarian",
+        "class-cleric",
+        "class-knight"
+      ],
       "speakers": [
-        "$commander",
-        "$knight",
-        "$cleric",
-        "$barbarian"
+        "character-commander",
+        "class-knight",
+        "class-cleric",
+        "class-barbarian"
       ],
       "payload": {
         "title": "Whatever you are",
@@ -8801,31 +8833,43 @@
         "nodes": [
           {
             "id": "look",
-            "speaker": "$commander",
+            "speaker": "character-commander",
             "line": "Three Moorfolk stand in the broken doorway, slime on their boots and dead Aura Orbs at their belts. All three orbs are glowing.",
             "next": "knight"
           },
           {
             "id": "knight",
-            "speaker": "$knight",
+            "speaker": "class-knight",
             "line": "I saw the lights come on when you moved. Every lamp in the vault, and then our orbs.",
+            "next": "manifest"
+          },
+          {
+            "id": "manifest",
+            "speaker": "character-commander",
+            "line": "A boarding manifest hangs by the door. One name is struck through and stamped again in red: VAULT.",
+            "next": "seat"
+          },
+          {
+            "id": "seat",
+            "speaker": "character-commander",
+            "line": "I had a seat.",
             "next": "cleric"
           },
           {
             "id": "cleric",
-            "speaker": "$cleric",
+            "speaker": "class-cleric",
             "line": "Nobody has slept in these tanks since Halcyon fell. Nobody was supposed to wake up in one.",
             "next": "barbarian"
           },
           {
             "id": "barbarian",
-            "speaker": "$barbarian",
+            "speaker": "class-barbarian",
             "line": "There'll be more slimes on the stair, drawn by the leak. We can talk at the top.",
             "next": "follow"
           },
           {
             "id": "follow",
-            "speaker": "$knight",
+            "speaker": "class-knight",
             "line": "Whatever you are, our orbs work near you. Come with us."
           }
         ]

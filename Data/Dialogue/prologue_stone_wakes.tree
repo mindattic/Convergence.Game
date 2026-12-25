@@ -4,14 +4,15 @@ trigger: Prologue Wakes
 backdrop: greenvalley
 speaker commander $commander
 speaker cleric cleric
-speaker merchant - name=Merchant portrait=courier
+speaker merchant - name=Merchant
 
 node circle commander
   The stone hums awake. A circle of light rolls out over the moor, and the fog lifts off every road it touches.
   -> ease
 
 node ease cleric
-  Look up. The Somnolith. It eased, just a hair.
+  Look up. The Somnolith. It eased, just a hair. And out there, one by one, the grounded Arks are lighting.
+  Something is answering them.
   -> more
 
 node more merchant
