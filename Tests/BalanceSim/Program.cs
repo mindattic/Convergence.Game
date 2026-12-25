@@ -281,7 +281,8 @@ namespace Convergence.BalanceSim
             var c = run.C;
             var s = run.Save;
             var casts = run.Opts.Casts == null ? null : new CastTally();
-            var st = BotRunner.Play(c, BattleFactory.Build(c, s, stageId, seed, run.Opts.Difficulty), new HeroBot(seed), maxActions,
+            var st = BotRunner.Play(c, BattleFactory.Build(c, s, stageId, seed, run.Opts.Difficulty),
+                new HeroBot(seed) { KnowsKind = d => BestiaryKnowledge.KnowsWeaknesses(s, d) }, maxActions, // GG-T3408
                 casts == null ? null : casts.Observe);
             casts?.Write(run.Opts.Casts, stageId, maxActions < 3000, st);
             s.PlaySeconds += st.Results.PartyTurns * SecondsPerPartyTurn;

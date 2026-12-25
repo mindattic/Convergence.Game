@@ -100,6 +100,57 @@ namespace Convergence.Tests
             Assert.That(s.PartyAbilityCurrency, Is.EqualTo(BattleConfig.AbilityCurrencySegmentPoints));
         }
 
+        // ── GG-T3408: weaknesses ──
+
+        /// <summary>A knight with an equal Ice, Fire and Physical skill, two segments to spare, and goblins out of pincer reach.</summary>
+        private static (BattleState s, Unit knight) ElementBoard(bool fireWeak, params (string cls, int x, int y)[] foes)
+        {
+            var db = Mini();
+            if (fireWeak) db.Classes["goblin"].Resistances[DamageType.Fire] = 1.5f;
+            foreach (var (id, type) in new[] { ("chill", DamageType.Ice), ("scorch", DamageType.Fire), ("bash", DamageType.Physical) })
+                db.Abilities[id] = new AbilityDef
+                {
+                    Id = id, Name = id, Kind = AbilityKind.Skill, AbilityCurrencyCost = 1, BaseDamage = 8, DamageType = type,
+                    Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly,
+                };
+            var s = Create(db, Stage(foes), ("knight", 0, 7));
+            var knight = Hero(s, "knight");
+            knight.Bar[0] = new AbilitySlot { AbilityId = "chill" };
+            knight.Bar[1] = new AbilitySlot { AbilityId = "scorch" };
+            knight.Bar[2] = new AbilitySlot { AbilityId = "bash" };
+            s.SetPartyAbilityCurrency(3 * BattleConfig.AbilityCurrencySegmentPoints);
+            return (s, knight);
+        }
+
+        private static string Cast(BattleState s, BattleCommand cmd)
+        {
+            Assert.That(cmd, Is.TypeOf<UseSlotCommand>());
+            var u = (UseSlotCommand)cmd;
+            return s.UnitById(u.HeroId).Bar[u.Slot].AbilityId;
+        }
+
+        /// <summary>Either element would fell the goblin, so its damage alone is a tie: the known weakness decides.</summary>
+        [Test]
+        public void It_casts_Fire_at_a_foe_known_to_be_weak_to_it()
+        {
+            for (int seed = 1; seed <= 8; seed++)
+            {
+                var (s, _) = ElementBoard(true, ("goblin", 2, 2));
+                s.Units.Single(u => u.Def.Id == "goblin").Hp = 1;
+                var bot = new HeroBot(seed) { KnowsKind = d => d.Id == "goblin" };
+                Assert.That(Cast(s, bot.Decide(s)), Is.EqualTo("scorch"), "seed " + seed);
+            }
+        }
+
+        [Test]
+        public void It_probes_an_unknown_kind_it_meets_again_with_each_element_once()
+        {
+            var (s, _) = ElementBoard(false, ("goblin", 2, 2), ("goblin", 4, 1));
+            var bot = new HeroBot(1);
+            var tried = new[] { Cast(s, bot.Decide(s)), Cast(s, bot.Decide(s)) };
+            Assert.That(tried, Is.EquivalentTo(new[] { "chill", "scorch" }), "both elements, before the plain blow and never the same twice");
+        }
+
         [TestCase(0f)]
         [TestCase(0.3f)]
         public void A_scripted_stage_plays_with_no_refusals(float randomness)

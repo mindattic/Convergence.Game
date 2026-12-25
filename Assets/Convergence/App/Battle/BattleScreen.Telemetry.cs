@@ -27,7 +27,8 @@ namespace Convergence.App
                 ["enemyHp"] = diff.EnemyHp, ["enemyDamage"] = diff.EnemyDamage, ["enemyLevel"] = diff.EnemyLevelOffset,
                 ["rewardGold"] = diff.RewardGold, ["rewardXp"] = diff.RewardXp, ["itemDropRate"] = diff.DropChance,
             };
-            encounterTelemetry = new EncounterTelemetry(App.Content, setup, State, initial, tags, Time.realtimeSinceStartupAsDouble);
+            encounterTelemetry = new EncounterTelemetry(App.Content, setup, State, initial, tags, Time.realtimeSinceStartupAsDouble,
+                d => BestiaryKnowledge.KnowsWeaknesses(App.Save, d)); // GG-T3408
         }
 
         private void ObserveEncounterTelemetry(List<BattleEvent> events) =>

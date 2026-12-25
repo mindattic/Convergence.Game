@@ -2504,3 +2504,15 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 - **Was:** killing a coil's head (Naga, Arkgrave Naga, Great Sand Maw, Hoarfrost Skelepede) left its body on the board with no turn and no way to move. In a corner no pincer reaches it and nobody can slide it out, so a party that had spent its casts could neither win nor lose.
 - **Now:** the body dies with the head, front to back, each segment with its own death beat and its usual XP. Kill counts, coins, drops and the Skelepede's bone pile are as before (BIBLE §14.2).
 - **Why:** the design gave tail-first and "never a stalemate" but no answer for a dead head. This is the smallest rule that always ends the fight, and it skips nothing: the headless body never fought, and the armored head costs four times its HP, never less than cutting the coil down from the end, which stays the prepared way. Rejected: the next segment becoming the head (a second boss turn, phases and loot to settle) and sliding the body out of the corner (its own coils can still wall it in).
+
+## 2026-12-25: Weaknesses you can see, combos that pay (epic GG-T3399, GG-T3408)
+
+Owner 2026-12-16 (GG-T3327), on the original game: "rock-paper-scissors (which was pretty much ignored)". Here weaknesses showed only after 6 defeats, and combos paid nothing.
+
+- **Reveal (decision 1, changed by the owner 2026-12-19, GG-T3497):** the epic's plan was that the first hit of an element reveals that element for the kind. What is built: the **first defeat** of a kind reveals all its weaknesses and resistances for good, at once and mid-battle. The 6-defeat rule is history. GG-T3401, GG-T3402 and GG-T3405 closed wont-do for this.
+- **Visible (decision 2):** a foe not known yet shows "?"; once known, its card and tile show its elements and the targeting preview says "Weak x1.5" (GG-T3403).
+- **It pays (decision 3):** a weak hit lands bigger and rings (GG-T3404), and fills Momentum by `BattleConfig.WeakHitCharge`, but only while the team bar is on, and it ships off (GG-T3627, BIBLE §3.0). A miss or a resisted hit costs nothing extra.
+- **Combos pay (decision 4):** a won battle's three best combos add XP and gold from `BattleConfig.ComboBonusTable`, up to +30% XP and +20% gold (GG-T3407). Was: a combo had no reward.
+- **Not required early (decision 5):** early stages can still be won by force; stages that need the right element are GG-T3296's.
+- **The bot (GG-T3408):** `HeroBot` adds `WeakHitWorth` (2) for hitting a known weakness, and `ProbeWorth` (1.5) for a cheap ability that tries a new element on, or fells the first of, an unknown kind it will meet again. Its damage estimate still reads the true multiplier for every foe, known or not. Not measured yet: the balance fit waits (GG-T3108, GG-T3109).
+- **Telemetry (GG-T3408):** the encounter record's `elements` counts hits, weak, resisted and immune ones, the weak share and the kinds revealed; the combo bonus paid is in `stage.result`.

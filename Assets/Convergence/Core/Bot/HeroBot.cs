@@ -114,6 +114,7 @@ namespace Convergence.Core.Bot
         {
             var cmd = Decide(s, false);
             if (cmd is MoveCommand m && s.UnitById(m.HeroId) is Unit mover) cameFrom[m.HeroId] = mover.Pos;
+            if (cmd is UseSlotCommand cast) NoteProbe(s, cast); // GG-T3408
             lockouts = lockedOut ? lockouts + 1 : cmd is ForfeitTurnForAbilityCurrencyCommand || cmd is OrderCommand ? lockouts : 0;
             return cmd;
         }
@@ -891,6 +892,7 @@ namespace Convergence.Core.Bot
                         int dmg = (int)Math.Round(Formulas.SpellDamage(a, t, false) * Formulas.CasterPower(a, caster) * caster.OutgoingDamageMultiplier);
                         score += Math.Min(t.Hp, dmg) * 0.6f + (t.Hp <= dmg ? 8f : 0f);
                         kills = t.Hp <= dmg;
+                        score += WeaknessValue(s, caster, a, t, kills, targets); // GG-T3408: a known weakness, or a cheap lesson
                     }
                     if (a.GroundsFliers && !kills && t.Def.HasTag(ClassDef.FlyingTag) && !t.IsGrounded) // GG-T3526: a flier held down for the pincer
                         score += 2f + Math.Max(0, t.Def.MoveRange - 1) + 4f * Formulas.AgileEvasionShare(t);

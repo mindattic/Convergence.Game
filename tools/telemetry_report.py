@@ -182,6 +182,7 @@ PASSIVE_FIELDS = ["grants", "capped", "extraStrikes", "extraStrikeDamage", "extr
                   "cleansed", "bonusDamage", "damagePrevented", "wards", "savedBlows", "savedVsAgile"]
 # GG-T3558: the record.Agile tally fields (EncounterTelemetry AgileTally), per foe class.
 AGILE_FIELDS = ["blows", "pincerDodged", "supportDodged", "extraDodged", "cheerSaved"]
+ELEMENT_FIELDS = ["hits", "weak", "resisted", "immune"]
 
 
 def load_passive_knobs():
@@ -261,7 +262,7 @@ def build_rows(sessions, lost, endless_only, band_size):
 def stub_row(seed, stage, outcome, s, band_size, note=""):
     return {"seed": seed, "stage": stage, "location": stage or "?", "outcome": outcome, "win": False, "recorded": False,
             "turns": None, "seconds": None, "band": None, "families": [], "waves": [], "party": [], "party_hp": 0,
-            "damage_taken": 0, "hero_deaths": 0, "threat": None, "by_ability": {}, "passives": {}, "agile": {}, "waves_cleared": 0, "total_waves": 0,
+            "damage_taken": 0, "hero_deaths": 0, "threat": None, "by_ability": {}, "passives": {}, "agile": {}, "elements": {}, "waves_cleared": 0, "total_waves": 0,
             "session": s["id"] if s else None, "file": s["file"] if s else None, "note": note}
 
 
@@ -292,7 +293,7 @@ def make_row(e, s, band_size):
         "damage_taken": e.get("damageTaken") or 0, "hero_deaths": e.get("heroDeaths") or 0,
         "threat": (e.get("damageTaken") or 0) / party_hp if party_hp else None,
         "by_ability": e.get("byAbility") or {}, "passives": e.get("passives") or {},
-        "agile": e.get("agile") or {}, "waves_cleared": e.get("wavesCleared") or 0,
+        "agile": e.get("agile") or {}, "elements": e.get("elements") or {}, "waves_cleared": e.get("wavesCleared") or 0,
         "total_waves": e.get("totalWaves") or 0, "wave_reached": e.get("waveReached") or 0,
         "session": s["id"], "file": s["file"], "note": "",
     }
@@ -434,6 +435,13 @@ def analyze(rows, args, content):
             for k in AGILE_FIELDS:
                 g[k] += t.get(k) or 0
     a["agile"] = agile
+
+    # GG-T3408: how the party's hits met weaknesses, and what first defeats revealed (record.Elements).
+    a["elements"] = {k: sum(r["elements"].get(k) or 0 for r in rec) for k in ELEMENT_FIELDS}
+    a["reveals"] = {}
+    for r in rec:
+        for cls in r["elements"].get("reveals") or []:
+            a["reveals"][cls] = a["reveals"].get(cls, 0) + 1
 
     a["flags"] = flags(a, args, content)
     return a
@@ -825,6 +833,17 @@ def render(name, a, args, source, out_dir):
     else:
         d.p("No recorded encounter struck an Agile foe.")
 
+    d.h(2, "Weaknesses", "weaknesses")
+    d.p("How the party's landed hits met each foe's elements, and the foe kinds whose weaknesses a first defeat revealed "
+        "(the record's `elements`). The knobs: classes.json `Resistances` and `BattleConfig.WeakHitCharge`.")
+    el, n_rec = a["elements"], sum(1 for r in rows if r["recorded"])
+    if el["hits"]:
+        d.table(["hits", "weak", "resisted", "immune", "reveals / encounter"],
+                [[el["hits"], pct(el["weak"] / el["hits"]), pct(el["resisted"] / el["hits"]), pct(el["immune"] / el["hits"]),
+                  num(sum(a["reveals"].values()) / n_rec, 2)]])
+    else:
+        d.p("No recorded encounter carries element hits.")
+
     d.h(2, "Encounters", "encounters")
     d.table(["seed", "location", "levels", "outcome", "waves", "turns", "secs", "deaths", "threat", "families", "session"],
             [[r["seed"], r["location"], r["band"] or "–", r["outcome"],
@@ -863,7 +882,7 @@ def write(d, out_dir):
     nav = "".join(f"<a href='#{a}'>{t}</a>" for a, t in [
         ("overview", "Overview"), ("flags", "Flags"), ("family", "Family"), ("class", "Class"), ("location", "Location"),
         ("band", "Level band"), ("heatmaps", "Heatmaps"), ("outliers", "Outliers"), ("passives", "Passives"),
-        ("agile", "Agile foes"),
+        ("agile", "Agile foes"), ("weaknesses", "Weaknesses"),
         ("encounters", "Encounters")])
     body = "\n".join(d.html)
     body = body.replace("</h1>", f"</h1><nav>{nav}</nav>", 1)

@@ -78,6 +78,30 @@ namespace Convergence.Tests
             Assert.That(json, Does.Not.Contain("Walls"));
         }
 
+        // ── GG-T3408: weaknesses ──
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void A_felling_weak_hit_counts_as_weak_and_reveals_a_kind_the_party_did_not_know(bool known)
+        {
+            var db = Mini();
+            db.Classes["goblin"].Resistances[DamageType.Fire] = 1.5f;
+            db.Classes["goblin"].DropTable = null;
+            db.Abilities["scorch"] = new AbilityDef { Id = "scorch", Name = "Scorch", Kind = AbilityKind.Skill, BaseDamage = 8, DamageType = DamageType.Fire, Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly };
+            var (s, initial) = Battle(db, Stage(("goblin", 2, 3), ("tank", 0, 0)), ("knight", 2, 5), ("cleric", 5, 7));
+            var gob = s.Units.Single(u => u.Def.Id == "goblin");
+            gob.Hp = 1;
+            var knight = Hero(s, "knight");
+            knight.Bar[0] = new AbilitySlot { AbilityId = "scorch" };
+            var t = new EncounterTelemetry(db, null, s, initial, null, 0, d => known);
+            var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = knight.Id, Slot = 0, Target = gob.Pos });
+            t.Observe(ev, s, 1);
+            var e = t.Build(s, 2).Elements;
+            Assert.That(e.Weak, Is.EqualTo(1));
+            Assert.That(e.WeakShare, Is.EqualTo(e.Weak / (float)e.Hits).Within(0.01f));
+            Assert.That(e.Reveals, Is.EqualTo(known ? new string[0] : new[] { "goblin" }));
+        }
+
         // ── GG-T3295: per side ──
 
         /// <summary>The goblin at (2,3) faces +Y with the given walls: its Front edge is (2,4), Left (3,3), Right (1,3), Back (2,2).</summary>

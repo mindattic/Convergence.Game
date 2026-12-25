@@ -84,6 +84,14 @@ namespace Convergence.Core.Battle
     /// passive's <see cref="PassiveTally.SavedVsAgile"/>. The knobs these read against:
     /// <see cref="BattleConfig.AgilePincerEvasionFactor"/>, the class's AGI/Luck (<see cref="Rules.Formulas.Evasion(Unit)"/>),
     /// Cheer!'s Magnitude and <see cref="BattleConfig.PassiveMaxAccuracy"/>.
+    ///
+    /// GG-T3408 (epic GG-T3399): weaknesses. <c>elements</c> (absent when the party landed no hit) counts the party's landed
+    /// hits by how the foe's multiplier met them, the weak share of them, and the kinds whose weaknesses this battle's first
+    /// defeat revealed (GG-T3497). Status ticks are not hits. The combo bonus paid is in <c>stage.result</c> (BalanceLog).
+    /// <code>
+    /// "elements": { "hits": 40, "weak": 9, "resisted": 4, "immune": 1, "weakShare": 0.23, "reveals": ["slime00"] }
+    /// </code>
+    /// The knobs these read against: classes.json <c>Resistances</c> and <see cref="BattleConfig.WeakHitCharge"/>.
     /// </summary>
     public sealed class EncounterTelemetry
     {
@@ -118,14 +126,22 @@ namespace Convergence.Core.Battle
         private readonly Dictionary<string, AgileTally> agile = new Dictionary<string, AgileTally>();
         private (int attacker, int target, AgileBlow kind)? agileBlow;
 
+        // GG-T3408: how the party's hits met weaknesses; knowsKind is what the party knew before the battle.
+        private readonly ElementTally elements = new ElementTally();
+        private readonly HashSet<string> felled = new HashSet<string>();
+        private readonly Func<ClassDef, bool> knowsKind;
+
         private enum AgileBlow { Pincer, Support, Extra }
 
         private sealed class UnitInfo { public string ClassId; public Team Team; public bool IsHero; }
 
+        /// <summary><paramref name="knowsKind"/>: does the save already know this kind's weaknesses? Asked at the first defeat
+        /// of each kind, before the battle is committed. Null: nothing was known.</summary>
         public EncounterTelemetry(ContentDb db, BattleSetup setup, BattleState state, IEnumerable<BattleEvent> initial,
-            IDictionary<string, object> difficultyTags, double nowSeconds)
+            IDictionary<string, object> difficultyTags, double nowSeconds, Func<ClassDef, bool> knowsKind = null)
         {
             this.db = db;
+            this.knowsKind = knowsKind;
             startSeconds = nowSeconds;
             var stage = state.Stage ?? setup?.Stage;
             record = new EncounterRecord
@@ -226,6 +242,11 @@ namespace Convergence.Core.Battle
                 record.Passives = passives;
             }
             if (agile.Count > 0) record.Agile = agile;
+            if (elements.Hits > 0 || elements.Reveals.Count > 0)
+            {
+                elements.WeakShare = elements.Hits > 0 ? Round(elements.Weak / (double)elements.Hits) : 0f;
+                record.Elements = elements;
+            }
             if (plates.Count > 0)
             {
                 record.Plates = plates.Values.OrderBy(p => p.UnitId).ToList();
@@ -392,6 +413,7 @@ namespace Convergence.Core.Battle
                         break;
                 }
             }
+            NoteReveals(state);
             if (heroChain > 0) record.Pincers.HeroChains.Add(heroChain);
             if (enemyChain > 0) record.Pincers.EnemyChains.Add(enemyChain);
             record.Pincers.LongestHeroChain = Math.Max(record.Pincers.LongestHeroChain, heroChain);
@@ -453,6 +475,7 @@ namespace Convergence.Core.Battle
                 spillFrom = null;
             }
             else BodyHit(d);
+            ElementHit(d);
             if (d.Hit == HitKind.Miss || d.Amount <= 0) return;
             string key = context ?? "other";
             bool byHero = heroes.ContainsKey(d.SourceId);
@@ -474,6 +497,30 @@ namespace Convergence.Core.Battle
                 Ability(key).Taken += d.Amount;
                 record.DamageTaken += d.Amount;
                 wave.DamageTaken += d.Amount;
+            }
+        }
+
+        /// <summary>GG-T3408: a party hit on a foe, by how its element met the foe (an immune foe's 0 still counts).</summary>
+        private void ElementHit(DamagedEvent d)
+        {
+            bool immune = d.Effectiveness == HitEffectiveness.Immune;
+            if (d.Hit == HitKind.Miss || (d.Amount <= 0 && !immune) || !heroes.ContainsKey(d.SourceId)) return;
+            if (!units.TryGetValue(d.TargetId, out var foe) || foe.Team != Team.Enemy) return;
+            if (context != null && context.StartsWith("buff:", StringComparison.Ordinal)) return;
+            elements.Hits++;
+            if (immune) elements.Immune++;
+            else if (d.Effectiveness == HitEffectiveness.Weak) elements.Weak++;
+            else if (d.Effectiveness == HitEffectiveness.Resist) elements.Resisted++;
+        }
+
+        /// <summary>GG-T3408: the kinds this battle's first defeat of them taught (<see cref="BattleResults.Kills"/>).</summary>
+        private void NoteReveals(BattleState state)
+        {
+            if (state.Results == null) return;
+            foreach (var id in state.Results.Kills.Keys)
+            {
+                if (!felled.Add(id) || !(db?.TryClass(id) is ClassDef d) || d.RevealResistances) continue;
+                if (knowsKind == null || !knowsKind(d)) elements.Reveals.Add(id);
             }
         }
 
@@ -709,6 +756,21 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T3274: pincer, supporter and extra blows struck at Agile foes, by foe class id; null (not written)
         /// when none was. The knobs these read against: BattleConfig.AgilePincerEvasionFactor, the class's AGI/Luck.</summary>
         public Dictionary<string, AgileTally> Agile;
+        /// <summary>GG-T3408: how the party's hits met weaknesses; null (not written) when it landed none.</summary>
+        public ElementTally Elements;
+    }
+
+    /// <summary>GG-T3408 (epic GG-T3399): the party's landed hits by <see cref="HitEffectiveness"/>, and what the battle revealed.</summary>
+    public sealed class ElementTally
+    {
+        public int Hits;
+        public int Weak;
+        public int Resisted;
+        public int Immune;
+        /// <summary><see cref="Weak"/> over <see cref="Hits"/>, 0..1.</summary>
+        public float WeakShare;
+        /// <summary>Class ids whose weaknesses the battle's first defeat of them revealed.</summary>
+        public List<string> Reveals = new List<string>();
     }
 
     /// <summary>GG-T3274 (epic GG-T3238 decisions 10 and 19): one Agile foe class over the battle.</summary>

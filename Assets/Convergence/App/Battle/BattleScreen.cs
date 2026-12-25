@@ -542,13 +542,13 @@ namespace Convergence.App
 
             if (AutoPlay && CanCommand() && !pressing)
             {
-                autoBot ??= new HeroBot(BotSeed ?? Environment.TickCount);
+                autoBot ??= new HeroBot(BotSeed ?? Environment.TickCount) { KnowsKind = d => BestiaryKnowledge.KnowsWeaknesses(App.Save, d) }; // GG-T3408
                 autoBot.SkillLevel = BotSkillProfile.Level;
                 var cmd = autoBot.Decide(State);
                 BattleCommand perfect = null;
                 if (BotSkillProfile.TelemetryEnabled && BotSkillProfile.Level < 99.9f)
                 {
-                    perfectBot ??= new HeroBot(BotSeed ?? Environment.TickCount) { SkillLevel = 100f };
+                    perfectBot ??= new HeroBot(BotSeed ?? Environment.TickCount) { SkillLevel = 100f, KnowsKind = d => BestiaryKnowledge.KnowsWeaknesses(App.Save, d) };
                     perfect = perfectBot.Decide(State);
                 }
                 if (cmd is MoveCommand m && m.Path.Count > 0) dragRoutine = App.StartCoroutine(SimulatedHumanDrag(m, perfect));

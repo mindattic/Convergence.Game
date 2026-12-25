@@ -155,7 +155,7 @@ namespace Convergence.Meta
             fight ??= b =>
             {
                 int n = fightSeed++;
-                var st = BotRunner.Play(c, BattleFactory.Build(c, s, b.Stage.Id, n), new HeroBot(n), 900);
+                var st = BotRunner.Play(c, BattleFactory.Build(c, s, b.Stage.Id, n), new HeroBot(n) { KnowsKind = d => BestiaryKnowledge.KnowsWeaknesses(s, d) }, 900); // GG-T3408
                 return BattleFactory.Commit(c, s, st);
             };
 
