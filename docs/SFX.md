@@ -26,7 +26,8 @@ name the repo already tracks (a synthesized placeholder) wins and the private co
 the placeholder to switch that cue over. Files dropped from MindAttic.Assets are deleted on the next run. Without the
 checkout the build stops with instructions; `-SkipPrivateAssets` / `GG_SKIP_PRIVATE_ASSETS=1` builds on the tracked
 placeholders only, `MINDATTIC_ASSETS` points elsewhere, `-DryRun` lists what would change. Run it by hand
-(`pwsh tools/private-assets.ps1`) to hear new imports in the editor.
+(`pwsh tools/private-assets.ps1`) to hear new imports in the editor. What the Sonniss dry run picks for each cue, to
+listen through before the first import: [SFX_SONNISS_PICKS.md](SFX_SONNISS_PICKS.md) (GG-T2909).
 
 ## Cue inventory (GG-T2898, 2026-12-17)
 

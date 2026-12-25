@@ -10,11 +10,16 @@
 #     max: 1.5  lufs: -14     # per-cue overrides of the class
 #
 # Library files never enter this repo: output goes to the private MindAttic.Assets repo.
+#
+# The queries below are tuned to the 2015-2018 bundles and part 1 of 2026 (GG-T2909) so that each cue matches exactly
+# as many files as it has variants: moving a bundle folder can renumber the variants but not change the set. A new
+# bundle can add matches: rerun --dry-run and look for "query matches" above the variant count. Every pick, its
+# runners-up and how sure it is: docs/SFX_SONNISS_PICKS.md. Picked by name and measurement; nobody has listened yet.
 
 defaults:
   library: R:/Assets/Sonniss
   pack: sonniss-gdc
-  licence: "Sonniss GDC Game Audio Bundle licence: royalty-free, commercial use, no attribution; not to be redistributed as a sound library"
+  licence: "Sonniss GDC Game Audio Bundle licence: royalty-free, commercial use, no attribution; not to be sold or redistributed as sounds; 2026 bundle: no AI training use"
   quality: 4          # OGG Vorbis -q:a
   class: impact
 
@@ -33,40 +38,40 @@ classes:
 
 cues:
   # ── Weapons and hits ──
-  battle.clang:          {class: impact, variants: 6, query: [sword clash, sword hit metal, blade clash], exclude: [whoosh, loop]}
-  battle.whoosh:         {class: weapon, variants: 6, query: [sword whoosh, swoosh, weapon swing], exclude: [loop]}
-  battle.hit.slash:      {class: impact, variants: 6, query: [sword slash, blade cut, slash flesh], exclude: [whoosh, loop]}
-  battle.hit.pierce:     {class: impact, variants: 6, query: [stab, spear hit, dagger stab], exclude: [loop]}
-  battle.hit.blunt:      {class: impact, variants: 6, query: [punch, mace hit, club hit, body hit], exclude: [loop]}
-  battle.hit.slam:       {class: impact, variants: 4, query: [heavy impact, body fall, ground slam], exclude: [loop]}
-  battle.hit.claw:       {class: impact, variants: 4, query: [claw, scratch flesh, rip flesh], exclude: [loop]}
-  battle.hit.bite:       {class: creature, variants: 4, query: [bite, chomp, jaw snap], exclude: [loop, food, apple]}
-  battle.hit.sting:      {class: impact, variants: 3, query: [sting, insect stab, needle], exclude: [loop]}
-  battle.hit.lash:       {class: impact, variants: 3, query: [whip crack, whip hit, tentacle slap], exclude: [loop]}
-  battle.hit.projectile: {class: impact, variants: 4, query: [arrow impact, arrow hit, bolt impact], exclude: [loop]}
-  battle.hit.magic:      {class: spell, max: 1.2, variants: 4, query: [magic impact, magic hit, spell impact], exclude: [loop]}
-  battle.miss:           {class: weapon, variants: 4, query: [arrow whoosh, swing miss, whoosh light], exclude: [loop]}
-  battle.crit:           {class: impact, variants: 3, query: [critical hit, heavy hit, bone break], exclude: [loop]}
-  battle.shatter:        {class: impact, variants: 3, query: [shield break, armor break, glass shatter], exclude: [loop]}
+  battle.clang:          {class: impact, variants: 6, query: [weapon impact parry, plate impact hard, machete hit ring, hammer anvil strike, metal plate hit, knife sword hit], exclude: [loop]}
+  battle.whoosh:         {class: weapon, variants: 6, query: [whoosh rod pole, whoosh cloth leather, weapon knife swing, whoosh source rope, action swirl whoosh, fencing swoosh], exclude: [loop]}
+  battle.hit.slash:      {class: impact, variants: 6, query: [sword attack, blade wet impact, flesh cut, slice crunchy, disembowel, shovel whoosh impact], exclude: [loop]}
+  battle.hit.pierce:     {class: impact, variants: 6, query: [stab], exclude: [loop]}
+  battle.hit.blunt:      {class: impact, variants: 6, files: ["2015/NoizBoy - Hong Kong Action Kit - Hit Kit #1/Seq 2.1 Hit #3 96 HK1.wav", "2015/NoizBoy - Hong Kong Action Kit - Hit Kit #2/HKAP2 Seq1.1 Hits 4.wav"], query: [punch general, punch grit, punch blocked, deep punch], exclude: [loop, gamemaster combat]}
+  battle.hit.slam:       {class: impact, variants: 4, query: [body slam, impact large space, impact dark bass, high impact dark], exclude: [loop]}
+  battle.hit.claw:       {class: impact, variants: 4, query: [gore fast rip, crunch rip, flesh tear, nails towel], exclude: [loop]}
+  battle.hit.bite:       {class: creature, variants: 4, query: [monster bite, celery bite, juicy burst, leeks bone], exclude: [loop]}
+  battle.hit.sting:      {class: impact, variants: 3, query: [corpse insect, crunchy flesh impact, punch spurt blood], exclude: [loop]}
+  battle.hit.lash:       {class: impact, variants: 3, query: [rope whip, face slap, slingshot slap], exclude: [loop]}
+  battle.hit.projectile: {class: impact, variants: 4, query: [crossbow arrow hit, bullet impact body, explosions bullet impact, cartoon arrow 09], exclude: [loop, gamemaster ice]}
+  battle.hit.magic:      {class: spell, max: 1.2, variants: 4, query: [magic effect, magical explosion, electric surge blast, impact abstract], exclude: [loop, portal]}
+  battle.miss:           {class: weapon, variants: 4, files: ["2015/NoizBoy - Hong Kong Action Kit - Hit Kit #1/Seq 2.27 whoosh #1 96 HK1.wav", "2015/NoizBoy - Hong Kong Action Kit - Hit Kit #1/Seq1.15 whoosh #1 96 HK1.wav", "2015/NoizBoy - Hong Kong Action Kit - Hit Kit #2/HKAP2 Seq2.13 Whoosh 7.wav", "2015/NoizBoy - Hong Kong Action Kit - Hit Kit #2/HKAP2 Spin Whoosh 2a.wav"]}
+  battle.crit:           {class: impact, variants: 3, query: [bone cracking 18, bone break juicy, bone crunch hard], exclude: [loop, crunch wet]}
+  battle.shatter:        {class: impact, variants: 3, query: [glass break pane 005, glass smash lots shards, glass break vase], exclude: [loop]}
 
   # ── Creatures and voices ──
-  battle.death:          {class: voice, variants: 6, query: [death scream, monster death, creature death], exclude: [loop]}
-  battle.warcry:         {class: voice, variants: 4, query: [battle cry, war cry, male shout], exclude: [loop]}
-  battle.taunt:          {class: creature, variants: 4, query: [growl, snarl, monster roar], exclude: [loop]}
+  battle.death:          {class: voice, variants: 6, query: [voice male death, monster death, alien death, creature monster pain], exclude: [loop]}
+  battle.warcry:         {class: voice, variants: 4, query: [battle cry, battle shout, solo charge attack, male grunt shout],exclude: [loop]}
+  battle.taunt:          {class: creature, variants: 4, query: [troll taunt, monster growls 4, monster roar growl 164, creatures growl dry], exclude: [loop]}
 
   # ── Spells and elements ──
-  battle.cast:           {class: spell, variants: 4, query: [spell cast, magic cast], exclude: [loop]}
-  battle.heal:           {class: spell, variants: 3, query: [heal, healing spell, magic chime], exclude: [loop]}
-  element.fire:          {class: spell, variants: 4, query: [fire spell, fireball, fire whoosh], exclude: [loop, ambience]}
-  element.ice:           {class: spell, variants: 4, query: [ice spell, freeze, ice crack], exclude: [loop]}
-  element.lightning:     {class: spell, variants: 4, query: [lightning, electric zap, thunder strike], exclude: [loop, ambience, rain]}
-  element.poison:        {class: spell, variants: 3, query: [poison, acid hiss, bubbling goo], exclude: [loop]}
-  element.water:         {class: spell, variants: 3, query: [water splash, splash], exclude: [loop, ambience, rain]}
+  battle.cast:           {class: spell, variants: 4, query: [casting charge, elemental neutral cast, spell hocus, elemental powder], exclude: [loop]}
+  battle.heal:           {class: spell, variants: 3, query: [harp glissando, bell tree, power up flash], exclude: [loop]}
+  element.fire:          {class: spell, variants: 4, query: [designed fire impact, designed fire swooshes, torch whoosh, firestorm flamer], exclude: [loop]}
+  element.ice:           {class: spell, variants: 4, query: [ice freeze, iceberg shatter, glacier block crack, kettlebell smash], exclude: [loop]}
+  element.lightning:     {class: spell, variants: 4, query: [thunder big crack, thunder strike, thunder clap, voltage arcs], exclude: [loop]}
+  element.poison:        {class: spell, variants: 3, query: [acid cast, elemental bubbles, acid drop], exclude: [loop]}
+  element.water:         {class: spell, variants: 3, query: [water blast spell, water liquid impact, underwater splash large], exclude: [loop]}
 
   # ── Ambience (no code plays it yet: a hub/village bed is its own ticket) ──
-  ambience.village:      {class: ambience, variants: 2, query: [village ambience, town ambience, marketplace ambience, medieval village]}
+  ambience.village:      {class: ambience, variants: 2, query: [village chicken symphony, village canyon horses], exclude: [traffic]}
 
-  # ── UI ──
-  ui.click:              {class: ui, variants: 3, query: [ui click, button click, interface click], exclude: [loop]}
-  ui.confirm:            {class: ui, variants: 2, query: [ui confirm, interface confirm, ui accept], exclude: [loop]}
-  ui.error:              {class: ui, variants: 2, query: [ui error, interface error, ui deny], exclude: [loop]}
+  # ── UI (confirm: max 1.0, a chime needs longer than a click) ──
+  ui.click:              {class: ui, variants: 3, query: [interface click button, glitch ui clicks, cursor click], exclude: [loop]}
+  ui.confirm:            {class: ui, max: 1.0, variants: 2, query: [action confirm, notification bridge], exclude: [loop]}
+  ui.error:              {class: ui, variants: 2, query: [negative notification, arcadia error], exclude: [loop]}

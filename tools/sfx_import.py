@@ -87,8 +87,9 @@ def _words(s):
 
 def matches(rel, query, exclude):
     """A query is a string of keywords that must all appear in the file's path (case-insensitive, any order, whole
-    words or word prefixes: 'sword clash' finds Swords/SwordClash_03.wav since words split at case changes too)."""
-    hay = _words(asset_names.stem(*re.split(r"[/\\.]", rel)))
+    words or word prefixes: 'sword clash' finds Swords/SwordClash_03.wav and Sword,Clash.wav: words split at case
+    changes and at any punctuation)."""
+    hay = _words(asset_names.stem(*re.split(r"[^A-Za-z0-9]+", rel)))
 
     def has_all(q):
         ws = _words(q)
