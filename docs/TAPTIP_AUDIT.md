@@ -43,6 +43,7 @@ reason)` marker in code (`App/UI/Kit/Ui.TapTip.cs`), one per deliberate exceptio
 | `WeaknessBadge` (a foe tile's weak elements or "?") | unpickable over the board so a board tap is never swallowed; the element row on the unit's hold card explains it (GG-T3745) |
 | `LoadingVeil` (the loading spinner) | says only that the game is loading, over the word Loading (GG-T2872) |
 | `OnScreenKeyboard.Key` (every key) | the key's own label says what it types or does, and a hold on Delete repeats (GG-T2864) |
+| `ProfilePicker.Row` (Save 1 and Save 2) | a long-press opens the save's page; the "Profile:" line above them tips what a profile is and says so (GG-T3397) |
 | `Ui.NavBar` (the tab's `!` badge) | only flags news on the tab's screen, whose own New badges tip; the tab's tap goes there (GG-T2792) |
 | `RowIcon.Line` (the `icon-line` row) | its leading icon carries the tip (GG-T2792) |
 | `RowIcon` icons with no `TermFor` term (lock, tick, equipment slot) | name nothing to explain; the label beside them says what they are (GG-T2792) |

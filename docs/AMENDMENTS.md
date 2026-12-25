@@ -2482,6 +2482,14 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 - **Now:** it also erases every other file the game writes (`Meta/Save/GameDataErase`: error log, battle records, telemetry, walkthrough notes, screenshots, Windows crash reports and previous log) and the PlayerPrefs. Unity holds the current `Player.log` open, so that one is erased at the next start. Purchase and refund words and the dollar rate show only while `Monetized` is on; cloud copies are named only when a cloud is signed in. The crash-report switch is hidden until `CrashReporter.CanShare`; its saved setting stays.
 - **Why:** the shipping games sell nothing and have no cloud save on Android or Windows, and the privacy policy must be true.
 
+## 2026-12-25: Loadout profiles, the picker (GG-T3397)
+
+- **Was:** the profile rules (GG-T3396) had no screen.
+- **Now:** Status, Equip and Abilities show a profile row under the roster: Recommended, Last used, Save 1 and Save 2 (their names when set). A tap puts one on, and the toast lists what was left out and why. Holding a save opens its page, which overwrites it with what the hero has now or renames it, on the in-game keyboard. A tap on an empty save opens the same page, so a first save is two taps. The profile the hero is on is pressed in and named above the row.
+- **The stage card** names each party hero's profile, or "Custom". A hero is on a profile when applying it would change nothing; a save is named before Recommended, and Recommended before Last used.
+- **Not shown** for a tamed monster, or while the guided first skill is up.
+- **Against the ticket:** the Grid Lab was never built (the grid is wont-do), so the three `profile.*` dials are in every lab room's dial panel. "Gear and grid" is gear and bar, as in GG-T3396.
+
 ## 2026-12-24: Loadout profiles, rules (GG-T3396)
 
 - **Was:** changing a hero's setup for one foe and back meant re-equipping and re-slotting by hand.

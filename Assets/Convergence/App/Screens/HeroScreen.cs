@@ -86,7 +86,13 @@ namespace Convergence.App
             HeroId = Hero?.ClassId;
             if (was != null && was != HeroId) foreach (var t in tabs) t.OnHeroChanged(); // the picked hero is gone
             Ui.Tabs(TabNames, tab, i => { tab = i; Refresh(); }, body).name = "hero-tabs";
-            if (Active.ShowsPicker && Hero != null) Picker(body);
+            if (Active.ShowsPicker && Hero != null)
+            {
+                Picker(body);
+                // GG-T3397: not over the guided first skill, and a tamed monster has no profiles.
+                if (!Hero.Domesticated && !Training.Step(S))
+                    ProfilePicker.Row(C, S, Hero, body, () => { foreach (var t in tabs) t.OnHeroChanged(); Refresh(); });
+            }
             Active.BuildBody(body);
         }
 

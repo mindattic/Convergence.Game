@@ -246,6 +246,13 @@ namespace Convergence.App.Dev
                 "Seconds after the results open before the combo bonus line appears."),
             Presentation(ComboBonusLine.CountUpDial, "Combo bonus count-up", "ComboBonusLine.CountUpSeconds", ComboBonusLine.CountUpSeconds, 0f, 2f, 0.05f,
                 "Seconds the combo bonus line takes to count up to its percents. 0 = no count."),
+            // GG-T3397: putting on a loadout profile from the hero page.
+            Presentation(ProfileTiming.PopDial, "Profile pop", "ProfileTiming.ApplyPopSeconds", ProfileTiming.ApplyPopSeconds, 0f, 1f, 0.05f,
+                "Seconds a loadout profile's button pops for as it is put on. Reduce Motion skips it."),
+            Presentation(ProfileTiming.ToastDial, "Profile toast", "ProfileTiming.ToastSeconds", ProfileTiming.ToastSeconds, 0.5f, 6f, 0.1f,
+                "Seconds the toast naming the applied profile stays up when nothing was left out."),
+            Presentation(ProfileTiming.SkipDial, "Profile toast: per skip", "ProfileTiming.ToastPerSkipSeconds", ProfileTiming.ToastPerSkipSeconds, 0f, 3f, 0.1f,
+                "Seconds each thing left out adds to that toast, so a longer list can be read."),
             // GG-T3633, GG-T3688: the cast cinematic (lab:cast), on in battle.
             Presentation(CastCinematic.OnDial, "Cast cinematic", "CastCinematic.Enabled", CastCinematic.Enabled, 0f, 1f, 1f,
                 "1 = every skill, spell and item in battle tips the board back in 3D, flies a camera shot and stands the caster and its targets up as holograms, as shipped. 0 = off."),

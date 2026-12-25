@@ -44862,6 +44862,356 @@
         "context": "Level-up fanfare line when the new level unlocks one of the hero's own abilities"
       }
     },
+    "ui:loadout/applied": {
+      "key": "ui:loadout/applied",
+      "id": "description-ui-loadout-applied",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b6674a53c53f32d2b98e1da1d9152d754c435d489d93abff052f83d89060033d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} is on.",
+        "context": "toast after a profile is put on; {name} is the profile"
+      }
+    },
+    "ui:loadout/applied-skipped": {
+      "key": "ui:loadout/applied-skipped",
+      "id": "description-ui-loadout-applied-skipped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cfef2e9f3353d1928fae094e33ca8938ca941cf363aaaa6c91907e1dc1c56fbd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} is on. Left out: {list}.",
+        "context": "toast after a profile is put on with some of it skipped; {list} is each item or ability and why"
+      }
+    },
+    "ui:loadout/custom": {
+      "key": "ui:loadout/custom",
+      "id": "description-ui-loadout-custom",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9cf2f15fdd082c661915bfe28b43c3a41cf29be6294e36301068ab8623676a22",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Custom",
+        "context": "in place of a profile's name when the hero's setup matches none"
+      }
+    },
+    "ui:loadout/last-used": {
+      "key": "ui:loadout/last-used",
+      "id": "description-ui-loadout-last-used",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b3f48b5e4b388cb2825b0749d5c14e65b571b66659ad8bfbd971003193d9de42",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Last used",
+        "context": "hero page, profile row: what the hero took into their last battle"
+      }
+    },
+    "ui:loadout/line": {
+      "key": "ui:loadout/line",
+      "id": "description-ui-loadout-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3e73346a0c5802f747b2ae6827c023011b6e9e8cf7d9dffe3c61104984081678",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Profile: {name}",
+        "context": "hero page and the stage card's party list: the profile the hero is on"
+      }
+    },
+    "ui:loadout/name-hint": {
+      "key": "ui:loadout/name-hint",
+      "id": "description-ui-loadout-name-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eee0f565ce362ccc9d04a3343e9ef147f3a3f0dd36e334b3e78a2b5d22f18d78",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Optional. With no name it reads Save {n}.",
+        "context": "save page: under the name box"
+      }
+    },
+    "ui:loadout/name-label": {
+      "key": "ui:loadout/name-label",
+      "id": "description-ui-loadout-name-label",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c5b57b5c4cfc56fecc02f206e47ac7f66a2611d5f5fd106ac9c29ad45341361e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Name (up to {max} characters)",
+        "context": "save page: heading over the name box"
+      }
+    },
+    "ui:loadout/never-fought": {
+      "key": "ui:loadout/never-fought",
+      "id": "description-ui-loadout-never-fought",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5ef539eb4a3b12edd1c135aef71bef887a3e1e713b3f5348a5a3cbbecc2e3d97",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This hero hasn't been in a battle yet.",
+        "context": "toast: Last used tapped before the hero's first battle"
+      }
+    },
+    "ui:loadout/now": {
+      "key": "ui:loadout/now",
+      "id": "description-ui-loadout-now",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c9a43d80ba4e183b9e1c6d3744235bc9d763f15bc432cdf5d706cb855a921d9d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Worn now",
+        "context": "save page: heading over the gear and abilities that would be saved"
+      }
+    },
+    "ui:loadout/overwrite": {
+      "key": "ui:loadout/overwrite",
+      "id": "description-ui-loadout-overwrite",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d368e318aa9f3d935636ddba9e158c3b73803fef48fe73d0fea5b89359a408ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Save what's worn",
+        "context": "save page: button that stores the hero's gear and bar"
+      }
+    },
+    "ui:loadout/page": {
+      "key": "ui:loadout/page",
+      "id": "description-ui-loadout-page",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d4467eeb703b6431832339b0b69f2651b572a5f1396c929c0d3c0ac970b3073f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Save {n}",
+        "context": "title of the page that saves or renames a profile; {n} is 1 or 2"
+      }
+    },
+    "ui:loadout/recommended": {
+      "key": "ui:loadout/recommended",
+      "id": "description-ui-loadout-recommended",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be1f907a8f0c043c491918f05f1b655e6651e5a1618c862ab8746e056ebf21ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Recommended",
+        "context": "hero page, profile row: the class's own bar with the gear worn now"
+      }
+    },
+    "ui:loadout/renamed": {
+      "key": "ui:loadout/renamed",
+      "id": "description-ui-loadout-renamed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:44e98951fa9500e6e386f34792cf0a0c307ac6f01cb49a040386c213c51151c2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Renamed to {name}.",
+        "context": "toast after a save is renamed"
+      }
+    },
+    "ui:loadout/save": {
+      "key": "ui:loadout/save",
+      "id": "description-ui-loadout-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:439cd6bf528e50286de8614e35547cdf5e94cf7a9851d67c95b1a0dbeaf2bf86",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Save {n}",
+        "context": "hero page, profile row: a saved setup with no name; {n} is 1 or 2"
+      }
+    },
+    "ui:loadout/saved": {
+      "key": "ui:loadout/saved",
+      "id": "description-ui-loadout-saved",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3aeeea7df7ec702a6f50bc92baa30f277e873072262a1fce5894d57f62539b08",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} saved.",
+        "context": "toast after a setup is saved; {name} is the save"
+      }
+    },
+    "ui:loadout/skip/broken": {
+      "key": "ui:loadout/skip/broken",
+      "id": "description-ui-loadout-skip-broken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:20c910829e45d64126a7d56f93d4a6761dfd1d9feabb70ee6ec19156fe72e6fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} (broken)",
+        "context": "one entry of the left-out list"
+      }
+    },
+    "ui:loadout/skip/cannot-wear": {
+      "key": "ui:loadout/skip/cannot-wear",
+      "id": "description-ui-loadout-skip-cannot-wear",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d3d98e25c1adbb9ec4366d633a8c68628dc7ddd5d116753e07bef42e0217262f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} (can't wear it)",
+        "context": "one entry of the left-out list"
+      }
+    },
+    "ui:loadout/skip/missing": {
+      "key": "ui:loadout/skip/missing",
+      "id": "description-ui-loadout-skip-missing",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fa057b9eb2179f1f4222f3c225200001836e9d21b5169209904262f05ddb7f28",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} (none in the bag)",
+        "context": "one entry of the left-out list"
+      }
+    },
+    "ui:loadout/skip/not-learned": {
+      "key": "ui:loadout/skip/not-learned",
+      "id": "description-ui-loadout-skip-not-learned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c38071fde9d19137ec8f053acc6b531a474f91f0acd22f97cd84c82895c5dcc6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} (not learned)",
+        "context": "one entry of the left-out list; {name} is an ability"
+      }
+    },
+    "ui:loadout/skip/worn": {
+      "key": "ui:loadout/skip/worn",
+      "id": "description-ui-loadout-skip-worn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0c82ccbe505dd42083027a8ffd7e320d399f4fb96520cf13ecd61b97bbd190f1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} (on {hero})",
+        "context": "one entry of the left-out list; {hero} wears the only copy"
+      }
+    },
+    "ui:loadout/stored": {
+      "key": "ui:loadout/stored",
+      "id": "description-ui-loadout-stored",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d761211a536e6df3942912e04cb3a7ad28f6104d876906fbfd621ff0586e5910",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Saved here",
+        "context": "save page: heading over what the save holds already"
+      }
+    },
+    "ui:loadout/term": {
+      "key": "ui:loadout/term",
+      "id": "description-ui-loadout-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c6e1026596534c0f3cfb455d288e5a9797835d18cd0be0c35b2d1ccf31544e2a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Loadout profile",
+        "context": "title of the profile tip"
+      }
+    },
+    "ui:loadout/tip": {
+      "key": "ui:loadout/tip",
+      "id": "description-ui-loadout-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:48db0462a303a7bf4e7d84376257afe1eb92f7e64533b7a3cd43af182efe2da7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A whole setup: the gear a hero wears and what is on their bar. On the hero's page, tap a profile to put it on. Hold a save to overwrite or rename it.",
+        "context": "profile tip"
+      }
+    },
+    "ui:loadout/tip-last-used": {
+      "key": "ui:loadout/tip-last-used",
+      "id": "description-ui-loadout-tip-last-used",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d56e8a7311ab6c235b49f3d93522784472a834b0f26fb50907b0743db1dc5da4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The gear and bar this hero took into their last battle.",
+        "context": "Last used profile tip"
+      }
+    },
+    "ui:loadout/tip-recommended": {
+      "key": "ui:loadout/tip-recommended",
+      "id": "description-ui-loadout-tip-recommended",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:46f721ddb97307322f72878cdd16e243a9e4f51af918bcd664ef086cb9218a23",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Keeps the gear worn now and fills the bar with the class's own abilities.",
+        "context": "Recommended profile tip"
+      }
+    },
     "ui:lore/ability-currency": {
       "key": "ui:lore/ability-currency",
       "id": "description-ui-lore-ability-currency",

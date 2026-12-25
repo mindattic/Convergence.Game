@@ -65,6 +65,27 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void The_profile_a_hero_is_on_is_the_one_an_apply_would_not_change()
+        {
+            var (s, h, _, _, _) = SavedThenChanged();
+            Assert.That(LoadoutProfiles.Current(C, s, h), Is.Not.EqualTo(ProfileKind.Save1), "changed since the save");
+            LoadoutProfiles.Apply(C, s, h, ProfileKind.Save1);
+            Assert.That(LoadoutProfiles.Current(C, s, h), Is.EqualTo(ProfileKind.Save1));
+            LoadoutProfiles.NoteUsed(h);
+            Assert.That(LoadoutProfiles.Current(C, s, h), Is.EqualTo(ProfileKind.Save1), "a save is named before Last used");
+        }
+
+        [Test]
+        public void A_save_of_nothing_is_never_the_profile_a_hero_is_on()
+        {
+            var s = NewSave();
+            var h = s.Hero(A);
+            h.Bar.Clear();
+            Assert.That(LoadoutProfiles.Save(h, 0), Is.True);
+            Assert.That(LoadoutProfiles.Current(C, s, h), Is.Not.EqualTo(ProfileKind.Save1));
+        }
+
+        [Test]
         public void Gear_on_another_hero_is_listed_and_not_taken()
         {
             var (s, h, first, second, bar) = SavedThenChanged();

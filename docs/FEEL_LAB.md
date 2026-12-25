@@ -210,6 +210,15 @@ these from any room's dial panel, then play a pincer with a supporter:
 | `aura.step` | Presentation | 0.08 to 0.8 s (0.02) | `AuraRibbon.StepSeconds` 0.24 | Seconds a ribbon takes to arrive, when the next supporter starts. |
 | `aura.pitch` | Presentation | 0 to 5 semitones (0.5) | `AuraRibbon.PitchSemitones` 2 | How far each supporter's charge sound climbs (14 at most in all). |
 
+The hero page's loadout profiles (`ProfileTiming`, GG-T3397) have no room either. Set these from any room's dial panel, then
+tap a profile on Heroes > Equip:
+
+| Dial | Kind | Range (step) | Shipped | Drives |
+| --- | --- | --- | --- | --- |
+| `profile.apply-pop` | Presentation | 0 to 1 s (0.05) | `ProfileTiming.ApplyPopSeconds` 0.2 | How long the applied profile's button pops. Reduce Motion skips it. |
+| `profile.toast` | Presentation | 0.5 to 6 s (0.1) | `ProfileTiming.ToastSeconds` 1.8 | How long the toast stays up when nothing was left out. |
+| `profile.toast-per-skip` | Presentation | 0 to 3 s (0.1) | `ProfileTiming.ToastPerSkipSeconds` 0.8 | What each thing left out adds to it. |
+
 ## Cast Lab
 
     python tools/scenario.py lab:cast

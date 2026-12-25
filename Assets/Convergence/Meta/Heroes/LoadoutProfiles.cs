@@ -11,7 +11,7 @@ namespace Convergence.Meta
     //   Shape:     HeroSave.Profiles { LastUsed, Saves[2] }; Recommended is worked out, never stored.
     //   Flow:      BattleFactory.Build -> NoteUsed; the picker (GG-T3397) and CampRoutine -> Save, Apply -> what was skipped.
     //   Contracts: gear is never taken off another hero, nothing is lost, and a profile never empties a slot.
-    //   Files:     Meta/Heroes/LoadoutProfiles.cs, Meta/Save/HeroSave.cs, Meta/BattleFactory.cs, Meta/CampRoutine.cs.
+    //   Files:     App/Screens/Heroes/ProfilePicker.cs, App/Screens/Heroes/ProfileSaveScreen.cs, Meta/Heroes/LoadoutProfiles.cs, Meta/Save/HeroSave.cs, Meta/BattleFactory.cs, Meta/CampRoutine.cs.
 
     /// <summary>One remembered setup of a hero: ids only, so it owns nothing and the bag stays the truth.</summary>
     public sealed class LoadoutProfile
@@ -124,6 +124,36 @@ namespace Convergence.Meta
                     int slot = kind - ProfileKind.Save1;
                     return h.Profiles?.Saves is LoadoutProfile[] saves && slot < saves.Length ? saves[slot] : null;
             }
+        }
+
+        /// <summary>GG-T3397: the profile the hero is on: the first of Save 1, Save 2, Recommended and Last used whose every
+        /// entry is in place, so applying it would change nothing. Null when none is.</summary>
+        public static ProfileKind? Current(ContentDb c, SaveData s, HeroSave h)
+        {
+            if (h == null || h.Domesticated) return null;
+            foreach (var kind in new[] { ProfileKind.Save1, ProfileKind.Save2, ProfileKind.Recommended, ProfileKind.LastUsed })
+                if (InPlace(h, Get(c, s, h, kind))) return kind;
+            return null;
+        }
+
+        private static bool InPlace(HeroSave h, LoadoutProfile p)
+        {
+            if (p == null) return false;
+            bool any = false;
+            if (p.Gear != null)
+                foreach (var g in p.Gear)
+                {
+                    if (g.Value == null) continue;
+                    if (!IdMatch.Same(Equipment.Equipped(h, g.Key), g.Value)) return false;
+                    any = true;
+                }
+            for (int i = 0; i < (p.Bar?.Count ?? 0); i++)
+            {
+                if (string.IsNullOrEmpty(p.Bar[i])) continue;
+                if (h.Bar == null || i >= h.Bar.Count || h.Bar[i] != p.Bar[i]) return false;
+                any = true;
+            }
+            return any;
         }
 
         /// <summary>The hero's gear as it is, and the class's default bar from what they know and carry: its default loadout

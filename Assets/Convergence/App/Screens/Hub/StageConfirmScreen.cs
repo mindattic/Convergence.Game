@@ -76,6 +76,7 @@ namespace Convergence.App
                 meta.style.alignItems = Align.Center;
                 Ui.Margin(Ui.RoleBadge(Ui.RoleOf(h, def), meta), left: Space.S0);
                 Ui.Margin(Ui.Caption(UiText.Get("stage/hero-line", ("level", u.Level), ("hp", hp), ("max", u.MaxHp)), meta, hp < u.MaxHp ? "warn" : "dim"), left: Space.S8);
+                if (!h.Domesticated) ProfilePicker.CurrentLine(C, S, h, col, "stage-profile-" + id); // GG-T3397
             }
             if (S.Party.Count == 0) Ui.Empty(UiText.Get("stage/no-party"), party);
             RowIcon.IconButton(UiText.Get("stage/change-party"), RowKind.Hero, () => App.Router.Push(new PartyScreen()), "btn--small", Ui.Actions(party)).name = "stage-party-change";

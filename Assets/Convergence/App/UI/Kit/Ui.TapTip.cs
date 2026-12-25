@@ -67,6 +67,46 @@ namespace Convergence.App
             return el;
         }
 
+        /// <summary>GG-T3397: <paramref name="held"/> runs once <paramref name="el"/> has been held as long as a card takes to open
+        /// (<see cref="InspectCard.HoldSeconds"/>), and that press doesn't also tap it. For a control whose long-press acts; it
+        /// can't carry a <see cref="TapTip{T}(T, string, bool?)"/> too, so mark it <see cref="NoTip{T}"/>.</summary>
+        public static T OnHold<T>(T el, Action held) where T : VisualElement
+        {
+            bool pressed = false, fired = false, swallowClick = false;
+            IVisualElementScheduledItem timer = null;
+            void Drop() { pressed = false; timer?.Pause(); }
+            el.RegisterCallback<PointerDownEvent>(_ =>
+            {
+                Drop();
+                pressed = true; fired = false; swallowClick = false;
+                timer = el.schedule.Execute(() =>
+                {
+                    if (!pressed || el.panel == null) return;
+                    fired = true;
+                    held();
+                }).StartingIn((long)(InspectCard.HoldSeconds * 1000));
+            }, TrickleDown.TrickleDown);
+            el.RegisterCallback<PointerUpEvent>(ev =>
+            {
+                Drop();
+                if (!fired) return;
+                fired = false;
+                swallowClick = true;
+                el.schedule.Execute(() => swallowClick = false).StartingIn(80);
+                if (el.HasPointerCapture(ev.pointerId)) el.ReleasePointer(ev.pointerId);
+                ev.StopImmediatePropagation();
+            }, TrickleDown.TrickleDown);
+            el.RegisterCallback<PointerLeaveEvent>(_ => Drop());
+            el.RegisterCallback<PointerCancelEvent>(_ => { Drop(); fired = false; });
+            el.RegisterCallback<ClickEvent>(ev =>
+            {
+                if (!swallowClick) return;
+                swallowClick = false;
+                ev.StopImmediatePropagation();
+            }, TrickleDown.TrickleDown);
+            return el;
+        }
+
         /// <summary>GG-T2768: <paramref name="e"/> with a live line (the stacks, turns or points it stands at now) under its
         /// definition, for a <see cref="TapTip{T}(T, Func{GlossaryEntry}, bool?)"/> whose card must show current numbers.
         /// Null when <paramref name="e"/> is.</summary>
