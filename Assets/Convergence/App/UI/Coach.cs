@@ -88,7 +88,7 @@ namespace Convergence.App
         /// <summary>GG-T1961: the battle loop in one sentence (UX review 1.5), on the first drill's card, atop How to play
         /// and in Info's Examine empty state; the words are Prose's (ui:coach/loop-line, GG-T3330).</summary>
         public static string LoopLine => UiText.Get("coach/loop-line");
-        private const float MissingTimeout = 2.5f, BoxPad = 10f, ArrowGap = 28f;
+        private const float MissingTimeout = 2.5f, BoxPad = 10f, RingWidth = 6f, ArrowGap = 28f;
 
         private static CoachLesson lesson;
         private static int stepIndex = -1;
@@ -210,7 +210,7 @@ namespace Convergence.App
             layer.Add(canvas);
             box = new VisualElement { name = lesson.RingName, pickingMode = PickingMode.Ignore };
             box.style.position = Position.Absolute;
-            Border(box, 6f, Palette.Gold, 16f);
+            Border(box, RingWidth, Palette.Gold, Radius.Offset(Radius.R8, BoxPad)); // GG-T3803: parallel to the control it rings
             box.style.display = DisplayStyle.None;
             layer.Add(box);
             layer.schedule.Execute(Tick).Every(16);
@@ -458,7 +458,9 @@ namespace Convergence.App
             caption.style.display = DisplayStyle.Flex;
             hole = ToLayer(world);
             var padded = new Rect(hole.xMin - BoxPad, hole.yMin - BoxPad, hole.width + BoxPad * 2f, hole.height + BoxPad * 2f);
-            LayShades(padded);
+            // GG-T3803: the lit hole is square and the ring round, so the shades run in under the ring's stroke; its corners
+            // would show past the ring's curve otherwise.
+            LayShades(new Rect(padded.xMin + RingWidth, padded.yMin + RingWidth, padded.width - RingWidth * 2f, padded.height - RingWidth * 2f));
             Place(box, world, BoxPad);
             box.style.display = DisplayStyle.Flex;
             // Nothing real to press (a tour stop) or the real control can't be pressed (too poor to buy): tap the box to go on.

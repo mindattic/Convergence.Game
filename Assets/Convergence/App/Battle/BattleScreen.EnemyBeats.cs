@@ -174,14 +174,13 @@ namespace Convergence.App
             if (u != null && board.Units.TryGetValue(u.Id, out v) && !v.Dead) v.SetGlow(Palette.Bad, 0.85f);
             App.Audio.Sfx("battle.channel", 0.45f, 1.35f);
             var c = Palette.Vfx.FoeBeat;
-            float inset = 6f, size = BoardView.Tile - 2f * inset;
             float secs = ReduceMotion ? Timing.Quick : b.Major ? Timing.Emphasis : Timing.Standard;
             yield return Tween.Run(secs, k =>
             {
                 board.Lines.ClearLines();
                 float pulse = ReduceMotion ? 1f : 0.35f + 0.65f * Mathf.Abs(Mathf.Sin(k * Mathf.PI * 2f));
                 foreach (var t in tiles)
-                    board.Lines.Outline(new Rect(BoardView.PosOf(t) + Vector2.one * inset, Vector2.one * size), c.WithA(0.95f * pulse), 5f + 5f * pulse, 1f);
+                    board.Lines.Outline(new Rect(BoardView.PosOf(t), Vector2.one * BoardView.Tile), c.WithA(0.95f * pulse), 5f + 5f * pulse, 1f);
             });
             board.Lines.ClearLines();
             if (v != null) App.StartCoroutine(UnglowLater(v, Timing.Quick));

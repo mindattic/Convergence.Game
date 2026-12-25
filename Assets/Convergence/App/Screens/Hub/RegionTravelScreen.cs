@@ -249,7 +249,7 @@ namespace Convergence.App
             flag.style.marginTop = Space.S8;
             flag.style.paddingLeft = flag.style.paddingRight = Space.S16;
             flag.style.paddingTop = flag.style.paddingBottom = Space.S8;
-            Ui.Round(flag, 12);
+            Ui.Round(flag, Radius.R12);
             flag.style.backgroundColor = new Color(0.22f, 0.05f, 0.06f, 0.9f); // TrueWoundUi's lost-HP segment
             var line = new MarqueeLabel(UiText.Get(town != null ? "travel/wounded" : "travel/wounded-none", ("who", who), ("town", town))) { name = "travel-wounds-line" };
             line.AddToClassList("kit-caption");

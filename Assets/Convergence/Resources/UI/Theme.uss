@@ -340,11 +340,11 @@
 .btn--danger { background-color: var(--color-btn-danger); border-bottom-color: var(--color-btn-danger-lip); }
 .btn--danger:hover { background-color: var(--color-btn-danger-hover); }
 
-/* GG-T3588: the battle timeline's BOSS tag (BattleScreen.BossTag) sits on the role-badge plate, centred under the boss's
+/* GG-T3588: the battle timeline's BOSS tag (BattleScreen.BossTag) sits on the role-badge plate, centred over the boss's
    diamond: bare, its 10 pt boss purple read 2.6-2.7:1 on the bar (iPhone uiaudit); on the plate it is 6.8 (6.1 over white). */
 .tl-boss-tag {
     position: absolute;
-    bottom: 0;
+    bottom: 88%; /* GG-T3803: over the top tip, clear of the portrait and of the time chip below */
     left: 50%;
     translate: -50% 0;
     padding: 0 var(--space-8);
@@ -1106,14 +1106,14 @@
 .order-btn { width: var(--size-target); min-height: var(--size-target); padding: 0; margin-right: var(--space-4); }
 .order-btn--aiming { border-color: var(--color-gold); background-color: var(--color-card-selected); }
 .order-pips { flex-direction: row; align-items: center; margin-left: var(--space-4); }
-.order-pip { width: 16px; height: 16px; margin-right: var(--space-4); border-radius: 8px; border-width: 2px; border-color: var(--color-pip-rim); background-color: var(--color-well); }
+.order-pip { width: 16px; height: 16px; margin-right: var(--space-4); border-radius: var(--radius-8); border-width: 2px; border-color: var(--color-pip-rim); background-color: var(--color-well); }
 .order-pip--full { background-color: var(--color-gold); }
 /* The Focus mark: a red ring on the marked foe's frame. */
-.focus-mark { position: absolute; left: 4px; top: 4px; right: 4px; bottom: 4px; border-width: 6px; border-radius: 24px; border-color: var(--color-bad); }
+.focus-mark { position: absolute; left: 4px; top: 4px; right: 4px; bottom: 4px; border-width: 4px; border-color: var(--color-bad); }
 
 /* GG-T2842: region travel (RegionTravelScreen): the road top to bottom over the plates, no list panel behind it. */
 .travel-scroll { flex-grow: 1; background-color: rgba(0, 0, 0, 0); }
-.travel-space, .travel-bar { flex-direction: row; align-items: center; flex-shrink: 0; margin: 4px 16px; padding: 0 16px 0 40px; border-radius: 12px; border-width: 2px; border-color: rgba(0, 0, 0, 0); background-color: rgba(14, 14, 18, 0.86); overflow: hidden; }
+.travel-space, .travel-bar { flex-direction: row; align-items: center; flex-shrink: 0; margin: 4px 16px; padding: 0 16px 0 40px; border-radius: var(--radius-12); border-width: 2px; border-color: rgba(0, 0, 0, 0); background-color: rgba(14, 14, 18, 0.86); overflow: hidden; }
 .travel-bar { background-color: rgba(30, 24, 16, 0.94); border-color: rgba(235, 225, 200, 0.45); margin-top: 8px; margin-bottom: 8px; }
 .travel-bar--town { border-color: var(--color-gold); background-color: rgba(52, 36, 16, 0.94); }
 .travel-bar--boss { border-color: rgb(200, 60, 60); background-color: rgba(48, 12, 14, 0.94); }

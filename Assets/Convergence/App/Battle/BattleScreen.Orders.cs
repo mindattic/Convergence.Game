@@ -274,6 +274,7 @@ namespace Convergence.App
             focusMark = Ui.El("focus-mark", v.Root);
             focusMark.name = "focus-mark";
             focusMark.pickingMode = PickingMode.Ignore;
+            Ui.Round(focusMark, Radius.Offset(Radius.Card(BoardView.Tile - 2f * UnitView.CardInset), Space.S4)); // GG-T3803: parallel to the card, 4 px outside it
         }
     }
 }
