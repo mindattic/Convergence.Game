@@ -108,7 +108,7 @@ namespace Convergence.Meta
             string stage = battle.Stage.Id;
             string outcome = rep.Victory ? "win" : rep.Withdrawn ? "withdrawn" : rep.Escaped ? "escape" : rep.Retreated ? "retreat" : "wipe";
             WriteStageResult(c, s, battle, outcome, attempt, rep.FirstClear, rep.Difficulty, partyLevels,
-                rep.TrueWounded?.Count ?? 0, rep.Gold, rep.XpEach, new Dictionary<string, int>(rep.Items), rep.WellRestedLeft >= 0);
+                rep.TrueWounded?.Count ?? 0, rep.Gold, rep.XpEach, new Dictionary<string, int>(rep.Items), rep.WellRestedLeft >= 0, rep.ComboBonus);
             if (outcome == "wipe")
                 Write("wipe", c, s, stage, new Dictionary<string, object>
                 {
@@ -130,7 +130,7 @@ namespace Convergence.Meta
         }
 
         static void WriteStageResult(ContentDb c, SaveData s, BattleState battle, string outcome, int attempt, bool firstClear,
-            int difficulty, int[] partyLevels, int trueWounds, int gold, int xpEach, Dictionary<string, int> items, bool wellRested)
+            int difficulty, int[] partyLevels, int trueWounds, int gold, int xpEach, Dictionary<string, int> items, bool wellRested, ComboBonus combo = null)
         {
             string stage = battle.Stage.Id;
             Write("stage.result", c, s, stage, new Dictionary<string, object>
@@ -142,6 +142,8 @@ namespace Convergence.Meta
                 ["heroesDown"] = battle.Units.Count(u => u.IsHero && !u.IsGuest && !u.IsVisitor && !u.Alive),
                 ["trueWounds"] = trueWounds, ["goldPaid"] = gold, ["xpEach"] = xpEach,
                 ["items"] = items, ["wellRested"] = wellRested,
+                ["comboXpPct"] = combo?.XpPercent ?? 0, ["comboGoldPct"] = combo?.GoldPercent ?? 0,
+                ["comboXp"] = combo?.Xp ?? 0, ["comboGold"] = combo?.Gold ?? 0,
             });
         }
 

@@ -236,13 +236,15 @@ namespace Convergence.Meta
 
             if (rep.Victory)
             {
-                PayCoins(c, s, rep, r.Coins, "battle", battle.Stage.Id);
+                var heroes = battle.Units.Where(u => u.IsHero && !u.IsVisitor).ToList(); // a wild tamed beast or a wanderer isn't yours (GG-T303, GG-T342)
+                int xpEach = heroes.Count > 0 ? r.Xp : 0;
+                rep.ComboBonus = ComboBonus.For(r.ComboRanks, xpEach, r.Coins); // GG-T3407
+                PayCoins(c, s, rep, r.Coins + (rep.ComboBonus?.Gold ?? 0), "battle", battle.Stage.Id);
                 GrantItems(c, s, rep, r.Items);
                 foreach (var kv in r.Kills) Entry(s, kv.Key).Defeated += kv.Value;
                 foreach (var kv in r.Kills) if (c.TryClass(kv.Key) is ClassDef k) rep.Meat += Math.Max(0, k.Meat) * kv.Value; // GG-T2993
 
-                var heroes = battle.Units.Where(u => u.IsHero && !u.IsVisitor).ToList(); // a wild tamed beast or a wanderer isn't yours (GG-T303, GG-T342)
-                rep.XpEach = heroes.Count > 0 ? r.Xp : 0;
+                rep.XpEach = xpEach + (rep.ComboBonus?.Xp ?? 0);
                 int foeLevel = TopFoeLevel(battle);
                 foreach (var u in heroes)
                 {

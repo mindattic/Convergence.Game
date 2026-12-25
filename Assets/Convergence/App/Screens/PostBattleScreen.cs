@@ -15,6 +15,7 @@ namespace Convergence.App
         private readonly BattleReport report;
         private readonly string stageId;
         private readonly List<Coroutine> reveals = new List<Coroutine>();
+        private bool comboBonusPlayed; // GG-T3407: the combo bonus counts up once, not on every rebuild
         private bool skillFindVoiced; // GG-T2900: the XP find chimes once, not on every rebuild
         public PostBattleScreen(BattleReport report, string stageId) { this.report = report; this.stageId = stageId; }
         public override string Id => "postbattle";
@@ -349,6 +350,23 @@ namespace Convergence.App
                     report.BestComboRank >= Convergence.Core.Battle.ComboRank.S ? "gold" : "good", "results-best-combo");
             else if (report.TurnsLabel().Length > 0)
                 Tile(row, Art.UiIcon("battle-turn-start"), report.TurnsLabel(), UiText.Get("results/battle-length"), null, "results-turns");
+            if (report.ComboBonus != null) ComboBonusRow(w);
+        }
+
+        /// <summary>GG-T3407: under the tiles, what the best combos added to the gold and XP above; tap names the best combo.</summary>
+        private void ComboBonusRow(VisualElement parent)
+        {
+            var b = report.ComboBonus;
+            var row = ComboBonusLine.Row(b, parent);
+            Ui.TapTip(row, new GlossaryEntry
+            {
+                Id = "combo-bonus", Term = UiText.Get("results/combo-bonus-term"),
+                Text = UiText.Get("results/combo-bonus-tip", ("rank", report.BestComboRank), ("n", report.BestComboScore), ("xp", b.Xp), ("gold", b.Gold),
+                    ("count", Convergence.Core.Battle.BattleConfig.ComboBonusBest)),
+            });
+            if (comboBonusPlayed) return;
+            comboBonusPlayed = true;
+            reveals.Add(App.StartCoroutine(ComboBonusLine.Play(row, b, report.BestComboRank)));
         }
 
         /// <summary>GG-T1969 (§28, GG-T1786): on the road, what the next battle starts with: the party's HP and the party

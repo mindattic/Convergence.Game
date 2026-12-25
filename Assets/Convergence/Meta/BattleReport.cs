@@ -159,6 +159,9 @@ namespace Convergence.Meta
         /// <summary>The battle's best combo window (§1.2.8, GG-T852): its rank (None when no combo ran) and score.</summary>
         public ComboRank BestComboRank;
         public int BestComboScore;
+        /// <summary>GG-T3407: what the battle's best combos added to this win, already counted in <see cref="Gold"/> and
+        /// <see cref="XpEach"/>; null when they added nothing (always null short of victory).</summary>
+        public ComboBonus ComboBonus;
         /// <summary>The hero class with the most combo points earned as a supporter this battle (null when none), and its points.</summary>
         public string TopSupporter;
         public int TopSupporterPoints;

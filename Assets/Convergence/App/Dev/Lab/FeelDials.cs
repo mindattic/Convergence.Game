@@ -166,8 +166,6 @@ namespace Convergence.App.Dev
                 "A passive's mana charge of N heals N / this of max Life."),
             Core("core.life-charge-cap", "Life: charges per action", nameof(BattleConfig.LifeChargeCap), 0f, 200f, 5f,
                 "Most points of kill, crit, stagger, Clutch, amplifier, shard and support charge a hero turns into Life in one action."),
-            Core("core.life-charge-cap", "Life: charges per action", nameof(BattleConfig.LifeChargeCap), 0f, 200f, 5f,
-                "Most points of kill, crit, stagger, Clutch, amplifier, shard and support charge a hero turns into Life in one action."),
             Core("core.armored-share", "Armored share", nameof(BattleConfig.ArmoredDamageShare), 0f, 1f, 0.05f,
                 "Share of a blow an armored coiler segment takes while a later segment lives (0 = no harm at all)."),
             Core("core.focus-life", "Focus Life", nameof(BattleConfig.FocusLifeShare), 0f, 0.25f, 0.01f,
@@ -229,6 +227,11 @@ namespace Convergence.App.Dev
                 "Seconds each supporter's ribbon takes to arrive, which is when the next supporter starts. Lower = a quicker stack."),
             Presentation(AuraRibbon.PitchDial, "Aura pitch step", "AuraRibbon.PitchSemitones", AuraRibbon.PitchSemitones, 0f, 5f, 0.5f,
                 "Semitones each supporter's charge sound climbs over the one before it."),
+            // GG-T3407: the results screen's combo bonus line; the Hit Lab's Combo bonus button plays it.
+            Presentation(ComboBonusLine.RevealDial, "Combo bonus reveal", "ComboBonusLine.RevealSeconds", ComboBonusLine.RevealSeconds, 0f, 2f, 0.05f,
+                "Seconds after the results open before the combo bonus line appears."),
+            Presentation(ComboBonusLine.CountUpDial, "Combo bonus count-up", "ComboBonusLine.CountUpSeconds", ComboBonusLine.CountUpSeconds, 0f, 2f, 0.05f,
+                "Seconds the combo bonus line takes to count up to its percents. 0 = no count."),
             // GG-T3633, GG-T3688: the cast cinematic (lab:cast), on in battle.
             Presentation(CastCinematic.OnDial, "Cast cinematic", "CastCinematic.Enabled", CastCinematic.Enabled, 0f, 1f, 1f,
                 "1 = every skill, spell and item in battle tips the board back in 3D, flies a camera shot and stands the caster and its targets up as holograms, as shipped. 0 = off."),

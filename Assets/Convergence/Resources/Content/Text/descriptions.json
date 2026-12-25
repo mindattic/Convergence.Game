@@ -53355,6 +53355,48 @@
         "context": "clutch play row value; {move} is the play, {xp} the XP it paid"
       }
     },
+    "ui:results/combo-bonus": {
+      "key": "ui:results/combo-bonus",
+      "id": "description-ui-results-combo-bonus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c1ca9532266a6c212b2c04afe04a1862ad10ad9d2b58b59fe84e50396db60d7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Combo bonus: +{xp}% XP, +{gold}% gold",
+        "context": "results line on a won battle; {xp} and {gold} are percents"
+      }
+    },
+    "ui:results/combo-bonus-term": {
+      "key": "ui:results/combo-bonus-term",
+      "id": "description-ui-results-combo-bonus-term",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:856fd51feafe2be8860aa5b3d4e58e659d29f6a3259edb3e94fc0768070166ba",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Combo bonus",
+        "context": "title of the combo bonus tip"
+      }
+    },
+    "ui:results/combo-bonus-tip": {
+      "key": "ui:results/combo-bonus-tip",
+      "id": "description-ui-results-combo-bonus-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd70a45841e413b4a573092270b8254d8625c060acc28bb41ba7d38cc764b634",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your {count} best combos raise a win's XP and gold. Best this battle: rank {rank}, {n} points. Paid: +{xp} XP each, +{gold} gold.",
+        "context": "combo bonus tip; {rank} is the best combo's rank, {n} its points, {xp} and {gold} the amounts paid"
+      }
+    },
     "ui:results/crucible": {
       "key": "ui:results/crucible",
       "id": "description-ui-results-crucible",

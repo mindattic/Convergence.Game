@@ -229,6 +229,9 @@ namespace Convergence.App.Automation
             var r = new Convergence.Meta.BattleReport
             {
                 Victory = true, StageId = PreviewStage(app), Gold = 214, XpEach = 38,
+                // GG-T3407: an A-rank combo, so the shot shows the combo bonus line.
+                BestComboRank = Convergence.Core.Battle.ComboRank.A, BestComboScore = 118,
+                ComboBonus = new Convergence.Core.Battle.ComboBonus { XpPercent = 8, GoldPercent = 5, Xp = 3, Gold = 11 },
             };
             // GG-T1786: "results-mid" is a win on the road (mana carried, the Medic Wagon's patch); the other a win back at camp.
             if (mid) { Convergence.Meta.TravelRules.SetOut(app.Save); app.Save.CarriedAbilityCurrency = 400; r.CarriedAbilityCurrency = 400; r.MedicHealed = 18; }

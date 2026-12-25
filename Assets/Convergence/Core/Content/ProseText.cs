@@ -501,6 +501,7 @@ namespace Convergence.Core.Content
             "results/drill-last", "results/next", "results/next-drill", "results/items", "results/items-one",
             "results/top-supporter", "results/top-supporter-value", "results/split", "results/split-sup",
             "results/split-atk", "results/hero-combo", "results/hero-combo-value", "results/best-combo-value",
+            "results/combo-bonus", "results/combo-bonus-term", "results/combo-bonus-tip",
             "results/bond-pair", "results/bond-trust", "results/bonds-more", "results/no-drops",
             "results/loot", "results/tame-asks", "results/tame-about", "results/accept", "results/decline",
             "results/tame-declined", "results/won-by-trust", "results/wanderer-left", "results/met-again",

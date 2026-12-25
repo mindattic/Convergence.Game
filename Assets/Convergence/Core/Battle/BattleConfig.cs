@@ -580,7 +580,7 @@ namespace Convergence.Core.Battle
         /// (one -demo battle needed 412). `-stallTurns N` overrides it for a run.</summary>
         public const int StallActionCap = 600;
 
-        // ── Combo (§1.2.8, GG-T849): display and stats only, first-pass numbers (balance: GG-T276) ─────────
+        // ── Combo (§1.2.8, GG-T849): no battle rule reads it; a win pays its bonus (below). First-pass numbers (balance: GG-T276) ─────────
         public static int ComboPincerPoints = 10;
         public static int ComboChainLinkPoints = 15;
         public static int ComboSupportPoints = 8;
@@ -596,6 +596,17 @@ namespace Convergence.Core.Battle
         public static int ComboNewEffectBonus = 3;
         /// <summary>Scores reaching D, C, B, A, S, SS, SSS (a repeat of the same unit/kind/effect halves each time).</summary>
         public static readonly int[] ComboRankThresholds = { 10, 30, 60, 100, 150, 220, 300 };
+        /// <summary>GG-T3407: what one combo that ended at a rank adds to a win, in percent of the battle's XP and gold
+        /// (<see cref="ComboBonus"/>). A rank not listed adds nothing. Telemetry decides the numbers.</summary>
+        public static readonly (ComboRank Rank, int Xp, int Gold)[] ComboBonusTable =
+        {
+            (ComboRank.C, 2, 1), (ComboRank.B, 5, 3), (ComboRank.A, 8, 5), (ComboRank.S, 12, 8), (ComboRank.SS, 16, 10), (ComboRank.SSS, 20, 12),
+        };
+        /// <summary>Only this many of the battle's best combos count, so dragging a won fight out earns nothing more.</summary>
+        public const int ComboBonusBest = 3;
+        /// <summary>The most a battle's combos add together, in percent.</summary>
+        public const int ComboBonusXpCap = 30;
+        public const int ComboBonusGoldCap = 20;
         /// <summary>…or that has run longer than this many real seconds (`-stallSeconds S` overrides it).</summary>
         public const float StallRealSecondsCap = 900f;
         /// <summary>…or that has sat this many real seconds with no action taken and nothing animating.</summary>

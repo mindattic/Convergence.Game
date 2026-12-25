@@ -50,7 +50,7 @@ namespace Convergence.App.Dev
         private HitLabMove selected = HitLabMove.Weak;
         private HitLabMove? queued;
         private bool repeat, busy, closed;
-        private Coroutine driver;
+        private Coroutine driver, bonusLine;
         private VisualElement wiredBoard;
 
         private static GameApp App => GameApp.I;
@@ -73,6 +73,8 @@ namespace Convergence.App.Dev
         {
             closed = true;
             StopDriver();
+            if (bonusLine != null && App != null) App.StopCoroutine(bonusLine);
+            bonusLine = null;
             FeelDials.Changed -= OnDial;
         }
 
@@ -95,9 +97,21 @@ namespace Convergence.App.Dev
             }
             repeatButton = Ui.Button("", ToggleRepeat, "btn--small", row);
             repeatButton.name = "lab-hit-repeat";
+            Ui.Button("Combo bonus", PlayComboBonus, "btn--small", row).name = "lab-hit-combo-bonus";
             readout = Ui.Text("", "small", controls);
             readout.name = "lab-hit-readout";
             readout.style.whiteSpace = WhiteSpace.Normal;
+        }
+
+        /// <summary>GG-T3407: plays the results screen's combo bonus line under the readout, at an S-rank combo's numbers, to feel
+        /// its reveal and count-up dials.</summary>
+        private void PlayComboBonus()
+        {
+            if (bonusLine != null) App.StopCoroutine(bonusLine);
+            controls.Q("results-combo-bonus")?.RemoveFromHierarchy();
+            var (xp, gold) = ComboBonus.Of(ComboRank.S);
+            var bonus = new ComboBonus { XpPercent = xp, GoldPercent = gold };
+            bonusLine = App.StartCoroutine(ComboBonusLine.Play(ComboBonusLine.Row(bonus, controls), bonus, ComboRank.S));
         }
 
         /// <summary>The top <see cref="Rows"/> rows of a real board over the frame's tiles, scaled to the frame's width. It

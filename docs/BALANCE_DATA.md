@@ -204,6 +204,8 @@ after the report is built.
 | `xpEach` | `BattleReport.XpEach`. |
 | `items` | Object of item id to count granted. |
 | `wellRested` | Whether the party fought Well Rested. |
+| `comboXpPct`, `comboGoldPct` | The combo bonus a win paid, in percent (`BattleReport.ComboBonus`, GG-T3407); 0 when none. |
+| `comboXp`, `comboGold` | The XP each and the gold that bonus added; already inside `xpEach` and `goldPaid`. |
 
 ### shop.purchase
 

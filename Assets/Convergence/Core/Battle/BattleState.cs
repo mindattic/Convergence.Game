@@ -151,9 +151,12 @@ namespace Convergence.Core.Battle
         public int PlateClangs;
         /// <summary>Banked gold paid out mid-battle (a recruitable's PayGold, GG-T132): the meta layer deducts it whatever the outcome.</summary>
         public int CoinsSpent;
-        /// <summary>§1.2.8 (GG-T849): the best combo this battle (display and stats only).</summary>
+        /// <summary>§1.2.8 (GG-T849): the best combo this battle.</summary>
         public ComboRank BestComboRank;
         public int BestComboScore;
+        /// <summary>GG-T3407: how many combos ended at each rank this battle, indexed by <see cref="ComboRank"/>
+        /// (every <see cref="ComboEndedEvent"/>); a win's <see cref="ComboBonus"/> reads it.</summary>
+        public int[] ComboRanks = new int[(int)ComboRank.SSS + 1];
         /// <summary>Hero class → combo points earned as a pincer attacker / as a supporter, summed over every combo window.</summary>
         public Dictionary<string, int> ComboAttackerPoints = new Dictionary<string, int>();
         public Dictionary<string, int> ComboSupporterPoints = new Dictionary<string, int>();
@@ -199,7 +202,7 @@ namespace Convergence.Core.Battle
             {
                 Coins = Coins, Xp = Xp, ActionsTaken = ActionsTaken, TicksElapsed = TicksElapsed, CoinsSpent = CoinsSpent,
                 TurnsEnded = TurnsEnded, ActionsAtTurnEnd = ActionsAtTurnEnd, Rounds = Rounds, HeroTurns = HeroTurns, PlateClangs = PlateClangs,
-                BestComboRank = BestComboRank, BestComboScore = BestComboScore,
+                BestComboRank = BestComboRank, BestComboScore = BestComboScore, ComboRanks = (int[])ComboRanks.Clone(),
                 ComboAttackerPoints = new Dictionary<string, int>(ComboAttackerPoints),
                 ComboSupporterPoints = new Dictionary<string, int>(ComboSupporterPoints),
                 PairCredits = new Dictionary<string, int>(PairCredits),

@@ -27,8 +27,8 @@ namespace Convergence.Core.Battle
     /// defines it, closed at <see cref="TurnRules.IsTurnBoundary"/> or the battle's end — from pincers, chain links, each
     /// supporter action, follow-ups, statuses inflicted, kills and tile-effect kills. A contributor, kind or effect new to
     /// the window earns a variety bonus; the same unit repeating the same effect halves each time. Enemy pincers never
-    /// feed it (an enemy chain gets no combo callout of its own: its pincer floats already show it). Display and stats
-    /// only — no reward. Lives on <see cref="BattleState.Combo"/> and is cloned with it; deterministic (no Rng, ordered lists).
+    /// feed it (an enemy chain gets no combo callout of its own: its pincer floats already show it). No battle
+    /// rule reads it; a win pays a bonus for its best ranks (<see cref="ComboBonus"/>). Lives on <see cref="BattleState.Combo"/> and is cloned with it; deterministic (no Rng, ordered lists).
     /// </summary>
     public sealed class ComboTracker
     {
@@ -121,6 +121,7 @@ namespace Convergence.Core.Battle
                 foreach (var sh in Shares) done.Breakdown.Add(sh.Clone());
                 if (results != null)
                 {
+                    results.ComboRanks[(int)Rank]++;
                     if (Score > results.BestComboScore) { results.BestComboScore = Score; results.BestComboRank = Rank; }
                     foreach (var sh in Shares)
                     {

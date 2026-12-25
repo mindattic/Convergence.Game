@@ -186,6 +186,10 @@ side wall (`UnitView.SetWalls`) stands under the Fighter.
 | `hit.wall-thickness` | Presentation | 24 to 56 px (1) | `HitFeel.WallThickness` 36 | Thickness of an armor wall on its tile's edge (a tile is 180). |
 | `hit.shrapnel-size` | Presentation | 0.5 to 2.5 (0.05) | `HitFeel.ShrapnelScale` 1 | Scale on the plates a wall breaks into (`WallBurst`). |
 | `hit.shrapnel-seconds` | Presentation | 0.3 to 2 s (0.05) | `HitFeel.ShrapnelSeconds` 0.95 | How long the shrapnel flies. It never holds the battle. |
+| `results.combo-reveal` | Presentation | 0 to 2 s (0.05) | `ComboBonusLine.RevealSeconds` 0.6 | Wait before the results screen's combo bonus line appears (GG-T3407). |
+| `results.combo-count-up` | Presentation | 0 to 2 s (0.05) | `ComboBonusLine.CountUpSeconds` 0.5 | How long that line counts up. Reduce Motion shows the final numbers at once. |
+
+The **Combo bonus** button plays that line under the readout, as the results screen does.
 
 App EditMode `HitFeelTests` cover the dials' shipped values, their reach and the kind order.
 
