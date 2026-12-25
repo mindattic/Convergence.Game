@@ -395,9 +395,9 @@ namespace Convergence.App
                 case CampMenu.Crucible: return new CrucibleScreen();
                 case CampMenu.Heroes:
                     if (Training.Step(s)) return new AbilitiesScreen(Training.First(GameApp.I.Content, s)?.Hero.ClassId ?? s.Party.FirstOrDefault());
-                    // GG-T2061: new gear in the bag opens Equip on the hero it upgrades.
+                    // GG-T2061: new gear in the bag opens on its own page, for the hero and slot it upgrades.
                     var gear = AutoEquip.FirstNew(GameApp.I.Content, s);
-                    return gear != null ? new EquipScreen(gear.Value.Hero.ClassId) : (GameScreen)new HeroesPage();
+                    return gear != null ? new EquipItemPage(gear.Value.Hero.ClassId, gear.Value.Pick.Slot, gear.Value.Pick.Item.Id) : (GameScreen)new HeroesPage();
                 case CampMenu.Summon: return !CampUnlocks.SummonOpen(s) && Mercenaries.Open(s) ? new MercenaryScreen() : (GameScreen)new SummonScreen();
                 case CampMenu.Shop: // GG-T2746: the Merchant trades at camp; on the road the Shop tab opens the Shop hub
                     return CampUnlocks.NpcOpen(s, CampNpcs.Merchant) && !TravelRules.OnTheRoad(s) ? new MerchantPage() : (GameScreen)new ShopHubScreen();

@@ -34362,32 +34362,18 @@
         "context": "camp lesson title: the Codex"
       }
     },
-    "ui:camp-coach/equip/again": {
-      "key": "ui:camp-coach/equip/again",
-      "id": "description-ui-camp-coach-equip-again",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1000027135811b5c72a4c5102243bb05604979ab5441a576ae7dded513e4e09b",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Tap it again to put it on.",
-        "context": "camp coach caption on a piece of gear"
-      }
-    },
     "ui:camp-coach/equip/compare": {
       "key": "ui:camp-coach/equip/compare",
       "id": "description-ui-camp-coach-equip-compare",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:64f6e3646fdd81d2d973e045554fde9e0dc038f5e04a706a5b69c15a6122b590",
+      "hash": "sha256:d9532d574934ae976f2505b53972f8c2c361eecae9f9093f68c8edaf61035fc4",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tap the {item} to compare it.",
-        "context": "camp coach caption on a piece of gear"
+        "short": "Tap the {item}.",
+        "context": "camp coach caption on a piece of gear in the slot's bag list"
       }
     },
     "ui:camp-coach/equip/tap-slot": {
@@ -39318,6 +39304,34 @@
         "context": "toast: Best gear on found nothing better"
       }
     },
+    "ui:equip/commit": {
+      "key": "ui:equip/commit",
+      "id": "description-ui-equip-commit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6bca27b4b2d73c4b0058afbcf996794ff0073cb08c63e168c4f47b3524ab165c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Equip {name}",
+        "context": "item page: what OK does, the slot being empty"
+      }
+    },
+    "ui:equip/commit-swap": {
+      "key": "ui:equip/commit-swap",
+      "id": "description-ui-equip-commit-swap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eca2cfb2997266e56a1f2710fafef8bf4084e3495c4f4ace1fa19be5b7d09410",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Equip {name}, take off {worn}",
+        "context": "item page: what OK does; {worn} is the piece it replaces"
+      }
+    },
     "ui:equip/enchanted": {
       "key": "ui:equip/enchanted",
       "id": "description-ui-equip-enchanted",
@@ -39330,6 +39344,20 @@
       "payload": {
         "short": "Enchanted: {name} — {text}",
         "context": "Equip compare enchant"
+      }
+    },
+    "ui:equip/gone": {
+      "key": "ui:equip/gone",
+      "id": "description-ui-equip-gone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2201f911859b5f92bfd7136b6bd0369e410ab03ce96dc9f7edeefee85028457d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That piece isn't here any more.",
+        "context": "item page: the piece was sold, used or put on elsewhere while its page was open"
       }
     },
     "ui:equip/grants": {
@@ -39366,12 +39394,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7b339f4153b4466aafd1cfaf6f6dffdb91522a14c8f26a891755e36c5e11c102",
+      "hash": "sha256:d435b7b10ece010ac05f83e2ae72bec3bc305cc935bf9837dd14511635a868f1",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Now: {name} — {text}",
-        "context": "Equip compare passive"
+        "context": "item page: the worn piece's passive"
       }
     },
     "ui:equip/plan-line": {
@@ -39394,40 +39422,26 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ba2d46c19e31f3fb7c98f975538659d5e90b6ce981284a6895735da8c83c8244",
+      "hash": "sha256:98908ef35b481938f6457574a5d3d815b00997b17d40ec7c0aa2d6a0bbce6908",
       "about": [],
       "speakers": [],
       "payload": {
         "short": "Remove",
-        "context": "Equip tab row"
+        "context": "slot page row: takes the worn piece off"
       }
     },
-    "ui:equip/tap-again": {
-      "key": "ui:equip/tap-again",
-      "id": "description-ui-equip-tap-again",
+    "ui:equip/worn": {
+      "key": "ui:equip/worn",
+      "id": "description-ui-equip-worn",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5b1db95ff16c926e562b4eb3482e6a56d582e5e6ce72677311168b3eddbb9e93",
+      "hash": "sha256:3d2f001a9bd947620efb4f712a086b6fd7a16d2341c65a2ff46404c498601467",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Tap again to equip",
-        "context": "toast: the first tap on an item previews it"
-      }
-    },
-    "ui:equip/then": {
-      "key": "ui:equip/then",
-      "id": "description-ui-equip-then",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2f1d5ed41fe2ca9a8380ae7c76ec2a388fb465f1cd218857c5382bb342f7e393",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Then: {name} — {text}",
-        "context": "Equip compare passive"
+        "short": "Worn",
+        "context": "slot page row: the piece the hero wears in this slot; tap reads it"
       }
     },
     "ui:feedback/empty": {

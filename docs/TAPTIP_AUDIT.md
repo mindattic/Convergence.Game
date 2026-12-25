@@ -155,7 +155,7 @@ damage from Foe", with KO odds), so no `intent` term was needed. Battle has no o
 icon through `RowIcon.TermFor` (a long-press when a button, menu row or tappable card is around it): the stat icons
 (STR...LCK via the existing terms, HP), Level, XP, Skill points, Masterwork, Gold, Mana Shards, Summon Tickets and
 Enchanted. That covers StatusTab's stat column and HP/Level/XP/Skill-point lines, PartyTab's level and HP lines,
-EquipTab's stat compare and enchant line, SkillHexTab and TalentScreens' skill-point lines, and every Masterwork
+EquipItemPage's stat compare and enchant line, SkillHexTab and TalentScreens' skill-point lines, and every Masterwork
 star (Blacksmith, Items, Status). The currency chips on ShopHub (Shards, Tickets), the Aetherist wallet (Mana Dust,
 Shards) and the lucky-craft Shard count are tipped too. New seed terms: `hp`, `level`, `xp`, `skill-points`,
 `masterwork`, `enchanted`. Left for the split-off: element chips (`Ui.ElementChips`, needs element terms), rarity
@@ -189,7 +189,7 @@ every other header) tips its balances: the Tickets chip `summon_ticket` on a tap
 | Screens/Camp/AetheristScreen.cs | 2 | 0 | 2 | chip 2 (shard wallet) |
 | Screens/Heroes/AbilitiesTab.Tree.cs | 2 | 0 | 2 | chip 2 |
 | Screens/Heroes/BondsUi.cs | 2 | 0 | 2 | gauge 1, pip 1 |
-| Screens/Heroes/EquipTab.cs | 2 | 0 | 2 | icon-line 2 |
+| Screens/Heroes/EquipItemPage.cs | 2 | 0 | 2 | icon-line 2 |
 | Screens/SkillHexTab.cs | 2 | 0 | 2 | icon-line 2 |
 | Screens/Heroes/PartyTab.cs | 2 | 1 | 1 | icon-line 2 |
 | Screens/Items/ItemsScreen.cs | 2 | 1 | 1 | icon-line 2 |

@@ -12,7 +12,7 @@ namespace Convergence.App.Automation
     {
         public static readonly string[] All =
         {
-            "title", "hub", "stages", "items", "heroes", "hero", "status", "equip", "abilities", "party", "shop", "merchant", "smith", "blacksmith",
+            "title", "hub", "stages", "items", "heroes", "hero", "status", "equip", "equip-slot", "equip-item", "abilities", "party", "shop", "merchant", "smith", "blacksmith",
             "alchemy", "alchemist", "manasmith", "aetherist", "enchant", "enchantress", "talk", "summon", "caravan", "bounties", "crucible", "bestiary", "settings", "windows", "credits", "newgame", "load",
             "profiles", "newprofile", "createprofile", "splash", "diamonds", "mercenaries", "summon-history", "quests", "about", "components", "drill-picker",
             "codex",
@@ -45,6 +45,8 @@ namespace Convergence.App.Automation
                 case "status": screen = new StatusScreen(hero); break;
                 case "hero-name": screen = new HeroNameScreen(hero); break; // GG-T3754
                 case "equip": screen = new EquipScreen(hero); break;
+                case "equip-slot": screen = new EquipSlotPage(hero, Convergence.Meta.Equipment.AllSlots[0]); break; // GG-T3818
+                case "equip-item": screen = PreviewPiece(app, hero); break; // unknown while the bag has nothing to put on
                 case "abilities": screen = new AbilitiesScreen(hero); break;
                 case "party": screen = new PartyScreen(); break;
                 case "shop": screen = new ShopScreen(); break;
@@ -110,6 +112,15 @@ namespace Convergence.App.Automation
                 case "overlay-toast": if (DevGoto) screen = OverOn(new HubScreen(), _ => Ui.Toast("The Merchant restocks tomorrow", ToastSeconds)); break;
             }
             return screen != null;
+        }
+
+        /// <summary>The first piece in the bag that fits a slot, on its Equipment page.</summary>
+        private static GameScreen PreviewPiece(GameApp app, string hero)
+        {
+            foreach (var slot in Convergence.Meta.Equipment.AllSlots)
+                if (Convergence.Meta.Equipment.Candidates(app.Content, app.Save, slot, app.Save.Hero(hero)).FirstOrDefault() is ItemDef item)
+                    return new EquipItemPage(hero, slot, item.Id);
+            return null;
         }
 
         /// <summary>Long enough for the audit's settle and shot; the host leaving takes it away sooner.</summary>

@@ -2482,6 +2482,15 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 - **Now:** it also erases every other file the game writes (`Meta/Save/GameDataErase`: error log, battle records, telemetry, walkthrough notes, screenshots, Windows crash reports and previous log) and the PlayerPrefs. Unity holds the current `Player.log` open, so that one is erased at the next start. Purchase and refund words and the dollar rate show only while `Monetized` is on; cloud copies are named only when a cloud is signed in. The crash-report switch is hidden until `CrashReporter.CanShare`; its saved setting stays.
 - **Why:** the shipping games sell nothing and have no cloud save on Android or Windows, and the privacy policy must be true.
 
+## 2026-12-25: Equipment is a page per step (GG-T2831, GG-T3818)
+
+- **Was:** one page held the slot tiles, Auto-equip, the stat compare and the bag. The first tap on a piece previewed it and a second put it on.
+- **Now:** Equipment has a row per slot with its worn piece, then Auto-equip and the swaps it would make. A slot's page has the worn piece, Remove, and the bag's pieces that fit. A piece's page has the compare, the piece itself and one Equip button.
+- **After Equip** the player is back on the slot's page, which lists the bag as it is now. Back never returns to the piece just put on.
+- **New gear** opens on its own page when Heroes is tapped (it was a preview on the old page).
+- **A piece that is gone** (sold, used, or on another hero) when its page shows, or when Equip is tapped, is said to be gone and is not put on.
+- **The equip lesson** goes Heroes, the hero, Equipment, the slot, the piece, Equip.
+
 ## 2026-12-25: Heroes is a drill-down with a breadcrumb (GG-T2831, GG-T3817)
 
 Owner 2026-12-10: "each layer down is a dedicate page just for that kind of configuration and a bullet crumb back to the base of Heroes".
@@ -2491,7 +2500,7 @@ Owner 2026-12-10: "each layer down is a dedicate page just for that kind of conf
 - **The breadcrumb** ("Heroes › Mira › Equipment") is on every one of these pages. Each level above the page is a tap target. All of them stay on the line when it is long; a name that doesn't fit scrolls.
 - **Back goes up one level,** also from a page opened directly (a Camp party card, new gear). Party is the exception when the stage card or the Crucible opened it: Back returns there. In the guided lesson of the opening there is no way up, as before.
 - **Reserves:** each card on the Party page has an Open button to that hero's page, since the strip that listed them is gone.
-- **Straight to a page:** Heroes still opens Abilities while a skill waits to be trained, and Equipment on the hero that new gear suits.
+- **Straight to a page:** Heroes still opens Abilities while a skill waits to be trained, and new gear on its own page (GG-T3818).
 
 ## 2026-12-25: Loadout profiles, the picker (GG-T3397)
 
