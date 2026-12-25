@@ -52,7 +52,12 @@ namespace Convergence.App.Dev
         public static bool Unlocked => Available && PlayerPrefs.GetInt(UnlockedKey, 0) == 1;
         /// <summary>Developer options are on (unlocked); GG-T1939's name for <see cref="Unlocked"/>.</summary>
         public static bool Enabled => Unlocked;
-        public static bool Cheats => Unlocked && PlayerPrefs.GetInt(CheatsKey, 0) == 1;
+        /// <summary>Always off in a run that plays itself (GG-T3784, <see cref="SelfPlaying"/>), whatever this device says, so
+        /// a filmed tour or fight has no DEV badge, cheat speed or instant turns.</summary>
+        public static bool Cheats => Unlocked && !SelfPlaying && PlayerPrefs.GetInt(CheatsKey, 0) == 1;
+        /// <summary>GG-T3784: nobody is at the controls: <c>--tour</c>, <c>-demo</c> or <c>-autobattle</c> (fixed at launch).</summary>
+        private static bool SelfPlaying => selfPlaying ??= DemoMode.Active || CommandLine.Has("-autobattle");
+        private static bool? selfPlaying;
         /// <summary>GG-T1967: battle playback skips its animations (the pause menu's Instant turns), only while Cheats are on.</summary>
         public static bool InstantTurns => Cheats && PlayerPrefs.GetInt(InstantTurnsKey, 0) == 1;
         /// <summary>GG-T3339: the "Action economy" the feel lab rooms build their battles with (epic GG-T3335). Dev only: not in

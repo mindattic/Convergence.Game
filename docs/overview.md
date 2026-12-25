@@ -129,6 +129,8 @@ python tools/check_kit_icons.py # verify no hero kit has two abilities with the 
 | `-artifacts DIR` | Where automation screenshots and battle records go |
 | `-demo` | Boot into an unattended self-play loop: random party, autoplayed battles, auto-advance |
 | `-autobattle` | Start every battle on Auto |
+| `-scenario TARGET` | Start on a scenario: `boss:3`, `stage:bloom-04`, `screen:summon`, a preset in `tools/scenarios` |
+| `-quitAfterResults [SECONDS]` | Close the game this long (default 6) after a battle's results come up, for filming fights one after another |
 | `-start SCREEN` | Open directly on a named screen |
 | `-skill N` | Bot skill level for autoplay |
 | `-records DIR` | Write JSON battle records to this folder |
