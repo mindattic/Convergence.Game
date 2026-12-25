@@ -216,6 +216,16 @@ namespace Convergence.Core.Content
                         if (db.TryQuest(e.Id) == null) p.Add($"{where}: unknown quest '{e.Id}'"); break;
                     case DialogueEffectType.OpenStation:
                         if (e.Id == null || Array.IndexOf(DialogueDef.Stations, e.Id) < 0) p.Add($"{where}: unknown Camp station '{e.Id}'"); break;
+                    case DialogueEffectType.StartBattle:
+                        // GG-T3809: only the road plays a meeting and then comes back to fight; a SideStory battle is never drawn at random.
+                        if (trigger.Kind != DialogueTriggerKind.Meeting) p.Add($"{where}: StartBattle only fits a Meeting");
+                        if (!db.Battles.Exists(b => IdMatch.SameNotNull(b.Id, e.Id) && b.Kind == World.BattleKind.SideStory)) p.Add($"{where}: unknown SideStory library battle '{e.Id}'");
+                        if (e.Other != null)
+                        {
+                            new ValidationRefs(db, p).RequiredItem(e.Other, where);
+                            if (e.Amount <= 0) p.Add($"{where}: StartBattle's reward needs a positive Amount");
+                        }
+                        break;
                     case DialogueEffectType.AddTrust:
                     case DialogueEffectType.AddCohesion:
                         if (e.Type == DialogueEffectType.AddTrust) BondHero(e.Id, where, "AddTrust");

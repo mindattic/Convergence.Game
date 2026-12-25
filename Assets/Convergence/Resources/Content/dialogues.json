@@ -7975,7 +7975,7 @@
           { "Next": "trick" }
         ]
       },
-      { "Id": "fight", "Speaker": "picker", "Effects": [ { "Type": "GrantItem", "Id": "mat_ark_tin", "Amount": 4 } ] },
+      { "Id": "fight", "Speaker": "picker", "Effects": [ { "Type": "StartBattle", "Id": "gv-hullpickers", "Other": "mat_ark_tin", "Amount": 4 } ] },
       { "Id": "trade", "Speaker": "picker" },
       { "Id": "trick", "Speaker": "picker", "Effects": [ { "Type": "GrantGold", "Amount": 25 } ] }
     ]

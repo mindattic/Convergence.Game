@@ -377,6 +377,9 @@ namespace Convergence.Meta
                     var r = Quests.Start(c, s, e.Id);
                     return r.Ok ? r.Message : null;
                 }
+                case DialogueEffectType.StartBattle:
+                    RoadBattles.Queue(c, s, e); // GG-T3809: fought as the party comes back to the road
+                    return null;
                 case DialogueEffectType.AddTrust:
                 case DialogueEffectType.AddCohesion:
                     return ApplyBond(c, s, e, dialogueId, null, e.Id == "$with" ? with : e.Id, e.Other == "$with" ? with : e.Other);

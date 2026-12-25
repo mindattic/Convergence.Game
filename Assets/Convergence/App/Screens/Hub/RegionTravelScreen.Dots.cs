@@ -534,7 +534,8 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T2846: the app was closed mid-fight (the save holds a fight, nothing is pending in memory): rebuilds it
-        /// and launches it again (the Stamina was spent when it first launched, so no gate).</summary>
+        /// and launches it again (the Stamina was spent when it first launched, so no gate). GG-T3809: a road meeting's
+        /// fight (<see cref="RoadBattles.Queue"/>) is launched here too, as the road comes back from the talk; it costs no Stamina.</summary>
         private void ResumeFight()
         {
             if (pending != null || Region == null || TestMode.Active) return;

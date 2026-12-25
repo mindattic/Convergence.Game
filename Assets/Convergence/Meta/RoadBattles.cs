@@ -14,6 +14,8 @@ namespace Convergence.Meta
         public string DotId;
         /// <summary>A set piece (one fixed hand-made battle per dot) rather than a random encounter.</summary>
         public bool SetPiece;
+        /// <summary>GG-T3809: a fight a road meeting started (no Keep hunting from it).</summary>
+        public bool Scripted;
         /// <summary>The library battle it was drawn from.</summary>
         public LibraryBattle Source;
         /// <summary>The registered stage (in <see cref="ContentDb.Stages"/>, id <see cref="LibraryBattles.IdPrefix"/>road-...):
@@ -214,7 +216,7 @@ namespace Convergence.Meta
         /// <summary>GG-T2993: whether the party can hunt on after winning <paramref name="won"/>: a random encounter (not a
         /// set piece) whose spot has game to draw.</summary>
         public static bool CanKeepHunting(ContentDb c, RoadBattle won) =>
-            c != null && won != null && !won.SetPiece && !string.IsNullOrEmpty(won.DotId)
+            c != null && won != null && !won.SetPiece && !won.Scripted && !string.IsNullOrEmpty(won.DotId)
             && c.Battles.Any(x => x?.Stage != null && HuntKinds.Contains(x.Kind));
 
         /// <summary>GG-T2993: Keep hunting after winning <paramref name="won"/>: the chain's next link, one wave of game drawn
@@ -275,6 +277,31 @@ namespace Convergence.Meta
                 : Pick(c.Battles, region.Id, SetPieceKinds, 0, 0, RegionFamilies(c, region), dot.EncounterBias, c.TryClass,
                     RoadStops.Roll(region.Id, dot.Id, "setpiece"));
 
+        /// <summary>GG-T3809: a road meeting's StartBattle effect: records its library battle as the fight under way on the
+        /// battle's region, where the party stands, so the road launches it (<see cref="Resume"/>) when it comes back.</summary>
+        public static void Queue(ContentDb c, SaveData s, DialogueEffect e)
+        {
+            var src = c?.Battles.FirstOrDefault(x => IdMatch.SameNotNull(x.Id, e?.Id));
+            if (s == null || src == null) return;
+            var st = RegionRoad.State(s, src.Region);
+            st.Fight = new RoadFightSave { DotId = st.At, BattleId = src.Id, Reward = e.Other, RewardCount = e.Amount };
+        }
+
+        /// <summary>GG-T3809: the fight a meeting queued, at the party's level; a win pays only the meeting's reward.</summary>
+        private static RoadBattle Scripted(ContentDb c, SaveData s, string regionId, RoadFightSave f)
+        {
+            var region = Progression.Region(c, regionId);
+            var src = c.Battles.FirstOrDefault(x => IdMatch.SameNotNull(x.Id, f.BattleId));
+            if (region == null || src?.Stage == null) return null;
+            var picked = new PickedBattle { Battle = src, LevelOffset = 0, EliteChance = 0 };
+            var stage = LibraryBattles.Build(picked, Math.Max(1, Progression.PartyLevel(s)), RegionRoad.Seed(region.Id, src.Id));
+            var road = RegionRoad.Build(c, s, region.Id);
+            var b = new RoadBattle { RegionId = region.Id, DotId = f.DotId, Scripted = true, Source = src, RetreatTo = Behind(road, f.DotId) };
+            b.Stage = Register(c, stage, src);
+            if (f.Reward != null && f.RewardCount > 0) b.Materials.Add(new ItemCount { Item = f.Reward, Count = f.RewardCount });
+            return b;
+        }
+
         /// <summary>GG-T2846: records <paramref name="b"/> as the road's fight under way (<see cref="RoadSave.Fight"/>).</summary>
         public static void Begin(SaveData s, RoadBattle b)
         {
@@ -288,7 +315,8 @@ namespace Convergence.Meta
         {
             if (s == null || regionId == null || !s.Roads.TryGetValue(regionId, out var st) || st?.Fight == null) return null;
             var f = st.Fight;
-            var b = f.SetPiece ? SetPiece(c, s, regionId, f.DotId)
+            var b = f.BattleId != null ? Scripted(c, s, regionId, f) // GG-T3809
+                : f.SetPiece ? SetPiece(c, s, regionId, f.DotId)
                 : f.Chain > 0 ? Hunt(c, s, regionId, f.DotId, f.Visit, f.Chain) // GG-T2993
                 : Encounter(c, s, regionId, f.DotId, f.AfterWipe);
             if (b == null) { st.Fight = null; return null; }

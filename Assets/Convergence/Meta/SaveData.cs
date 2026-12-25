@@ -31,6 +31,10 @@ namespace Convergence.Meta
         public int Chain;
         /// <summary>GG-T2993: the road arrival the chain began on (keys its deterministic rolls).</summary>
         public int Visit;
+        /// <summary>GG-T3809: the library battle a road meeting started (null = an encounter or set piece), and what a win pays.</summary>
+        public string BattleId;
+        public string Reward;
+        public int RewardCount;
     }
 
     /// <summary>GG-T2817 (§34.4): the party's place on one region's road (<see cref="RegionRoad"/>), beside

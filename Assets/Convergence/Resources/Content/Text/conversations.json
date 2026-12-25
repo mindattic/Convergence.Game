@@ -8268,7 +8268,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:63fbadccf8171bb4424a02be6f14469de19d5424102c5ebfcb0b327900708514",
+      "hash": "sha256:7b7ce908490933adf9cd99f74b7aece61f99d1dde3e0eee30d403c8e49d1b014",
       "about": [
         "class-knight",
         "class-thief"
@@ -8312,7 +8312,7 @@
           {
             "id": "fight",
             "speaker": "class-thief",
-            "line": "All right, all right! Three of you, two of us. Keep your steel where it is. Take the tin that fell off."
+            "line": "Run us off? Three of you, two of us, and a sledge worth the trouble. Come and take your tin, then!"
           },
           {
             "id": "trade",

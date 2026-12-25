@@ -1,0 +1,20 @@
+[
+  {
+    "Id": "gv-hullpickers",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "SideStory",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            { "Class": "ganger01", "Level": 1, "X": 2, "Y": 1, "DelayTicks": 0 },
+            { "Class": "ganger03", "Level": 1, "X": 3, "Y": 1, "DelayTicks": 0 }
+          ]
+        }
+      ]
+    }
+  }
+]

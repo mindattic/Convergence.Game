@@ -85,22 +85,24 @@ namespace Convergence.Core.Content
     /// the station itself opens on the stage clear (Meta's CampUnlocks); the effect only announces it.
     /// AddTrust / AddCohesion (GG-T1293, §25.20) move the hero <see cref="DialogueEffect.Id"/>'s Trust, or the cohesion of Id
     /// and <see cref="DialogueEffect.Other"/>, by <see cref="DialogueEffect.Amount"/>; each hero is a class id or a speaker
-    /// token ("$with", "$recruit", "$hero", "$party_N", "$trusted"; not "$commander"). Each pays once per save at its node (and choice): a replayed Talk can't farm it.</summary>
-    public enum DialogueEffectType { SetFlag, ClearFlag, GrantGold, GrantItem, RecruitHero, JoinNpc, JoinHero, GrantXp, StartQuest, OpenStation, AddTrust, AddCohesion }
+    /// token ("$with", "$recruit", "$hero", "$party_N", "$trusted"; not "$commander"). Each pays once per save at its node (and choice): a replayed Talk can't farm it.
+    /// StartBattle (GG-T3809, road meetings only) queues the SideStory library battle <see cref="DialogueEffect.Id"/>, fought
+    /// as the party comes back to the road; a win pays <see cref="DialogueEffect.Amount"/> of item <see cref="DialogueEffect.Other"/>.</summary>
+    public enum DialogueEffectType { SetFlag, ClearFlag, GrantGold, GrantItem, RecruitHero, JoinNpc, JoinHero, GrantXp, StartQuest, OpenStation, AddTrust, AddCohesion, StartBattle }
 
     public sealed class DialogueEffect
     {
         public DialogueEffectType Type;
         public string Id;
         /// <summary>GrantGold amount (negative = pay), GrantItem count (default 1), GrantXp amount, or
-        /// the Trust / cohesion change (either sign).</summary>
+        /// the Trust / cohesion change (either sign), or StartBattle's reward count.</summary>
         public int Amount;
         /// <summary>JoinHero only: the role to fall back on when <see cref="Id"/> is missing or already owned.</summary>
         public string Role;
         /// <summary>JoinHero only (GG-T3724): the hero who fits this beat's lines when <see cref="Id"/> is already owned,
         /// asked before <see cref="Role"/>.</summary>
         public string Else;
-        /// <summary>AddCohesion only: the second hero of the pair.</summary>
+        /// <summary>AddCohesion: the second hero of the pair. StartBattle: the item a win pays (null = none).</summary>
         public string Other;
     }
 

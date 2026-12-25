@@ -69,7 +69,7 @@ PROLOGUE_STEPS = {"Wake", "Drill", "Crawl", "Travel", "Tithe", "Bridge", "Clang"
 CONDITIONS = {"FlagSet", "FlagNotSet", "HasItem", "GoldAtLeast", "PartyHas", "RosterHas", "RosterLacks", "NpcJoined",
               "QuestAvailable", "QuestActive", "QuestDone", "TrustAtLeast", "CohesionAtLeast"}
 EFFECTS = {"SetFlag", "ClearFlag", "GrantGold", "GrantItem", "RecruitHero", "JoinNpc", "JoinHero", "GrantXp",
-           "StartQuest", "OpenStation", "AddTrust", "AddCohesion"}
+           "StartQuest", "OpenStation", "AddTrust", "AddCohesion", "StartBattle"}
 # Effects that would pay again on every lap of a loop (Trust, cohesion and dialogue XP pay once per save).
 FARMABLE = {"GrantGold", "GrantItem"}
 MAX_PATHS = 20000

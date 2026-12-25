@@ -20,8 +20,8 @@ node offer knight
   * Tell them the bog took the second hold. -> trick
 
 node fight picker
-  All right, all right! Three of you, two of us. Keep your steel where it is. Take the tin that fell off.
-  do: GrantItem mat_ark_tin 4
+  Run us off? Three of you, two of us, and a sledge worth the trouble. Come and take your tin, then!
+  do: StartBattle gv-hullpickers mat_ark_tin 4
 
 node trade picker
   Fair weight, fair coin. You didn't see us, we didn't see you, and nobody tells the Collector.
