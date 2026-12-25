@@ -161,6 +161,7 @@ namespace Convergence.App
             var w = infoModal = Ui.Modal(null, CloseInfoModal, "info-modal");
             w.style.width = w.style.height = Length.Percent(InfoModalPct); // GG-T3504: 90% of the screen, the body scrolls
             var scroll = Ui.List(w);
+            w.style.flexBasis = Length.Percent(InfoModalPct); // GG-T3804: Ui.List gives the window a zero basis, which beat the height and left it 160 px tall
             scroll.name = "info-modal-body";
             scroll.style.flexGrow = 1;
             scroll.style.flexShrink = 1;
