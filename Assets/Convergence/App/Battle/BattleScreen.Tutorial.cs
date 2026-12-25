@@ -989,7 +989,7 @@ namespace Convergence.App
             if (target is Coord t)
             {
                 var who = State.UnitAt(t);
-                marks.Add(new CoachStep { Caption = who != null ? UiText.Get("coach/aim-unit", ("unit", who.Name), ("ability", a.Name)) : UiText.Get("coach/aim-tile", ("ability", a.Name)), Area = () => TileRect(t),
+                marks.Add(new CoachStep { Caption = who != null ? HeroNames.Say(who.CustomName, who.Name, n => UiText.Get("coach/aim-unit", ("unit", n), ("ability", a.Name))) : UiText.Get("coach/aim-tile", ("ability", a.Name)), Area = () => TileRect(t),
                     Done = () => coachCommitted || (Aiming() && PendingTarget == t), Valid = Aiming });
             }
             marks.Add(new CoachStep { Caption = UiText.Get("coach/tap", ("name", verb)), Element = () => Root?.Q("confirm-action"), Done = () => coachCommitted,
@@ -1004,7 +1004,7 @@ namespace Convergence.App
             int id = u.Id;
             return new List<CoachStep>
             {
-                new CoachStep { Caption = UiText.Get("coach/buff-pips", ("unit", u.Name)), Area = () => UnitRect(id),
+                new CoachStep { Caption = HeroNames.Say(u.CustomName, u.Name, n => UiText.Get("coach/buff-pips", ("unit", n))), Area = () => UnitRect(id),
                     Done = () => InspectCard.IsOpen || panelUnitId == id, Valid = () => State.UnitById(id) is Unit x && x.Alive },
             };
         }
