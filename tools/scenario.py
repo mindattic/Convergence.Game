@@ -232,8 +232,8 @@ def main():
         if os.path.isfile(preset):
             arg = preset
 
+    refuse_or_replace(a.replace)  # GG-T3765: before the build, which refuses while a player runs from Build/Windows
     ensure_build(a.build)
-    refuse_or_replace(a.replace)
     run = f"scenario-{name}"
     proc, summary, screen = start(arg, a.device, run)
     ww, wh = window_size(a.device)

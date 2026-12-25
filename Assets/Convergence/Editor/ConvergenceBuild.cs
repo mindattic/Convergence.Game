@@ -739,6 +739,15 @@ namespace Convergence.EditorTools
         /// <see cref="Convergence.App.Dev.DevOptions.StoreDefine"/> so Settings &gt; Developer can't be unlocked.</param>
         private static void Build(BuildTarget target, string output, bool development, bool exitWhenDone = true, bool store = false)
         {
+            // GG-T3765: a Windows build rewrites <Name>_Data under a player running from the output folder, which then dies
+            // natively on "resources.assets is corrupted". Refuse before anything is synced or stamped.
+            if (target == BuildTarget.StandaloneWindows64 && IsRunningExe(output))
+            {
+                Debug.LogError($"[Build] refused: a player is running from {output}; close it and build again (tools/scenario.py --replace does), or build elsewhere with -buildOutput DIR/Convergence.exe");
+                lastResult = BuildResult.Failed;
+                if (exitWhenDone && Application.isBatchMode) EditorApplication.Exit(1);
+                return;
+            }
             SyncProse();
             SyncPrivateAssets();
             StampEngineVersion(); // GG-T3107
@@ -793,6 +802,17 @@ namespace Convergence.EditorTools
             Debug.Log($"[Build] {s.result} {target} → {output} size={s.totalSize} errors={s.totalErrors} warnings={s.totalWarnings} time={s.totalTime}");
             lastResult = s.result;
             if (exitWhenDone && Application.isBatchMode) EditorApplication.Exit(s.result == BuildResult.Succeeded ? 0 : 1);
+        }
+
+        /// <summary>Whether <paramref name="exe"/> is a running program: Windows refuses write access to a running image.</summary>
+        private static bool IsRunningExe(string exe)
+        {
+            if (!File.Exists(exe)) return false;
+            try
+            {
+                using (File.Open(exe, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite | FileShare.Delete)) return false;
+            }
+            catch (IOException) { return true; }
         }
 
         /// <summary>Force-reimport every Resources asset so ConvergenceImport's settings apply (run after adding art).</summary>
