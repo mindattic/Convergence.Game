@@ -12,7 +12,7 @@ namespace Convergence.App.Automation
     {
         public static readonly string[] All =
         {
-            "title", "hub", "stages", "items", "heroes", "hero", "status", "equip", "equip-slot", "equip-item", "abilities", "ability-known", "ability-items", "ability-passives", "ability-locked", "ability-arrange", "party", "shop", "merchant", "smith", "blacksmith",
+            "title", "hub", "stages", "items", "heroes", "hero", "status", "equip", "equip-slot", "equip-item", "abilities", "ability-known", "ability-items", "ability-passives", "ability-locked", "ability-arrange", "hero-bonds", "hero-armor-sets", "hero-proficiencies", "hero-lore", "hero-profile", "party", "party-cohesion", "party-rumours", "shop", "merchant", "smith", "blacksmith",
             "alchemy", "alchemist", "manasmith", "aetherist", "enchant", "enchantress", "talk", "summon", "caravan", "bounties", "crucible", "bestiary", "settings", "windows", "credits", "newgame", "load",
             "profiles", "newprofile", "createprofile", "splash", "diamonds", "mercenaries", "summon-history", "quests", "about", "components", "drill-picker",
             "codex",
@@ -44,6 +44,11 @@ namespace Convergence.App.Automation
                 case "hero": screen = new HeroPage(hero); break;
                 case "status": screen = new StatusScreen(hero); break;
                 case "hero-name": screen = new HeroNameScreen(hero); break; // GG-T3754
+                case "hero-profile": screen = new ProfileSaveScreen(hero, 0); break; // GG-T3820
+                case "hero-bonds": screen = new BondsPage(hero); break; // GG-T3820: the pages under Status
+                case "hero-armor-sets": screen = new ArmorSetsPage(hero); break;
+                case "hero-proficiencies": screen = new ProficienciesPage(hero); break;
+                case "hero-lore": screen = new LorePage(hero); break;
                 case "equip": screen = new EquipScreen(hero); break;
                 case "equip-slot": screen = new EquipSlotPage(hero, Convergence.Meta.Equipment.AllSlots[0]); break; // GG-T3818
                 case "equip-item": screen = PreviewPiece(app, hero); break; // unknown while the bag has nothing to put on
@@ -54,6 +59,8 @@ namespace Convergence.App.Automation
                 case "ability-locked": screen = new LockedPage(hero); break;
                 case "ability-arrange": screen = new ArrangePage(hero); break;
                 case "party": screen = new PartyScreen(); break;
+                case "party-cohesion": screen = new CohesionPage(); break; // GG-T3820: the pages under Party
+                case "party-rumours": screen = new RumoursPage(); break;
                 case "shop": screen = new ShopScreen(); break;
                 case "merchant": screen = new MerchantPage(); break; // GG-T2223
                 case "smith": screen = new BlacksmithPage(); break; // GG-T2224
@@ -197,8 +204,7 @@ namespace Convergence.App.Automation
             var ability = h == null ? null : h.Known.Select(app.Content.TryAbility).FirstOrDefault(x => x != null)
                 ?? app.Content.Abilities.Values.FirstOrDefault();
             if (ability == null) return;
-            var block = host.Root.Q("status-known-abilities");
-            var anchor = block?.Children().Skip(1).FirstOrDefault() ?? block ?? host.Root;
+            var anchor = host.Root.Q("status-open-proficiencies") ?? host.Root;
             InspectCard.Show(anchor, c => InspectCard.Ability(c, ability, wearer: h == null ? null : app.Content.TryClass(h.ClassId)));
         }
 

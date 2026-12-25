@@ -19,7 +19,6 @@
    "EquipScreen",
    "HeroScreen",
    "PartyScreen",
-   "SkillTreeScreen",
    "StatusScreen"
   ],
   "Assets/Convergence/App/Screens/MercenaryScreens.cs": [

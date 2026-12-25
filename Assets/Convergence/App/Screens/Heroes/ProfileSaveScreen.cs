@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -6,29 +7,31 @@ namespace Convergence.App
 {
     /// <summary>GG-T3397: one of a hero's two saved profiles: name it (optional, on the in-game keyboard), save the gear and bar
     /// the hero has now over it, or only rename it. The rules are <see cref="LoadoutProfiles"/>'.</summary>
-    public sealed class ProfileSaveScreen : HubPage
+    public sealed class ProfileSaveScreen : HeroTrailPage
     {
-        private readonly string heroId;
         private readonly int slot;
         private InputBox nameBox;
 
-        public ProfileSaveScreen(string heroId, int slot) { this.heroId = heroId; this.slot = slot; }
+        public ProfileSaveScreen(string heroId, int slot) { HeroId = heroId; this.slot = slot; }
 
         public override string Id => "hero-profile";
-        protected override string Title => UiText.Get("loadout/page", ("n", slot + 1));
+        public override string RouteKey => base.RouteKey + ":" + slot;
+        protected override string PageName => UiText.Get("loadout/page", ("n", slot + 1));
+        /// <summary>A hero that is gone has no page to go up to, and another hero's must not stand in for it.</summary>
+        protected override IEnumerable<Crumb> Above => S.Hero(HeroId) == null ? new[] { RootCrumb } : new[] { RootCrumb, HeroCrumb };
 
         private ProfileKind Kind => ProfileKind.Save1 + slot;
 
-        protected override void BuildBody(VisualElement body)
+        protected override void BuildPage(VisualElement body)
         {
-            var h = S.Hero(heroId);
+            var h = S.Hero(HeroId);
             if (h == null) { Ui.Empty(UiText.Get("heroname/no-such-hero"), body); return; }
             var saved = LoadoutProfiles.Get(C, S, h, Kind);
 
             // At the top, so the box and the buttons clear the keyboard, as on the Rename page.
             var form = Ui.DetailPanel(body, "hero-profile-form");
             body.Q("hero-profile-form").style.maxHeight = StyleKeyword.None;
-            Ui.Marquee(Ui.Heading(HeroNames.Short(C, S, heroId), form, "gold"), grow: false);
+            Ui.Marquee(Ui.Heading(HeroNames.Short(C, S, HeroId), form, "gold"), grow: false);
             Ui.Section(UiText.Get("loadout/name-label", ("max", LoadoutProfiles.MaxName)), form);
             // A rebuild (a resize) keeps what was typed.
             nameBox = Ui.Input("hero-profile-field", nameBox?.value ?? saved?.Name ?? "", form, LoadoutProfiles.MaxName);

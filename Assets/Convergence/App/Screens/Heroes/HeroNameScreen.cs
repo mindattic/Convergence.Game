@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using UnityEngine;
@@ -60,20 +61,21 @@ namespace Convergence.App
 
     /// <summary>GG-T3754: type a hero's name and class title, or put both back to the class's own. The title box stays shut, with
     /// the progress shown, until <see cref="HeroNames.TitleUnlocked"/>.</summary>
-    public sealed class HeroNameScreen : HubPage
+    public sealed class HeroNameScreen : HeroTrailPage
     {
-        private readonly string heroId;
         private InputBox nameBox, titleBox;
         private Label problem;
 
-        public HeroNameScreen(string heroId) { this.heroId = heroId; }
+        public HeroNameScreen(string heroId) { HeroId = heroId; }
 
         public override string Id => "hero-name";
-        protected override string Title => UiText.Get("heroname/page");
+        protected override string PageName => UiText.Get("heroname/page");
+        /// <summary>A hero that is gone has no page to go up to, and another hero's must not stand in for it.</summary>
+        protected override IEnumerable<Crumb> Above => S.Hero(HeroId) == null ? new[] { RootCrumb } : new[] { RootCrumb, HeroCrumb, StatusCrumb };
 
-        protected override void BuildBody(VisualElement body)
+        protected override void BuildPage(VisualElement body)
         {
-            var h = S.Hero(heroId);
+            var h = S.Hero(HeroId);
             if (h == null) { Ui.Empty(UiText.Get("heroname/no-such-hero"), body); return; }
             string cls = C.ClassName(h.ClassId);
 
@@ -116,7 +118,7 @@ namespace Convergence.App
             problem.name = "hero-name-problem";
 
             var foot = Ui.Footer(body, "hero-name-footer");
-            var reset = RowIcon.IconButton(UiText.Get("heroname/reset"), RowKind.Sync, () => Finish(HeroNames.Reset(C, S, heroId)), null, foot, confirmTap: true);
+            var reset = RowIcon.IconButton(UiText.Get("heroname/reset"), RowKind.Sync, () => Finish(HeroNames.Reset(C, S, HeroId)), null, foot, confirmTap: true);
             reset.name = "hero-name-reset";
             Ui.SetEnabled(reset, HeroNames.IsCustom(h));
             Ui.El("grow", foot).style.minWidth = Space.S24;
@@ -131,7 +133,7 @@ namespace Convergence.App
             return box;
         }
 
-        private void Save() => Finish(HeroNames.Set(C, S, heroId, nameBox.value, titleBox?.value));
+        private void Save() => Finish(HeroNames.Set(C, S, HeroId, nameBox.value, titleBox?.value));
 
         /// <summary>Done: say the new name, save the game and go back. Refused: say why under the boxes and stay.</summary>
         private void Finish(Result r)

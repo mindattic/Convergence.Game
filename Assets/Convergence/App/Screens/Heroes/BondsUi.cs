@@ -10,13 +10,13 @@ using UnityEngine.UIElements;
 
 namespace Convergence.App
 {
-    /// <summary>Trust and cohesion read on the Hero screen: the Status tab's Trust meter and top bonds, and the Party tab's
-    /// pair lines, so every bond reads without a debug tool.</summary>
+    /// <summary>Trust and cohesion as the Heroes pages show them: <see cref="BondsPage"/>'s Trust meter and top bonds, and
+    /// <see cref="CohesionPage"/>'s pair lines, so every bond reads without a debug tool.</summary>
     internal static class BondsUi
     {
         private const int TopBonds = 3;
 
-        /// <summary>The Status tab's Trust block (value, tier pips, the next tier's payoff) and the hero's three strongest
+        /// <summary>A hero's Trust block (value, tier pips, the next tier's payoff) and the hero's three strongest
         /// bonds. Nothing for a hero without Trust (a domesticated monster, a mercenary).</summary>
         public static void TrustAndBonds(ContentDb c, SaveData s, string classId, VisualElement parent)
         {
@@ -88,18 +88,18 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>The Party tab's cohesion: one line per party pair above tier 0 ("Knight + Cleric · tier 2", gold from the
-        /// Duo tier), strongest first, under a Cohesion header. Nothing while every pair is still at tier 0 (GG-T1970: the
-        /// grid of zeros it replaces took a third of the page).</summary>
-        public static void PairLines(ContentDb c, SaveData s, VisualElement parent)
+        /// <summary>The party's pairs above tier 0, strongest first (GG-T1970: a grid of zeros told nobody anything).</summary>
+        public static List<(string A, string B, int Tier)> Pairs(SaveData s)
         {
-            var ids = s?.Party?.Where(id => Bonds.HasCohesion(s, id)).ToList();
-            if (ids == null || ids.Count < 2) return;
-            var pairs = ids.SelectMany((a, i) => ids.Skip(i + 1).Select(b => (a, b, tier: Bonds.CohesionTier(s, a, b))))
-                .Where(p => p.tier > 0)
-                .OrderByDescending(p => p.tier).ToList();
-            if (pairs.Count == 0) return;
-            Ui.Section(UiText.Get("bonds/cohesion"), parent).name = "party-cohesion";
+            var ids = s.Party.Where(id => Bonds.HasCohesion(s, id)).ToList();
+            return ids.SelectMany((a, i) => ids.Skip(i + 1).Select(b => (A: a, B: b, Tier: Bonds.CohesionTier(s, a, b))))
+                .Where(p => p.Tier > 0)
+                .OrderByDescending(p => p.Tier).ToList();
+        }
+
+        /// <summary>The Cohesion page's lines: one per pair ("Knight + Cleric · tier 2"), gold from the Duo tier.</summary>
+        public static void PairLines(ContentDb c, SaveData s, List<(string A, string B, int Tier)> pairs, VisualElement parent)
+        {
             foreach (var (a, b, tier) in pairs)
             {
                 var line = Ui.Caption(UiText.Get("bonds/pair", ("a", HeroNames.Short(c, s, a)), ("b", HeroNames.Short(c, s, b)), ("tier", tier), ("max", BondsConfig.MaxTier)),

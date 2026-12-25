@@ -2482,6 +2482,14 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 - **Now:** it also erases every other file the game writes (`Meta/Save/GameDataErase`: error log, battle records, telemetry, walkthrough notes, screenshots, Windows crash reports and previous log) and the PlayerPrefs. Unity holds the current `Player.log` open, so that one is erased at the next start. Purchase and refund words and the dollar rate show only while `Monetized` is on; cloud copies are named only when a cloud is signed in. The crash-report switch is hidden until `CrashReporter.CanShare`; its saved setting stays.
 - **Why:** the shipping games sell nothing and have no cloud save on Android or Windows, and the privacy policy must be true.
 
+## 2026-12-25: Status and Party are one screen each, with pages under them (GG-T2831, GG-T3820)
+
+- **Was:** Status was one long scroll (portrait, stats, Trust, gear, lore, armor sets, known abilities, proficiencies). On Party a tap on a card, then a second tap, swapped the hero, and an Open button opened the hero's page; cohesion pairs and rumours came under the roster.
+- **Now:** Status has the name and Rename row, the portrait, role, HP, level, next XP and the stats, then rows Bonds, Armor Sets, Proficiencies and Lore, each opening its own page. The gear and known-abilities lists are gone: Equipment and Abilities show them. The role's sentence, the support line and the lent passives head the Lore page.
+- **Party:** a tap on a hero's card opens that hero's page, reserves included; the card's Swap in or Swap out button moves the hero. Cohesion and Heroes to find are rows to their own pages, shown when there is something in them.
+- **The hero page's Party row** says In the party or Reserve and opens Party (it was the swap itself).
+- **Rename and Save profile** have the breadcrumb too: Rename goes up to Status, a saved profile's page to the hero.
+
 ## 2026-12-25: Abilities is the bar and a page per list (GG-T2831, GG-T3819)
 
 - **Was:** one page held the battle bar and four sub-tabs (Known, Items, Passives, Locked), with the Abilities sheet arranger in a sheet over it.

@@ -7,8 +7,8 @@ using UnityEngine.UIElements;
 
 namespace Convergence.App
 {
-    /// <summary>One hero's page (GG-T3817): Equipment, Abilities and Status, each with what it holds now, a row that swaps the hero in
-    /// or out of the party, and the loadout profiles (GG-T3397). The rows keep the old tabs' names, which the camp lessons aim at.</summary>
+    /// <summary>One hero's page (GG-T3817): Equipment, Abilities and Status, each with what it holds now, a row that says whether
+    /// the hero is in the party and opens the Party page, and the loadout profiles (GG-T3397). The rows keep the old tabs' names, which the camp lessons aim at.</summary>
     public sealed class HeroPage : HeroTrailPage
     {
         public HeroPage(string heroId) { HeroId = heroId; }
@@ -36,11 +36,11 @@ namespace Convergence.App
                 UiText.Get("hero/page/bar", ("n", h.Bar.Take(open).Count(x => x != null)), ("max", open)), () => new AbilitiesScreen(id, guide: false));
             Row(rows, "tab-status", RowKind.Hero, UiText.Get("hero/page/status"),
                 UiText.Get("hero/next-xp", ("n", XpLeft(h))), () => new StatusScreen(id));
-            bool active = S.Party.Contains(id);
-            var party = Ui.MenuRow(UiText.Get(active ? "hero/page/swap-out" : "hero/page/swap-in"), UiText.Get(active ? "hero/page/in-party" : "party/reserve"),
-                () => Done(Party.Toggle(C, S, id), cue: "ui.confirm"), rows);
+            // GG-T3820: whether the hero is in the party, and the way to the page that swaps it; back to that page when it opened this one.
+            var party = Ui.MenuRow(UiText.Get("hero/page/party"), UiText.Get(S.Party.Contains(id) ? "hero/page/in-party" : "party/reserve"),
+                () => App.Router.PushOrReturn(new PartyScreen()), rows);
             party.name = "hero-party";
-            party.KindIcon(RowKind.Sync);
+            party.KindIcon(RowKind.Hero);
 
             // GG-T3397: not over the guided first skill, and a tamed monster has no profiles.
             if (!h.Domesticated && !Training.Step(S)) ProfilePicker.Row(C, S, h, body, Refresh);

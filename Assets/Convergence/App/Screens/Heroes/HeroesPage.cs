@@ -9,7 +9,8 @@ namespace Convergence.App
 {
     // MA:ARCH(GG-T2831 < GG-T3817) Heroes drill-down
     //   Purpose:   one job per phone page: Heroes > a hero > Equipment, Abilities or Status, and Heroes > Party.
-    //   Shape:     HeroesPage (the root) -> HeroPage (one hero's rows) -> HeroScreen (hosts one HeroTab's body).
+    //   Shape:     HeroesPage (the root) -> HeroPage (one hero's rows) -> HeroScreen (hosts one HeroTab's body) -> EquipPage, AbilityPage and
+    //              StatusPage (the pages under those); HeroesPage -> Party -> CohesionPage, RumoursPage.
     //   Contracts: every page extends HeroTrailPage, which draws the breadcrumb and makes Back go up one level.
     //   Files:     this, HeroPage.cs, ../HeroScreen.cs, ../../UI/Crumbs.cs, ScreenRouter.UpTo.
 
@@ -40,6 +41,15 @@ namespace Convergence.App
                 return new Crumb("hero", HeroNames.Short(C, S, id), () => new HeroPage(id));
             }
         }
+        protected Crumb StatusCrumb
+        {
+            get
+            {
+                string id = Hero?.ClassId;
+                return new Crumb("status", UiText.Get("hero/page/status"), () => new StatusScreen(id));
+            }
+        }
+        protected static Crumb PartyCrumb => new Crumb("party", UiText.Get("hero/page/party"), () => new PartyScreen());
 
         protected sealed override void BuildBody(VisualElement body)
         {

@@ -39710,20 +39710,6 @@
         "context": "Status sheet heading"
       }
     },
-    "ui:hero/known": {
-      "key": "ui:hero/known",
-      "id": "description-ui-hero-known",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:956b816b4d1220a54ce819857cffd61ff42596d0172a53dc95762c2e23acc135",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Known Abilities ({n})",
-        "context": "Status sheet section"
-      }
-    },
     "ui:hero/level": {
       "key": "ui:hero/level",
       "id": "description-ui-hero-level",
@@ -39791,20 +39777,6 @@
       "speakers": [],
       "payload": {
         "short": "No set pieces worn. Two or five pieces of one named set unlock its bonuses.",
-        "context": "Status sheet note"
-      }
-    },
-    "ui:hero/none-learned": {
-      "key": "ui:hero/none-learned",
-      "id": "description-ui-hero-none-learned",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1155454203d796a2f19ab1fd791da6289a270eabbde289134028e71be9e125fe",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "None learned yet.",
         "context": "Status sheet note"
       }
     },
@@ -39912,12 +39884,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:aec359f74d69edb43fbb64d6c7e6c5442e9c06f6e26b0ee5ac1ff6af91919ccb",
+      "hash": "sha256:c0800567d325b6da5712762b960182189f107e0d648d23aa793891c6d0fbfbc1",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Put in the party",
-        "context": "hero page row: moves a reserve hero into the party"
+        "short": "Swap in",
+        "context": "Party page: button on a reserve hero's card, moves the hero into the party"
       }
     },
     "ui:hero/page/swap-out": {
@@ -39926,12 +39898,26 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e869bf59b09223fb7825f93fcc73b554ca2f7d65cd77531f1f90bca3b8fd242c",
+      "hash": "sha256:363c4bdbcbb447fbb69577e2335287f7391efa5cb57f1e7bbae2ad297fb4c4c6",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Move to reserve",
-        "context": "hero page row: takes the hero out of the party"
+        "short": "Swap out",
+        "context": "Party page: button on a party hero's card, moves the hero to reserve"
+      }
+    },
+    "ui:hero/page/trust": {
+      "key": "ui:hero/page/trust",
+      "id": "description-ui-hero-page-trust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b877bccd59ced4e3ac7a3363e3cd141164db0bad8042b515e805891080c88454",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Trust tier {n}",
+        "context": "Status page: the Bonds row's value, the hero's Trust tier"
       }
     },
     "ui:hero/page/worn": {

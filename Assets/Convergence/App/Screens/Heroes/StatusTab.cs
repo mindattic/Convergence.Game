@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
@@ -10,7 +8,8 @@ using UnityEngine.UIElements;
 
 namespace Convergence.App
 {
-    /// <summary>The Hero screen's Status tab (§25.0, GG-T435): the per-hero character sheet that was the Status screen.</summary>
+    /// <summary>One hero's Status page (§25.0, GG-T435, GG-T3820): who the hero is, HP, level and stats on one phone screen, over a row
+    /// for each longer read: Bonds, Armor Sets, Proficiencies and Lore.</summary>
     internal sealed class StatusTab : HeroTab
     {
         public override string Id => "status";
@@ -21,12 +20,10 @@ namespace Convergence.App
             var def = C.Class(h.ClassId);
             var u = Progression.Preview(C, h);
 
-            // GG-T454 (the menu kit): one scrolling sheet, the build summary as the window's caption, then the portrait and
-            // numbers, gear, lore and the build sections under kit section headers. It scrolls inside itself, so a long
-            // Known list or lots of gear never pushes anything off the screen (GG-T48).
+            // It scrolls inside itself, so a large Text size never pushes a row off the screen (GG-T48).
             var sheet = Ui.ListPanel(body, null, "status-sheet");
             if (Features.HeroRename) HeroNameUi.StatusHeader(C, S, h, sheet); // GG-T3754
-            // GG-T48: the build summary — class, tree investment and role, all read off the numbers below.
+            // GG-T48: the build summary, the class and its role, read off the numbers below.
             Ui.Para(Progression.BuildSummary(C, h), sheet, "gold");
             var top = Ui.El("row", sheet);
             top.style.alignItems = Align.FlexStart;
@@ -48,17 +45,14 @@ namespace Convergence.App
             Ui.Margin(stats, left: Space.S24);
             int hp = h.Hp > 0 ? Math.Min(h.Hp, u.MaxHp) : u.MaxHp;
             Ui.RoleBadge(Ui.RoleOf(h, def), stats).style.alignSelf = Align.FlexStart;
-            Ui.Para(Ui.RoleBlurb(Ui.RoleOf(h, def)), stats, "dim");
-            GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, def.Support), "kit-text gold", stats).name = "hero-support"; // GG-T298
-            PassiveChips.Row(C, def, stats, "hero-passives"); // GG-T3266: what it lends a pincer attacker, chips with tap-tips
             var hpLine = RowIcon.Line("stat-hp", stats);
             Ui.Heading(UiText.Get("hero/hp", ("n", hp), ("max", u.MaxHp)), hpLine);
             // GG-T2748 (§34.7): a wounded hero's HP carries a "−20%" pip and the bar a dark end segment; either explains on tap.
             TrueWoundUi.Pip(hpLine, C, h, u.MaxHp);
             TrueWoundUi.Gauge(stats, C, h, hp, u.MaxHp);
-            var (lvl, into) = Convergence.Core.Rules.Formulas.LevelFromTotalXp(h.TotalXp);
+            var (lvl, into) = Formulas.LevelFromTotalXp(h.TotalXp);
             Ui.Heading(UiText.Get("hero/level", ("n", lvl)), RowIcon.Line("stat-level", stats), "gold");
-            Ui.Caption(UiText.Get("hero/next-xp", ("n", Convergence.Core.Rules.Formulas.XpToNext(lvl) - into)), RowIcon.Line("cur-xp", stats), "dim");
+            Ui.Caption(UiText.Get("hero/next-xp", ("n", Formulas.XpToNext(lvl) - into)), RowIcon.Line("cur-xp", stats), "dim");
 
             // GG-T48: base (pre-gear) vs. gear-bought vs. total, instead of just the effective total. GG-T3631: the Skill Hex
             // column is gone; its stats are in the class's level growth, so Base carries them.
@@ -83,70 +77,19 @@ namespace Convergence.App
             }
             foreach (var (id, _) in Stats.Ids) Stat(id, baseStats.Get(id), eff.Get(id));
 
-            BondsUi.TrustAndBonds(C, S, h.ClassId, sheet); // GG-T1299
+            string hero = h.ClassId;
+            if (Bonds.HasTrust(S, hero)) // a tamed monster and a mercenary have none
+                Row(sheet, "bonds", RowKind.Hero, UiText.Get("bonds/bonds"), UiText.Get("hero/page/trust", ("n", Bonds.TrustTier(S, hero))), () => new BondsPage(hero));
+            Row(sheet, "armor-sets", RowKind.Item, UiText.Get("hero/armor-sets"), Ui.Count(Equipment.WornSets(C, h).Count), () => new ArmorSetsPage(hero));
+            Row(sheet, "proficiencies", RowKind.Ability, UiText.Get("hero/proficiencies"), Ui.Count(Progression.KnownProficiencies(C, h).Count), () => new ProficienciesPage(hero));
+            Row(sheet, "lore", RowKind.Lore, UiText.Get("hero/lore"), "", () => new LorePage(hero));
+        }
 
-            Ui.Section(UiText.Get("hero/gear"), sheet);
-            void G(EquipmentSlot slot, string label, string id, int dur = -1, int repairs = 0, float mastery = 1f, string enchant = null)
-            {
-                var it = C.TryItem(id);
-                string name = it == null ? "—" : it.Name +
-                    (dur >= 0 && it.Durability > 0 ? $"  ({dur}/{Repair.EffectiveMax(it, repairs, mastery)})" : "");
-                // GG-T179: an enchanted armor piece names the passive it grants.
-                var passive = it != null ? ArmorEnchanting.PassiveOf(C, enchant) : null;
-                string tone = it != null ? Ui.RarityClass(it.Rarity) : "dim";
-                var field = Ui.Field(label, name, sheet, tone);
-                RowIcon.Prefix(field.Q<Label>(className: "kit-field__label"), HeroIcons.Slot(slot));
-                if (it != null && mastery > 1f) RowIcon.Prefix(field.Q<Label>("value"), "cur-masterwork");
-                if (passive != null)
-                {
-                    field.Q<Label>("value").style.flexGrow = 0f;
-                    var mark = Ui.TapTip(RowIcon.SetIcon("itemcat-enchanted", RowIcon.InlineClass), "enchanted"); // GG-T2792
-                    Ui.Margin(mark, left: Space.S16);
-                    field.Add(mark);
-                    Ui.Text(passive.Name, "kit-field__value " + tone, field);
-                }
-            }
-            foreach (var slot in Equipment.AllSlots)
-            {
-                h.Armor.TryGetValue(slot, out var piece);
-                G(slot, ItemUi.SlotName(slot), piece?.ItemId, piece?.Durability ?? -1, piece?.Repairs ?? 0, piece?.Mastery ?? 1f, piece?.Enchant);
-            }
-            // GG-T1826: a unit's description and lore live here and in the Bestiary, not in battle.
-            if (!string.IsNullOrEmpty(def.Description) || !string.IsNullOrEmpty(def.Lore))
-            {
-                Ui.Section(UiText.Get("hero/lore"), sheet);
-                if (!string.IsNullOrEmpty(def.Description)) GlossaryText.Create(def.Description, "kit-text", sheet).name = "status-description";
-                if (!string.IsNullOrEmpty(def.Lore) && def.Lore != def.Description) GlossaryText.Create(def.Lore, "kit-text dim", sheet).name = "status-lore";
-            }
-
-            // GG-T182: armor set progress — every set this hero wears a piece of, with each bonus tier lit once reached.
-            var setsBlock = Ui.El("col", sheet);
-            setsBlock.name = "status-armor-sets";
-            Ui.Section(UiText.Get("hero/armor-sets"), setsBlock);
-            var worn = Equipment.WornSets(C, h);
-            if (worn.Count == 0) Ui.Para(UiText.Get("hero/no-sets"), setsBlock, "dim");
-            foreach (var p in worn) ItemUi.SetLines(setsBlock, p, p.Worn);
-
-            var abilitiesBlock = Ui.El("col", sheet);
-            abilitiesBlock.name = "status-known-abilities";
-            var ownedAbilities = h.Known;
-            Ui.Section(UiText.Get("hero/known", ("n", ownedAbilities.Count)), abilitiesBlock);
-            if (ownedAbilities.Count == 0) Ui.Para(UiText.Get("hero/none-learned"), abilitiesBlock, "dim");
-            foreach (var id in ownedAbilities)
-            {
-                var a = C.TryAbility(id);
-                if (a == null) continue;
-                var row = Ui.MenuRow(a.Name, a.Kind == AbilityKind.Passive ? UiText.Get("abilities/passive") : a.Kind.ToString(), null, abilitiesBlock);
-                row.KindIcon(RowKind.Ability, Art.AbilityIcon(a));
-                InspectCard.Attach(row, b => InspectCard.Ability(b, a, wearer: C.TryClass(h.ClassId)), tap: true); // GG-T450: tap or hold to read it
-            }
-
-            var profBlock = Ui.El("col", sheet);
-            profBlock.name = "status-proficiencies";
-            Ui.Section(UiText.Get("hero/proficiencies"), profBlock);
-            var profs = Progression.KnownProficiencies(C, h);
-            if (profs.Count == 0) Ui.Para(UiText.Get("hero/no-profs"), profBlock, "dim");
-            foreach (var p in profs) Ui.Para(p, RowIcon.Line("chrome-cleared", profBlock), "good");
+        private static void Row(VisualElement list, string name, RowKind icon, string label, string value, Func<GameScreen> page)
+        {
+            var row = Ui.MenuRow(label, value, () => App.Router.Push(page()), list);
+            row.name = "status-open-" + name;
+            row.KindIcon(icon);
         }
     }
 }

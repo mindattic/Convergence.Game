@@ -12,8 +12,8 @@ namespace Convergence.App
     /// <summary>
     /// A Party tab card's build row: the hero's battle loadout (<see cref="HeroSave.Bar"/>, <see cref="Progression.MaxBarSlots"/> abilities, spells or item stacks) as icons at a legible size,
     /// GG-T1891: this replaced a strip of miniature boards whose labels and icons were far under the type and icon floors;
-    /// GG-T3634 dropped its Board button with the skill hexagon. The bar cells are read-only; the card around the row stays
-    /// tap-to-swap.
+    /// GG-T3634 dropped its Board button with the skill hexagon. The bar cells are read-only; the card around the row opens
+    /// the hero (GG-T3820).
     /// </summary>
     internal static class PartyBoards
     {

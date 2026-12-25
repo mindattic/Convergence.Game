@@ -10,8 +10,8 @@ using UnityEngine.UIElements;
 
 namespace Convergence.App
 {
-    /// <summary>The Hero screen's Party tab (§25.5, GG-T435): the active party first, then the reserve, then the party's
-    /// cohesion pairs (GG-T1970). Every hero is a card; tap to select it, tap again to swap it in or out.</summary>
+    /// <summary>The Party page (§25.5, GG-T435, GG-T3820): the active party first, then the reserve, then rows to the party's cohesion
+    /// pairs and the heroes still to find. A tap on a hero's card opens that hero's page; the card's button swaps it in or out.</summary>
     internal sealed class PartyTab : HeroTab
     {
         public override string Id => "party";
@@ -31,30 +31,17 @@ namespace Convergence.App
                 Ui.Section(UiText.Get("party/reserve"), list).name = "party-reserve";
                 foreach (var h in reserve) HeroCard(list, h, false);
             }
-            BondsUi.PairLines(C, S, list);
-            Unmet(list);
+            // GG-T3820: the pair lines and the rumours took the screen from the roster, so each is a page.
+            int pairs = BondsUi.Pairs(S).Count, unmet = HeroRumours.Unmet(C, S).Count;
+            if (pairs > 0) Row(list, "party-cohesion", RowKind.Hero, UiText.Get("bonds/cohesion"), pairs, () => new CohesionPage());
+            if (unmet > 0) Row(list, "party-rumours", RowKind.Codex, UiText.Get("rumour/section"), unmet, () => new RumoursPage());
         }
 
-        /// <summary>GG-T2715: how many rumours the tab lists; the Codex holds the rest.</summary>
-        private const int RumoursShown = 5;
-
-        /// <summary>GG-T2715: the heroes still to find: the nearest rumours, each a silhouette that opens its card, then a way to
-        /// the Codex, where every one of them is.</summary>
-        private void Unmet(VisualElement list)
+        private static void Row(VisualElement list, string name, RowKind icon, string label, int count, Func<GameScreen> page)
         {
-            var unmet = HeroRumours.Unmet(C, S);
-            if (unmet.Count == 0) return;
-            Ui.Section(UiText.Get("rumour/section"), list).name = "party-unmet";
-            foreach (var r in unmet.Take(RumoursShown))
-            {
-                var row = Ui.MenuRow(r.Line, "", () => HeroRumourCard.Open(r), list);
-                row.name = "unmet-" + r.ClassId;
-                HeroRumourCard.Silhouette(row.KindIcon(RowKind.Hero, r.ClassId));
-            }
-            if (unmet.Count <= RumoursShown) return;
-            var all = Ui.MenuRow(UiText.Get("rumour/all"), Ui.Count(unmet.Count), () => App.Router.Push(new CodexScreen(CodexKinds.Character)), list);
-            all.name = "unmet-all";
-            all.KindIcon(RowKind.Codex);
+            var row = Ui.MenuRow(label, Ui.Count(count), () => App.Router.Push(page()), list);
+            row.name = name;
+            row.KindIcon(icon);
         }
 
         /// <summary>Glossary terms already linked on this build of the tab (GG-T2417): each card links its first new term
@@ -68,7 +55,7 @@ namespace Convergence.App
             CosmeticLooks.DressEquippedFrame(card.Q(className: "thumb")); // GG-T1458
             var nameRow = Ui.El("row", col);
             HeroNameUi.Fit(Ui.Name(HeroNames.Short(C, S, h.ClassId), nameRow), h, row: true);
-            Ui.RoleBadge(Ui.RoleOf(h, C.Class(h.ClassId)), nameRow, acts: true); // the card toggles party membership (GG-T2789)
+            Ui.RoleBadge(Ui.RoleOf(h, C.Class(h.ClassId)), nameRow, acts: true); // the card opens the hero (GG-T2789)
             MercenaryCamp.Tag(S, h.ClassId, nameRow);
             var facts = Ui.El("row", col);
             facts.name = "party-facts";
@@ -81,15 +68,17 @@ namespace Convergence.App
             GlossaryText.Create(Glossary.LimitTerms(C.Class(h.ClassId).Card, linked), "kit-text dim", col);
             if (active) PartyBoards.Row(C, S, h, col); // GG-T1891: the bar, in place of the mini boards
             card.AddToClassList("card-tap");
-            Ui.Tappable(card, () => Done(Party.Toggle(C, S, h.ClassId)), "ui.confirm", confirmTap: true);
-            // GG-T3817: the hero's own page, the way to a reserve's gear and abilities. Its tap isn't the card's.
             string id = h.ClassId;
-            var open = RowIcon.IconButton(UiText.Get("common/open"), RowKind.Enter, () => App.Router.Push(new HeroPage(id)), "btn--small", card);
-            open.name = "party-open-" + id;
-            open.style.flexShrink = 0;
-            open.style.alignSelf = Align.Center;
-            Ui.Margin(open, left: Space.S24);
-            open.RegisterCallback<ClickEvent>(e => e.StopPropagation());
+            card.name = "party-hero-" + id;
+            Ui.Tappable(card, () => App.Router.PushOrReturn(new HeroPage(id)), "ui.select"); // GG-T3820: the way to a reserve's gear and abilities
+            // The swap's tap isn't the card's.
+            var swap = RowIcon.IconButton(UiText.Get(active ? "hero/page/swap-out" : "hero/page/swap-in"), RowKind.Sync,
+                () => { if (!App.Router.Busy) Done(Party.Toggle(C, S, id), cue: "ui.confirm"); }, "btn--small", card);
+            swap.name = "party-swap-" + id;
+            swap.style.flexShrink = 0;
+            swap.style.alignSelf = Align.Center;
+            Ui.Margin(swap, left: Space.S24);
+            swap.RegisterCallback<ClickEvent>(e => e.StopPropagation());
         }
     }
 }

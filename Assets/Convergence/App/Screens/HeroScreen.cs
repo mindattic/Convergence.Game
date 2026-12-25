@@ -69,7 +69,7 @@ namespace Convergence.App
         protected override string PageName => UiText.Get(
             page is EquipTab ? "hero/page/equipment" : page is AbilitiesTab ? "hero/page/abilities" : AllHeroes ? "hero/page/party" : "hero/page/status");
         protected override IEnumerable<Crumb> Above => AllHeroes ? new[] { RootCrumb } : new[] { RootCrumb, HeroCrumb };
-        /// <summary>The stage card and the Crucible open Party to change the team and come back, so Back from it always does.</summary>
+        /// <summary>The stage card, the Crucible and a hero's page open Party and come back, so Back from it always does.</summary>
         protected override bool BackGoesUp => !AllHeroes;
 
         internal void TabDone(Result r, bool persist, string cue) => Done(r, persist, cue);
