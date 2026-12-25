@@ -33,7 +33,8 @@ namespace Convergence.Core.Content
     /// Meeting (GG-T1756, §28.11) starts a hero's side story: played from a side-quest stop on the road of
     /// <see cref="DialogueTrigger.Region"/> (a region the hero's faction roams) while <see cref="DialogueTrigger.Id"/>,
     /// the hero class, is not owned; "$hero" is that hero. It offers (StartQuest) the first quest of a chain that ends in
-    /// RewardHero = the hero, and stays at the node until that quest is taken.</summary>
+    /// RewardHero = the hero, and stays at the node until that quest is taken. With no Id (GG-T3793) it is a road meeting:
+    /// no hero and no quest, offered by the region's first side-quest space until it has been played once.</summary>
     public enum DialogueTriggerKind { ThemeStart, StageCleared, Talk, Recruit, LevelReached, StageStart, Trust, Cohesion, Founding, Joined, Prologue, Meeting }
 
     public sealed class DialogueTrigger

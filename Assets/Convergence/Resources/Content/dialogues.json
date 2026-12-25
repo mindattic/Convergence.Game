@@ -7954,5 +7954,30 @@
       },
       { "Id": "i", "Speaker": "commander" }
     ]
+  },
+  {
+    "Id": "meet_hullpickers",
+    "Title": "Hullpickers",
+    "Trigger": { "Kind": "Meeting", "Region": "greenvalley" },
+    "Backdrop": "greenvalley",
+    "Speakers": [
+      { "Id": "commander", "Class": "$commander" },
+      { "Id": "knight", "Class": "knight" },
+      { "Id": "picker", "Class": "thief", "Name": "Hullpicker" }
+    ],
+    "Nodes": [
+      { "Id": "road", "Speaker": "picker", "Next": "offer" },
+      {
+        "Id": "offer", "Speaker": "knight",
+        "Choices": [
+          { "Next": "fight" },
+          { "Next": "trade", "Conditions": [ { "Type": "GoldAtLeast", "Amount": 30 } ], "Effects": [ { "Type": "GrantGold", "Amount": -30 }, { "Type": "GrantItem", "Id": "mat_ark_tin", "Amount": 8 } ] },
+          { "Next": "trick" }
+        ]
+      },
+      { "Id": "fight", "Speaker": "picker", "Effects": [ { "Type": "GrantItem", "Id": "mat_ark_tin", "Amount": 4 } ] },
+      { "Id": "trade", "Speaker": "picker" },
+      { "Id": "trick", "Speaker": "picker", "Effects": [ { "Type": "GrantGold", "Amount": 25 } ] }
+    ]
   }
 ]

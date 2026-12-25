@@ -96,6 +96,12 @@ namespace Convergence.Core.Content
                     break;
                 case DialogueTriggerKind.Meeting:
                     // GG-T1756: a hero's side story starts on the road of a campaign region their faction roams.
+                    // GG-T3793: with no Id it is a road meeting (the Hullpickers): any campaign region, played once.
+                    if (trigger.Id == null)
+                    {
+                        if (!db.Campaign.Themes.Exists(t => string.Equals(t?.Id, trigger.Region, StringComparison.OrdinalIgnoreCase))) p.Add($"{w}: unknown Meeting region '{trigger.Region}'");
+                        break;
+                    }
                     if (!IsHero(trigger.Id)) { p.Add($"{w}: Meeting needs a hero class Id, has '{trigger.Id}'"); break; }
                     if (!db.Campaign.Themes.Exists(t => string.Equals(t?.Id, trigger.Region, StringComparison.OrdinalIgnoreCase))) p.Add($"{w}: unknown Meeting region '{trigger.Region}'");
                     else if (!(db.FactionOf(trigger.Id)?.Regions?.Exists(r => string.Equals(r, trigger.Region, StringComparison.OrdinalIgnoreCase)) ?? false))
@@ -126,7 +132,7 @@ namespace Convergence.Core.Content
             }
             bool talkWithHero = (trigger.Kind == DialogueTriggerKind.Talk || trigger.Kind == DialogueTriggerKind.Recruit) && trigger.Id != null && !trigger.Id.StartsWith(NpcFlagPrefix)
                 || bondScene;
-            bool bindsHero = trigger.Kind == DialogueTriggerKind.Joined || trigger.Kind == DialogueTriggerKind.Meeting || IsGenericCohesion(d);
+            bool bindsHero = trigger.Kind == DialogueTriggerKind.Joined || trigger.Kind == DialogueTriggerKind.Meeting && trigger.Id != null || IsGenericCohesion(d);
             bool joinsHero = false;
             foreach (var e in d.AllEffects()) joinsHero |= e?.Type == DialogueEffectType.JoinHero;
 

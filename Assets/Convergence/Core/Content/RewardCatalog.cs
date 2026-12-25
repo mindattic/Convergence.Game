@@ -66,6 +66,9 @@ namespace Convergence.Core.Content
             }
             foreach (var t in db.Campaign.Themes)
             {
+                foreach (var id in t.RoadRelics)
+                    if (db.TryItem(id) == null) p.Add($"theme {t.Id}: unknown road relic '{id}'");
+                if (t.RoadGather != null && db.TryItem(t.RoadGather) == null) p.Add($"theme {t.Id}: unknown road gather item '{t.RoadGather}'");
                 if (t.MilestoneReward == null) continue;
                 if (db.TryItem(t.MilestoneReward) == null) p.Add($"theme {t.Id}: unknown milestone reward '{t.MilestoneReward}'");
                 if (t.Stages.Count == 0) p.Add($"theme {t.Id}: a milestone reward needs a stage to clear");

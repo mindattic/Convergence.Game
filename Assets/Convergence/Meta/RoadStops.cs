@@ -17,6 +17,8 @@ namespace Convergence.Meta
         public RoadDotKind Kind;
         public int Gold;
         public List<ItemCount> Items = new List<ItemCount>();
+        /// <summary>GG-T3793: the region relic among <see cref="Items"/> (<see cref="ThemeDef.RoadRelics"/>), or null.</summary>
+        public string Relic;
         /// <summary>XP each party hero got (a Grind dot).</summary>
         public int XpEach;
         /// <summary>(class id, level before, level after) for each hero the XP levelled up.</summary>
@@ -40,8 +42,10 @@ namespace Convergence.Meta
     /// GG-T2818: what each road dot (<see cref="RoadDot"/>) gives when the party steps onto it. Every roll is deterministic
     /// per dot (a hash of the region, the dot id and what is rolled), so reloading never rerolls.
     /// <list type="bullet">
-    /// <item>Treasure (once): gold and one item from one of the region's drop tables (its stages' foes').</item>
-    /// <item>Gather (repeatable): 1-2 of one of the region's crafting materials (<see cref="SettlementValidator.RegionMaterials"/>).</item>
+    /// <item>Treasure (once): gold and one item from one of the region's drop tables (its stages' foes'), plus the next of
+    /// the region's relics still unfound (GG-T3793).</item>
+    /// <item>Gather (repeatable): 1-2 of one of the region's crafting materials (<see cref="SettlementValidator.RegionMaterials"/>),
+    /// plus 1 of its <see cref="ThemeDef.RoadGather"/> (GG-T3793: ark-tin on the Tithe Moors).</item>
     /// <item>Grind (repeatable): <see cref="GrindXp"/> XP to each party hero.</item>
     /// <item>SideQuest (once): offers a side-story meeting or an unmet request of the region; none on offer = Empty, and
     /// the dot can offer one on a later visit.</item>
@@ -103,6 +107,7 @@ namespace Convergence.Meta
                     if (!firstPayout) { p.Taken = true; return p; }
                     p.Kind = RoadDotKind.Treasure;
                     Treasure(c, region, dot, p);
+                    Relic(c, region, st, p);
                     s.Gold += p.Gold;
                     BalanceLog.GoldEarned(c, s, p.Gold, "road", dot.Id, region.Id);
                     foreach (var it in p.Items) s.AddItem(it.Item, it.Count);
@@ -232,6 +237,19 @@ namespace Convergence.Meta
             p.Items.Add(new ItemCount { Item = de.Item, Count = min + Pick(region.Id, dot.Id, "count", max - min + 1) });
         }
 
+        /// <summary>GG-T3793: the first of the region's relics this road hasn't turned up yet (kept in <see cref="RoadSave.Paid"/>,
+        /// so selling one never brings it back).</summary>
+        private static void Relic(ContentDb c, ThemeDef region, RoadSave st, RoadPayout p)
+        {
+            foreach (var id in region.RoadRelics)
+            {
+                if (id == null || !c.Items.ContainsKey(id) || !st.Paid.Add("relic:" + id)) continue;
+                p.Relic = id;
+                p.Items.Add(new ItemCount { Item = id, Count = 1 });
+                return;
+            }
+        }
+
         /// <summary>One of the region's materials; <paramref name="harvest"/> (the step it last paid) varies each regrowth.</summary>
         private static bool Gather(ContentDb c, SaveData s, ThemeDef region, RoadDot dot, int harvest, RoadPayout p)
         {
@@ -242,6 +260,11 @@ namespace Convergence.Meta
             int n = GatherMin + Pick(region.Id, dot.Id, salt + "n", GatherMax - GatherMin + 1);
             s.AddItem(item, n);
             p.Items.Add(new ItemCount { Item = item, Count = n });
+            if (region.RoadGather != null && c.Items.ContainsKey(region.RoadGather))
+            {
+                s.AddItem(region.RoadGather, 1);
+                p.Items.Add(new ItemCount { Item = region.RoadGather, Count = 1 });
+            }
             return true;
         }
 
@@ -282,6 +305,8 @@ namespace Convergence.Meta
         private static bool Offer(ContentDb c, SaveData s, ThemeDef region, RoadDot dot, RoadPayout p)
         {
             var meetings = SideStories.Meetings(c, s, region.Id);
+            // GG-T3793: a road meeting (no hero: the Hullpickers) is what the first side-quest space offers
+            if (meetings.FirstOrDefault(m => m.Trigger.Id == null) is DialogueDef road) { p.Meeting = road; return true; }
             var stages = new HashSet<string>(region.Entries.Where(e => e?.Kind == EntryKind.Stage && e.Id != null).Select(e => e.Id),
                 StringComparer.OrdinalIgnoreCase);
             var requests = c.Requests.Where(r => r?.Id != null && r.Entry != null && stages.Contains(r.Entry)

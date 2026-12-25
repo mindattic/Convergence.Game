@@ -24385,6 +24385,21 @@
         "short": "Aura Dust gathered fine and not yet shaped: the raw stuff every spell is made from."
       }
     },
+    "item:mat_ark_tin": {
+      "key": "item:mat_ark_tin",
+      "id": "description-item-mat-ark-tin",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:33e22e71358708f6c63621e33d3279e5dbaae76ba3900d74e4bf1319e4ec8349",
+      "about": [
+        "item-mat-ark-tin"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Soft grey metal off a fallen Ark, raked out of the moor. Salvage towns sell it by weight."
+      }
+    },
     "item:mat_bandit_trophy": {
       "key": "item:mat_bandit_trophy",
       "id": "description-item-mat-bandit-trophy",
@@ -25433,6 +25448,66 @@
       "speakers": [],
       "payload": {
         "short": "Thick white fur, still cold to the touch."
+      }
+    },
+    "item:relic_boarding_tag": {
+      "key": "item:relic_boarding_tag",
+      "id": "description-item-relic-boarding-tag",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5f469cff54698a5dc724ac1ecd6f7281a1a9a9421c201086bc55fca62f1df9be",
+      "about": [
+        "item-relic-boarding-tag"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A child's boarding tag on a loop of string, the name rubbed soft by a thumb."
+      }
+    },
+    "item:relic_log_page": {
+      "key": "item:relic_log_page",
+      "id": "description-item-relic-log-page",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a616b18160bf3bdffb1e561485f20a9142d568297bb85c679763d78d06526634",
+      "about": [
+        "item-relic-log-page"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A captain's log page: 'Third watch. The children are asleep. I told them we are nearly high enough.'"
+      }
+    },
+    "item:relic_ration_tin": {
+      "key": "item:relic_ration_tin",
+      "id": "description-item-relic-ration-tin",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:409ce8862e7e72d42fa975eaff7cbda106b71496d6a8269ad73490a39d345a2f",
+      "about": [
+        "item-relic-ration-tin"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A sealed ration tin. The label still promises a hot meal on arrival."
+      }
+    },
+    "item:relic_ships_cat": {
+      "key": "item:relic_ships_cat",
+      "id": "description-item-relic-ships-cat",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e0999cc6d96204766bac4cb5b3ff25d51d21adec4ec7e9b8e6f24174a384532e",
+      "about": [
+        "item-relic-ships-cat"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A clockwork ship's cat, dented at one ear. Hold it and it still purrs."
       }
     },
     "item:remedy": {

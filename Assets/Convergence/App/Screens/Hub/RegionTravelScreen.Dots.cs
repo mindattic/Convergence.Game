@@ -637,7 +637,11 @@ namespace Convergence.App
                 foreach (var id in Progression.UnlockedBetween(C, C.TryClass(hero), from, to)) parts.Add(UiText.Get("levelup/unlocked", ("name", C.TryAbility(id).Name))); // GG-T3724
             }
             if (p.Request != null) parts.Add(UiText.Get("travel/asks-help"));
-            return parts.Count == 0 ? null : UiText.Get("travel/found", ("list", string.Join(", ", parts)));
+            if (parts.Count == 0) return null;
+            string found = UiText.Get("travel/found", ("list", string.Join(", ", parts)));
+            // GG-T3793: a relic says its one line under the haul
+            return p.Relic != null && C.Items.TryGetValue(p.Relic, out var relic) && !string.IsNullOrEmpty(relic.Description)
+                ? found + "\n" + relic.Description : found;
         }
     }
 }

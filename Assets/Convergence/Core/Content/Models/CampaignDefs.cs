@@ -97,6 +97,11 @@ namespace Convergence.Core.Content
         public string MilestoneReward;
         /// <summary>GG-T677/GG-T1811: the theme's first full clear also pays <c>AbilityCurrencyRewards.MilestoneShards</c> Mana Shards.</summary>
         public bool MilestoneShards;
+        /// <summary>GG-T3793: relics the region's road Treasure spaces turn up, one per space opened, in this order, each
+        /// once per save. Empty = none.</summary>
+        public List<string> RoadRelics = new List<string>();
+        /// <summary>GG-T3793: a material every one of the region's Gather spaces yields 1 of, beside its own find. Null = none.</summary>
+        public string RoadGather;
         /// <summary>GG-T677: a Halcyon ruin. Each of its stages holds one find, made on a victory with this chance (0 = none)
         /// until found; every stage's find is collected at most once. It pays <c>AbilityCurrencyRewards.HalcyonFindDust</c> Mana Dust
         /// (GG-T1811).</summary>

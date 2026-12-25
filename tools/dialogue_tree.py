@@ -16,7 +16,7 @@ The format (indentation is two spaces; '#' starts a comment line):
 
     dialogue talk_quiz_knight
     title: Advice
-    trigger: Talk knight                 Kind [Id] [Other] [level=N]
+    trigger: Talk knight                 Kind [Id] [Other] [region=R] [level=N]
     when: QuestAvailable q_bridge         a dialogue condition (one per line)
     once                                  Talk only: play once
     backdrop: desert
@@ -63,7 +63,7 @@ DRAFTS = os.path.join("Data", "Prose", "drafts", "dialogue")
 
 # ContentModels.cs: DialogueTriggerKind, DialogueConditionType, DialogueEffectType.
 TRIGGERS = {"ThemeStart", "StageCleared", "Talk", "Recruit", "LevelReached", "StageStart",
-            "Trust", "Cohesion", "Founding", "Joined", "Prologue"}
+            "Trust", "Cohesion", "Founding", "Joined", "Prologue", "Meeting"}
 # ContentModels.cs: DialogueDef.PrologueSteps, PrologueDrills (GG-T2066).
 PROLOGUE_STEPS = {"Wake", "Drill", "Crawl", "Travel", "Tithe", "Bridge", "Clang", "Camp", "Rematch", "Glint", "Waystone", "Wakes"}
 CONDITIONS = {"FlagSet", "FlagNotSet", "HasItem", "GoldAtLeast", "PartyHas", "RosterHas", "RosterLacks", "NpcJoined",
@@ -141,6 +141,8 @@ def parse(text: str, path: str = "<tree>") -> dict:
                 for x in w[1:]:
                     if x.startswith("level="):
                         d["Trigger"]["Level"] = int(x[6:])
+                    elif x.startswith("region="):
+                        d["Trigger"]["Region"] = x[7:]
                     else:
                         names.append(x)
                 if len(names) > 2:
@@ -215,7 +217,7 @@ def clean(d: dict) -> dict:
     def op(o, order=("Type", "Id", "Else", "Other", "Amount", "Role")):
         return {k: o[k] for k in order if o.get(k) not in (None, "")}
 
-    out = {"Id": d["Id"], "Title": d.get("Title") or d["Id"], "Trigger": op(d["Trigger"], ("Kind", "Id", "Other", "Level"))}
+    out = {"Id": d["Id"], "Title": d.get("Title") or d["Id"], "Trigger": op(d["Trigger"], ("Kind", "Id", "Region", "Other", "Level"))}
     if d.get("Conditions"):
         out["Conditions"] = [op(c) for c in d["Conditions"]]
     for k in ("Once", "Backdrop", "HasCrawl"):
@@ -590,6 +592,7 @@ def decompile(d: dict, texts: dict) -> str:
     t = d.get("Trigger") or {}
     out = [f"dialogue {d['Id']}", f"title: {d.get('Title') or d['Id']}",
            "trigger: " + " ".join([t.get("Kind", "")] + [t[k] for k in ("Id", "Other") if t.get(k)]
+                                  + ([f"region={t['Region']}"] if t.get("Region") else [])
                                   + ([f"level={t['Level']}"] if t.get("Level") else []))]
     out += [f"when: {_op_text(c)}" for c in d.get("Conditions") or []]
     if d.get("Once"):

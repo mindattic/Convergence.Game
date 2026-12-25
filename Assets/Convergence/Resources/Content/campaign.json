@@ -80,6 +80,8 @@
       "MilestoneReward": "tome_regenerate",
       "MilestoneShards": true,
       "Name": "The Tithe Moors",
+      "RoadRelics": ["relic_ration_tin", "relic_log_page", "relic_boarding_tag", "relic_ships_cat"],
+      "RoadGather": "mat_ark_tin",
       "Backgrounds": "tithe-moors",
       "Entries": [
         { "Kind": "Crawl", "Id": "region/greenvalley" },

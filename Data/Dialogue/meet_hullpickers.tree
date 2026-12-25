@@ -1,0 +1,31 @@
+dialogue meet_hullpickers
+title: Hullpickers
+trigger: Meeting region=greenvalley
+backdrop: greenvalley
+speaker commander $commander
+speaker knight knight
+speaker picker thief name=Hullpicker
+
+node road picker
+  Hold up. We walked two days for that berth, and someone's been in it ahead of us. Looks like you.
+  -> offer
+
+node offer knight
+  Two of them, and a sledge of Ark metal. They're eyeing our packs. How do we play it?
+  * Run them off. -> fight
+  * Trade: 30 G for a bundle of ark-tin. -> trade
+    if: GoldAtLeast 30
+    do: GrantGold -30
+    do: GrantItem mat_ark_tin 8
+  * Tell them the bog took the second hold. -> trick
+
+node fight picker
+  All right, all right! Three of you, two of us. Keep your steel where it is. Take the tin that fell off.
+  do: GrantItem mat_ark_tin 4
+
+node trade picker
+  Fair weight, fair coin. You didn't see us, we didn't see you, and nobody tells the Collector.
+
+node trick picker
+  A second hold? Under the bog? Drop the sledge strap, we'll travel light. Keep the loose coin, for the tip!
+  do: GrantGold 25

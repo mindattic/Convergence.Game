@@ -8262,6 +8262,71 @@
         ]
       }
     },
+    "dialogue:meet_hullpickers": {
+      "key": "dialogue:meet_hullpickers",
+      "id": "conversation-meet-hullpickers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:63fbadccf8171bb4424a02be6f14469de19d5424102c5ebfcb0b327900708514",
+      "about": [
+        "class-knight",
+        "class-thief"
+      ],
+      "speakers": [
+        "class-thief",
+        "class-knight"
+      ],
+      "payload": {
+        "title": "Hullpickers",
+        "start": "road",
+        "nodes": [
+          {
+            "id": "road",
+            "speaker": "class-thief",
+            "line": "Hold up. We walked two days for that berth, and someone's been in it ahead of us. Looks like you.",
+            "next": "offer"
+          },
+          {
+            "id": "offer",
+            "speaker": "class-knight",
+            "line": "Two of them, and a sledge of Ark metal. They're eyeing our packs. How do we play it?",
+            "choices": [
+              {
+                "text": "Run them off.",
+                "next": "fight"
+              },
+              {
+                "text": "Trade: 30 G for a bundle of ark-tin.",
+                "next": "trade",
+                "tags": [
+                  "conditional"
+                ]
+              },
+              {
+                "text": "Tell them the bog took the second hold.",
+                "next": "trick"
+              }
+            ]
+          },
+          {
+            "id": "fight",
+            "speaker": "class-thief",
+            "line": "All right, all right! Three of you, two of us. Keep your steel where it is. Take the tin that fell off."
+          },
+          {
+            "id": "trade",
+            "speaker": "class-thief",
+            "line": "Fair weight, fair coin. You didn't see us, we didn't see you, and nobody tells the Collector."
+          },
+          {
+            "id": "trick",
+            "speaker": "class-thief",
+            "line": "A second hold? Under the bog? Drop the sledge strap, we'll travel light. Keep the loose coin, for the tip!"
+          }
+        ]
+      }
+    },
     "dialogue:morrowsshadow_party_talk": {
       "key": "dialogue:morrowsshadow_party_talk",
       "id": "conversation-morrowsshadow-party-talk",

@@ -24,7 +24,12 @@ namespace Convergence.Meta
                 var t = d?.Trigger;
                 if (t == null || t.Kind != DialogueTriggerKind.Meeting || !IdMatch.Same(t.Region, regionId)) continue;
                 string hero = t.Id;
-                if (hero == null || s.Hero(hero) != null || Permadeath.IsLost(s, hero)) continue;
+                if (hero == null) // GG-T3793: a road meeting, no hero to win: offered until it has been played
+                {
+                    if (!s.SeenDialogues.Contains(d.Id) && DialogueRunner.All(c, s, d.Conditions) && DialogueRunner.CanBind(s, d)) list.Add(d);
+                    continue;
+                }
+                if (s.Hero(hero) != null || Permadeath.IsLost(s, hero)) continue;
                 if (!DialogueRunner.All(c, s, d.Conditions, id => id == "$hero" ? hero : id) || !DialogueRunner.CanBind(s, d)) continue;
                 if (!d.AllEffects().Any(e => e?.Type == DialogueEffectType.StartQuest && Quests.Available(c, s, e.Id))) continue;
                 list.Add(d);
