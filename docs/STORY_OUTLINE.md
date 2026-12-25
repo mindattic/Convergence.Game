@@ -110,7 +110,7 @@ by role.
   keeps the only gate east through the hill holds and opens it for no one.
 - **Beats** (the scripted slice, [STORY_SLICE.md](STORY_SLICE.md), played as Tithe Moors road stops): Tithe is an
   Ark-salvage town on the Ladders, the scorch-arcs where Arks fell back; the Merchant buys and sells what the
-  salvagers pull out, and the Hullpickers are the rival crew. The Merchant has paid three moorfolk (the Knight, the
+  salvagers pull out, and the Hullpickers are the rival crew (the hooks, below). The Merchant has paid three moorfolk (the Knight, the
   Barbarian, the Cleric) to crack a vault in a struck-out Ark berth. Slimes come in after the leaking Aura; a tank
   cracks, a sleeper wakes, and the party's dead orbs light. The Merchant has found the Commander and decides to keep
   them. The Captain's Tithe Collector holds a Red Mage at the toll bridge; the party loses, camps, learns Sunder and
@@ -120,6 +120,20 @@ by role.
   and is beaten at The Tithe Moors III. Then the hill holds: the Free Holds walled up in a succession quarrel, the Captain's last bargain
   with them at the Free Holds, and the Holdwright at the Inner Wall. The pull the sleeper feels east is never named.
   The free product, Convergence: Prologue, is a separate story set the year before (GDD chapter 9).
+- **The fallen-Ark hooks** (GG-T3791, from GG-T2856's seven ideas). All seven are kept, each cut to one small touch, so
+  the first stretch sells the mystery without adding a lesson. The blocking cards are already near their budget
+  ([STORY_SLICE.md](STORY_SLICE.md)), so a hook goes into a scene that exists or into optional road content. Step
+  numbers are chapter 9's opening-prologue table. Words are Prose drafts (GG-T3792); road content is GG-T3793.
+
+  | Idea | Choice | Where it lands | Why |
+  |---|---|---|---|
+  | 1. Salvage-town stakes | Tithe lives on Ark metal, and a family there is short for this year's tithe. The tithe stays colour, as canon has it: it is **not** paid in salvage. | `crawl:region/greenvalley`, `prologue_tithe` (step 6); ark-tin from moor gather spots | A family short is a stake anyone reads at once. A salvage levy would contradict the colour and the Still (GDD chapter 9). |
+  | 2. The Ladders | Folklore before explanation: "nothing climbs the Ladders twice". | `prologue_road` (step 5), `crawl:region/greenvalley` | Shows the failed flight while the reason stays ch02's. |
+  | 3. Struck-out berth manifest | A boarding manifest in the vault: one name struck out and re-stamped VAULT. The Commander: "I had a seat." | `prologue_vault_door` (step 4); paid off in ch02 | The cheapest, sharpest personal hook. It does not say what the seat was on, when or why. |
+  | 4. Hullpickers | The rival salvage crew, too late for the berth: one optional meeting to fight, trade with or trick them. | a Tithe Moors road spot | A face for the salvage economy without delaying the scripted slice. |
+  | 5. Ark relics and ark-tin | A ration tin, a captain's log page, a child's boarding tag, a clockwork ship's cat that still purrs; one line each. | road treasure finds; gather spots | Rewards wandering and costs no blocking card. No line dates the flight or gives its cause. |
+  | 6. The pull | One touch only: a coin the Merchant drops rolls uphill toward the Somnolith. Nobody names it. | `prologue_glint` (step 10) | Once is uncanny; repeated it is a gimmick, and camp and road talk stay about ordinary life. |
+  | 7. Every grounded Ark lights | Far off, one by one, and something answers. No one says what. | `prologue_stone_wakes` (step 12) and the demo's last card, `crawl:story/cdos-demo/last-card` | The same picture ends the free story and the first engine wake, so a demo player knows it on sight. The free product is The Last Year ([DEMO.md](DEMO.md)), so Tithe Day is not the demo's stop. |
 - **Revelation:** none yet, only the questions: why does Halcyon's tech wake for this stranger, and why does the stranger
   already know where the next engine is?
 - **Who carries it:** the Merchant, who asks the Commander "how many more?" at the woken stone and starts the tally;
@@ -162,6 +176,7 @@ by role.
   for the Commander, the first door the crew could not force. Deeper in, the water rises over the drowned Arks and
   towns older than them.
 - **Revelation:** Halcyon's Arks were thrown inland the night Halcyon fell. Halcyon tried to run.
+- **Payoff:** the manifest from the vault (§3, Prologue hooks) explains the Commander's struck-out seat.
 - **Who carries it:** the Enchantress (joins at The Arkgrave I), taught from Halcyon scraps, reads the Ark's manifest.
 - **The Commander:** remembers boarding orders, and that they were not on a ship: they were ordered to the vault instead.
   The opened door is noticed: from here the Choir hunts the Commander, not only the caravan.
@@ -238,6 +253,10 @@ by role.
 | Chapter | 7 | `crawl:chapter/<id>` | after the first victory on a region's last stage (§2), on the way back to Camp; each names the region ahead and says nothing the advisors say |
 | Region entry | 8 | `crawl:region/<themeId>` (engine GG-T1478) | once, when a region first unlocks: on the way back to Camp after the first victory on the previous region's last stage (the Tithe Moors' with the prologue) |
 | Ending | 1 | `crawl:ending` | after the first victory on The Choir's Cathedral III: the Convergence, then the credits |
+
+The Prologue's hooks add no crawl (§3). `crawl:region/greenvalley` carries the salvage stakes and the Ladders, and the
+opening pages stay as they are. The Ark lights at the engine wake are the scene `prologue_stone_wakes`, not a crawl; the
+demo's version is in its own last card (`crawl:story/cdos-demo/last-card`, [DEMO.md](DEMO.md)).
 
 A region-entry crawl is short: where the crew are, who lives there, why it is dangerous, and that an engine sleeps
 somewhere ahead (`07-regions.md`). Every region's crawl shares its stop:

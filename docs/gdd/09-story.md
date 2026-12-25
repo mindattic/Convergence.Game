@@ -295,15 +295,20 @@ It plays in this order. The battle detail is in [chapter 2](02-core-loop.md) and
 | 1 | The vault | A heartbeat, frost on glass, voices. The Merchant's dead family lantern lights in the Commander's hand. | `prologue_wake` |
 | 2 | The vault | Slimes come after the leaking Aura. The three Moorfolk's dead orbs light. | `prologue_vault_barks`, battle `prologue-vault` |
 | 3 | Crawl | The five pages of the opening crawl, "Tithe Day". | `crawl:opening/1` to `/5` |
-| 4 | The vault door | "Whatever you are, our orbs work near you. Come with us." | `prologue_vault_door` |
-| 5 | The road | Wolves in the heather. | `prologue_road`, `prologue-ambush` |
-| 6 | Tithe | Grey paint where colour was. The Collector holds a Red Mage who would not pay. The Merchant gives her last Healing Potion, which goes on the first free slot. | `prologue_tithe` |
+| 4 | The vault door | A boarding manifest, one name struck out and re-stamped VAULT. The Commander: "I had a seat." **(build list)** "Whatever you are, our orbs work near you. Come with us." | `prologue_vault_door` |
+| 5 | The road | Wolves in the heather. The Ladders overhead: "nothing climbs the Ladders twice." **(build list)** | `prologue_road`, `prologue-ambush` |
+| 6 | Tithe | Grey paint where colour was. A salvage family is short for this year's tithe. **(build list)** The Collector holds a Red Mage who would not pay. The Merchant gives her last Healing Potion, which goes on the first free slot. | `prologue_tithe` |
 | 7 | Toll bridge | His men fall, but every blow rings off his plate. The party falls back. | `prologue_bridge`, `prologue_bridge_barks` |
 | 8 | Camp at the ford | The Barbarian decides to go through the plate and learns Sunder, joining first if not in the party. | `prologue_camp` |
 | 9 | Rematch | The plate shatters. The Red Mage is freed and joins. The chest holds a Tome of Bolt; the white wagon is theirs. | `prologue-bridge-b`, then `prologue_rematch` |
-| 10 | The road | Only the Commander sees a glint on a bare hilltop. | `prologue_glint` |
+| 10 | The road | A dropped coin rolls uphill toward the Somnolith, and nobody names it. **(build list)** Only the Commander sees a glint on a bare hilltop. | `prologue_glint` |
 | 11 | The Sleeping Stone | The hill unfolds into a Ward-Engine that only Lightning hurts. | `prologue_waystone`, `prologue-ward` |
-| 12 | The stone wakes | The engine and the first waystone wake, and the Somnolith eases a hair. The Merchant asks how many more. The Commander does not say. | `prologue_stone_wakes` |
+| 12 | The stone wakes | The engine and the first waystone wake, and the Somnolith eases a hair. Far off, every grounded Ark lights, one by one, and something answers. **(build list)** The Merchant asks how many more. The Commander does not say. | `prologue_stone_wakes` |
+
+**The fallen Arks** are up front from here: Tithe is an Ark-salvage town, the Hullpickers are its rival crew (one
+optional road meeting), and road finds are Ark relics and ark-tin **(build list)**. The tithe itself stays colour, never
+salvage. No scene or find here says when or why the Arks flew: that is the Arkgrave's revelation. What was chosen and
+why: [STORY_OUTLINE.md](../STORY_OUTLINE.md), Prologue.
 
 The scenes speak as the three Moorfolk whoever the player fields: they are the Merchant's hands, there from the vault on.
 
@@ -352,6 +357,8 @@ the Pass holds the engine.
 **Revelation (the Enchantress):** the manifest says the Arks sailed the night the city fell. Halcyon tried to run.
 **Commander:** remembers boarding orders, and that they were sent to the vault instead. An Ark door opens for them, and
 from here the Choir hunts the Commander, not only the caravan.
+
+The manifest from the vault pays off here: it says what the Commander's struck-out seat was **(build list)**.
 
 Beats: the Enchantress joins after I and reads the manifest before II; wreck fittings open the caravan's wagons after II; the Swamp Mistress claims a
 hull and trades places with her coven; the Drowner holds the engine.
@@ -455,7 +462,8 @@ stage from its own preset party; nothing carries between them. The viewpoint cha
 
 The save flag `story:ending` stops it replaying; New Game+ clears it. Every stage stays open for replay.
 
-**The Prologue ends** on one card, "Stoneset": "Far to the west, on the moors, something old opened its eyes." Then the
+**The Prologue ends** on one card, "Stoneset": "Far to the west, on the moors, something old opened its eyes." Then,
+across the land, the grounded Arks light one by one and something answers **(build list)**. Then the
 buy page (`crawl:story/cdos-demo/buy`): the waking is where the full game begins. Finishing records the **Pioneer Pack**,
 which the full game grants once with a thank-you card (`crawl:story/cdos/pioneer`). Only that flag crosses over.
 

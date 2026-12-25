@@ -89,8 +89,14 @@ Between segments a card (`crawl:story/cdos-demo/<chapter id>`) jumps time and pl
 **Lambing Fair** (moors), **Reaping** (Reddenwood), **first snow on the passes** (Lantern Road), **the solstice moot**
 (Arkgrave), **Hearthnight** (Ember Reach), **Stoneset, the last night of the year** (Halcyon). The last card
 (`last-card`) reads *"Far to the west, on the moors, something old opened its eyes."* and goes to the buy page. *Why:*
-the calendar is canon and shows the world has a life beyond the Somnolith; the year's end is the waking, so the demo's
-last line is the full game's first scene without naming it.
+the calendar is canon and shows the world has a life beyond the Somnolith; the year's end is the waking, so that line is
+the full game's first scene without naming it.
+
+**The cliffhanger** (GG-T3791, not yet written: GG-T3792): after that line, across the land, the grounded Arks light one
+by one and something answers. The card does not date the lights, name their cause or say what answers, so section 2
+holds. The full game shows the same sight when the first engine wakes
+([09-story.md](gdd/09-story.md#the-opening-prologue)). *Why:* it ends the free story on an open question, and a demo
+player knows the sight when it comes.
 
 ## 4. Flow and rules
 
