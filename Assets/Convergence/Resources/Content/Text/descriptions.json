@@ -31235,6 +31235,20 @@
         "context": "Battle callout over a unit (Runner)"
       }
     },
+    "ui:announce/push-pincer": {
+      "key": "ui:announce/push-pincer",
+      "id": "description-ui-announce-push-pincer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a96f354bd0697c23ace393f9a97ae13a5c940a8c051a523e2e19027584f67584",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Caught between!",
+        "context": "Battle callout over a unit: a push, pull or swap just dropped this foe between two heroes, and a chained Pincer Attack follows (Combat, GG-T3388)"
+      }
+    },
     "ui:announce/rampage": {
       "key": "ui:announce/rampage",
       "id": "description-ui-announce-rampage",

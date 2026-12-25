@@ -38,7 +38,7 @@ namespace Convergence.Core.Battle
         /// while a pincer chain is still resolving.</summary>
         private void ResolvePlatePushes()
         {
-            if (platePushes.Count == 0 || pincerDepth > 0) return;
+            if (pincerDepth > 0) return;
             var due = platePushes.ToArray();
             platePushes.Clear();
             foreach (var (foe, away, byId) in due)
@@ -46,6 +46,7 @@ namespace Convergence.Core.Battle
                 if (S.IsOver) return;
                 PlatePush(foe, away, S.UnitById(byId));
             }
+            ResolvePushPincers(); // GG-T3388: the attack and its shoves are over: does any foe it moved now stand flanked?
         }
 
         private void PlatePush(Unit t, Coord away, Unit by)
@@ -74,6 +75,7 @@ namespace Convergence.Core.Battle
             Emit(new DisplacedEvent { UnitId = other.Id, From = to, To = from, ByUnitId = by?.Id ?? t.Id });
             Callout("knocked-back", t.Id);
             NoteShove(by, t);
+            NotePush(by, t); NotePush(by, other); // GG-T3388
             NoteShove(by, other); // GG-T571: a region danger that kills either now is a HazardKill
             TriggerTrap(t);
             if (other.Alive) TriggerTrap(other);

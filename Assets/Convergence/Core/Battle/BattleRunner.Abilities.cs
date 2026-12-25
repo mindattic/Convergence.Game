@@ -202,10 +202,18 @@ namespace Convergence.Core.Battle
 
         private void ResolveAbilityBody(Unit caster, AbilityDef a, Coord anchor, Unit pickedUnit)
         {
-            if (ResolveTileReactions(caster, a, anchor)) return; // GG-T371: a hero's tool or element on the traps it covers
-            if (a.Vanishes) { ResolveVanish(caster, a); return; } // GG-T861: its smoke goes down first, then it vanishes
-            ResolveAbilityEffects(caster, a, anchor, pickedUnit);
-            RegionAbility(caster, a, anchor); // GG-T359: its region rule effects, once it has resolved
+            abilityDepth++; // GG-T3388: the pincers its forced moves close wait until all of it has resolved
+            try
+            {
+                if (ResolveTileReactions(caster, a, anchor)) { } // GG-T371: a hero's tool or element on the traps it covers
+                else if (a.Vanishes) ResolveVanish(caster, a); // GG-T861: its smoke goes down first, then it vanishes
+                else
+                {
+                    ResolveAbilityEffects(caster, a, anchor, pickedUnit);
+                    RegionAbility(caster, a, anchor); // GG-T359: its region rule effects, once it has resolved
+                }
+            }
+            finally { abilityDepth--; }
             ResolvePlatePushes(); // GG-T3245
         }
 
@@ -336,7 +344,7 @@ namespace Convergence.Core.Battle
                 // GG-T865: a ranged swap (Shadow Swap) is a blink: once both have landed, the party's pincers are scanned
                 // as after a Teleport, so a foe dropped into a pincer line is caught at once.
                 if (a.SwapsPlaces && t.Alive && t != caster && caster.Alive && SwapPlaces(caster, t)
-                    && a.MaxRange > 0 && caster.Alive && caster.IsHero && !S.IsOver) ResolvePincers(Team.Hero, caster);
+                    && a.MaxRange > 0 && caster.Alive && caster.IsHero && !S.IsOver) ResolvePincers(Team.Hero, caster, pushed: new List<Unit> { t }, boardWide: true);
             }
             foreach (var t in targets)
             {
@@ -644,6 +652,7 @@ namespace Convergence.Core.Battle
             Emit(new DisplacedEvent { UnitId = t.Id, From = b, To = a, ByUnitId = caster.Id });
             if (t.Team != caster.Team && !t.IsNeutral) Callout("swap", caster.Id); // GG-T865
             if (t.Team != caster.Team) NoteShove(caster, t); // GG-T865: a region danger that kills it now is a HazardKill
+            NotePush(caster, t); // GG-T3388
             TriggerTrap(caster); // heroes spring traps; anyone runs the EnterTile hooks (GG-T368)
             if (t.Alive) TriggerTrap(t);
             return true;

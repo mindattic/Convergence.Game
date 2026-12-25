@@ -649,7 +649,7 @@ namespace Convergence.Core.Content
             "announce/wont-budge", "announce/nobody-to-revive", "announce/no-mana-to-take", "announce/nothing-to-echo",
             "announce/no-room", "announce/swap", "announce/not-on-the-line", "announce/already-last",
             "announce/dodged", "announce/choir-answers", "announce/choir-swells", "announce/crash", "announce/slam",
-            "announce/amplified", "announce/into-the-pit", "announce/braced",
+            "announce/amplified", "announce/into-the-pit", "announce/braced", "announce/push-pincer",
             "announce/clutch", "announce/immune", "announce/jammed", "announce/knocked-aside", "announce/rampage",
             "announce/no-link", "announce/nothing-metal", "announce/guarded", "announce/power-amplifier",
             "announce/warded", "announce/floating", "announce/cleared-away", "announce/laid-to-rest", "note/armored",

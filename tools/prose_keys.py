@@ -2686,6 +2686,7 @@ UI_LINES = (
     "announce/amplified",
     "announce/into-the-pit",
     "announce/braced",
+    "announce/push-pincer",
     "announce/clutch",
     "announce/immune",
     "announce/jammed",

@@ -170,6 +170,8 @@ namespace Convergence.Core.Battle
         /// <summary>§25.20 (GG-T1308): the two attackers' cohesion tier (<see cref="BattleSetup.Cohesion"/>); 0 = not bonded
         /// or not a hero pincer. Each tier adds <see cref="BattleConfig.PincerDamagePerCohesionTier"/> to both ends' blows.</summary>
         public int BondTier;
+        /// <summary>GG-T3388: a push, pull or swap dropped a foe into it (<see cref="PushPincer"/>); its chain starts at the push.</summary>
+        public bool ByPush;
         /// <summary>Formation-time geometry (GG-T98): where each member stood the moment this pincer formed.
         /// <see cref="OpponentsAt"/>/<see cref="SupportersAt"/> run parallel to <see cref="Opponents"/>/<see cref="Supporters"/>.</summary>
         public UnitFootprint Attacker1At, Attacker2At;
@@ -178,7 +180,7 @@ namespace Convergence.Core.Battle
         /// <summary>Parallel to <see cref="Supporters"/> (GG-T187): the unit each supporter's chain connects through —
         /// an attacker when adjacent, else the next ally along the chain — so the view can draw the chain link by link.</summary>
         public List<int> SupporterLinks = new List<int>();
-        public override string ToString() => $"Pincer {Team} {Attacker1}+{Attacker2} vs [{string.Join(",", Opponents)}] sup[{string.Join(",", Supporters)}] #{ChainIndex}";
+        public override string ToString() => $"Pincer {Team} {Attacker1}+{Attacker2} vs [{string.Join(",", Opponents)}] sup[{string.Join(",", Supporters)}] #{ChainIndex}{(ByPush ? " push" : "")}";
 
         /// <summary>Null when this pincer's formation geometry is a legal line; otherwise what's wrong with it.</summary>
         public string GeometryError() => PincerGeometry.Error(Attacker1At, Attacker2At, OpponentsAt);

@@ -541,6 +541,7 @@ namespace Convergence.Core.Battle
             if (def == null) return false;
             NoteShove(by, u);
             Fall(u, next, u.Pos, def, mark.Rule);
+            NotePush(by, u); // GG-T3388: it climbs out on another tile
             return true;
         }
 
@@ -804,6 +805,7 @@ namespace Convergence.Core.Battle
             foreach (var u in units)
             {
                 if (!u.Alive || u.WontBudge || u.IsCorpse) continue; // GG-T891: Heavy too
+                var start = u.Pos;
                 if (HeldFast(u, u.Pos)) continue; // GG-T912: no rule drag (the anchor heave included) tears it loose; GG-T882: nor a braced unit
                 for (int step = 0; step < e.Amount && u.Alive && !S.IsOver; step++)
                 {
@@ -826,6 +828,7 @@ namespace Convergence.Core.Battle
                     }
                     if (!StepShoved(u, next, null, breaksMoveBuffs: true)) break;
                 }
+                if (ctx.Ability != null && u.Pos != start) NotePush(ctx.Subject, u); // GG-T3388: a Gravity Well's drag is its caster's
             }
         }
 

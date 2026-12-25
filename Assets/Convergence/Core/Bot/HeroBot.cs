@@ -824,7 +824,7 @@ namespace Convergence.Core.Bot
                 if (!Echo.CanPay(s, caster, copy)) return 0f;
                 return ScoreAbility(s, caster, copy, plan.Value.Anchor) - 1f;
             }
-            if (a.Magnetizes > 0) return Magnetize.Value(s, caster, a, anchor); // GG-T878: only when two or more metal foes would line up
+            if (a.Magnetizes > 0) return Magnetize.Value(s, caster, a, anchor) + PushPincer.Value(s, caster, a, anchor); // GG-T878: only when two or more metal foes would line up, or (GG-T3388) one is dragged between heroes
             if (WallRaised(s, a) != null)
             {
                 // GG-T935: a barricade only where it stops a charge short of a hero, or (the smart bot) shuts a foe's pincer end.
@@ -983,6 +983,7 @@ namespace Convergence.Core.Bot
             score += WallValue(s, a, caster, anchor); // GG-T932: a Firewall across a foe's way in, never over the party
             score += OilFlask.Value(s, a, caster, anchor); // GG-T886: oil where a Fire ally can light it under foes
             score += GravityWell.Value(s, a, anchor); // GG-T883: a Gravity Well only when it grows the next pincer's catch
+            score += PushPincer.Value(s, caster, a, anchor); // GG-T3388: a shove or pull that drops a foe between two heroes fires a pincer
             score += FlareValue(s, a, anchor); // GG-T888: a Flare Shot into the dark or over a suspected mine
             score += TimeBombValue(s, a, anchor); // GG-T874: a Time Bomb on a foe beside (or a shove from) its friends
             // A lone hero's bar is its only way to hurt anything (no pincers with one hero): spend mana and items on

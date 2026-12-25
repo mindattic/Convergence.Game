@@ -505,6 +505,14 @@ The scan (`PincerDetector.Detect`) is **board-wide** — every valid pair resolv
 
 `PincerFormedEvent.ChainIndex` numbers the links; the view shows "PINCER!" then "CHAIN ×N!".
 
+**Pincers from forced moves (GG-T3388, `PushPincer`).** When the party moves a foe against its will (a knockback, a pull, a magnet or Gravity Well drag, a swap, a broken plate's shove, a tumble into a pit) and heroes now flank it, a Pincer Attack fires with the callout `ui:announce/push-pincer`. The board's own drags and a foe moving its friends fire nothing.
+- **When:** once the whole attack is over, on the final tiles, and only for pincers that hold a foe that was moved. A foe is caught by a push once per action.
+- **Not the turn's pincer:** it marks no hero as having acted, spends no time and leaves the move free, so a clever push never costs the party its slide.
+- **A chain:** the push is the first link, so its pincer starts at `ChainIndex` 1, or carries on the chain that pushed the foe. The combo credits a ChainLink, and its mana and kill XP take the chain bonus.
+- **Bot:** `HeroBot` adds `PushPincer.Value` (10 per trapped foe, 30% of that for a spell with a cast time); a swap keeps `SwapValue`.
+
+*(Tests: `ForcedMovePincerTests`.)*
+
 #### 1.2.3 Supporters
 
 ~~**Amended 2026-10-09:** any living ally cardinally adjacent to a pincer attacker is a supporter and strikes every trapped opponent at 50%.~~

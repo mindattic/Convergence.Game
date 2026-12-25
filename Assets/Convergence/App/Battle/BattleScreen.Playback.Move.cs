@@ -82,6 +82,7 @@ namespace Convergence.App
 
         private IEnumerator PincerAnim(PincerFormedEvent p)
         {
+            if (p.ByPush && chainCount == 0) chainCount = 1; // GG-T3388: the push was the chain's first link
             chainCount++;
             supportersShown.Clear();
             var a = State.UnitById(p.Attacker1); var b = State.UnitById(p.Attacker2);

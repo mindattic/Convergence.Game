@@ -213,6 +213,11 @@ namespace Convergence.App.Dev
             // GG-T3297: the armor walls, their break and (GG-T3240) the aura ribbons a pincer's supporters and shards send.
             Presentation(HitFeel.WallThickDial, "Wall thickness", "HitFeel.WallThickness", HitFeel.WallThickness, 24f, 56f, 1f,
                 "Thickness of a foe's armor wall on its tile's edge (a tile is 180). Walls redraw at the next hit or battle."),
+            // GG-T3388: a pincer a push set off.
+            Presentation(PushPincerTiming.CalloutDial, "Push pincer callout", "PushPincerTiming.CalloutSeconds", PushPincerTiming.CalloutSeconds, 0f, 2f, 0.05f,
+                "Seconds the callout stands when a push, pull or swap drops a foe between two heroes, before the beat goes on."),
+            Presentation(PushPincerTiming.PauseDial, "Push pincer pause", "PushPincerTiming.PauseSeconds", PushPincerTiming.PauseSeconds, 0f, 2f, 0.05f,
+                "Seconds held after that callout, before the chained pincer draws. Reduce Motion skips it."),
             Presentation(HitFeel.ShrapnelDial, "Shrapnel size", "HitFeel.ShrapnelScale", HitFeel.ShrapnelScale, 0.5f, 2.5f, 0.05f,
                 "Scale on the plates an armor wall breaks into."),
             Presentation(HitFeel.ShrapnelLifeDial, "Shrapnel time", "HitFeel.ShrapnelSeconds", HitFeel.ShrapnelSeconds, 0.3f, 2f, 0.05f,

@@ -225,9 +225,14 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T3627: attackers whose pincer blow already drew Life this action (cleared per command and enemy turn).</summary>
         private readonly HashSet<int> lifeStruck = new HashSet<int>();
 
-        private void ResolvePincers(Team team, Unit dropped, Unit mustInclude = null)
+        /// <param name="pushed">GG-T3388: foes the party just forced onto new tiles. Only pincers holding one fire (unless
+        /// <paramref name="boardWide"/>), and the sequence is a chain from the push (<see cref="PushPincer"/>).</param>
+        private void ResolvePincers(Team team, Unit dropped, Unit mustInclude = null, List<Unit> pushed = null, bool boardWide = false)
         {
             var pincers = PincerDetector.Detect(S, team, dropped);
+            if (pushed != null && !boardWide) pincers.RemoveAll(p => !PushPincer.Holds(p, pushed));
+            if (pushed != null && pincers.Count == 0) return;
+            if (team == Team.Hero && mustInclude == null && (pushed == null || boardWide)) pushedFoes.Clear(); // this scan covers them
             supportTurnOwner = team == Team.Enemy ? mustInclude : null; // GG-T307: whose own turn this enemy pincer is
             // GG-T571: a hero's move (a drop or a teleport) that closes ClutchPincersInOneMove pincers is a DoublePincer,
             // awarded as the pincer that reaches the count forms.
@@ -245,7 +250,7 @@ namespace Convergence.Core.Battle
                 amplifierMult = BattleConfig.AmplifierDamageMultiplier;
             }
             pincerDepth++;
-            try { ResolvePincerChain(pincers, team, dropped, mustInclude, heroMove, clutchAt); }
+            try { ResolvePincerChain(pincers, team, dropped, mustInclude, heroMove, clutchAt, pushed); }
             finally { amplifierMult = outerAmp; pincerDepth--; }
             ResolvePlatePushes(); // GG-T3245: plates the chain broke shove their foes now, never mid-chain
             if (amplified != null && amplified.Alive && !S.IsOver) EarnAbilityCurrency(BattleConfig.AmplifierCharge, amplified.Id, "amplifier");
@@ -270,9 +275,13 @@ namespace Convergence.Core.Battle
         /// <summary>The multiplier on every hero blow on a foe while an amplified sequence resolves (1 otherwise).</summary>
         private float amplifierMult = 1f;
 
-        private void ResolvePincerChain(List<Pincer> pincers, Team team, Unit dropped, Unit mustInclude, bool heroMove, int clutchAt)
+        private void ResolvePincerChain(List<Pincer> pincers, Team team, Unit dropped, Unit mustInclude, bool heroMove, int clutchAt, List<Unit> pushed)
         {
             int chain = 0;
+            // GG-T3388: a push is its chain's first link, or carries on the chain that pushed the foe.
+            bool byPush = pushed != null && pincers.Exists(p => PushPincer.Holds(p, pushed));
+            int start = byPush ? Math.Max(1, chainLinks) : 0;
+            bool called = false;
             foreach (var p in pincers)
             {
                 if (S.IsOver) return;
@@ -286,7 +295,16 @@ namespace Convergence.Core.Battle
                     continue;
                 }
                 if (heroMove && clutchAt >= 2 && chain + 1 == clutchAt) Clutch(dropped, ClutchKind.DoublePincer);
-                ResolvePincer(p, team, chain++);
+                bool caught = byPush && PushPincer.Holds(p, pushed);
+                if (caught)
+                {
+                    var foe = p.Opponents.Find(o => o.Alive && pushed.Contains(o));
+                    foreach (var o in p.Opponents) if (pushed.Contains(o)) pushTrapped.Add(o);
+                    if (!called) { called = true; Callout("push-pincer", foe.Id); }
+                }
+                int link = start + chain++;
+                if (team == Team.Hero) chainLinks = link + 1;
+                ResolvePincer(p, team, link, caught);
             }
         }
 
@@ -297,14 +315,14 @@ namespace Convergence.Core.Battle
         /// </summary>
         private int chainBonusDepth;
 
-        private void ResolvePincer(Pincer p, Team team, int chainIndex)
+        private void ResolvePincer(Pincer p, Team team, int chainIndex, bool byPush = false)
         {
             chainBonusDepth = team == Team.Hero ? chainIndex : 0;
             var supporters = new List<Unit>();
             foreach (var x in p.SupportersA) if (!supporters.Contains(x)) supporters.Add(x);
             foreach (var x in p.SupportersB) if (!supporters.Contains(x)) supporters.Add(x);
             int bondTier = team == Team.Hero ? CohesionTier(p.A, p.B) : 0; // §25.20 (GG-T1308)
-            var formed = new PincerFormedEvent { Team = team, Attacker1 = p.A.Id, Attacker2 = p.B.Id, ChainIndex = chainIndex, BondTier = bondTier };
+            var formed = new PincerFormedEvent { Team = team, Attacker1 = p.A.Id, Attacker2 = p.B.Id, ChainIndex = chainIndex, BondTier = bondTier, ByPush = byPush };
             // Snapshot the geometry now: by the time the view plays this back the state is the end of the whole
             // command, and any member may have moved since (enemy turns, knockback, a later chain link — GG-T98).
             formed.Attacker1At = UnitFootprint.Of(p.A); formed.Attacker2At = UnitFootprint.Of(p.B);
@@ -679,6 +697,7 @@ namespace Convergence.Core.Battle
             if (!Relocate(t, next)) return false;
             Emit(new DisplacedEvent { UnitId = t.Id, From = from, To = next, ByUnitId = by?.Id ?? -1 });
             NoteShove(by, t);
+            NotePush(by, t); // GG-T3388
             ShovePickupsUnder(t, from);
             if (breaksMoveBuffs && BreaksOnMove(t)) RemoveBuffsWhere(t, b => b.Def.BreaksOnMove, "moved");
             TriggerTrap(t);
@@ -857,7 +876,7 @@ namespace Convergence.Core.Battle
         /// <summary>Finisher: the hero whose blow killed the latest real foe this action (null after any other foe death).</summary>
         private Unit finisherHero;
 
-        private void BeginClutchAction() { clutchThisAction = false; finisherHero = null; }
+        private void BeginClutchAction() { clutchThisAction = false; finisherHero = null; ResetPushPincers(); }
 
         /// <summary>A hero's knockback or pull is about to move <paramref name="t"/>: remember who, for HazardKill.</summary>
         private void NoteShove(Unit caster, Unit t)

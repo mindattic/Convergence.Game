@@ -245,6 +245,7 @@ namespace Convergence.App
                 case TrueWoundEvent tw: App.Audio.Sfx("battle.shatter", 0.5f); return FloatText(tw.UnitId, CombatTextKind.Debuff, UiText.Get("combat/true-wound"), 0.45f, 0.5f, Palette.Bad); // GG-T2686 (§34.7.1): the results row's tap-tip names it
                 case AnnounceEvent an when an.Id == "blocked-wall": wallBlocked = true; return null; // GG-T935: shown on the wall by its hit
                 case AnnounceEvent an when an.Id == "too-heavy": return TooHeavyAnim(an.UnitId, null); // GG-T892: a fizzled shove, pull or swap
+                case AnnounceEvent an when an.Id == "push-pincer": ShowBanner(UiText.Get("announce/push-pincer")); return Tween.Wait(PushPincerTiming.Callout + (ReduceMotion ? 0f : PushPincerTiming.Pause)); // GG-T3388
                 case StepBlockedEvent sbh when sbh.Reason == "heavy": return TooHeavyAnim(-1, sbh.At); // GG-T892: a bot's drag step refused
                 case StepBlockedEvent sbw when sbw.Reason == "plate": return WalledAnim(sbw); // GG-T3290: a wall held a slide or a knockback
                 case AnnounceEvent an: ShowBanner(an.Id != null ? UiText.Get((an.Refusal ? "refuse/" : an.Untameable ? "tame/why/" : "announce/") + an.Id, an.Args.Select(a => (a.Token, a.Value is UnitRef ur ? State.UnitById(ur.Id)?.Name : a.Value)).ToArray()) : an.Text); return Tween.Wait(Timing.Standard);
