@@ -30,7 +30,7 @@
       "guid": "01a1e747-7101-7d22-a957-35fbc5778e0e",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:ee1a619c921ff89d5a6b4b07893e40f4476a4894cef398ab21d054ad8d7c1750",
+      "hash": "sha256:1aeccfbc41fe0f473cbbb20bd1b143a82b61c85d9d8bb5a24958887e251a1012",
       "about": [
         "place-swamp",
         "place-swamp-01"
@@ -39,7 +39,7 @@
       "payload": {
         "title": "The Grounded Arks",
         "paragraphs": [
-          "The Shardfall taught you three things. The Somnolith is shedding: those great pale horns in the red earth are pieces of it, and some of them are more than stone. The Choir mines what falls. And the Ember, in their red and black, drink from the red rivers and want the rest of it down.",
+          "The Ember Reach taught you three things. The Somnolith is shedding: those great pale horns in the red earth are pieces of it, and some of them are more than stone. The Choir mines what falls. And the Ember, in their red and black, drink from the red rivers and want the rest of it down.",
           "Not all of them. One of their knights, in black with a red sword, didn't like the sound of it.",
           "Now the road sinks into gold haze and rot. The marsh is full of ships: hulls the size of holds, masts like dead forests. Arks, built to leave. Every one of them grounded.",
           "The Fen-dark live here, witches and healers in black and blue who know more about aether than they say. So do hags, shamblers, lurkers and the naga. The Lich, last captain of an Ark, still won't let his ship die. Its drowned pilot, the Swamp Mistress, rules the deep water.",
@@ -402,7 +402,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8084525cfe601adf49fba95b9c155893c63a2a44319370e8afa463d1a00155ab",
+      "hash": "sha256:9228ec02515132b85595a88b1548da98bf5e8d5d1fbc8445e080f7d78539bb70",
       "about": [
         "place-lanternroad"
       ],
@@ -411,7 +411,7 @@
         "title": "The Lantern Road",
         "paragraphs": [
           "Out of the red woods the road climbs: stone stairs up the gorges, paper lanterns at every turn, shrines whose painted skies are older than anyone's grandparents. Each sword-school keeps its own stretch of stair and tolls whoever climbs it, and at the top Sevenfold Gate holds the pass.",
-          "Look up and the Somnolith has hardly moved. What makes this road harder is the road, and the people who own it. Oni hold the passes, harpies come off the cliffs, and ronin settle every quarrel with a blade. The stairs are narrow and the foes are big: see who moves next, and move first."
+          "What makes this road harder is the road, and the people who own it: every school keeps its own stretch, its own toll and its own grudge against the school above. Oni hold the passes, harpies come off the cliffs, and ronin settle every quarrel with a blade. The stairs are narrow and the foes are big: see who moves next, and move first."
         ]
       }
     },

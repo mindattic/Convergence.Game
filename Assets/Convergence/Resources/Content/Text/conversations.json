@@ -967,7 +967,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bf6a9e762bd27d266b33b37a71649ed8e8ed5ac1713c8a660892830b8de94918",
+      "hash": "sha256:c070e612db17fb80c5d1cf9519b3f4f4e260e610c6a680f4f3a37804f24862ae",
       "about": [
         "character-enchantress"
       ],
@@ -996,7 +996,7 @@
           {
             "id": "runes",
             "speaker": "character-enchantress",
-            "line": "That the Somnolith is closer than it was last month. They always say that. They're always right.",
+            "line": "That somebody at home is arguing. My kin-circle marks the same ones, and they smudge when tempers go. They're always smudged. Have you met my aunts?",
             "next": "greet"
           },
           {
@@ -1013,7 +1013,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ee16fdf9cf6a1d235175048e09fa549955dcbf439f0e7342628893a062ca1584",
+      "hash": "sha256:7d7f4788ddd0f266c709cb492a3e53482c3402534c96e84a56edcb32e44a5571",
       "about": [
         "character-innkeeper"
       ],
@@ -1042,7 +1042,7 @@
           {
             "id": "news",
             "speaker": "character-innkeeper",
-            "line": "The Captain's still looking for us. Someone in the last hold swore they saw the Somnolith blink. People talk.",
+            "line": "House Drennick is buying votes with wool again, so mutton's dear in every hold on the moors. Oh, and the Captain's still looking for us. People talk.",
             "next": "greet"
           },
           {
@@ -1059,7 +1059,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:563418723a1fb6abf00999afb56d3536833a2f95b172f65f067b1c8b2b155a4c",
+      "hash": "sha256:d473b64c341051329fd4d03f6435d5ee32c4e2f8b34ab8ae1ef27fd93c0b5a91",
       "about": [
         "character-merchant"
       ],
@@ -1105,7 +1105,7 @@
           {
             "id": "map",
             "speaker": "character-merchant",
-            "line": "Still accurate, mostly. The roads move when the Somnolith pulls. Trust the lanterns over the paper.",
+            "line": "Still accurate, mostly. Rivers shift their fords, and innkeepers shift the signposts when trade is slow. Trust the lanterns over the paper.",
             "next": "greet"
           },
           {
@@ -6059,7 +6059,7 @@
       "guid": "01a20266-d9f2-79ce-9b74-2a289c7467e5",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:dea460d4394dbc678f1201cd29139ef6afdd68a5c926999d1b82944062568468",
+      "hash": "sha256:4926c86267b0208b3ab6d1a8abcedd675b97967a79a9d9bd18702af0d8b92659",
       "about": [
         "character-blacksmith",
         "place-desert-01"
@@ -6074,7 +6074,7 @@
           {
             "id": "a",
             "speaker": "character-blacksmith",
-            "line": "Shardfall sand, fired with a sliver of shell. Comes out glass, and the glass remembers the heat. Stone doesn't remember. This isn't stone.",
+            "line": "Red canyon sand, fired with a sliver of shell. Comes out glass, and the glass remembers the heat. Stone doesn't remember. This isn't stone.",
             "next": "b"
           },
           {
@@ -7178,7 +7178,7 @@
       "guid": "01a22a36-5832-76b5-b122-00a6a41ef97b",
       "version": 1,
       "source": "prose",
-      "hash": "sha256:de25b8c0963402b27b867493d8531c92d06f16feed1aa2176143aafb8c9b7826",
+      "hash": "sha256:add959c355631101662187a28ea7cb14555609327edd152af2fb78da7f13e7ea",
       "about": [
         "character-commander"
       ],
@@ -7193,7 +7193,7 @@
           {
             "id": "open",
             "speaker": "character-commander",
-            "line": "The knight from the Ember sits with their back to the fire, red-and-black armour still on, facing the dark where the Somnolith hangs.",
+            "line": "The knight from the Ember sits with their back to the fire, red-and-black armour still on, watching the pot of stew being passed from hand to hand.",
             "choices": [
               {
                 "text": "You fought beside us a long while before you joined. Why now?",
@@ -7211,13 +7211,13 @@
           {
             "id": "walked",
             "speaker": "$hero",
-            "line": "I was waiting to see whether you'd turn and kneel to the thing in the sky. You haven't yet. That's rarer than you think.",
+            "line": "I was waiting to see who eats last when the food runs short. In Cinderhall it's whoever lost the trial. Here it's you. That's rarer than you think.",
             "next": "rivers"
           },
           {
             "id": "signed",
             "speaker": "$hero",
-            "line": "You fight the Choir. So do we. That's enough of an oath for the Shardfall.",
+            "line": "You fight the Choir. So do we. That's enough of an oath for the Ember Reach.",
             "next": "rivers"
           },
           {
@@ -7236,7 +7236,7 @@
                 "next": "want_truth"
               },
               {
-                "text": "I don't know what the Somnolith is. I'm not ready to decide its fate.",
+                "text": "I don't know enough about the Ember to judge them. Or you.",
                 "next": "unsure"
               },
               {
@@ -7248,19 +7248,19 @@
           {
             "id": "want_truth",
             "speaker": "$hero",
-            "line": "To stop being thirsty. To stop looking up. I'm still deciding whether that makes me a deserter.",
+            "line": "To stop being thirsty. My mother grew peppers in a canyon farm, and I'd like to see something come up that I planted. I'm still deciding whether that makes me a deserter.",
             "next": "cult"
           },
           {
             "id": "unsure",
             "speaker": "$hero",
-            "line": "An honest answer. The Shardfall's full of people who decided too early. Some of them are still burning.",
+            "line": "An honest answer. The Reach is full of people who decided too early. Some of them are still burning.",
             "next": "cult"
           },
           {
             "id": "lead",
             "speaker": "$hero",
-            "line": "Leaders. The Infernalists have those too. I'll walk behind you, Commander, but I'll keep my own eyes on the sky.",
+            "line": "Leaders. The Infernalists have those too. I'll walk behind you, Commander, but I'll keep my own eyes on the road.",
             "next": "cult"
           },
           {
@@ -7272,7 +7272,7 @@
           {
             "id": "answer",
             "speaker": "character-commander",
-            "line": "Far off over the Shardfall, a red glow pulses once and fades.",
+            "line": "Far off over the hills, a red glow pulses once and fades.",
             "choices": [
               {
                 "text": "Then we stop them, and we bring your friends home if we can.",
@@ -7296,7 +7296,7 @@
           {
             "id": "chose",
             "speaker": "$hero",
-            "line": "I did choose. Some nights I'm not sure I chose right. Ask me again when we've seen the Shardfall together."
+            "line": "I did choose. Some nights I'm not sure I chose right. Ask me again when we've seen the Ember Reach together."
           },
           {
             "id": "hesitate",
@@ -7714,7 +7714,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b7f3c9e28c3e6903166a69316c72f1daf10db6c6676bff94227286aa1e93a908",
+      "hash": "sha256:4c6ac19e947e2ff3be6f102c35d9a5bebeab8f0da82b3d73a64907fbac7829be",
       "about": [
         "character-commander"
       ],
@@ -7759,7 +7759,7 @@
           {
             "id": "lantern",
             "speaker": "$hero",
-            "line": "We keep the lanterns lit through the gorges, all the way to the pilgrim shrines. We do not ask why the Somnolith hangs there. You ask a great deal, I think.",
+            "line": "We keep the lanterns lit through the gorges, all the way to the pilgrim shrines. We do not ask who is coming, or why. You ask a great deal, I think.",
             "next": "asks"
           },
           {
@@ -7802,7 +7802,7 @@
           {
             "id": "master",
             "speaker": "$hero",
-            "line": "My master told me to walk the road and serve whoever needed the light. I did not expect it to lead to the Choir's tithe road.",
+            "line": "My master told me to walk the road and serve whoever needed the light. I did not expect it to lead to a stolen wagon with a soup pot.",
             "next": "serve"
           },
           {
@@ -9462,7 +9462,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:754998c973e464d0fc05c3321fa47e3398d2e077780d4f33747e2f7b4c13942b",
+      "hash": "sha256:0ed75b3a09a819791f1d9f3151daa6160c4e38e01c4c663dc834aca2f4a17262",
       "about": [
         "character-merchant"
       ],
@@ -9476,7 +9476,7 @@
           {
             "id": "ask",
             "speaker": "character-merchant",
-            "line": "The moor frogs glow brighter on the nights the Somnolith stirs. I think it's caught in their glands. Bring me three and I'll prove it.",
+            "line": "The moor frogs glow brighter the night before rain. I think it's something in their glands, and there's a shepherd in every valley who'd pay to know. Bring me three and I'll prove it.",
             "choices": [
               {
                 "text": "We'll catch some.",
@@ -12241,7 +12241,7 @@
       "guid": "01a22a2a-87f3-7331-8853-290afbc85733",
       "version": 1,
       "source": "prose",
-      "hash": "sha256:bfd17765b27d05b944071bb6d788b7fe31f1b33da966bbb8229d0afef2ca458d",
+      "hash": "sha256:ab6b2dc1546324c16ec3b526010d00945085f2e617e8a84f0974138aa31d0e85",
       "about": [
         "character-merchant"
       ],
@@ -12280,7 +12280,7 @@
           {
             "id": "lamp",
             "speaker": "character-merchant",
-            "line": "Same as everything: the Somnolith's Aura. Lamps, mills, forges, all of it drinks from the thing up there, and every lamp lit pulls it a hair closer. Business is booming.",
+            "line": "Out here? A copper of oil a night, two if you read in bed. In Halcyon they burn Aura off the old taps, and nobody there can tell me the price. When a thing has no price, partner, somebody else is paying it.",
             "next": "more"
           },
           {

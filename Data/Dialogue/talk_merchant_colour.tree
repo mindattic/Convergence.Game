@@ -2,7 +2,7 @@ dialogue talk_merchant_colour
 title: What things cost
 trigger: Talk npc:merchant
 once
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node open merchant
   Ask me what anything costs, partner. I know them all. It's a sickness.
@@ -15,7 +15,7 @@ node tithe merchant
   -> more
 
 node lamp merchant
-  Same as everything: the Somnolith's mana. Lamps, mills, forges, all of it drinks from the thing up there, and every lamp lit pulls it a hair closer. Business is booming.
+  Out here? A copper of oil a night, two if you read in bed. In Halcyon they burn Aura off the old taps, and nobody there can tell me the price. When a thing has no price, partner, somebody else is paying it.
   -> more
 
 node more merchant

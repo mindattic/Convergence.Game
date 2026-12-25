@@ -23,6 +23,15 @@ The story never says.
 
 The road there runs east through eight regions. The Choir's leader, **the Hierarch**, is the villain.
 
+## Life goes on (prose rule)
+
+Owner direction, 2026-12-09; audit GG-T2701, 2026-12-24. The Somnolith is this world's Moon, not its sun
+([Data/Prose/canon/08-world.md](../../Data/Prose/canon/08-world.md)). It and the tithe belong to the main story: the road
+crawls, chapter scenes, boss scenes, the Choir's quests and the few heroes whose past turns on them. Everything else
+(camp chat, side quests, hero lore, region blurbs, barks) is about trade, feuds, harvests, tolls, families and work.
+No place is named for the Somnolith: Shardfall, the Anchor Wastes and "past the last road" are retired for the Ember
+Reach, the Hoarfrost and the Ashfells. The audit's rewrites are a Prose draft (batch `gg-t2701`) awaiting the owner.
+
 ## The Somnolith
 
 | Fact | Rule |

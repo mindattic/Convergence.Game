@@ -477,14 +477,14 @@
       "guid": "01a1b972-712e-722f-9866-a2560d948184",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:168a7d63ee2a9f46221cc679cc723f30e369e87df64df1d4ea35c8fb2668d563",
+      "hash": "sha256:07fd3f87197db21596edef099334bc78ece20facacd77998f0cf6e81facb6e56",
       "about": [
         "class-assassain"
       ],
       "speakers": [],
       "payload": {
         "short": "Dressed head to foot in black, the face masked or hooded, with a single long blade carried low and ready. A lean, quiet silhouette; in poor light, only a shadow with a bright edge.",
-        "long": "The Assassin settles the Underspire's quarrels that can't be settled in the open, and has never missed. Then a contract came down from the Choir with a name on it the Assassin would not cut. Now the Assassin travels with the Warden, a long way from anyone who wants that debt collected."
+        "long": "The Assassin settles the Underspire's quarrels that can't be settled in the open, and has never missed. Then a contract came down over an inheritance, and the name on it was nine years old. The Assassin sent the money back. Now the Assassin travels with the caravan, a long way from the family that would like an explanation."
       }
     },
     "class:badger00": {
@@ -701,14 +701,14 @@
       "guid": "01a1b972-717b-77d1-9021-fc4b65707ded",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:032eb5a67bf64f32c3249555f316d26074911658a1db09e05f8a4e9362ad1ad0",
+      "hash": "sha256:d0f301742139ec89c91d59e6174124603113b25d444658221c083cb2bbe9ab5d",
       "about": [
         "class-blueninja"
       ],
       "speakers": [],
       "payload": {
         "short": "Navy from hood to hem: a scarf wound into a mask over the lower face, a sleeveless wrap top, beaded belt chains and long ragged trousers, with a torn blue sash that streams behind like water. Wrapped forearms, split-toe socks and straw sandals.",
-        "long": "The Blue Ninja ferries pilgrims across the Lantern Road's rivers by night. The rivers run higher every year as the Somnolith comes closer, and the crossings are getting harder to make. The Blue Ninja joined the Warden to stop whatever is pulling the water."
+        "long": "The Blue Ninja ferries pilgrims across the Lantern Road's rivers by night, and has done since the last bridge washed out and two villages fell to arguing over who should pay for a new one. The argument is in its ninth year. The Blue Ninja joined the caravan to see how other lands get a bridge built."
       }
     },
     "class:boar00": {
@@ -781,14 +781,14 @@
       "guid": "01a1b972-718c-72d6-8a7a-1f4d90711fc6",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:fd2172ef52d880570d30c400376f7322250656f2d60ca2d9403c3a113a40300f",
+      "hash": "sha256:1de9344012a4e4e03a218d8445ae9a18db36fc78162edbe59f70209dbbe120c4",
       "about": [
         "class-bruiser"
       ],
       "speakers": [],
       "payload": {
         "short": "Short white hair under a black band, a white shirt and tie under a harness, and a puffy white bomber with orange fur at the shoulders. Black shorts, knee guards, long black leggings and heavy boots, and a stone sledgehammer the size of a gravestone.",
-        "long": "The Bruiser keeps the door at a Free Holds tavern, which mostly means standing in doorways until people choose to be sensible. When the tithe-wagon came for the tavern's cook, the Bruiser stood in that doorway too, and it was not enough. The Bruiser has been looking for a better doorway ever since, and found one beside the Warden."
+        "long": "The Bruiser keeps the door at a Free Holds tavern, which mostly means standing in doorways until people choose to be sensible. Then two houses came to blows over the High Seat in the taproom, and by morning there was no doorway left to stand in. The Bruiser is travelling with the caravan until the tavern is rebuilt, and is in no hurry."
       }
     },
     "class:capling00": {
@@ -893,14 +893,14 @@
       "guid": "01a1b972-719b-71a7-9df3-fbf9fb6e8cae",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:693298721648339745e67df64dad03e664739e62c677a8043a2cbd3a063aabb3",
+      "hash": "sha256:715142140a8f2798494212f10f59f82c4cf06f4bc9687d3f2be369bb174d83ca",
       "about": [
         "class-ceramicknight00"
       ],
       "speakers": [],
       "payload": {
         "short": "A slender knight of chipped white porcelain under a tattered white hooded cloak, a red glyph painted on its cape and a long sword hanging at its side.",
-        "long": "The Kiln Guard: porcelain knights, the Hierarch's honour guard. They crack instead of bleeding. The Hierarch posts them on the spire stair and out on the Anchor Wastes."
+        "long": "The Kiln Guard: porcelain knights, the Hierarch's honour guard. They crack instead of bleeding. The Hierarch posts them on the spire stair and out in the Hoarfrost."
       }
     },
     "class:ceramicknight01": {
@@ -1101,14 +1101,14 @@
       "guid": "01a1b972-71fd-7033-846f-0a835df8189b",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:adea5db775b9cd61bd2715b78452ae02e1c39a1731b5daf5daffe43267398d02",
+      "hash": "sha256:b91e73adf2801a8938f000f0d92374d5fbe28c5ffb35bdf226e0be92b16a1301",
       "about": [
         "class-courier"
       ],
       "speakers": [],
       "payload": {
         "short": "Cropped bleached hair, an oversized white hoodie with a bright pink pouch pocket and a big black 2 on the sleeve, black tech trousers hung with pink straps, and chunky trainers. Hands stay in the pockets until something needs carrying.",
-        "long": "The Courier runs parcels across the Underspire and has lost exactly one race, which is what the 2 on the sleeve is for. Last month a delivery for the Choir turned out to be a list of names, and the Courier never handed it over. The Courier runs messages for the Warden now, and still has the list."
+        "long": "The Courier runs parcels across the Underspire and has lost exactly one race, which is what the 2 on the sleeve is for. The Courier has carried love letters, debts, a live goose, and both halves of the same feud on the same afternoon. The Courier runs messages for the caravan now, and is still looking for whoever came first."
       }
     },
     "class:coyote00": {
@@ -1181,14 +1181,14 @@
       "guid": "01a1ba13-afcf-7c8b-8787-292dca3bdd1d",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:deac670080db5188712c403ed7a434136363a920fe2b7a44097ede7a5e27a488",
+      "hash": "sha256:d52bb476fb7c06aaba0c63fa572c103a4e39dab837340c2efe679837d3090fd8",
       "about": [
         "class-crystalbrute"
       ],
       "speakers": [],
       "payload": {
         "short": "A hulking figure grown over with jagged red-and-white crystal, stone-heavy arms hanging to its knees, light glowing through the cracks.",
-        "long": "A hulk grown over with crystal that walks through the strikes. Met deep in the red country of Deep Shardfall."
+        "long": "A hulk grown over with crystal that walks through the strikes. Met in the deepest canyons of the Ember Reach."
       }
     },
     "class:cultist01": {
@@ -1325,14 +1325,14 @@
       "guid": "01a1b972-7248-756c-855a-c111ef4cdb34",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:706e26c034cb856fc54a23a0bf04e498675e6d6cda6fc0cea55478cef1199e61",
+      "hash": "sha256:40d2a5049ee305591f5790fe8e0a09c36d43cfd2bd79a45d095acd70195b149f",
       "about": [
         "class-cyclops00"
       ],
       "speakers": [],
       "payload": {
         "short": "A hulking, headless giant of grey-white flesh, its single eye set in the middle of its chest inside a ring of teeth, red flecks on its hide and arms that drag the ground.",
-        "long": "Headless giants with an eye in the chest, met on the Anchor Wastes, under the Anchors and in the Still. The biggest of them, and it remembers every fight on the ice."
+        "long": "Headless giants with an eye in the chest, met in the Lantern Road's passes, under the Hoarfrost's Anchors and in the Still. The biggest of them, and it remembers every fight on the ice."
       }
     },
     "class:cyclops01": {
@@ -1341,14 +1341,14 @@
       "guid": "01a1b972-724f-7239-ad00-380b7fa4c16a",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:0b698c6b3cd9ad8d6c279cb487afc0dde98df3419d06686cf4281e8b9fe49c2b",
+      "hash": "sha256:768d9da72b2b18801100be03696191c898080630c0fc2b7377327bbd03065a2d",
       "about": [
         "class-cyclops01"
       ],
       "speakers": [],
       "payload": {
         "short": "A grey-white giant bent under its own weight, one great red-irised eye staring from its chest, thin red cracks spreading out around it.",
-        "long": "Headless giants with an eye in the chest, met on the Anchor Wastes, under the Anchors and in the Still. It guards its arch as if the arch were its own."
+        "long": "Headless giants with an eye in the chest, met in the Lantern Road's passes, under the Hoarfrost's Anchors and in the Still. It guards its arch as if the arch were its own."
       }
     },
     "class:cyclops02": {
@@ -1357,14 +1357,14 @@
       "guid": "01a1b972-7258-7124-9e64-f6f022d6b103",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:ff6195b525981e60f7abcc4037c2b20b9eee8a9dc01f928588c573b50c7362ed",
+      "hash": "sha256:0b810d0871687142efcfcf1fbffb056ee2374a99d84e6f4a10f3b29e4188356c",
       "about": [
         "class-cyclops02"
       ],
       "speakers": [],
       "payload": {
         "short": "A massive giant with a small red eye in its chest and more red-ringed eyes opening across its shoulders, its grey hide lumped with muscle.",
-        "long": "The Keeper of the Great Anchor: the giant that guards the greatest arch on the Anchor Wastes. It wipes the stone, and the stone gets colder."
+        "long": "The Keeper of the Great Anchor: the giant that guards the greatest arch in the Hoarfrost. It wipes the stone, and the stone gets colder."
       }
     },
     "class:cyclops03": {
@@ -1373,14 +1373,14 @@
       "guid": "01a1b972-725f-7834-a74e-23bc72118d32",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:ab147bd1df8837ff8c3a122bdb199ed73b4562a5272ad0904ab0087121420176",
+      "hash": "sha256:455da8ca436e63706e66dbeb591c8908ad79fd86fc1361dec3bc5e726187c9ca",
       "about": [
         "class-cyclops03"
       ],
       "speakers": [],
       "payload": {
         "short": "A crouching white giant with a wide red eye in its chest and a scatter of smaller red eyes across its shoulders, its knuckles glowing faintly where they touch the ground.",
-        "long": "Headless giants with an eye in the chest, met on the Anchor Wastes, under the Anchors and in the Still. This one never leaves the Still, and guards the tanks there."
+        "long": "Headless giants with an eye in the chest, met in the Lantern Road's passes, under the Hoarfrost's Anchors and in the Still. This one never leaves the Still, and guards the tanks there."
       }
     },
     "class:cyclops04": {
@@ -1389,14 +1389,14 @@
       "guid": "01a1b972-7267-7825-b68b-d647c90c8ba5",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:5962ca65af44c9ca7931b4d06e1e0858970c4bc27e9ee1b231144aeccd6a6197",
+      "hash": "sha256:4f7f88c6f231f189751bf6bafacb54807704b4380f16eaaad4d8963d59c0e8e3",
       "about": [
         "class-cyclops04"
       ],
       "speakers": [],
       "payload": {
         "short": "A grey-white giant with a single bulging red eye in its chest and arms long enough to knuckle-walk, its hide creased like poured wax.",
-        "long": "Headless giants with an eye in the chest, met on the Anchor Wastes, under the Anchors and in the Still. Its arch went dark, and now it wanders."
+        "long": "Headless giants with an eye in the chest, met in the Lantern Road's passes, under the Hoarfrost's Anchors and in the Still. Its arch went dark, and now it wanders."
       }
     },
     "class:cyclops06": {
@@ -1405,14 +1405,14 @@
       "guid": "01a1b972-726f-7c90-9d88-c8b6d3ac835d",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:88642eb1282089760f99140a01cf051fa5012cccd07c2870d3c862289009affd",
+      "hash": "sha256:4e9ffb1a6e4b3feb4601f27025e264b7325285b38e20797220633fb3ddf518eb",
       "about": [
         "class-cyclops06"
       ],
       "speakers": [],
       "payload": {
         "short": "A giant covered in eyes, red rings opening all over its back and shoulders, a grin of teeth under the great eye in its chest.",
-        "long": "Headless giants with an eye in the chest, met on the Anchor Wastes, under the Anchors and in the Still. Every one of its eyes is watching you. None of them understands what it sees."
+        "long": "Headless giants with an eye in the chest, met in the Lantern Road's passes, under the Hoarfrost's Anchors and in the Still. Every one of its eyes is watching you. None of them understands what it sees."
       }
     },
     "class:darktemplar": {
@@ -1453,14 +1453,14 @@
       "guid": "01a1b972-7287-7ab1-bb39-df446bcf3230",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:c528756b2f9160d45ab97a640c6d63226dcff5dd46dd8f4c3a07037292b288dd",
+      "hash": "sha256:89e5eee7da30e3f76850d4ccb4b4eb954d78b2cd67008d1f411b1178155c2193",
       "about": [
         "class-demonlord"
       ],
       "speakers": [],
       "payload": {
         "short": "A towering horned demon armoured in black and crimson spines, a pale beast-face snarling from its chest, its hands ending in long hooked claws.",
-        "long": "The black-armoured master of the Ember. It leads its Infernalists and Hellspawn north to break the Anchors, and waits for you out past the last road."
+        "long": "The black-armoured master of the Ember. It leads its Infernalists and Hellspawn north to break the Anchors, and waits for you in the deepest delve of the Ashfells."
       }
     },
     "class:dervish": {
@@ -1469,14 +1469,14 @@
       "guid": "01a1b972-728e-7954-8bca-755522625c4a",
       "version": 5,
       "source": "prose",
-      "hash": "sha256:1b1e698e9b041959183888318e1e2a9e566b88356c6ff6569c4ce2bdb902184a",
+      "hash": "sha256:b3fc0836ce0a99a8332793efdfdf35f82849ee0d28e20540a485657dca150620",
       "about": [
         "class-dervish"
       ],
       "speakers": [],
       "payload": {
         "short": "A saffron-orange scarf wound into a hood, a white cropped jacket, and enormous black-and-orange trousers bound with straps that flare and swirl with every spin. Plated trainers, and a tall staff carried at the back.",
-        "long": "The Dervish dances the turning dances at the Lantern Road's shrines, steps so old that nobody remembers what they were for. In one shrine the oldest mural shows a night sky with only the old Moon in it, and no Somnolith. The Dervish wants to know what changed, and has joined the Warden to find out."
+        "long": "The Dervish dances the turning dances at the Lantern Road's shrines, steps so old that nobody remembers what they were for. Every shrine teaches them a little differently, and every shrine is sure the others have them wrong. The Dervish has gone with the caravan to learn all the versions, and to find out who really has the steps right."
       }
     },
     "class:doctor": {
@@ -1501,14 +1501,14 @@
       "guid": "01a1b972-72a0-7773-a7a8-cc59e94bfc6d",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:524936e33b867bbb3022828796fdfb86f2031d5622d0c7c63e66bb45fc13a61d",
+      "hash": "sha256:780b405f1f941f12880f673fc5ce27c62e0f16726ad9a0d3a95090337bb90238",
       "about": [
         "class-drifter"
       ],
       "speakers": [],
       "payload": {
         "short": "A dark ponytail and a black face mask, a black crop top under a charcoal jacket slipping off the shoulders, strapped cargo trousers and trainers. One arm is mechanical to the shoulder, and the katana rests loosely in that hand.",
-        "long": "The Drifter walks the Lantern Road with nowhere in particular to be, mending people along the way. The mechanical arm is Underspire work, and its fingers twitch toward the Somnolith on clear nights. The Drifter says drifting is only a long way of arriving, and has decided the Warden's road arrives somewhere worth seeing."
+        "long": "The Drifter walks the Lantern Road with nowhere in particular to be, mending people along the way for a meal or a dry barn. The mechanical arm is Underspire work, won at cards from someone who wanted it back. The Drifter says drifting is only a long way of arriving, and has decided the caravan's road arrives somewhere worth seeing."
       }
     },
     "class:druidbrawler": {
@@ -1549,14 +1549,14 @@
       "guid": "01a1ba13-b01d-7c7a-b895-f7065c7130f3",
       "version": 5,
       "source": "prose",
-      "hash": "sha256:4972ff4a3a7a3838001b06d333868a1aa7dd983c25b474c914b826e8d562b183",
+      "hash": "sha256:5575f89b24085c57cb8178751ea52ec54e24a958abcf50be636a585cbe5e7bba",
       "about": [
         "class-duskmimic"
       ],
       "speakers": [],
       "payload": {
         "short": "A shape in the dark the size of a person, its outline never quite still, long clawed hands the only part of it that stays the same.",
-        "long": "A shape in the dark that wears a hero's face on the timeline. Count your friends twice. Met out past the last road, where the ground floats under the Somnolith."
+        "long": "A shape in the dark that wears a hero's face on the timeline. Count your friends twice. Met in the Ashfells, where the smoke hides anything two steps away."
       }
     },
     "class:duskstalker": {
@@ -1565,14 +1565,14 @@
       "guid": "01a1ba13-b06d-72c1-8769-3268772b19e3",
       "version": 5,
       "source": "prose",
-      "hash": "sha256:e791ccba29eb714b3361f3a106acd3952ad96e59576c4d1744edee951971920b",
+      "hash": "sha256:aa4e1a8e38df7d6f37a124ef313b0863f5cefa24f41daf7e037a52a21166d1d3",
       "about": [
         "class-duskstalker"
       ],
       "speakers": [],
       "payload": {
         "short": "A lean, dark-furred hunter low to the ground, almost invisible in shadow but for two burning eyes and the hooks of its claws.",
-        "long": "A hunter in the dark; you see it once, when it dies and its eyes still burn. Met out past the last road, where the ground floats under the Somnolith."
+        "long": "A hunter in the dark; you see it once, when it dies and its eyes still burn. Met in the Ashfells, where the smoke hides anything two steps away."
       }
     },
     "class:elk00": {
@@ -1645,14 +1645,14 @@
       "guid": "01a1b972-72b7-7794-aa10-3a0836b15f61",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:9d1b0f2c94fe56fbdf87aba8ff3c6864805a05a02b3b71467f3c28674d3c6003",
+      "hash": "sha256:7f3e9334571c1dfb82c6bbe27f131766629b6c5df87e0d93dd32d0a8318ac7f0",
       "about": [
         "class-fencer"
       ],
       "speakers": [],
       "payload": {
         "short": "Platinum hair pinned up, a white crop top under an enormous jade-green puffer coat printed with pale swirls, black shorts and armoured boots. Two light-blades hum at the sides, one pink and one blue.",
-        "long": "The Fencer is the Underspire's salon champion, fighting with blades of light for prizes and applause. Then the salons started emptying, and the people who left did not come back. The Fencer joined the Warden with the same footwork and the same flourish, because no rule says surviving has to look ugly."
+        "long": "The Fencer is the Underspire's salon champion, fighting with blades of light for prizes and applause. Fashions change, and last winter the salons all went over to card games. The Fencer joined the caravan with the same footwork and the same flourish, because no rule says a road fight has to look ugly."
       }
     },
     "class:fighter": {
@@ -1677,14 +1677,14 @@
       "guid": "01a1b972-72ca-78be-a3f8-c19034553dbf",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:e44cc3eaddde3a8374157d84d63e85140a9378b69792e4938a094d4a575c7449",
+      "hash": "sha256:75ddb1bff4c48cd5f3bfcc0849b9f5154b2ec74c51f3c19d9e0906cf7b61f2dc",
       "about": [
         "class-flyingmonkey"
       ],
       "speakers": [],
       "payload": {
         "short": "A shaggy black ape on huge black bat wings, crouched on long-clawed hands, its fanged face twisted in a snarl.",
-        "long": "A winged ape of the Shardfall and the Lantern Road gorges. It goes for the eyes first."
+        "long": "A winged ape of the Reddenwood and the Lantern Road gorges. It goes for the eyes first."
       }
     },
     "class:fox00": {
@@ -1821,14 +1821,14 @@
       "guid": "01a1b972-72f8-7e3a-87da-08b761fe52ba",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:a253c9c278332e69d623f87b32ba4d8600dac90015a5cf2be268cb7283b9ede7",
+      "hash": "sha256:1cad04e0680eca1f628f4f79e6822e6669e8bbba9c09650e1870ac21f7c0aef7",
       "about": [
         "class-ganger00"
       ],
       "speakers": [],
       "payload": {
         "short": "A bald, teal-skinned ganger behind a metal face mask, in an orange-red puffer hoodie and baggy dark trousers strapped in red, a mechanical forearm and katanas slung at both hips.",
-        "long": "Street gangers who work the moor crossroads, the Bloom and the Underspire, selling fake tithe-exemption tokens. The tokens are fake. The blades are not."
+        "long": "Street gangers who work the moor crossroads, the Reddenwood and the Underspire, selling false toll tokens to travellers. The tokens are fake. The blades are not."
       }
     },
     "class:ganger01": {
@@ -1837,14 +1837,14 @@
       "guid": "01a1b972-7301-75b3-b225-2ca4892532f0",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:067bc754c992ccfe1f0365eca144890cb13e5f65d1a124d8f485dd1d5e2cb44f",
+      "hash": "sha256:ae508daa025d3f86f4fbac456f0f4f560b361cff3af2339b5596f4133d7b7ec2",
       "about": [
         "class-ganger01"
       ],
       "speakers": [],
       "payload": {
         "short": "A ganger in a black layered jacket with a red-lined hood, a black cap and respirator hiding the face, hands in pockets and red-laced boots.",
-        "long": "Street gangers who work the moor crossroads, the Bloom and the Underspire, selling fake tithe-exemption tokens. This one does the talking, and keeps its hands where you cannot see them."
+        "long": "Street gangers who work the moor crossroads, the Reddenwood and the Underspire, selling false toll tokens to travellers. This one does the talking, and keeps its hands where you cannot see them."
       }
     },
     "class:ganger02": {
@@ -1853,14 +1853,14 @@
       "guid": "01a1b972-730a-756a-a937-f1615d4f7b0e",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:90240e7eb9e9c652e52b57fed7dc13d751b65a9b22c950c2265c924764f0588e",
+      "hash": "sha256:41d54861e45ca63d09e626a860db3101b3f6db557a13190e151d3bdbe713bc1c",
       "about": [
         "class-ganger02"
       ],
       "speakers": [],
       "payload": {
         "short": "A ganger in an orange hood under a grey-teal jacket, black face mask, brown cargo trousers and a belt of straps and buckles.",
-        "long": "Street gangers who work the moor crossroads, the Bloom and the Underspire, selling fake tithe-exemption tokens. The orange hood is the last thing you see before the crew closes in."
+        "long": "Street gangers who work the moor crossroads, the Reddenwood and the Underspire, selling false toll tokens to travellers. The orange hood is the last thing you see before the crew closes in."
       }
     },
     "class:ganger03": {
@@ -1869,14 +1869,14 @@
       "guid": "01a1b972-7314-76c9-aeab-6c09ead6313e",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:8810ca48b77d2d8ef608221d45865a18b32fa0bde6ce600e59e6f5b11fe35103",
+      "hash": "sha256:a7984f92544675e272129f1e7b9dedcf3f342f6083e2a993b6fe1dd4f70669f9",
       "about": [
         "class-ganger03"
       ],
       "speakers": [],
       "payload": {
         "short": "A masked ganger in an oversized orange-red hoodie, dark trousers tied with red cord, two katanas crossed at the hips and red sneakers.",
-        "long": "Street gangers who work the moor crossroads, the Bloom and the Underspire, selling fake tithe-exemption tokens. Two blades, because the first one tends to get stuck."
+        "long": "Street gangers who work the moor crossroads, the Reddenwood and the Underspire, selling false toll tokens to travellers. Two blades, because the first one tends to get stuck."
       }
     },
     "class:ganger04": {
@@ -1885,14 +1885,14 @@
       "guid": "01a1b972-731c-7069-810e-04a9c3bf2c09",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:32883c4f5d88d27e97b4983ad24ca3d5db64e0026b5393bcd70b8f826a9b2a6c",
+      "hash": "sha256:d880625a26a21e5497de348818e50f731ccf12ce95e3a550586b672f573cccc1",
       "about": [
         "class-ganger04"
       ],
       "speakers": [],
       "payload": {
         "short": "A teal-skinned ganger in a long orange-red coat, a metal mask over the face and a katana held low, red sneakers planted wide.",
-        "long": "Street gangers who work the moor crossroads, the Bloom and the Underspire, selling fake tithe-exemption tokens. The long coat says it has been at this a long time."
+        "long": "Street gangers who work the moor crossroads, the Reddenwood and the Underspire, selling false toll tokens to travellers. The long coat says it has been at this a long time."
       }
     },
     "class:ganger05": {
@@ -1901,14 +1901,14 @@
       "guid": "01a1b972-7324-7af4-aa3a-69f581edcc97",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:3ea1fc183b8939fa89db1699a658716927fc5b401d7b0a083fb41cdd73f219f8",
+      "hash": "sha256:413eb2350ab64190115a78aa3da6b2bdf96dd11813c3f35b2382acb3d306d530",
       "about": [
         "class-ganger05"
       ],
       "speakers": [],
       "payload": {
         "short": "A ganger in a black cape-jacket with a red-lined hood, cap and respirator, red gloves and red straps hanging loose.",
-        "long": "Street gangers who work the moor crossroads, the Bloom and the Underspire, selling fake tithe-exemption tokens. Out on the Bloom's edges, it cuts the red flowers and sells them."
+        "long": "Street gangers who work the moor crossroads, the Reddenwood and the Underspire, selling false toll tokens to travellers. Out in the Reddenwood it cuts the red flowers and sells them to newlyweds."
       }
     },
     "class:ganger06": {
@@ -1917,14 +1917,14 @@
       "guid": "01a1b972-732c-7255-91b7-a328ce437611",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:580e98f2fcd01acab0c6b90b61dbc552144d314e1ce0b2d01c10cbed2ba642b3",
+      "hash": "sha256:1cac7023272ac9aae062dcb2da83691a6a1b17347edfd71a5f9210c0854d9283",
       "about": [
         "class-ganger06"
       ],
       "speakers": [],
       "payload": {
         "short": "A ganger in a black hooded coat lined in red, face hidden behind a black mask, walking with heavy boots and a slouch.",
-        "long": "Street gangers who work the moor crossroads, the Bloom and the Underspire, selling fake tithe-exemption tokens. In the Underspire it works for whoever pays best this week."
+        "long": "Street gangers who work the moor crossroads, the Reddenwood and the Underspire, selling false toll tokens to travellers. In the Underspire it works for whoever pays best this week."
       }
     },
     "class:ghost": {
@@ -1949,14 +1949,14 @@
       "guid": "01a1ba13-b0ce-7ab0-9e89-d6850f939525",
       "version": 5,
       "source": "prose",
-      "hash": "sha256:031801cf6bbbe766c655daeb65ce300270f1e5fbba969ed89c212167864998e3",
+      "hash": "sha256:c425e5161456580d05a32538fe45d761c16984ed254e75c13b8d46ad0b464cd9",
       "about": [
         "class-gloommender"
       ],
       "speakers": [],
       "payload": {
         "short": "A stooped, veiled figure in grey rags, hands glowing faintly with a cold light that never reaches its face.",
-        "long": "A mender that keeps its allies standing from somewhere out of sight. Met out past the last road, where the ground floats under the Somnolith."
+        "long": "A mender that keeps its allies standing from somewhere out of sight. Met in the Ashfells, where the smoke hides anything two steps away."
       }
     },
     "class:goblinthug00": {
@@ -1965,14 +1965,14 @@
       "guid": "01a1b972-733d-77e9-9c6d-20c792c2f690",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:d0fef8ee8c2ff44022a4455e1d134e434e0b5dc4d6adecfa2d33c4b7e0eabe76",
+      "hash": "sha256:570fd57ffcf798d5f00d223e8214b5d308d749cc41115c1ec0d0425368d0429e",
       "about": [
         "class-goblinthug00"
       ],
       "speakers": [],
       "payload": {
         "short": "A hunched green goblin with long pointed ears and a sly grin, swamped in an olive hoodie and baggy brown trousers, sandals on its big feet.",
-        "long": "Hired muscle on the roads from the Tithe Moors to the Anchor Wastes. It fights dirty and scatters caltrops behind it."
+        "long": "Hired muscle on the roads from the Tithe Moors to the Reddenwood. It fights dirty and scatters caltrops behind it."
       }
     },
     "class:gravestone": {
@@ -2013,14 +2013,14 @@
       "guid": "01a1b972-7355-7d45-b47e-e7e9842f4106",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:eb8ecbc5ed5ea2300e2d39b2a5e220b5b4fa7accb56f7cfbc6043163815d23c6",
+      "hash": "sha256:b457cfa724f4c46ab130b6d63be4ffbd0090b2d26fde50f530116d17dd1e0887",
       "about": [
         "class-greenninja"
       ],
       "speakers": [],
       "payload": {
         "short": "A fitted black suit edged and lined in neon green, a black mask over the lower face, and dark hair with a single green streak. Green-and-black ribbons trail from the shoulders and wrists like smoke, and green bands circle the boots.",
-        "long": "The Green Ninja guards the mossy stairs of the Lantern Road's gorges and knows every shortcut through them. Lately the moss is dying in patches, grey where it should be green. The Green Ninja joined the Warden to find out what is draining the land, and to make it stop."
+        "long": "The Green Ninja guards the mossy stairs of the Lantern Road's gorges and knows every shortcut through them. The sword-schools would like those shortcuts closed, since nobody pays a toll on a stair the schools can't find. The Green Ninja has gone travelling with the caravan until the argument cools down."
       }
     },
     "class:greymane": {
@@ -2381,14 +2381,14 @@
       "guid": "01a1b972-73e3-7b5e-8ac5-bedc52112aeb",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:7663a52416186c06dcc019764c950aa819e88e15cd253a02f3c712f3987e6d64",
+      "hash": "sha256:4e12bf2408672019e80850a89e8b07735d1f88dba2199188b532ec8d03a4333f",
       "about": [
         "class-hellspawn01"
       ],
       "speakers": [],
       "payload": {
         "short": "A red-scaled demon beast with a mane of blood-red flame, dark spined plating and one great hooked claw on each arm, a spiny tail lashing behind it.",
-        "long": "Red-scaled beasts that run with the Infernalists in the Shardfall. This one can smell blood across the sand."
+        "long": "Red-scaled beasts that run with the Infernalists in the Ember Reach and the Ashfells. This one can smell blood across the sand."
       }
     },
     "class:hellspawn02": {
@@ -2397,14 +2397,14 @@
       "guid": "01a1b972-73ec-7a58-b298-a1cb6933b56c",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:752d33edbb8b575b7c28fdc4f15a65341953e0bc9d1307d9df90690a225261ad",
+      "hash": "sha256:8691cbfb0c1d088975a9a4e157953b2bb964532fa4cbcf9230c9372709a6eeda",
       "about": [
         "class-hellspawn02"
       ],
       "speakers": [],
       "payload": {
         "short": "A crimson, dragon-headed demon wreathed in streaming red flame, its body plated in dark ridged scales, claws and tail hooked like sickles.",
-        "long": "Red-scaled beasts that run with the Infernalists in the Shardfall. It strikes, drinks, and is gone."
+        "long": "Red-scaled beasts that run with the Infernalists in the Ember Reach and the Ashfells. It strikes, drinks, and is gone."
       }
     },
     "class:hellspawn03": {
@@ -2413,14 +2413,14 @@
       "guid": "01a1b972-73f5-71b3-bfc8-c8422847da7a",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:fbcf1f1e47223f2d0f360b68b7ebf4f5d2f6187bea20d48108c82c4f5806278e",
+      "hash": "sha256:8520a32ea8676f5274ebd218034af1c55caf6692fb29b90ee742a65b06ffbf5d",
       "about": [
         "class-hellspawn03"
       ],
       "speakers": [],
       "payload": {
         "short": "A red-scaled demon whose arm has split open along an ornate seam of ember light, red flame pouring off its shoulders and its tail curled behind.",
-        "long": "Red-scaled beasts that run with the Infernalists in the Shardfall. Its arm has split to the ember inside."
+        "long": "Red-scaled beasts that run with the Infernalists in the Ember Reach and the Ashfells. Its arm has split to the ember inside."
       }
     },
     "class:hellspawn04": {
@@ -2429,14 +2429,14 @@
       "guid": "01a1b972-7401-715d-8f5e-2c6232e6aaa3",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:462871d559ac02d8d7cc6b99030af556f70381741a626e0add684d9bfde9fab1",
+      "hash": "sha256:07616d77800984c97b336a932a4fd67529774b6cf8bb2608982129db9cf2e799",
       "about": [
         "class-hellspawn04"
       ],
       "speakers": [],
       "payload": {
         "short": "A scaled red demon with a curved blade-spur along one arm, a crest of dark horns and a hide of hot red scales that steam where they touch.",
-        "long": "Red-scaled beasts that run with the Infernalists in the Shardfall. Its scales sear whatever touches them, so it goes first."
+        "long": "Red-scaled beasts that run with the Infernalists in the Ember Reach and the Ashfells. Its scales sear whatever touches them, so it goes first."
       }
     },
     "class:herald": {
@@ -2605,14 +2605,14 @@
       "guid": "01a1b972-743e-7cf0-976d-6771c50af626",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:7b27f94fb57e4b69ae76555f6e6a8f188a5f209984f6744290391aee3601a3c4",
+      "hash": "sha256:4e6f43db71948c34c5e368890b8e442e860f6c3e96d3df76d103992e29db77e5",
       "about": [
         "class-icemauler"
       ],
       "speakers": [],
       "payload": {
         "short": "A four-legged frost beast bristling with spikes of blue ice, its pale scaled hide steaming cold and its broad maw full of fangs.",
-        "long": "A frost beast of the Anchor Wastes. It freezes what it bites, and the cold cannot touch it."
+        "long": "A frost beast of the Hoarfrost. It freezes what it bites, and the cold cannot touch it."
       }
     },
     "class:infernalist01": {
@@ -2621,14 +2621,14 @@
       "guid": "01a1b972-7447-725d-b438-464e90808d02",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:7e1b635e68073070e9e7dd03767c03ac576640299dfd99475812d9cb88f3e901",
+      "hash": "sha256:ec5d9633ce5dbfde30a233e13a9b239c95b68f100709f8efa33a912aac28573f",
       "about": [
         "class-infernalist01"
       ],
       "speakers": [],
       "payload": {
         "short": "A slender zealot in black armour with a horned, spiked helm and glowing red seams, a huge red cape streaming behind it and fading to blue at the hem.",
-        "long": "Infernalists: Ember zealots in black armour and red capes, met in the Shardfall, who want the Anchors broken. The Zealots go in first and leave cinders behind."
+        "long": "Infernalists: Ember zealots in black armour and red capes, met in the Ember Reach and the Ashfells, who want the Anchors broken. The Zealots go in first and leave cinders behind."
       }
     },
     "class:infernalist02": {
@@ -2637,14 +2637,14 @@
       "guid": "01a1b972-7450-761e-970d-e212fca05987",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:d360087c107c78bbfc3a03d1fa58565af71f7bfa95d8582e567f133370a62ea5",
+      "hash": "sha256:8edb89dbdbcdf655795f9882287838719c790e09ca3f60e975316d13a8723a1e",
       "about": [
         "class-infernalist02"
       ],
       "speakers": [],
       "payload": {
         "short": "A black-armoured zealot with a spiked helm and a core of blood-red light in its chest, a vast red cape billowing behind it.",
-        "long": "Infernalists: Ember zealots in black armour and red capes, met in the Shardfall, who want the Anchors broken. The Pyromancers call fire down in a cross, praying as they do it."
+        "long": "Infernalists: Ember zealots in black armour and red capes, met in the Ember Reach and the Ashfells, who want the Anchors broken. The Pyromancers call fire down in a cross, praying as they do it."
       }
     },
     "class:infernalist03": {
@@ -2653,14 +2653,14 @@
       "guid": "01a1b972-745a-7685-97c0-043f4315d204",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:6195ea738fb94dee73fabbc0fd6a688f5e5e8a60b8afa81d242ae977742a0270",
+      "hash": "sha256:37fc595a4b2b1237e397809d8daeeb3bdf62ac6cd54347dca30899b860d12c0f",
       "about": [
         "class-infernalist03"
       ],
       "speakers": [],
       "payload": {
         "short": "A zealot in black armour veined with glowing red, a red heart-light beating in its chest, its long red cape whipping out in tatters.",
-        "long": "Infernalists: Ember zealots in black armour and red capes, met in the Shardfall, who want the Anchors broken. The Bloodbinders open their own veins to mend their kin."
+        "long": "Infernalists: Ember zealots in black armour and red capes, met in the Ember Reach and the Ashfells, who want the Anchors broken. The Bloodbinders open their own veins to mend their kin."
       }
     },
     "class:infernalist04": {
@@ -2669,14 +2669,14 @@
       "guid": "01a1b972-7462-7c96-906a-dd144f4b46af",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:93d089f01fcdb03f24add659f3a91a6e7306e401307b11badf6a73b84214e155",
+      "hash": "sha256:56e3d48632cadb1db7917135ce0a7de7de07fa12409a23753ce82e40d8586760",
       "about": [
         "class-infernalist04"
       ],
       "speakers": [],
       "payload": {
         "short": "A black-armoured zealot with a jagged horned helm and red light running down its limbs, a red blade in hand and a red cape flaring wide.",
-        "long": "Infernalists: Ember zealots in black armour and red capes, met in the Shardfall, who want the Anchors broken. The Executioners finish whatever the Ember has set alight."
+        "long": "Infernalists: Ember zealots in black armour and red capes, met in the Ember Reach and the Ashfells, who want the Anchors broken. The Executioners finish whatever the Ember has set alight."
       }
     },
     "class:ironbarkgolem": {
@@ -2701,14 +2701,14 @@
       "guid": "01a1b972-746b-79e3-a4b4-1e29eddfc965",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:66095e66899e93f31ff0b0df7eaeb357d4edbcc19ec8930ef357c4f7f918f3ba",
+      "hash": "sha256:e4fc41892d39ce86ba31eb307c58f2eff5cdf661be98a8843df66c6f3c54996b",
       "about": [
         "class-jadeknight"
       ],
       "speakers": [],
       "payload": {
         "short": "A jade-green greatcoat trimmed in gold over a silver-and-black mechanical breastplate, with gold-jointed armoured arms and legs beneath. Long dark hair, a calm stance and a glint of gold at every joint.",
-        "long": "The Jade Knight serves a Free Holds lord in armour of old salvaged make, refitted with new joints. It moves on aether, quietly, and every step draws a little more. The Jade Knight joined the Warden after realising the armour runs on the same power the Choir tithes."
+        "long": "The Jade Knight serves an old Free Holds family in armour handed down eleven generations and refitted with new joints for each. The family has little left but the armour and a vote for the High Seat, and three houses have tried to buy both. The Jade Knight rides with the caravan to keep the armour out of the bargaining, and to win it a new verse in the family song."
       }
     },
     "class:knight": {
@@ -2733,14 +2733,14 @@
       "guid": "01a1ba13-b278-7b5f-8e77-8d98a96c7ccf",
       "version": 5,
       "source": "prose",
-      "hash": "sha256:3151a206bf4bc450ceaf9d75217a03705c2c671c029cae3f6120817cff1dc639",
+      "hash": "sha256:776916209724175a990dc75d74ecbebf404bc988a07708254c63527081562c2a",
       "about": [
         "class-lampsnuffer"
       ],
       "speakers": [],
       "payload": {
         "short": "A thin, hooded shade with long smoke-dark fingers, its face lost in shadow, the air dimming around it as it moves.",
-        "long": "A shade that puts out the braziers and blinds whoever carries a light. Met out past the last road, where the ground floats under the Somnolith."
+        "long": "A shade that puts out the braziers and blinds whoever carries a light. Met in the Ashfells, where the smoke hides anything two steps away."
       }
     },
     "class:lancer": {
@@ -2749,14 +2749,14 @@
       "guid": "01a1b972-747a-7459-a292-60006dcd40bf",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:3a50dd9dbce6a43418978d975246840696ce2c9bd922b3c88eeb8deba08ac0d2",
+      "hash": "sha256:9f15491e49bc83dcb279135d72e0e0c8b7f90745925339a763ca6036a4194678",
       "about": [
         "class-lancer"
       ],
       "speakers": [],
       "payload": {
         "short": "Long silver hair under a black beanie marked 12, a white-and-lilac oversized jacket splashed with teal and lime, a black hoodie, dark leggings and magenta high-tops. A spear taller than a doorway ends in a broad lime-green blade stencilled with lettering.",
-        "long": "The Lancer races the Underspire's rooftops, using the long spear as a vaulting pole as often as a weapon. From up there the Lancer has watched the Somnolith grow larger over the towers every year. The Lancer joined the Warden for the chance to do something about it, and for the view."
+        "long": "The Lancer races the Underspire's rooftops, using the long spear as a vaulting pole as often as a weapon. The rooftop crews bet on every run, and the Lancer has won often enough that nobody will take the other side. The Lancer joined the caravan to find a longer course, and for the view."
       }
     },
     "class:lich": {
@@ -2925,14 +2925,14 @@
       "guid": "01a1b972-74db-7164-80b0-f016b52ae472",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:cb9837896f11d80e2e90987b7dd17b0ef281fe09d619321405bc2ef951e3fd2e",
+      "hash": "sha256:3827b3abd75b557a6a8c6c5e4d7c6937cee19525a24b49347c9aa7c21641ea9c",
       "about": [
         "class-mechaarmor00"
       ],
       "speakers": [],
       "payload": {
         "short": "A white-and-grey armoured walker on dark jointed legs, sheltering behind a towering white shield marked with a green gear-and-circuit seal, a long sword in its other hand.",
-        "long": "Walkers in white plate that guard the diggings in the Shardfall. Its plating throws back what hits it."
+        "long": "Walkers in white plate that guard the diggings in the Ember Reach. Its plating throws back what hits it."
       }
     },
     "class:mechaarmor01": {
@@ -2941,14 +2941,14 @@
       "guid": "01a1b972-74e4-794a-b330-37c296f30643",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:704c63a27eede7e61995005334dc40e1f650aea1792fb293cf25d75607dae8eb",
+      "hash": "sha256:0056a0c4c0ce380411635cbc0339596148de73e121e48aec8863c49a58211a37",
       "about": [
         "class-mechaarmor01"
       ],
       "speakers": [],
       "payload": {
         "short": "A white power-armoured walker with a visored helm, a tall white tower shield bearing a green circuit seal and a long sword held low.",
-        "long": "Walkers in white plate that guard the diggings in the Shardfall. The pilot reads the rules of engagement off a card. The card does not say why."
+        "long": "Walkers in white plate that guard the diggings in the Ember Reach. The pilot reads the rules of engagement off a card. The card does not say why."
       }
     },
     "class:mechaarmor02": {
@@ -2957,14 +2957,14 @@
       "guid": "01a1b972-74ed-7907-8dd9-38475f6717d8",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:e9ae4deae8c3013cdd67fd174f4d54320e5a79e7109242ba063602cbd53aa069",
+      "hash": "sha256:2303a3e80b501b184aed76bccd81e6dbd2422077ca3b92afd7ab93024f2b6934",
       "about": [
         "class-mechaarmor02"
       ],
       "speakers": [],
       "payload": {
         "short": "A white walker in pale plating and a hanging white tabard, behind a tall shield with a green circuit seal, a long sword at the ready.",
-        "long": "Walkers in white plate that guard the diggings in the Shardfall. Some were sent to stand in Halcyon's streets, which their crews call a promotion until they see the streets."
+        "long": "Walkers in white plate that guard the diggings in the Ember Reach. Some were sent to stand in Halcyon's streets, which their crews call a promotion until they see the streets."
       }
     },
     "class:minotaur01": {
@@ -3069,14 +3069,14 @@
       "guid": "01a1b972-752d-7826-b20d-9348ff8bf4b9",
       "version": 5,
       "source": "prose",
-      "hash": "sha256:82a77fdb373676fc78ea0d2e9a5e0c184687e8521508ca3c50203ee6ff581b36",
+      "hash": "sha256:82ef325075d9ec19d1d804b523ca7292c0301c0c8204e74ea55f8ee0a3b6749c",
       "about": [
         "class-monstertamer"
       ],
       "speakers": [],
       "payload": {
         "short": "Long locs, a red puffy bomber with black armoured plates, a black top and plum-purple trousers. Black clawed gauntlets, used for gentling as often as for fighting, and heavy armoured boots.",
-        "long": "The Monster Tamer lives with the beasts at the edge of the Bloom and understands every snarl as a word. Most of the words lately mean afraid: wolves and bats are being driven from their homes by a sky that keeps coming closer. The Monster Tamer joined the Warden to calm them, and to find out what is frightening them."
+        "long": "The Monster Tamer lives with the beasts at the edge of the Reddenwood and understands every snarl as a word. Most of the words lately mean hungry: the charcoal burners cut deeper into the wood each year, and the wolves and bats have to hunt somewhere. The Monster Tamer joined the caravan to calm them, and to have a word with the burners."
       }
     },
     "class:moorcaptain": {
@@ -3101,14 +3101,14 @@
       "guid": "01a1b972-7537-77ee-bfc7-82f358f7d384",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:347bd5fd00e760c5b23105a3e45043f3a31624486ef636c2f31e9c2dd156045f",
+      "hash": "sha256:08006ba7f2b5ad8c4a6f4e5d865aa4e1a812a44b765671720e4f9f3f12320002",
       "about": [
         "class-mountaintroll"
       ],
       "speakers": [],
       "payload": {
         "short": "A stooped, dark-red troll with a mane of grey-white fur around a grinning face, squeezed into a white shirt, a dark vest and black trousers, huge hands hanging past its knees.",
-        "long": "A troll of the Anchor Wastes that heals faster than it can be hurt and loses its temper faster still. Nobody asks where it found the clothes."
+        "long": "A troll of the Hoarfrost and the high passes that heals faster than it can be hurt and loses its temper faster still. Nobody asks where it found the clothes."
       }
     },
     "class:myrmidon": {
@@ -3117,14 +3117,14 @@
       "guid": "01a1b972-7540-72b8-8461-39f197362ea8",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:664d98767fe174155678b525e61b4773a65fe4ba07646eeaeda848695923526e",
+      "hash": "sha256:e526692d9f3ca14eecd9a5f1867766ece2c86872449f0ce5fa6b368c2b649bb2",
       "about": [
         "class-myrmidon"
       ],
       "speakers": [],
       "payload": {
         "short": "A black sleeveless bodysuit, a black scarf masking the lower face, wrapped arms and a violet sash streaming behind. Short dark hair, a dagger held in a reverse grip, and flecks of red at the legs like sparks.",
-        "long": "The Myrmidon was a sworn bodyguard to a Free Holds family until the Choir's tithe took the family's eldest. A guard who has lost a charge looks for a new one, and the Myrmidon has chosen the whole crew. It is a bigger job. There have been no complaints."
+        "long": "The Myrmidon was sworn bodyguard to a Free Holds heir who grew up, married well and moved to a hold with guards of its own. A guard without a charge looks for a new one, and the Myrmidon has chosen the whole crew. It is a bigger job. There have been no complaints."
       }
     },
     "class:naga00": {
@@ -3181,14 +3181,14 @@
       "guid": "01a1b972-7565-7316-9947-9f8ecc756c6f",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:8cf079596380ea1ee70918381470db3e5e3f4a5217fb4841010fc929664c457d",
+      "hash": "sha256:5c2b0a529fb4cde8e90c918acfc0ebb9bfee37c3445707e0fe7e54d3fb847a8f",
       "about": [
         "class-odachi"
       ],
       "speakers": [],
       "payload": {
         "short": "All greys and blacks: a black oversized bomber over a white tee, dark joggers, chunky white trainers and pale hair. A sheathed blade longer than its bearer is tall is slung across the back, hung with cords.",
-        "long": "The Odachi carries a blade too long to be practical, chosen for being impossible to ignore. In the red Shardfall, against the things that crawl out of the broken stone, it turns out to be practical after all. The Odachi joined the Warden because big problems need a long reach."
+        "long": "The Odachi carries a blade too long to be practical, forged on a bet between two Lantern Road smiths and chosen for being impossible to ignore. Against the things that crawl out of the Ember Reach's canyons it turns out to be practical after all. The Odachi joined the caravan because big problems need a long reach."
       }
     },
     "class:oni00": {
@@ -3389,14 +3389,14 @@
       "guid": "01a1b972-75b1-7e0c-b5c5-6db30a66e320",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:bc710dc86eaaff50bd7704c8edd727869cadee430e7b6a127e26e9a80c75b272",
+      "hash": "sha256:5878a1df4ee39215c85459bed34bf19b89731631ebd6236ee9db2c4e958d6bfc",
       "about": [
         "class-prizefighter"
       ],
       "speakers": [],
       "payload": {
         "short": "Dark hair in a tight bun, a sleeveless green top, a wide green sash with teal tails, and black trousers striped in orange. Heavy black-and-orange gloves, always up and ready.",
-        "long": "The Prize Fighter boxes for purses in the Underspire's fight pits, climbing the cards one bout at a time. Then the Choir's collectors started taking a cut of every purse, and then a cut of the fighters. Somewhere between bouts the Prize Fighter started fighting for the Warden's crew instead of the purse, and has not noticed yet."
+        "long": "The Prize Fighter boxes for purses in the Underspire's fight pits, climbing the cards one bout at a time. A promoter offered a year's money to lose one, and the Prize Fighter knocked the promoter's man out in the first round. The pits have been slow to book a rematch. Somewhere on the road the Prize Fighter started fighting for the crew instead of the purse, and has not noticed yet."
       }
     },
     "class:pugilist": {
@@ -3421,14 +3421,14 @@
       "guid": "01a1b972-75c5-7824-9927-0f69067229dc",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:6f9cbe09a79afe8ceaf42f03427cca5bb3dc261a91d62aa8c88c6e26bc4fe6f7",
+      "hash": "sha256:f62db2ddd35ed3013dd5f04231703a2bfb6447880628b2d9fbc71692222f8ade",
       "about": [
         "class-purpleprototype00"
       ],
       "speakers": [],
       "payload": {
         "short": "A hunched biomechanical horror, black machine limbs swollen with violet muscle, heavy purple shoulders, no face but a dark mouth, and long clawed hands.",
-        "long": "Violet machine-horrors that stalk the red country of the Shardfall. It goes berserk when hurt."
+        "long": "Violet machine-horrors that stalk the red canyons of the Ember Reach. It goes berserk when hurt."
       }
     },
     "class:purpleprototype01": {
@@ -3437,14 +3437,14 @@
       "guid": "01a1b972-75ce-7e7e-b9fb-69f1c8e5e0dc",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:d278f1b5bbdbb1458b0491b9ae20e02a692ee5493ed4e98c9065ed63a378d405",
+      "hash": "sha256:639cea26222244bf870080fa495b1808052d7c7e5b552cdbd27135d1727ae8b4",
       "about": [
         "class-purpleprototype01"
       ],
       "speakers": [],
       "payload": {
         "short": "A lanky black machine-body draped with a flap of violet membrane like a torn cape, trailing cables, its long fingers ending in claws.",
-        "long": "Violet machine-horrors that stalk the red country of the Shardfall. Cut cables still trail from it."
+        "long": "Violet machine-horrors that stalk the red canyons of the Ember Reach. Cut cables still trail from it."
       }
     },
     "class:purpleprototype02": {
@@ -3453,14 +3453,14 @@
       "guid": "01a1b972-75d7-7633-bb4b-825b7b29ad2f",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:7941b7e28c4e9c9fb7364e1ef618f5698f148ada8a8f2b88247a6763e08b5590",
+      "hash": "sha256:d38e6136982cba05def4d5021641d0e8ccd440974c9bc344a7432d46f747b22c",
       "about": [
         "class-purpleprototype02"
       ],
       "speakers": [],
       "payload": {
         "short": "A dark, ribbed machine-thing with violet plating and a mane of trailing purple ribbons, stooped forward on long clawed arms.",
-        "long": "Violet machine-horrors that stalk the red country of the Shardfall. The ribbons are tubes, and they are empty."
+        "long": "Violet machine-horrors that stalk the red canyons of the Ember Reach. The ribbons are tubes, and they are empty."
       }
     },
     "class:purpleprototype03": {
@@ -3469,14 +3469,14 @@
       "guid": "01a1b972-75e1-7309-8cad-4e011b5e711c",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:15b7a7216849730cd48192a1a3b169ef21d06fdd12327f4ee08691f591325f86",
+      "hash": "sha256:7b187a6152673a114fcce90d54763adab5ae7583a6efac57f0af2e5d2c257cfb",
       "about": [
         "class-purpleprototype03"
       ],
       "speakers": [],
       "payload": {
         "short": "A violet-hooded machine horror with its ribcage of black steel laid open, rows of teeth inside, and long thin clawed limbs.",
-        "long": "Violet machine-horrors that stalk the red country of the Shardfall. This one walked the furthest, into Deep Shardfall."
+        "long": "Violet machine-horrors that stalk the red canyons of the Ember Reach. This one walked the furthest, past the last of the canyon farms."
       }
     },
     "class:purpleprototype04": {
@@ -3485,14 +3485,14 @@
       "guid": "01a1b972-75ea-7385-b8a4-cb1e969ad4ad",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:d33420b84c8837654c0337a3117a573877798bfad7871539b1e5ffc89addc24c",
+      "hash": "sha256:3a730e88fd5f82f11a55852ac1c25cbf97bb3e3d42fab9b2487d63620f4c9476",
       "about": [
         "class-purpleprototype04"
       ],
       "speakers": [],
       "payload": {
         "short": "A biomechanical brute with a bulbous violet head, long pale tendrils, pink lights glowing in its black frame and claws on every finger.",
-        "long": "Violet machine-horrors that stalk the red country of the Shardfall. It looks the most finished of them, which is not a comfort."
+        "long": "Violet machine-horrors that stalk the red canyons of the Ember Reach. It looks the most finished of them, which is not a comfort."
       }
     },
     "class:rabbit00": {
@@ -3613,14 +3613,14 @@
       "guid": "01a1b972-760e-7efb-9834-ea8721ee074f",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:881cf707614e696e9914a4e9dcaa9b5745205b7cf34ab2840351563863a250a3",
+      "hash": "sha256:910517be1606eb2c2e738d8e23ea75af5e837f4aa0e637120f1a2cc57c6d603f",
       "about": [
         "class-redninja"
       ],
       "speakers": [],
       "payload": {
         "short": "A black respirator mask and a long red scarf that streams like a banner, a black sleeveless top, segmented black armoured gauntlets, a green apron panel over black hakama tied with red cord, and red armoured boots.",
-        "long": "The Red Ninja works the forges of the Lantern Road, which is why the mask never comes off. The Red Ninja knows the colour of aether that has run too hot, and saw it at once on the first hellspawn the crew met in the Shardfall. That worries the Red Ninja more than the hellspawn do."
+        "long": "The Red Ninja works the forges of the Lantern Road, which is why the mask never comes off. Cinderhall's smiths undersell those forges every season, with better steel, and no one on the road can say how they do it. The Red Ninja joined the caravan to find out, and means to be polite about it for as long as possible."
       }
     },
     "class:ripper": {
@@ -3661,14 +3661,14 @@
       "guid": "01a1b972-7627-7d5d-9c85-1ab7c698267a",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:0b5a699559fca82f96893ce2b9e4929a4b6134c7c13f5382e52e12e83905ac7a",
+      "hash": "sha256:7ca9b553560cb6a895acc3a86db4ac7dff03df768abd234ead8af694d44608d8",
       "about": [
         "class-ronin"
       ],
       "speakers": [],
       "payload": {
         "short": "Dark hair tied up, a blue-grey haori printed with pink and violet blossoms and red crests over a white kimono, dark blossom-printed hakama hung with red cords, and white-and-red trainers. Two swords at the waist, a hand always resting on one hilt.",
-        "long": "The Ronin served a Lantern Road house until the house paid its tithe in people, and the Ronin walked out. A sword without a master belongs on the road, and the Lantern Road suits wanderers. Somewhere on the stairs the Ronin started walking a step behind the Warden, and has not yet admitted to taking service again."
+        "long": "The Ronin served a Lantern Road house until its two heirs went to law over a rice terrace and each ordered the Ronin to cut down the other. The Ronin bowed to both and walked out. A sword without a master belongs on the road, and the Lantern Road suits wanderers. The Ronin walks a step behind the Commander these days, and has not yet admitted to taking service again."
       }
     },
     "class:sage": {
@@ -3693,14 +3693,14 @@
       "guid": "01a1b972-763a-782c-9bc4-d76bb731223b",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:3b766f668cffd2d8f301a10c96f80d4debcdfa5f12db1dae8ce8fe4bbce5e8ce",
+      "hash": "sha256:39dc05e14185b8add81c05f4a97f861cc6e09b927a139dcc3438a4f4c350dc01",
       "about": [
         "class-sandmaw"
       ],
       "speakers": [],
       "payload": {
         "short": "A colossal segmented sand worm plated in cream and rust-red bands, its open maw ringed with rows of fangs.",
-        "long": "A giant worm that swims under the red dunes of the Shardfall. Where it surfaces the ground turns to quicksand."
+        "long": "A giant worm that swims under the red dunes of the Ember Reach. Where it surfaces the ground turns to quicksand."
       }
     },
     "class:scorpion": {
@@ -3709,14 +3709,14 @@
       "guid": "01a1b972-7645-79f6-9d9f-6109e591c35e",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:f6a9d789c3fa8e4b81555eb6d1dbe1a2628cb09b53eab7c4338fe357c9b87ce7",
+      "hash": "sha256:6ef1bbfa74237d8628a14456b7b3fd7c23ee40febe6244fcd3d190ed09d33623",
       "about": [
         "class-scorpion"
       ],
       "speakers": [],
       "payload": {
         "short": "A blue-black armoured scorpion crouched on pale rocks, pincers raised and its stinging tail curled high.",
-        "long": "It hides in the rocks of the Shardfall and stings anything that casts a shadow."
+        "long": "It hides in the rocks of the Ember Reach and stings anything that casts a shadow."
       }
     },
     "class:sellsword": {
@@ -3741,14 +3741,14 @@
       "guid": "01a1ba13-b35d-750a-8d8b-4e239a812a8d",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:db1d1e4561b754b5b107a6b94f2364b596d9efd06d1acda19dc753cd5297168e",
+      "hash": "sha256:a1c4e01382699d4ef7c526fdf4db0cd0efce4e9e8a86747ae4bcc053eebdbc11",
       "about": [
         "class-shardcaller"
       ],
       "speakers": [],
       "payload": {
         "short": "A robed seer with a veiled face, splinters of glowing crystal circling one raised, pointing hand.",
-        "long": "A seer who calls falling shards down on whoever they point at. Met deep in the red country of Deep Shardfall."
+        "long": "A seer who calls falling shards down on whoever they point at. Met in the deepest canyons of the Ember Reach."
       }
     },
     "class:shardskitter": {
@@ -3757,14 +3757,14 @@
       "guid": "01a1ba13-b3bc-7617-b162-34b66b34e370",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:486665b9b7736fc11174f137bf9f05578dc733142f77703976986e057589f765",
+      "hash": "sha256:af23ad850d7644206b8205a730d28a4ed02e17914facae172302fc89c8b1050a",
       "about": [
         "class-shardskitter"
       ],
       "speakers": [],
       "payload": {
         "short": "A low, many-legged skitterer the size of a dog, its back a ridge of glowing crystal shards and its forelegs ending in hooked claws.",
-        "long": "A crystal-backed skitterer. Catch it if you like. Then run. Met deep in the red country of Deep Shardfall."
+        "long": "A crystal-backed skitterer. Catch it if you like. Then run. Met in the deepest canyons of the Ember Reach."
       }
     },
     "class:shieldmaiden": {
@@ -3805,14 +3805,14 @@
       "guid": "01a1b972-766b-706d-b562-6710d5b4d535",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:a20a08a3b17de73227cbd206b26bb42dd26c91e185f1c2358b52557e8651d0f4",
+      "hash": "sha256:8751747e63fa4b8e16162408b9c32972c38fa722b213f04ac0ad9d8ce280e682",
       "about": [
         "class-skelepede00"
       ],
       "speakers": [],
       "payload": {
         "short": "A towering centipede of dark, ragged segments streaked with red, rearing upright under a grinning human skull, its many legs fringed like black rags.",
-        "long": "A centipede as tall as a man, wearing a human skull, that nests on the Tithe Moors and the Anchor Wastes. The dark ones are the oldest."
+        "long": "A centipede as tall as a man, wearing a human skull, that nests in the Ember Reach's canyons and the Ashfells' old workings. The dark ones are the oldest."
       }
     },
     "class:skelepede01": {
@@ -3821,14 +3821,14 @@
       "guid": "01a1b972-7674-7b15-9c70-1f8ee4ed22a4",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:97e968e1547117bce7bd16cae41ba606ee4257983d3d1fd2e709f5073672c6a2",
+      "hash": "sha256:1ae6a52b966fdf43e45bc3a8ea647859031d345d6a3349ee81b6dafd28762e9f",
       "about": [
         "class-skelepede01"
       ],
       "speakers": [],
       "payload": {
         "short": "An upright centipede of white bony plates stained red at every seam, many thin legs bristling along its length, a grinning human skull for a head.",
-        "long": "A centipede as tall as a man, wearing a human skull, that nests on the Tithe Moors and the Anchor Wastes. It stings everything."
+        "long": "A centipede as tall as a man, wearing a human skull, that nests in the Ember Reach's canyons and the Ashfells' old workings. It stings everything."
       }
     },
     "class:skelepede02": {
@@ -3837,14 +3837,14 @@
       "guid": "01a1b972-767e-7bd9-a456-a2939662000b",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:0858a0b221b48c0b89f68c948b8ddf11c81101d46c0f9b69bb2a33861f4b5b0a",
+      "hash": "sha256:e943d190dcc370640eea80030c4a438a0a75983dedf3719fc92734e470aae04c",
       "about": [
         "class-skelepede02"
       ],
       "speakers": [],
       "payload": {
         "short": "A pale centipede of white segments rearing upright, a clean white skull for a head and a band of red where the skull meets the body.",
-        "long": "A centipede as tall as a man, wearing a human skull, that nests on the Tithe Moors and the Anchor Wastes. Nobody knows whose skulls they wear."
+        "long": "A centipede as tall as a man, wearing a human skull, that nests in the Ember Reach's canyons and the Ashfells' old workings. Nobody knows whose skulls they wear."
       }
     },
     "class:slasher": {
@@ -4269,14 +4269,14 @@
       "guid": "01a1b972-771d-7ffd-9fa1-387b655bdb53",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:bd053b27e185ef2caa4e535e678d461a8299ef552d9ec92311de9f74a75d1cd2",
+      "hash": "sha256:52003252fac986331dd6ca14d634b9b8ada5df78b3d0ed0eedfdfe92998fcc1c",
       "about": [
         "class-streetfighter"
       ],
       "speakers": [],
       "payload": {
         "short": "Undercut dark hair, a white bandeau, a tattooed arm ending in a spiked black gauntlet, a grey sash knotted over baggy grey-and-black cargo trousers, and trainers.",
-        "long": "The Street Fighter grew up in the Underspire's alleys, where the tattoos tell you whose street you are standing in. When the gang started selling people to the Choir's collectors, the Street Fighter walked away and took the tattoos along. The Warden's crew is the only gang the Street Fighter answers to now."
+        "long": "The Street Fighter grew up in the Underspire's alleys, where the tattoos tell you whose street you are standing in. When two gangs merged over a market toll, half those tattoos were suddenly wrong. The Street Fighter would not have them changed, and left with them instead. The caravan's crew is the only gang the Street Fighter answers to now."
       }
     },
     "class:striker": {
@@ -4285,14 +4285,14 @@
       "guid": "01a1b972-7726-7f5a-83a0-be8b7f232780",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:8d0e8dba78c679922bbcdc26f629280b8d1804aab7421b2ee3eda6d70c656d1e",
+      "hash": "sha256:d602230dc7a13353c5db1548733e839775c2aba7f3ba0b7231fd4cb639bcf6a8",
       "about": [
         "class-striker"
       ],
       "speakers": [],
       "payload": {
         "short": "Shaved sides and a swept crest of dark hair, a white high-collared cropped jacket under a harness, black cargo trousers hung with long orange tabs and grey straps, and chunky trainers. One forearm is armoured or mechanical, and bright strap tails swing at the hips.",
-        "long": "The Striker fights in the Underspire's arena league, unbeaten this season and every season before it. Then the arena started closing on tithe nights, and the crowds thinned out for good. The Striker treats the Warden's fight as the next match, and intends to stay unbeaten."
+        "long": "The Striker fights in the Underspire's arena league, unbeaten this season and every season before it. The bookmakers stopped offering odds, then the crowds stopped coming, because everybody knew how it would end. The Striker treats the caravan's road as the next league up, and intends to stay unbeaten."
       }
     },
     "class:swampmistress00": {
@@ -4365,14 +4365,14 @@
       "guid": "01a1b972-7758-7016-a957-243928e41a41",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:e0bfb5761a1e7e7032e927553e43b88a559ea66b8f73f915bda53fe2d9c52be3",
+      "hash": "sha256:fb12ea7216db20b4839fb449dd36d3b3ec4f42fde734a2e44a222a0be80fe549",
       "about": [
         "class-techgremlin00"
       ],
       "speakers": [],
       "payload": {
         "short": "A squat, spotted-brown gremlin with a huge shark-toothed grin and glowing orange eyes under a red hooded bandana, chunky mechanical gauntlets and boots and baggy black trousers.",
-        "long": "Grinning gremlins of the Shardfall, dressed in machinery they stripped from somebody else. It builds shock mines out of parts it does not understand."
+        "long": "Grinning gremlins of the Ember Reach, dressed in machinery they stripped from somebody else. It builds shock mines out of parts it does not understand."
       }
     },
     "class:techgremlin01": {
@@ -4381,14 +4381,14 @@
       "guid": "01a1b972-7762-78c3-9219-8dd7831533e3",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:f85573c8ed9ca4fb26abba7daaa51e04702cd77d6e22adf8591169692badf37d",
+      "hash": "sha256:61d128cc2db4e67e4673cf1008ec88908192f09f32ddce6ea9b4da795e0deebd",
       "about": [
         "class-techgremlin01"
       ],
       "speakers": [],
       "payload": {
         "short": "A grinning gremlin with tattooed arms, a red hood, a fanged maw and chains slung across its chest, its hands and feet in heavy scavenged machinery.",
-        "long": "Grinning gremlins of the Shardfall, dressed in machinery they stripped from somebody else. The chains came off a drill. So did the drill."
+        "long": "Grinning gremlins of the Ember Reach, dressed in machinery they stripped from somebody else. The chains came off a drill. So did the drill."
       }
     },
     "class:techgremlin02": {
@@ -4397,14 +4397,14 @@
       "guid": "01a1b972-776c-757c-b005-5776c698704c",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:c68d51d0afdeb9555989283209b8b47a000dea7e70530d66514738c273f2faa4",
+      "hash": "sha256:259df392a2e67786cb2ec3e692c6a7735c4b752c91c3f20a510965c5094c1886",
       "about": [
         "class-techgremlin02"
       ],
       "speakers": [],
       "payload": {
         "short": "A red-hooded gremlin with a gauge strapped to its chest, pink chevrons on its baggy trousers, oversized metal gauntlets and a mouth full of jagged teeth.",
-        "long": "Grinning gremlins of the Shardfall, dressed in machinery they stripped from somebody else. It reads the gauge on its chest constantly. Nobody knows what it measures."
+        "long": "Grinning gremlins of the Ember Reach, dressed in machinery they stripped from somebody else. It reads the gauge on its chest constantly. Nobody knows what it measures."
       }
     },
     "class:technician": {
@@ -4413,14 +4413,14 @@
       "guid": "01a1b972-7776-7bea-baf5-ef9629f7d022",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:66990673df3a4f5091abb4b2295e02c64797625fd0b47b491ceb324b687ae9b3",
+      "hash": "sha256:4d25405d001ea6339c0fae71d1d8a0be7603d9050ca3031657724b24fbc330c4",
       "about": [
         "class-technician"
       ],
       "speakers": [],
       "payload": {
         "short": "A puffy white hooded parka with red-orange straps and trim and pixel patches on the hood, pale grey trousers and red-and-white chunky boots. A scanner swings at the hip, and the hands stay in the pockets against the cold.",
-        "long": "The Technician repairs instruments for the Underspire and has taken readings from the great arches out on the Anchor Wastes. The numbers say the draw on the Somnolith has never stopped, and it is getting stronger. The Technician joined the Warden to check those numbers twice, and then to do something about them."
+        "long": "The Technician repairs instruments for the Underspire and has taken readings from the great arches out in the Hoarfrost. The numbers say the draw on the Somnolith has never stopped, and it is getting stronger. The Technician joined the Warden to check those numbers twice, and then to do something about them."
       }
     },
     "class:templar00": {
@@ -4525,14 +4525,14 @@
       "guid": "01a1b972-77cb-7fad-b9db-8e01fe0d1cdb",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:3714c7b46dc2dd7dfa7a224714c97cc33096362d3a3f110d7fca1fc65c63bb39",
+      "hash": "sha256:9cb19c40213e991f73a6fc94817e5c4c54f3ea71e1163438dd864513d6417fa2",
       "about": [
         "class-thief"
       ],
       "speakers": [],
       "payload": {
         "short": "A teal-and-white cap marked 8, a black respirator mask, long dark hair under a teal scarf, a white oversized jacket lettered in black, and black trousers with jointed armour and neon green accents. Light trainers made for running.",
-        "long": "The Thief steals from the Underspire's rich, sells to its poor, and is always a few days from being caught. The Thief's favourite marks are anyone running lights off the old lines. The Thief joined the Warden for the bigger score: whatever the Choir is hoarding."
+        "long": "The Thief steals from the Underspire's rich, sells to its poor, and is always a few days from being caught. The Thief's favourite marks are the guild-gangs' toll boxes, which are heavy, badly locked and nobody's to complain about. The Thief left with the caravan the week all three gangs compared notes."
       }
     },
     "class:tidestrider": {
@@ -4765,14 +4765,14 @@
       "guid": "01a1b972-7857-7233-be6f-3c3c03173c39",
       "version": 4,
       "source": "prose",
-      "hash": "sha256:6259c89b6fade5c82a828f2d8ed70dd7898f5e821c2f1663e66271b15113da34",
+      "hash": "sha256:0816885cd5a0e547b951760ffc90154b719be4c782e1a8491f2546250ef1ba64",
       "about": [
         "class-voidsentinel"
       ],
       "speakers": [],
       "payload": {
         "short": "A tall figure of black smoke with no legs, its pointed head lit by two slit eyes, a jagged cyan heart glowing in its chest and pale wisps curling off its arms.",
-        "long": "Smoke given a body around a cold cyan heart, found at the dark arches of the Anchor Wastes and out past the last road. It guards whatever stands nearest, and does not know why."
+        "long": "Smoke given a body around a cold cyan heart, found at the dark arches of the Hoarfrost and in the smoke of the Ashfells. It guards whatever stands nearest, and does not know why."
       }
     },
     "class:vulture": {
@@ -4781,14 +4781,14 @@
       "guid": "01a1b972-7860-7fab-a120-cc7c99530a90",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:ded4de567cdc221ef658ecb16953976ff84ae42086d6a5a06fcff6aeef51ee7a",
+      "hash": "sha256:48a52efddca15c9b84222134bd3106ad0f938a273d6983795cf3543276d57106",
       "about": [
         "class-vulture"
       ],
       "speakers": [],
       "payload": {
         "short": "A black-feathered vulture with a pale ruff and a bald, red-pink head, wings raised and taloned feet spread.",
-        "long": "The Shardfall's vultures follow fights. When something falls nearby, it eats, and comes back stronger."
+        "long": "The Ember Reach's vultures follow fights. When something falls nearby, it eats, and comes back stronger."
       }
     },
     "class:warchief": {
@@ -4973,14 +4973,14 @@
       "guid": "01a1b972-78a4-75ef-9210-bf8c5faf64f8",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:f9119d5bc42c6139019a0d3fb6fc2291fe40bb57fbf25879aa41fc8e44d6dd4c",
+      "hash": "sha256:2cf4f824d2e630139026fe9fc92ef6d4273315395f65fb12a91e9493569b418b",
       "about": [
         "class-wolf00"
       ],
       "speakers": [],
       "payload": {
         "short": "A lean grey-brown wolf sitting watchful, pale-chested, with amber eyes and a thick ruff.",
-        "long": "Wolves of the Tithe Moors and the Lantern Road, running thin and bold. They howl, and the pack comes. The ones that wander out past the last road do not come back."
+        "long": "Wolves of the Tithe Moors and the Lantern Road, running thin and bold. They howl, and the pack comes. This is the common grey kind, and every shepherd has a story about one."
       }
     },
     "class:wolf01": {
@@ -5101,14 +5101,14 @@
       "guid": "01a1b972-78f8-70ce-90e6-0c5a194cf6ec",
       "version": 3,
       "source": "prose",
-      "hash": "sha256:3a65ca80563fcd7d17adfbc03ab08849beaf1d55a286b040fa97eba587834d20",
+      "hash": "sha256:6d05eb3954982a826431541e7a1407451339a6dbd65b6aee177942a6d9370d72",
       "about": [
         "class-yeti"
       ],
       "speakers": [],
       "payload": {
         "short": "A huge white-furred ape with a frost-blue face, ice crusted in its shaggy coat and red scars down one massive arm.",
-        "long": "A white ape of the Anchor Wastes and the dark under the arches. Whatever it eats out there, it is never cold."
+        "long": "A white ape of the Hoarfrost and the dark under the arches. Whatever it eats out there, it is never cold."
       }
     },
     "codex:character/aetherist": {
@@ -26320,13 +26320,13 @@
       "guid": "01a1ba10-ca36-7144-a4a0-64f300d3b046",
       "version": 2,
       "source": "prose",
-      "hash": "sha256:4d1e2daec1eaece436a2ef098fce9ff118302f953fe3310d7f50608cdac6b55b",
+      "hash": "sha256:df40e48468755752b5c3c5e823914e53f10d00ae1b558a410d6a5fe7a96a0fe1",
       "about": [
         "place-desert"
       ],
       "speakers": [],
       "payload": {
-        "short": "South of the moors the grass gives out and the ground turns red. This is where the first great pieces of the Somnolith's shell came down."
+        "short": "Down from the fens the grass gives out and the ground turns red: canyons, red rivers, and farms wherever the water stays. This is the Ember's kingdom, where Cinderhall's forges never go cold and the Flame-Throne is won by trial."
       }
     },
     "place:desert-01": {
@@ -26485,13 +26485,13 @@
       "guid": "01a1ba10-cc99-7ede-b374-78952337b3bc",
       "version": 2,
       "source": "prose",
-      "hash": "sha256:a637094ec01cbad76da5b10e044654398e352d3fec6e3df10bc1a2bf06917cf4",
+      "hash": "sha256:94d5449bf208168bc7400a95458cb54ce7a9ffc73301cef674536435ca9c3553",
       "about": [
         "place-greenvalley"
       ],
       "speakers": [],
       "payload": {
-        "short": "Grey-green moss country, cut by stone walls older than the Concord and dotted with the white domes of the Stills. Over it hang the two moons: the old Moon, round and familiar, and beside it the Somnolith, lumpy and strange, a little larger than anyone's grandparents remember."
+        "short": "Sheep country, grey and green, cut by stone walls and dotted with barrows older than any hold. The hamlet of Tithe digs salvage at its western edge, and over the hill-forts to the east the Free Holds are quarrelling about who will sit the High Seat."
       }
     },
     "place:greenvalley-01": {
@@ -26815,13 +26815,13 @@
       "guid": "01a1ba10-cfa6-70d6-9e33-665b6f654f8d",
       "version": 2,
       "source": "prose",
-      "hash": "sha256:cf3a454dcefce86baa6a77c76ebbeffac97dbd588a81aef198d75e88c1c53ecb",
+      "hash": "sha256:2766ff860fe4e07d6d7f01e6a001027fadbf62d4ec0b6acfe1583b7d8734a9c6",
       "about": [
         "place-morrowsshadow"
       ],
       "speakers": [],
       "payload": {
-        "short": "Far out past the last road, the Somnolith hangs so low it fills the sky, the old Moon a small disc beside it, and its pull lifts the ground: stones the size of houses drift over the cracked plain and never come down."
+        "short": "Volcanic highland above the red canyons, all black glass, sulphur and falling ash. The miners of Glassdelve cut obsidian here and argue about their debts, and smoke hides whatever waits more than a few steps off the road."
       }
     },
     "place:morrowsshadow-01": {

@@ -5,13 +5,13 @@ speaker commander $commander
 speaker hero $hero
 
 node open commander
-  The knight from the Ember sits with their back to the fire, red-and-black armour still on, facing the dark where the Somnolith hangs.
+  The knight from the Ember sits with their back to the fire, red-and-black armour still on, watching the pot of stew being passed from hand to hand.
   * You fought beside us a long while before you joined. Why now? -> walked
     if: TrustAtLeast $hero 15
   * You've joined the caravan. Before we march, I want to talk. -> signed
 
 node walked hero
-  I was waiting to see whether you'd turn and kneel to the thing in the sky. You haven't yet. That's rarer than you think.
+  I was waiting to see who eats last when the food runs short. In Cinderhall it's whoever lost the trial. Here it's you. That's rarer than you think.
   -> rivers
 
 node signed hero
@@ -26,21 +26,21 @@ node want commander
   The knight's gauntlet tightens on a cup that isn't there.
   * Then tell me what you want. I'd rather know than guess. -> want_truth
     do: AddTrust $hero 6
-  * I don't know what the Somnolith is. I'm not ready to decide its fate. -> unsure
+  * I don't know enough about the Ember to judge them. Or you. -> unsure
     do: AddTrust $hero 3
   * Whatever the Ember wants, here you follow my lead. -> lead
     do: AddTrust $hero -5
 
 node want_truth hero
-  To stop being thirsty. To stop looking up. I'm still deciding whether that makes me a deserter.
+  To stop being thirsty. My mother grew peppers in a canyon farm, and I'd like to see something come up that I planted. I'm still deciding whether that makes me a deserter.
   -> cult
 
 node unsure hero
-  An honest answer. The Ember Reach's full of people who decided too early. Some of them are still burning.
+  An honest answer. The Reach is full of people who decided too early. Some of them are still burning.
   -> cult
 
 node lead hero
-  Leaders. The Infernalists have those too. I'll walk behind you, Commander, but I'll keep my own eyes on the sky.
+  Leaders. The Infernalists have those too. I'll walk behind you, Commander, but I'll keep my own eyes on the road.
   -> cult
 
 node cult hero
@@ -48,7 +48,7 @@ node cult hero
   -> answer
 
 node answer commander
-  Far off over the Ember Reach, a red glow pulses once and fades.
+  Far off over the hills, a red glow pulses once and fades.
   * Then we stop them, and we bring your friends home if we can. -> home
     do: AddTrust $hero 8
   * You chose differently. That's what matters to me. -> chose

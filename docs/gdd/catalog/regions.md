@@ -22,7 +22,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 
 ## The Tithe Moors `greenvalley`
 
-> Grey-green moss country, cut by stone walls older than the Concord and dotted with the white domes of the Stills. Over it hang the two moons: the old Moon, round and familiar, and beside it the Somnolith, lumpy and strange, a little larger than anyone's grandparents remember.
+> Sheep country, grey and green, cut by stone walls and dotted with barrows older than any hold. The hamlet of Tithe digs salvage at its western edge, and over the hill-forts to the east the Free Holds are quarrelling about who will sit the High Seat.
 
 - **Factions:** the Free Holds
 - **First clear pays:** Tome of Regenerate `tome_regenerate`, milestone shards
@@ -213,7 +213,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 
 ## The Ember Reach `desert`
 
-> South of the moors the grass gives out and the ground turns red. This is where the first great pieces of the Somnolith's shell came down.
+> Down from the fens the grass gives out and the ground turns red: canyons, red rivers, and farms wherever the water stays. This is the Ember's kingdom, where Cinderhall's forges never go cold and the Flame-Throne is won by trial.
 
 - **Factions:** the Lantern Road
 - **First clear pays:** Tome of Thorns `tome_thorns`, milestone shards
@@ -259,7 +259,7 @@ Every region in campaign order: its road stop by stop, its settlements and its f
 
 ## The Ashfells `morrowsshadow`
 
-> Far out past the last road, the Somnolith hangs so low it fills the sky, the old Moon a small disc beside it, and its pull lifts the ground: stones the size of houses drift over the cracked plain and never come down.
+> Volcanic highland above the red canyons, all black glass, sulphur and falling ash. The miners of Glassdelve cut obsidian here and argue about their debts, and smoke hides whatever waits more than a few steps off the road.
 
 - **Factions:** the Ember
 - **Region rules:** Morrow's Dark `morrows-dark`

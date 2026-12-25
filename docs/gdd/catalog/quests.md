@@ -21,13 +21,13 @@ Every quest by region, then bounties and road requests.
 
 ### What the Frogs Know `q_frog_glands`
 
-> The merchant swears the moor frogs glow brighter on the nights the Somnolith stirs, and that the glow is its light caught in their glands. Bring three and they'll test the theory -- and find someone to pay for it.
+> The merchant swears the moor frogs glow brighter the night before rain, and that any shepherd with hay to bring in would pay to know it. Bring three glands and they'll test the theory, and find someone to pay for it.
 
 - **Giver:** Lantern Merchant
 - **Opens after:** The Tithe Moors I `greenvalley-01`
 - **Objective:** bring: 3 x Frog Gland `mat_frog_gland`
 - **Reward:** 300 gold, 2 Second Wind `mana_potion_basic`
-- **Turned in:** Bright as a lantern, the lot of them. Somnolith light, right in the gland. That's worth knowing, and worth paying for.
+- **Turned in:** Bright as a lantern, the lot of them, and look, it's clouding over. Rain by supper. That's worth knowing, and worth paying for.
 
 ### Travel Light `q_travel_light`
 
@@ -37,7 +37,7 @@ Every quest by region, then bounties and road requests.
 - **Opens after:** The Tithe Moors II `greenvalley-02`
 - **Objective:** clear stage: The Tithe Moors III `greenvalley-03` (max heroes 3)
 - **Reward:** 200 gold, 1 Tome of Steadfast `tome_steadfast`, 1 XP points, 1 summon tickets
-- **Turned in:** Three of us, one field, nobody carried. The Choir counts heads. Turns out it can't count very well.
+- **Turned in:** Three of us, one field, nobody carried. The patrols are still out looking for a crowd. Let them look.
 
 ### Slime in the Cellar `q_moor_slimes`
 
