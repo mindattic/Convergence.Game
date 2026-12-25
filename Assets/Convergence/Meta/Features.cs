@@ -62,9 +62,8 @@ namespace Convergence.Meta
         public static bool Stamina = false;
 
         /// <summary>GG-T3754 (§25.6.8): renaming a hero and its class title: the name line, the Custom class badge and the Rename
-        /// row on the hero screen's Status tab. Off until every screen shows the custom name: battle is GG-T3755, menus, results
-        /// and dialogue are GG-T3756, which turns this on.</summary>
-        public static bool HeroRename = false;
+        /// row on the hero screen's Status tab. Off, a name already saved still shows on every screen.</summary>
+        public static bool HeroRename = true;
 
         /// <summary>Whether real money can be spent at all: the product is <see cref="Monetized"/> and the Diamond Store is
         /// on (<see cref="DiamondStore"/>).</summary>

@@ -42,7 +42,7 @@ cover the hidden systems.
 | Armor sets | KEEP | Forged at the Blacksmith | — |
 | Inn rest | KEEP | Healing between expeditions | — |
 | Rested pool (Stamina) and its refill | DISABLE (GG-T3721) | No fight is gated or charged, and no Stamina cost, meter or refill shows. `-allfeatures` leaves it off | `Features.Stamina = true` |
-| Renaming a hero and its class title (BIBLE 25.6.8) | DISABLE until GG-T3756 (GG-T3754) | The rename page works, but battle, menus, results and dialogue still show the class name until GG-T3755 and GG-T3756. Off, the Status tab has no name line, badge or Rename row | `Features.HeroRename = true` |
+| Renaming a hero and its class title (BIBLE 25.6.8) | ENABLE (GG-T3806; was DISABLE, GG-T3754) | Checked on screen in a dev player (GG-T3804, GG-T3805): battle, menus, results and dialogue show the custom name. Off, the Status tab has no name line, badge or Rename row | `Features.HeroRename = false` hides it |
 | Summon Circle (gold summon + Diamond draw) | KEEP | Loop step + paywall hook | — |
 | Mercenaries | KEEP | Paywall hook. It still opens at the bounty milestone (`Mercenaries.Open` reads `CampUnlocks.BountiesOpen`, which is unchanged) | — |
 | Talk (Camp conversations) | KEEP | Delivers story recruits and the side-quest offers | — |

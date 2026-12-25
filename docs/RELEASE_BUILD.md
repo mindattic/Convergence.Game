@@ -589,7 +589,7 @@ Run one as part of the owner's closed test (GG-T1527) before calling checklist g
 
 | Point | In the code (2026-12-22) | Release player |
 |---|---|---|
-| Release switches | `Meta/Features.cs`: Crucible, Bounties, Caravan, LookPresets, Enchanter and DiamondStore on; Taming, Stamina and HeroRename off; `Monetized` from `products.json` (false in both). `InnRespecRow` no longer exists. Matches [RELEASE_CHECKLIST](RELEASE_CHECKLIST.md) gate 5 | not checked |
+| Release switches | `Meta/Features.cs`: Crucible, Bounties, Caravan, LookPresets, Enchanter, DiamondStore and HeroRename on; Taming and Stamina off; `Monetized` from `products.json` (false in both). `InnRespecRow` no longer exists. Matches [RELEASE_CHECKLIST](RELEASE_CHECKLIST.md) gate 5 | not checked |
 | Launch flags | `CommandLine.Has`/`Value` (`GameApp.cs`) return false/null without `-enableDebugOptions`, so `-allfeatures`, `-start`, `-saveRoot`, `-profile`, `-testmode`, `-demo`, `-endless`, `-scenario`, `-automation`, `-turnMode`, `-storefront`, `-skill` and the headless session do nothing | not checked |
 | `--tour` | The deliberate exception (GG-T3525): read without `-enableDebugOptions`, as is `-tourStallSeconds`. It plays itself on a throwaway profile folder under the temporary cache, cleared at each start, and Esc quits | not checked |
 | Profiles and shared readers | Without the opt-in the profile folder is `persistentDataPath/Profiles` (the throwaway folder on a tour), and `GameApp.Awake` undoes the mute and run-in-background that Unity.Shared's `-muted` and `--headless` set (GG-T1125). MindAttic.Media.Capture ignores `-capture` outside a capture build | not checked |

@@ -188,7 +188,7 @@ for a local build that is never published. `tools/release.ps1` has no override.
 | Builds | Windows release and both Android bundles compile; `check_aab.py` passes |
 | Quality bar | every shipped story meets the bible's section 8 |
 | Polish | no score in `tools/polish.py` below `docs/polish/baseline.json` |
-| Scope | `Meta/Features.cs` matches intent: Crucible, bounties, caravan, look presets, Enchantress and Shard Store on; Taming, Stamina and renaming a hero (`HeroRename`) off; `Monetized` from the product |
+| Scope | `Meta/Features.cs` matches intent: Crucible, bounties, caravan, look presets, Enchantress, Shard Store and renaming a hero (`HeroRename`) on; Taming and Stamina off; `Monetized` from the product |
 | Debug | launch flags ignored without `-enableDebugOptions` (`--tour` excepted: it plays itself on a throwaway profile); Developer section compiled out of every release build |
 | Size | base module 190 MB or less, per product |
 | Store | listing copy final; no open marker in the legal documents |

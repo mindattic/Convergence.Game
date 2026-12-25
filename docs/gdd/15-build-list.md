@@ -45,7 +45,7 @@ The game ships with the answer in the second column unless the owner says otherw
 | Should foes use their class skills? (GG-T3671) | No: foes charge, lob, burrow and command |
 | Named loadout profiles? (GG-T3396) | Yes: Recommended, Last used and two saves on the hero page (GG-T3397) |
 | Should a hero raise a shield wall on a chosen side? (GG-T3284) | Not built: the Knight's four actives are set |
-| May the player rename a hero or class? (GG-T2863) | Not built |
+| May the player rename a hero or class? (GG-T2863) | Yes: a hero's name any time, its class title once it knows 3 Tome abilities |
 
 ## Not in this game
 

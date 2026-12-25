@@ -18,10 +18,10 @@ Migrated as proof: `HubScreen.TermTip` (Well Rested on the banner and the Inn li
 (the true-wound pip and the post-battle wound row). The rest moves over in GG-T2767 (hub/region), GG-T2768 (battle)
 and GG-T2769 (heroes/items/shop), using the gap list below.
 
-Built tipped (GG-T3754, `Features.HeroRename`, off until GG-T3756): a renamed hero's name line and its **Custom class** badge
+Built tipped (GG-T3754, `Features.HeroRename`, on since GG-T3806): a renamed hero's name line and its **Custom class** badge
 (`hero-full-name`, on Status and the Rename page) are one tap target reading "Romina, The Cold Blooded Killer - began as an
-Arbalist"; the locked class title's line (`hero-title-gate`) explains what opens it. Not yet run through the live gate:
-`goto hero-name`, and `-allfeatures` for Status.
+Arbalist"; the locked class title's line (`hero-title-gate`) explains what opens it. Live gate run by GG-T3804: 0 gaps
+on the Rename page and a renamed hero's Status.
 
 ## The gate and the exceptions (GG-T2770)
 
