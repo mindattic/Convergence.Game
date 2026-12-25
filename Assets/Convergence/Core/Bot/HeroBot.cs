@@ -246,13 +246,13 @@ namespace Convergence.Core.Bot
                     if (BattleEngine.GetSlotStatus(s, h.Id, slot) != SlotStatus.Ready) continue;
                     var a = BattleEngine.SlotAbility(s, h, slot);
                     if (a == null) continue;
-                    if (a.Mode == TargetMode.Auto)
+                    if (TargetPatterns.IsAuto(a))
                     {
                         float sc = ScoreAbility(s, h, a, h.Pos);
                         if (sc > 0) candidates.Add((new UseSlotCommand { HeroId = h.Id, Slot = slot, Target = h.Pos }, sc));
                         continue;
                     }
-                    if (a.Mode == TargetMode.PickMulti)
+                    if (TargetPatterns.Of(a).Picks > 1)
                     {
                         var multi = MultiPick(s, h, a, slot, out float msc);
                         if (multi != null) candidates.Add((multi, msc));
@@ -803,7 +803,7 @@ namespace Convergence.Core.Bot
             score = 0f;
             foreach (var (t, sc, _) in scored)
             {
-                if (cmd.Targets.Count >= a.MaxPicks) break;
+                if (cmd.Targets.Count >= TargetPatterns.Of(a).Picks) break;
                 if (!seen.Add(s.UnitAt(t))) continue;
                 cmd.Targets.Add(t);
                 score += sc;
@@ -1213,7 +1213,7 @@ namespace Convergence.Core.Bot
                     && s.Content.TryTileState(fx.State) is TileStateDef d && d.Hazard && d.VisibleSeconds <= 0f && d.Affects != TileAffects.AlliesOfOwner)
                 { mark = fx; st = d; break; }
             if (mark == null) return 0f;
-            var tiles = mark.Area == RuleArea.Target ? new List<Coord> { anchor } : TargetResolver.Tiles(anchor, a.Shape, a.Radius, caster?.Pos);
+            var tiles = mark.Area == RuleArea.Target ? new List<Coord> { anchor } : TargetPatterns.Tiles(TargetPatterns.Of(a), anchor, caster?.Pos);
             var heroes = s.LivingList(Team.Hero);
             var foes = s.LivingList(Team.Enemy).FindAll(e => !e.IsCorpse && !e.IsRemains && !e.IsEgg && !RegionBoard.Immune(e, st.Id));
             if (heroes.Count == 0 || foes.Count == 0) return 0f;

@@ -39,7 +39,7 @@ namespace Convergence.Core.Battle
                 bool fallen = s.Units.Exists(u => u.Team == caster.Team && !u.Alive && u.Hp <= 0 && !u.IsWildTamed && !u.IsCorpse && !u.IsRemains && !u.IsEgg && !u.IsSnakeSegment && !u.IsMultiTile);
                 return fallen ? new Plan(a, TargetResolver.AutoAnchor(caster)) : (Plan?)null;
             }
-            if (a.Mode == TargetMode.Auto)
+            if (TargetPatterns.IsAuto(a))
             {
                 var self = TargetResolver.AutoAnchor(caster);
                 if (a.GrantsAbilityCurrency100s <= 0 && TargetResolver.Collect(s, a, caster, self).Count == 0) return null;

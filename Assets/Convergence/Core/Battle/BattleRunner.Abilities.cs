@@ -82,14 +82,15 @@ namespace Convergence.Core.Battle
             var a = AbilityForSlot(C, slot, hero);
             if (a == null) return Refuse(hero, "empty");
 
-            var picks = a.Mode == TargetMode.PickMulti ? cmd.Picks : null; // GG-T2141
-            Coord anchor = a.Mode == TargetMode.Auto ? TargetResolver.AutoAnchor(hero) : picks?[0] ?? cmd.Target;
+            bool auto = TargetPatterns.IsAuto(a);
+            var picks = TargetPatterns.Of(a).Picks > 1 ? cmd.Picks : null; // GG-T2141
+            Coord anchor = auto ? TargetResolver.AutoAnchor(hero) : picks?[0] ?? cmd.Target;
             if (picks != null ? !TargetResolver.IsValidPicks(S, a, hero, picks)
-                : a.Mode != TargetMode.Auto && !TargetResolver.IsValidPick(S, a, hero, anchor)) return Refuse(hero, "no-target");
+                : !auto &&!TargetResolver.IsValidPick(S, a, hero, anchor)) return Refuse(hero, "no-target");
             if (a.Revives && !S.Units.Exists(u => u.IsHero && !u.Alive && u.Hp <= 0 && !u.IsWildTamed)) return Refuse(hero, "nobody-to-revive");
             if (a.Revives && ReviveSpot(hero) == null) return Refuse(hero, "no-room");
             if (a.Vanishes && SmokeVanish.Landings(S, hero, hero.Pos).Count == 0) return Refuse(hero, "no-room"); // GG-T861
-            if (!a.IsTeleport && !a.Vanishes && !a.Revives && !a.Escape && a.GrantsAbilityCurrency100s <= 0 && TargetResolver.Collect(S, a, hero, anchor).Count == 0 && a.Mode == TargetMode.Auto)
+            if (!a.IsTeleport && !a.Vanishes && !a.Revives && !a.Escape && a.GrantsAbilityCurrency100s <= 0 && TargetResolver.Collect(S, a, hero, anchor).Count == 0 && auto)
                 return Refuse(hero, "no-target");
             if (a.Echoes)
             {
@@ -184,7 +185,7 @@ namespace Convergence.Core.Battle
             Coord anchor = cast.TargetTile;
             var tu = cast.TargetUnitId >= 0 ? S.UnitById(cast.TargetUnitId) : null;
             if (tu != null && tu.Alive) anchor = tu.Pos;
-            if (a.Mode == TargetMode.Auto) anchor = caster.Pos;
+            if (TargetPatterns.IsAuto(a)) anchor = caster.Pos;
             ResolveAbility(caster, a, anchor, tu != null && tu.Alive ? tu : null);
             CheckEnd();
         }
@@ -327,8 +328,7 @@ namespace Convergence.Core.Battle
 
             var targets = TargetResolver.Collect(S, a, caster, anchor);
             var resolved = new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = anchor };
-            if (a.Shape != TargetShape.AllAllies && a.Shape != TargetShape.AllEnemies && a.Shape != TargetShape.Self)
-                resolved.Tiles.AddRange(TargetResolver.Tiles(anchor, a.Shape, a.Radius, caster.Pos));
+            resolved.Tiles.AddRange(TileReactions.Area(a, anchor, caster.Pos));
             foreach (var t in targets) resolved.Targets.Add(t.Id);
             Emit(resolved);
             if (targets.Count == 0) { if (a.RuleEffects.Count == 0) Callout("missed", caster.Id); return; } // a board-only ability (GG-T359) misses nobody
@@ -344,7 +344,7 @@ namespace Convergence.Core.Battle
                 // GG-T865: a ranged swap (Shadow Swap) is a blink: once both have landed, the party's pincers are scanned
                 // as after a Teleport, so a foe dropped into a pincer line is caught at once.
                 if (a.SwapsPlaces && t.Alive && t != caster && caster.Alive && SwapPlaces(caster, t)
-                    && a.MaxRange > 0 && caster.Alive && caster.IsHero && !S.IsOver) ResolvePincers(Team.Hero, caster, pushed: new List<Unit> { t }, boardWide: true);
+                    && !a.AdjacentOnly && TargetPatterns.Of(a).Range > 0 && caster.Alive && caster.IsHero && !S.IsOver) ResolvePincers(Team.Hero, caster, pushed: new List<Unit> { t }, boardWide: true);
             }
             foreach (var t in targets)
             {
@@ -743,6 +743,10 @@ namespace Convergence.Core.Battle
             if (ticks > 0) turn.Ip = Math.Min(BattleConfig.BarLength, turn.Ip + ticks * BattleEngine.TurnRatePerTick(S, owner));
         }
 
+        /// <summary>Does the ability pick units and strike each alone?</summary>
+        private static bool IsOneUnit(AbilityDef a) =>
+            TargetPatterns.Of(a) is TargetPattern p && p.Anchor == PatternAnchor.Unit && p.Shape == PatternShape.Single;
+
         /// <summary>Enemy charge resolution (§13.4, §14.2): a magic hit on the target, or every hero still on the locked line.</summary>
         private void ResolveCharge(Unit caster, AbilityDef a, TimelineEntry cast)
         {
@@ -754,11 +758,11 @@ namespace Convergence.Core.Battle
                 return;
             }
             // Support and area charges (howl, rally, mend, poison cloud) resolve through the shared dispatcher.
-            if (a.Filter == TargetFilter.AllyOnly || (cast.ChargeShape != ChargeShape.Line && a.Shape != TargetShape.SingleActor))
+            if (a.Filter == TargetFilter.AllyOnly || (cast.ChargeShape != ChargeShape.Line && !IsOneUnit(a)))
             {
                 var t = S.UnitById(cast.TargetUnitId);
                 var anchor = t != null && t.Alive ? t.Pos : cast.TargetTile;
-                if (a.Mode == TargetMode.Auto) anchor = caster.Pos;
+                if (TargetPatterns.IsAuto(a)) anchor = caster.Pos;
                 ResolveAbility(caster, a, anchor, t != null && t.Alive ? t : null);
                 return;
             }

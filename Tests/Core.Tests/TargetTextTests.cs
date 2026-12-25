@@ -34,7 +34,7 @@ namespace Convergence.Tests
             Assert.That(TargetText.Who(Real, nova), Does.Contain("up to 9").And.Contain("you included"));
 
             Assert.That(TargetText.Who(Real, new AbilityDef { Mode = TargetMode.Auto, Shape = TargetShape.AllEnemies }), Does.StartWith("Every foe"));
-            Assert.That(TargetText.Cells(TargetShape.Row, 0), Is.EqualTo(BattleConfig.Cols));
+            Assert.That(TargetText.Cells(new TargetPattern { Shape = PatternShape.Row }), Is.EqualTo(BattleConfig.Cols));
         }
     }
 }

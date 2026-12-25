@@ -7,11 +7,12 @@ namespace Convergence.Core.Rules
 {
     /// <summary>The aim-mode catalogue (plan abilities-screen-and-info §3, GG-T2141): every ability aims one of these ways.
     /// None: commit casts at once (self, the whole board, a passive, a Smokebomb). Unit: tap a highlighted unit. Multi: tap
-    /// up to <see cref="AbilityDef.MaxPicks"/> units, then Confirm. Direction: tap one of 4 arrows around the caster. Tile:
+    /// up to <see cref="TargetPattern.Picks"/> units, then Confirm. Direction: tap one of 4 arrows around the caster. Tile:
     /// tap a tile, its area previewed.</summary>
     public enum Aim { None, Unit, Multi, Direction, Tile }
 
-    /// <summary>Shape × mode × filter targeting (bible §5, GG-LAW-5).</summary>
+    /// <summary>How an ability aims and whom it catches (bible §5, GG-LAW-5): its <see cref="TargetPattern"/>
+    /// (<see cref="TargetPatterns.Of"/>) plus the rules of its own that a pattern doesn't carry.</summary>
     public static class TargetResolver
     {
         /// <param name="from">Where the ability comes from (the caster's tile): orients a <see cref="TargetShape.Wall"/>, a line
@@ -65,22 +66,23 @@ namespace Convergence.Core.Rules
         public static List<Unit> Collect(BattleState s, AbilityDef a, Unit caster, Coord anchor)
         {
             var result = new List<Unit>();
-            if (a.Shape == TargetShape.AllEnemies || a.Shape == TargetShape.AllAllies)
+            var p = TargetPatterns.Of(a);
+            if (TargetPatterns.IsTeam(p))
             {
-                var team = a.Shape == TargetShape.AllAllies ? caster.Team : caster.Team.Opposite();
+                var team = p.Shape == PatternShape.AllAllies ? caster.Team : caster.Team.Opposite();
                 foreach (var u in s.Units)
-                    if (u.Alive && u.Team == team && Passes(a.Filter, caster, u) && Tagged(a, u)) result.Add(u);
+                    if (u.Alive && u.Team == team && Passes(p.Filter, caster, u) && Tagged(a, u)) result.Add(u);
                 return result;
             }
-            if (a.Shape == TargetShape.Self)
+            if (TargetPatterns.IsSelf(p))
             {
                 if (caster.Alive) result.Add(caster);
                 return result;
             }
-            foreach (var c in Tiles(anchor, a.Shape, a.Radius, caster?.Pos))
+            foreach (var c in TargetPatterns.Tiles(p, anchor, caster?.Pos))
             {
                 var u = s.UnitAt(c);
-                if (u != null && !result.Contains(u) && Passes(a.Filter, caster, u) && Tagged(a, u)) result.Add(u);
+                if (u != null && !result.Contains(u) && Passes(p.Filter, caster, u) && Tagged(a, u)) result.Add(u);
             }
             return result;
         }
@@ -92,20 +94,21 @@ namespace Convergence.Core.Rules
         public static Aim AimOf(AbilityDef a)
         {
             if (a == null || a.Trigger != null || a.Kind == AbilityKind.Passive || a.Kind == AbilityKind.Reactive) return Aim.None;
-            switch (a.Mode)
+            var p = TargetPatterns.Of(a);
+            switch (p.Anchor)
             {
-                case TargetMode.PickActor: return Aim.Unit;
-                case TargetMode.PickMulti: return Aim.Multi;
-                case TargetMode.PickDirection: return Aim.Direction;
-                case TargetMode.PickTile: return Aim.Tile;
+                case PatternAnchor.Unit: return p.Picks > 1 ? Aim.Multi : Aim.Unit;
+                case PatternAnchor.Direction:
+                case PatternAnchor.AdjacentSide: return Aim.Direction;
+                case PatternAnchor.Tile: return Aim.Tile;
                 default: return Aim.None;
             }
         }
 
-        /// <summary>Does the pick name a unit (PickActor, or each pick of a PickMulti)?</summary>
-        public static bool PicksUnit(AbilityDef a) => a != null && (a.Mode == TargetMode.PickActor || a.Mode == TargetMode.PickMulti);
+        /// <summary>Does the pick name a unit (each pick does, when there are several)?</summary>
+        public static bool PicksUnit(AbilityDef a) => a != null && TargetPatterns.Of(a).Anchor == PatternAnchor.Unit;
 
-        /// <summary>A <see cref="TargetMode.PickDirection"/> pick: the first tile past the caster's footprint from its anchor
+        /// <summary>A <see cref="PatternAnchor.Direction"/> pick: the first tile past the caster's footprint from its anchor
         /// tile, stepping <paramref name="dir"/> (a <see cref="Coord.Cardinals"/> entry); null off the board.</summary>
         public static Coord? DirectionTile(Unit caster, Coord dir)
         {
@@ -124,42 +127,44 @@ namespace Convergence.Core.Rules
             return false;
         }
 
-        /// <summary>GG-T2141: a PickMulti's picks: 1 to <see cref="AbilityDef.MaxPicks"/> legal tiles, each a different unit.</summary>
+        /// <summary>GG-T2141: the picks of a pattern with several: 1 to <see cref="TargetPattern.Picks"/> legal tiles, each a different unit.</summary>
         public static bool IsValidPicks(BattleState s, AbilityDef a, Unit caster, IReadOnlyList<Coord> picks)
         {
-            if (picks == null || picks.Count == 0 || picks.Count > Math.Max(1, a.MaxPicks)) return false;
+            if (picks == null || picks.Count == 0 || picks.Count > TargetPatterns.Of(a).Picks) return false;
             var seen = new HashSet<Unit>();
             foreach (var c in picks)
                 if (!IsValidPick(s, a, caster, c) || !seen.Add(s.UnitAt(c))) return false;
             return true;
         }
 
-        /// <summary>Is <paramref name="target"/> a legal pick for this ability (one pick of any mode but Auto)?</summary>
+        /// <summary>Is <paramref name="target"/> a legal pick for this ability (one pick; any tile is when there is nothing to pick)?
+        /// Unlike <see cref="TargetPatterns.Anchors"/>, which knows only the pattern, this lets an EmptyOnly pick land on a wall
+        /// tile and wants an Any tile pick to catch something (GG-T3383).</summary>
         public static bool IsValidPick(BattleState s, AbilityDef a, Unit caster, Coord target)
         {
             if (!BattleState.InBounds(target)) return false;
             var occ = s.UnitAt(target);
-            if (a.Mode == TargetMode.Auto) return true;
-            if (a.Mode == TargetMode.PickDirection && !IsDirectionTile(caster, target)) return false; // GG-T2141: then as a PickTile
-            // GG-T3591: a tile pick (a teleport, a vault, a dash, an area) lands no further than MaxRange from the caster,
-            // footprint Manhattan to the picked tile, the same measure a unit pick uses (below) to the picked unit.
-            if (a.MaxRange > 0 && !PicksUnit(a) && (caster == null || caster.DistanceTo(target) > a.MaxRange)) return false;
+            var p = TargetPatterns.Of(a);
+            if (TargetPatterns.IsAuto(p)) return true;
+            // GG-T2141: a direction pick is a tile beside the caster. GG-T865, GG-T3591: a unit or tile pick is within Range,
+            // footprint Manhattan to the picked unit or tile.
+            if (caster == null ? p.Range > 0 : !TargetPatterns.InReach(s, caster, p, target)) return false;
+            bool unit = p.Anchor == PatternAnchor.Unit;
             if (a.Afterimage > 0) return Afterimage.CanDash(s, caster, target, a.Afterimage); // GG-T867: a straight dash to an empty tile
-            if (a.Filter == TargetFilter.EmptyOnly)
+            if (p.Filter == TargetFilter.EmptyOnly)
             {
                 if (occ != null || s.TrapAt(target) != null) return false;
                 if (a.Vaults) return PoleVault.Over(s, caster, target) != null; // GG-T868: the free tile beyond a unit beside the caster
                 return !a.AdjacentOnly || caster.IsBesideTile(target);
             }
             if (a.AdjacentOnly && (occ == null || !caster.IsAdjacentTo(occ))) return false;
-            if (a.MaxRange > 0 && PicksUnit(a) && (occ == null || caster.DistanceTo(occ) > a.MaxRange)) return false; // GG-T865
             if (a.RedirectsDebuffs && !RedirectFlow.Can(s, caster, occ)) return false; // GG-T887: an ally with a debuff, a foe to take it
             if (a.StealsBoon && !SwipeBoon.Can(s, caster, occ, a)) return false; // GG-T866, GG-T3584: a foe in reach wearing a boon
             // A tame (GG-T303) only ever picks a tameable monster: never a Sentient foe, a boss or remains.
-            if (a.Tame > 0f && PicksUnit(a) && !Taming.Tameable(occ)) return false;
-            if (PicksUnit(a)) return occ != null && Passes(a.Filter, caster, occ);
+            if (a.Tame > 0f && unit && !Taming.Tameable(occ)) return false;
+            if (unit) return occ != null && Passes(p.Filter, caster, occ);
             if (a.Magnetizes > 0) return Magnetize.Caught(s, a, caster, target).Count > 0; // GG-T878: a tile some metal foe is gripped toward
-            // PickTile: any in-bounds tile whose shape catches at least one valid unit, or a trap its tile reactions clear (GG-T371).
+            // Any other pick: an in-bounds tile whose shape catches at least one valid unit, or a trap its tile reactions clear (GG-T371).
             return Collect(s, a, caster, target).Count > 0 || TileReactions.ReachesTrap(s, a, caster, target);
         }
 

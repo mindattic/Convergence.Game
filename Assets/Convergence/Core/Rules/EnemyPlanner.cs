@@ -390,7 +390,7 @@ namespace Convergence.Core.Rules
                     bool rushesAStriker = false;
                     foreach (var al in allies)
                     {
-                        if (al == enemy || al.IsRemains || al.Pos.Chebyshev(enemy.Pos) > ability.Radius) continue;
+                        if (al == enemy || al.IsRemains || al.Pos.Chebyshev(enemy.Pos) > TargetPatterns.Of(ability).Size) continue;
                         foreach (var h in heroes) if (al.WeaponReaches(h)) rushesAStriker = true;
                     }
                     if (!rushesAStriker) return null;
@@ -443,7 +443,7 @@ namespace Convergence.Core.Rules
             foreach (var id in enemy.Def.Abilities)
             {
                 var a = s.Content.TryAbility(id);
-                if (a == null || a.Mode != TargetMode.PickTile || a.Filter != TargetFilter.EmptyOnly) continue;
+                if (a == null || !TargetPatterns.IsEmptyTile(TargetPatterns.Of(a))) continue;
                 foreach (var e in a.RuleEffects)
                     if (e.Kind == RuleEffectKind.MarkTiles && e.Area == RuleArea.Target && e.State != null
                         && s.Content.TryTileState(e.State)?.Circle == null // GG-T902: a rune is no lob
@@ -489,7 +489,7 @@ namespace Convergence.Core.Rules
             foreach (var id in def.Abilities)
             {
                 var a = c.TryAbility(id);
-                if (a == null || a.Mode != TargetMode.PickTile || a.Filter != TargetFilter.EmptyOnly) continue;
+                if (a == null || !TargetPatterns.IsEmptyTile(TargetPatterns.Of(a))) continue;
                 foreach (var e in a.RuleEffects)
                 {
                     if (e.Kind != RuleEffectKind.MarkTiles || e.Area != RuleArea.Target) continue;
@@ -628,7 +628,7 @@ namespace Convergence.Core.Rules
             foreach (var id in enemy.Def.Abilities)
             {
                 var a = s.Content.TryAbility(id);
-                if (a == null || a.Mode != TargetMode.PickTile || a.Filter != TargetFilter.EmptyOnly) continue;
+                if (a == null || !TargetPatterns.IsEmptyTile(TargetPatterns.Of(a))) continue;
                 foreach (var e in a.RuleEffects)
                     if (e.Kind == RuleEffectKind.MarkTiles && e.Area == RuleArea.Target && Buries(s, e.State)) { bury = a; state = e.State; break; }
                 if (bury != null) break;

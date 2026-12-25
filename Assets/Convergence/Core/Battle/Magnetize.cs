@@ -34,10 +34,11 @@ namespace Convergence.Core.Battle
         {
             var list = new List<Unit>();
             if (a == null || a.Magnetizes <= 0 || caster == null) return list;
+            int reach = Rules.TargetPatterns.Of(a).Size;
             foreach (var u in s.Units)
             {
                 if (u.Team == caster.Team || !IsMagnetic(u)) continue;
-                if (u.DistanceTo(anchor) > Math.Max(0, a.Radius)) continue;
+                if (u.DistanceTo(anchor) > reach) continue;
                 list.Add(u);
             }
             list.Sort((x, y) => { int d = x.DistanceTo(anchor).CompareTo(y.DistanceTo(anchor)); return d != 0 ? d : x.Id.CompareTo(y.Id); });

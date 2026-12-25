@@ -69,7 +69,7 @@ namespace Convergence.Core.Battle
 
         /// <summary>The tiles a throw at <paramref name="anchor"/> paints.</summary>
         public static List<Coord> Pool(AbilityDef a, RuleEffectDef mark, Unit caster, Coord anchor) =>
-            mark.Area == RuleArea.Target ? new List<Coord> { anchor } : TargetResolver.Tiles(anchor, a.Shape, a.Radius, caster?.Pos);
+            mark.Area == RuleArea.Target ? new List<Coord> { anchor } : TargetPatterns.Tiles(TargetPatterns.Of(a), anchor, caster?.Pos);
 
         /// <summary>
         /// What a throw at <paramref name="anchor"/> is worth for the combo (the oil on a foe's way in is

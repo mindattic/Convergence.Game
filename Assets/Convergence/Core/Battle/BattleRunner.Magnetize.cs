@@ -16,7 +16,7 @@ namespace Convergence.Core.Battle
         {
             var caught = Magnetize.Caught(S, a, caster, anchor);
             var resolved = new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = anchor };
-            resolved.Tiles.AddRange(TargetResolver.Tiles(anchor, a.Shape, a.Radius));
+            resolved.Tiles.AddRange(TileReactions.Area(a, anchor));
             foreach (var u in caught) resolved.Targets.Add(u.Id);
             Emit(resolved);
             var e =new MagnetizedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = anchor };

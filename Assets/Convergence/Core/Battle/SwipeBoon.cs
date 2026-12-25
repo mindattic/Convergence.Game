@@ -44,12 +44,13 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>GG-T3584: is <paramref name="foe"/> in the swipe's reach? Beside the caster, unless the ability is not
-        /// AdjacentOnly and sets a MaxRange: then within that footprint Manhattan distance, the same measure
-        /// <see cref="Rules.TargetResolver.IsValidPick"/> uses for MaxRange (the Red Mage's Dispel at 3). The Thief's Swipe
+        /// AdjacentOnly and its pattern has a Range: then within that footprint Manhattan distance, the same measure
+        /// <see cref="Rules.TargetResolver.IsValidPick"/> uses (the Red Mage's Dispel at 3). The Thief's Swipe
         /// Boon, Raider's Strip and the Dark Templar's Unmake are AdjacentOnly and stay melee; no ability means melee.</summary>
         public static bool InReach(Unit caster, Unit foe, AbilityDef a = null)
         {
-            if (a != null && !a.AdjacentOnly && a.MaxRange > 0) return caster.DistanceTo(foe) <= a.MaxRange;
+            int range = a == null || a.AdjacentOnly ? 0 : Rules.TargetPatterns.Of(a).Range;
+            if (range > 0) return caster.DistanceTo(foe) <= range;
             return caster.IsAdjacentTo(foe);
         }
 

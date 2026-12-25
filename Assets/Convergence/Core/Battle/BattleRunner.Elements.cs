@@ -19,9 +19,11 @@ namespace Convergence.Core.Battle
     {
         /// <summary>The tiles a resolving ability covers (none for whole-team and self shapes). <paramref name="from"/>, the
         /// caster's tile, orients a Wall (GG-T931).</summary>
-        public static List<Coord> Area(AbilityDef a, Coord anchor, Coord? from = null) =>
-            a.Shape == TargetShape.AllAllies || a.Shape == TargetShape.AllEnemies || a.Shape == TargetShape.Self
-                ? new List<Coord>() : TargetResolver.Tiles(anchor, a.Shape, a.Radius, from);
+        public static List<Coord> Area(AbilityDef a, Coord anchor, Coord? from = null)
+        {
+            var p = TargetPatterns.Of(a);
+            return TargetPatterns.IsTeam(p) || TargetPatterns.IsSelf(p) ? new List<Coord>() : TargetPatterns.Tiles(p, anchor, from);
+        }
 
         /// <summary>Would this hero ability, anchored here, clear or change at least one trap? (A tile pick with no unit in
         /// reach is still a fair pick then: throw the Disarm Kit at the mine, the fire flask at the slime trail.)</summary>

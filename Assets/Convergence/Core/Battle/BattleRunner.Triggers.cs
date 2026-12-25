@@ -181,9 +181,10 @@ namespace Convergence.Core.Battle
                     if (cast.Kind == AbilityKind.Spell && owner.IsSilenced) return false;
                     var at = Who(e.Who, owner, ctx, ctx.Attacker ?? ctx.Target ?? owner);
                     if (at != null && !at.Alive) at = null;
-                    Coord anchor = cast.Mode == TargetMode.Auto ? TargetResolver.AutoAnchor(owner) : (at ?? owner).Pos;
-                    if (cast.Mode != TargetMode.Auto && at == null) return false;
-                    ResolveAbility(owner, cast, anchor, cast.Mode == TargetMode.Auto ? null : at);
+                    bool auto = TargetPatterns.IsAuto(cast);
+                    Coord anchor = auto ? TargetResolver.AutoAnchor(owner) : (at ?? owner).Pos;
+                    if (!auto && at == null) return false;
+                    ResolveAbility(owner, cast, anchor, auto ? null : at);
                     return true;
                 }
                 case TriggerEffectKind.Reflect:

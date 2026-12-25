@@ -79,15 +79,14 @@ namespace Convergence.Meta
         public static string MechanicKey(AbilityDef a)
         {
             string pay = a.Kind == AbilityKind.Spell ? (a.CastTime > 0f ? "cast" : "instant") : "skill";
-            bool area = a.Shape == TargetShape.Square || a.Shape == TargetShape.Diamond || a.Shape == TargetShape.Cross;
-            bool self = a.Shape == TargetShape.Self;
-            bool all = a.Shape == TargetShape.AllAllies || a.Shape == TargetShape.AllEnemies;
+            var p = TargetPatterns.Of(a);
+            bool self = TargetPatterns.IsSelf(p), all = TargetPatterns.IsTeam(p);
             var k = new List<string>
             {
                 pay,
-                a.Shape + (area ? a.Radius.ToString() : ""),
-                self || all ? "-" : a.Mode.ToString(),
-                self || all ? "-" : a.Filter.ToString(),
+                self ? "Self" : p.Shape + (TargetPatterns.IsSized(p.Shape) ? p.Size.ToString() : ""),
+                self || all ? "-" : p.Anchor + (p.Picks > 1 ? "s" : ""),
+                self || all ? "-" : p.Filter.ToString(),
                 a.AdjacentOnly ? "adj" : "",
             };
             if (a.BaseDamage > 0) k.Add("dmg" + (a.DamageType == DamageType.Fire || a.DamageType == DamageType.Lightning ? ":" + a.DamageType : ""));

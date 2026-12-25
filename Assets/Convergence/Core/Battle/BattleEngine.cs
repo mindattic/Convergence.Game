@@ -261,7 +261,7 @@ namespace Convergence.Core.Battle
             if (TurnRules.UsesAbilityCurrency(s) && !s.CanAfford(s.SlotPrice(h, slot))) return SlotStatus.Unaffordable; // GG-T3340, whole segments (GG-T3434)
             // GG-T413 for the other conditional moves: a Swipe Boon with no boon to take, a Redirect Flow with no debuff to move,
             // an EMP with no tech foe, a Magnetize with nothing it can pull: greyed, not offered. Only these pay for the scan.
-            if (NeedsSomethingOnBoard(a) && (a.Mode == TargetMode.Auto
+            if (NeedsSomethingOnBoard(a) && (TargetPatterns.IsAuto(a)
                 ? TargetResolver.Collect(s, a, h, TargetResolver.AutoAnchor(h)).Count == 0 // GG-T3785: Turn Undead with no undead, the engine's own refusal
                 : ValidTargets(s, heroId, slot).Count == 0)) return SlotStatus.NoTargets;
             return SlotStatus.Ready;
@@ -610,7 +610,7 @@ namespace Convergence.Core.Battle
             var h = s.UnitById(heroId);
             if (h == null) return list;
             var a = SlotAbility(s, h, slot);
-            if (a == null || a.Mode == TargetMode.Auto) return list;
+            if (a == null || TargetPatterns.IsAuto(a)) return list;
             for (int y = 0; y < BattleConfig.Rows; y++)
                 for (int x = 0; x < BattleConfig.Cols; x++)
                 {
