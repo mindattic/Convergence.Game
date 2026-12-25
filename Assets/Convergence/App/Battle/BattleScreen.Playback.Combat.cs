@@ -327,6 +327,7 @@ namespace Convergence.App
         {
             var t = State.UnitById(h.TargetId);
             if (t == null || !board.Units.TryGetValue(t.Id, out var v)) yield break;
+            if (h.Amount <= 0) { castShown.Remove(h); v.SetHp(h.HpAfter, t.MaxHp); yield break; } // GG-T3800: a full hero's "+0" says nothing
             Feed(UiText.Get("combat/feed-heal", ("name", t.Name), ("n", h.Amount)), Palette.Good);
             if (!(castSounded && castShown.Contains(h))) App.Audio.Sfx("battle.heal"); // GG-T3715: the cinematic rang it
             if (!ReduceMotion) App.StartCoroutine(HealBurst(v.Center()));
@@ -395,8 +396,8 @@ namespace Convergence.App
             el.style.top = h < boardH ? Mathf.Clamp(centre.y - h / 2f, 0f, boardH - h) : centre.y - h / 2f;
             el.style.backgroundImage = new StyleBackground(fig);
             el.style.opacity = DissolveStartAlpha;
-            // Beneath the floating numbers and coin burst on the fx layer, above every token, mark and line.
-            board.FxLayer.Insert(0, el);
+            // GG-T3802: above every token, mark, effect and outline, beneath the text.
+            board.PopupLayer.Add(el);
             float jitter = BoardView.Tile / 12f;
             yield return Tween.Run(DissolveSeconds, k =>
             {
@@ -414,7 +415,7 @@ namespace Convergence.App
 
         private sealed class Tally
         {
-            public Label El; public List<string> Terms = new List<string>(); public int Total; public bool Crit; public Vector2 At; public int UnitId;
+            public Label El; public List<string> Terms = new List<string>(); public int Total; public bool Crit; public Vector2 At, Rest; public int UnitId;
             public HitEffectiveness Effect; public int Overkill; // GG-T827: the burst carries the hits' elemental read and overshoot
         }
 
@@ -431,6 +432,7 @@ namespace Convergence.App
                 tl = new Tally { At = at, UnitId = t.Id };
                 tl.El = board.Float("", at + new Vector2(0, -BoardView.Tile * 0.62f), Palette.White, TypeScale.Base);
                 tl.El.name = "tally-" + t.Id;
+                tl.Rest = new Vector2(at.x, tl.El.style.top.value.value);
                 tallies[t.Id] = tl;
             }
             tl.Terms.Add(crit ? amount + "!" : amount.ToString());
@@ -446,6 +448,7 @@ namespace Convergence.App
             }
             // Each hit lands on its own line below the last, stacking downward like a fighting-game combo list.
             tl.El.text = string.Join("\n+ ", tl.Terms).Replace("+ AMP", UiText.Get("combat/tally-amp"));
+            CombatText.Reserve(board, tl.El, tl.El.text, tl.Rest, TypeScale.Base); // GG-T3803: the column grows, so it keeps more room
             tl.El.style.color = tl.Crit ? Palette.Gold : Palette.White;
             App.StartCoroutine(Tween.Pop(tl.El, 1.25f, 0.12f));
         }

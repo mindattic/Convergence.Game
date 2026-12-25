@@ -664,6 +664,10 @@ namespace Convergence.App
         public readonly VisualElement CueLayer;
         public readonly VisualElement UnitLayer;
         public readonly VisualElement FxLayer;
+        /// <summary>GG-T3802: figures that pop up over the board (a fallen unit's portrait): above every outline, under the text.</summary>
+        public readonly VisualElement PopupLayer;
+        /// <summary>GG-T3802: every word and number drawn over the board. The top layer: nothing is ever drawn over it.</summary>
+        public readonly VisualElement TextLayer;
         public readonly Dictionary<int, UnitView> Units = new Dictionary<int, UnitView>();
         private readonly VisualElement[,] tiles = new VisualElement[BattleConfig.Cols, BattleConfig.Rows];
         private readonly VisualElement[,] marks = new VisualElement[BattleConfig.Cols, BattleConfig.Rows];
@@ -698,12 +702,15 @@ namespace Convergence.App
             // Over the tokens, under the marks: the timeline's approach glow / next-actor and selection outlines (GG-T287).
             CueLayer = Layer("cues");
             MarkLayer = Layer("marks");
+            FxLayer = Layer("fx");
             Lines = new LineLayer();
             Lines.style.position = Position.Absolute;
             Lines.style.left = Lines.style.top = Lines.style.right = Lines.style.bottom = Space.S0;
             Lines.pickingMode = PickingMode.Ignore;
             Root.Add(Lines);
-            FxLayer = Layer("fx");
+            // GG-T3802 (owner): the outlines never cover a popup or a word. Order: ..., fx, lines, popups, (cut-in cards), text.
+            PopupLayer = Layer("popups");
+            TextLayer = Layer("text");
 
             for (int y = 0; y < BattleConfig.Rows; y++)
                 for (int x = 0; x < BattleConfig.Cols; x++)
@@ -915,7 +922,7 @@ namespace Convergence.App
             Shapes.Line(p, run, ShapeStyle.Indicator.Thick(9f).Tint(Palette.Vfx.AmpRing));
         }
 
-        /// <summary>Board-space rect around every tile of a group (a pincer's attackers + opponents), slightly outside the frames.</summary>
+        /// <summary>Board-space rect around every tile of a group (a pincer's attackers + opponents), on the tile edges.</summary>
         public static Rect GroupRect(IEnumerable<(Coord pos, int w, int h)> members)
         {
             float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
@@ -924,7 +931,7 @@ namespace Convergence.App
                 x0 = Mathf.Min(x0, pos.X * Tile); y0 = Mathf.Min(y0, pos.Y * Tile);
                 x1 = Mathf.Max(x1, (pos.X + w) * Tile); y1 = Mathf.Max(y1, (pos.Y + h) * Tile);
             }
-            return Rect.MinMaxRect(x0 - 4f, y0 - 4f, x1 + 4f, y1 + 4f);
+            return Rect.MinMaxRect(x0, y0, x1, y1);
         }
 
         /// <summary>Short link bridging the gap between a supporter's frame and its partner's (edge to edge, never over the art).</summary>
@@ -1566,7 +1573,10 @@ namespace Convergence.App
         public readonly List<Seg> Segs = new List<Seg>();
         public readonly List<(Vector2 c, float r, Color color)> Dots = new List<(Vector2, float, Color)>();
         public readonly List<(Vector2 c, float r, Color color, float w)> Rings = new List<(Vector2, float, Color, float)>();
-        /// <summary>Rounded outlines drawn around a group of tiles; <c>f</c> is how much of the border has drawn itself (0..1).</summary>
+        /// <summary>GG-T3803: the corner of an outline on the tile edges: the unit card's own corner offset by the gap between
+        /// them (GG-T2474's rule), so the outline runs parallel to the cards on both sides of it and never cuts across one.</summary>
+        public static float OutlineRadius => Radius.Offset(Radius.Card(BoardView.Tile - 2f * UnitView.CardInset), UnitView.CardInset);
+        /// <summary>Rounded outlines drawn on the edges of a group of tiles; <c>f</c> is how much of the border has drawn itself (0..1).</summary>
         public readonly List<(Rect r, Color color, float w, float f)> Outlines = new List<(Rect, Color, float, float)>();
 
         /// <summary>GG-T736: board indicators drawn as <see cref="Shapes"/> (white-bodied, ink-outlined vector shapes).</summary>
@@ -1618,11 +1628,13 @@ namespace Convergence.App
             {
                 if (f <= 0f) continue;
                 // GG-T736: a Shapes frame (tinted body, ink border) that draws itself clockwise from top-centre.
-                var r = new Rect(rect.xMin + 5f, rect.yMin + 5f, Mathf.Max(0f, rect.width - 10f), Mathf.Max(0f, rect.height - 10f));
-                float rad = Mathf.Min(30f, r.width * 0.5f, r.height * 0.5f);
+                var r = rect;
+                float rad = Mathf.Min(OutlineRadius, r.width * 0.5f, r.height * 0.5f);
                 float perim = 2f * (r.width + r.height) - 8f * rad + 2f * Mathf.PI * rad;
                 float start = perim > 0f ? (r.width * 0.5f - rad) / perim : 0f;
-                var style = ShapeStyle.Indicator.Tint(color).Thick(w);
+                var style = ShapeStyle.Indicator.Tint(color);
+                // GG-T3803: body and ink together stay inside the gap between the tile edge and the card.
+                style = style.Thick(Mathf.Min(w, 2f * (UnitView.CardInset - style.Outline - 1f)));
                 style.Line = style.Line.WithA(style.Line.a * color.a);
                 Shapes.RoundedRect(p, r, rad, style, start: start, portion: f);
             }

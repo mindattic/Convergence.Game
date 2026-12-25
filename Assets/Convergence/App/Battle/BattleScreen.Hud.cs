@@ -86,8 +86,9 @@ namespace Convergence.App
 
         private VisualElement shake;
         private VisualElement boardHost;
-        /// <summary>Stage-sized layer inside the board, under board.Lines, that holds cut-in cards (GG-T128).</summary>
-        private VisualElement cutInLayer;
+        /// <summary>Stage-sized layers inside the board: the cut-in cards, over board.Lines and under the text, and the veil
+        /// that dims the board behind them, under board.Lines (GG-T128, GG-T3802).</summary>
+        private VisualElement cutInLayer, cutInVeilLayer;
 
         // ─────────────────────────────────────────────────────────────────────────
         // HUD construction
@@ -205,12 +206,21 @@ namespace Convergence.App
             timerLabel.style.unityTextAlign = TextAnchor.MiddleLeft;
         }
 
+        /// <summary>A stage-sized layer inside the board, lined up with the stage by <see cref="ApplyStageLayout"/>.</summary>
+        private static VisualElement CutInLayer(string name)
+        {
+            var l = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
+            l.style.position = Position.Absolute;
+            l.style.top = -BoardTop;
+            return l;
+        }
+
         /// <summary>Re-applies the positions that depend on the stage width (build time and on resize).</summary>
         private void ApplyStageLayout()
         {
             if (boardHost == null) return;
             boardHost.style.left = BoardLeft;
-            cutInLayer.style.left = -BoardLeft;
+            cutInLayer.style.left = cutInVeilLayer.style.left = -BoardLeft;
             // The rows under the board (magnifier row, mana strip, action row, description panel) keep to the centred content column, so on a
             // tablet they don't stretch past usefulness; the board centres and the timeline spans the stage (GG-T398).
             float inset = Fit.Inset;
@@ -221,7 +231,8 @@ namespace Convergence.App
                 desc.style.left = desc.style.right = inset + Fit.Edge;
                 desc.style.top = DescriptionTop;
             }
-            cutInLayer.style.width = GameApp.StageWidth; cutInLayer.style.height = GameApp.StageHeight;
+            cutInLayer.style.width = cutInVeilLayer.style.width = GameApp.StageWidth;
+            cutInLayer.style.height = cutInVeilLayer.style.height = GameApp.StageHeight;
             LayoutTimelineFrame();
         }
 

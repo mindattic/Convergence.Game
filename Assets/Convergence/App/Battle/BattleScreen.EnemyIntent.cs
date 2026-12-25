@@ -20,6 +20,8 @@ namespace Convergence.App
         private const float IntentTrim = 0.3f;
 
         private VisualElement intentLayer;
+        /// <summary>GG-T3802: the damage pills, on the board's text layer so no outline or arrow covers a number.</summary>
+        private VisualElement intentPills;
         private readonly List<(int from, int to)> intentArrows = new List<(int, int)>();
         private int intentKey;
 
@@ -33,12 +35,16 @@ namespace Convergence.App
                 intentLayer.style.left = intentLayer.style.top = intentLayer.style.right = intentLayer.style.bottom = Space.S0;
                 intentLayer.generateVisualContent += DrawEnemyIntent;
                 board.CueLayer.Add(intentLayer);
+                intentPills = new VisualElement { name = "enemy-intent-pills", pickingMode = PickingMode.Ignore };
+                intentPills.style.position = Position.Absolute;
+                intentPills.style.left = intentPills.style.top = intentPills.style.right = intentPills.style.bottom = Space.S0;
+                board.TextLayer.Insert(0, intentPills);
                 intentKey = 0;
             }
             bool show = PartyWindowOpen(ActiveHeroEntry()) && !dragging && tapArrowFrom == null;
             if (!show)
             {
-                intentLayer.style.display = DisplayStyle.None;
+                intentLayer.style.display = intentPills.style.display = DisplayStyle.None;
                 return;
             }
             int key = unchecked(PincerSpotsKey(-1, 0) * 31 + board.Units.Count);
@@ -47,7 +53,7 @@ namespace Convergence.App
                 intentKey = key;
                 PredictIntent();
             }
-            intentLayer.style.display = intentArrows.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            intentLayer.style.display = intentPills.style.display = intentArrows.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         /// <summary>One foe's predicted hit on the hero its arrow points at.</summary>
@@ -69,7 +75,7 @@ namespace Convergence.App
         {
             intentArrows.Clear();
             intentHits.Clear();
-            intentLayer.Clear();
+            intentPills.Clear();
             var pillsOn = new Dictionary<int, int>();
             foreach (var intent in OutcomePreviewer.Intent(State, IntentActors))
             {
@@ -110,7 +116,7 @@ namespace Convergence.App
             IntentChip(Ui.Chip(IntentAmount(top.DamageMin, top.DamageMax), pill, tone: "bad", name: "intent-damage"));
             if (top.KillChance > 0f)
                 IntentChip(Ui.Chip(top.KillChance >= 1f ? UiText.Get("outcome/ko") : RulesText.Pct(top.KillChance), pill, RowKind.Bounty, tone: "gold", name: "intent-ko"));
-            intentLayer.Add(pill);
+            intentPills.Add(pill);
         }
 
         private static void IntentChip(VisualElement chip)

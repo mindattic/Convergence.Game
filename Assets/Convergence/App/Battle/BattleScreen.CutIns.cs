@@ -118,15 +118,15 @@ namespace Convergence.App
                     st.style.left = x;
                 }
             }).Every(16);
-            // Inside the board, under the pincer outline (GG-T65/GG-T128): the card rides the camera with the board
-            // and never covers the outline.
+            // Inside the board, so the card rides the camera with it (GG-T128); over the pincer outline and under the
+            // text (GG-T3802, owner).
             cutInLayer.Add(root);
             return root;
         }
 
         /// <summary>
         /// Dim the stage behind a cut-in so the eye goes to it; returns the veil to fade out. The veil sits in the
-        /// board's cut-in layer, under the card (oversized, so a camera twist never bares a corner); a second sheet
+        /// board's veil layer, under the outline and the card (oversized, so a camera twist never bares a corner); a second sheet
         /// at the end of the HUD dims the ability bar, mana bar and actor panel, which draw after the board.
         /// </summary>
         private VisualElement CutInVeil(float alpha)
@@ -141,7 +141,7 @@ namespace Convergence.App
                 parent.Add(e);
                 return e;
             }
-            var veil = Sheet(cutInLayer, 0f, 400f);
+            var veil = Sheet(cutInVeilLayer, 0f, 400f);
             veil.userData = Sheet(shake, BoardTop + BoardView.Tile * BattleConfig.Rows, 0f);
             App.StartCoroutine(Tween.Run(Timing.Instant, k => SetVeil(veil, alpha * k)));
             return veil;

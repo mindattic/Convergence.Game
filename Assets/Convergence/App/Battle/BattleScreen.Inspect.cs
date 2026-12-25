@@ -448,7 +448,7 @@ namespace Convergence.App
             tag.style.fontSize = TypeScale.Base;
             tag.style.color = color;
             Fonts.UseHeavy(tag);
-            board.FxLayer.Add(tag);
+            board.TextLayer.Add(tag);
             outcomeTags.Add(tag);
         }
 

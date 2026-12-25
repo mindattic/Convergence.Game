@@ -112,8 +112,8 @@ namespace Convergence.App
     /// through here, so damage, heals, buffs, debuffs, ticks, timer news and callouts share one cohesive look that still
     /// varies by what they say. <see cref="Show(UnitView, CombatTextKind, string, float, Color?)"/> is the one entry
     /// point (BattleScreen.FloatText delegates to it, BoardView.Float builds its label through <see cref="Build"/>).
-    /// Texts that land on the same anchor while another is still up take the next free stacking slot, so simultaneous
-    /// texts never overlap. Reduce Motion (<see cref="Tween.Calm"/>) keeps every text but trims travel, swell and jitter;
+    /// GG-T3803: a new text takes the nearest place clear of every text still up (<see cref="Reserve"/>), on its own tile
+    /// or a neighbour's, so no two are ever printed over each other. Reduce Motion (<see cref="Tween.Calm"/>) keeps every text but trims travel, swell and jitter;
     /// Battle speed scales every duration through <see cref="Tween.Run"/>.
     /// </summary>
     public sealed class CombatText
@@ -147,8 +147,6 @@ namespace Convergence.App
 
         private readonly BoardView board;
         private readonly MonoBehaviour host;
-        /// <summary>Stacking slots in use per anchor cell (half-tile grid): a new text takes the lowest free slot.</summary>
-        private readonly Dictionary<Vector2Int, HashSet<int>> slots = new Dictionary<Vector2Int, HashSet<int>>();
 
         public CombatText(BoardView board, MonoBehaviour host) { this.board = board; this.host = host; }
 
@@ -172,17 +170,10 @@ namespace Convergence.App
         private Label Show(Vector2 at, CombatTextKind kind, CombatTextStyle s, string text, float magnitude, Color? tint)
         {
             float size = s.SizeAt(magnitude);
-            var cell = new Vector2Int(Mathf.RoundToInt(at.x / (BoardView.Tile * 0.5f)), Mathf.RoundToInt(at.y / (BoardView.Tile * 0.5f)));
-            if (!slots.TryGetValue(cell, out var used)) slots[cell] = used = new HashSet<int>();
-            int slot = 0;
-            while (used.Contains(slot)) slot++;
-            used.Add(slot);
-            // Each extra slot steps up a line and alternates sides, so two numbers landing together read as two.
-            var offset = new Vector2(slot == 0 ? 0f : (slot % 2 == 1 ? 1f : -1f) * BoardView.Tile * 0.14f, -BoardView.Tile * s.Lift - slot * size * 0.95f);
-            var l = Build(board, text, at + offset, s, tint ?? s.Color, size);
+            var l = Build(board, text, at - new Vector2(0f, BoardView.Tile * s.Lift), s, tint ?? s.Color, size);
             l.AddToClassList("combat-text");
             l.AddToClassList("combat-text--" + kind.ToString().ToLowerInvariant());
-            host.StartCoroutine(Animate(l, s, () => { used.Remove(slot); if (used.Count == 0) slots.Remove(cell); }));
+            host.StartCoroutine(Animate(l, s));
             return l;
         }
 
@@ -222,7 +213,7 @@ namespace Convergence.App
         /// GG-T827: a damage number read by magnitude. <paramref name="kind"/> (Damage, Crit, Overkill, Combo for a pincer
         /// tally) picks the look; the blow's share of <paramref name="maxHp"/> picks one of four sizes
         /// (<see cref="TierOf"/>); a weakness, resistance or immunity tags it (<see cref="Effect"/>, on the next
-        /// stacking slot); a kill with damage to spare (<paramref name="overkill"/> above 0) prints OVERKILL.
+        /// clear line); a kill with damage to spare (<paramref name="overkill"/> above 0) prints OVERKILL.
         /// </summary>
         public Label Damage(Vector2 at, CombatTextKind kind, string text, int amount, int maxHp, HitEffectiveness effect = HitEffectiveness.Normal, int overkill = 0, Color? tint = null)
         {
@@ -277,7 +268,7 @@ namespace Convergence.App
                     new Vector2(r.xMax - r.width * 0.16f, r.yMin + r.height * 0.16f), ShapeStyle.Small.Tint(Palette.White).Thick(7f).Outlined(ShapeStyle.Ink, 2f));
             };
             pip.Add(slash);
-            board.FxLayer.Add(pip);
+            board.TextLayer.Add(pip);
             host.StartCoroutine(AnimateGone(pip));
             return pip;
         }
@@ -315,7 +306,7 @@ namespace Convergence.App
             return n;
         }
 
-        /// <summary>Builds (does not animate) a combat text label on the board's fx layer, its centre at
+        /// <summary>Builds (does not animate) a combat text label on the board's text layer (GG-T3802), its centre at
         /// <paramref name="at"/>. <see cref="BoardView.Float"/> builds through this too.</summary>
         public static Label Build(BoardView board, string text, Vector2 at, CombatTextStyle s, Color color, float size)
         {
@@ -339,11 +330,49 @@ namespace Convergence.App
             }
             if (s.Outline > 0f) { l.style.unityTextOutlineWidth = s.Outline; l.style.unityTextOutlineColor = s.OutlineColor; }
             l.style.color = color;
-            board.FxLayer.Add(l);
+            Reserve(board, l, text, new Vector2(l.style.left.value.value + w / 2f, l.style.top.value.value), size, RiseOf(s.Motion));
+            board.TextLayer.Add(l);
             return l;
         }
 
-        private static IEnumerator Animate(Label l, CombatTextStyle s, System.Action done)
+        /// <summary>Design px a rising text climbs before it is gone (GG-T3803: 90 before, which ran it over the next tile's texts).</summary>
+        public const float RiseTravel = 48f;
+
+        private static float RiseOf(CombatMotion m) =>
+            m == CombatMotion.Rise ? (Tween.Calm ? 30f : RiseTravel) : m == CombatMotion.Drift ? (Tween.Calm ? 25f : 60f) : 0f;
+
+        /// <summary>GG-T3803: moves <paramref name="l"/>, whose words are centred on <paramref name="top"/>, to the nearest height where
+        /// they, and the <paramref name="rise"/> they climb, are clear of every text still up and inside the board, up before
+        /// down on a tie, and keeps that place for it until it leaves the layer. With no words it keeps no place.</summary>
+        public static void Reserve(BoardView board, Label l, string text, Vector2 top, float size, float rise = 0f)
+        {
+            l.userData = null;
+            int longest = 0, lines = 0;
+            foreach (var line in (text ?? "").Split('\n')) { lines++; longest = Mathf.Max(longest, VisibleLength(line)); }
+            if (longest == 0) return;
+            float w = size * 0.62f * longest, h = size * 1.2f * lines + rise, boardH = BoardView.Tile * BattleConfig.Rows;
+            Rect At(float y) => new Rect(top.x - w / 2f, y - rise, w, h);
+            var taken = new List<Rect>();
+            foreach (var o in board.TextLayer.Children())
+                if (o != l && o.userData is Rect r && r.xMin < top.x + w / 2f && r.xMax > top.x - w / 2f) taken.Add(r);
+            bool Clear(float y) { foreach (var r in taken) if (r.Overlaps(At(y))) return false; return true; }
+            float best = top.y;
+            if (!Clear(best))
+            {
+                float cost = float.MaxValue;
+                void Try(float y)
+                {
+                    if (y - rise < 0f || y - rise + h > boardH || !Clear(y)) return;
+                    float c = Mathf.Abs(y - top.y) + (y > top.y ? 0.5f : 0f);
+                    if (c < cost) { cost = c; best = y; }
+                }
+                foreach (var r in taken) { Try(r.yMin - h + rise - 1f); Try(r.yMax + rise + 1f); }
+            }
+            l.style.top = best;
+            l.userData = At(best);
+        }
+
+        private static IEnumerator Animate(Label l, CombatTextStyle s)
         {
             float rest = l.style.top.value.value, left = l.style.left.value.value;
             bool calm = Tween.Calm;
@@ -409,7 +438,7 @@ namespace Convergence.App
                 }
                 case CombatMotion.Drift:
                 {
-                    float rise = calm ? 25f : 60f, sway = calm ? 0f : 10f;
+                    float rise = RiseOf(s.Motion), sway = calm ? 0f : 10f;
                     yield return Tween.Run(d, k =>
                     {
                         l.style.top = rest - rise * k;
@@ -473,7 +502,7 @@ namespace Convergence.App
                 }
                 default: // Rise: the old FloatAway
                 {
-                    float rise = calm ? 30f : 90f;
+                    float rise = RiseOf(s.Motion);
                     yield return Tween.Run(d, k =>
                     {
                         l.style.top = rest - rise * Ease.Out(k);
@@ -485,7 +514,6 @@ namespace Convergence.App
                 }
             }
             l.RemoveFromHierarchy();
-            done?.Invoke();
         }
     }
 }

@@ -144,15 +144,15 @@ namespace Convergence.App
             board.Root.pickingMode = PickingMode.Position;
             // The pincer outline (board.Lines) stays inside the board, so it inherits every camera twist, zoom,
             // drift and screen shake and always hugs its tiles (GG-T128). Cut-in cards (ActionCard: SupporterPop,
-            // chain pop-ups, caster slides) live in a stage-sized layer inside the board too, just BELOW the lines,
-            // so a card popping in during a pincer never covers the outline (GG-T65's need), and both sit in this
-            // screen's own tree, under the global Overlay, so nothing of the battle can draw over Pause (GG-T126).
-            // Board order: tiles, units, marks, fx, cut-in cards, lines.
-            cutInLayer = new VisualElement { name = "card-layer", pickingMode = PickingMode.Ignore };
-            cutInLayer.style.position = Position.Absolute;
-            cutInLayer.style.top = -BoardTop;
+            // chain pop-ups, caster slides) live in a stage-sized layer inside the board too, so nothing of the
+            // battle can draw over Pause (GG-T126). GG-T3802 (owner): no outline covers a card, a popup or a word.
+            // Board order: tiles, units, cues, marks, fx, cut-in veil, lines, popups, cut-in cards, text.
+            cutInVeilLayer = CutInLayer("card-veil");
+            board.Root.Add(cutInVeilLayer);
+            cutInVeilLayer.PlaceBehind(board.Lines);
+            cutInLayer = CutInLayer("card-layer");
             board.Root.Add(cutInLayer);
-            board.Lines.BringToFront();
+            cutInLayer.PlaceBehind(board.TextLayer);
             board.Root.RegisterCallback<PointerDownEvent>(OnPointerDown);
             board.Root.RegisterCallback<PointerMoveEvent>(OnPointerMove);
             board.Root.RegisterCallback<PointerUpEvent>(OnPointerUp);

@@ -400,7 +400,7 @@ namespace Convergence.App
             var start = l.style.top.value.value;
             yield return Tween.Run(seconds, k =>
             {
-                l.style.top = start - 90f * Ease.Out(k);
+                l.style.top = start - CombatText.RiseTravel * Ease.Out(k);
                 l.style.opacity = k < 0.6f ? 1f : 1f - (k - 0.6f) / 0.4f;
                 float s = k < 0.15f ? 0.6f + k / 0.15f * 0.5f : 1.1f - 0.1f * Mathf.Min(1, (k - 0.15f) * 4);
                 l.style.scale = new Scale(Vector2.one * s);
