@@ -286,6 +286,29 @@ namespace Convergence.Tests
             Assert.That(ContentLoader.Validate(Real).Where(p => p.Contains("pattern")), Is.Empty);
 
         [Test]
+        public void Every_shipped_ability_names_a_pattern_that_aims_as_its_fields_do()
+        {
+            foreach (var a in Real.Abilities.Values)
+            {
+                Assert.That(Real.TryPattern(a.Pattern), Is.Not.Null, a.Id);
+                Assert.That(TargetPatterns.Of(a), Is.SameAs(Real.TryPattern(a.Pattern)), a.Id);
+                Assert.That(TargetPatterns.SameAim(TargetPatterns.Of(a), TargetPatterns.FromFields(a)), Is.True, a.Id);
+            }
+        }
+
+        [Test]
+        public void A_pattern_that_disagrees_with_the_abilitys_fields_is_a_problem()
+        {
+            var db = Mini();
+            db.Patterns["near"] = new TargetPattern { Id = "near", Anchor = PatternAnchor.Unit, Shape = PatternShape.Single, Filter = TargetFilter.EnemyOnly, Range = 2 };
+            db.Abilities["far"] = new AbilityDef { Id = "far", Name = "Far", Kind = AbilityKind.Skill, Pattern = "near", MaxRange = 3 };
+            db.Abilities["ok"] = new AbilityDef { Id = "ok", Name = "Ok", Kind = AbilityKind.Skill, Pattern = "near", MaxRange = 2 };
+            var problems = ContentLoader.Validate(db).Where(p => p.Contains("disagrees")).ToList();
+            Assert.That(problems, Has.Count.EqualTo(1));
+            Assert.That(problems[0], Does.StartWith("ability far:"));
+        }
+
+        [Test]
         public void An_anchor_the_shape_does_not_support_is_a_problem()
         {
             Assert.That(Problems(Make(PatternAnchor.Tile, PatternShape.LineToEdge)), Has.Some.Contains("shape LineToEdge can't be anchored on Tile"));
