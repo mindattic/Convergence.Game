@@ -670,7 +670,11 @@ namespace Convergence.App
                 // GG-T748: every partner leads with its kind icon (BIBLE §26.7). An NPC: the thumbnail of the topic's first
                 // speaker with art (GG-T225), else the bust emblem; a hero: its baked thumbnail (§12.1.1, GG-T720). The whole
                 // figure shows only when a thumbnail is tapped (R9).
-                var icon = npc ? row.KindIcon(RowKind.Npc, topic?.Speakers.Select(sp => sp.Portrait ?? sp.Class).FirstOrDefault(DialogueScreen.HasPortrait))
+                // GG-T3617: a partner who speaks in the topic shows their own art or the emblem, never the next speaker's face.
+                var self = npc ? topic?.Speakers.FirstOrDefault(sp => sp.Id == npcId) : null;
+                string npcArt = (self != null ? new[] { self } : topic?.Speakers.ToArray() ?? Array.Empty<DialogueSpeaker>())
+                    .Select(sp => sp.Portrait ?? sp.Class).FirstOrDefault(DialogueScreen.HasPortrait);
+                var icon = npc ? row.KindIcon(RowKind.Npc, npcArt)
                     : row.KindIcon(RowKind.Hero, DialogueScreen.HasPortrait(who) ? who : null);
                 row.name = "talk-" + (npc ? npcId : who);
                 if (fresh > 0)

@@ -6,7 +6,7 @@
     "Speakers": [
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "alchemist", "Next": "n2" },
@@ -27,7 +27,7 @@
     "Trigger": { "Kind": "StageCleared", "Id": "cathedral-03" },
     "Conditions": [ { "Type": "FlagNotSet", "Id": "story:ending" } ],
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
@@ -57,7 +57,7 @@
       { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "aetherist", "Next": "n2" },
@@ -78,7 +78,7 @@
     "Title": "One left",
     "Trigger": { "Kind": "StageCleared", "Id": "cave-05" },
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
     ],
     "Nodes": [
@@ -102,7 +102,7 @@
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "enchantress", "Next": "n2" },
@@ -126,7 +126,7 @@
     "Speakers": [
       { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "aetherist", "Next": "n2" },
@@ -146,7 +146,7 @@
     "Title": "Under the glass",
     "Trigger": { "Kind": "StageCleared", "Id": "desert-03" },
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
       { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
@@ -174,7 +174,7 @@
     "Speakers": [
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "alchemist", "Next": "n2" },
@@ -196,7 +196,7 @@
     "Speakers": [
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "smith", "Next": "n2" },
@@ -216,7 +216,7 @@
     "Title": "Two lamps lit",
     "Trigger": { "Kind": "StageCleared", "Id": "lanternroad-03" },
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
@@ -240,7 +240,7 @@
     "Title": "The clocks stop",
     "Trigger": { "Kind": "StageCleared", "Id": "still-03" },
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
@@ -269,7 +269,7 @@
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "enchantress", "Next": "n2" },
@@ -293,7 +293,7 @@
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "n1", "Speaker": "enchantress", "Next": "n2" },
@@ -340,7 +340,7 @@
     "Title": "A lantern on the road",
     "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-01" },
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "hail", "Speaker": "merchant", "Next": "confess" },
@@ -372,7 +372,7 @@
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "commander", "Next": "b" },
@@ -461,7 +461,7 @@
     "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-01" },
     "Speakers": [
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "hail", "Speaker": "smith", "Next": "know" },
@@ -485,7 +485,7 @@
     "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-02" },
     "Speakers": [
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "one", "Speaker": "innkeeper", "Next": "two" },
@@ -572,7 +572,7 @@
     "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-02" },
     "Speakers": [
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" }
     ],
     "Nodes": [
@@ -656,7 +656,7 @@
     "Trigger": { "Kind": "StageCleared", "Id": "swamp-02" },
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "merchant", "Next": "b" },
@@ -820,7 +820,7 @@
     "Speakers": [
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
       { "Id": "trusted", "Class": "$trusted" },
-      { "Id": "merchant", "Name": "Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Merchant" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "merchant", "Next": "b" },
@@ -983,7 +983,7 @@
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "commander", "Next": "b" },
@@ -1047,7 +1047,7 @@
     "Trigger": { "Kind": "ThemeStart", "Id": "morrowsshadow" },
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "enchantress", "Next": "b" },
@@ -1060,7 +1060,7 @@
     "Trigger": { "Kind": "StageCleared", "Id": "swamp-01" },
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "hail", "Speaker": "enchantress", "Next": "know" },
@@ -1110,7 +1110,7 @@
     "Title": "Chat with the merchant",
     "Trigger": { "Kind": "Talk", "Id": "npc:merchant" },
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       {
@@ -2877,7 +2877,7 @@
     "Title": "The merchant's theory",
     "Trigger": { "Kind": "Talk", "Id": "npc:merchant" },
     "Conditions": [ { "Type": "QuestAvailable", "Id": "q_frog_glands" } ],
-    "Speakers": [ { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" } ],
+    "Speakers": [ { "Id": "merchant", "Name": "Lantern Merchant" } ],
     "Nodes": [
       {
         "Id": "ask", "Speaker": "merchant",
@@ -3070,7 +3070,7 @@
     "Title": "Masks off",
     "Trigger": { "Kind": "Talk", "Id": "npc:merchant" },
     "Conditions": [ { "Type": "QuestAvailable", "Id": "q_masks_off" } ],
-    "Speakers": [ { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" } ],
+    "Speakers": [ { "Id": "merchant", "Name": "Lantern Merchant" } ],
     "Nodes": [
       {
         "Id": "ask", "Speaker": "merchant",
@@ -3286,7 +3286,7 @@
     "Title": "A contract worth signing",
     "Trigger": { "Kind": "Talk", "Id": "npc:merchant" },
     "Conditions": [ { "Type": "QuestAvailable", "Id": "q_sellsword" } ],
-    "Speakers": [ { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" } ],
+    "Speakers": [ { "Id": "merchant", "Name": "Lantern Merchant" } ],
     "Nodes": [
       {
         "Id": "ask", "Speaker": "merchant",
@@ -5652,7 +5652,7 @@
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "cleric", "Class": "cleric" },
-      { "Id": "merchant", "Name": "Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Merchant" }
     ],
     "Nodes": [
       { "Id": "circle", "Speaker": "commander", "Next": "ease" },
@@ -5669,7 +5669,7 @@
       { "Id": "commander", "Class": "$commander" },
       { "Id": "knight", "Class": "knight" },
       { "Id": "cleric", "Class": "cleric" },
-      { "Id": "merchant", "Name": "Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Merchant" }
     ],
     "Nodes": [
       { "Id": "arrive", "Speaker": "commander", "Next": "monthly" },
@@ -5719,7 +5719,7 @@
       { "Id": "commander", "Class": "$commander" },
       { "Id": "knight", "Class": "knight" },
       { "Id": "barbarian", "Class": "barbarian" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       { "Id": "cold", "Speaker": "commander", "Next": "light" },
@@ -5753,7 +5753,7 @@
     "Trigger": { "Kind": "Talk", "Id": "npc:merchant" },
     "Once": true,
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       {
@@ -5783,7 +5783,7 @@
     "Trigger": { "Kind": "Talk", "Id": "npc:merchant" },
     "Once": true,
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       {
@@ -5814,7 +5814,7 @@
     "Conditions": [ { "Type": "NpcJoined", "Id": "blacksmith" } ],
     "Once": true,
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       {
@@ -5847,7 +5847,7 @@
     "Conditions": [ { "Type": "NpcJoined", "Id": "alchemist" } ],
     "Once": true,
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "merchant", "Name": "Lantern Merchant" }
     ],
     "Nodes": [
       {
@@ -6331,7 +6331,7 @@
     "Title": "The deepest delve",
     "Trigger": { "Kind": "StageStart", "Id": "morrowsshadow-03" },
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
@@ -7771,7 +7771,7 @@
     "Title": "Older stones",
     "Trigger": { "Kind": "StageCleared", "Id": "bloom-04" },
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
       { "Id": "commander", "Class": "$commander" }
     ],
     "Nodes": [
@@ -7924,7 +7924,7 @@
     "Conditions": [ { "Type": "FlagNotSet", "Id": "story:ending" } ],
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },

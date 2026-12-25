@@ -238,7 +238,8 @@ namespace Convergence.Core.Content
                 else if (s.Class == "$hero") { if (!bindsHero) p.Add($"{w} speaker {s.Id}: \"$hero\" only fits a Joined scene, a Meeting or a generic Cohesion scene"); }
                 else if (s.Class == "$recruit") { if (!joinsHero) p.Add($"{w} speaker {s.Id}: \"$recruit\" needs a JoinHero effect in this dialogue"); }
                 else if (s.Class != null) new ValidationRefs(db, p).Class(s.Class, $"{w} speaker {s.Id}");
-                else if (string.IsNullOrEmpty(s.Portrait) || string.IsNullOrEmpty(s.Name)) p.Add($"{w} speaker {s.Id}: needs a Class, or a Name and a Portrait");
+                // GG-T3617: a Camp NPC may have no art of its own yet: its tile shows the station emblem, never another character's face.
+                else if (string.IsNullOrEmpty(s.Name) || string.IsNullOrEmpty(s.Portrait) && Array.IndexOf(DialogueDef.Npcs, s.Id) < 0) p.Add($"{w} speaker {s.Id}: needs a Class, or a Name and a Portrait");
                 // A speaker's Portrait names the class whose art it shows (GG-T557), or (GG-T570) a Portraits/ file no class
                 // draws: a Camp NPC with art of its own (the Aetherist, aetherist-00), which must then be on disk.
                 var portrait = s.Portrait ?? (s.Class != null && !s.Class.StartsWith("$") ? s.Class : null);

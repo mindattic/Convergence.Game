@@ -145,7 +145,7 @@ What is on disk now:
 
 | Speaker id | Advisor | Draws today | Verdict |
 |---|---|---|---|
-| `merchant` | Nell Coppergate | `courier` (`courier-female-00.png`), the Courier hero | Borrowed; new art |
+| `merchant` | Nell Coppergate | None (an emblem, GG-T3617) | No art; new art |
 | `innkeeper` | Sorrel Ashby (keeper, not council; owner to decide) | `pandagirl` (`panda-keeper-female-00.png`), the Panda Keeper hero | Borrowed; new art |
 | `smith` | Edric Vane | `tinkerer` (`tinkerer-female-00.png`), the Tinkerer hero, and a woman | Borrowed and the wrong sex; new art |
 | `alchemist` | Sen Arakawa | `alchemist` (`alchemist-female-00.png`), the Alchemist hero | Borrowed; new art |
@@ -215,7 +215,7 @@ Every item, status, ability and interface icon now has its PNG. These were built
 | `chrome_rename` | `lorc/feather` | a pencil |
 | `set_board_grid` | `delapouite/brick-wall` | a plain square grid |
 
-The Merchant still shares the Courier's face (GG-T3617): no portrait on disk is unused, so row A1 above is the fix.
+The Merchant has no portrait and shows an emblem (GG-T3617, no portrait on disk is unused): row A1 above is the fix (its framing task, GG-T2236, points the speakers' `Portrait` at the new file).
 
 ## 1b. Road plates for every region (GG-T2613)
 

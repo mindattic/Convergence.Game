@@ -94,7 +94,7 @@ NPC_SUMMARY = {
                  "Mana Shards for the caravan.",  # GG-T570
 }
 # A class id (the NPC wears that class's art) or, GG-T570, a Portraits/ file of the NPC's own (aetherist-00).
-NPC_PORTRAIT_FALLBACK = {"merchant": "courier", "innkeeper": "pandagirl", "blacksmith": "tinkerer",
+NPC_PORTRAIT_FALLBACK = {"innkeeper": "pandagirl", "blacksmith": "tinkerer",
                          "alchemist": "alchemist", "enchantress": "whitewitch", "aetherist": "aetherist-00"}
 
 # GG-T1591: the Commander, the player; story beats speak as $commander. Portraits/ files (the first is the default).
@@ -263,12 +263,13 @@ def build(content: dict) -> dict:
     portraits = npc_portraits(content["dialogues"])
     by_id = {c["Id"]: c for c in classes if c.get("Id")}
     for npc, name in K.NPCS.items():
-        pic = portraits.get(npc, NPC_PORTRAIT_FALLBACK[npc])
+        # GG-T3617: an NPC with no art yet (the Merchant) carries none rather than another character's.
+        pic = portraits.get(npc) or NPC_PORTRAIT_FALLBACK.get(npc)
         art = asset_names.portrait_file(by_id[pic]) if pic in by_id else pic  # GG-T570: an NPC's own file
         entities.append({
             "id": K.character_entity(npc), "type": "character", "name": name,
             "summary": NPC_SUMMARY[npc],
-            "details": {"role": "camp NPC", "npcId": npc, "art": "Portraits/" + art},
+            "details": {"role": "camp NPC", "npcId": npc, **({"art": "Portraits/" + art} if art else {})},
             "tags": ["camp-npc"],
         })
     entities.append({
