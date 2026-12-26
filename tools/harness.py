@@ -2436,7 +2436,7 @@ def prologue(run="prologue", device=devices.DEFAULT, capture=True, timeout=3600)
                 if _tap_failed(call("click", name="continue")) and _tap_failed(call("clicktext", text="Next")):
                     call("clicktext", text="Continue")
                 time.sleep(1.2)
-            elif scr in ("shop", "merchant") and _onboarding_step(run) in ("Done", 3):  # GG-T3838: the Merchant's lesson ends in his shop
+            elif scr != "hub" and _onboarding_step(run) in ("Done", 3):  # GG-T3838: a Camp lesson (the shop, Equip) ends on its own page
                 call("goto", screen="hub"); time.sleep(1.0)
             else:
                 time.sleep(1.0)
