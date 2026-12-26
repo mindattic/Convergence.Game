@@ -51,6 +51,10 @@ namespace Convergence.App
                 // GG-T1161 (§25.1): one category at a time (about 110 rows in one list was a wall); the first non-empty one
                 // opens. GG-T2223: the Bargain shelf is the first section, ahead of the stock.
                 var cats = items.Select(Shop.SectionOf).Distinct().OrderBy(c => c).ToList();
+                // Until the Merchant lesson is done the list opens on the Healing Potion's section: its ring waits on that
+                // row's +, and on another tab it found nothing and gave up.
+                if (buyCategory == -1 && CampTips.Pending(S, "shop") != null && items.FirstOrDefault(i => i.Id == CampCoach.PotionId) is ItemDef potion)
+                    buyCategory = Shop.SectionOf(potion);
                 if (buyCategory != BargainShelf && !cats.Contains(buyCategory)) buyCategory = cats.Count > 0 ? cats[0] : BargainShelf;
                 var names = new[] { UiText.Get("shop/bargain") }.Concat(cats.Select(c => Shop.Sections[c])).ToArray();
                 Ui.Tabs(names, buyCategory == BargainShelf ? 0 : cats.IndexOf(buyCategory) + 1, i =>
