@@ -28,6 +28,10 @@ namespace Convergence.App
         }
 
         /// <summary>Applies <see cref="Paragraphs"/> now and whenever a panel refills (detail windows rebuild on selection).</summary>
-        public static void Watch(VisualElement root) => root.schedule.Execute(() => Paragraphs(root)).Every(200);
+        public static void Watch(VisualElement root)
+        {
+            root.RegisterCallback<GeometryChangedEvent>(_ => Paragraphs(root)); // GG-T3849: sized before its first paint
+            root.schedule.Execute(() => Paragraphs(root)).Every(200);
+        }
     }
 }

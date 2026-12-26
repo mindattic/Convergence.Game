@@ -137,6 +137,7 @@ namespace Convergence.App
                 // A sibling, not a child: a TextElement with any child loses its text measure (Yoga) and collapses.
                 // Last in the parent, so it draws over the element and shifts no other sibling's index.
                 e.parent.Add(st.Clip);
+                TextFit.Edited();
                 // The element's text was set from code: show the new text at once, not on the next pass.
                 e.RegisterCallback<ChangeEvent<string>>(OnTextChanged);
                 e.RegisterCallback<GeometryChangedEvent>(OnMoved);
@@ -202,7 +203,8 @@ namespace Convergence.App
             if (Mathf.Abs(st.Inner.resolvedStyle.letterSpacing - r.letterSpacing) > 0.01f) s.letterSpacing = r.letterSpacing;
             // Its full one-line width, explicitly: a text node measured inside a narrower box is clamped to the box.
             float full = Mathf.Ceil(Measure(e, st.Source)) + 1f;
-            if (Mathf.Abs(st.Inner.resolvedStyle.width - full) > 0.5f) s.width = full;
+            // Not yet laid out (NaN) counts as different, so its first frame is already the full line (GG-T3849).
+            if (!(Mathf.Abs(st.Inner.resolvedStyle.width - full) <= 0.5f)) s.width = full;
             // The element's own (invisible) glyphs must not cast a shadow; the overlay carries it instead. Text shadow
             // isn't in resolvedStyle: the one USS shadow (.shadow, theme-scoped) moves as a class, an inline one as a value.
             if (!st.ShadowMoved)

@@ -321,6 +321,7 @@ namespace Convergence.App.Automation
                     variantPicker = VariantPicker.Open,
                     // GG-T1300: the bonds (Trust by hero, cohesion by "a|b" pair) and the heroes a Joined scene has greeted.
                     trust = app.Save.Trust, cohesion = app.Save.Cohesion, met = app.Save.MetHeroes };
+            dump["textFit"] = new { edits = TextFit.Edits, late = TextFit.LateEdits }; // GG-T3849: late = changed after it was on view
             if (TestMode.Active) dump["testmode"] = new { cycles = TestMode.Completed, last = TestMode.LastLine };
             if (app.Router.Current is BattleScreen b && b.State != null)
             {

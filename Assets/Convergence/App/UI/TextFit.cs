@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Convergence.Meta;
 using UnityEngine;
@@ -7,14 +8,17 @@ namespace Convergence.App
 {
     /// <summary>
     /// GG-T305 (owner: "perfect text wrapping on all things (hyphenated or word wrap as an option), and one-line things
-    /// like buttons have a restarting marquee"). One pass over every TextElement on the panel, a few times a second:
+    /// like buttons have a restarting marquee"). GG-T3849 (owner: "it should already know what needs wrapping before the screen
+    /// is shown"): a text is fitted inside the layout step that first sizes it (<see cref="Watch"/>), which runs again before
+    /// anything is painted, and a screen's fade lifts only once its text has settled (<see cref="Settle"/>). A slow pass over
+    /// every TextElement on the panel, a few times a second, catches what changes later:
     /// <list type="bullet">
     /// <item>Wrapped text (white-space: normal) is laid out by <see cref="LineBreaker"/> against its real width and font:
     /// no lone word on the last line, no single letter ending a line, an overlong word hyphenated instead of cut
     /// mid-glyph, and with Settings → Text wrapping → Hyphenate a word that would leave a ragged line breaks at a
     /// <see cref="Hyphenation"/> point. When the engine's own greedy wrap is already clean the text is left untouched;
     /// otherwise the label gets explicit line breaks, re-laid when its width, font size, the setting or its text changes
-    /// (a text must hold still for one pass first, so a typewriter is never re-flowed mid-line).</item>
+    /// (a text that grows letter by letter must hold still for one pass first, so a typewriter is never re-flowed mid-line).</item>
     /// <item>Single-line text (white-space: nowrap) that is wider than its box becomes a <see cref="Marquee"/> (GG-T2810: the
     /// owner's cycle, held still at the left with Reduce Motion). A one-line text never falls back to wrapping: only text
     /// that is white-space: normal by its own style is ever wrapped or re-laid here.</item>
@@ -49,6 +53,7 @@ namespace Convergence.App
         {
             if (!st.Pinned) return;
             t.style.minWidth = st.PrevMinWidth;
+            Edited();
             st.Pinned = false;
         }
 
@@ -79,8 +84,83 @@ namespace Convergence.App
         {
             // GG-T711: a new screen shape moves the shrink floor; every shrunk label is fitted again.
             if (Mathf.Abs(TypeFloor.ShrinkFloor - lastFloor) > 0.01f) { lastFloor = TypeFloor.ShrinkFloor; generation++; }
-            root.Query<TextElement>().ForEach(Fit);
+            root.Query<TextElement>().ForEach(FitLate);
         }
+
+        // ── Before the first paint (GG-T3849) ───────────────────────────────────
+
+        /// <summary>Most fits of one element in one frame: the layout step repeats while a fit changes a size, and the engine
+        /// gives up (and warns) after ten rounds.</summary>
+        private const int MaxFitsPerFrame = 5;
+
+        private sealed class WatchState { public int Frame = -1, Fits; }
+
+        private static readonly ConditionalWeakTable<TextElement, WatchState> watched = new ConditionalWeakTable<TextElement, WatchState>();
+
+        /// <summary>Changes made to any text so far, and how many of them came from the slow pass, after the text was on view.</summary>
+        public static int Edits { get; private set; }
+        public static int LateEdits { get; private set; }
+        internal static void Edited() => Edits++;
+
+        /// <summary>Fits <paramref name="t"/> whenever the layout gives it a new size, in the same frame, before it is painted.</summary>
+        public static void Watch(TextElement t)
+        {
+            if (t == null || watched.TryGetValue(t, out _)) return;
+            watched.Add(t, new WatchState());
+            t.RegisterCallback<GeometryChangedEvent>(OnLaidOut);
+            t.RegisterCallback<ChangeEvent<string>>(OnRetexted);
+        }
+
+        /// <summary>Watches every text under <paramref name="root"/> (a screen just built, before its first layout).</summary>
+        public static void WatchAll(VisualElement root) => root?.Query<TextElement>().ForEach(Watch);
+
+        /// <summary>One pass over <paramref name="root"/>; true when nothing in it had to change. The router keeps a new
+        /// screen behind its fade until then.</summary>
+        public static bool Settle(VisualElement root)
+        {
+            if (root == null) return true;
+            int before = Edits;
+            root.Query<TextElement>().ForEach(Fit);
+            return Edits == before;
+        }
+
+        private static void FitLate(TextElement t)
+        {
+            Watch(t);
+            int before = Edits;
+            Fit(t);
+            LateEdits += Edits - before;
+        }
+
+        private static void OnLaidOut(GeometryChangedEvent evt)
+        {
+            if (evt.target is TextElement t && evt.currentTarget == t) FitNow(t);
+        }
+
+        /// <summary>New words in a box that keeps its size raise no layout event: fit them next frame, once they are laid out.</summary>
+        private static void OnRetexted(ChangeEvent<string> evt)
+        {
+            if (evt.target is TextElement t && evt.currentTarget == t && t.panel != null && evt.newValue != null && evt.newValue.IndexOf(' ') >= 0)
+                t.schedule.Execute(() => FitNow(t));
+        }
+
+        private static void FitNow(TextElement t)
+        {
+            if (!watched.TryGetValue(t, out var ws)) return;
+            if (ws.Frame != Time.frameCount) { ws.Frame = Time.frameCount; ws.Fits = 0; }
+            if (++ws.Fits > MaxFitsPerFrame) return;
+            int before = Edits;
+            Fit(t);
+            if (Edits == before || !shrinks.TryGetValue(t, out var ss) || (!ss.Active && ss.GaveUpSource == null)) return;
+            // The texts of one role in one window share a size (PeerCap): one that shrank or gave up takes the others with it, now.
+            var role = RoleOf(t);
+            if (refitting || role == null) return;
+            refitting = true;
+            try { foreach (var peer in GroupOf(t).Query<TextElement>(className: role).ToList()) if (peer != t) FitNow(peer); }
+            finally { refitting = false; }
+        }
+
+        private static bool refitting;
 
         private static void Fit(TextElement t)
         {
@@ -107,8 +187,8 @@ namespace Convergence.App
         // ---------------------------------------------------------------------------------------------------------
         // GG-T711 (owner 2026-11-23: "the sheer quantity of devices is mind boggling, the scaling of text to fit boxes is
         // important it should always try scaling text to fit content before it gives up and wraps"). Shrink to fit:
-        // a text whose words don't fit its box on one line takes a smaller font (inline style.fontSize), down to
-        // TypeFloor.ShrinkFloor; only when even the floor is too wide does it go back to its own size and wrap (wrapped
+        // a text whose words don't fit its box on one line takes the next size of the type scale (GG-T3851: Base, then Small,
+        // nothing in between; it used to take any half pixel down to the floor); only when even Small is too wide does it go back to its own size and wrap (wrapped
         // text) or marquee (one-line text: never wrapped, never ellipsized, GG-T2810). Paragraphs never shrink (see IsParagraph).
         // ---------------------------------------------------------------------------------------------------------
 
@@ -118,10 +198,12 @@ namespace Convergence.App
         private static readonly string[] ParagraphClasses = { NoFitClass, "kit-text", "kit-note", "kit-empty" };
         /// <summary>Wrapped text of more words than this is a sentence: it wraps at its own size instead of shrinking.</summary>
         public const int ParagraphWords = 6;
-        /// <summary>Font sizes are taken in steps of this many design px (rounded down, so the result always fits).</summary>
-        private const float ShrinkStep = 0.5f;
-        /// <summary>Most corrective steps after the first estimate, and most re-fits of one text, before it gives up.</summary>
-        private const int MaxSteps = 6, MaxRefits = 12;
+        /// <summary>Most re-fits of one text before it keeps its own size.</summary>
+        private const int MaxRefits = 12;
+
+        /// <summary>The next size of the type scale under <paramref name="size"/>, or 0 when there is none (GG-T3851).</summary>
+        private static float NextSize(float size) =>
+            size > TypeScale.Base + 0.5f ? TypeScale.Base : size > TypeScale.Small + 0.5f ? TypeScale.Small : 0f;
 
         private sealed class ShrinkState
         {
@@ -130,7 +212,7 @@ namespace Convergence.App
             public float ParentWidth;
             public bool ParentKnown, Active, Off, CapDriven; // CapDriven: shown at a peer's smaller size, not its own need
             public StyleLength PrevInline;     // the inline font size code had set, restored on release
-            public int Generation, Steps, Refits;
+            public int Generation, Refits;
             public string GaveUpSource;        // a text that doesn't fit even at the floor, for this width
             public float GaveUpWidth, GaveUpFloor;
         }
@@ -164,6 +246,8 @@ namespace Convergence.App
         {
             if (!st.Active) return;
             t.style.fontSize = st.PrevInline;
+            Edited();
+            version++;
             st.Active = false;
         }
 
@@ -210,17 +294,19 @@ namespace Convergence.App
                 }
                 if (!caughtUp) return true;
                 if (Measure(t, source) <= w + 1f) { settled = true; return true; }
-                // The linear estimate was a hair off (kerning, rounding): one more step down, a bounded number of times.
-                float next = Mathf.Floor((st.Applied - ShrinkStep) / ShrinkStep) * ShrinkStep;
-                if (st.Steps < MaxSteps && next >= floor)
+                // The estimate was a hair off (kerning, rounding): the next size down, if there is one.
+                float next = NextSize(st.Applied);
+                if (next > 0f)
                 {
-                    st.Steps++;
                     st.Applied = next;
+                    st.CapDriven = false; // its own need now
+                    version++;
                     t.style.fontSize = next;
+                    Edited();
                     st.ParentKnown = false;
                     return true;
                 }
-                // Even the floor is too wide: give up and fall back at its own size.
+                // Even the smallest size is too wide: give up and fall back at its own size.
                 GiveUp(st, source, w, floor);
                 Release(t, st);
                 return true;
@@ -229,15 +315,17 @@ namespace Convergence.App
             if (source.Length == 0) return false;
             if (wrapped && IsParagraph(t, source)) return false;
             if (st.GaveUpSource == source && Mathf.Abs(st.GaveUpWidth - w) <= 1f && Mathf.Abs(st.GaveUpFloor - floor) < 0.01f) return false;
-            if (fontSize <= floor + 0.01f) return false;
+            if (st.GaveUpSource != null) { st.GaveUpSource = null; version++; } // new words or a new width: it may fit now
+            if (NextSize(fontSize) <= 0f) return false;
             float need = Measure(t, source);
             float peer = PeerCap(t);
             if (float.IsPositiveInfinity(peer)) return false; // GG-T3843: a peer has to scroll, so the whole list keeps its own size
             bool fits = need <= w + 0.5f || need <= 0f; // fits at its own size
             if (fits && (float.IsNaN(peer) || peer >= fontSize - 0.01f)) return false;
-            // Text width scales with its font size, so one measurement gives the size that fits (less a hair of slack).
-            float target = fits ? fontSize : Mathf.Floor(fontSize * (w - Slack) / need / ShrinkStep) * ShrinkStep;
-            if (target < floor) { GiveUp(st, source, w, floor); return false; }
+            // Text width scales with its font size, so one measurement says which size of the scale fits.
+            float target = fontSize;
+            while (!fits && target > 0f && need * target / fontSize > w - 0.5f) target = NextSize(target);
+            if (target <= 0f) { GiveUp(st, source, w, floor); return false; }
             // GG-T1157: rows of one list share one size, so a list never reads ragged: a peer already shrunk smaller sets it.
             bool capDriven = !float.IsNaN(peer) && peer < target - 0.01f;
             if (capDriven) target = peer;
@@ -248,53 +336,74 @@ namespace Convergence.App
             st.Applied = target;
             st.Source = source;
             st.Generation = generation;
-            st.Steps = 0;
             st.ParentKnown = false;
             st.Active = true;
             st.CapDriven = capDriven;
-            st.GaveUpSource = null;
+            version++;
             t.style.fontSize = target;
+            Edited();
             return true;
         }
 
         /// <summary>
-        /// GG-T1157: the smallest size a shrunk peer of <paramref name="t"/> shows, or NaN. Peers are the same-role labels
-        /// (same first class) in the siblings of <c>t</c>'s parent: the label of each menu row in a list, the name over each
-        /// column of a row of cards. Each shrinks to its own need, but a list whose rows shrink by different amounts reads
-        /// ragged, so every one of them takes the smallest. GG-T3843: a peer too long even at the floor scrolls at its own size,
-        /// and then every row keeps that size (positive infinity), never one full-size line among small ones.
+        /// GG-T1157, GG-T3851 (owner: "it needs to be one standardized system for the entire game"): the size the texts of
+        /// <paramref name="t"/>'s role take in its window, NaN for their own. Every label of a list, every tab of a strip and
+        /// every button of a window is one size: the smallest any of them needs. GG-T3843: one too long even at the small size
+        /// scrolls at its own size, and then they all keep that size (positive infinity). Only a text's own need counts, never a
+        /// size it took from the group, so the group grows back when the long one goes.
         /// </summary>
         private static float PeerCap(TextElement t)
         {
-            var row = t.parent;
-            var list = row?.parent;
-            if (list == null || list.childCount > 80) return float.NaN;
-            // GG-T2419: the role is the first of the kit's own classes. Unity's constructors add theirs first
-            // (unity-text-element, unity-label, unity-button), so taking the very first class made every text in the list
-            // one role: a stepper's boxed count or a long value shrunk in one row dragged every label and value in the list
-            // down with it (Settings read a size below body text), and the menu-value exclusion below never matched.
-            string role = null;
-            foreach (var c in t.GetClasses()) { if (!c.StartsWith("unity-", System.StringComparison.Ordinal)) { role = c; break; } }
-            // GG-T2164: a value column is not a shared-size role: each row's value is its own length ("ON" beside "As launched"),
-            // so one long value shrunk to the floor must not drag every short one down with it.
-            if (role == null || role == "menu-value") return float.NaN;
-            float cap = float.NaN;
-            foreach (var sib in list.Children())
+            string role = RoleOf(t);
+            if (role == null) return float.NaN;
+            var group = GroupOf(t);
+            var roles = groupCaps.GetValue(group, _ => new Dictionary<string, GroupCap>());
+            if (!roles.TryGetValue(role, out var gc)) roles[role] = gc = new GroupCap();
+            if (gc.Frame == Time.frameCount && gc.Version == version) return gc.Cap;
+            gc.Frame = Time.frameCount;
+            gc.Version = version;
+            gc.Cap = float.NaN;
+            foreach (var te in group.Query<TextElement>(className: role).ToList())
             {
-                if (sib == row) continue;
-                foreach (var c in sib.Children())
-                {
-                    if (!(c is TextElement te) || te == t || !te.ClassListContains(role)) continue;
-                    if (shrinks.TryGetValue(te, out var ps) && ps.GaveUpSource != null && ps.GaveUpSource == (SourceOf(te) ?? "")) return float.PositiveInfinity;
-                    float s = ShrunkSize(te);
-                    if (!float.IsNaN(s) && (float.IsNaN(cap) || s < cap)) cap = s;
-                }
+                if (!shrinks.TryGetValue(te, out var ps)) continue;
+                if (ps.GaveUpSource != null && ps.GaveUpSource == (SourceOf(te) ?? "")) { gc.Cap = float.PositiveInfinity; break; }
+                if (ps.Active && !ps.CapDriven && (float.IsNaN(gc.Cap) || ps.Applied < gc.Cap)) gc.Cap = ps.Applied;
             }
-            return cap;
+            return gc.Cap;
+        }
+
+        /// <summary>A button's words, its own text or the label beside its icon: one role, so the buttons of a window match.</summary>
+        public const string ButtonTextClass = "btn-text";
+
+        private sealed class GroupCap { public int Frame = -1, Version = -1; public float Cap = float.NaN; }
+
+        private static readonly ConditionalWeakTable<VisualElement, Dictionary<string, GroupCap>> groupCaps = new ConditionalWeakTable<VisualElement, Dictionary<string, GroupCap>>();
+        /// <summary>Counts every text that shrank, grew back or gave up: a group's size is worked out again after one.</summary>
+        private static int version;
+
+        /// <summary>The boxes whose texts of one role share a size; outside any of them, the nearest row's.</summary>
+        private static readonly string[] GroupClasses = { "window", "tabs", "header", "kit-navbar" };
+
+        private static VisualElement GroupOf(TextElement t)
+        {
+            for (var e = t.parent; e != null; e = e.parent)
+                foreach (var c in GroupClasses) if (e.ClassListContains(c)) return e;
+            return t.parent?.parent ?? t.parent;
+        }
+
+        /// <summary>GG-T2419: the role is the first of the kit's own classes (Unity's constructors add theirs first). GG-T2164: a value column has none:
+        /// each row's value is its own length ("ON" beside "As launched").</summary>
+        private static string RoleOf(TextElement t)
+        {
+            if (t.ClassListContains(ButtonTextClass)) return ButtonTextClass;
+            string role = null;
+            foreach (var c in t.GetClasses()) if (!c.StartsWith("unity-", System.StringComparison.Ordinal)) { role = c; break; }
+            return role == "menu-value" ? null : role;
         }
 
         private static void GiveUp(ShrinkState st, string source, float w, float floor)
         {
+            version++;
             st.GaveUpSource = source;
             st.GaveUpWidth = w;
             st.GaveUpFloor = floor;
@@ -359,8 +468,11 @@ namespace Convergence.App
             string text = t.text ?? "";
             if (st.Output == null || text != st.Output)
             {
-                // New text (first sight, or set from code): wait until it holds still for one pass.
-                if (text != st.Seen) { st.Seen = text; return; }
+                // Text that grows from what was here (a typewriter) waits until it holds still for one pass; any other new
+                // text is wrapped at once (GG-T3849).
+                bool grows = !string.IsNullOrEmpty(st.Seen) && text.Length > st.Seen.Length && text.StartsWith(st.Seen, System.StringComparison.Ordinal);
+                if (grows) { st.Seen = text; return; }
+                st.Seen = text;
                 st.Source = text;
                 st.Output = null;
             }
@@ -406,7 +518,7 @@ namespace Convergence.App
                 st.Pinned = true;
                 t.style.minWidth = Mathf.Min(w, Mathf.Ceil(maxLine) + Slack);
             }
-            if (t.text != output) ((INotifyValueChanged<string>)t).SetValueWithoutNotify(output);
+            if (t.text != output) { ((INotifyValueChanged<string>)t).SetValueWithoutNotify(output); Edited(); }
         }
     }
 }

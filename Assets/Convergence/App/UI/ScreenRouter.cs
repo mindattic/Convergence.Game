@@ -25,6 +25,7 @@ namespace Convergence.App
             Build(Root);
             Ui.ApplyHeavy(Root);
             BleedBackdrops(Root);
+            TextFit.WatchAll(Root);
             return Root;
         }
 
@@ -88,6 +89,7 @@ namespace Convergence.App
             Build(Root);
             Ui.ApplyHeavy(Root);
             BleedBackdrops(Root);
+            TextFit.WatchAll(Root);
         }
 
         protected static GameApp App => GameApp.I;
@@ -109,6 +111,8 @@ namespace Convergence.App
         private readonly LoadingVeil loading;
         // GG-T2104: the screen root mounted last, for the texture sweep when the next one replaces it.
         private VisualElement mounted;
+        /// <summary>Most frames a built screen waits behind the fade for its text to settle.</summary>
+        private const int SettleFrames = 8;
 
         /// <summary>GG-T1205: true while the top screen's <see cref="GameScreen.Prepare"/> runs behind the fade: it is
         /// Current but not mounted yet, so it is neither ticked nor told the app was suspended.</summary>
@@ -344,6 +348,8 @@ namespace Convergence.App
                 applied = true;
                 MountTop();
                 yield return null;
+                // GG-T3849: the fade lifts on text already wrapped and sized, never before.
+                for (int i = 0; i < SettleFrames && !TextFit.Settle(mounted); i++) yield return null;
             }
             finally
             {
