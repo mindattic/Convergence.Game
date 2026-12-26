@@ -81,6 +81,11 @@ namespace Convergence.Core.Battle
         public int MaxHp;
         public int Hp;
 
+        /// <summary>GG-T3788: a foe's authored strength on this stage (<see cref="BattleEngine.FoeStrikeScale"/>), set at spawn; 1 for
+        /// everyone else. It scales the blow before the target's armor takes its share, so a strong foe hurts a tank too: scaled
+        /// after armor, only the lightly armored felt it and a stage was a massacre that could not be lost.</summary>
+        public float StrikeScale = 1f;
+
         public Coord Pos;
         public int W = 1;
         public int H = 1;

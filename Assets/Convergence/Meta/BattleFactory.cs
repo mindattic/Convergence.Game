@@ -467,7 +467,7 @@ namespace Convergence.Meta
                     rep.Items[kv.Key] = keep;
                     if (firstEver) RecipeDiscovery.OnItemAcquired(c, s, kv.Key);
                 }
-                if (extra > 0 && def != null) { int g = extra * Shop.SellPrice(def); s.Gold += g; rep.Gold += g; rep.AutoSold += extra; BalanceLog.GoldEarned(c, s, g, "autosell", kv.Key, rep.StageId); }
+                if (extra > 0 && def != null) { int g = Math.Max(1, (int)Math.Round(extra * Shop.SellPrice(def) * BattleConfig.OverflowSaleShare)); s.Gold += g; rep.Gold += g; rep.AutoSold += extra; BalanceLog.GoldEarned(c, s, g, "autosell", kv.Key, rep.StageId); }
             }
         }
 

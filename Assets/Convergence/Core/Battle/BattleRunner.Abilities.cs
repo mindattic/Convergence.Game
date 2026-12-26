@@ -387,6 +387,7 @@ namespace Convergence.Core.Battle
                     bool wet = a.DamageType == DamageType.Lightning && t.HasBuff("wet");
                     int dmg = Formulas.SpellDamage(a, t, wet);
                     if (a.Kind != AbilityKind.Item) dmg = (int)Math.Round(dmg * Formulas.CasterPower(a, caster) * caster.OutgoingDamageMultiplier);
+                    if (caster.StrikeScale != 1f && t.Team != caster.Team) dmg = (int)Math.Round(dmg * caster.StrikeScale); // GG-T3788
                     if (a.BonusVsTag != null && t.Def.HasTag(a.BonusVsTag)) dmg = (int)Math.Round(dmg * a.BonusMultiplier);
                     if (payoff) dmg = (int)Math.Round(dmg * a.BonusVsBuffsMultiplier);
                     // Blind cuts the crit chance with the accuracy, as for a blow (GG-T566); same single draw.
@@ -820,7 +821,7 @@ namespace Convergence.Core.Battle
                     if (Triggers.Foes(v, caster)) Fire(TriggerOn.OnDodge, v, new TriggerContext { Attacker = caster, Type = a.DamageType });
                     continue;
                 }
-                int dmg = roll.Damage + (roll.Hit == HitKind.Miss ? 0 : Formulas.SpellDamage(a, v, false));
+                int dmg = roll.Damage + (roll.Hit == HitKind.Miss ? 0 : (int)Math.Round(Formulas.SpellDamage(a, v, false) * caster.StrikeScale));
                 int hpBefore = v.Hp;
                 Damage(v, dmg, caster, roll.Hit, a.DamageType);
                 if (roll.Hit != HitKind.Miss) { if (landed == null || (v.IsHero && !landed.IsHero)) landed = v; SkillWound(caster, a, v, hpBefore); } // GG-T2686 (§34.7.1)

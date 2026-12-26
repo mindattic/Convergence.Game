@@ -308,7 +308,7 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T3788: the authored scale on foe MaxHP at spawn: the stage's times the chapter's. Test stages are unscaled.</summary>
         public static float FoeHpScale(BattleState s) => s.Stage == null || s.Stage.IsTest ? 1f : s.Stage.FoeHp * s.FoeHp;
 
-        /// <summary>GG-T3788: the authored scale on a foe's blow on a hero: the stage's times the chapter's. Test stages are unscaled.</summary>
+        /// <summary>GG-T3788: the authored scale on a foe's offence (<see cref="Unit.StrikeScale"/>): the stage's times the chapter's. Test stages are unscaled.</summary>
         public static float FoeStrikeScale(BattleState s) => s.Stage == null || s.Stage.IsTest ? 1f : s.Stage.FoeStrike * s.FoeStrike;
 
         /// <summary>GG-T318: the difficulty row whose spacing columns apply. Test stages and hand-built setups use the

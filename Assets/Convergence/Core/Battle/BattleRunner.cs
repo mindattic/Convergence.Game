@@ -721,7 +721,7 @@ namespace Convergence.Core.Battle
             }
             // The difficulty dial (GG-T309): an enemy's blow on a hero lands at the level's EnemyDamage (min 1; 1.0 at 10).
             if (hit != HitKind.Miss && amount > 0 && target.IsHero && source != null && source.Team == Team.Enemy && !(S.Stage?.IsTest ?? false))
-                amount = DifficultyTable.Scale(amount, DifficultyTable.At(S.Difficulty).EnemyDamage * BattleEngine.FoeStrikeScale(S), 1); // GG-T3788: and the stage's
+                amount = DifficultyTable.Scale(amount, DifficultyTable.At(S.Difficulty).EnemyDamage, 1);
             // GG-T1148: the guided first battle is not losable by following its marks: foes' blows land at half, and never
             // take a hero below 1 HP (the lesson props and a coach mark's step into reach can't end the lesson in defeat).
             bool tutorialSpare = S.Tutorial && hit != HitKind.Miss && amount > 0 && target.IsHero && source != null && source.Team == Team.Enemy;
@@ -1036,7 +1036,7 @@ namespace Convergence.Core.Battle
             var loot = new LootEvent { FromUnitId = enemy.Id, Xp = (int)Math.Round(Formulas.XpReward(enemy) * chainMult) };
             C.DropTables.TryGetValue(enemy.Def.DropTable ?? "", out var table);
             if (table != null && table.CoinsMax > 0) loot.Coins = S.Rng.Range(table.CoinsMin, table.CoinsMax + 1);
-            else if (!enemy.IsSnakeSegment) loot.Coins = CoinsFor(loot.Xp);
+            else if (!enemy.IsSnakeSegment) loot.Coins = CoinsFor(loot.Xp, enemy.Level);
             // Higher difficulty, greater rewards (GG-T309): the dial scales coins, XP and every drop chance.
             var dial = DifficultyTable.At(S.Difficulty);
             if (table != null)
@@ -1056,10 +1056,11 @@ namespace Convergence.Core.Battle
             Emit(loot);
         }
 
-        /// <summary>Default coin drop when a table doesn't author one: about half the XP value, ±20%.</summary>
-        private int CoinsFor(int xp)
+        /// <summary>Default coin drop when a table doesn't author one: about half the XP value (less above
+        /// <see cref="BattleConfig.CoinParLevel"/>, GG-T3789), ±20%.</summary>
+        private int CoinsFor(int xp, int level)
         {
-            float baseCoins = Math.Max(1f, xp * 0.5f);
+            float baseCoins = Math.Max(1f, xp * 0.5f * Math.Min(1f, BattleConfig.CoinParLevel / Math.Max(1, level)));
             return Math.Max(1, (int)Math.Round(baseCoins * S.Rng.Range(0.8f, 1.2f)));
         }
 

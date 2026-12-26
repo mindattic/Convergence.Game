@@ -89,7 +89,7 @@ namespace Convergence.Core.Content
         /// <summary>GG-T3788: scales every foe's MaxHP on this stage (plates are fixed pips and never scale); 1 = as the stats say.
         /// Mostly it sets how long the fight runs. Tuned per stage to docs/BALANCE_TARGETS.md sections 3 and 4.</summary>
         public float FoeHp = 1f;
-        /// <summary>GG-T3788: scales every blow a foe lands on a hero on this stage; 1 = as the stats say. It sets how often a
+        /// <summary>GG-T3788: scales every foe's offence on this stage, before armor (<c>Unit.StrikeScale</c>); 1 = as the stats say. It sets how often a
         /// first try is lost.</summary>
         public float FoeStrike = 1f;
         /// <summary>GG-T2070: a scripted withdrawal (the prologue's first Tithe Collector fight): once due, the battle ends as

@@ -489,6 +489,7 @@ namespace Convergence.Core.Battle
                 Pos = at.Value,
                 W = w,
                 H = h,
+                StrikeScale = BattleEngine.FoeStrikeScale(S), // GG-T3788
             };
             u.Breed = Breeds.Roll(C, def, S.Seed, u.Id); // GG-T1774: looks only, off the battle's Rng stream
             u.LevelStats = Formulas.StatsAtLevel(def, u.Level);

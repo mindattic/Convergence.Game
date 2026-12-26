@@ -1011,6 +1011,11 @@ and convert the remaining time into a portion of mana orb." The cluster fallback
     the starting three manage about 1.3 actions per enemy turn and six heroes about 2.4. So enemy strike and MaxHP
     (and plates) grow by `EnemyScalePerExtraHero` **0.30** for each hero fielded beyond `PartyScaleBaseHeroes` 3
     (`BattleEngine.PartyScale`, `BattleState.PartySize`). Test stages are unscaled.
+  - **Amended 2026-12-26 (GG-T3788, GG-T3790): each stage carries its own strength.** `FoeHp` scales its foes' MaxHP at spawn
+    and `FoeStrike` scales their offence (`Unit.StrikeScale`: weapon blows, charges and foe spells) **before** the
+    target's armor takes its share, so a strong foe threatens a Knight as well as a mage. A Prologue chapter's preset has
+    the same two dials on top (`StoryPresetDef`). Both default to 1; test stages ignore them. They are fitted to
+    docs/BALANCE_TARGETS.md with `BalanceSim --calibrate`, never set by eye.
 
     | Difficulty, party | Smart | Skilled | Casual |
     |---|---|---|---|
@@ -2979,7 +2984,7 @@ Added 2026-10-11. A hero's spell damage scales with **INT** (physical skills wit
 At 0 HP (`Kill`): off board, buffs cleared, every timeline entry it owns removed (pending casts vanish), `DiedEvent`; enemies award loot (`AwardLoot`):
 - **XP** `Formulas.XpReward = round(XpReward + 2·level + 0.10·(STR+VIT) + 0.08·(INT+WIS))`, min 1.
   **Catch-up XP (added 2026-11-26, GG-T474, owner pick 5b):** when a battle's strongest foe is above level 24 (`BattleConfig.CatchUpFromFoeLevel`, the last main-campaign level), each hero below that foe is awarded the battle XP × `min(4, 1 + 0.5 × levels behind)` (`CatchUpPerLevelBehind`, `CatchUpMaxMultiplier`; `Formulas.CatchUpXp`), applied per hero on a victory and on hard-won XP, after the foe's own XP and the difficulty dial and before the domesticated-monster factor. A hero at or above the foe, or any foe at 24 or below, earns exactly the old XP, so a hunter is never worse off and the two pinned curves (`XpReward`, `XpToNext`) are untouched. Not yet measured by a soak (GG-T919 measures stages 29-40); `tools/xp_wall.py` option 5b predicts the gap held at 10-13 instead of growing to 20. Pinned by `FormulasTests.CatchUpXp_*`.
-- **Coins**: the drop table's `CoinsMin..CoinsMax` if authored; **Amended 2026-10-09:** otherwise **≈ half the XP, ×U(0.8, 1.2)**, min 1 (no table in content authors coins). Snake segments drop no coins.
+- **Coins**: the drop table's `CoinsMin..CoinsMax` if authored; **Amended 2026-10-09:** otherwise **≈ half the XP, ×U(0.8, 1.2)**, min 1 (no table in content authors coins). Snake segments drop no coins. **Amended 2026-12-26 (GG-T3789):** above foe level 9 (`BattleConfig.CoinParLevel`) that share falls as 9 / level, so a kill's gold levels off where a party's spending does; loot a full bag can't hold pays 20% of its sale price (`OverflowSaleShare`), not all of it.
 - **Items**: each drop-table entry rolls its `Chance` for `Min..Max`.
 - **Kills** count by class (bounties, bestiary); snake segments don't count.
 

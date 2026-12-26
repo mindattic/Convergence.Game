@@ -2559,3 +2559,15 @@ Owner 2026-12-16 (GG-T3327), on the original game: "rock-paper-scissors (which w
 - **Now:** a lost battle wounds nobody; wounds stop at 60% of max HP (two); winning a region for the first time heals all wounds and HP.
 - **Why:** simulated campaigns met The Reddenwood IV to VI, five stages from the nearest settlement, at about 60% health with 11 wounds, and won 19 to 29% of tries. One stage later, past Blackwick, the same party won 87%. The wall was the wounds, and each loss added more. The owner's rule is that a loss costs only that fight (GG-T2978); wounds were the one thing that broke it.
 - **Kept:** only a settlement heals wounds on the road, a camp still does not, and a costly win still costs.
+
+## 2026-12-26: Every stage has its own strength, and it counts before armor (GG-T3788, GG-T3790)
+
+- **Was:** foes grew only by level and party size. From The Ember Reach on, simulated parties won 98 to 100% of first tries. A strength dial put on the final damage did not help: at five times damage the casters fell in two blows and the Knight and Barbarian still won, because their armor had already reduced each blow to its floor.
+- **Now:** a stage's `FoeHp` and `FoeStrike` (and a Prologue chapter's, on top) scale its foes. Strike applies to the foe's offence before armor, so every hero feels it about equally.
+- **Why:** the late game asked nothing of the player. Each stage is fitted to its band in BALANCE_TARGETS section 3 and to a length of 2 to 5 minutes.
+
+## 2026-12-26: Gold levels off with the level (GG-T3789)
+
+- **Was:** a kill paid half its XP in gold at every level, and loot a full bag could not hold sold at full price. Late regions paid 25,000 to 50,000 gold while a party spent about 5,000, and campaigns ended with about 175,000 unspent.
+- **Now:** above foe level 9 the share falls as 9 / level, and overflow loot pays 20% of its sale price.
+- **Why:** gold is a choice only while there is not enough for everything. The first two regions are unchanged.

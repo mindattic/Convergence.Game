@@ -240,6 +240,11 @@ namespace Convergence.Core.Battle
         /// <summary>New Game+: enemy levels rise by this per cycle; coin rewards scale by NgPlusCoinBonus per cycle.</summary>
         public const int NgPlusLevelStep = 10;
         public const float NgPlusCoinBonus = 0.5f;
+        /// <summary>GG-T3789: up to this foe level a kill's gold is half its XP; above it the share falls as this over the level.
+        /// A foe's XP keeps growing with its level and what a party spends doesn't, so at a flat half it ended with 175,000 unspent.</summary>
+        public const float CoinParLevel = 9f;
+        /// <summary>GG-T3789: the share of its sale price a full bag gets for loot it can't hold: enough to notice, not a wage.</summary>
+        public const float OverflowSaleShare = 0.2f;
 
         // ── Bounty targets (§22.4, GG-T431): the marked, tougher variant of a stage's foe ────
         /// <summary>A bounty target fights this many levels above the wave it joins.</summary>
