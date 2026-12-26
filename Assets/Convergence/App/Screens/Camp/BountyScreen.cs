@@ -44,7 +44,7 @@ namespace Convergence.App
             var face = Ui.El(null, null);
             card.Insert(0, face);
             face.style.position = Position.Relative;
-            if (target != null) Ui.Thumb(target.Id, face, Kit.Thumb);
+            if (target != null) Ui.Thumb(target.Id, face);
             var skull = BountySkull.Make(Size.IconM, face);
             skull.style.position = Position.Absolute;
             skull.style.right = Space.S16; skull.style.top = -Space.S4;

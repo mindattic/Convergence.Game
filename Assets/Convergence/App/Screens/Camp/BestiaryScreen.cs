@@ -45,7 +45,7 @@ namespace Convergence.App
                 {
                     var def = e;
                     var entry = S.Bestiary[e.Id];
-                    var t = Ui.Thumb(e.Id, box, 160, thumbOnly: true); // GG-T1210: 100+ cards, baked thumbs only
+                    var t = Ui.Thumb(e.Id, box, thumbOnly: true); // GG-T1210: 100+ cards, baked thumbs only
                     t.name = "beast-" + e.Id;
                     if (isNew != null && isNew(e.Id)) RowIcon.Badge(t, RowKind.New, "bestiary-new", acts: true); // GG-T2791
                     t.AddToClassList("card-tap");
@@ -58,8 +58,9 @@ namespace Convergence.App
                     q.name = "beast-unmet-" + key;
                     q.style.alignItems = Align.Center;
                     q.style.justifyContent = Justify.Center;
-                    Ui.Heading("?", q, "dim");
-                    Ui.Caption(UiText.Get("bestiary/to-meet", ("n", unmet)), q, "dim");
+                    var count = Ui.Caption(UiText.Get("bestiary/to-meet", ("n", unmet)), q, "dim"); // GG-T3843: two centred lines fill the one thumbnail size
+                    count.style.whiteSpace = WhiteSpace.Normal;
+                    count.style.unityTextAlign = TextAnchor.MiddleCenter;
                     q.AddToClassList("card-tap");
                     Ui.Tappable(q, () => { selected = null; ShowUnmet(detail, place, theme != null, unmet); });
                 }

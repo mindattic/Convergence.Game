@@ -137,7 +137,7 @@ prompts are dropped, and `commander-00.png`/`commander-male-00.png` are removed 
 ### 1.6 The war council: advisor portraits (GG-T2234)
 
 The caravan's vendors are the story's fixed cast (BIBLE §25.0.1.2, design page `docs/design/war-council/`). Each is
-seen on every visit, full size behind the vendor menu (DESIGN_SYSTEM §3.1), and as a 200-px tile beside every line
+seen on every visit, full size behind the vendor menu (DESIGN_SYSTEM §3.1), and as a thumbnail tile beside every line
 they speak (§3.2). Today each speaks over a hero's art (`dialogues.json` speakers), so the face that tells the story
 is also a recruit on the battlefield. Design page with every prompt and file name: `docs/design/advisor-portraits/`.
 

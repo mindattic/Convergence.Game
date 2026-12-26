@@ -876,7 +876,7 @@ namespace Convergence.App
             var row = Ui.El("row", panel);
             row.style.alignItems = Align.FlexStart;
             if (skillsFirst) row.style.marginTop = Space.S8;
-            Ui.Thumb(u.Def.Id, row, Size.Thumb).style.marginRight = Space.S16;
+            Ui.Thumb(u.Def.Id, row).style.marginRight = Space.S16;
             var col = Ui.El("col grow", row);
             col.style.flexShrink = 1;
             var top = Ui.El("row", col);

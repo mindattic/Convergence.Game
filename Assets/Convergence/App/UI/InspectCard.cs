@@ -314,11 +314,11 @@ namespace Convergence.App
         private static VisualElement Header(VisualElement body, Texture2D icon, string name, string sub, Color subColor)
         {
             var row = Ui.El("row", body);
-            row.style.alignItems = Align.Center;
+            row.style.alignItems = Align.FlexStart; // GG-T3843
             if (icon != null)
             {
                 var ic = Ui.El("menu-icon", row);
-                ic.style.width = ic.style.height = Size.Avatar;
+                ic.style.width = ic.style.height = Kit.Thumb;
                 ic.style.marginRight = Space.S16;
                 ic.style.flexShrink = 0;
                 ic.style.backgroundImage = new StyleBackground(icon);

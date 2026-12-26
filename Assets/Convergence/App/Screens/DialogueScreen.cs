@@ -204,13 +204,13 @@ namespace Convergence.App
             return t;
         }
 
-        /// <summary>Builds a side's portrait tile in the line row (the baked thumbnail at <see cref="Ui.ThumbMaxSize"/>, so
+        /// <summary>Builds a side's portrait tile in the line row (the one thumbnail size, baked, so
         /// a conversation never loads a full portrait; a tap opens the full art, R9) and its name plate, which sits on the
         /// text box's top edge with two soft glow layers behind it.</summary>
         private static void BuildSide(Side s, VisualElement line, VisualElement box)
         {
             string tag = s.Index == 0 ? "left" : "right";
-            var tile = Ui.Thumb(null, line, Ui.ThumbMaxSize, thumbOnly: true);
+            var tile = Ui.Thumb(null, line, thumbOnly: true);
             tile.name = "dlg-portrait-" + tag;
             tile.style.flexShrink = 0;
             tile.style.marginLeft = s.Index == 0 ? Space.S0 : Space.S24;
@@ -576,7 +576,7 @@ namespace Convergence.App
             chip.pickingMode = PickingMode.Ignore;
             chip.style.opacity = 0f;
             foreach (var id in b.B == null ? new[] { b.A } : new[] { b.A, b.B })
-                Ui.Thumb(id, chip, Size.Icon).AddToClassList("dlg-bond__thumb");
+                Ui.Thumb(id, chip).AddToClassList("dlg-bond__thumb");
             var col = Ui.El("col dlg-bond__text", chip);
             string what = b.B == null ? UiText.Get("dialogue/bond/trust", ("name", Name(b.A))) : UiText.Get("dialogue/bond/pair", ("a", Name(b.A)), ("b", Name(b.B)));
             var amount = Ui.Text(UiText.Get("dialogue/bond/moved", ("what", what), ("n", b.Moved.ToString("+0;-0"))), b.Moved > 0 ? null : "dim", col);
@@ -677,6 +677,14 @@ namespace Convergence.App
                 npcArt = npc ? CampFaces.Of(npcId) ?? npcArt : npcArt; // the face Camp shows (GG-T3836)
                 var icon = npc ? row.KindIcon(RowKind.Npc, npcArt)
                     : row.KindIcon(RowKind.Hero, DialogueScreen.HasPortrait(who) ? who : null);
+                if (npc && npcArt == null)
+                {
+                    // GG-T3843: a keeper with no portrait yet shows their emblem in the same frame every face has
+                    icon.AddToClassList("menu-icon--face");
+                    row.AddToClassList("menu-row--face");
+                    icon.style.width = icon.style.height = Kit.Thumb;
+                    icon.style.backgroundSize = new BackgroundSize(Length.Percent(60), Length.Percent(60));
+                }
                 row.name = "talk-" + (npc ? npcId : who);
                 if (fresh > 0)
                 {

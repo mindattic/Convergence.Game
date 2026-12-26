@@ -76,7 +76,7 @@ Grouped code colours (GG-T2139), each at the exact value its call sites drew bef
 - **Space** (`Space`, `--space-*`): 4, 8, 12, 16, 24, 32, 48, 64, 96. 12 exists only as half of the 24-px gap between targets. `--space-16-framed` (13) is a selected card's padding: 16 less its 3-px frame, so selecting it does not move its content.
 - **Kit** (`Kit`): page gutter 24 (`Fit.Edge`), gap 16, window padding 16 / 24, row and nav one live tap target (`Kit.Row`, `Kit.NavHeight` = `TapTarget.Current`, 132 or more), header 150, indent 8 (touch) or 72 (PC), card portrait 120, detail pane at most 45 % of the column.
 - **Tap target** (`TapTarget`, GG-T2144): `Size.Target` 132 is the floor; `TapTarget.Current` is the design height that reaches 48 dp (Android, at the display's own density) or 44 pt (iOS) at the live stage scale, rounded up to 4 px (132 to 200). The UI root takes one `tap-target-N` class, which sets `--size-target`, so every row, button, tab and nav tab follows with no per-screen code; code reads `Kit.Row`. The battle HUD rows keep 132 (BIBLE 9.0). Per-device values: [DEVICES.md](devices/DEVICES.md#tap-target-per-device-gg-t2144).
-- **Size** (`Size`): target 132 (the floor), icon roles per [ICONS.md](ICONS.md) (inline `IconInline` 32, button `IconButton` 48, row `Icon` 64, nav `IconNav` 72; USS `--size-icon-inline`, `--size-icon-button`, `--size-icon`, `--size-icon-nav`), icon M 56, icon S 40, chip 50, thumb 120, avatar 96, party slot 180, medallion 140, slot 196, cell 170, card 300, portrait 360 × 400, art 420 × 620. Lines: underline 2, hairline 3, track 6, bar 8, gauge 14, HP bar 18.
+- **Size** (`Size`): target 132 (the floor), icon roles per [ICONS.md](ICONS.md) (inline `IconInline` 32, button `IconButton` 48, row `Icon` 64, nav `IconNav` 72; USS `--size-icon-inline`, `--size-icon-button`, `--size-icon`, `--size-icon-nav`), icon M 56, icon S 40, chip 50, thumb 132 (every thumbnail, GG-T3843), party slot 180, medallion 140, slot 196, cell 170, card 300, portrait 360 × 400, art 420 × 620. Lines: underline 2, hairline 3, track 6, bar 8, gauge 14, HP bar 18.
 
 ### 2.4 Radii
 
@@ -143,7 +143,7 @@ Every tappable goes through `Ui.Pressable`, which sinks it and plays the `ui.pre
 | Menu row | `Ui.MenuRow(label, value, onClick, parent, icon, enabled)` | `.menu-row`, `--selected`, `--disabled`, `--compact` | **yes**, always | kind icon first (`row.KindIcon`), label, value on the right (at most 55 %); 132 tall, 24 apart |
 | Row note | `Ui.Note` | `.kit-note` | n/a | a dim sentence under a row, indented by `Kit.Indent` |
 | Section | `Ui.Section` | `.kit-section` | n/a | heavy gold, flush left |
-| Card | `Ui.Card(parent, classId, name, out col)` | `.card`, `.card-tap`, `.tap--selected` | when its tap runs an action (`Ui.Tappable(…, confirmTap: true)`) | thumbnail 120 (R9), heavy name, its buttons under its text (`Ui.Actions`) |
+| Card | `Ui.Card(parent, classId, name, out col)` | `.card`, `.card-tap`, `.tap--selected` | when its tap runs an action (`Ui.Tappable(…, confirmTap: true)`) | thumbnail 132 (R9), heavy name, its buttons under its text (`Ui.Actions`) |
 | Button | `Ui.Button(text, onClick, classes, parent, confirmTap)` | `.btn`, `--primary`, `--danger`, `--small`, `--icon`, `--disabled` | **yes** for an action with no confirm of its own (every `RowKind.Confirm` icon button). **No** for a button that opens its own Confirm, a dialog's answer, the battle commit button, navigation and steppers | the primary holds the mana fill; danger is wine red; one primary per screen (POL-C7) |
 | Icon button | `Ui.IconButton(kind, onClick, parent, icon)` (icon-only, any ICONS.md size), `RowIcon.IconButton(text, kind, …, tex)` | `.btn--icon` | Confirm kind: yes | half-target square (`--size-button`, 66; R11); a 48 icon (`Size.IconButton`): the kind's set icon (`RowIcon.IconId`, `Art.UiIcon`) unless `tex` names another, per [ICONS.md](ICONS.md) |
 | Tabs | `Ui.Tabs(names, active, onPick, parent, locked)` | `.tab`, `.tab--active` | no | the window below sits flush; the active tab has a 4-px mana top |
@@ -158,11 +158,11 @@ Every tappable goes through `Ui.Pressable`, which sinks it and plays the `ui.pre
 | Footer | `Ui.Footer` | `.window`, `.kit-footer` | its button: yes, unless it confirms itself | total on the left, commit on the right, at the bottom, pinned above the nav |
 | Empty state | `Ui.EmptyState(list, icon, text)`, `Ui.Empty` | `.kit-empty` | n/a | icon, one sentence, the next step (copy per COPY_STYLE) |
 | Gauge | `Ui.Gauge`, `Ui.SetGauge` | `.gauge` | n/a | a glass tube in a pewter sleeve; never colour alone |
-| Thumbnail | `Ui.Thumb(id, parent, size, thumbOnly)`, `Ui.PortraitThumb` | `.thumb` | a tap opens `ArtPreview` | the baked 320-px thumb up to 200 px; full art only on tap (R9) |
+| Thumbnail | `Ui.Thumb(id, parent, thumbOnly)`, `Ui.PortraitThumb`, `Ui.FaceIcon` | `.thumb`, `.thumb--icon` | a tap opens `ArtPreview` | **every thumbnail is `Kit.Thumb` (132) square and sits at the top of its row or card, level with the first line of text** (owner 2026-12-26, GG-T3843). Not thumbnails: a large portrait (Status, summon), a board piece or timeline icon, and `FaceIcon` (56), a face inside a line of battle text. The baked 320-px thumb; full art only on tap (R9) |
 | Role badge | `Ui.RoleBadge` | `.role-badge` | n/a | role-colour rim plus a letter, never colour alone |
 | Marquee | `Ui.Marquee` (automatic through `TextFit`) | `.marquee` | n/a | every one-line (`nowrap`) text that overflows after shrinking: 90 px/s scroll, 1 s hold, 3 blinks, snap left; held still under Reduce Motion (R5, GG-T2805) |
 | Vendor menu (proposed, §3.1) | GG-T2222 builds it | GG-T2222 names them | **yes**, every row | a keeper's full portrait behind a speech window and at most five menu rows: Buy, Sell, services, Talk, Exit |
-| Dialogue tile (proposed, §3.2) | `Ui.Thumb(id, box, Ui.ThumbMaxSize)` in `DialogueScreen` (GG-T2230) | `.thumb`, `dlg-tile` | no (a tap opens `ArtPreview`) | the talker's 200-px thumbnail inside the dialogue box on their side; the Commander never has one |
+| Dialogue tile (proposed, §3.2) | `Ui.Thumb(id, box)` in `DialogueScreen` (GG-T2230) | `.thumb`, `dlg-tile` | no (a tap opens `ArtPreview`) | the talker's thumbnail inside the dialogue box on their side; the Commander never has one |
 
 ### 3.1 Vendor menu (GG-T2221, proposed)
 
@@ -215,7 +215,7 @@ Conversations show each speaker as a **portrait tile** beside the line, not a wh
 **What stays.** The one shared box at the bottom (`dlg-box`, bottom 48), each line replacing the last and typing out at 70 characters a second; the two name plates on the box's top edge (`Size.Plate` 92, lifted 64, inset 32), lit for the talker and dim for the listener (GG-T225); choices and Next inside the box; Skip, the title, the wits meter and the bond chips where they are. The stage above the box (`dlg-stage`) and its two whole figures go; the backdrop shows there.
 
 **The tile**
-- `Ui.Thumb(portraitId, box, Ui.ThumbMaxSize)`: 200 × 200 px, the largest draw that uses the baked 320-px thumbnail (§12.1.1), so R9 holds with no exception and a conversation never loads a 1024 portrait. 200 px is 67 pt on the reference phone. The tile does not grow with `TapTarget`; it is not a row.
+- `Ui.Thumb(portraitId, box)`: the one thumbnail size (132 × 132 px, GG-T3843; 200 until 2026-12-26) from the baked 320-px thumbnail (§12.1.1), so R9 holds with no exception and a conversation never loads a 1024 portrait. The tile does not grow with `TapTarget`; it is not a row.
 - The `.thumb` frame (radius 8) with a 3-px border: `Palette.OrbLit` (the accent) while that speaker talks, `Palette.Pewter` (the rail) while they listen. `ThumbWobble` drifts the art as it does everywhere (off under Reduce Motion).
 - Inside the box's padding (16 / 24), top-aligned, on the speaker's side: a left speaker's tile at the box's left edge with the line to its right; a right speaker's at the right edge with the line to its left. The gap is `Space.S24`. The box fits its line (GG-T2410): no fixed height, an invisible copy of the whole line sizes the text column so the box holds still while it types, the controls row keeps one tap target (`Kit.Row`) so Next comes up right under the last line, and the box never exceeds `Fit.H(Kit.DetailMaxPct)`; with a tile showing, the tile's 200 px is the line row's floor. On bucket A the text column is 844 px beside the tile and 1068 without one.
 - **One tile at a time.** On a speaker's line the tile is theirs, lit. On the Commander's line, and while the choices show, the tile is the last speaker who had one, dimmed to the listener state (tint 0.42, scale 0.93: today's listener values), because the Commander is answering them. Two tiles would leave a 620-px column.
@@ -241,7 +241,7 @@ Reduce Motion keeps the fades and drops the slide, the scale and the wobble.
 
 **Buckets (§9).** The box is laid out in the 1170 × 2532 box on every bucket, so the tile and the text column are the same size on A, B and C. On B the choice buttons grow with `TapTarget` (180 on the Fold cover) and the box grows upward; the tile stays 200 and top-aligned.
 
-**Tokens.** No new token: `Ui.ThumbMaxSize`, `Size.Plate`, `Space.S24`, window padding 16 / 24, `Palette.OrbLit`, `Palette.Pewter`, `Timing.Quick`, `Timing.Standard` and `Ease.Out`, so `tools/design_tokens.py --check` is unaffected.
+**Tokens.** No new token: `Kit.Thumb`, `Size.Plate`, `Space.S24`, window padding 16 / 24, `Palette.OrbLit`, `Palette.Pewter`, `Timing.Quick`, `Timing.Standard` and `Ease.Out`, so `tools/design_tokens.py --check` is unaffected.
 
 **Open for the owner** (also on the reference page): the Commander on the right; one tile rather than both speakers'; 200 px on the baked thumb rather than a 300-px tile from the full portrait; a tap on the tile opening the full art.
 

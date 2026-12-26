@@ -148,7 +148,7 @@ namespace Convergence.App
     /// replacing an icon already there (in its place). With no art for the kind it
     /// shows that kind's icon from the menu set (<see cref="IconId"/>), so a row is never bare text.
     /// <para>Size: the kit's <c>.menu-icon</c> (64 design px, <see cref="Size.Icon"/>, 16 px before the label), fixed:
-    /// it never shrinks, and the label's shrink-to-fit (GG-T711, <see cref="TextFit"/>) fits the width left over.</para>
+    /// it never shrinks (an actor's face leading a menu row is a thumbnail instead, <see cref="Kit.Thumb"/>), and the label's shrink-to-fit (GG-T711, <see cref="TextFit"/>) fits the width left over.</para>
     /// </summary>
     public static class RowIcon
     {
@@ -178,6 +178,13 @@ namespace Convergence.App
             {
                 var host = Ui.El("menu-icon");
                 ActorThumb(host, id);
+                if (row.ClassListContains("menu-row"))
+                {
+                    // GG-T3843: a face leading a row is a thumbnail, the one size; on a button or tile it stays that control's icon
+                    host.AddToClassList("menu-icon--face");
+                    row.AddToClassList("menu-row--face");
+                    host.style.width = host.style.height = Kit.Thumb;
+                }
                 return Place(row, host, kind);
             }
             return KindIcon(row, kind, ArtFor(kind, id));

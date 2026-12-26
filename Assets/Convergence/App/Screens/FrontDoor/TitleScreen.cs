@@ -106,11 +106,12 @@ namespace Convergence.App
             if (stage != null) Ui.Caption(stage, card);
             Ui.Caption(UiText.Get("title/continue-line", ("time", PlayerFormat.PlayTime(s.PlaySeconds)), ("date", PlayerFormat.Stamp(s.UpdatedUtc.ToLocalTime()))), card, "dim");
             var faces = Ui.El("row", card);
+            faces.style.flexWrap = Wrap.Wrap;
             Ui.Margin(faces, top: Space.S8);
             foreach (var id in s.Party)
             {
                 if (s.Hero(id) == null) continue;
-                Ui.Margin(Ui.Thumb(id, faces, Kit.Avatar * 0.6f), right: Space.S8);
+                Ui.Margin(Ui.Thumb(id, faces), right: Space.S8);
             }
             Ui.Tappable(card, () => Continue(slot), "ui.select");
             return card;

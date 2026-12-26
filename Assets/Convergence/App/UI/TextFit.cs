@@ -196,7 +196,7 @@ namespace Convergence.App
                 // shrink just narrowed) is the baseline rather than a change that would undo the shrink again.
                 if (caughtUp && !st.ParentKnown) { st.ParentWidth = pw; st.ParentKnown = true; }
                 float cap = PeerCap(t);
-                bool stale = source != st.Source || st.Generation != generation
+                bool stale = source != st.Source || st.Generation != generation || float.IsPositiveInfinity(cap)
                              || (st.ParentKnown && Mathf.Abs(pw - st.ParentWidth) > 1f)
                              || (!float.IsNaN(cap) && cap < st.Applied - 0.01f)
                              || (st.CapDriven && (float.IsNaN(cap) || cap > st.Applied + 0.01f));
@@ -232,6 +232,7 @@ namespace Convergence.App
             if (fontSize <= floor + 0.01f) return false;
             float need = Measure(t, source);
             float peer = PeerCap(t);
+            if (float.IsPositiveInfinity(peer)) return false; // GG-T3843: a peer has to scroll, so the whole list keeps its own size
             bool fits = need <= w + 0.5f || need <= 0f; // fits at its own size
             if (fits && (float.IsNaN(peer) || peer >= fontSize - 0.01f)) return false;
             // Text width scales with its font size, so one measurement gives the size that fits (less a hair of slack).
@@ -260,7 +261,8 @@ namespace Convergence.App
         /// GG-T1157: the smallest size a shrunk peer of <paramref name="t"/> shows, or NaN. Peers are the same-role labels
         /// (same first class) in the siblings of <c>t</c>'s parent: the label of each menu row in a list, the name over each
         /// column of a row of cards. Each shrinks to its own need, but a list whose rows shrink by different amounts reads
-        /// ragged, so every one of them takes the smallest.
+        /// ragged, so every one of them takes the smallest. GG-T3843: a peer too long even at the floor scrolls at its own size,
+        /// and then every row keeps that size (positive infinity), never one full-size line among small ones.
         /// </summary>
         private static float PeerCap(TextElement t)
         {
@@ -283,6 +285,7 @@ namespace Convergence.App
                 foreach (var c in sib.Children())
                 {
                     if (!(c is TextElement te) || te == t || !te.ClassListContains(role)) continue;
+                    if (shrinks.TryGetValue(te, out var ps) && ps.GaveUpSource != null && ps.GaveUpSource == (SourceOf(te) ?? "")) return float.PositiveInfinity;
                     float s = ShrunkSize(te);
                     if (!float.IsNaN(s) && (float.IsNaN(cap) || s < cap)) cap = s;
                 }

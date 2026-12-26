@@ -307,6 +307,10 @@
 .menu-row--compact { min-height: var(--size-target); margin: var(--space-12) 0; padding-top: var(--space-4); padding-bottom: var(--space-4); }
 .menu-row--compact .menu-icon { width: var(--size-icon-button); height: var(--size-icon-button); margin-right: var(--space-12); }
 .menu-icon { width: var(--size-icon); height: var(--size-icon); margin-right: var(--space-16); background-size: contain; }
+/* GG-T3843: a face leading a row, framed as every thumbnail is */
+.menu-row.menu-row--face { align-items: flex-start; }
+.list--fill .unity-scroll-view__content-container > .menu-row.menu-row--face { flex-grow: 0; }
+.menu-icon--face { align-self: flex-start; border-width: 2px; border-radius: var(--radius-8); border-color: var(--color-frame); background-color: var(--color-thumb); }
 /* A set icon in text (RowIcon.Line / Prefix, docs/ICONS.md): inline size, then its label, which wraps and is never cut. */
 .icon-inline { width: var(--size-icon-inline); height: var(--size-icon-inline); flex-shrink: 0; margin-right: var(--space-8); background-size: contain; }
 .icon-inline--value { margin-left: var(--space-16); }
@@ -596,7 +600,7 @@
 .tab-icon { margin-right: var(--space-8); }
 .enter-mark { margin-left: var(--space-16); }
 /* GG-T2020: a mercenary is one 132-px row (thumbnail, name and role, a short line); the hire lengths are rows in its sheet. */
-.card.merc-row { align-items: center; min-height: var(--size-target); padding-top: var(--space-8); padding-bottom: var(--space-8); }
+.card.merc-row { align-items: flex-start; min-height: var(--size-target); padding-top: var(--space-8); padding-bottom: var(--space-8); }
 .merc-role { margin-left: var(--space-16); }
 .merc-terms { margin-top: var(--space-12); }
 .merc-tag { margin-left: var(--space-8); }
@@ -617,7 +621,7 @@
 .window--empty { flex-grow: 0; flex-shrink: 0; flex-basis: auto; min-height: 0; } /* undoes .window--scroller's zero basis and 160 floor */
 .window--empty > .list { flex-grow: 0; }
 .kit-empty-state { padding: var(--space-8) 0; }
-.kit-empty-state__line { flex-direction: row; align-items: center; padding: 0 var(--space-12); }
+.kit-empty-state__line { flex-direction: row; align-items: flex-start; padding: 0 var(--space-12); }
 .kit-empty-state__line > .kit-text { flex-grow: 1; flex-shrink: 1; }
 /* GG-T2048: the kit's chip, badge, segmented control, progress bar and sheet (DESIGN_SYSTEM §3, §4). A chip or segment
    that is selected shows pressed in (R3): the dark well, a dark top edge, sunk. */
@@ -652,8 +656,11 @@
 /* A list of few cards (Respec) shares the panel height between them instead of spreading gaps (GG-T1182). */
 .list--fill .unity-scroll-view__content-container > .card--fill { flex-grow: 1; }
 .card--selected { background-color: var(--color-card-selected); }
+/* GG-T3843: every thumbnail is one square size and sits at the top of its row or card, level with the first line of text. */
+.row > .thumb, .card > .thumb { align-self: flex-start; }
+.row > .thumb--icon { align-self: center; }
 .thumb {
-    width: 150px; height: 150px;
+    width: 132px; height: 132px; flex-shrink: 0;
     border-radius: var(--radius-16);
     border-width: 4px;
     border-color: var(--color-frame);

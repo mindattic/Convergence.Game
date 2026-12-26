@@ -717,7 +717,7 @@ namespace Convergence.App
                 row.name = "results-bond-" + b.Key.Replace('|', '-');
                 row.style.alignItems = Align.Center;
                 Ui.Margin(row, top: Space.S8, bottom: Space.S8);
-                foreach (var id in ids) Ui.Margin(Ui.Thumb(id, row, Size.Icon), right: Space.S8);
+                foreach (var id in ids) Ui.Margin(Ui.Thumb(id, row), right: Space.S8);
                 var text = Ui.El("col", row);
                 text.style.flexGrow = 1; text.style.flexShrink = 1;
                 Ui.Margin(text, left: Space.S8);
@@ -840,7 +840,7 @@ namespace Convergence.App
             box.name = "tame-offer-" + offer.ClassId;
             box.style.alignItems = Align.Center;
             Ui.Margin(box, top: Space.S8, bottom: Space.S8);
-            Ui.Margin(Ui.Thumb(def.Id, box, 96), right: Space.S16);
+            Ui.Margin(Ui.Thumb(def.Id, box), right: Space.S16);
             var text = Ui.El("col", box);
             text.style.flexGrow = 1; text.style.flexShrink = 1;
             Ui.Heading(UiText.Get("results/tame-asks", ("name", def.Name)), text, "good").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow

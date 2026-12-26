@@ -61,7 +61,7 @@ namespace Convergence.App
         /// <summary>A list row <see cref="Kit.Row"/> tall: the baked thumbnail (R9), a top line, and <paramref name="col"/> for the line under it.</summary>
         private static VisualElement Row(VisualElement parent, string classId, string name, out VisualElement col)
         {
-            Ui.Card(parent, classId, null, out col, name, Size.Avatar, "merc-row");
+            Ui.Card(parent, classId, null, out col, name, "merc-row");
             var top = Ui.El("row", col);
             top.style.alignItems = Align.Center;
             return top;
@@ -111,7 +111,7 @@ namespace Convergence.App
 
             var head = Ui.El("row", sh);
             head.style.alignItems = Align.Center;
-            Ui.Thumb(m.Class, head, Size.Avatar);
+            Ui.Thumb(m.Class, head);
             var who = Ui.ShrinkCol(head);
             var top = Ui.El("row", who);
             top.style.alignItems = Align.Center;

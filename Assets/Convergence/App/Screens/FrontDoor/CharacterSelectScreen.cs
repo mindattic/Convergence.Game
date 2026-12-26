@@ -106,7 +106,7 @@ namespace Convergence.App
             foreach (var def in Offered.OrderBy(d => d.Name))
             {
                 var id = def.Id;
-                var t = Ui.Thumb(id, grid, Size.Cell, thumbOnly: true); // GG-T1210: 100+ cards, baked thumbs only
+                var t = Ui.Thumb(id, grid, thumbOnly: true); // GG-T1210: 100+ cards, baked thumbs only
                 t.name = "tile-" + id;
                 t.style.marginLeft = t.style.marginRight = t.style.marginTop = t.style.marginBottom = Space.S8;
                 t.AddToClassList("card-tap");
@@ -167,7 +167,7 @@ namespace Convergence.App
                 if (i < locked.Count)
                 {
                     // GG-T2407: a chosen hero fills its slot at the grid's own tile size.
-                    var th = Ui.Thumb(locked[i], slot, Size.Cell, thumbOnly: true);
+                    var th = Ui.Thumb(locked[i], slot, thumbOnly: true);
                     th.style.marginRight = Space.S0;
                     var nm = Ui.Caption(App.Content.Class(locked[i]).Name, slot);
                     nm.style.unityTextAlign = TextAnchor.MiddleCenter;

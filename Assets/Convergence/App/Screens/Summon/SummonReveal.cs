@@ -79,7 +79,9 @@ namespace Convergence.App
                 var p = shown[at];
                 var def = app.Content.TryClass(p.ClassId);
                 bool featured = IsFeatured(banner, p);
-                var thumb = Ui.Thumb(def.Id, stage, PortraitSize);
+                var thumb = Ui.El("thumb", stage);
+                thumb.style.width = thumb.style.height = PortraitSize;
+                Ui.PortraitThumb(thumb, def.Id, useThumb: false);
                 thumb.name = "summon-reveal-hero";
                 var badge = Ui.Text(Badge(p, featured), "h2 shadow " + (p.Result == PullResult.New ? "gold" : "good"), stage);
                 badge.name = "summon-reveal-badge";
@@ -149,7 +151,7 @@ namespace Convergence.App
                     var cell = Ui.El("col center", grid);
                     cell.name = "summon-summary-" + i;
                     cell.style.marginLeft = cell.style.marginRight = cell.style.marginBottom = Space.S8;
-                    var t = Ui.Thumb(p.ClassId, cell, Kit.Thumb);
+                    var t = Ui.Thumb(p.ClassId, cell);
                     if (featured)
                     {
                         t.style.borderTopWidth = t.style.borderBottomWidth = t.style.borderLeftWidth = t.style.borderRightWidth = 3;

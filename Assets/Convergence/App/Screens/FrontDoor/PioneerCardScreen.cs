@@ -116,8 +116,8 @@ namespace Convergence.App
             var row = Ui.El("row", card);
             row.style.alignItems = Align.Center;
             string lead = App.Save?.Party?.FirstOrDefault();
-            var thumb = lead != null ? Ui.Thumb(lead, row, Kit.Avatar) : Ui.El("thumb", row);
-            thumb.style.width = thumb.style.height = Kit.Avatar;
+            var thumb = lead != null ? Ui.Thumb(lead, row) : Ui.El("thumb", row);
+            thumb.style.width = thumb.style.height = Kit.Thumb;
             CosmeticLooks.DressFrame(thumb, frame);
             thumb.name = "pioneer-frame-badge";
             Ui.Margin(thumb, right: Space.S24);

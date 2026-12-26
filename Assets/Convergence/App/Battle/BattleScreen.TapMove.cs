@@ -194,7 +194,7 @@ namespace Convergence.App
 
         private static void OutcomeThumb(Unit u, VisualElement parent)
         {
-            var t = Ui.Thumb(u.Def.Id, parent, Size.IconS);
+            var t = Ui.FaceIcon(u.Def.Id, parent);
             t.name = "outcome-unit-" + u.Id;
             t.style.flexShrink = 0;
             t.pickingMode = PickingMode.Ignore;

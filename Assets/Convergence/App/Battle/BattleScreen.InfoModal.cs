@@ -189,7 +189,7 @@ namespace Convergence.App
             {
                 var art = Ui.El("thumb", body);
                 art.name = "info-portrait";
-                art.style.width = art.style.height = Size.Avatar;
+                art.style.width = art.style.height = Kit.Thumb;
                 art.style.alignSelf = Align.Center;
                 art.style.marginBottom = Space.S16;
                 Ui.PortraitThumb(art, u.Def.Id);

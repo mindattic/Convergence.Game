@@ -14,6 +14,7 @@ namespace Convergence.App
             switch (npc)
             {
                 case CampNpcs.Alchemist: id = "alchemist"; break;
+                case CampNpcs.Blacksmith: id = "tinkerer"; break;
                 case CampNpcs.Enchantress: id = "whitewitch"; break;
                 case CampNpcs.Innkeeper: id = "pandagirl"; break;
                 case CampNpcs.Aetherist: id = "aetherist-00"; break;

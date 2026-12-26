@@ -300,7 +300,7 @@ namespace Convergence.App
             public static readonly Color DimHero = new Color(0.02f, 0.03f, 0.08f);
             public static readonly Color DimFoe = new Color(0.12f, 0.0f, 0.02f);
             public static readonly Color Shove = new Color(1f, 0.6f, 0.4f);
-            public static readonly Color AmpRing = new Color(1f, 0.97f, 0.86f); // GG-T2436: near-white on the dark track, apart from the gold diamond
+            public static readonly Color AmpRing = new Color(1f, 0.97f, 0.86f); // the flash as it is used
             public static readonly Color FoeTurn = new Color(1f, 0.6f, 0.5f);
             public static readonly Color FoeCast = new Color(1f, 0.7f, 0.65f);
             public static readonly Color GoldBurst = new Color(1f, 0.88f, 0.5f);
@@ -346,8 +346,8 @@ namespace Convergence.App
             public static readonly Color RockLight = new Color(0.78f, 0.8f, 0.86f, 0.9f);
             public static readonly Color RockSide = new Color(0.45f, 0.47f, 0.53f);
             public static readonly Color RockDark = new Color(0.16f, 0.17f, 0.2f);
-            public static readonly Color AmpRim = new Color(1f, 0.95f, 0.7f);
-            public static readonly Color AmpFill = new Color(1f, 0.72f, 0.15f, 0.85f);
+            public static readonly Color AmpGlow = new Color(0.45f, 0.5f, 1f); // GG-T3847: the Somnolith gem's light
+            public static readonly Color AmpWisp = new Color(0.72f, 0.66f, 1f);
             public static readonly Color CurseText = new Color(0.75f, 0.35f, 1f, 0.85f);
             public static readonly Color CurseBack = new Color(0.45f, 0.1f, 0.6f, 0.25f);
             public static readonly Color Pit = new Color(0.03f, 0.02f, 0.02f, 0.92f);
@@ -701,7 +701,7 @@ namespace Convergence.App
         // header and dialog buttons, Icon leading a row or tile, IconNav on the bottom nav tabs.
         public const float IconInline = 32, IconButton = 48, IconNav = 72;
         public const float IconS = 40, Chip = 50, IconM = 56, Orb = 60, Icon = 64, IconL = 76, AvatarW = 80, Glyph = 88,
-            Avatar = 96, PartySlot = 180, Thumb = 120, Medallion = 140, Gem = 192, PortraitW = 360, PortraitH = 400,
+            PartySlot = 180, Thumb = 132, Medallion = 140, Gem = 192, PortraitW = 360, PortraitH = 400,
             ArtW = 420, ArtH = 620;
         // GG-T1973: the band of a region's backdrop over its card on Stage select.
         public const float RegionStrip = 96;
@@ -751,10 +751,8 @@ namespace Convergence.App
         /// <summary>Where a row's label starts inside it (the row's 8-px padding): a row's note and a section header line
         /// up with it. No cursor gutter on any platform (GG-T1923, GG-T2763).</summary>
         public static float Indent => Space.S8;
-        /// <summary>A list card's portrait (quests, mercenaries, summons, bounties, caravan, party).</summary>
+        /// <summary>GG-T3843 (owner 2026-12-26: "all thumbnails must be same size in the UI and square"): every thumbnail's side, one tap target.</summary>
         public const float Thumb = Size.Thumb;
-        /// <summary>A compact card's portrait (the Camp party window, the Heroes roster strip).</summary>
-        public const float Avatar = Size.Avatar;
         /// <summary>The most of its column a detail pane takes before it scrolls inside itself (the list above gets the rest).</summary>
         public const float DetailMaxPct = 45f;
     }

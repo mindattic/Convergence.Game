@@ -55,7 +55,7 @@ namespace Convergence.App
                 col.name = "status-bond-" + id;
                 col.style.flexGrow = 1; col.style.flexBasis = 0; col.style.minWidth = 0;
                 col.style.alignItems = Align.Center;
-                Ui.Thumb(id, col, Kit.Avatar);
+                Ui.Thumb(id, col);
                 var name = Ui.Marquee(Ui.Caption(HeroNames.Short(c, s, id), col), grow: false);
                 name.style.unityTextAlign = TextAnchor.MiddleCenter;
                 Ui.Caption(UiText.Get("bonds/tier", ("n", Bonds.Tier(value))), col, Bonds.Tier(value) > 0 ? "gold" : "dim");

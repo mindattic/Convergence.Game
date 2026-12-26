@@ -229,7 +229,7 @@ namespace Convergence.App
             pool.contentContainer.style.justifyContent = Justify.Center;
             stage.Add(pool);
             foreach (var id in Gacha.Pool(C, S, b))
-                Ui.Margin(Ui.Thumb(id, pool.contentContainer, Kit.Thumb, thumbOnly: true), Space.S8, Space.S8, Space.S8, Space.S8);
+                Ui.Margin(Ui.Thumb(id, pool.contentContainer, thumbOnly: true), Space.S8, Space.S8, Space.S8, Space.S8);
             return stage;
         }
 

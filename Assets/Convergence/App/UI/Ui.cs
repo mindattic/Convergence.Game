@@ -639,15 +639,15 @@ namespace Convergence.App
             return row;
         }
 
-        /// <summary>A list card (kit role): portrait (<paramref name="thumb"/> wide, <see cref="Kit.Thumb"/> by default; none for
+        /// <summary>A list card (kit role): its thumbnail (<see cref="Thumb"/>; none for
         /// a null <paramref name="classId"/>), then a column with the card's name (none for a null <paramref name="name"/>).
         /// Returns the card; <paramref name="col"/> takes its other lines. <paramref name="cls"/> adds classes to the card.</summary>
         public static VisualElement Card(VisualElement parent, string classId, string name, out VisualElement col, string cardName = null,
-            float thumb = Kit.Thumb, string cls = null)
+            string cls = null)
         {
             var card = El(cls == null ? "card kit-card" : "card kit-card " + cls, parent);
             if (cardName != null) card.name = cardName;
-            if (classId != null) Thumb(classId, card, thumb);
+            if (classId != null) Thumb(classId, card);
             col = ShrinkCol(card);
             if (name != null) Name(name, col);
             return card;
@@ -836,24 +836,29 @@ namespace Convergence.App
             fill.EnableInClassList("gauge-fill--low", frac <= GaugeLow);
         }
 
-        /// <summary>A framed card thumbnail: the class's baked thumbnail (<see cref="PortraitThumb"/>). Above
-        /// <see cref="ThumbMaxSize"/> it draws the full portrait through its Thumbnail window instead (the summon reveal).
+        /// <summary>A framed card thumbnail: the class's baked thumbnail (<see cref="PortraitThumb"/>), always
+        /// <see cref="Kit.Thumb"/> square (GG-T3843). A larger picture (the Status portrait, the summon reveal) is not a thumbnail:
+        /// it fills its own box through <see cref="PortraitThumb"/>.
         /// Tint the art (e.g. the bestiary's unseen silhouette) on <c>t.Q(ThumbArt)</c>, not on the frame.
         /// <paramref name="thumbOnly"/> (GG-T1210): a grid of 100+ cards (hub, bestiary) draws baked thumbs only, never a
         /// full portrait, even for a class with no baked thumb (that card then shows empty).</summary>
-        public static VisualElement Thumb(string classId, VisualElement parent, float size = Kit.Thumb, bool thumbOnly = false)
+        public static VisualElement Thumb(string classId, VisualElement parent, bool thumbOnly = false)
         {
             var t = El("thumb", parent);
-            t.style.width = size;
-            t.style.height = size;
-            PortraitThumb(t, classId, thumbOnly || size <= ThumbMaxSize, thumbOnly);
+            t.style.width = t.style.height = Kit.Thumb;
+            PortraitThumb(t, classId, thumbOnly: thumbOnly);
             return t;
         }
 
-        /// <summary>GG-T720: the largest draw (design px) that uses the baked thumbnail; bigger ones use the portrait.
-        /// GG-T1210: a thumb bakes at 320 px with <see cref="ThumbMargin"/> on every side, so its visible window is
-        /// ~267 px, still above 256.</summary>
-        public const float ThumbMaxSize = 200f;
+        /// <summary>GG-T3843: a face used as an icon inside one line of battle text or on the timeline, where a thumbnail would push the
+        /// line apart: always <see cref="Size.IconM"/> square.</summary>
+        public static VisualElement FaceIcon(string classId, VisualElement parent)
+        {
+            var t = Thumb(classId, parent);
+            t.AddToClassList("thumb--icon");
+            t.style.width = t.style.height = Size.IconM;
+            return t;
+        }
 
         /// <summary>GG-T1210: the baked thumb's extra margin on every side, as a fraction of the visible (owner-framed)
         /// side. tools/make_thumbs.py (MARGIN) bakes a square of side ×(1 + 2·ThumbMargin) around the framing's centre,
@@ -867,7 +872,7 @@ namespace Convergence.App
         /// <summary>
         /// Fills a square host with the actor's thumbnail (BIBLE §12.1.1, GG-T713/GG-T720): its baked 256 px
         /// thumbnail (<see cref="Art.Thumb(string)"/>, the class's Thumbnail crop already in it) drawn whole. With no
-        /// baked thumb, or <paramref name="useThumb"/> false (a draw too large for 256 px), it falls back to the full
+        /// baked thumb, or <paramref name="useThumb"/> false (a large picture), it falls back to the full
         /// portrait zoomed and offset by its <see cref="Thumbnail"/> (GG-T221). The host clips (overflow hidden);
         /// inside it an inset-0 clip box holds the art child, sized and placed in percent of that box (width =
         /// Zoom×100%, height = Zoom×aspect×100%, left = 50% − X·width, top = 50% − Y·height), so the framing is
@@ -935,6 +940,7 @@ namespace Convergence.App
                 art.style.left = art.style.top = Space.S0;
                 art.style.width = art.style.height = Length.Percent(100);
                 art.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+                art.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Top); // GG-T3843
                 ThumbWobble.Untrack(art);
                 return art;
             }

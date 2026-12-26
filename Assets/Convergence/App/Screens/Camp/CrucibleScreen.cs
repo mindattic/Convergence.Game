@@ -65,9 +65,9 @@ namespace Convergence.App
                 if (h == null) continue;
                 var cell = Ui.El("col", faces);
                 cell.style.alignItems = Align.Center;
-                cell.style.flexGrow = 1; cell.style.flexShrink = 0; cell.style.flexBasis = Kit.Avatar;
+                cell.style.flexGrow = 1; cell.style.flexShrink = 0; cell.style.flexBasis = Kit.Thumb;
                 Ui.Margin(cell, left: Space.TargetHalfGap, right: Space.TargetHalfGap);
-                Ui.Thumb(id, cell, Kit.Avatar).style.marginRight = Space.S0;
+                Ui.Thumb(id, cell).style.marginRight = Space.S0;
                 Ui.Caption(UiText.Get("hud/level", ("level", Progression.Level(h))), cell);
             }
             RowIcon.IconButton(UiText.Get("crucible/change-team"), RowKind.Hero, () => App.Router.Push(new PartyScreen()), "btn--small", Ui.Actions(team)).name = "crucible-team-change"; // GG-T750

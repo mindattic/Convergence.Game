@@ -130,7 +130,7 @@ namespace Convergence.App
                 b.style.alignItems = Align.Center;
                 b.style.flexGrow = 1; b.style.flexShrink = 1; b.style.flexBasis = Length.Percent(22); b.style.minWidth = Size.Target;
                 Ui.Pad(b, Space.S8, Space.S8, Space.S8, Space.S8);
-                Ui.Thumb(id, b, Size.Avatar).pickingMode = PickingMode.Ignore;
+                Ui.Thumb(id, b).pickingMode = PickingMode.Ignore;
                 HeroNameUi.Fit(Ui.Caption(name, b), s.Hero(id)).pickingMode = PickingMode.Ignore;
                 return b;
             }, (r, name) => DrawTeachCard(box, tome, r.Ok ? name : null));

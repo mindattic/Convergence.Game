@@ -79,15 +79,15 @@ namespace Convergence.App
             if (c.Kind == CosmeticKind.Frame)
             {
                 string lead = S?.Party?.FirstOrDefault();
-                var thumb = lead != null ? Ui.Thumb(lead, parent, Kit.Avatar) : Ui.El("thumb", parent);
-                thumb.style.width = thumb.style.height = Kit.Avatar;
+                var thumb = lead != null ? Ui.Thumb(lead, parent) : Ui.El("thumb", parent);
+                thumb.style.width = thumb.style.height = Kit.Thumb;
                 CosmeticLooks.DressFrame(thumb, c);
                 return thumb;
             }
             var theme = c.Kind == CosmeticKind.Theme ? WindowThemes.Tuned(c.Theme)
                 : new WindowThemeDef { Name = c.Id, Gradient = c.Gradient, Texture = c.Texture };
             var tile = Ui.El("thumb", parent);
-            tile.style.width = tile.style.height = Kit.Avatar;
+            tile.style.width = tile.style.height = Kit.Thumb;
             tile.style.backgroundImage = new StyleBackground(WindowThemes.Swatch(theme));
             WindowThemes.DressWith(tile, theme);
             return tile;
