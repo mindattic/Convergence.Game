@@ -70,6 +70,10 @@ namespace Convergence.App
                                                          && e.resolvedStyle.display != DisplayStyle.None && e.worldBound.height > 0).First();
         }
 
+        /// <summary>GG-T3838: the shop's cart holds something it can pay for (Buy is live). The + redraws its page, so the coach can
+        /// miss the tap's release; without this the mark stayed until the cart was full and most of the gold was in it.</summary>
+        public static bool CartReady() => Find("shop-commit") is VisualElement buy && buy.enabledInHierarchy;
+
         private static string Verb(string station) =>
             UiText.Get("camp/verb/" + (station == "alchemist" ? "brew" : station == "enchantress" ? "enchant" : station == Training.TipStation ? "learn" : "craft"));
 
@@ -108,7 +112,9 @@ namespace Convergence.App
             string verb = Verb(tip.Station);
             if (tip.Station == "shop")
             {
-                steps.Add(Tap(tip.Target, UiText.Get("camp-coach/cart-potion")));
+                var plus = Tap(tip.Target, UiText.Get("camp-coach/cart-potion"));
+                plus.Also = CartReady;
+                steps.Add(plus);
                 steps.Add(Tap("shop-commit", UiText.Get("camp-coach/tap-buy")));
             }
             else if (tip.Target.StartsWith(CampTips.RecipeRowPrefix) || tip.Target.StartsWith(ArmorEnchanting.EnchantRowPrefix))

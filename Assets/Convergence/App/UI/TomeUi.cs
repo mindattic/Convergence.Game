@@ -16,9 +16,10 @@ namespace Convergence.App
     {
         private static GameApp App => GameApp.I;
 
-        /// <summary>"[Reactive] Counter Attack: When [attacked directly]: …" — the kind, the name and the trigger sentence.</summary>
+        /// <summary>"[Reactive] Counter Attack: When [attacked directly]: …" — the kind, the name and the trigger sentence. A spell or
+        /// skill has no kind label (GG-T3838), so it starts at its name.</summary>
         public static string Sentence(ContentDb c, AbilityDef a) =>
-            a == null ? "" : $"[{TriggerText.KindLabel(c, a)}] {a.Name}: {TriggerText.Describe(c, a)}";
+            a == null ? "" : $"{(TriggerText.KindLabel(c, a) is string kind ? $"[{kind}] " : "")}{a.Name}: {TriggerText.Describe(c, a)}";
 
         /// <summary>The taught passive's sentence alone (no buttons), for a reward that isn't in the bag yet.</summary>
         public static void Preview(VisualElement parent, ItemDef tome)

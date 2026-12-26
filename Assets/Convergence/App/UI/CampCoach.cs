@@ -341,6 +341,7 @@ namespace Convergence.App
                 new CoachStep { Caption = UiText.Get("camp-coach/tap-buy"), Element = () => GameApp.I.Router.Current is MerchantPage ? CampTipOverlay.Find("vendor-" + VendorMenu.Buy) : null,
                     Done = OnBuy },
                 new CoachStep { Caption = UiText.Get("camp-coach/cart-potion"), Element = () => OnBuy() ? CampTipOverlay.Find("cart-plus-" + PotionId) : null,
+                    Also = CampTipOverlay.CartReady,
                     Valid = () => potion != null && s.Gold >= potion.BaseCost && Shop.MaxBuy(s, potion) > 0 },
                 new CoachStep { Caption = UiText.Get("camp-coach/tap-buy"), Element = () => OnBuy() ? CampTipOverlay.Find("shop-commit") : null,
                     Enter = () => before = s.Count(PotionId), Done = () => s.Count(PotionId) > before },

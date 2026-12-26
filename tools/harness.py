@@ -99,7 +99,8 @@ import devices
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # GG-T2269: the player is Convergence.exe; a dev build made before the rename is still GridGame.exe until rebuilt.
 EXE_NAMES = ("Convergence.exe", "GridGame.exe")
-EXE = next((p for p in (os.path.join(ROOT, "Build", "Windows", n) for n in EXE_NAMES) if os.path.exists(p)),
+# GG-T3837: CONVERGENCE_EXE runs a build made elsewhere (-buildOutput) while a player still holds Build/Windows.
+EXE = os.environ.get("CONVERGENCE_EXE") or next((p for p in (os.path.join(ROOT, "Build", "Windows", n) for n in EXE_NAMES) if os.path.exists(p)),
            os.path.join(ROOT, "Build", "Windows", EXE_NAMES[0]))
 
 
@@ -2435,6 +2436,8 @@ def prologue(run="prologue", device=devices.DEFAULT, capture=True, timeout=3600)
                 if _tap_failed(call("click", name="continue")) and _tap_failed(call("clicktext", text="Next")):
                     call("clicktext", text="Continue")
                 time.sleep(1.2)
+            elif scr in ("shop", "merchant") and _onboarding_step(run) in ("Done", 3):  # GG-T3838: the Merchant's lesson ends in his shop
+                call("goto", screen="hub"); time.sleep(1.0)
             else:
                 time.sleep(1.0)
         else:
