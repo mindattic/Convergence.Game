@@ -376,7 +376,7 @@
   {
     "Id": "lanternroad-01",
     "FoeHp": 1.35,
-    "FoeStrike": 1.16,
+    "FoeStrike": 1.08,
     "Name": "The Lantern Road I",
     "Theme": "lanternroad",
     "Background": null,
@@ -522,8 +522,8 @@
   },
   {
     "Id": "lanternroad-02",
-    "FoeHp": 1.35,
-    "FoeStrike": 1.7,
+    "FoeHp": 1.2,
+    "FoeStrike": 1.15,
     "Name": "The Lantern Road II",
     "Theme": "lanternroad",
     "Background": null,
@@ -680,7 +680,7 @@
   {
     "Id": "lanternroad-03",
     "FoeHp": 0.6,
-    "FoeStrike": 1.46,
+    "FoeStrike": 1.7,
     "Name": "The Lantern Road VIII",
     "Theme": "lanternroad",
     "Background": null,
@@ -1638,7 +1638,7 @@
   {
     "Id": "swamp-03",
     "FoeHp": 0.6,
-    "FoeStrike": 1.38,
+    "FoeStrike": 1.6,
     "Name": "The Arkgrave V",
     "Theme": "swamp",
     "Background": null,
@@ -1807,8 +1807,8 @@
   },
   {
     "Id": "cave-01",
-    "FoeHp": 1.8,
-    "FoeStrike": 4,
+    "FoeHp": 1.6,
+    "FoeStrike": 2.9,
     "Name": "The Hoarfrost I",
     "Theme": "cave",
     "Background": null,
@@ -1971,7 +1971,7 @@
   {
     "Id": "cave-02",
     "FoeHp": 1.8,
-    "FoeStrike": 4,
+    "FoeStrike": 3.2,
     "Rules": [
       "icetrail"
     ],
@@ -2138,8 +2138,8 @@
   },
   {
     "Id": "cave-03",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.18,
+    "FoeHp": 1.7,
+    "FoeStrike": 2.4,
     "Rules": [
       "crackingfloor"
     ],
@@ -2304,7 +2304,7 @@
   {
     "Id": "still-01",
     "FoeHp": 1.38,
-    "FoeStrike": 3.42,
+    "FoeStrike": 2.7,
     "Name": "The Hoarfrost IV",
     "Theme": "cave",
     "Background": "still",
@@ -2646,7 +2646,7 @@
   {
     "Id": "still-03",
     "FoeHp": 1.8,
-    "FoeStrike": 4.47,
+    "FoeStrike": 4.1,
     "Rules": [
       "landmines"
     ],
@@ -2823,7 +2823,7 @@
   {
     "Id": "cityruins-01",
     "FoeHp": 1.8,
-    "FoeStrike": 4,
+    "FoeStrike": 4.3,
     "Name": "Halcyon I",
     "Theme": "cityruins",
     "Background": null,
@@ -3670,7 +3670,7 @@
   {
     "Id": "cathedral-03",
     "FoeHp": 1.8,
-    "FoeStrike": 2.76,
+    "FoeStrike": 2.9,
     "Name": "Halcyon X",
     "Theme": "cityruins",
     "Background": "cathedral",
@@ -4828,8 +4828,8 @@
   },
   {
     "Id": "desert-04",
-    "FoeHp": 1.59,
-    "FoeStrike": 4,
+    "FoeHp": 1.8,
+    "FoeStrike": 4.8,
     "Rules": [
       "shardfall-strikes"
     ],
@@ -4972,7 +4972,7 @@
   },
   {
     "Id": "desert-05",
-    "FoeHp": 1.18,
+    "FoeHp": 1.4,
     "FoeStrike": 4.5,
     "Rules": [
       "shardfall-strikes"
@@ -5250,7 +5250,7 @@
   {
     "Id": "swamp-05",
     "FoeHp": 0.6,
-    "FoeStrike": 4.5,
+    "FoeStrike": 4.3,
     "Rules": [
       "rising-tide"
     ],
@@ -5683,7 +5683,7 @@
   {
     "Id": "cityruins-04",
     "FoeHp": 1.8,
-    "FoeStrike": 2.87,
+    "FoeStrike": 3.3,
     "Rules": [
       "crackingfloor"
     ],
@@ -5977,7 +5977,7 @@
   {
     "Id": "morrowsshadow-01",
     "FoeHp": 1.8,
-    "FoeStrike": 3.43,
+    "FoeStrike": 3.8,
     "Name": "The Ashfells I",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -6128,7 +6128,7 @@
   {
     "Id": "morrowsshadow-02",
     "FoeHp": 1.8,
-    "FoeStrike": 3.38,
+    "FoeStrike": 3.9,
     "Name": "The Ashfells II",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -7297,8 +7297,6 @@
   },
   {
     "Id": "greenvalley-10",
-    "FoeHp": 1,
-    "FoeStrike": 0.87,
     "Name": "The Tithe Moors X",
     "Theme": "greenvalley",
     "Background": null,
@@ -7446,7 +7444,7 @@
   {
     "Id": "bloom-04",
     "FoeHp": 1,
-    "FoeStrike": 0.8,
+    "FoeStrike": 0.65,
     "Name": "The Reddenwood III",
     "Theme": "bloom",
     "Background": null,
@@ -8289,7 +8287,7 @@
   {
     "Id": "lanternroad-04",
     "FoeHp": 0.91,
-    "FoeStrike": 1.21,
+    "FoeStrike": 1,
     "Name": "The Lantern Road III",
     "Theme": "lanternroad",
     "Background": null,
@@ -9225,7 +9223,7 @@
   {
     "Id": "lanternroad-10",
     "FoeHp": 0.92,
-    "FoeStrike": 1.84,
+    "FoeStrike": 1.95,
     "Name": "The Lantern Road X",
     "Theme": "lanternroad",
     "Background": null,
@@ -10821,8 +10819,8 @@
   },
   {
     "Id": "desert-10",
-    "FoeHp": 0.95,
-    "FoeStrike": 4,
+    "FoeHp": 1.05,
+    "FoeStrike": 4.5,
     "Name": "The Ember Reach IX",
     "Theme": "desert",
     "Background": null,
