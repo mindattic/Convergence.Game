@@ -2,7 +2,7 @@ dialogue morrowsshadow_party_talk
 title: Under the smoke
 trigger: ThemeStart morrowsshadow
 speaker enchantress - name=Enchantress portrait=whitewitch
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node a enchantress
   It fills the whole sky. You can count the crystals. And the Moon's still beside it, small and steady. Did you know it would look like this?

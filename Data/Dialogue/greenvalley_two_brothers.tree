@@ -1,0 +1,30 @@
+dialogue greenvalley_two_brothers
+title: A wall through the kitchen
+trigger: StageCleared greenvalley-07
+speaker brother - name=Aldous portrait=soldier-00
+speaker merchant - name='Lantern Merchant'
+speaker commander $commander
+
+node a brother
+  Toll. You've crossed from my brother's land into mine. You crossed at the butter dish.
+  -> b
+
+node b merchant
+  Friend, this is one farmhouse. There's a wall down the middle of the table.
+  -> c
+
+node c brother
+  Mother died and never said which of us got the hold. So we built it fair. He has the stove. I have the door.
+  * Who gets the roof? -> roof
+  * What do you eat? -> eat
+
+node roof brother
+  Neither of us. It leaks on both sides. That's the one thing we've agreed on in six years.
+  -> end
+
+node eat brother
+  Cold food. He eats hot food, but he climbs out of a window to fetch it.
+  -> end
+
+node end merchant
+  Pay the man a copper, partner. Then pay his brother one through the hatch. They'll both be up all night wondering what the other one got.

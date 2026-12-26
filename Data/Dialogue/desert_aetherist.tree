@@ -1,7 +1,7 @@
 dialogue desert_aetherist
 title: The dust-sifter
 trigger: StageCleared desert-02
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 speaker alchemist - name=Alchemist portrait=alchemist
 
 node hail aetherist

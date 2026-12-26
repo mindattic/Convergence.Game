@@ -1,7 +1,7 @@
 dialogue bloom_milestones
 title: Older stones
 trigger: StageCleared bloom-04
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 speaker commander $commander
 
 node a merchant

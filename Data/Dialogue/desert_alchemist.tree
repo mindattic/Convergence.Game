@@ -2,7 +2,7 @@ dialogue desert_alchemist
 title: A splice-cutter
 trigger: StageCleared greenvalley-02
 speaker alchemist - name=Alchemist portrait=alchemist
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 speaker smith - name=Blacksmith portrait=tinkerer
 
 node hail merchant

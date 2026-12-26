@@ -1,0 +1,34 @@
+dialogue cave_queue
+title: The front of the queue
+trigger: StageCleared cave-06
+speaker waiter - name=Edda portrait=cleric-female-00
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker commander $commander
+
+node a waiter
+  Excuse me. Is this still the queue? I had a place. The dome's dark, and nobody's calling numbers.
+  -> b
+
+node b alchemist
+  The Still is shut. We shut it. Sit down. Give me your wrist.
+  -> c
+
+node c waiter
+  I was nearly at the front. You bring them your colour, and they let you sleep. I've been so tired. What do I do with the number?
+  -> d
+
+node d alchemist
+  Her light's thin. It isn't gone. It's coming back, a little. You can see it from here if you squint.
+  * What's your favourite colour? -> colour
+  * There's soup on the wagon. -> soup
+
+node colour waiter
+  It was... wait. Don't tell me. It was yellow. I had a yellow door.
+  -> end
+
+node soup waiter
+  Soup. Is there a queue?
+  -> end
+
+node end alchemist
+  Nine hundred like her walked out of there this morning. Put that in the tally, next to the engines.

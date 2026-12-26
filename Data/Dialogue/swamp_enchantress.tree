@@ -2,7 +2,7 @@ dialogue swamp_enchantress
 title: A voice in the fog
 trigger: StageCleared swamp-01
 speaker enchantress - name=Enchantress portrait=whitewitch
-speaker merchant - name="Lantern Merchant" portrait=courier
+speaker merchant - name="Lantern Merchant"
 
 node hail enchantress
   Stop. You're walking straight into a hag's song. And you, merchant, what are you weighing me for? I pay in Halcyon coin. Ask my refiner, he's had years of it.

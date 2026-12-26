@@ -1,0 +1,33 @@
+dialogue swamp_galley
+title: Supper for four hundred
+trigger: StageCleared swamp-09
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker commander $commander
+
+node a innkeeper
+  I found the galley! It's a whole kitchen, on its side. There's writing on the wall, and I need to know if it's a recipe.
+  -> b
+
+node b enchantress
+  It's a seating plan. Supper for four hundred, first night out. Children at the long table, near the stoves.
+  -> c
+
+node c innkeeper
+  The bowls are all still stacked.
+  -> d
+
+node d enchantress
+  Yes.
+  -> e
+
+node e innkeeper
+  They never even got to sit down.
+  * Take the bowls. Use them. -> bowls
+  * Leave the kitchen as it is. -> leave
+
+node bowls innkeeper
+  All of them? All right. Tonight everyone eats out of two. That's how we'll start catching up.
+
+node leave innkeeper
+  All right. But I'm setting the long table first. It won't take me long.

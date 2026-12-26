@@ -3,7 +3,7 @@ title: The tally
 trigger: Talk npc:merchant
 when: NpcJoined blacksmith
 once
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node open merchant
   I keep a tally. Engines woken, days left, who paid. Want a look?

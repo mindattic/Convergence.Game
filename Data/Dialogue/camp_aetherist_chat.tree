@@ -1,7 +1,7 @@
 dialogue camp_aetherist_chat
 title: Chat with the manasmith
 trigger: Talk npc:aetherist
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 
 node greet aetherist
   Back again. Mind the trays. What are you after?

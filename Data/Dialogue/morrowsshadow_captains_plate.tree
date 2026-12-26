@@ -1,0 +1,34 @@
+dialogue morrowsshadow_captains_plate
+title: A promise, second-hand
+trigger: StageCleared morrowsshadow-01
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker merchant - name='Lantern Merchant'
+speaker commander $commander
+
+node a smith
+  Stop the wagon. That stall. That's my plate.
+  -> b
+
+node b merchant
+  It's a breastplate, big fella. There's one on every stall from here to the snow.
+  -> c
+
+node c smith
+  That's the Captain's. I'd know the seam. I put it in crooked, the day he took my brother's tithe. He never noticed. I never told anyone.
+  -> d
+
+node d merchant
+  So he's gone, then. Properly this time. And somebody's selling him by the pound.
+  * Do you want to keep it? -> keep
+  * We can melt it. -> melt
+
+node keep smith
+  No. A plate's a promise. I made that one to a bad man, and I kept it badly. I'd like to make something else.
+  -> end
+
+node melt smith
+  Aye. Good steel. It wasn't the steel's fault.
+  -> end
+
+node end merchant
+  Then it's bought. Don't look at me like that. The wagon needs a stew pot.

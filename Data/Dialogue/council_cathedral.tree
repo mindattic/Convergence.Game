@@ -1,10 +1,10 @@
 dialogue council_cathedral
 title: Still here
 trigger: StageCleared cathedral-03
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 speaker smith - name=Blacksmith portrait=tinkerer
 speaker alchemist - name=Alchemist portrait=alchemist
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 speaker enchantress - name=Enchantress portrait=whitewitch
 speaker innkeeper - name=Innkeeper portrait=pandagirl
 

@@ -1,8 +1,8 @@
 dialogue council_desert
 title: Under the glass
 trigger: StageCleared desert-03
-speaker merchant - name='Lantern Merchant' portrait=courier
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker merchant - name='Lantern Merchant'
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 speaker smith - name=Blacksmith portrait=tinkerer
 speaker alchemist - name=Alchemist portrait=alchemist
 speaker innkeeper - name=Innkeeper portrait=pandagirl

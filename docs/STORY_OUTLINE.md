@@ -245,6 +245,32 @@ by role.
   come, never what it is or what follows (GG-T2721). Credits.
 - **The Commander:** has broken what their people built, kept the crew, and kept the plan to the end.
 
+### 3.1 The road's people (GG-T3831)
+A region's spine is five or six beats, and between them the road used to say nothing for up to nine battles. Seventeen
+short scenes fill the gaps so that something happens about every third battle. Each plays once, after the stage's first
+victory, in 60 to 120 words. **They are about the people who live there, not the plan:** a trade, a quarrel, a supper.
+Some let a hint of the engine ahead show through ordinary life; none explains it, and nothing in them is required.
+
+| Stage | Scene | What it is about |
+|---|---|---|
+| `greenvalley-07` | `greenvalley_two_brothers` | two brothers, one farmhouse, a wall down the kitchen table |
+| `bloom-06` | `bloom_warm_ground` | a woodcutter's warm patch of ground (the engine under the bridge) |
+| `bloom-08` | `bloom_muster_roll` | the Templars' muster roll: the same hand for three hundred years |
+| `lanternroad-05` | `lanternroad_first_duel` | a sword-school student's first hour on the toll |
+| `lanternroad-07` | `lanternroad_oil_seller` | thirty years of oil for lamps that burn without it |
+| `swamp-07` | `swamp_tide_pole` | a child's tide pole, and the water rising faster (the Drowner) |
+| `swamp-09` | `swamp_galley` | an Ark's galley laid for four hundred who never sat down |
+| `desert-07` | `desert_red_bread` | red bread before business; the Blacksmith is fine |
+| `desert-10` | `desert_quiet_raiders` | a rider who must vote on raiding a west she has never seen |
+| `morrowsshadow-01` | `morrowsshadow_captains_plate` | the Blacksmith finds the Captain's plate on a stall: his arc closes |
+| `morrowsshadow-04` | `morrowsshadow_air_bill` | a miner billed for air meets the Aurasmith who kept the books |
+| `morrowsshadow-06` | `morrowsshadow_heretic_supper` | what the Infernalists' heresy was before it went wrong |
+| `morrowsshadow-08` | `morrowsshadow_debt_book` | the Merchant buys forty families' debts, and a fire needs lighting |
+| `cave-02` | `cave_counting_song` | a herder counts nine hundred; the Innkeeper counts boots |
+| `cave-06` | `cave_queue` | a woman from the Still's queue, her colour coming back |
+| `cityruins-01` | `cityruins_rain_tab` | a noodle seller whose family has kept the Commander's tab |
+| `cityruins-07` | `cityruins_lamplighters` | street lamps that dim whenever the organ plays |
+
 ## 4. The crawl plan
 
 | Crawl | Count | Key | Where it falls |

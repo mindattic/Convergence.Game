@@ -1,0 +1,34 @@
+dialogue bloom_muster_roll
+title: The same hand
+trigger: StageCleared bloom-08
+speaker pell - name=Pell portrait=sage-male-00
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker commander $commander
+
+node a pell
+  I followed your wheel ruts. I had to show someone. It's the Templars' muster roll. They sign it every spring, one line each.
+  -> b
+
+node b alchemist
+  Three hundred springs. And the same twelve names.
+  -> c
+
+node c pell
+  I thought they were passing the names down, father to son. Then I looked at the handwriting. It's the same handwriting. It only gets slower.
+  -> d
+
+node d alchemist
+  Here's last year. That isn't ink. It's sap.
+  * They never left their post. -> post
+  * Who signs first? -> first
+
+node post pell
+  No. I don't think they can.
+  -> end
+
+node first pell
+  Their captain. This spring he didn't sign at all. Something pushed a root through the page where his name goes.
+  -> end
+
+node end alchemist
+  Keep the book, scholar. Somebody should remember they could write.

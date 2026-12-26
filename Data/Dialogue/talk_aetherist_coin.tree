@@ -2,7 +2,7 @@ dialogue talk_aetherist_coin
 title: Halcyon coin
 trigger: Talk npc:aetherist
 once
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 
 node open aetherist
   Look at this. Halcyon coin. Paid for my best shards, year after year. Not a scratch on it.

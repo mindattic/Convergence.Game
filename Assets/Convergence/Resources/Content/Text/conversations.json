@@ -68,6 +68,78 @@
         ]
       }
     },
+    "dialogue:bloom_muster_roll": {
+      "key": "dialogue:bloom_muster_roll",
+      "id": "conversation-bloom-muster-roll",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:77348af48461e4ab35db7cc6d62a86acfa17346de9ed3e0f1e3acf7d0ea70c4b",
+      "about": [
+        "character-alchemist",
+        "place-bloom-08"
+      ],
+      "speakers": [
+        "$pell",
+        "character-alchemist"
+      ],
+      "payload": {
+        "title": "The same hand",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$pell",
+            "line": "I followed your wheel ruts. I had to show someone. It's the Templars' muster roll. They sign it every spring, one line each.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-alchemist",
+            "line": "Three hundred springs. And the same twelve names.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$pell",
+            "line": "I thought they were passing the names down, father to son. Then I looked at the handwriting. It's the same handwriting. It only gets slower.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-alchemist",
+            "line": "Here's last year. That isn't ink. It's sap.",
+            "choices": [
+              {
+                "text": "They never left their post.",
+                "next": "post"
+              },
+              {
+                "text": "Who signs first?",
+                "next": "first"
+              }
+            ]
+          },
+          {
+            "id": "post",
+            "speaker": "$pell",
+            "line": "No. I don't think they can.",
+            "next": "end"
+          },
+          {
+            "id": "first",
+            "speaker": "$pell",
+            "line": "Their captain. This spring he didn't sign at all. Something pushed a root through the page where his name goes.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "speaker": "character-alchemist",
+            "line": "Keep the book, scholar. Somebody should remember they could write."
+          }
+        ]
+      }
+    },
     "dialogue:bloom_party_talk": {
       "key": "dialogue:bloom_party_talk",
       "id": "conversation-bloom-party-talk",
@@ -96,6 +168,72 @@
             "id": "b",
             "speaker": "character-alchemist",
             "line": "Moss, blossom, beasts come back changed. The Wild live in it and nobody tithes them. And look at you. Out here nobody paid for you to breathe."
+          }
+        ]
+      }
+    },
+    "dialogue:bloom_warm_ground": {
+      "key": "dialogue:bloom_warm_ground",
+      "id": "conversation-bloom-warm-ground",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13def5747a0b3d50c88b07f575d290304115c7caf4a31ade753aaa917310b0f4",
+      "about": [
+        "character-innkeeper",
+        "place-bloom-06"
+      ],
+      "speakers": [
+        "$cutter",
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "Where the snow won't sit",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$cutter",
+            "line": "You're the ones with the wagon? Leave your boots off here a minute. Go on. Everyone does it once.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-innkeeper",
+            "line": "Oh! It's warm. It's warm like a loaf.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$cutter",
+            "line": "All winter long. My gran had eleven babies on this patch and never lit a fire for one of them. It gets warmer the nearer you walk to the old bridge. The Templars built their house up there and stopped letting us in.",
+            "choices": [
+              {
+                "text": "How long ago?",
+                "next": "long"
+              },
+              {
+                "text": "What do they say is under it?",
+                "next": "under"
+              }
+            ]
+          },
+          {
+            "id": "long",
+            "speaker": "$cutter",
+            "line": "Before Gran. Same Templars, though. That's the part we don't tell the children.",
+            "next": "end"
+          },
+          {
+            "id": "under",
+            "speaker": "$cutter",
+            "line": "They don't say much of anything now. You'll hear why. It creaks.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "speaker": "character-innkeeper",
+            "line": "Boots on, everybody. I'd like to be past that bridge while my feet are still happy."
           }
         ]
       }
@@ -1291,6 +1429,84 @@
         ]
       }
     },
+    "dialogue:cave_counting_song": {
+      "key": "dialogue:cave_counting_song",
+      "id": "conversation-cave-counting-song",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:37174c0b433f45c7660fb6d6f3bc35b1e67154d80e7f88fe9011e86e92c81d5e",
+      "about": [
+        "character-innkeeper",
+        "place-cave-02"
+      ],
+      "speakers": [
+        "$herder",
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "The counting song",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$herder",
+            "line": "Hush. I'm counting. Yan, tan, tether. If I lose my place, I start again, and there are nine hundred.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-innkeeper",
+            "line": "Do you count them every night?",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$herder",
+            "line": "Every night. It's how they know they're ours. A beast nobody counts walks off into the white. People, too.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-innkeeper",
+            "line": "I do that. When everyone's in the wagon, I count the boots.",
+            "next": "e"
+          },
+          {
+            "id": "e",
+            "speaker": "$herder",
+            "line": "Then you're a herder. How many tonight?",
+            "choices": [
+              {
+                "text": "All of them.",
+                "next": "all"
+              },
+              {
+                "text": "Count me twice.",
+                "next": "twice"
+              }
+            ]
+          },
+          {
+            "id": "all",
+            "speaker": "character-innkeeper",
+            "line": "All of them. I like it when it's all of them.",
+            "next": "end"
+          },
+          {
+            "id": "twice",
+            "speaker": "character-innkeeper",
+            "line": "I always do. You're the one who wanders.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "speaker": "$herder",
+            "line": "Good. Now be quiet, or you can help me start from yan."
+          }
+        ]
+      }
+    },
     "dialogue:cave_party_talk": {
       "key": "dialogue:cave_party_talk",
       "id": "conversation-cave-party-talk",
@@ -1363,6 +1579,78 @@
             "id": "end",
             "speaker": "character-aetherist",
             "line": "So would I. I'll weigh what I can."
+          }
+        ]
+      }
+    },
+    "dialogue:cave_queue": {
+      "key": "dialogue:cave_queue",
+      "id": "conversation-cave-queue",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5aa6c80f406eb8f1cc690224159f23b31e3e6ceb0a3a696a66dc06b7cfa4e702",
+      "about": [
+        "character-alchemist",
+        "place-cave-06"
+      ],
+      "speakers": [
+        "$waiter",
+        "character-alchemist"
+      ],
+      "payload": {
+        "title": "The front of the queue",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$waiter",
+            "line": "Excuse me. Is this still the queue? I had a place. The dome's dark, and nobody's calling numbers.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-alchemist",
+            "line": "The Still is shut. We shut it. Sit down. Give me your wrist.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$waiter",
+            "line": "I was nearly at the front. You bring them your colour, and they let you sleep. I've been so tired. What do I do with the number?",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-alchemist",
+            "line": "Her light's thin. It isn't gone. It's coming back, a little. You can see it from here if you squint.",
+            "choices": [
+              {
+                "text": "What's your favourite colour?",
+                "next": "colour"
+              },
+              {
+                "text": "There's soup on the wagon.",
+                "next": "soup"
+              }
+            ]
+          },
+          {
+            "id": "colour",
+            "speaker": "$waiter",
+            "line": "It was... wait. Don't tell me. It was yellow. I had a yellow door.",
+            "next": "end"
+          },
+          {
+            "id": "soup",
+            "speaker": "$waiter",
+            "line": "Soup. Is there a queue?",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "speaker": "character-alchemist",
+            "line": "Nine hundred like her walked out of there this morning. Put that in the tally, next to the engines."
           }
         ]
       }
@@ -1599,6 +1887,77 @@
         ]
       }
     },
+    "dialogue:cityruins_lamplighters": {
+      "key": "dialogue:cityruins_lamplighters",
+      "id": "conversation-cityruins-lamplighters",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:58cc353c2e324f770c0baa190674368be2f1dd528b21727842b2fbb432f07ab9",
+      "about": [
+        "character-blacksmith",
+        "place-cityruins-07"
+      ],
+      "speakers": [
+        "$vix",
+        "character-blacksmith"
+      ],
+      "payload": {
+        "title": "Somebody else's lamps",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$vix",
+            "line": "Up there, the Cathedral. See how bright it is? Every time the organ plays, my street goes dark. Eleven lamps. I count them out and I count them back in.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-blacksmith",
+            "line": "Same line. They're drawing off yours.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$vix",
+            "line": "I know they are. I've been a Lamplighter since I was seven. My whole job is climbing a ladder to say sorry to a bulb.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-blacksmith",
+            "line": "That organ. Does it breathe when nobody's playing?",
+            "next": "e"
+          },
+          {
+            "id": "e",
+            "speaker": "$vix",
+            "line": "All night. My mum called it the big sleeper. She used to sing to it so it wouldn't wake up cross.",
+            "choices": [
+              {
+                "text": "It's going to wake up.",
+                "next": "wake"
+              },
+              {
+                "text": "Keep your ladder ready.",
+                "next": "ladder"
+              }
+            ]
+          },
+          {
+            "id": "wake",
+            "speaker": "$vix",
+            "line": "Good. I've got eleven lamps that would like a word."
+          },
+          {
+            "id": "ladder",
+            "speaker": "$vix",
+            "line": "It's always ready. Go on. Give me a reason to climb it."
+          }
+        ]
+      }
+    },
     "dialogue:cityruins_party_talk": {
       "key": "dialogue:cityruins_party_talk",
       "id": "conversation-cityruins-party-talk",
@@ -1671,6 +2030,72 @@
             "id": "end",
             "speaker": "character-enchantress",
             "line": "Then we'll decide on the road."
+          }
+        ]
+      }
+    },
+    "dialogue:cityruins_rain_tab": {
+      "key": "dialogue:cityruins_rain_tab",
+      "id": "conversation-cityruins-rain-tab",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:48af7de18db3680c994921f5a3b751d7f5f3f433ae4fc67702be07f4455ee9aa",
+      "about": [
+        "character-merchant",
+        "place-cityruins-01"
+      ],
+      "speakers": [
+        "$noodles",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "Rain on the Underspire",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$noodles",
+            "line": "Sit, sit. You're dripping on my stools. First bowl's on the tab.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-merchant",
+            "line": "We don't have a tab. We've never been here before in our lives.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$noodles",
+            "line": "That one has. Third stool. Same coat, same frown. My gran had a picture of it over the pot. She had it from her gran.",
+            "choices": [
+              {
+                "text": "What did I order?",
+                "next": "order"
+              },
+              {
+                "text": "That wasn't me.",
+                "next": "not"
+              }
+            ]
+          },
+          {
+            "id": "order",
+            "speaker": "$noodles",
+            "line": "The plain broth. And you never paid. Ten thousand years, at a copper a bowl. I'll let you off the interest.",
+            "next": "end"
+          },
+          {
+            "id": "not",
+            "speaker": "$noodles",
+            "line": "No? Well, whoever it was, they left in a hurry, and they left their hat. We sold the hat.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Partner. You've got a favourite noodle stall. I don't know why, but that's the strangest thing I've heard on this whole road."
           }
         ]
       }
@@ -6167,6 +6592,84 @@
         ]
       }
     },
+    "dialogue:desert_quiet_raiders": {
+      "key": "dialogue:desert_quiet_raiders",
+      "id": "conversation-desert-quiet-raiders",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6408402401e995d8f5495106f1a309e1cea330e32f90df55efcd63e8e54c2456",
+      "about": [
+        "character-merchant",
+        "place-desert-10"
+      ],
+      "speakers": [
+        "$rider",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "The west road",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$rider",
+            "line": "You came in on the west road. My mother rode it once, with two hundred spears. What's it like?",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-merchant",
+            "line": "Rains a lot. Good cheese. Your mother burned my uncle's barn.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$rider",
+            "line": "She said the barn was empty.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-merchant",
+            "line": "It was, by the time she'd finished with it.",
+            "next": "e"
+          },
+          {
+            "id": "e",
+            "speaker": "$rider",
+            "line": "There's a vote at Cinderhall this winter. Raid the west again, or trade with it. I'm to speak, and I've never seen it.",
+            "choices": [
+              {
+                "text": "Tell them about the cheese.",
+                "next": "cheese"
+              },
+              {
+                "text": "Tell them about the barn.",
+                "next": "barn"
+              }
+            ]
+          },
+          {
+            "id": "cheese",
+            "speaker": "$rider",
+            "line": "A whole army, turned round by cheese. My mother will never forgive me.",
+            "next": "end"
+          },
+          {
+            "id": "barn",
+            "speaker": "$rider",
+            "line": "Yes. I think that's the one they'd rather I left out.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Here's one wheel of it, on account. If the vote goes our way, you owe me for the barn."
+          }
+        ]
+      }
+    },
     "dialogue:desert_recruit_support": {
       "key": "dialogue:desert_recruit_support",
       "id": "conversation-desert-recruit-support",
@@ -6362,6 +6865,71 @@
             "id": "terms",
             "speaker": "$recruit",
             "line": "Fine. Axle first. But I'm keeping a list of questions, and it's getting long."
+          }
+        ]
+      }
+    },
+    "dialogue:desert_red_bread": {
+      "key": "dialogue:desert_red_bread",
+      "id": "conversation-desert-red-bread",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ae029bec5c96eb3c286746604011142f60743323e716b64a10d897f4a3783d4c",
+      "about": [
+        "character-blacksmith",
+        "character-innkeeper",
+        "place-desert-07"
+      ],
+      "speakers": [
+        "$baker",
+        "character-innkeeper",
+        "character-blacksmith"
+      ],
+      "payload": {
+        "title": "Red bread",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$baker",
+            "line": "In the Ember, a stranger eats red bread before we do business. One bite. If you weep, the price goes up.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-innkeeper",
+            "line": "Smith, your face is doing something.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "character-blacksmith",
+            "line": "It's fine.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "$baker",
+            "line": "He's going the colour of the bread.",
+            "next": "e"
+          },
+          {
+            "id": "e",
+            "speaker": "character-blacksmith",
+            "line": "Good crumb.",
+            "next": "f"
+          },
+          {
+            "id": "f",
+            "speaker": "character-innkeeper",
+            "line": "He can't feel his ears. Smith, blink if you can hear me.",
+            "next": "g"
+          },
+          {
+            "id": "g",
+            "speaker": "$baker",
+            "line": "Forty years, and I've only seen two westerners finish the slice. The other one married my sister. For you, honest prices. And milk. Somebody get him the milk."
           }
         ]
       }
@@ -7083,6 +7651,72 @@
             "id": "joined",
             "speaker": "character-blacksmith",
             "line": "The Captain still holds the moors. He'll want a new plate and a new Collector, and he won't get either from me. Where you go, my hammer goes."
+          }
+        ]
+      }
+    },
+    "dialogue:greenvalley_two_brothers": {
+      "key": "dialogue:greenvalley_two_brothers",
+      "id": "conversation-greenvalley-two-brothers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2b96131fa904deab36699889e5a8980ea90f0d1bf9f7ca2b44a2757e97a78eb7",
+      "about": [
+        "character-merchant",
+        "place-greenvalley-07"
+      ],
+      "speakers": [
+        "$brother",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "A wall through the kitchen",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$brother",
+            "line": "Toll. You've crossed from my brother's land into mine. You crossed at the butter dish.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-merchant",
+            "line": "Friend, this is one farmhouse. There's a wall down the middle of the table.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$brother",
+            "line": "Mother died and never said which of us got the hold. So we built it fair. He has the stove. I have the door.",
+            "choices": [
+              {
+                "text": "Who gets the roof?",
+                "next": "roof"
+              },
+              {
+                "text": "What do you eat?",
+                "next": "eat"
+              }
+            ]
+          },
+          {
+            "id": "roof",
+            "speaker": "$brother",
+            "line": "Neither of us. It leaks on both sides. That's the one thing we've agreed on in six years.",
+            "next": "end"
+          },
+          {
+            "id": "eat",
+            "speaker": "$brother",
+            "line": "Cold food. He eats hot food, but he climbs out of a window to fetch it.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Pay the man a copper, partner. Then pay his brother one through the hatch. They'll both be up all night wondering what the other one got."
           }
         ]
       }
@@ -8148,6 +8782,143 @@
         ]
       }
     },
+    "dialogue:lanternroad_first_duel": {
+      "key": "dialogue:lanternroad_first_duel",
+      "id": "conversation-lanternroad-first-duel",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd82c235773861d7c17490dc57a7719d286ae3d24c853277d3d953e2e34f5c10",
+      "about": [
+        "character-merchant",
+        "place-lanternroad-05"
+      ],
+      "speakers": [
+        "$student",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "A very small duel",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$student",
+            "line": "Halt! This stair belongs to the Arakawa school. Pay the toll or face my blade. Please pay the toll.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-merchant",
+            "line": "Is this your first day, sweetheart?",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$student",
+            "line": "It's my first hour. If nobody fights me I have to sweep the stair. If somebody does and I lose, I also have to sweep the stair.",
+            "choices": [
+              {
+                "text": "Draw. Then trip me.",
+                "next": "trip"
+              },
+              {
+                "text": "We'll pay the toll.",
+                "next": "pay"
+              }
+            ]
+          },
+          {
+            "id": "trip",
+            "speaker": "$student",
+            "line": "Like this? Oh. Oh, you went right over. Are you hurt? I mean: let that be a lesson to you!",
+            "next": "end"
+          },
+          {
+            "id": "pay",
+            "speaker": "$student",
+            "line": "You will? Nobody ever has. I'm not sure how much it is. Is one a lot?",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "She'll be telling that one when she's eighty, partner. You'll be nine feet tall in it."
+          }
+        ]
+      }
+    },
+    "dialogue:lanternroad_oil_seller": {
+      "key": "dialogue:lanternroad_oil_seller",
+      "id": "conversation-lanternroad-oil-seller",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bdd4b5067175a5d4e8b8a0acda80ccd2ece6d45bc3d2c5718f90fe0511291469",
+      "about": [
+        "character-alchemist",
+        "character-merchant",
+        "place-lanternroad-07"
+      ],
+      "speakers": [
+        "$oilman",
+        "character-alchemist",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "Thirty years of lamp oil",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$oilman",
+            "line": "Oil for the shrine! Two jars a week, up nine hundred steps. My father carried it before me. The lamps have never once gone out.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-alchemist",
+            "line": "I looked in one of those lamps on the way past. There's no oil in it. There's no wick either.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$oilman",
+            "line": "Then what has the keeper been doing with my oil?",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-merchant",
+            "line": "What do you fry your dumplings in, friend? The good ones, from the stall at the bottom of the stair?",
+            "next": "e"
+          },
+          {
+            "id": "e",
+            "speaker": "$oilman",
+            "line": "Oil. The shrine keeper sells it to me. Two jars a week. He gives me a very fair...",
+            "next": "f"
+          },
+          {
+            "id": "f",
+            "speaker": "$oilman",
+            "line": "Thirty years.",
+            "next": "g"
+          },
+          {
+            "id": "g",
+            "speaker": "character-merchant",
+            "line": "I'd shake that keeper's hand, if I could do it without losing my rings.",
+            "next": "h"
+          },
+          {
+            "id": "h",
+            "speaker": "character-alchemist",
+            "line": "A lamp that burns for nobody knows how long, on nothing. Is no one else going to ask about that?"
+          }
+        ]
+      }
+    },
     "dialogue:lanternroad_party_talk": {
       "key": "dialogue:lanternroad_party_talk",
       "id": "conversation-lanternroad-party-talk",
@@ -8323,6 +9094,287 @@
             "id": "trick",
             "speaker": "class-thief",
             "line": "A second hold? Under the bog? Drop the sledge strap, we'll travel light. Keep the loose coin, for the tip!"
+          }
+        ]
+      }
+    },
+    "dialogue:morrowsshadow_air_bill": {
+      "key": "dialogue:morrowsshadow_air_bill",
+      "id": "conversation-morrowsshadow-air-bill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b198c3126963e8b9f6a23e25cfced702370828e00f2fe135b3732d6de9e43949",
+      "about": [
+        "character-aetherist",
+        "character-merchant",
+        "place-morrowsshadow-04"
+      ],
+      "speakers": [
+        "$miner",
+        "character-merchant",
+        "character-aetherist"
+      ],
+      "payload": {
+        "title": "What a breath costs",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$miner",
+            "line": "Can't stop, sorry. I'm on the clock. I'm always on the clock. They charge us for the lamp, the pick, and the air.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-merchant",
+            "line": "They charge you for air?",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$miner",
+            "line": "There's a bellows, so there's a bill. I owe nineteen years. I was born owing six. My dad left me his.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-aetherist",
+            "line": "I kept those books. For the Choir, before I walked. I never saw a name in them. Only numbers going up.",
+            "next": "e"
+          },
+          {
+            "id": "e",
+            "speaker": "$miner",
+            "line": "I'm four-one-one-seven.",
+            "next": "f"
+          },
+          {
+            "id": "f",
+            "speaker": "character-aetherist",
+            "line": "I remember four-one-one-seven. I thought it was a pump.",
+            "next": "g"
+          },
+          {
+            "id": "g",
+            "speaker": "$miner",
+            "line": "Well. Now you've met me. It's Bryn."
+          }
+        ]
+      }
+    },
+    "dialogue:morrowsshadow_captains_plate": {
+      "key": "dialogue:morrowsshadow_captains_plate",
+      "id": "conversation-morrowsshadow-captains-plate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:33fa831a4dae875fba9fbd19d814f27de7c0d83ac3d90c75d8a4536ae08dc1b4",
+      "about": [
+        "character-blacksmith",
+        "character-merchant",
+        "place-morrowsshadow-01"
+      ],
+      "speakers": [
+        "character-blacksmith",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "A promise, second-hand",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "character-blacksmith",
+            "line": "Stop the wagon. That stall. That's my plate.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-merchant",
+            "line": "It's a breastplate, big fella. There's one on every stall from here to the snow.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "character-blacksmith",
+            "line": "That's the Captain's. I'd know the seam. I put it in crooked, the day he took my brother's tithe. He never noticed. I never told anyone.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-merchant",
+            "line": "So he's gone, then. Properly this time. And somebody's selling him by the pound.",
+            "choices": [
+              {
+                "text": "Do you want to keep it?",
+                "next": "keep"
+              },
+              {
+                "text": "We can melt it.",
+                "next": "melt"
+              }
+            ]
+          },
+          {
+            "id": "keep",
+            "speaker": "character-blacksmith",
+            "line": "No. A plate's a promise. I made that one to a bad man, and I kept it badly. I'd like to make something else.",
+            "next": "end"
+          },
+          {
+            "id": "melt",
+            "speaker": "character-blacksmith",
+            "line": "Aye. Good steel. It wasn't the steel's fault.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Then it's bought. Don't look at me like that. The wagon needs a stew pot."
+          }
+        ]
+      }
+    },
+    "dialogue:morrowsshadow_debt_book": {
+      "key": "dialogue:morrowsshadow_debt_book",
+      "id": "conversation-morrowsshadow-debt-book",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:12baee6541708614958eedf3b1e147117cd26b4dce99258ee4c92f7ba9f7e606",
+      "about": [
+        "character-aetherist",
+        "character-merchant",
+        "place-morrowsshadow-08"
+      ],
+      "speakers": [
+        "character-merchant",
+        "character-aetherist"
+      ],
+      "payload": {
+        "title": "The worst deal on the road",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "character-merchant",
+            "line": "Partner, I've done something stupid. I want you to hear it from me before you hear it from him.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-aetherist",
+            "line": "She's bought a debt book. One whole shaft of the Choir's mine. Forty families.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "character-merchant",
+            "line": "It was going cheap! The clerk was packing to run. Every debt in there is mine now, all legal. They'd be paying me until I'm two hundred.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-aetherist",
+            "line": "I've checked it twice. It's the best investment I've ever seen in my life.",
+            "next": "e"
+          },
+          {
+            "id": "e",
+            "speaker": "character-merchant",
+            "line": "And it's cold tonight, and it's such a thick book.",
+            "choices": [
+              {
+                "text": "It would burn well.",
+                "next": "burn"
+              },
+              {
+                "text": "It's your money.",
+                "next": "money"
+              }
+            ]
+          },
+          {
+            "id": "burn",
+            "speaker": "character-merchant",
+            "line": "That's what I was afraid you'd say. All right. Four-one-one-seven goes in first. Stand back."
+          },
+          {
+            "id": "money",
+            "speaker": "character-merchant",
+            "line": "I know. That's the worst part. Somebody hand me the matches before I sober up."
+          }
+        ]
+      }
+    },
+    "dialogue:morrowsshadow_heretic_supper": {
+      "key": "dialogue:morrowsshadow_heretic_supper",
+      "id": "conversation-morrowsshadow-heretic-supper",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fc53c5c61e434311790d80bfee6707e9e81de208456bc86bc24ab1d0b15365f3",
+      "about": [
+        "character-innkeeper",
+        "place-morrowsshadow-06"
+      ],
+      "speakers": [
+        "$exile",
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "A heretic's stove",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$exile",
+            "line": "You can put the swords down. I'm a heretic, but it's supper time. Do you like eggs?",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-innkeeper",
+            "line": "You're frying them on the ground.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$exile",
+            "line": "The ground's free. That is the whole of the heresy, by the way. The Ember says fire must be won in a trial. We said it comes up out of a hole, and anyone can cook on it.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-innkeeper",
+            "line": "They threw you out for that?",
+            "next": "e"
+          },
+          {
+            "id": "e",
+            "speaker": "$exile",
+            "line": "They threw us out for saying it during a trial. Some of us got angry and went down the delve to ask the fire for more. I'd stay away from those ones. They don't eat now.",
+            "choices": [
+              {
+                "text": "What's down there?",
+                "next": "down"
+              },
+              {
+                "text": "Pass the salt.",
+                "next": "salt"
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "speaker": "$exile",
+            "line": "Something that never learned to stop at one helping."
+          },
+          {
+            "id": "salt",
+            "speaker": "$exile",
+            "line": "See? Already you're better company than a king."
           }
         ]
       }
@@ -11362,6 +12414,78 @@
         ]
       }
     },
+    "dialogue:swamp_galley": {
+      "key": "dialogue:swamp_galley",
+      "id": "conversation-swamp-galley",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6ef3f7c7d5786065c83e57820b2b8b1a26282ce8e13beb137078dbf9a4e7803c",
+      "about": [
+        "character-enchantress",
+        "character-innkeeper",
+        "place-swamp-09"
+      ],
+      "speakers": [
+        "character-innkeeper",
+        "character-enchantress"
+      ],
+      "payload": {
+        "title": "Supper for four hundred",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "character-innkeeper",
+            "line": "I found the galley! It's a whole kitchen, on its side. There's writing on the wall, and I need to know if it's a recipe.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "character-enchantress",
+            "line": "It's a seating plan. Supper for four hundred, first night out. Children at the long table, near the stoves.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "character-innkeeper",
+            "line": "The bowls are all still stacked.",
+            "next": "d"
+          },
+          {
+            "id": "d",
+            "speaker": "character-enchantress",
+            "line": "Yes.",
+            "next": "e"
+          },
+          {
+            "id": "e",
+            "speaker": "character-innkeeper",
+            "line": "They never even got to sit down.",
+            "choices": [
+              {
+                "text": "Take the bowls. Use them.",
+                "next": "bowls"
+              },
+              {
+                "text": "Leave the kitchen as it is.",
+                "next": "leave"
+              }
+            ]
+          },
+          {
+            "id": "bowls",
+            "speaker": "character-innkeeper",
+            "line": "All of them? All right. Tonight everyone eats out of two. That's how we'll start catching up."
+          },
+          {
+            "id": "leave",
+            "speaker": "character-innkeeper",
+            "line": "All right. But I'm setting the long table first. It won't take me long."
+          }
+        ]
+      }
+    },
     "dialogue:swamp_party_talk": {
       "key": "dialogue:swamp_party_talk",
       "id": "conversation-swamp-party-talk",
@@ -11434,6 +12558,71 @@
             "id": "end",
             "speaker": "character-enchantress",
             "line": "Moving, then. And nobody opens a door alone."
+          }
+        ]
+      }
+    },
+    "dialogue:swamp_tide_pole": {
+      "key": "dialogue:swamp_tide_pole",
+      "id": "conversation-swamp-tide-pole",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3458cfa0dee54a878766d8c2ca8b2e62aa1365e75cc1ea9ed7747be3d99dc40d",
+      "about": [
+        "place-swamp-07"
+      ],
+      "speakers": [
+        "$child",
+        "$granny"
+      ],
+      "payload": {
+        "title": "The tide pole",
+        "start": "a",
+        "nodes": [
+          {
+            "id": "a",
+            "speaker": "$child",
+            "line": "Don't lean on that! It's the tide pole. Every notch is a year. I cut this year's. I had to stand on Gran's shoulders.",
+            "next": "b"
+          },
+          {
+            "id": "b",
+            "speaker": "$granny",
+            "line": "And I'm not a short woman. When I cut my first notch, I knelt.",
+            "next": "c"
+          },
+          {
+            "id": "c",
+            "speaker": "$child",
+            "line": "The notches go up faster near the top. See? Gran says the water's only stretching.",
+            "choices": [
+              {
+                "text": "What does your gran think, really?",
+                "next": "think"
+              },
+              {
+                "text": "It's a good notch.",
+                "next": "good"
+              }
+            ]
+          },
+          {
+            "id": "think",
+            "speaker": "$granny",
+            "line": "Gran thinks something large has rolled over in its sleep, out where the deep Ark lies. Gran thinks it's fat, and warm, and pushing the water up our legs. But Gran is talking to a child.",
+            "next": "end"
+          },
+          {
+            "id": "good",
+            "speaker": "$child",
+            "line": "It's the best one. It's the only one with a face on it.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "speaker": "$granny",
+            "line": "Our houses float, traveller. We'll be here. Mind where you're standing when it comes in, though. Yours has wheels."
           }
         ]
       }

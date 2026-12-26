@@ -4,7 +4,7 @@ trigger: ThemeStart greenvalley
 when: NpcJoined merchant
 speaker commander $commander
 speaker trusted $trusted
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node a commander
   The Tithe Moors. Every hold has paid, and the white wagons still come. I don't know these hills. I don't know why I'm walking them.

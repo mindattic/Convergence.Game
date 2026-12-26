@@ -1,7 +1,7 @@
 dialogue council_cave2
 title: One left
 trigger: StageCleared cave-05
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 speaker innkeeper - name=Innkeeper portrait=pandagirl
 
 node n1 merchant

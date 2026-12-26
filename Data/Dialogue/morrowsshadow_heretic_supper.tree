@@ -1,0 +1,33 @@
+dialogue morrowsshadow_heretic_supper
+title: A heretic's stove
+trigger: StageCleared morrowsshadow-06
+speaker exile - name=Cael portrait=hexer-female-00
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+speaker commander $commander
+
+node a exile
+  You can put the swords down. I'm a heretic, but it's supper time. Do you like eggs?
+  -> b
+
+node b innkeeper
+  You're frying them on the ground.
+  -> c
+
+node c exile
+  The ground's free. That is the whole of the heresy, by the way. The Ember says fire must be won in a trial. We said it comes up out of a hole, and anyone can cook on it.
+  -> d
+
+node d innkeeper
+  They threw you out for that?
+  -> e
+
+node e exile
+  They threw us out for saying it during a trial. Some of us got angry and went down the delve to ask the fire for more. I'd stay away from those ones. They don't eat now.
+  * What's down there? -> down
+  * Pass the salt. -> salt
+
+node down exile
+  Something that never learned to stop at one helping.
+
+node salt exile
+  See? Already you're better company than a king.

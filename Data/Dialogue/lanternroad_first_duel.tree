@@ -1,0 +1,30 @@
+dialogue lanternroad_first_duel
+title: A very small duel
+trigger: StageCleared lanternroad-05
+speaker student - name=Sora portrait=ronin-female-00
+speaker merchant - name='Lantern Merchant'
+speaker commander $commander
+
+node a student
+  Halt! This stair belongs to the Arakawa school. Pay the toll or face my blade. Please pay the toll.
+  -> b
+
+node b merchant
+  Is this your first day, sweetheart?
+  -> c
+
+node c student
+  It's my first hour. If nobody fights me I have to sweep the stair. If somebody does and I lose, I also have to sweep the stair.
+  * Draw. Then trip me. -> trip
+  * We'll pay the toll. -> pay
+
+node trip student
+  Like this? Oh. Oh, you went right over. Are you hurt? I mean: let that be a lesson to you!
+  -> end
+
+node pay student
+  You will? Nobody ever has. I'm not sure how much it is. Is one a lot?
+  -> end
+
+node end merchant
+  She'll be telling that one when she's eighty, partner. You'll be nine feet tall in it.

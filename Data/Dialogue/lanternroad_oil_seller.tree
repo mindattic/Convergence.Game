@@ -1,0 +1,37 @@
+dialogue lanternroad_oil_seller
+title: Thirty years of lamp oil
+trigger: StageCleared lanternroad-07
+speaker oilman - name=Goro portrait=panda-keeper-male-00
+speaker merchant - name='Lantern Merchant'
+speaker alchemist - name=Alchemist portrait=alchemist
+
+node a oilman
+  Oil for the shrine! Two jars a week, up nine hundred steps. My father carried it before me. The lamps have never once gone out.
+  -> b
+
+node b alchemist
+  I looked in one of those lamps on the way past. There's no oil in it. There's no wick either.
+  -> c
+
+node c oilman
+  Then what has the keeper been doing with my oil?
+  -> d
+
+node d merchant
+  What do you fry your dumplings in, friend? The good ones, from the stall at the bottom of the stair?
+  -> e
+
+node e oilman
+  Oil. The shrine keeper sells it to me. Two jars a week. He gives me a very fair...
+  -> f
+
+node f oilman
+  Thirty years.
+  -> g
+
+node g merchant
+  I'd shake that keeper's hand, if I could do it without losing my rings.
+  -> h
+
+node h alchemist
+  A lamp that burns for nobody knows how long, on nothing. Is no one else going to ask about that?

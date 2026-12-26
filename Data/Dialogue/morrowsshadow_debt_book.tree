@@ -1,0 +1,33 @@
+dialogue morrowsshadow_debt_book
+title: The worst deal on the road
+trigger: StageCleared morrowsshadow-08
+speaker merchant - name='Lantern Merchant'
+speaker aetherist - name=Aurasmith portrait=aetherist-00
+speaker commander $commander
+
+node a merchant
+  Partner, I've done something stupid. I want you to hear it from me before you hear it from him.
+  -> b
+
+node b aetherist
+  She's bought a debt book. One whole shaft of the Choir's mine. Forty families.
+  -> c
+
+node c merchant
+  It was going cheap! The clerk was packing to run. Every debt in there is mine now, all legal. They'd be paying me until I'm two hundred.
+  -> d
+
+node d aetherist
+  I've checked it twice. It's the best investment I've ever seen in my life.
+  -> e
+
+node e merchant
+  And it's cold tonight, and it's such a thick book.
+  * It would burn well. -> burn
+  * It's your money. -> money
+
+node burn merchant
+  That's what I was afraid you'd say. All right. Four-one-one-seven goes in first. Stand back.
+
+node money merchant
+  I know. That's the worst part. Somebody hand me the matches before I sober up.

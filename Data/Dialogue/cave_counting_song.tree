@@ -1,0 +1,38 @@
+dialogue cave_counting_song
+title: The counting song
+trigger: StageCleared cave-02
+speaker herder - name='Ulla Greyhorn' portrait=war-chief-female-00
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+speaker commander $commander
+
+node a herder
+  Hush. I'm counting. Yan, tan, tether. If I lose my place, I start again, and there are nine hundred.
+  -> b
+
+node b innkeeper
+  Do you count them every night?
+  -> c
+
+node c herder
+  Every night. It's how they know they're ours. A beast nobody counts walks off into the white. People, too.
+  -> d
+
+node d innkeeper
+  I do that. When everyone's in the wagon, I count the boots.
+  -> e
+
+node e herder
+  Then you're a herder. How many tonight?
+  * All of them. -> all
+  * Count me twice. -> twice
+
+node all innkeeper
+  All of them. I like it when it's all of them.
+  -> end
+
+node twice innkeeper
+  I always do. You're the one who wanders.
+  -> end
+
+node end herder
+  Good. Now be quiet, or you can help me start from yan.

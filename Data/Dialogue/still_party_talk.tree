@@ -3,7 +3,7 @@ title: What the tanks hold
 trigger: ThemeStart still
 speaker innkeeper - name=Innkeeper portrait=pandagirl
 speaker trusted $trusted
-speaker merchant - name=Merchant portrait=courier
+speaker merchant - name=Merchant
 
 node a merchant
   The Still. These tanks are the same make as the one you woke in on the moor.

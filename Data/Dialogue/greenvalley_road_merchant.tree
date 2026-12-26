@@ -1,7 +1,7 @@
 dialogue greenvalley_road_merchant
 title: A lantern on the road
 trigger: StageCleared greenvalley-01
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node hail merchant
   First fight off the moors and nobody dead. I'd cheer, but I'm doing sums.

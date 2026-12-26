@@ -1,7 +1,7 @@
 dialogue desert2_party_talk
 title: Who buys the glass
 trigger: ThemeStart desert2
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 
 node a aetherist
   The shell's still breaking, and the whole red host is marching north. Toward the arches.

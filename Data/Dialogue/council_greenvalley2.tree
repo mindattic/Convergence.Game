@@ -3,7 +3,7 @@ title: The holds' engine
 trigger: StageCleared greenvalley-05
 speaker smith - name=Blacksmith portrait=tinkerer
 speaker innkeeper - name=Innkeeper portrait=pandagirl
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node n1 smith
   Ten. The Captain's done, and so is my plate. The wall isn't.

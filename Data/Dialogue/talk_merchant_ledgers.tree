@@ -3,7 +3,7 @@ title: The Choir's ledgers
 trigger: Talk npc:merchant
 when: NpcJoined alchemist
 once
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node open merchant
   Want to know something? The Choir writes everything down. Every hold, every tithe, every name.

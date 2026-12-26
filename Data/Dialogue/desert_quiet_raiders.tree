@@ -1,0 +1,38 @@
+dialogue desert_quiet_raiders
+title: The west road
+trigger: StageCleared desert-10
+speaker rider - name=Tamsin portrait=lancer-female-00
+speaker merchant - name='Lantern Merchant'
+speaker commander $commander
+
+node a rider
+  You came in on the west road. My mother rode it once, with two hundred spears. What's it like?
+  -> b
+
+node b merchant
+  Rains a lot. Good cheese. Your mother burned my uncle's barn.
+  -> c
+
+node c rider
+  She said the barn was empty.
+  -> d
+
+node d merchant
+  It was, by the time she'd finished with it.
+  -> e
+
+node e rider
+  There's a vote at Cinderhall this winter. Raid the west again, or trade with it. I'm to speak, and I've never seen it.
+  * Tell them about the cheese. -> cheese
+  * Tell them about the barn. -> barn
+
+node cheese rider
+  A whole army, turned round by cheese. My mother will never forgive me.
+  -> end
+
+node barn rider
+  Yes. I think that's the one they'd rather I left out.
+  -> end
+
+node end merchant
+  Here's one wheel of it, on account. If the vote goes our way, you owe me for the barn.

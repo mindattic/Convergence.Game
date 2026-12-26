@@ -2,7 +2,7 @@ dialogue greenvalley_smith
 title: A smith who said no
 trigger: StageCleared greenvalley-01
 speaker smith - name=Blacksmith portrait=tinkerer
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node hail smith
   Which of you broke the Collector's plate?

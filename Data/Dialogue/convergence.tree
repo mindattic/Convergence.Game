@@ -3,7 +3,7 @@ title: The hour
 trigger: StageCleared cathedral-03
 when: FlagNotSet story:ending
 speaker commander $commander
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 speaker smith - name=Blacksmith portrait=tinkerer
 speaker alchemist - name=Alchemist portrait=alchemist
 speaker aetherist - name=Aurasmith portrait=aetherist-00

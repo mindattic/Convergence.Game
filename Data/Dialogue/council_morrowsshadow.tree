@@ -1,9 +1,9 @@
 dialogue council_morrowsshadow
 title: The deepest delve
 trigger: StageStart morrowsshadow-03
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 speaker smith - name=Blacksmith portrait=tinkerer
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 speaker enchantress - name=Enchantress portrait=whitewitch
 speaker alchemist - name=Alchemist portrait=alchemist
 speaker innkeeper - name=Innkeeper portrait=pandagirl

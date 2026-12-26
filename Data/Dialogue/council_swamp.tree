@@ -3,8 +3,8 @@ title: The engine room
 trigger: StageCleared swamp-03
 speaker enchantress - name=Enchantress portrait=whitewitch
 speaker smith - name=Blacksmith portrait=tinkerer
-speaker aetherist - name=Manasmith portrait=aetherist-00
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker aetherist - name=Aurasmith portrait=aetherist-00
+speaker merchant - name='Lantern Merchant'
 
 node n1 enchantress
   The plate on this one says 'ward'. A guard. Or a guest.

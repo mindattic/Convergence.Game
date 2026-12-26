@@ -3,7 +3,7 @@ title: Where the rain missed
 trigger: ThemeStart greenvalley2
 speaker commander $commander
 speaker smith - name=Blacksmith portrait=tinkerer
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node a commander
   Walls on every hold, and the Captain's colours still on the gate. The Choir's gone. Who is he collecting for now?

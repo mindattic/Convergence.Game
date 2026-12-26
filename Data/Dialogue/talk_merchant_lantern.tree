@@ -2,7 +2,7 @@ dialogue talk_merchant_lantern
 title: Gran's lantern
 trigger: Talk npc:merchant
 once
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node open merchant
   You keep looking at that lantern like it owes you money. Fair. It owes me plenty.

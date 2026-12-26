@@ -1,0 +1,30 @@
+dialogue bloom_warm_ground
+title: Where the snow won't sit
+trigger: StageCleared bloom-06
+speaker cutter - name=Wenna portrait=barbarian-female-00
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+speaker commander $commander
+
+node a cutter
+  You're the ones with the wagon? Leave your boots off here a minute. Go on. Everyone does it once.
+  -> b
+
+node b innkeeper
+  Oh! It's warm. It's warm like a loaf.
+  -> c
+
+node c cutter
+  All winter long. My gran had eleven babies on this patch and never lit a fire for one of them. It gets warmer the nearer you walk to the old bridge. The Templars built their house up there and stopped letting us in.
+  * How long ago? -> long
+  * What do they say is under it? -> under
+
+node long cutter
+  Before Gran. Same Templars, though. That's the part we don't tell the children.
+  -> end
+
+node under cutter
+  They don't say much of anything now. You'll hear why. It creaks.
+  -> end
+
+node end innkeeper
+  Boots on, everybody. I'd like to be past that bridge while my feet are still happy.

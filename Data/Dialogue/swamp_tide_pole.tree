@@ -1,0 +1,30 @@
+dialogue swamp_tide_pole
+title: The tide pole
+trigger: StageCleared swamp-07
+speaker child - name=Nettie portrait=wild-child-female-00
+speaker granny - name=Brannagh portrait=ritualist-female-00
+speaker commander $commander
+
+node a child
+  Don't lean on that! It's the tide pole. Every notch is a year. I cut this year's. I had to stand on Gran's shoulders.
+  -> b
+
+node b granny
+  And I'm not a short woman. When I cut my first notch, I knelt.
+  -> c
+
+node c child
+  The notches go up faster near the top. See? Gran says the water's only stretching.
+  * What does your gran think, really? -> think
+  * It's a good notch. -> good
+
+node think granny
+  Gran thinks something large has rolled over in its sleep, out where the deep Ark lies. Gran thinks it's fat, and warm, and pushing the water up our legs. But Gran is talking to a child.
+  -> end
+
+node good child
+  It's the best one. It's the only one with a face on it.
+  -> end
+
+node end granny
+  Our houses float, traveller. We'll be here. Mind where you're standing when it comes in, though. Yours has wheels.

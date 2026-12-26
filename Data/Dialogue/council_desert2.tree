@@ -3,7 +3,7 @@ title: The deep shard
 trigger: StageCleared desert-05
 speaker alchemist - name=Alchemist portrait=alchemist
 speaker smith - name=Blacksmith portrait=tinkerer
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node n1 alchemist
   Thirteen. The beacon's nearly whole. Where does it point? Only you know.

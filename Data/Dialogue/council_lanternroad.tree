@@ -1,7 +1,7 @@
 dialogue council_lanternroad
 title: Two lamps lit
 trigger: StageCleared lanternroad-03
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 speaker smith - name=Blacksmith portrait=tinkerer
 speaker alchemist - name=Alchemist portrait=alchemist
 speaker innkeeper - name=Innkeeper portrait=pandagirl

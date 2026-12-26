@@ -2,7 +2,7 @@ dialogue talk_aetherist_mines
 title: The mines
 trigger: Talk npc:aetherist
 once
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 
 node open aetherist
   You want the mines. Fine. Ask, and I'll tell you what I can prove.

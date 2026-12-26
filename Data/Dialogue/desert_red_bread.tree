@@ -1,0 +1,33 @@
+dialogue desert_red_bread
+title: Red bread
+trigger: StageCleared desert-07
+speaker baker - name=Imara portrait=dervish-female-00
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node a baker
+  In the Ember, a stranger eats red bread before we do business. One bite. If you weep, the price goes up.
+  -> b
+
+node b innkeeper
+  Smith, your face is doing something.
+  -> c
+
+node c smith
+  It's fine.
+  -> d
+
+node d baker
+  He's going the colour of the bread.
+  -> e
+
+node e smith
+  Good crumb.
+  -> f
+
+node f innkeeper
+  He can't feel his ears. Smith, blink if you can hear me.
+  -> g
+
+node g baker
+  Forty years, and I've only seen two westerners finish the slice. The other one married my sister. For you, honest prices. And milk. Somebody get him the milk.

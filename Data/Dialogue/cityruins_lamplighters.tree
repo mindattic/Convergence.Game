@@ -1,0 +1,33 @@
+dialogue cityruins_lamplighters
+title: Somebody else's lamps
+trigger: StageCleared cityruins-07
+speaker vix - name=Vix portrait=ripper-female-00
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker commander $commander
+
+node a vix
+  Up there, the Cathedral. See how bright it is? Every time the organ plays, my street goes dark. Eleven lamps. I count them out and I count them back in.
+  -> b
+
+node b smith
+  Same line. They're drawing off yours.
+  -> c
+
+node c vix
+  I know they are. I've been a Lamplighter since I was seven. My whole job is climbing a ladder to say sorry to a bulb.
+  -> d
+
+node d smith
+  That organ. Does it breathe when nobody's playing?
+  -> e
+
+node e vix
+  All night. My mum called it the big sleeper. She used to sing to it so it wouldn't wake up cross.
+  * It's going to wake up. -> wake
+  * Keep your ladder ready. -> ladder
+
+node wake vix
+  Good. I've got eleven lamps that would like a word.
+
+node ladder vix
+  It's always ready. Go on. Give me a reason to climb it.

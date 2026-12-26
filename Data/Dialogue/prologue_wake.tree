@@ -5,7 +5,7 @@ backdrop: greenvalley
 speaker commander $commander
 speaker knight knight
 speaker barbarian barbarian
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node cold commander
   A heartbeat, slow and far away. Frost cracks on the glass in front of your face.

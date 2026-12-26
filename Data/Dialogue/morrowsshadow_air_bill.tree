@@ -1,0 +1,33 @@
+dialogue morrowsshadow_air_bill
+title: What a breath costs
+trigger: StageCleared morrowsshadow-04
+speaker miner - name=Bryn portrait=machinist-female-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
+speaker merchant - name='Lantern Merchant'
+
+node a miner
+  Can't stop, sorry. I'm on the clock. I'm always on the clock. They charge us for the lamp, the pick, and the air.
+  -> b
+
+node b merchant
+  They charge you for air?
+  -> c
+
+node c miner
+  There's a bellows, so there's a bill. I owe nineteen years. I was born owing six. My dad left me his.
+  -> d
+
+node d aetherist
+  I kept those books. For the Choir, before I walked. I never saw a name in them. Only numbers going up.
+  -> e
+
+node e miner
+  I'm four-one-one-seven.
+  -> f
+
+node f aetherist
+  I remember four-one-one-seven. I thought it was a pump.
+  -> g
+
+node g miner
+  Well. Now you've met me. It's Bryn.

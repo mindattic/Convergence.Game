@@ -2,7 +2,7 @@ dialogue talk_aetherist_taps
 title: More taps
 trigger: Talk npc:aetherist
 once
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 
 node open aetherist
   Everyone at this fire has a theory about your engines. Want mine? It's cheaper than theirs.

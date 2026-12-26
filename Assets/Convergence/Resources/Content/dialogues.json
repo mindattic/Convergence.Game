@@ -7979,5 +7979,410 @@
       { "Id": "trade", "Speaker": "picker" },
       { "Id": "trick", "Speaker": "picker", "Effects": [ { "Type": "GrantGold", "Amount": 25 } ] }
     ]
+  },
+  {
+    "Id": "greenvalley_two_brothers",
+    "Title": "A wall through the kitchen",
+    "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-07" },
+    "Speakers": [
+      { "Id": "brother", "Name": "Aldous", "Portrait": "soldier-00" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "brother", "Next": "b" },
+      { "Id": "b", "Speaker": "merchant", "Next": "c" },
+      {
+        "Id": "c", "Speaker": "brother",
+        "Choices": [
+          { "Next": "roof" },
+          { "Next": "eat" }
+        ]
+      },
+      { "Id": "roof", "Speaker": "brother", "Next": "end" },
+      { "Id": "eat", "Speaker": "brother", "Next": "end" },
+      { "Id": "end", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "bloom_warm_ground",
+    "Title": "Where the snow won't sit",
+    "Trigger": { "Kind": "StageCleared", "Id": "bloom-06" },
+    "Speakers": [
+      { "Id": "cutter", "Name": "Wenna", "Portrait": "barbarian-female-00" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "cutter", "Next": "b" },
+      { "Id": "b", "Speaker": "innkeeper", "Next": "c" },
+      {
+        "Id": "c", "Speaker": "cutter",
+        "Choices": [
+          { "Next": "long" },
+          { "Next": "under" }
+        ]
+      },
+      { "Id": "long", "Speaker": "cutter", "Next": "end" },
+      { "Id": "under", "Speaker": "cutter", "Next": "end" },
+      { "Id": "end", "Speaker": "innkeeper" }
+    ]
+  },
+  {
+    "Id": "bloom_muster_roll",
+    "Title": "The same hand",
+    "Trigger": { "Kind": "StageCleared", "Id": "bloom-08" },
+    "Speakers": [
+      { "Id": "pell", "Name": "Pell", "Portrait": "sage-male-00" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "pell", "Next": "b" },
+      { "Id": "b", "Speaker": "alchemist", "Next": "c" },
+      { "Id": "c", "Speaker": "pell", "Next": "d" },
+      {
+        "Id": "d", "Speaker": "alchemist",
+        "Choices": [
+          { "Next": "post" },
+          { "Next": "first" }
+        ]
+      },
+      { "Id": "post", "Speaker": "pell", "Next": "end" },
+      { "Id": "first", "Speaker": "pell", "Next": "end" },
+      { "Id": "end", "Speaker": "alchemist" }
+    ]
+  },
+  {
+    "Id": "lanternroad_first_duel",
+    "Title": "A very small duel",
+    "Trigger": { "Kind": "StageCleared", "Id": "lanternroad-05" },
+    "Speakers": [
+      { "Id": "student", "Name": "Sora", "Portrait": "ronin-female-00" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "student", "Next": "b" },
+      { "Id": "b", "Speaker": "merchant", "Next": "c" },
+      {
+        "Id": "c", "Speaker": "student",
+        "Choices": [
+          { "Next": "trip" },
+          { "Next": "pay" }
+        ]
+      },
+      { "Id": "trip", "Speaker": "student", "Next": "end" },
+      { "Id": "pay", "Speaker": "student", "Next": "end" },
+      { "Id": "end", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "lanternroad_oil_seller",
+    "Title": "Thirty years of lamp oil",
+    "Trigger": { "Kind": "StageCleared", "Id": "lanternroad-07" },
+    "Speakers": [
+      { "Id": "oilman", "Name": "Goro", "Portrait": "panda-keeper-male-00" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "oilman", "Next": "b" },
+      { "Id": "b", "Speaker": "alchemist", "Next": "c" },
+      { "Id": "c", "Speaker": "oilman", "Next": "d" },
+      { "Id": "d", "Speaker": "merchant", "Next": "e" },
+      { "Id": "e", "Speaker": "oilman", "Next": "f" },
+      { "Id": "f", "Speaker": "oilman", "Next": "g" },
+      { "Id": "g", "Speaker": "merchant", "Next": "h" },
+      { "Id": "h", "Speaker": "alchemist" }
+    ]
+  },
+  {
+    "Id": "swamp_tide_pole",
+    "Title": "The tide pole",
+    "Trigger": { "Kind": "StageCleared", "Id": "swamp-07" },
+    "Speakers": [
+      { "Id": "child", "Name": "Nettie", "Portrait": "wild-child-female-00" },
+      { "Id": "granny", "Name": "Brannagh", "Portrait": "ritualist-female-00" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "child", "Next": "b" },
+      { "Id": "b", "Speaker": "granny", "Next": "c" },
+      {
+        "Id": "c", "Speaker": "child",
+        "Choices": [
+          { "Next": "think" },
+          { "Next": "good" }
+        ]
+      },
+      { "Id": "think", "Speaker": "granny", "Next": "end" },
+      { "Id": "good", "Speaker": "child", "Next": "end" },
+      { "Id": "end", "Speaker": "granny" }
+    ]
+  },
+  {
+    "Id": "swamp_galley",
+    "Title": "Supper for four hundred",
+    "Trigger": { "Kind": "StageCleared", "Id": "swamp-09" },
+    "Speakers": [
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "innkeeper", "Next": "b" },
+      { "Id": "b", "Speaker": "enchantress", "Next": "c" },
+      { "Id": "c", "Speaker": "innkeeper", "Next": "d" },
+      { "Id": "d", "Speaker": "enchantress", "Next": "e" },
+      {
+        "Id": "e", "Speaker": "innkeeper",
+        "Choices": [
+          { "Next": "bowls" },
+          { "Next": "leave" }
+        ]
+      },
+      { "Id": "bowls", "Speaker": "innkeeper" },
+      { "Id": "leave", "Speaker": "innkeeper" }
+    ]
+  },
+  {
+    "Id": "desert_red_bread",
+    "Title": "Red bread",
+    "Trigger": { "Kind": "StageCleared", "Id": "desert-07" },
+    "Speakers": [
+      { "Id": "baker", "Name": "Imara", "Portrait": "dervish-female-00" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "baker", "Next": "b" },
+      { "Id": "b", "Speaker": "innkeeper", "Next": "c" },
+      { "Id": "c", "Speaker": "smith", "Next": "d" },
+      { "Id": "d", "Speaker": "baker", "Next": "e" },
+      { "Id": "e", "Speaker": "smith", "Next": "f" },
+      { "Id": "f", "Speaker": "innkeeper", "Next": "g" },
+      { "Id": "g", "Speaker": "baker" }
+    ]
+  },
+  {
+    "Id": "desert_quiet_raiders",
+    "Title": "The west road",
+    "Trigger": { "Kind": "StageCleared", "Id": "desert-10" },
+    "Speakers": [
+      { "Id": "rider", "Name": "Tamsin", "Portrait": "lancer-female-00" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "rider", "Next": "b" },
+      { "Id": "b", "Speaker": "merchant", "Next": "c" },
+      { "Id": "c", "Speaker": "rider", "Next": "d" },
+      { "Id": "d", "Speaker": "merchant", "Next": "e" },
+      {
+        "Id": "e", "Speaker": "rider",
+        "Choices": [
+          { "Next": "cheese" },
+          { "Next": "barn" }
+        ]
+      },
+      { "Id": "cheese", "Speaker": "rider", "Next": "end" },
+      { "Id": "barn", "Speaker": "rider", "Next": "end" },
+      { "Id": "end", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "morrowsshadow_captains_plate",
+    "Title": "A promise, second-hand",
+    "Trigger": { "Kind": "StageCleared", "Id": "morrowsshadow-01" },
+    "Speakers": [
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "smith", "Next": "b" },
+      { "Id": "b", "Speaker": "merchant", "Next": "c" },
+      { "Id": "c", "Speaker": "smith", "Next": "d" },
+      {
+        "Id": "d", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "keep" },
+          { "Next": "melt" }
+        ]
+      },
+      { "Id": "keep", "Speaker": "smith", "Next": "end" },
+      { "Id": "melt", "Speaker": "smith", "Next": "end" },
+      { "Id": "end", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "morrowsshadow_air_bill",
+    "Title": "What a breath costs",
+    "Trigger": { "Kind": "StageCleared", "Id": "morrowsshadow-04" },
+    "Speakers": [
+      { "Id": "miner", "Name": "Bryn", "Portrait": "machinist-female-00" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
+      { "Id": "merchant", "Name": "Lantern Merchant" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "miner", "Next": "b" },
+      { "Id": "b", "Speaker": "merchant", "Next": "c" },
+      { "Id": "c", "Speaker": "miner", "Next": "d" },
+      { "Id": "d", "Speaker": "aetherist", "Next": "e" },
+      { "Id": "e", "Speaker": "miner", "Next": "f" },
+      { "Id": "f", "Speaker": "aetherist", "Next": "g" },
+      { "Id": "g", "Speaker": "miner" }
+    ]
+  },
+  {
+    "Id": "morrowsshadow_heretic_supper",
+    "Title": "A heretic's stove",
+    "Trigger": { "Kind": "StageCleared", "Id": "morrowsshadow-06" },
+    "Speakers": [
+      { "Id": "exile", "Name": "Cael", "Portrait": "hexer-female-00" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "exile", "Next": "b" },
+      { "Id": "b", "Speaker": "innkeeper", "Next": "c" },
+      { "Id": "c", "Speaker": "exile", "Next": "d" },
+      { "Id": "d", "Speaker": "innkeeper", "Next": "e" },
+      {
+        "Id": "e", "Speaker": "exile",
+        "Choices": [
+          { "Next": "down" },
+          { "Next": "salt" }
+        ]
+      },
+      { "Id": "down", "Speaker": "exile" },
+      { "Id": "salt", "Speaker": "exile" }
+    ]
+  },
+  {
+    "Id": "morrowsshadow_debt_book",
+    "Title": "The worst deal on the road",
+    "Trigger": { "Kind": "StageCleared", "Id": "morrowsshadow-08" },
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant" },
+      { "Id": "aetherist", "Name": "Aurasmith", "Portrait": "aetherist-00" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "merchant", "Next": "b" },
+      { "Id": "b", "Speaker": "aetherist", "Next": "c" },
+      { "Id": "c", "Speaker": "merchant", "Next": "d" },
+      { "Id": "d", "Speaker": "aetherist", "Next": "e" },
+      {
+        "Id": "e", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "burn" },
+          { "Next": "money" }
+        ]
+      },
+      { "Id": "burn", "Speaker": "merchant" },
+      { "Id": "money", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "cave_counting_song",
+    "Title": "The counting song",
+    "Trigger": { "Kind": "StageCleared", "Id": "cave-02" },
+    "Speakers": [
+      { "Id": "herder", "Name": "Ulla Greyhorn", "Portrait": "war-chief-female-00" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "herder", "Next": "b" },
+      { "Id": "b", "Speaker": "innkeeper", "Next": "c" },
+      { "Id": "c", "Speaker": "herder", "Next": "d" },
+      { "Id": "d", "Speaker": "innkeeper", "Next": "e" },
+      {
+        "Id": "e", "Speaker": "herder",
+        "Choices": [
+          { "Next": "all" },
+          { "Next": "twice" }
+        ]
+      },
+      { "Id": "all", "Speaker": "innkeeper", "Next": "end" },
+      { "Id": "twice", "Speaker": "innkeeper", "Next": "end" },
+      { "Id": "end", "Speaker": "herder" }
+    ]
+  },
+  {
+    "Id": "cave_queue",
+    "Title": "The front of the queue",
+    "Trigger": { "Kind": "StageCleared", "Id": "cave-06" },
+    "Speakers": [
+      { "Id": "waiter", "Name": "Edda", "Portrait": "cleric-female-00" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "waiter", "Next": "b" },
+      { "Id": "b", "Speaker": "alchemist", "Next": "c" },
+      { "Id": "c", "Speaker": "waiter", "Next": "d" },
+      {
+        "Id": "d", "Speaker": "alchemist",
+        "Choices": [
+          { "Next": "colour" },
+          { "Next": "soup" }
+        ]
+      },
+      { "Id": "colour", "Speaker": "waiter", "Next": "end" },
+      { "Id": "soup", "Speaker": "waiter", "Next": "end" },
+      { "Id": "end", "Speaker": "alchemist" }
+    ]
+  },
+  {
+    "Id": "cityruins_rain_tab",
+    "Title": "Rain on the Underspire",
+    "Trigger": { "Kind": "StageCleared", "Id": "cityruins-01" },
+    "Speakers": [
+      { "Id": "noodles", "Name": "Old Ama", "Portrait": "panda-keeper-female-00" },
+      { "Id": "merchant", "Name": "Lantern Merchant" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "noodles", "Next": "b" },
+      { "Id": "b", "Speaker": "merchant", "Next": "c" },
+      {
+        "Id": "c", "Speaker": "noodles",
+        "Choices": [
+          { "Next": "order" },
+          { "Next": "not" }
+        ]
+      },
+      { "Id": "order", "Speaker": "noodles", "Next": "end" },
+      { "Id": "not", "Speaker": "noodles", "Next": "end" },
+      { "Id": "end", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "cityruins_lamplighters",
+    "Title": "Somebody else's lamps",
+    "Trigger": { "Kind": "StageCleared", "Id": "cityruins-07" },
+    "Speakers": [
+      { "Id": "vix", "Name": "Vix", "Portrait": "ripper-female-00" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "commander", "Class": "$commander" }
+    ],
+    "Nodes": [
+      { "Id": "a", "Speaker": "vix", "Next": "b" },
+      { "Id": "b", "Speaker": "smith", "Next": "c" },
+      { "Id": "c", "Speaker": "vix", "Next": "d" },
+      { "Id": "d", "Speaker": "smith", "Next": "e" },
+      {
+        "Id": "e", "Speaker": "vix",
+        "Choices": [
+          { "Next": "wake" },
+          { "Next": "ladder" }
+        ]
+      },
+      { "Id": "wake", "Speaker": "vix" },
+      { "Id": "ladder", "Speaker": "vix" }
+    ]
   }
 ]

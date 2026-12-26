@@ -1,0 +1,30 @@
+dialogue cityruins_rain_tab
+title: Rain on the Underspire
+trigger: StageCleared cityruins-01
+speaker noodles - name='Old Ama' portrait=panda-keeper-female-00
+speaker merchant - name='Lantern Merchant'
+speaker commander $commander
+
+node a noodles
+  Sit, sit. You're dripping on my stools. First bowl's on the tab.
+  -> b
+
+node b merchant
+  We don't have a tab. We've never been here before in our lives.
+  -> c
+
+node c noodles
+  That one has. Third stool. Same coat, same frown. My gran had a picture of it over the pot. She had it from her gran.
+  * What did I order? -> order
+  * That wasn't me. -> not
+
+node order noodles
+  The plain broth. And you never paid. Ten thousand years, at a copper a bowl. I'll let you off the interest.
+  -> end
+
+node not noodles
+  No? Well, whoever it was, they left in a hurry, and they left their hat. We sold the hat.
+  -> end
+
+node end merchant
+  Partner. You've got a favourite noodle stall. I don't know why, but that's the strangest thing I've heard on this whole road.

@@ -1,10 +1,10 @@
 dialogue council_cave
 title: Under the arches
 trigger: StageCleared cave-03
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 speaker alchemist - name=Alchemist portrait=alchemist
 speaker smith - name=Blacksmith portrait=tinkerer
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node n1 aetherist
   The arch drew. These engines will too. More taps.

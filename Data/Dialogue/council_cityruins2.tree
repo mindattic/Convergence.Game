@@ -1,9 +1,9 @@
 dialogue council_cityruins2
 title: The bottom of the drains
 trigger: StageCleared cityruins-05
-speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker aetherist - name=Aurasmith portrait=aetherist-00
 speaker enchantress - name=Enchantress portrait=whitewitch
-speaker merchant - name='Lantern Merchant' portrait=courier
+speaker merchant - name='Lantern Merchant'
 
 node n1 aetherist
   Eleven. Every tap in the Underspire ran into this one. I rest my case.
