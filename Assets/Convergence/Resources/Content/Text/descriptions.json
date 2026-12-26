@@ -5377,11 +5377,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:556ec10fe0941dbe67aee46157134847a09e54e0016f9ebeccc530276b38220a",
+      "hash": "sha256:66fa2a36e0f98d13b160b98238aa7e61dd8d22e47d77f954b32a67cc42c86f23",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The waste where the first great pieces of the Somnolith's shell came down. The Choir mines it with Red Seal walkers in mecha armour. The Ember drink from its red rivers and want the rest of the Somnolith down. It is worse than the road because things fell with the shell: sandmaws rise from under the dig, and the Ember's hellspawn leave the ground burning, the first hazard that punishes a party for standing still. The Somnolith hangs larger here than over the moors. Half-buried Halcyon machinery, the tech gremlins' old nests and the shells of prototype walkers, flickers awake as the Commander passes, and the shard-glass under it is not stone."
+        "long": "Red canyon country under giant curved horns of rock, where farms cling to the red rivers and Cinderhall's forges never go cold. The Ember are warriors: whoever wins the trials holds the Flame-Throne, and every table argues about whether to trade with the west or raid it. The Captain has followed the road this far to sell the Choir's tithe-glass to the forges, with a Halcyon war-frame walking beside him and nobody inside it. It is worse than the fens because the ground joins in: sandmaws rise from under the canyon floor, loose rock falls where shard callers mark it, and the Ember's hellspawn leave the tiles burning, so a party that stands still pays for it. Old Halcyon frames, half buried in the banks, flicker awake as the Commander passes."
       }
     },
     "codex:place/greenvalley": {
@@ -26410,13 +26410,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:db8e3b6d4dbc517a85e77449b336136789366f3c9267301f0bdbcb352ee8f290",
+      "hash": "sha256:7ee2a2e8b124081def5e28d0e146bc1fa42de09f6fe032d57a30821dc0e629e6",
       "about": [
         "place-desert-01"
       ],
       "speakers": [],
       "payload": {
-        "short": "The edge of the red ground, where the Choir's dig begins. Scorpions and vultures pick over the spoil, and the first infernalists come to see what the Choir is taking."
+        "short": "The edge of the red ground, where the grass gives out. Scorpions and vultures pick over what the caravans drop, and the first infernalists come to see who is on their road."
       }
     },
     "place:desert-02": {
@@ -26425,13 +26425,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2bd0362a1104baa4d44fef94e70db49e61424ff0d135409dd93d697e9cb45f99",
+      "hash": "sha256:550cf5cffa22bc0b235d39bd63f431ef18d3782dfeaded51e84fdc7b4fff2bc3",
       "about": [
         "place-desert-02"
       ],
       "speakers": [],
       "payload": {
-        "short": "Along the red rivers the sand is loose, and a sandmaw rises from under it. Tech gremlins strip the dig's walkers for parts, and the walkers still fight."
+        "short": "Along the red rivers the sand is loose, and a sandmaw rises from under it. Tech gremlins strip old Halcyon walkers out of the banks for parts, and the walkers still fight."
       }
     },
     "place:desert-03": {
@@ -26440,13 +26440,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2ee7c929b1120ec3d63f115193febeac0120d053f3aa54b57b4dd1bb9f4e02b1",
+      "hash": "sha256:6e94caf8e1e1aacbe759215216e2115e4ccc34693d34dd9f9e391c01f87d22f2",
       "about": [
         "place-desert-03"
       ],
       "speakers": [],
       "payload": {
-        "short": "The heart of the dig, guarded by a Red Seal walker in mecha armour. The Ember's hellspawn leave every tile they cross burning, so the party keeps moving or burns."
+        "short": "The Captain's glass wagons, drawn up for Cinderhall's buyers. A Halcyon war-frame guards them with nobody inside, and the Ember's hellspawn leave every tile they cross burning, so the party keeps moving or burns."
       }
     },
     "place:desert-04": {
@@ -26455,13 +26455,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5e46ed3b2890753d82033bc77f8319ff5ecb614c85a45a4fe7e1b87eb405b3b5",
+      "hash": "sha256:4591359e2d96df9e9efa9f4b25cb0045c15987200589a4993e609903062189c3",
       "about": [
         "place-desert-04"
       ],
       "speakers": [],
       "payload": {
-        "short": "Glass dunes under the canyon horns, where the rock is breaking loose. Shard callers mark the ground for the next fall and the Captain's soldiers dig for whatever lands: watch the lit tiles."
+        "short": "Glass dunes under the canyon horns, where the rock is breaking loose. Shard callers mark the ground for the next fall, and the gremlins mine whatever lands: watch the lit tiles."
       }
     },
     "place:desert-05": {
@@ -26470,13 +26470,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c5250e6bc361448ed37905c92447448e52b506dc5f2b69eda529375807ec3533",
+      "hash": "sha256:2bb7fcaba11a4f49f0f7c3399c19b8224f3ba8b9700d0bedd9d7e87fc0acadeb",
       "about": [
         "place-desert-05"
       ],
       "speakers": [],
       "payload": {
-        "short": "The great crater under the tallest horn, where the rock falls hardest. A Great Sand Maw walls off the canyon floor, and the Captain holds the richest seam behind it."
+        "short": "A canyon floor of fused glass, where trial-fires have burned for generations without wood. The Crystal Brute keeps what lies under it, a Great Sand Maw walls off the way, and the Captain has come to collect one last time."
       }
     },
     "place:desert-06": {
@@ -26530,13 +26530,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fc99bd2e1fd80d433d27233d0bbff4b6e9dd862385f9e1093542ee6333f589c1",
+      "hash": "sha256:bed73234b3954e06efd295744ba4ed967beea3a1d151cc44479b363aa07b590f",
       "about": [
         "place-desert-09"
       ],
       "speakers": [],
       "payload": {
-        "short": "The fork of the red rivers below Cinderhall. Skelepedes swarm the shallows, and the old dig's walkers still patrol the banks."
+        "short": "The fork of the red rivers below Cinderhall. Skelepedes swarm the shallows, and Halcyon walkers still patrol banks that no one has told them to leave."
       }
     },
     "place:desert-10": {
