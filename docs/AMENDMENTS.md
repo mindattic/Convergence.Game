@@ -2585,3 +2585,9 @@ Owner 2026-12-16 (GG-T3327), on the original game: "rock-paper-scissors (which w
 - **Was:** a kill paid half its XP in gold at every level, and loot a full bag could not hold sold at full price. Late regions paid 25,000 to 50,000 gold while a party spent about 5,000, and campaigns ended with about 175,000 unspent.
 - **Now:** above foe level 9 the share falls as 9 / level, and overflow loot pays 20% of its sale price.
 - **Why:** gold is a choice only while there is not enough for everything. The first two regions are unchanged.
+
+## 2026-12-26: Armor is worth saving for (GG-T3789)
+
+- **Was:** at each boss a party held 20 to 50 times the price of the best armor it could wear (target 0.5 to 3), and ended with about 67,000 gold.
+- **Now:** armor sets cost and forge for 2 times as much from level 2, 2.5 times from level 9, 3 times from level 14 and 3.5 times from level 25; they sell for what they did before. A kill pays 0.4 of its XP in gold instead of half, an Iron Chest holds half the gold, and a repair costs 0.10 of the price instead of 0.15.
+- **Why:** nothing on the shelf was a decision. The first set (Wayfarer) and everything the lessons buy keep their prices.

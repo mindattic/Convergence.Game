@@ -46,7 +46,7 @@ The 4 loadout slots and their battle rules are in [battle actions](04-battle-act
 
 **Durability and repair** (`Meta/Economy/Repair.cs`). Armor wears. Repair only at camp.
 
-- Cost: `ceil(missing x BaseCost / Durability x 0.15 x 1.6^repairs)`, minimum 1 (`RepairRate`), then less the Armory discount.
+- Cost: `ceil(missing x BaseCost / Durability x 0.10 x 1.6^repairs)`, minimum 1 (`RepairRate`), then less the Armory discount.
 - Each repair lowers the piece's maximum by 1. Masterwork pieces have a higher maximum.
 - Broken gear can only be salvaged.
 

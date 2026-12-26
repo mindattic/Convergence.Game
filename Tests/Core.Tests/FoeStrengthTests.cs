@@ -41,7 +41,7 @@ namespace Convergence.Tests
                     BattleEngine.Apply(s, new MoveCommand { HeroId = c.Id, Path = c.Pos == new Coord(2, 0) ? P((2, 1)) : P((2, 0)) });
                 }
                 Assert.That(s.IsOver, Is.True);
-                float par = s.Results.Xp * 0.5f * Share(level);
+                float par = s.Results.Xp * BattleConfig.CoinXpShare * Share(level);
                 Assert.That(s.Results.Coins, Is.InRange((int)(par * 0.75f), (int)Math.Ceiling(par * 1.25f) + 1), "level " + level);
             }
         }

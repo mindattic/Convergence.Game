@@ -20308,7 +20308,7 @@
         "Count": 1
       }
     ],
-    "Gold": 20,
+    "Gold": 40,
     "BaseItem": null,
     "Result": "eq_militia_gloves",
     "ResultCount": 1,
@@ -20331,7 +20331,7 @@
         "Count": 2
       }
     ],
-    "Gold": 35,
+    "Gold": 70,
     "BaseItem": null,
     "Result": "eq_bramblehide_torso",
     "ResultCount": 1,
@@ -20381,7 +20381,7 @@
         "Count": 2
       }
     ],
-    "Gold": 50,
+    "Gold": 100,
     "BaseItem": null,
     "Result": "eq_gutterscrap_torso",
     "ResultCount": 1,
@@ -20431,7 +20431,7 @@
         "Count": 2
       }
     ],
-    "Gold": 50,
+    "Gold": 100,
     "BaseItem": null,
     "Result": "eq_sandstrider_torso",
     "ResultCount": 1,
@@ -20477,7 +20477,7 @@
         "Count": 1
       }
     ],
-    "Gold": 35,
+    "Gold": 70,
     "BaseItem": null,
     "Result": "eq_sandstrider_boots",
     "ResultCount": 1,
@@ -20500,7 +20500,7 @@
         "Count": 2
       }
     ],
-    "Gold": 85,
+    "Gold": 210,
     "BaseItem": null,
     "Result": "eq_chitinguard_torso",
     "ResultCount": 1,
@@ -20546,7 +20546,7 @@
         "Count": 1
       }
     ],
-    "Gold": 55,
+    "Gold": 140,
     "BaseItem": null,
     "Result": "eq_chitinguard_boots",
     "ResultCount": 1,
@@ -20573,7 +20573,7 @@
         "Count": 2
       }
     ],
-    "Gold": 80,
+    "Gold": 200,
     "BaseItem": null,
     "Result": "eq_cogwright_torso",
     "ResultCount": 1,
@@ -20627,7 +20627,7 @@
         "Count": 1
       }
     ],
-    "Gold": 55,
+    "Gold": 140,
     "BaseItem": null,
     "Result": "eq_cogwright_boots",
     "ResultCount": 1,
@@ -20650,7 +20650,7 @@
         "Count": 4
       }
     ],
-    "Gold": 85,
+    "Gold": 210,
     "BaseItem": null,
     "Result": "eq_fenwalker_torso",
     "ResultCount": 1,
@@ -20696,7 +20696,7 @@
         "Count": 2
       }
     ],
-    "Gold": 55,
+    "Gold": 140,
     "BaseItem": null,
     "Result": "eq_fenwalker_boots",
     "ResultCount": 1,
@@ -20723,7 +20723,7 @@
         "Count": 2
       }
     ],
-    "Gold": 100,
+    "Gold": 250,
     "BaseItem": null,
     "Result": "eq_hagbound_torso",
     "ResultCount": 1,
@@ -20777,7 +20777,7 @@
         "Count": 1
       }
     ],
-    "Gold": 65,
+    "Gold": 160,
     "BaseItem": null,
     "Result": "eq_hagbound_boots",
     "ResultCount": 1,
@@ -20804,7 +20804,7 @@
         "Count": 3
       }
     ],
-    "Gold": 130,
+    "Gold": 325,
     "BaseItem": null,
     "Result": "eq_heartwood_torso",
     "ResultCount": 1,
@@ -20858,7 +20858,7 @@
         "Count": 2
       }
     ],
-    "Gold": 85,
+    "Gold": 210,
     "BaseItem": null,
     "Result": "eq_heartwood_boots",
     "ResultCount": 1,
@@ -20881,7 +20881,7 @@
         "Count": 6
       }
     ],
-    "Gold": 175,
+    "Gold": 525,
     "BaseItem": null,
     "Result": "eq_bonewarden_torso",
     "ResultCount": 1,
@@ -20927,7 +20927,7 @@
         "Count": 4
       }
     ],
-    "Gold": 115,
+    "Gold": 345,
     "BaseItem": null,
     "Result": "eq_bonewarden_boots",
     "ResultCount": 1,
@@ -20950,7 +20950,7 @@
         "Count": 3
       }
     ],
-    "Gold": 195,
+    "Gold": 585,
     "BaseItem": null,
     "Result": "eq_frostmaw_torso",
     "ResultCount": 1,
@@ -20996,7 +20996,7 @@
         "Count": 2
       }
     ],
-    "Gold": 130,
+    "Gold": 390,
     "BaseItem": null,
     "Result": "eq_frostmaw_boots",
     "ResultCount": 1,
@@ -21019,7 +21019,7 @@
         "Count": 3
       }
     ],
-    "Gold": 220,
+    "Gold": 660,
     "BaseItem": null,
     "Result": "eq_cyclopean_torso",
     "ResultCount": 1,
@@ -21065,7 +21065,7 @@
         "Count": 2
       }
     ],
-    "Gold": 145,
+    "Gold": 435,
     "BaseItem": null,
     "Result": "eq_cyclopean_boots",
     "ResultCount": 1,
@@ -21092,7 +21092,7 @@
         "Count": 3
       }
     ],
-    "Gold": 205,
+    "Gold": 615,
     "BaseItem": null,
     "Result": "eq_onikin_torso",
     "ResultCount": 1,
@@ -21146,7 +21146,7 @@
         "Count": 2
       }
     ],
-    "Gold": 130,
+    "Gold": 390,
     "BaseItem": null,
     "Result": "eq_onikin_boots",
     "ResultCount": 1,
@@ -21169,7 +21169,7 @@
         "Count": 6
       }
     ],
-    "Gold": 270,
+    "Gold": 810,
     "BaseItem": null,
     "Result": "eq_porcelain_torso",
     "ResultCount": 1,
@@ -21215,7 +21215,7 @@
         "Count": 4
       }
     ],
-    "Gold": 175,
+    "Gold": 525,
     "BaseItem": null,
     "Result": "eq_porcelain_boots",
     "ResultCount": 1,
@@ -21242,7 +21242,7 @@
         "Count": 3
       }
     ],
-    "Gold": 225,
+    "Gold": 675,
     "BaseItem": null,
     "Result": "eq_wispweave_torso",
     "ResultCount": 1,
@@ -21296,7 +21296,7 @@
         "Count": 2
       }
     ],
-    "Gold": 145,
+    "Gold": 435,
     "BaseItem": null,
     "Result": "eq_wispweave_boots",
     "ResultCount": 1,
@@ -21319,7 +21319,7 @@
         "Count": 3
       }
     ],
-    "Gold": 360,
+    "Gold": 1260,
     "BaseItem": null,
     "Result": "eq_templar_torso",
     "ResultCount": 1,
@@ -21365,7 +21365,7 @@
         "Count": 2
       }
     ],
-    "Gold": 230,
+    "Gold": 805,
     "BaseItem": null,
     "Result": "eq_templar_gloves",
     "ResultCount": 1,
@@ -21388,7 +21388,7 @@
         "Count": 4
       }
     ],
-    "Gold": 315,
+    "Gold": 1100,
     "BaseItem": null,
     "Result": "eq_reaper_torso",
     "ResultCount": 1,
@@ -21434,7 +21434,7 @@
         "Count": 3
       }
     ],
-    "Gold": 205,
+    "Gold": 720,
     "BaseItem": null,
     "Result": "eq_reaper_gloves",
     "ResultCount": 1,
@@ -21461,7 +21461,7 @@
         "Count": 4
       }
     ],
-    "Gold": 410,
+    "Gold": 1435,
     "BaseItem": null,
     "Result": "eq_sanguine_torso",
     "ResultCount": 1,
@@ -21515,7 +21515,7 @@
         "Count": 3
       }
     ],
-    "Gold": 265,
+    "Gold": 930,
     "BaseItem": null,
     "Result": "eq_sanguine_gloves",
     "ResultCount": 1,
@@ -21538,7 +21538,7 @@
         "Count": 8
       }
     ],
-    "Gold": 610,
+    "Gold": 2135,
     "BaseItem": null,
     "Result": "eq_dreadwyrm_torso",
     "ResultCount": 1,
@@ -21584,7 +21584,7 @@
         "Count": 6
       }
     ],
-    "Gold": 395,
+    "Gold": 1380,
     "BaseItem": null,
     "Result": "eq_dreadwyrm_gloves",
     "ResultCount": 1,

@@ -1056,11 +1056,11 @@ namespace Convergence.Core.Battle
             Emit(loot);
         }
 
-        /// <summary>Default coin drop when a table doesn't author one: about half the XP value (less above
+        /// <summary>Default coin drop when a table doesn't author one: <see cref="BattleConfig.CoinXpShare"/> of the XP value (less above
         /// <see cref="BattleConfig.CoinParLevel"/>, GG-T3789), ±20%.</summary>
         private int CoinsFor(int xp, int level)
         {
-            float baseCoins = Math.Max(1f, xp * 0.5f * Math.Min(1f, BattleConfig.CoinParLevel / Math.Max(1, level)));
+            float baseCoins = Math.Max(1f, xp * BattleConfig.CoinXpShare * Math.Min(1f, BattleConfig.CoinParLevel / Math.Max(1, level)));
             return Math.Max(1, (int)Math.Round(baseCoins * S.Rng.Range(0.8f, 1.2f)));
         }
 

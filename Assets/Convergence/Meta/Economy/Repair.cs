@@ -26,8 +26,9 @@ namespace Convergence.Meta
         /// gold/run) — but a player who keeps every piece of gear repaired will still see almost no gold left over for
         /// anything else. Flagged in RELEASE_SCOPE as a watch item for real play, not something this rate alone fixes.
         /// GG-T540 fixed it at the routine instead: it repairs only below <see cref="CampRoutine.RepairBelowFraction"/>,
-        /// which brought repairs to 19-28% of main-campaign spend (BIBLE §25.0.11).</summary>
-        public const float RepairRate = 0.15f;
+        /// which brought repairs to 19-28% of main-campaign spend (BIBLE §25.0.11). GG-T3789: 0.15 to 0.10, since armor from level 2
+        /// up now costs two to three times as much and a repair is priced off it.</summary>
+        public const float RepairRate = 0.10f;
 
         /// <summary>The piece's durability ceiling — raised by <see cref="BattleConfig.MasterworkDurabilityMultiplier"/> for a Masterwork copy (GG-T46).</summary>
         public static int EffectiveMax(ItemDef item, int repairs, float mastery = 1f) =>

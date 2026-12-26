@@ -2397,8 +2397,8 @@
   },
   {
     "Id": "chest_iron",
-    "CoinsMin": 120,
-    "CoinsMax": 300,
+    "CoinsMin": 60,
+    "CoinsMax": 150,
     "Entries": [
       {
         "Item": "hi_potion",

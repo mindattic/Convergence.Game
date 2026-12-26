@@ -39,11 +39,9 @@ again after its first clear.
 The XP curve, not the stage list, is what moves these: XP per kill, `XpToNext` and the road's grind spaces. Region 1
 counts from the vault (level 1) and has no arrival check.
 
-**Measured** (GG-T3787, 2026-12-25, `Formulas.XpToNext` = 60, 150, 2000, 2600, 3000, then 2000 + 310 L; 12 seeds, steady,
-difficulty 10, before the foe tuning of region 2): median party level on each region's stage 1 from region 2 on was 6, 13.5,
-17.5, 21.5, 26, 31 and 36, at each Guardian win 6, 13, 16.5, 21.5, 25.5, 30, 35 and 41, and 41 at the end. Casual and greedy
-(6 seeds) matched within a level. Region 2 is still over: bloom-02, 04 and 05 are lost many times a run, and the XP kept from
-those losses and their retries is what puts the party at 13.5 on entering region 3 (target 11).
+**Measured** (GG-T3787, GG-T3825, 2026-12-26; 1,008 steady campaigns at difficulty 10, all finished; the runs every
+"1,008 campaigns" note in this file means): median party level arriving in regions 2 to 8 was 6.2, 10.2, 16.2, 21.7, 26.7, 32.3
+and 40.8 at the Cathedral, within a level of the band. The end level, 42.7, is just over the target of 42.
 
 ## 3. First-try win rate per stage band
 
@@ -66,6 +64,13 @@ top is out of band too: the fight is not asking anything. Region 1's opening is 
 the same profile, without a replay of another stage in between. *Why:* losing should teach, and gear is fixed at
 battle start, so the second try's change is the player's preparation, not grinding.
 
+**Measured** (GG-T3788, 2026-12-26, 1,008 campaigns): each region's boss was won on the first try 62% (greenvalley-10), 65%
+(bloom-10), 59% (lanternroad-10), 64% (swamp-05), 66% (desert-05), 58% (morrowsshadow-03) and 67% (cave-05) of the time; the final
+battle 67%, two points over its band. Other stages ran 76% to 99%; about half the openings sit 1 to 4 points over 95%, left so on purpose:
+a region's first steps are a rest after its boss. `swamp-10`, `desert-10` and `morrowsshadow-10` (85% to 94%) are over the Guardian band
+because the region's hard fight is its story boss, not its last stage. Of first losses to a boss, 86% to 97% were won within two more tries,
+except `bloom-10` at 73%.
+
 ## 4. Minutes
 
 Battles are 2 to 5 minutes and sessions 20 to 30 (SPEC.md, the play-anywhere pillar). Minutes are wall clock from
@@ -79,6 +84,10 @@ settlements, camp and story between them; menus left idle for more than 2 minute
 | Whole campaign (median) | **8 to 12 hours** | Eight regions at the band above. Long enough to earn a one-time price, short enough to finish in a few weeks of sessions. |
 | No region | more than **1.5x** the median region | One slow region (too many grind spaces, too long a road) is a pacing hole even if the total is fine. |
 
+**Measured** (2026-12-26, 1,008 campaigns): the median won battle took 62 party turns and the campaign 9,900. At a guessed 6 seconds a
+turn that is 16 hours, over the target; real seconds a turn come only from players (Telemetry), so no stage was cut on the guess.
+Lanternroad (1,600 turns) and the cave with the ruins (1,700) are the longest regions.
+
 ### Prologue chapters
 
 | Chapter (DEMO.md 3) | Minutes (median) | First-try win rate | Why |
@@ -90,6 +99,9 @@ settlements, camp and story between them; menus left idle for more than 2 minute
 | 5 The Ember Reach | **4 to 6** | 55% to 75% | The demo's hardest fight, by design. |
 | 6 Halcyon | **3 to 5** | 90%+ | The power fantasy ending. |
 | **Total**, cards and buy page included | **22 to 28** | | About 22 for a player who skips every card. Inside the 30-minute promise with room for one retry. |
+
+**Measured** (GG-T3790, 2026-12-26, 96 Prologues, all finished): first try won 98%, 100%, 80%, 82%, 65% and 97% for chapters 1 to 6,
+all in band; median won battle 52, 65, 95, 63, 86 and 67 party turns.
 
 A lost Prologue battle costs nothing and is retried (DEMO.md 4), so a chapter's minutes include its retries.
 
@@ -192,6 +204,9 @@ A turn is **shuffling** when the foes' HP and plate have reached no new low for 
 Replays a profile chooses for loot (greedy) are counted but do not fail the target; only the replays the profile
 needed to reach the arrival level do. BalanceSim's profiles tag which replays were for level (GG-T3090).
 
+**Measured** (2026-12-26, 1,008 campaigns): 16 replays a campaign, over the target of 8. They are the simulated player's own habit:
+after three losses in a row it always replays a cleared stage (`TestLoop.LossesBeforeStepBack`), needed or not.
+
 ## 6. Gear tier affordable
 
 A *gear tier* is the armor set ladder in `armorsets.json` (twenty sets of four pieces: Head, Torso, Gloves, Boots; each with a
@@ -221,6 +236,11 @@ Gold is a sink and a choice, never what stops progress. Materials, levels and pr
 
 Diamond prices paid in gold (Features.DiamondStore off) are part of gold spent and count against these numbers like
 any other price.
+
+**Measured** (GG-T3789, 2026-12-26, 1,008 campaigns): the bank at each region's boss held 7.5 times the dearest piece the party could wear in
+regions 1 and 2, then 2.3 to 3.3 times (20 to 54 times before armor's new prices). A campaign ended with 13,400 gold (67,000 before).
+Repairs were about half of all spending, bargains a fifth. The first two regions stay over the band: the shop is small there and
+a new player's purse should forgive a mistake. The other rows of sections 6 and 7 were not measured.
 
 ## 8. How the report reads these
 

@@ -429,7 +429,7 @@ retreated battle still credits its kills.
 | Party scale | `1 + 0.3 x (party size - 3)`, never below 1 |
 | Plate pips | As authored; no scaling |
 | XP | `XpReward + level x 2 + (STR + VIT) x 0.10 + (INT + WIS) x 0.08` |
-| Coins | The drop table's range, else half the XP, +/-20% |
+| Coins | The drop table's range, else 0.4 of the XP (`CoinXpShare`), +/-20%; above foe level 9 that share falls as 9 / level |
 
 The dial is 1 to 10, default 10 (`DifficultyTable`). Level 10 is the designed fight. Level 1 gives foes 55% HP, 60%
 damage, 60% speed and -2 levels. Test stages use no scaling.
