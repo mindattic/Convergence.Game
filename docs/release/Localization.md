@@ -43,9 +43,9 @@ Notes:
 `tools/check_glyphs.py` currently crashes in this checkout with a `UnicodeDecodeError` (a content file has a non-UTF-8
 byte at offset 21449), so it reports nothing; fix the read (or open files with `errors="replace"`) before using it as the
 gate for a new language. Coverage below is from the font cmaps, using the chain the game uses (Noto Sans, then Noto Sans
-Symbols 2, then Outfit; Cinzel for titles; "Rounded" is the M PLUS Rounded preset):
+Symbols 2, then Outfit; Cinzel for titles; M PLUS Rounded was retired on 2026-12-26 for Proza Libre, GG-T3850, which has no kana or Cyrillic: those scripts now rest on the body chain alone):
 
-| Script | Needed for | Body chain | Cinzel (titles) | M PLUS Rounded |
+| Script | Needed for | Body chain | Cinzel (titles) | M PLUS Rounded (retired) |
 |---|---|---|---|---|
 | Latin-1 + Latin Extended-A | es fr de pt it pl tr | 100% | 86% | 100% |
 | Vietnamese stacked marks | vi | 100% | 2% | 100% |

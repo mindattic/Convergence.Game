@@ -43,13 +43,13 @@ namespace Convergence.Meta
         /// device, so themes.json stays pristine and an update never wipes the tuning. A preset not listed is at 0.5/0.5/0.5;
         /// a custom theme carries its own values.</summary>
         public Dictionary<string, WindowToneDef> ThemeTones = new Dictionary<string, WindowToneDef>(StringComparer.OrdinalIgnoreCase);
-        /// <summary>Body font by name (App.Fonts.Presets); unknown/missing names fall back to Rounded (GG-T385).</summary>
+        /// <summary>Body font by name (App.Fonts.Presets); unknown/missing names fall back to Proza (GG-T3850).</summary>
         public string FontName = DefaultFontName;
         // Owner 2026-11-21: "we tried FF, then Chrono, then back to FF - none of these where right; but the colors
         // in all these apps is better" (GridGame.Gallery's own look, see Theme.uss's .theme-dark retint) - "Dark" is
         // the base default now, not "Classic" (the Final Fantasy blue it was reverted to under GG-T453).
         // GG-T678 (owner 2026-11-22): "Manapunk", between Dark and the FF blue, is the default; Dark stays selectable.
-        public const string DefaultMenuTheme = "Manapunk", DefaultFontName = "Rounded";
+        public const string DefaultMenuTheme = "Manapunk", DefaultFontName = "Proza";
         /// <summary>Settings → Text wrapping (GG-T305): false = Word wrap (default), true = Hyphenate (ragged lines and
         /// overlong words break at <see cref="Hyphenation"/> points).</summary>
         public bool Hyphenate;

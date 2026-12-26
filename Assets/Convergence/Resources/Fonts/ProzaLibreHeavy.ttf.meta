@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f225b21b6bd2482db86487cd32f67112
+guid: c1c6560749e44a3fa427f4b97ff50269
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - M PLUS Rounded 1c
+  - Proza Libre
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
