@@ -1,7 +1,7 @@
 [
   {
     "Id": "greenvalley-01",
-    "FoeHp": 1,
+    "FoeHp": 0.8,
     "FoeStrike": 0.75,
     "Name": "The Tithe Moors I",
     "Theme": "greenvalley",
@@ -121,8 +121,8 @@
   },
   {
     "Id": "greenvalley-02",
-    "FoeHp": 1,
-    "FoeStrike": 0.75,
+    "FoeHp": 0.8,
+    "FoeStrike": 0.8,
     "Rules": [
       "slimetrail"
     ],
@@ -228,8 +228,8 @@
   },
   {
     "Id": "greenvalley-03",
-    "FoeHp": 1,
-    "FoeStrike": 1.25,
+    "FoeHp": 0.64,
+    "FoeStrike": 1.26,
     "Name": "The Tithe Moors III",
     "Theme": "greenvalley",
     "Background": null,
@@ -375,8 +375,8 @@
   },
   {
     "Id": "lanternroad-01",
-    "FoeHp": 1.35,
-    "FoeStrike": 1.08,
+    "FoeHp": 0.45,
+    "FoeStrike": 1.11,
     "Name": "The Lantern Road I",
     "Theme": "lanternroad",
     "Background": null,
@@ -522,8 +522,8 @@
   },
   {
     "Id": "lanternroad-02",
-    "FoeHp": 1.2,
-    "FoeStrike": 1.15,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.91,
     "Name": "The Lantern Road II",
     "Theme": "lanternroad",
     "Background": null,
@@ -679,8 +679,8 @@
   },
   {
     "Id": "lanternroad-03",
-    "FoeHp": 0.6,
-    "FoeStrike": 1.7,
+    "FoeHp": 0.45,
+    "FoeStrike": 1.52,
     "Name": "The Lantern Road VIII",
     "Theme": "lanternroad",
     "Background": null,
@@ -855,8 +855,8 @@
   },
   {
     "Id": "desert-01",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.42,
+    "FoeHp": 0.79,
+    "FoeStrike": 4,
     "Name": "The Ember Reach I",
     "Theme": "desert",
     "Background": null,
@@ -1002,8 +1002,8 @@
   },
   {
     "Id": "desert-02",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.53,
+    "FoeHp": 0.56,
+    "FoeStrike": 4,
     "Name": "The Ember Reach II",
     "Theme": "desert",
     "Background": null,
@@ -1157,8 +1157,8 @@
   },
   {
     "Id": "desert-03",
-    "FoeHp": 1.44,
-    "FoeStrike": 2.64,
+    "FoeHp": 0.45,
+    "FoeStrike": 3.6,
     "Rules": [
       "firetrail"
     ],
@@ -1317,8 +1317,8 @@
   },
   {
     "Id": "swamp-01",
-    "FoeHp": 1.35,
-    "FoeStrike": 1.55,
+    "FoeHp": 0.71,
+    "FoeStrike": 1.75,
     "Name": "The Arkgrave I",
     "Theme": "swamp",
     "Background": null,
@@ -1470,8 +1470,8 @@
   },
   {
     "Id": "swamp-02",
-    "FoeHp": 1.25,
-    "FoeStrike": 1.48,
+    "FoeHp": 0.47,
+    "FoeStrike": 1.86,
     "Name": "The Arkgrave II",
     "Theme": "swamp",
     "Background": null,
@@ -1637,8 +1637,8 @@
   },
   {
     "Id": "swamp-03",
-    "FoeHp": 0.6,
-    "FoeStrike": 1.6,
+    "FoeHp": 0.45,
+    "FoeStrike": 1.48,
     "Name": "The Arkgrave V",
     "Theme": "swamp",
     "Background": null,
@@ -1807,8 +1807,8 @@
   },
   {
     "Id": "cave-01",
-    "FoeHp": 1.6,
-    "FoeStrike": 2.9,
+    "FoeHp": 0.45,
+    "FoeStrike": 3.7,
     "Name": "The Hoarfrost I",
     "Theme": "cave",
     "Background": null,
@@ -1970,8 +1970,8 @@
   },
   {
     "Id": "cave-02",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.2,
+    "FoeHp": 0.9,
+    "FoeStrike": 3.45,
     "Rules": [
       "icetrail"
     ],
@@ -2138,8 +2138,8 @@
   },
   {
     "Id": "cave-03",
-    "FoeHp": 1.7,
-    "FoeStrike": 2.4,
+    "FoeHp": 0.45,
+    "FoeStrike": 3.1,
     "Rules": [
       "crackingfloor"
     ],
@@ -2303,8 +2303,8 @@
   },
   {
     "Id": "still-01",
-    "FoeHp": 1.38,
-    "FoeStrike": 2.7,
+    "FoeHp": 0.45,
+    "FoeStrike": 3.1,
     "Name": "The Hoarfrost IV",
     "Theme": "cave",
     "Background": "still",
@@ -2472,8 +2472,8 @@
   },
   {
     "Id": "still-02",
-    "FoeHp": 1.29,
-    "FoeStrike": 2,
+    "FoeHp": 0.45,
+    "FoeStrike": 2.9,
     "Name": "The Hoarfrost V",
     "Theme": "cave",
     "Background": "still",
@@ -2645,8 +2645,8 @@
   },
   {
     "Id": "still-03",
-    "FoeHp": 1.8,
-    "FoeStrike": 4.1,
+    "FoeHp": 0.55,
+    "FoeStrike": 5,
     "Rules": [
       "landmines"
     ],
@@ -2822,8 +2822,8 @@
   },
   {
     "Id": "cityruins-01",
-    "FoeHp": 1.8,
-    "FoeStrike": 4.3,
+    "FoeHp": 0.6,
+    "FoeStrike": 4.7,
     "Name": "Halcyon I",
     "Theme": "cityruins",
     "Background": null,
@@ -3005,8 +3005,8 @@
   },
   {
     "Id": "cityruins-02",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.78,
+    "FoeHp": 0.55,
+    "FoeStrike": 4.7,
     "Name": "Halcyon II",
     "Theme": "cityruins",
     "Background": null,
@@ -3186,8 +3186,8 @@
   },
   {
     "Id": "cityruins-03",
-    "FoeHp": 1.23,
-    "FoeStrike": 2.8,
+    "FoeHp": 0.45,
+    "FoeStrike": 3.35,
     "Name": "Halcyon III",
     "Theme": "cityruins",
     "Background": null,
@@ -3342,8 +3342,8 @@
   },
   {
     "Id": "cathedral-01",
-    "FoeHp": 0.72,
-    "FoeStrike": 2.8,
+    "FoeHp": 0.45,
+    "FoeStrike": 3.19,
     "Name": "Halcyon VIII",
     "Theme": "cityruins",
     "Background": "cathedral",
@@ -3505,8 +3505,8 @@
   },
   {
     "Id": "cathedral-02",
-    "FoeHp": 0.89,
-    "FoeStrike": 2.78,
+    "FoeHp": 0.45,
+    "FoeStrike": 3.61,
     "Rules": [
       "crackingfloor"
     ],
@@ -3669,8 +3669,8 @@
   },
   {
     "Id": "cathedral-03",
-    "FoeHp": 1.8,
-    "FoeStrike": 2.9,
+    "FoeHp": 0.78,
+    "FoeStrike": 3.5,
     "Name": "Halcyon X",
     "Theme": "cityruins",
     "Background": "cathedral",
@@ -3813,8 +3813,8 @@
   },
   {
     "Id": "bloom-01",
-    "FoeHp": 1,
-    "FoeStrike": 0.85,
+    "FoeHp": 0.46,
+    "FoeStrike": 0.95,
     "Name": "The Reddenwood I",
     "Theme": "bloom",
     "Background": null,
@@ -3942,8 +3942,8 @@
   },
   {
     "Id": "bloom-02",
-    "FoeHp": 0.8,
-    "FoeStrike": 0.78,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.85,
     "Name": "The Reddenwood II",
     "Theme": "bloom",
     "Background": null,
@@ -4079,8 +4079,8 @@
   },
   {
     "Id": "bloom-03",
-    "FoeHp": 0.6,
-    "FoeStrike": 0.64,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.66,
     "Name": "The Reddenwood VII",
     "Theme": "bloom",
     "Background": null,
@@ -4594,8 +4594,8 @@
   },
   {
     "Id": "greenvalley-04",
-    "FoeHp": 1,
-    "FoeStrike": 1.2,
+    "FoeHp": 0.82,
+    "FoeStrike": 1.14,
     "Rules": [
       "holds-barricades"
     ],
@@ -4714,8 +4714,8 @@
   },
   {
     "Id": "greenvalley-05",
-    "FoeHp": 1,
-    "FoeStrike": 1.08,
+    "FoeHp": 0.72,
+    "FoeStrike": 1.18,
     "Rules": [
       "holds-barricades"
     ],
@@ -4828,8 +4828,8 @@
   },
   {
     "Id": "desert-04",
-    "FoeHp": 1.8,
-    "FoeStrike": 4.8,
+    "FoeHp": 1,
+    "FoeStrike": 5,
     "Rules": [
       "shardfall-strikes"
     ],
@@ -4972,8 +4972,8 @@
   },
   {
     "Id": "desert-05",
-    "FoeHp": 1.4,
-    "FoeStrike": 4.5,
+    "FoeHp": 0.6,
+    "FoeStrike": 5.5,
     "Rules": [
       "shardfall-strikes"
     ],
@@ -5123,8 +5123,8 @@
   },
   {
     "Id": "swamp-04",
-    "FoeHp": 1.35,
-    "FoeStrike": 3.56,
+    "FoeHp": 0.9,
+    "FoeStrike": 3.09,
     "Rules": [
       "rising-tide"
     ],
@@ -5249,8 +5249,8 @@
   },
   {
     "Id": "swamp-05",
-    "FoeHp": 0.6,
-    "FoeStrike": 4.3,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.5,
     "Rules": [
       "rising-tide"
     ],
@@ -5399,8 +5399,8 @@
   },
   {
     "Id": "cave-04",
-    "FoeHp": 1.21,
-    "FoeStrike": 3.11,
+    "FoeHp": 0.45,
+    "FoeStrike": 4,
     "Rules": [
       "anchor-pull"
     ],
@@ -5555,8 +5555,8 @@
   },
   {
     "Id": "cave-05",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.83,
+    "FoeHp": 0.9,
+    "FoeStrike": 4.08,
     "Rules": [
       "anchor-pull"
     ],
@@ -5682,8 +5682,8 @@
   },
   {
     "Id": "cityruins-04",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.3,
+    "FoeHp": 0.52,
+    "FoeStrike": 4.5,
     "Rules": [
       "crackingfloor"
     ],
@@ -5826,8 +5826,8 @@
   },
   {
     "Id": "cityruins-05",
-    "FoeHp": 1.72,
-    "FoeStrike": 2.91,
+    "FoeHp": 0.45,
+    "FoeStrike": 4,
     "Rules": [
       "crackingfloor"
     ],
@@ -5976,8 +5976,8 @@
   },
   {
     "Id": "morrowsshadow-01",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.8,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.6,
     "Name": "The Ashfells I",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -6127,8 +6127,8 @@
   },
   {
     "Id": "morrowsshadow-02",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.9,
+    "FoeHp": 0.55,
+    "FoeStrike": 4.6,
     "Name": "The Ashfells II",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -6290,8 +6290,8 @@
   },
   {
     "Id": "morrowsshadow-03",
-    "FoeHp": 1.8,
-    "FoeStrike": 4.5,
+    "FoeHp": 0.65,
+    "FoeStrike": 5.6,
     "Name": "The Ashfells X",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -6727,8 +6727,8 @@
   },
   {
     "Id": "greenvalley-06",
-    "FoeHp": 1,
-    "FoeStrike": 1.56,
+    "FoeHp": 0.73,
+    "FoeStrike": 1.52,
     "Name": "The Tithe Moors VI",
     "Theme": "greenvalley",
     "Background": null,
@@ -6868,8 +6868,8 @@
   },
   {
     "Id": "greenvalley-07",
-    "FoeHp": 1,
-    "FoeStrike": 1.18,
+    "FoeHp": 0.75,
+    "FoeStrike": 1.29,
     "Name": "The Tithe Moors VII",
     "Theme": "greenvalley",
     "Background": null,
@@ -7003,8 +7003,8 @@
   },
   {
     "Id": "greenvalley-08",
-    "FoeHp": 1,
-    "FoeStrike": 1.2,
+    "FoeHp": 0.6,
+    "FoeStrike": 1.37,
     "Name": "The Tithe Moors VIII",
     "Theme": "greenvalley",
     "Background": null,
@@ -7150,8 +7150,8 @@
   },
   {
     "Id": "greenvalley-09",
-    "FoeHp": 1,
-    "FoeStrike": 1.04,
+    "FoeHp": 0.6,
+    "FoeStrike": 1.06,
     "Name": "The Tithe Moors IX",
     "Theme": "greenvalley",
     "Background": null,
@@ -7297,6 +7297,8 @@
   },
   {
     "Id": "greenvalley-10",
+    "FoeHp": 0.6,
+    "FoeStrike": 1.06,
     "Name": "The Tithe Moors X",
     "Theme": "greenvalley",
     "Background": null,
@@ -7443,8 +7445,8 @@
   },
   {
     "Id": "bloom-04",
-    "FoeHp": 1,
-    "FoeStrike": 0.65,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.64,
     "Name": "The Reddenwood III",
     "Theme": "bloom",
     "Background": null,
@@ -7548,8 +7550,8 @@
   },
   {
     "Id": "bloom-05",
-    "FoeHp": 0.6,
-    "FoeStrike": 0.53,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.54,
     "Name": "The Reddenwood IV",
     "Theme": "bloom",
     "Background": null,
@@ -7653,8 +7655,8 @@
   },
   {
     "Id": "bloom-06",
-    "FoeHp": 0.6,
-    "FoeStrike": 0.61,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.65,
     "Name": "The Reddenwood V",
     "Theme": "bloom",
     "Background": null,
@@ -7782,8 +7784,8 @@
   },
   {
     "Id": "bloom-07",
-    "FoeHp": 0.6,
-    "FoeStrike": 0.76,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.83,
     "Name": "The Reddenwood VI",
     "Theme": "bloom",
     "Background": null,
@@ -7911,8 +7913,8 @@
   },
   {
     "Id": "bloom-08",
-    "FoeHp": 0.6,
-    "FoeStrike": 0.85,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.9,
     "Name": "The Reddenwood VIII",
     "Theme": "bloom",
     "Background": null,
@@ -8040,8 +8042,8 @@
   },
   {
     "Id": "bloom-09",
-    "FoeHp": 0.82,
-    "FoeStrike": 0.79,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.74,
     "Name": "The Reddenwood IX",
     "Theme": "bloom",
     "Background": null,
@@ -8163,8 +8165,8 @@
   },
   {
     "Id": "bloom-10",
-    "FoeHp": 1,
-    "FoeStrike": 1.03,
+    "FoeHp": 0.45,
+    "FoeStrike": 1,
     "Name": "The Reddenwood X",
     "Theme": "bloom",
     "Background": null,
@@ -8286,8 +8288,8 @@
   },
   {
     "Id": "lanternroad-04",
-    "FoeHp": 0.91,
-    "FoeStrike": 1,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.76,
     "Name": "The Lantern Road III",
     "Theme": "lanternroad",
     "Background": null,
@@ -8439,8 +8441,8 @@
   },
   {
     "Id": "lanternroad-05",
-    "FoeHp": 0.63,
-    "FoeStrike": 0.93,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.81,
     "Name": "The Lantern Road IV",
     "Theme": "lanternroad",
     "Background": null,
@@ -8592,8 +8594,8 @@
   },
   {
     "Id": "lanternroad-06",
-    "FoeHp": 0.66,
-    "FoeStrike": 1.16,
+    "FoeHp": 0.45,
+    "FoeStrike": 0.99,
     "Name": "The Lantern Road V",
     "Theme": "lanternroad",
     "Background": null,
@@ -8745,8 +8747,8 @@
   },
   {
     "Id": "lanternroad-07",
-    "FoeHp": 0.85,
-    "FoeStrike": 1.51,
+    "FoeHp": 0.45,
+    "FoeStrike": 1.6,
     "Name": "The Lantern Road VI",
     "Theme": "lanternroad",
     "Background": null,
@@ -8904,8 +8906,8 @@
   },
   {
     "Id": "lanternroad-08",
-    "FoeHp": 0.6,
-    "FoeStrike": 1.41,
+    "FoeHp": 0.45,
+    "FoeStrike": 1.34,
     "Name": "The Lantern Road VII",
     "Theme": "lanternroad",
     "Background": null,
@@ -9063,8 +9065,8 @@
   },
   {
     "Id": "lanternroad-09",
-    "FoeHp": 0.6,
-    "FoeStrike": 1.3,
+    "FoeHp": 0.45,
+    "FoeStrike": 1.52,
     "Name": "The Lantern Road IX",
     "Theme": "lanternroad",
     "Background": null,
@@ -9222,8 +9224,8 @@
   },
   {
     "Id": "lanternroad-10",
-    "FoeHp": 0.92,
-    "FoeStrike": 1.95,
+    "FoeHp": 0.45,
+    "FoeStrike": 2,
     "Name": "The Lantern Road X",
     "Theme": "lanternroad",
     "Background": null,
@@ -9388,8 +9390,8 @@
   },
   {
     "Id": "swamp-06",
-    "FoeHp": 0.78,
-    "FoeStrike": 1.8,
+    "FoeHp": 0.45,
+    "FoeStrike": 1.72,
     "Name": "The Arkgrave III",
     "Theme": "swamp",
     "Background": null,
@@ -9547,8 +9549,8 @@
   },
   {
     "Id": "swamp-07",
-    "FoeHp": 0.63,
-    "FoeStrike": 1.75,
+    "FoeHp": 0.45,
+    "FoeStrike": 1.9,
     "Name": "The Arkgrave IV",
     "Theme": "swamp",
     "Background": null,
@@ -9700,8 +9702,8 @@
   },
   {
     "Id": "swamp-08",
-    "FoeHp": 0.6,
-    "FoeStrike": 2.32,
+    "FoeHp": 0.45,
+    "FoeStrike": 2.27,
     "Name": "The Arkgrave VI",
     "Theme": "swamp",
     "Background": null,
@@ -9871,8 +9873,8 @@
   },
   {
     "Id": "swamp-09",
-    "FoeHp": 1.02,
-    "FoeStrike": 2.35,
+    "FoeHp": 0.45,
+    "FoeStrike": 2.55,
     "Name": "The Arkgrave VII",
     "Theme": "swamp",
     "Background": null,
@@ -10024,8 +10026,8 @@
   },
   {
     "Id": "swamp-10",
-    "FoeHp": 0.82,
-    "FoeStrike": 3.83,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.3,
     "Name": "The Arkgrave IX",
     "Theme": "swamp",
     "Background": null,
@@ -10195,8 +10197,8 @@
   },
   {
     "Id": "desert-06",
-    "FoeHp": 1.37,
-    "FoeStrike": 2.77,
+    "FoeHp": 0.45,
+    "FoeStrike": 3.32,
     "Name": "The Ember Reach III",
     "Theme": "desert",
     "Background": null,
@@ -10342,8 +10344,8 @@
   },
   {
     "Id": "desert-07",
-    "FoeHp": 1.49,
-    "FoeStrike": 2.93,
+    "FoeHp": 0.45,
+    "FoeStrike": 3.95,
     "Name": "The Ember Reach IV",
     "Theme": "desert",
     "Background": null,
@@ -10501,8 +10503,8 @@
   },
   {
     "Id": "desert-08",
-    "FoeHp": 1.14,
-    "FoeStrike": 4,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.6,
     "Name": "The Ember Reach VI",
     "Theme": "desert",
     "Background": null,
@@ -10660,8 +10662,8 @@
   },
   {
     "Id": "desert-09",
-    "FoeHp": 1.27,
-    "FoeStrike": 3.47,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.35,
     "Name": "The Ember Reach VII",
     "Theme": "desert",
     "Background": null,
@@ -10819,8 +10821,8 @@
   },
   {
     "Id": "desert-10",
-    "FoeHp": 1.05,
-    "FoeStrike": 4.5,
+    "FoeHp": 0.65,
+    "FoeStrike": 4.6,
     "Name": "The Ember Reach IX",
     "Theme": "desert",
     "Background": null,
@@ -10984,8 +10986,8 @@
   },
   {
     "Id": "morrowsshadow-04",
-    "FoeHp": 1.66,
-    "FoeStrike": 3.06,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.5,
     "Name": "The Ashfells III",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -11143,8 +11145,8 @@
   },
   {
     "Id": "morrowsshadow-05",
-    "FoeHp": 1.07,
-    "FoeStrike": 2.72,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.2,
     "Name": "The Ashfells IV",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -11302,8 +11304,8 @@
   },
   {
     "Id": "morrowsshadow-06",
-    "FoeHp": 1.08,
-    "FoeStrike": 2.93,
+    "FoeHp": 0.45,
+    "FoeStrike": 3.8,
     "Name": "The Ashfells V",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -11461,8 +11463,8 @@
   },
   {
     "Id": "morrowsshadow-07",
-    "FoeHp": 1.73,
-    "FoeStrike": 4,
+    "FoeHp": 0.6,
+    "FoeStrike": 4.8,
     "Name": "The Ashfells VI",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -11626,8 +11628,8 @@
   },
   {
     "Id": "morrowsshadow-08",
-    "FoeHp": 0.96,
-    "FoeStrike": 3.81,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.4,
     "Name": "The Ashfells VII",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -11791,8 +11793,8 @@
   },
   {
     "Id": "morrowsshadow-09",
-    "FoeHp": 1.1,
-    "FoeStrike": 3.65,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.5,
     "Name": "The Ashfells VIII",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -11962,8 +11964,8 @@
   },
   {
     "Id": "morrowsshadow-10",
-    "FoeHp": 1.59,
-    "FoeStrike": 3.52,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.7,
     "Name": "The Ashfells IX",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -12127,8 +12129,8 @@
   },
   {
     "Id": "cave-06",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.18,
+    "FoeHp": 0.53,
+    "FoeStrike": 4,
     "Name": "The Hoarfrost VII",
     "Theme": "cave",
     "Background": null,
@@ -12286,8 +12288,8 @@
   },
   {
     "Id": "cave-07",
-    "FoeHp": 1.8,
-    "FoeStrike": 3.28,
+    "FoeHp": 0.49,
+    "FoeStrike": 4.5,
     "Name": "The Hoarfrost IX",
     "Theme": "cave",
     "Background": null,
@@ -12457,8 +12459,8 @@
   },
   {
     "Id": "cityruins-06",
-    "FoeHp": 1.25,
-    "FoeStrike": 3.37,
+    "FoeHp": 0.45,
+    "FoeStrike": 4.5,
     "Name": "Halcyon VI",
     "Theme": "cityruins",
     "Background": null,
@@ -12628,8 +12630,8 @@
   },
   {
     "Id": "cityruins-07",
-    "FoeHp": 0.98,
-    "FoeStrike": 2.64,
+    "FoeHp": 0.45,
+    "FoeStrike": 2.92,
     "Name": "Halcyon VII",
     "Theme": "cityruins",
     "Background": null,
