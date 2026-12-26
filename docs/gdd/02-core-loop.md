@@ -72,7 +72,7 @@ standing is not bound by it, because a lone hero cannot pincer.
 
 A lone hero has 180 seconds of battle time (`LoneHeroTireSeconds`) to fell a foe, or it tires. The game warns 60 seconds
 before. Then each turn costs 5% of max HP (`LoneHeroTireShare`), then 10%, then 15%, until a foe falls or the hero does. A
-foe's fall, an armor pip knocked off, a new wave or a second hero on the board starts the count again; damage alone does
+foe's fall (not a hatchling's), an armor pip knocked off, a new wave or a second hero on the board starts the count again; damage alone does
 not. A lost fight therefore ends soon, and a fight neither side can win always ends. Drills and
 scripted withdrawal stages are exempt.
 

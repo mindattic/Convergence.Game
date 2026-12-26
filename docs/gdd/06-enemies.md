@@ -41,7 +41,8 @@ A foe is one `ClassDef` row in `Resources/Content/classes.json` with `Team: "Ene
   hold the wave open, and raise the owner on their third turn (`RemainsTurnsToRise`) at half HP. It rises once, pays
   nothing the second time and leaves no new remains.
 - **Snakes.** A body segment has half the head's max HP and no turn. While any segment behind it lives, a blow on a
-  segment or the head lands at x0.25 (`ArmoredDamageShare`). Cut from the tail.
+  segment or the head lands at x0.25 (`ArmoredDamageShare`). Cut from the tail. A snake never retreats, and a head stuck for three turns swaps ends with
+  its tail (`CoilTurnsRoundAfter`).
 
 ## How enemies decide
 
@@ -109,6 +110,7 @@ Ties go to distance, then HP, then id. A prone hero is never picked. A taunting 
 
 - **Retreat.** Below 30% HP (`RetreatHpThreshold`) most foes step away. Scavengers do so below 50%. Berserker,
   Relentless, Bomber and Sentinel never do.
+- **Last foe.** The last foe standing retreats for at most 3 turns (`LastFoeRetreatTurns`), then fights.
 - **Lone hero.** With one hero left no foe retreats, and Commander, Trapper, Kiter, Medic and Ambusher act as Berserker.
 - **Last of its escorts.** A Commander, Trapper, Kiter or Medic with no fighting ally left also acts as Berserker.
 
