@@ -19,6 +19,7 @@ namespace Convergence.App
         /// much, and the coins burst from the board's centre into the gold counter with the coin chime.</summary>
         private IEnumerator WaveClearedAnim(WaveClearedEvent wc)
         {
+            board.Lines.ClearLines(); // GG-T3800: the last pincer's outline stood round an empty tile through the victory
             if (wc.Coins <= 0) { ShowBanner(UiText.Get("wave/cleared")); yield return Tween.Wait(Timing.Emphasis); yield break; }
             ShowBanner(InCrucible ? UiText.Get("wave/crucible-cleared", ("wave", wc.Wave + 1), ("coins", wc.Coins)) : UiText.Get("wave/cleared-coins", ("coins", wc.Coins)));
             var at = new Vector2(BoardView.Tile * 3, BoardView.Tile * 4);

@@ -29,7 +29,9 @@ namespace Convergence.App
 
         private void Update()
         {
-            if (!(GameApp.I?.Router?.Current is PostBattleScreen)) return;
+            // GG-T3800: once results have come up it keeps counting, so a -demo or --tour run that moves on early still
+            // closes on time instead of adding up results time over several battles.
+            if (shown <= 0f && !(GameApp.I?.Router?.Current is PostBattleScreen)) return;
             shown += Time.unscaledDeltaTime;
             if (shown < seconds) return;
             enabled = false;

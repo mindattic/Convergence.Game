@@ -481,7 +481,7 @@ namespace Convergence.App
 
             var list = HugPanel(col); // GG-T2405: three lines, so the card hugs them rather than stretching to the footer
             if (!string.IsNullOrEmpty(report.WithdrawLine))
-                Ui.Para(report.WithdrawLine, list).name = "withdraw-line";
+                Ui.Para(Commander.Fill(report.WithdrawLine, App.Save, App.Profile?.Name), list).name = "withdraw-line";
             Ui.Para(UiText.Get("results/withdraw-line"), list, "dim");
             TurnsRow(list);
 
@@ -511,7 +511,7 @@ namespace Convergence.App
 
             var list = HugPanel(col);
             // GG-T2405: the title already says "Drill cleared", so the line under it never repeats it.
-            var t = Ui.Para(fellBack && !string.IsNullOrEmpty(report.WithdrawLine) ? report.WithdrawLine
+            var t = Ui.Para(fellBack && !string.IsNullOrEmpty(report.WithdrawLine) ? Commander.Fill(report.WithdrawLine, App.Save, App.Profile?.Name) // GG-T3800: it can name the Commander
                 : !passed ? UiText.Get("results/drill-retry")
                 : first ? UiText.Get("results/drill-first")
                 : nextId != null ? UiText.Get("results/drill-next")

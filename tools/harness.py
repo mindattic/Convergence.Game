@@ -2421,6 +2421,8 @@ def prologue(run="prologue", device=devices.DEFAULT, capture=True, timeout=3600)
                 through_story(wait=1.0)
             elif scr == "levelup":
                 call("clicktext", text="Skip"); time.sleep(1.0)
+            elif scr == "region":  # GG-T3800: the vault and the road to Tithe are spaces on the region's road now
+                call("click", name="travel-step-on"); time.sleep(1.5)
             elif scr in ("postbattle", "results"):
                 if _tap_failed(call("click", name="continue")) and _tap_failed(call("clicktext", text="Next")):
                     call("clicktext", text="Continue")
