@@ -24,7 +24,7 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py coachcamp [RUN] [--nocapture]  # GG-T542: repair, Forge, armor, enchant and training lessons followed mark by mark
     python tools/harness.py coachskip [RUN] [--nocapture]  # GG-T542: Skip tutorial (and its confirm), then Settings > How to play > Replay tutorials
     python tools/harness.py frontdoor [RUN] [--name NAME] [--nocapture]  # GG-T1408: fresh -saveRoot first run: splash, Create Profile, Main Menu,
-                                             #   Start Journey, crawl Skip, drills 1-5 by coach mark, graduation, Camp's first lesson.
+                                             #   Start Journey, the first scene, the region map (`prologue` plays on from there).
                                              #   One game player, run when the owner asks; not a soak.
     python tools/harness.py prologue [RUN] [--device DEVICE] [--nocapture]  # GG-T2083: fresh -saveRoot, -coach, every prologue
                                              #   beat to the woken waystone, a screenshot per beat; DEVICE from tools/devices.json
@@ -653,6 +653,9 @@ def pick_party(ids=STARTING_PARTY, timeout=10.0):
         # GG-T532: a -variants run asks each joining hero's look (only classes with male art); take the default.
         if call("names", prefix="variant-female"):
             call("click", name="variant-female"); time.sleep(0.8)
+            continue
+        if call("names", prefix="choose-second"):  # "New to Convergence?": skip the prologue
+            call("click", name="choose-second"); time.sleep(1.0)
             continue
         screen = call("state")["screen"]
         if screen == "hub":
@@ -1789,8 +1792,8 @@ def fullloop(run="fullloop", battles=4, speed=3):
     fails, notes = [], []
     launch(run, extra=("-allfeatures",), fresh=True)
     _wait_screen("title"); time.sleep(0.6)
-    _tap_until(lambda: call("click", name="title-start"), lambda: any("Slot 1" in t for t in call("texts")), tries=4)
-    _tap_until(lambda: call("clicktext", text="Slot 1"), lambda: call("state")["screen"] == "charselect", tries=4, wait=1.0)
+    # Every slot of a fresh save root is empty, so Start Journey opens the party pick with no slot picker.
+    _tap_until(lambda: call("click", name="title-start"), lambda: call("state")["screen"] == "charselect", tries=4, wait=1.0)
     if not pick_party():
         print("FAIL: party select"); return False
     call("speed", x=speed)
@@ -2520,12 +2523,6 @@ def skipprologue(run="skipprologue", device=None):
     return not fails
 
 
-def _tutorial_stages():
-    """campaign.json's Tutorial list (the drill stage ids, in order)."""
-    with open(os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "campaign.json"), encoding="utf-8") as fh:
-        return list(json.load(fh).get("Tutorial") or ())
-
-
 def _slot_save(run, slot=0):
     """The newest slotN.json under the run's own -saveRoot (any profile), parsed; None when there is none."""
     files = glob.glob(os.path.join(ROOT, "artifacts", run, "saves", "**", f"slot{slot + 1}.json"), recursive=True)
@@ -2540,22 +2537,17 @@ def _click_until_screen(name, leaves, tries=6, wait=6.0):
     return _tap_until(lambda: call("click", name=name), lambda: call("state")["screen"] != leaves, tries=tries, wait=wait) > 0
 
 
-def frontdoor(run="frontdoor", capture=True, name="Rowan", retries=2):
-    """GG-T1408 (BIBLE 11.2 front door, 15.4, 9 drills, 27.0): the whole first run as a player meets it, on a fresh
-    -saveRoot (artifacts/<run>/saves, wiped first), one game player, with -coach so every lesson runs. Not a soak.
-      splash (-start splash: the boot a player gets; automation otherwise opens on the Title) -> Create Profile, all
-      three steps (name typed, Next, Next, Begin) -> Main Menu (the profile row shows the name) -> Start Journey (no
-      slot picker: every slot is empty) -> team pick -> New to Convergence? -> Play the drills -> opening crawl, Skip ->
-      any Founding dialogue -> drills 1..5 played through coach_battle (each popup and mark followed, the bot's move
-      between lessons; a lost drill is retried) -> the last drill's To Camp -> the graduation card (Lead on) -> Camp's
-      first-visit lesson (hub-adventure) followed with coach_follow.
-    Checks: the splash hands off to Create Profile; the profile is created and active; each drill's lessons showed
-    marks; the save (slot1.json) has every drill cleared, the onboarding Done and CommanderName = the name; no log
-    errors. Screenshots (and the coach .coach.json files) land in artifacts/<run>/. Exit 1 on any failure."""
+def frontdoor(run="frontdoor", capture=True, name="Rowan"):
+    """GG-T1408 (BIBLE 11.2 front door): the first launch as a player meets it, on a fresh -saveRoot
+    (artifacts/<run>/saves, wiped first), up to the first map. `prologue` plays everything after it (GG-T3827).
+      splash (-start splash: the boot a player gets; automation otherwise opens on the Title) -> Create Profile (name
+      typed, Create) -> Main Menu (the profile row shows the name) -> Start Journey (no slot picker: every slot is
+      empty) -> team pick -> New to Convergence? -> Play the drills -> the first scene -> the region map.
+    Checks: the splash hands off to Create Profile; the profile is created and active; each step leads to the next; the
+    save's CommanderName is the name; no log errors. Screenshots land in artifacts/<run>/. Exit 1 on any failure."""
     fails = []
     del _COACH_SEEN[:]
     del _COACH_SHOTS[:]
-    drills = _tutorial_stages()
     launch(run, extra=("-start", "splash", "-coach") + (("-capture", "video", "hq") if capture else ()), fresh=True)
     try:
         # 1. Splash (about 3 s): the logo, then Create Profile because this -saveRoot has no profile that ran first.
@@ -2616,101 +2608,22 @@ def frontdoor(run="frontdoor", capture=True, name="Rowan", retries=2):
         else:
             fails.append("New to Convergence? never asked")
 
-        # 6. The opening crawl (Skip), then any Founding dialogue.
-        _step("opening-crawl")
-        if _wait_screen("crawl", 10):
-            time.sleep(1.5)
-            shot("08-opening-crawl")
-            r = call("click", name="crawl-skip")
-            if _tap_failed(r):
-                call("clicktext", text="Skip")
-            time.sleep(1.2)
-        else:
-            fails.append(f"no opening crawl after Play the drills (on {call('state')['screen']})")
-        if call("state")["screen"] == "dialogue":
-            time.sleep(0.8)
-            shot("09-founding")
-            finish_dialogue()
-            time.sleep(1.0)
-
-        # 7. The drills, each lesson followed mark by mark; Next drill, and To Camp after the last.
-        for i, stage in enumerate(drills, 1):
-            _step(f"drill-{i}")
-            lessons = drill_lessons(stage)
-            won = False
-            for attempt in range(retries + 1):
-                if not _wait_screen("battle", 15):
-                    fails.append(f"drill {i} ({stage}) never started (on {call('state')['screen']})")
-                    break
-                time.sleep(1.5)
-                if attempt == 0:
-                    shot(f"10-drill{i}-start")
-                ended = coach_battle(f"d{i}", lessons=lessons)
-                coach_follow(f"d{i}r", settle=1.0)  # a lesson the results card may carry
-                shot(f"11-drill{i}-results" + (f"-try{attempt + 1}" if attempt else ""))
-                if ended != "postbattle":
-                    fails.append(f"drill {i} ({stage}) ended on {ended}, not its results card")
-                    break
-                if call("names", prefix="retry"):
-                    print(f"[frontdoor] drill {i} lost (try {attempt + 1}); Retry", flush=True)
-                    _click_until_screen("retry", "postbattle")
-                    continue
-                won = True
-                break
-            for l, (pop, marks) in lesson_report(lessons=lessons).items():
-                print(f"   drill {i} {l:10s} popup={'yes' if pop else 'NO '} marks={'yes' if marks else 'NO'}", flush=True)
-                if not marks:
-                    fails.append(f"drill {i} lesson {l}: no coach marks")
-            if not won:
-                fails.append(f"drill {i} ({stage}) not cleared")
-                raise RuntimeError("drill not cleared")
-            last = i == len(drills)
-            if not _click_until_screen("continue" if last else "next", "postbattle"):
-                fails.append(f"drill {i}: {'To Camp' if last else 'Next drill'} didn't leave the results card")
-
-        # 8. Graduation: To Camp (any chapter crawl first), the heroes' card, Lead on.
-        _step("graduation")
-        end = time.time() + 60
-        while time.time() < end and call("state")["screen"] != "hub":
-            if call("state")["screen"] in ("crawl", "dialogue"):
-                through_story(wait=1.0)
-            time.sleep(0.5)
-        if call("state")["screen"] != "hub":
-            fails.append(f"To Camp after the last drill didn't reach Camp (on {call('state')['screen']})")
-        end = time.time() + 10
-        while time.time() < end and not call("names", prefix="graduation-card"):
-            time.sleep(0.3)
-        if call("names", prefix="graduation-card"):
-            time.sleep(0.8)
-            shot("12-graduation")
-            call("click", name="notice-ok"); time.sleep(0.8)
-        else:
-            fails.append("no graduation card on Camp's first visit")
-
-        # 9. Camp's first-visit lesson (the Adventure row), followed; the onboarding ends with it.
-        _step("camp-first-visit")
-        c = _await_lesson(CAMP_FIRST_VISIT_LESSON, timeout=8)
-        shot("13-camp-first-visit")
-        if not c:
-            fails.append(f"no {CAMP_FIRST_VISIT_LESSON} lesson after the graduation card: {coach_info()}")
-        met = coach_follow("camp", settle=2.0)
-        print("[frontdoor] Camp lessons:", met, flush=True)
+        # 6. The Prologue opens (its first scene, or a crawl) and hands over to the region map.
+        _step("opening")
+        time.sleep(1.5)
+        if call("state")["screen"] not in ("crawl", "dialogue"):
+            fails.append(f"the Prologue opened on {call('state')['screen']}, not its first scene")
+        shot("08-opening")
+        end = time.time() + 90
+        while time.time() < end and call("state")["screen"] in ("crawl", "dialogue"):
+            through_story(wait=1.0)
+        if call("state")["screen"] != "region":
+            fails.append(f"the first scene led to {call('state')['screen']}, not the region map")
         time.sleep(1.0)
-        shot("14-camp")
-
-        # 10. The save: every drill cleared, the onboarding done, the Commander named.
-        save = _slot_save(run)
-        if save is None:
-            fails.append("no slot1.json under the run's saves")
-        else:
-            cleared = set(save.get("ClearedDrills") or ())
-            if not set(drills) <= cleared:
-                fails.append(f"drills not marked cleared: {sorted(set(drills) - cleared)}")
-            step = (save.get("Onboarding") or {}).get("Step")
-            if step not in (3, "Done"):
-                fails.append(f"the onboarding isn't Done: {step}")
-            if save.get("CommanderName") != name:
-                fails.append(f"CommanderName is {save.get('CommanderName')!r}, not {name!r}")
+        shot("09-region")
+        save = _slot_save(run) or {}
+        if save.get("CommanderName") != name:
+            fails.append(f"CommanderName is {save.get('CommanderName')!r}, not {name!r}")
         errs = [l[:300] for l in call("logs") if l.startswith(("Error", "Exception")) and "first mouse" not in l]
         if errs:
             fails.append(f"log errors {errs[:3]}")
@@ -2728,10 +2641,6 @@ def frontdoor(run="frontdoor", capture=True, name="Rowan", retries=2):
             pass
     print("FAILURES:" if fails else "FRONT DOOR OK", *fails, sep="\n  ")
     return not fails
-
-
-# GG-T1401: Camp's first-visit lesson after the graduation card (CampCoach.AdventureLesson).
-CAMP_FIRST_VISIT_LESSON = "hub-adventure"
 
 
 # GG-T542: the Camp-menu lessons a seeded vendor would open on the Camp menu (and Equip gear), marked seen by the
@@ -3372,7 +3281,7 @@ def bonds(run="bonds"):
             while time.time() < end and call("state")["screen"] == "dialogue":
                 chips.update(call("names", prefix="dlg-bond-"))
                 choices = sorted(call("names", prefix="choice-"))
-                call("click", name=choices[-1] if choices else "dlg-skip")
+                call("click", name=choices[0] if choices else "dlg-skip")  # the last answers can sum to 0 (Knight: +4, -4)
                 time.sleep(0.7)
             finish_dialogue()
             shot("02-after-scene")
@@ -3998,7 +3907,7 @@ def navcheck(run="navcheck"):
                 return False
         return True
 
-    for tab, page in (("campaign", "stages"), ("heroes", "heroes"), ("summon", "summon"), ("shop", "shop")):
+    for tab, page in (("campaign", "region"), ("heroes", "heroes"), ("summon", "summon"), ("shop", "merchant")):
         ok = deep("shop", "diamonds") and len(stack()) == 3
         r = call("click", name=f"nav-{tab}"); time.sleep(0.9)
         st = stack()
@@ -4010,13 +3919,14 @@ def navcheck(run="navcheck"):
     r = call("click", name="home"); time.sleep(0.9)
     checks["header Home from depth 3 lands on the hub"] = ok and not _tap_failed(r) and stack() == ["hub"]
 
-    ok = deep("diamonds", "shop")
-    r = call("click", name="header-shards"); time.sleep(0.9)
-    st = stack()
-    checks["Shard Store from the strip pops back to the one on the stack"] = ok and not _tap_failed(r) and st == ["diamonds", "hub"]
-    r = call("click", name="header-shards"); time.sleep(0.5)
-    st = stack()
-    checks["no screen twice on the stack"] = len(set(st)) == len(st) and st == ["diamonds", "hub"]
+    if call("names", prefix="header-shards"):  # the strip shows the premium currency only where purchases are on
+        ok = deep("diamonds", "shop")
+        r = call("click", name="header-shards"); time.sleep(0.9)
+        st = stack()
+        checks["Shard Store from the strip pops back to the one on the stack"] = ok and not _tap_failed(r) and st == ["diamonds", "hub"]
+        r = call("click", name="header-shards"); time.sleep(0.5)
+        st = stack()
+        checks["no screen twice on the stack"] = len(set(st)) == len(st) and st == ["diamonds", "hub"]
 
     call("home"); time.sleep(0.6)
     call("goto", screen="results"); time.sleep(1.0)
