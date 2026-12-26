@@ -192,6 +192,9 @@ module (`get-size total --modules=base`, 190 MB) and reports the total. The asse
 permissions are removed from the launcher manifest (`RemoveUnusedPermissions`): install-time packs never use its
 download service. Local install with packs: `bundletool build-apks --local-testing` then `install-apks`.
 
+**2026-12-26 (GG-T3856, GG-T3858): remeasure at the next release build.** The set-piece backdrops, skies and road plates add several
+large pictures to the install-time pack (not the base module); no Android build has been made since.
+
 Headroom is about 37 MB. Every new backdrop costs ~0.37 MB, a portrait ~0.2 MB, a minute of music ~0.55 MB. ASTC
 barely shrinks in the zip (portraits only zip well because of their transparent margins), so these per-asset costs add
 up linearly. Visual check (2026-11-20, astcenc via `EditorUtility.CompressTexture`, viewed at 2x zoom): ASTC 8x8 on a
@@ -501,7 +504,7 @@ only Xcode on a Mac can compile, sign, archive and upload it. What the export se
 | Release / development | release; `-Dev` (or `GG_IOS_DEV=1`) exports a development build | |
 | Privacy manifest | `Plugins/iOS/PrivacyInfo.xcprivacy`, copied into the app target by `Editor/IosPrivacyCompliance` (Unity also merges it into UnityFramework's) | App Store Connect rejects uploads without required-reason declarations (GG-T1532; what it declares: `docs/legal/app-privacy-labels.md`) |
 | Export compliance | `ITSAppUsesNonExemptEncryption = false` in Info.plist (`Editor/IosPrivacyCompliance`) | only exempt crypto (OS HTTPS, SHA-256 hashing), so no per-upload question; the export **fails** if it links AdSupport or AppTrackingTransparency or declares `NSUserTrackingUsageDescription`, since the game does not track |
-| App icon | `Assets/Convergence/AppIcon/app-icon-ios-SIZE-00.png` (20 to 1024 px, RGB), assigned to every iOS icon kind (App, Spotlight, Settings, Notification, Marketing) by `ConvergenceBuild.ApplyAppIcons` | the App Store rejects an icon with alpha and the master `app-icon-00.png` is RGBA; `python tools/make_ios_icons.py` flattens the master onto its background colour, so rerun it whenever the master changes (GG-T1533) |
+| App icon | `Assets/Convergence/AppIcon/app-icon-ios-SIZE-00.png` (20 to 1024 px, RGB), assigned to every iOS icon kind (App, Spotlight, Settings, Notification, Marketing) by `ConvergenceBuild.ApplyAppIcons` | the App Store rejects an icon with alpha so `python tools/app_icon.py` writes the full-bleed icons without one, from the cut-out picture in `Art/AppIcon/somnolith.png`; rerun it whenever that changes (GG-T1533, GG-T3857) |
 | Launch screen | image and background (relative): the adaptive foreground logo `app-icon-adaptive-fore-432-00.png` at 50% of the screen width (`IosLaunchLogoFillPct`) on #1F1F20 (`SplashScreen.backgroundColor`, the in-game boot colour), set by `ConvergenceBuild.ApplyIosLaunchScreen` from `BuildIOS` | matches the Android 12 splash (GG-T1519) instead of Unity's default (GG-T1533) |
 
 The first export is slow (the project switches to iOS and re-imports textures; IL2CPP converts the game to C++), as

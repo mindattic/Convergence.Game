@@ -53,7 +53,7 @@ namespace Convergence.Core.Content
         /// <summary>products.json (GG-T3078, docs/PRODUCTS.md): the products this codebase builds, Prologue and Fall of
         /// Somnolith. Empty in a database built in memory, which skips its checks.</summary>
         public ProductSheet Products = new ProductSheet();
-        /// <summary>backdroplayers.json (GG-T576, tools/split_backdrops.py): which backdrops are split into sky and
+        /// <summary>backdroplayers.json (GG-T576, tools/set_pieces.py): which backdrops are split into sky and
         /// foreground plates, keyed by file stem (<c>halcyon-00</c>).</summary>
         public Dictionary<string, BackdropLayerDef> BackdropLayers = new Dictionary<string, BackdropLayerDef>(StringComparer.OrdinalIgnoreCase);
         /// <summary>elements.json (GG-T371): the elemental interaction table (counters, statuses, tile reactions).</summary>

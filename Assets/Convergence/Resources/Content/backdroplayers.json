@@ -1,87 +1,122 @@
 {
   "anchor-wastes-00": {
-    "Sky": false,
-    "Why": "the pale 'sky' under the arches is fog and far walls; the cut is blotchy"
+    "Sky": true,
+    "SkyBottom": 0.415,
+    "SkyShare": 0.381,
+    "Removed": 0.0,
+    "Ground": 0.573
   },
   "anchor-wastes-01": {
-    "Sky": false,
-    "Why": "the pale 'sky' under the arches is fog and far walls; the cut is blotchy"
+    "Sky": true,
+    "SkyBottom": 0.437,
+    "SkyShare": 0.372,
+    "Removed": 0.0,
+    "Ground": 0.579
   },
   "anchor-wastes-02": {
-    "Sky": false,
-    "Why": "the pale 'sky' under the arches is fog and far walls; the cut is blotchy"
+    "Sky": true,
+    "SkyBottom": 0.412,
+    "SkyShare": 0.323,
+    "Removed": 0.0,
+    "Ground": 0.561
   },
   "anchor-wastes-03": {
-    "Sky": false,
-    "Why": "the pale 'sky' under the arches is fog and far walls; the cut is blotchy"
+    "Sky": true,
+    "SkyBottom": 0.387,
+    "SkyShare": 0.386,
+    "Removed": 0.0,
+    "Ground": 0.569
   },
   "arkgrave-00": {
-    "Sky": false,
-    "Why": "SegFormer reads the wrecked masts in the glowing fog as sky, so the Somnolith would float in front of them"
+    "Sky": true,
+    "SkyBottom": 0.495,
+    "SkyShare": 0.492,
+    "Removed": 0.0,
+    "Ground": 0.565
   },
   "arkgrave-01": {
-    "Sky": false,
-    "Why": "SegFormer reads the wrecked masts in the glowing fog as sky, so the Somnolith would float in front of them"
+    "Sky": true,
+    "SkyBottom": 0.514,
+    "SkyShare": 0.482,
+    "Removed": 0.0,
+    "Ground": 0.583
   },
   "arkgrave-02": {
-    "Sky": false,
-    "Why": "SegFormer reads the wrecked masts in the glowing fog as sky, so the Somnolith would float in front of them"
+    "Sky": true,
+    "SkyBottom": 0.506,
+    "SkyShare": 0.486,
+    "Removed": 0.0,
+    "Ground": 0.578
   },
   "arkgrave-03": {
-    "Sky": false,
-    "Why": "SegFormer reads the wrecked masts in the glowing fog as sky, so the Somnolith would float in front of them"
+    "Sky": true,
+    "SkyBottom": 0.515,
+    "SkyShare": 0.449,
+    "Removed": 0.0,
+    "Ground": 0.566
   },
   "arkgrave-04": {
-    "Sky": false,
-    "Why": "SegFormer reads the wrecked masts in the glowing fog as sky, so the Somnolith would float in front of them"
+    "Sky": true,
+    "SkyBottom": 0.431,
+    "SkyShare": 0.432,
+    "Removed": 0.0,
+    "Ground": 0.556
   },
   "bloom-00": {
     "Sky": true,
-    "SkyBottom": 0.665,
-    "SkyShare": 0.205,
-    "Removed": 0.056
+    "SkyBottom": 0.385,
+    "SkyShare": 0.337,
+    "Removed": 0.0,
+    "Ground": 0.561
   },
   "bloom-01": {
     "Sky": true,
-    "SkyBottom": 0.677,
-    "SkyShare": 0.24,
-    "Removed": 0.092
+    "SkyBottom": 0.406,
+    "SkyShare": 0.355,
+    "Removed": 0.0,
+    "Ground": 0.576
   },
   "bloom-02": {
     "Sky": true,
-    "SkyBottom": 0.264,
-    "SkyShare": 0.124,
-    "Removed": 0.037
+    "SkyBottom": 0.432,
+    "SkyShare": 0.356,
+    "Removed": 0.0,
+    "Ground": 0.574
   },
   "bloom-03": {
     "Sky": true,
-    "SkyBottom": 0.393,
-    "SkyShare": 0.166,
-    "Removed": 0.034
+    "SkyBottom": 0.41,
+    "SkyShare": 0.367,
+    "Removed": 0.0,
+    "Ground": 0.559
   },
   "bloom-04": {
     "Sky": true,
-    "SkyBottom": 0.612,
-    "SkyShare": 0.23,
-    "Removed": 0.041
+    "SkyBottom": 0.414,
+    "SkyShare": 0.355,
+    "Removed": 0.0,
+    "Ground": 0.578
   },
   "bloom-05": {
     "Sky": true,
-    "SkyBottom": 0.598,
-    "SkyShare": 0.199,
-    "Removed": 0.029
+    "SkyBottom": 0.418,
+    "SkyShare": 0.35,
+    "Removed": 0.0,
+    "Ground": 0.565
   },
   "bloom-06": {
     "Sky": true,
-    "SkyBottom": 0.516,
-    "SkyShare": 0.175,
-    "Removed": 0.028
+    "SkyBottom": 0.476,
+    "SkyShare": 0.384,
+    "Removed": 0.0,
+    "Ground": 0.585
   },
   "bloom-07": {
     "Sky": true,
-    "SkyBottom": 0.632,
-    "SkyShare": 0.169,
-    "Removed": 0.099
+    "SkyBottom": 0.414,
+    "SkyShare": 0.337,
+    "Removed": 0.0,
+    "Ground": 0.578
   },
   "cathedral-00": {
     "Sky": false,
@@ -100,232 +135,284 @@
     "Why": "interior"
   },
   "free-holds-00": {
-    "Sky": false,
-    "SkyShare": 0.035,
-    "Removed": 0.003,
-    "Why": "sky is only 3% of the frame"
+    "Sky": true,
+    "SkyBottom": 0.478,
+    "SkyShare": 0.377,
+    "Removed": 0.0,
+    "Ground": 0.581
   },
   "free-holds-01": {
-    "Sky": false,
-    "SkyShare": 0.0,
+    "Sky": true,
+    "SkyBottom": 0.391,
+    "SkyShare": 0.334,
     "Removed": 0.0,
-    "Why": "sky is only 0% of the frame"
+    "Ground": 0.571
   },
   "free-holds-02": {
     "Sky": true,
-    "SkyBottom": 0.42,
-    "SkyShare": 0.157,
-    "Removed": 0.023
+    "SkyBottom": 0.447,
+    "SkyShare": 0.344,
+    "Removed": 0.0,
+    "Ground": 0.584
   },
   "free-holds-03": {
     "Sky": true,
-    "SkyBottom": 0.503,
-    "SkyShare": 0.107,
-    "Removed": 0.035
+    "SkyBottom": 0.399,
+    "SkyShare": 0.316,
+    "Removed": 0.0,
+    "Ground": 0.563
   },
   "free-holds-04": {
     "Sky": true,
-    "SkyBottom": 0.491,
-    "SkyShare": 0.44,
-    "Removed": 0.032
+    "SkyBottom": 0.404,
+    "SkyShare": 0.316,
+    "Removed": 0.0,
+    "Ground": 0.564
   },
   "free-holds-05": {
-    "Sky": false,
-    "SkyShare": 0.0,
+    "Sky": true,
+    "SkyBottom": 0.491,
+    "SkyShare": 0.396,
     "Removed": 0.0,
-    "Why": "sky is only 0% of the frame"
+    "Ground": 0.579
   },
   "free-holds-06": {
     "Sky": true,
-    "SkyBottom": 0.389,
-    "SkyShare": 0.323,
-    "Removed": 0.134
+    "SkyBottom": 0.428,
+    "SkyShare": 0.352,
+    "Removed": 0.0,
+    "Ground": 0.575
   },
   "halcyon-00": {
     "Sky": true,
-    "SkyBottom": 0.625,
-    "SkyShare": 0.384,
-    "Removed": 0.022
+    "SkyBottom": 0.491,
+    "SkyShare": 0.385,
+    "Removed": 0.0,
+    "Ground": 0.576
   },
   "halcyon-01": {
     "Sky": true,
-    "SkyBottom": 0.604,
-    "SkyShare": 0.389,
-    "Removed": 0.06
+    "SkyBottom": 0.477,
+    "SkyShare": 0.391,
+    "Removed": 0.0,
+    "Ground": 0.565
   },
   "halcyon-02": {
     "Sky": true,
-    "SkyBottom": 0.425,
-    "SkyShare": 0.234,
-    "Removed": 0.009
+    "SkyBottom": 0.49,
+    "SkyShare": 0.381,
+    "Removed": 0.0,
+    "Ground": 0.583
   },
   "halcyon-03": {
     "Sky": true,
-    "SkyBottom": 0.796,
-    "SkyShare": 0.344,
-    "Removed": 0.008
+    "SkyBottom": 0.435,
+    "SkyShare": 0.401,
+    "Removed": 0.0,
+    "Ground": 0.578
   },
   "halcyon-04": {
     "Sky": true,
-    "SkyBottom": 0.66,
-    "SkyShare": 0.408,
-    "Removed": 0.021
+    "SkyBottom": 0.481,
+    "SkyShare": 0.386,
+    "Removed": 0.0,
+    "Ground": 0.566
   },
   "halcyon-05": {
     "Sky": true,
-    "SkyBottom": 0.592,
-    "SkyShare": 0.449,
-    "Removed": 0.005
+    "SkyBottom": 0.431,
+    "SkyShare": 0.388,
+    "Removed": 0.0,
+    "Ground": 0.556
   },
   "halcyon-06": {
     "Sky": true,
-    "SkyBottom": 0.712,
-    "SkyShare": 0.353,
-    "Removed": 0.006
+    "SkyBottom": 0.409,
+    "SkyShare": 0.365,
+    "Removed": 0.0,
+    "Ground": 0.569
   },
   "halcyon-07": {
     "Sky": true,
-    "SkyBottom": 0.497,
-    "SkyShare": 0.143,
-    "Removed": 0.003
+    "SkyBottom": 0.445,
+    "SkyShare": 0.323,
+    "Removed": 0.0,
+    "Ground": 0.575
   },
   "halcyon-08": {
     "Sky": true,
-    "SkyBottom": 0.565,
-    "SkyShare": 0.2,
-    "Removed": 0.016
+    "SkyBottom": 0.471,
+    "SkyShare": 0.405,
+    "Removed": 0.0,
+    "Ground": 0.568
   },
   "halcyon-09": {
     "Sky": true,
-    "SkyBottom": 0.665,
-    "SkyShare": 0.345,
-    "Removed": 0.024
+    "SkyBottom": 0.534,
+    "SkyShare": 0.403,
+    "Removed": 0.0,
+    "Ground": 0.579
   },
   "halcyon-10": {
     "Sky": true,
-    "SkyBottom": 0.53,
-    "SkyShare": 0.269,
-    "Removed": 0.005
+    "SkyBottom": 0.47,
+    "SkyShare": 0.41,
+    "Removed": 0.0,
+    "Ground": 0.584
   },
   "halcyon-11": {
     "Sky": true,
-    "SkyBottom": 0.686,
-    "SkyShare": 0.455,
-    "Removed": 0.087
+    "SkyBottom": 0.436,
+    "SkyShare": 0.385,
+    "Removed": 0.0,
+    "Ground": 0.571
   },
   "halcyon-12": {
     "Sky": true,
-    "SkyBottom": 0.707,
-    "SkyShare": 0.23,
-    "Removed": 0.01
+    "SkyBottom": 0.474,
+    "SkyShare": 0.337,
+    "Removed": 0.0,
+    "Ground": 0.567
   },
   "halcyon-13": {
     "Sky": true,
-    "SkyBottom": 0.605,
-    "SkyShare": 0.191,
-    "Removed": 0.066
+    "SkyBottom": 0.408,
+    "SkyShare": 0.366,
+    "Removed": 0.0,
+    "Ground": 0.576
   },
   "lantern-road-00": {
     "Sky": true,
-    "SkyBottom": 0.397,
-    "SkyShare": 0.096,
-    "Removed": 0.005
+    "SkyBottom": 0.401,
+    "SkyShare": 0.371,
+    "Removed": 0.0,
+    "Ground": 0.571
   },
   "lantern-road-01": {
     "Sky": true,
-    "SkyBottom": 0.474,
-    "SkyShare": 0.156,
-    "Removed": 0.042
+    "SkyBottom": 0.255,
+    "SkyShare": 0.277,
+    "Removed": 0.0,
+    "Ground": 0.556
   },
   "lantern-road-02": {
     "Sky": true,
-    "SkyBottom": 0.615,
-    "SkyShare": 0.12,
-    "Removed": 0.01
+    "SkyBottom": 0.355,
+    "SkyShare": 0.32,
+    "Removed": 0.0,
+    "Ground": 0.564
   },
   "lantern-road-03": {
     "Sky": true,
-    "SkyBottom": 0.461,
-    "SkyShare": 0.139,
-    "Removed": 0.024
+    "SkyBottom": 0.412,
+    "SkyShare": 0.383,
+    "Removed": 0.0,
+    "Ground": 0.566
   },
   "morrows-shadow-00": {
     "Sky": true,
-    "SkyBottom": 0.628,
-    "SkyShare": 0.648,
-    "Removed": 0.326
+    "SkyBottom": 0.436,
+    "SkyShare": 0.365,
+    "Removed": 0.0,
+    "Ground": 0.566
   },
   "morrows-shadow-01": {
     "Sky": true,
-    "SkyBottom": 0.613,
-    "SkyShare": 0.594,
-    "Removed": 0.14
+    "SkyBottom": 0.396,
+    "SkyShare": 0.328,
+    "Removed": 0.0,
+    "Ground": 0.569
   },
   "morrows-shadow-02": {
     "Sky": true,
-    "SkyBottom": 0.685,
-    "SkyShare": 0.678,
-    "Removed": 0.269
+    "SkyBottom": 0.431,
+    "SkyShare": 0.332,
+    "Removed": 0.0,
+    "Ground": 0.56
   },
   "morrows-shadow-03": {
     "Sky": true,
-    "SkyBottom": 0.699,
-    "SkyShare": 0.633,
-    "Removed": 0.296
+    "SkyBottom": 0.415,
+    "SkyShare": 0.327,
+    "Removed": 0.0,
+    "Ground": 0.56
   },
   "morrows-shadow-04": {
     "Sky": true,
-    "SkyBottom": 0.682,
-    "SkyShare": 0.678,
-    "Removed": 0.202
+    "SkyBottom": 0.446,
+    "SkyShare": 0.319,
+    "Removed": 0.0,
+    "Ground": 0.576
   },
   "morrows-shadow-05": {
     "Sky": true,
-    "SkyBottom": 0.728,
-    "SkyShare": 0.721,
-    "Removed": 0.216
+    "SkyBottom": 0.419,
+    "SkyShare": 0.34,
+    "Removed": 0.0,
+    "Ground": 0.569
   },
   "morrows-shadow-06": {
     "Sky": true,
-    "SkyBottom": 0.639,
-    "SkyShare": 0.606,
-    "Removed": 0.312
+    "SkyBottom": 0.427,
+    "SkyShare": 0.338,
+    "Removed": 0.0,
+    "Ground": 0.565
   },
   "morrows-shadow-07": {
     "Sky": true,
-    "SkyBottom": 0.608,
-    "SkyShare": 0.587,
-    "Removed": 0.292
+    "SkyBottom": 0.421,
+    "SkyShare": 0.312,
+    "Removed": 0.0,
+    "Ground": 0.571
   },
   "morrows-shadow-08": {
-    "Sky": false,
-    "Why": "its giant moon is in shadow and melts into the cloud bank; the cut leaves a ring"
+    "Sky": true,
+    "SkyBottom": 0.454,
+    "SkyShare": 0.345,
+    "Removed": 0.0,
+    "Ground": 0.585
   },
   "morrows-shadow-09": {
     "Sky": true,
-    "SkyBottom": 0.637,
-    "SkyShare": 0.657,
-    "Removed": 0.33
+    "SkyBottom": 0.429,
+    "SkyShare": 0.324,
+    "Removed": 0.0,
+    "Ground": 0.576
   },
   "shardfall-00": {
-    "Sky": false,
-    "Why": "the giant painted planet fills the sky and is fused with the horn spires; needs an art pass"
+    "Sky": true,
+    "SkyBottom": 0.496,
+    "SkyShare": 0.468,
+    "Removed": 0.0,
+    "Ground": 0.578
   },
   "shardfall-01": {
-    "Sky": false,
-    "Why": "the giant painted planet fills the sky and is fused with the horn spires; needs an art pass"
+    "Sky": true,
+    "SkyBottom": 0.514,
+    "SkyShare": 0.454,
+    "Removed": 0.0,
+    "Ground": 0.568
   },
   "shardfall-02": {
-    "Sky": false,
-    "Why": "the giant painted planet fills the sky and is fused with the horn spires; needs an art pass"
+    "Sky": true,
+    "SkyBottom": 0.502,
+    "SkyShare": 0.453,
+    "Removed": 0.0,
+    "Ground": 0.567
   },
   "shardfall-03": {
-    "Sky": false,
-    "Why": "the giant painted planet fills the sky and is fused with the horn spires; needs an art pass"
+    "Sky": true,
+    "SkyBottom": 0.493,
+    "SkyShare": 0.442,
+    "Removed": 0.0,
+    "Ground": 0.57
   },
   "shardfall-04": {
-    "Sky": false,
-    "Why": "the giant painted planet fills the sky and is fused with the horn spires; needs an art pass"
+    "Sky": true,
+    "SkyBottom": 0.535,
+    "SkyShare": 0.458,
+    "Removed": 0.0,
+    "Ground": 0.583
   },
   "still-00": {
     "Sky": false,
@@ -353,86 +440,100 @@
   },
   "tithe-moors-00": {
     "Sky": true,
-    "SkyBottom": 0.279,
-    "SkyShare": 0.131,
-    "Removed": 0.002
+    "SkyBottom": 0.444,
+    "SkyShare": 0.289,
+    "Removed": 0.0,
+    "Ground": 0.567
   },
   "tithe-moors-01": {
     "Sky": true,
-    "SkyBottom": 0.32,
-    "SkyShare": 0.279,
-    "Removed": 0.007
+    "SkyBottom": 0.443,
+    "SkyShare": 0.322,
+    "Removed": 0.0,
+    "Ground": 0.57
   },
   "tithe-moors-02": {
     "Sky": true,
-    "SkyBottom": 0.394,
-    "SkyShare": 0.401,
-    "Removed": 0.112
+    "SkyBottom": 0.462,
+    "SkyShare": 0.301,
+    "Removed": 0.0,
+    "Ground": 0.583
   },
   "tithe-moors-03": {
     "Sky": true,
-    "SkyBottom": 0.315,
-    "SkyShare": 0.264,
-    "Removed": 0.019
+    "SkyBottom": 0.422,
+    "SkyShare": 0.33,
+    "Removed": 0.0,
+    "Ground": 0.578
   },
   "tithe-moors-04": {
     "Sky": true,
-    "SkyBottom": 0.332,
-    "SkyShare": 0.25,
-    "Removed": 0.011
+    "SkyBottom": 0.436,
+    "SkyShare": 0.32,
+    "Removed": 0.0,
+    "Ground": 0.577
   },
   "underspire-00": {
     "Sky": true,
-    "SkyBottom": 0.466,
-    "SkyShare": 0.256,
-    "Removed": 0.004
+    "SkyBottom": 0.434,
+    "SkyShare": 0.374,
+    "Removed": 0.0,
+    "Ground": 0.563
   },
   "underspire-01": {
     "Sky": true,
-    "SkyBottom": 0.508,
-    "SkyShare": 0.443,
-    "Removed": 0.015
+    "SkyBottom": 0.473,
+    "SkyShare": 0.394,
+    "Removed": 0.0,
+    "Ground": 0.56
   },
   "underspire-02": {
     "Sky": true,
-    "SkyBottom": 0.417,
-    "SkyShare": 0.242,
-    "Removed": 0.02
+    "SkyBottom": 0.469,
+    "SkyShare": 0.322,
+    "Removed": 0.0,
+    "Ground": 0.58
   },
   "underspire-03": {
     "Sky": true,
-    "SkyBottom": 0.458,
-    "SkyShare": 0.245,
-    "Removed": 0.012
+    "SkyBottom": 0.464,
+    "SkyShare": 0.358,
+    "Removed": 0.0,
+    "Ground": 0.566
   },
   "underspire-04": {
     "Sky": true,
-    "SkyBottom": 0.479,
-    "SkyShare": 0.279,
-    "Removed": 0.009
+    "SkyBottom": 0.477,
+    "SkyShare": 0.356,
+    "Removed": 0.0,
+    "Ground": 0.578
   },
   "underspire-05": {
     "Sky": true,
-    "SkyBottom": 0.431,
-    "SkyShare": 0.234,
-    "Removed": 0.014
+    "SkyBottom": 0.452,
+    "SkyShare": 0.391,
+    "Removed": 0.0,
+    "Ground": 0.577
   },
   "underspire-06": {
     "Sky": true,
-    "SkyBottom": 0.484,
-    "SkyShare": 0.241,
-    "Removed": 0.007
+    "SkyBottom": 0.435,
+    "SkyShare": 0.385,
+    "Removed": 0.0,
+    "Ground": 0.557
   },
   "underspire-07": {
     "Sky": true,
-    "SkyBottom": 0.422,
-    "SkyShare": 0.257,
-    "Removed": 0.005
+    "SkyBottom": 0.438,
+    "SkyShare": 0.378,
+    "Removed": 0.0,
+    "Ground": 0.584
   },
   "underspire-08": {
     "Sky": true,
-    "SkyBottom": 0.507,
-    "SkyShare": 0.239,
-    "Removed": 0.0
+    "SkyBottom": 0.426,
+    "SkyShare": 0.33,
+    "Removed": 0.0,
+    "Ground": 0.56
   }
 }

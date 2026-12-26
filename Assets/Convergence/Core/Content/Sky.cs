@@ -7,7 +7,7 @@ namespace Convergence.Core.Content
     /// The staged, living backdrop's sky (GG-T576, Content/sky.json): back to front a backdrop is its sky plate, the
     /// ordinary Moon, the Somnolith (one canonical image in every scene, growing region by region), its drifting shards,
     /// then the foreground plate (the landscape with the sky cut out). Which backdrops have a sky to split is
-    /// <see cref="BackdropLayerDef"/> (Content/backdroplayers.json, written by tools/split_backdrops.py).
+    /// <see cref="BackdropLayerDef"/> (Content/backdroplayers.json, written by tools/set_pieces.py).
     ///
     /// Placement is in screen terms so it holds at every aspect (9:23 to 3:4): X is across the screen (0 left, 1 right);
     /// Y is down the VISIBLE sky, 0 at the top of the screen and 1 where this backdrop's sky ends on screen
@@ -25,6 +25,8 @@ namespace Convergence.Core.Content
         public AetherainDef Aetherain = new AetherainDef();
         /// <summary>GG-T3126: shards that now and then streak down behind the battle board.</summary>
         public ShardRainDef ShardRain = new ShardRainDef();
+        /// <summary>GG-T3858: the air of the rooms (backdrops whose layer entry says "interior"); null = none.</summary>
+        public LifeDef Indoors;
         public ParallaxDef Parallax = new ParallaxDef();
         /// <summary>GG-T2469: the road plates that scroll behind the Camp hub while the party travels.</summary>
         public RoadDef Road = new RoadDef();
@@ -146,11 +148,13 @@ namespace Convergence.Core.Content
                 if (d.MinSize <= 0f || d.MaxSize < d.MinSize) p.Add("sky: Aetherain MinSize must be > 0 and MaxSize >= MinSize");
                 ValidateColors(d.Colors, "sky: Aetherain Colors", p);
             }
+            s.Indoors?.Validate("sky: Indoors", p);
             foreach (var kv in s.Regions)
             {
                 if (!db.Campaign.Themes.Exists(t => string.Equals(t.Id, kv.Key, StringComparison.OrdinalIgnoreCase)))
                     p.Add($"sky: region '{kv.Key}' is not a campaign theme");
                 var r = kv.Value;
+                r?.Life?.Validate($"sky: region '{kv.Key}' Life", p);
                 if (r == null) { p.Add($"sky: region '{kv.Key}' is null"); continue; }
                 if (r.Size <= 0f || r.Size > 1.5f) p.Add($"sky: region '{kv.Key}' Size {r.Size} must be in (0, 1.5]");
                 if (r.X < 0f || r.X > 1f || r.Y < 0f || r.Y > 1.2f) p.Add($"sky: region '{kv.Key}' X/Y out of range (X 0-1, Y 0-1.2)");
@@ -206,6 +210,63 @@ namespace Convergence.Core.Content
         public float DebrisAngle = -1f;
         /// <summary>GG-T670: chance 0-1 of a dust fall here; below 0 (the default) = the default Chance scaled by Size.</summary>
         public float AetherainChance = -1f;
+        /// <summary>GG-T3858: the mist, creatures and weather of this region's backdrops; null = none.</summary>
+        public LifeDef Life;
+    }
+
+    /// <summary>GG-T3858 (owner 2026-12-26: "add fog and movement like animals ... to make the world feel lived in"): what moves in a
+    /// place's backdrop (App BackdropLife). Sizes are shares of the reference width, speeds of the screen's width per second.</summary>
+    public sealed class LifeDef
+    {
+        /// <summary>Upper bound on falling pieces, to keep the backdrop cheap on phones.</summary>
+        public const int MaxFall = 40;
+        public static readonly string[] Falls = { "leaf", "snow", "ash", "ember", "firefly", "dust" };
+        /// <summary>The mist's colour, its opacity 0-1 (0 = none) and how fast it slides.</summary>
+        public string Haze = "#FFFFFF";
+        public float Fog, FogSpeed = 0.012f;
+        /// <summary>What falls (one of <see cref="Falls"/>, or null): how many, in which colours, how long one takes, how big, how clear,
+        /// and how far the wind carries it.</summary>
+        public string Fall;
+        public int FallCount;
+        public List<string> FallColors = new List<string>();
+        public float FallSeconds = 14f, FallMin = 0.003f, FallMax = 0.008f, FallOpacity = 0.7f, Wind = 0.1f;
+        public List<LifeCreatureDef> Creatures = new List<LifeCreatureDef>();
+
+        public void Validate(string w, List<string> p)
+        {
+            SkyDef.ValidateColors(new List<string> { Haze }, w + " Haze", p);
+            if (Fog < 0f || Fog > 1f) p.Add($"{w} Fog {Fog} must be in [0, 1]");
+            if (Math.Abs(FogSpeed) > 0.1f) p.Add($"{w} FogSpeed {FogSpeed} must be in [-0.1, 0.1]");
+            if (FallCount < 0 || FallCount > MaxFall) p.Add($"{w} FallCount {FallCount} must be in [0, {MaxFall}]");
+            if (FallCount > 0)
+            {
+                if (Array.IndexOf(Falls, Fall) < 0) p.Add($"{w} Fall '{Fall}' must be one of {string.Join(", ", Falls)}");
+                SkyDef.ValidateColors(FallColors, w + " FallColors", p);
+                if (FallSeconds < 1f || FallMin <= 0f || FallMax < FallMin || FallMax > 0.05f) p.Add($"{w} needs FallSeconds of at least 1 and 0 < FallMin <= FallMax <= 0.05");
+            }
+            if (Creatures == null) return;
+            foreach (var c in Creatures)
+            {
+                if (Array.IndexOf(LifeCreatureDef.Kinds, c.Kind) < 0) p.Add($"{w} creature '{c.Kind}' must be one of {string.Join(", ", LifeCreatureDef.Kinds)}");
+                if (c.Count < 1 || c.Count > LifeCreatureDef.MaxCount) p.Add($"{w} {c.Kind} Count {c.Count} must be in [1, {LifeCreatureDef.MaxCount}]");
+                if (c.Size <= 0f || c.Size > 0.3f || c.Speed <= 0f || c.Speed > 0.5f || c.Every < 0f) p.Add($"{w} {c.Kind} needs Size in (0, 0.3], Speed in (0, 0.5] and Every of 0 or more");
+                SkyDef.ValidateColors(new List<string> { c.Color }, $"{w} {c.Kind} Color", p);
+            }
+        }
+    }
+
+    /// <summary>One kind that crosses a backdrop in a group now and then.</summary>
+    public sealed class LifeCreatureDef
+    {
+        public const int MaxCount = 9;
+        /// <summary>One sheet each, Resources/Sky/life-&lt;kind&gt;-00 (tools/life_sprites.py).</summary>
+        public static readonly string[] Kinds = { "bird", "goose", "bat", "stag", "doe", "wolf", "traveller" };
+        public static bool Flies(string kind) => kind == "bird" || kind == "goose" || kind == "bat";
+        public string Kind, Color = "#20242A";
+        public int Count = 1;
+        /// <summary>Y: a flyer's height down the sky 0-1; a walker's feet below the skyline, a share of the screen's height.
+        /// Every: the most seconds of nothing between crossings. Beats: animation frames per second.</summary>
+        public float Size = 0.05f, Y = 0.4f, Speed = 0.04f, Every = 20f, Beats = 10f;
     }
 
     /// <summary>GG-T670 (owner: "the Somnolith really needs to be dragging a lot of debris across the sky behind it"): a
@@ -646,12 +707,14 @@ namespace Convergence.Core.Content
         public float SoundShare = 0.45f;
     }
 
-    /// <summary>One backdrop's split (tools/split_backdrops.py): whether it has a sky layer and how far down it reaches.</summary>
+    /// <summary>One backdrop's split (tools/set_pieces.py): whether it has a sky layer and how far down it reaches.</summary>
     public sealed class BackdropLayerDef
     {
         public bool Sky;
         /// <summary>How far down the image (0-1) the sky reaches.</summary>
         public float SkyBottom;
+        /// <summary>GG-T3856: how far down the image (0-1) the land begins, the skyline things walk on; 0 = not known (SkyBottom is used).</summary>
+        public float Ground;
         public float SkyShare;
         /// <summary>Share of the frame the split dropped as painted moons/planets/floating rocks.</summary>
         public float Removed;
