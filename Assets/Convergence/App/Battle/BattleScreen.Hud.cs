@@ -462,9 +462,14 @@ namespace Convergence.App
             {
                 slotCellBar[k] = k;
                 bool ready = SlotCellReady(hero, k, out var status);
-                FillMoveFace(cell.Q("ability-face"), hero, k, status, out var edge);
+                var face = cell.Q("ability-face");
+                FillMoveFace(face, hero, k, status, out var edge);
+                // GG-T2099: only the picture and the edge fade while it can't be used. The plate stays solid and the seconds
+                // left stay bright, so the countdown reads over any battlefield (it was 2.9:1).
+                face.Q("icon").style.opacity = ready ? 1f : 0.35f;
+                if (!ready) edge = edge.WithA(edge.a * 0.4f);
                 cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = edge;
-                cell.style.opacity = ready ? 1f : 0.4f;
+                cell.style.opacity = 1f;
                 PopWhenRecharged(cell, hero, k);
                 return;
             }
