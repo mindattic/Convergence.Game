@@ -532,8 +532,7 @@ All in `BattleConfig` unless a source is named. Several are also Feel Lab dials 
 | `SkillStartCharge` | 0.5 |
 | `FoeChargeStart` | 1.0 |
 | `HeroCastsPerBattle` | 6 (0 = no ceiling) |
-| `LoneHeroTireSeconds` / `LoneHeroTireWarning` | 240 s (0 = never) / 60 s before |
-| `LoneHeroFutileSeconds` | 720 s without lasting harm to a foe |
+| `LoneHeroTireSeconds` / `LoneHeroTireWarning` | 180 s (0 = never) / 60 s before |
 | `LoneHeroTireShare` | 0.05 of max HP, one step more each turn |
 | `SpellLifeBase` / `SpellLifePerTier` | 0.10 / 0.05 of max Life |
 | `LifeOnStrike` / `LifeOnHitTaken` | 0.02 / 0.10 |

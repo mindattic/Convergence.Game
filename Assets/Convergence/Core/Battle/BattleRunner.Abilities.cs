@@ -697,7 +697,6 @@ namespace Convergence.Core.Battle
             if (spot == null || !Relocate(fallen, spot.Value)) { Callout("no-room"); return; }
             fallen.OnBoard = true;
             fallen.Hp = Math.Min(fallen.MaxHp, Math.Max(1, hp));
-            fallen.LoneLowestHp = fallen.Hp; // GG-T3779
             if (fallen.IsIndependent || fallen.Team == Team.Enemy) EnsureTurnEntry(fallen); // a domesticated monster / a raised foe gets its turn icon back (GG-T303)
             else if (TurnRules.IsHeroIcon(S, fallen)) ScheduleHeroIcons(onlyMissing: true); // GG-T1075: back on the timeline mid-wave
             Emit(new RevivedEvent { UnitId = fallen.Id, At = fallen.Pos, Hp = fallen.Hp });

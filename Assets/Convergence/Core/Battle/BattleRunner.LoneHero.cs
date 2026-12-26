@@ -3,72 +3,51 @@ using Convergence.Core.Content;
 
 namespace Convergence.Core.Battle
 {
-    /// <summary>GG-T3685 (BIBLE 22.10): a lone hero that can do a foe no lasting harm, nor be worn down, tires until it falls, so the
-    /// battle always ends. A starting Knight alone (Shove refused by plate and by heavy foes, Knight's Oath only wards,
-    /// Regenerate knits 6% a turn) stood against one Templar forever.</summary>
+    /// <summary>GG-T3685, GG-T3833 (BIBLE 22.10): a hero left alone has <see cref="BattleConfig.LoneHeroTireSeconds"/> to fell a foe, or it
+    /// tires until it falls. A lone hero can't pincer, so without this a lost battle ran on for hundreds of turns.</summary>
     internal sealed partial class BattleRunner
     {
-        /// <summary>Marks harm done to a foe while a hero stands alone. Lasting harm (its fall, a plate pip off, a new lowest HP) and a
-        /// new wave start both counts over; harm it can heal back, or a buff of its own stripped or spent (a ward), only the
-        /// quiet one. Not a buff that ran out by itself, nor a foe paying Life for its own spell.</summary>
+        /// <summary>A foe's fall, a plate pip off or a new wave starts the lone hero's count over. Harm alone does not: scratching a
+        /// foe to one new low after another kept a lost battle going without winning it.</summary>
         private void NoteLoneHarm(BattleEvent e)
         {
             if (S.LoneQuietSince < 0) return;
             switch (e)
             {
-                case WaveStartedEvent _: RestLoneHero(true); break;
-                case DiedEvent k when k.Team == Team.Enemy: RestLoneHero(true); break; // a pit takes a foe with no damage
-                case PlateHitEvent p when p.Amount > 0 && IsFoe(p.UnitId): RestLoneHero(true); break;
-                case BuffRemovedEvent b when b.Reason != "expired" && C.TryBuff(b.BuffId)?.Kind == BuffKind.Buff && IsFoe(b.UnitId): RestLoneHero(false); break;
-                case DamagedEvent d when d.Amount > 0 && d.NoteId != "life-price" && IsFoe(d.TargetId):
-                    var foe = S.UnitById(d.TargetId);
-                    bool lasting = d.HpAfter < foe.LoneLowestHp;
-                    if (lasting) foe.LoneLowestHp = d.HpAfter;
-                    RestLoneHero(lasting);
-                    break;
+                case WaveStartedEvent _:
+                case DiedEvent k when k.Team == Team.Enemy: // a pit takes a foe with no damage
+                case PlateHitEvent p when p.Amount > 0 && IsFoe(p.UnitId):
+                    RestLoneHero(); break;
             }
         }
 
         private bool IsFoe(int unitId) => S.UnitById(unitId) is Unit u && u.Team == Team.Enemy && !u.IsCorpse;
 
-        /// <summary>The quiet spell starts over from now, and with <paramref name="lasting"/> harm the futile one too. The tired turns
-        /// are forgotten only when neither count has run out.</summary>
-        private void RestLoneHero(bool lasting)
+        private void RestLoneHero()
         {
             S.LoneQuietSince = S.Clock;
-            if (lasting) S.LoneGainSince = S.Clock;
-            if (LoneSecondsLeft() <= BattleConfig.LoneHeroTireWarning) return;
             S.LoneWarned = false;
             S.LoneTiredTurns = 0;
         }
 
-        /// <summary>Seconds of battle time before the lone hero tires, by whichever count runs out first.</summary>
-        private float LoneSecondsLeft()
-        {
-            float quiet = BattleConfig.LoneHeroTireSeconds - (S.Clock - S.LoneQuietSince) / (float)BattleConfig.TicksPerSecond;
-            float futile = BattleConfig.LoneHeroFutileSeconds - (S.Clock - S.LoneGainSince) / (float)BattleConfig.TicksPerSecond;
-            return Math.Min(quiet, futile);
-        }
+        /// <summary>Seconds of battle time before the lone hero tires.</summary>
+        private float LoneSecondsLeft() =>
+            BattleConfig.LoneHeroTireSeconds - (S.Clock - S.LoneQuietSince) / (float)BattleConfig.TicksPerSecond;
 
-        /// <summary>Once per party turn, after its regen: warns, then wears down, a lone hero whose quiet spell has run on. Never in a
+        /// <summary>Once per party turn, after its regen: warns, then wears down, a lone hero whose count has run out. Never in a
         /// drill (a stage with lessons) or a scripted withdrawal.</summary>
         private void TireLoneHero()
         {
             if (S.IsOver) return;
             bool taught = S.Stage != null && (S.Stage.Withdraw != null || S.Stage.Lessons != null && S.Stage.Lessons.Count > 0);
             // Alone means one hero the player commands: a wanderer or tamed beast cowering in a corner does not make two, and
-            // one that still fights harms a foe, which starts the quiet spell over.
+            // one that still fights fells a foe, which starts the count over.
             Unit hero = null;
             int commanded = 0;
             foreach (var u in S.Units)
                 if (u.IsCommandable && !u.IsRemains && u.Hp > 0 && (u.OnBoard || u.Vanished)) { hero = u; commanded++; }
-            if (taught || BattleConfig.LoneHeroTireSeconds <= 0f || commanded != 1) { S.LoneQuietSince = S.LoneGainSince = -1; S.LoneWarned = false; S.LoneTiredTurns = 0; return; }
-            if (S.LoneQuietSince < 0)
-            {
-                foreach (var u in S.Units) u.LoneLowestHp = int.MaxValue; // GG-T3779: a low mark from an earlier lone spell would hide real progress
-                RestLoneHero(true);
-                return;
-            }
+            if (taught || BattleConfig.LoneHeroTireSeconds <= 0f || commanded != 1) { S.LoneQuietSince = -1; S.LoneWarned = false; S.LoneTiredTurns = 0; return; }
+            if (S.LoneQuietSince < 0) { RestLoneHero(); return; }
             float left = LoneSecondsLeft();
             if (!S.LoneWarned)
             {

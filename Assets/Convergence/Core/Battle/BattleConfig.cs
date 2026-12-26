@@ -42,14 +42,11 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T3667: the most skills plus spells one hero may use in a battle under the Life rules; an Echo's copy does
         /// not count and foes are not capped. 0 turns the ceiling off. Turn Lab dial <c>core.hero-casts-max</c>.</summary>
         public static int HeroCastsPerBattle = 6;
-        /// <summary>GG-T3685 (BIBLE 22.10): seconds of battle time a lone hero may go without harming any foe before it tires.
+        /// <summary>GG-T3685 (BIBLE 22.10): seconds of battle time a lone hero has to fell a foe (or take a plate pip off one) before it tires.
         /// Longer than the slowest recharge (150 s, a tier 3 spell), so a hero waiting for its one attack never tires; in seconds,
         /// not turns, because every foe's arrival is a turn and a crowd would use the turns up before anything recharged.
         /// 0 = never tires. Turn Lab dial <c>core.lone-tire-seconds</c>.</summary>
-        public static float LoneHeroTireSeconds = 240f;
-        /// <summary>GG-T3685: the longer leash for a lone hero that does harm a foe, but only as much as the foe heals back: seconds
-        /// without a foe falling, losing plate or reaching a new lowest HP. Turn Lab dial <c>core.lone-futile-seconds</c>.</summary>
-        public static float LoneHeroFutileSeconds = 720f;
+        public static float LoneHeroTireSeconds = 180f;
         /// <summary>GG-T3685: seconds of battle time before it tires that the lone hero is warned.</summary>
         public const float LoneHeroTireWarning = 60f;
         /// <summary>GG-T3685: share of max HP the first tired turn costs; each one after costs this much more again.

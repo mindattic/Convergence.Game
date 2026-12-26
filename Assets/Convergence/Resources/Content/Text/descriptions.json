@@ -31540,11 +31540,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:68c0b04e2d4206456dbd5d3935ee382d35e45b827bb99409b35d821b6e065f38",
+      "hash": "sha256:e608e2a971f585612ff3fdb82aab525b3512f7526d34ac6c41a4bdd6c1edb483",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{name} is tiring: hurt a foe more than it heals, or fall!",
+        "short": "{name} is tiring: fell a foe soon, or fall!",
         "context": "Battle callout: the last hero standing has done no foe lasting harm for a long time and starts losing HP in 60 seconds of battle time; {name} is the hero"
       }
     },

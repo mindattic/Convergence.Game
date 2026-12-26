@@ -157,7 +157,6 @@ namespace Convergence.Core.Battle
             if (!RuleBreakRules.HasThrall(S, u)) return false;
             u.RuleBreakCount = 1;
             u.Hp = u.HalfMaxHp;
-            u.LoneLowestHp = u.Hp; // GG-T3779: the refused blow marked 0, which no later harm could beat
             RemoveBuffsWhere(u, b => b.Def.Kind == BuffKind.Debuff, "rose");
             RuleBroken(u, "refuses-to-fall", ("name", Ref(u)));
             Emit(new HealedEvent { TargetId = u.Id, SourceId = u.Id, Amount = u.Hp, HpAfter = u.Hp });

@@ -419,12 +419,9 @@ namespace Convergence.Core.Battle
         /// a wave other than that one has all of <see cref="BattleConfig.OrderChargesPerWave"/>.</summary>
         public int OrdersSpent;
         public int OrdersSpentWave = -1;
-        /// <summary>GG-T3685 (BIBLE 22.10): the clock when the lone hero's quiet spell began (it was left alone, a wave arrived or a foe
-        /// was last harmed), -1 with none running; whether it has been warned, and the tired turns it has paid for.</summary>
+        /// <summary>GG-T3685 (BIBLE 22.10): the clock when the lone hero's count began (it was left alone, a wave arrived, or a foe
+        /// last fell or lost plate), -1 with none running; whether it has been warned, and the tired turns it has paid for.</summary>
         public long LoneQuietSince = -1;
-        /// <summary>GG-T3685: the clock when a foe last fell, lost plate or was brought below its lowest HP so far (or the hero was
-        /// left alone): harm a foe heals back moves <see cref="LoneQuietSince"/> but not this.</summary>
-        public long LoneGainSince = -1;
         public bool LoneWarned;
         public int LoneTiredTurns;
         /// <summary>Orders the party may still issue this wave.</summary>

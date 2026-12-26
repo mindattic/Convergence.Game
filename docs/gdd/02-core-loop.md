@@ -70,11 +70,10 @@ carry from wave to wave. A cleared wave pays its clear coins and the next one sp
 **Limits.** A hero has at most 6 skill and spell casts a battle (`HeroCastsPerBattle`). A hero who is the last one
 standing is not bound by it, because a lone hero cannot pincer.
 
-A lone hero that goes 240 seconds of battle time (`LoneHeroTireSeconds`, about 45 turns against one foe) without harming
-any foe tires. The game warns 60 seconds before. Then each turn costs 5% of max HP (`LoneHeroTireShare`), then 10%, then
-15%, until the hero harms a foe or falls. Any damage to a foe, any armor pip knocked off, a foe's ward spent, a new wave
-or a second hero on the board starts the count again. Harm that a foe keeps healing back holds it off only so long: after
-720 seconds (`LoneHeroFutileSeconds`) in which no foe fell, lost armor or reached a new lowest HP, the hero tires too. A fight neither side can win therefore always ends. Drills and
+A lone hero has 180 seconds of battle time (`LoneHeroTireSeconds`) to fell a foe, or it tires. The game warns 60 seconds
+before. Then each turn costs 5% of max HP (`LoneHeroTireShare`), then 10%, then 15%, until a foe falls or the hero does. A
+foe's fall, an armor pip knocked off, a new wave or a second hero on the board starts the count again; damage alone does
+not. A lost fight therefore ends soon, and a fight neither side can win always ends. Drills and
 scripted withdrawal stages are exempt.
 
 The pause menu also offers Resume, auto battle, the battle log and Settings.

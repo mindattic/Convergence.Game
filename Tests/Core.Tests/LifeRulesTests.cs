@@ -335,7 +335,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Harming_a_foe_or_a_second_hero_keeps_a_lone_hero_from_tiring()
+        public void Only_a_foes_fall_or_a_second_hero_starts_a_lone_heros_count_over()
         {
             var (s, k, c) = Board();
             GuardAlone(s, k, 20f);
@@ -343,36 +343,16 @@ namespace Convergence.Tests
             c.Hp = 0;
             var tank = Tank(s);
             var bash = s.Content.TryAbility("bash");
-            var ev = new List<BattleEvent>();
-            for (int i = 0; i < 4; i++) // a blow every 150 s, the slowest recharge, on a foe that heals it all back
-            {
-                ev.AddRange(GuardAlone(s, k, 150f));
-                tank.Hp = tank.MaxHp;
-                k.SkillCharge["bash"] = LifeRules.RechargeTicks(bash);
-                ev.AddRange(BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = tank.Pos }));
-            }
-            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.TargetId == tank.Id && d.Amount > 0), Is.True, "the blows land");
-            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.NoteId == "worn-out"), Is.False);
-            Assert.That(s.IsOver, Is.False);
-            s.LoneGainSince = s.Clock - (long)(BattleConfig.LoneHeroFutileSeconds * BattleConfig.TicksPerSecond);
-            GuardAlone(s, k, BattleConfig.LoneHeroTireSeconds);
-            Assert.That(s.Phase, Is.EqualTo(BattlePhase.Defeat), "harm the foe always heals back holds it off only so long");
-        }
-
-        [Test]
-        public void A_new_lone_spell_forgets_how_low_a_foe_once_was()
-        {
-            var (s, k, c) = Board();
-            c.Hp = 0;
-            GuardAlone(s, k, 20f);
-            Tank(s).LoneLowestHp = 1; // GG-T3779: nearly felled in the first spell, healed since
+            GuardAlone(s, k, 60f);
+            long since = s.LoneQuietSince;
+            Assert.That(since, Is.GreaterThanOrEqualTo(0));
+            k.SkillCharge["bash"] = LifeRules.RechargeTicks(bash);
+            var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = tank.Pos });
+            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.TargetId == tank.Id && d.Amount > 0), Is.True, "the blow lands");
+            Assert.That(s.LoneQuietSince, Is.EqualTo(since), "a scratch is not progress (GG-T3833)");
             c.Hp = c.MaxHp;
             GuardAlone(s, k, 20f);
-            Assert.That(s.LoneQuietSince, Is.EqualTo(-1), "a second hero ends the spell");
-            c.Hp = 0;
-            GuardAlone(s, k, 20f);
-            Assert.That(s.LoneQuietSince, Is.GreaterThanOrEqualTo(0));
-            Assert.That(Tank(s).LoneLowestHp, Is.GreaterThan(1), "new harm counts as progress again");
+            Assert.That(s.LoneQuietSince, Is.EqualTo(-1), "a second hero ends the count");
         }
 
         [Test]

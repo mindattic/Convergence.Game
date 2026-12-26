@@ -2482,6 +2482,13 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 - **Now:** it also erases every other file the game writes (`Meta/Save/GameDataErase`: error log, battle records, telemetry, walkthrough notes, screenshots, Windows crash reports and previous log) and the PlayerPrefs. Unity holds the current `Player.log` open, so that one is erased at the next start. Purchase and refund words and the dollar rate show only while `Monetized` is on; cloud copies are named only when a cloud is signed in. The crash-report switch is hidden until `CrashReporter.CanShare`; its saved setting stays.
 - **Why:** the shipping games sell nothing and have no cloud save on Android or Windows, and the privacy policy must be true.
 
+## 2026-12-26: A lone hero has 180 seconds to fell a foe (GG-T3833)
+
+BIBLE 22.10. GG-T3685 tired a lone hero after 240 s without harming a foe, or 720 s without bringing one to a new lowest HP. Now
+one count of 180 s runs, and only a foe's fall, a plate pip off, a new wave or a second hero starts it again. Why: every scratch
+restarted the old count, so simulated losses ran a median of 155 party turns against 79 for a win, one in ten over 760.
+`LoneHeroFutileSeconds` and its Turn Lab dial are gone.
+
 ## 2026-12-25: Status and Party are one screen each, with pages under them (GG-T2831, GG-T3820)
 
 - **Was:** Status was one long scroll (portrait, stats, Trust, gear, lore, armor sets, known abilities, proficiencies). On Party a tap on a card, then a second tap, swapped the hero, and an Open button opened the hero's page; cohesion pairs and rumours came under the roster.
