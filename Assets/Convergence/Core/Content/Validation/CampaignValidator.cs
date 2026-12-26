@@ -94,6 +94,7 @@ namespace Convergence.Core.Content
                     if (st.LevelOverride.Value < last)
                         p.Add($"theme {t.Id} stage '{e.Id}': level {st.LevelOverride.Value} is below {lastStage}'s {last} (levels never fall down the road)");
                     last = st.LevelOverride.Value;
+                    if (!(st.FoeHp > 0f) || !(st.FoeStrike > 0f)) p.Add($"theme {t.Id} stage '{e.Id}': FoeHp and FoeStrike must be above 0");
                     lastStage = e.Id;
                 }
                 if (n != ThemeDef.RegionStages) p.Add($"theme {t.Id}: lists {n} battle stages, a region has exactly {ThemeDef.RegionStages}");

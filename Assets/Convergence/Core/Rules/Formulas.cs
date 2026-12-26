@@ -257,7 +257,7 @@ namespace Convergence.Core.Rules
         /// every multiplier the real blow carries (the enemy strike and party scale, the trigger passives, its outgoing
         /// buffs: <see cref="BattleRunner.KitMultiplier"/>), for planners deciding whether a hero survives it.</summary>
         public static float ExpectedBlow(BattleState s, Unit foe, Unit hero) =>
-            ExpectedPhysical(foe, hero, BattleRunner.KitMultiplier(s, foe, hero) * foe.OutgoingDamageMultiplier);
+            ExpectedPhysical(foe, hero, BattleRunner.KitMultiplier(s, foe, hero) * foe.OutgoingDamageMultiplier * BattleEngine.FoeStrikeScale(s));
 
         /// <summary>GG-T356: the damage a landing, non-critical <see cref="Physical"/> blow does on average (no roll, no
         /// Rng draw): for planners that weigh what a foe's next blow would do.</summary>

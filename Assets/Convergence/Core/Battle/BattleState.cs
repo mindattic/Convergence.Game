@@ -75,6 +75,9 @@ namespace Convergence.Core.Battle
         /// <summary>The difficulty dial 1..10 (§22.9, GG-T309; <see cref="DifficultyTable"/>): enemy HP/damage/level at spawn
         /// and coins/XP/drop chance per kill. 0 = <see cref="DifficultyTable.Neutral"/>, the raw rules (tests, hand-built setups).</summary>
         public int Difficulty = DifficultyTable.Neutral;
+        /// <summary>GG-T3790: a story chapter's scale on foe MaxHP and foe blows (<see cref="StoryPresetDef.FoeHp"/>), on top of
+        /// the stage's own; 1 = none.</summary>
+        public float FoeHp = 1f, FoeStrike = 1f;
         /// <summary>The turn mode (§2.13, GG-T767): who on the party may act, and when. Default <see cref="TurnMode.PartyWindow"/>.</summary>
         public TurnMode TurnMode = TurnMode.PartyWindow;
         /// <summary>The action economy (GG-T3339): what abilities spend. Default <see cref="ActionEconomy.Today"/>.</summary>
@@ -305,6 +308,8 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T321: heroes the party fielded (<see cref="BattleSetup.Party"/>); enemy strength scales with it
         /// (<see cref="BattleEngine.PartyScale"/>).</summary>
         public int PartySize;
+        /// <summary><see cref="BattleSetup.FoeHp"/> and <see cref="BattleSetup.FoeStrike"/> (GG-T3790).</summary>
+        public float FoeHp = 1f, FoeStrike = 1f;
         /// <summary>Banked gold going in (<see cref="BattleSetup.Purse"/>); what's left is Purse − Results.CoinsSpent.</summary>
         public int Purse;
         /// <summary>The class of the wanderer met this battle (GG-T342), or null.</summary>

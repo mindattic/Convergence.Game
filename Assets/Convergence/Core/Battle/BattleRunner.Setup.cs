@@ -493,7 +493,7 @@ namespace Convergence.Core.Battle
             u.Breed = Breeds.Roll(C, def, S.Seed, u.Id); // GG-T1774: looks only, off the battle's Rng stream
             u.LevelStats = Formulas.StatsAtLevel(def, u.Level);
             // The difficulty dial (GG-T309) scales HP (plates are fixed pips, GG-T3224); 1.0 at level 10 and on test stages.
-            float hpScale = BattleConfig.EnemyHpScale * BattleEngine.PartyScale(S) * (S.Stage != null && S.Stage.IsTest ? 1f : DifficultyTable.At(S.Difficulty).EnemyHp);
+            float hpScale = BattleConfig.EnemyHpScale * BattleEngine.PartyScale(S) * BattleEngine.FoeHpScale(S) * (S.Stage != null && S.Stage.IsTest ? 1f : DifficultyTable.At(S.Difficulty).EnemyHp);
             u.MaxHp = Math.Max(1, (int)Math.Round(Formulas.MaxHp(u.Effective, u.Level) * hpScale));
             u.Hp = u.MaxHp;
             foreach (var p in def.Plates) u.AddWall(p.Side, p.Pips, p.Unyielding); // GG-T3224: no level or difficulty scaling

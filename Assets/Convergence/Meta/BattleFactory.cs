@@ -78,6 +78,13 @@ namespace Convergence.Meta
                 TurnMode = TurnModeSetting.Resolve(s, profileTurnMode), // §2.13 (GG-T773): the save's lock, else the profile's
                 ShardRegion = crucible || drill ? 0 : ShardRegion(c, stage), // §14.26 (GG-T3111): Somnolith shards fall by region
             };
+            // GG-T3790: a preset chapter (the Prologue's) scales its foes to its own small party, on its own region's stages.
+            var chapter = s.ChapterId == null ? null : c.TryStoryline(s.StorylineId)?.Chapters?.Find(ch => ch != null && IdMatch.Same(ch.Id, s.ChapterId));
+            if (chapter?.Preset != null && !crucible && !drill && IdMatch.Same(c.ThemeOf(stage.Id)?.Id, chapter.Region))
+            {
+                setup.FoeHp = chapter.Preset.FoeHp;
+                setup.FoeStrike = chapter.Preset.FoeStrike;
+            }
             foreach (var h in s.Roster) setup.ExcludedGuests.Add(h.ClassId);
             foreach (var g in s.LostGuests) if (Permadeath.IsLost(s, g)) setup.ExcludedGuests.Add(g);
             setup.Permadeath = Permadeath.Enabled(s);
@@ -228,7 +235,7 @@ namespace Convergence.Meta
                 ItemStacks.SpendLoose(c, s, r.ItemsConsumed);
             }
             foreach (var id in r.Seen) Entry(s, id).Seen = true;
-            // GG-T2685 (§34.7, §34.4.3): every hero down at the end takes a true wound, a wipe's included; before the HP lines
+            // GG-T2685 (§34.7, §34.4.3): every hero down at the end takes a true wound (a lost battle's take none, GG-T3788); before the HP lines
             // below so the retreat floor reads the lowered max. A scripted withdrawal costs nothing.
             // GG-T3783: nor does a Prologue chapter's road win: most chapters have nowhere to rest, so its wounds would hurt every Retry.
             if (!rep.Withdrawn && !preset) rep.TrueWounded = TrueWoundRules.AfterBattle(s, battle);
@@ -279,6 +286,7 @@ namespace Convergence.Meta
                 rep.CampaignComplete = stages.Count > 0 && index == stages.Count - 1;
                 AdvanceFrontier(s, rep, stages, index);
                 rep.UnlockedRegion = rep.FirstClear ? Progression.RegionOpenedBy(c, battle.Stage.Id)?.Name : null; // GG-T2984
+                if (rep.UnlockedRegion != null) TrueWoundRules.RegionWon(s, rep.TrueWounded); // GG-T3788
                 rep.QuestProgress = Quests.RecordBattle(c, s, battle);
                 if (c.ThemeOf(battle.Stage.Id) is ThemeDef wonIn
                     && wonIn.Entries.Find(e => e != null && e.Kind == EntryKind.Stage && e.Id == battle.Stage.Id) is EntryDef wonAt)

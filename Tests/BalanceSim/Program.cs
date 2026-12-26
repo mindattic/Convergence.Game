@@ -24,7 +24,8 @@ namespace Convergence.BalanceSim
     /// GG-T3776: a seed replays exactly: the save's clock and every roll come from it (<see cref="SimClock"/>), never from the
     /// machine. Only the session's id, its <c>run</c> tag and its <c>atUtc</c> stamps differ between two plays of one seed.
     /// Usage: BalanceSim [--seed N] [--runs N] [--max-cycles N] [--content DIR] [--out DIR] [--profile casual|steady|greedy]
-    /// [--difficulty 0..10] [--storyline cdos|cdos-demo] [--overrides file.json] [--casts file.tsv]</summary>
+    /// [--difficulty 0..10] [--storyline cdos|cdos-demo] [--overrides file.json] [--casts file.tsv]
+    /// [--calibrate file.tsv [--samples N] [--hp lo,hi] [--strike lo,hi]]</summary>
     public static class Program
     {
         /// <summary>Modelled play time (BALANCE_DATA.md 2, build <c>sim</c>: sim seconds are modelled), so <c>playSeconds</c>
@@ -48,6 +49,11 @@ namespace Convergence.BalanceSim
                     throw new ArgumentException($"--storyline must be {ContentDb.FullGameId} or {PrologueStorylineId}, not '{opts.StorylineId}'");
                 opts.Overrides = SimOverrides.Load(Arg(args, "--overrides"));
                 opts.Casts = Arg(args, "--casts");
+                opts.Calibrate = Arg(args, "--calibrate");
+                opts.Samples = IntArg(args, "--samples", 24);
+                opts.HpRange = Range(args, "--hp", opts.HpRange);
+                opts.StrikeRange = Range(args, "--strike", opts.StrikeRange);
+                if (opts.Calibrate != null) File.WriteAllText(opts.Calibrate, "stage\tseed\thp\tstrike\twin\tturns\tdown\t" + HurtTally.Header + "\thealth\twounds\tkits\tgold\tparty\n");
                 if (opts.Casts != null) File.WriteAllText(opts.Casts, CastTally.Header + "\n");
             }
             catch (Exception e) when (e is ArgumentException || e is IOException || e is Newtonsoft.Json.JsonException)
@@ -90,6 +96,12 @@ namespace Convergence.BalanceSim
             public SimOverrides Overrides = new SimOverrides();
             /// <summary>GG-T3622: <c>--casts file.tsv</c>, one line per battle of the skill and spell casts it saw (<see cref="CastTally"/>).</summary>
             public string Casts;
+            /// <summary>GG-T3788: <c>--calibrate file.tsv</c>: before a stage's first try, <see cref="Samples"/> throwaway battles on the
+            /// save as it stands, each with a random foe HP and strike scale on top of the content's, one line each. Fitting win
+            /// and turns against the two scales says what a stage needs; nothing of them is committed to the save.</summary>
+            public string Calibrate;
+            public int Samples = 24;
+            public (double Lo, double Hi) HpRange = (0.45, 1.1), StrikeRange = (0.5, 3.2);
             public bool Prologue => IdMatch.Same(StorylineId, PrologueStorylineId);
         }
 
@@ -142,6 +154,7 @@ namespace Convergence.BalanceSim
             public SaveData Save;
             public int BattleSeed;
             public bool Wiped;
+            public HashSet<string> Calibrated = new HashSet<string>();
         }
 
         /// <summary>GG-T3089's loop with the profile's habits: the stage pick and road see the profile's loss streak, and camp
@@ -215,6 +228,7 @@ namespace Convergence.BalanceSim
                 s.PlaySeconds += walk.Steps * SecondsPerRoadStep;
                 if (walk.Lost) { losses++; if (camp) Camp(run); return false; }
             }
+            if (run.Opts.Calibrate != null && run.Calibrated.Add(run.Save.ChapterId + stageId)) Calibrate(run, stageId);
             var report = Fight(run, stageId, run.BattleSeed++, 3000);
             losses = report.Victory || report.Withdrawn ? 0 : losses + 1;
             bool done = report.Victory && goal != null && IdMatch.Same(stageId, goal);
@@ -287,6 +301,37 @@ namespace Convergence.BalanceSim
             casts?.Write(run.Opts.Casts, stageId, maxActions < 3000, st);
             s.PlaySeconds += st.Results.PartyTurns * SecondsPerPartyTurn;
             return BattleFactory.Commit(c, s, st, SimClock.Now(s));
+        }
+
+        /// <summary>GG-T3788: the throwaway battles of <see cref="RunOptions.Calibrate"/>. The scales are log-uniform over
+        /// <c>--hp lo,hi</c> and <c>--strike lo,hi</c>. A battle over 400 actions counts as lost.</summary>
+        static void Calibrate(Run run, string stageId)
+        {
+            var c = run.C;
+            var rng = new Random(run.Seed * 7919 + run.Calibrated.Count);
+            double Pick(double lo, double hi) => lo * Math.Pow(hi / lo, rng.NextDouble());
+            var lines = new System.Text.StringBuilder();
+            string party = PartyState(c, run.Save);
+            for (int i = 0; i < run.Opts.Samples; i++)
+            {
+                int seed = 1 + rng.Next(1 << 30);
+                var setup = BattleFactory.Build(c, run.Save, stageId, seed, run.Opts.Difficulty);
+                var tally = new HurtTally();
+                double hp = Pick(run.Opts.HpRange.Lo, run.Opts.HpRange.Hi), strike = Pick(run.Opts.StrikeRange.Lo, run.Opts.StrikeRange.Hi);
+                setup.FoeHp *= (float)hp;
+                setup.FoeStrike *= (float)strike;
+                var st = BotRunner.Play(c, setup, new HeroBot(seed) { KnowsKind = d => BestiaryKnowledge.KnowsWeaknesses(run.Save, d) }, 400, tally.Observe);
+                lines.Append(FormattableString.Invariant($"{stageId}\t{run.Seed}\t{hp:0.000}\t{strike:0.000}\t{(st.Phase == BattlePhase.Victory ? 1 : 0)}\t{st.Results.PartyTurns}\t{st.Units.Count(u => u.IsHero && !u.Alive)}\t{tally.Line(st)}\t{party}\n"));
+            }
+            File.AppendAllText(run.Opts.Calibrate, lines.ToString());
+        }
+
+        /// <summary>The party as it walks into the stage: health (share of full), true wounds, Camp Kits, gold, and who fights.</summary>
+        static string PartyState(ContentDb c, SaveData s)
+        {
+            var heroes = s.Party.Select(s.Hero).Where(h => h != null).ToList();
+            double health = heroes.Count == 0 ? 0 : heroes.Average(h => { int max = Math.Max(1, Progression.Preview(c, h).MaxHp); return h.Hp <= 0 ? 1.0 : Math.Min(1.0, h.Hp / (double)max); });
+            return FormattableString.Invariant($"{health:0.00}\t{heroes.Sum(h => h.TrueWounds)}\t{CampKits.Count(s)}\t{s.Gold}\t{string.Join(",", heroes.Select(h => h.ClassId))}");
         }
 
         /// <summary>A camp visit with the profile's spending habits: the routine sees only <see cref="SimProfile.SpendShare"/>
@@ -405,6 +450,18 @@ namespace Convergence.BalanceSim
         {
             int i = Array.IndexOf(args, name);
             return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+        }
+
+        /// <summary>A <c>lo,hi</c> pair, for the calibration's scales.</summary>
+        static (double, double) Range(string[] args, string name, (double, double) fallback)
+        {
+            var text = Arg(args, name);
+            if (text == null) return fallback;
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            var p = text.Split(',');
+            if (p.Length == 2 && double.TryParse(p[0], System.Globalization.NumberStyles.Float, inv, out double lo)
+                && double.TryParse(p[1], System.Globalization.NumberStyles.Float, inv, out double hi) && lo > 0 && hi >= lo) return (lo, hi);
+            throw new ArgumentException($"{name} must be lo,hi, not '{text}'");
         }
 
         static int IntArg(string[] args, string name, int fallback) => int.TryParse(Arg(args, name), out var v) ? v : fallback;

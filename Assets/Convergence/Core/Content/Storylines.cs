@@ -47,6 +47,10 @@ namespace Convergence.Core.Content
         public bool FullAbilityCurrency;
         /// <summary>Every ability slot is filled so the late kit shows.</summary>
         public bool FullBar;
+        /// <summary>GG-T3790: scales foe MaxHP and foe blows in this chapter, on top of the stage's own <see cref="StageDef.FoeHp"/>
+        /// and <see cref="StageDef.FoeStrike"/>: those are tuned for the campaign's grown party of six, not for a preset one.</summary>
+        public float FoeHp = 1f;
+        public float FoeStrike = 1f;
     }
 
     /// <summary>One chapter of a storyline: a run through one campaign region (a campaign.json theme) from
@@ -312,6 +316,7 @@ namespace Convergence.Core.Content
                 problems.Add($"{at}: preset level {p.Level} is not within {StoryPresetDef.MaxLevelLead} levels above start stage {startStage}'s band level {band}");
             if (startStage != null && !db.Stages.ContainsKey(startStage)) problems.Add($"{at}: unknown start stage '{startStage}'");
             if (p.Level < 1) problems.Add($"{at}: level {p.Level} below 1");
+            if (!(p.FoeHp > 0f) || !(p.FoeStrike > 0f)) problems.Add($"{at}: preset FoeHp and FoeStrike must be above 0");
             if (p.Party == null || p.Party.Count == 0 || p.Party.Count > StoryPresetDef.MaxParty) problems.Add($"{at}: party must hold 1-{StoryPresetDef.MaxParty} heroes");
             foreach (var h in p.Party ?? new List<StoryHeroDef>())
             {

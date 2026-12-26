@@ -2552,3 +2552,10 @@ Owner 2026-12-16 (GG-T3327), on the original game: "rock-paper-scissors (which w
 - **Not required early (decision 5):** early stages can still be won by force; stages that need the right element are GG-T3296's.
 - **The bot (GG-T3408):** `HeroBot` adds `WeakHitWorth` (2) for hitting a known weakness, and `ProbeWorth` (1.5) for a cheap ability that tries a new element on, or fells the first of, an unknown kind it will meet again. Its damage estimate still reads the true multiplier for every foe, known or not. Not measured yet: the balance fit waits (GG-T3108, GG-T3109).
 - **Telemetry (GG-T3408):** the encounter record's `elements` counts hits, weak, resisted and immune ones, the weak share and the kinds revealed; the combo bonus paid is in `stage.result`.
+
+## 2026-12-26: Losing never makes the next try harder (GG-T3788)
+
+- **Was:** every hero down at the end of any battle, lost ones included, took a true wound (-20% max HP, stacking to 40%) that only a settlement heals.
+- **Now:** a lost battle wounds nobody; wounds stop at 60% of max HP (two); winning a region for the first time heals all wounds and HP.
+- **Why:** simulated campaigns met The Reddenwood IV to VI, five stages from the nearest settlement, at about 60% health with 11 wounds, and won 19 to 29% of tries. One stage later, past Blackwick, the same party won 87%. The wall was the wounds, and each loss added more. The owner's rule is that a loss costs only that fight (GG-T2978); wounds were the one thing that broke it.
+- **Kept:** only a settlement heals wounds on the road, a camp still does not, and a costly win still costs.

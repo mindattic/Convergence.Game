@@ -38,12 +38,51 @@ namespace Convergence.Tests
             Assert.That(Progression.Preview(c, hero).MaxHp, Is.EqualTo(System.Math.Max(1, (int)System.Math.Round(baseMax * 0.8f))).Within(1));
         }
 
+        /// <summary>GG-T3788: a loss costs only that fight, so the next try is never harder than the last.</summary>
+        [Test]
+        public void A_lost_battle_wounds_nobody()
+        {
+            var c = Real;
+            var s = Veterans(c, "WoundLoss");
+            var hero = s.Hero(s.Party[0]);
+            TravelRules.SetOut(s);
+            var st = BattleEngine.Create(c, BattleFactory.Build(c, s, c.Campaign.Themes[0].Stages[0], 7), new List<BattleEvent>());
+            foreach (var u in st.Units.Where(u => u.IsHero)) u.Hp = 0;
+            st.Results.TrueWounds[hero.ClassId] = 1;
+            st.Phase = BattlePhase.Defeat;
+            var rep = BattleFactory.Commit(c, s, st);
+            Assert.That(rep.TrueWounded, Is.Empty);
+            Assert.That(s.Roster.Sum(h => h.TrueWounds), Is.EqualTo(0));
+        }
+
+        /// <summary>GG-T3788: winning a region's last stage for the first time sends the party on whole.</summary>
+        [Test]
+        public void Winning_a_region_heals_true_wounds()
+        {
+            var c = Real;
+            var s = Veterans(c, "WoundRegion");
+            var hero = s.Hero(s.Party[0]);
+            string last = c.Campaign.Themes[0].Stages.Last();
+            foreach (var id in c.Campaign.Themes[0].Stages.Where(id => id != last)) { s.ClearedStages.Add(id); Progression.ClearStage(c, s, id); }
+            hero.TrueWounds = 1;
+            TravelRules.SetOut(s);
+            var st = BattleEngine.Create(c, BattleFactory.Build(c, s, last, 7), new List<BattleEvent>());
+            st.Units.First(u => u.IsHero && u.Def.Id == hero.ClassId).Hp = 0;
+            st.Phase = BattlePhase.Victory;
+            var rep = BattleFactory.Commit(c, s, st);
+            Assert.That(rep.UnlockedRegion, Is.Not.Null);
+            Assert.That(rep.TrueWounded, Is.Empty);
+            Assert.That(hero.TrueWounds, Is.EqualTo(0));
+            Assert.That(hero.Hp, Is.EqualTo(0), "0 is full");
+        }
+
         [Test]
         public void Wounds_stack_down_to_the_floor()
         {
             Assert.That(TrueWoundRules.Scale(1), Is.EqualTo(0.8f).Within(1e-4));
             Assert.That(TrueWoundRules.Scale(2), Is.EqualTo(0.6f).Within(1e-4));
             Assert.That(TrueWoundRules.Scale(3), Is.EqualTo(TrueWoundRules.Floor).Within(1e-4));
+            Assert.That(TrueWoundRules.MaxCount, Is.EqualTo(2));
             var h = new HeroSave();
             for (int i = 0; i < 6; i++) TrueWoundRules.Wound(h);
             Assert.That(h.TrueWounds, Is.EqualTo(TrueWoundRules.MaxCount));
