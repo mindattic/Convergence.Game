@@ -88,8 +88,8 @@ namespace Convergence.App
             return string.Join("  ·  ", stacks.Select(u => UiText.Get("inspect/charges-left", ("n", u), ("max", i.StackSize))));
         }
 
-        /// <summary>GG-T3665: past this many stacks the value column shows a "stacks · uses" total instead of one entry each, so it never overflows.</summary>
-        private const int MaxStacksListed = 2;
+        /// <summary>GG-T3665: past this many stacks the value column shows a "stacks · uses" total instead of one entry each, so it never overflows; two full stacks read as a doubled "3 / 3 left · 3 / 3 left" (GG-T3827).</summary>
+        private const int MaxStacksListed = 1;
 
         /// <summary>GG-T3665: the stack a bar slot carries into battle (the most-spent, as <see cref="ItemStacks.ForBattle"/> takes it) as "n / max left";
         /// a non-stack item, or none owned, as its count.</summary>

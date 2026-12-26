@@ -1970,6 +1970,11 @@
    "delapouite/rolled-cloth",
    "gray"
   ],
+  "mat_ark_tin": ["lorc/ringed-beam", "pewter"],
+  "relic_ration_tin": ["delapouite/toolbox", "rust"],
+  "relic_log_page": ["lorc/papers", "bone"],
+  "relic_boarding_tag": ["delapouite/ticket", "teal"],
+  "relic_ships_cat": ["delapouite/lynx-head", "bronze"],
   "mat_iron_ore": [
    "faithtoken/ore",
    "iron"
