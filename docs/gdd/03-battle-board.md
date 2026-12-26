@@ -191,11 +191,11 @@ The point table, Clutch and the bond damage bonus are in
 
 ### Power Amplifier
 
-A movable crystal that rewards being next to it.
+A movable crystal, cut like the jewel of a ring, that rewards standing in line with it.
 
 - It is pushed by slides, foe steps and knockback like a unit. It is never a target or a pincer end.
 - It appears at the start of a party turn when none is on the board, on a tile with no unit, trap or board item.
-- When a hero pincer set has an attacker adjacent to it (an afterimage's owner is judged from where it stands), one
+- When a hero pincer set has an attacker in its row or column, any distance away with no unit or block between (an afterimage's owner is judged from where it stands), one
   charge is spent and every hero blow of the whole chain is boosted.
 
 Chance, charges and the multiplier are in

@@ -14,6 +14,8 @@ namespace Convergence.Core.Battle
         public bool Blocked;
         /// <summary>The Power Amplifier's tile after the walk (a hero walking into it shoves it), or null (GG-T2423).</summary>
         public Coord? Amplifier;
+        /// <summary>A live pincer attacker has a clear line to the amplifier after the walk (<see cref="BattleState.InLineWithAmplifier"/>).</summary>
+        public bool Amplified;
     }
 
     /// <summary>
@@ -640,6 +642,9 @@ namespace Convergence.Core.Battle
             foreach (var u in copy.Units) if (u.Alive) preview.Positions[u.Id] = u.Pos;
             preview.Pincers = PincerDetector.Detect(copy, Team.Hero, hero);
             preview.Amplifier = copy.Amplifier;
+            if (copy.Amplifier.HasValue)
+                foreach (var p in preview.Pincers)
+                    if ((p.A.Alive && copy.InLineWithAmplifier(p.A)) || (p.B.Alive && copy.InLineWithAmplifier(p.B))) { preview.Amplified = true; break; }
             return preview;
         }
     }

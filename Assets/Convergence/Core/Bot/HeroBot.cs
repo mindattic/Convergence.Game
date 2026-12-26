@@ -668,21 +668,15 @@ namespace Convergence.Core.Bot
         }
 
         /// <summary>
-        /// GG-T2423 (§1.2.6): the Power Amplifier is used by a hero pincer attacker whose footprint ends cardinally beside
-        /// it (the rule's <see cref="Unit.TouchesTileFrom"/> alignment; nobody can stand on it). GG-T2424: one aligned end
+        /// GG-T2423 (§1.2.6): the Power Amplifier is used by a hero pincer attacker who ends with a clear line to it
+        /// (<see cref="MovePreview.Amplified"/>, the rule's own check; nobody can stand on it). GG-T2424: one aligned end
         /// anywhere in the sequence spends one charge and amplifies the whole sequence, so every pincer of it earns the
         /// extra damage of both its ends (<see cref="AmplifiedStrikeValue"/>), plus the mana charge. Spending the last
         /// charge removes it, so a move that empties it is worth a little less than one that leaves some for later.
         /// </summary>
         private static float AmplifierValue(BattleState s, MovePreview pv)
         {
-            if (!pv.Amplifier.HasValue || s.AmplifierCharge <= 0) return 0f;
-            var amp = pv.Amplifier.Value;
-            bool aligned = false;
-            foreach (var p in pv.Pincers)
-                foreach (var att in new[] { p.A, p.B })
-                    if (att.Alive && pv.Positions.TryGetValue(att.Id, out var ap) && att.TouchesTileFrom(ap, amp)) aligned = true;
-            if (!aligned) return 0f;
+            if (!pv.Amplified || s.AmplifierCharge <= 0) return 0f;
             float gain = 0f;
             foreach (var p in pv.Pincers)
             {

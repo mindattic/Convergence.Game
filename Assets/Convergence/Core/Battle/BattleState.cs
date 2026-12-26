@@ -366,6 +366,23 @@ namespace Convergence.Core.Battle
             }
         }
 
+        /// <summary>GG-T3847 (§1.2.6, owner 2026-12-26: "any linear adjacent at any tiles away with no intervening tiles"):
+        /// is <paramref name="u"/> in line with the Power Amplifier: in its row or column, at any distance, with no unit
+        /// and no wall between them? A pickup, trap or ground mark lying in the line doesn't break it. Shared by the
+        /// rule and the move preview.</summary>
+        public bool InLineWithAmplifier(Unit u)
+        {
+            if (u == null || !u.OnBoard || !(Amplifier is Coord amp)) return false;
+            foreach (var d in Coord.Cardinals)
+                for (var c = amp + d; Walkable(c); c = c + d)
+                {
+                    var occ = UnitAt(c);
+                    if (occ == u) return true;
+                    if (occ != null) break;
+                }
+            return false;
+        }
+
         /// <summary>The amplifier's charge left (GG-T2424), 0 with none on the board. A newly placed one holds 1.</summary>
         public int AmplifierCharge
         {

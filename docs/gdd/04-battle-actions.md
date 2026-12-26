@@ -461,8 +461,8 @@ A, S, SS, SSS start at 10, 30, 60, 100, 150, 220 and 300.
 ### Power Amplifier
 
 After a party turn with none on the board, one may appear on a free tile: chance `0.12 + 0.003 x party Luck`, at most
-45%. It holds 1 charge, up to 3 with luck. A hero pincer attacker beside it amplifies the whole chain: every hero blow on
-a foe does x1.5, and one charge is used. The attacker beside it heals 7.5% of max Life.
+45%. It holds 1 charge, up to 3 with luck. A hero pincer attacker in line with it (same row or column, nothing between) amplifies the whole chain: every hero blow on
+a foe does x1.5, and one charge is used. That attacker heals 7.5% of max Life.
 
 ### Bonds and Trust
 

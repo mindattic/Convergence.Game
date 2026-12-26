@@ -257,8 +257,8 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>
-        /// Power Amplifier (§1.2.6, GG-T2424): the first live hero pincer attacker of this sequence cardinally beside it, or
-        /// null. It supports the whole sequence: every hero blow on a foe until the chain ends lands ×<see cref="amplifierMult"/>.
+        /// Power Amplifier (§1.2.6, GG-T2424): the first live hero pincer attacker of this sequence with a clear line to it
+        /// (<see cref="BattleState.InLineWithAmplifier"/>, GG-T3847), or null. It supports the whole sequence: every hero blow on a foe until the chain ends lands ×<see cref="amplifierMult"/>.
         /// </summary>
         private Unit AmplifiedBy(List<Pincer> pincers, Unit mustInclude)
         {
@@ -267,7 +267,7 @@ namespace Convergence.Core.Battle
             {
                 if (mustInclude != null && p.A != mustInclude && p.B != mustInclude) continue;
                 foreach (var attacker in new[] { p.A, p.B })
-                    if (attacker.Alive && TouchesTile(attacker, S.Amplifier.Value)) return attacker;
+                    if (attacker.Alive && S.InLineWithAmplifier(attacker)) return attacker;
             }
             return null;
         }
@@ -636,9 +636,6 @@ namespace Convergence.Core.Battle
             u.Facing = f;
             if (emit) Emit(new FacingChangedEvent { UnitId = u.Id, Facing = f });
         }
-
-        /// <summary>Is <paramref name="c"/> cardinally next to any tile of <paramref name="u"/>?</summary>
-        private static bool TouchesTile(Unit u, Coord c) => u.OnBoard && u.TouchesTileFrom(u.Pos, c);
 
         // ── Knockback (§6.3): shield bash and friends ──
 

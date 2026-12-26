@@ -493,6 +493,30 @@ namespace Convergence.Tests
             Assert.That(amped.knight, Is.GreaterThan(plain.knight));
         }
 
+        /// <summary>GG-T3847: the amplifier reaches an attacker along its row or column at any distance, until a unit or a
+        /// wall stands between them; a pickup lying in the line doesn't matter.</summary>
+        [Test]
+        public void The_amplifier_reaches_down_a_clear_line_at_any_distance()
+        {
+            var db = Mini();
+            var (s, _) = Battle(db, Stage(("goblin", 0, 0)), ("cleric", 1, 0), ("knight", 4, 1));
+            var knight = Hero(s, "knight");
+            s.Amplifier = new Coord(4, 2);
+            Assert.That(s.InLineWithAmplifier(knight), Is.True, "beside it");
+            s.Amplifier = new Coord(4, 6);
+            Assert.That(s.InLineWithAmplifier(knight), Is.True, "five tiles down the column");
+            s.Amplifier = new Coord(0, 1);
+            Assert.That(s.InLineWithAmplifier(knight), Is.True, "along the row");
+            s.Amplifier = new Coord(3, 2);
+            Assert.That(s.InLineWithAmplifier(knight), Is.False, "a diagonal is no line");
+            s.Amplifier = new Coord(4, 6);
+            s.Blocks.Add(new Coord(4, 4));
+            Assert.That(s.InLineWithAmplifier(knight), Is.False, "a wall breaks it");
+            s.Blocks.Clear();
+            Hero(s, "cleric").Pos = new Coord(4, 3);
+            Assert.That(s.InLineWithAmplifier(knight), Is.False, "so does a unit, friend or foe");
+        }
+
         [Test]
         public void An_amplifier_with_charge_left_stays_on_the_board_and_drains_one_per_sequence()
         {

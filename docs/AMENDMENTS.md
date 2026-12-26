@@ -2591,3 +2591,21 @@ Owner 2026-12-16 (GG-T3327), on the original game: "rock-paper-scissors (which w
 - **Was:** at each boss a party held 20 to 50 times the price of the best armor it could wear (target 0.5 to 3), and ended with about 67,000 gold.
 - **Now:** armor sets cost and forge for 2 times as much from level 2, 2.5 times from level 9, 3 times from level 14 and 3.5 times from level 25; they sell for what they did before. A kill pays 0.4 of its XP in gold instead of half, an Iron Chest holds half the gold, and a repair costs 0.10 of the price instead of 0.15.
 - **Why:** nothing on the shelf was a decision. The first set (Wayfarer) and everything the lessons buy keep their prices.
+
+## 2026-12-26: The Power Amplifier works down a line, and looks like a jewel (owner, GG-T3847)
+
+- **Was:** an attacker had to stand beside it, and it was a flat gold diamond.
+- **Now:** any attacker in its row or column is backed, at any distance, when no unit or block stands between. It is a glowing faceted crystal turning inside a gold ring, whose arcs are its charges.
+- **Why:** owner's rule and look. It is worth planning around from across the board, and foes can still break it by stepping into the line.
+
+## 2026-12-26: Every attack has its own effect; the red slash is gone (owner, GG-T3846)
+
+- **Was:** the drawn hits were off (GG-T3492) and every physical hit played one red slash.
+- **Now:** textured slashes, thrusts, scratches, bites, dust, chips and sparks, one look per attack type, from Kenney's CC0 Particle Pack.
+- **Why:** owner: understated but more realistic than the same red slash for every attack.
+
+## 2026-12-26: The waiting diamond always shows (owner, GG-T3848)
+
+- **Was:** the diamond at the timeline's end shrank for one waiting unit and vanished for none; the line crossed into the diamonds.
+- **Now:** it always shows with four places, and the line touches both big diamonds at their tips.
+- **Why:** owner: a part of the timeline that comes and goes reads as broken.

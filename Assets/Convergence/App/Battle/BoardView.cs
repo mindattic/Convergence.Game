@@ -841,13 +841,14 @@ namespace Convergence.App
         }
 
 
-        // ── Power Amplifier marker (§1.2.6): a pulsing gold diamond on its tile, its charge ring around its edge ──
-        private VisualElement amp;
-        private VisualElement ampRing;
+        // ── Power Amplifier (§1.2.6, GG-T3847): a cut Somnolith gem turning inside a gold ring disc whose arcs are its charge ──
+        private VisualElement amp, ampJewel;
+        private readonly VisualElement[] ampWisps = new VisualElement[AmpWisps];
         private float ampCharge = 1f;
-        /// <summary>The charge ring (GG-T2424): one lit run around the diamond's edge, charge / AmplifierMaxCharge of it.</summary>
-        public VisualElement AmpRing => ampRing;
-        /// <summary>The ring's lit share, 0..1 (full ring = full charge).</summary>
+        /// <summary>The jewel's picture in tiles, and the motes of energy it throws off at once.</summary>
+        private const float AmpSize = 1.2f;
+        private const int AmpWisps = 9;
+        /// <summary>The ring disc's lit share, 0..1 (full ring = full charge).</summary>
         public float AmpChargeFraction => ampCharge;
         public VisualElement Amp => amp;
         /// <summary>The tile the amplifier token is drawn on (null while hidden) — for BoardAudit (GG-T129).</summary>
@@ -855,71 +856,81 @@ namespace Convergence.App
 
         public void SyncAmplifier(Coord? at)
         {
-            if (amp == null)
-            {
-                amp = new VisualElement { name = "amplifier", pickingMode = PickingMode.Ignore };
-                amp.style.position = Position.Absolute;
-                amp.style.width = amp.style.height = Tile * 0.5f;
-                amp.style.rotate = new Rotate(45f);
-                amp.style.borderTopWidth = amp.style.borderBottomWidth = amp.style.borderLeftWidth = amp.style.borderRightWidth = 6;
-                amp.style.borderTopColor = amp.style.borderBottomColor = amp.style.borderLeftColor = amp.style.borderRightColor = Palette.Vfx.AmpRim;
-                amp.style.backgroundColor = Palette.Vfx.AmpFill;
-                Ui.Round(amp, Radius.R10);
-                var glow = new VisualElement { pickingMode = PickingMode.Ignore };
-                glow.style.position = Position.Absolute;
-                glow.style.left = glow.style.top = glow.style.right = glow.style.bottom = -Space.S32;
-                glow.style.backgroundImage = new StyleBackground(App.Art.Glow);
-                glow.style.unityBackgroundImageTintColor = Palette.Warn.WithA(0.8f);
-                amp.Add(glow);
-                MarkLayer.Add(amp);
-                ampRing = new VisualElement { name = "amplifier-charge", pickingMode = PickingMode.Ignore };
-                ampRing.style.position = Position.Absolute;
-                ampRing.style.width = ampRing.style.height = Tile * AmpRingSize;
-                ampRing.generateVisualContent += DrawAmpRing;
-                MarkLayer.Add(ampRing);
-                amp.schedule.Execute(() =>
-                {
-                    float k = 1f + 0.08f * Mathf.Sin(Tween.Clock * 5f);
-                    amp.style.scale = new Scale(new Vector2(k, k));
-                }).Every(33);
-            }
+            if (amp == null) BuildAmp();
             AmpTile = at;
-            amp.style.display = ampRing.style.display = at.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
-            amp.style.opacity = ampRing.style.opacity = 1f;
+            // Off the board it leaves the tree, so its off-screen camera stops.
+            if (at.HasValue && amp.parent == null) MarkLayer.Add(amp);
+            else if (!at.HasValue) amp.RemoveFromHierarchy();
+            amp.style.opacity = 1f;
             if (at.HasValue) PlaceAmp(CenterOf(at.Value));
+        }
+
+        private void BuildAmp()
+        {
+            amp = new VisualElement { name = "amplifier", pickingMode = PickingMode.Ignore };
+            amp.style.position = Position.Absolute;
+            amp.style.width = amp.style.height = Tile * AmpSize;
+            var glow = new VisualElement { pickingMode = PickingMode.Ignore };
+            glow.style.position = Position.Absolute;
+            glow.style.left = glow.style.top = glow.style.right = glow.style.bottom = -Tile * 0.12f;
+            glow.style.backgroundImage = new StyleBackground(App.Art.Glow);
+            glow.style.unityBackgroundImageTintColor = Palette.Vfx.AmpGlow.WithA(0.55f);
+            amp.Add(glow);
+            ampJewel = new VisualElement { name = "amplifier-jewel", pickingMode = PickingMode.Ignore };
+            ampJewel.style.position = Position.Absolute;
+            ampJewel.style.left = ampJewel.style.top = ampJewel.style.right = ampJewel.style.bottom = Space.S0;
+            if (!AmpJewel.Attach(ampJewel))
+            {
+                // No crystal shader: a plain round glowing stone, so the item is never invisible.
+                ampJewel.style.left = ampJewel.style.top = ampJewel.style.right = ampJewel.style.bottom = Tile * 0.35f;
+                ampJewel.style.backgroundColor = Palette.Vfx.AmpGlow;
+                Ui.Circle(ampJewel);
+            }
+            amp.Add(ampJewel);
+            for (int i = 0; i < AmpWisps; i++)
+            {
+                var w = ampWisps[i] = new VisualElement { pickingMode = PickingMode.Ignore, usageHints = UsageHints.DynamicTransform };
+                w.style.position = Position.Absolute;
+                w.style.width = w.style.height = Tile * 0.13f;
+                w.style.left = w.style.top = Tile * (AmpSize * 0.5f - 0.065f);
+                w.style.backgroundImage = new StyleBackground(App.Art.Glow);
+                w.style.unityBackgroundImageTintColor = i % 3 == 0 ? Palette.White : Palette.Vfx.AmpWisp;
+                w.style.opacity = 0f;
+                amp.Add(w);
+            }
+            amp.schedule.Execute(TickAmp).Every(33);
+        }
+
+        /// <summary>The mystic energy it throws off: motes that leave the gem on a curl, stretch and fade. Still under Reduce Motion.</summary>
+        private void TickAmp()
+        {
+            bool calm = Tween.Calm;
+            for (int i = 0; i < AmpWisps; i++)
+            {
+                var w = ampWisps[i];
+                if (calm) { w.style.opacity = 0f; continue; }
+                float life = Tween.Clock * 0.45f + i / (float)AmpWisps, k = life - Mathf.Floor(life);
+                float a = Mathf.Floor(life) * 2.4f + i * 2.4f + k * 1.5f; // each new mote leaves from another side
+                float r = Tile * Mathf.Lerp(0.26f, 0.78f, Ease.Out(k));
+                w.style.translate = new Translate(Mathf.Cos(a) * r, Mathf.Sin(a) * r);
+                w.style.rotate = new Rotate((a + 1.1f) * Mathf.Rad2Deg);
+                w.style.scale = new Scale(new Vector2(1.7f - k, Mathf.Lerp(0.6f, 0.2f, k)));
+                w.style.opacity = Mathf.Sin(Mathf.PI * Mathf.Sqrt(k)) * 0.9f;
+            }
         }
 
         public void PlaceAmp(Vector2 centre)
         {
-            amp.style.left = centre.x - Tile * 0.25f;
-            amp.style.top = centre.y - Tile * 0.25f;
-            ampRing.style.left = centre.x - Tile * AmpRingSize * 0.5f;
-            ampRing.style.top = centre.y - Tile * AmpRingSize * 0.5f;
+            amp.style.left = centre.x - Tile * AmpSize * 0.5f;
+            amp.style.top = centre.y - Tile * AmpSize * 0.5f;
         }
 
-        /// <summary>Sets the charge ring's lit share (GG-T2424): <paramref name="charge"/> of <see cref="BattleConfig.AmplifierMaxCharge"/>.</summary>
+        /// <summary>Lights the ring disc for <paramref name="charge"/> of <see cref="BattleConfig.AmplifierMaxCharge"/> charges (GG-T2424).</summary>
         public void SetAmpCharge(float charge)
         {
-            if (ampRing == null) return;
+            if (amp == null) return;
             ampCharge = Mathf.Clamp01(charge / BattleConfig.AmplifierMaxCharge);
-            ampRing.MarkDirtyRepaint();
-        }
-
-        /// <summary>The ring's box, in tiles: its diamond runs just outside the pulsing diamond's tips.</summary>
-        private const float AmpRingSize = 1.04f; // GG-T2436: a clear gap past the pulsing diamond's tips
-
-        private void DrawAmpRing(MeshGenerationContext ctx)
-        {
-            var p = ctx.painter2D;
-            var c = ampRing.contentRect.center;
-            float h = ampRing.contentRect.width / 2f - 4f;
-            var v = new[] { c + new Vector2(0f, -h), c + new Vector2(h, 0f), c + new Vector2(0f, h), c + new Vector2(-h, 0f) };
-            Shapes.Line(p, v, ShapeStyle.Indicator.Thick(14f).Tint(Palette.Ink.WithA(0.85f)), closed: true);
-            if (ampCharge <= 0f) return;
-            var run = new List<Vector2> { v[0] };
-            float rem = ampCharge * 4f;
-            for (int i = 0; i < 4 && rem > 0f; i++, rem -= 1f) run.Add(Vector2.Lerp(v[i], v[(i + 1) % 4], Mathf.Min(1f, rem)));
-            Shapes.Line(p, run, ShapeStyle.Indicator.Thick(9f).Tint(Palette.Vfx.AmpRing));
+            AmpJewel.SetCharge(charge);
         }
 
         /// <summary>Board-space rect around every tile of a group (a pincer's attackers + opponents), on the tile edges.</summary>

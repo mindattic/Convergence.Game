@@ -339,17 +339,6 @@ namespace Convergence.Core.Battle
         /// <summary>Would this footprint, anchored at <paramref name="at"/>, cover <paramref name="c"/>?</summary>
         public bool CoversFrom(Coord at, Coord c) => c.X >= at.X && c.X < at.X + W && c.Y >= at.Y && c.Y < at.Y + H;
 
-        /// <summary>
-        /// Is <paramref name="tile"/> cardinally next to this unit's footprint were it anchored at <paramref name="at"/>
-        /// (and not under it)? The Power Amplifier's alignment rule (§1.2.6), shared by the rule and the bot (GG-T2423).
-        /// </summary>
-        public bool TouchesTileFrom(Coord at, Coord tile)
-        {
-            if (CoversFrom(at, tile)) return false;
-            foreach (var d in Coord.Cardinals) if (CoversFrom(at, tile + d)) return true;
-            return false;
-        }
-
         /// <summary>Does not cover <paramref name="c"/>, and some tile of its footprint is cardinally next to it.</summary>
         public bool IsBesideTile(Coord c)
         {

@@ -195,7 +195,7 @@ namespace Convergence.Tests
             var bot = new HeroBot(7, randomness: 0f);
             Assert.That(ScoreOf(bot, s, knight, aligned) - ScoreOf(bot, s, knight, shoved), Is.GreaterThan(5f));
 
-            // ...and the rule agrees the aligned move strikes amplified (same TouchesTile alignment).
+            // ...and the rule agrees the aligned move strikes amplified (same clear-line check).
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = knight.Id, Path = aligned });
             Assert.That(ev.OfType<AmplifierUsedEvent>(), Has.Exactly(1).Items);
         }

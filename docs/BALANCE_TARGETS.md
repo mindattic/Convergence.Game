@@ -101,7 +101,9 @@ Lanternroad (1,600 turns) and the cave with the ruins (1,700) are the longest re
 | **Total**, cards and buy page included | **22 to 28** | | About 22 for a player who skips every card. Inside the 30-minute promise with room for one retry. |
 
 **Measured** (GG-T3790, 2026-12-26, 96 Prologues, all finished): first try won 98%, 100%, 80%, 82%, 65% and 97% for chapters 1 to 6,
-all in band; median won battle 52, 65, 95, 63, 86 and 67 party turns.
+all in band; median won battle 52, 65, 95, 63, 86 and 67 party turns. After the Power Amplifier
+learned to work down a line (GG-T3847), 96 more: 100%, 99%, 80%, 80%, 55% and 99%, all finished; chapter 5 sits on the
+edge of its band and is worth watching in playtests.
 
 A lost Prologue battle costs nothing and is retried (DEMO.md 4), so a chapter's minutes include its retries.
 

@@ -399,11 +399,22 @@ namespace Convergence.App
             ampTally = true;
             // GG-T2424: the charge ring drains one arc while the flash ring spreads (snaps under Reduce Motion).
             if (ReduceMotion) board.SetAmpCharge(e.ChargeAfter);
+            // GG-T3847: its light runs down the clear line to the attacker it backs, so a far one is seen to reach.
+            var backed = State.UnitById(e.HeroId);
+            int segs = board.Lines.Segs.Count;
             yield return Tween.Run(Timing.Standard, k =>
             {
+                if (board.Lines.Segs.Count > segs) board.Lines.Segs.RemoveRange(segs, board.Lines.Segs.Count - segs);
+                if (backed != null)
+                {
+                    var tip = Vector2.Lerp(at, ViewCenter(backed), Ease.Out(Mathf.Clamp01(k * 2f)));
+                    board.Lines.Add(at, tip, Palette.Vfx.AmpGlow.WithA(0.55f * (1f - k)), 26f);
+                    board.Lines.Add(at, tip, Palette.Vfx.AmpRing.WithA(0.9f * (1f - k)), 7f);
+                }
                 board.Lines.Rings.Clear(); board.Lines.Ring(at, 40f + 160f * k, Palette.Vfx.AmpRing.WithA(1f - k), 12f);
                 if (!ReduceMotion) board.SetAmpCharge(Mathf.Lerp(e.ChargeBefore, e.ChargeAfter, Ease.Out(k)));
             });
+            if (board.Lines.Segs.Count > segs) board.Lines.Segs.RemoveRange(segs, board.Lines.Segs.Count - segs);
             board.Lines.Rings.Clear(); board.Lines.MarkDirtyRepaint();
             board.SetAmpCharge(e.ChargeAfter);
             if (e.ChargeAfter <= 0)
@@ -411,7 +422,7 @@ namespace Convergence.App
                 // Spent: it fades off its tile with a falling chime (just goes under Reduce Motion).
                 App.Audio.Sfx("battle.orb", 0.6f, 0.5f);
                 if (!ReduceMotion)
-                    yield return Tween.Run(Timing.Standard, k => board.Amp.style.opacity = board.AmpRing.style.opacity = 1f - k);
+                    yield return Tween.Run(Timing.Standard, k => board.Amp.style.opacity = 1f - k);
                 board.SyncAmplifier(null);
             }
             yield return FloatText(e.HeroId, CombatTextKind.Buff, UiText.Get("callout/amplified"), 0.2f, 0.6f);
