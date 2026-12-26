@@ -106,10 +106,10 @@ namespace Convergence.Core.Battle
         /// hero stands there). The body keeps its tiles, so no other unit or item is touched.</summary>
         private void TurnCoilRound(Unit head, bool moved)
         {
-            if (head.SnakeHeadId != head.Id) return;
-            if (moved || head.MoveTiles <= 0 || head.IsRooted || EnemyPlanner.HeroAdjacent(S, head)) { head.CoilIdleTurns = 0; return; }
-            if (++head.CoilIdleTurns < BattleConfig.CoilTurnsRoundAfter) return;
-            head.CoilIdleTurns = 0;
+            if (moved || head.MoveTiles <= 0 || head.IsRooted || EnemyPlanner.HeroAdjacent(S, head)) { head.IdleTurns = 0; return; }
+            head.IdleTurns++; // every foe counts: EnemyPlanner.PlanStep reads it for hazards (GG-T3835)
+            if (head.SnakeHeadId != head.Id || head.IdleTurns < BattleConfig.CoilTurnsRoundAfter) return;
+            head.IdleTurns = 0;
             var coil = S.Units.FindAll(u => u.Alive && u.SnakeHeadId == head.Id);
             if (coil.Count < 2) return;
             coil.Sort((a, b) => a.SnakeIndex.CompareTo(b.SnakeIndex));

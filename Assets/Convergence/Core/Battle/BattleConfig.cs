@@ -502,6 +502,9 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T3834: a coil's head that has neither moved nor had a hero beside it for this many turns turns its body
         /// round, head to tail: boxed in by its own body in a corner no pincer reaches, it held the last wave open for ever.</summary>
         public const int CoilTurnsRoundAfter = 3;
+        /// <summary>GG-T3835: a foe idle this many turns (<see cref="Unit.IdleTurns"/>) stops steering round hazards: penned in by a risen
+        /// tide it never stepped, and the party had no reason to wade in.</summary>
+        public const int HazardPatienceTurns = 6;
         /// <summary>GG-T3834: the last foe standing retreats wounded for this many turns, then turns and fights: two heroes can't
         /// trap one foe that only runs, and the chase went on for ever.</summary>
         public const int LastFoeRetreatTurns = 3;

@@ -110,6 +110,7 @@ Ties go to distance, then HP, then id. A prone hero is never picked. A taunting 
 
 - **Retreat.** Below 30% HP (`RetreatHpThreshold`) most foes step away. Scavengers do so below 50%. Berserker,
   Relentless, Bomber and Sentinel never do.
+- **Penned in.** A foe avoids hazard tiles until it has been idle for 6 turns (`HazardPatienceTurns`).
 - **Last foe.** The last foe standing retreats for at most 3 turns (`LastFoeRetreatTurns`), then fights.
 - **Lone hero.** With one hero left no foe retreats, and Commander, Trapper, Kiter, Medic and Ambusher act as Berserker.
 - **Last of its escorts.** A Commander, Trapper, Kiter or Medic with no fighting ally left also acts as Berserker.

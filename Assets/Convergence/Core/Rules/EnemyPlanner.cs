@@ -213,6 +213,7 @@ namespace Convergence.Core.Rules
             if (brain == Brain.Ambusher && NearestHeroDistance(s, enemy) > 2 && enemy.TurnsTaken < BattleConfig.AmbushPatienceTurns) return enemy.Pos;
             if (brain == Brain.Sluggish && enemy.TurnsTaken % 2 == 0) return enemy.Pos;
 
+            bool wary = (s.Region.Rules.Count > 0 || s.Region.Tiles.Count > 0) && enemy.IdleTurns < BattleConfig.HazardPatienceTurns; // GG-T3835
             var candidates = new List<Coord> { enemy.Pos };
             foreach (var d in Coord.Cardinals)
             {
@@ -224,7 +225,7 @@ namespace Convergence.Core.Rules
                     var occ = s.UnitAt(c);
                     if (occ != null && occ != enemy) continue;
                 }
-                if ((s.Region.Rules.Count > 0 || s.Region.Tiles.Count > 0) && RegionBoard.DangerAt(s, c, enemy) > 0f) continue; // GG-T359: foes don't walk into a rule's hazard either (GG-T842: nor a hero-laid one)
+                if (wary && RegionBoard.DangerAt(s, c, enemy) > 0f) continue; // GG-T359: foes don't walk into a rule's hazard either (GG-T842: nor a hero-laid one)
                 candidates.Add(c);
             }
             if (brain == Brain.Hopper && !enemy.IsMultiTile)
@@ -232,7 +233,7 @@ namespace Convergence.Core.Rules
                 {
                     var c = enemy.Pos + d + d; // a leap clears whatever is in between
                     if (!s.FreeToEnter(c)) continue;
-                    if ((s.Region.Rules.Count > 0 || s.Region.Tiles.Count > 0) && RegionBoard.DangerAt(s, c, enemy) > 0f) continue; // GG-T359: nor leap into one
+                    if (wary && RegionBoard.DangerAt(s, c, enemy) > 0f) continue; // GG-T359: nor leap into one
                     candidates.Add(c);
                 }
             var ward = brain == Brain.Guardian ? Ward(s, enemy) : null;

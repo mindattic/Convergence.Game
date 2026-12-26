@@ -70,8 +70,8 @@ namespace Convergence.Core.Battle
         public int Level = 1;
         /// <summary>Enemy turns this unit has started (brains with a rhythm: sluggish, blinkers, burrowers).</summary>
         public int TurnsTaken;
-        /// <summary>GG-T3834: turns in a row this coil's head has neither moved nor had a hero beside it.</summary>
-        public int CoilIdleTurns;
+        /// <summary>GG-T3834, GG-T3835: turns in a row this foe has neither moved nor had a hero beside it.</summary>
+        public int IdleTurns;
         /// <summary>GG-T3834: own turns this foe has spent in retreat as the last foe standing.</summary>
         public int LoneRetreats;
         /// <summary>Steps taken toward the next <see cref="ClassDef.TrailRule"/> drop (GG-T370).</summary>
