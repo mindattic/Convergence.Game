@@ -84,11 +84,13 @@ namespace Convergence.App
         /// <summary>The lattice step: two ringed tray diamonds a step apart along a diagonal sit edge to edge.</summary>
         private const float TrayCell = 66f;
         private static float TrayW => 2f * TrayCell;
-        /// <summary>GG-T3118: the socket hugs what the lattice holds: one cell for a lone icon, the whole lattice otherwise.</summary>
-        private static float TraySocketSide(int resting) => (resting == 1 ? TrayCell : TrayW) / Sqrt2 + Space.S8;
+        /// <summary>GG-T3848: the socket is always the whole lattice, its four places drawn, whoever rests.</summary>
+        private static float TraySocketSide => TrayW / Sqrt2 + Space.S8;
         /// <summary>Right edge of the tray: the stage's edge gutter (GUARD lives on the ability bar, GG-T1904).</summary>
         private static float TrayX1 => GameApp.StageWidth - Fit.Edge;
         private static float TrayX0 => TrayX1 - TrayW;
+        /// <summary>How far a turned square of <paramref name="side"/> with R8 corners reaches from its centre: the rounding takes a little off the tip.</summary>
+        private static float TipOf(float side) => side / Sqrt2 - Radius.R8 * (Sqrt2 - 1f);
         private static float XOfU(float u) => TrackX0 + Mathf.Clamp01(u) * (TrackX1 - TrackX0);
 
         private VisualElement timelineFrame, timelineBar, timelineIcons, timelineSlot, slotFrame, slotSocket, slotSel;
@@ -140,7 +142,6 @@ namespace Convergence.App
             timelineBar.style.position = Position.Absolute;
             timelineBar.style.top = TrackY - Size.Track / 2f; timelineBar.style.height = Size.Track;
             timelineBar.style.backgroundColor = Palette.Text.WithA(0.85f);
-            Ui.Round(timelineBar, Radius.R3);
 
             // A small diamond every second, a bigger one every five (no Zone, no "ACT": the left end is acting).
             int n = Mathf.Max(1, Mathf.RoundToInt(BattleConfig.BarSeconds));
@@ -256,12 +257,8 @@ namespace Convergence.App
             gapLane.style.backgroundColor = c.WithA(0.45f);
             gapLane.style.borderTopColor = gapLane.style.borderBottomColor = gapLane.style.borderLeftColor = gapLane.style.borderRightColor = c;
             gapLane.style.borderTopWidth = gapLane.style.borderBottomWidth = gapLane.style.borderLeftWidth = gapLane.style.borderRightWidth = 2f;
-            string fits = UiText.Get(skill && drag ? "timeline/fits-both" : drag ? "timeline/fits-move" : skill ? "timeline/fits-skill" : "timeline/fits-guard");
-            if (TurnRules.OneHeroPerTurn(State) && (skill || drag)) // GG-T787 (§2.13.1): the gap holds one hero's one action
-                fits = UiText.Get("timeline/one-hero", ("fits", UiText.Get(skill && drag ? "timeline/fits-both" : drag ? "timeline/fit-move" : "timeline/fit-skill")));
-            gapLabel.text = UiText.Get("timeline/gap", ("secs", secs.ToString("0.0")), ("fits", fits));
-            if (TurnRules.HeroesOnTimeline(State) && State.UnitById(State.ActiveHeroId) is Unit ah && ah.Alive)
-                gapLabel.text = UiText.Get("timeline/hero-turn", ("name", ah.Name), ("text", gapLabel.text)); // GG-T1109 (§2.13.3)
+            // GG-T3852 (owner: "just type 4.9s"): the seconds alone; the lane's colour says what still fits.
+            gapLabel.text = UiText.Get("timeline/gap", ("secs", secs.ToString("0.0")));
             gapLabel.style.color = c;
             gapLabel.style.backgroundColor = Palette.Shade; // GG-T2149: the lane tint under the label left green text at 3.6:1
             float gapMin = Fit.Edge + SlotSpan + Space.S8; // GG-T1158: clear of the NOW portrait
@@ -449,9 +446,11 @@ namespace Convergence.App
         private void LayoutTimelineFrame()
         {
             if (timelineFrame == null) return;
-            float start = Fit.Edge + SlotSpan / 2f;
+            // GG-T3848 (owner): the line runs from the prominence diamond's right tip (3 o'clock) to the waiting diamond's left
+            // tip (9 o'clock), touching both and entering neither.
+            float start = Fit.Edge + SlotSpan / 2f + TipOf(SlotSide) - 1f, end = TrayX0 + TrayW / 2f - TipOf(TraySocketSide) + 1f;
             timelineBar.style.left = start;
-            timelineBar.style.width = Mathf.Max(0f, XOfU(1f) + IconSpan / 2f - start);
+            timelineBar.style.width = Mathf.Max(0f, end - start);
             float bar = Mathf.Max(0.0001f, BattleConfig.BarSeconds);
             foreach (var (d, side, s) in delimiters) d.style.left = XOfU(s / bar) - side / 2f;
             if (trayHost != null) trayHost.style.left = TrayX1 - VanishedRoom - TrayW;
@@ -813,7 +812,7 @@ namespace Convergence.App
                 PlaceIcon(entries[i], xs[i], TrackY, BarScale(entries[i]), 0f, now);
             for (int i = 0; i < tray.Count; i++)
             {
-                var (cx, cy) = TraySlot(i, tray.Count);
+                var (cx, cy) = TraySlot(i);
                 PlaceIcon(tray[i], cx, cy, TrayScale, 1f, now, hidden: i >= TraySlots);
             }
             SyncRestingTray(tray);

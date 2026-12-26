@@ -142,7 +142,7 @@ namespace Convergence.App
             for (int i = 0; i < ids.Count; i++)
             {
                 var u = State.UnitById(ids[i]);
-                var face = Ui.Thumb(u.Def.Id, vanishedFaces, Size.IconM);
+                var face = Ui.FaceIcon(u.Def.Id, vanishedFaces);
                 face.name = "tl-vanished-" + u.Id;
                 face.pickingMode = PickingMode.Ignore;
                 if (i > 0) face.style.marginLeft = -Size.IconM / 3f;
@@ -155,7 +155,6 @@ namespace Convergence.App
                 pip.style.right = -Space.S8; pip.style.bottom = -Space.S4;
             }
             vanishedChip.style.display = ids.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            SyncTrayHost();
         }
 
         /// <summary>A tap on the marker: in Examine mode its card fills the panel; otherwise it opens as a tap card, as the
@@ -187,7 +186,7 @@ namespace Convergence.App
                 row.name = "vanished-unit-" + u.Id;
                 row.style.alignItems = Align.Center;
                 row.style.marginBottom = Space.S8;
-                var t = Ui.Thumb(u.Def.Id, row, Size.IconS);
+                var t = Ui.Thumb(u.Def.Id, row);
                 t.pickingMode = PickingMode.Ignore;
                 t.style.marginRight = Space.S8;
                 var line = Ui.Text(PanelCopy(PanelState.VanishedRow, u.Name), "small", row);

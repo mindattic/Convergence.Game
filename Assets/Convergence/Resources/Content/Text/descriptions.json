@@ -30420,11 +30420,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:04ea1e42831216932c483a401a99f926e811fcee0c503230601f137ef53e5902",
+      "hash": "sha256:b7850f39eac14426778f019358ca9e11b1b644428862c84de466a4ba82490994",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "When a hero pincer attacker stands on a tile beside it, every hero hit in that attack, chains and supports included, deals ×{multiplier} damage and gives that attacker some {Life}.",
+        "short": "When a hero pincer attacker is in line with it, along its row or column at any distance, every hero hit in that attack, chains and supports included, deals ×{multiplier} damage and gives that attacker some {Life}. A unit or a wall in between blocks it.",
         "context": "Power Amplifier card bullet"
       }
     },
@@ -30462,11 +30462,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ecd3edefc25db8fa342ef5e53a1ed9aff271b6a66232118f629f53c416242ed3",
+      "hash": "sha256:c736da273eaf57db83638cfc8ac86db7b171c1dba8dce4aedc2fab98de7a842c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Power Amplifier appeared — pincer on its tile",
+        "short": "Power Amplifier appeared. Line up a pincer with it",
         "context": "battle feed line"
       }
     },
@@ -30476,11 +30476,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b141b739ac4c8594bfd40da70053274aeadb61d88fa0562f68259f9239084f51",
+      "hash": "sha256:16c0eace08b175caf24853a7aa682a2477534b579c589b8745005d3bf2ec389d",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Supports a pincer next to it: ×{multiplier} damage to the whole attack · {charge} charge left.",
+        "short": "Boosts a pincer in line with it: ×{multiplier} damage to the whole attack · {charge} charge left.",
         "context": "Power Amplifier card summary"
       }
     },
@@ -36818,11 +36818,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8b18a82ed7e148be88d013203ced3752297f949cfb1b15d88f0b1ebee4b902e6",
+      "hash": "sha256:890da24291689c73649612877116bb18d2915e82a19be9292cb338205c58f964",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Pincer from a tile beside the Amplifier (tap it).",
+        "short": "Pincer in line with the Amplifier, near or far (tap it).",
         "context": "battle coach caption on the Power Amplifier"
       }
     },
@@ -40514,11 +40514,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ca0e9ef3c882a6287e2399adff3987e11783453ea812e4b9fe687992cf523c4c",
+      "hash": "sha256:a3e4d3de9c8677a376c8df02bdfba93ac4f57bbd5e55c0a25338d6a796701e1a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Buy and sell",
+        "short": "Buy/Sell",
         "context": "caravan card service"
       }
     },
@@ -47310,6 +47310,20 @@
       "payload": {
         "short": "Resting after acting: each rejoins the timeline when its time runs out",
         "context": "battle description panel heading over the resting heroes"
+      }
+    },
+    "ui:panel/resting-none": {
+      "key": "ui:panel/resting-none",
+      "id": "description-ui-panel-resting-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fc75b2e0816d48db98cc1f46e7290ed1ef83785c51fd8737204b7b675c1c7be8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one is waiting. After acting, a foe or hero rests here until it is back on the timeline.",
+        "context": "battle description panel: the timeline's waiting diamond tapped while empty"
       }
     },
     "ui:panel/resting-row": {
@@ -63510,116 +63524,18 @@
         "context": "tag across a boss's turn diamond on the battle timeline"
       }
     },
-    "ui:timeline/fit-move": {
-      "key": "ui:timeline/fit-move",
-      "id": "description-ui-timeline-fit-move",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:e1bd74751cfb21f617399adc72214e997a4d8b65fa80e2a7d1156d8e3ea67d6d",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "move",
-        "context": "inside timeline/one-hero"
-      }
-    },
-    "ui:timeline/fit-skill": {
-      "key": "ui:timeline/fit-skill",
-      "id": "description-ui-timeline-fit-skill",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1ea6ac781ebc1ee0cdf8cc18a786951e2eb3ac97bfb0d30ad3ec85eaee9d731d",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "skill",
-        "context": "inside timeline/one-hero"
-      }
-    },
-    "ui:timeline/fits-both": {
-      "key": "ui:timeline/fits-both",
-      "id": "description-ui-timeline-fits-both",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6c019428006614650a1da140746e9d57575642b91fceadc78295ef6e79818962",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "move or skill",
-        "context": "timeline gap label: what fits before the next foe; also inside timeline/one-hero"
-      }
-    },
-    "ui:timeline/fits-guard": {
-      "key": "ui:timeline/fits-guard",
-      "id": "description-ui-timeline-fits-guard",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4044e1586ac84a7f32bd241d473398eb3b3ec66039f49dc4433e3fada57a9514",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{ForfeitTurnForAbilityCurrency}",
-        "context": "timeline gap label: nothing fits"
-      }
-    },
-    "ui:timeline/fits-move": {
-      "key": "ui:timeline/fits-move",
-      "id": "description-ui-timeline-fits-move",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:888075e136bf89853962a7212bd71a409ba13e6722763a8e68710298bef130a3",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "move only",
-        "context": "timeline gap label"
-      }
-    },
-    "ui:timeline/fits-skill": {
-      "key": "ui:timeline/fits-skill",
-      "id": "description-ui-timeline-fits-skill",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d495fb78ede412fe67f1f2aeee254f5e58c180cfdf911e7e290aa5a484286473",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "skill only",
-        "context": "timeline gap label"
-      }
-    },
     "ui:timeline/gap": {
       "key": "ui:timeline/gap",
       "id": "description-ui-timeline-gap",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0bbb20f39df858dbe4c791453ca97b68ce4ccbe4c09726862838d22d8b4f6d2f",
+      "hash": "sha256:15dd4ec4b7fe4fcb50bdfd1d448fd695182a09421db8ce5b93f3e97ef19a19c3",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "{secs}s · {fits}",
-        "context": "timeline gap caption"
-      }
-    },
-    "ui:timeline/hero-turn": {
-      "key": "ui:timeline/hero-turn",
-      "id": "description-ui-timeline-hero-turn",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1123a8354ea4ed587c6bb25eaac151f3f57ea8b065dfcbd4f80033a2aef5a16b",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{name}'s turn · {text}",
-        "context": "timeline gap caption on a hero's turn"
+        "short": "{secs}s",
+        "context": "timeline gap: the seconds until the next foe acts, nothing else"
       }
     },
     "ui:timeline/now": {
@@ -63634,20 +63550,6 @@
       "payload": {
         "short": "NOW",
         "context": "timeline slot time when acting now"
-      }
-    },
-    "ui:timeline/one-hero": {
-      "key": "ui:timeline/one-hero",
-      "id": "description-ui-timeline-one-hero",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:58d6c079779772973104353177a9268be5b7de9e91d70f6323b67542fd38ebca",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "one hero: {fits}",
-        "context": "timeline gap label when one hero acts per turn"
       }
     },
     "ui:timeline/round": {
@@ -66694,11 +66596,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bbbca41b0295a7a9da28f097bcf9c557e6f371cde7c4569b06eed4dacbc3cc84",
+      "hash": "sha256:a25fe333dc17fa3d401fbc8567731d82314462625d48539e27493950f198ce67",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Pincer with an attacker beside the glowing diamond: the whole attack deals ×{multiplier} damage and gives that attacker some {Life}. Its ring shows the charge left. Walk into it to shove it into place.",
+        "short": "Pincer with an attacker in line with the glowing jewel, near or far, with nothing in between: the whole attack deals ×{multiplier} damage and gives that attacker some {Life}. Its ring shows the charge left. Walk into it to shove it into place.",
         "context": "battle system popup: the Power Amplifier's first time on the board"
       }
     },
