@@ -103,7 +103,7 @@ namespace Convergence.App
                 slot.style.alignItems = Align.Center;
                 var ring = Ui.El(null, slot);
                 ring.style.width = ring.style.height = Size.Thumb + 2 * Space.S16;
-                var thumb = Ui.Thumb(id, ring, Size.Thumb);
+                var thumb = Ui.Thumb(id, ring);
                 thumb.style.position = Position.Absolute;
                 thumb.style.left = thumb.style.top = Space.S16;
                 ring.Add(new HpRing(hp / (float)u.MaxHp, thumb, Space.S16));
@@ -420,7 +420,7 @@ namespace Convergence.App
                 card.style.alignItems = Align.Center;
                 card.style.paddingTop = card.style.paddingBottom = Space.S8;
                 string face = CampFaces.Of(d.Npc);
-                var thumb = Ui.Thumb(face, card, Size.Thumb);
+                var thumb = Ui.Thumb(face, card);
                 if (face == null) CampFaces.Emblem(thumb, TileIcon(d.Id));
                 thumb.style.flexShrink = 0;
                 thumb.style.marginRight = Space.S16;
@@ -431,14 +431,24 @@ namespace Convergence.App
                 if (joined)
                 {
                     Ui.Caption(role, text, "dim");
-                    Ui.Caption(d.Open ? service : d.Hint, text, "gold");
                     string id = d.Id, npc = d.Npc, label = d.Label;
-                    Ui.Tappable(card, () =>
+                    void Visit()
                     {
                         if (!d.Open) { App.Toast(d.Hint); return; }
                         var dest = Ui.NavDestination(App.Save, id);
                         if (dest != null) App.Router.PushOrReturn(dest);
-                    }, "ui.select");
+                    }
+                    if (d.Open)
+                    {
+                        // GG-T3844 (owner 2026-12-26): what the keeper does is a button, not a line of gold text; the whole card still opens them
+                        var go = Ui.Button(service, Visit, "btn--small", text);
+                        go.name = "cast-go-" + npc;
+                        go.style.alignSelf = Align.FlexStart;
+                        go.style.marginLeft = Space.S0;
+                        go.RegisterCallback<ClickEvent>(e => e.StopPropagation());
+                    }
+                    else Ui.Caption(d.Hint, text, "gold");
+                    Ui.Tappable(card, Visit, "ui.select");
                     if (c.NpcBlurbs.TryGetValue(npc, out var blurb))
                         Ui.TapTip(card, new GlossaryEntry { Id = "npc:" + npc, Term = label, Text = blurb }, acts: true);
                 }
