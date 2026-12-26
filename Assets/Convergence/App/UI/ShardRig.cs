@@ -333,6 +333,24 @@ namespace Convergence.App
             return b.Mesh("cluster");
         }
 
+        /// <summary>GG-T3845: a small whole crystal attached to nothing, for the pieces that fall from the Somnolith: a
+        /// twisted spire pointed at both ends (two spires growing out of each other's middle, so neither shows an open
+        /// base) with <paramref name="branches"/> small ones, centred on the point it turns about. Seeded.</summary>
+        public static Mesh Bit(int seed, int branches)
+        {
+            var rng = new System.Random(seed);
+            var b = new Builder(rng);
+            int sides = 4 + rng.Next(3);
+            b.Spire(new Vector3(0f, -0.12f, 0f), Vector3.up, 0.8f, 0.3f, sides, 0.8f + (float)rng.NextDouble(), 3);
+            b.Spire(new Vector3(0f, 0.12f, 0f), Vector3.down, 0.6f + (float)rng.NextDouble() * 0.15f, 0.28f, sides, 0.6f, 3);
+            for (int i = 0; i < branches; i++)
+            {
+                var dir = Quaternion.Euler(0f, i * 360f / branches + (float)rng.NextDouble() * 60f, 0f) * new Vector3(0.8f, i % 2 == 0 ? 0.7f : -0.5f, 0f);
+                b.Branch(new Vector3(0f, i % 2 == 0 ? 0.05f : -0.1f, 0f), dir.normalized, 0.42f + (float)rng.NextDouble() * 0.14f, 0.13f, 0);
+            }
+            return b.Mesh("bit");
+        }
+
         /// <summary>The 3 to 5 branches climbing the core spire, spread round it (the sculpture and the grounded cluster).</summary>
         private static void AddBranches(Builder b, System.Random rng)
         {

@@ -71,7 +71,7 @@ namespace Convergence.App
         private ParticleSystem debris, dust, splinters;
         /// <summary>GG-T3150: the crystal crust's anchors, computed once, and its material (null without a crust).</summary>
         private CrustAnchor[] anchors;
-        private Material crustMat, bodyMat, splinterMat;
+        private Material crustMat, bodyMat, splinterMat, debrisMat;
         private bool started;
 
         protected override int CullLayer => Layer;
@@ -115,9 +115,11 @@ namespace Convergence.App
             var shardShader = Resources.Load<Shader>("Shaders/SomnolithShard");
             var shardMat = ShardMaterial(shardShader, ManaBlue * GlowIntensity);
             var rocks = RockMeshes(4);
-            debris = SteadyDebris(shardMat, rocks);
+            var crystal = Resources.Load<Shader>("Shaders/ShardCrystal");
+            var bits = crystal != null ? Bits() : null;
+            debris = SteadyDebris(crystal, bits, shardMat, rocks);
             dust = Dust(shardMat, rocks);
-            splinters = Splinters();
+            splinters = Splinters(crystal, bits);
             Pose();
         }
 
@@ -159,7 +161,7 @@ namespace Convergence.App
         }
 
         /// <summary>The crust's crystal look: the common shard colours with the crust's glow, veins, film and ceiling.</summary>
-        private static Material CrystalMaterial(Shader shader)
+        internal static Material CrystalMaterial(Shader shader)
         {
             var m = new Material(shader);
             m.SetColor("_DeepColor", ShardRig.CommonDeep);
@@ -208,25 +210,41 @@ namespace Convergence.App
             return m;
         }
 
-        /// <summary>The steady debris: dark rock only (red 0 = unglowing); the glow is the <see cref="Splinters"/>'.</summary>
-        private ParticleSystem SteadyDebris(Material mat, Mesh[] rocks)
+        /// <summary>GG-T3845: the loose crystals the body sheds, four plain (unbranched) <see cref="ShardSculpture.Bit"/>s.</summary>
+        private static Mesh[] Bits()
         {
-            var ps = Shards("Debris", mat, rocks, ShardMin, ShardMax, new ParticleSystem.MinMaxGradient(Palette.Black));
+            var m = new Mesh[4];
+            for (int i = 0; i < m.Length; i++) m[i] = ShardSculpture.Bit(SplinterSeed + i, 0);
+            return m;
+        }
+
+        /// <summary>The steady debris: small whole crystals on the crust's look (GG-T3845), or the old dark rock when the
+        /// crystal shader is missing; the brighter ones are the <see cref="Splinters"/>.</summary>
+        private ParticleSystem SteadyDebris(Shader crystal, Mesh[] bits, Material rock, Mesh[] rocks)
+        {
+            if (crystal != null) debrisMat = CrystalMaterial(crystal);
+            var ps = Shards("Debris", debrisMat != null ? debrisMat : rock, bits ?? rocks, ShardMin, ShardMax, new ParticleSystem.MinMaxGradient(Palette.Black));
+            if (debrisMat != null) ShrinkAway(ps);
             var em = ps.emission;
             em.rateOverTime = ShardsPerSecond;
             return ps;
         }
 
-        /// <summary>GG-T3153: the crystal splinters, <see cref="ShardSculpture"/>'s orbiting fragments on a second
-        /// ShardCrystal instance (no flesh), shed at SplinterShare of the shard rate. The opaque shader ignores particle alpha,
-        /// so each shrinks to nothing over its last FadeSeconds instead. Null when the shader is missing.</summary>
-        private ParticleSystem Splinters()
+        /// <summary>The opaque crystal shader ignores particle alpha, so each crystal shrinks to nothing over its last
+        /// FadeSeconds instead of fading.</summary>
+        private static void ShrinkAway(ParticleSystem ps)
         {
-            var shader = Resources.Load<Shader>("Shaders/ShardCrystal");
+            var size = ps.sizeOverLifetime;
+            size.enabled = true;
+            size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 1f),
+                new Keyframe(1f - FadeSeconds / Life, 1f), new Keyframe(1f, 0f)));
+        }
+
+        /// <summary>GG-T3153: the crystal splinters, the same loose crystals larger and lit harder, shed at SplinterShare of
+        /// the shard rate. Null when the shader is missing.</summary>
+        private ParticleSystem Splinters(Shader shader, Mesh[] fragments)
+        {
             if (shader == null) return null;
-            var built = ShardSculpture.Build(Seed);
-            var fragments = new Mesh[built.Length - 2];
-            System.Array.Copy(built, 2, fragments, 0, fragments.Length);
             splinterMat = CrystalMaterial(shader);
             splinterMat.SetFloat("_Glow", SplinterGlow);
             splinterMat.SetFloat("_Ceiling", SplinterCeiling);
@@ -234,10 +252,7 @@ namespace Convergence.App
             ps.randomSeed = SplinterSeed;
             var em = ps.emission;
             em.rateOverTime = ShardsPerSecond * SplinterShare;
-            var size = ps.sizeOverLifetime;
-            size.enabled = true;
-            size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 1f),
-                new Keyframe(1f - FadeSeconds / Life, 1f), new Keyframe(1f, 0f)));
+            ShrinkAway(ps);
             return ps;
         }
 
@@ -360,6 +375,7 @@ namespace Convergence.App
             if (crustMat != null) crustMat.SetFloat("_Phase", t);
             if (bodyMat != null) bodyMat.SetFloat("_Phase", t);
             if (splinterMat != null) splinterMat.SetFloat("_Phase", t);
+            if (debrisMat != null) debrisMat.SetFloat("_Phase", t);
         }
 
         /// <summary>Moves the satellite and its debris on by <paramref name="dt"/> seconds with hand-stepped particles, so

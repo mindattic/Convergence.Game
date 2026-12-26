@@ -94,19 +94,20 @@ namespace Convergence.App.Tests
         }
 
         /// <summary>GG-T3152: the satellite shader's veins are off unless a rig turns them on, so MoonRig's body is unchanged.</summary>
-        /// <summary>GG-T3153: the wake's splinters are the rig seed's sculpture fragments, the same every run.</summary>
+        /// <summary>GG-T3153: and GG-T3845: a loose shard is a whole crystal, the same every run for its seed, reaching both ways
+        /// from the point it turns about.</summary>
         [Test]
-        public void Splinters_AreTheSeedsFragments()
+        public void LooseShards_AreSeededAndWhole()
         {
-            var a = ShardSculpture.Build(SomnolithRig.Seed);
-            var b = ShardSculpture.Build(SomnolithRig.Seed);
-            meshes.AddRange(a);
-            meshes.AddRange(b);
-            Assert.Greater(a.Length, 2);
-            for (int i = 2; i < a.Length; i++)
+            for (int i = 0; i < ShardBits.Count; i++)
             {
-                Assert.Greater(a[i].vertexCount, 0);
-                CollectionAssert.AreEqual(a[i].vertices, b[i].vertices);
+                var a = ShardSculpture.Bit(i, i % 3);
+                var b = ShardSculpture.Bit(i, i % 3);
+                meshes.Add(a);
+                meshes.Add(b);
+                CollectionAssert.AreEqual(a.vertices, b.vertices);
+                Assert.Greater(a.bounds.max.y, 0.4f);
+                Assert.Less(a.bounds.min.y, -0.3f);
             }
         }
 

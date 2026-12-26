@@ -19,7 +19,7 @@ namespace Convergence.App
     /// (<see cref="AetherainDef"/>). Reduce Motion holds the wake still and hides the Aetherain.
     ///
     /// GG-T3126: in a battle, now and then a shard streaks down in front of the landscape and behind the board
-    /// (<see cref="ShardRainDef"/>), drawn from the same shard images as the sky's; Reduce Motion hides it too.
+    /// (<see cref="ShardRainDef"/>), the same small generated crystals as the sky's (<see cref="ShardBits"/>, GG-T3845); Reduce Motion hides it too.
     ///
     /// GG-T681: a stage of separate layers, each with a depth (Content/sky.json Parallax.Depths): the sky plate, the Moon
     /// (a live 3D body, <see cref="MoonRig"/>), the Somnolith and its debris (<see cref="SomnolithRig"/>), the drifting shards
@@ -210,6 +210,24 @@ namespace Convergence.App
             return e;
         }
 
+        /// <summary>GG-T3845: loose shard <paramref name="i"/>, a small crystal from the Somnolith's own generator
+        /// (<see cref="ShardBits"/>), or the flat cut-out <paramref name="images"/> hold when the crystal shader is missing;
+        /// null when there is neither. <paramref name="aspect"/> is its height over its width.</summary>
+        private VisualElement LooseShard(int i, System.Collections.Generic.List<string> images, out float aspect)
+        {
+            aspect = 1f;
+            var e = Piece(null);
+            if (!ShardBits.Attach(e, i))
+            {
+                var tex = images == null || images.Count == 0 ? null : Load(images[i % images.Count]);
+                if (tex == null) return null;
+                e.style.backgroundImage = new StyleBackground(tex);
+                aspect = (float)tex.height / tex.width;
+            }
+            bg.Add(e);
+            return e;
+        }
+
         private static VisualElement Piece(Texture2D tex)
         {
             var e = new VisualElement { pickingMode = PickingMode.Ignore, usageHints = UsageHints.DynamicTransform };
@@ -256,16 +274,16 @@ namespace Convergence.App
         private void BuildShards()
         {
             var s = def.Shards;
-            if (s == null || s.Count <= 0 || s.Images == null || s.Images.Count == 0) return;
+            if (s == null || s.Count <= 0) return;
             var rnd = new System.Random(); // cosmetic: a fresh drift every time
             for (int i = 0; i < s.Count; i++)
             {
-                var tex = Load(s.Images[i % s.Images.Count]);
-                if (tex == null) continue;
+                var el = LooseShard(i, s.Images, out float aspect);
+                if (el == null) continue;
                 float depth = (float)(rnd.NextDouble() * rnd.NextDouble()); // most shards far and small, a few near
                 var sh = new Shard
                 {
-                    El = Layer(tex),
+                    El = el,
                     X0 = (float)rnd.NextDouble(),
                     Y = 0.08f + 0.8f * (float)rnd.NextDouble(),
                     Size = Mathf.Lerp(s.MinSize, s.MaxSize, depth),
@@ -273,7 +291,7 @@ namespace Convergence.App
                     Spin = s.Spin * (float)(rnd.NextDouble() * 2 - 1),
                     Angle0 = (float)(rnd.NextDouble() * 360),
                     Opacity = s.Opacity * (0.55f + 0.45f * depth),
-                    Aspect = (float)tex.height / tex.width,
+                    Aspect = aspect,
                 };
                 sh.El.style.opacity = sh.Opacity;
                 shards.Add(sh);
@@ -309,22 +327,22 @@ namespace Convergence.App
             int count = Mathf.Min(d.Count, DebrisDef.MaxCount);
             for (int i = 0; i < count; i++)
             {
-                bool speck = images == null || images.Count == 0 || rnd.NextDouble() < d.SpeckShare;
-                Texture2D tex = speck ? null : Load(images[rnd.Next(images.Count)]);
-                if (!speck && tex == null) speck = true;
+                float aspect = 1f;
+                var el = rnd.NextDouble() < d.SpeckShare ? null : LooseShard(rnd.Next(ShardBits.Count), images, out aspect);
+                bool speck = el == null;
                 // Two uniform draws averaged lean the offset toward the wake's centre line; the power leans pieces
                 // toward the body, so the wake is densest where it leaves the Somnolith.
                 float across = (float)(rnd.NextDouble() + rnd.NextDouble() - 1.0);
                 var piece = new Debris
                 {
-                    El = speck ? Dot(PickColor(d.SpeckColors, rnd, SomnolithBlue)) : Layer(tex),
+                    El = speck ? Dot(PickColor(d.SpeckColors, rnd, SomnolithBlue)) : el,
                     U0 = Mathf.Pow((float)rnd.NextDouble(), 1.6f),
                     Across = across,
                     Jitter = 0.6f + 0.6f * (float)rnd.NextDouble(),
                     Spin = (def.Shards?.Spin ?? 3f) * (float)(rnd.NextDouble() * 2 - 1),
                     Angle0 = (float)(rnd.NextDouble() * 360),
                     Opacity = d.Opacity * (speck ? 0.7f : 1f) * (0.6f + 0.4f * (float)rnd.NextDouble()),
-                    Aspect = tex != null ? (float)tex.height / tex.width : 1f,
+                    Aspect = aspect,
                     Speck = speck,
                 };
                 piece.El.style.opacity = 0f;
@@ -583,15 +601,15 @@ namespace Convergence.App
         private void BuildShardRain(int seed)
         {
             var images = def.Shards?.Images;
-            if (images == null || images.Count == 0) return;
             rainRnd = new System.Random(seed ^ 0x3126);
             int n = Mathf.Min(shardRain.Streaks, ShardRainDef.MaxStreaks);
             for (int i = 0; i < n; i++)
             {
-                var tex = Load(images[i % images.Count]);
-                if (tex == null) continue;
+                VisualElement edge = Layer(Comet), trail = Layer(Comet), glow = Layer(Halo); // behind the shard
+                var el = LooseShard(i, images, out float aspect);
+                if (el == null) { edge.RemoveFromHierarchy(); trail.RemoveFromHierarchy(); glow.RemoveFromHierarchy(); continue; }
                 var c = PickColor(shardRain.Colors, rainRnd, SomnolithBlue);
-                var s = new Streak { Edge = Layer(Comet), Trail = Layer(Comet), Glow = Layer(Halo), Shard = Layer(tex), Puff = Layer(Halo), Color = Color.Lerp(c, Palette.White, shardRain.Lighten), Aspect = (float)tex.height / tex.width, Shown = true };
+                var s = new Streak { Edge = edge, Trail = trail, Glow = glow, Shard = el, Puff = Layer(Halo), Color = Color.Lerp(c, Palette.White, shardRain.Lighten), Aspect = aspect, Shown = true };
                 Reveal(s, false);
                 Roll(s, 0f);
                 s.Start = (float)rainRnd.NextDouble() * rainGap;

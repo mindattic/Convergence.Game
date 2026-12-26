@@ -71,6 +71,10 @@ rocks, while still being the same disintegrating-mass particles.
 | Seed | 1337 for every random stream |
 | Simulation space | world: shards don't follow the tumble once they leave |
 
+**Amended 2026-12-26 (owner, GG-T3845), Convergence only:** the dark shards and the splinters are both small whole
+crystals (`ShardSculpture.Bit`) on the `ShardCrystal` material, shrinking away at the end of their life; the rock
+fragments are the fallback when that shader is missing.
+
 Convergence only (GG-T3153): the dark shards stay as above, and the glowing ones leave as crystal splinters
 instead, at 0.3 of the shard rate since GG-T3154 (see [Crystal crust](#crystal-crust-convergence-only-gg-t3114)). SpaceGod keeps the table as written.
 
