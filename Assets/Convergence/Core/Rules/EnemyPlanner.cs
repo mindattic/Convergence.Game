@@ -130,11 +130,13 @@ namespace Convergence.Core.Rules
         }
 
         /// <summary>GG-T881: wounded below its brain's retreat threshold, so its next step breaks contact (PlanStep), unless
-        /// one hero is left (no foe flees a lone hero).</summary>
-        public static bool Retreats(BattleState s, Unit e) => e.HpFraction < RetreatThreshold(e) && !LoneHero(s);
+        /// one hero is left (no foe flees a lone hero) or it has run alone long enough (GG-T3834).</summary>
+        public static bool Retreats(BattleState s, Unit e) => e.HpFraction < RetreatThreshold(e) && !LoneHero(s)
+            && (e.LoneRetreats < BattleConfig.LastFoeRetreatTurns || e.Def.Brain == Brain.Flee);
 
         private static float RetreatThreshold(Unit e)
         {
+            if (e.IsSnakeMember) return -1f; // GG-T3834: a coil can't run; it backed into an edge no pincer reaches and stayed
             switch (e.Def.Brain)
             {
                 case Brain.Scavenger: return 0.5f;
@@ -238,7 +240,7 @@ namespace Convergence.Core.Rules
             if (brain == Brain.Medic)
                 foreach (var a in s.Living(Team.Enemy)) if (a != enemy && !a.IsRemains && a.HpFraction < 0.9f && (patient == null || a.HpFraction < patient.HpFraction)) patient = a;
 
-            bool wounded = enemy.HpFraction < RetreatThreshold(enemy) && !LoneHero(s);
+            bool wounded = Retreats(s, enemy);
             bool seeksPincer = enemy.CanPincer && !enemy.IsMultiTile;
             bool regenerates = !enemy.IsMultiTile && Regenerates(s, enemy);
             var original = enemy.Pos;
@@ -294,7 +296,7 @@ namespace Convergence.Core.Rules
             if (e == null || !e.Alive || e.Team != Team.Enemy || !e.CanPincer || e.IsMultiTile || e.IsSnakeMember || e.IsImmobile) return null;
             if (PickTarget(s, e) == null) return null;
             var brain = EffectiveBrain(s, e);
-            if (e.HpFraction < RetreatThreshold(e) && !LoneHero(s)) return null; // wounded: it retreats (PlanStep)
+            if (Retreats(s, e)) return null; // wounded: it retreats (PlanStep)
             int steps = Math.Max(0, e.MoveTiles);
             if (brain == Brain.Sentinel || e.IsRooted) steps = 0; // GG-T920: a rooted foe pincers from where it stands
             if (brain == Brain.Ambusher && NearestHeroDistance(s, e) > 2 && e.TurnsTaken < BattleConfig.AmbushPatienceTurns) steps = 0;

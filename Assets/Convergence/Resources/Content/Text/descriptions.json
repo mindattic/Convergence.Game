@@ -31590,6 +31590,20 @@
         "context": "Battle callout over a unit: a wanderer's trust fills"
       }
     },
+    "ui:announce/turns-round": {
+      "key": "ui:announce/turns-round",
+      "id": "description-ui-announce-turns-round",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2a4ba1c8a7b05c85a3c852deab6098899e4ea404eb801be6e51d236caaa0dd49",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} turns round!",
+        "context": "Battle callout over a unit: a snake-bodied foe stuck in place swaps its head and tail ends"
+      }
+    },
     "ui:announce/walled": {
       "key": "ui:announce/walled",
       "id": "description-ui-announce-walled",

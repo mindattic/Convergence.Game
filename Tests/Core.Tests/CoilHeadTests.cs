@@ -3,6 +3,7 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using NUnit.Framework;
 using static Convergence.Tests.TestKit;
 
@@ -86,6 +87,37 @@ namespace Convergence.Tests
 
             Assert.That(coil[3].Alive, Is.False);
             Assert.That(coil.Take(3).All(u => u.Alive), Is.True);
+        }
+
+        /// <summary>GG-T3834: a head walled in by its own body, with the party out of reach.</summary>
+        [Test]
+        public void A_head_boxed_in_by_its_own_body_turns_round_after_three_idle_turns()
+        {
+            var db = Db();
+            db.Classes["naga"].MoveRange = 1;
+            var (s, coil) = Cornered(db);
+            var spots = P((0, 0), (1, 0), (1, 1), (0, 1));
+            for (int i = 0; i < coil.Count; i++) coil[i].Pos = spots[i];
+            Hero(s, "knight").Pos = new Coord(5, 7);
+            Hero(s, "cleric").Pos = new Coord(4, 7);
+            var ev = new List<BattleEvent>();
+            for (int i = 0; i < 60 && !ev.OfType<AnnounceEvent>().Any(a => a.Id == "turns-round"); i++)
+            {
+                Assert.That(coil[0].Pos, Is.EqualTo(spots[0]), "it can't step before it turns round");
+                ev = BattleEngine.Apply(s, new ForfeitTurnForAbilityCurrencyCommand());
+            }
+
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "turns-round"), Is.True);
+            Assert.That(coil[0].TurnsTaken, Is.EqualTo(BattleConfig.CoilTurnsRoundAfter));
+            Assert.That(coil.Select(u => u.Pos), Is.EqualTo(Enumerable.Reverse(spots)), "head to tail, on the same tiles");
+        }
+
+        [Test]
+        public void A_wounded_coil_never_retreats()
+        {
+            var (s, coil) = Cornered(Db());
+            coil[0].Hp = 1;
+            Assert.That(EnemyPlanner.Retreats(s, coil[0]), Is.False);
         }
 
         [Test]

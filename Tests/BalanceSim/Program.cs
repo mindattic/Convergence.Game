@@ -24,7 +24,7 @@ namespace Convergence.BalanceSim
     /// GG-T3776: a seed replays exactly: the save's clock and every roll come from it (<see cref="SimClock"/>), never from the
     /// machine. Only the session's id, its <c>run</c> tag and its <c>atUtc</c> stamps differ between two plays of one seed.
     /// Usage: BalanceSim [--seed N] [--runs N] [--max-cycles N] [--content DIR] [--out DIR] [--profile casual|steady|greedy]
-    /// [--difficulty 0..10] [--storyline cdos|cdos-demo] [--overrides file.json] [--casts file.tsv]
+    /// [--difficulty 0..10] [--storyline cdos|cdos-demo] [--overrides file.json] [--casts file.tsv] [--stuck file.txt]
     /// [--calibrate file.tsv [--samples N] [--hp lo,hi] [--strike lo,hi]]</summary>
     public static class Program
     {
@@ -49,6 +49,7 @@ namespace Convergence.BalanceSim
                     throw new ArgumentException($"--storyline must be {ContentDb.FullGameId} or {PrologueStorylineId}, not '{opts.StorylineId}'");
                 opts.Overrides = SimOverrides.Load(Arg(args, "--overrides"));
                 opts.Casts = Arg(args, "--casts");
+                opts.Stuck = Arg(args, "--stuck");
                 opts.Calibrate = Arg(args, "--calibrate");
                 opts.Samples = IntArg(args, "--samples", 24);
                 opts.HpRange = Range(args, "--hp", opts.HpRange);
@@ -96,6 +97,7 @@ namespace Convergence.BalanceSim
             public SimOverrides Overrides = new SimOverrides();
             /// <summary>GG-T3622: <c>--casts file.tsv</c>, one line per battle of the skill and spell casts it saw (<see cref="CastTally"/>).</summary>
             public string Casts;
+            public string Stuck;
             /// <summary>GG-T3788: <c>--calibrate file.tsv</c>: before a stage's first try, <see cref="Samples"/> throwaway battles on the
             /// save as it stands, each with a random foe HP and strike scale on top of the content's, one line each. Fitting win
             /// and turns against the two scales says what a stage needs; nothing of them is committed to the save.</summary>
@@ -295,9 +297,11 @@ namespace Convergence.BalanceSim
             var c = run.C;
             var s = run.Save;
             var casts = run.Opts.Casts == null ? null : new CastTally();
+            var stuck = run.Opts.Stuck == null ? null : new StuckLog(run.Opts.Stuck, stageId, seed);
             var st = BotRunner.Play(c, BattleFactory.Build(c, s, stageId, seed, run.Opts.Difficulty),
                 new HeroBot(seed) { KnowsKind = d => BestiaryKnowledge.KnowsWeaknesses(s, d) }, maxActions, // GG-T3408
-                casts == null ? null : casts.Observe);
+                casts == null && stuck == null ? null : (cmd, events, state) => { casts?.Observe(cmd, events, state); stuck?.Observe(cmd, events, state); });
+            stuck?.Write(st);
             casts?.Write(run.Opts.Casts, stageId, maxActions < 3000, st);
             s.PlaySeconds += st.Results.PartyTurns * SecondsPerPartyTurn;
             return BattleFactory.Commit(c, s, st, SimClock.Now(s));

@@ -7,7 +7,7 @@ namespace Convergence.Core.Battle
     /// tires until it falls. A lone hero can't pincer, so without this a lost battle ran on for hundreds of turns.</summary>
     internal sealed partial class BattleRunner
     {
-        /// <summary>A foe's fall, a plate pip off or a new wave starts the lone hero's count over. Harm alone does not: scratching a
+        /// <summary>A foe's fall (not a hatchling's), a plate pip off or a new wave starts the lone hero's count over. Harm alone does not: scratching a
         /// foe to one new low after another kept a lost battle going without winning it.</summary>
         private void NoteLoneHarm(BattleEvent e)
         {
@@ -15,7 +15,7 @@ namespace Convergence.Core.Battle
             switch (e)
             {
                 case WaveStartedEvent _:
-                case DiedEvent k when k.Team == Team.Enemy: // a pit takes a foe with no damage
+                case DiedEvent k when k.Team == Team.Enemy && S.UnitById(k.UnitId)?.NoLoot != true: // a pit takes a foe with no damage; a hatchling is no progress (GG-T3834)
                 case PlateHitEvent p when p.Amount > 0 && IsFoe(p.UnitId):
                     RestLoneHero(); break;
             }

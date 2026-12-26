@@ -499,6 +499,12 @@ namespace Convergence.Core.Battle
         /// <summary>An Ambusher lies in wait for at most this many of its own turns, then comes out (GG-T262: a lone
         /// ambushing naga held the Arkgrave's second stage's last wave to a median 116 player actions).</summary>
         public const int AmbushPatienceTurns = 3;
+        /// <summary>GG-T3834: a coil's head that has neither moved nor had a hero beside it for this many turns turns its body
+        /// round, head to tail: boxed in by its own body in a corner no pincer reaches, it held the last wave open for ever.</summary>
+        public const int CoilTurnsRoundAfter = 3;
+        /// <summary>GG-T3834: the last foe standing retreats wounded for this many turns, then turns and fights: two heroes can't
+        /// trap one foe that only runs, and the chase went on for ever.</summary>
+        public const int LastFoeRetreatTurns = 3;
 
         // ── Masterwork crafting (§24.6.2, GG-T46) ────────────────────────────────────
         /// <summary>A Masterwork piece's durability ceiling over the content baseline.</summary>

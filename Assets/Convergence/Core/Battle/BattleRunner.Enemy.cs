@@ -41,6 +41,7 @@ namespace Convergence.Core.Battle
             }
             if (enemy.IsEgg) { Hatch(enemy); return; }
             enemy.TurnsTaken++;
+            if (EnemyPlanner.Retreats(S, enemy) && !S.Units.Exists(u => u != enemy && u.Team == Team.Enemy && u.Alive && !u.IsRemains)) enemy.LoneRetreats++;
             firedThisAction.Clear(); // one enemy turn is one action for OncePerAction triggers (GG-T296)
             pushedThisAction.Clear(); // ...and for the one-push-per-target-per-action rule (§2.3)
             SnuffOnTiles(); // GG-T3296
@@ -91,12 +92,33 @@ namespace Convergence.Core.Battle
             if (TryLayTrap(enemy)) { EndEnemyTurn(enemy); return; }
             if (pincerPlan != null) { FollowPincerPlan(enemy, pincerPlan); return; } // set up an end or join as a supporter
 
+            var stood = enemy.Pos;
             MarchEnemy(enemy);
             if (!enemy.Alive || S.IsOver) return;
 
+            TurnCoilRound(enemy, enemy.Pos != stood);
             EnemyAttack(enemy);
             if (CheckEnd()) return;
             EndEnemyTurn(enemy);
+        }
+
+        /// <summary>GG-T3834: an idle coil's head and tail trade ends, so the head comes out where the tail lay (and strikes if a
+        /// hero stands there). The body keeps its tiles, so no other unit or item is touched.</summary>
+        private void TurnCoilRound(Unit head, bool moved)
+        {
+            if (head.SnakeHeadId != head.Id) return;
+            if (moved || head.MoveTiles <= 0 || head.IsRooted || EnemyPlanner.HeroAdjacent(S, head)) { head.CoilIdleTurns = 0; return; }
+            if (++head.CoilIdleTurns < BattleConfig.CoilTurnsRoundAfter) return;
+            head.CoilIdleTurns = 0;
+            var coil = S.Units.FindAll(u => u.Alive && u.SnakeHeadId == head.Id);
+            if (coil.Count < 2) return;
+            coil.Sort((a, b) => a.SnakeIndex.CompareTo(b.SnakeIndex));
+            Callout("turns-round", head.Id, ("name", Ref(head)));
+            var tiles = coil.ConvertAll(u => u.Pos);
+            for (int i = 0; i < coil.Count; i++) coil[i].Pos = tiles[coil.Count - 1 - i];
+            for (int i = 0; i < coil.Count; i++)
+                if (coil[i].Pos != tiles[i]) Emit(new SteppedEvent { UnitId = coil[i].Id, From = tiles[i], To = coil[i].Pos });
+            RegionEnter(head);
         }
 
         /// <summary>GG-T916: a frightened foe spends its turn running from its fear source - up to MoveRange steps, each

@@ -2482,6 +2482,13 @@ Owner 2026-12-16: "some classes have supporter skills like 'Grant Extra Attack';
 - **Now:** it also erases every other file the game writes (`Meta/Save/GameDataErase`: error log, battle records, telemetry, walkthrough notes, screenshots, Windows crash reports and previous log) and the PlayerPrefs. Unity holds the current `Player.log` open, so that one is erased at the next start. Purchase and refund words and the dollar rate show only while `Monetized` is on; cloud copies are named only when a cloud is signed in. The crash-report switch is hidden until `CrashReporter.CanShare`; its saved setting stays.
 - **Why:** the shipping games sell nothing and have no cloud save on Android or Windows, and the privacy policy must be true.
 
+## 2026-12-26: No foe holds a battle open (GG-T3834)
+
+BIBLE 14.2. A snake-bodied foe no longer retreats when wounded, and a head idle for three turns swaps ends with its tail. Why: 4 of
+72 simulated campaigns met a naga or skelepede in a corner or along an edge that neither side could reach, and the battle never ended.
+BIBLE 22.10. The last foe standing retreats for three turns at most, then fights, and a hatchling's fall no longer starts a lone
+hero's count over. Why: two heroes chased one wounded foe for 2000 turns, and a lone Knight cut down hatchlings for 1400.
+
 ## 2026-12-26: A lone hero has 180 seconds to fell a foe (GG-T3833)
 
 BIBLE 22.10. GG-T3685 tired a lone hero after 240 s without harming a foe, or 720 s without bringing one to a new lowest HP. Now

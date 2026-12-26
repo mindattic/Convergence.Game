@@ -2757,7 +2757,7 @@ UI_LINES = (
     "announce/wanderer-arrives",
     "announce/trusts-you",
     "announce/walled",
-    "announce/tiring",
+    "announce/tiring", "announce/turns-round",
     "announce/weak",
     "announce/resisted",
     "refuse/no-such-hero",
