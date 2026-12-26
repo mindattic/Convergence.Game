@@ -669,7 +669,7 @@ No change was needed in `PincerDetector`/`PincerGeometry`/`BoardView.GroupRect`:
 
 #### 1.2.8 Combo (GG-T849, tests GG-T911)
 
-The hero **combo** is a display-and-stats meter, Devil May Cry style: it builds while the party acts and shows a rank. It has **no reward** - nothing in the battle reads it. `ComboTracker` (`Core/Battle/Combo.cs`) lives on `BattleState.Combo`, is cloned with the state and is deterministic (no Rng).
+The hero **combo** is a display-and-stats meter, Devil May Cry style: it builds while the party acts and shows a rank. ~~It has no reward.~~ **Amended 2026-12-24 (GG-T3407):** nothing inside the battle reads it, but a won battle pays for it at the results screen (below). `ComboTracker` (`Core/Battle/Combo.cs`) lives on `BattleState.Combo`, is cloned with the state and is deterministic (no Rng).
 
 **What credits it (`ComboKind`).** Each credit goes to one hero: `Pincer` (both attackers of a hero pincer), `ChainLink` (both attackers of chain link 2 and later), `Support` (a `SupportActionEvent` - the supporter earns it, not the attackers), `FollowUp` (a supporter or attacker's follow-up in the follow-up phase), `Status` (a hero inflicted a debuff on a foe), `Kill` (a hero's blow killed a foe) `TileKill` (a foe a hero shoved died to a tile hazard - credited to the shover) and `Bond` (GG-T1309: a `SupportActionEvent` with `BondTier` > 0 inside a hero pincer also credits its supporter "Bond n", keyed by the attacker it backs, so the usual variety and halving rules apply; supporter points, a mana-blue chip). A hero acting inside a pincer it is not one of the two attackers of counts as a *supporter* (`ComboShare.SupporterPoints`); pincer and chain credits are *attacker* points.
 
@@ -678,6 +678,8 @@ The hero **combo** is a display-and-stats meter, Devil May Cry style: it builds 
 **Window.** One combo is one party turn as `TurnRules` defines it: it closes at `TurnRules.IsTurnBoundary` (every `TurnModes.Available` mode - the window running out, or a wave clearing) and at `BattleEndedEvent`. Closing emits `ComboEndedEvent` (final rank, score, hits, per-unit attacker/supporter `Breakdown`) and resets the tracker; a window with no credit emits nothing. `ComboChangedEvent` fires on every credit (points, new score and rank, `RankUp`).
 
 **Results.** `BattleResults.BestComboRank` / `BestComboScore` keep the highest-scoring window; `ComboAttackerPoints` and `ComboSupporterPoints` total each hero class's points across the battle.
+
+**The combo bonus (GG-T3407).** On a win, the battle's three best combos (`ComboBonusBest`) each add their rank's row of `BattleConfig.ComboBonusTable`: C +2% XP and +1% gold, B 5 and 3, A 8 and 5, S 12 and 8, SS 16 and 10, SSS 20 and 12; D adds nothing. The sum is capped at +30% XP and +20% gold. The results screen shows it as "Combo bonus: +12% XP, +8% gold"; `stage.result` logs it. *(Tests: `ComboBonusTests`.)*
 
 **Decision (GG-T911): enemy chains get no combo.** Only `Team.Hero` units can be credited, and an enemy pincer or chain emits no `ComboChangedEvent`/`ComboEndedEvent`: the enemy side has no meter or callout of its own, because its pincer floats already show the chain.
 
@@ -1775,6 +1777,14 @@ final = round(base × resistance × (Lightning on Wet ? 1.5 : 1) × incoming-dam
 Current content authors no class resistances; the only resistance gear is the Sunfire Amulet (Fire ×0.7).
 
 *Amended 2026-11-08 (GG-T371):* several enemy families now author resistances (ceramic knights, cyber zombies and tree golems Poison ×0; harpies, heavy troopers and minotaurs weak to Lightning; the Lich and the Void Sentinel resist Dark and fear Holy; Infernalists and Hellspawn resist Fire and fear Ice; wraith knights the reverse; cultists resist Arcane and fear Dark). §3.3.1 guarantees each one a counter for sale.
+
+**Amended 2026-12-25 (epic GG-T3399, GG-T3408): weaknesses you can see.** Owner 2026-12-16 (GG-T3327), on the original game: "rock-paper-scissors (which was pretty much ignored)".
+
+- **Reveal.** The first defeat of a kind reveals all its weaknesses and resistances for good, at once and mid-battle (GG-T3497). ~~Six defeats~~ was the old rule; the epic's plan of a reveal on the first hit was not built.
+- **Visible.** Until then a foe shows "?" for its elements; after, its card and tile show them and the targeting preview says "Weak x1.5" or "Resist x0.5" (GG-T3403).
+- **It pays.** A weak hit deals more and lands bigger (GG-T3404). With the team bar on it also fills Momentum by `BattleConfig.WeakHitCharge`; the bar ships off (§3.0). A miss or a resisted hit has no extra penalty, so trying an element is free.
+- **The bot.** `HeroBot` prefers an ability that hits a known weakness (`WeakHitWorth` 2 on top of its damage). On an unknown kind it will meet again, a cheap ability in an element it has not tried there, or one that fells the first of them, is worth `ProbeWorth` 1.5. It never spends an item on this. *(Tests: `HeroBotSharedBarTests`; written, not run.)*
+- **Telemetry.** The encounter record's `elements`: hits, weak, resisted, immune, the weak share and the kinds revealed (`EncounterTelemetryTests`).
 
 #### 3.3.1 There is always a way (GG-T371, added 2026-11-08)
 
