@@ -122,7 +122,7 @@ namespace Convergence.App
                 if (shop) steps.AddRange(PotionBuySteps(GameApp.I.Content, s));
                 Coach.Run(new CoachLesson
                 {
-                    Id = "hub-" + st.Id, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/station/" + st.Id + "/title"), Text = UiText.Get("camp-coach/station/" + st.Id + "/text"), Image = "Tutorial/hub-" + st.Id,
+                    Id = "hub-" + st.Id, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/station/" + st.Id + "/title"), Text = UiText.Get("camp-coach/station/" + st.Id + "/text"), Image = CoachLesson.NoImage,
                     Steps = steps,
                     // GG-T2372: the purchase is taught: the Buy list's own + / Buy tip would only repeat it.
                     Finished = !shop ? (System.Action<CoachEnd>)null : how =>
@@ -445,7 +445,7 @@ namespace Convergence.App
             {
                 Id = "equip", Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/equip/title"),
                 Text = Say(hero => UiText.Get("camp-coach/equip/text", ("item", item.Name), ("hero", hero), ("slot", slotName))),
-                Image = "Tutorial/equip",
+                Image = CoachLesson.NoImage,
                 Steps = new List<CoachStep>
                 {
                     ToHeroes(id, OnEquip),

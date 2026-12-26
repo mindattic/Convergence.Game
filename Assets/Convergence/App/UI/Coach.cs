@@ -44,8 +44,11 @@ namespace Convergence.App
         public string Kicker = UiText.Get("coach/lesson");
         public string Title, Text;
         /// <summary>Image resource override (default "Tutorial/" + Id; the file is &lt;folder&gt;/&lt;name&gt;-00, GG-T561); a missing
-        /// image is simply left out.</summary>
+        /// image is simply left out, and <see cref="NoImage"/> asks for none.</summary>
         public string Image;
+        /// <summary>No picture. The Camp lessons use it: theirs (Resources/Tutorial camp-*, hub-*, equip) show the menus Camp had
+        /// before its tabs, and each lesson rings the real control next anyway.</summary>
+        public const string NoImage = "";
         public List<CoachStep> Steps = new List<CoachStep>();
         /// <summary>The popup was already shown (marks retried when the situation came up later): go straight to the steps.</summary>
         public bool SkipPopup;
@@ -241,7 +244,8 @@ namespace Convergence.App
             var title = Ui.Heading(lesson.Title ?? "", card);
             title.name = "coach-title";
             title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
-            var tex = Resources.Load<Texture2D>(ImageKey(lesson.Image ?? "Tutorial/" + lesson.Id));
+            string imageKey = ImageKey(lesson.Image ?? "Tutorial/" + lesson.Id);
+            var tex = string.IsNullOrEmpty(imageKey) ? null : Resources.Load<Texture2D>(imageKey);
             if (tex != null)
             {
                 var img = new VisualElement { name = "coach-image", pickingMode = PickingMode.Ignore };

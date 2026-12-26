@@ -194,7 +194,7 @@ namespace Convergence.App.Automation
             Coach.Run(new CoachLesson
             {
                 Id = "camp-" + tip.Station, Kicker = "Camp", Title = tip.Title, Text = tip.Text,
-                Image = "Tutorial/camp-" + tip.Station, Practice = true,
+                Image = CoachLesson.NoImage, Practice = true,
             });
         }
 

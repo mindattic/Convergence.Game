@@ -48,7 +48,7 @@ namespace Convergence.App
                 Kicker = UiText.Get("camp-coach/kicker"),
                 Title = tip.Title,
                 Text = tip.Text,
-                Image = "Tutorial/camp-" + tip.Station,
+                Image = CoachLesson.NoImage,
                 Steps = Steps(tip),
                 // The page stays the lesson's home: a station left mid-lesson ends its marks (they'd point at nothing).
                 Hold = () => GameApp.I.Overlay.Q(TimedJobView.VeilName) != null,
