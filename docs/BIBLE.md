@@ -5781,7 +5781,9 @@ A hero goes back to a whole setup, the four worn gear slots and the four-slot ba
 - **Last used** is written for each hero fielded when a battle is built (`BattleFactory.Build`).
 - **Applying** never takes gear off another hero. It lists what it left out: gear missing, broken, on another hero or not wearable, an item with none in the bag, an ability not known. A skipped or empty entry leaves its slot as it was.
 - **The camp routine** applies a save whose name contains "armor", "armour" or "agile" when the party knows such a foe on the next campaign stage.
-- **No screen yet:** the picker is GG-T3397.
+- **The picker (GG-T3397).** A hero's page (§25.0) shows a profile row: Recommended, Last used, Save 1 and Save 2, by name when set. A tap puts one on, and the toast lists what was left out and why. Holding a save opens its page, which overwrites it with what the hero has now or renames it on the in-game keyboard; a tap on an empty save opens the same page. The profile the hero is on is pressed in and named above the row.
+- **On a profile** means applying it would change nothing. A save is named before Recommended, and Recommended before Last used; the stage card names each party hero's, or "Custom".
+- **Not shown** for a tamed monster, or while the guided first skill is up.
 - *(Tests: `LoadoutProfileTests`.)*
 
 ### 25.7 Shared Camp utilities
