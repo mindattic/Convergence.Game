@@ -29,7 +29,6 @@ into the title's data, then run `--update-baseline` so it cannot come back.
 | `Assets/Convergence/App/Battle/ShardLayer.cs:188` | `somnolith_shard` |
 | `Assets/Convergence/App/UI/MoonRig.cs:51` | `Shaders/SomnolithSatellite` |
 | `Assets/Convergence/App/UI/MoonRig.cs:65` | `Shaders/SomnolithShard` |
-| `Assets/Convergence/App/UI/SomnolithCrust.cs:215` | `Somnolith crust` |
 | `Assets/Convergence/App/UI/SomnolithRig.cs:18` | `Somnolith/somnolith-satellite-00` |
 | `Assets/Convergence/App/UI/SomnolithRig.cs:89` | `Shaders/SomnolithSatellite` |
 | `Assets/Convergence/App/UI/SomnolithRig.cs:91` | `SomnolithRig` |

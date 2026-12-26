@@ -144,6 +144,22 @@ namespace Convergence.App
             return rt;
         }
 
+        /// <summary>One frame at <paramref name="size"/> pixels square, for pictures larger than the rig's own (the app icon,
+        /// GG-T3857). The caller releases it.</summary>
+        protected RenderTexture RenderLarge(int size, Color background)
+        {
+            var big = new RenderTexture(size, size, 24, RenderTextureFormat.ARGBHalf) { antiAliasing = 4 };
+            var done = new RenderTexture(size, size, 0, RenderTextureFormat.ARGBHalf);
+            cam.backgroundColor = background;
+            cam.targetTexture = big;
+            cam.Render();
+            bloom.Apply(big, done);
+            cam.targetTexture = raw;
+            cam.backgroundColor = Palette.Clear;
+            big.Release();
+            return done;
+        }
+
         /// <summary>Called each frame with whether the rig is held (no layer shown, or Reduce Motion).</summary>
         protected virtual void Hold(bool held) { }
 
