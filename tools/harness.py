@@ -32,6 +32,7 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py repairall [RUN] [--nocapture]  # GG-T544: Repair all takes only gear below 60%, "Cheaper to wait", price hints; 9:23 and 3:4, recorded
     python tools/harness.py clips N          # generate N random-stage/random-wave battle clips
     python tools/harness.py boardaudit N     # GG-T97/T129: N autoplayed battles; fail if two tokens (or two items) are ever drawn on one tile
+    python tools/harness.py heroes [RUN]     # GG-T3821: the Heroes drill-down by rows, every crumb, Back one level at a time
     python tools/harness.py navcheck [RUN]   # GG-T1614: every nav tab and Home from depth 3, Shard Store pop-back, no nav over results
     python tools/harness.py pause            # GG-T126: pause mid-chain freezes playback (two identical frames), resume finishes it
     python tools/harness.py outline          # GG-T128: frame-record a pincer; the outline must ride the camera twist/shake
@@ -724,6 +725,13 @@ def smoke(run="smoke"):
     print("\n".join(files))
 
 
+# GG-T3821: the Heroes drill-down's pages below the three main ones (Status, Equipment, Abilities), by goto id
+# (App/Automation/StartScreens.cs). Back from one opened directly goes up its trail, so a sweep leaves with "home".
+HERO_PAGES = ("heroes", "hero", "equip-slot", "equip-item", "ability-known", "ability-items", "ability-passives",
+              "ability-locked", "ability-arrange", "hero-bonds", "hero-armor-sets", "hero-proficiencies", "hero-lore",
+              "hero-profile", "party-cohesion", "party-rumours")
+
+
 def sweep(run="sweep", theme=None):
     launch(run, extra=("-allfeatures",) if theme else ())  # a theme sweep needs the look presets on (GG-T392)
     call("newgame", slot=0, gold=5000, npcs=1)  # npcs: every Camp station on the hub shot (GG-T119)
@@ -731,7 +739,7 @@ def sweep(run="sweep", theme=None):
         print(call("setting", key="menutheme", value=theme))
     time.sleep(1)
     report = {}
-    for screen in ["hub", "stages", "items", "status", "equip", "abilities", "party", "shop", "blacksmith",
+    for screen in ["hub", "stages", "items", *HERO_PAGES, "status", "equip", "abilities", "party", "shop", "blacksmith",
                    "alchemist", "enchantress", "talk", "summon", "bounties", "crucible", "bestiary", "settings", "credits",
                    "caravan", "mercenaries", "quests", "windows", "newgame", "profiles", "diamonds"]:  # GG-T454: every menu; GG-T455 the Diamond Store
         _step(f"sweep-{screen}")
@@ -739,7 +747,7 @@ def sweep(run="sweep", theme=None):
         time.sleep(0.9)
         shot(f"sweep-{screen}")
         report[screen] = call("layout").get("problems")
-        call("back")
+        call("home")
         time.sleep(0.6)
     print(json.dumps(report, indent=1))
     logs = call("logs")
@@ -945,7 +953,7 @@ def refold(run="refold", device="galaxyzfold6cover", height=1200):
 
 
 TAPTIP_SCREENS = ("hub", "region", "party", "status", "equip", "items", "shop", "smith", "alchemy",
-                  "manasmith", "enchant", "caravan", "bounties", "quests", "bestiary", "results")
+                  "manasmith", "enchant", "caravan", "bounties", "quests", "bestiary", *HERO_PAGES, "abilities", "results")
 
 
 def _road_nodes(prefix):
@@ -994,7 +1002,7 @@ def taptip(run="taptip", screens=TAPTIP_SCREENS, battle=True):
             _road_walk(audit)
         else:
             audit(sc)
-        call("back")
+        call("home")
     if battle:
         call("battle")
         if _wait_screen("battle", 8):
@@ -1037,7 +1045,7 @@ def insets(run="insets", screens=TAPTIP_SCREENS, capture=True):
                 _road_walk(lambda name: audit(name, name if name != "region" else None))
             else:
                 audit(sc, {"hub": "hub", "shop": "merchant", "party": "commit"}.get(sc))
-            call("back")
+            call("home")
         call("battle")
         if _wait_screen("battle", 8):
             time.sleep(2.5)
@@ -3119,9 +3127,12 @@ def variants(run="t532-variants", capture=True):
         fails.append("never reached Camp")
     time.sleep(1.5)
     shot("04-camp-male-warden")
-    _goto("status"); time.sleep(1.0)
+    _goto("heroes"); time.sleep(1.0)  # GG-T3821: Heroes, the Warden, Status
     if call("names", prefix="hero-pick-warden"):
-        call("click", name="hero-pick-warden"); time.sleep(0.6)
+        _open_row("hero-pick-warden", "hero")
+        _open_row("tab-status", "status")
+    else:
+        _goto("status")
     shot("05-hero-status")
     if not call("names", prefix="hero-look"):
         fails.append("no Change look button on the Warden's status tab")
@@ -3880,6 +3891,84 @@ def pause_check(run="pause", speed=1, timeout=240):
     return all(checks.values())
 
 
+def _open_row(name, screen, tries=3):
+    """GG-T3821: taps a menu row until `screen` is up. On touch the first tap selects a row and the second opens it."""
+    for _ in range(tries):
+        call("scrollto", name=name); time.sleep(0.4)
+        call("click", name=name)
+        if _wait_screen(screen, 2.5):
+            return True
+    return False
+
+
+def heroes(run="heroes"):
+    """GG-T3821: the Heroes drill-down (BIBLE 25). Walks Heroes, a hero, Equipment, a slot and a piece by tapping rows;
+    taps every crumb of the piece's page in turn and checks the page it lands on; checks Back goes up one level each time;
+    then opens the piece's page directly and checks its crumbs still work. A shot of each level goes to artifacts/RUN/.
+    Exit 1 on any failure or log error. Uses the Preview save with a piece in the bag (scenario hero-item)."""
+    launch(run, fresh=True, extra=("-scenario", "hero-item"))
+    fails = []
+    def check(name, ok):
+        print(("ok    " if ok else "FAIL  ") + name)
+        if not ok:
+            fails.append(name)
+    check("the hero-item preset lands on a piece's page", _wait_screen("equip-item", 90))
+    time.sleep(1.0)
+    trail = ("equip-slot", "equip", "hero", "heroes")
+    def crumbs():
+        return [n[len("crumb-"):] for n in _names("crumb-")]
+    direct = crumbs()
+    print("crumbs:", direct)
+    check("a page opened directly shows its whole trail", len(direct) == 5 and direct[0] == "heroes")
+    for want in trail:  # Back, one level at a time, from a page nothing led to
+        call("back"); time.sleep(0.9)
+        check(f"Back goes up to {want}", call("state")["screen"] == want)
+    rows = _names("hero-pick-")
+    check("Heroes lists the heroes", bool(rows))
+    def down():
+        """Rows only, Heroes to a piece. Returns the slot opened."""
+        shot("1-heroes")
+        if not (rows and _open_row(rows[0], "hero")):
+            return None
+        shot("2-hero")
+        if not _open_row("tab-equip", "equip"):
+            return None
+        shot("3-equipment")
+        for slot in [n for n in _names("equip-slot-") if n != "equip-slot-list"]:
+            if not _open_row(slot, "equip-slot"):
+                continue
+            pieces = _names("equip-ok-")
+            if pieces and _open_row(pieces[0], "equip-item"):
+                return slot
+            call("back"); time.sleep(0.7)
+        return None
+    slot = down()
+    check("rows lead from Heroes to a piece", slot is not None)
+    shot("4-piece")
+    if slot:
+        path = crumbs()
+        for i, want in ((3, "equip-slot"), (2, "equip"), (1, "hero"), (0, "heroes")):
+            if len(path) <= i:
+                check(f"crumb {i} exists", False)
+                continue
+            r = call("click", name="crumb-" + path[i]); time.sleep(0.9)
+            st = call("state")
+            check(f"crumb {path[i]} opens {want}", not _tap_failed(r) and st["screen"] == want)
+            check(f"{want} is on the stack once", st["stack"].count(want) == 1)
+            if want != "heroes":  # back down for the next crumb
+                call("home"); time.sleep(0.7); _goto("heroes")
+                rows = _names("hero-pick-")
+                if down() is None:
+                    check("walked down again", False)
+                    break
+                path = crumbs()
+    logs = [l for l in call("logs") if l.startswith(("Error", "Exception"))]
+    check("no log errors", not logs)
+    print("\n".join(logs))
+    print("HEROES OK" if not fails else "HEROES FAIL: " + ", ".join(fails))
+    return not fails
+
+
 def navcheck(run="navcheck"):
     """GG-T1614 (GG-T1341 nav audit): the router rules of BIBLE 11.3 against a live player. From depth 3 (Hub, page, page)
     every bottom-nav tab lands on [its page, Hub] and Home on [Hub]; the Shard Store opened from a currency strip over a
@@ -3903,11 +3992,11 @@ def navcheck(run="navcheck"):
                 return False
         return True
 
-    for tab, page in (("campaign", "stages"), ("heroes", "status"), ("summon", "summon"), ("shop", "shop")):
+    for tab, page in (("campaign", "stages"), ("heroes", "heroes"), ("summon", "summon"), ("shop", "shop")):
         ok = deep("shop", "diamonds") and len(stack()) == 3
         r = call("click", name=f"nav-{tab}"); time.sleep(0.9)
         st = stack()
-        checks[f"nav-{tab} from depth 3 gives [page, hub]"] = ok and not _tap_failed(r) and len(st) == 2 and st[-1] == "hub" and (st[0] == page or tab == "heroes")
+        checks[f"nav-{tab} from depth 3 gives [page, hub]"] = ok and not _tap_failed(r) and len(st) == 2 and st[-1] == "hub" and st[0] == page
     ok = deep("shop", "diamonds") and len(stack()) == 3
     r = call("click", name="nav-home"); time.sleep(0.9)
     checks["nav-home from depth 3 lands on the hub"] = ok and not _tap_failed(r) and stack() == ["hub"]
@@ -4955,6 +5044,8 @@ def _dispatch(cmd):
         sys.exit(0 if a11y(names[0] if names else "a11y", capture="--nocapture" not in sys.argv, settings=kvs) else 1)
     elif cmd == "camptips":
         sys.exit(0 if camptips() else 1)
+    elif cmd == "heroes":
+        sys.exit(0 if heroes(sys.argv[2] if len(sys.argv) > 2 else "heroes") else 1)
     elif cmd == "navcheck":
         sys.exit(0 if navcheck(sys.argv[2] if len(sys.argv) > 2 else "navcheck") else 1)
     elif cmd in ("coach", "coachcamp", "coachskip"):

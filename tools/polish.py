@@ -35,7 +35,11 @@ DIMENSIONS = {"A": "Type", "B": "Color", "C": "Layout and touch", "D": "Informat
               "E": "Motion and VFX", "F": "Audio", "G": "Balance and pacing", "H": "Art cohesion"}
 SCREENS = ["hub", "stages", "items", "status", "equip", "abilities", "party", "shop", "blacksmith",
            "alchemist", "enchantress", "talk", "summon", "mercenaries", "bounties", "quests", "crucible", "bestiary",
-           "settings", "credits"]
+           "settings", "credits",
+           # GG-T3821: the Heroes drill-down below its three main pages (harness.HERO_PAGES)
+           "heroes", "hero", "equip-slot", "equip-item", "ability-known", "ability-items", "ability-passives",
+           "ability-locked", "ability-arrange", "hero-bonds", "hero-armor-sets", "hero-proficiencies", "hero-lore",
+           "hero-profile", "party-cohesion", "party-rumours"]
 
 
 class Tally:
@@ -130,7 +134,7 @@ def sweep_at(h, run, tag, width, height):
             continue
         time.sleep(0.9)
         audit_screen(h, tally, screen, shots, tag, fills)
-        h.call("back"); time.sleep(0.6)
+        h.call("home"); time.sleep(0.6)
     h.call("battle"); time.sleep(3.0)
     audit_screen(h, tally, "battle", shots, tag, fills)
     # Unity's Input System logs "Failed to get first mouse position" while the window has no pointer (harness-driven, unfocused); every other gate already ignores it.

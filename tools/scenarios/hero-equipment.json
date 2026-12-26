@@ -1,0 +1,9 @@
+{
+  "target": "screen:equip",
+  "progress": 4,
+  "gear": "none",
+  "bag": {
+    "eq_armor_chain": 1,
+    "eq_helm_iron": 1
+  }
+}

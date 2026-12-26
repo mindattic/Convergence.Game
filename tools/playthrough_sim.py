@@ -234,30 +234,39 @@ def gear_up_party(econ, decisions):
     equipped = econ.get("equipped") or {}
     party = [h["ClassId"] for h in econ["heroes"] if h["inParty"]]
     empties = [(hero, slot) for hero in party for slot, item in (equipped.get(hero) or {}).items() if item is None]
-    if not empties or not H._goto("equip"):
+    if not empties:
         return
     current_hero = None
     for hero, slot in empties:
         if hero != current_hero:
-            r = tap_row(f"hero-pick-{hero}", tries=3)
-            if H._tap_failed(r):
-                decisions.append(f"hero-pick-{hero} tap failed: {r}")
+            # GG-T3821: the pages in order: Heroes, the hero, Equipment.
+            call("home")
+            time.sleep(0.6)
+            if not (H._goto("heroes") and H._open_row(f"hero-pick-{hero}", "hero") and H._open_row("tab-equip", "equip")):
+                decisions.append(f"equipment page of {hero} not reached")
                 continue
             current_hero = hero
-        r = tap_row(f"equip-slot-{slot}", tries=3)
-        if H._tap_failed(r):
-            continue  # a slot with no candidates at all doesn't even get a bag; not worth logging every miss
-        time.sleep(0.3)
+        if not H._open_row(f"equip-slot-{slot}", "equip-slot"):
+            current_hero = None
+            continue
         ok = call("names", prefix="equip-ok-")
         if not ok:
+            call("back")  # nothing in the bag for it
+            time.sleep(0.5)
             continue
         best = ok[0]  # "names" returns DOM/document order, which is Candidates' own rarity-desc order
-        tap_row(best, tries=3)  # preview
-        time.sleep(0.3)
-        r = tap_row(best, tries=3)  # confirm -- same row, same name, after the list's own rebuild
-        if not H._tap_failed(r):
+        if H._open_row(best, "equip-item") and not H._tap_failed(tap_row("equip-commit", tries=3)):
+            time.sleep(0.4)
+            if call("names", prefix="commit-ok"):
+                call("click", name="commit-ok")
             decisions.append(f"equip {hero} {slot}: {best[len('equip-ok-'):]}")
-    call("back")
+            time.sleep(0.6)
+        for _ in range(3):  # up to the hero's Equipment for the next slot
+            if call("state")["screen"] == "equip":
+                break
+            call("back")
+            time.sleep(0.5)
+    call("home")
     time.sleep(0.6)
 
 
