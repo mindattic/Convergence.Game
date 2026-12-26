@@ -88,8 +88,8 @@
       "Exit": "lanternroad-03",
       "Card": "crawl:story/cdos-demo/ch3-lanternroad",
       "Preset": {
-        "FoeHp": 0.83,
-        "FoeStrike": 0.9,
+        "FoeHp": 0.65,
+        "FoeStrike": 0.88,
         "Level": 16,
         "Party": [
           {
@@ -129,7 +129,7 @@
       "Card": "crawl:story/cdos-demo/ch4-arkgrave",
       "Preset": {
         "FoeHp": 0.77,
-        "FoeStrike": 0.56,
+        "FoeStrike": 0.68,
         "Level": 19,
         "Party": [
           {
@@ -168,8 +168,8 @@
       "Exit": "desert-05",
       "Card": "crawl:story/cdos-demo/ch5-emberreach",
       "Preset": {
-        "FoeHp": 0.42,
-        "FoeStrike": 0.61,
+        "FoeHp": 0.28,
+        "FoeStrike": 0.68,
         "Level": 27,
         "Party": [
           {
@@ -208,7 +208,7 @@
       "Card": "crawl:story/cdos-demo/ch6-halcyon",
       "Preset": {
         "FoeHp": 0.29,
-        "FoeStrike": 0.34,
+        "FoeStrike": 0.35,
         "Level": 37,
         "Party": [
           {
