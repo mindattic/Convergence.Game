@@ -92,8 +92,7 @@ namespace Convergence.App
                 strip.style.height = Size.RegionStrip;
                 strip.style.flexShrink = 0f;
                 strip.style.marginTop = Kit.Gap;
-                strip.style.backgroundImage = new StyleBackground(Art.Background(theme.Id));
-                strip.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
+                LivingBackdrop.StillArt(strip, theme.Id);
                 string status = cleared < theme.Stages.Count
                     ? (next != null ? UiText.Get("stage/region-cleared-rec", ("n", cleared), ("max", theme.Stages.Count), ("level", Recommended(next, nextIndex))) : UiText.Get("stage/region-cleared", ("n", cleared), ("max", theme.Stages.Count)))
                     : UiText.Get("stage/region-done", ("n", cleared), ("max", theme.Stages.Count));

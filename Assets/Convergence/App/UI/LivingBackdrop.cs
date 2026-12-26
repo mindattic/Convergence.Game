@@ -78,6 +78,26 @@ namespace Convergence.App
             new LivingBackdrop(bg, theme, tex, skyTex, content.BackdropLayers[stem], content.Sky, shardRegion, seed);
         }
 
+        /// <summary>GG-T3856: <paramref name="theme"/>'s first backdrop as a still picture filling <paramref name="e"/> (Stage
+        /// select's region strips): its sky, then its cut-out foreground over it. The two plates share one shape, so both
+        /// cover the element alike.</summary>
+        public static void StillArt(VisualElement e, string theme)
+        {
+            var key = Art.BackgroundKey(theme);
+            var stem = key.Substring(key.LastIndexOf('/') + 1);
+            var sky = Resources.Load<Texture2D>("Skies/" + stem);
+            var cover = new BackgroundSize(BackgroundSizeType.Cover);
+            e.style.backgroundSize = cover;
+            e.style.backgroundImage = new StyleBackground(sky != null ? sky : Art.Background(theme));
+            if (sky == null) return;
+            var front = new VisualElement { pickingMode = PickingMode.Ignore };
+            front.style.position = Position.Absolute;
+            front.style.left = front.style.right = front.style.top = front.style.bottom = 0;
+            front.style.backgroundSize = cover;
+            front.style.backgroundImage = new StyleBackground(Art.Background(theme));
+            e.Add(front);
+        }
+
         private sealed class Shard
         {
             public VisualElement El;

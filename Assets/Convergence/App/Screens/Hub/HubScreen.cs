@@ -626,10 +626,8 @@ namespace Convergence.App
             string text = Meals.Malnourished(s) ? UiText.Get("hub/meal-malnourished", ("next", chosen?.Name))
                 : fed != null ? UiText.Get(s.FedBattles == 1 ? "hub/meal-fed-one" : "hub/meal-fed-many", ("meal", fed.Name), ("n", s.FedBattles), ("next", chosen?.Name))
                 : UiText.Get("hub/meal-next", ("next", chosen?.Name));
-            var line = new Button(() => MealSheet(c, s)) { text = text, name = "camp-meal" };
-            line.AddToClassList("btn");
-            if (Meals.Malnourished(s)) line.AddToClassList("warn");
-            banner.Add(line);
+            var line = Ui.Button(text, () => MealSheet(c, s), Meals.Malnourished(s) ? "warn" : null, banner); // a kit button: its tap area is a full target
+            line.name = "camp-meal";
             Ui.TapTip(line, new GlossaryEntry { Id = "meal", Term = UiText.Get("hub/meals"), Text = UiText.Get("hub/meals-tip", ("n", Meals.FedBattles), ("after", Meals.MalnourishedAfter)) }, true);
         }
 
