@@ -400,11 +400,19 @@ namespace Convergence.App
                 // A target scrolled out of its list is brought into view first.
                 var sv = e.GetFirstAncestorOfType<ScrollView>();
                 if (sv != null && !sv.contentViewport.worldBound.Overlaps(world)) { sv.ScrollTo(e); return false; }
+                // GG-T3840: one cut off by its list's edge too, once a step (a sliver of a button is no target), so the player
+                // can still scroll the list after.
+                if (sv != null && scrolledFor != s && Cut(world, sv.contentViewport.worldBound)) { scrolledFor = s; sv.ScrollTo(e); return false; }
                 if (sv != null) world = Clip(world, sv.contentViewport.worldBound);
                 return world.width > 0f && world.height > 0f;
             }
             catch (Exception ex) { Debug.LogException(ex); return false; }
         }
+
+        /// <summary>The step whose half-hidden target was already scrolled into view.</summary>
+        private static CoachStep scrolledFor;
+
+        private static bool Cut(Rect r, Rect view) => r.height <= view.height && (r.yMin < view.yMin - 1f || r.yMax > view.yMax + 1f);
 
         private static Rect Clip(Rect r, Rect to) =>
             Rect.MinMaxRect(Mathf.Max(r.xMin, to.xMin), Mathf.Max(r.yMin, to.yMin), Mathf.Min(r.xMax, to.xMax), Mathf.Min(r.yMax, to.yMax));

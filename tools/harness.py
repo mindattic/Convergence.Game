@@ -2256,6 +2256,9 @@ def coachcamp(run="coachcamp", capture=True):
                 met += [i for i in coach_follow("hub", settle=1.0) if i not in met]
             if station == "enchantress":
                 _enchantress_via_page()  # GG-T2461: Camp row -> her vendor page -> Enchant
+            elif want == "camp-blacksmith-armor":  # GG-T3840: forging has its own page behind the Blacksmith's Forge row
+                _goto("smith")
+                call("click", name="vendor-forge"); time.sleep(0.9)
             else:
                 _goto(station)
             if not _await_lesson(want, timeout=8):
