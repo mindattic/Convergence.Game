@@ -1,227 +1,227 @@
 {
  "acolyte-female-00": {
   "framing": {
-   "X": 0.5193,
-   "Y": 0.2065,
-   "Zoom": 2.4223
+   "X": 0.505,
+   "Y": 0.115,
+   "Zoom": 3.5714
   },
-  "hash": "c7e7e67c5d33ae74392d",
+  "hash": "82b0672b13045ae38266",
   "owner": "sister"
  },
  "acolyte-male-00": {
   "framing": {
-   "X": 0.5193,
-   "Y": 0.2065,
-   "Zoom": 2.4223
+   "X": 0.495,
+   "Y": 0.115,
+   "Zoom": 3.5714
   },
-  "hash": "9c26f165124dec61dd47",
+  "hash": "0dd24bb5850f581ad6f2",
   "owner": "sister (male)"
  },
  "aetherist-00": {
   "framing": {
-   "X": 0.4697,
-   "Y": 0.2163,
-   "Zoom": 2.5213
+   "X": 0.57,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "4b83976dc402b678ec93",
-  "owner": "default"
+  "hash": "994b68a7cfe0be2c4054",
+  "owner": "hand-framed"
  },
  "aetherist-male-00": {
   "framing": {
-   "X": 0.4995,
-   "Y": 0.2247,
-   "Zoom": 2.6386
+   "X": 0.565,
+   "Y": 0.13,
+   "Zoom": 3.5714
   },
-  "hash": "7cc976dc4bbd24b423a0",
-  "owner": "default"
+  "hash": "655f31b81692074b7d24",
+  "owner": "hand-framed"
  },
  "alchemist-female-00": {
   "framing": {
-   "X": 0.5073,
-   "Y": 0.1861,
-   "Zoom": 2.4
+   "X": 0.51,
+   "Y": 0.12,
+   "Zoom": 3.125
   },
-  "hash": "a2fd445d70fe58460308",
+  "hash": "33a78fec27959865d67b",
   "owner": "alchemist"
  },
  "assassin-female-00": {
   "framing": {
-   "X": 0.5107,
-   "Y": 0.1802,
-   "Zoom": 2.6234
+   "X": 0.53,
+   "Y": 0.13,
+   "Zoom": 3.4483
   },
-  "hash": "f4e2b09ee4eb7646b0cd",
+  "hash": "6c0d00c3fe844ae88261",
   "owner": "assassain"
  },
  "badger-00": {
   "framing": {
-   "X": 0.23,
+   "X": 0.17,
    "Y": 0.32,
-   "Zoom": 2.222
+   "Zoom": 2.2727
   },
-  "hash": "53d0f72ffd80c73995f8",
+  "hash": "789e9784d8a09872fa20",
   "owner": "badger00"
  },
  "badger-01": {
   "framing": {
    "X": 0.75,
    "Y": 0.26,
-   "Zoom": 2.0
+   "Zoom": 2.1739
   },
-  "hash": "c88aedee0da6fa4d2663",
+  "hash": "f3ac045d1372a346bf8a",
   "owner": "badger01"
  },
  "badger-02": {
   "framing": {
-   "X": 0.77,
-   "Y": 0.38,
-   "Zoom": 2.381
+   "X": 0.79,
+   "Y": 0.41,
+   "Zoom": 2.7778
   },
-  "hash": "48a66588ad15695c9c5f",
+  "hash": "a87ca0992d67aa4b291d",
   "owner": "badger02"
  },
  "badger-03": {
   "framing": {
-   "X": 0.66,
-   "Y": 0.46,
-   "Zoom": 2.174
+   "X": 0.655,
+   "Y": 0.475,
+   "Zoom": 2.2727
   },
-  "hash": "167e18341989d5a2ebee",
+  "hash": "f2346c5f0c489101d287",
   "owner": "badger03"
  },
  "barbarian-female-00": {
   "framing": {
-   "X": 0.4589,
-   "Y": 0.213,
-   "Zoom": 2.4366
+   "X": 0.445,
+   "Y": 0.165,
+   "Zoom": 3.125
   },
-  "hash": "dbd32ebf5b51d04a7178",
+  "hash": "433c9588f18c927a0308",
   "owner": "barbarian"
  },
  "barbarian-male-00": {
   "framing": {
-   "X": 0.4589,
-   "Y": 0.213,
-   "Zoom": 2.4366
+   "X": 0.465,
+   "Y": 0.13,
+   "Zoom": 3.4483
   },
-  "hash": "2206e4961c78d4b56020",
+  "hash": "8fbb69cd6e64e29e34a7",
   "owner": "barbarian (male)"
  },
  "basher-female-00": {
   "framing": {
-   "X": 0.5352,
-   "Y": 0.2082,
-   "Zoom": 2.4331
+   "X": 0.5,
+   "Y": 0.145,
+   "Zoom": 2.9412
   },
-  "hash": "26d7e0c5f2bcc2198303",
+  "hash": "357c1f2ff504e0bba2de",
   "owner": "basher"
  },
  "basher-male-00": {
   "framing": {
-   "X": 0.5352,
-   "Y": 0.2082,
-   "Zoom": 2.4331
+   "X": 0.555,
+   "Y": 0.125,
+   "Zoom": 3.3333
   },
-  "hash": "593352d56639a0f351e2",
+  "hash": "b86c3abc5a52e99018a7",
   "owner": "basher (male)"
  },
  "bat-00": {
   "framing": {
-   "X": 0.4922,
-   "Y": 0.4328,
-   "Zoom": 0.8905
+   "X": 0.46,
+   "Y": 0.46,
+   "Zoom": 1.4706
   },
-  "hash": "905caa6cb6323953a746",
+  "hash": "043d2738984b5d56411f",
   "owner": "bat00"
  },
  "bat-01": {
   "framing": {
-   "X": 0.5278,
-   "Y": 0.3413,
-   "Zoom": 0.8564
+   "X": 0.49,
+   "Y": 0.47,
+   "Zoom": 1.6129
   },
-  "hash": "491d409f23c617d04c9d",
+  "hash": "a5aa1dc789dbd2a38f43",
   "owner": "bat01"
  },
  "bat-02": {
   "framing": {
-   "X": 0.4841,
-   "Y": 0.3953,
-   "Zoom": 0.8586
+   "X": 0.5,
+   "Y": 0.58,
+   "Zoom": 1.6667
   },
-  "hash": "ad54bd50737ac2e5e7d2",
+  "hash": "f67cc3c00f6fb484bcf1",
   "owner": "bat02"
  },
  "black-ninja-female-00": {
   "framing": {
-   "X": 0.5318,
-   "Y": 0.1814,
-   "Zoom": 2.4262
+   "X": 0.54,
+   "Y": 0.125,
+   "Zoom": 3.3333
   },
-  "hash": "9337b9e413c9da63f4ef",
+  "hash": "61bdc4b2b27cc7dc7908",
   "owner": "blackninja"
  },
  "blue-lion-female-00": {
   "framing": {
-   "X": 0.6549,
-   "Y": 0.3709,
-   "Zoom": 1.3186
+   "X": 0.72,
+   "Y": 0.26,
+   "Zoom": 2.1739
   },
-  "hash": "a890317ce755457b9730",
+  "hash": "49b3fad107f6122d98f4",
   "owner": "bluelion"
  },
  "blue-lion-male-00": {
   "framing": {
-   "X": 0.6549,
-   "Y": 0.3709,
-   "Zoom": 1.3186
+   "X": 0.67,
+   "Y": 0.28,
+   "Zoom": 2.2727
   },
-  "hash": "0b56331baa7eda348cce",
+  "hash": "c0273084cffbcc2cfb60",
   "owner": "bluelion (male)"
  },
  "blue-ninja-female-00": {
   "framing": {
-   "X": 0.5106,
-   "Y": 0.1466,
-   "Zoom": 3.1709
+   "X": 0.51,
+   "Y": 0.12,
+   "Zoom": 3.7037
   },
-  "hash": "7ea8a8bf630f4a50e976",
+  "hash": "9d198f35797d86216a01",
   "owner": "blueninja"
  },
  "blue-ninja-male-00": {
   "framing": {
-   "X": 0.5106,
-   "Y": 0.1466,
-   "Zoom": 3.1709
+   "X": 0.49,
+   "Y": 0.115,
+   "Zoom": 3.7037
   },
-  "hash": "7a7a201ee0610e689825",
+  "hash": "344f8efeb8f533072111",
   "owner": "blueninja (male)"
  },
  "boar-00": {
   "framing": {
-   "X": 0.77,
-   "Y": 0.55,
-   "Zoom": 2.174
+   "X": 0.8,
+   "Y": 0.53,
+   "Zoom": 2.1739
   },
-  "hash": "6c3bb2a156d6e9fc91f3",
+  "hash": "b80fceef1b1cda66dddc",
   "owner": "boar00"
  },
  "boar-03": {
   "framing": {
-   "X": 0.23,
-   "Y": 0.54,
-   "Zoom": 2.174
+   "X": 0.22,
+   "Y": 0.53,
+   "Zoom": 2
   },
-  "hash": "b164ccd5cf43f8b208ed",
+  "hash": "c7b088a2d6ff60ad3e7e",
   "owner": "boar03"
  },
  "boar-04": {
   "framing": {
-   "X": 0.24,
-   "Y": 0.5,
-   "Zoom": 2.083
+   "X": 0.21,
+   "Y": 0.47,
+   "Zoom": 2.381
   },
-  "hash": "9416f571b604d7432886",
+  "hash": "d341739fdbcd0c5150e2",
   "owner": "boar04"
  },
  "bone-pile-00": {
@@ -235,65 +235,65 @@
  },
  "bruiser-female-00": {
   "framing": {
-   "X": 0.5836,
-   "Y": 0.2223,
-   "Zoom": 2.5976
+   "X": 0.565,
+   "Y": 0.155,
+   "Zoom": 3.5714
   },
-  "hash": "d35f6b9e45814487a97b",
+  "hash": "72488b828e160a58d6e6",
   "owner": "bruiser"
  },
  "bruiser-male-00": {
   "framing": {
-   "X": 0.5836,
-   "Y": 0.2223,
-   "Zoom": 2.5976
+   "X": 0.555,
+   "Y": 0.17,
+   "Zoom": 3.8462
   },
-  "hash": "841a86a21e70adad0984",
+  "hash": "20e1e0bd900b6473fa3b",
   "owner": "bruiser (male)"
  },
  "bulwark-rifleman-00": {
   "framing": {
-   "X": 0.474,
-   "Y": 0.1328,
-   "Zoom": 2.5865
+   "X": 0.5,
+   "Y": 0.17,
+   "Zoom": 3.5714
   },
-  "hash": "267fd22ecaf829caf1a9",
+  "hash": "52ef138f7d87e6b840e1",
   "owner": "heavytrooper01"
  },
  "bulwark-shieldbearer-00": {
   "framing": {
-   "X": 0.5193,
-   "Y": 0.1386,
-   "Zoom": 2.6195
+   "X": 0.51,
+   "Y": 0.155,
+   "Zoom": 3.5714
   },
-  "hash": "5c0088cfea2db211e81d",
+  "hash": "9d7fe80e7f805855e59f",
   "owner": "heavytrooper02"
  },
  "bulwark-siege-gunner-00": {
   "framing": {
-   "X": 0.477,
-   "Y": 0.1491,
-   "Zoom": 2.6349
+   "X": 0.5,
+   "Y": 0.155,
+   "Zoom": 3.7037
   },
-  "hash": "6b395785488487c39845",
+  "hash": "97fdefcefff7effe977c",
   "owner": "heavytrooper04"
  },
  "bulwark-siphoner-00": {
   "framing": {
-   "X": 0.5253,
-   "Y": 0.1361,
-   "Zoom": 2.7142
+   "X": 0.51,
+   "Y": 0.155,
+   "Zoom": 3.7037
   },
-  "hash": "ddda65e37673ac5a7e05",
+  "hash": "66263370d1863e73773f",
   "owner": "heavytrooper03"
  },
  "capling-00": {
   "framing": {
-   "X": 0.502,
-   "Y": 0.355,
-   "Zoom": 1.856
+   "X": 0.45,
+   "Y": 0.35,
+   "Zoom": 1.7857
   },
-  "hash": "ed31ee79d39d62bfa5f3",
+  "hash": "3c63a4d0494e07488912",
   "owner": "capling00"
  },
  "capling-01": {
@@ -325,128 +325,128 @@
  },
  "captain-00": {
   "framing": {
-   "X": 0.4937,
-   "Y": 0.2023,
-   "Zoom": 2.3879
+   "X": 0.5,
+   "Y": 0.12,
+   "Zoom": 3.4483
   },
-  "hash": "818e40d336872502074e",
+  "hash": "13170dc7b407cd9ee0e7",
   "owner": "captain"
  },
  "ceramic-knight-00": {
   "framing": {
-   "X": 0.5169,
-   "Y": 0.1956,
-   "Zoom": 2.4901
+   "X": 0.49,
+   "Y": 0.13,
+   "Zoom": 3.5714
   },
-  "hash": "ce8de9acfbe1efa670fe",
+  "hash": "b42c08dc551874185fad",
   "owner": "ceramicknight00"
  },
  "ceramic-knight-01": {
   "framing": {
-   "X": 0.5152,
-   "Y": 0.1971,
-   "Zoom": 2.5487
+   "X": 0.45,
+   "Y": 0.14,
+   "Zoom": 3.7037
   },
-  "hash": "9e3bfb66e1f53125850d",
+  "hash": "8e9ad52c5e099618ce1a",
   "owner": "ceramicknight01"
  },
  "ceramic-knight-02": {
   "framing": {
-   "X": 0.4873,
-   "Y": 0.204,
-   "Zoom": 2.5021
+   "X": 0.49,
+   "Y": 0.135,
+   "Zoom": 3.7037
   },
-  "hash": "00be9f2885c862ce0e7d",
+  "hash": "363b810edd505dd0168b",
   "owner": "ceramicknight02"
  },
  "ceramic-knight-03": {
   "framing": {
-   "X": 0.5137,
-   "Y": 0.1987,
-   "Zoom": 2.5217
+   "X": 0.47,
+   "Y": 0.13,
+   "Zoom": 3.7037
   },
-  "hash": "0384f2c0b0df94e517db",
+  "hash": "201c9344526fbe8cc897",
   "owner": "ceramicknight03"
  },
  "ceramic-knight-04": {
   "framing": {
-   "X": 0.5044,
-   "Y": 0.1994,
-   "Zoom": 2.5002
+   "X": 0.49,
+   "Y": 0.13,
+   "Zoom": 3.5714
   },
-  "hash": "11b153474282ca1e16fa",
+  "hash": "a295e1be398ba2d4667c",
   "owner": "ceramicknight04"
  },
  "ceramic-knight-05": {
   "framing": {
-   "X": 0.4939,
-   "Y": 0.2017,
-   "Zoom": 2.4759
+   "X": 0.475,
+   "Y": 0.13,
+   "Zoom": 3.5714
   },
-  "hash": "4ecf2a8c686d634809a5",
+  "hash": "174ff95238c86c342eb0",
   "owner": "ceramicknight05"
  },
  "ceramic-knight-06": {
   "framing": {
-   "X": 0.5068,
-   "Y": 0.2001,
-   "Zoom": 2.5144
+   "X": 0.475,
+   "Y": 0.13,
+   "Zoom": 3.5714
   },
-  "hash": "adbff74e68cd50cf6d14",
+  "hash": "8cdf7fa176b530ea87cf",
   "owner": "ceramicknight06"
  },
  "choir-cantor-00": {
   "framing": {
-   "X": 0.4995,
-   "Y": 0.1236,
-   "Zoom": 2.8007
+   "X": 0.505,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "cf5f23aa94eaeaf72721",
+  "hash": "e7548f1b6e15779a497e",
   "owner": "cultist01"
  },
  "choir-confessor-00": {
   "framing": {
-   "X": 0.5,
-   "Y": 0.1251,
-   "Zoom": 2.8583
+   "X": 0.49,
+   "Y": 0.135,
+   "Zoom": 3.5714
   },
-  "hash": "f81fb3d606a790dee03c",
+  "hash": "31b4b6e6dd096de0ae10",
   "owner": "cultist03"
  },
  "choir-psalmist-00": {
   "framing": {
-   "X": 0.483,
-   "Y": 0.1124,
-   "Zoom": 2.7839
+   "X": 0.475,
+   "Y": 0.13,
+   "Zoom": 3.5714
   },
-  "hash": "0de92d141d945f51cbc4",
+  "hash": "d28f5128dbcc2624f002",
   "owner": "cultist02"
  },
  "chroma-ninja-female-00": {
   "framing": {
-   "X": 0.5083,
-   "Y": 0.194,
-   "Zoom": 2.5687
+   "X": 0.515,
+   "Y": 0.11,
+   "Zoom": 3.7037
   },
-  "hash": "f9680e3f731d655cb8e4",
+  "hash": "da3eadb60182b00f745b",
   "owner": "chromaninja"
  },
  "chronomancer-00": {
   "framing": {
-   "X": 0.4461,
-   "Y": 0.292,
-   "Zoom": 2.6474
+   "X": 0.475,
+   "Y": 0.275,
+   "Zoom": 3.3333
   },
-  "hash": "6c16dd92c95e0a3a634c",
+  "hash": "69bdad82bd6010cbcb5d",
   "owner": "chronomancer"
  },
  "cleric-female-00": {
   "framing": {
-   "X": 0.4892,
-   "Y": 0.2017,
-   "Zoom": 2.4684
+   "X": 0.475,
+   "Y": 0.14,
+   "Zoom": 3.4483
   },
-  "hash": "4ffc160507e71d68fb20",
+  "hash": "68368cd2172fbda9eb28",
   "owner": "cleric"
  },
  "corpse-00": {
@@ -460,479 +460,479 @@
  },
  "courier-female-00": {
   "framing": {
-   "X": 0.4955,
-   "Y": 0.1651,
-   "Zoom": 2.8998
+   "X": 0.48,
+   "Y": 0.11,
+   "Zoom": 4
   },
-  "hash": "bba12422319593719d1a",
+  "hash": "2a86606cdbdc8d1c037a",
   "owner": "courier"
  },
  "courier-male-00": {
   "framing": {
-   "X": 0.4955,
-   "Y": 0.1651,
-   "Zoom": 2.8998
+   "X": 0.475,
+   "Y": 0.105,
+   "Zoom": 4
   },
-  "hash": "20aa922001bdd55a7bea",
+  "hash": "65e00db091ef7c926081",
   "owner": "courier (male)"
  },
  "coyote-00": {
   "framing": {
-   "X": 0.22,
-   "Y": 0.3,
-   "Zoom": 2.273
+   "X": 0.19,
+   "Y": 0.28,
+   "Zoom": 2.381
   },
-  "hash": "368b27ce3320b27df646",
+  "hash": "0e48c45bd72383a9bf59",
   "owner": "coyote00"
  },
  "coyote-01": {
   "framing": {
    "X": 0.27,
-   "Y": 0.24,
-   "Zoom": 2.083
+   "Y": 0.23,
+   "Zoom": 2.1739
   },
-  "hash": "1276dd0c019d2fd96695",
+  "hash": "98fc3f2c36c9d6404cc4",
   "owner": "coyote01"
  },
  "coyote-03": {
   "framing": {
-   "X": 0.77,
-   "Y": 0.27,
-   "Zoom": 2.273
+   "X": 0.75,
+   "Y": 0.25,
+   "Zoom": 2.381
   },
-  "hash": "8a47b6ead21202e22ffa",
+  "hash": "1575ba3998fafe83bf6c",
   "owner": "coyote03"
  },
  "coyote-06": {
   "framing": {
-   "X": 0.73,
+   "X": 0.71,
    "Y": 0.24,
-   "Zoom": 2.174
+   "Zoom": 2.2727
   },
-  "hash": "c02e1bf892e1e1b6ecb1",
+  "hash": "fbda6913133d436e63e0",
   "owner": "coyote06"
  },
  "cyber-zombie-00": {
   "framing": {
-   "X": 0.4643,
-   "Y": 0.4961,
-   "Zoom": 0.9897
+   "X": 0.61,
+   "Y": 0.17,
+   "Zoom": 2.6316
   },
-  "hash": "e1ca0495a57372370f54",
+  "hash": "e5ca6554c18957264723",
   "owner": "cyberzombie00"
  },
  "cyber-zombie-01": {
   "framing": {
-   "X": 0.5106,
-   "Y": 0.5055,
-   "Zoom": 0.9999
+   "X": 0.34,
+   "Y": 0.17,
+   "Zoom": 2.6316
   },
-  "hash": "e8edbfe80ddefd7e8b97",
+  "hash": "d43eb9e96f1cb84f012d",
   "owner": "cyberzombie01"
  },
  "cyber-zombie-02": {
   "framing": {
-   "X": 0.5122,
-   "Y": 0.4934,
-   "Zoom": 1.0331
+   "X": 0.37,
+   "Y": 0.17,
+   "Zoom": 2.6316
   },
-  "hash": "8aff7b4272d71eba9bf0",
+  "hash": "f93d39e2403cf6622a72",
   "owner": "cyberzombie02"
  },
  "cyber-zombie-03": {
   "framing": {
-   "X": 0.4855,
-   "Y": 0.5049,
-   "Zoom": 1.0077
+   "X": 0.46,
+   "Y": 0.18,
+   "Zoom": 2.6316
   },
-  "hash": "e6405a3ea670bdc8f3a7",
+  "hash": "41e553dc5fcd101bf957",
   "owner": "cyberzombie03"
  },
  "cyber-zombie-04": {
   "framing": {
-   "X": 0.4584,
-   "Y": 0.5048,
-   "Zoom": 1.0176
+   "X": 0.46,
+   "Y": 0.18,
+   "Zoom": 2.6316
   },
-  "hash": "f8d15a1f861f93d76526",
+  "hash": "b305be07030b86d0a406",
   "owner": "cyberzombie04"
  },
  "cyclops-00": {
   "framing": {
-   "X": 0.39,
+   "X": 0.41,
    "Y": 0.37,
-   "Zoom": 3
+   "Zoom": 2.381
   },
-  "hash": "ccb24a14cde9dfede95f",
+  "hash": "85e0a4ebf0b08cedee04",
   "owner": "cyclops00"
  },
  "cyclops-01": {
   "framing": {
-   "X": 0.4,
-   "Y": 0.44,
-   "Zoom": 3
+   "X": 0.42,
+   "Y": 0.41,
+   "Zoom": 2.381
   },
-  "hash": "f99a4eb6bcfb9c1dad1b",
+  "hash": "c2f653875296b7df3ceb",
   "owner": "cyclops01"
  },
  "cyclops-02": {
   "framing": {
    "X": 0.47,
-   "Y": 0.32,
-   "Zoom": 3
+   "Y": 0.33,
+   "Zoom": 2.381
   },
-  "hash": "ec74eb69d22c44fefd47",
+  "hash": "5b22f670e91c067cd900",
   "owner": "cyclops02"
  },
  "cyclops-03": {
   "framing": {
-   "X": 0.45,
+   "X": 0.42,
    "Y": 0.36,
-   "Zoom": 2.8
+   "Zoom": 2.381
   },
-  "hash": "40a1cc829d402fe0614f",
+  "hash": "1c3fa82354d92203bf1e",
   "owner": "cyclops03"
  },
  "cyclops-04": {
   "framing": {
-   "X": 0.34,
-   "Y": 0.36,
-   "Zoom": 3
+   "X": 0.35,
+   "Y": 0.34,
+   "Zoom": 2.381
   },
-  "hash": "701499674f3c6b3c2ef4",
+  "hash": "919f2cf666344e780884",
   "owner": "cyclops04"
  },
  "cyclops-05": {
   "framing": {
-   "X": 0.43,
-   "Y": 0.38,
-   "Zoom": 3
+   "X": 0.44,
+   "Y": 0.35,
+   "Zoom": 2.381
   },
-  "hash": "3847a0a16d10168683c5",
+  "hash": "a80c8ce527dda44bc02a",
   "owner": "cyclops06"
  },
  "dark-templar-female-00": {
   "framing": {
-   "X": 0.5784,
-   "Y": 0.2062,
-   "Zoom": 2.4296
+   "X": 0.535,
+   "Y": 0.135,
+   "Zoom": 3.3333
   },
-  "hash": "09ed56fe636a29ea3e2c",
+  "hash": "76072bceaedb7e246827",
   "owner": "darktemplar"
  },
  "dark-templar-male-00": {
   "framing": {
-   "X": 0.5784,
-   "Y": 0.2062,
-   "Zoom": 2.4296
+   "X": 0.53,
+   "Y": 0.155,
+   "Zoom": 3.3333
   },
-  "hash": "afa3b304ef3af278435d",
+  "hash": "972668b23d424caac400",
   "owner": "darktemplar (male)"
  },
  "defender-female-00": {
   "framing": {
-   "X": 0.363,
-   "Y": 0.1848,
-   "Zoom": 2.3719
+   "X": 0.35,
+   "Y": 0.11,
+   "Zoom": 3.5714
   },
-  "hash": "a661ed4785bceacd2b70",
+  "hash": "facbb33c8c579c4cf2d6",
   "owner": "defender"
  },
  "defender-male-00": {
   "framing": {
-   "X": 0.363,
-   "Y": 0.1848,
-   "Zoom": 2.3719
+   "X": 0.485,
+   "Y": 0.11,
+   "Zoom": 3.5714
   },
-  "hash": "4de0419111b4347bfbe5",
+  "hash": "8a25752aff4bb27c49a3",
   "owner": "defender (male)"
  },
  "demon-lord-00": {
   "framing": {
-   "X": 0.5436,
-   "Y": 0.2073,
-   "Zoom": 2.4113
+   "X": 0.46,
+   "Y": 0.2,
+   "Zoom": 2.381
   },
-  "hash": "b6e9495a4824d085841a",
+  "hash": "55bb9be5e59347cb139b",
   "owner": "demonlord"
  },
  "dervish-female-00": {
   "framing": {
-   "X": 0.5319,
-   "Y": 0.2103,
-   "Zoom": 2.3764
+   "X": 0.52,
+   "Y": 0.13,
+   "Zoom": 3.3333
   },
-  "hash": "94f0f49329bab42236fb",
+  "hash": "b7744fcad2b35d3abe95",
   "owner": "dervish"
  },
  "dervish-male-00": {
   "framing": {
-   "X": 0.5319,
-   "Y": 0.2103,
-   "Zoom": 2.3764
+   "X": 0.42,
+   "Y": 0.115,
+   "Zoom": 3.5714
   },
-  "hash": "d0dfb58fd35588a4c402",
+  "hash": "00041262fb4eaee8297c",
   "owner": "dervish (male)"
  },
  "doctor-female-00": {
   "framing": {
-   "X": 0.493,
-   "Y": 0.2102,
-   "Zoom": 2.3786
+   "X": 0.505,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "995f88d4fb692b9d8ced",
+  "hash": "71b9f94645178efb203a",
   "owner": "doctor"
  },
  "doctor-male-00": {
   "framing": {
-   "X": 0.493,
-   "Y": 0.2102,
-   "Zoom": 2.3786
+   "X": 0.525,
+   "Y": 0.11,
+   "Zoom": 3.7037
   },
-  "hash": "79618be01ae364c2deb9",
+  "hash": "bbc4d0a2c12c64950c3d",
   "owner": "doctor (male)"
  },
  "drifter-female-00": {
   "framing": {
-   "X": 0.5441,
-   "Y": 0.2084,
-   "Zoom": 2.3983
+   "X": 0.525,
+   "Y": 0.135,
+   "Zoom": 3.3333
   },
-  "hash": "4eb84c59f8dbe8e01f6e",
+  "hash": "3423dfe7cb7582468904",
   "owner": "drifter"
  },
  "duelist-female-00": {
   "framing": {
-   "X": 0.5466,
-   "Y": 0.2023,
-   "Zoom": 2.4675
+   "X": 0.5,
+   "Y": 0.19,
+   "Zoom": 2.9412
   },
-  "hash": "557fd37fb33552e24e56",
+  "hash": "c028150ed09019f8eaa4",
   "owner": "duelist"
  },
  "duelist-male-00": {
   "framing": {
-   "X": 0.5466,
-   "Y": 0.2023,
-   "Zoom": 2.4675
+   "X": 0.385,
+   "Y": 0.16,
+   "Zoom": 3.5714
   },
-  "hash": "9ac8b6c9f3a8de248958",
+  "hash": "4ee9d02fffb609b96120",
   "owner": "duelist (male)"
  },
  "elk-00": {
   "framing": {
-   "X": 0.28,
+   "X": 0.3,
    "Y": 0.28,
-   "Zoom": 1.786
+   "Zoom": 1.6129
   },
-  "hash": "8547ea15a466eee62c5a",
+  "hash": "f12c582615ab46f907b4",
   "owner": "elk00"
  },
  "elk-01": {
   "framing": {
    "X": 0.3,
-   "Y": 0.32,
-   "Zoom": 1.667
+   "Y": 0.31,
+   "Zoom": 1.5625
   },
-  "hash": "8b0093f15494c8071328",
+  "hash": "17dc229ca060409fcd7d",
   "owner": "elk01"
  },
  "elk-03": {
   "framing": {
-   "X": 0.31,
-   "Y": 0.28,
-   "Zoom": 1.667
+   "X": 0.33,
+   "Y": 0.32,
+   "Zoom": 1.5152
   },
-  "hash": "c9c80a6bf46ee8753d0b",
+  "hash": "c4e91b7b55acbe1ea138",
   "owner": "elk03"
  },
  "engineer-female-00": {
   "framing": {
-   "X": 0.531,
-   "Y": 0.2092,
-   "Zoom": 2.3905
+   "X": 0.525,
+   "Y": 0.12,
+   "Zoom": 3.5714
   },
-  "hash": "b73a148699fd32e9b81b",
+  "hash": "f658ccd0db2449c07f32",
   "owner": "engineer"
  },
  "fencer-female-00": {
   "framing": {
-   "X": 0.4933,
-   "Y": 0.206,
-   "Zoom": 2.4288
+   "X": 0.505,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "ed72081a1e07965de307",
+  "hash": "445a07450d78e0b04282",
   "owner": "fencer"
  },
  "fighter-female-00": {
   "framing": {
-   "X": 0.4664,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.495,
+   "Y": 0.155,
+   "Zoom": 3.3333
   },
-  "hash": "c0b2587cfdcf91d2b805",
+  "hash": "bf4b66ab961a7413f89e",
   "owner": "fighter"
  },
  "flying-monkey-00": {
   "framing": {
-   "X": 0.4871,
-   "Y": 0.4896,
-   "Zoom": 0.9864
+   "X": 0.36,
+   "Y": 0.52,
+   "Zoom": 2
   },
-  "hash": "70a8dd3aa9b9be6534f6",
+  "hash": "8923229c94ad6433d03f",
   "owner": "flyingmonkey"
  },
  "fox-00": {
   "framing": {
    "X": 0.74,
-   "Y": 0.22,
-   "Zoom": 2.273
+   "Y": 0.23,
+   "Zoom": 2.381
   },
-  "hash": "856fe2181524bdd8c20b",
+  "hash": "928c0598170996e8676b",
   "owner": "fox00"
  },
  "fox-01": {
   "framing": {
-   "X": 0.75,
+   "X": 0.74,
    "Y": 0.25,
-   "Zoom": 2.0
+   "Zoom": 2.1739
   },
-  "hash": "33dcebff2623acb94e52",
+  "hash": "15478dfcbf9dcabacea0",
   "owner": "fox01"
  },
  "fox-02": {
   "framing": {
-   "X": 0.24,
+   "X": 0.25,
    "Y": 0.25,
-   "Zoom": 2.174
+   "Zoom": 2.2727
   },
-  "hash": "37034d3af2f60a30b69e",
+  "hash": "96128e6ba90c43d552f0",
   "owner": "fox02"
  },
  "fox-05": {
   "framing": {
-   "X": 0.25,
-   "Y": 0.24,
-   "Zoom": 2.083
+   "X": 0.24,
+   "Y": 0.25,
+   "Zoom": 2.1739
   },
-  "hash": "adeb3aa6ac7dd1b7e07a",
+  "hash": "4f54b9bf3d32fe717d60",
   "owner": "fox05"
  },
  "frog-00": {
   "framing": {
-   "X": 0.5,
-   "Y": 0.5,
-   "Zoom": 0.9615
+   "X": 0.47,
+   "Y": 0.36,
+   "Zoom": 1.9231
   },
-  "hash": "4c6055473e85ad90cb7f",
+  "hash": "68864bbaa65c30a05b7c",
   "owner": "frog00"
  },
  "frog-01": {
   "framing": {
-   "X": 0.5,
-   "Y": 0.5,
-   "Zoom": 0.9615
+   "X": 0.42,
+   "Y": 0.23,
+   "Zoom": 2.1739
   },
-  "hash": "5bcbf9bba3fb7ee55e46",
+  "hash": "4ced6fa0d8acfa5b7830",
   "owner": "frog01"
  },
  "frog-02": {
   "framing": {
-   "X": 0.5,
-   "Y": 0.5,
-   "Zoom": 0.9615
+   "X": 0.42,
+   "Y": 0.21,
+   "Zoom": 2.1739
   },
-  "hash": "de4cb1429614c9432ca5",
+  "hash": "2f8cf77123589e568ee6",
   "owner": "frog02"
  },
  "frog-03": {
   "framing": {
-   "X": 0.5,
-   "Y": 0.5,
-   "Zoom": 0.9615
+   "X": 0.4,
+   "Y": 0.21,
+   "Zoom": 2.1739
   },
-  "hash": "d64da0ba7e073fe4574c",
+  "hash": "42e54dc715ac60b2150d",
   "owner": "frog03"
  },
  "ganger-00": {
   "framing": {
-   "X": 0.5559,
-   "Y": 0.2051,
-   "Zoom": 2.4365
+   "X": 0.52,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "523388c5e64dd72e2937",
+  "hash": "0a02e8351cfff58174a0",
   "owner": "ganger00"
  },
  "ganger-01": {
   "framing": {
-   "X": 0.5214,
-   "Y": 0.2061,
-   "Zoom": 2.4342
+   "X": 0.535,
+   "Y": 0.125,
+   "Zoom": 3.3333
   },
-  "hash": "cf41f697bc93b96b65cc",
+  "hash": "f28f5352ac235ec531ae",
   "owner": "ganger01"
  },
  "ganger-02": {
   "framing": {
-   "X": 0.4689,
-   "Y": 0.2026,
-   "Zoom": 2.4745
+   "X": 0.53,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "37f87842f85ab4bc4e20",
+  "hash": "98a1e0789f6e8b2da5b5",
   "owner": "ganger02"
  },
  "ganger-03": {
   "framing": {
-   "X": 0.5595,
-   "Y": 0.2058,
-   "Zoom": 2.4382
+   "X": 0.53,
+   "Y": 0.12,
+   "Zoom": 3.5714
   },
-  "hash": "554d5e499608d27f8331",
+  "hash": "3406a63b9820d621a837",
   "owner": "ganger03"
  },
  "ganger-04": {
   "framing": {
-   "X": 0.5544,
-   "Y": 0.205,
-   "Zoom": 2.4375
+   "X": 0.525,
+   "Y": 0.12,
+   "Zoom": 3.5714
   },
-  "hash": "fe44ab20110569162c1f",
+  "hash": "7b7bd13e50c1dd2768ca",
   "owner": "ganger04"
  },
  "ganger-05": {
   "framing": {
-   "X": 0.5192,
-   "Y": 0.2068,
-   "Zoom": 2.4167
+   "X": 0.53,
+   "Y": 0.125,
+   "Zoom": 3.3333
   },
-  "hash": "3503aeb88180d6b95730",
+  "hash": "a228a2dd8e1d10d04969",
   "owner": "ganger05"
  },
  "ganger-06": {
   "framing": {
-   "X": 0.5201,
-   "Y": 0.2053,
-   "Zoom": 2.4271
+   "X": 0.545,
+   "Y": 0.125,
+   "Zoom": 3.3333
   },
-  "hash": "abf698dc2d386b76dfb4",
+  "hash": "85841b990bf528e93247",
   "owner": "ganger06"
  },
  "ghost-00": {
   "framing": {
-   "X": 0.4705,
-   "Y": 0.4939,
-   "Zoom": 1.0459
+   "X": 0.51,
+   "Y": 0.17,
+   "Zoom": 2.7778
   },
-  "hash": "9b040ec33cf5d77ecef2",
+  "hash": "d7da35ae382ee2ed867f",
   "owner": "ghost"
  },
  "goblin-thug-00": {
   "framing": {
-   "X": 0.4978,
-   "Y": 0.2102,
-   "Zoom": 2.374
+   "X": 0.42,
+   "Y": 0.19,
+   "Zoom": 2.5
   },
-  "hash": "8e83108bd5eef2d81f6d",
+  "hash": "6ff0180fc280bb35760f",
   "owner": "goblinthug00"
  },
  "gravestone-00": {
@@ -946,1100 +946,1100 @@
  },
  "green-ninja-female-00": {
   "framing": {
-   "X": 0.5112,
-   "Y": 0.2053,
-   "Zoom": 2.4326
+   "X": 0.505,
+   "Y": 0.145,
+   "Zoom": 3.3333
   },
-  "hash": "1426af8607d4a6ba52e3",
+  "hash": "2f1f2c1a34214d85b7a8",
   "owner": "greenninja"
  },
  "green-ninja-male-00": {
   "framing": {
-   "X": 0.5112,
-   "Y": 0.2053,
-   "Zoom": 2.4326
+   "X": 0.5,
+   "Y": 0.12,
+   "Zoom": 3.4483
   },
-  "hash": "ef918feb890c02c100e1",
+  "hash": "ba5a97be47e5d689bfa6",
   "owner": "greenninja (male)"
  },
  "grouse-00": {
   "framing": {
-   "X": 0.39,
+   "X": 0.37,
    "Y": 0.36,
-   "Zoom": 2.273
+   "Zoom": 2.9412
   },
-  "hash": "cd6efcb72b49500de9df",
+  "hash": "879ff3a98cdd03a62002",
   "owner": "grouse00"
  },
  "grouse-01": {
   "framing": {
-   "X": 0.42,
-   "Y": 0.26,
-   "Zoom": 2.273
+   "X": 0.41,
+   "Y": 0.24,
+   "Zoom": 2.5
   },
-  "hash": "d1df35df9e4b63b1fb7c",
+  "hash": "2d4e4a0400da7120dc6a",
   "owner": "grouse01"
  },
  "grouse-03": {
   "framing": {
-   "X": 0.26,
+   "X": 0.24,
    "Y": 0.44,
-   "Zoom": 2.273
+   "Zoom": 3.125
   },
-  "hash": "6047ae3bbc72db9e2664",
+  "hash": "fbf7cb2f7b8c424f35f6",
   "owner": "grouse03"
  },
  "grouse-04": {
   "framing": {
-   "X": 0.62,
-   "Y": 0.23,
-   "Zoom": 2.273
+   "X": 0.6,
+   "Y": 0.22,
+   "Zoom": 2.5
   },
-  "hash": "e4ca2873dc9769b61363",
+  "hash": "ce1b0b0a5232da5cb60e",
   "owner": "grouse04"
  },
  "hag-00": {
   "framing": {
-   "X": 0.5043,
-   "Y": 0.2062,
-   "Zoom": 2.4284
+   "X": 0.48,
+   "Y": 0.18,
+   "Zoom": 2.9412
   },
-  "hash": "7be2a8f27310a5a5a9ab",
+  "hash": "0a23cc7a72f687a4594f",
   "owner": "hag00"
  },
  "hag-01": {
   "framing": {
-   "X": 0.4579,
-   "Y": 0.2023,
-   "Zoom": 2.536
+   "X": 0.435,
+   "Y": 0.2,
+   "Zoom": 2.9412
   },
-  "hash": "9ba674abedcf3f52b57c",
+  "hash": "996c79d33855fdf05ba3",
   "owner": "hag01"
  },
  "hag-02": {
   "framing": {
-   "X": 0.5416,
-   "Y": 0.2049,
-   "Zoom": 2.4406
+   "X": 0.605,
+   "Y": 0.18,
+   "Zoom": 2.9412
   },
-  "hash": "a036ef6768041ab8fb66",
+  "hash": "21c26eac712c8edde9ba",
   "owner": "hag02"
  },
  "hag-03": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.54,
+   "Y": 0.175,
+   "Zoom": 2.9412
   },
-  "hash": "6fd1e4f182a408ffe0cb",
+  "hash": "02f1ef4096f6d6d946fb",
   "owner": "hag03"
  },
  "harbinger-female-00": {
   "framing": {
-   "X": 0.6336,
-   "Y": 0.2102,
-   "Zoom": 2.3786
+   "X": 0.53,
+   "Y": 0.18,
+   "Zoom": 3.125
   },
-  "hash": "efe27de7ea36064f34a1",
+  "hash": "a3c1d12edbfa76ddddf1",
   "owner": "harbinger"
  },
  "harbinger-male-00": {
   "framing": {
-   "X": 0.6336,
-   "Y": 0.2102,
-   "Zoom": 2.3786
+   "X": 0.5,
+   "Y": 0.145,
+   "Zoom": 3.125
   },
-  "hash": "fe9df378a8b4adb5d3b3",
+  "hash": "4d19fa2282396bc46fe1",
   "owner": "harbinger (male)"
  },
  "harpy-raider-00": {
   "framing": {
-   "X": 0.4023,
-   "Y": 0.1045,
-   "Zoom": 2.7156
+   "X": 0.4,
+   "Y": 0.15,
+   "Zoom": 3.3333
   },
-  "hash": "c06fc78363895e589470",
+  "hash": "a1c41b7e106ced5b8d1a",
   "owner": "harpy01"
  },
  "harpy-shrieker-00": {
   "framing": {
-   "X": 0.5068,
-   "Y": 0.1076,
-   "Zoom": 2.7801
+   "X": 0.535,
+   "Y": 0.14,
+   "Zoom": 3.3333
   },
-  "hash": "9253af040e4049ff8cf5",
+  "hash": "4b840e196c35dd71d4e4",
   "owner": "harpy02"
  },
  "harpy-spotter-00": {
   "framing": {
-   "X": 0.4355,
-   "Y": 0.128,
-   "Zoom": 2.56
+   "X": 0.53,
+   "Y": 0.155,
+   "Zoom": 3.3333
   },
-  "hash": "0ce9a70dedcc7a3405d8",
+  "hash": "fa67fe290f909e674b77",
   "owner": "harpy03"
  },
  "hedgehog-01": {
   "framing": {
-   "X": 0.68,
-   "Y": 0.56,
-   "Zoom": 1.786
+   "X": 0.67,
+   "Y": 0.52,
+   "Zoom": 1.7857
   },
-  "hash": "791e956e8b2917b0101a",
+  "hash": "84bf4292903742f6a799",
   "owner": "hedgehog01"
  },
  "hedgehog-02": {
   "framing": {
    "X": 0.32,
-   "Y": 0.48,
-   "Zoom": 1.786
+   "Y": 0.46,
+   "Zoom": 1.7241
   },
-  "hash": "bc96539358eff459eb0b",
+  "hash": "0920c54a54360f722ffb",
   "owner": "hedgehog02"
  },
  "hedgehog-03": {
   "framing": {
-   "X": 0.3,
+   "X": 0.28,
    "Y": 0.6,
-   "Zoom": 1.852
+   "Zoom": 1.8519
   },
-  "hash": "d4a944cdaeaa4ce71566",
+  "hash": "cdc56180b7fe01b7f70f",
   "owner": "hedgehog03"
  },
  "hedgehog-05": {
   "framing": {
-   "X": 0.74,
-   "Y": 0.48,
-   "Zoom": 2.0
+   "X": 0.72,
+   "Y": 0.47,
+   "Zoom": 2.1739
   },
-  "hash": "5b91d33eb4f45fa92741",
+  "hash": "3f527027646c8dbf3fcf",
   "owner": "hedgehog05"
  },
  "hellspawn-drinker-00": {
   "framing": {
-   "X": 0.3,
-   "Y": 0.15,
-   "Zoom": 3.4
+   "X": 0.37,
+   "Y": 0.155,
+   "Zoom": 3.125
   },
-  "hash": "8e4ef8ab3df7d573c0a8",
+  "hash": "00306d3e96bc72465c63",
   "owner": "hellspawn02"
  },
  "hellspawn-emberheart-00": {
   "framing": {
-   "X": 0.33,
-   "Y": 0.16,
-   "Zoom": 3.4
+   "X": 0.37,
+   "Y": 0.15,
+   "Zoom": 3.125
   },
-  "hash": "5c35f5a40a43afff19dc",
+  "hash": "8d40a43181080bc0f271",
   "owner": "hellspawn03"
  },
  "hellspawn-ravager-00": {
   "framing": {
-   "X": 0.33,
-   "Y": 0.14,
-   "Zoom": 3.6
+   "X": 0.36,
+   "Y": 0.15,
+   "Zoom": 3.2258
   },
-  "hash": "a39e7a9398bfce56657b",
+  "hash": "8beb8f0ac9200861ccc0",
   "owner": "hellspawn01"
  },
  "hellspawn-scaleback-00": {
   "framing": {
-   "X": 0.34,
-   "Y": 0.16,
-   "Zoom": 3.4
+   "X": 0.37,
+   "Y": 0.15,
+   "Zoom": 3.2258
   },
-  "hash": "7b5c2eb085ec463eff09",
+  "hash": "ceee5482c0ab20125279",
   "owner": "hellspawn04"
  },
  "herald-female-00": {
   "framing": {
-   "X": 0.4883,
-   "Y": 0.1592,
-   "Zoom": 2.844
+   "X": 0.5,
+   "Y": 0.165,
+   "Zoom": 3.3333
   },
-  "hash": "5d859a2f4c1942091c73",
+  "hash": "11d3f248f29973eea86e",
   "owner": "herald"
  },
  "herald-male-00": {
   "framing": {
-   "X": 0.4883,
-   "Y": 0.1592,
-   "Zoom": 2.844
+   "X": 0.475,
+   "Y": 0.155,
+   "Zoom": 3.3333
   },
-  "hash": "ba2c5cca488cefa5409a",
+  "hash": "6f8209281bcae1e83392",
   "owner": "herald (male)"
  },
  "herd-boss-00": {
   "framing": {
-   "X": 0.4659,
-   "Y": 0.1049,
-   "Zoom": 2.6286
+   "X": 0.505,
+   "Y": 0.12,
+   "Zoom": 3.5714
   },
-  "hash": "dc16a0d7dbd5e6f3b690",
+  "hash": "02fd91b51265bd8139ce",
   "owner": "minotaur01"
  },
  "herd-bouncer-00": {
   "framing": {
-   "X": 0.4808,
-   "Y": 0.1041,
-   "Zoom": 3.1741
+   "X": 0.51,
+   "Y": 0.13,
+   "Zoom": 3.5714
   },
-  "hash": "cc973218e464c90d4ac8",
+  "hash": "b8d1815ac8b725783d19",
   "owner": "minotaur02"
  },
  "herd-breaker-00": {
   "framing": {
-   "X": 0.4752,
-   "Y": 0.0988,
-   "Zoom": 3.0989
+   "X": 0.465,
+   "Y": 0.125,
+   "Zoom": 3.7037
   },
-  "hash": "1d64a4e2d4f144980741",
+  "hash": "41439c253d0d2cbaff61",
   "owner": "minotaur04"
  },
  "herd-gorer-00": {
   "framing": {
-   "X": 0.4746,
-   "Y": 0.0997,
-   "Zoom": 2.6947
+   "X": 0.475,
+   "Y": 0.12,
+   "Zoom": 3.4483
   },
-  "hash": "8315d5f961ca3bd61685",
+  "hash": "0b6b73229487e84edb8c",
   "owner": "minotaur03"
  },
  "hex-sniper-female-00": {
   "framing": {
-   "X": 0.5027,
-   "Y": 0.3152,
-   "Zoom": 3.8854
+   "X": 0.485,
+   "Y": 0.305,
+   "Zoom": 3.7037
   },
-  "hash": "0673b86d1ee95d2c3e05",
+  "hash": "1482c8c65ef46336a8b9",
   "owner": "hexsniper"
  },
  "hex-stalker-00": {
   "framing": {
-   "X": 0.5331,
-   "Y": 0.3183,
-   "Zoom": 3.8248
+   "X": 0.57,
+   "Y": 0.31,
+   "Zoom": 3.7037
   },
-  "hash": "ba1f61ecc864e402928e",
+  "hash": "eba3b8b6eb12ac405983",
   "owner": "hexstalker"
  },
  "hex-warden-00": {
   "framing": {
-   "X": 0.4695,
-   "Y": 0.3015,
-   "Zoom": 3.8278
+   "X": 0.455,
+   "Y": 0.305,
+   "Zoom": 3.7037
   },
-  "hash": "d402b54afe0e9e2de2b2",
+  "hash": "0947cfeec161ff33c63b",
   "owner": "hexwarden"
  },
  "hexer-female-00": {
   "framing": {
-   "X": 0.4698,
-   "Y": 0.2347,
-   "Zoom": 2.0711
+   "X": 0.475,
+   "Y": 0.15,
+   "Zoom": 3.125
   },
-  "hash": "2d38047bd0a2e0c4f749",
+  "hash": "6d0fcbc4b44ca56897fd",
   "owner": "blackwitch"
  },
  "hexer-male-00": {
   "framing": {
-   "X": 0.4698,
-   "Y": 0.2347,
-   "Zoom": 2.0711
+   "X": 0.48,
+   "Y": 0.135,
+   "Zoom": 3.125
   },
-  "hash": "5d116aeba8699f0722cc",
+  "hash": "6c69b5907269918ce1f6",
   "owner": "blackwitch (male)"
  },
  "ice-mauler-00": {
   "framing": {
-   "X": 0.38,
-   "Y": 0.62,
-   "Zoom": 3
+   "X": 0.4,
+   "Y": 0.55,
+   "Zoom": 2.2727
   },
-  "hash": "95be4d031646c49d100f",
+  "hash": "dcc306ef99f6c859eeab",
   "owner": "icemauler"
  },
  "infernalist-bloodbinder-00": {
   "framing": {
-   "X": 0.27,
-   "Y": 0.22,
-   "Zoom": 3.2
+   "X": 0.25,
+   "Y": 0.23,
+   "Zoom": 3.5714
   },
-  "hash": "a1d877fc88276950d0d4",
+  "hash": "b8d6fc29f85bb55bb1bc",
   "owner": "infernalist03"
  },
  "infernalist-executioner-00": {
   "framing": {
-   "X": 0.23,
-   "Y": 0.25,
-   "Zoom": 3.2
+   "X": 0.25,
+   "Y": 0.24,
+   "Zoom": 3.5714
   },
-  "hash": "d80104747fc330c60673",
+  "hash": "3b55301272f1d092ced2",
   "owner": "infernalist04"
  },
  "infernalist-pyromancer-00": {
   "framing": {
-   "X": 0.25,
-   "Y": 0.23,
-   "Zoom": 3.2
+   "X": 0.24,
+   "Y": 0.24,
+   "Zoom": 3.5714
   },
-  "hash": "1e8714fdb7873ca63157",
+  "hash": "91a7d7c56357307d715d",
   "owner": "infernalist02"
  },
  "infernalist-zealot-00": {
   "framing": {
-   "X": 0.25,
-   "Y": 0.22,
-   "Zoom": 3.2
+   "X": 0.24,
+   "Y": 0.25,
+   "Zoom": 3.5714
   },
-  "hash": "b7ee0a2352625edfc2a5",
+  "hash": "43b6fde1ff705ebae89f",
   "owner": "infernalist01"
  },
  "jade-knight-female-00": {
   "framing": {
-   "X": 0.4865,
-   "Y": 0.2029,
-   "Zoom": 2.4499
+   "X": 0.5,
+   "Y": 0.115,
+   "Zoom": 3.5714
   },
-  "hash": "d504c9515b349999eef4",
+  "hash": "1e76082d72a4a7c49c01",
   "owner": "jadeknight"
  },
  "jade-knight-male-00": {
   "framing": {
-   "X": 0.4865,
-   "Y": 0.2029,
-   "Zoom": 2.4499
+   "X": 0.525,
+   "Y": 0.105,
+   "Zoom": 3.5714
   },
-  "hash": "e97761a6c906655823ec",
+  "hash": "c21d8db311a6ff418acf",
   "owner": "jadeknight (male)"
  },
  "knight-female-00": {
   "framing": {
-   "X": 0.6265,
-   "Y": 0.2197,
-   "Zoom": 2.5745
+   "X": 0.595,
+   "Y": 0.165,
+   "Zoom": 3.5714
   },
-  "hash": "930149fe4f22f2d2054e",
+  "hash": "481088d8c8632700d564",
   "owner": "knight"
  },
  "knight-male-00": {
   "framing": {
-   "X": 0.6265,
-   "Y": 0.2197,
-   "Zoom": 2.5745
+   "X": 0.6,
+   "Y": 0.145,
+   "Zoom": 3.4483
   },
-  "hash": "6a6505085e5c45a46a47",
+  "hash": "f4ed9597206d2cc6aeeb",
   "owner": "knight (male)"
  },
  "lancer-female-00": {
   "framing": {
-   "X": 0.6709,
-   "Y": 0.2182,
-   "Zoom": 2.7513
+   "X": 0.61,
+   "Y": 0.225,
+   "Zoom": 3.5714
   },
-  "hash": "0dee13925f0d9c67cd2b",
+  "hash": "9856b24be745acaae434",
   "owner": "lancer"
  },
  "lich-00": {
   "framing": {
    "X": 0.5,
-   "Y": 0.1601,
-   "Zoom": 2.5026
+   "Y": 0.14,
+   "Zoom": 2.9412
   },
-  "hash": "7672227d3a64199d30f6",
+  "hash": "a943986354db96bef3bf",
   "owner": "lich"
  },
  "lightweaver-female-00": {
   "framing": {
-   "X": 0.4633,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.49,
+   "Y": 0.18,
+   "Zoom": 2.7778
   },
-  "hash": "132a1e7552148438f67a",
+  "hash": "10452fa8c06b36bfceb7",
   "owner": "whitewitch"
  },
  "lightweaver-male-00": {
   "framing": {
-   "X": 0.4633,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.51,
+   "Y": 0.175,
+   "Zoom": 2.7778
   },
-  "hash": "364be26640e09e74ace5",
+  "hash": "bb3ed0b7dba324174db9",
   "owner": "whitewitch (male)"
  },
  "lurker-00": {
   "framing": {
-   "X": 0.16,
+   "X": 0.18,
    "Y": 0.44,
-   "Zoom": 3.2
+   "Zoom": 2.9412
   },
-  "hash": "2055b24ac2f88d1179e5",
+  "hash": "5bea2a8d3b4742f445ed",
   "owner": "lurker00"
  },
  "lurker-01": {
   "framing": {
    "X": 0.16,
-   "Y": 0.3,
-   "Zoom": 3.2
+   "Y": 0.25,
+   "Zoom": 3.125
   },
-  "hash": "402037fbd9f43dc3ec25",
+  "hash": "82066a8eab8fe1a4abba",
   "owner": "lurker01"
  },
  "lurker-02": {
   "framing": {
-   "X": 0.84,
-   "Y": 0.32,
-   "Zoom": 3.2
+   "X": 0.86,
+   "Y": 0.26,
+   "Zoom": 3.125
   },
-  "hash": "a64a428f2d38a541ce2e",
+  "hash": "24425551b407b4550c61",
   "owner": "lurker02"
  },
  "machinist-female-00": {
   "framing": {
-   "X": 0.5137,
-   "Y": 0.2048,
-   "Zoom": 2.4402
+   "X": 0.5,
+   "Y": 0.125,
+   "Zoom": 3.4483
   },
-  "hash": "34f327f49f107fcabffd",
+  "hash": "ea1e06d85de480702268",
   "owner": "machinist"
  },
  "mannequin-00": {
   "framing": {
-   "X": 0.493,
-   "Y": 0.2102,
-   "Zoom": 2.3786
+   "X": 0.49,
+   "Y": 0.13,
+   "Zoom": 3.3333
   },
-  "hash": "a831d1dd7bcd6032bf61",
+  "hash": "4ffcb0b5764c9e23a60f",
   "owner": "mannequin"
  },
  "marsh-shambler-00": {
   "framing": {
-   "X": 0.5433,
-   "Y": 0.2034,
-   "Zoom": 2.4587
+   "X": 0.41,
+   "Y": 0.24,
+   "Zoom": 2.6316
   },
-  "hash": "abfe40fffd76f45c394f",
+  "hash": "bfb7072e610648933de6",
   "owner": "marshshambler00"
  },
  "marsh-shambler-01": {
   "framing": {
-   "X": 0.5062,
-   "Y": 0.2159,
-   "Zoom": 2.4982
+   "X": 0.39,
+   "Y": 0.19,
+   "Zoom": 2.9412
   },
-  "hash": "b0c7e3822c182687a228",
+  "hash": "71312b63741bc8634603",
   "owner": "marshshambler01"
  },
  "marsh-shambler-02": {
   "framing": {
-   "X": 0.5433,
-   "Y": 0.2079,
-   "Zoom": 2.4096
+   "X": 0.43,
+   "Y": 0.23,
+   "Zoom": 2.9412
   },
-  "hash": "052eb9cb152c1d04e50b",
+  "hash": "8f5e57adc8cd2b0e1078",
   "owner": "marshshambler03"
  },
  "martial-artist-female-00": {
   "framing": {
-   "X": 0.525,
-   "Y": 0.2068,
-   "Zoom": 2.3812
+   "X": 0.52,
+   "Y": 0.14,
+   "Zoom": 3.4483
   },
-  "hash": "ee31be5c7adfd8d26e83",
+  "hash": "72722d1b213408b9345f",
   "owner": "martialartist"
  },
  "martial-artist-male-00": {
   "framing": {
    "X": 0.525,
-   "Y": 0.2068,
-   "Zoom": 2.3812
+   "Y": 0.12,
+   "Zoom": 3.4483
   },
-  "hash": "83a6a7f6ee3f3922764b",
+  "hash": "407dca2dd4ef3863c591",
   "owner": "martialartist (male)"
  },
  "mecha-armor-00": {
   "framing": {
-   "X": 0.37,
-   "Y": 0.15,
-   "Zoom": 3.2
+   "X": 0.43,
+   "Y": 0.165,
+   "Zoom": 3.5714
   },
-  "hash": "49b0c7a12693ef0f9f06",
+  "hash": "bc6a1e182479b8063e35",
   "owner": "mechaarmor00"
  },
  "mecha-armor-01": {
   "framing": {
-   "X": 0.39,
-   "Y": 0.17,
-   "Zoom": 3.2
+   "X": 0.425,
+   "Y": 0.175,
+   "Zoom": 3.4483
   },
-  "hash": "96b04826078fbde1a833",
+  "hash": "e27e115a63380ab4f737",
   "owner": "mechaarmor01"
  },
  "mecha-armor-02": {
   "framing": {
-   "X": 0.38,
-   "Y": 0.16,
-   "Zoom": 3.2
+   "X": 0.42,
+   "Y": 0.165,
+   "Zoom": 3.5714
   },
-  "hash": "e530b8cc0bc40830d165",
+  "hash": "55f0f9ed9bd89c946b43",
   "owner": "mechaarmor02"
  },
  "mecha-armor-03": {
   "framing": {
-   "X": 0.37,
-   "Y": 0.15,
-   "Zoom": 3.2
+   "X": 0.43,
+   "Y": 0.165,
+   "Zoom": 3.5714
   },
-  "hash": "535d85ce9957addeaf63",
+  "hash": "739ae65edb6fd95fbbd6",
   "owner": "ward_engine"
  },
  "mocking-echo-00": {
   "framing": {
-   "X": 0.493,
-   "Y": 0.2102,
-   "Zoom": 2.3786
+   "X": 0.49,
+   "Y": 0.13,
+   "Zoom": 3.3333
   },
-  "hash": "a831d1dd7bcd6032bf61",
+  "hash": "4ffcb0b5764c9e23a60f",
   "owner": "mockingecho"
  },
  "monk-female-00": {
   "framing": {
-   "X": 0.5076,
-   "Y": 0.2091,
-   "Zoom": 2.3906
+   "X": 0.505,
+   "Y": 0.165,
+   "Zoom": 2.7778
   },
-  "hash": "15e9259df9bccd2b9e69",
+  "hash": "b4e0df95a5cad40ae598",
   "owner": "monk"
  },
  "monk-male-00": {
   "framing": {
-   "X": 0.5076,
-   "Y": 0.2091,
-   "Zoom": 2.3906
+   "X": 0.475,
+   "Y": 0.205,
+   "Zoom": 2.9412
   },
-  "hash": "6b131937228fbe5011f8",
+  "hash": "3301d39242fad3c2a8a9",
   "owner": "monk (male)"
  },
  "monster-tamer-male-00": {
   "framing": {
-   "X": 0.5016,
-   "Y": 0.2056,
-   "Zoom": 2.5115
+   "X": 0.47,
+   "Y": 0.125,
+   "Zoom": 3.3333
   },
-  "hash": "75eb14d4f59c0b5a515b",
+  "hash": "0d547a7a38eb5a851e79",
   "owner": "wildchild (male)"
  },
  "mountain-troll-00": {
   "framing": {
-   "X": 0.4874,
-   "Y": 0.2056,
-   "Zoom": 2.4401
+   "X": 0.56,
+   "Y": 0.21,
+   "Zoom": 2.6316
   },
-  "hash": "107b7eb77971fe0e4b91",
+  "hash": "0dd00f9515a1683c0858",
   "owner": "mountaintroll"
  },
  "myrmidon-female-00": {
   "framing": {
-   "X": 0.474,
-   "Y": 0.2077,
-   "Zoom": 2.4031
+   "X": 0.485,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "caa957c5eee755fa852f",
+  "hash": "4fa79962213e27801207",
   "owner": "myrmidon"
  },
  "myrmidon-male-00": {
   "framing": {
-   "X": 0.474,
-   "Y": 0.2077,
-   "Zoom": 2.4031
+   "X": 0.565,
+   "Y": 0.115,
+   "Zoom": 3.5714
   },
-  "hash": "0cbdc5494402c3f95a47",
+  "hash": "2dbf1e3e20a90a0b0d56",
   "owner": "myrmidon (male)"
  },
  "naga-00": {
   "framing": {
-   "X": 0.5328,
-   "Y": 0.4906,
-   "Zoom": 1.03
+   "X": 0.38,
+   "Y": 0.24,
+   "Zoom": 2.1739
   },
-  "hash": "39d797a7ea84a21100eb",
+  "hash": "241ff9777dc2fe60f6ec",
   "owner": "naga00"
  },
  "night-hunter-00": {
   "framing": {
-   "X": 0.5197,
-   "Y": 0.2011,
-   "Zoom": 2.4854
+   "X": 0.46,
+   "Y": 0.27,
+   "Zoom": 2.381
   },
-  "hash": "1b7440d11a35b844ef3a",
+  "hash": "9dac566718afcfad83e4",
   "owner": "nighthunter"
  },
  "odachi-female-00": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.51,
+   "Y": 0.14,
+   "Zoom": 3.4483
   },
-  "hash": "de53c2674b23f1f6ac1d",
+  "hash": "639c708587ce37dd0963",
   "owner": "odachi"
  },
  "odachi-male-00": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.5,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "7f8a37e94a27aae6a6e9",
+  "hash": "36cd68abec0e72c01827",
   "owner": "odachi (male)"
  },
  "oni-00": {
   "framing": {
-   "X": 0.5028,
-   "Y": 0.2023,
-   "Zoom": 2.4701
+   "X": 0.5,
+   "Y": 0.2,
+   "Zoom": 2.6316
   },
-  "hash": "f171aec55b51eeb9e26d",
+  "hash": "758c9b24f5ebbfb5c907",
   "owner": "oni00"
  },
  "oni-01": {
   "framing": {
-   "X": 0.5141,
-   "Y": 0.2082,
-   "Zoom": 2.3959
+   "X": 0.46,
+   "Y": 0.15,
+   "Zoom": 2.9412
   },
-  "hash": "8bee65514ad9cea1d8be",
+  "hash": "cd120a0c9612ed4b1f62",
   "owner": "oni01"
  },
  "oni-02": {
   "framing": {
-   "X": 0.5046,
-   "Y": 0.1986,
-   "Zoom": 2.5233
+   "X": 0.51,
+   "Y": 0.205,
+   "Zoom": 2.5
   },
-  "hash": "6d78cf60f31006f74cfc",
+  "hash": "0bbe78ef8cb6760730de",
   "owner": "oni02"
  },
  "operative-female-00": {
   "framing": {
-   "X": 0.4958,
-   "Y": 0.1818,
-   "Zoom": 2.7396
+   "X": 0.49,
+   "Y": 0.135,
+   "Zoom": 3.5714
   },
-  "hash": "9896fcc532d21df4f744",
+  "hash": "b4ba5e54dd8277c20124",
   "owner": "operative"
  },
  "operative-male-00": {
   "framing": {
-   "X": 0.4958,
-   "Y": 0.1818,
-   "Zoom": 2.7396
+   "X": 0.49,
+   "Y": 0.115,
+   "Zoom": 3.5714
   },
-  "hash": "19b4e032222a6f1ef765",
+  "hash": "27861923ca1320f2eb81",
   "owner": "operative (male)"
  },
  "paladin-female-00": {
   "framing": {
-   "X": 0.4731,
-   "Y": 0.2087,
-   "Zoom": 2.4034
+   "X": 0.505,
+   "Y": 0.145,
+   "Zoom": 3.3333
   },
-  "hash": "f6c859b68670aa8c6857",
+  "hash": "6a15af43352ef7f2dd9f",
   "owner": "paladin"
  },
  "paladin-male-00": {
   "framing": {
-   "X": 0.4731,
-   "Y": 0.2087,
-   "Zoom": 2.4034
+   "X": 0.475,
+   "Y": 0.13,
+   "Zoom": 3.3333
   },
-  "hash": "375182863f449144c19f",
+  "hash": "e34f9e14b06a9109f723",
   "owner": "paladin (male)"
  },
  "panda-keeper-female-00": {
   "framing": {
-   "X": 0.5024,
-   "Y": 0.2039,
-   "Zoom": 2.4519
+   "X": 0.51,
+   "Y": 0.2,
+   "Zoom": 2.9412
   },
-  "hash": "e4222a463189df3e1e47",
+  "hash": "5be433740c8f1a91ce29",
   "owner": "pandagirl"
  },
  "panda-keeper-male-00": {
   "framing": {
-   "X": 0.5024,
-   "Y": 0.2039,
-   "Zoom": 2.4519
+   "X": 0.5,
+   "Y": 0.225,
+   "Zoom": 3.125
   },
-  "hash": "27594bd7a55d4a377472",
+  "hash": "f272b59d5d6c692d3f55",
   "owner": "pandagirl (male)"
  },
  "phantom-00": {
   "framing": {
-   "X": 0.5361,
-   "Y": 0.2095,
-   "Zoom": 2.3848
+   "X": 0.49,
+   "Y": 0.11,
+   "Zoom": 3.4483
   },
-  "hash": "f474a40e9865f923d2a8",
+  "hash": "e735e47f4c2919c6e36c",
   "owner": "phantom"
  },
  "pheasant-00": {
   "framing": {
-   "X": 0.67,
-   "Y": 0.2,
-   "Zoom": 2.5
+   "X": 0.65,
+   "Y": 0.16,
+   "Zoom": 2.7778
   },
-  "hash": "23e9b51ce5c7e0369b6e",
+  "hash": "dde39fe6769d3ec46cb0",
   "owner": "pheasant00"
  },
  "pheasant-01": {
   "framing": {
    "X": 0.36,
-   "Y": 0.26,
-   "Zoom": 2.174
+   "Y": 0.22,
+   "Zoom": 2.7778
   },
-  "hash": "27200f1a2cd856158214",
+  "hash": "530dbc68956ee298672b",
   "owner": "pheasant01"
  },
  "pheasant-04": {
   "framing": {
-   "X": 0.41,
-   "Y": 0.27,
-   "Zoom": 2.273
+   "X": 0.39,
+   "Y": 0.22,
+   "Zoom": 2.9412
   },
-  "hash": "7cde4035cc60a9a83d38",
+  "hash": "3aff7ed07bb0f2db9521",
   "owner": "pheasant04"
  },
  "pheasant-07": {
   "framing": {
-   "X": 0.75,
-   "Y": 0.2,
-   "Zoom": 2.5
+   "X": 0.755,
+   "Y": 0.15,
+   "Zoom": 3.125
   },
-  "hash": "f60a947900e7096ad3bc",
+  "hash": "f3a04d3443f666efbd01",
   "owner": "pheasant07"
  },
  "prize-fighter-female-00": {
   "framing": {
-   "X": 0.5107,
-   "Y": 0.2095,
-   "Zoom": 2.3834
+   "X": 0.5,
+   "Y": 0.17,
+   "Zoom": 2.6316
   },
-  "hash": "c755b91bf71d96ed7f75",
+  "hash": "18b458c81c1ca74de9c6",
   "owner": "prizefighter"
  },
  "prize-fighter-male-00": {
   "framing": {
-   "X": 0.5107,
-   "Y": 0.2095,
-   "Zoom": 2.3834
+   "X": 0.5,
+   "Y": 0.165,
+   "Zoom": 2.6316
   },
-  "hash": "1b6f7fa07efc17cd2b1d",
+  "hash": "dc498f943e66bb3e8166",
   "owner": "prizefighter (male)"
  },
  "pugilist-female-00": {
   "framing": {
-   "X": 0.5048,
-   "Y": 0.2056,
-   "Zoom": 2.4355
+   "X": 0.51,
+   "Y": 0.135,
+   "Zoom": 3.3333
   },
-  "hash": "bfacbae97f44346bfdcf",
+  "hash": "289ce18151c07818c81c",
   "owner": "pugilist"
  },
  "pugilist-male-00": {
   "framing": {
-   "X": 0.5048,
-   "Y": 0.2056,
-   "Zoom": 2.4355
+   "X": 0.49,
+   "Y": 0.13,
+   "Zoom": 3.3333
   },
-  "hash": "aab18cf3e205a0144bd5",
+  "hash": "c469ccbc9cb32ca9d22f",
   "owner": "pugilist (male)"
  },
  "purple-prototype-00": {
   "framing": {
-   "X": 0.31,
-   "Y": 0.18,
-   "Zoom": 3
+   "X": 0.36,
+   "Y": 0.15,
+   "Zoom": 3.3333
   },
-  "hash": "acc8b5377da7f80ef876",
+  "hash": "d0c7720ee075efaa170d",
   "owner": "purpleprototype00"
  },
  "purple-prototype-01": {
   "framing": {
-   "X": 0.3,
-   "Y": 0.18,
-   "Zoom": 3
+   "X": 0.35,
+   "Y": 0.155,
+   "Zoom": 3.3333
   },
-  "hash": "720b74b9a980fa569917",
+  "hash": "0664800e87b8b48af685",
   "owner": "purpleprototype01"
  },
  "purple-prototype-02": {
   "framing": {
-   "X": 0.33,
-   "Y": 0.17,
-   "Zoom": 3
+   "X": 0.35,
+   "Y": 0.145,
+   "Zoom": 3.3333
   },
-  "hash": "a001c096f3014ca9d557",
+  "hash": "b31581e56d6c9c34e251",
   "owner": "purpleprototype02"
  },
  "purple-prototype-03": {
   "framing": {
-   "X": 0.42,
-   "Y": 0.27,
-   "Zoom": 2.6
+   "X": 0.6,
+   "Y": 0.16,
+   "Zoom": 2.7778
   },
-  "hash": "bb1a5a08be537d8af39f",
+  "hash": "367517e1d5b2ad241104",
   "owner": "purpleprototype03"
  },
  "purple-prototype-04": {
   "framing": {
-   "X": 0.41,
-   "Y": 0.17,
-   "Zoom": 3
+   "X": 0.43,
+   "Y": 0.14,
+   "Zoom": 3.3333
   },
-  "hash": "e0e3ab559c6b01f61214",
+  "hash": "3cbc0fd3eb3d1bbdef77",
   "owner": "purpleprototype04"
  },
  "rabbit-00": {
   "framing": {
-   "X": 0.53,
-   "Y": 0.25,
-   "Zoom": 2.0
+   "X": 0.5,
+   "Y": 0.22,
+   "Zoom": 2.1739
   },
-  "hash": "95bed3866cefbdfbd0c8",
+  "hash": "deabfb902bff9365dbf5",
   "owner": "rabbit00"
  },
  "rabbit-01": {
   "framing": {
-   "X": 0.54,
-   "Y": 0.24,
-   "Zoom": 2.174
+   "X": 0.53,
+   "Y": 0.25,
+   "Zoom": 2.1739
   },
-  "hash": "89dabf6909bd68f410f6",
+  "hash": "0cce280ff07b61d14f3a",
   "owner": "rabbit01"
  },
  "rabbit-03": {
   "framing": {
-   "X": 0.47,
-   "Y": 0.26,
-   "Zoom": 1.852
+   "X": 0.48,
+   "Y": 0.25,
+   "Zoom": 2
   },
-  "hash": "e75e1a7bf0c7a2c12387",
+  "hash": "2c885aaf0fd441ccf5df",
   "owner": "rabbit03"
  },
  "rabbit-06": {
   "framing": {
    "X": 0.38,
-   "Y": 0.24,
-   "Zoom": 2.174
+   "Y": 0.26,
+   "Zoom": 2.2727
   },
-  "hash": "c88db89767c076696151",
+  "hash": "a4e220b1dcdfee5c1bc3",
   "owner": "rabbit06"
  },
  "raider-00": {
   "framing": {
-   "X": 0.5534,
-   "Y": 0.2037,
-   "Zoom": 2.468
+   "X": 0.58,
+   "Y": 0.21,
+   "Zoom": 2.381
   },
-  "hash": "090f46fc4cf53bcf9d03",
+  "hash": "2f7702dd548210c35c8b",
   "owner": "raider"
  },
  "raider-male-00": {
   "framing": {
-   "X": 0.5534,
-   "Y": 0.2037,
-   "Zoom": 2.468
+   "X": 0.49,
+   "Y": 0.15,
+   "Zoom": 3.125
   },
-  "hash": "f13ff2e9beeb8b005bb5",
+  "hash": "156b6a4510ae83625781",
   "owner": "raider (male)"
  },
  "reaper-00": {
   "framing": {
-   "X": 0.4372,
-   "Y": 0.2043,
-   "Zoom": 2.444
+   "X": 0.5,
+   "Y": 0.21,
+   "Zoom": 3.5714
   },
-  "hash": "7384581c1e8201167d3b",
+  "hash": "187b1facf7408d0c7e39",
   "owner": "reaper"
  },
  "red-mage-female-00": {
   "framing": {
-   "X": 0.4928,
-   "Y": 0.2022,
-   "Zoom": 2.3831
+   "X": 0.53,
+   "Y": 0.12,
+   "Zoom": 3.5714
   },
-  "hash": "599d4205b39cf452773c",
+  "hash": "33bc5ef933cbbabccc0e",
   "owner": "redmage"
  },
  "red-ninja-female-00": {
   "framing": {
-   "X": 0.5173,
-   "Y": 0.2021,
-   "Zoom": 2.4789
+   "X": 0.51,
+   "Y": 0.14,
+   "Zoom": 3.5714
   },
-  "hash": "1952c15e92e95cdd9c06",
+  "hash": "27771db2615e728ba947",
   "owner": "redninja"
  },
  "red-ninja-male-00": {
   "framing": {
-   "X": 0.5173,
-   "Y": 0.2021,
-   "Zoom": 2.4789
+   "X": 0.515,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "345c705334cb5654706d",
+  "hash": "a41c0596b5095aad616d",
   "owner": "redninja (male)"
  },
  "ripper-female-00": {
   "framing": {
-   "X": 0.396,
-   "Y": 0.2024,
-   "Zoom": 2.4757
+   "X": 0.43,
+   "Y": 0.145,
+   "Zoom": 3.4483
   },
-  "hash": "2e5a1120f3eb12f5d507",
+  "hash": "6ed1c52612e3c4e07060",
   "owner": "ripper"
  },
  "ripper-male-00": {
   "framing": {
-   "X": 0.396,
-   "Y": 0.2024,
-   "Zoom": 2.4757
+   "X": 0.385,
+   "Y": 0.13,
+   "Zoom": 3.3333
   },
-  "hash": "32f02802afb80fc0d164",
+  "hash": "8131e3edb0218880b40a",
   "owner": "ripper (male)"
  },
  "ritualist-female-00": {
   "framing": {
-   "X": 0.4771,
-   "Y": 0.2051,
-   "Zoom": 2.4363
+   "X": 0.45,
+   "Y": 0.15,
+   "Zoom": 2.9412
   },
-  "hash": "fad96e384de893d7a67b",
+  "hash": "7eb01306f3f16947be8a",
   "owner": "ritualist"
  },
  "ronin-female-00": {
   "framing": {
-   "X": 0.5058,
-   "Y": 0.2096,
-   "Zoom": 2.457
+   "X": 0.51,
+   "Y": 0.15,
+   "Zoom": 3.5714
   },
-  "hash": "46809d1e0d7542fb1642",
+  "hash": "07ccb13744e8ce8c300c",
   "owner": "ronin"
  },
  "ronin-male-00": {
   "framing": {
-   "X": 0.5058,
-   "Y": 0.2096,
-   "Zoom": 2.457
+   "X": 0.46,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "c0be13d00ac1e1ec6da4",
+  "hash": "63d1349de88b4a582795",
   "owner": "ronin (male)"
  },
  "sage-female-00": {
   "framing": {
-   "X": 0.4978,
-   "Y": 0.2099,
-   "Zoom": 2.3729
+   "X": 0.515,
+   "Y": 0.15,
+   "Zoom": 3.5714
   },
-  "hash": "0438699178b1762b6380",
+  "hash": "4736083a1f4a8bacdc65",
   "owner": "sage"
  },
  "sage-male-00": {
   "framing": {
-   "X": 0.4978,
-   "Y": 0.2099,
-   "Zoom": 2.3729
+   "X": 0.505,
+   "Y": 0.12,
+   "Zoom": 3.5714
   },
-  "hash": "a5d980994c95085e63fb",
+  "hash": "3fab19d8e6baca0b461f",
   "owner": "sage (male)"
  },
  "sand-maw-00": {
   "framing": {
-   "X": 0.4994,
-   "Y": 0.5017,
-   "Zoom": 0.9649
+   "X": 0.6,
+   "Y": 0.3,
+   "Zoom": 1.7241
   },
-  "hash": "ebcdfb005740b0309f46",
+  "hash": "211f5ff2c3dda3f977c9",
   "owner": "sandmaw"
  },
  "scorpion-00": {
   "framing": {
-   "X": 0.5401,
-   "Y": 0.1397,
-   "Zoom": 3.5785
+   "X": 0.5,
+   "Y": 0.23,
+   "Zoom": 2
   },
-  "hash": "3a9f5132365820cae0b8",
+  "hash": "dc072063de2de5adb4d1",
   "owner": "scorpion"
  },
  "sellsword-female-00": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2021,
-   "Zoom": 2.4793
+   "X": 0.49,
+   "Y": 0.16,
+   "Zoom": 2.7778
   },
-  "hash": "a4f6e98c75dd5892d59d",
+  "hash": "53f34bdbc54a7ad1c244",
   "owner": "sellsword"
  },
  "sellsword-male-00": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2021,
-   "Zoom": 2.4793
+   "X": 0.485,
+   "Y": 0.15,
+   "Zoom": 2.7778
   },
-  "hash": "3b85c9e5e4646d7147e2",
+  "hash": "3abca720b212e4a72490",
   "owner": "sellsword (male)"
  },
  "shieldguard-female-00": {
   "framing": {
-   "X": 0.6227,
-   "Y": 0.2102,
-   "Zoom": 2.3791
+   "X": 0.51,
+   "Y": 0.19,
+   "Zoom": 3.5714
   },
-  "hash": "a5996bc156db946582d0",
+  "hash": "e5ad0732286250e63fa6",
   "owner": "shieldmaiden"
  },
  "shieldguard-male-00": {
   "framing": {
-   "X": 0.6227,
-   "Y": 0.2102,
-   "Zoom": 2.3791
+   "X": 0.475,
+   "Y": 0.165,
+   "Zoom": 3.5714
   },
-  "hash": "8e0c512ae694825ae71a",
+  "hash": "7485bf3d9385de8238b1",
   "owner": "shieldmaiden (male)"
  },
  "skelepede-00": {
   "framing": {
-   "X": 0.4958,
-   "Y": 0.5047,
-   "Zoom": 0.9731
+   "X": 0.48,
+   "Y": 0.16,
+   "Zoom": 2.6316
   },
-  "hash": "b7cb81b6a911fc512a96",
+  "hash": "9a9a625e1c460cc93de2",
   "owner": "skelepede00"
  },
  "skelepede-01": {
   "framing": {
-   "X": 0.5138,
-   "Y": 0.5071,
-   "Zoom": 0.9896
+   "X": 0.51,
+   "Y": 0.17,
+   "Zoom": 2.6316
   },
-  "hash": "483194649486fe20edcf",
+  "hash": "c94cb680d3d303616135",
   "owner": "skelepede01"
  },
  "skelepede-02": {
   "framing": {
-   "X": 0.5037,
-   "Y": 0.5047,
-   "Zoom": 0.9929
+   "X": 0.46,
+   "Y": 0.17,
+   "Zoom": 2.6316
   },
-  "hash": "65872a00eb33e877772b",
+  "hash": "eb822deda2ac1fb16011",
   "owner": "skelepede02"
  },
  "slasher-female-00": {
   "framing": {
-   "X": 0.48,
-   "Y": 0.2057,
-   "Zoom": 2.6379
+   "X": 0.49,
+   "Y": 0.165,
+   "Zoom": 3.5714
   },
-  "hash": "3ef54930f4318ea013cc",
+  "hash": "11f39103e7113c6e06cc",
   "owner": "slasher"
  },
  "slime-00": {
@@ -2080,722 +2080,722 @@
  },
  "snowhare-00": {
   "framing": {
-   "X": 0.26,
-   "Y": 0.3,
-   "Zoom": 2.0
+   "X": 0.24,
+   "Y": 0.28,
+   "Zoom": 1.9231
   },
-  "hash": "5da1a49f785fa7a413b3",
+  "hash": "1a2ed7fc5a929d139d65",
   "owner": "snowhare00"
  },
  "snowhare-01": {
   "framing": {
-   "X": 0.66,
-   "Y": 0.21,
-   "Zoom": 2.381
+   "X": 0.62,
+   "Y": 0.19,
+   "Zoom": 2.7778
   },
-  "hash": "fca0fff88334d3014f9c",
+  "hash": "6e5d727b06e1c7551cbe",
   "owner": "snowhare01"
  },
  "snowhare-03": {
   "framing": {
-   "X": 0.66,
-   "Y": 0.26,
-   "Zoom": 2.174
+   "X": 0.67,
+   "Y": 0.27,
+   "Zoom": 2.1739
   },
-  "hash": "0bcdc7cd7c486fe7b2b7",
+  "hash": "b05573ae2b9d79ed5846",
   "owner": "snowhare03"
  },
  "snowhare-05": {
   "framing": {
-   "X": 0.75,
+   "X": 0.7,
    "Y": 0.27,
-   "Zoom": 2.083
+   "Zoom": 2.381
   },
-  "hash": "8b71dafd5a7fc907b3ce",
+  "hash": "484e801b96ba1ed3b56e",
   "owner": "snowhare05"
  },
  "soldier-00": {
   "framing": {
-   "X": 0.4727,
-   "Y": 0.2102,
-   "Zoom": 2.3791
+   "X": 0.46,
+   "Y": 0.13,
+   "Zoom": 3.4483
   },
-  "hash": "aa86be0226a71703edff",
+  "hash": "b6253cd3ec65375e6cdc",
   "owner": "soldier00"
  },
  "soldier-01": {
   "framing": {
-   "X": 0.5477,
-   "Y": 0.2102,
-   "Zoom": 2.3791
+   "X": 0.5,
+   "Y": 0.13,
+   "Zoom": 3.4483
   },
-  "hash": "3e24615c89fe9ed1f4b8",
+  "hash": "1e920f3b27f3bafea65f",
   "owner": "soldier01"
  },
  "soldier-02": {
   "framing": {
-   "X": 0.5118,
-   "Y": 0.2102,
-   "Zoom": 2.3786
+   "X": 0.48,
+   "Y": 0.13,
+   "Zoom": 3.4483
   },
-  "hash": "6fad17314d40cf9b2038",
+  "hash": "97204afe6bc765668f7e",
   "owner": "soldier02"
  },
  "soldier-03": {
   "framing": {
-   "X": 0.5024,
-   "Y": 0.2102,
-   "Zoom": 2.3791
+   "X": 0.465,
+   "Y": 0.14,
+   "Zoom": 3.4483
   },
-  "hash": "c24a14a5ecefeec32b0e",
+  "hash": "fe23aad65e4865ac9b9c",
   "owner": "soldier03"
  },
  "speedster-female-00": {
   "framing": {
-   "X": 0.5368,
-   "Y": 0.1696,
-   "Zoom": 2.5878
+   "X": 0.565,
+   "Y": 0.13,
+   "Zoom": 3.5714
   },
-  "hash": "09999c736ce7f74607a4",
+  "hash": "e7b95ab8bec6a23e9502",
   "owner": "speedster"
  },
  "speedster-male-00": {
   "framing": {
-   "X": 0.5368,
-   "Y": 0.1696,
-   "Zoom": 2.5878
+   "X": 0.49,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "8d83c67fe35216ae0996",
+  "hash": "bbc456f10641a92fd0ff",
   "owner": "speedster (male)"
  },
  "squirrel-00": {
   "framing": {
-   "X": 0.32,
+   "X": 0.34,
    "Y": 0.42,
-   "Zoom": 2.174
+   "Zoom": 2.1739
   },
-  "hash": "0cba8172aa92ee9494ad",
+  "hash": "e7c58246c22304fd36cd",
   "owner": "squirrel00"
  },
  "squirrel-01": {
   "framing": {
-   "X": 0.29,
-   "Y": 0.38,
-   "Zoom": 2.174
+   "X": 0.31,
+   "Y": 0.36,
+   "Zoom": 2.381
   },
-  "hash": "b18cd99b3c729660ef7e",
+  "hash": "2a853b620890a21129c1",
   "owner": "squirrel01"
  },
  "squirrel-02": {
   "framing": {
-   "X": 0.22,
-   "Y": 0.25,
-   "Zoom": 2.273
+   "X": 0.21,
+   "Y": 0.27,
+   "Zoom": 2.5
   },
-  "hash": "43933c6c7049d07b04a2",
+  "hash": "3517441df51edb8fe7eb",
   "owner": "squirrel02"
  },
  "squirrel-07": {
   "framing": {
-   "X": 0.73,
-   "Y": 0.4,
-   "Zoom": 2.083
+   "X": 0.74,
+   "Y": 0.38,
+   "Zoom": 2
   },
-  "hash": "23eae979f98e30ff623b",
+  "hash": "44fa704190d0d8c3ac62",
   "owner": "squirrel07"
  },
  "steppin-razor-00": {
   "framing": {
-   "X": 0.5371,
-   "Y": 0.2151,
-   "Zoom": 2.53
+   "X": 0.49,
+   "Y": 0.17,
+   "Zoom": 3.3333
   },
-  "hash": "cc287d176d7fba963d54",
+  "hash": "b9cc226f21d63991d1f3",
   "owner": "steppinrazor00"
  },
  "steppin-razor-01": {
   "framing": {
-   "X": 0.6225,
-   "Y": 0.2018,
-   "Zoom": 2.4762
+   "X": 0.535,
+   "Y": 0.16,
+   "Zoom": 3.125
   },
-  "hash": "2042a354121926f63f4d",
+  "hash": "c39bf651de8a9ea2e157",
   "owner": "steppinrazor01"
  },
  "steppin-razor-02": {
   "framing": {
-   "X": 0.391,
-   "Y": 0.2014,
-   "Zoom": 2.5018
+   "X": 0.485,
+   "Y": 0.165,
+   "Zoom": 3.125
   },
-  "hash": "ccc33be9755baba7d036",
+  "hash": "dcd4ddc0e3db10de63a4",
   "owner": "steppinrazor02"
  },
  "steppin-razor-03": {
   "framing": {
-   "X": 0.6008,
-   "Y": 0.2017,
-   "Zoom": 2.4871
+   "X": 0.5,
+   "Y": 0.16,
+   "Zoom": 3.125
   },
-  "hash": "bc1c56d81613c72b142b",
+  "hash": "8c7ee865be4cb4e33659",
   "owner": "steppinrazor04"
  },
  "steppin-razor-04": {
   "framing": {
-   "X": 0.6078,
-   "Y": 0.2021,
-   "Zoom": 2.48
+   "X": 0.54,
+   "Y": 0.16,
+   "Zoom": 3.125
   },
-  "hash": "f4e4a0bf9ebfcf5b23a5",
+  "hash": "f712374f8940d38debbf",
   "owner": "steppinrazor05"
  },
  "street-fighter-female-00": {
   "framing": {
-   "X": 0.505,
-   "Y": 0.2023,
-   "Zoom": 2.4732
+   "X": 0.5,
+   "Y": 0.12,
+   "Zoom": 3.5714
   },
-  "hash": "4f0596a33aa484bf6b53",
+  "hash": "565b8b7004a82a28f281",
   "owner": "streetfighter"
  },
  "striker-female-00": {
   "framing": {
-   "X": 0.5053,
-   "Y": 0.1943,
-   "Zoom": 2.587
+   "X": 0.495,
+   "Y": 0.145,
+   "Zoom": 3.5714
   },
-  "hash": "e1fa01a8a7999e60da24",
+  "hash": "8c56af759a16c64667b9",
   "owner": "striker"
  },
  "swamp-mistress-00": {
   "framing": {
-   "X": 0.5148,
-   "Y": 0.2058,
-   "Zoom": 2.4311
+   "X": 0.505,
+   "Y": 0.15,
+   "Zoom": 2.7778
   },
-  "hash": "76146a0d12ebf1f4ca7a",
+  "hash": "85e4f51e04527f377f94",
   "owner": "swampmistress00"
  },
  "sword-master-female-00": {
   "framing": {
-   "X": 0.5524,
-   "Y": 0.2102,
-   "Zoom": 2.3791
+   "X": 0.55,
+   "Y": 0.155,
+   "Zoom": 3.5714
   },
-  "hash": "bdd1be1006fc1a24bace",
+  "hash": "81e913a56930dc8ff2b2",
   "owner": "swordmaster"
  },
  "sword-master-male-00": {
   "framing": {
-   "X": 0.5524,
-   "Y": 0.2102,
-   "Zoom": 2.3791
+   "X": 0.62,
+   "Y": 0.115,
+   "Zoom": 3.5714
   },
-  "hash": "8a0fe0ad6d09fb8adf7f",
+  "hash": "7e9efd789dd2f0f5d05c",
   "owner": "swordmaster (male)"
  },
  "tactician-female-00": {
   "framing": {
-   "X": 0.4917,
-   "Y": 0.1162,
-   "Zoom": 2.69
+   "X": 0.52,
+   "Y": 0.125,
+   "Zoom": 3.5714
   },
-  "hash": "3ab5f060acd23e416683",
+  "hash": "a0a824cb63a50d9e2fe1",
   "owner": "tactician"
  },
  "tactician-male-00": {
   "framing": {
-   "X": 0.4917,
-   "Y": 0.1162,
-   "Zoom": 2.69
+   "X": 0.525,
+   "Y": 0.11,
+   "Zoom": 3.5714
   },
-  "hash": "af71dbd194c806c91654",
+  "hash": "e2cb17f54db8a1e954b2",
   "owner": "tactician (male)"
  },
  "tank-female-00": {
   "framing": {
-   "X": 0.5743,
-   "Y": 0.2145,
-   "Zoom": 2.5209
+   "X": 0.535,
+   "Y": 0.155,
+   "Zoom": 3.5714
   },
-  "hash": "d9d7d037f612694fed69",
+  "hash": "3b96d9bc4196a4e9014c",
   "owner": "tank"
  },
  "tank-male-00": {
   "framing": {
-   "X": 0.5743,
-   "Y": 0.2145,
-   "Zoom": 2.5209
+   "X": 0.545,
+   "Y": 0.1,
+   "Zoom": 3.5714
   },
-  "hash": "e6899de45005c73f8274",
+  "hash": "9827e24320cef1d0a1a9",
   "owner": "tank (male)"
  },
  "tech-gremlin-00": {
   "framing": {
-   "X": 0.4595,
-   "Y": 0.2278,
-   "Zoom": 2.6795
+   "X": 0.39,
+   "Y": 0.23,
+   "Zoom": 2.381
   },
-  "hash": "2908a2aa51e86868457c",
+  "hash": "f80ecd129feb0cdf7609",
   "owner": "techgremlin00"
  },
  "tech-gremlin-01": {
   "framing": {
-   "X": 0.4648,
-   "Y": 0.2368,
-   "Zoom": 2.6767
+   "X": 0.42,
+   "Y": 0.24,
+   "Zoom": 2.5
   },
-  "hash": "bf0748d6bb50e322d861",
+  "hash": "5d119997fd5d08401fb7",
   "owner": "techgremlin01"
  },
  "tech-gremlin-02": {
   "framing": {
-   "X": 0.4699,
-   "Y": 0.2254,
-   "Zoom": 2.65
+   "X": 0.41,
+   "Y": 0.25,
+   "Zoom": 2.381
   },
-  "hash": "92ecc88c2040e7c9b360",
+  "hash": "afa8e235d8b5e7080363",
   "owner": "techgremlin02"
  },
  "technician-female-00": {
   "framing": {
-   "X": 0.5151,
-   "Y": 0.1845,
-   "Zoom": 2.704
+   "X": 0.505,
+   "Y": 0.115,
+   "Zoom": 3.5714
   },
-  "hash": "2e54daab32f3a0b46f30",
+  "hash": "a3e96acdc2b75a9d917f",
   "owner": "technician"
  },
  "technician-male-00": {
   "framing": {
-   "X": 0.5151,
-   "Y": 0.1845,
-   "Zoom": 2.704
+   "X": 0.51,
+   "Y": 0.11,
+   "Zoom": 3.5714
   },
-  "hash": "cd7ffb5738b604e2541c",
+  "hash": "5311f0f48454b9c5f7c0",
   "owner": "technician (male)"
  },
  "templar-00": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.49,
+   "Y": 0.12,
+   "Zoom": 3.3333
   },
-  "hash": "d82e8b604e4c826a204b",
+  "hash": "ac85e789d076c798eb78",
   "owner": "templar00"
  },
  "templar-01": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.49,
+   "Y": 0.12,
+   "Zoom": 3.3333
   },
-  "hash": "97016326dfb1244645e7",
+  "hash": "cfb8d09c91dfd86b496a",
   "owner": "templar01"
  },
  "templar-02": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.5,
+   "Y": 0.12,
+   "Zoom": 3.3333
   },
-  "hash": "2d55d14de23a386908b2",
+  "hash": "329a1e4d49fd26b03e2e",
   "owner": "templar02"
  },
  "templar-03": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.5,
+   "Y": 0.12,
+   "Zoom": 3.3333
   },
-  "hash": "88d72ddd1be09079b36d",
+  "hash": "bd5cafb51fa36b293feb",
   "owner": "templar03"
  },
  "templar-04": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.5,
+   "Y": 0.12,
+   "Zoom": 3.3333
   },
-  "hash": "88d72ddd1be09079b36d",
+  "hash": "bd5cafb51fa36b293feb",
   "owner": "templar04"
  },
  "templar-05": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3788
+   "X": 0.5,
+   "Y": 0.12,
+   "Zoom": 3.3333
   },
-  "hash": "fe35e74e6801e4936f43",
+  "hash": "b7b052c8702dd347395f",
   "owner": "templar05"
  },
  "thief-female-00": {
   "framing": {
-   "X": 0.5383,
-   "Y": 0.206,
-   "Zoom": 2.4296
+   "X": 0.505,
+   "Y": 0.145,
+   "Zoom": 3.125
   },
-  "hash": "883cc83fff3466c7f6fb",
+  "hash": "5bf25ca9fd794c69c75d",
   "owner": "thief"
  },
  "thief-male-00": {
   "framing": {
-   "X": 0.44,
-   "Y": 0.16,
-   "Zoom": 3.2
+   "X": 0.425,
+   "Y": 0.115,
+   "Zoom": 3.5714
   },
-  "hash": "e2e7b994bc7b0cdaa4ab",
+  "hash": "6067026ca7133ce676be",
   "owner": "thief (male)"
  },
  "tinkerer-female-00": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.545,
+   "Y": 0.15,
+   "Zoom": 3.4483
   },
-  "hash": "01da661a9c6eb4f417fd",
+  "hash": "6f1957f7896f4a0ed3ca",
   "owner": "tinkerer"
  },
  "tinkerer-male-00": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.53,
+   "Y": 0.195,
+   "Zoom": 3.5714
   },
-  "hash": "397977d8189a1ab74d9a",
+  "hash": "e95e13734f3363acc16f",
   "owner": "tinkerer (male)"
  },
  "toad-00": {
   "framing": {
    "X": 0.5,
-   "Y": 0.5,
-   "Zoom": 0.9615
+   "Y": 0.42,
+   "Zoom": 1.7241
   },
-  "hash": "9a7c535cf5f81e9dbb50",
+  "hash": "bd0b9c942da4d84dd224",
   "owner": "toad00"
  },
  "tree-golem-00": {
   "framing": {
-   "X": 0.5005,
-   "Y": 0.5002,
-   "Zoom": 0.963
+   "X": 0.42,
+   "Y": 0.27,
+   "Zoom": 1.9231
   },
-  "hash": "9cacf73910b378c19913",
+  "hash": "e7c090cdbaf0fb14ed55",
   "owner": "treegolem00"
  },
  "tree-golem-01": {
   "framing": {
-   "X": 0.4998,
-   "Y": 0.4998,
-   "Zoom": 0.9614
+   "X": 0.42,
+   "Y": 0.24,
+   "Zoom": 2
   },
-  "hash": "7424998860b966d33f51",
+  "hash": "6ddc93d36957d8fdf789",
   "owner": "treegolem01"
  },
  "tree-golem-02": {
   "framing": {
-   "X": 0.4998,
-   "Y": 0.4998,
-   "Zoom": 0.9614
+   "X": 0.37,
+   "Y": 0.25,
+   "Zoom": 2
   },
-  "hash": "bafb24773081bc30d1c0",
+  "hash": "e652b4c94c3c5756880b",
   "owner": "treegolem02"
  },
  "tree-golem-03": {
   "framing": {
-   "X": 0.4998,
-   "Y": 0.4998,
-   "Zoom": 0.9614
+   "X": 0.39,
+   "Y": 0.25,
+   "Zoom": 2
   },
-  "hash": "6b5227883b5171ddb918",
+  "hash": "bc84051fe972f5f31878",
   "owner": "treegolem03"
  },
  "tree-golem-04": {
   "framing": {
-   "X": 0.4998,
-   "Y": 0.4998,
-   "Zoom": 0.9614
+   "X": 0.4,
+   "Y": 0.27,
+   "Zoom": 2
   },
-  "hash": "e77926d19d0e13bd4819",
+  "hash": "6ea0af28a390bd7e4b2d",
   "owner": "treegolem04"
  },
  "tree-golem-05": {
   "framing": {
-   "X": 0.5075,
-   "Y": 0.5029,
-   "Zoom": 0.9676
+   "X": 0.36,
+   "Y": 0.26,
+   "Zoom": 2
   },
-  "hash": "7ed3741119537d5c3b34",
+  "hash": "001625694f09af632838",
   "owner": "treegolem06"
  },
  "undead-00": {
   "framing": {
-   "X": 0.4999,
-   "Y": 0.508,
-   "Zoom": 0.9611
+   "X": 0.54,
+   "Y": 0.2,
+   "Zoom": 2.1739
   },
-  "hash": "9bf823d09761d2f66b4c",
+  "hash": "68f5ebf024e736df21d6",
   "owner": "undead00"
  },
  "undead-01": {
   "framing": {
-   "X": 0.4998,
-   "Y": 0.4998,
-   "Zoom": 0.9614
+   "X": 0.46,
+   "Y": 0.2,
+   "Zoom": 2.1739
   },
-  "hash": "b7903fa725e4c650becc",
+  "hash": "37f2835d76da007a8942",
   "owner": "undead01"
  },
  "undead-02": {
   "framing": {
-   "X": 0.4998,
-   "Y": 0.4998,
-   "Zoom": 0.9614
+   "X": 0.5,
+   "Y": 0.19,
+   "Zoom": 2.1739
   },
-  "hash": "96d1fd24efa418c0cf16",
+  "hash": "4ebe3e98623cafa66f9c",
   "owner": "undead02"
  },
  "undead-03": {
   "framing": {
-   "X": 0.4899,
-   "Y": 0.5112,
-   "Zoom": 0.9808
+   "X": 0.48,
+   "Y": 0.2,
+   "Zoom": 2.1739
   },
-  "hash": "3fa3d28a31cf3a679486",
+  "hash": "30478564de94bf8871ed",
   "owner": "undead04"
  },
  "vampire-female-00": {
   "framing": {
-   "X": 0.4878,
-   "Y": 0.2006,
-   "Zoom": 2.4924
+   "X": 0.5,
+   "Y": 0.14,
+   "Zoom": 3.125
   },
-  "hash": "c163aec0eacfb2549770",
+  "hash": "881f8b0cf24a482f6e55",
   "owner": "vampire"
  },
  "vampire-male-00": {
   "framing": {
-   "X": 0.4878,
-   "Y": 0.2006,
-   "Zoom": 2.4924
+   "X": 0.49,
+   "Y": 0.12,
+   "Zoom": 3.3333
   },
-  "hash": "e98e552412264379e34f",
+  "hash": "20458a235a80e13a7815",
   "owner": "vampire (male)"
  },
  "void-sentinel-00": {
   "framing": {
-   "X": 0.4868,
-   "Y": 0.1448,
-   "Zoom": 2.4734
+   "X": 0.51,
+   "Y": 0.17,
+   "Zoom": 2.7778
   },
-  "hash": "5868faeb415dd251ab87",
+  "hash": "934af117bba346322c5b",
   "owner": "voidsentinel"
  },
  "vulture-00": {
   "framing": {
-   "X": 0.4998,
-   "Y": 0.4998,
-   "Zoom": 0.9614
+   "X": 0.4,
+   "Y": 0.36,
+   "Zoom": 1.7241
   },
-  "hash": "08a6bcb18d04aab39273",
+  "hash": "3140efb4148bd513f2bf",
   "owner": "vulture"
  },
  "war-chief-female-00": {
   "framing": {
-   "X": 0.4273,
-   "Y": 0.2003,
-   "Zoom": 2.5045
+   "X": 0.53,
+   "Y": 0.155,
+   "Zoom": 3.3333
   },
-  "hash": "34eb82196eae168f0e2c",
+  "hash": "684a885419ab22957ae2",
   "owner": "warchief"
  },
  "war-chief-male-00": {
   "framing": {
-   "X": 0.4273,
-   "Y": 0.2003,
-   "Zoom": 2.5045
+   "X": 0.5,
+   "Y": 0.125,
+   "Zoom": 3.3333
   },
-  "hash": "12c8ea72fbbe6c2180ec",
+  "hash": "674d763455d4f0a7b89a",
   "owner": "warchief (male)"
  },
  "warden-female-00": {
   "framing": {
-   "X": 0.535,
-   "Y": 0.185,
-   "Zoom": 2.4
+   "X": 0.54,
+   "Y": 0.155,
+   "Zoom": 3.2258
   },
-  "hash": "8c588d238ff0c63fce34",
+  "hash": "fc629a84be4fe032b640",
   "owner": "warden"
  },
  "warden-male-00": {
   "framing": {
-   "X": 0.535,
-   "Y": 0.15,
-   "Zoom": 2.4
+   "X": 0.545,
+   "Y": 0.135,
+   "Zoom": 3.3333
   },
-  "hash": "172eaf5bf0d97af95f9a",
+  "hash": "ce92a7fdaf135f549d6a",
   "owner": "warden (male)"
  },
  "watch-reaver-00": {
   "framing": {
-   "X": 0.5057,
-   "Y": 0.0765,
-   "Zoom": 2.7733
+   "X": 0.53,
+   "Y": 0.13,
+   "Zoom": 3.5714
   },
-  "hash": "a687d20e86fe4b114a8c",
+  "hash": "2b28376093f0128e1914",
   "owner": "wraithknight02"
  },
  "watch-sentry-00": {
   "framing": {
-   "X": 0.5435,
-   "Y": 0.0845,
-   "Zoom": 2.8025
+   "X": 0.53,
+   "Y": 0.135,
+   "Zoom": 3.5714
   },
-  "hash": "9ffafe798baa5a014db7",
+  "hash": "3d3f1d28fbb5d7b91b2f",
   "owner": "wraithknight01"
  },
  "watch-vigilant-00": {
   "framing": {
-   "X": 0.5252,
-   "Y": 0.0907,
-   "Zoom": 2.7561
+   "X": 0.54,
+   "Y": 0.135,
+   "Zoom": 3.5714
   },
-  "hash": "f3f1d293eb278526eea5",
+  "hash": "157668dbe9e7f86eed84",
   "owner": "wraithknight03"
  },
  "werewolf-00": {
   "framing": {
-   "X": 0.18,
-   "Y": 0.23,
-   "Zoom": 3.2
+   "X": 0.225,
+   "Y": 0.22,
+   "Zoom": 2.9412
   },
-  "hash": "4f63fc0f45c23b13cfdf",
+  "hash": "eb5431d73db5dbec3e7f",
   "owner": "werewolf00"
  },
  "white-ninja-female-00": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.5,
+   "Y": 0.125,
+   "Zoom": 3.4483
   },
-  "hash": "17fc199442ad63414838",
+  "hash": "baa132a3f8ae3552730a",
   "owner": "whiteninja"
  },
  "white-ninja-male-00": {
   "framing": {
-   "X": 0.4977,
-   "Y": 0.2102,
-   "Zoom": 2.3787
+   "X": 0.49,
+   "Y": 0.12,
+   "Zoom": 3.3333
   },
-  "hash": "38ffce7f5956d1e76b7c",
+  "hash": "30dce5452d1297c10918",
   "owner": "whiteninja (male)"
  },
  "wild-child-female-00": {
   "framing": {
-   "X": 0.5016,
-   "Y": 0.2056,
-   "Zoom": 2.5115
+   "X": 0.475,
+   "Y": 0.165,
+   "Zoom": 3.3333
   },
-  "hash": "b9a74caf26dbf51cbcc7",
+  "hash": "93e14cd56ab94dbd9dba",
   "owner": "wildchild"
  },
  "wildgoat-00": {
   "framing": {
-   "X": 0.46,
-   "Y": 0.21,
-   "Zoom": 2.273
+   "X": 0.465,
+   "Y": 0.18,
+   "Zoom": 2.9412
   },
-  "hash": "9260247630cda815fcdc",
+  "hash": "b127f708ae36dc82c806",
   "owner": "wildgoat00"
  },
  "wildgoat-01": {
   "framing": {
-   "X": 0.27,
-   "Y": 0.22,
-   "Zoom": 2.273
+   "X": 0.29,
+   "Y": 0.19,
+   "Zoom": 2.7778
   },
-  "hash": "1e425b4d5646a32acd93",
+  "hash": "8684fc05a1bae078dce9",
   "owner": "wildgoat01"
  },
  "wildgoat-02": {
   "framing": {
-   "X": 0.29,
-   "Y": 0.46,
-   "Zoom": 1.852
+   "X": 0.28,
+   "Y": 0.47,
+   "Zoom": 2
   },
-  "hash": "2d62c5cab01d07ac74ca",
+  "hash": "7120e921756d121cce83",
   "owner": "wildgoat02"
  },
  "wildgoat-03": {
   "framing": {
-   "X": 0.75,
-   "Y": 0.24,
-   "Zoom": 2.0
+   "X": 0.77,
+   "Y": 0.21,
+   "Zoom": 2.381
   },
-  "hash": "8325f3098d4290eefa04",
+  "hash": "345fb5549db5bfa650a7",
   "owner": "wildgoat03"
  },
  "wolf-00": {
   "framing": {
-   "X": 0.26,
-   "Y": 0.16,
-   "Zoom": 3.2
+   "X": 0.27,
+   "Y": 0.17,
+   "Zoom": 3.125
   },
-  "hash": "3330122626648adb62b6",
+  "hash": "3df5496b7aaaa45468c2",
   "owner": "wolf00"
  },
  "wolf-01": {
   "framing": {
-   "X": 0.74,
-   "Y": 0.37,
-   "Zoom": 3
+   "X": 0.75,
+   "Y": 0.3,
+   "Zoom": 2.1739
   },
-  "hash": "ca1032cb4b580e8617ca",
+  "hash": "8e81869613c6d469cfae",
   "owner": "wolf01"
  },
  "wolf-02": {
   "framing": {
-   "X": 0.79,
-   "Y": 0.31,
-   "Zoom": 3
+   "X": 0.8,
+   "Y": 0.23,
+   "Zoom": 2.2727
   },
-  "hash": "261e72c8ae6e744dbed1",
+  "hash": "b3b83c3cf0abbc8a73cd",
   "owner": "wolf02"
  },
  "wolf-03": {
   "framing": {
-   "X": 0.71,
-   "Y": 0.38,
-   "Zoom": 3
+   "X": 0.7,
+   "Y": 0.3,
+   "Zoom": 2.1739
   },
-  "hash": "f7a1954bfdbf0ec75da9",
+  "hash": "a389eb07566e7f287406",
   "owner": "wolf03"
  },
  "yellow-ninja-female-00": {
   "framing": {
-   "X": 0.5316,
-   "Y": 0.2022,
-   "Zoom": 2.4716
+   "X": 0.52,
+   "Y": 0.155,
+   "Zoom": 3.3333
   },
-  "hash": "8b3bbd10dc906d9d46ad",
+  "hash": "052999dbad4fa12e53ed",
   "owner": "yellowninja"
  },
  "yellow-ninja-male-00": {
   "framing": {
-   "X": 0.5316,
-   "Y": 0.2022,
-   "Zoom": 2.4716
+   "X": 0.5,
+   "Y": 0.12,
+   "Zoom": 3.4483
   },
-  "hash": "90f5d418047c109f7f12",
+  "hash": "048cc60121b902f2cf39",
   "owner": "yellowninja (male)"
  },
  "yeti-00": {
   "framing": {
-   "X": 0.33,
-   "Y": 0.27,
-   "Zoom": 3.2
+   "X": 0.36,
+   "Y": 0.23,
+   "Zoom": 2.6316
   },
-  "hash": "b70dfade20ec281e7de3",
+  "hash": "07b591bf9844d0a52a54",
   "owner": "yeti"
  }
 }

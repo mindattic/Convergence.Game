@@ -12,9 +12,9 @@
     "Portrait": "alchemist-female",
     "ArtSource": "Alchemist",
     "Thumbnail": {
-      "Zoom": 2.4,
-      "X": 0.5073,
-      "Y": 0.1861
+      "Zoom": 3.125,
+      "X": 0.51,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.1855,
@@ -143,9 +143,9 @@
     "Portrait": "assassin-female",
     "ArtSource": "Assassain",
     "Thumbnail": {
-      "Zoom": 2.6234,
-      "X": 0.5107,
-      "Y": 0.1802
+      "Zoom": 3.4483,
+      "X": 0.53,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.3662,
@@ -277,9 +277,14 @@
     "MalePortrait": "barbarian-male",
     "ArtSource": "Barbarian",
     "Thumbnail": {
-      "Zoom": 2.4366,
-      "X": 0.4589,
-      "Y": 0.213
+      "Zoom": 3.125,
+      "X": 0.445,
+      "Y": 0.165
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.4483,
+      "X": 0.465,
+      "Y": 0.13
     },
     "MaleFigure": {
       "X": 0.1064,
@@ -417,9 +422,14 @@
     "MalePortrait": "basher-male",
     "ArtSource": "Basher",
     "Thumbnail": {
-      "Zoom": 2.4331,
-      "X": 0.5352,
-      "Y": 0.2082
+      "Zoom": 2.9412,
+      "X": 0.5,
+      "Y": 0.145
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.555,
+      "Y": 0.125
     },
     "MaleFigure": {
       "X": 0.1211,
@@ -553,9 +563,9 @@
     "Portrait": "bat",
     "ArtSource": "Bat00",
     "Thumbnail": {
-      "Zoom": 0.8905,
-      "X": 0.4922,
-      "Y": 0.4328
+      "Zoom": 1.4706,
+      "X": 0.46,
+      "Y": 0.46
     },
     "Figure": {
       "X": 0.0117,
@@ -670,9 +680,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Bat01",
     "Thumbnail": {
-      "Zoom": 0.8564,
-      "X": 0.5278,
-      "Y": 0.3413
+      "Zoom": 1.6129,
+      "X": 0.49,
+      "Y": 0.47
     },
     "Figure": {
       "X": 0,
@@ -787,9 +797,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Bat02",
     "Thumbnail": {
-      "Zoom": 0.8586,
-      "X": 0.4841,
-      "Y": 0.3953
+      "Zoom": 1.6667,
+      "X": 0.5,
+      "Y": 0.58
     },
     "Figure": {
       "X": 0.0068,
@@ -903,9 +913,9 @@
     "Portrait": "black-ninja-female",
     "ArtSource": "BlackNinja",
     "Thumbnail": {
-      "Zoom": 2.4262,
-      "X": 0.5318,
-      "Y": 0.1814
+      "Zoom": 3.3333,
+      "X": 0.54,
+      "Y": 0.125
     },
     "Figure": {
       "X": 0.2148,
@@ -1040,9 +1050,14 @@
     "MalePortrait": "hexer-male",
     "ArtSource": "BlackWitch",
     "Thumbnail": {
-      "Zoom": 2.0711,
-      "X": 0.4698,
-      "Y": 0.2347
+      "Zoom": 3.125,
+      "X": 0.475,
+      "Y": 0.15
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.125,
+      "X": 0.48,
+      "Y": 0.135
     },
     "MaleFigure": {
       "X": 0.2822,
@@ -1181,9 +1196,14 @@
     "MalePortrait": "blue-lion-male",
     "ArtSource": "BlueLion",
     "Thumbnail": {
-      "Zoom": 1.3186,
-      "X": 0.6549,
-      "Y": 0.3709
+      "Zoom": 2.1739,
+      "X": 0.72,
+      "Y": 0.26
+    },
+    "MaleThumbnail": {
+      "Zoom": 2.2727,
+      "X": 0.67,
+      "Y": 0.28
     },
     "MaleFigure": {
       "X": 0.0947,
@@ -1319,9 +1339,14 @@
     "MalePortrait": "blue-ninja-male",
     "ArtSource": "BlueNinja",
     "Thumbnail": {
-      "Zoom": 3.1709,
-      "X": 0.5106,
-      "Y": 0.1466
+      "Zoom": 3.7037,
+      "X": 0.51,
+      "Y": 0.12
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.7037,
+      "X": 0.49,
+      "Y": 0.115
     },
     "MaleFigure": {
       "X": 0.1973,
@@ -1461,9 +1486,14 @@
     "MalePortrait": "bruiser-male",
     "ArtSource": "Bruiser",
     "Thumbnail": {
-      "Zoom": 2.5976,
-      "X": 0.5836,
-      "Y": 0.2223
+      "Zoom": 3.5714,
+      "X": 0.565,
+      "Y": 0.155
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.8462,
+      "X": 0.555,
+      "Y": 0.17
     },
     "MaleFigure": {
       "X": 0.0996,
@@ -1599,9 +1629,9 @@
     "Portrait": "captain",
     "ArtSource": "Captain",
     "Thumbnail": {
-      "Zoom": 2.3879,
-      "X": 0.4937,
-      "Y": 0.2023
+      "Zoom": 3.4483,
+      "X": 0.5,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.3184,
@@ -1717,9 +1747,9 @@
     "Portrait": "captain",
     "ArtSource": "Captain",
     "Thumbnail": {
-      "Zoom": 2.3879,
-      "X": 0.4937,
-      "Y": 0.2023
+      "Zoom": 3.4483,
+      "X": 0.5,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.3184,
@@ -1835,9 +1865,9 @@
     "Portrait": "captain",
     "ArtSource": "Captain",
     "Thumbnail": {
-      "Zoom": 2.3879,
-      "X": 0.4937,
-      "Y": 0.2023
+      "Zoom": 3.4483,
+      "X": 0.5,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.3184,
@@ -1919,9 +1949,9 @@
     "Portrait": "ceramic-knight",
     "ArtSource": "CeramicKnight00",
     "Thumbnail": {
-      "Zoom": 2.4901,
-      "X": 0.5169,
-      "Y": 0.1956
+      "Zoom": 3.5714,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.3301,
@@ -2042,9 +2072,9 @@
     "PortraitVariant": 1,
     "ArtSource": "CeramicKnight01",
     "Thumbnail": {
-      "Zoom": 2.5487,
-      "X": 0.5152,
-      "Y": 0.1971
+      "Zoom": 3.7037,
+      "X": 0.45,
+      "Y": 0.14
     },
     "Figure": {
       "X": 0.3145,
@@ -2165,9 +2195,9 @@
     "PortraitVariant": 2,
     "ArtSource": "CeramicKnight02",
     "Thumbnail": {
-      "Zoom": 2.5021,
-      "X": 0.4873,
-      "Y": 0.204
+      "Zoom": 3.7037,
+      "X": 0.49,
+      "Y": 0.135
     },
     "Figure": {
       "X": 0.0645,
@@ -2288,9 +2318,9 @@
     "PortraitVariant": 3,
     "ArtSource": "CeramicKnight03",
     "Thumbnail": {
-      "Zoom": 2.5217,
-      "X": 0.5137,
-      "Y": 0.1987
+      "Zoom": 3.7037,
+      "X": 0.47,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.3184,
@@ -2411,9 +2441,9 @@
     "PortraitVariant": 4,
     "ArtSource": "CeramicKnight04",
     "Thumbnail": {
-      "Zoom": 2.5002,
-      "X": 0.5044,
-      "Y": 0.1994
+      "Zoom": 3.5714,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.3193,
@@ -2534,9 +2564,9 @@
     "PortraitVariant": 5,
     "ArtSource": "CeramicKnight05",
     "Thumbnail": {
-      "Zoom": 2.4759,
-      "X": 0.4939,
-      "Y": 0.2017
+      "Zoom": 3.5714,
+      "X": 0.475,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.3311,
@@ -2657,9 +2687,9 @@
     "PortraitVariant": 6,
     "ArtSource": "CeramicKnight06",
     "Thumbnail": {
-      "Zoom": 2.5144,
-      "X": 0.5068,
-      "Y": 0.2001
+      "Zoom": 3.5714,
+      "X": 0.475,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.3271,
@@ -2778,9 +2808,9 @@
     "Portrait": "chroma-ninja-female",
     "ArtSource": "ChromaNinja",
     "Thumbnail": {
-      "Zoom": 2.5687,
-      "X": 0.5083,
-      "Y": 0.194
+      "Zoom": 3.7037,
+      "X": 0.515,
+      "Y": 0.11
     },
     "Figure": {
       "X": 0.3213,
@@ -2913,9 +2943,9 @@
     "Portrait": "cleric-female",
     "ArtSource": "Cleric",
     "Thumbnail": {
-      "Zoom": 2.4684,
-      "X": 0.4892,
-      "Y": 0.2017
+      "Zoom": 3.4483,
+      "X": 0.475,
+      "Y": 0.14
     },
     "Figure": {
       "X": 0.1934,
@@ -3045,9 +3075,14 @@
     "MalePortrait": "courier-male",
     "ArtSource": "Courier",
     "Thumbnail": {
-      "Zoom": 2.8998,
-      "X": 0.4955,
-      "Y": 0.1651
+      "Zoom": 4,
+      "X": 0.48,
+      "Y": 0.11
+    },
+    "MaleThumbnail": {
+      "Zoom": 4,
+      "X": 0.475,
+      "Y": 0.105
     },
     "MaleFigure": {
       "X": 0.2998,
@@ -3184,9 +3219,9 @@
     "Portrait": "cyber-zombie",
     "ArtSource": "CyberZombie00",
     "Thumbnail": {
-      "Zoom": 0.9897,
-      "X": 0.4643,
-      "Y": 0.4961
+      "Zoom": 2.6316,
+      "X": 0.61,
+      "Y": 0.17
     },
     "Figure": {
       "X": 0.0078,
@@ -3310,9 +3345,9 @@
     "PortraitVariant": 1,
     "ArtSource": "CyberZombie01",
     "Thumbnail": {
-      "Zoom": 0.9999,
-      "X": 0.5106,
-      "Y": 0.5055
+      "Zoom": 2.6316,
+      "X": 0.34,
+      "Y": 0.17
     },
     "Figure": {
       "X": 0.0752,
@@ -3436,9 +3471,9 @@
     "PortraitVariant": 2,
     "ArtSource": "CyberZombie02",
     "Thumbnail": {
-      "Zoom": 1.0331,
-      "X": 0.5122,
-      "Y": 0.4934
+      "Zoom": 2.6316,
+      "X": 0.37,
+      "Y": 0.17
     },
     "Figure": {
       "X": 0.085,
@@ -3562,9 +3597,9 @@
     "PortraitVariant": 3,
     "ArtSource": "CyberZombie03",
     "Thumbnail": {
-      "Zoom": 1.0077,
-      "X": 0.4855,
-      "Y": 0.5049
+      "Zoom": 2.6316,
+      "X": 0.46,
+      "Y": 0.18
     },
     "Figure": {
       "X": 0.0967,
@@ -3688,9 +3723,9 @@
     "PortraitVariant": 4,
     "ArtSource": "CyberZombie04",
     "Thumbnail": {
-      "Zoom": 1.0176,
-      "X": 0.4584,
-      "Y": 0.5048
+      "Zoom": 2.6316,
+      "X": 0.46,
+      "Y": 0.18
     },
     "Figure": {
       "X": 0.0352,
@@ -3813,8 +3848,8 @@
     "Portrait": "cyclops",
     "ArtSource": "Cyclops00",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.39,
+      "Zoom": 2.381,
+      "X": 0.41,
       "Y": 0.37
     },
     "Figure": {
@@ -3941,9 +3976,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Cyclops01",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.4,
-      "Y": 0.44
+      "Zoom": 2.381,
+      "X": 0.42,
+      "Y": 0.41
     },
     "Figure": {
       "X": 0.0332,
@@ -4057,9 +4092,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Cyclops02",
     "Thumbnail": {
-      "Zoom": 3,
+      "Zoom": 2.381,
       "X": 0.47,
-      "Y": 0.32
+      "Y": 0.33
     },
     "Figure": {
       "X": 0.0391,
@@ -4173,8 +4208,8 @@
     "PortraitVariant": 3,
     "ArtSource": "Cyclops03",
     "Thumbnail": {
-      "Zoom": 2.8,
-      "X": 0.45,
+      "Zoom": 2.381,
+      "X": 0.42,
       "Y": 0.36
     },
     "Figure": {
@@ -4288,9 +4323,9 @@
     "PortraitVariant": 4,
     "ArtSource": "Cyclops04",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.34,
-      "Y": 0.36
+      "Zoom": 2.381,
+      "X": 0.35,
+      "Y": 0.34
     },
     "Figure": {
       "X": 0.0488,
@@ -4403,9 +4438,9 @@
     "PortraitVariant": 5,
     "ArtSource": "Cyclops06",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.43,
-      "Y": 0.38
+      "Zoom": 2.381,
+      "X": 0.44,
+      "Y": 0.35
     },
     "Figure": {
       "X": 0,
@@ -4518,9 +4553,14 @@
     "MalePortrait": "dark-templar-male",
     "ArtSource": "DarkTemplar",
     "Thumbnail": {
-      "Zoom": 2.4296,
-      "X": 0.5784,
-      "Y": 0.2062
+      "Zoom": 3.3333,
+      "X": 0.535,
+      "Y": 0.135
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.53,
+      "Y": 0.155
     },
     "MaleFigure": {
       "X": 0.0957,
@@ -4661,9 +4701,14 @@
     "MalePortrait": "defender-male",
     "ArtSource": "Defender",
     "Thumbnail": {
-      "Zoom": 2.3719,
-      "X": 0.363,
-      "Y": 0.1848
+      "Zoom": 3.5714,
+      "X": 0.35,
+      "Y": 0.11
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.485,
+      "Y": 0.11
     },
     "MaleFigure": {
       "X": 0.2109,
@@ -4804,9 +4849,9 @@
     "Portrait": "demon-lord",
     "ArtSource": "DemonLord",
     "Thumbnail": {
-      "Zoom": 2.4113,
-      "X": 0.5436,
-      "Y": 0.2073
+      "Zoom": 2.381,
+      "X": 0.46,
+      "Y": 0.2
     },
     "Figure": {
       "X": 0.1611,
@@ -4922,9 +4967,14 @@
     "MalePortrait": "dervish-male",
     "ArtSource": "Dervish",
     "Thumbnail": {
-      "Zoom": 2.3764,
-      "X": 0.5319,
-      "Y": 0.2103
+      "Zoom": 3.3333,
+      "X": 0.52,
+      "Y": 0.13
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.42,
+      "Y": 0.115
     },
     "MaleFigure": {
       "X": 0.2217,
@@ -5061,9 +5111,14 @@
     "MalePortrait": "doctor-male",
     "ArtSource": "Doctor",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.5714,
+      "X": 0.505,
+      "Y": 0.125
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.7037,
+      "X": 0.525,
+      "Y": 0.11
     },
     "MaleFigure": {
       "X": 0.293,
@@ -5197,9 +5252,9 @@
     "Portrait": "drifter-female",
     "ArtSource": "Drifter",
     "Thumbnail": {
-      "Zoom": 2.3983,
-      "X": 0.5441,
-      "Y": 0.2084
+      "Zoom": 3.3333,
+      "X": 0.525,
+      "Y": 0.135
     },
     "Figure": {
       "X": 0.0488,
@@ -5332,9 +5387,14 @@
     "MalePortrait": "duelist-male",
     "ArtSource": "Duelist",
     "Thumbnail": {
-      "Zoom": 2.4675,
-      "X": 0.5466,
-      "Y": 0.2023
+      "Zoom": 2.9412,
+      "X": 0.5,
+      "Y": 0.19
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.385,
+      "Y": 0.16
     },
     "MaleFigure": {
       "X": 0.1553,
@@ -5473,9 +5533,9 @@
     "Portrait": "engineer-female",
     "ArtSource": "Engineer",
     "Thumbnail": {
-      "Zoom": 2.3905,
-      "X": 0.531,
-      "Y": 0.2092
+      "Zoom": 3.5714,
+      "X": 0.525,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0,
@@ -5605,9 +5665,9 @@
     "Portrait": "fencer-female",
     "ArtSource": "Fencer",
     "Thumbnail": {
-      "Zoom": 2.4288,
-      "X": 0.4933,
-      "Y": 0.206
+      "Zoom": 3.5714,
+      "X": 0.505,
+      "Y": 0.125
     },
     "Figure": {
       "X": 0.2812,
@@ -5739,9 +5799,9 @@
     "Portrait": "fighter-female",
     "ArtSource": "Fighter",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4664,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.495,
+      "Y": 0.155
     },
     "Figure": {
       "X": 0,
@@ -5874,9 +5934,9 @@
     "Portrait": "flying-monkey",
     "ArtSource": "FlyingMonkey",
     "Thumbnail": {
-      "Zoom": 0.9864,
-      "X": 0.4871,
-      "Y": 0.4896
+      "Zoom": 2,
+      "X": 0.36,
+      "Y": 0.52
     },
     "Figure": {
       "X": 0,
@@ -5991,9 +6051,9 @@
     "Portrait": "frog",
     "ArtSource": "Frog00",
     "Thumbnail": {
-      "Zoom": 0.9615,
-      "X": 0.5,
-      "Y": 0.5
+      "Zoom": 1.9231,
+      "X": 0.47,
+      "Y": 0.36
     },
     "Figure": {
       "X": 0.0615,
@@ -6111,9 +6171,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Frog01",
     "Thumbnail": {
-      "Zoom": 0.9615,
-      "X": 0.5,
-      "Y": 0.5
+      "Zoom": 2.1739,
+      "X": 0.42,
+      "Y": 0.23
     },
     "Figure": {
       "X": 0.0098,
@@ -6230,9 +6290,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Frog02",
     "Thumbnail": {
-      "Zoom": 0.9615,
-      "X": 0.5,
-      "Y": 0.5
+      "Zoom": 2.1739,
+      "X": 0.42,
+      "Y": 0.21
     },
     "Figure": {
       "X": 0.0234,
@@ -6350,9 +6410,9 @@
     "PortraitVariant": 3,
     "ArtSource": "Frog03",
     "Thumbnail": {
-      "Zoom": 0.9615,
-      "X": 0.5,
-      "Y": 0.5
+      "Zoom": 2.1739,
+      "X": 0.4,
+      "Y": 0.21
     },
     "Figure": {
       "X": 0.0166,
@@ -6468,9 +6528,9 @@
     "Portrait": "ganger",
     "ArtSource": "Ganger00",
     "Thumbnail": {
-      "Zoom": 2.4365,
-      "X": 0.5559,
-      "Y": 0.2051
+      "Zoom": 3.5714,
+      "X": 0.52,
+      "Y": 0.125
     },
     "Figure": {
       "X": 0.2881,
@@ -6587,9 +6647,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Ganger01",
     "Thumbnail": {
-      "Zoom": 2.4342,
-      "X": 0.5214,
-      "Y": 0.2061
+      "Zoom": 3.3333,
+      "X": 0.535,
+      "Y": 0.125
     },
     "Figure": {
       "X": 0.2715,
@@ -6705,9 +6765,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Ganger02",
     "Thumbnail": {
-      "Zoom": 2.4745,
-      "X": 0.4689,
-      "Y": 0.2026
+      "Zoom": 3.5714,
+      "X": 0.53,
+      "Y": 0.125
     },
     "Figure": {
       "X": 0.2744,
@@ -6824,9 +6884,9 @@
     "PortraitVariant": 3,
     "ArtSource": "Ganger03",
     "Thumbnail": {
-      "Zoom": 2.4382,
-      "X": 0.5595,
-      "Y": 0.2058
+      "Zoom": 3.5714,
+      "X": 0.53,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.2871,
@@ -6942,9 +7002,9 @@
     "PortraitVariant": 4,
     "ArtSource": "Ganger04",
     "Thumbnail": {
-      "Zoom": 2.4375,
-      "X": 0.5544,
-      "Y": 0.205
+      "Zoom": 3.5714,
+      "X": 0.525,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.2607,
@@ -7061,9 +7121,9 @@
     "PortraitVariant": 5,
     "ArtSource": "Ganger05",
     "Thumbnail": {
-      "Zoom": 2.4167,
-      "X": 0.5192,
-      "Y": 0.2068
+      "Zoom": 3.3333,
+      "X": 0.53,
+      "Y": 0.125
     },
     "Figure": {
       "X": 0.2568,
@@ -7179,9 +7239,9 @@
     "PortraitVariant": 6,
     "ArtSource": "Ganger06",
     "Thumbnail": {
-      "Zoom": 2.4271,
-      "X": 0.5201,
-      "Y": 0.2053
+      "Zoom": 3.3333,
+      "X": 0.545,
+      "Y": 0.125
     },
     "Figure": {
       "X": 0.2666,
@@ -7296,9 +7356,9 @@
     "Portrait": "ghost",
     "ArtSource": "Ghost",
     "Thumbnail": {
-      "Zoom": 1.0459,
-      "X": 0.4705,
-      "Y": 0.4939
+      "Zoom": 2.7778,
+      "X": 0.51,
+      "Y": 0.17
     },
     "Figure": {
       "X": 0.2383,
@@ -7416,9 +7476,9 @@
     "Portrait": "goblin-thug",
     "ArtSource": "GoblinThug00",
     "Thumbnail": {
-      "Zoom": 2.374,
-      "X": 0.4978,
-      "Y": 0.2102
+      "Zoom": 2.5,
+      "X": 0.42,
+      "Y": 0.19
     },
     "Figure": {
       "X": 0.1807,
@@ -7532,9 +7592,14 @@
     "MalePortrait": "green-ninja-male",
     "ArtSource": "GreenNinja",
     "Thumbnail": {
-      "Zoom": 2.4326,
-      "X": 0.5112,
-      "Y": 0.2053
+      "Zoom": 3.3333,
+      "X": 0.505,
+      "Y": 0.145
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.4483,
+      "X": 0.5,
+      "Y": 0.12
     },
     "MaleFigure": {
       "X": 0.2012,
@@ -7676,9 +7741,9 @@
     "Portrait": "hag",
     "ArtSource": "Hag00",
     "Thumbnail": {
-      "Zoom": 2.4284,
-      "X": 0.5043,
-      "Y": 0.2062
+      "Zoom": 2.9412,
+      "X": 0.48,
+      "Y": 0.18
     },
     "Figure": {
       "X": 0,
@@ -7794,9 +7859,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Hag01",
     "Thumbnail": {
-      "Zoom": 2.536,
-      "X": 0.4579,
-      "Y": 0.2023
+      "Zoom": 2.9412,
+      "X": 0.435,
+      "Y": 0.2
     },
     "Figure": {
       "X": 0.0322,
@@ -7911,9 +7976,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Hag02",
     "Thumbnail": {
-      "Zoom": 2.4406,
-      "X": 0.5416,
-      "Y": 0.2049
+      "Zoom": 2.9412,
+      "X": 0.605,
+      "Y": 0.18
     },
     "Figure": {
       "X": 0.0049,
@@ -8027,9 +8092,9 @@
     "PortraitVariant": 3,
     "ArtSource": "Hag03",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4977,
-      "Y": 0.2102
+      "Zoom": 2.9412,
+      "X": 0.54,
+      "Y": 0.175
     },
     "Figure": {
       "X": 0.0713,
@@ -8143,9 +8208,14 @@
     "MalePortrait": "harbinger-male",
     "ArtSource": "Harbinger",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.6336,
-      "Y": 0.2102
+      "Zoom": 3.125,
+      "X": 0.53,
+      "Y": 0.18
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.125,
+      "X": 0.5,
+      "Y": 0.145
     },
     "MaleFigure": {
       "X": 0.1133,
@@ -8283,9 +8353,9 @@
     "Portrait": "ice-mauler",
     "ArtSource": "IceMauler",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.38,
-      "Y": 0.62
+      "Zoom": 2.2727,
+      "X": 0.4,
+      "Y": 0.55
     },
     "Figure": {
       "X": 0,
@@ -8405,9 +8475,14 @@
     "MalePortrait": "jade-knight-male",
     "ArtSource": "JadeKnight",
     "Thumbnail": {
-      "Zoom": 2.4499,
-      "X": 0.4865,
-      "Y": 0.2029
+      "Zoom": 3.5714,
+      "X": 0.5,
+      "Y": 0.115
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.525,
+      "Y": 0.105
     },
     "MaleFigure": {
       "X": 0.2715,
@@ -8549,9 +8624,14 @@
     "MalePortrait": "knight-male",
     "ArtSource": "Knight",
     "Thumbnail": {
-      "Zoom": 2.5745,
-      "X": 0.6265,
-      "Y": 0.2197
+      "Zoom": 3.5714,
+      "X": 0.595,
+      "Y": 0.165
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.4483,
+      "X": 0.6,
+      "Y": 0.145
     },
     "MaleFigure": {
       "X": 0.0977,
@@ -8690,9 +8770,9 @@
     "Portrait": "lancer-female",
     "ArtSource": "Lancer",
     "Thumbnail": {
-      "Zoom": 2.7513,
-      "X": 0.6709,
-      "Y": 0.2182
+      "Zoom": 3.5714,
+      "X": 0.61,
+      "Y": 0.225
     },
     "Figure": {
       "X": 0.0215,
@@ -8824,8 +8904,8 @@
     "Portrait": "lurker",
     "ArtSource": "Lurker00",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.16,
+      "Zoom": 2.9412,
+      "X": 0.18,
       "Y": 0.44
     },
     "Figure": {
@@ -8943,9 +9023,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Lurker01",
     "Thumbnail": {
-      "Zoom": 3.2,
+      "Zoom": 3.125,
       "X": 0.16,
-      "Y": 0.3
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0254,
@@ -9062,9 +9142,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Lurker02",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.84,
-      "Y": 0.32
+      "Zoom": 3.125,
+      "X": 0.86,
+      "Y": 0.26
     },
     "Figure": {
       "X": 0.0293,
@@ -9179,9 +9259,9 @@
     "Portrait": "machinist-female",
     "ArtSource": "Machinist",
     "Thumbnail": {
-      "Zoom": 2.4402,
-      "X": 0.5137,
-      "Y": 0.2048
+      "Zoom": 3.4483,
+      "X": 0.5,
+      "Y": 0.125
     },
     "Figure": {
       "X": 0.292,
@@ -9309,9 +9389,9 @@
     "Portrait": "mannequin",
     "ArtSource": "Mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -9423,9 +9503,9 @@
     "Portrait": "marsh-shambler",
     "ArtSource": "MarshShambler00",
     "Thumbnail": {
-      "Zoom": 2.4587,
-      "X": 0.5433,
-      "Y": 0.2034
+      "Zoom": 2.6316,
+      "X": 0.41,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.002,
@@ -9541,9 +9621,9 @@
     "PortraitVariant": 1,
     "ArtSource": "MarshShambler01",
     "Thumbnail": {
-      "Zoom": 2.4982,
-      "X": 0.5062,
-      "Y": 0.2159
+      "Zoom": 2.9412,
+      "X": 0.39,
+      "Y": 0.19
     },
     "Figure": {
       "X": 0.0049,
@@ -9659,9 +9739,9 @@
     "PortraitVariant": 2,
     "ArtSource": "MarshShambler03",
     "Thumbnail": {
-      "Zoom": 2.4096,
-      "X": 0.5433,
-      "Y": 0.2079
+      "Zoom": 2.9412,
+      "X": 0.43,
+      "Y": 0.23
     },
     "Figure": {
       "X": 0.0146,
@@ -9777,9 +9857,14 @@
     "MalePortrait": "martial-artist-male",
     "ArtSource": "MartialArtist",
     "Thumbnail": {
-      "Zoom": 2.3812,
+      "Zoom": 3.4483,
+      "X": 0.52,
+      "Y": 0.14
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.4483,
       "X": 0.525,
-      "Y": 0.2068
+      "Y": 0.12
     },
     "MaleFigure": {
       "X": 0.2666,
@@ -9918,9 +10003,9 @@
     "Portrait": "mecha-armor",
     "ArtSource": "MechaArmor00",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.37,
-      "Y": 0.15
+      "Zoom": 3.5714,
+      "X": 0.43,
+      "Y": 0.165
     },
     "Figure": {
       "X": 0,
@@ -10038,9 +10123,9 @@
     "PortraitVariant": 1,
     "ArtSource": "MechaArmor01",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.39,
-      "Y": 0.17
+      "Zoom": 3.4483,
+      "X": 0.425,
+      "Y": 0.175
     },
     "Figure": {
       "X": 0,
@@ -10158,9 +10243,9 @@
     "PortraitVariant": 2,
     "ArtSource": "MechaArmor02",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.38,
-      "Y": 0.16
+      "Zoom": 3.5714,
+      "X": 0.42,
+      "Y": 0.165
     },
     "Figure": {
       "X": 0,
@@ -10276,9 +10361,9 @@
     "Portrait": "mecha-armor",
     "PortraitVariant": 3,
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.37,
-      "Y": 0.15
+      "Zoom": 3.5714,
+      "X": 0.43,
+      "Y": 0.165
     },
     "Figure": {
       "X": 0,
@@ -10358,9 +10443,14 @@
     "MalePortrait": "monk-male",
     "ArtSource": "Monk",
     "Thumbnail": {
-      "Zoom": 2.3906,
-      "X": 0.5076,
-      "Y": 0.2091
+      "Zoom": 2.7778,
+      "X": 0.505,
+      "Y": 0.165
+    },
+    "MaleThumbnail": {
+      "Zoom": 2.9412,
+      "X": 0.475,
+      "Y": 0.205
     },
     "MaleFigure": {
       "X": 0.1074,
@@ -10495,9 +10585,9 @@
     "Portrait": "mountain-troll",
     "ArtSource": "MountainTroll",
     "Thumbnail": {
-      "Zoom": 2.4401,
-      "X": 0.4874,
-      "Y": 0.2056
+      "Zoom": 2.6316,
+      "X": 0.56,
+      "Y": 0.21
     },
     "Figure": {
       "X": 0.0117,
@@ -10612,9 +10702,14 @@
     "MalePortrait": "myrmidon-male",
     "ArtSource": "Myrmidon",
     "Thumbnail": {
-      "Zoom": 2.4031,
-      "X": 0.474,
-      "Y": 0.2077
+      "Zoom": 3.5714,
+      "X": 0.485,
+      "Y": 0.125
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.565,
+      "Y": 0.115
     },
     "MaleFigure": {
       "X": 0.2715,
@@ -10753,9 +10848,9 @@
     "Portrait": "naga",
     "ArtSource": "Naga00",
     "Thumbnail": {
-      "Zoom": 1.03,
-      "X": 0.5328,
-      "Y": 0.4906
+      "Zoom": 2.1739,
+      "X": 0.38,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0762,
@@ -10875,9 +10970,9 @@
     "Portrait": "night-hunter",
     "ArtSource": "NightHunter",
     "Thumbnail": {
-      "Zoom": 2.4854,
-      "X": 0.5197,
-      "Y": 0.2011
+      "Zoom": 2.381,
+      "X": 0.46,
+      "Y": 0.27
     },
     "Figure": {
       "X": 0.0332,
@@ -11010,9 +11105,14 @@
     "MalePortrait": "odachi-male",
     "ArtSource": "Odachi",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4977,
-      "Y": 0.2102
+      "Zoom": 3.4483,
+      "X": 0.51,
+      "Y": 0.14
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.5,
+      "Y": 0.125
     },
     "MaleFigure": {
       "X": 0.0967,
@@ -11149,9 +11249,9 @@
     "Portrait": "oni",
     "ArtSource": "Oni00",
     "Thumbnail": {
-      "Zoom": 2.4701,
-      "X": 0.5028,
-      "Y": 0.2023
+      "Zoom": 2.6316,
+      "X": 0.5,
+      "Y": 0.2
     },
     "Figure": {
       "X": 0.043,
@@ -11266,9 +11366,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Oni01",
     "Thumbnail": {
-      "Zoom": 2.3959,
-      "X": 0.5141,
-      "Y": 0.2082
+      "Zoom": 2.9412,
+      "X": 0.46,
+      "Y": 0.15
     },
     "Figure": {
       "X": 0.2275,
@@ -11383,9 +11483,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Oni02",
     "Thumbnail": {
-      "Zoom": 2.5233,
-      "X": 0.5046,
-      "Y": 0.1986
+      "Zoom": 2.5,
+      "X": 0.51,
+      "Y": 0.205
     },
     "Figure": {
       "X": 0.0742,
@@ -11500,9 +11600,14 @@
     "MalePortrait": "operative-male",
     "ArtSource": "Operative",
     "Thumbnail": {
-      "Zoom": 2.7396,
-      "X": 0.4958,
-      "Y": 0.1818
+      "Zoom": 3.5714,
+      "X": 0.49,
+      "Y": 0.135
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.49,
+      "Y": 0.115
     },
     "MaleFigure": {
       "X": 0.3213,
@@ -11636,9 +11741,14 @@
     "MalePortrait": "paladin-male",
     "ArtSource": "Paladin",
     "Thumbnail": {
-      "Zoom": 2.4034,
-      "X": 0.4731,
-      "Y": 0.2087
+      "Zoom": 3.3333,
+      "X": 0.505,
+      "Y": 0.145
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.475,
+      "Y": 0.13
     },
     "MaleFigure": {
       "X": 0.1543,
@@ -11777,9 +11887,14 @@
     "MalePortrait": "panda-keeper-male",
     "ArtSource": "PandaGirl",
     "Thumbnail": {
-      "Zoom": 2.4519,
-      "X": 0.5024,
-      "Y": 0.2039
+      "Zoom": 2.9412,
+      "X": 0.51,
+      "Y": 0.2
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.125,
+      "X": 0.5,
+      "Y": 0.225
     },
     "MaleFigure": {
       "X": 0.1055,
@@ -11917,9 +12032,9 @@
     "Portrait": "phantom",
     "ArtSource": "Phantom",
     "Thumbnail": {
-      "Zoom": 2.3848,
-      "X": 0.5361,
-      "Y": 0.2095
+      "Zoom": 3.4483,
+      "X": 0.49,
+      "Y": 0.11
     },
     "Figure": {
       "X": 0.2305,
@@ -12035,9 +12150,14 @@
     "MalePortrait": "prize-fighter-male",
     "ArtSource": "PrizeFighter",
     "Thumbnail": {
-      "Zoom": 2.3834,
-      "X": 0.5107,
-      "Y": 0.2095
+      "Zoom": 2.6316,
+      "X": 0.5,
+      "Y": 0.17
+    },
+    "MaleThumbnail": {
+      "Zoom": 2.6316,
+      "X": 0.5,
+      "Y": 0.165
     },
     "MaleFigure": {
       "X": 0.2695,
@@ -12176,9 +12296,14 @@
     "MalePortrait": "pugilist-male",
     "ArtSource": "Pugilist",
     "Thumbnail": {
-      "Zoom": 2.4355,
-      "X": 0.5048,
-      "Y": 0.2056
+      "Zoom": 3.3333,
+      "X": 0.51,
+      "Y": 0.135
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "MaleFigure": {
       "X": 0.2676,
@@ -12316,9 +12441,9 @@
     "Portrait": "purple-prototype",
     "ArtSource": "PurplePrototype00",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.31,
-      "Y": 0.18
+      "Zoom": 3.3333,
+      "X": 0.36,
+      "Y": 0.15
     },
     "Figure": {
       "X": 0.0732,
@@ -12432,9 +12557,9 @@
     "PortraitVariant": 1,
     "ArtSource": "PurplePrototype01",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.3,
-      "Y": 0.18
+      "Zoom": 3.3333,
+      "X": 0.35,
+      "Y": 0.155
     },
     "Figure": {
       "X": 0.1582,
@@ -12548,9 +12673,9 @@
     "PortraitVariant": 2,
     "ArtSource": "PurplePrototype02",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.33,
-      "Y": 0.17
+      "Zoom": 3.3333,
+      "X": 0.35,
+      "Y": 0.145
     },
     "Figure": {
       "X": 0.2354,
@@ -12664,9 +12789,9 @@
     "PortraitVariant": 3,
     "ArtSource": "PurplePrototype03",
     "Thumbnail": {
-      "Zoom": 2.6,
-      "X": 0.42,
-      "Y": 0.27
+      "Zoom": 2.7778,
+      "X": 0.6,
+      "Y": 0.16
     },
     "Figure": {
       "X": 0.0303,
@@ -12780,9 +12905,9 @@
     "PortraitVariant": 4,
     "ArtSource": "PurplePrototype04",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.41,
-      "Y": 0.17
+      "Zoom": 3.3333,
+      "X": 0.43,
+      "Y": 0.14
     },
     "Figure": {
       "X": 0.0576,
@@ -12895,9 +13020,14 @@
     "MalePortrait": "raider-male",
     "ArtSource": "Raider",
     "Thumbnail": {
-      "Zoom": 2.468,
-      "X": 0.5534,
-      "Y": 0.2037
+      "Zoom": 2.381,
+      "X": 0.58,
+      "Y": 0.21
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.125,
+      "X": 0.49,
+      "Y": 0.15
     },
     "MaleFigure": {
       "X": 0.1758,
@@ -13034,9 +13164,9 @@
     "Portrait": "reaper",
     "ArtSource": "Reaper",
     "Thumbnail": {
-      "Zoom": 2.444,
-      "X": 0.4372,
-      "Y": 0.2043
+      "Zoom": 3.5714,
+      "X": 0.5,
+      "Y": 0.21
     },
     "Figure": {
       "X": 0.0576,
@@ -13150,9 +13280,9 @@
     "Portrait": "red-mage-female",
     "ArtSource": "RedMage",
     "Thumbnail": {
-      "Zoom": 2.3831,
-      "X": 0.4928,
-      "Y": 0.2022
+      "Zoom": 3.5714,
+      "X": 0.53,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.2549,
@@ -13284,9 +13414,14 @@
     "MalePortrait": "red-ninja-male",
     "ArtSource": "RedNinja",
     "Thumbnail": {
-      "Zoom": 2.4789,
-      "X": 0.5173,
-      "Y": 0.2021
+      "Zoom": 3.5714,
+      "X": 0.51,
+      "Y": 0.14
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.515,
+      "Y": 0.125
     },
     "MaleFigure": {
       "X": 0.1064,
@@ -13428,9 +13563,14 @@
     "MalePortrait": "ripper-male",
     "ArtSource": "Ripper",
     "Thumbnail": {
-      "Zoom": 2.4757,
-      "X": 0.396,
-      "Y": 0.2024
+      "Zoom": 3.4483,
+      "X": 0.43,
+      "Y": 0.145
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.385,
+      "Y": 0.13
     },
     "MaleFigure": {
       "X": 0.1514,
@@ -13568,9 +13708,9 @@
     "Portrait": "ritualist-female",
     "ArtSource": "Ritualist",
     "Thumbnail": {
-      "Zoom": 2.4363,
-      "X": 0.4771,
-      "Y": 0.2051
+      "Zoom": 2.9412,
+      "X": 0.45,
+      "Y": 0.15
     },
     "Figure": {
       "X": 0,
@@ -13703,9 +13843,14 @@
     "MalePortrait": "ronin-male",
     "ArtSource": "Ronin",
     "Thumbnail": {
-      "Zoom": 2.457,
-      "X": 0.5058,
-      "Y": 0.2096
+      "Zoom": 3.5714,
+      "X": 0.51,
+      "Y": 0.15
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.46,
+      "Y": 0.125
     },
     "MaleFigure": {
       "X": 0.1865,
@@ -13846,9 +13991,14 @@
     "MalePortrait": "sage-male",
     "ArtSource": "Sage",
     "Thumbnail": {
-      "Zoom": 2.3729,
-      "X": 0.4978,
-      "Y": 0.2099
+      "Zoom": 3.5714,
+      "X": 0.515,
+      "Y": 0.15
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.505,
+      "Y": 0.12
     },
     "MaleFigure": {
       "X": 0.0771,
@@ -13979,9 +14129,9 @@
     "Portrait": "sand-maw",
     "ArtSource": "SandMaw",
     "Thumbnail": {
-      "Zoom": 0.9649,
-      "X": 0.4994,
-      "Y": 0.5017
+      "Zoom": 1.7241,
+      "X": 0.6,
+      "Y": 0.3
     },
     "Figure": {
       "X": 0,
@@ -14094,9 +14244,9 @@
     "Portrait": "scorpion",
     "ArtSource": "Scorpion",
     "Thumbnail": {
-      "Zoom": 3.5785,
-      "X": 0.5401,
-      "Y": 0.1397
+      "Zoom": 2,
+      "X": 0.5,
+      "Y": 0.23
     },
     "Figure": {
       "X": 0.2373,
@@ -14214,9 +14364,14 @@
     "MalePortrait": "sellsword-male",
     "ArtSource": "Sellsword",
     "Thumbnail": {
-      "Zoom": 2.4793,
-      "X": 0.4977,
-      "Y": 0.2021
+      "Zoom": 2.7778,
+      "X": 0.49,
+      "Y": 0.16
+    },
+    "MaleThumbnail": {
+      "Zoom": 2.7778,
+      "X": 0.485,
+      "Y": 0.15
     },
     "MaleFigure": {
       "X": 0.125,
@@ -14356,9 +14511,14 @@
     "MalePortrait": "shieldguard-male",
     "ArtSource": "ShieldMaiden",
     "Thumbnail": {
-      "Zoom": 2.3791,
-      "X": 0.6227,
-      "Y": 0.2102
+      "Zoom": 3.5714,
+      "X": 0.51,
+      "Y": 0.19
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.475,
+      "Y": 0.165
     },
     "MaleFigure": {
       "X": 0.208,
@@ -14499,9 +14659,14 @@
     "MalePortrait": "acolyte-male",
     "ArtSource": "Sister",
     "Thumbnail": {
-      "Zoom": 2.4223,
-      "X": 0.5193,
-      "Y": 0.2065
+      "Zoom": 3.5714,
+      "X": 0.505,
+      "Y": 0.115
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.495,
+      "Y": 0.115
     },
     "MaleFigure": {
       "X": 0.1143,
@@ -14637,9 +14802,9 @@
     "Portrait": "skelepede",
     "ArtSource": "Skelepede00",
     "Thumbnail": {
-      "Zoom": 0.9731,
-      "X": 0.4958,
-      "Y": 0.5047
+      "Zoom": 2.6316,
+      "X": 0.48,
+      "Y": 0.16
     },
     "Figure": {
       "X": 0.0293,
@@ -14758,9 +14923,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Skelepede01",
     "Thumbnail": {
-      "Zoom": 0.9896,
-      "X": 0.5138,
-      "Y": 0.5071
+      "Zoom": 2.6316,
+      "X": 0.51,
+      "Y": 0.17
     },
     "Figure": {
       "X": 0.0283,
@@ -14879,9 +15044,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Skelepede02",
     "Thumbnail": {
-      "Zoom": 0.9929,
-      "X": 0.5037,
-      "Y": 0.5047
+      "Zoom": 2.6316,
+      "X": 0.46,
+      "Y": 0.17
     },
     "Figure": {
       "X": 0.1152,
@@ -14999,9 +15164,9 @@
     "Portrait": "slasher-female",
     "ArtSource": "Slasher",
     "Thumbnail": {
-      "Zoom": 2.6379,
-      "X": 0.48,
-      "Y": 0.2057
+      "Zoom": 3.5714,
+      "X": 0.49,
+      "Y": 0.165
     },
     "Figure": {
       "X": 0.2637,
@@ -15615,9 +15780,9 @@
     "Portrait": "soldier",
     "ArtSource": "Soldier00",
     "Thumbnail": {
-      "Zoom": 2.3791,
-      "X": 0.4727,
-      "Y": 0.2102
+      "Zoom": 3.4483,
+      "X": 0.46,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -15732,9 +15897,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Soldier01",
     "Thumbnail": {
-      "Zoom": 2.3791,
-      "X": 0.5477,
-      "Y": 0.2102
+      "Zoom": 3.4483,
+      "X": 0.5,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.2529,
@@ -15849,9 +16014,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Soldier02",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.5118,
-      "Y": 0.2102
+      "Zoom": 3.4483,
+      "X": 0.48,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.2695,
@@ -15966,9 +16131,9 @@
     "PortraitVariant": 3,
     "ArtSource": "Soldier03",
     "Thumbnail": {
-      "Zoom": 2.3791,
-      "X": 0.5024,
-      "Y": 0.2102
+      "Zoom": 3.4483,
+      "X": 0.465,
+      "Y": 0.14
     },
     "Figure": {
       "X": 0.209,
@@ -16083,9 +16248,14 @@
     "MalePortrait": "speedster-male",
     "ArtSource": "Speedster",
     "Thumbnail": {
-      "Zoom": 2.5878,
-      "X": 0.5368,
-      "Y": 0.1696
+      "Zoom": 3.5714,
+      "X": 0.565,
+      "Y": 0.13
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.49,
+      "Y": 0.125
     },
     "MaleFigure": {
       "X": 0.3066,
@@ -16222,9 +16392,9 @@
     "Portrait": "steppin-razor",
     "ArtSource": "SteppinRazor00",
     "Thumbnail": {
-      "Zoom": 2.53,
-      "X": 0.5371,
-      "Y": 0.2151
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.17
     },
     "Figure": {
       "X": 0.04,
@@ -16338,9 +16508,9 @@
     "PortraitVariant": 1,
     "ArtSource": "SteppinRazor01",
     "Thumbnail": {
-      "Zoom": 2.4762,
-      "X": 0.6225,
-      "Y": 0.2018
+      "Zoom": 3.125,
+      "X": 0.535,
+      "Y": 0.16
     },
     "Figure": {
       "X": 0.0029,
@@ -16454,9 +16624,9 @@
     "PortraitVariant": 2,
     "ArtSource": "SteppinRazor02",
     "Thumbnail": {
-      "Zoom": 2.5018,
-      "X": 0.391,
-      "Y": 0.2014
+      "Zoom": 3.125,
+      "X": 0.485,
+      "Y": 0.165
     },
     "Figure": {
       "X": 0.0508,
@@ -16570,9 +16740,9 @@
     "PortraitVariant": 3,
     "ArtSource": "SteppinRazor04",
     "Thumbnail": {
-      "Zoom": 2.4871,
-      "X": 0.6008,
-      "Y": 0.2017
+      "Zoom": 3.125,
+      "X": 0.5,
+      "Y": 0.16
     },
     "Figure": {
       "X": 0.0107,
@@ -16686,9 +16856,9 @@
     "PortraitVariant": 4,
     "ArtSource": "SteppinRazor05",
     "Thumbnail": {
-      "Zoom": 2.48,
-      "X": 0.6078,
-      "Y": 0.2021
+      "Zoom": 3.125,
+      "X": 0.54,
+      "Y": 0.16
     },
     "Figure": {
       "X": 0.0166,
@@ -16800,9 +16970,9 @@
     "Portrait": "street-fighter-female",
     "ArtSource": "StreetFighter",
     "Thumbnail": {
-      "Zoom": 2.4732,
-      "X": 0.505,
-      "Y": 0.2023
+      "Zoom": 3.5714,
+      "X": 0.5,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.3057,
@@ -16934,9 +17104,9 @@
     "Portrait": "striker-female",
     "ArtSource": "Striker",
     "Thumbnail": {
-      "Zoom": 2.587,
-      "X": 0.5053,
-      "Y": 0.1943
+      "Zoom": 3.5714,
+      "X": 0.495,
+      "Y": 0.145
     },
     "Figure": {
       "X": 0.3301,
@@ -17068,9 +17238,9 @@
     "Portrait": "swamp-mistress",
     "ArtSource": "SwampMistress00",
     "Thumbnail": {
-      "Zoom": 2.4311,
-      "X": 0.5148,
-      "Y": 0.2058
+      "Zoom": 2.7778,
+      "X": 0.505,
+      "Y": 0.15
     },
     "Figure": {
       "X": 0.002,
@@ -17185,9 +17355,14 @@
     "MalePortrait": "sword-master-male",
     "ArtSource": "SwordMaster",
     "Thumbnail": {
-      "Zoom": 2.3791,
-      "X": 0.5524,
-      "Y": 0.2102
+      "Zoom": 3.5714,
+      "X": 0.55,
+      "Y": 0.155
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.62,
+      "Y": 0.115
     },
     "MaleFigure": {
       "X": 0.1699,
@@ -17326,9 +17501,14 @@
     "MalePortrait": "tank-male",
     "ArtSource": "Tank",
     "Thumbnail": {
-      "Zoom": 2.5209,
-      "X": 0.5743,
-      "Y": 0.2145
+      "Zoom": 3.5714,
+      "X": 0.535,
+      "Y": 0.155
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.545,
+      "Y": 0.1
     },
     "MaleFigure": {
       "X": 0.1182,
@@ -17468,9 +17648,9 @@
     "Portrait": "tech-gremlin",
     "ArtSource": "TechGremlin00",
     "Thumbnail": {
-      "Zoom": 2.6795,
-      "X": 0.4595,
-      "Y": 0.2278
+      "Zoom": 2.381,
+      "X": 0.39,
+      "Y": 0.23
     },
     "Figure": {
       "X": 0.0752,
@@ -17587,9 +17767,9 @@
     "PortraitVariant": 1,
     "ArtSource": "TechGremlin01",
     "Thumbnail": {
-      "Zoom": 2.6767,
-      "X": 0.4648,
-      "Y": 0.2368
+      "Zoom": 2.5,
+      "X": 0.42,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0674,
@@ -17705,9 +17885,9 @@
     "PortraitVariant": 2,
     "ArtSource": "TechGremlin02",
     "Thumbnail": {
-      "Zoom": 2.65,
-      "X": 0.4699,
-      "Y": 0.2254
+      "Zoom": 2.381,
+      "X": 0.41,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0674,
@@ -17822,9 +18002,14 @@
     "MalePortrait": "technician-male",
     "ArtSource": "Technician",
     "Thumbnail": {
-      "Zoom": 2.704,
-      "X": 0.5151,
-      "Y": 0.1845
+      "Zoom": 3.5714,
+      "X": 0.505,
+      "Y": 0.115
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.51,
+      "Y": 0.11
     },
     "MaleFigure": {
       "X": 0.3096,
@@ -17954,9 +18139,9 @@
     "Portrait": "templar",
     "ArtSource": "Templar00",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4977,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.2607,
@@ -18072,9 +18257,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Templar01",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4977,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.3047,
@@ -18189,9 +18374,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Templar02",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4977,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.5,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.3047,
@@ -18307,9 +18492,9 @@
     "PortraitVariant": 3,
     "ArtSource": "Templar03",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4977,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.5,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.3047,
@@ -18424,9 +18609,9 @@
     "PortraitVariant": 4,
     "ArtSource": "Templar04",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4977,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.5,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.3047,
@@ -18542,9 +18727,9 @@
     "PortraitVariant": 5,
     "ArtSource": "Templar05",
     "Thumbnail": {
-      "Zoom": 2.3788,
-      "X": 0.4977,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.5,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.2764,
@@ -18659,14 +18844,14 @@
     "MalePortrait": "thief-male",
     "ArtSource": "Thief",
     "Thumbnail": {
-      "Zoom": 2.4296,
-      "X": 0.5383,
-      "Y": 0.206
+      "Zoom": 3.125,
+      "X": 0.505,
+      "Y": 0.145
     },
     "MaleThumbnail": {
-      "Zoom": 3.2,
-      "X": 0.44,
-      "Y": 0.16
+      "Zoom": 3.5714,
+      "X": 0.425,
+      "Y": 0.115
     },
     "MaleFigure": {
       "X": 0.1768,
@@ -18804,9 +18989,14 @@
     "MalePortrait": "tinkerer-male",
     "ArtSource": "Tinkerer",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4977,
-      "Y": 0.2102
+      "Zoom": 3.4483,
+      "X": 0.545,
+      "Y": 0.15
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.53,
+      "Y": 0.195
     },
     "MaleFigure": {
       "X": 0.0986,
@@ -18936,9 +19126,9 @@
     "Portrait": "toad",
     "ArtSource": "Toad00",
     "Thumbnail": {
-      "Zoom": 0.9615,
+      "Zoom": 1.7241,
       "X": 0.5,
-      "Y": 0.5
+      "Y": 0.42
     },
     "Figure": {
       "X": 0.0303,
@@ -19057,9 +19247,9 @@
     "Portrait": "tree-golem",
     "ArtSource": "TreeGolem00",
     "Thumbnail": {
-      "Zoom": 0.963,
-      "X": 0.5005,
-      "Y": 0.5002
+      "Zoom": 1.9231,
+      "X": 0.42,
+      "Y": 0.27
     },
     "Figure": {
       "X": 0,
@@ -19183,9 +19373,9 @@
     "PortraitVariant": 1,
     "ArtSource": "TreeGolem01",
     "Thumbnail": {
-      "Zoom": 0.9614,
-      "X": 0.4998,
-      "Y": 0.4998
+      "Zoom": 2,
+      "X": 0.42,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0,
@@ -19309,9 +19499,9 @@
     "PortraitVariant": 2,
     "ArtSource": "TreeGolem02",
     "Thumbnail": {
-      "Zoom": 0.9614,
-      "X": 0.4998,
-      "Y": 0.4998
+      "Zoom": 2,
+      "X": 0.37,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0,
@@ -19435,9 +19625,9 @@
     "PortraitVariant": 3,
     "ArtSource": "TreeGolem03",
     "Thumbnail": {
-      "Zoom": 0.9614,
-      "X": 0.4998,
-      "Y": 0.4998
+      "Zoom": 2,
+      "X": 0.39,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0,
@@ -19561,9 +19751,9 @@
     "PortraitVariant": 4,
     "ArtSource": "TreeGolem04",
     "Thumbnail": {
-      "Zoom": 0.9614,
-      "X": 0.4998,
-      "Y": 0.4998
+      "Zoom": 2,
+      "X": 0.4,
+      "Y": 0.27
     },
     "Figure": {
       "X": 0,
@@ -19687,9 +19877,9 @@
     "PortraitVariant": 5,
     "ArtSource": "TreeGolem06",
     "Thumbnail": {
-      "Zoom": 0.9676,
-      "X": 0.5075,
-      "Y": 0.5029
+      "Zoom": 2,
+      "X": 0.36,
+      "Y": 0.26
     },
     "Figure": {
       "X": 0.0166,
@@ -19815,9 +20005,9 @@
     "PortraitVariant": 5,
     "ArtSource": "TreeGolem06",
     "Thumbnail": {
-      "Zoom": 0.9676,
-      "X": 0.5075,
-      "Y": 0.5029
+      "Zoom": 2,
+      "X": 0.36,
+      "Y": 0.26
     },
     "Figure": {
       "X": 0.0166,
@@ -19936,9 +20126,9 @@
     "Portrait": "undead",
     "ArtSource": "Undead00",
     "Thumbnail": {
-      "Zoom": 0.9611,
-      "X": 0.4999,
-      "Y": 0.508
+      "Zoom": 2.1739,
+      "X": 0.54,
+      "Y": 0.2
     },
     "Figure": {
       "X": 0,
@@ -20055,9 +20245,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Undead01",
     "Thumbnail": {
-      "Zoom": 0.9614,
-      "X": 0.4998,
-      "Y": 0.4998
+      "Zoom": 2.1739,
+      "X": 0.46,
+      "Y": 0.2
     },
     "Figure": {
       "X": 0,
@@ -20174,9 +20364,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Undead02",
     "Thumbnail": {
-      "Zoom": 0.9614,
-      "X": 0.4998,
-      "Y": 0.4998
+      "Zoom": 2.1739,
+      "X": 0.5,
+      "Y": 0.19
     },
     "Figure": {
       "X": 0,
@@ -20293,9 +20483,9 @@
     "PortraitVariant": 3,
     "ArtSource": "Undead04",
     "Thumbnail": {
-      "Zoom": 0.9808,
-      "X": 0.4899,
-      "Y": 0.5112
+      "Zoom": 2.1739,
+      "X": 0.48,
+      "Y": 0.2
     },
     "Figure": {
       "X": 0,
@@ -20416,9 +20606,14 @@
     "MalePortrait": "vampire-male",
     "ArtSource": "Vampire",
     "Thumbnail": {
-      "Zoom": 2.4924,
-      "X": 0.4878,
-      "Y": 0.2006
+      "Zoom": 3.125,
+      "X": 0.5,
+      "Y": 0.14
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.12
     },
     "MaleFigure": {
       "X": 0.2568,
@@ -20557,9 +20752,9 @@
     "Portrait": "vulture",
     "ArtSource": "Vulture",
     "Thumbnail": {
-      "Zoom": 0.9614,
-      "X": 0.4998,
-      "Y": 0.4998
+      "Zoom": 1.7241,
+      "X": 0.4,
+      "Y": 0.36
     },
     "Figure": {
       "X": 0,
@@ -20673,9 +20868,14 @@
     "MalePortrait": "war-chief-male",
     "ArtSource": "WarChief",
     "Thumbnail": {
-      "Zoom": 2.5045,
-      "X": 0.4273,
-      "Y": 0.2003
+      "Zoom": 3.3333,
+      "X": 0.53,
+      "Y": 0.155
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.5,
+      "Y": 0.125
     },
     "MaleFigure": {
       "X": 0.1025,
@@ -20815,9 +21015,9 @@
     "Portrait": "werewolf",
     "ArtSource": "Werewolf00",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.18,
-      "Y": 0.23
+      "Zoom": 2.9412,
+      "X": 0.225,
+      "Y": 0.22
     },
     "Figure": {
       "X": 0,
@@ -20937,9 +21137,14 @@
     "MalePortrait": "white-ninja-male",
     "ArtSource": "WhiteNinja",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4977,
-      "Y": 0.2102
+      "Zoom": 3.4483,
+      "X": 0.5,
+      "Y": 0.125
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.12
     },
     "MaleFigure": {
       "X": 0.2178,
@@ -21078,9 +21283,14 @@
     "MalePortrait": "lightweaver-male",
     "ArtSource": "WhiteWitch",
     "Thumbnail": {
-      "Zoom": 2.3787,
-      "X": 0.4633,
-      "Y": 0.2102
+      "Zoom": 2.7778,
+      "X": 0.49,
+      "Y": 0.18
+    },
+    "MaleThumbnail": {
+      "Zoom": 2.7778,
+      "X": 0.51,
+      "Y": 0.175
     },
     "MaleFigure": {
       "X": 0.1855,
@@ -21216,9 +21426,14 @@
     "MalePortrait": "monster-tamer-male",
     "ArtSource": "WildChild",
     "Thumbnail": {
-      "Zoom": 2.5115,
-      "X": 0.5016,
-      "Y": 0.2056
+      "Zoom": 3.3333,
+      "X": 0.475,
+      "Y": 0.165
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.47,
+      "Y": 0.125
     },
     "MaleFigure": {
       "X": 0.2373,
@@ -21352,9 +21567,9 @@
     "Portrait": "wolf",
     "ArtSource": "Wolf00",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.26,
-      "Y": 0.16
+      "Zoom": 3.125,
+      "X": 0.27,
+      "Y": 0.17
     },
     "Figure": {
       "X": 0.1572,
@@ -21472,9 +21687,9 @@
     "PortraitVariant": 1,
     "ArtSource": "Wolf01",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.74,
-      "Y": 0.37
+      "Zoom": 2.1739,
+      "X": 0.75,
+      "Y": 0.3
     },
     "Figure": {
       "X": 0.0869,
@@ -21592,9 +21807,9 @@
     "PortraitVariant": 2,
     "ArtSource": "Wolf02",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.79,
-      "Y": 0.31
+      "Zoom": 2.2727,
+      "X": 0.8,
+      "Y": 0.23
     },
     "Figure": {
       "X": 0.0918,
@@ -21712,9 +21927,9 @@
     "PortraitVariant": 3,
     "ArtSource": "Wolf03",
     "Thumbnail": {
-      "Zoom": 3,
-      "X": 0.71,
-      "Y": 0.38
+      "Zoom": 2.1739,
+      "X": 0.7,
+      "Y": 0.3
     },
     "Figure": {
       "X": 0.0664,
@@ -21833,9 +22048,14 @@
     "MalePortrait": "yellow-ninja-male",
     "ArtSource": "YellowNinja",
     "Thumbnail": {
-      "Zoom": 2.4716,
-      "X": 0.5316,
-      "Y": 0.2022
+      "Zoom": 3.3333,
+      "X": 0.52,
+      "Y": 0.155
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.4483,
+      "X": 0.5,
+      "Y": 0.12
     },
     "MaleFigure": {
       "X": 0.2734,
@@ -21988,9 +22208,9 @@
     "Portrait": "yeti",
     "ArtSource": "Yeti",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.33,
-      "Y": 0.27
+      "Zoom": 2.6316,
+      "X": 0.36,
+      "Y": 0.23
     },
     "Figure": {
       "X": 0,
@@ -22488,9 +22708,9 @@
     "Portrait": "naga",
     "ArtSource": "naga00",
     "Thumbnail": {
-      "Zoom": 1.03,
-      "X": 0.5328,
-      "Y": 0.4906
+      "Zoom": 2.1739,
+      "X": 0.38,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0762,
@@ -22571,9 +22791,9 @@
     "Portrait": "hex-sniper-female",
     "ArtSource": "hexsniper",
     "Thumbnail": {
-      "Zoom": 3.8854,
-      "X": 0.5027,
-      "Y": 0.3152
+      "Zoom": 3.7037,
+      "X": 0.485,
+      "Y": 0.305
     },
     "Figure": {
       "X": 0.1875,
@@ -22705,9 +22925,9 @@
     "Portrait": "hex-warden",
     "ArtSource": "hexwarden",
     "Thumbnail": {
-      "Zoom": 3.8278,
-      "X": 0.4695,
-      "Y": 0.3015
+      "Zoom": 3.7037,
+      "X": 0.455,
+      "Y": 0.305
     },
     "Figure": {
       "X": 0.1875,
@@ -22839,9 +23059,9 @@
     "Portrait": "hex-stalker",
     "ArtSource": "hexstalker",
     "Thumbnail": {
-      "Zoom": 3.8248,
-      "X": 0.5331,
-      "Y": 0.3183
+      "Zoom": 3.7037,
+      "X": 0.57,
+      "Y": 0.31
     },
     "Figure": {
       "X": 0.1904,
@@ -22974,9 +23194,9 @@
     "Portrait": "chronomancer",
     "ArtSource": "chronomancer",
     "Thumbnail": {
-      "Zoom": 2.6474,
-      "X": 0.4461,
-      "Y": 0.292
+      "Zoom": 3.3333,
+      "X": 0.475,
+      "Y": 0.275
     },
     "Figure": {
       "X": 0.0117,
@@ -23056,9 +23276,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -23140,9 +23360,14 @@
     "MalePortrait": "monster-tamer-male",
     "ArtSource": "WildChild",
     "Thumbnail": {
-      "Zoom": 2.5115,
-      "X": 0.5016,
-      "Y": 0.2056
+      "Zoom": 3.3333,
+      "X": 0.475,
+      "Y": 0.165
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.47,
+      "Y": 0.125
     },
     "MaleFigure": {
       "X": 0.2373,
@@ -23277,9 +23502,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -23414,9 +23639,14 @@
     "MalePortrait": "herald-male",
     "ArtSource": "herald",
     "Thumbnail": {
-      "Zoom": 2.844,
-      "X": 0.4883,
-      "Y": 0.1592
+      "Zoom": 3.3333,
+      "X": 0.5,
+      "Y": 0.165
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.3333,
+      "X": 0.475,
+      "Y": 0.155
     },
     "MaleFigure": {
       "X": 0.1035,
@@ -23552,9 +23782,14 @@
     "MalePortrait": "tactician-male",
     "ArtSource": "tactician",
     "Thumbnail": {
-      "Zoom": 2.69,
-      "X": 0.4917,
-      "Y": 0.1162
+      "Zoom": 3.5714,
+      "X": 0.52,
+      "Y": 0.125
+    },
+    "MaleThumbnail": {
+      "Zoom": 3.5714,
+      "X": 0.525,
+      "Y": 0.11
     },
     "MaleFigure": {
       "X": 0.2324,
@@ -23689,9 +23924,9 @@
     "Portrait": "harpy-raider",
     "ArtSource": "harpy01",
     "Thumbnail": {
-      "Zoom": 2.7156,
-      "X": 0.4023,
-      "Y": 0.1045
+      "Zoom": 3.3333,
+      "X": 0.4,
+      "Y": 0.15
     },
     "Figure": {
       "X": 0.0479,
@@ -23807,9 +24042,9 @@
     "Portrait": "harpy-shrieker",
     "ArtSource": "harpy02",
     "Thumbnail": {
-      "Zoom": 2.7801,
-      "X": 0.5068,
-      "Y": 0.1076
+      "Zoom": 3.3333,
+      "X": 0.535,
+      "Y": 0.14
     },
     "Figure": {
       "X": 0.0752,
@@ -23926,9 +24161,9 @@
     "Portrait": "harpy-spotter",
     "ArtSource": "harpy03",
     "Thumbnail": {
-      "Zoom": 2.56,
-      "X": 0.4355,
-      "Y": 0.128
+      "Zoom": 3.3333,
+      "X": 0.53,
+      "Y": 0.155
     },
     "Figure": {
       "X": 0.0146,
@@ -24044,9 +24279,9 @@
     "Portrait": "void-sentinel",
     "ArtSource": "voidsentinel",
     "Thumbnail": {
-      "Zoom": 2.4734,
-      "X": 0.4868,
-      "Y": 0.1448
+      "Zoom": 2.7778,
+      "X": 0.51,
+      "Y": 0.17
     },
     "Figure": {
       "X": 0.0967,
@@ -24167,9 +24402,9 @@
     "Portrait": "lich",
     "ArtSource": "lich",
     "Thumbnail": {
-      "Zoom": 2.5026,
+      "Zoom": 2.9412,
       "X": 0.5,
-      "Y": 0.1601
+      "Y": 0.14
     },
     "Figure": {
       "X": 0.0205,
@@ -24300,9 +24535,9 @@
     "Portrait": "infernalist-zealot",
     "ArtSource": "infernalist01",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.25,
-      "Y": 0.22
+      "Zoom": 3.5714,
+      "X": 0.24,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0898,
@@ -24420,9 +24655,9 @@
     "Portrait": "infernalist-pyromancer",
     "ArtSource": "infernalist02",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.25,
-      "Y": 0.23
+      "Zoom": 3.5714,
+      "X": 0.24,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0,
@@ -24539,9 +24774,9 @@
     "Portrait": "infernalist-bloodbinder",
     "ArtSource": "infernalist03",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.27,
-      "Y": 0.22
+      "Zoom": 3.5714,
+      "X": 0.25,
+      "Y": 0.23
     },
     "Figure": {
       "X": 0.0713,
@@ -24658,9 +24893,9 @@
     "Portrait": "infernalist-executioner",
     "ArtSource": "infernalist04",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.23,
-      "Y": 0.25
+      "Zoom": 3.5714,
+      "X": 0.25,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0234,
@@ -24777,9 +25012,9 @@
     "Portrait": "bulwark-rifleman",
     "ArtSource": "heavytrooper01",
     "Thumbnail": {
-      "Zoom": 2.5865,
-      "X": 0.474,
-      "Y": 0.1328
+      "Zoom": 3.5714,
+      "X": 0.5,
+      "Y": 0.17
     },
     "Figure": {
       "X": 0.0742,
@@ -24897,9 +25132,9 @@
     "Portrait": "bulwark-shieldbearer",
     "ArtSource": "heavytrooper02",
     "Thumbnail": {
-      "Zoom": 2.6195,
-      "X": 0.5193,
-      "Y": 0.1386
+      "Zoom": 3.5714,
+      "X": 0.51,
+      "Y": 0.155
     },
     "Figure": {
       "X": 0.0732,
@@ -25017,9 +25252,9 @@
     "Portrait": "bulwark-siphoner",
     "ArtSource": "heavytrooper03",
     "Thumbnail": {
-      "Zoom": 2.7142,
-      "X": 0.5253,
-      "Y": 0.1361
+      "Zoom": 3.7037,
+      "X": 0.51,
+      "Y": 0.155
     },
     "Figure": {
       "X": 0.0947,
@@ -25147,9 +25382,9 @@
     "Portrait": "bulwark-siege-gunner",
     "ArtSource": "heavytrooper04",
     "Thumbnail": {
-      "Zoom": 2.6349,
-      "X": 0.477,
-      "Y": 0.1491
+      "Zoom": 3.7037,
+      "X": 0.5,
+      "Y": 0.155
     },
     "Figure": {
       "X": 0.0752,
@@ -25267,9 +25502,9 @@
     "Portrait": "watch-sentry",
     "ArtSource": "wraithknight01",
     "Thumbnail": {
-      "Zoom": 2.8025,
-      "X": 0.5435,
-      "Y": 0.0845
+      "Zoom": 3.5714,
+      "X": 0.53,
+      "Y": 0.135
     },
     "Figure": {
       "X": 0.2549,
@@ -25391,9 +25626,9 @@
     "Portrait": "watch-reaver",
     "ArtSource": "wraithknight02",
     "Thumbnail": {
-      "Zoom": 2.7733,
-      "X": 0.5057,
-      "Y": 0.0765
+      "Zoom": 3.5714,
+      "X": 0.53,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.2422,
@@ -25513,9 +25748,9 @@
     "Portrait": "watch-vigilant",
     "ArtSource": "wraithknight03",
     "Thumbnail": {
-      "Zoom": 2.7561,
-      "X": 0.5252,
-      "Y": 0.0907
+      "Zoom": 3.5714,
+      "X": 0.54,
+      "Y": 0.135
     },
     "Figure": {
       "X": 0.2412,
@@ -25634,9 +25869,9 @@
     "Portrait": "choir-cantor",
     "ArtSource": "cultist01",
     "Thumbnail": {
-      "Zoom": 2.8007,
-      "X": 0.4995,
-      "Y": 0.1236
+      "Zoom": 3.5714,
+      "X": 0.505,
+      "Y": 0.125
     },
     "Figure": {
       "X": 0.2139,
@@ -25755,9 +25990,9 @@
     "Portrait": "choir-psalmist",
     "ArtSource": "cultist02",
     "Thumbnail": {
-      "Zoom": 2.7839,
-      "X": 0.483,
-      "Y": 0.1124
+      "Zoom": 3.5714,
+      "X": 0.475,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.293,
@@ -25876,9 +26111,9 @@
     "Portrait": "choir-confessor",
     "ArtSource": "cultist03",
     "Thumbnail": {
-      "Zoom": 2.8583,
-      "X": 0.5,
-      "Y": 0.1251
+      "Zoom": 3.5714,
+      "X": 0.49,
+      "Y": 0.135
     },
     "Figure": {
       "X": 0.2988,
@@ -25995,9 +26230,9 @@
     "Portrait": "herd-boss",
     "ArtSource": "minotaur01",
     "Thumbnail": {
-      "Zoom": 2.6286,
-      "X": 0.4659,
-      "Y": 0.1049
+      "Zoom": 3.5714,
+      "X": 0.505,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.0537,
@@ -26116,9 +26351,9 @@
     "Portrait": "herd-bouncer",
     "ArtSource": "minotaur02",
     "Thumbnail": {
-      "Zoom": 3.1741,
-      "X": 0.4808,
-      "Y": 0.1041
+      "Zoom": 3.5714,
+      "X": 0.51,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.1475,
@@ -26238,9 +26473,9 @@
     "Portrait": "herd-gorer",
     "ArtSource": "minotaur03",
     "Thumbnail": {
-      "Zoom": 2.6947,
-      "X": 0.4746,
-      "Y": 0.0997
+      "Zoom": 3.4483,
+      "X": 0.475,
+      "Y": 0.12
     },
     "Figure": {
       "X": 0.0459,
@@ -26360,9 +26595,9 @@
     "Portrait": "herd-breaker",
     "ArtSource": "minotaur04",
     "Thumbnail": {
-      "Zoom": 3.0989,
-      "X": 0.4752,
-      "Y": 0.0988
+      "Zoom": 3.7037,
+      "X": 0.465,
+      "Y": 0.125
     },
     "Figure": {
       "X": 0.1328,
@@ -26481,9 +26716,9 @@
     "Portrait": "hellspawn-ravager",
     "ArtSource": "hellspawn01",
     "Thumbnail": {
-      "Zoom": 3.6,
-      "X": 0.33,
-      "Y": 0.14
+      "Zoom": 3.2258,
+      "X": 0.36,
+      "Y": 0.15
     },
     "Figure": {
       "X": 0.0391,
@@ -26600,9 +26835,9 @@
     "Portrait": "hellspawn-drinker",
     "ArtSource": "hellspawn02",
     "Thumbnail": {
-      "Zoom": 3.4,
-      "X": 0.3,
-      "Y": 0.15
+      "Zoom": 3.125,
+      "X": 0.37,
+      "Y": 0.155
     },
     "Figure": {
       "X": 0.0273,
@@ -26730,9 +26965,9 @@
     "Portrait": "hellspawn-emberheart",
     "ArtSource": "hellspawn03",
     "Thumbnail": {
-      "Zoom": 3.4,
-      "X": 0.33,
-      "Y": 0.16
+      "Zoom": 3.125,
+      "X": 0.37,
+      "Y": 0.15
     },
     "Figure": {
       "X": 0.0254,
@@ -26850,9 +27085,9 @@
     "Portrait": "hellspawn-scaleback",
     "ArtSource": "hellspawn04",
     "Thumbnail": {
-      "Zoom": 3.4,
-      "X": 0.34,
-      "Y": 0.16
+      "Zoom": 3.2258,
+      "X": 0.37,
+      "Y": 0.15
     },
     "Figure": {
       "X": 0.0361,
@@ -26972,9 +27207,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -27088,9 +27323,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -27204,9 +27439,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -27329,9 +27564,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -27446,9 +27681,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -27573,9 +27808,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -27697,9 +27932,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -27813,9 +28048,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -27932,9 +28167,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -28049,9 +28284,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -28171,9 +28406,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -28290,9 +28525,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -28431,9 +28666,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -28559,9 +28794,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -28686,9 +28921,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -28802,9 +29037,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -28918,9 +29153,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -29044,9 +29279,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -29160,9 +29395,9 @@
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -29275,9 +29510,9 @@
     "Portrait": "mocking-echo",
     "ArtSource": "mockingecho",
     "Thumbnail": {
-      "Zoom": 2.3786,
-      "X": 0.493,
-      "Y": 0.2102
+      "Zoom": 3.3333,
+      "X": 0.49,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0,
@@ -29391,14 +29626,14 @@
     "MalePortrait": "warden-male",
     "ArtSource": "Warden",
     "Thumbnail": {
-      "Zoom": 2.4,
-      "X": 0.535,
-      "Y": 0.185
+      "Zoom": 3.2258,
+      "X": 0.54,
+      "Y": 0.155
     },
     "MaleThumbnail": {
-      "Zoom": 2.4,
-      "X": 0.535,
-      "Y": 0.15
+      "Zoom": 3.3333,
+      "X": 0.545,
+      "Y": 0.135
     },
     "MaleFigure": {
       "X": 0.1904,
@@ -29539,9 +29774,9 @@
     "Portrait": "werewolf",
     "ArtSource": "Werewolf00",
     "Thumbnail": {
-      "Zoom": 3.2,
-      "X": 0.18,
-      "Y": 0.23
+      "Zoom": 2.9412,
+      "X": 0.225,
+      "Y": 0.22
     },
     "Figure": {
       "X": 0,
@@ -29673,9 +29908,9 @@
     "PortraitVariant": 4,
     "ArtSource": "TreeGolem04",
     "Thumbnail": {
-      "Zoom": 0.9614,
-      "X": 0.4998,
-      "Y": 0.4998
+      "Zoom": 2,
+      "X": 0.4,
+      "Y": 0.27
     },
     "Figure": {
       "X": 0,
@@ -29809,9 +30044,9 @@
     "Portrait": "naga",
     "ArtSource": "Naga00",
     "Thumbnail": {
-      "Zoom": 1.03,
-      "X": 0.5328,
-      "Y": 0.4906
+      "Zoom": 2.1739,
+      "X": 0.38,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0762,
@@ -29939,9 +30174,9 @@
     "Portrait": "sand-maw",
     "ArtSource": "SandMaw",
     "Thumbnail": {
-      "Zoom": 0.9649,
-      "X": 0.4994,
-      "Y": 0.5017
+      "Zoom": 1.7241,
+      "X": 0.6,
+      "Y": 0.3
     },
     "Figure": {
       "X": 0,
@@ -30067,9 +30302,9 @@
     "Portrait": "demon-lord",
     "ArtSource": "DemonLord",
     "Thumbnail": {
-      "Zoom": 2.4113,
-      "X": 0.5436,
-      "Y": 0.2073
+      "Zoom": 2.381,
+      "X": 0.46,
+      "Y": 0.2
     },
     "Figure": {
       "X": 0.1611,
@@ -30197,9 +30432,9 @@
     "Portrait": "skelepede",
     "ArtSource": "Skelepede00",
     "Thumbnail": {
-      "Zoom": 0.9731,
-      "X": 0.4958,
-      "Y": 0.5047
+      "Zoom": 2.6316,
+      "X": 0.48,
+      "Y": 0.16
     },
     "Figure": {
       "X": 0.0293,
@@ -30332,9 +30567,9 @@
     "PortraitVariant": 6,
     "ArtSource": "CeramicKnight06",
     "Thumbnail": {
-      "Zoom": 2.5144,
-      "X": 0.5068,
-      "Y": 0.2001
+      "Zoom": 3.5714,
+      "X": 0.475,
+      "Y": 0.13
     },
     "Figure": {
       "X": 0.3271,
@@ -30464,9 +30699,9 @@
     "Portrait": "rabbit",
     "ArtSource": "rabbit00",
     "Thumbnail": {
-      "Zoom": 2.0,
-      "X": 0.53,
-      "Y": 0.25
+      "Zoom": 2.1739,
+      "X": 0.5,
+      "Y": 0.22
     },
     "Figure": {
       "X": 0.0156,
@@ -30533,9 +30768,9 @@
     "Portrait": "rabbit",
     "ArtSource": "rabbit01",
     "Thumbnail": {
-      "Zoom": 2.174,
-      "X": 0.54,
-      "Y": 0.24
+      "Zoom": 2.1739,
+      "X": 0.53,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0752,
@@ -30603,9 +30838,9 @@
     "Portrait": "rabbit",
     "ArtSource": "rabbit00#1",
     "Thumbnail": {
-      "Zoom": 1.852,
-      "X": 0.47,
-      "Y": 0.26
+      "Zoom": 2,
+      "X": 0.48,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0283,
@@ -30673,9 +30908,9 @@
     "Portrait": "rabbit",
     "ArtSource": "rabbit01#2",
     "Thumbnail": {
-      "Zoom": 2.174,
+      "Zoom": 2.2727,
       "X": 0.38,
-      "Y": 0.24
+      "Y": 0.26
     },
     "Figure": {
       "X": 0.0977,
@@ -30743,8 +30978,8 @@
     "Portrait": "squirrel",
     "ArtSource": "squirrel00",
     "Thumbnail": {
-      "Zoom": 2.174,
-      "X": 0.32,
+      "Zoom": 2.1739,
+      "X": 0.34,
       "Y": 0.42
     },
     "Figure": {
@@ -30812,9 +31047,9 @@
     "Portrait": "squirrel",
     "ArtSource": "squirrel01",
     "Thumbnail": {
-      "Zoom": 2.174,
-      "X": 0.29,
-      "Y": 0.38
+      "Zoom": 2.381,
+      "X": 0.31,
+      "Y": 0.36
     },
     "Figure": {
       "X": 0.1133,
@@ -30882,9 +31117,9 @@
     "Portrait": "squirrel",
     "ArtSource": "squirrel02",
     "Thumbnail": {
-      "Zoom": 2.273,
-      "X": 0.22,
-      "Y": 0.25
+      "Zoom": 2.5,
+      "X": 0.21,
+      "Y": 0.27
     },
     "Figure": {
       "X": 0.0029,
@@ -30952,9 +31187,9 @@
     "Portrait": "squirrel",
     "ArtSource": "squirrel01#4",
     "Thumbnail": {
-      "Zoom": 2.083,
-      "X": 0.73,
-      "Y": 0.4
+      "Zoom": 2,
+      "X": 0.74,
+      "Y": 0.38
     },
     "Figure": {
       "X": 0.0596,
@@ -31022,9 +31257,9 @@
     "Portrait": "capling",
     "ArtSource": "capling00",
     "Thumbnail": {
-      "Zoom": 1.856,
-      "X": 0.502,
-      "Y": 0.355
+      "Zoom": 1.7857,
+      "X": 0.45,
+      "Y": 0.35
     },
     "Figure": {
       "X": 0.0713,
@@ -31309,9 +31544,9 @@
     "Portrait": "boar",
     "ArtSource": "boar00",
     "Thumbnail": {
-      "Zoom": 2.174,
-      "X": 0.77,
-      "Y": 0.55
+      "Zoom": 2.1739,
+      "X": 0.8,
+      "Y": 0.53
     },
     "Figure": {
       "X": 0,
@@ -31378,9 +31613,9 @@
     "Portrait": "boar",
     "ArtSource": "boar00#2",
     "Thumbnail": {
-      "Zoom": 2.174,
-      "X": 0.23,
-      "Y": 0.54
+      "Zoom": 2,
+      "X": 0.22,
+      "Y": 0.53
     },
     "Figure": {
       "X": 0,
@@ -31448,9 +31683,9 @@
     "Portrait": "boar",
     "ArtSource": "boar00#3",
     "Thumbnail": {
-      "Zoom": 2.083,
-      "X": 0.24,
-      "Y": 0.5
+      "Zoom": 2.381,
+      "X": 0.21,
+      "Y": 0.47
     },
     "Figure": {
       "X": 0,
@@ -31518,9 +31753,9 @@
     "Portrait": "fox",
     "ArtSource": "fox00",
     "Thumbnail": {
-      "Zoom": 2.273,
+      "Zoom": 2.381,
       "X": 0.74,
-      "Y": 0.22
+      "Y": 0.23
     },
     "Figure": {
       "X": 0,
@@ -31587,8 +31822,8 @@
     "Portrait": "fox",
     "ArtSource": "fox01",
     "Thumbnail": {
-      "Zoom": 2.0,
-      "X": 0.75,
+      "Zoom": 2.1739,
+      "X": 0.74,
       "Y": 0.25
     },
     "Figure": {
@@ -31657,8 +31892,8 @@
     "Portrait": "fox",
     "ArtSource": "fox02",
     "Thumbnail": {
-      "Zoom": 2.174,
-      "X": 0.24,
+      "Zoom": 2.2727,
+      "X": 0.25,
       "Y": 0.25
     },
     "Figure": {
@@ -31727,9 +31962,9 @@
     "Portrait": "fox",
     "ArtSource": "fox01#1",
     "Thumbnail": {
-      "Zoom": 2.083,
-      "X": 0.25,
-      "Y": 0.24
+      "Zoom": 2.1739,
+      "X": 0.24,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0068,
@@ -31797,8 +32032,8 @@
     "Portrait": "badger",
     "ArtSource": "badger00",
     "Thumbnail": {
-      "Zoom": 2.222,
-      "X": 0.23,
+      "Zoom": 2.2727,
+      "X": 0.17,
       "Y": 0.32
     },
     "Figure": {
@@ -31866,7 +32101,7 @@
     "Portrait": "badger",
     "ArtSource": "badger01",
     "Thumbnail": {
-      "Zoom": 2.0,
+      "Zoom": 2.1739,
       "X": 0.75,
       "Y": 0.26
     },
@@ -31936,9 +32171,9 @@
     "Portrait": "badger",
     "ArtSource": "badger02",
     "Thumbnail": {
-      "Zoom": 2.381,
-      "X": 0.77,
-      "Y": 0.38
+      "Zoom": 2.7778,
+      "X": 0.79,
+      "Y": 0.41
     },
     "Figure": {
       "X": 0,
@@ -32006,9 +32241,9 @@
     "Portrait": "badger",
     "ArtSource": "badger00#1",
     "Thumbnail": {
-      "Zoom": 2.174,
-      "X": 0.66,
-      "Y": 0.46
+      "Zoom": 2.2727,
+      "X": 0.655,
+      "Y": 0.475
     },
     "Figure": {
       "X": 0.0059,
@@ -32076,9 +32311,9 @@
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat00",
     "Thumbnail": {
-      "Zoom": 2.273,
-      "X": 0.46,
-      "Y": 0.21
+      "Zoom": 2.9412,
+      "X": 0.465,
+      "Y": 0.18
     },
     "Figure": {
       "X": 0.0381,
@@ -32145,9 +32380,9 @@
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat01",
     "Thumbnail": {
-      "Zoom": 2.273,
-      "X": 0.27,
-      "Y": 0.22
+      "Zoom": 2.7778,
+      "X": 0.29,
+      "Y": 0.19
     },
     "Figure": {
       "X": 0.0498,
@@ -32215,9 +32450,9 @@
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat02",
     "Thumbnail": {
-      "Zoom": 1.852,
-      "X": 0.29,
-      "Y": 0.46
+      "Zoom": 2,
+      "X": 0.28,
+      "Y": 0.47
     },
     "Figure": {
       "X": 0.0479,
@@ -32285,9 +32520,9 @@
     "Portrait": "wildgoat",
     "ArtSource": "wildgoat02#1",
     "Thumbnail": {
-      "Zoom": 2.0,
-      "X": 0.75,
-      "Y": 0.24
+      "Zoom": 2.381,
+      "X": 0.77,
+      "Y": 0.21
     },
     "Figure": {
       "X": 0.0029,
@@ -32355,8 +32590,8 @@
     "Portrait": "grouse",
     "ArtSource": "grouse00",
     "Thumbnail": {
-      "Zoom": 2.273,
-      "X": 0.39,
+      "Zoom": 2.9412,
+      "X": 0.37,
       "Y": 0.36
     },
     "Figure": {
@@ -32424,9 +32659,9 @@
     "Portrait": "grouse",
     "ArtSource": "grouse01",
     "Thumbnail": {
-      "Zoom": 2.273,
-      "X": 0.42,
-      "Y": 0.26
+      "Zoom": 2.5,
+      "X": 0.41,
+      "Y": 0.24
     },
     "Figure": {
       "X": 0.0078,
@@ -32494,8 +32729,8 @@
     "Portrait": "grouse",
     "ArtSource": "grouse00#3",
     "Thumbnail": {
-      "Zoom": 2.273,
-      "X": 0.26,
+      "Zoom": 3.125,
+      "X": 0.24,
       "Y": 0.44
     },
     "Figure": {
@@ -32564,9 +32799,9 @@
     "Portrait": "grouse",
     "ArtSource": "grouse01#2",
     "Thumbnail": {
-      "Zoom": 2.273,
-      "X": 0.62,
-      "Y": 0.23
+      "Zoom": 2.5,
+      "X": 0.6,
+      "Y": 0.22
     },
     "Figure": {
       "X": 0,
@@ -32634,9 +32869,9 @@
     "Portrait": "pheasant",
     "ArtSource": "pheasant00",
     "Thumbnail": {
-      "Zoom": 2.5,
-      "X": 0.67,
-      "Y": 0.2
+      "Zoom": 2.7778,
+      "X": 0.65,
+      "Y": 0.16
     },
     "Figure": {
       "X": 0,
@@ -32703,9 +32938,9 @@
     "Portrait": "pheasant",
     "ArtSource": "pheasant01",
     "Thumbnail": {
-      "Zoom": 2.174,
+      "Zoom": 2.7778,
       "X": 0.36,
-      "Y": 0.26
+      "Y": 0.22
     },
     "Figure": {
       "X": 0.0508,
@@ -32773,9 +33008,9 @@
     "Portrait": "pheasant",
     "ArtSource": "pheasant01#3",
     "Thumbnail": {
-      "Zoom": 2.273,
-      "X": 0.41,
-      "Y": 0.27
+      "Zoom": 2.9412,
+      "X": 0.39,
+      "Y": 0.22
     },
     "Figure": {
       "X": 0.1426,
@@ -32843,9 +33078,9 @@
     "Portrait": "pheasant",
     "ArtSource": "pheasant00#3",
     "Thumbnail": {
-      "Zoom": 2.5,
-      "X": 0.75,
-      "Y": 0.2
+      "Zoom": 3.125,
+      "X": 0.755,
+      "Y": 0.15
     },
     "Figure": {
       "X": 0.0068,
@@ -32913,9 +33148,9 @@
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog01",
     "Thumbnail": {
-      "Zoom": 1.786,
-      "X": 0.68,
-      "Y": 0.56
+      "Zoom": 1.7857,
+      "X": 0.67,
+      "Y": 0.52
     },
     "Figure": {
       "X": 0.0488,
@@ -32983,9 +33218,9 @@
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog02",
     "Thumbnail": {
-      "Zoom": 1.786,
+      "Zoom": 1.7241,
       "X": 0.32,
-      "Y": 0.48
+      "Y": 0.46
     },
     "Figure": {
       "X": 0.043,
@@ -33053,8 +33288,8 @@
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog02#1",
     "Thumbnail": {
-      "Zoom": 1.852,
-      "X": 0.3,
+      "Zoom": 1.8519,
+      "X": 0.28,
       "Y": 0.6
     },
     "Figure": {
@@ -33123,9 +33358,9 @@
     "Portrait": "hedgehog",
     "ArtSource": "hedgehog02#3",
     "Thumbnail": {
-      "Zoom": 2.0,
-      "X": 0.74,
-      "Y": 0.48
+      "Zoom": 2.1739,
+      "X": 0.72,
+      "Y": 0.47
     },
     "Figure": {
       "X": 0.0537,
@@ -33193,9 +33428,9 @@
     "Portrait": "snowhare",
     "ArtSource": "snowhare00",
     "Thumbnail": {
-      "Zoom": 2.0,
-      "X": 0.26,
-      "Y": 0.3
+      "Zoom": 1.9231,
+      "X": 0.24,
+      "Y": 0.28
     },
     "Figure": {
       "X": 0,
@@ -33262,9 +33497,9 @@
     "Portrait": "snowhare",
     "ArtSource": "snowhare01",
     "Thumbnail": {
-      "Zoom": 2.381,
-      "X": 0.66,
-      "Y": 0.21
+      "Zoom": 2.7778,
+      "X": 0.62,
+      "Y": 0.19
     },
     "Figure": {
       "X": 0,
@@ -33332,9 +33567,9 @@
     "Portrait": "snowhare",
     "ArtSource": "snowhare00#1",
     "Thumbnail": {
-      "Zoom": 2.174,
-      "X": 0.66,
-      "Y": 0.26
+      "Zoom": 2.1739,
+      "X": 0.67,
+      "Y": 0.27
     },
     "Figure": {
       "X": 0.0342,
@@ -33402,8 +33637,8 @@
     "Portrait": "snowhare",
     "ArtSource": "snowhare00#4",
     "Thumbnail": {
-      "Zoom": 2.083,
-      "X": 0.75,
+      "Zoom": 2.381,
+      "X": 0.7,
       "Y": 0.27
     },
     "Figure": {
@@ -33472,8 +33707,8 @@
     "Portrait": "elk",
     "ArtSource": "elk00",
     "Thumbnail": {
-      "Zoom": 1.786,
-      "X": 0.28,
+      "Zoom": 1.6129,
+      "X": 0.3,
       "Y": 0.28
     },
     "Figure": {
@@ -33541,9 +33776,9 @@
     "Portrait": "elk",
     "ArtSource": "elk01",
     "Thumbnail": {
-      "Zoom": 1.667,
+      "Zoom": 1.5625,
       "X": 0.3,
-      "Y": 0.32
+      "Y": 0.31
     },
     "Figure": {
       "X": 0,
@@ -33611,9 +33846,9 @@
     "Portrait": "elk",
     "ArtSource": "elk00#1",
     "Thumbnail": {
-      "Zoom": 1.667,
-      "X": 0.31,
-      "Y": 0.28
+      "Zoom": 1.5152,
+      "X": 0.33,
+      "Y": 0.32
     },
     "Figure": {
       "X": 0,
@@ -33681,9 +33916,9 @@
     "Portrait": "coyote",
     "ArtSource": "coyote00",
     "Thumbnail": {
-      "Zoom": 2.273,
-      "X": 0.22,
-      "Y": 0.3
+      "Zoom": 2.381,
+      "X": 0.19,
+      "Y": 0.28
     },
     "Figure": {
       "X": 0.04,
@@ -33750,9 +33985,9 @@
     "Portrait": "coyote",
     "ArtSource": "coyote01",
     "Thumbnail": {
-      "Zoom": 2.083,
+      "Zoom": 2.1739,
       "X": 0.27,
-      "Y": 0.24
+      "Y": 0.23
     },
     "Figure": {
       "X": 0.0293,
@@ -33820,9 +34055,9 @@
     "Portrait": "coyote",
     "ArtSource": "coyote00#2",
     "Thumbnail": {
-      "Zoom": 2.273,
-      "X": 0.77,
-      "Y": 0.27
+      "Zoom": 2.381,
+      "X": 0.75,
+      "Y": 0.25
     },
     "Figure": {
       "X": 0.0391,
@@ -33890,8 +34125,8 @@
     "Portrait": "coyote",
     "ArtSource": "coyote01#2",
     "Thumbnail": {
-      "Zoom": 2.174,
-      "X": 0.73,
+      "Zoom": 2.2727,
+      "X": 0.71,
       "Y": 0.24
     },
     "Figure": {

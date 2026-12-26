@@ -11,8 +11,8 @@ square of side W/Zoom centred at (X*W, Y*H) (Y measured from the top), grown by 
 (RGBa) with Lanczos to 320x320.
 
 Which framing a file gets: the class whose PortraitFile() it is (classes.json, first in file order when two classes
-share a file); male art uses MaleThumbnail, else Thumbnail. A file no class draws (aetherist-00, aetherist-male-00, the
-Camp NPC's own art) gets the default head crop measured from the class medians: side = 0.42 x the alpha-bbox height,
+share a file); male art uses MaleThumbnail, else Thumbnail. A file no class draws gets
+its HAND_FRAMED entry (aetherist-00, aetherist-male-00, the Camp NPC's own art, GG-T3828), else the default head crop measured from the class medians: side = 0.42 x the alpha-bbox height,
 centre x = the bbox centre, centre y = bbox top + 0.464 x side.
 
 tools/thumbs_manifest.json records a hash of each source portrait plus the framing used; `--check` exits 1 listing
@@ -55,6 +55,11 @@ VERSION = 2
 # Default head crop for portraits no class frames (measured from the medians of the class framings).
 DEFAULT_SIDE_PER_BBOX_H = 0.42
 DEFAULT_CENTRE_Y_PER_SIDE = 0.464
+# Portraits no class draws, framed on the eyes by hand (GG-T3828): the default crop is centred on the whole robe.
+HAND_FRAMED = {
+    "aetherist-00": {"Zoom": 3.5714, "X": 0.57, "Y": 0.125},
+    "aetherist-male-00": {"Zoom": 3.5714, "X": 0.565, "Y": 0.13},
+}
 
 
 def framings(classes):
@@ -152,6 +157,8 @@ def plan():
         if name in fr:
             th, owner = fr[name]
             th = {"Zoom": th.get("Zoom", 1.0), "X": th.get("X", 0.5), "Y": th.get("Y", 0.5)}
+        elif name in HAND_FRAMED:
+            th, owner = HAND_FRAMED[name], "hand-framed"
         else:
             with Image.open(p) as im:
                 th = default_framing(im.convert("RGBA"))
