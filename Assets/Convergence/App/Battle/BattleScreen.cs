@@ -328,6 +328,7 @@ namespace Convergence.App
             TargetingSlot = -1;
             PendingTarget = null;
             multiPicks.Clear();
+            LayoutDescription();
             ClearAimArrows();
             board.ClearMarks();
             ClearTargetGlows();

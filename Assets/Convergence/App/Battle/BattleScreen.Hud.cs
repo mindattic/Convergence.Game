@@ -75,6 +75,29 @@ namespace Convergence.App
         /// <summary>Row 7: the description panel starts 16 px under the timeline frame (GG-T1894, GG-T3500); the frame keeps its
         /// own gap-hint line, so the panel never covers it.</summary>
         private static float DescriptionTop => TimelineBottom + Space.S16;
+        /// <summary>GG-T3837: the panel's height in its own row. The rows above it are fixed, so on a 19.5:9 phone almost nothing is
+        /// left; under <see cref="DescriptionShallow"/> its buttons would not fit.</summary>
+        private static float DescriptionHeight => DescriptionBottom - DescriptionTop;
+        /// <summary>The panel's bottom edge: the screen is the stage less the notch and home-bar insets.</summary>
+        private static float DescriptionBottom => GameApp.StageHeight - GameApp.SafeTop - GameApp.SafeBottom - Space.S16;
+        private static bool DescriptionShallow => DescriptionHeight < 2f * Kit.Row + Space.S32;
+        /// <summary>GG-T3837: what the player is choosing right now needs its buttons. A shallow panel rises to show them: over the
+        /// timeline while aiming (the action row stays free to switch moves), and over the action row too for the confirm card.
+        /// It never covers the board.</summary>
+        private float DescriptionTopNow =>
+            !DescriptionShallow || examining ? DescriptionTop
+            : TargetingSlot >= 0 ? (PendingTarget.HasValue ? AbilityCurrencyStripTop : BarBottom + Space.S8)
+            : TapMoving ? AbilityCurrencyStripTop
+            : DescriptionTop;
+
+        /// <summary>GG-T3837: places the description panel for what is being chosen, and hides it when its row is only a sliver.</summary>
+        private void LayoutDescription()
+        {
+            if (!(Root?.Q("description-panel") is VisualElement desc)) return;
+            float top = DescriptionTopNow;
+            desc.style.top = top;
+            desc.style.display = DescriptionBottom - top < Kit.Row ? DisplayStyle.None : DisplayStyle.Flex;
+        }
         private Label waveLabel, coinLabel, timerLabel;
         private VisualElement bossBox, bossHpFill;
         private Label stageName, bossName;
@@ -229,7 +252,7 @@ namespace Convergence.App
             if (Root?.Q("description-panel") is VisualElement desc)
             {
                 desc.style.left = desc.style.right = inset + Fit.Edge;
-                desc.style.top = DescriptionTop;
+                LayoutDescription();
             }
             cutInLayer.style.width = cutInVeilLayer.style.width = GameApp.StageWidth;
             cutInLayer.style.height = cutInVeilLayer.style.height = GameApp.StageHeight;
@@ -399,6 +422,7 @@ namespace Convergence.App
         {
             var cell = SlotCell(slot);
             if (cell == null) return;
+            if (DescriptionShallow) { InspectCard.Hide(); return; } // GG-T3837: the risen panel carries the same card, under its buttons
             slotTipUp = InspectCard.Pin(cell, body => BuildSlotTip(body, slot));
         }
 
@@ -805,6 +829,7 @@ namespace Convergence.App
         private void SyncPanel()
         {
             panel.Clear();
+            LayoutDescription();
             var u = State.UnitById(panelUnitId >= 0 ? panelUnitId : SelectedHeroId);
             if (u == null || !u.Alive) u = State.UnitById(SelectedHeroId);
             if (refusal != null) PanelLine(panel, refusal, "small warn", "refusal");
