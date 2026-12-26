@@ -33,6 +33,19 @@ namespace Convergence.Tests
             Assert.That(foe.IdleTurns, Is.LessThan(BattleConfig.HazardPatienceTurns));
         }
 
+        /// <summary>GG-T3841: a Sentinel never moves, so alone in a corner no pincer could ever reach it.</summary>
+        [Test]
+        public void The_last_sentinel_leaves_its_post_once_it_has_idled_long_enough()
+        {
+            var c = Mini();
+            c.Class("tank").Brain = Brain.Sentinel;
+            var (s, _) = Battle(c, Stage(("tank", 0, 0)), ("knight", 0, 7), ("cleric", 5, 7));
+            var foe = s.Units.First(u => u.Team == Team.Enemy);
+            Assert.That(EnemyPlanner.PlanStep(s, foe), Is.EqualTo(foe.Pos), "it holds its post at first");
+            foe.IdleTurns = BattleConfig.HazardPatienceTurns;
+            Assert.That(EnemyPlanner.PlanStep(s, foe), Is.Not.EqualTo(foe.Pos));
+        }
+
         [Test]
         public void A_foe_with_an_ally_keeps_retreating()
         {

@@ -108,8 +108,8 @@ namespace Convergence.Core.Battle
         {
             if (moved || head.MoveTiles <= 0 || head.IsRooted || EnemyPlanner.HeroAdjacent(S, head)) { head.IdleTurns = 0; return; }
             head.IdleTurns++; // every foe counts: EnemyPlanner.PlanStep reads it for hazards (GG-T3835)
-            if (head.SnakeHeadId != head.Id || head.IdleTurns < BattleConfig.CoilTurnsRoundAfter) return;
-            head.IdleTurns = 0;
+            // GG-T3841: every third idle turn, and the count runs on: a reset here kept a cornered coil from ever wading out.
+            if (head.SnakeHeadId != head.Id || head.IdleTurns % BattleConfig.CoilTurnsRoundAfter != 0) return;
             var coil = S.Units.FindAll(u => u.Alive && u.SnakeHeadId == head.Id);
             if (coil.Count < 2) return;
             coil.Sort((a, b) => a.SnakeIndex.CompareTo(b.SnakeIndex));

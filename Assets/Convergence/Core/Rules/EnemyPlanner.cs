@@ -109,10 +109,20 @@ namespace Convergence.Core.Rules
         {
             var b = e.Def.Brain;
             if ((Evasive(b) || b == Brain.Ambusher) && LoneHero(s)) return Brain.Berserker; // nothing lies in wait for a lone hero either
+            if (b == Brain.Sentinel && e.IdleTurns >= BattleConfig.HazardPatienceTurns && OnlySentinelsLeft(s)) return Brain.Berserker; // GG-T3841
             if (!Evasive(b)) return b;
             foreach (var a in s.Living(Team.Enemy))
                 if (a != e && !a.IsRemains && !Evasive(a.Def.Brain) && a.Def.Brain != Brain.Sentinel) return b;
             return Brain.Berserker;
+        }
+
+        /// <summary>GG-T3841: every fighting foe left is a Sentinel. One holding a corner can't be pincered (no axis has two sides), so
+        /// after <see cref="BattleConfig.HazardPatienceTurns"/> idle turns it steps off its post and the battle can close.</summary>
+        private static bool OnlySentinelsLeft(BattleState s)
+        {
+            foreach (var a in s.Living(Team.Enemy))
+                if (!a.IsRemains && a.Def.Brain != Brain.Sentinel) return false;
+            return true;
         }
 
         /// <summary>
