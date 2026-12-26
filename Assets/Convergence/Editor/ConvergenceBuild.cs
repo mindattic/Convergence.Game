@@ -79,7 +79,7 @@ namespace Convergence.EditorTools
         public const string AppIconFolder = "Assets/Convergence/AppIcon/";
 
         /// <summary>
-        /// GG-T486: the app icon from Assets/Convergence/AppIcon (Convergence.Studio/tools/make_app_icon.py): the 1024 master as
+        /// GG-T486: the app icon from Assets/Convergence/AppIcon (tools/app_icon.py, GG-T3857): the 1024 master as
         /// the default icon for every platform, and on Android each legacy, round and adaptive (background + foreground
         /// layer, plus the Android 13+ themed-icon monochrome layer) slot gets the file drawn at its own size; the TV banner slots
         /// (Unity 7, 16:9) stay empty. Uses the generic PlatformIcon API, not
@@ -98,6 +98,19 @@ namespace Convergence.EditorTools
 
             var master = Load("app-icon-00");
             if (master != null) PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { master }, IconKind.Any);
+
+            // GG-T3857: the Windows/desktop exe embeds each size as drawn for it (tools/app_icon.py: the framing tightens as it
+            // shrinks), not the master reduced.
+            var desktop = UnityEditor.Build.NamedBuildTarget.Standalone;
+            var sizes = PlayerSettings.GetIconSizes(desktop, IconKind.Any);
+            var drawn = new Texture2D[sizes.Length];
+            for (int i = 0; i < sizes.Length; i++)
+                drawn[i] = AssetDatabase.LoadAssetAtPath<Texture2D>($"{AppIconFolder}app-icon-rounded-{sizes[i]}-00.png")
+                    ?? AssetDatabase.LoadAssetAtPath<Texture2D>($"{AppIconFolder}app-icon-legacy-{sizes[i]}-00.png") ?? Load("app-icon-rounded-1024-00");
+            PlayerSettings.SetIcons(desktop, drawn, IconKind.Any);
+            Debug.Log("[Build] desktop icon sizes: " + string.Join(" ", sizes));
+            foreach (var k in PlayerSettings.GetSupportedIconKinds(UnityEditor.Build.NamedBuildTarget.iOS))
+                foreach (var ic in PlayerSettings.GetPlatformIcons(UnityEditor.Build.NamedBuildTarget.iOS, k)) Debug.Log($"[Build] ios icon {k} {ic.width} layers {ic.maxLayerCount}");
 
             var android = UnityEditor.Build.NamedBuildTarget.Android;
             foreach (var kind in PlayerSettings.GetSupportedIconKinds(android))
@@ -129,7 +142,7 @@ namespace Convergence.EditorTools
             }
 
             // GG-T1533: iOS (App, Spotlight, Settings, Notification, Marketing) gets the alpha-free copies from
-            // tools/make_ios_icons.py, since the App Store rejects an icon with alpha; a size without its own file
+            // tools/app_icon.py, since the App Store rejects an icon with alpha; a size without its own file
             // takes the 1024.
             var ios = UnityEditor.Build.NamedBuildTarget.iOS;
             foreach (var kind in PlayerSettings.GetSupportedIconKinds(ios))
@@ -837,6 +850,32 @@ namespace Convergence.EditorTools
             int code = 1;
             try
             {
+                // -shotSeconds 0,2.5,8 (GG-T3854) saves artifacts/somnolith-<n>.png for each step instead, for judging the look
+                var cl = System.Environment.GetCommandLineArgs();
+                // -portrait 0,8,20 (GG-T3857): the body for the app icon at each second of its tumble, on black and on white,
+                // artifacts/portrait-<n>-b.png and -w.png, from which tools/app_icon.py takes the colour and the alpha
+                int po = System.Array.IndexOf(cl, "-portrait");
+                if (po >= 0)
+                {
+                    int m = 0;
+                    foreach (var g in cl[po + 1].Split(','))
+                    {
+                        float at = float.Parse(g, System.Globalization.CultureInfo.InvariantCulture);
+                        SavePng(Convergence.App.SomnolithRig.RenderPortrait(2048, at, Color.black), $"artifacts/portrait-{m}-b.png");
+                        SavePng(Convergence.App.SomnolithRig.RenderPortrait(2048, at, Color.white), $"artifacts/portrait-{m++}-w.png");
+                    }
+                    if (Application.isBatchMode) EditorApplication.Exit(0);
+                    return;
+                }
+                int st = System.Array.IndexOf(cl, "-shotSeconds");
+                if (st >= 0)
+                {
+                    int shot = 0;
+                    foreach (var sec in cl[st + 1].Split(','))
+                        SavePng(Convergence.App.SomnolithRig.RenderNow(float.Parse(sec, System.Globalization.CultureInfo.InvariantCulture), 1f / 30f, new Color(0.18f, 0.12f, 0.2f)), $"artifacts/somnolith-{shot++}.png");
+                    if (Application.isBatchMode) EditorApplication.Exit(0);
+                    return;
+                }
                 var rt = Convergence.App.SomnolithRig.RenderNow(20f, 1f / 30f, Color.black);
                 if (rt == null) Debug.LogError("[Build] Somnolith model or shader missing");
                 else
@@ -859,6 +898,20 @@ namespace Convergence.EditorTools
             }
             catch (System.Exception e) { Debug.LogError("[Build] Somnolith shot failed: " + e); }
             if (Application.isBatchMode) EditorApplication.Exit(code);
+        }
+
+        private static void SavePng(RenderTexture rt, string file)
+        {
+            var ldr = RenderTexture.GetTemporary(rt.width, rt.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            Graphics.Blit(rt, ldr);
+            var prev = RenderTexture.active;
+            RenderTexture.active = ldr;
+            var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+            tex.Apply();
+            RenderTexture.active = prev;
+            RenderTexture.ReleaseTemporary(ldr);
+            System.IO.File.WriteAllBytes(System.IO.Path.GetFullPath(file), tex.EncodeToPNG());
         }
 
         /// <summary>GG-T681: renders the stage's 3D Moon (MoonRig) on black into artifacts/moon-unity.png. Needs graphics.</summary>
@@ -922,7 +975,7 @@ namespace Convergence.EditorTools
     {
         /// <summary>Bumped whenever the rules below change, so Unity re-imports everything they touch on its own
         /// (3: GG-T499 Android overrides; 4: GG-T576 sky plates and sky bodies; 5: GG-T486 app icons).</summary>
-        public override uint GetVersion() => 8; // 7-8: GG-T2434 Tutorial and Vfx/Textures ASTC on Android
+        public override uint GetVersion() => 9; // 9: GG-T3856 skies and roads at full size; 7-8: GG-T2434 Tutorial and Vfx/Textures ASTC on Android
 
         private const string SomnolithFolder = "Assets/Convergence/Resources/Somnolith/";
 
@@ -937,7 +990,7 @@ namespace Convergence.EditorTools
             mi.importAnimation = false;
             mi.importCameras = false;
             mi.importLights = false;
-            mi.isReadable = true;
+            mi.isReadable = false;
             mi.importNormals = ModelImporterNormals.Import;
             mi.importTangents = ModelImporterTangents.CalculateMikk;
             mi.meshCompression = ModelImporterMeshCompression.Medium;
@@ -1004,7 +1057,9 @@ namespace Convergence.EditorTools
             else if (assetPath.Contains("/Backgrounds/")) ti.maxTextureSize = 4096;
             // GG-T576: sky plates are soft 512x1024 fills behind a split backdrop's foreground; the Somnolith (786 px),
             // its shards and the Moon are drawn at most about screen-width.
-            else if (assetPath.Contains("/Skies/") || assetPath.Contains("/Sky/")) ti.maxTextureSize = 1024;
+            else if (assetPath.Contains("/Skies/")) ti.maxTextureSize = 2048; // GG-T3856: painted skies, 1024x2048
+            else if (assetPath.Contains("/Sky/")) ti.maxTextureSize = 1024;
+            else if (assetPath.Contains("/Roads/")) ti.maxTextureSize = 4096; // GG-T3856: panorama plates, 4096x2048
             else if (assetPath.Contains("/Icons/")) { ti.maxTextureSize = 128; ti.textureCompression = TextureImporterCompression.Uncompressed; }
             // GG-T2050: the UI chrome icons (docs/ICONS.md) are 22-px pixel art at x4, so they keep hard pixels.
             if (assetPath.Contains("/UI/Icons/")) ti.filterMode = FilterMode.Point;
@@ -1026,7 +1081,8 @@ namespace Convergence.EditorTools
             else if (assetPath.Contains("/Portraits/")) { a.maxTextureSize = 1024; a.format = TextureImporterFormat.ASTC_6x6; }
             // GG-T576: a split backdrop's foreground plate stays under /Backgrounds/ (ASTC 8x8 keeps its alpha at the same
             // 1 bit per pixel); its sky plate is soft, so ASTC 12x12 (~0.9 bits per pixel, ~60 KB each).
-            else if (assetPath.Contains("/Skies/")) { a.maxTextureSize = 1024; a.format = TextureImporterFormat.ASTC_12x12; }
+            else if (assetPath.Contains("/Skies/")) { a.maxTextureSize = 2048; a.format = TextureImporterFormat.ASTC_12x12; }
+            else if (assetPath.Contains("/Roads/")) { a.maxTextureSize = 2048; a.format = assetPath.Contains("-far-") ? TextureImporterFormat.ASTC_12x12 : TextureImporterFormat.ASTC_8x8; }
             else if (assetPath.Contains("/Sky/")) { a.maxTextureSize = 1024; a.format = TextureImporterFormat.ASTC_6x6; }
             // GG-T2434: the coach's lesson illustrations (about 900x990, not multiples of 4) fell back to raw RGB24 under
             // Android's automatic ETC2 (6 MB each, 42 MB for 32); ASTC takes any size.

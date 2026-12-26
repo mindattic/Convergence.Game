@@ -305,7 +305,7 @@ so it draws as the mannequin in battle, on the inspect card, in the Bestiary and
 
 ## 4. Optional: a painted app icon
 
-The shipped icon (GG-T486) is the Somnolith and the Moon on a night sky, made by `Convergence.Studio/tools/make_app_icon.py`
+The shipped icon (GG-T486) is the Somnolith itself (the bare rock, GG-T3854), in every style and size (GG-T3857), made by `tools/app_icon.py`
 into `Assets/Convergence/AppIcon/` and set on every build by `ConvergenceBuild.ApplyAppIcons`. For a painted replacement,
 generate at 1024×1024 or larger with the subject in the centre 66% (Android adaptive foreground):
 `square app icon, a stylized white porcelain knight's helm split by a crimson pincer of two blades, huge pale moon
