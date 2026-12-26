@@ -76,9 +76,10 @@ namespace Convergence.App
     /// size the number (chip under 10%, solid under 25%, heavy under 50%, massive from half up).</summary>
     public enum DamageTier { Chip, Solid, Heavy, Massive }
 
-    /// <summary>Which face a combat text draws in. Impact kinds use the heavy rounded cut; callouts use the Display
-    /// face; chatter uses the body face.</summary>
-    public enum CombatFace { Heavy, Display, Body }
+    /// <summary>Which face a combat text draws in. GG-T3853 (owner: "the 'Damage' and 'Heal' fonts should be different then the
+    /// 'UI' font to really show the difference"): harm is the rough, hacked <see cref="Damage"/> face, healing the soft, flowing
+    /// <see cref="Heal"/> face, words the UI's own heavy cut.</summary>
+    public enum CombatFace { Heavy, Display, Body, Damage, Heal }
 
     /// <summary>One row of the combat text style table. Sizes are multiples of <see cref="TypeScale.Base"/> (the battle's
     /// own exception to GG-T770's one GUI size): <see cref="Scale"/> is the resting size, <see cref="Grow"/> the extra
@@ -103,6 +104,9 @@ namespace Convergence.App
             Shadow = shadow; Motion = motion; Duration = duration; Lift = lift;
         }
 
+        /// <summary>This style in another face (a regen tick heals, a poison tick harms).</summary>
+        public CombatTextStyle With(CombatFace face) => new CombatTextStyle(face, Color, Scale, Grow, Outline, OutlineColor, Shadow, Motion, Duration, Lift);
+
         /// <summary>The font size in design px for this style at a magnitude (0..1, clamped).</summary>
         public float SizeAt(float magnitude) => TypeScale.Base * (Scale + Grow * Mathf.Clamp01(magnitude));
     }
@@ -125,13 +129,13 @@ namespace Convergence.App
         {
             switch (kind)
             {
-                case CombatTextKind.Damage: return new CombatTextStyle(CombatFace.Heavy, Palette.White, 1.35f, 1f, 4f, Edge, true, CombatMotion.Slam, 0.75f, 0f);
-                case CombatTextKind.Crit: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.Crit, 1.9f, 0.9f, 5f, Palette.Vfx.CritEdge, true, CombatMotion.Slam, 0.95f, 0f);
-                case CombatTextKind.Overkill: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.Overkill, 2.1f, 0.8f, 6f, Palette.Vfx.OverkillEdge, true, CombatMotion.Slam, 1.05f, 0f);
-                case CombatTextKind.Heal: return new CombatTextStyle(CombatFace.Heavy, Palette.Good, 1.3f, 0.4f, 3f, Edge, true, CombatMotion.Rise, 0.8f, 0.1f);
+                case CombatTextKind.Damage: return new CombatTextStyle(CombatFace.Damage, Palette.White, 1.35f, 1f, 4f, Edge, true, CombatMotion.Slam, 0.75f, 0f);
+                case CombatTextKind.Crit: return new CombatTextStyle(CombatFace.Damage, Palette.Vfx.Crit, 1.9f, 0.9f, 5f, Palette.Vfx.CritEdge, true, CombatMotion.Slam, 0.95f, 0f);
+                case CombatTextKind.Overkill: return new CombatTextStyle(CombatFace.Damage, Palette.Vfx.Overkill, 2.1f, 0.8f, 6f, Palette.Vfx.OverkillEdge, true, CombatMotion.Slam, 1.05f, 0f);
+                case CombatTextKind.Heal: return new CombatTextStyle(CombatFace.Heal, Palette.Good, 1.3f, 0.4f, 3f, Edge, true, CombatMotion.Rise, 0.8f, 0.1f);
                 case CombatTextKind.Buff: return new CombatTextStyle(CombatFace.Heavy, Palette.Buff, 1.05f, 0.2f, 3f, Edge, true, CombatMotion.Rise, 0.85f, 0.3f);
                 case CombatTextKind.Debuff: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.DebuffText, 1.05f, 0.2f, 3f, Edge, true, CombatMotion.Drop, 0.85f, 0.3f);
-                case CombatTextKind.StatusTick: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.Tick, 0.85f, 0.25f, 2f, Edge, true, CombatMotion.Drift, 0.7f, 0f);
+                case CombatTextKind.StatusTick: return new CombatTextStyle(CombatFace.Damage, Palette.Vfx.Tick, 0.85f, 0.25f, 2f, Edge, true, CombatMotion.Drift, 0.7f, 0f);
                 case CombatTextKind.Timer: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.Sky, 1f, 0.2f, 3f, Edge, true, CombatMotion.Tick, 0.8f, 0.3f);
                 case CombatTextKind.TimerEnd: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.TimerEnd, 1.4f, 0.4f, 4f, Palette.Vfx.WarmEdge, true, CombatMotion.Flash, 0.9f, 0.3f);
                 case CombatTextKind.Expire: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.Expire, 0.95f, 0f, 2f, Edge, true, CombatMotion.Fade, 1f, 0.3f);
@@ -139,7 +143,7 @@ namespace Convergence.App
                 case CombatTextKind.Immune: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.Immune, 1.3f, 0f, 4f, Edge, true, CombatMotion.Shake, 0.85f, 0.1f);
                 case CombatTextKind.Weak: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.Weak, 1.2f, 0.3f, 4f, Palette.Vfx.WeakEdge, true, CombatMotion.Pop, 0.7f, 0.35f);
                 case CombatTextKind.Resist: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.Resist, 1f, 0f, 3f, Edge, true, CombatMotion.Arc, 0.7f, 0.3f);
-                case CombatTextKind.Combo: return new CombatTextStyle(CombatFace.Heavy, Palette.GoldLight, 1.6f, 0.6f, 5f, Palette.Vfx.ComboEdge, true, CombatMotion.Slam, 0.9f, 0.2f);
+                case CombatTextKind.Combo: return new CombatTextStyle(CombatFace.Damage, Palette.GoldLight, 1.6f, 0.6f, 5f, Palette.Vfx.ComboEdge, true, CombatMotion.Slam, 0.9f, 0.2f);
                 case CombatTextKind.Callout: return new CombatTextStyle(CombatFace.Heavy, Palette.GoldLight, 1.5f, 0.5f, 4f, Edge, true, CombatMotion.Pop, 1.1f, 0.35f);
                 default: return new CombatTextStyle(CombatFace.Heavy, Palette.Text, 1f, 0.2f, 2f, Edge, true, CombatMotion.Rise, 0.8f, 0.3f);
             }
@@ -238,7 +242,8 @@ namespace Convergence.App
 
         /// <summary>A damage-over-time tick (GG-T830): small, the status's pip glyph then the amount, in its colour.</summary>
         public Label Tick(Vector2 at, string glyph, string amount, Color color, float magnitude = 0f) =>
-            Show(at, CombatTextKind.StatusTick, string.IsNullOrEmpty(glyph) ? amount : glyph + " " + amount, magnitude, color);
+            Show(at, CombatTextKind.StatusTick, StyleOf(CombatTextKind.StatusTick).With(amount != null && amount.StartsWith("+") ? CombatFace.Heal : CombatFace.Damage),
+                string.IsNullOrEmpty(glyph) ? amount : glyph + " " + amount, magnitude, color);
 
         /// <summary>A status running out or being cleansed (GG-T830): its name struck through, fading in a dimmed colour.</summary>
         public Label Expired(Vector2 at, string name, Color color) =>
@@ -326,6 +331,8 @@ namespace Convergence.App
             {
                 case CombatFace.Display: Fonts.UseDisplay(l); break;
                 case CombatFace.Body: Fonts.UseBody(l); break;
+                case CombatFace.Damage: Fonts.UseDamage(l); break;
+                case CombatFace.Heal: Fonts.UseHeal(l); break;
                 default: Fonts.UseHeavy(l); break;
             }
             if (s.Outline > 0f) { l.style.unityTextOutlineWidth = s.Outline; l.style.unityTextOutlineColor = s.OutlineColor; }

@@ -429,7 +429,7 @@ namespace Convergence.App
             if (!tallies.TryGetValue(t.Id, out var tl))
             {
                 tl = new Tally { At = at, UnitId = t.Id };
-                tl.El = board.Float("", at + new Vector2(0, -BoardView.Tile * 0.62f), Palette.White, TypeScale.Base);
+                tl.El = board.Float("", at + new Vector2(0, -BoardView.Tile * 0.62f), Palette.White, TypeScale.Base, CombatTextKind.Damage);
                 tl.El.name = "tally-" + t.Id;
                 tl.Rest = new Vector2(at.x, tl.El.style.top.value.value);
                 tallies[t.Id] = tl;

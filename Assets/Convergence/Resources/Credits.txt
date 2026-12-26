@@ -54,13 +54,15 @@ FONTS
 Cinzel - SIL Open Font License 1.1
 Inter - SIL Open Font License 1.1
 Lato - SIL Open Font License 1.1
-M PLUS Rounded 1c - SIL Open Font License 1.1
 Montserrat - SIL Open Font License 1.1
 Noto Sans - SIL Open Font License 1.1
 Noto Sans Symbols 2 - SIL Open Font License 1.1
+Oleo Script (battle heal numbers) - SIL Open Font License 1.1
 Outfit - SIL Open Font License 1.1
 Play - SIL Open Font License 1.1
+Proza Libre (straight quotes, equal-width digits) - SIL Open Font License 1.1
 Roboto - SIL Open Font License 1.1
+Skranji (battle damage numbers) - SIL Open Font License 1.1
 
 ICONS
 Status, ability, item and interface icons are pixel-art renditions of silhouettes from game-icons.net

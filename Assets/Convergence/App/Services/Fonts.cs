@@ -22,12 +22,12 @@ namespace Convergence.App
         /// to change look and feel"). Calibri/Aptos are Microsoft-proprietary (not bundleable); Inter
         /// fills that "clean modern UI sans" niche instead. "Attic" isn't a real distributable family;
         /// Montserrat fills that slot. The Display font (Cinzel) stays fixed across every preset.
-        /// GG-T385 (owner 2026-11-16, "the most popular fonts used in iPhone and android RPG interfaces"): Japanese mobile
-        /// RPGs (Granblue Fantasy, FFXV) license Fontworks New Rodin, a heavy rounded gothic; M PLUS Rounded 1c Bold is its
-        /// closest OFL cousin and is the default ("Rounded"). The older faces stay selectable.</summary>
+        /// GG-T3850 (owner 2026-12-26: "I don't think the UI font is right for this game"): the default is Proza Libre, a
+        /// sturdy sans with a pen-cut stroke that belongs beside the Cinzel titles; the rounded gothic before it (M PLUS
+        /// Rounded, GG-T385) read as a cheerful toy. The other faces stay selectable; an unknown saved name takes the default.</summary>
         public static readonly FontPreset[] Presets =
         {
-            new FontPreset("Rounded", "Fonts/MPlusRounded"),
+            new FontPreset("Proza", "Fonts/ProzaLibre"),
             new FontPreset("Classic", "Fonts/Outfit"),
             new FontPreset("Lato", "Fonts/Lato"),
             new FontPreset("Roboto", "Fonts/Roboto"),
@@ -37,13 +37,18 @@ namespace Convergence.App
         };
 
         private static string currentBodyPath = Presets[0].Path;
-        private static FontAsset body, display, heavy, noto, symbols, outfit;
+        private static FontAsset body, display, heavy, damage, heal, noto, symbols, outfit;
 
         public static FontAsset Body => body ??= Make(currentBodyPath, true);
         public static FontAsset Display => display ??= Make("Fonts/Cinzel", true);
-        /// <summary>A real heavy cut, never SDF faux-bold (GG-T245: faux-bold dilates every glyph). M PLUS Rounded 1c
-        /// ExtraBold (GG-T385), the same rounded gothic as the default body one weight up, whatever body preset is picked.</summary>
-        public static FontAsset Heavy => heavy ??= Make("Fonts/MPlusRoundedHeavy", true);
+        /// <summary>A real heavy cut, never SDF faux-bold (GG-T245: faux-bold dilates every glyph). Proza Libre
+        /// ExtraBold (GG-T3850), the default body face two weights up, whatever body preset is picked.</summary>
+        public static FontAsset Heavy => heavy ??= Make("Fonts/ProzaLibreHeavy", true);
+
+        /// <summary>GG-T3853: the faces of battle numbers, apart from the UI's: Skranji Bold (rough, hacked) for harm, Oleo Script
+        /// Bold (soft, flowing) for healing, so the two differ by shape and not by colour alone.</summary>
+        public static FontAsset Damage => damage ??= Make("Fonts/Skranji", true);
+        public static FontAsset Heal => heal ??= Make("Fonts/OleoScript", true);
 
         private static FontAsset Fallback(ref FontAsset slot, string path)
         {
@@ -91,10 +96,14 @@ namespace Convergence.App
 
         /// <summary>The Display face's outline width in px (USS heading step is 3 px).</summary>
         public const float DisplayOutline = 1f;
-        public static void UseHeavy(VisualElement e)
+        public static void UseHeavy(VisualElement e) => Use(e, Heavy);
+        public static void UseDamage(VisualElement e) => Use(e, Damage);
+        public static void UseHeal(VisualElement e) => Use(e, Heal);
+
+        private static void Use(VisualElement e, FontAsset face)
         {
-            if (Heavy == null) return;
-            e.style.unityFontDefinition = FontDefinition.FromSDFFont(Heavy);
+            if (face == null) return;
+            e.style.unityFontDefinition = FontDefinition.FromSDFFont(face);
             e.style.unityFontStyleAndWeight = FontStyle.Normal;
         }
 
@@ -102,7 +111,7 @@ namespace Convergence.App
         /// Switches the body font and re-applies it to the UI root in place. unityFontDefinition is an
         /// inherited style property, so every element that doesn't explicitly override it (everything
         /// except the handful of Display-tagged headlines) updates immediately — no screen rebuild
-        /// needed. Unknown names fall back to the first preset (Rounded). Call once at save load and again whenever
+        /// needed. Unknown names fall back to the first preset (Proza). Call once at save load and again whenever
         /// Settings changes it (mirrors Art.ApplyTheme).
         /// </summary>
         public static void ApplyFont(string name)

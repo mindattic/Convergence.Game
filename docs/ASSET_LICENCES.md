@@ -27,13 +27,15 @@ run the command above. A release build stops while a shipped asset has no record
 | font | 1 | Cinzel | Copyright 2020 The Cinzel Project Authors | https://github.com/NDISCOVER/Cinzel | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | font | 1 | Inter | Copyright 2016 The Inter Project Authors | https://github.com/rsms/inter | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | font | 1 | Lato | Copyright 2011-2015 tyPoland Lukasz Dziedzic, with Reserved Font Name "Lato" | http://www.typoland.com | [SIL Open Font License 1.1](https://openfontlicense.org) |
-| font | 2 | M PLUS Rounded 1c | Copyright 2016 The Rounded M+ Project Authors | https://fonts.google.com/specimen/M+PLUS+Rounded+1c | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | font | 1 | Montserrat | Copyright 2011 The Montserrat Project Authors | https://github.com/JulietaUla/Montserrat | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | font | 1 | Noto Sans | Copyright 2022 The Noto Project Authors | https://github.com/notofonts/latin-greek-cyrillic | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | font | 1 | Noto Sans Symbols 2 | Copyright 2022 The Noto Project Authors | https://github.com/notofonts/symbols | [SIL Open Font License 1.1](https://openfontlicense.org) |
+| font | 1 | Oleo Script (battle heal numbers) | Copyright (c) 2012, Soytutype, with Reserved Font Name "Oleo Script" | https://github.com/google/fonts/tree/main/ofl/oleoscript | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | font | 1 | Outfit | Copyright 2021 The Outfit Project Authors | https://github.com/Outfitio/Outfit-Fonts | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | font | 1 | Play | Copyright 2011 Jonas Hecksher, Playtypes, e-types AS, with Reserved Font Name 'Play' | https://fonts.google.com/specimen/Play | [SIL Open Font License 1.1](https://openfontlicense.org) |
+| font | 2 | Proza Libre (straight quotes, equal-width digits) | Copyright (c) 2015 by Jasper de Waard | https://github.com/google/fonts/tree/main/ofl/prozalibre | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | font | 1 | Roboto | Copyright 2011 The Roboto Project Authors | https://github.com/googlefonts/roboto-classic | [SIL Open Font License 1.1](https://openfontlicense.org) |
+| font | 1 | Skranji (battle damage numbers) | Copyright (c) 2012, Font Diner (www.fontdiner.com), with Reserved Font Name "Skranji" | https://github.com/google/fonts/tree/main/ofl/skranji | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | vfx | 53 | Particle effects | the asset packs of the owner's GridGame2026 project | github.com/mindattic/GridGame2026 (Assets/Convergence/Vfx/SOURCES.md) | Licensed to the owner |
 
 ## For the owner to confirm

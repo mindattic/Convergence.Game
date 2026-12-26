@@ -119,16 +119,40 @@
    ]
   },
   {
-   "Id": "font-m-plus-rounded-1c",
+   "Id": "font-proza-libre",
    "Kind": "font",
-   "Title": "M PLUS Rounded 1c",
-   "Author": "Copyright 2016 The Rounded M+ Project Authors",
-   "Source": "https://fonts.google.com/specimen/M+PLUS+Rounded+1c",
+   "Title": "Proza Libre (straight quotes, equal-width digits)",
+   "Author": "Copyright (c) 2015 by Jasper de Waard",
+   "Source": "https://github.com/google/fonts/tree/main/ofl/prozalibre",
    "Licence": "SIL Open Font License 1.1",
    "LicenceUrl": "https://openfontlicense.org",
    "Files": [
-    "Fonts/MPlusRounded.ttf",
-    "Fonts/MPlusRoundedHeavy.ttf"
+    "Fonts/ProzaLibre.ttf",
+    "Fonts/ProzaLibreHeavy.ttf"
+   ]
+  },
+  {
+   "Id": "font-skranji",
+   "Kind": "font",
+   "Title": "Skranji (battle damage numbers)",
+   "Author": "Copyright (c) 2012, Font Diner (www.fontdiner.com), with Reserved Font Name \"Skranji\"",
+   "Source": "https://github.com/google/fonts/tree/main/ofl/skranji",
+   "Licence": "SIL Open Font License 1.1",
+   "LicenceUrl": "https://openfontlicense.org",
+   "Files": [
+    "Fonts/Skranji.ttf"
+   ]
+  },
+  {
+   "Id": "font-oleo-script",
+   "Kind": "font",
+   "Title": "Oleo Script (battle heal numbers)",
+   "Author": "Copyright (c) 2012, Soytutype, with Reserved Font Name \"Oleo Script\"",
+   "Source": "https://github.com/google/fonts/tree/main/ofl/oleoscript",
+   "Licence": "SIL Open Font License 1.1",
+   "LicenceUrl": "https://openfontlicense.org",
+   "Files": [
+    "Fonts/OleoScript.ttf"
    ]
   },
   {
