@@ -21,6 +21,8 @@ namespace Convergence.App
     /// GG-T3126: in a battle, now and then a shard streaks down in front of the landscape and behind the board
     /// (<see cref="ShardRainDef"/>), the same small generated crystals as the sky's (<see cref="ShardBits"/>, GG-T3845); Reduce Motion hides it too.
     ///
+    /// GG-T3858: mist, animals, travellers and weather move through it (<see cref="BackdropLife"/>).
+    ///
     /// GG-T681: a stage of separate layers, each with a depth (Content/sky.json Parallax.Depths): the sky plate, the Moon
     /// (a live 3D body, <see cref="MoonRig"/>), the Somnolith and its debris (<see cref="SomnolithRig"/>), the drifting shards
     /// and the foreground plate. Every layer moves by its depth times one shared shift, as if one camera moved.
@@ -69,6 +71,8 @@ namespace Convergence.App
             if (skyTex == null || tex == null)
             {
                 bg.style.backgroundImage = new StyleBackground(tex);
+                if (tex != null && content != null && content.BackdropLayers.TryGetValue(stem, out var room) && room?.Why == "interior")
+                    BackdropLife.Indoors(bg, content.Sky?.Indoors);
                 return;
             }
             new LivingBackdrop(bg, theme, tex, skyTex, content.BackdropLayers[stem], content.Sky, shardRegion, seed);
@@ -117,6 +121,7 @@ namespace Convergence.App
         }
 
         private readonly VisualElement bg, sky, moon, som, fg;
+        private readonly BackdropLife life;
         private readonly List<Shard> shards = new List<Shard>();
         private readonly List<Debris> debris = new List<Debris>();
         private readonly List<Mote> motes = new List<Mote>();
@@ -194,6 +199,8 @@ namespace Convergence.App
             // The Aetherain falls in front of the landscape (still inside this backdrop, so behind every screen's content).
             rain = def.Aetherain;
             if (rain != null && rnd.NextDouble() < def.AetherainChanceFor(region)) BuildAetherain(rnd);
+
+            if (region.Life != null) life = new BackdropLife(bg, fg, region.Life);
 
             bg.RegisterCallback<GeometryChangedEvent>(_ => Layout());
             bg.schedule.Execute(Tick).Every(33);
@@ -445,6 +452,7 @@ namespace Convergence.App
                     g.El.style.rotate = new Rotate(wake.Angle);
                 }
             }
+            life?.Layout(w, h, refW, skyBottom, layer.Ground > 0f ? top + layer.Ground * coverH : skyBottom);
             rainTop = Mathf.Max(0f, somY - somR);
             foreach (var s in streaks) Fit(s);
             foreach (var m in motes)
@@ -478,6 +486,7 @@ namespace Convergence.App
             {
                 tint = t2;
                 foreach (var child in bg.Children()) child.style.unityBackgroundImageTintColor = tint;
+                life?.Tint(tint);
                 foreach (var (el, c) in tinted) el.style.backgroundColor = (c * tint).WithA(c.a);
                 foreach (var s in streaks) Glow(s);
             }
@@ -504,6 +513,7 @@ namespace Convergence.App
                 sh.El.style.rotate = new Rotate(sh.Angle0 + t * sh.Spin);
             }
             fg.style.translate = Move(shift, depth.Foreground);
+            life?.Tick(t, shift * depth.Foreground, still);
         }
 
         private static Translate Move(Vector2 shift, float d) => new Translate(shift.x * d, shift.y * d);
