@@ -68,7 +68,7 @@ namespace Convergence.Meta
             return at.region.Entries[at.index].Name ?? d.Title ?? d.Id;
         }
 
-        /// <summary>GG-T2741: "Opens at &lt;entry name&gt;": the region entry whose beat opens the station (or "Opens after
+        /// <summary>GG-T2741: "Opens in '&lt;entry name&gt;'": the region entry whose beat opens the station (or "Opens after
         /// &lt;stage&gt;" for an unlisted beat).</summary>
         public static string StationHint(ContentDb c, string station)
         {
@@ -168,7 +168,7 @@ namespace Convergence.Meta
         /// <summary>The stage whose clear brings <paramref name="npc"/> (its join beat's stage), or null.</summary>
         public static string JoinStage(ContentDb c, string npc) => JoinBeat(c, npc)?.Trigger.Id;
 
-        /// <summary>"Joins at &lt;entry name&gt;" (GG-T2741: the region entry the keeper's join beat plays from), or "Joins
+        /// <summary>"Joins in '&lt;entry name&gt;'" (GG-T2741: the region entry the keeper's join beat plays from), or "Joins
         /// after The Tithe Moors III" for an unlisted beat: read from the story beat whose JoinNpc recruits this keeper, so
         /// the hint follows the content.</summary>
         public static string JoinHint(ContentDb c, string npc)

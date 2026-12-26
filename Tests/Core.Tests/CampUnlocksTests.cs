@@ -105,11 +105,11 @@ namespace Convergence.Tests
         {
             var c = TestKit.Real;
             Assert.That(CampUnlocks.WakeNpcs(c), Is.EqualTo(new[] { CampNpcs.Merchant }), "GG-T2210: the Merchant is there at the wake");
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Innkeeper), Is.EqualTo("Joins at The innkeeper catches up"));
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins at A smith who said no"));
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins at A splice-cutter"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Innkeeper), Is.EqualTo("Joins in \"The innkeeper catches up\""));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins in \"A smith who said no\""));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins in \"A splice-cutter\""));
             foreach (var npc in CampNpcs.All.Except(CampUnlocks.WakeNpcs(c)))
-                Assert.That(CampUnlocks.JoinHint(c, npc), Does.StartWith("Joins at "), npc + " has no region-entry join beat");
+                Assert.That(CampUnlocks.JoinHint(c, npc), Does.StartWith("Joins in \""), npc + " has no region-entry join beat");
             Assert.That(CampUnlocks.SmithWorkshopHint(c), Is.EqualTo("Opens when the Alchemist joins at A splice-cutter"));
         }
 
@@ -130,8 +130,8 @@ namespace Convergence.Tests
         public void Station_hints_name_their_region_entry()
         {
             var c = TestKit.Real;
-            Assert.That(CampUnlocks.StationHint(c, CampUnlocks.Bounties), Is.EqualTo("Opens at Names on the board"));
-            Assert.That(CampUnlocks.StationHint(c, CampUnlocks.Summon), Is.EqualTo("Opens at A calling circle"));
+            Assert.That(CampUnlocks.StationHint(c, CampUnlocks.Bounties), Is.EqualTo("Opens in \"Names on the board\""));
+            Assert.That(CampUnlocks.StationHint(c, CampUnlocks.Summon), Is.EqualTo("Opens in \"A calling circle\""));
         }
     }
 }

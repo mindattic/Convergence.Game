@@ -35138,11 +35138,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8aacac5f69cc58d9f6ff8cac8442a6fceb15498d3767555819ae45f2efc1eb9f",
+      "hash": "sha256:e15ea7024d815ec284090165cd343b0dfc5a46fde319f4015989a4d592e8d8d1",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Joins at {entry}",
+        "short": "Joins in \"{entry}\"",
         "context": "Locked keeper hint, {entry} the region entry whose beat recruits them"
       }
     },
@@ -35194,11 +35194,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:823dadf143d2e9374be216c5b69bde3c7e7eb737861d4d2b180f8a0384bf33a4",
+      "hash": "sha256:fedd75c25f5c563f30976f1395ebe8f3af270e59c2b1efdda203615698df7005",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Opens at {entry}",
+        "short": "Opens in \"{entry}\"",
         "context": "Locked station hint, {entry} the region entry whose beat opens it"
       }
     },

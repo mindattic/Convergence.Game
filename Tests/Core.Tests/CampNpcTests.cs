@@ -165,7 +165,7 @@ namespace Convergence.Tests
             DialogueRunner.PlayHeadless(c, s, c.Dialogues["swamp_enchantress"]);
             Assert.That(CampNpcs.Joined(s, CampNpcs.Enchantress), Is.True);
             Assert.That(s.Count("mat_arcane_dust"), Is.EqualTo(dust + 1), "she brings an Arcane Dust");
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Enchantress), Is.EqualTo("Joins at A voice in the fog"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Enchantress), Is.EqualTo("Joins in \"A voice in the fog\""));
         }
 
         /// <summary>Gives the lead a weapon worn to <paramref name="fraction"/> of its max, as battles would.</summary>
@@ -196,7 +196,7 @@ namespace Convergence.Tests
             Assert.That(CampNpcs.Joined(s, CampNpcs.Blacksmith), Is.True);
             Assert.That(log, Does.Contain("Blacksmith joins the caravan"), "named bare, like every archetype");
             Assert.That(CampUnlocks.Arrivals(c, s, "greenvalley-01"), Is.Empty);
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins at A smith who said no"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins in \"A smith who said no\""));
         }
 
         /// <summary>GG-T2348: the Alchemist joins at his entry after The Tithe Moors II (GG-T2741) with nothing looted, and
@@ -212,7 +212,7 @@ namespace Convergence.Tests
             Assert.That(CampNpcs.Joined(s, CampNpcs.Alchemist), Is.True);
             Assert.That(s.Count(ContentLoader.EmptyBottle), Is.EqualTo(1), "he hands over the first bottle");
             Assert.That(CampUnlocks.SmithWorkshopOpen(s), Is.True, "and the Blacksmith's workshop opens with him");
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins at A splice-cutter"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins in \"A splice-cutter\""));
         }
 
         /// <summary>GG-T537: a save gets every vendor whose entry it is past on load; GG-T2741: a current save past a

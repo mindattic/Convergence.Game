@@ -398,7 +398,7 @@ namespace Convergence.App
         internal static readonly string[] Cast = { CampMenu.Shop, CampMenu.Blacksmith, CampMenu.Alchemist, CampMenu.Aetherist, CampMenu.Enchantress };
 
         /// <summary>GG-T2684: the camped hub's caravan window: a cast card per vendor (portrait, name, role, service) that
-        /// opens their page once joined; a vendor not yet met is a dark silhouette reading "Joins at &lt;entry&gt;".</summary>
+        /// opens their page once joined; a vendor not yet met is a dark silhouette reading its <c>camp/hint/joins-at</c>.</summary>
         private static void CastWindow(VisualElement page, List<CampDestination> dests)
         {
             var c = App.Content;
