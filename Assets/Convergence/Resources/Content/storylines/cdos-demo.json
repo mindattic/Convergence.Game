@@ -169,7 +169,7 @@
       "Card": "crawl:story/cdos-demo/ch5-emberreach",
       "Preset": {
         "FoeHp": 0.3,
-        "FoeStrike": 0.6,
+        "FoeStrike": 0.55,
         "Level": 27,
         "Party": [
           {

@@ -4973,7 +4973,7 @@
   {
     "Id": "desert-05",
     "FoeHp": 0.6,
-    "FoeStrike": 5.5,
+    "FoeStrike": 5.95,
     "Rules": [
       "shardfall-strikes"
     ],
@@ -5250,7 +5250,7 @@
   {
     "Id": "swamp-05",
     "FoeHp": 0.45,
-    "FoeStrike": 4.5,
+    "FoeStrike": 4.85,
     "Rules": [
       "rising-tide"
     ],
@@ -5556,7 +5556,7 @@
   {
     "Id": "cave-05",
     "FoeHp": 0.9,
-    "FoeStrike": 4.08,
+    "FoeStrike": 4.3,
     "Rules": [
       "anchor-pull"
     ],
@@ -6291,7 +6291,7 @@
   {
     "Id": "morrowsshadow-03",
     "FoeHp": 0.65,
-    "FoeStrike": 5.6,
+    "FoeStrike": 5.95,
     "Name": "The Ashfells X",
     "Theme": "morrowsshadow",
     "Background": null,
@@ -7298,7 +7298,7 @@
   {
     "Id": "greenvalley-10",
     "FoeHp": 0.6,
-    "FoeStrike": 1.06,
+    "FoeStrike": 1.15,
     "Name": "The Tithe Moors X",
     "Theme": "greenvalley",
     "Background": null,
@@ -8166,7 +8166,7 @@
   {
     "Id": "bloom-10",
     "FoeHp": 0.45,
-    "FoeStrike": 1,
+    "FoeStrike": 1.08,
     "Name": "The Reddenwood X",
     "Theme": "bloom",
     "Background": null,
@@ -9225,7 +9225,7 @@
   {
     "Id": "lanternroad-10",
     "FoeHp": 0.45,
-    "FoeStrike": 2,
+    "FoeStrike": 2.12,
     "Name": "The Lantern Road X",
     "Theme": "lanternroad",
     "Background": null,
