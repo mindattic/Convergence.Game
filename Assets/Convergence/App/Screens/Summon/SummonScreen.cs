@@ -68,9 +68,8 @@ namespace Convergence.App
         {
             var w = Ui.Panel(body, b.Name, true, "summon-banner-" + b.Id);
             var stage = BannerArt(w, b);
-            var odds = Ui.Name(RatesLine(b, Gacha.Odds(C, S, b)) + ".", w, "gold");
+            var odds = Ui.Para(RatesLine(b, Gacha.Odds(C, S, b)) + ".", w, "gold");
             odds.name = "summon-odds";
-            odds.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             var closes = Gacha.Closes(C, b, DateTime.UtcNow);
             var ends = Ui.Caption(closes is DateTime at ? UiText.Get("summon/ends-in", ("left", Left(at - DateTime.UtcNow))) : UiText.Get("summon/always-open"), w, "gold");
             ends.name = "summon-ends";

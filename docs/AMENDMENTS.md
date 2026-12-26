@@ -2609,3 +2609,39 @@ Owner 2026-12-16 (GG-T3327), on the original game: "rock-paper-scissors (which w
 - **Was:** the diamond at the timeline's end shrank for one waiting unit and vanished for none; the line crossed into the diamonds.
 - **Now:** it always shows with four places, and the line touches both big diamonds at their tips.
 - **Why:** owner: a part of the timeline that comes and goes reads as broken.
+
+## 2026-12-26: Backdrops are built from set pieces, and move (owner, GG-T3856, GG-T3858)
+
+- **Was:** 81 flat pictures cut into a sky and a foreground, with rough edges, and coded stand-ins for seven of the eight roads. Nothing moved but the sky.
+- **Now:** each region's skies, skylines, landmarks and grounds are painted alone, keyed cleanly and stood together, for every backdrop and every road. Mist, animals, travellers and each region's weather move through them.
+- **Why:** owner: cleaner cut-outs from stand-alone pieces, for every area, and a world that feels lived in.
+
+## 2026-12-26: Holograms become the character (owner, GG-T3859)
+
+- **Was:** the caster and its targets stood as holograms for the whole cast, over the rest of the board.
+- **Now:** each resolves into the real character before the ability goes off. Tiles with no part in it fade away; a supporter's Reactive counts as a part.
+- **Why:** owner: people stepping out of their cards, not holograms fighting.
+
+## 2026-12-26: Four actives, a passive and a reactive for every hero (owner, GG-T3860)
+
+- **Was:** 31 of 70 heroes had no Passive, and what a supporter lends was called a passive.
+- **Now:** every hero has 4 actives, at least one Passive and at least one Reactive; a supporter's or pincer's effect is a Reactive. New trigger: when it receives healing.
+- **Why:** owner's rule for every character.
+
+## 2026-12-26: The Somnolith is the bare rock again (owner, GG-T3854)
+
+- **Was:** the Midnight Geode with a crust of crystals and glowing veins (GG-T3114).
+- **Now:** the original model alone, tumbling and shedding small crystals. A version with jaws, spines and reef was tried the same day and refused.
+- **Why:** owner: menacing, but no mouths; back to the very original, even without the shards.
+
+## 2026-12-26: The faces of the words (owner, GG-T3850, GG-T3853)
+
+- **Was:** M PLUS Rounded for everything.
+- **Now:** Proza Libre for the interface, Skranji for damage and Oleo Script for healing. Classic and the other choices in Settings stay.
+- **Why:** owner: the old face did not fit the game, and numbers should not look like interface.
+
+## 2026-12-26: Words are settled before a screen shows (owner, GG-T3849)
+
+- **Was:** lines were fitted a frame or two after the screen appeared, so text visibly re-wrapped.
+- **Now:** a screen is laid out and its text fitted before it is painted.
+- **Why:** owner: it should already know what needs wrapping.

@@ -137,6 +137,50 @@ namespace Convergence.App.Automation
                 });
             }
 
+            // GG-T3851, the one UI standard. A7: a line in a window is Base or Small. C10: the leftmost word or picture of each line
+            // of a window starts on one column.
+            foreach (var win in stage.Query<VisualElement>(className: "window").ToList())
+            {
+                if (!Dev.VisualTreeQuery.Visible(win)) continue;
+                var clip = TappableBound(win);
+                var starts = new List<(VisualElement e, float x)>();
+                void Line(VisualElement e, int depth)
+                {
+                    foreach (var c in e.Children())
+                    {
+                        if (!Dev.VisualTreeQuery.Visible(c) || c.worldBound.height < 1 || !c.worldBound.Overlaps(clip) || c is Scroller) continue;
+                        // A list, a plain column or a section is looked into; anything else is one line of the window.
+                        bool column = c is ScrollView || (c.childCount > 0 && depth < 8 && !(c is Button) && c.resolvedStyle.flexDirection == FlexDirection.Column && !c.ClassListContains("pressable")
+                            && c.resolvedStyle.alignItems != Align.Center && !(c is TextElement));
+                        if (column) { Line(c is ScrollView s ? s.contentContainer : c, depth + 1); continue; }
+                        if (c.ClassListContains("tabs") || c.ClassListContains("kit-segmented") || c.ClassListContains("header")) continue; // strips fill the width
+                        float x = float.MaxValue;
+                        void First(VisualElement q)
+                        {
+                            if (!Dev.VisualTreeQuery.Visible(q)) return;
+                            // A thumb's art is baked wider than its frame and clipped by it, so the frame is what is seen.
+                            bool drawn = q.ClassListContains("thumb") || q is TextElement t && !string.IsNullOrWhiteSpace(t.text) || q.resolvedStyle.backgroundImage.texture != null && q.worldBound.width * k < 200f || q is KitButton;
+                            if (drawn) { x = Mathf.Min(x, D(q.worldBound).xMin + (q is KitButton ? 0f : q.resolvedStyle.paddingLeft)); return; }
+                            foreach (var n in q.Children()) First(n);
+                        }
+                        First(c);
+                        var just = c is TextElement te ? te.resolvedStyle.unityTextAlign : TextAnchor.UpperLeft;
+                        if (x < float.MaxValue && c.resolvedStyle.justifyContent == Justify.FlexStart && (just == TextAnchor.UpperLeft || just == TextAnchor.MiddleLeft)) starts.Add((c, x));
+                    }
+                }
+                Line(win, 0);
+                if (starts.Count < 2) continue;
+                float column0 = starts.GroupBy(s => Mathf.Round(s.x / 4f)).OrderByDescending(g => g.Count()).First().First().x;
+                foreach (var (e, x) in starts)
+                    Tally("POL-C10", Mathf.Abs(x - column0) <= 6f, TargetName(e), $"starts at {x:0}, the window's column is {column0:0}");
+                foreach (var t in win.Query<TextElement>().ToList())
+                {
+                    if (string.IsNullOrWhiteSpace(t.text) || !Dev.VisualTreeQuery.Visible(t)) continue;
+                    float s = t.resolvedStyle.fontSize;
+                    Tally("POL-A7", Mathf.Abs(s - TypeScale.Base) < 1f || Mathf.Abs(s - TypeScale.Small) < 1f, Trim(t.text.Replace('\n', ' ')), $"{s:0}px is neither {TypeScale.Base:0} nor {TypeScale.Small:0}");
+                }
+            }
+
             var targets = stage.Query<VisualElement>().Where(e => (e is Button || e.ClassListContains("pressable")) && Dev.VisualTreeQuery.Visible(e)).ToList()
                 .Select(e => (e, r: D(e.worldBound))).Where(p => p.r.width >= 1 && p.r.height >= 1).ToList();
             // GG-T656: spacing is judged on what can be tapped, the part of a target inside its scroll viewport. A row the

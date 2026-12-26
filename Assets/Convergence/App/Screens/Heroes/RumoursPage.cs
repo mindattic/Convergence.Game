@@ -27,6 +27,7 @@ namespace Convergence.App
             {
                 var row = Ui.MenuRow(r.Line, "", () => HeroRumourCard.Open(r), list);
                 row.name = "unmet-" + r.ClassId;
+                row.Q<Label>(className: "menu-label").AddToClassList("menu-label--sentence"); // GG-T3851: a rumour is a sentence beside a face, two lines tall
                 HeroRumourCard.Silhouette(row.KindIcon(RowKind.Hero, r.ClassId));
             }
             if (unmet.Count <= Shown) return;

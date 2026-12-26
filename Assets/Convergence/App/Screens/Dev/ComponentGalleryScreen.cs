@@ -116,7 +116,6 @@ namespace Convergence.App
             Ui.MenuRow("Disabled", "Value", null, page, enabled: false).KindIcon(RowKind.Locked);
             var compact = Ui.MenuRow("Compact", "Value", null, page);
             compact.KindIcon(RowKind.Settings);
-            compact.AddToClassList("menu-row--compact");
             RowIcon.Prefix(Ui.MenuRow("Prefixed label", "", null, page).Q<Label>("label"), RowIcon.IconId(RowKind.New));
         }
 

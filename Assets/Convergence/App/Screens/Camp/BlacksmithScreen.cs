@@ -119,7 +119,6 @@ namespace Convergence.App
                     row.KindIcon(RowKind.Item); // GG-T717: an undiscovered result shows the Item emblem
                     row.style.opacity = Dim.Row;
                 }
-                row.AddToClassList("menu-row--compact");
                 if (sel == r)
                 {
                     Ui.Select(row);
@@ -167,7 +166,6 @@ namespace Convergence.App
                     var row = ItemUi.Row(c.Item(r.Result), value, () => ShowLocked(detail, c, s, rec, LockReason(c, s, rec)), list, true, false);
                     row.name = "recipe-locked-" + r.Id;
                     RowIcon.Prefix(row.Q<Label>("value"), "chrome-locked");
-                    row.AddToClassList("menu-row--compact");
                     row.style.opacity = Dim.Row;
                 }
                 if (set.Count > VendorTiers.PreviewRows) Ui.Note(UiText.Get("blacksmith/more", ("n", set.Count - VendorTiers.PreviewRows), ("when", more)), list);

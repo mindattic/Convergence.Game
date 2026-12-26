@@ -31,7 +31,7 @@ namespace Convergence.App
             var row = Ui.El("row", w);
             row.style.flexWrap = Wrap.NoWrap;
             row.style.alignItems = Align.Center;
-            row.style.minHeight = path.Count > 1 ? Kit.Row : Kit.Button;
+            row.style.minHeight = Kit.Row;
             for (int i = 0; i < path.Count; i++)
             {
                 var crumb = path[i];
@@ -46,7 +46,7 @@ namespace Convergence.App
                 cell.name = "crumb-" + crumb.Id;
                 cell.style.alignItems = Align.Center;
                 cell.style.flexShrink = i < path.Count - 2 ? FarShrink : 1f;
-                if (path.Count > 1) cell.style.minWidth = Kit.Row;
+                cell.style.minWidth = Kit.Row;
                 Ui.Marquee(Ui.Name(crumb.Label, cell, opens ? "gold" : null), grow: false);
                 if (!opens) continue;
                 cell.style.minHeight = Kit.Row;

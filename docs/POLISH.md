@@ -35,6 +35,7 @@ Status values: ❌ fails, 🟡 partly passes or partly measured, ✅ passes, ⬜
 | POL-A4 | At most **3 font roles** per screen: Body, Heavy, Display (`Fonts.cs`) | Too many faces looks like a ransom note | Material 3; general type practice | layout | 🟡 roles exist; unchecked per screen |
 | POL-A5 | Wrapped text measure ≤ **60 characters** per line | Long lines are hard to track; mobile wants a shorter measure | Typographic measure (45–75 characters) | layout | ⬜ |
 | POL-A6 | Long text **wraps or shrinks by one shared fit rule**, never per-site length checks (`Length>44?32:…`) | Same text behaves the same everywhere | Nielsen #4 (consistency) | lint | ❌ several per-site checks |
+| POL-A7 | Menu text is one of **two sizes**, `TypeScale.Base` or `TypeScale.Small`; the lines of one list, tab strip or button row share one | A scatter of sizes reads as noise (owner, GG-T3851) | Modular-scale typography | layout | ⬜ |
 
 ### B. Color
 
@@ -60,6 +61,7 @@ Status values: ❌ fails, 🟡 partly passes or partly measured, ✅ passes, ⬜
 | POL-C7 | ≤ **7 choices** per visible menu group (group or nest beyond that), and one visually primary action per screen | Decision time grows with choices | Hick–Hyman law; Miller 7±2 | layout (rows per group) | ⬜ Camp has many rows in one group |
 | POL-C8 | **Even gutters:** in a row or wrapping grid of like-sized items, the left, right and between-item gaps are equal (±2 px) and the gap sits on the space scale. No ragged right edge from a fixed item width that doesn't divide the row | Even gutters are what make a grid look designed (owner 2026-11-05: "gutters and spacing are important") | 8-pt grid; Material 3 layout grids | layout | 🟡 Bestiary grid fixed by GG-T252 (`EvenGrid`: cells stretch so every gutter is 16 px); party cards still 28 px edges vs 22 px gaps |
 | POL-C9 | **No dead bands:** at every aspect, each side margin ≤ **10%** of the stage width and no empty horizontal band > **15%** of its height (art-led screens such as the title, credits, crawls and dialogue, the splash, and the front door's short cards docked low over the sky (Create Profile, New Profile, Start Campaign, Load, About; GG-T2367) are exempt from the band check, and so is the inside of a framed list that mixes rows with headings or notes: it keeps its own pitch from the top, because spreading it parted a heading from its rows, GG-T3839) | Content grows or redistributes to fill the phone, never floats in a sea of backdrop (owner 2026-11-05: "scaling to fit those various aspect ratios and resolutions is important") | Responsive-layout practice | layout | ❌ first pass: short list screens (Adventure, Quests, Bounties, Talk, Party) leave 1100–2250 px empty |
+| POL-C10 | **One text column:** the first text or thumbnail of every line in a window starts at the same left edge (±2 px) | Stray indents read as mistakes (owner, GG-T3851) | Grid practice | layout | ⬜ |
 
 ### D. Information and feedback
 

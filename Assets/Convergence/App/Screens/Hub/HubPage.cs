@@ -48,7 +48,12 @@ namespace Convergence.App
             }
             // GG-T454 (the menu kit): the kit's page body, the centred column with the kit's gutters (GG-T398).
             Body = Ui.PageBody(col);
-            if (SubtitleInBody && Subtitle != null) Ui.Note(Subtitle, Body).name = SubtitleName ?? "header-sub";
+            if (SubtitleInBody && Subtitle != null)
+            {
+                var note = Ui.Note(Subtitle, Body);
+                note.name = SubtitleName ?? "header-sub";
+                note.AddToClassList("page-note"); // outside a window, on the windows' text column (GG-T3851)
+            }
             BuildBody(Body);
             Typography.Watch(Body);
             // GG-T1590: the hub's bottom nav under the body.

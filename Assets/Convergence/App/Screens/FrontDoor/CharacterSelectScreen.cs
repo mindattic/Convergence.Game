@@ -229,7 +229,7 @@ namespace Convergence.App
             bool canLock = !finishing && highlighted != null && !locked.Contains(highlighted);
             Ui.SetEnabled(lockBtn, canLock);
             string chosen = UiText.Get("charselect/chosen", ("n", locked.Count), ("max", PartySize));
-            lockReason.text = finishing ? chosen : canLock ? UiText.Get("charselect/lock-in-ask", ("chosen", chosen), ("name", App.Content.Class(highlighted).Name)) : UiText.Get("charselect/tap-first", ("chosen", chosen));
+            lockReason.text = locked.Count >= PartySize ? chosen : canLock ? UiText.Get("charselect/lock-in-ask", ("chosen", chosen), ("name", App.Content.Class(highlighted).Name)) : UiText.Get("charselect/tap-first", ("chosen", chosen));
         }
     }
 }

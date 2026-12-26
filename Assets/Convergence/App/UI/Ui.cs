@@ -61,6 +61,7 @@ namespace Convergence.App
         {
             // Content text that reaches a plain label still shows its [terms] as terms, never raw brackets (GG-T300).
             var l = new Label(GlossaryText.Highlight(text)) { enableRichText = true };
+            TextFit.Watch(l);
             l.pickingMode = PickingMode.Ignore;
             AddClasses(l, classes);
             parent?.Add(l);
@@ -143,6 +144,7 @@ namespace Convergence.App
                 Run();
             };
             b.AddToClassList("btn");
+            b.AddToClassList(TextFit.ButtonTextClass);
             Fonts.UseHeavy(b);
             AddClasses(b, classes);
             Pressable(b);
@@ -259,7 +261,7 @@ namespace Convergence.App
                 TapTip(shards, "aetherite_shard", acts: onShards != null); // GG-T2788: a long-press when the tap opens the store
                 chips.Add((shards, shards.Q<Label>(), Count(DiamondExchange.Have(s)), Count(DiamondExchange.Have(s)), $"{ShardText.Plural} {Count(DiamondExchange.Have(s))}"));
             }
-            if (SummonTickets.Have(s) > 0 || showZeroTickets)
+            if (showZeroTickets) // GG-T3851: only where they are spent, so every other page has the same header
             {
                 int t = SummonTickets.Have(s);
                 var tickets = RowIcon.IconButton($"{Count(t)} Ticket{(t == 1 ? "" : "s")}", RowKind.New, null, "btn--small", bar, tex: Art.UiIcon("cur-summon-tickets"));
@@ -454,7 +456,8 @@ namespace Convergence.App
         }
 
         /// <summary>A window holding a scrolling list that fills the column's leftover height (two of them split it evenly).
-        /// Returns the list's content container, where rows and cards go.</summary>
+        /// GG-T3851: the rows start at the
+        /// top at one pitch on every page; a short list is never stretched. Returns the list's content container, where rows and cards go.</summary>
         public static VisualElement ListPanel(VisualElement parent, string title = null, string name = null) =>
             ListPanel(parent, title, out _, name);
 
@@ -462,56 +465,8 @@ namespace Convergence.App
         {
             var w = Panel(parent, title, true, name);
             scroll = List(w);
-            // A short list's rows grow into the panel's spare height, capped (Theme.uss .list--fill), so the screen has no
-            // dead band under them (GG-T654, POL-C9); a long list scrolls as before.
-            scroll.AddToClassList("list--fill");
-            var sv = scroll;
-            sv.contentViewport.RegisterCallback<GeometryChangedEvent>(_ => FillViewport(sv));
-            // Rows added after the viewport settles (a refresh, a late-built list) still pick their spacing.
-            sv.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => FillViewport(sv));
             return scroll.contentContainer;
         }
-
-        /// <summary>GG-T654: a column list's content is at least its viewport's height, so its rows have spare height to
-        /// grow into (USS can't size it: a percent of the viewport didn't resolve through the ScrollView's own wrapper). A
-        /// grid (row-wrap content, e.g. the Bestiary) opts out and drops the fill class, so its cells never stretch.</summary>
-        private static void FillViewport(ScrollView s)
-        {
-            if (s.ClassListContains("list--empty") || s.ClassListContains(ListTopClass)) { s.RemoveFromClassList("list--fill"); s.contentContainer.style.minHeight = StyleKeyword.Null; return; }
-            float h = s.contentViewport.layout.height;
-            if (float.IsNaN(h) || h <= 0f) return;
-            bool column = s.contentContainer.resolvedStyle.flexDirection == FlexDirection.Column;
-            s.EnableInClassList("list--fill", column);
-            s.contentContainer.style.minHeight = column ? new StyleLength(Mathf.Floor(h)) : new StyleLength(StyleKeyword.Null);
-            // Rows stop growing at two targets (--row-fill-max); a list of rows too short to fill even then spreads the rest
-            // evenly between them instead of leaving one dead band under the last (no effect once the list scrolls). A
-            // list mixing rows with an intro, heading or note stays at its own pitch from the top (GG-T3839): spreading it
-            // parted a heading from its rows and a price note from the piece it prices. A list with an empty-state message
-            // and no rows stays top-aligned: that message grows into the spare height itself.
-            var kids = s.contentContainer.Children().ToList();
-            bool anyRow = column && kids.Any(IsFillRow);
-            bool rowsOnly = anyRow && kids.All(IsFillRow);
-            bool empty = kids.Any(k => k.ClassListContains("kit-empty"));
-            if (anyRow && !rowsOnly && !empty) s.RemoveFromClassList("list--fill");
-            s.contentContainer.style.justifyContent = rowsOnly ? new StyleEnum<Justify>(Justify.SpaceEvenly) : new StyleEnum<Justify>(StyleKeyword.Null);
-        }
-
-        /// <summary>Class of a list that opts out of <see cref="FillViewport"/> (<see cref="TopAligned"/>).</summary>
-        public const string ListTopClass = "list--top";
-
-        /// <summary>GG-T2417: a list of tall tappable cards (the Party tab) keeps its cards at the card's own 24-px pitch from
-        /// the top: no spare-height spreading (a dead band under the title) and no row cap (.list--fill caps a pressable
-        /// at --row-fill-max, which clipped a card's last row into the next card).</summary>
-        public static void TopAligned(ScrollView s)
-        {
-            s.AddToClassList(ListTopClass);
-            s.RemoveFromClassList("list--fill");
-            s.contentContainer.style.minHeight = StyleKeyword.Null;
-            s.contentContainer.style.justifyContent = StyleKeyword.Null;
-        }
-
-        private static bool IsFillRow(VisualElement e) =>
-            e is Button || e.ClassListContains("menu-row") || e.ClassListContains("card") || e.ClassListContains("pressable");
 
         /// <summary>The detail pane under a list: as tall as what it shows, at most <see cref="Kit.DetailMaxPct"/>% of the
         /// column, then it scrolls inside itself. Returns its content container (clear and refill it on selection).</summary>
@@ -532,7 +487,10 @@ namespace Convergence.App
         {
             var w = Window(null, parent);
             if (name != null) w.name = name;
-            return El("kit-footer", w);
+            var row = El("kit-footer", w);
+            // GG-T3851: a footer that opens with a button lines the button's plate up with the text column, as Actions does.
+            row.RegisterCallback<GeometryChangedEvent>(_ => row.EnableInClassList("kit-footer--buttons", row.childCount > 0 && row[0].ClassListContains("btn")));
+            return row;
         }
 
         /// <summary>A row of buttons inside a window or card; they wrap, 24 px apart and 24 px in from the text column.</summary>
@@ -786,16 +744,11 @@ namespace Convergence.App
             return sv;
         }
 
-        /// <summary>A strip of more tabs than this sets them close together (<c>tabs--many</c>).</summary>
-        private const int ManyTabs = 4;
-
         /// <summary>A tab strip. A tab <paramref name="locked"/> says true for is dimmed and runs <paramref name="onLocked"/>
         /// with the error cue instead of picking it.</summary>
         public static VisualElement Tabs(string[] names, int active, Action<int> onPick, VisualElement parent, Func<int, bool> locked = null, Action<int> onLocked = null)
         {
             var bar = El("tabs", parent);
-            // GG-T3610: a strip of many tabs gives its gaps to the words, so "Consumables" shrinks to fit instead of scrolling.
-            bar.EnableInClassList("tabs--many", names.Length > ManyTabs);
             for (int i = 0; i < names.Length; i++)
             {
                 int idx = i;

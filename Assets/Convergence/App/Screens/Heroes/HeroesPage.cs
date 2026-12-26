@@ -55,7 +55,8 @@ namespace Convergence.App
         {
             Arrive();
             // Off the hub's trail (the guided lesson of the opening) the page has no way up, as before.
-            Crumbs.Bar(body, Above.Append(new Crumb(Id, PageName)).ToList(), App.Router.OnHubTrail);
+            if (Above.Any()) // GG-T3851: the first page has nowhere to go up to, and its header already names it
+                Crumbs.Bar(body, Above.Append(new Crumb(Id, PageName)).ToList(), App.Router.OnHubTrail);
             BuildPage(body);
         }
 
@@ -124,7 +125,6 @@ namespace Convergence.App
         protected override void BuildPage(VisualElement body)
         {
             var list = Ui.ListPanel(body, null, out var scroll, "heroes-list");
-            Ui.TopAligned(scroll); // tall cards keep their own height, as on the Party page
             foreach (var h in S.Party.Select(S.Hero).Where(h => h != null).Take(Progression.MaxPartySize))
             {
                 string id = h.ClassId;

@@ -180,7 +180,6 @@ namespace Convergence.App
                     else app.Router.Push(new RegionTravelScreen(rid, focus));
                 }, w);
                 row.name = "farm-" + st.Id;
-                row.AddToClassList("menu-row--compact");
                 row.KindIcon(RowKind.Stage, rid);
             }
         }
@@ -267,7 +266,6 @@ namespace Convergence.App
         /// buttons in the detail are the confirm (GG-T1942), so a second tap on the row runs nothing more.</summary>
         private void Pick(VisualElement row, VisualElement detail, ItemDef it, bool broken)
         {
-            row.AddToClassList("menu-row--compact");
             row.RegisterCallback<ClickEvent>(_ => { selected = it; selectedBroken = broken; ShowDetail(detail, it, broken); });
             if (selected == it && selectedBroken == broken) Ui.Select(row);
         }

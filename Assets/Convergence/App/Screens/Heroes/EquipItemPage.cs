@@ -35,7 +35,6 @@ namespace Convergence.App
             var item = C.TryItem(ItemId);
             string wornId = h == null ? null : Equipment.Equipped(h, Slot);
             var list = Ui.ListPanel(body, null, out var scroll, "equip-item-page");
-            Ui.TopAligned(scroll);
             if (h == null || item == null || (Worn ? wornId != ItemId : S.Count(ItemId) < 1))
             {
                 Ui.EmptyState(list, RowKind.Item, UiText.Get("equip/gone"), "equip-gone");

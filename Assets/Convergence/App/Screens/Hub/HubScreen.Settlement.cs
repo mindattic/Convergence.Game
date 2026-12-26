@@ -39,7 +39,6 @@ namespace Convergence.App
                 string value = !open ? UiText.Get("settlement/nothing-new") : s.SeenDialogues.Contains(d.Id) ? d.Title ?? UiText.Get("camp/tile/talk") : UiText.Get("settlement/new");
                 var row = Ui.MenuRow(who, value, open ? (Action)(() => App.Router.Push(new DialogueScreen(d, npc || townsfolk ? null : partner, null))) : null, w, null, open);
                 row.name = "settlement-talk-" + id;
-                row.AddToClassList("menu-row--compact");
                 Ui.TapTip(row.KindIcon(RowKind.Talk), new GlossaryEntry { Id = "settlement-talk", Term = UiText.Get("camp/tile/talk"), Text = UiText.Get("settlement/talk-tip", ("name", who)) }, acts: false);
                 rows++;
             }
@@ -51,7 +50,6 @@ namespace Convergence.App
                 if (offer == null) continue;
                 var row = Ui.MenuRow(q.Name ?? q.Id, UiText.Get("settlement/offer"), () => App.Router.Push(new DialogueScreen(offer, (string)null, (GameScreen)null)), w);
                 row.name = "settlement-quest-" + q.Id;
-                row.AddToClassList("menu-row--compact");
                 Ui.TapTip(row.KindIcon(RowKind.Quest), new GlossaryEntry { Id = "settlement-quest", Term = UiText.Get("settlement/quest-term"),
                     Text = UiText.Get("settlement/quest-tip") }, acts: false);
                 rows++;
@@ -64,7 +62,6 @@ namespace Convergence.App
             {
                 var replay = Ui.MenuRow(crawl.Title ?? name, UiText.Get("settlement/replay"), () => PlaySettlementCrawl(crawl, mark, false), w);
                 replay.name = "settlement-crawl";
-                replay.AddToClassList("menu-row--compact");
                 Ui.TapTip(replay.KindIcon(RowKind.Lore), new GlossaryEntry { Id = "settlement-crawl", Term = UiText.Get("settlement/crawl-term"),
                     Text = UiText.Get("settlement/crawl-tip") }, acts: false);
             }
@@ -81,7 +78,6 @@ namespace Convergence.App
                 int wares = SettlementShop.Stock(c, vendor).Count;
                 var row = Ui.MenuRow(label, UiText.Get(wares == 1 ? "settlement/ware-one" : "settlement/wares", ("n", wares)), () => App.Router.Push(new SettlementVendorPage(town, vendor)), services);
                 row.name = "settlement-vendor-" + vendor.Id;
-                row.AddToClassList("menu-row--compact");
                 Ui.TapTip(row.KindIcon(RowKind.Shop), new GlossaryEntry { Id = "settlement-vendor", Term = UiText.Get("settlement/vendor-term"),
                     Text = UiText.Get("settlement/vendor-tip", ("vendor", label), ("name", name)) }, acts: false);
             }
@@ -95,7 +91,6 @@ namespace Convergence.App
                 string wares = string.Join(", ", items.Select(i => i.Name ?? i.Id));
                 var row = Ui.MenuRow(vendorName, wares, () => App.Router.Push(new ShopScreen(st)), services);
                 row.name = "settlement-restock-" + st.ToString().ToLowerInvariant();
-                row.AddToClassList("menu-row--compact");
                 Ui.TapTip(row.KindIcon(RowKind.Shop), new GlossaryEntry { Id = "settlement-restock", Term = UiText.Get("settlement/restock-term"),
                     Text = UiText.Get("settlement/restock-tip", ("name", name), ("vendor", vendorName), ("wares", wares)) }, acts: false);
             }

@@ -126,7 +126,7 @@ namespace Convergence.App
         }
 
         /// <summary>The width of a stat name column that leads with its inline icon.</summary>
-        public const float StatColumn = Size.Column + Size.IconInline + Space.S8;
+        public const float StatColumn = Size.ColumnL + Size.IconInline + Space.S8;
     }
 
     /// <summary>Opens the <see cref="HeroScreen"/> on Status (Camp's party cards, `-start status`).</summary>

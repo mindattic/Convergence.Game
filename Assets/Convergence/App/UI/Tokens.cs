@@ -440,6 +440,10 @@ namespace Convergence.App
         /// <summary>POL-A2's caption floor (30 px / 10 pt): a fixed-size label too small to be body text (a tight hex
         /// corner stat, a dense diagnostic grid), kept as a named size instead of a bare literal (POL-A1, GG-T2173).</summary>
         public const float Caption = 30;
+        /// <summary>GG-T3851: the one size under <see cref="Base"/>. A text that doesn't fit its box takes this size, and every
+        /// text of its row, tab strip or list takes it too; there is nothing in between, so no screen shows a scatter of sizes.</summary>
+        public static float Small => Mathf.Max(TypeFloor.ShrinkFloor, Mathf.Round(Base * SmallRatio));
+        private const float SmallRatio = 0.76f;
         /// <summary>GG-T1969: a celebration title in the display face (the results' VICTORY): the one size above the GUI size.</summary>
         public static float Celebration => Base * 2f;
     }
@@ -725,8 +729,8 @@ namespace Convergence.App
     /// and hints alike; a title or heading stands out by weight and colour, meta by a dimmer colour, never by size.</para>
     /// <para>Space: windows sit <see cref="Gutter"/> from the stage edge and <see cref="Gap"/> apart, padded
     /// <see cref="PadY"/>/<see cref="PadX"/>; every row and card is at least one <see cref="Row"/> tall with 24 px between
-    /// them (two 12-px margins, POL-C3); a row's note and a section header start at the row label's left edge
-    /// (<see cref="Indent"/>). Lists and detail panes fill the column and scroll inside themselves.</para>
+    /// them (two 12-px margins, POL-C3); a row's note and a section header start on the window's
+    /// text column, as everything does (GG-T3851). Lists and detail panes fill the column and scroll inside themselves.</para>
     /// </summary>
     public static class Kit
     {
@@ -748,9 +752,6 @@ namespace Convergence.App
         /// <summary>GG-T3614 (owner 2026-12-19: "all buttons should be smaller buttons"): a button's drawn height, half a
         /// <see cref="Row"/> (USS <c>--size-button</c>); its tap area stays one <see cref="Row"/> (<see cref="KitButton"/>).</summary>
         public static float Button => TapTarget.Current / 2f;
-        /// <summary>Where a row's label starts inside it (the row's 8-px padding): a row's note and a section header line
-        /// up with it. No cursor gutter on any platform (GG-T1923, GG-T2763).</summary>
-        public static float Indent => Space.S8;
         /// <summary>GG-T3843 (owner 2026-12-26: "all thumbnails must be same size in the UI and square"): every thumbnail's side, one tap target.</summary>
         public const float Thumb = Size.Thumb;
         /// <summary>The most of its column a detail pane takes before it scrolls inside itself (the list above gets the rest).</summary>

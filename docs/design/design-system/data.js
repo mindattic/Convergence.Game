@@ -119,7 +119,7 @@ window.DS = {
     ["Page body", "Ui.PageBody", "the column: 24-px gutter, 16-px gaps"],
     ["Window", "Ui.Panel(parent, title, fill) · Ui.Window", "padding 16 / 24; fill takes the leftover height"],
     ["List", "Ui.ListPanel · Ui.List", "scrolls inside itself"],
-    ["Row note", "Ui.Note", "dim sentence, indented Kit.Indent"],
+    ["Row note", "Ui.Note", "dim sentence, on the text column"],
     ["Section", "Ui.Section", "heavy gold, flush left"],
     ["Icon button", "RowIcon.IconButton(kind, …)", "132 square; Confirm kind is select-then-confirm"],
     ["Stepper", "Ui.Stepper(parent, value, onMinus, onPlus, …)", "minus, value, plus; single taps"],

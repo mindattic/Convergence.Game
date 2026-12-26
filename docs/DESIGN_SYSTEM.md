@@ -66,7 +66,7 @@ Grouped code colours (GG-T2139), each at the exact value its call sites drew bef
 
 - **One size**: `TypeScale.Base` (`--type-base`). `GuiType` computes it per screen to draw 15 dp (up to 1.2x more on a screen narrower than 2.56 in, GG-T2114; [per-device table](devices/DEVICES.md)), clamped to 40 to 56 design px, then multiplies by Settings → Text size (100, 115 or 130 %). Nominal 40.
 - **Floor**: 30 design px (`TypeFloor.ShrinkMin`), raised live to 12 screen px or 9 dp (`TypeFloor.ShrinkFloor`). Shrink-to-fit never goes under it.
-- **Roles by weight and colour**: Body (M PLUS Rounded 1c Bold); Heavy (ExtraBold: titles, headings, button and tab labels, names); Display (Cinzel: the wordmark and celebration titles only). A screen uses at most these three (POL-A4), and never faux bold (POL-A3).
+- **Roles by weight and colour**: Body (Proza Libre SemiBold, GG-T3850); Heavy (ExtraBold: titles, headings, button and tab labels, names); Display (Cinzel: the wordmark and celebration titles only). A screen uses at most these three (POL-A4), and never faux bold (POL-A3).
 - **Builders**: `Ui.Heading`, `Ui.Name`, `Ui.Para` (anything that wraps), `Ui.Caption` (one line of meta), `Ui.Note`, `Ui.Display`, `Ui.Section`.
 - **Measure**: wrapped text is at most 720 px wide (`--measure-text`, about 48 characters, POL-A5).
 - **Depth**: Manapunk draws a 1-px outline and no drop shadow.
@@ -132,6 +132,18 @@ Every tappable goes through `Ui.Pressable`, which sinks it and plays the `ui.pre
   | Dark | #1E1E24 | #A0A0A6 | 6.4:1 |
   | Manapunk | #1E1D2E | #A4A3BC | 6.7:1 |
 
+**The one UI standard (owner, 2026-12-26, GG-T3851: "one standardized system for the entire game").** Every menu keeps these, and the kit does them, so a screen never sets its own:
+
+1. **Two sizes of text.** `TypeScale.Base`, and `TypeScale.Small` where a whole row, tab strip or list doesn't fit; never a size between. (The celebration title and battle numbers stand outside menus.)
+2. **One text column a window.** Every line, label, row, card and button row starts on the window's padding. A plate (row, card) reaches out of the column by `--bleed-12`, so its words stay on it.
+3. **Lists start at the top** and keep one pitch: 132 px rows, 24 apart. Spare height stays at the foot; an empty list's message stands where its first row would.
+4. **The scrollbar takes no width:** a thin thumb in the window's side padding, so nothing moves when a list grows.
+5. **Thumbnails are one size, square, cut from the top** (`Kit.Thumb`).
+6. **Text is fitted before it is seen** (GG-T3849).
+7. **Four faces with four jobs:** Proza Libre for the interface, Cinzel for titles, Skranji for damage, Oleo Script for healing.
+
+`/polish` checks 1 and 2 as POL-A7 and POL-C10.
+
 | Component | Builder | Classes | Select-then-confirm | Notes |
 |---|---|---|---|---|
 | Header (sub-page) | `Ui.Header(title, onBack, parent, out currencies, subtitle, onHome)` | `.header`, `.header-title`, `.header-sub`, `.header-gold` | no (navigation) | Back top-left, title, optional gold subtitle, currencies top-right (R1, R2) |
@@ -139,9 +151,9 @@ Every tappable goes through `Ui.Pressable`, which sinks it and plays the `ui.pre
 | Bottom nav | `Ui.NavBar(parent, current)` | `.kit-navbar`, `.kit-navtab`, `.kit-navtab--active` | no | Home, Campaign, Heroes, Summon, Shop. A locked tab is dimmed with a padlock and toasts its hint |
 | Page body | `Ui.PageBody` | `#page-body` | n/a | content column, 24-px gutter, 16-px gaps |
 | Window | `Ui.Panel(parent, title, fill)`, `Ui.Window` | `.window`, `.window-title` | n/a | padding 16 / 24; `fill` takes the leftover height |
-| List | `Ui.ListPanel`, `Ui.List` | `.list`, `.list--fill` | n/a | scrolls inside itself; two lists split the height |
+| List | `Ui.ListPanel`, `Ui.List` | `.list` | n/a | scrolls inside itself; two lists split the height |
 | Menu row | `Ui.MenuRow(label, value, onClick, parent, icon, enabled)` | `.menu-row`, `--selected`, `--disabled`, `--compact` | **yes**, always | kind icon first (`row.KindIcon`), label, value on the right (at most 55 %); 132 tall, 24 apart |
-| Row note | `Ui.Note` | `.kit-note` | n/a | a dim sentence under a row, indented by `Kit.Indent` |
+| Row note | `Ui.Note` | `.kit-note` | n/a | a dim sentence under a row, on the text column |
 | Section | `Ui.Section` | `.kit-section` | n/a | heavy gold, flush left |
 | Card | `Ui.Card(parent, classId, name, out col)` | `.card`, `.card-tap`, `.tap--selected` | when its tap runs an action (`Ui.Tappable(…, confirmTap: true)`) | thumbnail 132 (R9), heavy name, its buttons under its text (`Ui.Actions`) |
 | Button | `Ui.Button(text, onClick, classes, parent, confirmTap)` | `.btn`, `--primary`, `--danger`, `--small`, `--icon`, `--disabled` | **yes** for an action with no confirm of its own (every `RowKind.Confirm` icon button). **No** for a button that opens its own Confirm, a dialog's answer, the battle commit button, navigation and steppers | the primary holds the mana fill; danger is wine red; one primary per screen (POL-C7) |

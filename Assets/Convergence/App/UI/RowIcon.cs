@@ -205,7 +205,7 @@ namespace Convergence.App
             icon.style.width = icon.style.height = Size.IconButton;
             if (string.IsNullOrEmpty(text)) { icon.style.marginRight = Space.S0; return b; }
             icon.style.marginRight = Space.S8;
-            var label = Ui.Text(text, null, b);
+            var label = Ui.Text(text, TextFit.ButtonTextClass, b);
             label.pickingMode = PickingMode.Ignore;
             Fonts.UseHeavy(label);
             return b;

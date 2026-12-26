@@ -19,7 +19,6 @@ namespace Convergence.App
         public override void BuildBody(VisualElement body)
         {
             var list = Ui.ListPanel(body, UiText.Get("party/active", ("n", S.Party.Count), ("max", Progression.MaxPartySize)), out var scroll, "party-list");
-            Ui.TopAligned(scroll); // GG-T2417: cards from the top at their own pitch, never capped into the next card
             linked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             // GG-T3267 (epic GG-T3238 decision 16): what the active party lends, summed ("Cheer! x1, Whetstone x2"); the tab
             // rebuilds on every swap, so the line follows the party.

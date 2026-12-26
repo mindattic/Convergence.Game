@@ -59,7 +59,6 @@
     --size-icon-button: 48px;
     --size-icon: 64px;
     --size-icon-nav: 72px;
-    --row-fill-max: 264px; /* two targets: the tallest a short list's row grows to fill its panel (GG-T654) */
     --space-16: 16px;
     --space-24: 24px;
     --space-32: 32px;
@@ -138,6 +137,11 @@
     --color-cb-foe: rgb(245, 122, 10); /* Palette.CbFoe */
     --color-cb-boss: rgb(191, 77, 5); /* Palette.CbBoss */
     --space-16-framed: 13px; /* --space-16 less the 3-px frame of a selected card, so it does not grow (GG-T1942) */
+    --space-12-framed: 9px; /* --space-12 less a row's 3-px frame */
+    /* GG-T3851, the text column: every line in a window starts at the window's padding. A row, card or button row that draws
+       its own plate reaches this far out of the column, so its plate shows and its words still line up. */
+    --bleed-12: -12px;
+    --bleed-16: -16px;
 }
 
 /* GG-T770 (owner: "all these different font sizes make it look messy"): every GUI label draws at ONE size, --type-base.
@@ -283,11 +287,11 @@
     flex-direction: row;
     align-items: center;
     min-height: var(--size-target);
-    padding: var(--space-8) var(--space-16) var(--space-8) var(--space-8);
+    padding: var(--space-8) var(--space-12-framed);
     border-radius: var(--radius-10);
     border-width: 3px;
     border-color: var(--color-clear);
-    margin: var(--space-12) 0;
+    margin: var(--space-12) var(--bleed-12); /* GG-T3851: its icon and value sit on the text column */
 }
 .menu-row:hover { background-color: var(--color-hover); }
 /* GG-T1923: the selected row is pressed in, not lit: a darker inset well (white text gains contrast), a bright 3-px frame
@@ -303,13 +307,9 @@
 /* GG-T2611: MarqueeLabel (RegionScreen entry names): one line at its own size; wider than its box it scrolls (Marquee.cs),
    with Reduce Motion it wraps onto a second line like every other marquee (GG-T1902, GG-T2735). */
 .marquee-label { white-space: nowrap; flex-grow: 1; flex-shrink: 1; min-width: 0; }
-/* GG-T760: the Equip slot list's shorter rows; the tap target stays above 88px. Text keeps the one GUI size (GG-T770). */
-.menu-row--compact { min-height: var(--size-target); margin: var(--space-12) 0; padding-top: var(--space-4); padding-bottom: var(--space-4); }
-.menu-row--compact .menu-icon { width: var(--size-icon-button); height: var(--size-icon-button); margin-right: var(--space-12); }
 .menu-icon { width: var(--size-icon); height: var(--size-icon); margin-right: var(--space-16); background-size: contain; }
 /* GG-T3843: a face leading a row, framed as every thumbnail is */
 .menu-row.menu-row--face { align-items: flex-start; }
-.list--fill .unity-scroll-view__content-container > .menu-row.menu-row--face { flex-grow: 0; }
 .menu-icon--face { align-self: flex-start; border-width: 2px; border-radius: var(--radius-8); border-color: var(--color-frame); background-color: var(--color-thumb); }
 /* A set icon in text (RowIcon.Line / Prefix, docs/ICONS.md): inline size, then its label, which wraps and is never cut. */
 .icon-inline { width: var(--size-icon-inline); height: var(--size-icon-inline); flex-shrink: 0; margin-right: var(--space-8); background-size: contain; }
@@ -385,7 +385,7 @@
 /* GG-T1942: a list card or action button selected by a first tap (Ui.ConfirmTap) is pressed in like a selected menu row;
    a second tap runs it. A card gains the inset well and 3-px frame (padding gives the border back); a button stays sunk
    onto its lip with a dark top edge. */
-.card.tap--selected { background-color: var(--color-well); border-width: 3px; border-color: var(--color-frame); padding: var(--space-16-framed); translate: 0 3px; scale: 0.985 0.985; }
+.card.tap--selected { background-color: var(--color-well); border-width: 3px; border-color: var(--color-frame); padding: var(--space-16-framed) var(--space-12-framed); translate: 0 3px; scale: 0.985 0.985; }
 .btn.tap--selected { border-bottom-width: 2px; border-top-color: var(--color-well-edge); translate: 0 4px; }
 .btn--small.tap--selected { border-bottom-width: 2px; translate: 0 3px; }
 /* GG-T2084: a tappable thumbnail tile (Character select) selected by a first tap; three classes so it outranks a theme's .thumb frame. */
@@ -467,13 +467,13 @@
 .equip-tile--selected { border-color: var(--color-mana); background-color: var(--color-well); translate: 0 3px; scale: 0.985 0.985; }
 
 /* ── Tabs ────────────────────────────────────────────────────────────────── */
-.tabs { flex-direction: row; margin: var(--space-8) var(--space-8) 0 var(--space-8); padding: 0 var(--space-12); flex-shrink: 0; } /* edge = tab margin 12 + 12 = gap 24 (POL-C8) */
+.tabs { flex-direction: row; margin: var(--space-8) var(--space-8) 0 var(--space-8); padding: 0 var(--space-8); flex-shrink: 0; } /* GG-T3851: one strip whatever the count, 8 apart; the words get the width */
 .tab {
     flex-grow: 1;
     flex-shrink: 1;
     min-width: var(--size-target); /* a strip of many tabs (the Shop's six sections) shrinks its labels to fit (R5) instead of running off the edge, each still a full target (R7) */
     height: var(--size-target);
-    margin: 0 var(--space-12);
+    margin: 0 var(--space-4);
     border-width: 4px 4px 0 4px;
     border-color: var(--color-frame);
     border-top-left-radius: var(--radius-16);
@@ -483,8 +483,6 @@
     -unity-text-align: middle-center;
     color: var(--color-label);
 }
-.tabs--many { margin-left: var(--space-4); margin-right: var(--space-4); padding: 0 var(--space-4); } /* GG-T3610: the gaps go to the words */
-.tabs--many > .tab { margin: 0 var(--space-4); border-left-width: 2px; border-right-width: 2px; }
 .tab--active { background-color: var(--color-tab-active); color: var(--color-white); }
 .tab--locked { opacity: 0.8; } /* a dimmed tab still keeps 4.5:1 in every theme (GG-T2161); 0.4 read 2.2:1 */
 
@@ -532,12 +530,21 @@
 
 /* ── Scroll views ────────────────────────────────────────────────────────── */
 .list { flex-grow: 1; }
-.list .unity-scroller--vertical { width: 18px; }
+.list .unity-scroller--vertical { position: absolute; top: 0; bottom: 0; right: var(--bleed-16); width: 12px; background-color: var(--color-clear); border-width: 0; }
+.window > .list .unity-scroller--vertical { right: 0; }
+/* a thin thumb alone: no arrow buttons, no track */
+.list .unity-scroller__low-button, .list .unity-scroller__high-button { display: none; }
+.list .unity-scroller__slider { margin: 0; }
+.list .unity-scroller__slider .unity-base-slider__tracker { background-color: var(--color-clear); border-width: 0; }
+/* GG-T3851: a list reaches out of its window's text column so a row's plate isn't cut, and its scrollbar lies in the window's
+   side padding: it takes no width, so nothing moves or re-wraps when a list grows long enough to scroll. */
+.window > .list { margin: 0 var(--bleed-16) 0 var(--bleed-12); }
+.window > .list .unity-scroll-view__content-container { padding: 0 var(--space-16) 0 var(--space-12); }
 .list .unity-scroller__slider .unity-base-slider__dragger { background-color: var(--color-scrollbar); border-radius: var(--radius-8); }
 
 /* ── Menu kit (GG-T454, Tokens.cs Kit) ──────────────────────────────────────
-   One look for every menu: four type sizes (title 60 in the header, heading 48, body 40, caption 30), windows 24 px from
-   the edge and 16 apart, 132-px rows 24 apart, notes indented to the row label. Screens use Ui's kit builders, which put
+   GG-T3851 (owner: "one standardized system for the entire game"): two sizes of text (base, and small where a whole group
+   doesn't fit), windows 24 px from the edge and 16 apart, one text column per window, 132-px rows 24 apart from the top. Screens use Ui's kit builders, which put
    these classes on; a screen never sets its own font size, padding or margin. */
 .kit-heading { font-size: var(--type-base); color: var(--color-white); white-space: nowrap; }
 .kit-name { font-size: var(--type-base); color: var(--color-white); white-space: nowrap; }
@@ -545,7 +552,9 @@
 .kit-caption { font-size: var(--type-base); }
 .kit-section { font-size: var(--type-base); color: var(--color-gold); margin: var(--space-16) 0 var(--space-4) 0; }
 .kit-section--first { margin-top: 0; }
-.kit-note { margin: 0 0 var(--space-8) var(--space-8); } /* Kit.Indent: under the row label, no cursor gutter (GG-T2763) */
+.kit-note.page-note { margin: var(--space-8) var(--space-32); }
+.menu-label.menu-label--sentence { white-space: normal; }
+.kit-note { margin: 0 0 var(--space-8) 0; } /* on the text column, as everything is (GG-T3851) */
 /* A read-only fact (Status gear, a bestiary entry, a Crucible rule): caption label in a fixed column, body value. */
 .diamond-amount-box { align-self: stretch; -unity-text-align: middle-center; margin: var(--space-8) var(--space-12); padding: var(--space-8) var(--space-12); min-height: var(--size-target); background-color: var(--color-ink); border-width: 3px; border-color: var(--color-frame); border-radius: var(--radius-12); }
 /* Shared count stepper (GG-T1880): the value plain body text at least two digits wide, growing with Text size (GG-T495), between
@@ -556,9 +565,9 @@
 .diamond-steps { flex-wrap: nowrap; padding: 0; }
 .diamond-step { flex-grow: 1; flex-shrink: 1; min-width: 0; padding: 0 var(--space-4); }
 .kit-field { flex-direction: row; align-items: center; margin: var(--space-4) 0; }
-.kit-field__label { width: 220px; flex-shrink: 0; font-size: var(--type-base); color: var(--color-dim); }
+.kit-field__label { width: 260px; flex-shrink: 0; font-size: var(--type-base); color: var(--color-dim); }
 .kit-field__value { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: var(--type-base); white-space: nowrap; }
-.kit-empty { font-size: var(--type-base); color: var(--color-dim); white-space: normal; -unity-text-align: middle-center; padding: var(--space-24); }
+.kit-empty { font-size: var(--type-base); color: var(--color-dim); white-space: normal; -unity-text-align: upper-left; padding: var(--space-8) 0; } /* GG-T3851: on the text column at the top, where a list's first row would be */
 /* A text box (Ui.Input, GG-T2089): an ink well in a frame rim, a full target tall; multiline wraps from the top left. The rim
    turns gold while it is typed into, and the well fills when all of it is selected. */
 .kit-input { font-size: var(--type-base); margin: var(--space-8) 0; min-height: var(--size-target); justify-content: center; overflow: hidden; background-color: var(--color-ink); padding: 0 var(--space-16); border-width: 3px; border-color: var(--color-frame); border-radius: var(--radius-8); }
@@ -588,7 +597,8 @@
 /* Under tabs the window sits flush on the strip (Ui.Window drops its top margin). */
 .window--tabbed { margin-top: 0; padding-top: var(--space-24); } /* GG-T656: a first control (Respec) clears the tab above it by 24 + border, not 16 + 5 = 21 (POL-C3) */
 /* The action bar at the foot of a screen: what it costs or does on the left, the buttons on the right. */
-.kit-footer { flex-direction: row; align-items: center; }
+.kit-footer { flex-direction: row; align-items: center; margin-right: var(--bleed-12); }
+.kit-footer--buttons { margin-left: var(--bleed-12); } /* a button leads it: Ui.Footer */
 .kit-footer > .btn { margin-top: 0; margin-bottom: 0; }
 .kit-footer--end { justify-content: flex-end; }
 /* GG-T2764: the commit OK bar, along the foot of the screen root (inside the safe area), and the choice it confirms framed. */
@@ -605,23 +615,14 @@
 .merc-terms { margin-top: var(--space-12); }
 .merc-tag { margin-left: var(--space-8); }
 /* A row of buttons inside a window or card (hire terms, use-on-hero): they wrap, 24 px apart. */
-.kit-actions { flex-direction: row; flex-wrap: wrap; align-items: center; margin: var(--space-4) 0 0 0; padding: 0 var(--space-12); } /* row padding + each button's 12-px margin: edge = gap = 24 from the text column (GG-T662) */
-.kit-actions.kit-note { margin-left: 0; padding-left: 0; }
-/* GG-T654: a ListPanel's content is at least its viewport tall (Ui.FillViewport sets it) and its rows share the spare
-   height, each at most two targets tall. Descendant, not child: Unity's ScrollView wraps the viewport in a
-   content-and-vertical-scroll container, so a `> viewport` selector never matched. Cards don't grow: a portrait card
-   (a Mercenary's quote, perk and hire terms) is often taller than --row-fill-max, and capping it clipped its content
-   into the next card; the list's spacing (Ui.FillViewport) fills the panel instead. */
-.list--fill .unity-scroll-view__content-container > .pressable,
-.list--fill .unity-scroll-view__content-container > .menu-row { flex-grow: 1; max-height: var(--row-fill-max); }
-/* An empty list's message takes the spare height and sits centred in it, so an empty board reads as a deliberate
-   message rather than a line over a dead band (GG-T654: Bounties/Quests on a save with none). */
-.list--fill .unity-scroll-view__content-container > .kit-empty { flex-grow: 1; }
+.kit-actions { flex-direction: row; flex-wrap: wrap; align-items: center; margin: var(--space-4) var(--bleed-12) 0 var(--bleed-12); } /* each button's 12-px margin puts the first on the text column (GG-T3851) */
+.window > .btn, .window > .list .unity-scroll-view__content-container > .btn { margin-left: 0; margin-right: 0; }
+.kit-actions.kit-note { margin-left: var(--bleed-12); }
 /* GG-T1883: a list with nothing in it (Ui.EmptyState) is a compact window as tall as its message and next action. */
 .window--empty { flex-grow: 0; flex-shrink: 0; flex-basis: auto; min-height: 0; } /* undoes .window--scroller's zero basis and 160 floor */
 .window--empty > .list { flex-grow: 0; }
 .kit-empty-state { padding: var(--space-8) 0; }
-.kit-empty-state__line { flex-direction: row; align-items: flex-start; padding: 0 var(--space-12); }
+.kit-empty-state__line { flex-direction: row; align-items: flex-start; }
 .kit-empty-state__line > .kit-text { flex-grow: 1; flex-shrink: 1; }
 /* GG-T2048: the kit's chip, badge, segmented control, progress bar and sheet (DESIGN_SYSTEM §3, §4). A chip or segment
    that is selected shows pressed in (R3): the dark well, a dark top edge, sunk. */
@@ -636,7 +637,7 @@
 .kit-chip--good { border-color: var(--color-good); }
 /* GG-T2222: the vendor menu sits one gutter (24) above the safe bottom: the page body's 8 plus this 16. */
 .vendor-menu { margin-bottom: var(--space-16); }
-.kit-segmented { flex-direction: row; flex-wrap: nowrap; align-items: stretch; padding: 0 var(--space-12); }
+.kit-segmented { flex-direction: row; flex-wrap: nowrap; align-items: stretch; margin: 0 var(--bleed-12); }
 .kit-segment { flex-grow: 1; flex-shrink: 1; flex-basis: 0; padding: 0 var(--space-16); white-space: nowrap; }
 .kit-segment--selected { border-bottom-width: 3px; border-top-color: var(--color-well-edge); translate: 0 6px; background-color: var(--color-btn-pressed); }
 .kit-progress { flex-direction: row; align-items: center; }
@@ -647,14 +648,12 @@
 .card {
     flex-direction: row;
     align-items: center;
-    padding: var(--space-16);
-    margin: var(--space-12) 0; /* the same 24-px pitch as menu rows (GG-T454) */
+    padding: var(--space-16) var(--space-12);
+    margin: var(--space-12) var(--bleed-12); /* the same 24-px pitch as menu rows (GG-T454), its content on the text column (GG-T3851) */
     flex-shrink: 0; /* a tall card (a Mercenary's quote, perk and terms) must never be squeezed into the next one (GG-T656) */
     border-radius: var(--radius-14);
     background-color: var(--color-card);
 }
-/* A list of few cards (Respec) shares the panel height between them instead of spreading gaps (GG-T1182). */
-.list--fill .unity-scroll-view__content-container > .card--fill { flex-grow: 1; }
 .card--selected { background-color: var(--color-card-selected); }
 /* GG-T3843: every thumbnail is one square size and sits at the top of its row or card, level with the first line of text. */
 .row > .thumb, .card > .thumb { align-self: flex-start; }

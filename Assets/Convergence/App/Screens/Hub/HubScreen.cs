@@ -120,6 +120,7 @@ namespace Convergence.App
             // (DESIGN_SYSTEM §5); the spare height is the backdrop above the stack, never a band inside it (GG-T2413). A short
             // screen scrolls instead of clipping.
             var body = new ScrollView();
+            body.AddToClassList("list"); // the one scrollbar (GG-T3851)
             body.style.flexGrow = 1;
             col.Add(body);
             var page = body.contentContainer;
@@ -206,7 +207,6 @@ namespace Convergence.App
                 row.name = "camp-season-pass";
                 var icon = row.KindIcon(RowKind.Quest);
                 if (ready > 0) RowIcon.Badge(icon, RowKind.New, "camp-new"); // GG-T2767
-                row.AddToClassList("menu-row--compact");
             }
 
             // Crucible card (§22.10): endless waves; closed mid-expedition or before its milestone, it shrinks to one compact
@@ -218,7 +218,6 @@ namespace Convergence.App
                 var row = Ui.MenuRow(crucible.Label, crucible.Open ? crucible.Value : crucible.Hint, crucible.Open ? (Action)(() => App.Router.Push(new CrucibleScreen())) : null, card, null, crucible.Open);
                 row.name = crucible.Open ? "camp-crucible" : "locked-crucible";
                 row.KindIcon(crucible.Open ? RowKind.Crucible : RowKind.Locked);
-                row.EnableInClassList("menu-row--compact", !crucible.Open);
             }
 
             var campaign = Ui.Window(null, page);
