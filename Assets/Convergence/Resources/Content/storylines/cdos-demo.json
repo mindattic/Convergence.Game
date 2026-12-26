@@ -9,8 +9,8 @@
       "Exit": "greenvalley-04",
       "Card": "crawl:story/cdos-demo/ch1-moors",
       "Preset": {
-        "FoeHp": 0.5,
-        "FoeStrike": 0.89,
+        "FoeHp": 0.61,
+        "FoeStrike": 0.94,
         "Level": 4,
         "Party": [
           {
@@ -43,8 +43,8 @@
       "Exit": "bloom-05",
       "Card": "crawl:story/cdos-demo/ch2-reddenwood",
       "Preset": {
-        "FoeHp": 0.83,
-        "FoeStrike": 1.22,
+        "FoeHp": 1,
+        "FoeStrike": 1.5,
         "Level": 9,
         "Party": [
           {
@@ -88,8 +88,8 @@
       "Exit": "lanternroad-03",
       "Card": "crawl:story/cdos-demo/ch3-lanternroad",
       "Preset": {
-        "FoeHp": 0.65,
-        "FoeStrike": 0.88,
+        "FoeHp": 0.4,
+        "FoeStrike": 1.12,
         "Level": 16,
         "Party": [
           {
@@ -128,8 +128,8 @@
       "Exit": "swamp-06",
       "Card": "crawl:story/cdos-demo/ch4-arkgrave",
       "Preset": {
-        "FoeHp": 0.77,
-        "FoeStrike": 0.68,
+        "FoeHp": 1.2,
+        "FoeStrike": 0.7,
         "Level": 19,
         "Party": [
           {
@@ -168,8 +168,8 @@
       "Exit": "desert-05",
       "Card": "crawl:story/cdos-demo/ch5-emberreach",
       "Preset": {
-        "FoeHp": 0.28,
-        "FoeStrike": 0.68,
+        "FoeHp": 0.3,
+        "FoeStrike": 0.6,
         "Level": 27,
         "Party": [
           {
@@ -207,8 +207,8 @@
       "Exit": "cityruins-04",
       "Card": "crawl:story/cdos-demo/ch6-halcyon",
       "Preset": {
-        "FoeHp": 0.29,
-        "FoeStrike": 0.35,
+        "FoeHp": 1,
+        "FoeStrike": 0.26,
         "Level": 37,
         "Party": [
           {
