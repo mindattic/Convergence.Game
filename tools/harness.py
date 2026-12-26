@@ -2381,7 +2381,7 @@ def prologue(run="prologue", device=devices.DEFAULT, capture=True, timeout=3600)
     the crawl, the road ambush, the hamlet, the bridge and the Collector's withdraw, Sunder, the rematch, the Tome of
     Bolt, the glint and the Ward-Engine) to the woken waystone and Camp. Each beat (a new onboarding step or screen) is
     screenshot to artifacts/<run>/NN-<step>-<screen>.png; dialogue and crawls are played through, every coach lesson
-    followed, battles played through coach_battle. Checks: Camp opens with the onboarding Done, the ward stone awake in
+    followed, battles played through coach_battle. Checks: Camp opens with the onboarding Done, the ward stone's fight won in
     the save, no log errors. Exit 1 on any failure."""
     fails = []
     del _COACH_SEEN[:]
@@ -2446,8 +2446,8 @@ def prologue(run="prologue", device=devices.DEFAULT, capture=True, timeout=3600)
         else:
             fails.append(f"the prologue never reached Camp with the onboarding done (on {call('state')['screen']}, step {_onboarding_step(run)})")
         save = _slot_save(run) or {}
-        if "ward-stone" not in json.dumps(save.get("World") or {}):
-            fails.append("the save's World doesn't name the ward stone")
+        if "prologue-ward" not in (save.get("ClearedDrills") or []):  # GG-T3827: the road replaced the open world, whose save field this read
+            fails.append("the save doesn't have the ward stone's fight won")
         errs = [l[:300] for l in call("logs") if l.startswith(("Error", "Exception")) and "first mouse" not in l]
         if errs:
             fails.append(f"log errors {errs[:3]}")
