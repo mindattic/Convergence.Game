@@ -230,7 +230,12 @@ namespace Convergence.Meta
             if (region != null && IdMatch.Same(region.Id, PrologueRegion))
             {
                 var stages = c.Campaign?.Prologue;
-                if (stages != null) road.AddPrologue(PrologueEntries(stages.ConvertAll(id => c.TryStage(id) != null ? id : null)));
+                if (stages != null)
+                {
+                    var stops = PrologueEntries(stages.ConvertAll(id => c.TryStage(id) != null ? id : null));
+                    foreach (var e in stops) if (e.Kind == EntryKind.Cutscene) e.Name = BeatName(c, e.Id);
+                    road.AddPrologue(stops);
+                }
             }
             return road;
         }
@@ -243,6 +248,12 @@ namespace Convergence.Meta
         /// <summary>Ids of the prologue's beat dots (Cutscene entries, keyed "Cutscene:&lt;id&gt;"): the Learn Sunder scene
         /// before the bridge rematch, then the Learn Bolt and Stone (Glint) scenes before the ward.</summary>
         public const string LearnSunderBeat = "prologue-learn-sunder", LearnBoltBeat = "prologue-learn-bolt", StoneBeat = "prologue-stone";
+
+        /// <summary>What a beat's space is called on the road: its scene's title, or the tome it teaches from, never three rows of
+        /// "Story". Null (the kind's own word) without that content.</summary>
+        private static string BeatName(ContentDb c, string beat) =>
+            IdMatch.Same(beat, LearnBoltBeat) ? c.TryItem("tome_bolt")?.Name
+                : c.Dialogues.TryGetValue(IdMatch.Same(beat, StoneBeat) ? "prologue_glint" : "prologue_camp", out var d) ? d.Title : null;
 
         /// <summary>Indices into campaign.json's Prologue list the beats come before (StoryBeats' RematchBattle, WardBattle).</summary>
         public const int PrologueRematch = 4, PrologueWard = 5;

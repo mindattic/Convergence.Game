@@ -73,7 +73,7 @@ namespace Convergence.App
         private const float FadeReach = Size.PortraitW;
 
         /// <summary>The keeper in full portrait (R9's named exception), top edge a gap under the header, cropped from the
-        /// top so the face sits between the header and the speech window; the station emblem large without art.</summary>
+        /// top so the face sits between the header and the speech window; the station emblem as a sign without art.</summary>
         private VisualElement BuildPortrait(VisualElement root)
         {
             VisualElement figure;
@@ -91,11 +91,18 @@ namespace Convergence.App
                 figure = RowIcon.SetIcon(RowIcon.IconId(Emblem), null);
                 figure.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Top);
             }
+            bool emblem = string.IsNullOrEmpty(id) || !Art.HasPortrait(id);
             figure.name = "vendor-portrait";
             figure.pickingMode = PickingMode.Ignore;
             figure.style.position = Position.Absolute;
             figure.style.left = figure.style.right = figure.style.bottom = 0;
             figure.style.top = Kit.HeaderHeight + Kit.Gap;
+            if (emblem)
+            {
+                // a small icon stretched to the whole stage is a wall of pixels: hang it as a shop sign instead
+                figure.style.left = figure.style.right = Length.Percent(33);
+                figure.style.top = Length.Percent(24);
+            }
             root.Add(figure);
             return figure;
         }

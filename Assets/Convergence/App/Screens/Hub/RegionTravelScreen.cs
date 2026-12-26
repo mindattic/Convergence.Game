@@ -504,7 +504,17 @@ namespace Convergence.App
 
         private string DotName(RoadDot d) => d.Kind == RoadDotKind.Stage && d.Entry != null && C.TryStage(d.Entry.Id) is StageDef stage && !string.IsNullOrEmpty(stage.Name)
             ? stage.Name // GG-T2886: a prologue battle reads as its stage
-            : d.Kind == RoadDotKind.Story && d.Entry != null && !string.IsNullOrEmpty(d.Entry.Name) ? d.Entry.Name : KindTerm(d.Kind).Term;
+            : d.Kind == RoadDotKind.Story && StoryName(d.Entry) is string named ? named : KindTerm(d.Kind).Term;
+
+        /// <summary>GG-T3842: a story space reads as its own name, else its scene's or crawl's title (<see cref="EntryDef.Name"/>); null without one.</summary>
+        private string StoryName(EntryDef e)
+        {
+            if (e == null) return null;
+            string name = !string.IsNullOrEmpty(e.Name) ? e.Name
+                : e.Kind == EntryKind.Dialogue && e.Id != null && C.Dialogues.TryGetValue(e.Id, out var beat) ? beat.Title
+                : e.Kind == EntryKind.Crawl ? RegionScreen.Crawl(C, e.Id, out _)?.Title : null;
+            return string.IsNullOrEmpty(name) ? null : name;
+        }
 
         private static GlossaryEntry Term(string term, string text) => new GlossaryEntry { Id = "road-" + term.ToLowerInvariant().Replace(' ', '-'), Term = term, Text = text };
 
