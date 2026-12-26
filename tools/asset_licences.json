@@ -408,7 +408,6 @@
     "Vfx/PoisonCloud.prefab",
     "Vfx/PuffyExplosion.prefab",
     "Vfx/RayBlast.prefab",
-    "Vfx/RedSlash2X.prefab",
     "Vfx/RedSword.prefab",
     "Vfx/RosePetal.prefab",
     "Vfx/RotaryKnife.prefab",
@@ -422,6 +421,17 @@
     "Vfx/TechSword.prefab",
     "Vfx/ToxicCloud.prefab",
     "Vfx/YellowHit.prefab"
+   ]
+  },
+  {
+   "Id": "kenney-particle-pack",
+   "Kind": "effect",
+   "Title": "Particle Pack 1.1 (attack effects)",
+   "Author": "Kenney",
+   "Source": "https://kenney.nl/assets/particle-pack",
+   "Licence": "CC0 1.0",
+   "Files": [
+    "Vfx/Hit/*"
    ]
   }
  ]

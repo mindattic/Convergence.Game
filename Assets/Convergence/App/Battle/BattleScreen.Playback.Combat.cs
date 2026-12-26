@@ -235,8 +235,7 @@ namespace Convergence.App
             bool armored = d.NoteId == "armored" && d.Amount <= 0;
             bool glanced = d.NoteId == "armored" && d.Amount > 0;
             var hit = d.SourceId >= 0 ? ResolveHit(src, d.NoteId ?? d.Note) : default; // GG-T3330: hit-fx notes are keyed by note id
-            // GG-T3539: an extra strike draws one stroke of the attacker's profile, whatever the weapon's count. With the drawn
-            // hits off (WeaponHitFx, GG-T3492) Fx is null and it plays the one red slash every physical hit plays.
+            // GG-T3539: an extra strike draws one stroke of the attacker's profile, whatever the weapon's count.
             bool extra = IsExtraHit(d);
             if (extra && hit.Fx != null) hit.Fx = hit.Fx.OneStroke();
             bool blow = hit.Fx != null && d.Amount > 0 && (d.Type == DamageType.Physical || hitAbility == null && hit.Fx.Motion == HitFxMotion.Burst);

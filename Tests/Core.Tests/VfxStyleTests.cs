@@ -59,14 +59,12 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_physical_hit_plays_the_red_slash()
+        public void No_physical_hit_plays_the_red_slash()
         {
-            // GG-T3492: the drawn per-weapon hits are off for now (owner: they look terrible); the red slash is back.
+            // GG-T3846: every attack type draws its own effect (hitfx.json); the one red slash is gone.
             var c = FreshReal();
-            var physical = c.Vfx.Element(DamageType.Physical);
-            Assert.That(physical.Prefab, Is.EqualTo("RedSlash2X.Physical.Major"));
-            Assert.That(VfxCatalog.PrefabFor(c.Vfx, physical, VfxTier.Ultimate), Is.EqualTo("RedSlash2X.Physical.Ultimate"));
-            Assert.That(c.VfxPrefabs.Find("RedSlash2X.Physical.Major"), Is.Not.Null);
+            Assert.That(c.Vfx.Element(DamageType.Physical).Prefab, Is.Null);
+            Assert.That(c.VfxPrefabs.Find("RedSlash2X"), Is.Null);
         }
 
         [Test]
