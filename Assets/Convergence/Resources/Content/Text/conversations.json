@@ -9169,7 +9169,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:33fa831a4dae875fba9fbd19d814f27de7c0d83ac3d90c75d8a4536ae08dc1b4",
+      "hash": "sha256:74a90a5e61a2df0857f4a9febf3e01fd22c98d9329bf44c76c2199cf82b7e0ca",
       "about": [
         "character-blacksmith",
         "character-merchant",
@@ -9204,7 +9204,7 @@
           {
             "id": "d",
             "speaker": "character-merchant",
-            "line": "So he's gone, then. Properly this time. And somebody's selling him by the pound.",
+            "line": "We left it lying where he fell. Somebody went back for it. And now they're selling him by the pound.",
             "choices": [
               {
                 "text": "Do you want to keep it?",

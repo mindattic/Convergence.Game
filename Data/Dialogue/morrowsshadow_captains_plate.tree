@@ -18,7 +18,7 @@ node c smith
   -> d
 
 node d merchant
-  So he's gone, then. Properly this time. And somebody's selling him by the pound.
+  We left it lying where he fell. Somebody went back for it. And now they're selling him by the pound.
   * Do you want to keep it? -> keep
   * We can melt it. -> melt
 
