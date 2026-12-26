@@ -485,17 +485,15 @@ namespace Convergence.App
             s.contentContainer.style.minHeight = column ? new StyleLength(Mathf.Floor(h)) : new StyleLength(StyleKeyword.Null);
             // Rows stop growing at two targets (--row-fill-max); a list of rows too short to fill even then spreads the rest
             // evenly between them instead of leaving one dead band under the last (no effect once the list scrolls). A
-            // list mixing rows with an intro, heading or note spreads with SpaceBetween instead, so its first line stays
-            // flush at the top (never floating mid-panel) and the band is shared out between its parts. A list with an
-            // empty-state message and no rows stays top-aligned: that message grows into the spare height itself.
+            // list mixing rows with an intro, heading or note stays at its own pitch from the top (GG-T3839): spreading it
+            // parted a heading from its rows and a price note from the piece it prices. A list with an empty-state message
+            // and no rows stays top-aligned: that message grows into the spare height itself.
             var kids = s.contentContainer.Children().ToList();
             bool anyRow = column && kids.Any(IsFillRow);
             bool rowsOnly = anyRow && kids.All(IsFillRow);
             bool empty = kids.Any(k => k.ClassListContains("kit-empty"));
-            s.contentContainer.style.justifyContent =
-                rowsOnly ? new StyleEnum<Justify>(Justify.SpaceEvenly)
-                : anyRow && !empty ? new StyleEnum<Justify>(Justify.SpaceBetween)
-                : new StyleEnum<Justify>(StyleKeyword.Null);
+            if (anyRow && !rowsOnly && !empty) s.RemoveFromClassList("list--fill");
+            s.contentContainer.style.justifyContent = rowsOnly ? new StyleEnum<Justify>(Justify.SpaceEvenly) : new StyleEnum<Justify>(StyleKeyword.Null);
         }
 
         /// <summary>Class of a list that opts out of <see cref="FillViewport"/> (<see cref="TopAligned"/>).</summary>

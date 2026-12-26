@@ -48,8 +48,7 @@ namespace Convergence.App
             var h = Hero;
             if (h == null) return;
             string id = h.ClassId;
-            var list = Ui.ListPanel(body, null, out var scroll, "equip-slot-list");
-            Ui.TopAligned(scroll); // GG-T3839: a few rows stay together under their heading
+            var list = Ui.ListPanel(body, null, "equip-slot-list");
             string wornId = Equipment.Equipped(h, Slot);
             if (wornId != null)
             {
