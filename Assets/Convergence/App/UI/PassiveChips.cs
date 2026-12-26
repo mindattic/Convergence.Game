@@ -23,9 +23,9 @@ namespace Convergence.App
             row.style.flexWrap = Wrap.Wrap;
             row.style.alignItems = Align.Center;
             row.style.marginTop = Space.S8;
-            var label = Ui.Caption(UiText.Get("abilities/tab/passives"), row, "dim");
+            var label = Ui.Caption(UiText.Get("abilities/lends"), row, "dim");
             label.style.marginRight = Space.S8;
-            Ui.TapTip(label, "passive", acts: false);
+            Ui.TapTip(label, "reactive", acts: false);
             foreach (var p in passives)
             {
                 var def = p;
@@ -50,7 +50,7 @@ namespace Convergence.App
             row.style.flexShrink = 0;
             var label = Ui.Caption(UiText.Get("party/passives"), row, "dim");
             label.style.marginRight = Space.S8;
-            Ui.TapTip(label, "passive", acts: false);
+            Ui.TapTip(label, "reactive", acts: false);
             foreach (var (p, n) in coverage)
             {
                 var def = p;

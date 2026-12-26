@@ -615,13 +615,13 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T3266 (epic GG-T3238 decision 16): a supporter passive's card, opened by its chip's tap-tip: the name,
-        /// the glossary's [Passive] headword as its kind, the rule sentence (<see cref="PassiveText.Describe"/>) and what it
+        /// the glossary's [Reactive] headword (GG-T3860: a supporter's or pincer's effect answers something, so it is a Reactive) as its kind, the rule sentence (<see cref="PassiveText.Describe"/>) and what it
         /// counters (<c>ui:passive/&lt;id&gt;/tip</c>). All words from Prose.</summary>
         public static bool Passive(VisualElement body, PassiveDef p)
         {
             if (p == null) return false;
             var db = GameApp.I?.Content;
-            var head = Header(body, null, PassiveText.Name(db, p.Id), db?.TryTerm("passive")?.Term, Palette.Term);
+            var head = Header(body, null, PassiveText.Name(db, p.Id), db?.TryTerm("reactive")?.Term, Palette.Term);
             head.parent.style.marginBottom = Space.S8;
             GlossaryText.Create(PassiveText.Describe(db, p), "t-body", body, false).name = "passive-rule";
             var tip = Line(body, PassiveText.Tip(db, p.Id), "t-caption", Palette.TextDim);

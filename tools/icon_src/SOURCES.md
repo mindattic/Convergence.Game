@@ -172,6 +172,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/scroll-quill
 - delapouite/shaking-hands
 - delapouite/sharp-axe
+- delapouite/shield-bash
 - delapouite/shield-impact
 - delapouite/shield-opposition
 - delapouite/shinto-shrine
@@ -259,6 +260,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/bat-wing
 - lorc/battered-axe
 - lorc/battle-axe
+- lorc/beams-aura
 - lorc/beast-eye
 - lorc/big-wave
 - lorc/black-hole-bolas
@@ -658,6 +660,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/wolverine-claws
 - lorc/zeus-sword
 - sbed/health-increase
+- sbed/regeneration
 - sbed/vial
 - skoll/blood
 - skoll/fangs

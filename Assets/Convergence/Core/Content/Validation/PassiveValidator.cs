@@ -53,6 +53,16 @@ namespace Convergence.Core.Content
                 // fixture) has nothing to name, so the rule waits for one.
                 if ((c.Passives == null || c.Passives.Count == 0) && c.Team == Team.Hero && !c.IsCut && db.Passives.Count > 0)
                     p.Add($"class {c.Id}: a hero class lends 1..{PassiveDef.MaxPerClass} passives (passives.json ids), names none");
+                // GG-T3860 (owner 2026-12-26): every hero has 4 active abilities, at least one Passive and at least one Reactive;
+                // what it lends as a supporter answers a pincer, so it counts as a Reactive.
+                if (c.Team == Team.Hero && !c.IsCut && db.Passives.Count > 0 && c.Abilities != null)
+                {
+                    var kit = c.Abilities.Select(db.TryAbility).Where(a => a != null).ToList();
+                    int active = kit.Count(a => a.Kind == AbilityKind.Skill || a.Kind == AbilityKind.Spell);
+                    if (active != 4) p.Add($"class {c.Id}: a hero has 4 active abilities, has {active}");
+                    if (!kit.Any(a => a.Kind == AbilityKind.Passive)) p.Add($"class {c.Id}: a hero has at least one Passive ability, has none");
+                    if (!kit.Any(a => a.Kind == AbilityKind.Reactive) && (c.Passives == null || c.Passives.Count == 0)) p.Add($"class {c.Id}: a hero has at least one Reactive ability or supporter effect, has none");
+                }
                 if (c.Passives == null || c.Passives.Count == 0) continue;
                 string w = $"class {c.Id}";
                 if (c.Passives.Count > PassiveDef.MaxPerClass) p.Add($"{w}: {c.Passives.Count} passives, at most {PassiveDef.MaxPerClass}");

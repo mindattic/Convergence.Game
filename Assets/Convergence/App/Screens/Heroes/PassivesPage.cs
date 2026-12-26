@@ -44,7 +44,7 @@ namespace Convergence.App
                 foreach (var a in innate)
                 {
                     var ab = a;
-                    var row = Ui.MenuRow(a.Name, UiText.Get("abilities/innate"), null, list);
+                    var row = Ui.MenuRow(a.Name, TriggerText.KindLabel(C, a) ?? UiText.Get("abilities/innate"), null, list);
                     row.KindIcon(RowKind.Ability, Art.AbilityIcon(a));
                     InspectCard.Attach(row, b => InspectCard.Ability(b, ab, wearer: C.TryClass(h.ClassId)), tap: true); // GG-T450
                     Sentence(a, list);

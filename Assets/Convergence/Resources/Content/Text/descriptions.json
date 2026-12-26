@@ -27998,11 +27998,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4257f879b414674413afdd48e4a624420bac7addca7c800e518ff41947d1ff3e",
+      "hash": "sha256:62f2fb66652d7cc62d813ea26f1fc4f95dfb3e80f3db9c4edadacc085438a5c5",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Class Passives — Always on",
+        "short": "Its own passives and reactives",
         "context": "Abilities tab section"
       }
     },
@@ -28200,6 +28200,20 @@
       "payload": {
         "short": "Innate",
         "context": "class passive row value"
+      }
+    },
+    "ui:abilities/lends": {
+      "key": "ui:abilities/lends",
+      "id": "description-ui-abilities-lends",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:811366aea390a020299e5a3a4a059b11368025d24b312715e6290aee2c5c2ccc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reactive, when supporting:",
+        "context": "The label before the chips of what a hero does when it supports a pincer (Status and Abilities tabs)"
       }
     },
     "ui:abilities/locked": {
@@ -47500,11 +47514,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1bec61303a15fc3338ea1e3838c575db927c34f85fcbd477e776c277e4b45b31",
+      "hash": "sha256:480abb41c6fb9d66330108bf99219fe00f4b7a4b95f9cf7747fdabaa3ccf484b",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Party passives:",
+        "short": "Supporters lend:",
         "context": "Party tab: the label before the chips summing the supporter passives the active party lends (\"Party passives: Cheer! x1, Whetstone x2\")"
       }
     },
@@ -65258,6 +65272,20 @@
       "payload": {
         "short": "When it [dodges]",
         "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/healed": {
+      "key": "ui:trigger/on/healed",
+      "id": "description-ui-trigger-on-healed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:65b88f397a5bbd4b680cc8a76cbed93daff8193c2dbc5ef192e07f160f28b13f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When it receives healing",
+        "context": "Passive or Reactive ability rule sentence: when it fires (GG-T3860)"
       }
     },
     "ui:trigger/on/kill": {

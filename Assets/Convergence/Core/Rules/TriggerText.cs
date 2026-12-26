@@ -61,6 +61,7 @@ namespace Convergence.Core.Rules
                 case TriggerOn.TurnEnd: return U(c, "trigger/on/turn-end");
                 case TriggerOn.ActionEnd: return U(c, "trigger/on/action-end");
                 case TriggerOn.OnLethalBlow: return U(c, "trigger/on/lethal-blow"); // GG-T862
+                case TriggerOn.OnHealed: return U(c, "trigger/on/healed"); // GG-T3860
                 default: return t.On.ToString();
             }
         }

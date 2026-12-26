@@ -27,7 +27,7 @@ namespace Convergence.App
             foreach (var l in locked)
             {
                 var ab = l.Ability;
-                var row = Ui.MenuRow(ab.Name, l.Kit ? UiText.Get("abilities/own-kit") : AbilitySources.IsHeroUsable(ab) ? KindLabel(ab) : UiText.Get("abilities/passive"), null, list);
+                var row = Ui.MenuRow(ab.Name, l.Kit ? UiText.Get("abilities/own-kit") : AbilitySources.IsHeroUsable(ab) ? KindLabel(ab) : TriggerText.KindLabel(C, ab) ?? UiText.Get("abilities/passive"), null, list);
                 row.KindIcon(RowKind.Ability, Art.AbilityIcon(ab));
                 row.name = "locked-" + ab.Id;
                 if (l.Kit) row.Q<Label>("value")?.AddToClassList("gold");

@@ -472,6 +472,18 @@
    "lorc/ringed-beam",
    "holy"
   ],
+  "second_strength": [
+   "sbed/regeneration",
+   "blood"
+  ],
+  "steadied_guard": [
+   "delapouite/shield-bash",
+   "silver"
+  ],
+  "clear_head": [
+   "lorc/beams-aura",
+   "holy"
+  ],
   "double_attack": [
    "lorc/wave-strike",
    "steel"

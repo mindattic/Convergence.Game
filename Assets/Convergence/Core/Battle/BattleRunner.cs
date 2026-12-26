@@ -835,6 +835,7 @@ namespace Convergence.Core.Battle
             if (target.IsNeutral && source != null && source.IsHero) MarkRecruit(target, "healed", source);
             if (target.Wanderer) TrustFromHeal(target, source, target.Hp - before); // GG-T342
             if (target.Hp > before) CreditPair(source, target);
+            if (target.Hp > before) Fire(TriggerOn.OnHealed, target, new TriggerContext { Target = source }); // GG-T3860
         }
 
         /// <summary>§25.20 (GG-T1301): one credit to the pair a+b in <see cref="BattleResults.PairCredits"/> when both are

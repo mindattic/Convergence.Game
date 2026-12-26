@@ -1665,6 +1665,128 @@
   }
  },
  {
+  "Id": "second_strength",
+  "Name": "Second Strength",
+  "Description": "When it receives healing, its strength comes back with it: it turns [Empowered]. Rests 3 turns.",
+  "Kind": "Reactive",
+  "Cost": 0,
+  "CastTime": 0.0,
+  "CooldownTurns": 0,
+  "Shape": "Self",
+  "Radius": 0,
+  "Mode": "Auto",
+  "Filter": "Any",
+  "Pattern": "self",
+  "Motion": "None",
+  "DamageType": "Physical",
+  "BaseDamage": 0,
+  "BaseHeal": 0,
+  "ApplyBuff": null,
+  "ApplyBuffChance": 1.0,
+  "RemovesDebuffs": false,
+  "StealsAbilityCurrency": false,
+  "HastenU": 0.0,
+  "IsTeleport": false,
+  "Icon": null,
+  "CastVfx": null,
+  "ProjectileVfx": null,
+  "ImpactVfx": null,
+  "LingerVfx": null,
+  "Sfx": null,
+  "Trigger": {
+   "On": "OnHealed",
+   "Effects": [
+    {
+     "Kind": "ApplyBuff",
+     "Buff": "empowered"
+    }
+   ],
+   "Cooldown": 3,
+   "Callout": "Second Strength!"
+  }
+ },
+ {
+  "Id": "steadied_guard",
+  "Name": "Steadied Guard",
+  "Description": "When it receives healing, it plants its feet again: it gains [Protection]. Rests 3 turns.",
+  "Kind": "Reactive",
+  "Cost": 0,
+  "CastTime": 0.0,
+  "CooldownTurns": 0,
+  "Shape": "Self",
+  "Radius": 0,
+  "Mode": "Auto",
+  "Filter": "Any",
+  "Pattern": "self",
+  "Motion": "None",
+  "DamageType": "Physical",
+  "BaseDamage": 0,
+  "BaseHeal": 0,
+  "ApplyBuff": null,
+  "ApplyBuffChance": 1.0,
+  "RemovesDebuffs": false,
+  "StealsAbilityCurrency": false,
+  "HastenU": 0.0,
+  "IsTeleport": false,
+  "Icon": null,
+  "CastVfx": null,
+  "ProjectileVfx": null,
+  "ImpactVfx": null,
+  "LingerVfx": null,
+  "Sfx": null,
+  "Trigger": {
+   "On": "OnHealed",
+   "Effects": [
+    {
+     "Kind": "ApplyBuff",
+     "Buff": "protection"
+    }
+   ],
+   "Cooldown": 3,
+   "Callout": "Steadied!"
+  }
+ },
+ {
+  "Id": "clear_head",
+  "Name": "Clear Head",
+  "Description": "When it receives healing, its head clears too: every debuff on it is [Cleansed]. Rests 3 turns.",
+  "Kind": "Reactive",
+  "Cost": 0,
+  "CastTime": 0.0,
+  "CooldownTurns": 0,
+  "Shape": "Self",
+  "Radius": 0,
+  "Mode": "Auto",
+  "Filter": "Any",
+  "Pattern": "self",
+  "Motion": "None",
+  "DamageType": "Physical",
+  "BaseDamage": 0,
+  "BaseHeal": 0,
+  "ApplyBuff": null,
+  "ApplyBuffChance": 1.0,
+  "RemovesDebuffs": false,
+  "StealsAbilityCurrency": false,
+  "HastenU": 0.0,
+  "IsTeleport": false,
+  "Icon": null,
+  "CastVfx": null,
+  "ProjectileVfx": null,
+  "ImpactVfx": null,
+  "LingerVfx": null,
+  "Sfx": null,
+  "Trigger": {
+   "On": "OnHealed",
+   "Effects": [
+    {
+     "Kind": "Cleanse"
+    }
+   ],
+   "Cooldown": 3,
+   "Callout": "Clear Head!"
+  }
+ },
+ {
   "Id": "mending_touch",
   "Name": "Mending Touch",
   "Description": "After it backs a [pincer] as a [Supporter], it mends the attacker it backed for 5% of their HP.",

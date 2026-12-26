@@ -229,7 +229,8 @@
       "assassain_venom_edge",
       "duelist_cut_the_casting_hand",
       "prone",
-      "vanish"
+      "vanish",
+      "blur"
     ],
     "DefaultLoadout": [
       "assassain_shadow_swap",
@@ -374,7 +375,8 @@
       "barbarian_hurl_axe",
       "barbarian_earthsplitter",
       "sunder",
-      "blood_rage"
+      "blood_rage",
+      "bloodlust"
     ],
     "DefaultLoadout": [
       "berserker_wildswing",
@@ -514,7 +516,8 @@
       "basher_home_run",
       "sundering_blow",
       "basher_ground_pound",
-      "rattle"
+      "rattle",
+      "second_strength"
     ],
     "DefaultLoadout": [
       "cleave",
@@ -1000,7 +1003,8 @@
       "shadowstep_smoke_veil",
       "blackninja_shadow_stitch",
       "blackninja_smoke_vanish",
-      "ninja_edge"
+      "ninja_edge",
+      "blur"
     ],
     "DefaultLoadout": [
       "blackninja_shuriken",
@@ -1147,7 +1151,8 @@
       "blackwitch_curselink",
       "hexweaver_bloodharvest",
       "blackwitch_unravel",
-      "arcane_harvest"
+      "arcane_harvest",
+      "clear_head"
     ],
     "DefaultLoadout": [
       "blackwitch_shadowbolt",
@@ -1292,7 +1297,8 @@
       "bluelion_intimidate",
       "bluelion_pounce",
       "bluelion_thunder_roar",
-      "vengeance"
+      "vengeance",
+      "pack_leader"
     ],
     "DefaultLoadout": [
       "primalpack_challenge",
@@ -1437,7 +1443,8 @@
       "undertow",
       "blueninja_flash_freeze",
       "blueninja_thunderclap",
-      "ninja_edge"
+      "ninja_edge",
+      "blur"
     ],
     "DefaultLoadout": [
       "blueninja_water_shuriken",
@@ -1581,7 +1588,8 @@
       "berserker_skullrattle",
       "shake_it_off",
       "bruiser_bearhug",
-      "blood_rage"
+      "blood_rage",
+      "unbowed"
     ],
     "DefaultLoadout": [
       "bruiser_haymaker",
@@ -2894,7 +2902,8 @@
       "ninja_fang",
       "chromaninja_crimson_flash",
       "chromaninja_radiant_star",
-      "blur"
+      "blur",
+      "vanish"
     ],
     "DefaultLoadout": [
       "feint",
@@ -3173,7 +3182,8 @@
       "courier_care_package",
       "haste_field",
       "blur",
-      "echo_mirrorskin"
+      "echo_mirrorskin",
+      "mending_touch"
     ],
     "DefaultLoadout": [
       "quicken",
@@ -4650,7 +4660,8 @@
       "darktemplar_gravitywell",
       "deathguard_mana_siphon",
       "darktemplar_unmake",
-      "dark_retribution"
+      "dark_retribution",
+      "blood_feast"
     ],
     "DefaultLoadout": [
       "darktemplar_umbral_blade",
@@ -5064,7 +5075,8 @@
       "dervish_flame_dance",
       "tempoweave_stumble",
       "dervish_sandstorm",
-      "evasive_riposte"
+      "evasive_riposte",
+      "inner_calm"
     ],
     "DefaultLoadout": [
       "dervish_whirl",
@@ -5207,7 +5219,8 @@
       "sleep",
       "doctor_toxin",
       "doctor_resuscitate",
-      "mending_touch"
+      "mending_touch",
+      "clear_head"
     ],
     "DefaultLoadout": [
       "doctor_triage",
@@ -5338,7 +5351,8 @@
       "drifter_float",
       "drifter_thundersnow",
       "drifter_frostnova",
-      "shock_plating"
+      "shock_plating",
+      "arcane_insight"
     ],
     "DefaultLoadout": [
       "frost",
@@ -5485,7 +5499,8 @@
       "duelist_disarm",
       "duelist_decisivecut",
       "evasive_riposte",
-      "guard_counter"
+      "guard_counter",
+      "bloodlust"
     ],
     "DefaultLoadout": [
       "duelist_open_guard",
@@ -5619,7 +5634,8 @@
       "engineer_buried_charge",
       "engineer_shield_projector",
       "engineer_foam_sprayer",
-      "self_repair"
+      "self_repair",
+      "steadied_guard"
     ],
     "DefaultLoadout": [
       "fieldeng_patch",
@@ -5751,7 +5767,8 @@
       "fencer_bind_blade",
       "fencer_needle_point",
       "guard_counter",
-      "blur"
+      "blur",
+      "rattle"
     ],
     "DefaultLoadout": [
       "duelist_probingthrust",
@@ -5885,7 +5902,8 @@
       "fighter_stagger_blow",
       "fighter_pommel_crack",
       "fighter_sand_toss",
-      "battle_hardened"
+      "battle_hardened",
+      "steadfast"
     ],
     "DefaultLoadout": [
       "fighter_bell_ringer",
@@ -7690,7 +7708,8 @@
       "greenninja_venom_needle",
       "greenninja_antivenom",
       "poison",
-      "venom_edge"
+      "venom_edge",
+      "blur"
     ],
     "DefaultLoadout": [
       "pressure_point",
@@ -8303,7 +8322,8 @@
       "harbinger_eclipse",
       "disrupt",
       "meteor",
-      "bloodlust"
+      "bloodlust",
+      "second_strength"
     ],
     "DefaultLoadout": [
       "harbinger_omen",
@@ -8720,7 +8740,8 @@
       "knight_oath",
       "knight_javelin",
       "aegisguard_judgment_of_warding",
-      "shield_wall"
+      "shield_wall",
+      "steadied_guard"
     ],
     "DefaultLoadout": [
       "shove",
@@ -8855,7 +8876,8 @@
       "lancer_polevault",
       "lancer_skewer",
       "lancer_storm_lance",
-      "set_spear"
+      "set_spear",
+      "rattle"
     ],
     "DefaultLoadout": [
       "skirmisher_hitandrun",
@@ -9344,7 +9366,8 @@
       "fieldeng_overdrive",
       "machinist_barricade",
       "machinist_tesla_coil",
-      "shock_plating"
+      "shock_plating",
+      "self_repair"
     ],
     "DefaultLoadout": [
       "machinist_turret",
@@ -9953,7 +9976,8 @@
       "martialartist_sweep_kick",
       "martialartist_eye_jab",
       "martialartist_ki_strike",
-      "evasive_riposte"
+      "evasive_riposte",
+      "inner_calm"
     ],
     "DefaultLoadout": [
       "martialartist_palm",
@@ -10539,7 +10563,8 @@
       "monk_radiant_palm",
       "monk_quieting_palm",
       "monk_redirectflow",
-      "inner_calm"
+      "inner_calm",
+      "clear_head"
     ],
     "DefaultLoadout": [
       "meditate",
@@ -10798,7 +10823,8 @@
       "juggernaut_war_stomp",
       "myrmidon_phalanx_strike",
       "myrmidon_spear_cast",
-      "unbowed"
+      "unbowed",
+      "steadied_guard"
     ],
     "DefaultLoadout": [
       "myrmidon_shield_rush",
@@ -11056,7 +11082,8 @@
       "nighthunter_hamstring",
       "nighthunter_shadow_shot",
       "disengage",
-      "vanish"
+      "vanish",
+      "blur"
     ],
     "DefaultLoadout": [
       "opportunist_exploit",
@@ -11201,7 +11228,8 @@
       "brawler_guard_break",
       "odachi_bleeding_cut",
       "odachi_moonless_draw",
-      "grim_resolve"
+      "grim_resolve",
+      "bloodlust"
     ],
     "DefaultLoadout": [
       "odachi_long_draw",
@@ -11692,7 +11720,8 @@
       "fieldcaster_trapline",
       "operative_cryo_mine",
       "operative_timebomb",
-      "shock_plating"
+      "shock_plating",
+      "dirty_fighting"
     ],
     "DefaultLoadout": [
       "bolt",
@@ -11837,7 +11866,8 @@
       "warden_runeward",
       "paladin_holy_smite",
       "paladin_steadfast_oath",
-      "shield_wall"
+      "shield_wall",
+      "steadied_guard"
     ],
     "DefaultLoadout": [
       "aegisguard_hands_of_mercy",
@@ -11984,7 +12014,8 @@
       "pandagirl_snowball",
       "pandagirl_tea_ceremony",
       "pandagirl_avalanche",
-      "unbowed"
+      "unbowed",
+      "steadied_guard"
     ],
     "DefaultLoadout": [
       "pandagirl_slam",
@@ -12247,7 +12278,8 @@
       "prizefighter_call_out",
       "prizefighter_cover_up",
       "combobrawler_knockoutcombo",
-      "grudge"
+      "grudge",
+      "unbowed"
     ],
     "DefaultLoadout": [
       "second_wind",
@@ -12391,7 +12423,8 @@
       "pugilist_hook",
       "pugilist_counter",
       "pugilist_uppercut",
-      "counterpunch"
+      "counterpunch",
+      "rattle"
     ],
     "DefaultLoadout": [
       "combobrawler_onetwoflurry",
@@ -13115,7 +13148,8 @@
       "raider_bola",
       "raider_torch",
       "raider_strip",
-      "blood_feast"
+      "blood_feast",
+      "second_strength"
     ],
     "DefaultLoadout": [
       "mug",
@@ -13364,7 +13398,8 @@
       "firewall",
       "spellblade_overchannel",
       "redmage_dispel",
-      "arcane_harvest"
+      "arcane_harvest",
+      "clear_head"
     ],
     "DefaultLoadout": [
       "fireball",
@@ -13511,7 +13546,8 @@
       "redninja_ember_vault",
       "redninja_flash_powder",
       "flame_lance",
-      "ninja_edge"
+      "ninja_edge",
+      "blur"
     ],
     "DefaultLoadout": [
       "redninja_cinder_star",
@@ -13658,7 +13694,8 @@
       "ripper_gut",
       "ripper_hobble",
       "opportunist_collect_the_debt",
-      "bloodlust"
+      "bloodlust",
+      "second_strength"
     ],
     "DefaultLoadout": [
       "ripper_flay",
@@ -13793,7 +13830,8 @@
       "ritualist_soul_siphon",
       "ritualist_binding_circle",
       "hexweaver_curseoffate",
-      "blood_price"
+      "blood_price",
+      "arcane_harvest"
     ],
     "DefaultLoadout": [
       "hexweaver_festeringmark",
@@ -13939,7 +13977,8 @@
       "ronin_drifting_step",
       "ronin_unbroken_stance",
       "guard_counter",
-      "grim_resolve"
+      "grim_resolve",
+      "inner_calm"
     ],
     "DefaultLoadout": [
       "focus_breath",
@@ -14461,7 +14500,8 @@
       "sellsword_dirty_blade",
       "sellsword_crossbow_bolt",
       "guard_counter",
-      "battle_hardened"
+      "battle_hardened",
+      "dirty_fighting"
     ],
     "DefaultLoadout": [
       "adrenaline_rush",
@@ -14606,7 +14646,8 @@
       "shieldmaiden_hymn",
       "shieldmaiden_valkyrie",
       "shieldmaiden_dawn_spear",
-      "grudge"
+      "grudge",
+      "shield_wall"
     ],
     "DefaultLoadout": [
       "warlord_battle_cry",
@@ -15249,7 +15290,8 @@
       "brawler_wide_cleave",
       "slasher_open_vein",
       "slasher_brow_cut",
-      "venom_edge"
+      "venom_edge",
+      "second_strength"
     ],
     "DefaultLoadout": [
       "slasher_rending_slash",
@@ -16340,7 +16382,8 @@
       "speedster_blitz",
       "speedster_afterimage",
       "speedster_static_dash",
-      "blur"
+      "blur",
+      "steadfast"
     ],
     "DefaultLoadout": [
       "skirmisher_runningriot",
@@ -17053,7 +17096,8 @@
       "streetfighter_shakedown",
       "streetfighter_low_blow",
       "streetfighter_sucker_punch",
-      "dirty_fighting"
+      "dirty_fighting",
+      "second_strength"
     ],
     "DefaultLoadout": [
       "skirmisher_blindside",
@@ -17186,7 +17230,8 @@
       "striker_arc_strike",
       "duelist_exploit_opening",
       "striker_thunder_kick",
-      "bloodlust"
+      "bloodlust",
+      "second_strength"
     ],
     "DefaultLoadout": [
       "opportunist",
@@ -17449,7 +17494,8 @@
       "swordmaster_winter_cut",
       "swordmaster_spirit_blade",
       "guard_counter",
-      "evasive_riposte"
+      "evasive_riposte",
+      "bloodlust"
     ],
     "DefaultLoadout": [
       "swordmaster_pinning_thrust",
@@ -17593,7 +17639,8 @@
       "last_stand",
       "juggernaut_overrun",
       "tank_crushing_blow",
-      "unbowed"
+      "unbowed",
+      "steadied_guard"
     ],
     "DefaultLoadout": [
       "taunt",
@@ -18091,7 +18138,8 @@
       "technician_cryo_spray",
       "technician_phase_beam",
       "shock_wave",
-      "self_repair"
+      "self_repair",
+      "steadied_guard"
     ],
     "DefaultLoadout": [
       "technician_emp",
@@ -18936,7 +18984,8 @@
       "thief_swipeboon",
       "thief_slip_away",
       "thief_venom_dart",
-      "catch_breath"
+      "catch_breath",
+      "dirty_fighting"
     ],
     "DefaultLoadout": [
       "steal",
@@ -19078,7 +19127,8 @@
       "fieldeng_mine",
       "tinkerer_freeze_ray",
       "tinkerer_flame_jet",
-      "arcane_insight"
+      "arcane_insight",
+      "clear_head"
     ],
     "DefaultLoadout": [
       "tinkerer_magnetize",
@@ -20961,7 +21011,8 @@
       "warlord_marked_for_warband",
       "warchief_firebrand",
       "war_cry",
-      "grudge"
+      "grudge",
+      "pack_leader"
     ],
     "DefaultLoadout": [
       "bolster",
@@ -21519,7 +21570,8 @@
       "primalpack_denmother",
       "wildchild_pollen_cloud",
       "wildchild_stormcall",
-      "blood_rage"
+      "blood_rage",
+      "blood_feast"
     ],
     "DefaultLoadout": [
       "wildchild_bramblesnare",
@@ -22143,7 +22195,8 @@
       "teleport",
       "yellowninja_flash_bomb",
       "yellowninja_thunder_fang",
-      "ninja_edge"
+      "ninja_edge",
+      "blur"
     ],
     "DefaultLoadout": [
       "sprint",
@@ -22873,7 +22926,8 @@
       "pinning_shot",
       "hexsniper_hex_round",
       "marksman_execution_shot",
-      "bloodlust"
+      "bloodlust",
+      "blur"
     ],
     "DefaultLoadout": [
       "ranged_quickshot",
@@ -23007,7 +23061,8 @@
       "hex_shot",
       "trapper_pitfall_volley",
       "trapper_snare_net",
-      "keep_away"
+      "keep_away",
+      "pure_spirit"
     ],
     "DefaultLoadout": [
       "grappling_hook",
@@ -23141,7 +23196,8 @@
       "ranged_suppressingfire",
       "hexstalker_flare_shot",
       "hexstalker_dawn_arrow",
-      "blur"
+      "blur",
+      "venom_edge"
     ],
     "DefaultLoadout": [
       "skirmisher_retreat_shot",
@@ -23585,7 +23641,8 @@
       "druidbrawler_spore_slam",
       "druidbrawler_barkskin",
       "druidbrawler_sun_fist",
-      "blood_rage"
+      "blood_rage",
+      "poison_ward"
     ],
     "DefaultLoadout": [
       "druidbrawler_rootbreaker",
@@ -23875,7 +23932,8 @@
       "slow",
       "tactician_smoke_signal",
       "tactician_countermarch",
-      "keep_away"
+      "keep_away",
+      "arcane_insight"
     ],
     "DefaultLoadout": [
       "tempoweave_swap",

@@ -54,6 +54,8 @@ namespace Convergence.Core.Content
         /// <summary>GG-T796 (§2.13.2): a new round starts under UnmovedThisRound (every able hero has acted, or a new wave
         /// began), after the party turn's TurnStart. Fires for every living commanded hero; never in the other modes.</summary>
         RoundStart,
+        /// <summary>GG-T3860: the owner was healed and gained HP, by anyone, itself included. Context: Target = the healer.</summary>
+        OnHealed,
     }
 
     /// <summary>What a fired trigger does (§4.1, GG-T296).</summary>
