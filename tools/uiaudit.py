@@ -36,8 +36,8 @@ START_SCREENS = os.path.join(ROOT, "Assets", "Convergence", "App", "Automation",
 METRICS = {d: devices.metrics(d) for d in devices.DEVICES}
 AUDIT_DEVICES = devices.TARGET
 
-# The screen the player is launched on, with a mid-game save that has every Camp station.
-HOME_SPEC = {"target": "screen:hub", "allFeatures": True, "level": 20, "gold": 5000}
+# The screen the player is launched on, with a mid-game save that has every Camp station and one spare piece (equip-item).
+HOME_SPEC = {"target": "screen:hub", "allFeatures": True, "level": 20, "gold": 5000, "bag": {"eq_armor_chain": 1, "eq_helm_iron": 1}}
 
 # Scenario-only spots: (capture name, tools/scenarios preset). These replace the bare goto of the same id.
 SCENARIO_SCREENS = [

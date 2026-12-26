@@ -57,7 +57,7 @@ namespace Convergence.App
             else if (i.CuresBuff != null) parts.Add(UiText.Get("items/cures", ("name", i.CuresBuff)));
             foreach (var kv in i.Resistances) parts.Add(FormattableString.Invariant($"{kv.Key} ×{kv.Value:0.##}"));
             if (!string.IsNullOrEmpty(i.PassiveName)) parts.Add(UiText.Get("items/passive", ("name", i.PassiveName), ("text", i.PassiveDescription)));
-            return string.Join("   ", parts);
+            return string.Join(" · ", parts);
         }
 
         /// <summary>Standard item row: icon · rarity-colored name · right value. <paramref name="masterwork"/> prefixes the masterwork icon (GG-T46).

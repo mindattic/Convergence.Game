@@ -291,7 +291,7 @@ namespace Convergence.App
                 }
                 more.style.display = mode == 2 ? DisplayStyle.Flex : DisplayStyle.None;
             }
-            more.clicked += () => GameApp.I?.Toast(string.Join("   ", chips.Select(c => c.said).Where(x => !string.IsNullOrEmpty(x))));
+            more.clicked += () => GameApp.I?.Toast(string.Join(" · ", chips.Select(c => c.said).Where(x => !string.IsNullOrEmpty(x))));
             float lastWidth = -1f;
             void Fit(GeometryChangedEvent _)
             {
