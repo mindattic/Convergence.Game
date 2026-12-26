@@ -292,7 +292,7 @@
 .menu-row:hover { background-color: var(--color-hover); }
 /* GG-T1923: the selected row is pressed in, not lit: a darker inset well (white text gains contrast), a bright 3-px frame
    (non-text contrast over 3:1 on every window, so it never reads by colour alone) and a small sink. A tap on it confirms. */
-.menu-row--selected { background-color: var(--color-well); border-color: var(--color-frame); border-top-color: var(--color-well-edge); translate: 0 3px; scale: 0.985 0.985; }
+.menu-row--selected { background-color: var(--color-well); border-color: var(--color-frame); translate: 0 3px; scale: 0.985 0.985; }
 /* GG-T495: a locked row greys its name, value and icon, not the whole row, so the hint under it ("Joins when gear
    wears below 60%") stays readable dim text (4.9:1) instead of dim at 42% opacity (1.8:1). GG-T1864: 0.6, not 0.45, so a grey label that still informs (the shop's "More stock after ..." row) clears 4.5:1, not 3.76. GG-T2227: 0.65, so a locked Rare name (the Alchemist's Shadow Mana) clears it too, not 4.4. */
 .menu-row--disabled .menu-label, .menu-row--disabled .menu-value, .menu-row--disabled .menu-icon,
@@ -381,11 +381,11 @@
 /* GG-T1942: a list card or action button selected by a first tap (Ui.ConfirmTap) is pressed in like a selected menu row;
    a second tap runs it. A card gains the inset well and 3-px frame (padding gives the border back); a button stays sunk
    onto its lip with a dark top edge. */
-.card.tap--selected { background-color: var(--color-well); border-width: 3px; border-color: var(--color-frame); border-top-color: var(--color-well-edge); padding: var(--space-16-framed); translate: 0 3px; scale: 0.985 0.985; }
+.card.tap--selected { background-color: var(--color-well); border-width: 3px; border-color: var(--color-frame); padding: var(--space-16-framed); translate: 0 3px; scale: 0.985 0.985; }
 .btn.tap--selected { border-bottom-width: 2px; border-top-color: var(--color-well-edge); translate: 0 4px; }
 .btn--small.tap--selected { border-bottom-width: 2px; translate: 0 3px; }
 /* GG-T2084: a tappable thumbnail tile (Character select) selected by a first tap; three classes so it outranks a theme's .thumb frame. */
-.card-tap.thumb.tap--selected { border-width: 3px; border-color: var(--color-frame); border-top-color: var(--color-well-edge); translate: 0 3px; scale: 0.985 0.985; }
+.card-tap.thumb.tap--selected { border-width: 3px; border-color: var(--color-frame); translate: 0 3px; scale: 0.985 0.985; }
 /* The Main Menu's mana conduit under the wordmark (GG-T1350): a lit line with a pale core. */
 .title-conduit { height: 6px; margin-top: var(--space-8); border-radius: var(--radius-3); background-color: var(--color-mana); border-top-width: 2px; border-top-color: var(--color-mana-core); }
 /* GG-T2412: the Main Menu lockup. The wordmark is the dominant element: celebration size (set in TitleScreen), full

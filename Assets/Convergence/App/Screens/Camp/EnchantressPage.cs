@@ -18,7 +18,7 @@ namespace Convergence.App
         protected override string Backdrop => "swamp";
         protected override string Subtitle => UiText.Get("vendor/enchantress/locked", ("progress", StationProgress.HeaderText(S, StationKind.Alchemist)));
         protected override string Npc => CampNpcs.Enchantress;
-        protected override string Portrait => CampNpcs.Enchantress + "-00";
+        protected override string Portrait => CampFaces.Of(CampNpcs.Enchantress);
         protected override RowKind Emblem => RowKind.Craft;
         /// <summary>Her lesson (the first armor enchant) waits on the Enchant screen, where its controls are.</summary>
         protected override string TipStation => null;

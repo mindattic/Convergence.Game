@@ -86,7 +86,7 @@ namespace Convergence.App
                 .Select(d => d.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal).ToList();
             if (foes.Count > 0) found.Add(foes.Count > 3 ? UiText.Get("abilities/found-drops-more", ("foes", string.Join(", ", foes.Take(3))), ("n", foes.Count - 3)) : UiText.Get("abilities/found-drops", ("foes", string.Join(", ", foes))));
             foreach (var chest in C.Items.Values.Where(i => i.Type == ItemType.Chest && i.OpensTable != null && tables.Contains(i.OpensTable)).OrderBy(i => i.Id, StringComparer.Ordinal))
-                found.Add(UiText.Get("abilities/found-chest", ("name", chest.Name)));
+                found.Add(UiText.Get("AEIOU".IndexOf(chest.Name[0]) >= 0 ? "abilities/found-chest-an" : "abilities/found-chest", ("name", chest.Name)));
             return found;
         }
     }

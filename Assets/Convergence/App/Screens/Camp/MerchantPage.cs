@@ -12,7 +12,7 @@ namespace Convergence.App
         public override string Id => "merchant";
         protected override string Title => UiText.Get("vendor/merchant/name");
         protected override string Npc => CampNpcs.Merchant;
-        protected override string Portrait => CampNpcs.Merchant + "-00";
+        protected override string Portrait => CampFaces.Of(CampNpcs.Merchant);
         protected override RowKind Emblem => RowKind.Shop;
         /// <summary>The Merchant's lesson (+ then Buy) waits on the Buy list, where its controls are.</summary>
         protected override string TipStation => null;

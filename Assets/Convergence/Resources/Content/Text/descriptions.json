@@ -28048,6 +28048,20 @@
         "context": "where a Tome is found"
       }
     },
+    "ui:abilities/found-chest-an": {
+      "key": "ui:abilities/found-chest-an",
+      "id": "description-ui-abilities-found-chest-an",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f59c9b2dc993ae553d55579a2a8461ff347bf7eb3303a55fe0fb24bb373823da",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "an {name}",
+        "context": "where a Tome is found, before a vowel"
+      }
+    },
     "ui:abilities/found-clearing": {
       "key": "ui:abilities/found-clearing",
       "id": "description-ui-abilities-found-clearing",

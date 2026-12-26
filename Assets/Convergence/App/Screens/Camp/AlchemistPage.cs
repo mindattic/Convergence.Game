@@ -18,7 +18,7 @@ namespace Convergence.App
         protected override string Backdrop => "swamp";
         protected override string Subtitle => $"{Facilities.Current(C, S, CraftStation.Alchemy)} · {StationProgress.HeaderText(S, StationKind.Alchemist)}";
         protected override string Npc => CampNpcs.Alchemist;
-        protected override string Portrait => CampNpcs.Alchemist + "-00";
+        protected override string Portrait => CampFaces.Of(CampNpcs.Alchemist);
         protected override RowKind Emblem => RowKind.Craft;
         /// <summary>His lesson (the first brew) waits on the Brew list, where its controls are.</summary>
         protected override string TipStation => null;

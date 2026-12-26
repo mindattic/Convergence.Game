@@ -142,7 +142,7 @@ namespace Convergence.Meta
                 case Bounties: return c.Ui("camp/tile/bounties");
                 case Crucible: return c.Ui("camp/tile/crucible");
                 case Caravan: return c.Ui("camp/tile/caravan");
-                default: return DialogueRunner.Npc(station);
+                default: return DialogueRunner.Npc(c, station);
             }
         }
 
@@ -193,7 +193,7 @@ namespace Convergence.Meta
                     || !IdMatch.Same(d.Trigger.Id, stageId)) continue;
                 foreach (var e in d.AllEffects().Where(e => e != null).GroupBy(e => (e.Type, e.Id)).Select(g => g.First()))
                 {
-                    if (e.Type == DialogueEffectType.JoinNpc && !CampNpcs.Joined(s, e.Id)) list.Add(c.Ui("camp/arrival/joins", ("npc", DialogueRunner.Npc(e.Id))));
+                    if (e.Type == DialogueEffectType.JoinNpc && !CampNpcs.Joined(s, e.Id)) list.Add(c.Ui("camp/arrival/joins", ("npc", DialogueRunner.Npc(c, e.Id))));
                     else if (e.Type == DialogueEffectType.OpenStation) list.Add(c.Ui("camp/arrival/opens", ("station", StationName(c, e.Id))));
                 }
             }

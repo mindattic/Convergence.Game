@@ -68,7 +68,7 @@ namespace Convergence.App
             var it = c.TryItem(Equipment.Equipped(h, slot));
             var row = Ui.MenuRow(label, it?.Name ?? UiText.Get("common/empty"), onTap, parent);
             row.AddToClassList("menu-row--compact");
-            row.KindIcon(RowKind.Item, it != null ? Art.ItemIcon(it.Id) : Art.UiIcon(HeroIcons.Slot(slot))); // GG-T718
+            row.KindIcon(RowKind.Item, it != null ? Art.ItemIcon(it.Id) : HeroIcons.EmptySlot(slot)); // GG-T718
             var value = row.Q<Label>("value");
             value.AddToClassList(it != null ? Ui.RarityClass(it.Rarity) : "dim");
             if (it == null) return row;

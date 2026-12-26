@@ -659,7 +659,7 @@ namespace Convergence.App
                 bool npc = who.StartsWith(ContentLoader.NpcFlagPrefix);
                 string npcId = npc ? who.Substring(ContentLoader.NpcFlagPrefix.Length) : null;
                 var topic = DialogueRunner.TalkTopic(C, S, who);
-                string name = npc ? DialogueRunner.Npc(npcId) : HeroNames.Short(C, S, who);
+                string name = npc ? DialogueRunner.Npc(C, npcId) : HeroNames.Short(C, S, who);
                 var own = npc ? new List<BondScene>() : TalkPartnerScreen.ScenesOf(scenes, who);
                 int fresh = (topic != null && !S.SeenDialogues.Contains(topic.Id) ? 1 : 0) + own.Count(b => b.Unlocked);
                 string value = fresh > 1 ? UiText.Get("talk/fresh", ("n", fresh)) : fresh == 1 ? UiText.Get("talk/new")
@@ -674,6 +674,7 @@ namespace Convergence.App
                 var self = npc ? topic?.Speakers.FirstOrDefault(sp => sp.Id == npcId) : null;
                 string npcArt = (self != null ? new[] { self } : topic?.Speakers.ToArray() ?? Array.Empty<DialogueSpeaker>())
                     .Select(sp => sp.Portrait ?? sp.Class).FirstOrDefault(DialogueScreen.HasPortrait);
+                npcArt = npc ? CampFaces.Of(npcId) ?? npcArt : npcArt; // the face Camp shows (GG-T3836)
                 var icon = npc ? row.KindIcon(RowKind.Npc, npcArt)
                     : row.KindIcon(RowKind.Hero, DialogueScreen.HasPortrait(who) ? who : null);
                 row.name = "talk-" + (npc ? npcId : who);

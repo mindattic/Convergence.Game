@@ -16,7 +16,7 @@ namespace Convergence.App
         protected override string Title => UiText.Get("vendor/aetherist/name");
         protected override string Backdrop => "desert";
         protected override string Npc => CampNpcs.Aetherist;
-        protected override string Portrait => CampNpcs.Aetherist + "-00";
+        protected override string Portrait => CampFaces.Of(CampNpcs.Aetherist);
         protected override RowKind Emblem => RowKind.Diamond;
 
         protected override VendorMenuSpec Menu => new VendorMenuSpec

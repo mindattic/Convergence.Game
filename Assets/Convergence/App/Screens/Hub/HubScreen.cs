@@ -419,7 +419,9 @@ namespace Convergence.App
                 card.style.width = Length.Percent(50);
                 card.style.alignItems = Align.Center;
                 card.style.paddingTop = card.style.paddingBottom = Space.S8;
-                var thumb = Ui.Thumb(d.Npc + "-00", card, Size.Thumb);
+                string face = CampFaces.Of(d.Npc);
+                var thumb = Ui.Thumb(face, card, Size.Thumb);
+                if (face == null) CampFaces.Emblem(thumb, TileIcon(d.Id));
                 thumb.style.flexShrink = 0;
                 thumb.style.marginRight = Space.S16;
                 var art = thumb.Q(Ui.ThumbArt);
@@ -459,7 +461,7 @@ namespace Convergence.App
             var tile = Ui.El("kit-tile", grid);
             tile.name = TileName(d);
             tile.EnableInClassList("kit-tile--locked", !d.Open);
-            var icon = d.Id != CampMenu.Shop && d.Npc != null ? tile.KindIcon(RowKind.Keeper, d.Npc + "-00") : tile.KindIcon(TileKind(d.Id), Art.UiIcon(TileIcon(d.Id)));
+            var icon = d.Id != CampMenu.Shop && CampFaces.Of(d.Npc) is string face ? tile.KindIcon(RowKind.Keeper, face) : tile.KindIcon(TileKind(d.Id), Art.UiIcon(TileIcon(d.Id)));
             // GG-T2767: the tile opens its place on a tap, so its badge explains itself on a long-press.
             if (!d.Open) RowIcon.Badge(icon, RowKind.Locked, "locked", acts: true);
             else if (d.Badge) RowIcon.Badge(icon, RowKind.New, "camp-new", acts: true);

@@ -71,7 +71,7 @@ namespace Convergence.App
                     Ui.Toast(UiText.Get("loadout/never-fought"));
                 }, "btn--small", row);
                 b.name = ButtonName(kind);
-                Ui.Shrink(b, grow: true).style.flexBasis = 0;
+                Ui.Shrink(b, grow: true); // each button starts at its own text's width: an equal share cut "Recommended" short
                 if (k != Kinds[0]) Ui.Margin(b, left: Space.S24);
                 b.EnableInClassList("tap--selected", on == kind); // R3: the profile worn now is pressed in
                 b.EnableInClassList("dim", empty);

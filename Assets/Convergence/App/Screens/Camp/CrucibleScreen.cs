@@ -40,6 +40,8 @@ namespace Convergence.App
                     toggle.text = show ? UiText.Get("crucible/hide-names") : UiText.Get("crucible/show-names");
                 }, "btn--small", list);
                 toggle.name = "crucible-foes-toggle";
+                toggle.style.flexGrow = 0f; // the list stretches its rows; a small button stays small
+                toggle.style.alignSelf = Align.FlexStart;
             }
             var rec = Ui.El("col", list);
             rec.name = "crucible-record";

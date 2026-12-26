@@ -102,6 +102,19 @@ namespace Convergence.App
         public static string Slot(EquipmentSlot slot) =>
             slot == EquipmentSlot.Weapon ? "itemcat-weapon" : System.Array.IndexOf(Convergence.Core.Battle.BattleEngine.ArmorSlots, slot) >= 0 ? "itemcat-armor" : "itemcat-accessory";
 
+        /// <summary>An empty slot's icon: the plainest piece that goes there, so Head, Torso, Gloves and Boots read apart.</summary>
+        public static UnityEngine.Texture2D EmptySlot(EquipmentSlot slot)
+        {
+            switch (slot)
+            {
+                case EquipmentSlot.Head: return Art.ItemIcon("eq_helm_iron");
+                case EquipmentSlot.Torso: return Art.ItemIcon("eq_armor_leather");
+                case EquipmentSlot.Gloves: return Art.ItemIcon("eq_gloves_leather");
+                case EquipmentSlot.Boots: return Art.ItemIcon("eq_boots_leather");
+                default: return Art.UiIcon(Slot(slot));
+            }
+        }
+
         /// <summary>A stat's short name led by its icon, in a line <paramref name="width"/> wide (the icon's room included).</summary>
         public static Label StatLabel(string abbr, VisualElement parent, float width, string classes = "dim")
         {

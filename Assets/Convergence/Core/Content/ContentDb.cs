@@ -350,7 +350,7 @@ namespace Convergence.Core.Content
                         if (v.Id.StartsWith("dialogue/", StringComparison.Ordinal))
                         {
                             var d = Dialogues[v.Id.Substring("dialogue/".Length)];
-                            title = d.Id;
+                            title = string.IsNullOrWhiteSpace(d.Title) ? d.Id : d.Title; // GG-T3836: a scene's own title, never its id
                             body = d.HasCrawl ? d.Crawl : null;
                         }
                         else { var cr = TryStory(id); title = cr.Title; body = cr.Crawl; }

@@ -464,7 +464,7 @@ namespace Convergence.Core.Content
             "abilities/clear-slot", "abilities/no-items", "abilities/tome-source",
             "abilities/not-found", "abilities/not-taught", "abilities/found-quest",
             "abilities/found-bounty", "abilities/found-clearing", "abilities/found-merchant", "abilities/found-drops",
-            "abilities/found-drops-more", "abilities/found-chest", "abilities/locked-hint", "abilities/nothing-left",
+            "abilities/found-drops-more", "abilities/found-chest", "abilities/found-chest-an", "abilities/locked-hint", "abilities/nothing-left",
             "abilities/own-kit", "abilities/roster-head", "abilities/other-head", "abilities/unlocks-at", "abilities/passive", "abilities/passives-on", "abilities/passives-on-next",
             "abilities/passives-hint", "abilities/no-passives", "abilities/on", "abilities/off",
             "abilities/class-passives", "abilities/innate", "abilities/tomes", "abilities/read", "abilities/skill-cd",

@@ -1892,7 +1892,7 @@ UI_LINES = (
     "abilities/found-merchant",
     "abilities/found-drops",
     "abilities/found-drops-more",
-    "abilities/found-chest",
+    "abilities/found-chest", "abilities/found-chest-an",
     "abilities/locked-hint",
     "abilities/nothing-left",
     "abilities/own-kit",

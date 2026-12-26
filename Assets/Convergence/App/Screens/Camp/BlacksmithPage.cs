@@ -20,7 +20,7 @@ namespace Convergence.App
         protected override string Backdrop => "cave";
         protected override string Subtitle => $"{Facilities.Current(C, S, CraftStation.Forge)} · {StationProgress.ShortText(S, StationKind.Blacksmith)}";
         protected override string Npc => CampNpcs.Blacksmith;
-        protected override string Portrait => CampNpcs.Blacksmith + "-00";
+        protected override string Portrait => CampFaces.Of(CampNpcs.Blacksmith);
         protected override RowKind Emblem => RowKind.Craft;
         /// <summary>His lessons (the repair, the first forge, the first armor) wait on the station screens, where their controls are.</summary>
         protected override string TipStation => null;

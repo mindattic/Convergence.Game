@@ -459,6 +459,8 @@ namespace Convergence.Meta
         }
 
         /// <summary>A Camp NPC's display name ("blacksmith" → "Blacksmith").</summary>
+        public static string Npc(ContentDb c, string id) =>
+            id == CampNpcs.Aetherist ? c.Ui("vendor/aetherist/name") : Npc(id); // the id is technical; the shown name is content's
         public static string Npc(string id) => string.IsNullOrEmpty(id) ? id : char.ToUpperInvariant(id[0]) + id.Substring(1);
 
         // ── triggers ────────────────────────────────────────────────────────────────
