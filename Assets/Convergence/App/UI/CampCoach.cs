@@ -419,7 +419,7 @@ namespace Convergence.App
             CampTipOverlay.Find(row)?.parent is VisualElement tab && tab.ClassListContains("kit-navtab") && tab.Q<Label>(className: "kit-navtab-label") is Label l
                 ? TextFit.SourceOf(l) : null;
 
-        /// <summary>The first party hero with an empty slot that a piece in the bag fits (and that the hero may wear).</summary>
+        /// <summary>The first party hero with an empty slot that a piece in the bag fits (and that the hero may wear), and the best such piece for them.</summary>
         public static (HeroSave, EquipmentSlot, ItemDef)? EquipPlan(ContentDb c, SaveData s)
         {
             var slots = Equipment.AllSlots.ToList();
@@ -427,7 +427,8 @@ namespace Convergence.App
                 foreach (var slot in slots)
                 {
                     if (Equipment.Equipped(h, slot) != null) continue;
-                    var item = Equipment.Candidates(c, s, slot).FirstOrDefault(i => Equipment.ProficiencyGate(c, h, i) == null);
+                    var item = Equipment.Candidates(c, s, slot).Where(i => Equipment.ProficiencyGate(c, h, i) == null)
+                        .OrderByDescending(i => Equipment.ScoreFor(c, h, i)).FirstOrDefault();
                     if (item != null) return (h, slot, item);
                 }
             return null;

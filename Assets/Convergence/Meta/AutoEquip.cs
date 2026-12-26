@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Battle;
-using Convergence.Core.Bot;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -9,7 +8,7 @@ namespace Convergence.Meta
     /// <summary>
     /// The Equip tab's "Auto-equip best" (GG-T1972, UX review E2): for each of the hero's eleven slots, the best piece in
     /// the bag the hero can wear (<see cref="Equipment.Fits(ContentDb, HeroSave, ItemDef, EquipmentSlot)"/>), when it scores
-    /// above the worn one by the bots' own gear score (<see cref="MetaHeuristics.Score"/>). The plan is shown first and
+    /// above the worn one for that hero (<see cref="Equipment.ScoreFor"/>). The plan is shown first and
     /// applied on confirm, one <see cref="Equipment.Equip"/> per slot.
     /// </summary>
     public static class AutoEquip
@@ -33,11 +32,12 @@ namespace Convergence.Meta
             var taken = new Dictionary<string, int>();
             foreach (var slot in Slots)
             {
-                float current = Equipment.WornScore(c, h, slot);
-                var best = MetaHeuristics.BestFirst(s.Inventory.Where(kv => kv.Value > 0).Select(kv => c.TryItem(kv.Key))
-                        .Where(i => Equipment.Fits(c, h, i, slot) && s.Count(i.Id) > (taken.TryGetValue(i.Id, out var n) ? n : 0)))
+                float current = Equipment.WornScoreFor(c, h, slot);
+                var best = s.Inventory.Where(kv => kv.Value > 0).Select(kv => c.TryItem(kv.Key))
+                        .Where(i => Equipment.Fits(c, h, i, slot) && s.Count(i.Id) > (taken.TryGetValue(i.Id, out var n) ? n : 0))
+                        .OrderByDescending(i => Equipment.ScoreFor(c, h, i))
                     .FirstOrDefault();
-                if (best == null || MetaHeuristics.Score(best) <= current) continue;
+                if (best == null || Equipment.ScoreFor(c, h, best) <= current) continue;
                 taken[best.Id] = (taken.TryGetValue(best.Id, out var t) ? t : 0) + 1;
                 picks.Add(new Pick(slot, best));
             }

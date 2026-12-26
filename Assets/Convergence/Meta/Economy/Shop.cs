@@ -167,20 +167,19 @@ namespace Convergence.Meta
             i.IsEarring ? new[] { EquipmentSlot.Earring1, EquipmentSlot.Earring2 } : new[] { i.Slot };
 
         /// <summary>Every party hero who can equip <paramref name="i"/> today (shape and proficiency, <see cref="Equipment.Fits(ContentDb, HeroSave, ItemDef, EquipmentSlot)"/>),
-        /// in party order, and whether it is an upgrade for them: its gear score (<c>MetaHeuristics.Score</c>, the camp
-        /// routine's and the Forge's measure) beats what they have in that slot, or in the weaker of a ring or earring pair
+        /// in party order, and whether it is an upgrade for them: its worth to that hero (<see cref="Equipment.ScoreFor"/>,
+        /// the Forge's measure too) beats what they have in that slot, or in the weaker of a ring or earring pair
         /// (an empty slot scores 0). Empty for anything that isn't equipment.</summary>
         public static List<(HeroSave hero, bool upgrade)> GearFit(ContentDb c, SaveData s, ItemDef i)
         {
             var fits = new List<(HeroSave, bool)>();
             if (c == null || s == null || i == null || i.Type != ItemType.Equipment) return fits;
-            float score = Convergence.Core.Bot.MetaHeuristics.Score(i);
             var slots = SlotsFor(i);
             foreach (var h in s.Party.Select(s.Hero))
             {
                 if (h == null || !Equipment.Fits(c, h, i, slots[0])) continue;
-                float worst = slots.Min(slot => Equipment.WornScore(c, h, slot));
-                fits.Add((h, score > worst));
+                float worst = slots.Min(slot => Equipment.WornScoreFor(c, h, slot));
+                fits.Add((h, Equipment.ScoreFor(c, h, i) > worst));
             }
             return fits;
         }

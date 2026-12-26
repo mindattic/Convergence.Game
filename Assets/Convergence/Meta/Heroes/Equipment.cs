@@ -43,10 +43,29 @@ namespace Convergence.Meta
         public static float WornScore(ContentDb c, HeroSave h, EquipmentSlot slot) =>
             Convergence.Core.Bot.MetaHeuristics.Score(c.TryItem(Equipped(h, slot)));
 
+        /// <summary>GG-T3839: what <paramref name="item"/> is worth to this hero, for every piece of advice the player reads
+        /// (Auto-equip, the equip lesson, the shop's and forge's upgrade lines): each stat counts by how much the hero's class
+        /// grows it beside its best stat, so an Intelligence robe is worth little to a Knight. Vitality counts for everyone and
+        /// Luck, which no class grows, counts half. The camp routine keeps the plain <c>MetaHeuristics.Score</c>.</summary>
+        public static float ScoreFor(ContentDb c, HeroSave h, ItemDef item)
+        {
+            if (item == null) return 0f;
+            var g = c.TryClass(h?.ClassId)?.Growth;
+            float best = g == null ? 0f : Math.Max(g.Strength, Math.Max(g.Vitality, Math.Max(g.Agility, Math.Max(g.Speed, Math.Max(g.Intelligence, g.Wisdom)))));
+            if (best <= 0f) return Convergence.Core.Bot.MetaHeuristics.Score(item);
+            var s = item.Stats;
+            return (s.Strength * g.Strength + s.Vitality * Math.Max(g.Vitality, best * VitalityFloor) + s.Agility * g.Agility + s.Speed * g.Speed
+                + s.Intelligence * g.Intelligence + s.Wisdom * g.Wisdom) / best + s.Luck * LuckWeight + item.BaseDamage * 0.5f;
+        }
+        private const float VitalityFloor = 0.6f, LuckWeight = 0.5f;
+
+        /// <summary>GG-T3839: <see cref="ScoreFor"/> of what the hero has in <paramref name="slot"/>; an empty slot scores 0.</summary>
+        public static float WornScoreFor(ContentDb c, HeroSave h, EquipmentSlot slot) => ScoreFor(c, h, c.TryItem(Equipped(h, slot)));
+
         /// <summary>How far <paramref name="item"/>'s gear score beats what <paramref name="h"/> has in <paramref name="slot"/> when
         /// they can wear it there (<see cref="Fits(ContentDb, HeroSave, ItemDef, EquipmentSlot)"/>); 0 or less is no upgrade.</summary>
         public static float UpgradeFor(ContentDb c, HeroSave h, ItemDef item, EquipmentSlot slot) =>
-            Fits(c, h, item, slot) ? Convergence.Core.Bot.MetaHeuristics.Score(item) - WornScore(c, h, slot) : 0f;
+            Fits(c, h, item, slot) ? ScoreFor(c, h, item) - WornScoreFor(c, h, slot) : 0f;
 
         /// <summary>The pieces this hero carries into battle (GG-T3228): the weapon in hand, then worn armor and jewelry, in
         /// <see cref="EquipmentSlot"/> order, the order <see cref="AbilitySources.GrantedBy"/> credits a grant.</summary>

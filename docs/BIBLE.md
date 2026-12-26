@@ -5000,7 +5000,7 @@ Each sub-screen is a `HubPage` with a header (back, title, gold) over a themed b
 
 - **Heroes** opens on a card per party hero (tile, name, class, level, HP, its three highest stats) and a Party row.
 - **A hero's page** has Equipment, Abilities and Status, a row that says In the party or Reserve and opens Party, and the loadout profiles (§25.6.9).
-- **Equipment:** a row per slot with its worn piece, Auto-equip and the swaps it would make; then the slot's page (worn piece, Remove, the bag's pieces that fit); then the piece's page (the compare and one Equip button). Equip returns to the slot's page.
+- **Equipment:** a row per slot with its worn piece, Auto-equip and the swaps it would make; then the slot's page (worn piece, Remove, the bag's pieces that fit); then the piece's page (the compare and one Equip button). Equip returns to the slot's page. Auto-equip, the equip lesson and the shop's and forge's upgrade lines rank a piece by its worth to that hero: each stat counts by how much the class grows it (Vitality at least 60%, Luck half; `Equipment.ScoreFor`, GG-T3839).
 - **Abilities:** the bar, then Known, Items, Passives, Locked and Arrange, a page each. To fill a slot, pick it, open Known or Items, and pick.
 - **Status:** name and Rename, portrait, role, HP, level, next XP and stats, then Bonds, Armor Sets, Proficiencies and Lore, a page each.
 - **Party:** a tap on a card opens that hero's page, reserves included; its Swap in or Swap out button moves the hero. Cohesion and Heroes to find have their own pages, shown when there is something in them.
