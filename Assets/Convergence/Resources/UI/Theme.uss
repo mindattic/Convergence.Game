@@ -552,7 +552,9 @@
 .kit-caption { font-size: var(--type-base); }
 .kit-section { font-size: var(--type-base); color: var(--color-gold); margin: var(--space-16) 0 var(--space-4) 0; }
 .kit-section--first { margin-top: 0; }
-.kit-note.page-note { margin: var(--space-8) var(--space-32); }
+/* It lies on the page's artwork, so it takes the art plate's shade (3.5:1 bare over a blue sky). Margin plus padding keep its
+   words on the 32px text column. */
+.kit-note.page-note { margin: var(--space-8); padding: var(--space-4) var(--space-24); background-color: var(--color-shade); border-radius: var(--radius-8); }
 .menu-label.menu-label--sentence { white-space: normal; }
 .kit-note { margin: 0 0 var(--space-8) 0; } /* on the text column, as everything is (GG-T3851) */
 /* A read-only fact (Status gear, a bestiary entry, a Crucible rule): caption label in a fixed column, body value. */
