@@ -26,7 +26,7 @@ namespace Convergence.App.Dev
     public sealed class CastLabRoom : LabRoom
     {
         public override string Id => "cast";
-        public override string Purpose => "Fire a cast: the board tips back and the caster and its targets rise as holograms. Pick a shot to replay it. Tap to skip. Dial cast.cinematic = 0 turns it off in battles.";
+        public override string Purpose => "Fire a cast: the board tips back, the caster and its targets rise as holograms and become themselves. Pick a shot to replay it. Tap to skip. Dial cast.cinematic = 0 turns it off in battles.";
         public override int Seed => 3633;
         public override int Cols => BattleConfig.Cols;
         public override int Rows => 3;

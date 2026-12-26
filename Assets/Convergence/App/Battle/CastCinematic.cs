@@ -20,7 +20,9 @@ namespace Convergence.App
     /// GG-T3633 (owner 2026-12-19 "casting tips the board flat"; kept and switched on, owner 2026-12-19 "keep cinematic,
     /// game changer"; docs/FEEL_LAB.md "Cast Lab"): when a skill, spell or item resolves, the whole board tips back in real
     /// 3D, the camera flies one of a few named shots (<see cref="CastShot"/>, GG-T3688) framed on every unit involved, and
-    /// the caster and the affected units rise out of their tiles as standing holograms carrying the cast's numbers; then
+    /// the caster and the affected units rise out of their tiles as holograms and resolve into the real characters (GG-T3859, owner 2026-12-26: "it spawns in
+    /// hologram but resolves to the actual character before unleashing the ability") carrying the cast's numbers; every tile not
+    /// taking part fades away; then
     /// the camera returns to the flat board and the board tips back. Battles play it while <see cref="OnDial"/> is 1
     /// (shipped: 1).
     /// <para>How: the board is UI Toolkit, so at the end of a frame the screen is captured into a texture
@@ -69,8 +71,10 @@ namespace Convergence.App
         public const float FloorFade = 1f;
 
         private const float InSeconds = 0.4f, OutSeconds = 0.4f, RiseAt = 0.15f, RiseSeconds = 0.3f, MaxStagger = 0.3f,
-            SinkSeconds = 0.22f, CalmFade = 0.2f, FigureTiles = 1.9f, CrowdScale = 0.78f, CasterScale = 1.1f, Fov = 30f,
+            SinkSeconds = 0.22f, ResolveSeconds = 0.26f, CalmFade = 0.2f, FigureTiles = 1.9f, CrowdScale = 0.78f, CasterScale = 1.1f, Fov = 30f,
             MinHalfTiles = 1.3f, FitMargin = 1.12f, MaxRtSide = 2048f;
+        /// <summary>How much of a taking-part unit's card fades while its character stands outside it.</summary>
+        private const float EmptyCard = 0.7f;
         private const float RigX = -30000f;
 
         public static bool On => FeelDials.Get(OnDial, Enabled) >= 0.5f;
@@ -96,24 +100,28 @@ namespace Convergence.App
             public Color NumberColor = Palette.White;
             /// <summary>GG-T3715: a picked tile with nobody on it: no hologram stands there, but the effect lands on it.</summary>
             public bool Ground;
+            /// <summary>GG-T3859: neither caster nor target: a hero whose reactive answers this cast. It stands up too, untouched by
+            /// the effect.</summary>
+            public bool Reacting;
         }
 
         /// <summary>The tile a cast was aimed at, for a cast that touches no unit (a wall, a trap, a teleport).</summary>
         public static Figure GroundAt(Coord tile, Color c) => new Figure { At = BoardView.CenterOf(tile, 1, 1), Tint = c, Ground = true };
 
         /// <summary>The caster and every unit it touched (once each), at their view tiles, in the ability's colour.</summary>
-        public static List<Figure> Figures(BoardView board, Unit caster, IEnumerable<Unit> targets, Color c)
+        public static List<Figure> Figures(BoardView board, Unit caster, IEnumerable<Unit> targets, Color c, IEnumerable<Unit> reacting = null)
         {
             var list = new List<Figure>();
             var seen = new HashSet<int>();
-            void AddOne(Unit u, bool isCaster)
+            void AddOne(Unit u, bool isCaster, bool reacts = false)
             {
                 if (u == null || !seen.Add(u.Id)) return;
                 var at = board.Units.TryGetValue(u.Id, out var v) ? BoardView.CenterOf(v.Tile, v.W, v.H) : BoardView.CenterOf(u.Pos, u.W, u.H);
-                list.Add(new Figure { UnitId = u.Id, At = at, Art = ArtOf(u), Tint = Color.Lerp(Palette.Mana, c, 0.5f), Caster = isCaster });
+                list.Add(new Figure { UnitId = u.Id, At = at, Art = ArtOf(u), Tint = Color.Lerp(Palette.Mana, c, 0.5f), Caster = isCaster, Reacting = reacts });
             }
             AddOne(caster, true);
             foreach (var t in targets) AddOne(t, false);
+            if (reacting != null) foreach (var r in reacting) AddOne(r, false, true);
             return list;
         }
 
@@ -203,6 +211,8 @@ namespace Convergence.App
         private readonly Camera cam;
         private readonly Material boardMat;
         private readonly List<(Figure f, Transform t, Material m, float h, float riseAt)> holos = new List<(Figure, Transform, Material, float, float)>();
+        /// <summary>Each unit's own tile in the picture, and its figure (null: it takes no part, so its tile fades away).</summary>
+        private readonly List<(Material m, Figure f)> tiles = new List<(Material, Figure)>();
         private readonly VisualElement overlay;
         private readonly List<(Figure f, Label l, int row)> numbers = new List<(Figure, Label, int)>();
         private readonly List<(Figure f, VisualElement e, float seed)> sparks = new List<(Figure, VisualElement, float)>();
@@ -268,13 +278,18 @@ namespace Convergence.App
             var seen = Visible(board.Root);
             boardMat = Piece("Snapshot", seen, r, shader, 2999);
             // GG-T3731: every unit's tile is its own piece of the picture, so it stays while the floor under it fades.
+            var standing = new Dictionary<VisualElement, Figure>();
+            foreach (var f in figures)
+                if (f.UnitId >= 0 && board.Units.TryGetValue(f.UnitId, out var uv)) standing[uv.Root] = f;
             foreach (var u in board.UnitLayer.Children())
             {
                 var b = u.worldBound;
                 if (u.resolvedStyle.display == DisplayStyle.None || u.resolvedStyle.opacity < 0.5f || !(b.width > 1f) || !(b.height > 1f) || !seen.Contains(b.center)) continue;
                 float inset = UnitView.CardInset * ts / BoardView.Tile; // the card, without the strip of floor round it
                 b = new Rect(b.x + inset, b.y + inset, b.width - 2f * inset, b.height - 2f * inset);
-                Piece("Tile", b, r, shader, 3000).SetFloat("_Corner", Radius.Card(BoardView.Tile) / BoardView.Tile);
+                var tile = Piece("Tile", b, r, shader, 3000);
+                tile.SetFloat("_Corner", Radius.Card(BoardView.Tile) / BoardView.Tile);
+                tiles.Add((tile, standing.TryGetValue(u, out var who) ? who : null));
             }
 
             // A crowd of figures stands smaller so each reads on its own; the caster stands a little taller and draws on top.
@@ -312,7 +327,7 @@ namespace Convergence.App
                 l.style.position = Position.Absolute;
                 l.style.fontSize = crowd ? 58f : 72f;
                 l.style.color = f.NumberColor;
-                l.style.unityFontStyleAndWeight = FontStyle.Bold;
+                if (f.Number[0] == '+') Fonts.UseHeal(l); else Fonts.UseDamage(l); // GG-T3853: real heavy cuts, the same faces as on the board
                 l.style.unityTextOutlineColor = Palette.Ink;
                 l.style.unityTextOutlineWidth = 2f;
                 l.style.opacity = 0f;
@@ -336,7 +351,7 @@ namespace Convergence.App
             if (effect != null)
             {
                 fx = new CastFx(effect, rig.transform, pivot, cam, ts, Layer,
-                    holos.Select(x => new CastFx.Body { Feet = () => Foot(x.f), Height = calm ? 1f : x.h, Caster = x.f.Caster })
+                    holos.Where(x => !x.f.Reacting).Select(x => new CastFx.Body { Feet = () => Foot(x.f), Height = calm ? 1f : x.h, Caster = x.f.Caster })
                         .Concat(figures.Where(x => x.Ground).Select(x => new CastFx.Body { Feet = () => Foot(x), Height = ts * 0.4f })), seed, calm);
                 blink = new VisualElement { name = "cast-blink", pickingMode = PickingMode.Ignore };
                 blink.style.position = Position.Absolute;
@@ -437,10 +452,10 @@ namespace Convergence.App
             return new Vector2(v.x * W, (1f - v.y) * H);
         }
 
-        /// <summary>When the recipe's effect starts: as the caster finishes rising.</summary>
-        private const float FxAt = RiseAt + RiseSeconds * 0.8f;
+        /// <summary>When the recipe's effect starts: once the caster has risen and become real (GG-T3859), never while a hologram.</summary>
+        private const float FxAt = RiseAt + RiseSeconds * 0.8f + ResolveSeconds;
         /// <summary>Seconds the shot holds: the dial, or as long as the recipe needs (scaled by the dial, so it still paces every cast).</summary>
-        private float HoldFor => effect == null ? Hold : FxAt + effect.Seconds * Hold / HoldSeconds - InSeconds;
+        private float HoldFor => effect == null ? Hold + ResolveSeconds : FxAt + effect.Seconds * Hold / HoldSeconds - InSeconds;
         private float Total => OutAt + (calm ? CalmFade : OutSeconds);
         private float OutAt => calm ? CalmFade + Mathf.Max(0.1f, HoldFor) : InSeconds + Mathf.Max(0.2f, HoldFor);
         /// <summary>The recipe's own time, 0..1, at <paramref name="t"/> seconds into the beat.</summary>
@@ -550,6 +565,8 @@ namespace Convergence.App
             float w = calm ? 0f : t < InSeconds ? Ease.Smooth(Mathf.Clamp01(t / InSeconds)) : 1f - Ease.Smooth(Mathf.Clamp01((t - outAt) / OutSeconds));
             pivot.localRotation = Quaternion.Euler(Tip * w, 0f, 0f);
             boardMat.SetFloat("_Alpha", 1f - Floor * w);
+            float gone = calm ? Mathf.Clamp01(t / CalmFade) * (1f - Mathf.Clamp01((t - outAt) / CalmFade)) : Mathf.Clamp01(w * 1.6f);
+            foreach (var (tm, tf) in tiles) tm.SetFloat("_Alpha", 1f - gone * (tf == null ? 1f : EmptyCard)); // its card empties as the character steps out
             var flat = Flat;
             var p = calm ? flat : ShotPose(Ease.Smooth(Mathf.Clamp01(t / total)));
             var pos = Vector3.Lerp(flat.Pos, p.Pos, w);
@@ -572,11 +589,12 @@ namespace Convergence.App
 
             foreach (var (f, tr, m, h, riseAt) in holos)
             {
-                float rise, alpha, beat;
+                float rise, alpha, beat, real;
                 if (calm)
                 {
                     rise = 1f;
-                    alpha = Mathf.Clamp01(t / CalmFade) * (1f - Mathf.Clamp01((t - outAt) / CalmFade)) * 0.75f;
+                    alpha = Mathf.Clamp01(t / CalmFade) * (1f - Mathf.Clamp01((t - outAt) / CalmFade));
+                    real = Mathf.Clamp01((t - CalmFade) / ResolveSeconds) * (1f - Mathf.Clamp01((t - outAt) / CalmFade));
                     beat = t < CalmFade || t > outAt ? 0f : (t - CalmFade) / Mathf.Max(0.05f, outAt - CalmFade);
                 }
                 else
@@ -584,6 +602,9 @@ namespace Convergence.App
                     float riseEnd = riseAt + RiseSeconds;
                     rise = Ease.Out(Mathf.Clamp01((t - riseAt) / RiseSeconds)) * (1f - Mathf.Clamp01((t - outAt) / SinkSeconds));
                     alpha = rise > 0f ? 1f : 0f;
+                    // Real from just before it stands full height; a hologram again only as it goes back into its card.
+                    real = t >= outAt ? 1f - Mathf.Clamp01((t - outAt) / (SinkSeconds * 0.5f)) : Mathf.Clamp01((t - riseAt - RiseSeconds * 0.8f) / ResolveSeconds);
+                    riseEnd += ResolveSeconds;
                     beat = t < riseEnd || t > outAt ? 0f : (t - riseEnd) / Mathf.Max(0.05f, outAt - riseEnd);
                     // With a recipe the targets flash and the numbers show from its impact on; the caster glows from the start.
                     if (effect != null && !(f.Caster && string.IsNullOrEmpty(f.Number)))
@@ -594,6 +615,7 @@ namespace Convergence.App
                 tr.rotation = face;
                 tr.position = calm ? foot - fwd * 2f : foot + Vector3.up * (h / 2f - lift) - fwd * 2f;
                 m.SetFloat("_Rise", rise);
+                m.SetFloat("_Real", real);
                 m.SetFloat("_Alpha", alpha);
                 m.SetFloat("_Phase", clock);
                 m.SetFloat("_Flash", beat > 0f ? Mathf.Sin(Mathf.Clamp01(beat * 2f) * Mathf.PI) * (f.Caster ? 0.7f : 1f) : 0f);

@@ -40,8 +40,8 @@ DRAWN_BY = [os.path.join(ROOT, "Assets", "Convergence", p) for p in (
     "Resources/Shaders/CastProp.shader", "Resources/Shaders/CastHologram.shader")]
 FPS = 30
 # Seconds the cinematic adds round the effect itself: the board tipping back, the caster rising, the tip back up.
-AROUND = 1.05
-FX_AT, BEFORE_SHOT = 0.39, 0.1
+AROUND = 1.31
+FX_AT, BEFORE_SHOT = 0.65, 0.1
 STILL_WIDTH = 270
 
 

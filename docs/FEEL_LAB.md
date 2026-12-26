@@ -24,7 +24,7 @@ launch flag), so `tools/scenario.py` opens rooms without touching the device's D
 | `lab:empty` | GG-T3348 | The bare frame: a seeded board whose tiles flash on a tap, the dial panel, the readouts. Each new room starts as a copy. |
 | `lab:turn` | GG-T3351 | 3 heroes vs 3 foes under either arm (Today / Momentum): taps and seconds per party turn, latency, the Momentum dials. See [Turn Lab](#turn-lab). |
 | `lab:hit` | GG-T3349 | Hit feel: a hero pair, a fire-weak, an Agile and a plated dummy; buttons fire a pincer, a multi-hit, a weak hit, a resisted hit, a pip strip, a wall break and a kill. See [Hit Lab](#hit-lab). |
-| `lab:cast` | GG-T3633, GG-T3688 | The cast cinematic: the board tips back in 3D, the camera flies a shot, and the caster and its targets rise as holograms. See [Cast Lab](#cast-lab). |
+| `lab:cast` | GG-T3633, GG-T3688 | The cast cinematic: the board tips back in 3D, the camera flies a shot, and the caster and its targets rise as holograms and become themselves. See [Cast Lab](#cast-lab). |
 | `lab:prop` | GG-T3690 | The cast props: every low-poly prop spins on its own tile; buttons play each motion with the picked one. See [Prop Lab](#prop-lab). |
 
 Planned: Grid Lab (GG-T3381) and Reveal Lab
@@ -229,7 +229,7 @@ of their actor tiles"). Every battle plays it: `cast.cinematic` ships at 1.
 - **Kept (owner 2026-12-19).** "yes, keep cinematic its awesom! game changer!": it is a shipped part of casting, no
   longer a prototype to take out (GG-T3688).
 - **What plays.** When a skill, spell or item resolves, the whole board tips back in real 3D and the camera flies one
-  of the shots below. The caster and every unit it touched rise out of their tiles as standing holograms, the caster
+  of the shots below. The caster and every unit it touched rise out of their tiles as holograms that resolve into the real characters before the ability goes off (GG-T3859; tiles with no part in it fade away), the caster
   first and each target `cast.stagger` later. Each hologram is the unit's own portrait, tinted toward the ability's
   colour, with scanlines, a thin-film band like ShardCrystal's and a bright seam at the rise line. The effect plays on
   them: a flash, sparkles drifting up each target, motes swirling round the caster and the cast's number over each
@@ -288,7 +288,7 @@ of their actor tiles"). Every battle plays it: `cast.cinematic` ships at 1.
 | --- | --- | --- | --- | --- |
 | `cast.cinematic` | Presentation | 0 to 1 (1) | `CastCinematic.Enabled` 1 | 1 plays the cinematic on every skill, spell and item in battle; 0 turns it off. |
 | `cast.tip` | Presentation | 0 to 80 (1) | `CastCinematic.TipDegrees` 58 | Degrees the board tips back from facing the player. |
-| `cast.hold` | Presentation | 0.2 to 2 (0.05) | `CastCinematic.HoldSeconds` 0.9 | Seconds the shot holds on the holograms between the camera's move in and its move out. |
+| `cast.hold` | Presentation | 0.2 to 2 (0.05) | `CastCinematic.HoldSeconds` 0.9 | Seconds the shot holds on the figures between the camera's move in and its move out. |
 | `cast.shot` | Presentation | 0 to 5 (1) | `CastCinematic.ShotChoice` 0 | 0 picks the shot from the cast's shape; 1 push-in, 2 arc, 3 crane, 4 low orbit, 5 snap zoom forces one. |
 | `cast.zoom` | Presentation | 0.5 to 2 (0.05) | `CastCinematic.ZoomStrength` 1 | How close the shot frames its units: 1 fits them all with a margin, higher is closer. |
 | `cast.orbit` | Presentation | 0 to 90 (1) | `CastCinematic.OrbitDegrees` 40 | Degrees the arc and low orbit swing round the action. |

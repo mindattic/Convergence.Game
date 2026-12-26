@@ -46,7 +46,7 @@ New art comes from the owner. Agents list what is missing in [ART_GAPS.md](../AR
 ## The cast cinematic
 
 Whenever a unit uses a skill, a spell or an item, the board tips back into real 3D, the caster and everyone it touches rise
-from their tiles as tall holograms of their own portraits, the ability's own effect plays between them, and the board tips
+from their tiles as tall holograms of their own portraits that turn into the real characters (GG-T3859), the ability's own effect plays between them, and the board tips
 back flat. It replaces the caster's cut-in and the flat projectile.
 
 | Beat | Seconds |

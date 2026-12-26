@@ -333,7 +333,7 @@ namespace Convergence.App
         }
 
         /// <summary>The cast's results already resolved for this action (GG-T3688): its damage and heal events on the
-        /// units it touched, up to the next action or cast. The cinematic shows their totals on the holograms, and the
+        /// units it touched, up to the next action or cast. The cinematic shows their totals on the figures, and the
         /// events' own numbers are then skipped (<see cref="castShown"/>) so none plays twice.</summary>
         private readonly HashSet<BattleEvent> castShown = new HashSet<BattleEvent>();
 
@@ -344,7 +344,8 @@ namespace Convergence.App
         {
             var effect = App.Content.CastEffects.Find(a.Id);
             castSounded = false;
-            var figs = CastCinematic.Figures(board, caster, targets, c);
+            // GG-T3859: whoever answers this cast with a reactive steps out of their card too; nobody else does.
+            var reacting = new List<Unit>();
             castShown.Clear();
             var dmg = new Dictionary<int, int>();
             var heal = new Dictionary<int, int>();
@@ -352,6 +353,7 @@ namespace Convergence.App
             {
                 var e = playEvents[j];
                 if (EndsAction(e) || e is AbilityResolvedEvent || e is PincerFormedEvent || e is AttackEvent) break;
+                if (e is TriggeredEvent tr && State.UnitById(tr.UnitId) is Unit answers && !answers.IsCorpse) reacting.Add(answers);
                 if (e is DamagedEvent d && d.SourceId == ar.CasterId && d.Hit != HitKind.Miss && d.Amount > 0 && ar.Targets.Contains(d.TargetId))
                 {
                     dmg[d.TargetId] = (dmg.TryGetValue(d.TargetId, out var n) ? n : 0) + d.Amount;
@@ -363,6 +365,7 @@ namespace Convergence.App
                     castShown.Add(h);
                 }
             }
+            var figs = CastCinematic.Figures(board, caster, targets, c, reacting);
             foreach (var f in figs)
             {
                 if (dmg.TryGetValue(f.UnitId, out var d)) { f.Number = "-" + d; f.NumberColor = Palette.Bad; }
